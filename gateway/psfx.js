@@ -445,6 +445,9 @@ function autoSet(v){ if(v===autoOn) return; autoOn=v; if(v){ autoT=.3; autoL=.8;
 
 /* ================= Bedienfeld ================= */
 var KEY="pfSet1"; try{ var o0=JSON.parse(localStorage.getItem(KEY)||"{}"); if(typeof o0.env==="string") set.env=o0.env; set.klick=o0.klick===true; set.ton=o0.ton!==false; }catch(e){}
+/* Geteilter Link: Umgebung (Nummer in ENV; neue nur hinten anfügen) kommt aus der Adresse, siehe teilen() in screensaver.js */
+if(PSaver.geteilt){ var g0=ENV[PSaver.geteilt.umgebung]; set.env=g0?g0.n:""; save(); }
+HK.umgebung=function(){ var i,r=-1; for(i=0;i<ENV.length;i++) if(ENV[i].n===set.env) r=i; return r; };
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(set)); }catch(e){} }
 var N=FX.length+ENV.length,cat="umg",panel=document.createElement("div"),btn=document.createElement("button");
 panel.className="ps-pal ps-party"; panel.id="psParty"; panel.hidden=true; panel.setAttribute("role","group"); panel.setAttribute("aria-label","Party-Effekte");

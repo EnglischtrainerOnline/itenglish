@@ -65,8 +65,23 @@ var GCAT=["Present tenses (Gegenwart)","Past tenses (Vergangenheit)","Present pe
 var calm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
 var $=function(s){return root.querySelector(s);};
 var KEY="psSet1", set={k:"traum",m:"auto",v:60,f:"gateway",w:"aus",wm:false,g:"aus",n:0,s:false,t:""};
-try{ var o=JSON.parse(localStorage.getItem(KEY)||"{}"); if(/^(traum|lofi|nacht|disco|jazz|chip|ohne)$/.test(o.k)) set.k=o.k; if(MV.gueltig(String(o.m))) set.m=String(o.m); if(o.v>=0&&o.v<=100) set.v=+o.v; if(o.f==="wechsel"||SCHEMES.some(function(x){return x[0]===o.f;})) set.f=o.f; if(o.w==="alle"||o.w==="eigene"||WLF.some(function(x){return x[0]===o.w;})) set.w=o.w; set.wm=o.wm===true; if(typeof o.t==="string") set.t=o.t; set.s=o.s===true; if(/^(alle|[bcu]:\d+)$/.test(o.g)) set.g=o.g; if(o.n>=1&&o.n<=12) set.n=Math.round(o.n); }catch(e){}
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify({k:set.k==="datei"?"traum":set.k,m:set.m,v:set.v,f:set.f==="mix"?"gateway":set.f,w:set.w,wm:set.wm,g:set.g,n:set.n,s:set.s})); }catch(e){} }
+try{ var o=JSON.parse(localStorage.getItem(KEY)||"{}"); if(/^(traum|lofi|nacht|disco|jazz|chip|ohne)$/.test(o.k)) set.k=o.k; if(MV.gueltig(String(o.m))) set.m=String(o.m); if(o.v>=0&&o.v<=100) set.v=+o.v; if(o.f==="wechsel"||SCHEMES.some(function(x){return x[0]===o.f;})) set.f=o.f; if(o.w==="alle"||o.w==="eigene"||WLF.some(function(x){return x[0]===o.w;})) set.w=o.w; set.wm=o.wm===true; if(typeof o.t==="string") set.t=o.t; set.s=o.s===true; if(/^(alle|[bcu]:\d+)$/.test(o.g)) set.g=o.g; if(o.n>=1&&o.n<=12) set.n=Math.round(o.n); if(o.f==="mix"&&mixOk(o.x)){ set.f="mix"; mix0=o.x; } }catch(e){}
+/* Geteilter Link (Knopf "Teilen", teilen()): ?motiv=34&farben=cherry&musik=lofi ... #chillzone. Er bestimmt den ganzen Look und gilt vor der eigenen Wahl, bis man selbst etwas ändert.
+   motiv=auto-34 und farben=wechsel-lava: Wechsel, der mit diesem Motiv oder Schema beginnt. farben=mix-<Grundfarbe>-<Farben> = Farbmix. Danach wird der Zusatz aus der Adresse entfernt. */
+var mix0,startM=-1,startF="",geteilt=null;
+function mixOk(x){ return Array.isArray(x)&&/^#[0-9a-f]{6}$/.test(x[0])&&/^#[0-9a-f]{6}( #[0-9a-f]{6}){2,11}$/.test(x[1]); }
+var LINK=["motiv","farben","musik","woerter","thema","grammatik","anzahl","umgebung"];
+(function(){ if(!window.URLSearchParams) return; var q=new URLSearchParams(location.search),v=function(n){ return q.get(n)||""; },a,h; if(!q.has("motiv")||!q.has("farben")) return;
+  a=v("motiv").split("-"); if(MV.gueltig(a[0])){ set.m=a[0]; if(a[1]&&/^\d+$/.test(a[1])&&MV.gueltig(a[1])) startM=+a[1]; }
+  a=v("farben").split("-"); h=a.slice(1).map(function(x){ return "#"+x; }); h=[h[0],h.slice(1).join(" ")];
+  function da(id){ return SCHEMES.some(function(x){ return x[0]===id; }); }
+  if(a[0]==="mix"&&mixOk(h)){ set.f="mix"; mix0=h; } else if(a[0]==="wechsel"){ set.f="wechsel"; if(da(a[1])) startF=a[1]; } else set.f=da(a[0])?a[0]:"gateway";
+  if(/^(traum|lofi|nacht|disco|jazz|chip|ohne)$/.test(v("musik"))) set.k=v("musik");
+  set.w=v("woerter")==="alle"||WLF.some(function(x){ return x[0]===v("woerter"); })?v("woerter"):"aus"; set.t=v("thema"); set.wm=false; set.g=/^(alle|[bcu]:\d+)$/.test(v("grammatik"))?v("grammatik"):"aus"; set.n=+v("anzahl")>=1&&+v("anzahl")<=12?Math.round(+v("anzahl")):0;
+  geteilt={umgebung:/^\d+$/.test(v("umgebung"))?+v("umgebung"):-1}; save();
+  LINK.forEach(function(n){ q.delete(n); }); q=q.toString(); try{ history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash); }catch(e){}
+})();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({k:set.k==="datei"?"traum":set.k,m:set.m,v:set.v,f:set.f,x:set.f==="mix"?(mixS?[mixS[2],mixS[3]]:mix0):undefined,w:set.w,t:set.t,wm:set.wm,g:set.g,n:set.n,s:set.s})); }catch(e){} }
 
 var I={
  ton:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/></svg>',
@@ -80,6 +95,7 @@ var I={
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 6L5 12l6.5 6zM19 6l-6.5 6 6.5 6z"/></svg>',
  fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 6l6.5 6-6.5 6zM5 6l6.5 6L5 18z"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6l7-4.1M8.5 13.4l7 4.1"/></svg>',
  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l9 7-9 7zM19 5v14"/></svg>'
 };
 root.innerHTML=
@@ -96,7 +112,7 @@ root.innerHTML=
 '<div class="ps-bar"><div class="ps-rw ps-tr"><button type="button" class="ps-b" data-a="toggle" id="psPlay" aria-label="Starten">'+I.play+'</button><div class="ps-tl" role="group" aria-label="Zeitleiste"><button type="button" class="ps-b" data-a="back" aria-label="10 Sekunden zurück" title="10 Sekunden zurück">'+I.back+'</button><button type="button" class="ps-b" data-a="fwd" aria-label="10 Sekunden vor" title="10 Sekunden vor">'+I.fwd+'</button>'+
 '<input type="range" id="psZeit" min="0" max="1" step="any" value="1" aria-label="Zurückspulen: Stelle wählen"><output class="ps-tt">0:00</output><button type="button" class="ps-b ps-jz" data-a="jetzt" title="Zurück zum neuesten Bild">Jetzt</button></div>'+
 '<label class="ps-f ps-v"><span>Lautstärke</span><input type="range" id="psVol" min="0" max="100" step="1"></label>'+
-'<button type="button" class="ps-b ps-w" data-a="full">'+I.full+'<span>Vollbild</span></button></div><div class="ps-rw" id="psRw">'+
+'<button type="button" class="ps-b ps-w" data-a="full">'+I.full+'<span>Vollbild</span></button><button type="button" class="ps-b ps-w2 ps-sh" data-a="teilen" title="Link kopieren: mit deinem Motiv, deinen Farben, deiner Musik und deinen Wörtern">'+I.link+'<span aria-live="polite">Teilen</span></button></div><div class="ps-rw" id="psRw">'+
 '<label class="ps-f"><span>Musik</span><select id="psKlang"><option value="traum">Traumreise (ruhig)</option><option value="lofi">Lo-fi-Beat</option><option value="nacht">Nachtfahrt (Synthesizer)</option><option value="disco">Retro-Disco</option><option value="jazz">Jazz-Bar</option><option value="chip">Chiptune (8-Bit)</option><option value="datei">Eigene Musik wählen …</option><option value="ohne">Ohne Ton</option></select></label>'+
 '<label class="ps-f ps-fm"><span>Motiv</span><select id="psMotiv">'+MV.optionen()+'</select></label>'+
 '<button type="button" class="ps-b" data-a="next" aria-label="Nächstes Motiv" title="Nächstes Motiv">'+I.next+'</button>'+
@@ -283,7 +299,7 @@ function putWords(){
 }
 
 var t=20+Math.random()*200,hue=Math.random(),cur=0,nxt=0,mix=0,held=0,lev=[.3,.3,.3],running=false,raf=0,last=0,slow=0,smooth=new Float32Array(64),fd=null;
-cur=MV.wechsel(set.m)?stapel(set.m,-1):+set.m; nxt=cur;
+cur=MV.wechsel(set.m)?(startM>-1?startM:stapel(set.m,-1)):+set.m; nxt=cur;
 function size(){
   var w=cv.clientWidth,h=cv.clientHeight; if(!w||!h) return;
   var d=Math.min(window.devicePixelRatio||1,1.5),px=w*h*d*d,max=1500000; if(px>max) d*=Math.sqrt(max/px);
@@ -504,8 +520,25 @@ root.addEventListener("click",function(e){
     return; }
   var a=b.getAttribute("data-a");
   if(a==="start") start(); else if(a==="startfull"){ full(true); start(); wake(); } else if(a==="toggle"){ running?stop():start(); }
-  else if(a==="mute"){ mute(); if(e.detail) b.blur(); } else if(a==="full") full(!isFull()); else if(a==="exit") full(false); else if(a==="pal") palette(pal.hidden); else if(a==="palx") palette(false); else if(a==="own") ownPanel(ownP.hidden); else if(a==="ownx") ownPanel(false); else if(a==="ownok") ownOk(); else if(a==="owndel"){ ownT.value=""; storeOwn(); ownUi(); ownT.focus(); } else if(a==="next") nextScene(); else if(a==="mix") remix(); else if(a==="more") setN(1); else if(a==="less") setN(-1); else if(a==="back") jump((rew?pos:clock)-10); else if(a==="fwd") jump((rew?pos:clock)+10); else if(a==="jetzt") jump(clock);
+  else if(a==="mute"){ mute(); if(e.detail) b.blur(); } else if(a==="full") full(!isFull()); else if(a==="exit") full(false); else if(a==="pal") palette(pal.hidden); else if(a==="palx") palette(false); else if(a==="own") ownPanel(ownP.hidden); else if(a==="ownx") ownPanel(false); else if(a==="ownok") ownOk(); else if(a==="owndel"){ ownT.value=""; storeOwn(); ownUi(); ownT.focus(); } else if(a==="next") nextScene(); else if(a==="teilen") teilen(b); else if(a==="mix") remix(); else if(a==="more") setN(1); else if(a==="less") setN(-1); else if(a==="back") jump((rew?pos:clock)-10); else if(a==="fwd") jump((rew?pos:clock)+10); else if(a==="jetzt") jump(clock);
 });
+/* Teilen: Link mit dem ganzen Look kopieren (Gegenstück: LINK oben). Eigene Musik und eigene Wörter bleiben auf dem Gerät und gehen nicht mit */
+function adresse(){
+  var u=new URL(window.GWColor&&GWColor.link?GWColor.link():location.href),q=u.searchParams,e=HK.umgebung?HK.umgebung():-1; LINK.forEach(function(n){ q.delete(n); }); u.hash="chillzone";
+  q.set("motiv",MV.wechsel(set.m)?set.m+"-"+nxt:rew?String(nxt):set.m);
+  q.set("farben",set.f==="wechsel"?"wechsel-"+shown[0]:shown[0]==="mix"?"mix-"+(shown[2]+" "+shown[3]).replace(/#/g,"").replace(/ /g,"-"):shown[0]);
+  if(set.k!=="datei") q.set("musik",set.k);
+  if(set.w!=="aus"&&set.w!=="eigene"){ q.set("woerter",set.w); if(set.t) q.set("thema",set.t); }
+  if(set.g!=="aus") q.set("grammatik",set.g); if(set.n) q.set("anzahl",set.n); if(e>-1) q.set("umgebung",e);
+  return u.href;
+}
+var tt0=0;
+function teilen(b){
+  var u=adresse(),x=b.querySelector("span"),nur=[]; if(set.k==="datei") nur.push("eigene Musik"); if(own.length&&(set.w==="eigene"||set.wm)) nur.push("eigene Wörter");
+  function ok(){ x.textContent="Link kopiert"; clearTimeout(tt0); tt0=setTimeout(function(){ x.textContent="Teilen"; },2500); say("Link kopiert. Wer ihn öffnet, sieht denselben Look."+(nur.length?" Nicht dabei: "+nur.join(" und ")+".":""),nur.length?6000:3500); }
+  function alt(){ var a=document.createElement("textarea"),g=false; a.value=u; a.style.cssText="position:fixed;opacity:0"; root.appendChild(a); a.select(); try{ g=document.execCommand("copy"); }catch(e){} a.remove(); if(g) ok(); else window.prompt("Link kopieren:",u); }
+  try{ navigator.clipboard.writeText(u).then(ok,alt); }catch(e){ alt(); }
+}
 function nextScene(){ branch(); var w=MV.wechsel(set.m),i=w?other():(nxt+1)%SCENES.length; if(!w){ set.m=String(i); mS.value=set.m; save(); } go(i); say(SCENES[i],1800); }
 $(".ps-stage").addEventListener("dblclick",function(e){ if(!e.target.closest("button,.ps-pal")&&!root.classList.contains("ps-klick")) full(!isFull()); });
 ["pointermove","pointerdown","keydown","focusin"].forEach(function(n){ root.addEventListener(n,wake); });
@@ -555,13 +588,13 @@ function kopf(){ var o=kS.options[kS.selectedIndex],m=(o?o.text:"").replace(/ \(
 function glow(){ kopf(); eq.forEach(function(b){ var v=running?Math.min(1,.16+1.1*(smooth[4+b.i*5]||0)):b.h; b.v+=(v-b.v)*.12; b.e.style.transform="scaleY("+b.v.toFixed(3)+")"; }); }
 kS.addEventListener("change",function(){ setTimeout(kopf,0); }); mS.addEventListener("change",function(){ setTimeout(kopf,0); }); setInterval(function(){ if(!page.hidden) kopf(); },1000); kopf();
 if(window.ResizeObserver){ var ro=new ResizeObserver(function(){ anz(); if(!running&&!page.hidden) draw(); }); ro.observe(cv); }
-if(set.f==="mix") set.f="gateway"; useScheme(set.f==="wechsel"?anyScheme():byId(set.f),true); ui(); anz(); route();
+if(set.f==="mix") mixS=["mix","Farbmix",mix0[0],mix0[1]]; useScheme(set.f==="mix"?mixS:set.f==="wechsel"?(startF?byId(startF):anyScheme()):byId(set.f),true); ui(); anz(); route();
 /* Musik von außen wählen (Autoradio) */
 function radio(k){ if(k==="datei"&&!files.length){ file.value=""; file.click(); return; } set.k=k; kS.value=k; if(k!=="ohne") set.s=false; save(); ui(); kopf(); if(running) sound(); }
 if(FA) FA.init({root:root,wS:wS,tS:tS,gS:gS,eigene:function(){ return own.length; },start:start,running:function(){ return running; },say:say,wake:wake,voll:isFull,live:function(){ if(rew) jump(clock); },k:function(){ return set.k; },stumm:function(){ return set.s||!set.v; },dateien:function(){ return files.length; },radio:radio,
   vol:function(d){ set.v=Math.max(0,Math.min(100,set.v+d)); vol.value=set.v; if(set.v) set.s=false; save(); setVol(); muUi(); return set.v; },audio:function(){ return ac&&ac.state==="running"&&running&&set.k!=="ohne"?{ac:ac,out:bus}:null; }});
 if(FA) FA.ui(auto(cur),0);
-window.PSaver={teile:{SCENES:SCENES,SCHEMES:SCHEMES,MOODS:MOODS,ramp:ramp,WLF:WLF,I:I}, /* wird von vocabviz.js mitbenutzt */
+window.PSaver={geteilt:geteilt,adresse:adresse,teile:{SCENES:SCENES,SCHEMES:SCHEMES,MOODS:MOODS,ramp:ramp,WLF:WLF,I:I}, /* wird von vocabviz.js mitbenutzt */
   api:{root:root,hook:HK,start:start,running:function(){ return running; },say:say,wake:wake,closePanels:function(){ palette(false); ownPanel(false); },lev:function(){ return lev; },spec:function(u){ return smooth[Math.max(0,Math.min(63,u*63|0))]||0; },colors:function(){ return shown[3].split(" "); },
   audio:function(){ return ac&&ac.state==="running"&&running&&set.k!=="ohne"?{ac:ac,out:bus}:null; },rewords:function(){ if(wordsOn()) fresh(); }},anzahl:setN,mischen:remix,sicht:function(){ return W.filter(function(w){ return !going(w); }).length; },wort:setW,gramm:setG,schilder:function(){ return W.map(function(w){ var p=at(w,w.a/w.l); return {x:p.x,y:p.y,hw:(w.b[0]+.03)*p.z,hh:(w.b[1]+.03)*p.z,z:w.p==="strasse"?FA.ferne(w):0,f:alpha(w),t:w.x}; }); },zeige:function(x){ W=[]; gbag=x.map(function(y){ return "\u0001"+y; }); for(var i=0;i<x.length;i++) spawn(LIFE*.45); draw(); return W.length; },woerter:function(){ return W.map(function(w){ return w.x.replace("\u0001","").replace("\u0002"," | "); }); },farbe:pick0,ids:SCHEMES.map(function(x){return x[0];}),peak:function(){ var b=new Float32Array(an.fftSize),m=0; an.getFloatTimeDomainData(b); b.forEach(function(v){ m=Math.max(m,Math.abs(v)); }); return m; },scene:function(i,tt){ stop(); cur=nxt=i; mix=0; if(tt) t=tt; listen(1); draw(); },state:function(){ return {run:running,scene:cur,lev:lev.slice(),scale:scale,ac:ac&&ac.state,full:isFull(),clock:clock,pos:pos,rew:rew,t:t,step:step,n:TL.length}; },seek:seek};
 })();
