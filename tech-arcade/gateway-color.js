@@ -2,6 +2,8 @@
    Knopf mit Palette neben dem Popcorn-Symbol auf jeder Seite. Der Knopf "Farben" auf der Startseite (COLOR-SWITCHER) nutzt denselben Speicher und bleibt im Gleichschritt.
    Umgefärbt wird mit lesson-themes.js (Farbschemas, gtSet1). Diese Datei merkt sich die Wahl unter gwColor ({c:Farbschema,d:Design,t:Zeit}), auch nach einem Klick auf den Seitentitel,
    und gibt sie über die Links an die anderen Gateway-Teile weiter (#seite-gcol-schema-gdes-design-zeit; die neuere Wahl gilt). claude.ai lässt nach dem # nur Buchstaben, Ziffern und Bindestriche durch, deshalb kein ?, = oder Punkt. Auch Farben aus der Timer-Leiste gelten so überall.
+   Teilen (nicht auf claude.ai): Farbe und Design stehen in der Adresse (?farbe=cherry&design=pacman#golf, farbe=standard = normaler Look). Wer so einen Link öffnet, sieht denselben Look; er gilt vor der eigenen Wahl.
+   Knopf "Teilen" bei allen Spielen: neue Spielseite im Haupt-Gateway in GAMES eintragen. Sprungmarke und andere Angaben in der Adresse bleiben.
    Neue Farbe im Menü: eine Zeile in FAV (id = Name in CSETS von lesson-themes.js, klein, mit Bindestrichen). Neuer Gateway-Teil: Kennung in IDS. */
 (function(){
 "use strict";
@@ -21,9 +23,19 @@ function fromLink(){ var h=location.hash,m=h.match(GW); if(!m) return false;
   h=m[1]?"#"+m[1]:"";
   try{ history.replaceState(history.state,"",location.pathname+location.search+h); }catch(e){ try{ location.hash=h; }catch(x){} }
   var t=parseInt(m[4],36); if(cur&&!(t>cur.t)) return false; cur={c:m[2]==="0"?"":m[2],d:m[3]||D,t:t}; put(KEY,cur); return true; }
-var fresh=fromLink();
+/* Look aus einem geteilten Link. Beim Neuladen und bei "Zurück" gilt die gespeicherte Wahl, denn sie kann neuer sein als die Adresse */
+var WEB=/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)&&!!window.URLSearchParams;
+function fromAddress(){ if(!WEB) return false; var q=new URLSearchParams(location.search),c=q.get("farbe"),d=q.get("design"),ok=/^[a-z0-9-]{1,60}$/,n; if(c===null&&d===null) return false;
+  try{ n=performance.getEntriesByType("navigation")[0]; }catch(e){} if(cur&&n&&n.type!=="navigate") return false;
+  cur={c:c&&c!=="standard"&&ok.test(c)?c:"",d:d&&ok.test(d)?d:D,t:Date.now()}; put(KEY,cur); return true; }
+/* Adresse mit dem aktuellen Look. share: auch den normalen Look ausdrücklich nennen */
+function address(share){ var q=new URLSearchParams(location.search),c=cur?cur.c:"",d=cur?cur.d:D; q.delete("farbe"); q.delete("design"); if(c) q.set("farbe",c); if(d!==D) q.set("design",d); if(share&&!c&&d===D) q.set("farbe","standard"); q=q.toString(); return location.pathname+(q?"?"+q:"")+location.hash; }
+function sync(){ if(!WEB) return; var T=window.GWThemes; if(cur&&T){ if(cur.c&&!T.colors.some(function(x){ return x.id===cur.c; })) cur.c=""; if(cur.d!==D&&!T.list.some(function(x){ return x.id===cur.d; })) cur.d=D; }
+  var a=address(); if(a!==location.pathname+location.search+location.hash) try{ history.replaceState(history.state,"",a); }catch(e){} }
+var fresh=fromLink(); if(fromAddress()) fresh=true;
 if(!cur){ var o0=get(SET); if(o0&&o0.pg&&(o0.pg.co||o0.pg.id&&o0.pg.id!==D)){ cur={c:o0.pg.co||"",d:o0.pg.id||D,t:Date.now()}; put(KEY,cur); } }
 if(cur) seed(fresh);
+sync(); window.addEventListener("popstate",sync); window.addEventListener("hashchange",sync);
 window.addEventListener("hashchange",function(){ if(fromLink()) live(seed(true)); },true);
 /* erst zeigen, wenn die Farben da sind, damit die Seite nicht kurz in Cyan aufblitzt */
 if(cur&&(cur.c||cur.d!==D)){ R.classList.add("gwc-w"); var t0=Date.now(),wait=setInterval(function(){ if(window.GWThemes||Date.now()-t0>2500){ clearInterval(wait); R.classList.remove("gwc-w"); } },16); }
@@ -63,6 +75,7 @@ var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=
 '.gwcP button,.gwcP select{margin:0;min-height:44px;border:1px solid #33485a;border-radius:10px;background:#141f2a;color:#fff;font:500 15px/1.2 Outfit,system-ui,sans-serif;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none}.gwcP select{width:100%;padding:0 10px}'+
 '.gwcC{display:flex;align-items:center;gap:9px;width:100%;padding:0 10px;text-align:left}.gwcC i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--k)}.gwcC span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gwcP .gwcC:hover{border-color:var(--k)}.gwcP .gwcC[aria-pressed=true]{border-color:var(--k);box-shadow:inset 0 0 0 1px var(--k);font-weight:600}.gwcC[aria-pressed=true] i{box-shadow:0 0 0 2px #0A0F14,0 0 0 4px #fff}'+
 '.gwcL{grid-template-columns:repeat(2,minmax(0,1fr))}.gwcM{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0 8px;padding-top:14px;border-top:1px solid #243443}.gwcM button{padding:0 16px}.gwcP :focus-visible{outline:3px solid #fff;outline-offset:2px}'+
+'.gwShrP{display:inline-flex;align-items:center;min-height:36px;margin:14px 0 0 10px;padding:6px 16px;border:1px solid var(--th-a,#00B2CA);border-radius:999px;background:transparent;color:inherit;font:600 14px/1.4 Outfit,system-ui,sans-serif;cursor:pointer;vertical-align:bottom}#lobby .gwShrP{min-height:36px;margin-top:0;border-radius:999px;background:transparent}.gwShrP:hover,#lobby .gwShrP:hover{background:var(--th-a,#00B2CA);color:#04121a}@media(max-width:720px){.gwShrP,#lobby .gwShrP{margin-left:0}}.gwShrP:focus-visible{outline:3px solid #fff;outline-offset:2px}@media print{.gwShr{display:none!important}}'+
 '.gwsw .gwsw-menu a.gwsw-item.gwsw-now{--gn:var(--th-a,#00B2CA)!important}.gwsw .gwsw-now .gwsw-dot{background:var(--th-a,#00B2CA)!important}'+
 '@media(max-width:380px){.gwcG{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.gwcP,.gwcTab{display:none!important}}';
 document.head.appendChild(st);
@@ -71,11 +84,11 @@ var tab,box,from;
 function now(){ return cur?cur.c:""; }
 function name(){ var c=now(),f=FAV.filter(function(x){ return x[0]===c; })[0]; if(!c&&cur&&cur.d!==D) return "aus dem Design"; if(f) return f[1]; var T=window.GWThemes,x=T&&T.colors.filter(function(z){ return z.id===c; })[0]; return x?x.name:c; }
 function chip(id,n,k){ return '<button type="button" class="gwcC" data-c="'+id+'" style="--k:'+k+'" aria-pressed="false" title="'+n+(id?"":" (Standard)")+'"><i></i><span>'+n+'</span></button>'; }
-function mark(){ var c=now(),own=!c&&cur&&cur.d!==D; if(box) [].forEach.call(box.querySelectorAll("[data-c]"),function(x){ x.setAttribute("aria-pressed",String(!own&&x.dataset.c===c)); }); if(tab){ tab.title="Gateway-Farbe: "+name(); tab.setAttribute("aria-label","Gateway-Farbe ändern. Jetzt: "+name()); } }
+function mark(){ sync(); var c=now(),own=!c&&cur&&cur.d!==D; if(box) [].forEach.call(box.querySelectorAll("[data-c]"),function(x){ x.setAttribute("aria-pressed",String(!own&&x.dataset.c===c)); }); if(tab){ tab.title="Gateway-Farbe: "+name(); tab.setAttribute("aria-label","Gateway-Farbe ändern. Jetzt: "+name()); } }
 function group(){ var g=box.querySelector("select").value,T=window.GWThemes; box.querySelector(".gwcL").innerHTML=T&&g?T.colors.filter(function(x){ return x.set===g; }).map(function(x){ return chip(x.id,x.name,T.css(x.col[0])); }).join(""):""; mark(); }
 function build(){
   box=document.createElement("section"); box.className="gwcP"; box.hidden=true; box.id="gwcPanel"; box.lang="de"; box.setAttribute("aria-label","Gateway-Farbe");
-  box.innerHTML='<h2>Gateway-Farbe</h2><p>Gilt für alle Seiten und Tools, nur in deinem Browser.</p><div class="gwcG">'+FAV.map(function(f){ return chip(f[0],f[1],f[2]); }).join("")+'</div><div class="gwcM"><select aria-label="Mehr Farben: Gruppe wählen"></select><button type="button" data-z>Zufall</button></div><div class="gwcG gwcL"></div>';
+  box.innerHTML='<h2>Gateway-Farbe</h2><p>Gilt für alle Seiten und Tools, nur in deinem Browser.'+(WEB?' Teilst du einen Link, geht die Farbe mit.':'')+'</p><div class="gwcG">'+FAV.map(function(f){ return chip(f[0],f[1],f[2]); }).join("")+'</div><div class="gwcM"><select aria-label="Mehr Farben: Gruppe wählen"></select><button type="button" data-z>Zufall</button></div><div class="gwcG gwcL"></div>';
   document.body.appendChild(box);
   box.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; if(b.dataset.c!=null) choose(b.dataset.c); else { var T=window.GWThemes; if(!T) return; var L=T.colors.filter(function(x){ return x.id&&x.id!==now(); }),x=L[Math.random()*L.length|0]; choose(x.id); box.querySelector("select").value=x.set; group(); } });
   box.querySelector("select").addEventListener("change",group);
@@ -87,7 +100,17 @@ function open(b){ if(!box) build(); from=b; var s=box.querySelector("select"),T=
 function place(){ if(!box||box.hidden) return; var r=from.getBoundingClientRect(),W=R.clientWidth,H=window.innerHeight,top=Math.min(r.bottom+8,H-260); if(top<8) top=8; box.style.top=top+"px"; box.style.maxHeight=(H-top-12)+"px"; box.style.left=Math.max(8,Math.min(r.right-box.offsetWidth,W-box.offsetWidth-8))+"px"; }
 function close(back){ if(!box||box.hidden) return; box.hidden=true; if(tab) tab.setAttribute("aria-expanded","false"); if(back&&from) from.focus(); }
 function flip(e){ if(box&&!box.hidden) close(); else { open(e.currentTarget); if(!e.detail) box.querySelector("button").focus(); } }
+/* Knopf "Teilen" bei den Spielen: kopiert den Link zum Spiel samt Farbe und Design */
+var GAMES="quizzone show jeopardy lexicon fehler phrasal linking computergeschichte recherche tensetrainer tipptrainer satzbau vocabviz pruefung einstufung".split(" ");
+function copy(u,done){ function old(){ var t=document.createElement("textarea"),ok=false,h=document.fullscreenElement||document.body; t.value=u; t.style.cssText="position:fixed;opacity:0"; h.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){} t.remove(); if(ok) done(); else window.prompt("Link kopieren:",u); }
+  try{ navigator.clipboard.writeText(u).then(done,old); }catch(e){ old(); } }
+function shareBtn(ref,cls,after){ if(!ref||ref.parentNode.querySelector(".gwShr")) return; var b=document.createElement("button"),t=0; b.type="button"; b.className="gwShr "+cls; b.textContent="Teilen"; b.title="Link zu diesem Spiel kopieren, mit deiner Farbe und deinem Design"; b.setAttribute("aria-live","polite");
+  b.addEventListener("click",function(e){ if(e.detail) b.blur(); copy(location.origin+address(true),function(){ b.textContent="Link kopiert"; clearTimeout(t); t=setTimeout(function(){ b.textContent="Teilen"; },2500); }); });
+  ref.parentNode.insertBefore(b,after?ref.nextSibling:ref); }
+function shareAll(){ if(!WEB) return; shareBtn(document.querySelector("#play>header #bFull,#game .tools #bFull,header .tools #bFull"),"",false); shareBtn(document.querySelector("#lobby .gw-upd"),"gwShrP",true);
+  GAMES.forEach(function(g){ shareBtn(document.querySelector("#page-"+g+">header .upd"),"gwShrP",true); }); }
 function init(){
+  shareAll();
   var g=document.querySelector("nav .gameTab:not(.gwcTab)");
   if(g&&!tab){ tab=document.createElement("button"); tab.type="button"; tab.className="gameTab gwcTab"; tab.innerHTML=IC; tab.setAttribute("aria-expanded","false"); tab.setAttribute("aria-haspopup","true"); g.parentNode.insertBefore(tab,g.nextSibling); tab.addEventListener("click",flip); }
   mark();
@@ -96,5 +119,5 @@ document.addEventListener("pointerdown",function(e){ if(box&&!box.hidden&&!box.c
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(true); });
 window.addEventListener("resize",place); window.addEventListener("hashchange",function(){ close(); });
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
-window.GWColor={get:function(){ return cur; },set:choose,favourites:FAV};
+window.GWColor={get:function(){ return cur; },set:choose,link:function(){ return location.origin+address(true); },favourites:FAV};
 })();
