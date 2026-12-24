@@ -1,0 +1,15 @@
+name: "Discord: Aufgabe des Tages"
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1-5"
+permissions:
+  contents: read
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python3 tools/discord/bot.py daily

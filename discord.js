@@ -1,0 +1,120 @@
+/* Discord im ganzen IT English Gateway. Eine Datei für alle Teile (liegt im Hauptordner), geladen nach discord-config.js.
+   Macht: Eintrag "Discord" im Popcorn-Menü, Knopf "Auf Discord besprechen" unter der Überschrift jeder Seite, Dialog mit fertiger englischer Nachricht.
+   Sichtbar nur, wenn in discord-config.js ein Einladungslink steht, oder in der Vorschau (gateway/#discord?vorschau, gilt für dieses Browserfenster).
+   Elemente mit der Klasse dc-only erscheinen ebenfalls erst dann. Die Seite #discord selbst: gateway/discordpage.js.
+   Neue Gateway-Seite: eine Zeile in CTX (Kanal, Sprachkanal, Nachricht). Fehlt sie, gilt DEF. */
+(function(){
+"use strict";
+if(window.GWDiscord) return;
+var D=document,R=D.documentElement,C=window.GWDC||{},ch=C.ch||{};
+var me=D.currentScript,base=me?me.src.replace(/discord\.js.*$/,""):"",part=(me&&me.getAttribute("data-part"))||"main";
+var inv=/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(C.invite||"")?C.invite:"",gid=/^\d{15,22}$/.test(C.guild||"")?C.guild:"";
+var prev=false; try{ if(/^#discord\?vorschau/.test(location.hash)) sessionStorage.setItem("dcPrev","1"); prev=!inv&&sessionStorage.getItem("dcPrev")==="1"; }catch(e){}
+var on=!!inv||prev;
+if(on) R.classList.add("dc-on");
+
+/* Kanäle: Schlüssel → Name auf dem Server. Muss zu tools/discord/bot.py passen. v = Sprachkanal */
+var CH={
+ announcements:{n:"announcements"},intro:{n:"introduce-yourself"},help:{n:"ask-for-help"},grammar:{n:"grammar-and-vocab"},writing:{n:"writing-feedback"},lernfeld:{n:"lernfeld-talk"},
+ exam:{n:"exam-prep"},news:{n:"research-and-tech-news"},lesson:{n:"lesson-talk"},coffee:{n:"coffee-corner"},career:{n:"career-talk"},ideas:{n:"gateway-ideas"},
+ lobby:{n:"game-lobby"},daily:{n:"daily-challenge"},
+ table:{n:"Speaking Table",v:1},study:{n:"Quiet Study Room",v:1},stage:{n:"Presentation Room",v:1},groupa:{n:"Group Room A",v:1},groupb:{n:"Group Room B",v:1},game1:{n:"Game Room 1",v:1},game2:{n:"Game Room 2",v:1}
+};
+/* Nachrichten: {p} = Seitenname, {u} = Adresse der Seite. [...] füllen die Studierenden aus */
+var M={
+ topic:"Hi everyone! I am working on this topic: [topic]\n\nI understand that [one thing that is clear]. I am not sure about [one question].\nHow would someone explain this to a beginner?\n\n{u}",
+ grammar:"Hi! I am practicing {p} and I have a question.\n\nMy sentence: [sentence]\nIs it correct? If not, why?\n\n{u}",
+ vocab:"Three new IT words from {p}:\n1. [word] - [short explanation in English]\n2. [word] - [short explanation in English]\n3. [word] - [short explanation in English]\n\nWho can use all three in one sentence?\n{u}",
+ writing:"Hi! Could someone please check my text? I would like feedback on [grammar / tone / vocabulary].\n\n[text]\n\nThank you!\n{u}",
+ speak:"Hi everyone! I would like to practice speaking for about 15 minutes. Topic: [topic]\nWho would like to join the voice channel at [time]? All levels are welcome.\n\n{u}",
+ present:"Hi! I am preparing a short presentation about [topic]. I need two or three listeners at [time].\nPlease give me feedback on one thing that was good and one thing I can improve.\n\n{u}",
+ exam:"Hi! I am preparing for the exam and this question was difficult for me:\n\n[question]\n\nI think the answer is [answer] because [reason]. What do other people think?\n{u}",
+ game:"I just played {p} and got [score].\nWho can beat that? Post the result here!\n\n{u}",
+ party:"Game time! I am starting {p} in the voice channel at [time] and I will share my screen.\nWe speak English while we play. Who is in?\n\n{u}",
+ news:"I found this interesting: [title or link]\n\nIt is about [one sentence]. In my opinion, [opinion].\nWhat do other people think?\n{u}",
+ idea:"I have an idea for the Gateway: [idea]\nIt would help because [reason].\n\nPage: {u}",
+ lesson:"Hi! I have a question about today's lesson: [question]\n\nMy example: [example]\n{u}",
+ chill:"I am listening to [title] while I study. What is everyone else listening to?\n\n{u}",
+ prompt:"I tried a prompt from {p}. Topic: [topic]\nThe most useful thing I learned: [one sentence]\n\n{u}"
+};
+var DEF=["help","table","idea"];
+var CTX={
+ start:["intro","table","speak"],pool:["lernfeld","table","topic"],kurse:["lernfeld","table","topic"],lernpfad:["help","table","speak"],lerntipps:["help","study","idea"],lerntools:["ideas","table","idea"],
+ course:["lesson","groupa","lesson"],willkommen:["intro","table","lesson"],aufgaben:["lesson","groupa","speak"],selbstlernen:["help","study","speak"],notes:["lesson","table","lesson"],zusammenfassungen:["lesson","table","lesson"],praesentationen:["lesson","stage","lesson"],durchsagen:["lesson","table","lesson"],
+ sprache:["grammar","table","grammar"],grammar:["grammar","table","grammar"],fehler:["grammar","table","grammar"],tensetrainer:["grammar","table","grammar"],linking:["grammar","table","grammar"],satzbau:["lobby","game1","game"],
+ phrasal:["grammar","table","vocab"],phrasen:["grammar","table","speak"],lexicon:["grammar","table","vocab"],techclouds:["grammar","table","vocab"],vocabviz:["grammar","table","vocab"],tipptrainer:["lobby","game1","game"],einstufung:["help","table","speak"],
+ email:["writing","table","writing"],praesentieren:["lesson","stage","present"],recherche:["news","stage","present"],news:["news","table","news"],pruefung:["exam","table","exam"],tests:["exam","table","exam"],arbeitsblatt:["help","study","exam"],
+ mindmap:["lernfeld","stage","present"],road:["lernfeld","table","topic"],spick:["exam","study","topic"],caption:["lesson","table","speak"],prompts:["lernfeld","table","prompt"],computergeschichte:["news","table","prompt"],gaming:["coffee","game1","prompt"],tutorials:["lernfeld","table","prompt"],
+ chillzone:["coffee","study","chill"],edutainment:["coffee","game1","party"],gamezone:["lobby","game1","game"],quizzone:["lobby","game1","party"],show:["lobby","game1","party"],jeopardy:["lobby","game1","party"],arcade:["lobby","game1","game"],hoops:["lobby","game1","game"],maze:["lobby","game1","game"],"virtual-world":["coffee","table","speak"]
+};
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12v8H8l-4 3v-3H3z"/><path d="M18 9h3v8h-1v3l-4-3h-5v-1"/></svg>';
+var MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
+function url(k){ return gid&&/^\d{15,22}$/.test(ch[k]||"")?"https://discord.com/channels/"+gid+"/"+ch[k]:""; }
+function label(k){ var c=CH[k]; return (c.v?"":"#")+c.n; }
+/* Link zu einem Kanal; ohne Kanal-ID der Einladungslink; in der Vorschau nur Text */
+function link(k,cls){ var u=url(k)||inv,c=CH[k],t='<span class="dc-ci" aria-hidden="true">'+(c.v?MIC:"#")+'</span>'+esc(c.n); return u?'<a class="'+(cls||"dc-ch")+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(c.v?"Sprachkanal ":"Textkanal ")+esc(c.n)+' auf Discord öffnen">'+t+'</a>':'<span class="'+(cls||"dc-ch")+' dc-no" title="Der Link kommt, sobald der Server verbunden ist">'+t+'</span>'; }
+function join(t,cls){ return inv?'<a class="'+(cls||"dc-b go")+'" href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">'+esc(t||"Server beitreten")+' ↗</a>':'<span class="'+(cls||"dc-b go")+' dc-no" title="Der Einladungslink fehlt noch">'+esc(t||"Server beitreten")+'</span>'; }
+function copy(t,b){ function ok(y){ if(!b) return; var o=b.getAttribute("data-o")||b.textContent; b.setAttribute("data-o",o); b.textContent=y?"Kopiert ✓":"Bitte selbst markieren und kopieren"; clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=o; },2200); }
+  function old(){ var a=D.createElement("textarea"),r=false; a.value=t; a.style.cssText="position:fixed;opacity:0"; (dlg&&dlg.open?dlg:D.body).appendChild(a); a.select(); try{ r=D.execCommand("copy"); }catch(e){} a.remove(); ok(r); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ ok(true); },old); else old(); }
+
+var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
+'html:not(.dc-on) .dc-only{display:none!important}'+
+'.dc-v{--dca:var(--th-a,var(--accent,var(--cyan,#00B2CA)));--dci:var(--accent-ink,#031E24);--dcs:var(--surface,#111923);--dc2:var(--surface2,#17232F);--dcl:var(--line,#243443);--dct:var(--text,#E8F0F5);--dcm:var(--muted,#93A8B8);font-family:Outfit,system-ui,sans-serif}'+
+'.dc-chip{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;padding:6px 14px;min-height:36px;box-sizing:border-box;border:1px solid var(--dca);border-radius:999px;background:var(--dcs);color:var(--dca);font:600 13.5px/1.4 Outfit,system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;vertical-align:top}'+
+'.dc-chip:hover{background:var(--dca);color:var(--dci)}.dc-chip svg{width:18px;height:18px}'+
+'.dc-dlg{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);box-sizing:border-box;margin:auto;padding:22px;overflow:auto;border:1px solid var(--dca);border-radius:16px;background:var(--dcs);color:var(--dct);font-size:16px;line-height:1.5;color-scheme:dark}'+
+'.dc-dlg::backdrop{background:rgba(3,8,12,.72)}.dc-dlg h2{margin:0 52px 6px 0;font:700 23px/1.2 Outfit,system-ui,sans-serif;color:var(--dct);letter-spacing:0;text-transform:none}.dc-dlg p{margin:0 0 12px;color:var(--dcm)}.dc-dlg p b{color:var(--dct)}'+
+'.dc-dlg h3{margin:16px 0 6px;font:600 16px/1.3 Outfit,system-ui,sans-serif;color:var(--dct)}'+
+'.dc-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid var(--dcl);border-radius:12px;background:var(--dc2);color:var(--dct);font:400 26px/1 Outfit,sans-serif;cursor:pointer}.dc-x:hover{border-color:var(--dca)}'+
+'.dc-ta{display:block;width:100%;box-sizing:border-box;min-height:190px;padding:12px 14px;border:1px solid var(--dcl);border-radius:12px;background:var(--dc2);color:var(--dct);font:400 16px/1.5 Outfit,system-ui,sans-serif;resize:vertical}'+
+'.dc-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}'+
+'.dc-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;box-sizing:border-box;padding:9px 16px;border:1px solid var(--dcl);border-radius:12px;background:var(--dc2);color:var(--dct);font:600 15px/1.3 Outfit,system-ui,sans-serif;text-decoration:none;cursor:pointer}.dc-b:hover{border-color:var(--dca)}'+
+'.dc-b.go{background:var(--dca);border-color:var(--dca);color:var(--dci)}.dc-b.go:hover{filter:brightness(1.12)}'+
+'.dc-ch{display:inline-flex;align-items:center;gap:7px;min-height:40px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--dcl);border-radius:10px;background:var(--dc2);color:var(--dct);font:600 15px/1.3 Outfit,system-ui,sans-serif;text-decoration:none}a.dc-ch:hover{border-color:var(--dca);color:var(--dca)}'+
+'.dc-ci{color:var(--dca);font-weight:700;display:inline-flex}.dc-ci svg{width:18px;height:18px}.dc-no{opacity:.72;cursor:not-allowed}.dc-dlg .dc-s{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--dcl);font-size:14px}.dc-dlg .dc-s a{color:var(--dca);text-decoration:underline}'+
+'.dc-v :focus-visible,.dc-chip:focus-visible{outline:2px solid var(--dct);outline-offset:2px}'+
+'@media(max-width:560px){.dc-chip{margin-left:0;display:flex;width:max-content}.dc-dlg{padding:18px 16px}}@media print{.dc-chip{display:none!important}}';
+(D.head||R).appendChild(css);
+
+var dlg;
+function ctxId(){ if(part!=="main") return part; var p=[].filter.call(D.querySelectorAll(".page[id^=page-]"),function(x){ return !x.hidden; })[0]; return p?p.id.slice(5):"pool"; }
+/* englische Namen für Seiten mit deutschem Titel, damit die Nachricht ganz auf Englisch ist */
+var EN={start:"the IT English Gateway",pool:"the topic pool",kurse:"the courses",grammar:"the grammar page",fehler:"common mistakes",linking:"linking words",lexicon:"the vocabulary trainer",tipptrainer:"the typing trainer",news:"Tech News",computergeschichte:"the computer history prompts",gaming:"the gaming prompts",tutorials:"the tutorial prompts",gamezone:"the Tech Arcade",show:"a quiz show",hoops:"Tech Term Hoops",maze:"Tech Term Maze",einstufung:"the placement test",tests:"the test generator",mindmap:"the mind map generator"};
+function name(id){ if(EN[id]) return EN[id]; var h,p=part==="main"?D.getElementById("page-"+id):D; h=p&&p.querySelector("h1"); return h?h.textContent.replace(/\s+/g," ").trim():D.title.split(/[·|]/)[0].trim(); }
+function pageUrl(){ return location.origin+location.pathname+location.hash.split("?")[0]; }
+/* o = {title, text, ch, voice, sub} ; ohne Angaben: passend zur aktuellen Seite */
+function open(o){
+  o=o||{}; var id=ctxId(),c=CTX[id]||DEF,t=o.text||M[c[2]].replace(/\{p\}/g,name(id)).replace(/\{u\}/g,pageUrl()),k=o.ch||c[0],v=o.voice||c[1];
+  if(!dlg){ dlg=D.createElement("dialog"); dlg.className="dc-v dc-dlg"; dlg.setAttribute("aria-labelledby","dcT"); D.body.appendChild(dlg);
+    dlg.addEventListener("click",function(e){ if(e.target===dlg||e.target.closest(".dc-x")) dlg.close(); else if(e.target.closest("[data-dc=copy]")) copy(dlg.querySelector("textarea").value,e.target.closest("[data-dc=copy]")); });
+    dlg.addEventListener("keydown",function(e){ e.stopPropagation(); }); }
+  dlg.innerHTML='<button type="button" class="dc-x" aria-label="Schließen">×</button><h2 id="dcT">'+esc(o.title||"Auf Discord besprechen")+'</h2><p>'+(o.sub||"Schreib den anderen zu dieser Seite oder trefft euch zum Sprechen. Die Nachricht ist schon vorbereitet.")+'</p>'+
+   '<h3>1. Nachricht anpassen und kopieren</h3><textarea class="dc-ta" lang="en" spellcheck="false" aria-label="Nachricht für Discord">'+esc(t)+'</textarea><div class="dc-row"><button type="button" class="dc-b go" data-dc="copy">Nachricht kopieren</button></div>'+
+   '<h3>2. Kanal öffnen und einfügen</h3><div class="dc-row" style="margin-top:0">'+link(k)+link(v)+'</div>'+
+   '<p class="dc-s">'+(prev?"<b>Vorschau:</b> Die Kanal-Links funktionieren, sobald der Server verbunden ist. ":"")+'Noch nicht dabei? '+(inv?'<a href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">Server beitreten ↗</a> · ':"")+'<a href="'+base+'gateway/#discord" target="_top">So funktioniert Discord im Gateway</a></p>';
+  var a=dlg.querySelector(".dc-s a[target=_top]"); a.addEventListener("click",function(){ dlg.close(); });
+  if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+}
+function chip(){ var b=D.createElement("button"); b.type="button"; b.className="dc-v dc-chip"; b.innerHTML=ICON+"Auf Discord besprechen"; b.addEventListener("click",function(){ open(); }); return b; }
+function menu(){
+  var m=D.getElementById("subEdu"); if(!m||m.querySelector("[data-dc]")) return;
+  var a=D.createElement("a"),q=m.querySelector('a[href$="#quizzone"]'),x=m.querySelector("a"); if(!q) return;
+  a.className="sl"; a.textContent="Discord"; a.setAttribute("data-dc","1"); if(x&&x.getAttribute("role")) a.setAttribute("role","menuitem");
+  if(part==="main"){ a.setAttribute("data-r","discord"); a.href="#discord"; } else { a.href=base+"gateway/#discord"; a.target="_top"; }
+  q.parentNode.insertBefore(a,q);
+  [].forEach.call(D.querySelectorAll(".gameTab"),function(g){ ["aria-label","title"].forEach(function(n){ var v=g.getAttribute(n); if(v&&v.indexOf("Discord")<0) g.setAttribute(n,v.replace("Cinema,","Cinema, Discord,")); }); });
+}
+function start(){
+  if(!on) return; menu();
+  if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord)$/.test(id)) u.insertAdjacentElement("afterend",chip()); });
+  else if(!/^(start|hoops|maze)$/.test(part)){ var u=D.querySelector(".gw-upd,.upd"); if(u) { var k=chip(); if(part==="arcade") k.style.margin="0"; u.insertAdjacentElement("afterend",k); } }
+}
+window.GWDiscord={on:on,preview:prev,invite:inv,guild:gid,daily:!!C.daily,CH:CH,ICON:ICON,MIC:MIC,open:open,copy:copy,link:link,join:join,label:label,esc:esc,end:function(){ try{ sessionStorage.removeItem("dcPrev"); }catch(e){} location.hash="discord"; location.reload(); }};
+/* das Menü muss vor den Menü-Skripten am Seitenende stehen, daher so früh wie möglich */
+if(D.readyState==="loading"){ if(on){ var mo=new MutationObserver(function(){ if(D.querySelector(".gameTab")||D.getElementById("subTools")&&D.querySelector("main")){ menu(); } }); mo.observe(R,{childList:true,subtree:true}); D.addEventListener("DOMContentLoaded",function(){ mo.disconnect(); start(); }); } }
+else start();
+/* Vorschau-Adresse aufgerufen, während das Gateway schon offen ist */
+window.addEventListener("hashchange",function(){ if(!on&&/^#discord\?vorschau/.test(location.hash)){ try{ sessionStorage.setItem("dcPrev","1"); }catch(e){} location.reload(); } });
+})();
