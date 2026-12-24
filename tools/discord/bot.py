@@ -146,7 +146,7 @@ def setup():
     if not re.fullmatch(r"https://discord\.(gg|com/invite)/[\w-]+", old):
         old = "https://discord.gg/" + call("POST", f"/channels/{ids['intro']}/invites", {"max_age": 0, "max_uses": 0, "unique": False})["code"]
     name = read_config().get("name") or call("GET", f"/guilds/{gid}")["name"]
-    write_config({"invite": old, "name": name, "home": read_config().get("home", ""), "widget": True, "guild": gid, "daily": True, "ch": {k: v for k, v in ids.items() if k not in ("_new", "welcome")}})
+    write_config({"invite": old, "name": name, "home": read_config().get("home", ""), "temp": read_config().get("temp", ""), "until": read_config().get("until", ""), "widget": True, "guild": gid, "daily": True, "ch": {k: v for k, v in ids.items() if k not in ("_new", "welcome")}})
     print("discord-config.js written")
 
 

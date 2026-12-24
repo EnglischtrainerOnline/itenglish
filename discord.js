@@ -8,7 +8,8 @@
 if(window.GWDiscord) return;
 var D=document,R=D.documentElement,C=window.GWDC||{},ch=C.ch||{};
 var me=D.currentScript,base=me?me.src.replace(/discord\.js.*$/,""):"",part=(me&&me.getAttribute("data-part"))||"main";
-var inv=/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(C.invite||"")?C.invite:"",gid=/^\d{15,22}$/.test(C.guild||"")?C.guild:"";
+function okInv(u){ return /^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(u||"")?u:""; }
+var inv=(Date.now()<Date.parse(C.until||"")&&okInv(C.temp))||okInv(C.invite),gid=/^\d{15,22}$/.test(C.guild||"")?C.guild:"";
 var prev=false; try{ if(/^#discord\?vorschau/.test(location.hash)) sessionStorage.setItem("dcPrev","1"); prev=!inv&&sessionStorage.getItem("dcPrev")==="1"; }catch(e){}
 var on=!!inv||prev,sn=C.name||"Discord",home=gid&&/^\d{15,22}$/.test(C.home||"")?"https://discord.com/channels/"+gid+"/"+C.home:"",chans=prev||(!!gid&&Object.keys(ch).length>0),wid=!!gid&&!!C.widget;
 if(on) R.classList.add("dc-on"); if(wid) R.classList.add("dc-wid");
