@@ -1,0 +1,2970 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "zq-win11",
+  "topic": "Windows 11 Administration",
+  "topic_de": "Windows 11 Administration",
+  "lernfeld": "ZQ-WIN11",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course teaches the English you need to install, configure, secure and support Windows 11 PCs. You learn the key terms, commands and tools and practice explaining problems and solutions at work. Each lesson ends with exercises and speaking tasks.",
+    "goals": [
+      "Describe installation and upgrade of Windows 11 and its requirements",
+      "Name and use the main settings, accounts and permission tools",
+      "Manage updates, drivers, networking, backup and recovery in English",
+      "Explain troubleshooting steps and security features to colleagues and managers"
+    ],
+    "minutes": 102
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Installing and Upgrading Windows 11",
+      "title_de": "Windows 11 installieren und upgraden",
+      "minutes": 12,
+      "objectives": [
+        "Students can name the main system requirements for Windows 11.",
+        "Students can explain the difference between an in-place upgrade and a clean install.",
+        "Students can describe the steps of a basic Windows 11 installation."
+      ],
+      "explanation": [
+        "Windows 11 is an operating system (OS) from Microsoft. An operating system manages the hardware of a computer and runs programs. IT technicians install it on new PCs and upgrade older PCs. Support for Windows 10 ended in October 2025, so many companies now move to Windows 11.",
+        "Windows 11 has minimum system requirements. As of 2026, the main ones are a 64-bit processor, 4 GB of RAM, 64 GB of storage, UEFI with Secure Boot and a TPM 2.0 chip. The TPM is a small security chip that stores keys. The app PC Health Check shows whether a PC meets the requirements. The command `msinfo32` opens the system information window, where you can see the BIOS mode and the Secure Boot state.",
+        "There are two main ways to get Windows 11 on a PC. An in-place upgrade starts from the old Windows and keeps files, apps and settings. A clean install deletes the disk and starts with a fresh system. For a clean install, the technician creates a bootable USB stick with the Media Creation Tool or writes an ISO file to it. Windows 11 also comes in editions such as Home, Pro, Enterprise and Education. Companies often use Pro or Enterprise because these editions can join a company domain.",
+        "Example: Lea is a technician. She has 20 old laptops and checks them with PC Health Check. Fifteen laptops pass, so she plans an in-place upgrade after a full backup. Five laptops have no TPM 2.0 chip, so the company must replace them. After each installation, Lea runs `winver` to check the Windows version."
+      ],
+      "key_terms": [
+        {
+          "term": "operating system",
+          "de": "Betriebssystem",
+          "definition": "The main software that controls the hardware and runs other programs.",
+          "example": "Windows 11 is the operating system on most office computers."
+        },
+        {
+          "term": "system requirements",
+          "de": "Systemanforderungen",
+          "definition": "The minimum hardware and software a computer needs for a program.",
+          "example": "The laptop does not meet the system requirements."
+        },
+        {
+          "term": "TPM",
+          "de": "TPM (Sicherheitschip)",
+          "definition": "A security chip that stores encryption keys and protects the start of the system.",
+          "example": "Windows 11 needs a TPM 2.0 chip."
+        },
+        {
+          "term": "Secure Boot",
+          "de": "Secure Boot (gesicherter Systemstart)",
+          "definition": "A UEFI feature that allows only trusted software to start with the PC.",
+          "example": "Secure Boot must be on before the installation."
+        },
+        {
+          "term": "in-place upgrade",
+          "de": "In-Place-Upgrade (Upgrade mit Datenerhalt)",
+          "definition": "An upgrade that keeps the user's files, apps and settings.",
+          "example": "An in-place upgrade saves time because nothing must be reinstalled."
+        },
+        {
+          "term": "clean install",
+          "de": "Neuinstallation (saubere Installation)",
+          "definition": "An installation on an empty disk without old files or settings.",
+          "example": "We do a clean install for every new laptop."
+        },
+        {
+          "term": "ISO file",
+          "de": "ISO-Datei (Abbild der Installations-DVD)",
+          "definition": "A single file that contains a copy of the installation media.",
+          "example": "Lea downloads the ISO file from the Microsoft website."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "check the system requirements",
+          "de": "die Systemanforderungen prüfen"
+        },
+        {
+          "en": "create a bootable USB stick",
+          "de": "einen bootfähigen USB-Stick erstellen"
+        },
+        {
+          "en": "boot from a USB stick",
+          "de": "von einem USB-Stick starten"
+        },
+        {
+          "en": "download the installation media",
+          "de": "das Installationsmedium herunterladen"
+        },
+        {
+          "en": "upgrade an old laptop",
+          "de": "einen alten Laptop aktualisieren"
+        },
+        {
+          "en": "back up personal files",
+          "de": "persönliche Dateien sichern"
+        },
+        {
+          "en": "enter the product key",
+          "de": "den Produktschlüssel eingeben"
+        },
+        {
+          "en": "select the target disk",
+          "de": "das Ziellaufwerk auswählen"
+        },
+        {
+          "en": "activate the Windows license",
+          "de": "die Windows-Lizenz aktivieren"
+        },
+        {
+          "en": "complete the initial setup",
+          "de": "die Ersteinrichtung abschließen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Lea, a technician, reports to her team lead, Mr. Weber, about 20 old laptops.",
+        "lines": [
+          {
+            "speaker": "Lea",
+            "en": "Mr. Weber, I checked the 20 old laptops. Fifteen of them meet the Windows 11 requirements.",
+            "de": "Herr Weber, ich habe die 20 alten Laptops geprüft. Fünfzehn davon erfüllen die Anforderungen von Windows 11."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "And what about the other five?",
+            "de": "Und was ist mit den anderen fünf?"
+          },
+          {
+            "speaker": "Lea",
+            "en": "They have no TPM 2.0 chip, so we cannot upgrade them.",
+            "de": "Sie haben keinen TPM-2.0-Chip, deshalb können wir sie nicht aktualisieren."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "I see. Do the users keep their data on the other fifteen?",
+            "de": "Verstehe. Behalten die Benutzer bei den anderen fünfzehn ihre Daten?"
+          },
+          {
+            "speaker": "Lea",
+            "en": "Yes. I will do an in-place upgrade, but first I will back up all personal files.",
+            "de": "Ja. Ich mache ein In-Place-Upgrade, aber vorher sichere ich alle persönlichen Dateien."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Good. Please start with the finance department.",
+            "de": "Gut. Beginnen Sie bitte mit der Finanzabteilung."
+          },
+          {
+            "speaker": "Lea",
+            "en": "Understood. After each upgrade, I will check the version number.",
+            "de": "Verstanden. Nach jedem Upgrade prüfe ich die Versionsnummer."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Please make an update to Windows 11.",
+          "right": "Please upgrade to Windows 11.",
+          "note_de": "Im Deutschen sagt man \"ein Update machen\". Im Englischen benutzt man \"upgrade\" (neue Hauptversion) oder \"install an update\"; \"make\" passt hier nicht."
+        },
+        {
+          "wrong": "The laptop fulfills the requirements.",
+          "right": "The laptop meets the requirements.",
+          "note_de": "\"erfüllen\" heißt bei Anforderungen \"meet\" (oder \"satisfy\"), nicht \"fulfill\". Mit \"fulfill\" kombiniert man eher Wünsche, Aufgaben oder Pflichten."
+        },
+        {
+          "wrong": "Windows 11 needs minimum 4 GB RAM.",
+          "right": "Windows 11 needs at least 4 GB of RAM.",
+          "note_de": "\"minimum\" ist hier ein Substantiv oder Adjektiv. Statt \"mindestens\" sagt man \"at least\" oder \"a minimum of\"; nach GB steht außerdem \"of RAM\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a TPM?",
+              "options": {
+                "A": "A chip that stores security keys",
+                "B": "A tool that copies user files",
+                "C": "A program that scans for viruses",
+                "D": "A cable that connects the monitor"
+              },
+              "answer": "A",
+              "why": "A TPM is a security chip. It stores keys and helps protect the system."
+            },
+            {
+              "q": "Which method keeps the user's files and apps?",
+              "options": {
+                "A": "A clean install on a new, empty disk",
+                "B": "An in-place upgrade from Windows 10",
+                "C": "A reset with all data removed",
+                "D": "A boot from a blank USB stick"
+              },
+              "answer": "B",
+              "why": "An in-place upgrade keeps files, apps and settings."
+            },
+            {
+              "q": "Which tool creates Windows installation media?",
+              "options": {
+                "A": "The Snipping Tool program",
+                "B": "The Task Manager program",
+                "C": "The Media Creation Tool",
+                "D": "The Windows Clock app"
+              },
+              "answer": "C",
+              "why": "Microsoft offers the Media Creation Tool to make a bootable USB stick."
+            },
+            {
+              "q": "What should an administrator do before an upgrade?",
+              "options": {
+                "A": "Delete the old user accounts",
+                "B": "Remove the hard disk",
+                "C": "Turn off the network cable",
+                "D": "Back up the important data"
+              },
+              "answer": "D",
+              "why": "A backup protects the data if the upgrade fails."
+            },
+            {
+              "q": "What does the PC Health Check app do?",
+              "options": {
+                "A": "It deletes the old temporary files",
+                "B": "It checks the system requirements",
+                "C": "It installs the missing drivers",
+                "D": "It repairs a damaged hard disk"
+              },
+              "answer": "B",
+              "why": "The app tells you whether a PC can run Windows 11."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Fill in the gaps with words from the bank. Two words are extra.",
+          "bank": [
+            "requirements",
+            "clean install",
+            "TPM",
+            "USB stick",
+            "edition",
+            "ISO file",
+            "license"
+          ],
+          "items": [
+            {
+              "text": "Before the upgrade, Lea checks the system ___ of each laptop.",
+              "answer": "requirements"
+            },
+            {
+              "text": "A ___ deletes all data on the disk and starts with a fresh system.",
+              "answer": "clean install"
+            },
+            {
+              "text": "Windows 11 needs a ___ 2.0 chip for security features.",
+              "answer": "TPM"
+            },
+            {
+              "text": "She plugs a bootable ___ into the laptop to start the installation.",
+              "answer": "USB stick"
+            },
+            {
+              "text": "Windows 11 Pro is an ___ with more business functions than Windows 11 Home.",
+              "answer": "edition"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a clean install in the correct order.",
+          "steps_in_order": [
+            "Check that the PC meets the system requirements.",
+            "Back up all personal files.",
+            "Create a bootable USB stick with the Media Creation Tool.",
+            "Start the PC from the USB stick and select the target disk.",
+            "Complete the initial setup and sign in."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An in-place upgrade means that ...",
+            "example": "An in-place upgrade means that the user keeps all files and apps."
+          },
+          {
+            "phrase": "In my opinion, ... is better because ...",
+            "example": "In my opinion, a clean install is better for old laptops because it removes old problems."
+          },
+          {
+            "phrase": "The advantage of ... is that ..., but the disadvantage is that ...",
+            "example": "The advantage of an upgrade is that users keep their apps, but the disadvantage is that old problems can stay."
+          },
+          {
+            "phrase": "I recommend that we ...",
+            "example": "I recommend that we check the requirements before we buy new laptops."
+          }
+        ],
+        "questions": [
+          "Is a clean install or an in-place upgrade better for a company laptop, and why?",
+          "What are the advantages and disadvantages of strict hardware requirements such as TPM 2.0?",
+          "How should a technician explain to a customer that an old PC cannot run Windows 11?",
+          "What should a team check before upgrading fifty computers in one weekend?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between BIOS and UEFI in simple words?",
+        "How do I create a bootable USB stick for Windows 11 step by step?",
+        "Which Windows 11 edition does a small company need?"
+      ],
+      "recap": [
+        "Windows 11 needs a 64-bit CPU, 4 GB of RAM, 64 GB of storage, UEFI with Secure Boot and TPM 2.0.",
+        "An in-place upgrade keeps data and apps. A clean install starts fresh.",
+        "A backup comes before every installation.",
+        "Windows 11 comes in editions such as Home, Pro, Enterprise and Education."
+      ],
+      "topics": [
+        "Installing and Upgrading Windows 11"
+      ],
+      "summary_de": "In dieser Lektion lernst du die Systemanforderungen von Windows 11 kennen und den Unterschied zwischen In-Place-Upgrade und Neuinstallation. Ein typischer Stolperstein: Viele vergessen vor dem Upgrade die Datensicherung oder prüfen TPM 2.0 und Secure Boot nicht.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to prepare 20 laptops for the Windows 11 upgrade.",
+        "FIAE": "Describe why a developer might need a clean Windows 11 install on a new test computer."
+      },
+      "related": [
+        {
+          "topic": "Installing and Upgrading Windows 11",
+          "keywords": "https://docs.google.com/document/d/1mIsu-t19jap2W4G86PTukomNhQdG5cKAjwybSZBXojA/edit",
+          "minilesson": "https://docs.google.com/document/d/1sBmU1YMIR_c__mjhdH4i4MPI80i-UI3d98wrNX6UV04/edit",
+          "questions": "https://docs.google.com/document/d/120pBKgjJWoOnbO_GrQbZ7G3K_skupuFm2Ejn6oCeHaM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c2adbb6d6ca5fe3f6c3a"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Settings and Control Tools",
+      "title_de": "Einstellungen und Verwaltungswerkzeuge",
+      "minutes": 12,
+      "objectives": [
+        "Students can name the main Windows 11 settings and administration tools.",
+        "Students can open a tool with a shortcut or a command.",
+        "Students can explain what a tool is used for in a typical support task."
+      ],
+      "explanation": [
+        "Windows 11 has several places for settings and administration. The Settings app is the modern place for everyday options such as display, apps and accounts. The Control Panel is older, but some options still exist only there. Administrators also use special tools that are part of the system. You can find many of them in the folder Windows Tools.",
+        "Many tools are consoles that open with a short command. Press the Windows key and R to open the Run dialog, then type a command. For example, `devmgmt.msc` opens the Device Manager, `services.msc` opens the list of services, `diskmgmt.msc` opens Disk Management and `compmgmt.msc` opens Computer Management, which combines several tools. The command `msinfo32` shows system information. A service is a program that runs in the background without a window.",
+        "The Task Manager opens with Ctrl, Shift and Esc. It shows running processes, CPU, memory and disk use, and startup apps. A technician can end a process that does not respond. Windows Terminal is a modern window for PowerShell and the Command Prompt. Some tasks need the option Run as administrator. The Registry Editor (`regedit`) changes low-level settings in the registry, a large database of system settings. A wrong change there can break Windows, so work carefully. The Group Policy Editor (`gpedit.msc`) is available on Pro and higher editions only.",
+        "Example: Tom works at a help desk. A user says her laptop is slow. Tom asks her to open the Task Manager. The disk is at 100 percent because of a sync program that starts with Windows. Tom ends the process and disables the program on the Startup apps page. The laptop is fast again."
+      ],
+      "key_terms": [
+        {
+          "term": "Settings app",
+          "de": "Einstellungen-App",
+          "definition": "The modern Windows program for changing everyday system options.",
+          "example": "The user changes the display language in the Settings app."
+        },
+        {
+          "term": "Control Panel",
+          "de": "Systemsteuerung",
+          "definition": "The older tool for system settings, which still has some options that Settings does not have.",
+          "example": "Some printer options are still in the Control Panel."
+        },
+        {
+          "term": "Device Manager",
+          "de": "Geräte-Manager",
+          "definition": "A tool that lists the hardware of a PC and its drivers.",
+          "example": "The Device Manager shows a yellow warning next to the network card."
+        },
+        {
+          "term": "Task Manager",
+          "de": "Task-Manager",
+          "definition": "A tool that shows running programs and the use of CPU, memory and disk.",
+          "example": "Tom opens the Task Manager to find the slow program."
+        },
+        {
+          "term": "service",
+          "de": "Dienst",
+          "definition": "A program that runs in the background without a window.",
+          "example": "The print service must be running before a user can print."
+        },
+        {
+          "term": "registry",
+          "de": "Registrierungsdatenbank (Registry)",
+          "definition": "A database in which Windows and programs store their settings.",
+          "example": "A wrong value in the registry can stop an application."
+        },
+        {
+          "term": "Group Policy",
+          "de": "Gruppenrichtlinie",
+          "definition": "A set of rules that controls settings for many computers or users.",
+          "example": "A Group Policy blocks the use of USB sticks."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "open the Settings app",
+          "de": "die Einstellungen-App öffnen"
+        },
+        {
+          "en": "run as administrator",
+          "de": "als Administrator ausführen"
+        },
+        {
+          "en": "open the Run dialog",
+          "de": "das Dialogfeld Ausführen öffnen"
+        },
+        {
+          "en": "end an unresponsive process",
+          "de": "einen hängenden Prozess beenden"
+        },
+        {
+          "en": "disable a startup app",
+          "de": "ein Autostart-Programm deaktivieren"
+        },
+        {
+          "en": "restart a stopped service",
+          "de": "einen angehaltenen Dienst neu starten"
+        },
+        {
+          "en": "change a registry value",
+          "de": "einen Registrywert ändern"
+        },
+        {
+          "en": "edit the group policy",
+          "de": "die Gruppenrichtlinie bearbeiten"
+        },
+        {
+          "en": "check the system information",
+          "de": "die Systeminformationen prüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Tom from the help desk talks to Ms. Kaya from accounting. Her laptop is very slow.",
+        "lines": [
+          {
+            "speaker": "Ms. Kaya",
+            "en": "My laptop has been very slow since this morning.",
+            "de": "Mein Laptop ist seit heute Morgen sehr langsam."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Let's look at it together. Please press Ctrl, Shift and Esc to open the Task Manager.",
+            "de": "Schauen wir gemeinsam nach. Bitte drücken Sie Strg, Umschalt und Esc, um den Task-Manager zu öffnen."
+          },
+          {
+            "speaker": "Ms. Kaya",
+            "en": "It is open now. The disk is at 100 percent.",
+            "de": "Er ist jetzt offen. Der Datenträger ist zu 100 Prozent ausgelastet."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Please sort the processes by disk. Which program uses the most?",
+            "de": "Bitte sortieren Sie die Prozesse nach Datenträger. Welches Programm belastet ihn am meisten?"
+          },
+          {
+            "speaker": "Ms. Kaya",
+            "en": "It is a program called Sync Tool.",
+            "de": "Es ist ein Programm namens Sync Tool."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Please end that task. Then open the Startup apps page and disable it.",
+            "de": "Bitte beenden Sie diese Aufgabe. Öffnen Sie dann die Seite Autostart-Apps und deaktivieren Sie das Programm."
+          },
+          {
+            "speaker": "Ms. Kaya",
+            "en": "Done. The laptop is much faster now. Thank you!",
+            "de": "Erledigt. Der Laptop ist jetzt viel schneller. Vielen Dank!"
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Press the key Windows and R.",
+          "right": "Press the Windows key and R.",
+          "note_de": "Im Englischen steht \"Windows key\" (Substantiv + key), nicht \"key Windows\". Die deutsche Reihenfolge \"die Taste Windows\" ist falsch übertragen."
+        },
+        {
+          "wrong": "The Task Manager shows the actual CPU usage.",
+          "right": "The Task Manager shows the current CPU usage.",
+          "note_de": "\"aktuell\" heißt auf Englisch \"current\". \"Actual\" bedeutet \"tatsächlich\" und ist ein falscher Freund."
+        },
+        {
+          "wrong": "The service is stopped since 8 a.m.",
+          "right": "The service has been stopped since 8 a.m.",
+          "note_de": "Mit \"since\" für einen Zeitpunkt in der Vergangenheit verwendet man im Englischen das Present Perfect (\"has been stopped\"), nicht das Präsens."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which command opens the Device Manager from the Run dialog?",
+              "options": {
+                "A": "services.msc",
+                "B": "devmgmt.msc",
+                "C": "diskmgmt.msc",
+                "D": "eventvwr.msc"
+              },
+              "answer": "B",
+              "why": "devmgmt.msc starts the Device Manager."
+            },
+            {
+              "q": "Why must an administrator be careful in the Registry Editor?",
+              "options": {
+                "A": "A wrong change can break Windows",
+                "B": "It permanently deletes all user accounts",
+                "C": "It works only with a special USB stick",
+                "D": "It can be used only at night"
+              },
+              "answer": "A",
+              "why": "The registry stores important system settings, so mistakes can cause serious problems."
+            },
+            {
+              "q": "On which Windows 11 editions is the Group Policy Editor available?",
+              "options": {
+                "A": "Home, Pro and Enterprise",
+                "B": "Only on Windows Server editions",
+                "C": "Pro, Enterprise and Education",
+                "D": "Only on the Home edition"
+              },
+              "answer": "C",
+              "why": "gpedit.msc is not available on Windows 11 Home."
+            },
+            {
+              "q": "What is a service in Windows?",
+              "options": {
+                "A": "It is a private user folder",
+                "B": "It is a file for passwords",
+                "C": "It is a background program",
+                "D": "It is a type of monitor"
+              },
+              "answer": "C",
+              "why": "A service is a background program without a window."
+            },
+            {
+              "q": "Where can an administrator disable a startup app?",
+              "options": {
+                "A": "In the Device Manager under Drivers",
+                "B": "In the Event Viewer under Logs",
+                "C": "In Disk Management under Volumes",
+                "D": "In the Task Manager under Startup apps"
+              },
+              "answer": "D",
+              "why": "The Startup apps page in the Task Manager enables or disables startup programs."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each tool with its main use.",
+          "pairs": [
+            {
+              "left": "Device Manager",
+              "right": "shows hardware and its drivers"
+            },
+            {
+              "left": "Task Manager",
+              "right": "shows running programs and CPU use"
+            },
+            {
+              "left": "Services console",
+              "right": "starts and stops background programs"
+            },
+            {
+              "left": "Registry Editor",
+              "right": "changes low-level settings in a database"
+            },
+            {
+              "left": "Disk Management",
+              "right": "creates and formats disk partitions"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "The Settings app and the Control Panel both exist in Windows 11.",
+              "answer": true,
+              "why": "Some older options are still only in the Control Panel."
+            },
+            {
+              "text": "A technician can open Computer Management with the command compmgmt.msc.",
+              "answer": true,
+              "why": "compmgmt.msc starts Computer Management, which combines several tools."
+            },
+            {
+              "text": "The Task Manager can be opened only from the Control Panel.",
+              "answer": false,
+              "why": "It also opens with Ctrl, Shift and Esc or with a right-click on the Start button."
+            },
+            {
+              "text": "Run as administrator gives a program higher rights.",
+              "answer": true,
+              "why": "The program can then change system settings."
+            },
+            {
+              "text": "The registry is a harmless list, so changes never cause problems.",
+              "answer": false,
+              "why": "Wrong registry changes can damage the system."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "We can use ... to ...",
+            "example": "We can use the Task Manager to find a program that uses too much memory."
+          },
+          {
+            "phrase": "I think ... is easier than ...",
+            "example": "I think the Settings app is easier for beginners than the Control Panel."
+          },
+          {
+            "phrase": "One advantage of ... is ..., but ...",
+            "example": "One advantage of the command line is speed, but beginners often find it difficult."
+          },
+          {
+            "phrase": "I suggest that we first ...",
+            "example": "I suggest that we first check the Task Manager before we restart the PC."
+          }
+        ],
+        "questions": [
+          "Should beginners use the Settings app or the Control Panel, and why?",
+          "What are the risks of changing values in the Registry Editor?",
+          "How can a help desk agent guide a nervous user through the Task Manager on the phone?",
+          "Which administration tools should every IT beginner learn first, and why?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a process and a service?",
+        "Which Windows 11 tools can I open with the Run dialog?",
+        "How does PowerShell differ from the Command Prompt?"
+      ],
+      "recap": [
+        "Windows 11 has the Settings app, the Control Panel and many administration tools.",
+        "Commands such as devmgmt.msc and services.msc open tools quickly.",
+        "The Task Manager shows running programs and startup apps.",
+        "Be careful with the registry and use administrator rights only when necessary."
+      ],
+      "topics": [
+        "Settings and Control Tools"
+      ],
+      "summary_de": "Du lernst die wichtigsten Einstellungs- und Verwaltungswerkzeuge von Windows 11 kennen, etwa Einstellungen, Geräte-Manager, Task-Manager und Dienste. Ein typischer Stolperstein: Man verwechselt Prozess und Dienst oder ändert die Registry ohne Sicherung.",
+      "track_tasks": {
+        "FISI": "Explain how to use the Task Manager and the Services console to find the reason for a slow computer.",
+        "FIAE": "Describe how a developer can use Windows Terminal and the Task Manager to find a program that uses too much memory."
+      },
+      "related": [
+        {
+          "topic": "Settings and Control Tools",
+          "keywords": "https://docs.google.com/document/d/1aeiEXCoPYVp9TBHlaLZAAqGoIiNku1aUUhzArnGfx0A/edit",
+          "minilesson": "https://docs.google.com/document/d/1eszmgZ10pJszsh5vCQiHoQeVWbXH5l9XUZzbpb_0HCw/edit",
+          "questions": "https://docs.google.com/document/d/1kxJXlBmCSAQduK2xOCTsyS20f5TumB2RN7X9-fE4yeY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c2d31d4128231c9decc3"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "User Accounts and Permissions",
+      "title_de": "Benutzerkonten und Berechtigungen",
+      "minutes": 13,
+      "objectives": [
+        "Students can name the main account types in Windows 11.",
+        "Students can explain standard users, administrators and the principle of least privilege.",
+        "Students can describe how groups and folder permissions control access."
+      ],
+      "explanation": [
+        "Every person who uses a Windows PC needs a user account. An account has a username and a way to sign in, such as a password or a PIN. There are several account types. A local account exists only on one PC. A Microsoft account is stored online and can sync settings. A work or school account is managed by a company through Microsoft Entra ID. In a company network, many users have a domain account from a central directory.",
+        "Accounts also have different rights. A standard user can work with programs and files, but cannot change the whole system. An administrator can install software, change settings and manage other accounts. For security, IT teams follow the principle of least privilege: users get only the rights they need. User Account Control (UAC) supports this idea. It shows a message when a program wants to make administrator-level changes. Administrators manage accounts in Settings under Accounts. On Pro and higher editions, the console `lusrmgr.msc` opens Local Users and Groups. The command `net user` lists the accounts on a PC.",
+        "A group collects several users. Instead of giving rights to each person, an administrator gives rights to a group, for example Sales or Administrators. Folders and files on NTFS drives have permissions such as Read, Write, Modify and Full control. A subfolder usually inherits the permissions of its parent folder. If an Allow rule and a Deny rule conflict, Deny wins. You can check permissions with a right-click on a folder, then Properties and Security.",
+        "Example: Anna starts a new job in sales. The administrator Jonas creates a standard account for her and adds her to the group Sales. This group has Modify permission for the folder Sales Data, but no permission for the folder Finance. Anna can work with her files, and confidential data stays protected."
+      ],
+      "key_terms": [
+        {
+          "term": "user account",
+          "de": "Benutzerkonto",
+          "definition": "A set of data that identifies a person and defines what that person may do on a computer.",
+          "example": "Each employee gets a personal user account."
+        },
+        {
+          "term": "local account",
+          "de": "lokales Konto",
+          "definition": "An account that exists only on one computer and not online.",
+          "example": "The kiosk PC uses a local account without an email address."
+        },
+        {
+          "term": "standard user",
+          "de": "Standardbenutzer",
+          "definition": "An account with limited rights that cannot change important system settings.",
+          "example": "Most office staff work as standard users."
+        },
+        {
+          "term": "administrator",
+          "de": "Administrator",
+          "definition": "An account with the right to change the whole system and manage other users.",
+          "example": "Only the IT team has administrator accounts."
+        },
+        {
+          "term": "User Account Control (UAC)",
+          "de": "Benutzerkontensteuerung (UAC)",
+          "definition": "A Windows feature that asks for approval before changes that need administrator rights.",
+          "example": "The UAC message appears when a user installs a program."
+        },
+        {
+          "term": "permission",
+          "de": "Berechtigung",
+          "definition": "The right to open, change or delete a file, folder or resource.",
+          "example": "The intern has no permission to change the price list."
+        },
+        {
+          "term": "least privilege",
+          "de": "Prinzip der minimalen Rechte (Least Privilege)",
+          "definition": "A security rule that gives users only the rights they need for their work.",
+          "example": "Least privilege lowers the risk of a serious mistake."
+        },
+        {
+          "term": "inheritance",
+          "de": "Vererbung (von Berechtigungen)",
+          "definition": "The way a subfolder takes over the permissions of its parent folder.",
+          "example": "Inheritance saves time when many subfolders exist."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a local user account",
+          "de": "ein lokales Benutzerkonto erstellen"
+        },
+        {
+          "en": "add users to a group",
+          "de": "Benutzer zu einer Gruppe hinzufügen"
+        },
+        {
+          "en": "reset a forgotten password",
+          "de": "ein vergessenes Passwort zurücksetzen"
+        },
+        {
+          "en": "grant read access",
+          "de": "Lesezugriff gewähren"
+        },
+        {
+          "en": "remove administrator rights",
+          "de": "Administratorrechte entziehen"
+        },
+        {
+          "en": "change folder permissions",
+          "de": "Ordnerberechtigungen ändern"
+        },
+        {
+          "en": "enforce a strong password policy",
+          "de": "eine strenge Kennwortrichtlinie durchsetzen"
+        },
+        {
+          "en": "lock an inactive account",
+          "de": "ein inaktives Konto sperren"
+        },
+        {
+          "en": "approve the UAC prompt",
+          "de": "die UAC-Abfrage bestätigen"
+        },
+        {
+          "en": "sign in with a PIN",
+          "de": "sich mit einer PIN anmelden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Jonas, a system administrator, sets up the account of Anna, a new employee in sales.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "Welcome, Anna. I created a standard user account for you. Your username is a.meier.",
+            "de": "Willkommen, Anna. Ich habe ein Standardbenutzerkonto für Sie erstellt. Ihr Benutzername ist a.meier."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Thank you. Why is it not an administrator account?",
+            "de": "Danke. Warum ist es kein Administratorkonto?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "It is safer. Administrators can change the whole system, so only IT staff have this right.",
+            "de": "Das ist sicherer. Administratoren können das gesamte System ändern, deshalb haben nur IT-Mitarbeiter dieses Recht."
+          },
+          {
+            "speaker": "Anna",
+            "en": "I see. Can I open the sales folder?",
+            "de": "Ich verstehe. Kann ich den Vertriebsordner öffnen?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Yes. You are a member of the group Sales, and this group has Modify permission for that folder.",
+            "de": "Ja. Sie sind Mitglied der Gruppe Vertrieb, und diese Gruppe hat die Berechtigung Ändern für diesen Ordner."
+          },
+          {
+            "speaker": "Anna",
+            "en": "And the finance folder?",
+            "de": "Und der Finanzordner?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "You have no access there, because you do not need it. If that changes, your manager must approve it.",
+            "de": "Dort haben Sie keinen Zugriff, weil Sie ihn nicht brauchen. Wenn sich das ändert, muss Ihr Vorgesetzter es genehmigen."
+          },
+          {
+            "speaker": "Anna",
+            "en": "That makes sense. Please tell me how to change my temporary password.",
+            "de": "Das leuchtet mir ein. Bitte sagen Sie mir, wie ich mein vorläufiges Passwort ändere."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The new employee becomes a standard account.",
+          "right": "The new employee gets a standard account.",
+          "note_de": "\"bekommen\" heißt \"get\" oder \"receive\". \"Become\" bedeutet \"werden\" und ist ein klassischer falscher Freund."
+        },
+        {
+          "wrong": "Please give me the access to the folder.",
+          "right": "Please give me access to the folder.",
+          "note_de": "\"Zugriff\" ist hier nicht zählbar. Im Englischen steht kein Artikel vor \"access\" in dieser allgemeinen Bedeutung."
+        },
+        {
+          "wrong": "Administrators have much rights.",
+          "right": "Administrators have many rights.",
+          "note_de": "\"Rights\" ist zählbar (Mehrzahl). Daher \"many\" und nicht \"much\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Why do companies give most employees a standard user account?",
+              "options": {
+                "A": "It reduces the damage if malware starts",
+                "B": "It makes the internet connection much faster",
+                "C": "It saves disk space on the server",
+                "D": "It removes the need for passwords"
+              },
+              "answer": "A",
+              "why": "With fewer rights, malware and mistakes can do less harm."
+            },
+            {
+              "q": "What does User Account Control (UAC) do?",
+              "options": {
+                "A": "It deletes unused accounts every night",
+                "B": "It encrypts the whole hard disk",
+                "C": "It asks before admin-level changes",
+                "D": "It updates drivers automatically"
+              },
+              "answer": "C",
+              "why": "UAC asks for approval before a change that needs administrator rights."
+            },
+            {
+              "q": "A group has Read permission for a folder. What can its members do?",
+              "options": {
+                "A": "Delete files from the folder",
+                "B": "Change the folder permissions",
+                "C": "Add new files to the folder",
+                "D": "View files but not edit them"
+              },
+              "answer": "D",
+              "why": "Read permission allows viewing only."
+            },
+            {
+              "q": "What happens when an Allow rule and a Deny rule conflict?",
+              "options": {
+                "A": "Deny overrides Allow",
+                "B": "Allow overrides Deny",
+                "C": "The newest entry always wins",
+                "D": "The first group in the list wins"
+              },
+              "answer": "A",
+              "why": "In NTFS, an explicit Deny rule wins over an Allow rule."
+            },
+            {
+              "q": "What does the principle of least privilege mean?",
+              "options": {
+                "A": "Every user gets administrator rights",
+                "B": "Passwords must be as short as possible",
+                "C": "Users get only the rights they need",
+                "D": "Only the IT staff can see any files"
+              },
+              "answer": "C",
+              "why": "Giving only the necessary rights reduces risk."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Fill in the gaps with words from the bank. Two words are extra.",
+          "bank": [
+            "standard user",
+            "administrator",
+            "local account",
+            "group",
+            "UAC",
+            "permission",
+            "password"
+          ],
+          "items": [
+            {
+              "text": "Anna is a ___, so she cannot install system software.",
+              "answer": "standard user"
+            },
+            {
+              "text": "Jonas is an ___ and can change all settings on the PC.",
+              "answer": "administrator"
+            },
+            {
+              "text": "A ___ exists only on this PC and is not linked to an online service.",
+              "answer": "local account"
+            },
+            {
+              "text": "The ___ Sales has Modify permission for the project folder.",
+              "answer": "group"
+            },
+            {
+              "text": "The ___ message asks for approval before a program makes system changes.",
+              "answer": "UAC"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "A Microsoft account is stored online.",
+              "answer": true,
+              "why": "It is linked to an online service and can sync settings."
+            },
+            {
+              "text": "It is a good idea to make every employee an administrator.",
+              "answer": false,
+              "why": "This breaks the principle of least privilege and increases the risk."
+            },
+            {
+              "text": "Permissions given to a group apply to all members of the group.",
+              "answer": true,
+              "why": "This is why groups make administration easier."
+            },
+            {
+              "text": "A subfolder never takes over permissions from its parent folder.",
+              "answer": false,
+              "why": "By default, a subfolder inherits the permissions of its parent folder."
+            },
+            {
+              "text": "The command net user lists the user accounts on a PC.",
+              "answer": true,
+              "why": "net user shows the local accounts."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Least privilege means that ...",
+            "example": "Least privilege means that users get only the rights they need for their work."
+          },
+          {
+            "phrase": "In my opinion, ... should ...",
+            "example": "In my opinion, nobody should use an administrator account for daily work."
+          },
+          {
+            "phrase": "The advantage of ... is that ..., but ...",
+            "example": "The advantage of groups is that permissions are easy to manage, but a wrong group can give too much access."
+          },
+          {
+            "phrase": "I would recommend ... because ...",
+            "example": "I would recommend Windows Hello because it is faster than a long password."
+          }
+        ],
+        "questions": [
+          "Should employees ever get local administrator rights, and in which situations?",
+          "What are the advantages and disadvantages of strict password rules?",
+          "How is a Microsoft account different from a work or school account?",
+          "What should a technician do when a manager asks for access to a folder of another department?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a local account and a domain account?",
+        "How do NTFS permissions and share permissions work together?",
+        "What does Microsoft Entra ID do in simple words?"
+      ],
+      "recap": [
+        "Windows 11 supports local, Microsoft, work or school and domain accounts.",
+        "Standard users have limited rights, administrators have full control.",
+        "Least privilege and UAC reduce security risks.",
+        "Groups and NTFS permissions control access to files and folders."
+      ],
+      "topics": [
+        "User Accounts and Permissions"
+      ],
+      "summary_de": "In dieser Lektion geht es um Kontotypen, Standardbenutzer und Administratoren sowie um Gruppen und Ordnerberechtigungen. Ein typischer Stolperstein: Berechtigungen werden vererbt, und ein Verweigern-Eintrag überstimmt ein Zulassen.",
+      "track_tasks": {
+        "FISI": "Explain how to give a new employee access to a project folder with a group.",
+        "FIAE": "Describe why a developer should not work with administrator rights all day."
+      },
+      "related": [
+        {
+          "topic": "User Accounts and Permissions",
+          "keywords": "https://docs.google.com/document/d/1w4tXKVMRmdyzF8XsXp8riSQIBMEtXrsTxrHbYHxhMuM/edit",
+          "minilesson": "https://docs.google.com/document/d/1tYoTXBcMXPSfwcldTMl6Z-QGS0rFEzHo35vuWQBLgqM/edit",
+          "questions": "https://docs.google.com/document/d/1REHmO0CoOFOp0EDDpZSwXt7b6eFkaJjtiITL4b3kaQk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c2f9bb6d6ca5fe3fc871"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Updates and Drivers",
+      "title_de": "Updates und Treiber",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain why Windows updates and driver updates are important.",
+        "Students can name the main update types and the tools used for updates and drivers.",
+        "Students can describe how to roll out updates safely in a company."
+      ],
+      "explanation": [
+        "Updates fix security holes and bugs. A PC without updates is an easy target for attackers. Windows 11 has different kinds of updates. A quality update appears every month and fixes security problems and errors. A feature update brings new functions and a new Windows version, about once a year. Microsoft usually publishes its security updates on the second Tuesday of the month, called Patch Tuesday. Drivers and the virus definitions of Microsoft Defender are updated, too.",
+        "At home, Windows Update in the Settings app does most of the work. Users can check for updates, pause updates for a short time, view the update history and set active hours. During active hours, Windows does not restart the PC. Many updates need a restart before they are finished. In companies, administrators control updates with tools such as WSUS, Windows Update for Business or Microsoft Intune. They often test updates on a small pilot group before they roll them out to everyone. The command `winget upgrade` shows updates for many installed apps.",
+        "A driver is a small program that lets Windows work with a piece of hardware, such as a printer, a network card or a graphics card. Windows installs many drivers automatically. In the Device Manager, a yellow warning triangle shows a problem with a device. A technician can update the driver, roll it back to the previous version or uninstall the device. Good practice is to use signed drivers from the manufacturer or from Windows Update, not from unknown websites.",
+        "Example: Ms. Berger manages 100 PCs. After Patch Tuesday she installs the new updates on five pilot PCs. A new printer driver causes errors on one of them. She rolls back the driver and waits for a better version. Then she approves the updates for all other PCs."
+      ],
+      "key_terms": [
+        {
+          "term": "Windows Update",
+          "de": "Windows Update (Update-Dienst von Windows)",
+          "definition": "The Windows service that finds, downloads and installs updates.",
+          "example": "Windows Update found three new updates this morning."
+        },
+        {
+          "term": "quality update",
+          "de": "Qualitätsupdate (monatliches Update)",
+          "definition": "A monthly update that fixes security problems and errors.",
+          "example": "The quality update closes a serious security hole."
+        },
+        {
+          "term": "feature update",
+          "de": "Funktionsupdate",
+          "definition": "A larger update that brings new functions and a new Windows version.",
+          "example": "The feature update takes longer than a normal update."
+        },
+        {
+          "term": "patch",
+          "de": "Patch (Fehlerbehebung)",
+          "definition": "A small piece of software that fixes a specific problem.",
+          "example": "The vendor released a patch for the bug."
+        },
+        {
+          "term": "driver",
+          "de": "Treiber",
+          "definition": "Software that allows the operating system to work with a hardware device.",
+          "example": "The printer does not work without the right driver."
+        },
+        {
+          "term": "WSUS",
+          "de": "WSUS (Windows Server Update Services)",
+          "definition": "A server tool with which a company approves and distributes Windows updates.",
+          "example": "The IT team uses WSUS to control the updates for all PCs."
+        },
+        {
+          "term": "active hours",
+          "de": "Nutzungszeit (Aktive Stunden)",
+          "definition": "The time of day when Windows will not restart the PC for an update.",
+          "example": "Active hours are set from 8 a.m. to 6 p.m."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "install the latest updates",
+          "de": "die neuesten Updates installieren"
+        },
+        {
+          "en": "check for new updates",
+          "de": "nach neuen Updates suchen"
+        },
+        {
+          "en": "pause updates temporarily",
+          "de": "Updates vorübergehend aussetzen"
+        },
+        {
+          "en": "schedule a restart",
+          "de": "einen Neustart planen"
+        },
+        {
+          "en": "view the update history",
+          "de": "den Updateverlauf anzeigen"
+        },
+        {
+          "en": "uninstall a faulty update",
+          "de": "ein fehlerhaftes Update deinstallieren"
+        },
+        {
+          "en": "roll back a driver",
+          "de": "einen Treiber zurücksetzen"
+        },
+        {
+          "en": "update the graphics driver",
+          "de": "den Grafiktreiber aktualisieren"
+        },
+        {
+          "en": "download the driver package",
+          "de": "das Treiberpaket herunterladen"
+        },
+        {
+          "en": "test updates on pilot PCs",
+          "de": "Updates auf Pilot-PCs testen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ms. Berger, a system administrator, talks to her colleague Mr. Lang the day after Patch Tuesday.",
+        "lines": [
+          {
+            "speaker": "Ms. Berger",
+            "en": "Yesterday was Patch Tuesday. I would like to install the new updates.",
+            "de": "Gestern war Patch Tuesday. Ich möchte die neuen Updates installieren."
+          },
+          {
+            "speaker": "Mr. Lang",
+            "en": "Do we install them on all 100 PCs at once?",
+            "de": "Installieren wir sie auf allen 100 PCs auf einmal?"
+          },
+          {
+            "speaker": "Ms. Berger",
+            "en": "No. First I will test them on five pilot PCs.",
+            "de": "Nein. Zuerst teste ich sie auf fünf Pilot-PCs."
+          },
+          {
+            "speaker": "Mr. Lang",
+            "en": "Good idea. Last month a driver update stopped the printer.",
+            "de": "Gute Idee. Letzten Monat hat ein Treiberupdate den Drucker lahmgelegt."
+          },
+          {
+            "speaker": "Ms. Berger",
+            "en": "Right. If a problem appears, I can uninstall the update or roll back the driver.",
+            "de": "Richtig. Wenn ein Problem auftritt, kann ich das Update deinstallieren oder den Treiber zurücksetzen."
+          },
+          {
+            "speaker": "Mr. Lang",
+            "en": "What about restarts? The users do not like surprise restarts.",
+            "de": "Und was ist mit Neustarts? Die Benutzer mögen keine überraschenden Neustarts."
+          },
+          {
+            "speaker": "Ms. Berger",
+            "en": "I will set active hours and schedule the restart for the evening.",
+            "de": "Ich lege die Nutzungszeit fest und plane den Neustart für den Abend."
+          },
+          {
+            "speaker": "Mr. Lang",
+            "en": "Perfect. Please send me a short report on Friday.",
+            "de": "Sehr gut. Bitte schicken Sie mir am Freitag einen kurzen Bericht."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We must actualize the driver.",
+          "right": "We must update the driver.",
+          "note_de": "\"aktualisieren\" heißt \"update\". \"Actualize\" bedeutet \"verwirklichen\" und ist ein falscher Freund."
+        },
+        {
+          "wrong": "The computer restarts himself after the update.",
+          "right": "The computer restarts itself after the update.",
+          "note_de": "Computer sind im Englischen sächlich (\"it\"). Das Reflexivpronomen heißt daher \"itself\", nicht \"himself\"."
+        },
+        {
+          "wrong": "After the update, the printer works not.",
+          "right": "After the update, the printer does not work.",
+          "note_de": "Im Englischen verneint man mit \"do/does not\" vor dem Verb. Die deutsche Wortstellung \"funktioniert nicht\" ist hier falsch."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "How often does Microsoft usually release a feature update?",
+              "options": {
+                "A": "Once a week on Mondays",
+                "B": "Once every ten years",
+                "C": "About once a year",
+                "D": "Only after a hardware defect"
+              },
+              "answer": "C",
+              "why": "Feature updates normally come about once a year."
+            },
+            {
+              "q": "What is Patch Tuesday?",
+              "options": {
+                "A": "The monthly day for security updates",
+                "B": "A tool for repairing hard disks",
+                "C": "The yearly day for new hardware purchases",
+                "D": "A training day for administrators"
+              },
+              "answer": "A",
+              "why": "Microsoft usually publishes security updates on the second Tuesday of the month."
+            },
+            {
+              "q": "What does the option Roll Back Driver do?",
+              "options": {
+                "A": "It installs the newest driver again",
+                "B": "It restores the previous driver",
+                "C": "It deletes the device from the BIOS",
+                "D": "It copies the driver to a USB stick"
+              },
+              "answer": "B",
+              "why": "Roll Back Driver goes back to the earlier driver version."
+            },
+            {
+              "q": "Why do companies test updates on pilot PCs first?",
+              "options": {
+                "A": "To make the download much faster",
+                "B": "To give every user more disk space",
+                "C": "To avoid paying for software licenses",
+                "D": "To find errors before all users do"
+              },
+              "answer": "D",
+              "why": "A small test group shows problems early and protects the other PCs."
+            },
+            {
+              "q": "Which sign can show a driver problem in the Device Manager?",
+              "options": {
+                "A": "A green circle next to the device",
+                "B": "A yellow warning triangle next to the device",
+                "C": "A blue line under the device name",
+                "D": "A red star next to the folder"
+              },
+              "answer": "B",
+              "why": "A yellow triangle means that Windows has a problem with the device or its driver."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Fill in the gaps with words from the bank. Two words are extra.",
+          "bank": [
+            "feature update",
+            "driver",
+            "Windows Update",
+            "active hours",
+            "restart",
+            "quality update",
+            "pilot PC"
+          ],
+          "items": [
+            {
+              "text": "A ___ brings a new Windows version with new functions about once a year.",
+              "answer": "feature update"
+            },
+            {
+              "text": "A ___ is software that lets Windows work with a printer or a graphics card.",
+              "answer": "driver"
+            },
+            {
+              "text": "Open ___ in the Settings app to check for new updates.",
+              "answer": "Windows Update"
+            },
+            {
+              "text": "A technician sets ___ so that the PC does not restart during work time.",
+              "answer": "active hours"
+            },
+            {
+              "text": "Many updates need a ___ before they are finished.",
+              "answer": "restart"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for rolling back a driver in the correct order.",
+          "steps_in_order": [
+            "Open the Device Manager.",
+            "Right-click the device and open its properties.",
+            "Select the Driver tab.",
+            "Click Roll Back Driver and confirm.",
+            "Restart the PC and test the device."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A driver is software that ...",
+            "example": "A driver is software that lets Windows communicate with a device."
+          },
+          {
+            "phrase": "I think it is important to ...",
+            "example": "I think it is important to install security updates quickly."
+          },
+          {
+            "phrase": "The benefit of ... is ..., but the risk is ...",
+            "example": "The benefit of automatic updates is better security, but the risk is a surprise restart."
+          },
+          {
+            "phrase": "Before we ..., we should ...",
+            "example": "Before we update all PCs, we should test the update on a small group."
+          }
+        ],
+        "questions": [
+          "Should companies install every update immediately or wait a few days, and why?",
+          "Is it better to let Windows install drivers automatically or to download them from the manufacturer?",
+          "How can an administrator explain to a busy manager why a restart is necessary?",
+          "What problems can happen when a PC does not receive updates for a year?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a cumulative update and a feature update?",
+        "How does Windows Update for Business work?",
+        "When should a technician use a driver from the manufacturer's website?"
+      ],
+      "recap": [
+        "Updates close security holes and fix errors.",
+        "Quality updates come monthly and feature updates about once a year.",
+        "Drivers connect Windows with hardware and can be rolled back in the Device Manager.",
+        "Companies test updates on pilot PCs before the full rollout."
+      ],
+      "topics": [
+        "Updates and Drivers"
+      ],
+      "summary_de": "Du lernst, warum Updates und Treiber wichtig sind, welche Updatearten es gibt und wie Unternehmen Updates kontrolliert verteilen. Ein typischer Stolperstein: Ein neuer Treiber ist nicht automatisch besser, deshalb braucht man die Möglichkeit, ihn zurückzusetzen.",
+      "track_tasks": {
+        "FISI": "Explain how to roll out a monthly update to 100 company PCs safely.",
+        "FIAE": "Describe why a developer should keep Windows and drivers up to date on a build machine."
+      },
+      "related": [
+        {
+          "topic": "Updates and Drivers",
+          "keywords": "https://docs.google.com/document/d/1cP7BaPFs2q2fh_aZYHOL-hP1FVnC35aNI8o_nh-1s_M/edit",
+          "minilesson": "https://docs.google.com/document/d/1w-uZeFZOErXxSB3Q8RS0Le1sz32OZ7k7B7VejGZNLxg/edit",
+          "questions": "https://docs.google.com/document/d/1ozqqugp-IcIFLVReMSiSDWpFYJVJNDnuuICVTbWxb0U/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c3201d4128231c9e56c9"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Networking on Windows Clients",
+      "title_de": "Netzwerk auf Windows-Clients",
+      "minutes": 13,
+      "objectives": [
+        "Students can name the basic network settings of a Windows 11 client.",
+        "Students can use simple commands such as ipconfig and ping to test a connection.",
+        "Students can describe how a client joins a network, a domain or a VPN."
+      ],
+      "explanation": [
+        "A Windows client is a PC that uses services in a network, such as websites, printers and file shares. To communicate, it needs a network adapter (Ethernet or Wi-Fi) and a few settings: an IP address, a subnet mask, a default gateway and a DNS server. The default gateway is the router that sends traffic to other networks. DNS turns names such as example.com into IP addresses. Most clients get these settings automatically from a DHCP server. Printers and servers often have a fixed, static address.",
+        "In the Settings app, the page Network and internet shows the connection status and offers Wi-Fi, Ethernet, VPN and proxy options. Each network has a profile. Use Private for trusted networks and Public for cafes or hotels. The profile changes how strict the firewall is. In companies, PCs often join a domain, so that users sign in with a company account. A VPN creates a secure connection to the company network through the internet, for example for home office staff.",
+        "A few commands help to check a connection. `ipconfig` shows the IP address, and `ipconfig /all` shows more details, such as the MAC address and DNS servers. `ping 8.8.8.8` tests whether another device answers. `nslookup` asks a DNS server for the address of a name. `tracert` shows the route to a target. `ipconfig /flushdns` clears the DNS cache. An address that starts with 169.254 usually means that no DHCP server answered. A mapped network drive, created with `net use`, gives access to a shared folder on a server.",
+        "Example: Ms. Roth cannot open websites. Mr. Schulz from the help desk asks her to run `ping 8.8.8.8`. The ping works, but names do not open. This points to a DNS problem. After `ipconfig /flushdns`, the websites open again."
+      ],
+      "key_terms": [
+        {
+          "term": "IP address",
+          "de": "IP-Adresse",
+          "definition": "A number that identifies a device in a network.",
+          "example": "The laptop has the IP address 192.168.1.45."
+        },
+        {
+          "term": "subnet mask",
+          "de": "Subnetzmaske",
+          "definition": "A value that shows which part of an IP address belongs to the local network.",
+          "example": "The usual subnet mask in a small office is 255.255.255.0."
+        },
+        {
+          "term": "default gateway",
+          "de": "Standardgateway",
+          "definition": "The router that sends data to other networks, such as the internet.",
+          "example": "If the default gateway is wrong, the PC cannot reach the internet."
+        },
+        {
+          "term": "DNS",
+          "de": "DNS (Namensauflösung)",
+          "definition": "A service that translates host names into IP addresses.",
+          "example": "The DNS server could not find the name of the website."
+        },
+        {
+          "term": "DHCP",
+          "de": "DHCP (automatische Adressvergabe)",
+          "definition": "A service that gives IP addresses and other settings to clients automatically.",
+          "example": "The DHCP server gives every laptop a free address."
+        },
+        {
+          "term": "network adapter",
+          "de": "Netzwerkadapter",
+          "definition": "The hardware part that connects a computer to a network by cable or by radio.",
+          "example": "The Wi-Fi network adapter is switched off."
+        },
+        {
+          "term": "VPN",
+          "de": "VPN (virtuelles privates Netzwerk)",
+          "definition": "A secure connection to a private network through the internet.",
+          "example": "Staff in the home office use a VPN to reach the company files."
+        },
+        {
+          "term": "mapped drive",
+          "de": "Netzlaufwerk",
+          "definition": "A drive letter that points to a shared folder on another computer.",
+          "example": "The finance team uses the mapped drive Z: for their documents."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "assign a static IP address",
+          "de": "eine statische IP-Adresse zuweisen"
+        },
+        {
+          "en": "obtain an address automatically",
+          "de": "eine Adresse automatisch beziehen"
+        },
+        {
+          "en": "connect to a Wi-Fi network",
+          "de": "sich mit einem WLAN verbinden"
+        },
+        {
+          "en": "test the network connection",
+          "de": "die Netzwerkverbindung testen"
+        },
+        {
+          "en": "flush the DNS cache",
+          "de": "den DNS-Cache leeren"
+        },
+        {
+          "en": "renew the DHCP lease",
+          "de": "die DHCP-Lease erneuern"
+        },
+        {
+          "en": "map a network drive",
+          "de": "ein Netzlaufwerk verbinden"
+        },
+        {
+          "en": "join a company domain",
+          "de": "einer Firmendomäne beitreten"
+        },
+        {
+          "en": "set up a VPN connection",
+          "de": "eine VPN-Verbindung einrichten"
+        },
+        {
+          "en": "change the network profile",
+          "de": "das Netzwerkprofil ändern"
+        }
+      ],
+      "dialogue": {
+        "setting": "Mr. Schulz from the help desk helps Ms. Roth, who cannot open websites.",
+        "lines": [
+          {
+            "speaker": "Ms. Roth",
+            "en": "The internet does not work. No website opens.",
+            "de": "Das Internet funktioniert nicht. Keine Webseite öffnet sich."
+          },
+          {
+            "speaker": "Mr. Schulz",
+            "en": "Is the Wi-Fi connected? Please look at the icon in the taskbar.",
+            "de": "Ist das WLAN verbunden? Bitte schauen Sie auf das Symbol in der Taskleiste."
+          },
+          {
+            "speaker": "Ms. Roth",
+            "en": "Yes, it says Connected.",
+            "de": "Ja, dort steht „Verbunden“."
+          },
+          {
+            "speaker": "Mr. Schulz",
+            "en": "Please open the Terminal and type ipconfig. Which IP address do you see?",
+            "de": "Bitte öffnen Sie das Terminal und geben Sie ipconfig ein. Welche IP-Adresse sehen Sie?"
+          },
+          {
+            "speaker": "Ms. Roth",
+            "en": "It is 192.168.1.45.",
+            "de": "Es ist 192.168.1.45."
+          },
+          {
+            "speaker": "Mr. Schulz",
+            "en": "That is normal. Now type ping 8.8.8.8, please.",
+            "de": "Das ist normal. Geben Sie jetzt bitte ping 8.8.8.8 ein."
+          },
+          {
+            "speaker": "Ms. Roth",
+            "en": "I get replies, but the websites still do not open.",
+            "de": "Ich bekomme Antworten, aber die Webseiten öffnen sich trotzdem nicht."
+          },
+          {
+            "speaker": "Mr. Schulz",
+            "en": "Then the connection is fine, but DNS has a problem. Please type ipconfig /flushdns and try again.",
+            "de": "Dann ist die Verbindung in Ordnung, aber DNS hat ein Problem. Bitte geben Sie ipconfig /flushdns ein und versuchen Sie es noch einmal."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The laptop is connected with the Wi-Fi.",
+          "right": "The laptop is connected to the Wi-Fi.",
+          "note_de": "\"verbunden mit\" heißt bei Netzwerken \"connected to\". Die wörtliche Übersetzung \"with\" ist hier falsch."
+        },
+        {
+          "wrong": "Please control the IP address.",
+          "right": "Please check the IP address.",
+          "note_de": "\"kontrollieren\" im Sinne von \"prüfen\" heißt \"check\". \"Control\" bedeutet \"steuern\" oder \"beherrschen\"."
+        },
+        {
+          "wrong": "How long takes the ping?",
+          "right": "How long does the ping take?",
+          "note_de": "Im Englischen braucht die Frage das Hilfsverb \"does\". Die deutsche Wortstellung \"Wie lange dauert ...\" passt nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does the default gateway do?",
+              "options": {
+                "A": "It sends traffic to other networks",
+                "B": "It stores the passwords of users",
+                "C": "It translates names into numbers",
+                "D": "It prints documents for the team"
+              },
+              "answer": "A",
+              "why": "The default gateway is the router to other networks."
+            },
+            {
+              "q": "Which service gives IP addresses to clients automatically?",
+              "options": {
+                "A": "DNS",
+                "B": "DHCP",
+                "C": "SMTP",
+                "D": "HTTPS"
+              },
+              "answer": "B",
+              "why": "DHCP assigns IP addresses and related settings automatically."
+            },
+            {
+              "q": "An address that starts with 169.254 usually means that ...",
+              "options": {
+                "A": "the DNS cache is full",
+                "B": "the VPN is active",
+                "C": "the firewall blocks every single port",
+                "D": "the DHCP server did not answer"
+              },
+              "answer": "D",
+              "why": "Windows gives itself such an address when it gets no answer from a DHCP server."
+            },
+            {
+              "q": "Which command tests whether a remote computer answers?",
+              "options": {
+                "A": "ipconfig /release",
+                "B": "ipconfig /flushdns",
+                "C": "ping 192.168.1.1",
+                "D": "net user"
+              },
+              "answer": "C",
+              "why": "ping sends a test message and waits for a reply."
+            },
+            {
+              "q": "Why does a company use a VPN for home office staff?",
+              "options": {
+                "A": "To make the Wi-Fi signal stronger indoors",
+                "B": "To create a secure link to the office",
+                "C": "To give each user a faster printer",
+                "D": "To store daily backups on the disk"
+              },
+              "answer": "B",
+              "why": "A VPN encrypts the connection to the company network."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each command with its purpose.",
+          "pairs": [
+            {
+              "left": "ipconfig",
+              "right": "shows the IP configuration"
+            },
+            {
+              "left": "ping",
+              "right": "tests whether a device answers"
+            },
+            {
+              "left": "nslookup",
+              "right": "asks a DNS server for a name"
+            },
+            {
+              "left": "tracert",
+              "right": "shows the route to a destination"
+            },
+            {
+              "left": "ipconfig /flushdns",
+              "right": "clears the DNS cache"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "An IP address identifies a device in a network.",
+              "answer": true,
+              "why": "Each device in a network needs its own address."
+            },
+            {
+              "text": "A static IP address changes every time the PC starts.",
+              "answer": false,
+              "why": "A static address is fixed. A DHCP address can change."
+            },
+            {
+              "text": "The command ipconfig /all shows more details than ipconfig.",
+              "answer": true,
+              "why": "It also shows the MAC address and the DNS servers."
+            },
+            {
+              "text": "A Public network profile is meant for trusted networks such as the office.",
+              "answer": false,
+              "why": "Public is for unknown networks. Trusted networks use Private."
+            },
+            {
+              "text": "A mapped network drive gives access to a shared folder on a server.",
+              "answer": true,
+              "why": "It appears as a drive letter in File Explorer."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "DHCP is a service that ...",
+            "example": "DHCP is a service that gives IP addresses to computers automatically."
+          },
+          {
+            "phrase": "In my view, ... is better for ... than ...",
+            "example": "In my view, a static IP address is better for a printer than a changing address."
+          },
+          {
+            "phrase": "On the one hand, ... On the other hand, ...",
+            "example": "On the one hand, Wi-Fi is flexible. On the other hand, a cable is more stable."
+          },
+          {
+            "phrase": "My recommendation is to ...",
+            "example": "My recommendation is to test the connection with ping before we change any settings."
+          }
+        ],
+        "questions": [
+          "Is Wi-Fi or an Ethernet cable better for an office workstation, and why?",
+          "Which network problems can a help desk agent solve over the phone, and which need a visit?",
+          "What are the benefits and risks of a VPN for people who work from home?",
+          "How can someone explain DNS to a person who has no IT knowledge?"
+        ]
+      },
+      "ai_followups": [
+        "How does DNS work step by step?",
+        "What is the difference between ipconfig /release and ipconfig /renew?",
+        "What does the Windows Firewall do on a Public network?"
+      ],
+      "recap": [
+        "A client needs an IP address, a subnet mask, a default gateway and a DNS server.",
+        "DHCP assigns these settings automatically.",
+        "ipconfig, ping, nslookup and tracert help to find network problems.",
+        "A VPN connects remote users securely to the company network."
+      ],
+      "topics": [
+        "Networking on Windows Clients"
+      ],
+      "summary_de": "In dieser Lektion lernst du die wichtigsten Netzwerkeinstellungen eines Windows-Clients und einfache Befehle wie ipconfig und ping kennen. Ein typischer Stolperstein: Eine funktionierende Verbindung (Ping auf eine IP-Adresse) bedeutet nicht, dass auch DNS funktioniert.",
+      "track_tasks": {
+        "FISI": "Explain how to find out whether a user has a DNS problem or a cable problem.",
+        "FIAE": "Describe how a developer can test whether a local web server answers on the network."
+      },
+      "related": [
+        {
+          "topic": "Networking on Windows Clients",
+          "keywords": "https://docs.google.com/document/d/1hG2iVx983K7WdFR0JPXtCadCCyQJ0jHOSxIP-OmPq0c/edit",
+          "minilesson": "https://docs.google.com/document/d/18_-HRe0nqAR5oD_sYaADPctE7MxSfMY9DMEpceVwGlE/edit",
+          "questions": "https://docs.google.com/document/d/1JWwoYztOq0Yu8zhKPUqUf4P70OVOCcyfhIG6HEQVA6A/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c3461d4128231c9e843f"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Backup and Recovery",
+      "title_de": "Datensicherung und Wiederherstellung",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain why backups are important and name the 3-2-1 rule.",
+        "Students can name the Windows 11 tools for backup and recovery.",
+        "Students can describe how to restore files or a system after a problem."
+      ],
+      "explanation": [
+        "Data can be lost through a broken disk, a mistake, theft or ransomware. A backup is a copy of data that is stored in another place. Recovery means that the data and the system work again. A good plan follows the 3-2-1 rule: keep three copies of the data, on two different media, and one copy offsite. A backup is only useful if the restore works, so administrators test it regularly.",
+        "There are three common backup types. A full backup copies all selected data. An incremental backup copies only the changes since the last backup. A differential backup copies the changes since the last full backup. Windows 11 offers several tools. File History saves versions of personal folders to an external drive. The Windows Backup app and OneDrive folder backup can save folders such as Desktop, Documents and Pictures to the cloud. Companies usually use central backup software for servers and clients.",
+        "If Windows has a problem, the recovery tools help. A restore point is a saved state of system files, drivers and settings. System Restore (`rstrui`) can go back to a restore point. It does not delete personal documents. Reset this PC reinstalls Windows and lets the user choose between Keep my files and Remove everything. If Windows does not start, the Windows Recovery Environment (WinRE) opens. It offers Startup Repair, Safe Mode and a command prompt. A recovery drive on a USB stick helps when even WinRE is missing.",
+        "Example: The laptop of Mr. Brandt does not start after an update. The technician Ms. Kowalski opens WinRE and uses System Restore to go back to the restore point of the day before. Mr. Brandt's documents are safe because his Documents folder is synced with OneDrive."
+      ],
+      "key_terms": [
+        {
+          "term": "backup",
+          "de": "Datensicherung (Backup)",
+          "definition": "A copy of data that is stored in another place for the case of data loss.",
+          "example": "The backup runs every night at 11 p.m."
+        },
+        {
+          "term": "full backup",
+          "de": "Vollsicherung",
+          "definition": "A backup that copies all selected data.",
+          "example": "A full backup takes a long time but is easy to restore."
+        },
+        {
+          "term": "incremental backup",
+          "de": "inkrementelle Sicherung",
+          "definition": "A backup that copies only the data that changed since the last backup.",
+          "example": "The incremental backup needs little disk space."
+        },
+        {
+          "term": "File History",
+          "de": "Dateiversionsverlauf",
+          "definition": "A Windows feature that saves versions of personal files to another drive.",
+          "example": "File History saves a new version of the file every hour."
+        },
+        {
+          "term": "restore point",
+          "de": "Wiederherstellungspunkt",
+          "definition": "A saved state of the system that Windows can return to.",
+          "example": "Windows creates a restore point before a large update."
+        },
+        {
+          "term": "recovery drive",
+          "de": "Wiederherstellungslaufwerk",
+          "definition": "A USB stick that can start the PC and open the recovery tools.",
+          "example": "The technician keeps a recovery drive in the toolbox."
+        },
+        {
+          "term": "3-2-1 rule",
+          "de": "3-2-1-Regel",
+          "definition": "A backup rule: three copies, two media types, one copy offsite.",
+          "example": "The 3-2-1 rule protects data against fire and theft."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a full backup",
+          "de": "eine Vollsicherung erstellen"
+        },
+        {
+          "en": "schedule automatic backups",
+          "de": "automatische Sicherungen planen"
+        },
+        {
+          "en": "store a copy offsite",
+          "de": "eine Kopie extern lagern"
+        },
+        {
+          "en": "restore deleted files",
+          "de": "gelöschte Dateien wiederherstellen"
+        },
+        {
+          "en": "test the restore process",
+          "de": "den Wiederherstellungsprozess testen"
+        },
+        {
+          "en": "create a restore point",
+          "de": "einen Wiederherstellungspunkt erstellen"
+        },
+        {
+          "en": "turn on File History",
+          "de": "den Dateiversionsverlauf aktivieren"
+        },
+        {
+          "en": "reset the PC",
+          "de": "den PC zurücksetzen"
+        },
+        {
+          "en": "start in safe mode",
+          "de": "im abgesicherten Modus starten"
+        },
+        {
+          "en": "create a recovery drive",
+          "de": "ein Wiederherstellungslaufwerk erstellen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ms. Kowalski, a technician, helps Mr. Brandt, a small business owner. His laptop does not start after an update.",
+        "lines": [
+          {
+            "speaker": "Mr. Brandt",
+            "en": "My laptop does not start after the update. I am afraid that I lost my files.",
+            "de": "Mein Laptop startet nach dem Update nicht mehr. Ich habe Angst, dass ich meine Dateien verloren habe."
+          },
+          {
+            "speaker": "Ms. Kowalski",
+            "en": "Please do not worry. Do you have a backup?",
+            "de": "Bitte machen Sie sich keine Sorgen. Haben Sie eine Datensicherung?"
+          },
+          {
+            "speaker": "Mr. Brandt",
+            "en": "Our Documents folder is synced with OneDrive.",
+            "de": "Unser Ordner „Dokumente“ wird mit OneDrive synchronisiert."
+          },
+          {
+            "speaker": "Ms. Kowalski",
+            "en": "Good. Then your files are safe. First, I will start the recovery environment.",
+            "de": "Gut. Dann sind Ihre Dateien sicher. Zuerst starte ich die Wiederherstellungsumgebung."
+          },
+          {
+            "speaker": "Mr. Brandt",
+            "en": "What will you do there?",
+            "de": "Was werden Sie dort machen?"
+          },
+          {
+            "speaker": "Ms. Kowalski",
+            "en": "I will use System Restore to go back to the restore point from yesterday.",
+            "de": "Ich nutze die Systemwiederherstellung, um zum Wiederherstellungspunkt von gestern zurückzugehen."
+          },
+          {
+            "speaker": "Mr. Brandt",
+            "en": "Will I lose my documents?",
+            "de": "Verliere ich dann meine Dokumente?"
+          },
+          {
+            "speaker": "Ms. Kowalski",
+            "en": "No. System Restore changes system files and drivers, not personal files.",
+            "de": "Nein. Die Systemwiederherstellung ändert Systemdateien und Treiber, aber keine persönlichen Dateien."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I have made a backup from my files.",
+          "right": "I have made a backup of my files.",
+          "note_de": "\"Sicherung von\" heißt hier \"backup of\". \"From\" bedeutet die Herkunft und passt nicht."
+        },
+        {
+          "wrong": "The technician restaurated the files.",
+          "right": "The technician restored the files.",
+          "note_de": "\"wiederherstellen\" heißt \"restore\". \"Restaurieren\" ist im Englischen kein Wort für Daten; \"restaurate\" gibt es nicht."
+        },
+        {
+          "wrong": "I have not enough space for the backup.",
+          "right": "I do not have enough space for the backup.",
+          "note_de": "Im Englischen verneint man mit \"do not have\". Die Konstruktion \"have not enough\" ist eine Übertragung aus dem Deutschen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does the 3-2-1 rule recommend?",
+              "options": {
+                "A": "Two copies on three media, none offsite",
+                "B": "Three copies on two media, one offsite",
+                "C": "One copy on three media, two offsite",
+                "D": "Three copies on one disk, two offsite"
+              },
+              "answer": "B",
+              "why": "The rule is three copies, two different media and one copy offsite."
+            },
+            {
+              "q": "What does System Restore change?",
+              "options": {
+                "A": "The BIOS and firmware of the PC",
+                "B": "Only the files in the Documents folder",
+                "C": "Every single file on the hard disk",
+                "D": "Drivers, system files and settings"
+              },
+              "answer": "D",
+              "why": "System Restore returns system files, drivers and settings, not personal documents."
+            },
+            {
+              "q": "Which option reinstalls Windows and can keep personal files?",
+              "options": {
+                "A": "Use Disk Cleanup",
+                "B": "Start in safe mode",
+                "C": "Use Reset this PC",
+                "D": "Turn on File History"
+              },
+              "answer": "C",
+              "why": "Reset this PC offers Keep my files or Remove everything."
+            },
+            {
+              "q": "Which backup type copies the changes since the last full backup?",
+              "options": {
+                "A": "A full backup",
+                "B": "An incremental backup",
+                "C": "A differential backup",
+                "D": "A complete system image"
+              },
+              "answer": "C",
+              "why": "A differential backup compares with the last full backup."
+            },
+            {
+              "q": "Why should an administrator test a restore from time to time?",
+              "options": {
+                "A": "To be sure the backup really works",
+                "B": "To make the backup files much smaller",
+                "C": "To delete the oldest user accounts",
+                "D": "To increase the screen resolution"
+              },
+              "answer": "A",
+              "why": "A backup that cannot be restored is useless."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Fill in the gaps with words from the bank. Two words are extra.",
+          "bank": [
+            "backup",
+            "restore point",
+            "full backup",
+            "incremental backup",
+            "3-2-1 rule",
+            "File History",
+            "recovery drive"
+          ],
+          "items": [
+            {
+              "text": "A ___ is a copy of data that is stored in another place.",
+              "answer": "backup"
+            },
+            {
+              "text": "System Restore returns Windows to a ___ from an earlier day.",
+              "answer": "restore point"
+            },
+            {
+              "text": "A ___ copies all selected data, not only the changes.",
+              "answer": "full backup"
+            },
+            {
+              "text": "An ___ copies only the data that changed since the last backup.",
+              "answer": "incremental backup"
+            },
+            {
+              "text": "The ___ says: keep three copies on two media types and one copy offsite.",
+              "answer": "3-2-1 rule"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each tool with its purpose.",
+          "pairs": [
+            {
+              "left": "File History",
+              "right": "saves versions of personal files to another drive"
+            },
+            {
+              "left": "System Restore",
+              "right": "returns system files to an earlier state"
+            },
+            {
+              "left": "Reset this PC",
+              "right": "reinstalls Windows on the computer"
+            },
+            {
+              "left": "Recovery drive",
+              "right": "starts the PC when Windows does not start"
+            },
+            {
+              "left": "OneDrive folder backup",
+              "right": "syncs Desktop and Documents to the cloud"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Recovery means that ...",
+            "example": "Recovery means that we bring the system back to a working state."
+          },
+          {
+            "phrase": "In my experience, ...",
+            "example": "In my experience, users forget manual backups, so automatic backups are better."
+          },
+          {
+            "phrase": "The advantage of ... is that ..., but ...",
+            "example": "The advantage of cloud backup is that it works offsite, but restoring large data can take a long time."
+          },
+          {
+            "phrase": "I strongly recommend that ...",
+            "example": "I strongly recommend that every company tests its restore process twice a year."
+          }
+        ],
+        "questions": [
+          "Is a cloud backup or a backup on an external drive safer for a small company?",
+          "How often should a company test restoring its data, and why?",
+          "What are the advantages and disadvantages of Reset this PC compared with a clean install?",
+          "How can a technician calm a customer who thinks that all files are lost?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a full, an incremental and a differential backup?",
+        "How does OneDrive folder backup protect files?",
+        "What is a BitLocker recovery key, and where can an administrator find it?"
+      ],
+      "recap": [
+        "A backup is a copy in another place. Recovery brings data and system back.",
+        "The 3-2-1 rule means three copies, two media, one copy offsite.",
+        "File History, OneDrive, System Restore and Reset this PC are important Windows tools.",
+        "A restore test shows whether a backup really works."
+      ],
+      "topics": [
+        "Backup and Recovery"
+      ],
+      "summary_de": "Du lernst, warum Datensicherung wichtig ist, was die 3-2-1-Regel besagt und welche Windows-Werkzeuge bei Datenverlust oder Startproblemen helfen. Ein typischer Stolperstein: Die Systemwiederherstellung ist keine Datensicherung für persönliche Dateien.",
+      "track_tasks": {
+        "FISI": "Explain to a manager why a company needs the 3-2-1 rule and regular restore tests.",
+        "FIAE": "Describe how a developer can protect source code and project files against loss on a laptop."
+      },
+      "related": [
+        {
+          "topic": "Backup and Recovery",
+          "keywords": "https://docs.google.com/document/d/1-Thj0MghtKDg3gOi3D35U_DxuVuFuSZaB50qaeuuA7I/edit",
+          "minilesson": "https://docs.google.com/document/d/1cV-LUoPVpM7dPKYCq9vkwjMe-ZIFt3iqDCkNVxIFJ4I/edit",
+          "questions": "https://docs.google.com/document/d/1OMh7wnjFjJJrVoR5dIDmmR14uGYXugON3-zNaEV5HzE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c36c1d4128231c9ebd1b"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Troubleshooting Windows Clients",
+      "title_de": "Fehlersuche auf Windows-Clients",
+      "minutes": 13,
+      "objectives": [
+        "Students can describe a simple step-by-step troubleshooting method.",
+        "Students can name Windows tools and commands that help to find and repair problems.",
+        "Students can explain a problem and its solution to a user and write it in a ticket."
+      ],
+      "explanation": [
+        "Troubleshooting means finding the cause of a problem and fixing it. Good technicians work step by step. First, they ask questions: What happened? When did it start? What changed recently? Then they try to reproduce the problem and think about possible causes. They test one idea at a time, check the result and write down the solution in a ticket. If they cannot solve the problem, they escalate the ticket to a more experienced colleague.",
+        "Windows 11 has many tools for this work. The Event Viewer (`eventvwr.msc`) shows logs with information, warnings and errors from the system and from applications. The Reliability Monitor shows a timeline of crashes and failed updates. The Task Manager and the Resource Monitor show which program uses a lot of CPU, memory or disk. The built-in troubleshooters in the Settings app can fix common problems automatically. With Quick Assist, a technician can help a user remotely, after the user gives permission.",
+        "Some commands repair the system. They must run in a terminal window with administrator rights. The command `sfc /scannow` starts the System File Checker, which checks protected system files and repairs damaged ones. The command `DISM /Online /Cleanup-Image /RestoreHealth` repairs the Windows component store, which the System File Checker uses. The command `chkdsk` checks a disk for errors. If Windows crashes with a blue screen, the technician notes the stop code, for example CRITICAL_PROCESS_DIED, because it points to the reason.",
+        "Example: Mr. Becker has a blue screen after he installed a new graphics driver. The help desk agent Ms. Wagner reads the Event Viewer, sees errors from the display driver and rolls the driver back. Then the PC runs normally. She documents the cause and the solution in the ticket."
+      ],
+      "key_terms": [
+        {
+          "term": "troubleshooting",
+          "de": "Fehlersuche und Fehlerbehebung",
+          "definition": "The process of finding the reason for a problem and solving it.",
+          "example": "Troubleshooting is easier when the technician knows what changed."
+        },
+        {
+          "term": "root cause",
+          "de": "Ursache (Grundursache)",
+          "definition": "The real reason for a problem, not only its visible sign.",
+          "example": "The root cause of the slow PC was a defective disk."
+        },
+        {
+          "term": "Event Viewer",
+          "de": "Ereignisanzeige",
+          "definition": "A Windows tool that shows system and application messages.",
+          "example": "The Event Viewer shows an error at 8:15 a.m."
+        },
+        {
+          "term": "log",
+          "de": "Protokoll (Logdatei)",
+          "definition": "A record of events that a system or program writes automatically.",
+          "example": "The log shows when the service stopped."
+        },
+        {
+          "term": "Safe Mode",
+          "de": "abgesicherter Modus",
+          "definition": "A way to start Windows with only basic drivers and services.",
+          "example": "In Safe Mode, the graphics problem did not appear."
+        },
+        {
+          "term": "blue screen",
+          "de": "Bluescreen",
+          "definition": "A blue error screen that appears when Windows crashes badly.",
+          "example": "After the blue screen, the PC restarted by itself."
+        },
+        {
+          "term": "System File Checker",
+          "de": "Systemdateiprüfung (SFC)",
+          "definition": "A tool that checks protected system files and repairs damaged ones.",
+          "example": "The System File Checker replaced two damaged files."
+        },
+        {
+          "term": "ticket",
+          "de": "Ticket (Supportvorgang)",
+          "definition": "A record of a support request with all details and steps.",
+          "example": "The agent opens a ticket for every new problem."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "reproduce the problem",
+          "de": "das Problem nachstellen"
+        },
+        {
+          "en": "identify the root cause",
+          "de": "die Ursache ermitteln"
+        },
+        {
+          "en": "check the event logs",
+          "de": "die Ereignisprotokolle prüfen"
+        },
+        {
+          "en": "run the System File Checker",
+          "de": "die Systemdateiprüfung ausführen"
+        },
+        {
+          "en": "repair corrupted system files",
+          "de": "beschädigte Systemdateien reparieren"
+        },
+        {
+          "en": "check the disk for errors",
+          "de": "den Datenträger auf Fehler prüfen"
+        },
+        {
+          "en": "note the stop code",
+          "de": "den Stoppcode notieren"
+        },
+        {
+          "en": "connect via remote assistance",
+          "de": "sich per Fernunterstützung verbinden"
+        },
+        {
+          "en": "document the solution",
+          "de": "die Lösung dokumentieren"
+        },
+        {
+          "en": "escalate a ticket",
+          "de": "ein Ticket eskalieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ms. Wagner from the help desk talks to Mr. Becker, whose PC showed a blue screen.",
+        "lines": [
+          {
+            "speaker": "Mr. Becker",
+            "en": "My PC showed a blue screen this morning and then it restarted.",
+            "de": "Mein PC hat heute Morgen einen Bluescreen angezeigt und ist dann neu gestartet."
+          },
+          {
+            "speaker": "Ms. Wagner",
+            "en": "I am sorry to hear that. Did you see a stop code on the screen?",
+            "de": "Das tut mir leid. Haben Sie einen Stoppcode auf dem Bildschirm gesehen?"
+          },
+          {
+            "speaker": "Mr. Becker",
+            "en": "Yes. It said CRITICAL PROCESS DIED.",
+            "de": "Ja. Dort stand CRITICAL PROCESS DIED."
+          },
+          {
+            "speaker": "Ms. Wagner",
+            "en": "Thank you. Did you install anything new recently?",
+            "de": "Danke. Haben Sie in letzter Zeit etwas Neues installiert?"
+          },
+          {
+            "speaker": "Mr. Becker",
+            "en": "Yes, a new graphics driver yesterday.",
+            "de": "Ja, gestern einen neuen Grafiktreiber."
+          },
+          {
+            "speaker": "Ms. Wagner",
+            "en": "That may be the cause. I will check the Event Viewer and then roll back the driver.",
+            "de": "Das könnte die Ursache sein. Ich prüfe die Ereignisanzeige und setze dann den Treiber zurück."
+          },
+          {
+            "speaker": "Mr. Becker",
+            "en": "How long will it take?",
+            "de": "Wie lange wird das dauern?"
+          },
+          {
+            "speaker": "Ms. Wagner",
+            "en": "About 15 minutes. I will write everything in the ticket.",
+            "de": "Etwa 15 Minuten. Ich schreibe alles in das Ticket."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I have solved the problem yesterday.",
+          "right": "I solved the problem yesterday.",
+          "note_de": "Mit einer genauen Zeitangabe in der Vergangenheit (\"yesterday\") verwendet man das Simple Past, nicht das Present Perfect."
+        },
+        {
+          "wrong": "I did a mistake and deleted the file.",
+          "right": "I made a mistake and deleted the file.",
+          "note_de": "\"einen Fehler machen\" heißt \"make a mistake\". \"Do a mistake\" ist eine wörtliche Übersetzung."
+        },
+        {
+          "wrong": "We must search the error in the log.",
+          "right": "We must look for the error in the log.",
+          "note_de": "\"nach etwas suchen\" heißt \"search for\" oder \"look for\". Ohne \"for\" bedeutet \"search\" etwas anderes: den Ort durchsuchen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What should a technician do first with a vague problem report?",
+              "options": {
+                "A": "Reinstall Windows right away",
+                "B": "Replace the hard disk drive",
+                "C": "Delete the whole user profile",
+                "D": "Ask questions and collect details"
+              },
+              "answer": "D",
+              "why": "Good troubleshooting starts with questions about the symptoms and recent changes."
+            },
+            {
+              "q": "What does the command sfc /scannow do?",
+              "options": {
+                "A": "It tests the speed of the local network",
+                "B": "It checks and repairs system files",
+                "C": "It removes all old updates",
+                "D": "It formats the hard disk"
+              },
+              "answer": "B",
+              "why": "The System File Checker repairs damaged protected files."
+            },
+            {
+              "q": "Where can a technician find errors and warnings of the system?",
+              "options": {
+                "A": "In the Paint program",
+                "B": "In the Disk Cleanup tool",
+                "C": "In the Event Viewer",
+                "D": "In the Calculator app"
+              },
+              "answer": "C",
+              "why": "The Event Viewer shows the system logs."
+            },
+            {
+              "q": "What is Safe Mode useful for?",
+              "options": {
+                "A": "Making the PC run faster",
+                "B": "Increasing the memory size",
+                "C": "Changing the screen brightness",
+                "D": "Starting Windows with only basic drivers"
+              },
+              "answer": "D",
+              "why": "Safe Mode helps to find faults caused by drivers or programs."
+            },
+            {
+              "q": "Why should a technician change only one thing at a time?",
+              "options": {
+                "A": "To see which change solved the problem",
+                "B": "To save time on the phone",
+                "C": "To avoid using the Event Viewer",
+                "D": "To keep a user's password secret from others"
+              },
+              "answer": "A",
+              "why": "If several things change at once, the real solution stays unknown."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Fill in the gaps with words from the bank. Two words are extra.",
+          "bank": [
+            "Event Viewer",
+            "root cause",
+            "ticket",
+            "stop code",
+            "System File Checker",
+            "Safe Mode",
+            "log"
+          ],
+          "items": [
+            {
+              "text": "The technician opens the ___ to read the error messages of the system.",
+              "answer": "Event Viewer"
+            },
+            {
+              "text": "The ___ is the real reason for a problem, not only a sign of it.",
+              "answer": "root cause"
+            },
+            {
+              "text": "The help desk agent writes every step into the ___.",
+              "answer": "ticket"
+            },
+            {
+              "text": "A blue screen shows a ___ that helps to find the reason.",
+              "answer": "stop code"
+            },
+            {
+              "text": "The ___ checks protected system files and repairs damaged ones.",
+              "answer": "System File Checker"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the troubleshooting steps in the correct order.",
+          "steps_in_order": [
+            "Ask the user what happened and what changed.",
+            "Reproduce the problem.",
+            "Check the Event Viewer for related errors.",
+            "Apply one fix, for example repair the system files.",
+            "Test whether the problem is solved.",
+            "Document the solution in the ticket."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The first step is to ...",
+            "example": "The first step is to ask the user what happened before the error appeared."
+          },
+          {
+            "phrase": "I believe that ... is more important than ...",
+            "example": "I believe that good documentation is more important than a fast fix."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but ...",
+            "example": "The advantage of remote support is speed, but some hardware problems need a visit."
+          },
+          {
+            "phrase": "If the problem continues, I suggest ...",
+            "example": "If the problem continues, I suggest that we escalate the ticket."
+          }
+        ],
+        "questions": [
+          "What makes a good help desk agent in a stressful situation?",
+          "Is remote support better than a visit to the desk, and in which cases?",
+          "How detailed should the notes in a support ticket be, and why?",
+          "What are the risks of trying many fixes quickly without a plan?"
+        ]
+      },
+      "ai_followups": [
+        "How can a beginner read the Event Viewer?",
+        "What is the difference between sfc /scannow and DISM?",
+        "What can cause a blue screen in Windows 11?"
+      ],
+      "recap": [
+        "Good troubleshooting is a step-by-step process: ask, reproduce, test, fix, document.",
+        "The Event Viewer, Task Manager and Reliability Monitor show where the problem is.",
+        "sfc, DISM and chkdsk repair system files and disks.",
+        "A clear ticket helps colleagues and the user."
+      ],
+      "topics": [
+        "Troubleshooting Windows Clients"
+      ],
+      "summary_de": "Du lernst eine einfache Methode zur Fehlersuche und wichtige Werkzeuge wie Ereignisanzeige, SFC, DISM und den abgesicherten Modus. Ein typischer Stolperstein: Man ändert mehrere Dinge gleichzeitig und weiß danach nicht, was das Problem gelöst hat.",
+      "track_tasks": {
+        "FISI": "Explain how to troubleshoot a PC that starts very slowly.",
+        "FIAE": "Describe how a developer can use the Event Viewer to find out why an application crashes."
+      },
+      "related": [
+        {
+          "topic": "Troubleshooting Windows Clients",
+          "keywords": "https://docs.google.com/document/d/1wSmX856jaA0jlcuYajll0ce2CZ34n-fUl1SkYwYzwd4/edit",
+          "minilesson": "https://docs.google.com/document/d/1TG5xRgj58YM9HBvi68R4TbVItBFyfzhMkhctyH20vKc/edit",
+          "questions": "https://docs.google.com/document/d/1DC-2x5YAB9GQxkY5pa9xjeBvNbimgch2DZtjC2WZGwE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c3921d4128231c9ee669"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Security Features of Windows 11",
+      "title_de": "Sicherheitsfunktionen von Windows 11",
+      "minutes": 14,
+      "objectives": [
+        "Students can name the main built-in security features of Windows 11.",
+        "Students can explain what BitLocker, the firewall, Windows Hello and Defender do.",
+        "Students can report a security status and recommend improvements to a manager."
+      ],
+      "explanation": [
+        "Windows 11 has many security features, and most of them are switched on by default. The Windows Security app is the central place for them. It shows the status of virus and threat protection, the firewall, device security, app and browser control and account protection. Microsoft Defender Antivirus protects the PC in real time against malware and scans files in the background. SmartScreen warns users about dangerous websites and downloads. The Microsoft Defender Firewall blocks unwanted network traffic according to rules.",
+        "Other features protect the device itself. The TPM chip and Secure Boot protect the start of the system. BitLocker encrypts a drive, so that thieves cannot read the data of a lost laptop. Pro and higher editions offer BitLocker, and many devices have a simpler device encryption. Administrators must save the recovery key in a safe place, for example in the company directory. Windows Hello lets users sign in with a PIN, a fingerprint or a face scan. Memory integrity (part of core isolation) helps to protect the core of the system from attacks. Controlled folder access helps against ransomware, which encrypts files and asks for money.",
+        "Technology is only one part of security. Good practice includes installing updates quickly, working with standard accounts, using multi-factor authentication, keeping backups and never switching off the antivirus without a good reason. Users also need training, because many attacks start with a phishing email. In companies, Group Policy or Microsoft Intune can apply security settings to many PCs at the same time.",
+        "Technicians often have to report on security. A short report names the result, the risk and a recommendation. Example: Nina checks 30 new laptops. All have Defender and the firewall switched on, and all drives are encrypted. Two laptops have memory integrity turned off because of an old driver. She tells her manager the result and recommends a driver update this week."
+      ],
+      "key_terms": [
+        {
+          "term": "Windows Security",
+          "de": "Windows-Sicherheit (App)",
+          "definition": "The Windows app that shows and controls the main security settings.",
+          "example": "The Windows Security app shows a warning in yellow."
+        },
+        {
+          "term": "Defender Antivirus",
+          "de": "Defender Antivirus (Virenschutz von Microsoft)",
+          "definition": "The built-in Windows program that finds and removes malware.",
+          "example": "Defender Antivirus found a harmful file in the download folder."
+        },
+        {
+          "term": "firewall",
+          "de": "Firewall",
+          "definition": "A security function that allows or blocks network traffic according to rules.",
+          "example": "The firewall blocks connections from unknown programs."
+        },
+        {
+          "term": "BitLocker",
+          "de": "BitLocker (Laufwerksverschlüsselung)",
+          "definition": "A Windows feature that encrypts a whole drive.",
+          "example": "BitLocker protects the data if the laptop is stolen."
+        },
+        {
+          "term": "Windows Hello",
+          "de": "Windows Hello (Anmeldung mit PIN oder Biometrie)",
+          "definition": "A sign-in method with a PIN, a fingerprint or a face scan.",
+          "example": "With Windows Hello, the user signs in with a fingerprint."
+        },
+        {
+          "term": "SmartScreen",
+          "de": "SmartScreen (Schutz vor gefährlichen Webseiten und Downloads)",
+          "definition": "A filter that warns about dangerous websites and downloads.",
+          "example": "SmartScreen blocked the download of an unknown program."
+        },
+        {
+          "term": "ransomware",
+          "de": "Ransomware (Erpressungstrojaner)",
+          "definition": "Malware that encrypts files and demands money for the key.",
+          "example": "The company lost no data after the ransomware attack because it had a backup."
+        },
+        {
+          "term": "multi-factor authentication",
+          "de": "Multifaktor-Authentifizierung",
+          "definition": "A sign-in that needs two or more proofs, such as a password and a code.",
+          "example": "Multi-factor authentication stops most stolen-password attacks."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "turn on real-time protection",
+          "de": "den Echtzeitschutz aktivieren"
+        },
+        {
+          "en": "run a full virus scan",
+          "de": "einen vollständigen Virenscan ausführen"
+        },
+        {
+          "en": "enable drive encryption",
+          "de": "die Laufwerksverschlüsselung aktivieren"
+        },
+        {
+          "en": "save the recovery key",
+          "de": "den Wiederherstellungsschlüssel speichern"
+        },
+        {
+          "en": "block incoming connections",
+          "de": "eingehende Verbindungen blockieren"
+        },
+        {
+          "en": "create a firewall rule",
+          "de": "eine Firewall-Regel erstellen"
+        },
+        {
+          "en": "set up Windows Hello",
+          "de": "Windows Hello einrichten"
+        },
+        {
+          "en": "enable multi-factor authentication",
+          "de": "die Multifaktor-Authentifizierung aktivieren"
+        },
+        {
+          "en": "protect against ransomware",
+          "de": "vor Ransomware schützen"
+        },
+        {
+          "en": "review the security status",
+          "de": "den Sicherheitsstatus überprüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina, an administrator, reports to her manager, Mr. Hartmann, about the security of 30 new laptops.",
+        "lines": [
+          {
+            "speaker": "Mr. Hartmann",
+            "en": "Nina, how secure are the new laptops?",
+            "de": "Nina, wie sicher sind die neuen Laptops?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Quite secure. Defender Antivirus and the firewall are on, and all drives are encrypted with BitLocker.",
+            "de": "Ziemlich sicher. Defender Antivirus und die Firewall sind aktiv, und alle Laufwerke sind mit BitLocker verschlüsselt."
+          },
+          {
+            "speaker": "Mr. Hartmann",
+            "en": "Where are the recovery keys stored?",
+            "de": "Wo werden die Wiederherstellungsschlüssel gespeichert?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "In our central directory. I checked that every laptop has a saved key.",
+            "de": "In unserem zentralen Verzeichnis. Ich habe geprüft, dass für jeden Laptop ein Schlüssel gespeichert ist."
+          },
+          {
+            "speaker": "Mr. Hartmann",
+            "en": "Can the users turn off the antivirus?",
+            "de": "Können die Benutzer den Virenschutz ausschalten?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "No. They are standard users, and Group Policy protects the settings.",
+            "de": "Nein. Sie sind Standardbenutzer, und die Gruppenrichtlinie schützt die Einstellungen."
+          },
+          {
+            "speaker": "Mr. Hartmann",
+            "en": "Do you see any risks?",
+            "de": "Sehen Sie irgendwelche Risiken?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Yes. On two laptops, memory integrity is off because of an old driver. I recommend that we update the driver this week.",
+            "de": "Ja. Bei zwei Laptops ist die Speicherintegrität wegen eines alten Treibers ausgeschaltet. Ich empfehle, den Treiber noch diese Woche zu aktualisieren."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The antivirus program protects the computer for viruses.",
+          "right": "The antivirus program protects the computer from viruses.",
+          "note_de": "\"schützen vor\" heißt \"protect from\" oder \"protect against\". \"For\" ist hier falsch."
+        },
+        {
+          "wrong": "The user clicked a link and was infected from a virus.",
+          "right": "The user clicked a link and was infected with a virus.",
+          "note_de": "\"infiziert mit\" heißt \"infected with\". \"From\" passt nicht zu dieser Konstruktion."
+        },
+        {
+          "wrong": "I recommend you to enable BitLocker.",
+          "right": "I recommend that you enable BitLocker.",
+          "note_de": "Nach \"recommend\" steht kein Objekt mit \"to\". Richtig sind \"recommend that ...\" oder \"recommend enabling ...\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does BitLocker protect?",
+              "options": {
+                "A": "Emails in the inbox of a user",
+                "B": "The Wi-Fi password of a guest",
+                "C": "The screen from bright sunlight",
+                "D": "Data on a lost or stolen drive"
+              },
+              "answer": "D",
+              "why": "BitLocker encrypts the drive, so that others cannot read the data."
+            },
+            {
+              "q": "What is the main job of a firewall?",
+              "options": {
+                "A": "To encrypt every file on the PC",
+                "B": "To control network traffic by rules",
+                "C": "To install updates at night",
+                "D": "To create daily restore points"
+              },
+              "answer": "B",
+              "why": "A firewall allows or blocks connections."
+            },
+            {
+              "q": "Which feature helps to protect files against ransomware?",
+              "options": {
+                "A": "Controlled folder access",
+                "B": "Night light mode",
+                "C": "Focus assist mode",
+                "D": "Storage Sense cleanup"
+              },
+              "answer": "A",
+              "why": "Controlled folder access blocks unknown programs from changing protected folders."
+            },
+            {
+              "q": "Why is multi-factor authentication safer than a password alone?",
+              "options": {
+                "A": "It stores all passwords in the BIOS",
+                "B": "It blocks all emails from outside the company",
+                "C": "An attacker needs more than the password",
+                "D": "It gives users administrator rights"
+              },
+              "answer": "C",
+              "why": "A stolen password is not enough to sign in."
+            },
+            {
+              "q": "What should an administrator do with a BitLocker recovery key?",
+              "options": {
+                "A": "Print it and stick it on the laptop",
+                "B": "Send it to all users by email",
+                "C": "Store it safely in a central place",
+                "D": "Delete it after the encryption"
+              },
+              "answer": "C",
+              "why": "The key is needed if the user cannot unlock the drive, so it must be stored safely."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each security feature with its job.",
+          "pairs": [
+            {
+              "left": "Defender Antivirus",
+              "right": "finds and removes malware"
+            },
+            {
+              "left": "Firewall",
+              "right": "blocks unwanted network traffic"
+            },
+            {
+              "left": "BitLocker",
+              "right": "encrypts the data on a drive"
+            },
+            {
+              "left": "Windows Hello",
+              "right": "signs in with a PIN, fingerprint or face"
+            },
+            {
+              "left": "SmartScreen",
+              "right": "warns about dangerous websites and downloads"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for turning on BitLocker in the correct order.",
+          "steps_in_order": [
+            "Open the BitLocker settings for the drive.",
+            "Select Turn on BitLocker.",
+            "Save the recovery key in a safe place.",
+            "Choose how much of the drive to encrypt.",
+            "Restart the PC and let the encryption finish."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "BitLocker is a feature that ...",
+            "example": "BitLocker is a feature that encrypts the data on a drive."
+          },
+          {
+            "phrase": "I am convinced that ...",
+            "example": "I am convinced that user training is as important as technical protection."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of Windows Hello is convenience, but the disadvantage is that not every PC has the hardware."
+          },
+          {
+            "phrase": "Based on the results, I recommend ...",
+            "example": "Based on the results, I recommend that we encrypt all laptops this month."
+          }
+        ],
+        "questions": [
+          "Is a built-in antivirus program enough for a company, or are more tools needed?",
+          "What are the advantages and disadvantages of encrypting all company laptops?",
+          "How can a technician convince a manager to buy new devices for security reasons?",
+          "Which is the bigger security risk in a company, technology or people, and why?"
+        ]
+      },
+      "ai_followups": [
+        "How does BitLocker use the TPM chip?",
+        "What is the difference between Windows Hello and a normal password?",
+        "How does SmartScreen protect users from dangerous downloads?"
+      ],
+      "recap": [
+        "Windows Security, Defender and the firewall protect Windows 11 by default.",
+        "BitLocker and the TPM protect data on lost devices.",
+        "Windows Hello and multi-factor authentication make sign-in safer.",
+        "A good security report names the result, the risk and a recommendation."
+      ],
+      "topics": [
+        "Security Features of Windows 11"
+      ],
+      "summary_de": "In dieser Lektion lernst du die wichtigsten Sicherheitsfunktionen von Windows 11 kennen, zum Beispiel Defender, Firewall, BitLocker und Windows Hello, und übst einen kurzen Sicherheitsbericht. Ein typischer Stolperstein: Der BitLocker-Wiederherstellungsschlüssel muss sicher gespeichert werden, sonst sind die Daten bei einem Problem nicht mehr erreichbar.",
+      "track_tasks": {
+        "FISI": "Give a short report to a manager about the security status of 30 new laptops.",
+        "FIAE": "Recommend three security settings that protect a developer laptop with source code."
+      },
+      "related": [
+        {
+          "topic": "Security Features of Windows 11",
+          "keywords": "https://docs.google.com/document/d/13Cj2AXz4EbB-Zv7AahoY_N5vWt4dcGOfRpzwNY0nr1c/edit",
+          "minilesson": "https://docs.google.com/document/d/1lH3b9zwEpEZE8wOb0FQJ6ymHfwP7E7E0IwbTnYFmEuQ/edit",
+          "questions": "https://docs.google.com/document/d/1fJahBzfuIjgCP2LQOdg2iMJgo4A-mHPS_W0VwHOvBGo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c3b9bb6d6ca5fe40b539"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which hardware feature does Windows 11 require for its security functions?",
+      "options": {
+        "A": "A built-in optical disc drive",
+        "B": "A TPM 2.0 security chip",
+        "C": "A touch screen display",
+        "D": "A second hard disk"
+      },
+      "answer": "B",
+      "why": "Windows 11 needs a TPM 2.0 chip."
+    },
+    {
+      "q": "A technician wants to see which program uses the most memory. Which tool is best?",
+      "options": {
+        "A": "The Registry Editor tool",
+        "B": "The Group Policy Editor",
+        "C": "The Task Manager window",
+        "D": "The Disk Management console"
+      },
+      "answer": "C",
+      "why": "The Task Manager shows CPU, memory and disk use per process."
+    },
+    {
+      "q": "Which rule fits the principle of least privilege?",
+      "options": {
+        "A": "Users get only the rights they need",
+        "B": "All employees get administrator rights",
+        "C": "Every user shares one password",
+        "D": "Managers can open all folders"
+      },
+      "answer": "A",
+      "why": "Least privilege means the minimum rights for the job."
+    },
+    {
+      "q": "What is a feature update?",
+      "options": {
+        "A": "A small fix for one single driver",
+        "B": "A monthly security patch for all apps",
+        "C": "A weekly virus definition",
+        "D": "A larger update with a new Windows version"
+      },
+      "answer": "D",
+      "why": "A feature update brings new functions and a new version."
+    },
+    {
+      "q": "A PC can ping 8.8.8.8, but no website opens. What is the most likely problem?",
+      "options": {
+        "A": "A DNS problem",
+        "B": "A broken network cable",
+        "C": "A full hard disk",
+        "D": "A wrong keyboard layout"
+      },
+      "answer": "A",
+      "why": "The connection works, but names are not translated into addresses."
+    },
+    {
+      "q": "Which tool brings Windows back to an earlier system state?",
+      "options": {
+        "A": "Disk Cleanup",
+        "B": "System Restore",
+        "C": "Task Manager",
+        "D": "Device Manager console"
+      },
+      "answer": "B",
+      "why": "System Restore uses restore points."
+    },
+    {
+      "q": "Which command checks and repairs protected system files?",
+      "options": {
+        "A": "ipconfig /all",
+        "B": "ping 127.0.0.1",
+        "C": "sfc /scannow",
+        "D": "net user"
+      },
+      "answer": "C",
+      "why": "sfc /scannow starts the System File Checker."
+    },
+    {
+      "q": "What is ransomware?",
+      "options": {
+        "A": "Software that makes the PC much faster",
+        "B": "A tool that makes backups",
+        "C": "A firewall rule for guests",
+        "D": "Malware that encrypts files and demands money"
+      },
+      "answer": "D",
+      "why": "Ransomware blocks access to data until a payment is made."
+    },
+    {
+      "q": "Which step belongs before a major Windows upgrade?",
+      "options": {
+        "A": "Delete all restore points",
+        "B": "Back up the important data",
+        "C": "Turn off the firewall for good",
+        "D": "Remove the network adapter"
+      },
+      "answer": "B",
+      "why": "A backup protects data in case the upgrade fails."
+    },
+    {
+      "q": "Why do administrators test updates on pilot PCs?",
+      "options": {
+        "A": "To find problems early on a few PCs",
+        "B": "To make Windows Update free",
+        "C": "To remove the need for restarts",
+        "D": "To switch off Secure Boot"
+      },
+      "answer": "A",
+      "why": "A small test group protects the other PCs from faulty updates."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a Windows 11 rollout to a manager",
+    "situation": "A company wants to move 30 laptops to Windows 11. Give a two-minute explanation to a manager who has no IT knowledge.",
+    "points": [
+      "Say which requirements the laptops must meet and how you upgrade them.",
+      "Explain which user accounts and permissions the employees get.",
+      "Describe how updates, drivers and backups are handled.",
+      "Name the most important security features that you switch on.",
+      "Finish with one risk and one clear recommendation."
+    ],
+    "starters": [
+      "First, I will check that ...",
+      "After the upgrade, every employee will ...",
+      "To keep the PCs secure, we will ...",
+      "My recommendation is that we ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "operating system",
+      "de": "Betriebssystem"
+    },
+    {
+      "term": "system requirements",
+      "de": "Systemanforderungen"
+    },
+    {
+      "term": "TPM",
+      "de": "TPM (Sicherheitschip)"
+    },
+    {
+      "term": "in-place upgrade",
+      "de": "In-Place-Upgrade"
+    },
+    {
+      "term": "clean install",
+      "de": "Neuinstallation"
+    },
+    {
+      "term": "Control Panel",
+      "de": "Systemsteuerung"
+    },
+    {
+      "term": "Device Manager",
+      "de": "Geräte-Manager"
+    },
+    {
+      "term": "Task Manager",
+      "de": "Task-Manager"
+    },
+    {
+      "term": "registry",
+      "de": "Registrierungsdatenbank (Registry)"
+    },
+    {
+      "term": "Group Policy",
+      "de": "Gruppenrichtlinie"
+    },
+    {
+      "term": "standard user",
+      "de": "Standardbenutzer"
+    },
+    {
+      "term": "administrator",
+      "de": "Administrator"
+    },
+    {
+      "term": "User Account Control (UAC)",
+      "de": "Benutzerkontensteuerung"
+    },
+    {
+      "term": "least privilege",
+      "de": "Prinzip der minimalen Rechte"
+    },
+    {
+      "term": "permission",
+      "de": "Berechtigung"
+    },
+    {
+      "term": "quality update",
+      "de": "Qualitätsupdate"
+    },
+    {
+      "term": "feature update",
+      "de": "Funktionsupdate"
+    },
+    {
+      "term": "driver",
+      "de": "Treiber"
+    },
+    {
+      "term": "default gateway",
+      "de": "Standardgateway"
+    },
+    {
+      "term": "DHCP",
+      "de": "DHCP (automatische Adressvergabe)"
+    },
+    {
+      "term": "DNS",
+      "de": "DNS (Namensauflösung)"
+    },
+    {
+      "term": "VPN",
+      "de": "VPN (virtuelles privates Netzwerk)"
+    },
+    {
+      "term": "backup",
+      "de": "Datensicherung"
+    },
+    {
+      "term": "restore point",
+      "de": "Wiederherstellungspunkt"
+    },
+    {
+      "term": "Event Viewer",
+      "de": "Ereignisanzeige"
+    },
+    {
+      "term": "root cause",
+      "de": "Ursache"
+    },
+    {
+      "term": "BitLocker",
+      "de": "BitLocker (Laufwerksverschlüsselung)"
+    },
+    {
+      "term": "ransomware",
+      "de": "Ransomware (Erpressungstrojaner)"
+    }
+  ],
+  "links": [
+    {
+      "title": "Microsoft Learn: Windows documentation",
+      "url": "https://learn.microsoft.com/en-us/windows/",
+      "note": "Official free documentation for Windows client deployment, management and security."
+    },
+    {
+      "title": "Microsoft Support: Windows",
+      "url": "https://support.microsoft.com/windows",
+      "note": "Official help articles for Windows 11 settings, updates and troubleshooting."
+    },
+    {
+      "title": "BSI: Federal Office for Information Security",
+      "url": "https://www.bsi.bund.de/",
+      "note": "German security recommendations for users and administrators; search for the topic Windows."
+    }
+  ],
+  "next_topics": [
+    "Microsoft Intune and device management",
+    "PowerShell basics for administrators",
+    "Active Directory and Group Policy"
+  ]
+}

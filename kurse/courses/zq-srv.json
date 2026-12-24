@@ -1,0 +1,3001 @@
+{
+ "format": "itenglish-course-v2",
+ "id": "zq-srv",
+ "topic": "Server Administration",
+ "topic_de": "Serveradministration",
+ "lernfeld": "ZQ-SRV",
+ "level": "A2-B1",
+ "license": "CC BY-NC 4.0",
+ "author": "Englischtrainer Online",
+ "intro": {
+  "summary": "This course explains the basics of server administration in simple English. You learn about server roles, installation, virtualization, DNS and DHCP, file and print services, users and groups, backup and monitoring, and remote administration. Each lesson combines vocabulary, workplace dialogues, exercises and speaking practice.",
+  "goals": [
+   "Explain server roles, hardware and virtualization in simple English.",
+   "Describe typical administration tasks such as installation, user management and backup.",
+   "Talk about problems, risks and recommendations with colleagues and customers."
+  ],
+  "minutes": 99
+ },
+ "lessons": [
+  {
+   "id": "L1",
+   "title": "Server Roles and Server Hardware",
+   "title_de": "Serverrollen und Server-Hardware",
+   "minutes": 12,
+   "objectives": [
+    "Students can explain what a server is and name four common server roles.",
+    "Students can describe the main hardware parts of a server.",
+    "Students can explain why redundancy protects a company from downtime."
+   ],
+   "explanation": [
+    "A server is a computer that offers a service to other computers, called clients. A client can be a laptop, a phone or a printer. The server waits for requests and sends back an answer. For example, a web server sends a web page to your browser.",
+    "A server role describes the job of a server. Common roles are file server, print server, web server, mail server, database server, DNS server and DHCP server. One physical computer can have one role or several roles. In a small office, one server often does many jobs. In a large company, each role usually runs on its own server, because this is safer and easier to manage.",
+    "Server hardware is built for continuous operation. A server has a strong CPU, a lot of RAM and fast disks. Many servers are rack servers. They are flat and sit in a metal cabinet called a rack in the server room. A server also has special parts, for example ECC memory, which finds and corrects memory errors.",
+    "Servers must run day and night, so companies use redundancy. This means that important parts exist twice. A server often has two power supply units, and its disks work together in a RAID. If one part fails, the server keeps running. Many parts are hot-swap parts, so a technician can replace them while the server is on.",
+    "Example: A small company with 20 employees needs a file server. Tom, the system administrator, chooses a rack server with 64 GB of RAM, four disks in a RAID and two power supplies. He also connects the server to a UPS. Now a short power cut does not stop the work in the office."
+   ],
+   "key_terms": [
+    {
+     "term": "server",
+     "de": "Server",
+     "definition": "A server is a computer that provides a service to other computers.",
+     "example": "The company has a new server for its customer data."
+    },
+    {
+     "term": "server role",
+     "de": "Serverrolle",
+     "definition": "A server role is the main job that a server does in the network.",
+     "example": "The file server role lets users save documents centrally."
+    },
+    {
+     "term": "rack",
+     "de": "Serverschrank (Rack)",
+     "definition": "A rack is a metal cabinet that holds servers and network devices.",
+     "example": "The technician mounts the new server in the rack."
+    },
+    {
+     "term": "redundancy",
+     "de": "Redundanz",
+     "definition": "Redundancy means that important parts exist twice, so one can take over if the other fails.",
+     "example": "Redundancy keeps the server online when a power supply fails."
+    },
+    {
+     "term": "RAID",
+     "de": "RAID (Festplattenverbund)",
+     "definition": "A RAID combines several disks to get more speed, more safety or both.",
+     "example": "The server uses a RAID, so one broken disk does not delete any data."
+    },
+    {
+     "term": "hot-swap",
+     "de": "im laufenden Betrieb austauschbar",
+     "definition": "A hot-swap part can be removed and replaced while the server is running.",
+     "example": "The disks are hot-swap, so we do not need to shut down the server."
+    },
+    {
+     "term": "uninterruptible power supply",
+     "de": "unterbrechungsfreie Stromversorgung (USV)",
+     "definition": "This device uses a battery to keep devices running for a short time during a power cut.",
+     "example": "The uninterruptible power supply gives the server ten minutes of power."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "assign a server role",
+     "de": "eine Serverrolle zuweisen"
+    },
+    {
+     "en": "install a rack server",
+     "de": "einen Rackserver einbauen"
+    },
+    {
+     "en": "replace a failed disk",
+     "de": "eine defekte Festplatte austauschen"
+    },
+    {
+     "en": "add more memory",
+     "de": "mehr Arbeitsspeicher einbauen"
+    },
+    {
+     "en": "check the power supply",
+     "de": "das Netzteil prüfen"
+    },
+    {
+     "en": "build in hardware redundancy",
+     "de": "Hardware-Redundanz einplanen"
+    },
+    {
+     "en": "size a server correctly",
+     "de": "einen Server richtig dimensionieren"
+    },
+    {
+     "en": "monitor CPU load",
+     "de": "die CPU-Auslastung überwachen"
+    },
+    {
+     "en": "protect servers from power loss",
+     "de": "Server vor Stromausfall schützen"
+    },
+    {
+     "en": "host a web service",
+     "de": "einen Webdienst bereitstellen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Tom, a system administrator, shows the server room to Lena, a new colleague.",
+    "lines": [
+     {
+      "speaker": "Tom",
+      "en": "This is our main server. It has the file server role and the print server role.",
+      "de": "Das ist unser Hauptserver. Er hat die Rolle Dateiserver und die Rolle Druckserver."
+     },
+     {
+      "speaker": "Lena",
+      "en": "Why does one server do two jobs?",
+      "de": "Warum erledigt ein Server zwei Aufgaben?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "We are a small company, so one strong server is enough for now.",
+      "de": "Wir sind eine kleine Firma, deshalb reicht vorerst ein starker Server."
+     },
+     {
+      "speaker": "Lena",
+      "en": "What happens if a disk breaks?",
+      "de": "Was passiert, wenn eine Festplatte ausfällt?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "Nothing. The disks work in a RAID, and they are hot-swap. I can replace a broken disk while the server is running.",
+      "de": "Nichts. Die Festplatten arbeiten in einem RAID und sind Hot-Swap-fähig. Ich kann eine defekte Platte im laufenden Betrieb austauschen."
+     },
+     {
+      "speaker": "Lena",
+      "en": "And if the power goes out?",
+      "de": "Und wenn der Strom ausfällt?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "The UPS gives us about ten minutes. Then the server shuts down safely.",
+      "de": "Die USV hält etwa zehn Minuten durch. Danach fährt der Server sicher herunter."
+     },
+     {
+      "speaker": "Lena",
+      "en": "That is a good setup. I will write it in the documentation.",
+      "de": "Das ist ein gutes Konzept. Ich schreibe es in die Dokumentation."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The disk is full, also we need a new one.",
+     "right": "The disk is full, so we need a new one.",
+     "note_de": "Falscher Freund: Das deutsche „also“ bedeutet „deshalb“ oder „folglich“. Das englische „also“ heißt „auch“. Für „deshalb“ sagt man so oder therefore."
+    },
+    {
+     "wrong": "The server runs since Monday.",
+     "right": "The server has been running since Monday.",
+     "note_de": "Bei „seit“ mit einer Zeitspanne, die bis jetzt dauert, braucht Englisch das Present Perfect (has been running), nicht das Präsens."
+    },
+    {
+     "wrong": "I become an error message from the server.",
+     "right": "I get an error message from the server.",
+     "note_de": "Falscher Freund: „to become“ heißt „werden“, nicht „bekommen“. „Bekommen“ heißt „to get“ oder „to receive“."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is a server?",
+       "options": {
+        "A": "A device that only stores private photos at home",
+        "B": "A program that is used to write office letters",
+        "C": "A computer that gives a service to other computers",
+        "D": "A cable that connects a screen and a keyboard to a computer"
+       },
+       "answer": "C",
+       "why": "A server provides services to clients."
+      },
+      {
+       "q": "What does a file server do?",
+       "options": {
+        "A": "It stores documents for many users in one place",
+        "B": "It translates web names into IP addresses",
+        "C": "It prints documents for all people who work in the network",
+        "D": "It sends emails to customers around the world"
+       },
+       "answer": "A",
+       "why": "A file server stores files centrally."
+      },
+      {
+       "q": "What is a rack?",
+       "options": {
+        "A": "A special program that protects a server",
+        "B": "A metal cabinet for servers and network devices",
+        "C": "A cable that gives a server more power",
+        "D": "A disk that saves a copy of all data"
+       },
+       "answer": "B",
+       "why": "Servers are mounted in a rack."
+      },
+      {
+       "q": "Why do servers often have two power supplies?",
+       "options": {
+        "A": "Two power supplies make the screen much brighter",
+        "B": "The server then needs much less electricity than before each day",
+        "C": "A second one is needed to install the software",
+        "D": "If one fails, the other one keeps the server running"
+       },
+       "answer": "D",
+       "why": "This is redundancy."
+      },
+      {
+       "q": "What does hot-swap mean?",
+       "options": {
+        "A": "A part gets very hot during normal operation",
+        "B": "A part is exchanged for a cheaper model",
+        "C": "A part is only used for the first week",
+        "D": "A part can be replaced while the server is on"
+       },
+       "answer": "D",
+       "why": "Hot-swap parts are replaced during operation."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "role",
+      "rack",
+      "redundancy",
+      "RAID",
+      "client",
+      "UPS",
+      "firewall"
+     ],
+     "items": [
+      {
+       "text": "A computer that asks a server for a service is called a ___.",
+       "answer": "client"
+      },
+      {
+       "text": "Each server has a main job, called its ___.",
+       "answer": "role"
+      },
+      {
+       "text": "The server stands in a metal ___ in the server room.",
+       "answer": "rack"
+      },
+      {
+       "text": "A ___ combines several disks, so one disk can fail without data loss.",
+       "answer": "RAID"
+      },
+      {
+       "text": "A ___ keeps the server running for a short time during a power cut.",
+       "answer": "UPS"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "A server only works for one client at a time.",
+       "answer": false,
+       "why": "A server serves many clients at the same time."
+      },
+      {
+       "text": "One physical server can have several roles.",
+       "answer": true,
+       "why": "Small companies often use one server for many jobs."
+      },
+      {
+       "text": "A RAID can help protect data if one disk fails.",
+       "answer": true,
+       "why": "Many RAID levels keep the data safe when a disk fails."
+      },
+      {
+       "text": "Hot-swap parts must always be replaced when the server is switched off.",
+       "answer": false,
+       "why": "Hot-swap parts can be replaced while the server is running."
+      },
+      {
+       "text": "Redundancy means that important parts exist more than once.",
+       "answer": true,
+       "why": "If one part fails, another part can take over."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A server is a computer that gives services to clients.",
+      "example": "The mail server gives email services to all employees."
+     },
+     {
+      "phrase": "In my opinion, one role per server is safer.",
+      "example": "In my opinion, a separate DNS server is safer for a large company."
+     },
+     {
+      "phrase": "The advantage is that important parts exist twice, but the disadvantage is the higher price.",
+      "example": "The advantage of a second power supply is safety, but the disadvantage is the cost."
+     },
+     {
+      "phrase": "I recommend adding a UPS.",
+      "example": "I recommend adding a UPS, because power cuts can damage data."
+     }
+    ],
+    "questions": [
+     "Is it better for a small company to use one server for many roles or several servers? Why?",
+     "What are the advantages and disadvantages of redundant hardware?",
+     "Which server role is the most important for a company, and why?",
+     "How would someone explain the word rack to a beginner?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a server and a normal PC?",
+    "How do I choose the right amount of RAM for a file server?",
+    "What are the most common RAID levels, and when are they used?"
+   ],
+   "recap": [
+    "A server provides services to clients, and each server has one or more roles.",
+    "Server hardware is built for continuous operation.",
+    "Redundancy, such as RAID and two power supplies, reduces downtime.",
+    "Hot-swap parts can be replaced while the server is running."
+   ],
+   "topics": [
+    "Server Roles and Hardware"
+   ],
+   "summary_de": "Ein Server stellt Clients Dienste bereit, und seine Aufgabe heißt Serverrolle. Server-Hardware ist auf Dauerbetrieb ausgelegt und nutzt Redundanz wie RAID und doppelte Netzteile. Stolperstein: Ein RAID ersetzt keine Datensicherung.",
+   "track_tasks": {
+    "FISI": "Explain to a customer why a file server needs two power supplies and a RAID.",
+    "FIAE": "Describe to a developer which server role runs the database for a new application."
+   },
+   "related": [
+    {
+     "topic": "Server Roles and Hardware",
+     "keywords": "https://docs.google.com/document/d/1KnTfLf1HKTPDWTRjYv5Rgb3EpdCeArp4hTbvQnMknK4/edit",
+     "minilesson": "https://docs.google.com/document/d/1TOrZ4zVYWxhHAYFGrNbaokitamtgeidlAYPvlhBI3Go/edit",
+     "questions": "https://docs.google.com/document/d/1LavFL0uS25FK6KeB0fpzLtNeAJaYM3Im3RDfZFWNWXg/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c3df1d4128231c9f5b2a"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "Installing a Server Operating System",
+   "title_de": "Ein Server-Betriebssystem installieren",
+   "minutes": 12,
+   "objectives": [
+    "Students can list the main steps of a server installation.",
+    "Students can explain the difference between a full installation and a minimal installation.",
+    "Students can describe basic settings such as hostname and static IP address."
+   ],
+   "explanation": [
+    "Before a server can offer services, it needs an operating system. Common choices are Windows Server and Linux distributions such as Ubuntu Server or Debian. The choice depends on the applications, the budget and the skills of the team. Linux is free, but Windows Server needs a license.",
+    "Most installations start with an ISO image. This is a file that contains the complete installation data. The administrator downloads it from the official website and copies it to a bootable USB stick. Then the server starts from the stick, and the installer asks questions: language, keyboard, disk, network and the password for the administrator account.",
+    "During the installation, the disk is divided into partitions. Each partition gets a file system, for example NTFS on Windows or ext4 on Linux. Many administrators keep the system and the data on separate partitions or disks. This makes backups and repairs easier.",
+    "Servers often get a minimal installation. In Windows this is called Server Core, which has no graphical desktop. Fewer programs mean fewer security risks and less maintenance. After the installation, the administrator sets the hostname and a static IP address, installs all updates and creates a normal admin user. On Linux, `hostname` shows the name and `ip address` shows the network settings. On Windows, `ipconfig` does the same.",
+    "Example: Mira has to install a new file server. She downloads the ISO image, creates a bootable USB stick and chooses a minimal installation. She gives the server the name FS01 and the fixed address 192.168.10.10. At the end she installs all updates and writes the settings into the documentation."
+   ],
+   "key_terms": [
+    {
+     "term": "ISO image",
+     "de": "ISO-Abbild",
+     "definition": "An ISO image is one file that contains all data of an installation disc.",
+     "example": "I downloaded the ISO image from the official website."
+    },
+    {
+     "term": "bootable USB stick",
+     "de": "bootfähiger USB-Stick",
+     "definition": "A bootable USB stick can start a computer and run an installer.",
+     "example": "She creates a bootable USB stick for the installation."
+    },
+    {
+     "term": "partition",
+     "de": "Partition",
+     "definition": "A partition is a separate part of a disk.",
+     "example": "The system partition is 60 GB, and the data partition uses the rest."
+    },
+    {
+     "term": "file system",
+     "de": "Dateisystem",
+     "definition": "A file system defines how data is saved and found on a disk.",
+     "example": "Linux servers often use the ext4 file system."
+    },
+    {
+     "term": "hostname",
+     "de": "Hostname (Rechnername)",
+     "definition": "The hostname is the name of a computer in the network.",
+     "example": "The hostname of our file server is FS01."
+    },
+    {
+     "term": "static IP address",
+     "de": "statische (feste) IP-Adresse",
+     "definition": "A static IP address does not change, because someone has set it by hand.",
+     "example": "A server needs a static IP address, so clients always find it."
+    },
+    {
+     "term": "minimal installation",
+     "de": "minimale Installation",
+     "definition": "A minimal installation installs only the parts that are really needed.",
+     "example": "A minimal installation reduces the attack surface of the server."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "download the ISO image",
+     "de": "das ISO-Abbild herunterladen"
+    },
+    {
+     "en": "create a bootable stick",
+     "de": "einen bootfähigen Stick erstellen"
+    },
+    {
+     "en": "boot from the stick",
+     "de": "vom Stick booten"
+    },
+    {
+     "en": "create a disk partition",
+     "de": "eine Partition anlegen"
+    },
+    {
+     "en": "set a static address",
+     "de": "eine feste Adresse einstellen"
+    },
+    {
+     "en": "choose a strong password",
+     "de": "ein starkes Kennwort wählen"
+    },
+    {
+     "en": "install all available updates",
+     "de": "alle verfügbaren Updates installieren"
+    },
+    {
+     "en": "document the server settings",
+     "de": "die Servereinstellungen dokumentieren"
+    },
+    {
+     "en": "check the installation media",
+     "de": "den Installationsdatenträger prüfen"
+    },
+    {
+     "en": "enter the license key",
+     "de": "den Lizenzschlüssel eingeben"
+    }
+   ],
+   "dialogue": {
+    "setting": "Mira, a technician, installs a new server. Jonas, her team lead, checks the plan.",
+    "lines": [
+     {
+      "speaker": "Jonas",
+      "en": "Which operating system do we install on the new server?",
+      "de": "Welches Betriebssystem installieren wir auf dem neuen Server?"
+     },
+     {
+      "speaker": "Mira",
+      "en": "Windows Server in a minimal installation. We do not need a desktop.",
+      "de": "Windows Server als minimale Installation. Wir brauchen keine Desktop-Oberfläche."
+     },
+     {
+      "speaker": "Jonas",
+      "en": "Good. Where is the installation file?",
+      "de": "Gut. Wo liegt die Installationsdatei?"
+     },
+     {
+      "speaker": "Mira",
+      "en": "I downloaded the ISO image and made a bootable USB stick.",
+      "de": "Ich habe das ISO-Abbild heruntergeladen und einen bootfähigen USB-Stick erstellt."
+     },
+     {
+      "speaker": "Jonas",
+      "en": "How do you plan the disk?",
+      "de": "Wie planen Sie die Festplatte?"
+     },
+     {
+      "speaker": "Mira",
+      "en": "I use one partition for the system and a second one for the data.",
+      "de": "Ich nutze eine Partition für das System und eine zweite für die Daten."
+     },
+     {
+      "speaker": "Jonas",
+      "en": "Please set a static IP address and install all updates afterwards.",
+      "de": "Bitte stellen Sie eine statische IP-Adresse ein und installieren Sie danach alle Updates."
+     },
+     {
+      "speaker": "Mira",
+      "en": "Of course. I will write all settings in the documentation.",
+      "de": "Selbstverständlich. Ich trage alle Einstellungen in die Dokumentation ein."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I have installed the server yesterday.",
+     "right": "I installed the server yesterday.",
+     "note_de": "Bei „yesterday“ steht im Englischen das Simple Past, nicht das Present Perfect wie im gesprochenen Deutsch."
+    },
+    {
+     "wrong": "We must to install the updates first.",
+     "right": "We must install the updates first.",
+     "note_de": "Nach „must“ steht der Infinitiv ohne „to“."
+    },
+    {
+     "wrong": "The server needs a new Firmware, because the actual one is old.",
+     "right": "The server needs new firmware, because the current one is old.",
+     "note_de": "Falscher Freund: „actual“ heißt „tatsächlich“. „Aktuell“ heißt „current“. Außerdem ist „firmware“ nicht zählbar."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is an ISO image?",
+       "options": {
+        "A": "A file that contains all installation data",
+        "B": "A cable that connects the server to a switch",
+        "C": "A password that protects the administrator account",
+        "D": "A small program that checks the server hardware"
+       },
+       "answer": "A",
+       "why": "An ISO image holds the installer data."
+      },
+      {
+       "q": "Why do many companies use a minimal installation?",
+       "options": {
+        "A": "It is always faster to install than other types",
+        "B": "It gives users a bigger and nicer desktop",
+        "C": "It has fewer programs, so there are fewer risks",
+        "D": "It does not need any updates or any maintenance after the setup"
+       },
+       "answer": "C",
+       "why": "Fewer programs mean a smaller attack surface."
+      },
+      {
+       "q": "Which setting gives the server a fixed address?",
+       "options": {
+        "A": "A longer hostname",
+        "B": "A static IP address",
+        "C": "A second partition",
+        "D": "A bigger disk"
+       },
+       "answer": "B",
+       "why": "A static IP address does not change."
+      },
+      {
+       "q": "What does a file system do?",
+       "options": {
+        "A": "It protects the server against viruses and attacks",
+        "B": "It defines how data is saved and found on a disk",
+        "C": "It connects the server to other computers",
+        "D": "It shows all running programs to the user"
+       },
+       "answer": "B",
+       "why": "A file system organizes data on a disk."
+      },
+      {
+       "q": "Which command shows the network settings on a Linux server?",
+       "options": {
+        "A": "The command `hostname -r`",
+        "B": "The command `ls -network`",
+        "C": "The command `partition show`",
+        "D": "The command `ip address`"
+       },
+       "answer": "D",
+       "why": "On Linux, `ip address` shows IP settings."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its definition.",
+     "pairs": [
+      {
+       "left": "partition",
+       "right": "a separate part of a disk"
+      },
+      {
+       "left": "hostname",
+       "right": "the name of a computer in the network"
+      },
+      {
+       "left": "ISO image",
+       "right": "one file with all installation data"
+      },
+      {
+       "left": "static IP address",
+       "right": "a fixed address that does not change"
+      },
+      {
+       "left": "Server Core",
+       "right": "a Windows Server installation without a desktop"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the installation steps in the correct order.",
+     "steps_in_order": [
+      "Download the ISO image from the official website.",
+      "Create a bootable USB stick.",
+      "Start the server from the USB stick.",
+      "Create the partitions and choose the file system.",
+      "Set the hostname and the static IP address.",
+      "Install all available updates."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The first step is to download the ISO image.",
+      "example": "The first step is to download the ISO image and check the file."
+     },
+     {
+      "phrase": "In my opinion, a minimal installation is better for servers.",
+      "example": "In my opinion, a minimal installation is better, because it has fewer risks."
+     },
+     {
+      "phrase": "The advantage is that it is free, but the disadvantage is that ...",
+      "example": "The advantage of Linux is that it is free, but the disadvantage is that some programs need Windows."
+     },
+     {
+      "phrase": "I recommend separating system and data.",
+      "example": "I recommend separating system and data, so backups are easier."
+     }
+    ],
+    "questions": [
+     "Would someone choose Windows Server or Linux for a small office? Why?",
+     "What are the advantages and disadvantages of a server without a desktop?",
+     "How can a beginner avoid mistakes during an installation?",
+     "Why is good documentation important after a server setup?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between Windows Server and a normal Windows 11?",
+    "How do I create a bootable USB stick for a Linux server?",
+    "What partitions does a Linux server usually need?"
+   ],
+   "recap": [
+    "A server installation starts with an ISO image and a bootable stick.",
+    "The disk is divided into partitions with a file system.",
+    "A minimal installation reduces risks and maintenance.",
+    "After the installation, set hostname and static IP address, then install updates."
+   ],
+   "topics": [
+    "Installing a Server Operating System"
+   ],
+   "summary_de": "Eine Serverinstallation beginnt meist mit einem ISO-Abbild und einem bootfähigen USB-Stick. Danach legt man Partitionen an, vergibt Hostname und feste IP-Adresse und installiert Updates. Stolperstein: „actual“ heißt nicht „aktuell“, sondern „current“.",
+   "track_tasks": {
+    "FISI": "Explain to a colleague the main steps of a new server installation and why a minimal installation is useful.",
+    "FIAE": "Describe to a team member why a new application needs a server with a static IP address and separate data partition."
+   },
+   "related": [
+    {
+     "topic": "Installing a Server Operating System",
+     "keywords": "https://docs.google.com/document/d/1JxuqSw3bHilQRCCu5QmK7Pg7M66JSTW7JBfhA4hKob8/edit",
+     "minilesson": "https://docs.google.com/document/d/1Pno1XvJzfckpv9dy1uz05TLhUMxS08MMF1qr1efvudM/edit",
+     "questions": "https://docs.google.com/document/d/1xPrf2CIptEMXUXgahfXyYcwzVLvw8FCZ5Cg2l295_0Y/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c40662d62f85b8315477"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "Virtualization Basics",
+   "title_de": "Grundlagen der Virtualisierung",
+   "minutes": 12,
+   "objectives": [
+    "Students can explain what virtualization is and why companies use it.",
+    "Students can describe the roles of a host, a guest and a hypervisor.",
+    "Students can name advantages and risks of virtual machines."
+   ],
+   "explanation": [
+    "Virtualization means that one physical computer runs several virtual computers. A virtual machine, or VM, behaves like a real computer. It has its own operating system, its own disk and its own network card, but all of them are software. Many companies use virtualization because physical servers are expensive and often use only a small part of their power.",
+    "The physical computer is called the host. The virtual machines on it are the guests. A special program, the hypervisor, shares CPU, RAM, disk space and network between the guests. A type 1 hypervisor runs directly on the hardware. Examples are Microsoft Hyper-V, VMware ESXi and Proxmox. A type 2 hypervisor, such as VirtualBox, runs on a normal operating system and is often used for tests and training.",
+    "Virtualization has clear advantages. A company needs fewer physical servers, so it saves money, space and electricity. A new VM is ready in minutes, not in weeks. An administrator can take a snapshot before a risky change. If something goes wrong, he or she can go back to the snapshot. A VM can also move to another host when the first host needs maintenance.",
+    "There are risks, too. If the host fails, all guests on it stop. For this reason, companies often use several hosts and fast shared storage. Too many VMs on one host can make everything slow, because they all share the same resources. A snapshot is also not a backup. It depends on the original disk and is only a short-term safety net.",
+    "Example: A company has ten old servers that run at 10 percent load. The administrator replaces them with two strong hosts. Each host runs five VMs. The company needs less space, pays less for electricity and can add a new VM for a test in ten minutes."
+   ],
+   "key_terms": [
+    {
+     "term": "virtualization",
+     "de": "Virtualisierung",
+     "definition": "Virtualization lets one physical computer run several virtual computers.",
+     "example": "Virtualization helped us reduce the number of physical servers."
+    },
+    {
+     "term": "hypervisor",
+     "de": "Hypervisor",
+     "definition": "A hypervisor is software that creates virtual machines and shares the hardware between them.",
+     "example": "The hypervisor gives each VM four CPU cores."
+    },
+    {
+     "term": "virtual machine",
+     "de": "virtuelle Maschine (VM)",
+     "definition": "A virtual machine is a software computer with its own operating system.",
+     "example": "We run the test environment in a virtual machine."
+    },
+    {
+     "term": "host",
+     "de": "Host (physischer Wirt-Rechner)",
+     "definition": "The host is the physical computer on which the virtual machines run.",
+     "example": "The host has 256 GB of RAM for all guests."
+    },
+    {
+     "term": "guest operating system",
+     "de": "Gastbetriebssystem",
+     "definition": "The guest operating system is the system that runs inside a virtual machine.",
+     "example": "The guest operating system on this VM is Ubuntu Server."
+    },
+    {
+     "term": "snapshot",
+     "de": "Snapshot (Momentaufnahme)",
+     "definition": "A snapshot saves the state of a VM at one point in time.",
+     "example": "I took a snapshot before installing the update."
+    },
+    {
+     "term": "virtual switch",
+     "de": "virtueller Switch",
+     "definition": "A virtual switch connects virtual machines with each other and with the real network.",
+     "example": "The virtual switch connects all VMs to the office network."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a virtual machine",
+     "de": "eine virtuelle Maschine erstellen"
+    },
+    {
+     "en": "assign CPU cores",
+     "de": "CPU-Kerne zuweisen"
+    },
+    {
+     "en": "take a snapshot",
+     "de": "einen Snapshot erstellen"
+    },
+    {
+     "en": "restore a previous state",
+     "de": "einen früheren Zustand wiederherstellen"
+    },
+    {
+     "en": "migrate a VM",
+     "de": "eine VM auf einen anderen Host verschieben"
+    },
+    {
+     "en": "allocate memory to guests",
+     "de": "Gästen Arbeitsspeicher zuteilen"
+    },
+    {
+     "en": "consolidate physical servers",
+     "de": "physische Server zusammenführen"
+    },
+    {
+     "en": "start a virtual machine",
+     "de": "eine virtuelle Maschine starten"
+    },
+    {
+     "en": "monitor host resources",
+     "de": "Host-Ressourcen überwachen"
+    },
+    {
+     "en": "run a test environment",
+     "de": "eine Testumgebung betreiben"
+    }
+   ],
+   "dialogue": {
+    "setting": "Nadine, an administrator, explains the new virtual environment to Paul, a trainee.",
+    "lines": [
+     {
+      "speaker": "Paul",
+      "en": "What is this server in the rack?",
+      "de": "Was ist das für ein Server im Rack?"
+     },
+     {
+      "speaker": "Nadine",
+      "en": "It is a host. Five virtual machines run on it.",
+      "de": "Das ist ein Host. Darauf laufen fünf virtuelle Maschinen."
+     },
+     {
+      "speaker": "Paul",
+      "en": "How does the host share its power between the VMs?",
+      "de": "Wie verteilt der Host seine Leistung auf die VMs?"
+     },
+     {
+      "speaker": "Nadine",
+      "en": "The hypervisor does this. It gives each guest some CPU cores and memory.",
+      "de": "Das übernimmt der Hypervisor. Er teilt jedem Gast einige CPU-Kerne und Arbeitsspeicher zu."
+     },
+     {
+      "speaker": "Paul",
+      "en": "Can I try a risky update on one VM?",
+      "de": "Kann ich ein riskantes Update auf einer VM ausprobieren?"
+     },
+     {
+      "speaker": "Nadine",
+      "en": "Yes, but take a snapshot first. Then you can go back if something fails.",
+      "de": "Ja, aber erstellen Sie zuerst einen Snapshot. Dann können Sie zurückgehen, wenn etwas schiefgeht."
+     },
+     {
+      "speaker": "Paul",
+      "en": "Is a snapshot the same as a backup?",
+      "de": "Ist ein Snapshot dasselbe wie ein Backup?"
+     },
+     {
+      "speaker": "Nadine",
+      "en": "No. A snapshot is only a short-term safety net. We still need a real backup.",
+      "de": "Nein. Ein Snapshot ist nur ein kurzfristiges Sicherheitsnetz. Wir brauchen trotzdem ein echtes Backup."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The host share the memory with the guests.",
+     "right": "The host shares the memory with the guests.",
+     "note_de": "In der dritten Person Singular braucht das Verb im Präsens ein -s (the host shares)."
+    },
+    {
+     "wrong": "We have a lot of virtual maschines.",
+     "right": "We have a lot of virtual machines.",
+     "note_de": "Rechtschreibung: „machine“ wird mit „ch“ geschrieben, nicht wie „Maschine“. Die Aussprache ist ebenfalls anders (etwa „muh-SCHIEN“)."
+    },
+    {
+     "wrong": "The VM is slow, because the host has too less memory.",
+     "right": "The VM is slow, because the host has too little memory.",
+     "note_de": "„less“ ist kein Ersatz für „little“ nach „too“. Richtig ist „too little“ bei nicht zählbaren Dingen wie memory."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does a hypervisor do?",
+       "options": {
+        "A": "It shares the hardware between virtual machines",
+        "B": "It repairs broken files on all of the physical disks and tapes",
+        "C": "It protects the network from outside attacks",
+        "D": "It prints documents for the whole company"
+       },
+       "answer": "A",
+       "why": "A hypervisor creates and manages VMs."
+      },
+      {
+       "q": "What is the host?",
+       "options": {
+        "A": "A virtual machine that works as a mail server",
+        "B": "The user who starts and stops a virtual machine every morning",
+        "C": "The physical computer that runs the virtual machines",
+        "D": "A cable between two network switches"
+       },
+       "answer": "C",
+       "why": "The host is real hardware."
+      },
+      {
+       "q": "Why is a snapshot useful before an update?",
+       "options": {
+        "A": "The administrator can go back if something fails",
+        "B": "It makes the update download much faster",
+        "C": "It deletes old files from the system to save space",
+        "D": "It copies the data to another building"
+       },
+       "answer": "A",
+       "why": "A snapshot saves a state to return to."
+      },
+      {
+       "q": "What is a risk of virtualization?",
+       "options": {
+        "A": "Each VM needs its own power cable",
+        "B": "Virtual machines cannot use any kind of network connection",
+        "C": "A new VM takes several weeks to create",
+        "D": "If the host fails, all guests on it stop"
+       },
+       "answer": "D",
+       "why": "One host failure affects many VMs."
+      },
+      {
+       "q": "Which program is a type 2 hypervisor?",
+       "options": {
+        "A": "Hyper-V running directly on bare hardware",
+        "B": "VirtualBox on a normal operating system",
+        "C": "A bootable USB stick with an ISO image",
+        "D": "A file server with a RAID system"
+       },
+       "answer": "B",
+       "why": "Type 2 hypervisors run on a normal OS."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "host",
+      "guest",
+      "hypervisor",
+      "snapshot",
+      "virtualization",
+      "backup",
+      "router",
+      "partition"
+     ],
+     "items": [
+      {
+       "text": "The physical computer that runs the VMs is called the ___.",
+       "answer": "host"
+      },
+      {
+       "text": "A VM on the host is called a ___.",
+       "answer": "guest"
+      },
+      {
+       "text": "The ___ shares CPU and memory between the virtual machines.",
+       "answer": "hypervisor"
+      },
+      {
+       "text": "Before the update, Paul takes a ___ of the VM.",
+       "answer": "snapshot"
+      },
+      {
+       "text": "___ helps a company use fewer physical servers.",
+       "answer": "virtualization"
+      },
+      {
+       "text": "A snapshot is not a real ___.",
+       "answer": "backup"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its definition.",
+     "pairs": [
+      {
+       "left": "virtual machine",
+       "right": "a software computer with its own operating system"
+      },
+      {
+       "left": "virtual switch",
+       "right": "connects VMs with each other and the network"
+      },
+      {
+       "left": "type 1 hypervisor",
+       "right": "runs directly on the hardware"
+      },
+      {
+       "left": "type 2 hypervisor",
+       "right": "runs on top of a normal operating system"
+      },
+      {
+       "left": "guest",
+       "right": "a VM that runs on a host"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Virtualization means that one computer runs several virtual computers.",
+      "example": "Virtualization means that one physical host runs many virtual machines."
+     },
+     {
+      "phrase": "In my opinion, virtual machines are better for tests.",
+      "example": "In my opinion, virtual machines are better for tests, because they are easy to reset."
+     },
+     {
+      "phrase": "The advantage is that we save hardware, but the disadvantage is that one host is a single point of failure.",
+      "example": "The advantage is that we save hardware, but the disadvantage is that one host failure stops many VMs."
+     },
+     {
+      "phrase": "I recommend using more than one host.",
+      "example": "I recommend using two hosts, so the VMs can move if one host fails."
+     }
+    ],
+    "questions": [
+     "Should a small company use virtual servers or physical servers? Why?",
+     "What are the advantages and disadvantages of putting many VMs on one host?",
+     "How is a snapshot different from a backup, and why does this matter?",
+     "In which situations would someone use a type 2 hypervisor on a laptop?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a virtual machine and a container?",
+    "How many VMs can one host run safely?",
+    "What is live migration of a VM?"
+   ],
+   "recap": [
+    "Virtualization lets one host run many virtual machines.",
+    "The hypervisor shares CPU, RAM, disk and network between the guests.",
+    "Virtualization saves money and space, but a host failure affects all guests.",
+    "A snapshot is a short-term safety net, not a backup."
+   ],
+   "topics": [
+    "Virtualization Basics"
+   ],
+   "summary_de": "Bei der Virtualisierung betreibt ein physischer Host mehrere virtuelle Maschinen, und der Hypervisor verteilt die Ressourcen. Das spart Geld und Platz, doch bei einem Host-Ausfall stehen alle Gäste still. Stolperstein: Ein Snapshot ersetzt kein Backup.",
+   "track_tasks": {
+    "FISI": "Explain to a customer how virtual machines help a company use fewer physical servers.",
+    "FIAE": "Describe to a colleague why a developer should test new software in a virtual machine with a snapshot."
+   },
+   "related": [
+    {
+     "topic": "Virtualization Basics",
+     "keywords": "https://docs.google.com/document/d/1Rs7oMfQInVJXiuWNJa-vZYf7FD8POu7n3HwP1c3pGa4/edit",
+     "minilesson": "https://docs.google.com/document/d/1k2pp_RueiHN7u0Q-klPVCArKc7D3ayQ2NLBpTxgTLLw/edit",
+     "questions": "https://docs.google.com/document/d/1-92cyILy2ajhdik2fM7d4rERV1QBwGR06KKQQQepVdQ/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c42c62d62f85b83193aa"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "DNS and DHCP Services",
+   "title_de": "DNS- und DHCP-Dienste",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what DNS and DHCP do in a network.",
+    "Students can describe how a client gets an IP address from a DHCP server.",
+    "Students can name simple commands for checking name resolution and address settings."
+   ],
+   "explanation": [
+    "Computers use numbers to find each other, but people prefer names. DNS, the Domain Name System, solves this problem. A DNS server translates a name like www.example.com into an IP address. This process is called name resolution. Without DNS, users would have to remember many numbers.",
+    "A DNS server stores its data in records. An A record connects a name with an IPv4 address. Companies often run their own DNS server for internal names like fs01.company.local. Other requests go to a DNS server of the internet provider or to a public DNS service. To test a name, an administrator can use `nslookup example.com`. The command shows which address belongs to the name.",
+    "DHCP, the Dynamic Host Configuration Protocol, gives network settings to clients automatically. A DHCP server hands out an IP address, the subnet mask, the default gateway and the address of the DNS server. The server has a scope. This is the range of addresses that it may give to clients, for example 192.168.10.100 to 192.168.10.200. Each client gets an address for a limited time. This is called a lease.",
+    "The process is simple. A new client asks the network for an address. A DHCP server offers one. The client accepts the offer, and the server confirms it. Servers, printers and routers usually need the same address every time. The administrator can make a reservation, so the DHCP server always gives the same address to the same device. Clients can check their settings with `ipconfig /all` on Windows. The command `ipconfig /renew` asks for a new lease.",
+    "Example: A user cannot open the intranet. The help desk agent runs `nslookup intranet.company.local` and sees that the name has no address. The administrator finds a missing A record on the DNS server, adds it, and the intranet works again."
+   ],
+   "key_terms": [
+    {
+     "term": "DNS",
+     "de": "DNS (Namensauflösung im Netzwerk)",
+     "definition": "DNS translates names into IP addresses.",
+     "example": "DNS translates the web address into an IP address."
+    },
+    {
+     "term": "DHCP",
+     "de": "DHCP (automatische Adressvergabe)",
+     "definition": "DHCP automatically gives network settings to clients.",
+     "example": "DHCP saves time, because nobody has to set addresses by hand."
+    },
+    {
+     "term": "name resolution",
+     "de": "Namensauflösung",
+     "definition": "Name resolution means finding the IP address that belongs to a name.",
+     "example": "Name resolution failed, so the page did not open."
+    },
+    {
+     "term": "A record",
+     "de": "A-Record (DNS-Eintrag)",
+     "definition": "An A record connects a name with an IPv4 address.",
+     "example": "The administrator added an A record for the new web server."
+    },
+    {
+     "term": "scope",
+     "de": "Adressbereich (Scope)",
+     "definition": "A scope is the range of addresses that a DHCP server can give to clients.",
+     "example": "The scope has 100 free addresses for laptops and phones."
+    },
+    {
+     "term": "lease",
+     "de": "Lease (Adressleihe)",
+     "definition": "A lease is the time during which a client may use an address from the DHCP server.",
+     "example": "The lease for this laptop ends after eight hours."
+    },
+    {
+     "term": "reservation",
+     "de": "Reservierung",
+     "definition": "A reservation links an address to one device, so the device always gets the same address.",
+     "example": "We made a reservation for the network printer."
+    },
+    {
+     "term": "default gateway",
+     "de": "Standardgateway",
+     "definition": "The default gateway is the router that sends traffic to other networks.",
+     "example": "Without a default gateway, the client cannot reach the internet."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "resolve a host name",
+     "de": "einen Hostnamen auflösen"
+    },
+    {
+     "en": "add a DNS record",
+     "de": "einen DNS-Eintrag hinzufügen"
+    },
+    {
+     "en": "configure a DHCP scope",
+     "de": "einen DHCP-Bereich einrichten"
+    },
+    {
+     "en": "create an address reservation",
+     "de": "eine Adressreservierung anlegen"
+    },
+    {
+     "en": "renew the address lease",
+     "de": "die Adresslease erneuern"
+    },
+    {
+     "en": "test name resolution",
+     "de": "die Namensauflösung testen"
+    },
+    {
+     "en": "set the DNS server",
+     "de": "den DNS-Server eintragen"
+    },
+    {
+     "en": "exclude fixed addresses",
+     "de": "feste Adressen ausschließen"
+    },
+    {
+     "en": "check the IP settings",
+     "de": "die IP-Einstellungen prüfen"
+    },
+    {
+     "en": "flush the DNS cache",
+     "de": "den DNS-Cache leeren"
+    }
+   ],
+   "dialogue": {
+    "setting": "A user calls the help desk. Sara, a help desk agent, talks to Mr. Weber, a user, and later to Tim, a system administrator.",
+    "lines": [
+     {
+      "speaker": "Mr. Weber",
+      "en": "Hello, I cannot open the intranet. The internet works.",
+      "de": "Hallo, ich kann das Intranet nicht öffnen. Das Internet funktioniert."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Please open the command prompt and type `nslookup intranet.company.local`.",
+      "de": "Bitte öffnen Sie die Eingabeaufforderung und geben Sie `nslookup intranet.company.local` ein."
+     },
+     {
+      "speaker": "Mr. Weber",
+      "en": "It says that the name was not found.",
+      "de": "Es heißt, dass der Name nicht gefunden wurde."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Thank you. This looks like a DNS problem. I will tell the administrator.",
+      "de": "Danke. Das sieht nach einem DNS-Problem aus. Ich informiere den Administrator."
+     },
+     {
+      "speaker": "Tim",
+      "en": "I checked the DNS server. The A record for the intranet is missing.",
+      "de": "Ich habe den DNS-Server geprüft. Der A-Record für das Intranet fehlt."
+     },
+     {
+      "speaker": "Tim",
+      "en": "I added the record. Please ask Mr. Weber to try it again.",
+      "de": "Ich habe den Eintrag hinzugefügt. Bitten Sie Herrn Weber bitte, es noch einmal zu versuchen."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Mr. Weber, please try again. Does the intranet open now?",
+      "de": "Herr Weber, bitte versuchen Sie es noch einmal. Öffnet sich das Intranet jetzt?"
+     },
+     {
+      "speaker": "Mr. Weber",
+      "en": "Yes, it works. Thank you for your help.",
+      "de": "Ja, es funktioniert. Vielen Dank für Ihre Hilfe."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The DHCP gives the address for the clients.",
+     "right": "DHCP gives addresses to clients.",
+     "note_de": "Vor Abkürzungen wie DHCP oder DNS steht im Englischen meist kein Artikel, und man „gibt etwas to jemandem“."
+    },
+    {
+     "wrong": "We must control the DNS settings.",
+     "right": "We must check the DNS settings.",
+     "note_de": "Falscher Freund: „to control“ heißt „steuern“ oder „kontrollieren“ im Sinne von „beherrschen“. „Prüfen“ heißt „to check“."
+    },
+    {
+     "wrong": "The client does not found the DNS server.",
+     "right": "The client cannot find the DNS server.",
+     "note_de": "Nach „does not“ steht der Infinitiv: „does not find“, nicht „does not found“. Hier passt „cannot find“ noch besser."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does DNS do?",
+       "options": {
+        "A": "It sends emails between two companies",
+        "B": "It saves backup copies of all files",
+        "C": "It translates names into IP addresses",
+        "D": "It gives every user a new password"
+       },
+       "answer": "C",
+       "why": "DNS performs name resolution."
+      },
+      {
+       "q": "What does a DHCP server give to a client?",
+       "options": {
+        "A": "A new operating system and an update",
+        "B": "A copy of all documents on the server",
+        "C": "An IP address and other network settings",
+        "D": "The password of the administrator account"
+       },
+       "answer": "C",
+       "why": "DHCP gives IP, mask, gateway and DNS."
+      },
+      {
+       "q": "What is a lease?",
+       "options": {
+        "A": "The time a client may use a DHCP address",
+        "B": "A cable between a client and a switch",
+        "C": "A list of all users and devices in the network",
+        "D": "A backup that is saved every night"
+       },
+       "answer": "A",
+       "why": "Leases are limited in time."
+      },
+      {
+       "q": "Why does a network printer often get a reservation?",
+       "options": {
+        "A": "It needs a faster connection than other devices",
+        "B": "It should always have the same address",
+        "C": "It cannot receive any address by itself",
+        "D": "It is not allowed to use the internet"
+       },
+       "answer": "B",
+       "why": "A reservation fixes the address for a device."
+      },
+      {
+       "q": "Which command checks a name on a DNS server?",
+       "options": {
+        "A": "The command `ipconfig /renew`",
+        "B": "The command `hostname`",
+        "C": "The command `ping -r`",
+        "D": "The command `nslookup`"
+       },
+       "answer": "D",
+       "why": "nslookup queries DNS."
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the DHCP steps in the correct order.",
+     "steps_in_order": [
+      "The client asks the network for an IP address.",
+      "A DHCP server offers an address.",
+      "The client accepts the offer.",
+      "The server confirms the lease."
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "DNS translates IP addresses into pictures.",
+       "answer": false,
+       "why": "DNS translates names into IP addresses."
+      },
+      {
+       "text": "An A record connects a name with an IPv4 address.",
+       "answer": true,
+       "why": "This is the basic job of an A record."
+      },
+      {
+       "text": "A scope is a range of addresses that the DHCP server can give out.",
+       "answer": true,
+       "why": "The scope defines the address pool."
+      },
+      {
+       "text": "A client keeps a DHCP lease forever.",
+       "answer": false,
+       "why": "A lease ends after a limited time."
+      },
+      {
+       "text": "`ipconfig /all` shows address settings on Windows.",
+       "answer": true,
+       "why": "It shows IP address, DNS server and more."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "DNS translates names into IP addresses.",
+      "example": "DNS translates the name of the intranet into an IP address."
+     },
+     {
+      "phrase": "In my opinion, DHCP saves a lot of time.",
+      "example": "In my opinion, DHCP saves a lot of time, because nobody sets addresses by hand."
+     },
+     {
+      "phrase": "The advantage is that it works automatically, but the disadvantage is that clients can get new addresses.",
+      "example": "The advantage of DHCP is that it works automatically, but the disadvantage is that addresses can change."
+     },
+     {
+      "phrase": "I recommend making a reservation.",
+      "example": "I recommend making a reservation for the printer, so its address never changes."
+     }
+    ],
+    "questions": [
+     "Why do companies often run their own DNS server instead of using only a public one?",
+     "What are the advantages and disadvantages of automatic address assignment?",
+     "Which is worse for users: a DNS problem or a DHCP problem? Why?",
+     "How would someone explain DNS to a beginner using a phone book?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between an A record and a CNAME record?",
+    "What happens if two devices have the same IP address?",
+    "How does a DHCP relay work in a larger network?"
+   ],
+   "recap": [
+    "DNS translates names into IP addresses.",
+    "DHCP gives network settings to clients for a limited time, called a lease.",
+    "A scope is the address range, and a reservation gives a device a fixed address.",
+    "Commands such as `nslookup` and `ipconfig /all` help find problems."
+   ],
+   "topics": [
+    "DNS and DHCP"
+   ],
+   "summary_de": "DNS übersetzt Namen in IP-Adressen, und DHCP verteilt Netzwerkeinstellungen automatisch an Clients. Der Administrator legt dafür Scopes, Leases und Reservierungen fest. Stolperstein: Ein Namensproblem (DNS) ist nicht dasselbe wie ein Adressproblem (DHCP).",
+   "track_tasks": {
+    "FISI": "Explain to a user how a help desk agent uses `nslookup` to check if a name resolves to an address.",
+    "FIAE": "Describe to a colleague how an application can use a DNS name instead of a fixed IP address."
+   },
+   "related": [
+    {
+     "topic": "DNS and DHCP",
+     "keywords": "https://docs.google.com/document/d/1kdKU5XeQW4ayOlRhKV8oSQK-0zM2jTpa3FnTBibpTXU/edit",
+     "minilesson": "https://docs.google.com/document/d/1qWeNCO_ulIkJROO1g9MCUo6l-1VP1pSNnNyJ3Ir8dA8/edit",
+     "questions": "https://docs.google.com/document/d/1SrM4JQsk0ODyRDWkl2Yc05t1lptmQs9csAV4mBnDfWY/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c45362d62f85b831c339"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "File and Print Services",
+   "title_de": "Datei- und Druckdienste",
+   "minutes": 12,
+   "objectives": [
+    "Students can explain how a file server and a print server help users in a company.",
+    "Students can describe shares, permissions and network drives.",
+    "Students can troubleshoot a simple printing problem."
+   ],
+   "explanation": [
+    "A file server stores documents in one central place. Employees do not save their work on their own laptops. Instead, they use shared folders on the server. This has clear advantages: Everybody finds the latest version, and the administrator can back up all files at the same time.",
+    "A shared folder is called a share. Users reach it with a UNC path, for example `\\\\FS01\\Projects`. Many users also connect the share as a network drive, such as drive Z:. On Windows the command `net use Z: \\\\FS01\\Projects` does this. Linux servers often use Samba to offer shares to Windows clients.",
+    "Not everybody may see everything. The administrator sets permissions for each folder. A user can have read access only, or read and write access, or full control. A good rule is to give people only the access that they need for their work. Some companies also use a disk quota. This limits how much space each user or department may use.",
+    "A print server manages the printers in the network. Users send a print job to the server, and the job waits in the print queue. The server also provides the printer driver to the clients, so nobody has to install it by hand. Typical printing problems are a stopped queue, a missing driver or a printer that is offline. Often the solution is to delete the stuck job, restart the print spooler service, or check the printer cable and network connection.",
+    "Example: The sales team complains that nobody can print. The help desk agent sees one very large job in the print queue. He deletes the job and restarts the print spooler service on the server. After a minute the other jobs start to print again."
+   ],
+   "key_terms": [
+    {
+     "term": "share",
+     "de": "Freigabe",
+     "definition": "A share is a folder that users can reach over the network.",
+     "example": "The accounting team uses a share for its monthly reports."
+    },
+    {
+     "term": "network drive",
+     "de": "Netzlaufwerk",
+     "definition": "A network drive is a share that appears as a drive letter on the client.",
+     "example": "The share is connected as network drive Z:."
+    },
+    {
+     "term": "UNC path",
+     "de": "UNC-Pfad",
+     "definition": "A UNC path is the network address of a share, written with two backslashes.",
+     "example": "Please open the UNC path in the file explorer."
+    },
+    {
+     "term": "permission",
+     "de": "Berechtigung",
+     "definition": "A permission defines what a user may do with a file or folder.",
+     "example": "He only has read permission for this folder."
+    },
+    {
+     "term": "disk quota",
+     "de": "Speicherplatzkontingent (Quota)",
+     "definition": "A disk quota limits the space that a user or group may use.",
+     "example": "The disk quota for each user is 10 GB."
+    },
+    {
+     "term": "print queue",
+     "de": "Druckwarteschlange",
+     "definition": "The print queue is the list of print jobs that wait for the printer.",
+     "example": "Three jobs are waiting in the print queue."
+    },
+    {
+     "term": "printer driver",
+     "de": "Druckertreiber",
+     "definition": "A printer driver is software that lets the computer talk to a printer.",
+     "example": "The new printer needs a driver for Windows 11."
+    },
+    {
+     "term": "print spooler",
+     "de": "Druckerwarteschlangendienst (Spooler)",
+     "definition": "The print spooler is the service that stores and sends print jobs.",
+     "example": "Restarting the print spooler often fixes a stuck queue."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a shared folder",
+     "de": "einen freigegebenen Ordner erstellen"
+    },
+    {
+     "en": "set folder permissions",
+     "de": "Ordnerberechtigungen festlegen"
+    },
+    {
+     "en": "map a network drive",
+     "de": "ein Netzlaufwerk verbinden"
+    },
+    {
+     "en": "limit the storage space",
+     "de": "den Speicherplatz begrenzen"
+    },
+    {
+     "en": "deny write access",
+     "de": "Schreibzugriff verweigern"
+    },
+    {
+     "en": "delete a stuck job",
+     "de": "einen hängenden Druckauftrag löschen"
+    },
+    {
+     "en": "restart the print spooler",
+     "de": "den Spooler-Dienst neu starten"
+    },
+    {
+     "en": "install a printer driver",
+     "de": "einen Druckertreiber installieren"
+    },
+    {
+     "en": "add a network printer",
+     "de": "einen Netzwerkdrucker hinzufügen"
+    },
+    {
+     "en": "check the print queue",
+     "de": "die Druckwarteschlange prüfen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Lukas, a help desk agent, helps Frau Berger from the sales team. Later he asks Eva, a system administrator.",
+    "lines": [
+     {
+      "speaker": "Frau Berger",
+      "en": "Hello, nobody in our team can print since this morning.",
+      "de": "Guten Tag, seit heute Morgen kann niemand in unserem Team drucken."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "Thank you for the call. I will check the print server now.",
+      "de": "Danke für Ihren Anruf. Ich prüfe jetzt den Druckserver."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "I can see a very large job in the print queue. It blocks all other jobs.",
+      "de": "Ich sehe einen sehr großen Auftrag in der Druckwarteschlange. Er blockiert alle anderen Aufträge."
+     },
+     {
+      "speaker": "Eva",
+      "en": "Please delete the job and restart the print spooler.",
+      "de": "Bitte löschen Sie den Auftrag und starten Sie den Spooler-Dienst neu."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "Done. The queue is empty and the other jobs are printing now.",
+      "de": "Erledigt. Die Warteschlange ist leer, und die anderen Aufträge werden jetzt gedruckt."
+     },
+     {
+      "speaker": "Frau Berger",
+      "en": "Great, it works. I also cannot open the project share.",
+      "de": "Super, es funktioniert. Ich kann außerdem die Projektfreigabe nicht öffnen."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "I will ask our administrator to check the permissions.",
+      "de": "Ich bitte unseren Administrator, die Berechtigungen zu prüfen."
+     },
+     {
+      "speaker": "Eva",
+      "en": "The group was missing. I added it, so the team has read and write access now.",
+      "de": "Die Gruppe fehlte. Ich habe sie hinzugefügt, damit hat das Team jetzt Lese- und Schreibzugriff."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I will send you the documents per the share.",
+     "right": "I will put the documents on the share.",
+     "note_de": "„per“ heißt im Englischen nicht „über“. Man legt Dateien „on the share“ ab oder teilt sie „via“ einen Link."
+    },
+    {
+     "wrong": "The printer is not working, he is out of paper.",
+     "right": "The printer is not working, because it is out of paper.",
+     "note_de": "Ein Drucker ist im Englischen „it“, nicht „he“. Außerdem ist „because“ besser als ein Komma, um einen Grund anzugeben."
+    },
+    {
+     "wrong": "I have no rights to open this folder.",
+     "right": "I do not have permission to open this folder.",
+     "note_de": "„Rechte“ sind in der IT „permissions“ oder „access rights“. „I have no rights“ klingt, als wäre man ungerecht behandelt worden."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is a share?",
+       "options": {
+        "A": "A cable that connects a printer to a client computer or server",
+        "B": "A program that protects files from viruses",
+        "C": "A button that closes all open documents",
+        "D": "A folder that users can reach over the network"
+       },
+       "answer": "D",
+       "why": "A share is a shared folder."
+      },
+      {
+       "q": "What does a disk quota do?",
+       "options": {
+        "A": "It limits the space that a user may use",
+        "B": "It saves a copy of all files each night",
+        "C": "It installs the printer driver on all clients",
+        "D": "It blocks every user without a password"
+       },
+       "answer": "A",
+       "why": "A quota limits storage."
+      },
+      {
+       "q": "What does the print spooler do?",
+       "options": {
+        "A": "It protects the printer against all kinds of network attacks",
+        "B": "It translates names into IP addresses",
+        "C": "It stores print jobs and sends them to the printer",
+        "D": "It gives each user a new password"
+       },
+       "answer": "C",
+       "why": "The spooler manages the jobs."
+      },
+      {
+       "q": "What is the best permission rule?",
+       "options": {
+        "A": "Give every user full control over all of the folders on the server",
+        "B": "Give people only the access they need for their work",
+        "C": "Give new users the same access as the manager",
+        "D": "Give nobody any access until they ask"
+       },
+       "answer": "B",
+       "why": "This is the least-privilege idea."
+      },
+      {
+       "q": "Which command connects a network drive on Windows?",
+       "options": {
+        "A": "The command `ipconfig /all`",
+        "B": "The command `net use`",
+        "C": "The command `nslookup`",
+        "D": "The command `hostname`"
+       },
+       "answer": "B",
+       "why": "`net use` maps drives."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "permission",
+      "queue",
+      "driver",
+      "quota",
+      "share",
+      "drive",
+      "spooler",
+      "router"
+     ],
+     "items": [
+      {
+       "text": "The finance team saves all reports in one ___ on the server.",
+       "answer": "share"
+      },
+      {
+       "text": "Zoe has read ___ for the folder, but she cannot change files.",
+       "answer": "permission"
+      },
+      {
+       "text": "Four jobs are waiting in the print ___.",
+       "answer": "queue"
+      },
+      {
+       "text": "The new printer does not work until the ___ is installed.",
+       "answer": "driver"
+      },
+      {
+       "text": "A disk ___ stops one user from filling the whole server.",
+       "answer": "quota"
+      },
+      {
+       "text": "Restarting the print ___ can fix a stuck job.",
+       "answer": "spooler"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps for sharing a folder in the correct order.",
+     "steps_in_order": [
+      "Create a folder on the file server.",
+      "Share the folder on the network.",
+      "Set the permissions for the user group.",
+      "Connect the share as a network drive on the client."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A file server stores documents in one central place.",
+      "example": "A file server stores all project documents in one central place."
+     },
+     {
+      "phrase": "In my opinion, central file storage is safer than local files.",
+      "example": "In my opinion, central storage is safer, because the administrator can back up everything."
+     },
+     {
+      "phrase": "The advantage is that everybody sees the latest version, but the disadvantage is that the server becomes very important.",
+      "example": "The advantage is that everybody sees the latest version, but the disadvantage is that a server failure stops everybody."
+     },
+     {
+      "phrase": "I recommend using a disk quota.",
+      "example": "I recommend using a disk quota, so one user cannot fill the whole disk."
+     }
+    ],
+    "questions": [
+     "Should every employee have access to every folder? Why or why not?",
+     "What are the advantages and disadvantages of central printing?",
+     "Which is more annoying for users: a printing problem or a missing network drive? Why?",
+     "How could someone explain permissions to a beginner with a house and keys?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between share permissions and NTFS permissions?",
+    "How do I set up Samba on a Linux server?",
+    "Why does the print spooler stop sometimes?"
+   ],
+   "recap": [
+    "A file server stores documents centrally, and users reach them through shares.",
+    "Permissions control who can read or change files.",
+    "A print server manages the print queue and the printer drivers.",
+    "Common printing problems are often solved by deleting a stuck job."
+   ],
+   "topics": [
+    "File and Print Services"
+   ],
+   "summary_de": "Ein Dateiserver speichert Dokumente zentral, und Benutzer greifen über Freigaben darauf zu. Ein Druckserver verwaltet Warteschlange und Treiber. Stolperstein: „permission“ heißt im IT-Kontext Berechtigung, nicht „Recht“.",
+   "track_tasks": {
+    "FISI": "Explain to a user why the share needs permissions and how to connect a network drive.",
+    "FIAE": "Describe to a colleague how an application can save its files on a network share."
+   },
+   "related": [
+    {
+     "topic": "File and Print Services",
+     "keywords": "https://docs.google.com/document/d/1MHCsuD-NlcOlnqcfpmKZTfGfJrI4qXtUHmukhzkH4Nc/edit",
+     "minilesson": "https://docs.google.com/document/d/10tT4uE6XhBWUQYQh02akpP7uB8-EARyGdVbbuf6T0LI/edit",
+     "questions": "https://docs.google.com/document/d/1vvw3IiPDCPUqRF6YI1tcUDH3SQkZby7K4oAwAkDuWhU/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c4791d4128231ca02dfd"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "title": "Server Users and Groups",
+   "title_de": "Benutzer und Gruppen auf Servern",
+   "minutes": 12,
+   "objectives": [
+    "Students can explain why servers use user accounts and groups.",
+    "Students can describe the principle of least privilege.",
+    "Students can name basic tasks for creating and managing accounts."
+   ],
+   "explanation": [
+    "Every person who uses a server needs a user account. The account has a name, a password and settings. When a person logs in, the server knows who he or she is and what is allowed. This is important for security, because the administrator can see who did what.",
+    "A group is a collection of user accounts. The administrator does not give permissions to each person one by one. Instead, he or she creates a group, for example Sales, and gives the group access to the sales folder. New employees only need to join the group. When someone leaves the team, the administrator removes the person from the group, and the access is gone.",
+    "In companies with many computers, the accounts are stored centrally. In the Windows world this is Active Directory. A domain controller is a server that checks the logins of all users in the domain. Then users need only one account for many computers and services.",
+    "Good account management follows the principle of least privilege. This means that each user gets only the permissions that he or she really needs. Normal work should never be done with an administrator account. A password policy sets rules, for example a minimum length and regular changes. After several wrong logins, an account lockout blocks the account for a while. This stops guessing attacks.",
+    "On Linux, `sudo useradd -m anna` creates the user anna, and `sudo usermod -aG sales anna` adds her to the group sales. The command `id anna` shows her groups. On Windows, `net user anna` shows the details of the account. Example: When Anna joins the sales team, the administrator creates her account and adds her to the group Sales. She can open the sales folder immediately."
+   ],
+   "key_terms": [
+    {
+     "term": "user account",
+     "de": "Benutzerkonto",
+     "definition": "A user account identifies a person or a program on a computer system.",
+     "example": "Each employee gets a personal user account."
+    },
+    {
+     "term": "group",
+     "de": "Gruppe",
+     "definition": "A group is a set of user accounts that get the same permissions.",
+     "example": "The group Support can reset passwords."
+    },
+    {
+     "term": "principle of least privilege",
+     "de": "Prinzip der minimalen Rechtevergabe",
+     "definition": "This principle says that users get only the permissions that they need.",
+     "example": "The principle of least privilege reduces the damage of a mistake."
+    },
+    {
+     "term": "Active Directory",
+     "de": "Active Directory",
+     "definition": "Active Directory is the Microsoft directory service that stores users, groups and computers.",
+     "example": "The new laptop joins Active Directory during the setup."
+    },
+    {
+     "term": "domain controller",
+     "de": "Domänencontroller",
+     "definition": "A domain controller is a server that checks the logins in a Windows domain.",
+     "example": "If the domain controller is offline, nobody can log in."
+    },
+    {
+     "term": "password policy",
+     "de": "Kennwortrichtlinie",
+     "definition": "A password policy sets rules for passwords, such as minimum length.",
+     "example": "Our password policy requires at least twelve characters."
+    },
+    {
+     "term": "account lockout",
+     "de": "Kontosperrung",
+     "definition": "An account lockout blocks an account after too many wrong logins.",
+     "example": "An account lockout stopped the attack after five wrong tries."
+    },
+    {
+     "term": "administrator account",
+     "de": "Administratorkonto",
+     "definition": "An administrator account has full control over a system.",
+     "example": "Only the IT team may use an administrator account."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a user account",
+     "de": "ein Benutzerkonto anlegen"
+    },
+    {
+     "en": "add users to groups",
+     "de": "Benutzer zu Gruppen hinzufügen"
+    },
+    {
+     "en": "remove a group member",
+     "de": "ein Gruppenmitglied entfernen"
+    },
+    {
+     "en": "reset a forgotten password",
+     "de": "ein vergessenes Kennwort zurücksetzen"
+    },
+    {
+     "en": "unlock a locked account",
+     "de": "ein gesperrtes Konto entsperren"
+    },
+    {
+     "en": "disable an old account",
+     "de": "ein altes Konto deaktivieren"
+    },
+    {
+     "en": "assign access rights",
+     "de": "Zugriffsrechte vergeben"
+    },
+    {
+     "en": "enforce a password policy",
+     "de": "eine Kennwortrichtlinie durchsetzen"
+    },
+    {
+     "en": "join a domain",
+     "de": "einer Domäne beitreten"
+    },
+    {
+     "en": "review user permissions regularly",
+     "de": "Benutzerrechte regelmäßig überprüfen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Omar, a system administrator, prepares the account for a new employee. Julia, a team lead, asks for access.",
+    "lines": [
+     {
+      "speaker": "Julia",
+      "en": "Hello Omar, Anna starts on Monday in the sales team.",
+      "de": "Hallo Omar, Anna fängt am Montag im Vertrieb an."
+     },
+     {
+      "speaker": "Omar",
+      "en": "Thank you. I will create her user account today.",
+      "de": "Danke. Ich lege ihr Benutzerkonto noch heute an."
+     },
+     {
+      "speaker": "Julia",
+      "en": "She needs access to the sales folder and the CRM system.",
+      "de": "Sie braucht Zugriff auf den Vertriebsordner und das CRM-System."
+     },
+     {
+      "speaker": "Omar",
+      "en": "I will add her to the group Sales. This group already has these permissions.",
+      "de": "Ich nehme sie in die Gruppe Vertrieb auf. Diese Gruppe hat diese Berechtigungen bereits."
+     },
+     {
+      "speaker": "Julia",
+      "en": "Does she also need administrator rights?",
+      "de": "Braucht sie auch Administratorrechte?"
+     },
+     {
+      "speaker": "Omar",
+      "en": "No. We follow the principle of least privilege, so she gets only what she needs.",
+      "de": "Nein. Wir folgen dem Prinzip der minimalen Rechtevergabe, daher bekommt sie nur, was sie braucht."
+     },
+     {
+      "speaker": "Julia",
+      "en": "That makes sense. What about her password?",
+      "de": "Das ist sinnvoll. Wie sieht es mit ihrem Kennwort aus?"
+     },
+     {
+      "speaker": "Omar",
+      "en": "She gets a temporary password and must change it at the first login.",
+      "de": "Sie erhält ein vorläufiges Kennwort und muss es bei der ersten Anmeldung ändern."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I have forgotten my password, can you give me a new?",
+     "right": "I have forgotten my password. Can you reset it?",
+     "note_de": "„a new“ braucht ein Nomen. Im IT-Kontext sagt man „reset a password“, nicht „give a new one“."
+    },
+    {
+     "wrong": "The account is blocked, because he tried too often.",
+     "right": "The account is locked, because the user tried too many times.",
+     "note_de": "Falscher Freund: „blockieren“ ist hier „to lock“. Außerdem „too many times“ statt „too often“ und „the user“ statt „he“."
+    },
+    {
+     "wrong": "Every user have his own account.",
+     "right": "Every user has their own account.",
+     "note_de": "Nach „every“ steht das Verb in der dritten Person Singular (has). Heute sagt man meist „their“ statt „his“."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is a group?",
+       "options": {
+        "A": "A program that scans files for viruses",
+        "B": "A cable that joins two servers together in the server room",
+        "C": "A backup that is saved on a tape",
+        "D": "A set of user accounts with the same permissions"
+       },
+       "answer": "D",
+       "why": "Groups make permissions easier."
+      },
+      {
+       "q": "What does least privilege mean?",
+       "options": {
+        "A": "Each user gets only the permissions needed for work",
+        "B": "Each user gets full access to every folder and every server",
+        "C": "Each user gets a new password every morning",
+        "D": "Each user must share one account with the team"
+       },
+       "answer": "A",
+       "why": "Only necessary access is given."
+      },
+      {
+       "q": "What does a domain controller do?",
+       "options": {
+        "A": "It prints documents for all employees in the whole company",
+        "B": "It stores copies of all emails offline",
+        "C": "It checks the logins of users in the domain",
+        "D": "It connects the building to the internet"
+       },
+       "answer": "C",
+       "why": "It authenticates users in Active Directory."
+      },
+      {
+       "q": "Why is account lockout useful?",
+       "options": {
+        "A": "It blocks guessing attacks after wrong logins",
+        "B": "It makes all passwords shorter and simpler",
+        "C": "It deletes accounts of users on holiday",
+        "D": "It speeds up the login of all computers"
+       },
+       "answer": "A",
+       "why": "Lockout stops repeated guessing."
+      },
+      {
+       "q": "Which command adds a user to a Linux group?",
+       "options": {
+        "A": "The command `net use Z:`",
+        "B": "The command `ipconfig /all`",
+        "C": "The command `nslookup`",
+        "D": "The command `usermod -aG`"
+       },
+       "answer": "D",
+       "why": "`usermod -aG` appends a group."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its definition.",
+     "pairs": [
+      {
+       "left": "user account",
+       "right": "identifies a person on a system"
+      },
+      {
+       "left": "administrator account",
+       "right": "has full control over a system"
+      },
+      {
+       "left": "password policy",
+       "right": "sets rules like minimum length"
+      },
+      {
+       "left": "Active Directory",
+       "right": "stores users, groups and computers"
+      },
+      {
+       "left": "account lockout",
+       "right": "blocks an account after wrong logins"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "Permissions are usually easier to manage for groups than for single users.",
+       "answer": true,
+       "why": "A group saves time for many users."
+      },
+      {
+       "text": "Normal office work should be done with an administrator account.",
+       "answer": false,
+       "why": "Normal work needs only normal permissions."
+      },
+      {
+       "text": "A password policy can require a minimum password length.",
+       "answer": true,
+       "why": "This is a typical rule."
+      },
+      {
+       "text": "When someone leaves a team, the administrator should keep all access.",
+       "answer": false,
+       "why": "Access that is no longer needed should be removed."
+      },
+      {
+       "text": "A domain controller can check logins for many computers.",
+       "answer": true,
+       "why": "It centralizes authentication."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A group is a set of users with the same permissions.",
+      "example": "The group Support is a set of users who can reset passwords."
+     },
+     {
+      "phrase": "In my opinion, group permissions are better than single permissions.",
+      "example": "In my opinion, group permissions are better, because they are easier to manage."
+     },
+     {
+      "phrase": "The advantage is that logins are central, but the disadvantage is that one failure affects everybody.",
+      "example": "The advantage of Active Directory is central logins, but the disadvantage is the dependence on one service."
+     },
+     {
+      "phrase": "I recommend giving only the needed access.",
+      "example": "I recommend giving new employees only the access they need."
+     }
+    ],
+    "questions": [
+     "Why should someone not use an administrator account for daily work?",
+     "What are the advantages and disadvantages of a strict password policy?",
+     "Should a company remove access immediately when an employee leaves? Why?",
+     "How would someone explain a user group to a beginner?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a local account and a domain account?",
+    "How do I check which groups a user belongs to?",
+    "What is multi-factor authentication, and why is it useful?"
+   ],
+   "recap": [
+    "Each person gets a user account, and groups simplify permissions.",
+    "The principle of least privilege reduces risk.",
+    "Active Directory and the domain controller manage accounts centrally.",
+    "A password policy and account lockout protect against guessing attacks."
+   ],
+   "topics": [
+    "Server Users and Groups"
+   ],
+   "summary_de": "Jeder Benutzer erhält ein Konto, und Gruppen vereinfachen die Rechtevergabe. Nach dem Prinzip der minimalen Rechtevergabe bekommt jeder nur den nötigen Zugriff. Stolperstein: „blocked“ und „locked“ werden bei gesperrten Konten oft verwechselt.",
+   "track_tasks": {
+    "FISI": "Explain to a manager why a new employee should join a group and not receive single permissions.",
+    "FIAE": "Describe to a colleague how an application can check the group of a user before it shows data."
+   },
+   "related": [
+    {
+     "topic": "Server Users and Groups",
+     "keywords": "https://docs.google.com/document/d/1h0yQXgj_PyGHGr_ARN1YVjKj-c3HhpWPBlDtdSMJJHg/edit",
+     "minilesson": "https://docs.google.com/document/d/1HOc1s1ZFNM8eagOJ25uiEA3UttFy01Zcox-yNZGUW3o/edit",
+     "questions": "https://docs.google.com/document/d/1-vhfhBeTE9YxIQ634uM5DnNRYAZ6VTDyQ5Tt6fUAsbk/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c4a0bb6d6ca5fe41c086"
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "title": "Backup and Monitoring",
+   "title_de": "Datensicherung und Überwachung",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain the difference between a full backup and an incremental backup.",
+    "Students can describe the 3-2-1 rule and why a restore test matters.",
+    "Students can explain how monitoring and alerts help administrators."
+   ],
+   "explanation": [
+    "Servers can fail, and users can delete files by mistake. Ransomware can also encrypt all data. For this reason, every company needs regular backups. A backup is a copy of data that is stored in a different place. A backup that was never tested is a risk, because nobody knows if the restore will work.",
+    "There are different backup types. A full backup copies all selected data. It needs a lot of time and space, but the restore is simple. An incremental backup copies only the data that changed since the last backup. It is fast and small, but a restore needs the full backup and all later incremental backups. Many companies make a full backup once a week and incremental backups every night.",
+    "A popular guideline is the 3-2-1 rule. Keep three copies of your data, on two different types of storage, and keep one copy in a different place. This protects against fire, theft and ransomware. Often one copy is offline or in the cloud. The most important step is the restore test. The administrator restores some files regularly to prove that the backup works.",
+    "Backups are not enough. Administrators also watch the servers all the time. This is called monitoring. A monitoring tool checks CPU load, memory, disk space and services. If a value is too high, the tool sends an alert by email or message. On Linux, `df -h` shows the free disk space. The command `tail -n 20 /var/log/syslog` shows the last lines of a log file. On Windows, the Event Viewer shows system messages.",
+    "Example: The monitoring tool sends an alert at night, because the data disk is 95 percent full. In the morning, the administrator checks the log files, deletes old temporary files and plans a bigger disk. Without monitoring, the server would have stopped during the working day."
+   ],
+   "key_terms": [
+    {
+     "term": "full backup",
+     "de": "Vollsicherung",
+     "definition": "A full backup copies all selected data.",
+     "example": "We make a full backup every Sunday."
+    },
+    {
+     "term": "incremental backup",
+     "de": "inkrementelle Sicherung",
+     "definition": "An incremental backup copies only the data that changed since the last backup.",
+     "example": "The incremental backup finished in ten minutes."
+    },
+    {
+     "term": "restore",
+     "de": "Wiederherstellung",
+     "definition": "A restore brings data back from a backup.",
+     "example": "The restore of the deleted folder took one hour."
+    },
+    {
+     "term": "3-2-1 rule",
+     "de": "3-2-1-Regel",
+     "definition": "The 3-2-1 rule means three copies, two storage types and one copy in another place.",
+     "example": "The 3-2-1 rule protects us against fire and ransomware."
+    },
+    {
+     "term": "monitoring",
+     "de": "Überwachung (Monitoring)",
+     "definition": "Monitoring means that a tool watches servers and services all the time.",
+     "example": "Monitoring showed that the memory was almost full."
+    },
+    {
+     "term": "log file",
+     "de": "Protokolldatei (Logdatei)",
+     "definition": "A log file is a text file that records events on a system.",
+     "example": "The log file shows who logged in at 3 a.m."
+    },
+    {
+     "term": "alert",
+     "de": "Alarm (Warnmeldung)",
+     "definition": "An alert is a message that warns the administrator about a problem.",
+     "example": "The alert said that the disk was 95 percent full."
+    },
+    {
+     "term": "uptime",
+     "de": "Betriebszeit (Uptime)",
+     "definition": "Uptime is the time during which a system works without a break.",
+     "example": "The contract promises an uptime of 99.9 percent."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "schedule nightly backups",
+     "de": "nächtliche Sicherungen planen"
+    },
+    {
+     "en": "test a data restore",
+     "de": "eine Datenwiederherstellung testen"
+    },
+    {
+     "en": "store a copy offsite",
+     "de": "eine Kopie extern lagern"
+    },
+    {
+     "en": "encrypt the backup data",
+     "de": "die Sicherungsdaten verschlüsseln"
+    },
+    {
+     "en": "delete old backups",
+     "de": "alte Sicherungen löschen"
+    },
+    {
+     "en": "set an alert threshold",
+     "de": "einen Schwellenwert für Warnungen festlegen"
+    },
+    {
+     "en": "check the log files",
+     "de": "die Logdateien prüfen"
+    },
+    {
+     "en": "watch the disk space",
+     "de": "den Speicherplatz beobachten"
+    },
+    {
+     "en": "send an email alert",
+     "de": "eine Warnmeldung per E-Mail senden"
+    },
+    {
+     "en": "restore a deleted file",
+     "de": "eine gelöschte Datei wiederherstellen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Elif, a system administrator, talks to her manager Mr. Hoffmann about a monitoring alert and the backup.",
+    "lines": [
+     {
+      "speaker": "Mr. Hoffmann",
+      "en": "Good morning, Elif. Did you see the alert from last night?",
+      "de": "Guten Morgen, Elif. Haben Sie die Warnung von letzter Nacht gesehen?"
+     },
+     {
+      "speaker": "Elif",
+      "en": "Yes. The data disk was 95 percent full, so I checked the log files.",
+      "de": "Ja. Die Datenplatte war zu 95 Prozent voll, deshalb habe ich die Logdateien geprüft."
+     },
+     {
+      "speaker": "Mr. Hoffmann",
+      "en": "What was the reason?",
+      "de": "Was war der Grund?"
+     },
+     {
+      "speaker": "Elif",
+      "en": "An old application wrote too many temporary files. I deleted them and I will plan a bigger disk.",
+      "de": "Eine alte Anwendung hat zu viele temporäre Dateien geschrieben. Ich habe sie gelöscht und plane eine größere Festplatte."
+     },
+     {
+      "speaker": "Mr. Hoffmann",
+      "en": "Is the backup safe? We cannot lose the customer data.",
+      "de": "Ist die Datensicherung sicher? Wir dürfen die Kundendaten nicht verlieren."
+     },
+     {
+      "speaker": "Elif",
+      "en": "We make a full backup every Sunday and an incremental backup every night.",
+      "de": "Wir machen jeden Sonntag eine Vollsicherung und jede Nacht eine inkrementelle Sicherung."
+     },
+     {
+      "speaker": "Mr. Hoffmann",
+      "en": "Do you test the restore?",
+      "de": "Testen Sie die Wiederherstellung?"
+     },
+     {
+      "speaker": "Elif",
+      "en": "Yes, once a month. One copy is also stored in a different building.",
+      "de": "Ja, einmal im Monat. Eine Kopie liegt außerdem in einem anderen Gebäude."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I made a backup from the files yesterday.",
+     "right": "I made a backup of the files yesterday.",
+     "note_de": "„Sicherung von Dateien“ heißt „a backup of the files“, nicht „from“."
+    },
+    {
+     "wrong": "We must backup the server every day.",
+     "right": "We must back up the server every day.",
+     "note_de": "Das Verb heißt „to back up“ (zwei Wörter). „backup“ in einem Wort ist das Nomen."
+    },
+    {
+     "wrong": "The monitoring controls the server.",
+     "right": "The monitoring tool checks the server.",
+     "note_de": "Falscher Freund: „to control“ heißt „steuern“, nicht „kontrollieren“ im Sinne von „prüfen“. „Prüfen“ heißt „to check“."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does a full backup copy?",
+       "options": {
+        "A": "Only files that changed since last night",
+        "B": "All of the selected data",
+        "C": "Only files that nobody has opened",
+        "D": "Only the passwords of the administrators"
+       },
+       "answer": "B",
+       "why": "A full backup copies everything selected."
+      },
+      {
+       "q": "What is an advantage of an incremental backup?",
+       "options": {
+        "A": "It makes the restore step much simpler",
+        "B": "It does not need any earlier backups",
+        "C": "It is fast and needs little storage space",
+        "D": "It works without a network connection"
+       },
+       "answer": "C",
+       "why": "Incremental backups are small and quick."
+      },
+      {
+       "q": "What does the 3-2-1 rule recommend?",
+       "options": {
+        "A": "Three disks, two servers, one user account and one firewall",
+        "B": "Three backups per year on one single tape",
+        "C": "Three copies, two storage types, one in another place",
+        "D": "Three passwords, two logins and one firewall"
+       },
+       "answer": "C",
+       "why": "This is the 3-2-1 backup guideline."
+      },
+      {
+       "q": "Why is a restore test important?",
+       "options": {
+        "A": "It proves that the backup really works",
+        "B": "It deletes all the old files on the server",
+        "C": "It makes the server run twice as fast",
+        "D": "It replaces the need for any monitoring"
+       },
+       "answer": "A",
+       "why": "An untested backup is a risk."
+      },
+      {
+       "q": "What does a monitoring tool do when disk space is too low?",
+       "options": {
+        "A": "It installs a bigger disk by itself",
+        "B": "It sends an alert to the administrator",
+        "C": "It deletes the oldest user accounts",
+        "D": "It shuts down the whole network"
+       },
+       "answer": "B",
+       "why": "Monitoring tools warn administrators."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "log",
+      "alert",
+      "restore",
+      "uptime",
+      "incremental",
+      "full",
+      "firewall"
+     ],
+     "items": [
+      {
+       "text": "The monitoring tool sent an ___ at night.",
+       "answer": "alert"
+      },
+      {
+       "text": "After the mistake, the administrator started a ___ of the deleted folder.",
+       "answer": "restore"
+      },
+      {
+       "text": "An ___ backup copies only changed data.",
+       "answer": "incremental"
+      },
+      {
+       "text": "The ___ file shows what happened on the server.",
+       "answer": "log"
+      },
+      {
+       "text": "The contract promises an ___ of 99.9 percent.",
+       "answer": "uptime"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its definition.",
+     "pairs": [
+      {
+       "left": "full backup",
+       "right": "copies all selected data"
+      },
+      {
+       "left": "restore",
+       "right": "brings data back from a backup"
+      },
+      {
+       "left": "monitoring",
+       "right": "watches servers and services all the time"
+      },
+      {
+       "left": "alert",
+       "right": "warns the administrator about a problem"
+      },
+      {
+       "left": "log file",
+       "right": "records events on a system"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A backup is a copy of data in a different place.",
+      "example": "A backup is a copy of the customer data in a different building."
+     },
+     {
+      "phrase": "In my opinion, a restore test is the most important step.",
+      "example": "In my opinion, a restore test is the most important step, because it proves the backup works."
+     },
+     {
+      "phrase": "The advantage is that incremental backups are fast, but the disadvantage is that a restore is more complicated.",
+      "example": "The advantage of incremental backups is speed, but the disadvantage is a longer restore."
+     },
+     {
+      "phrase": "I recommend following the 3-2-1 rule.",
+      "example": "I recommend following the 3-2-1 rule, because it protects us against ransomware."
+     }
+    ],
+    "questions": [
+     "Why do some companies lose data even though they make backups?",
+     "What are the advantages and disadvantages of cloud backups?",
+     "Which alerts are important enough to wake an administrator at night?",
+     "How would someone explain the 3-2-1 rule to a manager without IT knowledge?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a differential and an incremental backup?",
+    "How often should a company test its restore process?",
+    "What are typical thresholds for CPU and disk alerts?"
+   ],
+   "recap": [
+    "A backup is useful only if the restore works.",
+    "Full backups are simple to restore, and incremental backups are fast and small.",
+    "The 3-2-1 rule protects against fire, theft and ransomware.",
+    "Monitoring and alerts show problems before users notice them."
+   ],
+   "topics": [
+    "Backup and Monitoring"
+   ],
+   "summary_de": "Datensicherungen schützen vor Datenverlust, und die 3-2-1-Regel nennt drei Kopien auf zwei Medien mit einer externen Kopie. Monitoring überwacht Server und warnt bei Problemen. Stolperstein: „back up“ ist das Verb, „backup“ das Nomen.",
+   "track_tasks": {
+    "FISI": "Explain to a customer how monitoring alerts and nightly backups protect the company servers.",
+    "FIAE": "Describe to a colleague why an application should write clear log messages for the monitoring tool."
+   },
+   "related": [
+    {
+     "topic": "Backup and Monitoring",
+     "keywords": "https://docs.google.com/document/d/1j_GKGomzNbihKlvn7qiwsPWcOkKsxjdaBiZmKQ4Ox2c/edit",
+     "minilesson": "https://docs.google.com/document/d/1gVjHhXHAvv7ZQ9UzrQ6AKUQH5JaJYhuvU8O0xol19I0/edit",
+     "questions": "https://docs.google.com/document/d/1307DvZM59Iunluy07Ij9mtq6gXK97z9AqP4rdNDoIm4/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c4c6bb6d6ca5fe41f269"
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "title": "Remote Administration",
+   "title_de": "Fernadministration",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain why administrators manage servers remotely.",
+    "Students can compare SSH and RDP and name their typical ports.",
+    "Students can write a short recommendation about secure remote access."
+   ],
+   "explanation": [
+    "Servers are usually in a server room or in a data center, far from the office. Administrators do not walk there for every task. They use remote administration. This means that they manage a server over the network from their own computer. It saves time and makes fast help possible, even at night or from home.",
+    "Two tools are very common. On Linux servers, administrators use SSH, Secure Shell. SSH opens an encrypted text session, for example with `ssh admin@192.168.10.10`. On Windows servers, they often use RDP, the Remote Desktop Protocol. It shows the graphical desktop of the server. On Windows, `mstsc` starts the Remote Desktop client. SSH normally uses port 22, and RDP uses port 3389. A port is a number that identifies a service on a computer.",
+    "Remote access must be secure, because attackers also look for open remote services. Passwords alone are risky. A better method is an SSH key pair. It consists of a private key, which stays secret on the administrator's computer, and a public key, which is stored on the server. Multi-factor authentication adds a second proof, for example a code on the phone. Many companies do not open SSH or RDP to the internet. Instead, administrators first connect with a VPN, a secure tunnel into the company network.",
+    "Good habits protect the server. Use a personal account, not a shared one. Give administrator rights only when needed. Close old sessions, and keep a record of who connected and when. Install updates for the remote service, too. Always write down important changes in the documentation.",
+    "Example report: Mia, an administrator, writes to her manager: Remote access to the file server uses RDP over the VPN. I recommend multi-factor authentication for all administrators and the closing of port 3389 on the firewall. This makes the server safer, and the work stays easy."
+   ],
+   "key_terms": [
+    {
+     "term": "remote administration",
+     "de": "Fernadministration",
+     "definition": "Remote administration means that someone manages a computer over the network.",
+     "example": "Remote administration saves a trip to the data center."
+    },
+    {
+     "term": "SSH",
+     "de": "SSH (Secure Shell)",
+     "definition": "SSH is a protocol for encrypted text access to a server.",
+     "example": "He logged in to the Linux server with SSH."
+    },
+    {
+     "term": "RDP",
+     "de": "RDP (Remote Desktop Protocol)",
+     "definition": "RDP is a Windows protocol that shows the desktop of a server over the network.",
+     "example": "She used RDP to open the desktop of the server."
+    },
+    {
+     "term": "port",
+     "de": "Port",
+     "definition": "A port is a number that identifies a service on a computer.",
+     "example": "SSH normally uses port 22."
+    },
+    {
+     "term": "SSH key pair",
+     "de": "SSH-Schlüsselpaar",
+     "definition": "An SSH key pair has a private key and a public key for a safe login without a password.",
+     "example": "The administrator created an SSH key pair on her laptop."
+    },
+    {
+     "term": "multi-factor authentication",
+     "de": "Multi-Faktor-Authentifizierung",
+     "definition": "This method needs two or more proofs of identity, for example a password and a code.",
+     "example": "Multi-factor authentication stops most attacks with stolen passwords."
+    },
+    {
+     "term": "VPN",
+     "de": "VPN (virtuelles privates Netzwerk)",
+     "definition": "A VPN is a secure tunnel through the internet into a private network.",
+     "example": "I connect to the company network through the VPN."
+    },
+    {
+     "term": "session",
+     "de": "Sitzung (Session)",
+     "definition": "A session is the time during which a user is connected to a system.",
+     "example": "Please close the session when you finish your work."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "connect to the server remotely",
+     "de": "sich aus der Ferne mit dem Server verbinden"
+    },
+    {
+     "en": "open an SSH session",
+     "de": "eine SSH-Sitzung öffnen"
+    },
+    {
+     "en": "start a remote desktop",
+     "de": "eine Remotedesktopverbindung starten"
+    },
+    {
+     "en": "generate an SSH key",
+     "de": "einen SSH-Schlüssel erzeugen"
+    },
+    {
+     "en": "enable multi-factor authentication",
+     "de": "Multi-Faktor-Authentifizierung aktivieren"
+    },
+    {
+     "en": "connect through the VPN",
+     "de": "sich über das VPN verbinden"
+    },
+    {
+     "en": "block an open port",
+     "de": "einen offenen Port sperren"
+    },
+    {
+     "en": "log all admin sessions",
+     "de": "alle Admin-Sitzungen protokollieren"
+    },
+    {
+     "en": "disable password login",
+     "de": "die Anmeldung per Kennwort deaktivieren"
+    },
+    {
+     "en": "write a short report",
+     "de": "einen kurzen Bericht schreiben"
+    }
+   ],
+   "dialogue": {
+    "setting": "Mia, a system administrator, discusses remote access with her manager Mr. Keller.",
+    "lines": [
+     {
+      "speaker": "Mr. Keller",
+      "en": "Mia, can you fix the file server from home tonight if it fails?",
+      "de": "Mia, können Sie den Dateiserver heute Nacht von zu Hause reparieren, wenn er ausfällt?"
+     },
+     {
+      "speaker": "Mia",
+      "en": "Yes. I connect through the VPN and then use RDP.",
+      "de": "Ja. Ich verbinde mich über das VPN und nutze dann RDP."
+     },
+     {
+      "speaker": "Mr. Keller",
+      "en": "Is it safe? I read about attacks on remote access.",
+      "de": "Ist das sicher? Ich habe über Angriffe auf den Fernzugriff gelesen."
+     },
+     {
+      "speaker": "Mia",
+      "en": "Not completely. A password alone is risky, so I recommend multi-factor authentication.",
+      "de": "Nicht vollständig. Ein Kennwort allein ist riskant, deshalb empfehle ich eine Multi-Faktor-Authentifizierung."
+     },
+     {
+      "speaker": "Mr. Keller",
+      "en": "What about the Linux servers?",
+      "de": "Und die Linux-Server?"
+     },
+     {
+      "speaker": "Mia",
+      "en": "We use SSH with key pairs. Password login is disabled.",
+      "de": "Dort nutzen wir SSH mit Schlüsselpaaren. Die Anmeldung per Kennwort ist deaktiviert."
+     },
+     {
+      "speaker": "Mr. Keller",
+      "en": "Good. Please write a short report with your recommendation.",
+      "de": "Gut. Bitte schreiben Sie einen kurzen Bericht mit Ihrer Empfehlung."
+     },
+     {
+      "speaker": "Mia",
+      "en": "I will send it by tomorrow morning.",
+      "de": "Ich schicke ihn bis morgen früh."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I can connect me to the server over SSH.",
+     "right": "I can connect to the server over SSH.",
+     "note_de": "„to connect“ ist im Englischen nicht reflexiv. Man sagt „connect to“, nicht „connect myself“."
+    },
+    {
+     "wrong": "The server is administrated from Berlin.",
+     "right": "The server is administered from Berlin.",
+     "note_de": "Das Verb heißt „to administer“, nicht „to administrate“. Das Nomen ist „administration“."
+    },
+    {
+     "wrong": "I will make a recommendation for the safety of the access.",
+     "right": "I will make a recommendation for the security of the access.",
+     "note_de": "Beides heißt auf Deutsch „Sicherheit“. In der IT bedeutet Schutz vor Angriffen „security“. „safety“ meint Schutz vor Unfällen oder Schäden."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is remote administration?",
+       "options": {
+        "A": "Repairing a server directly in the server room with a screen",
+        "B": "Writing a manual for new employees in the office",
+        "C": "Moving a server to another building by truck",
+        "D": "Managing a server over the network from another computer"
+       },
+       "answer": "D",
+       "why": "The administrator works over the network."
+      },
+      {
+       "q": "Which protocol normally uses port 22?",
+       "options": {
+        "A": "RDP, for the graphical desktop of a Windows server",
+        "B": "DNS, for the translation of names into addresses",
+        "C": "DHCP, for the automatic distribution of addresses",
+        "D": "SSH, for secure text access to a Linux server"
+       },
+       "answer": "D",
+       "why": "SSH normally uses port 22."
+      },
+      {
+       "q": "What does a VPN do?",
+       "options": {
+        "A": "It creates a secure tunnel into the company network",
+        "B": "It gives every employee a faster internet speed",
+        "C": "It deletes all log files after each session",
+        "D": "It installs updates on every server by itself"
+       },
+       "answer": "A",
+       "why": "A VPN protects remote connections."
+      },
+      {
+       "q": "Why is multi-factor authentication safer than a password alone?",
+       "options": {
+        "A": "It makes passwords shorter and much easier to guess for anyone",
+        "B": "It removes the need to use any account",
+        "C": "An attacker also needs a second proof of identity",
+        "D": "It is a faster way to copy files"
+       },
+       "answer": "C",
+       "why": "Two proofs are harder to steal."
+      },
+      {
+       "q": "What belongs on the server in an SSH key pair?",
+       "options": {
+        "A": "The private key",
+        "B": "The public key",
+        "C": "The administrator password",
+        "D": "The VPN certificate"
+       },
+       "answer": "B",
+       "why": "The private key stays secret on the client."
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps for an SSH key login in the correct order.",
+     "steps_in_order": [
+      "Generate an SSH key pair on the administrator's computer.",
+      "Copy the public key to the server.",
+      "Keep the private key secret on the computer.",
+      "Connect to the server with `ssh`.",
+      "Disable password login on the server."
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "RDP normally shows the graphical desktop of a Windows server.",
+       "answer": true,
+       "why": "This is the main use of RDP."
+      },
+      {
+       "text": "The private key of an SSH key pair should be shared with everybody.",
+       "answer": false,
+       "why": "The private key must stay secret."
+      },
+      {
+       "text": "A port is a number that identifies a service on a computer.",
+       "answer": true,
+       "why": "For example, SSH uses port 22."
+      },
+      {
+       "text": "It is a good idea to open RDP to the whole internet without protection.",
+       "answer": false,
+       "why": "Open remote services are a high risk."
+      },
+      {
+       "text": "A short report with a recommendation helps managers decide.",
+       "answer": true,
+       "why": "It explains the problem, the solution and the reason."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Remote administration means managing a server over the network.",
+      "example": "Remote administration means that I manage the server from my laptop."
+     },
+     {
+      "phrase": "In my opinion, key pairs are better than passwords.",
+      "example": "In my opinion, SSH key pairs are better than passwords, because they are harder to steal."
+     },
+     {
+      "phrase": "The advantage is that we work from anywhere, but the disadvantage is that attackers can try to connect, too.",
+      "example": "The advantage of remote access is flexibility, but the disadvantage is a bigger risk."
+     },
+     {
+      "phrase": "I recommend using multi-factor authentication.",
+      "example": "I recommend using multi-factor authentication and a VPN for all administrators."
+     }
+    ],
+    "questions": [
+     "Should administrators be allowed to work on servers from home? Why or why not?",
+     "What are the advantages and disadvantages of SSH keys compared with passwords?",
+     "Which is more important for remote access: speed or security? Why?",
+     "How could someone explain a VPN to a manager in two sentences?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between SSH and Telnet?",
+    "What is a jump host, and when do companies use it?",
+    "How does PowerShell remoting work on Windows Server?"
+   ],
+   "recap": [
+    "Administrators manage servers remotely with SSH on Linux and RDP on Windows.",
+    "Ports identify services, and open ports must be protected.",
+    "SSH key pairs, multi-factor authentication and a VPN make remote access safer.",
+    "A short report with a clear recommendation helps the team decide."
+   ],
+   "topics": [
+    "Remote Administration"
+   ],
+   "summary_de": "Administratoren verwalten Server aus der Ferne, meist mit SSH unter Linux und RDP unter Windows. Schutz bieten SSH-Schlüssel, Multi-Faktor-Authentifizierung und ein VPN. Stolperstein: „security“ (Schutz vor Angriffen) und „safety“ (Betriebssicherheit) werden oft verwechselt.",
+   "track_tasks": {
+    "FISI": "Write a two-sentence recommendation for secure SSH access to a Linux web server.",
+    "FIAE": "Write a two-sentence recommendation for protecting the admin login of a web application."
+   },
+   "related": [
+    {
+     "topic": "Remote Administration",
+     "keywords": "https://docs.google.com/document/d/1rE_lozoshPIIBAYKlYCxpXybbRycpUfDpsXMu274Dd8/edit",
+     "minilesson": "https://docs.google.com/document/d/1edK8h9MN41HuGXLZbppG96oJy_eRM_G-zdoqQet4tzk/edit",
+     "questions": "https://docs.google.com/document/d/1_x44Qpuu76qHB1w3EnKCrj7Fnba74Y11MJI6eEnllrg/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c4ed1d4128231ca0ae72"
+    }
+   ]
+  }
+ ],
+ "final_quiz": [
+  {
+   "q": "What is the job of a server role?",
+   "options": {
+    "A": "It lists the names of all users and groups in a company",
+    "B": "It describes the main task of a server in the network",
+    "C": "It stores the password of each administrator",
+    "D": "It shows the price of the server hardware"
+   },
+   "answer": "B",
+   "why": "A server role is the main job of a server."
+  },
+  {
+   "q": "Which setting should a new server normally get after the installation?",
+   "options": {
+    "A": "A new screen saver for each user account",
+    "B": "A random name that changes every day",
+    "C": "A second operating system on the same partition",
+    "D": "A static IP address and a clear hostname"
+   },
+   "answer": "D",
+   "why": "Servers need fixed network settings."
+  },
+  {
+   "q": "What does a hypervisor do?",
+   "options": {
+    "A": "It runs and manages several virtual machines",
+    "B": "It translates web names into IP addresses",
+    "C": "It copies files to a cloud service",
+    "D": "It checks the passwords and the logins of all users"
+   },
+   "answer": "A",
+   "why": "A hypervisor creates and manages VMs."
+  },
+  {
+   "q": "A client cannot reach the intranet by name, but the IP address works. What is the likely problem?",
+   "options": {
+    "A": "The DHCP lease of the printer ended",
+    "B": "The disk of the file server is full",
+    "C": "The DNS server has no correct record",
+    "D": "The backup of last night has failed"
+   },
+   "answer": "C",
+   "why": "If the address works but the name does not, name resolution is the problem."
+  },
+  {
+   "q": "What is a print queue?",
+   "options": {
+    "A": "The list of print jobs that wait for the printer",
+    "B": "A cable that connects the printer to the wall and the network",
+    "C": "A group of users who may use the printer",
+    "D": "A program that installs the printer driver"
+   },
+   "answer": "A",
+   "why": "Print jobs wait in the queue."
+  },
+  {
+   "q": "Why do administrators use groups for permissions?",
+   "options": {
+    "A": "Groups make every password much longer",
+    "B": "Groups delete the old files of each user every single week",
+    "C": "Groups let users avoid the login completely",
+    "D": "It is easier to give or remove access for many users"
+   },
+   "answer": "D",
+   "why": "Groups simplify access management."
+  },
+  {
+   "q": "What does the principle of least privilege mean?",
+   "options": {
+    "A": "Users receive the same access as the manager",
+    "B": "Users receive only the access they need for their work",
+    "C": "Users receive access to all servers and folders on their first day",
+    "D": "Users receive new permissions every month by default"
+   },
+   "answer": "B",
+   "why": "Minimal permissions reduce risk."
+  },
+  {
+   "q": "Which backup type copies only the data that changed since the last backup?",
+   "options": {
+    "A": "A full backup of the whole server",
+    "B": "A snapshot of one single partition",
+    "C": "An incremental backup",
+    "D": "A mirror copy on the second disk"
+   },
+   "answer": "C",
+   "why": "Incremental backups copy only changes."
+  },
+  {
+   "q": "What should an administrator do to be sure that a backup works?",
+   "options": {
+    "A": "Delete the oldest backup every week",
+    "B": "Store the backup on the same disk",
+    "C": "Restore some files from it regularly",
+    "D": "Check only the size of the backup file"
+   },
+   "answer": "C",
+   "why": "A restore test proves that the backup works."
+  },
+  {
+   "q": "Which method makes remote access to a server safer?",
+   "options": {
+    "A": "A VPN with multi-factor authentication",
+    "B": "An open RDP port on the internet",
+    "C": "A shared password for all administrators",
+    "D": "A login without any user name"
+   },
+   "answer": "A",
+   "why": "A VPN and a second factor protect remote access."
+  }
+ ],
+ "final_task": {
+  "title": "Explain your server setup to a customer",
+  "situation": "A small company wants a new server for its office. You are the administrator. Explain in two minutes what the company needs and how you keep the server safe.",
+  "points": [
+   "Name the server roles and the hardware that the company needs.",
+   "Explain how DNS, DHCP and file and print services help the users.",
+   "Describe how users and groups get access.",
+   "Explain your backup and monitoring plan.",
+   "Recommend a safe way for remote administration."
+  ],
+  "starters": [
+   "The server will have the roles of ...",
+   "To protect the data, I recommend ...",
+   "The advantage of this setup is that ...",
+   "If a problem happens, the monitoring tool will ..."
+  ]
+ },
+ "glossary": [
+  {
+   "term": "server",
+   "de": "Server"
+  },
+  {
+   "term": "server role",
+   "de": "Serverrolle"
+  },
+  {
+   "term": "rack",
+   "de": "Serverschrank (Rack)"
+  },
+  {
+   "term": "redundancy",
+   "de": "Redundanz"
+  },
+  {
+   "term": "RAID",
+   "de": "RAID (Festplattenverbund)"
+  },
+  {
+   "term": "ISO image",
+   "de": "ISO-Abbild"
+  },
+  {
+   "term": "partition",
+   "de": "Partition"
+  },
+  {
+   "term": "file system",
+   "de": "Dateisystem"
+  },
+  {
+   "term": "static IP address",
+   "de": "statische IP-Adresse"
+  },
+  {
+   "term": "minimal installation",
+   "de": "minimale Installation"
+  },
+  {
+   "term": "virtualization",
+   "de": "Virtualisierung"
+  },
+  {
+   "term": "hypervisor",
+   "de": "Hypervisor"
+  },
+  {
+   "term": "virtual machine",
+   "de": "virtuelle Maschine (VM)"
+  },
+  {
+   "term": "snapshot",
+   "de": "Snapshot (Momentaufnahme)"
+  },
+  {
+   "term": "DNS",
+   "de": "DNS (Namensauflösung)"
+  },
+  {
+   "term": "DHCP",
+   "de": "DHCP (automatische Adressvergabe)"
+  },
+  {
+   "term": "lease",
+   "de": "Lease (Adressleihe)"
+  },
+  {
+   "term": "share",
+   "de": "Freigabe"
+  },
+  {
+   "term": "permission",
+   "de": "Berechtigung"
+  },
+  {
+   "term": "print queue",
+   "de": "Druckwarteschlange"
+  },
+  {
+   "term": "group",
+   "de": "Gruppe"
+  },
+  {
+   "term": "principle of least privilege",
+   "de": "Prinzip der minimalen Rechtevergabe"
+  },
+  {
+   "term": "domain controller",
+   "de": "Domänencontroller"
+  },
+  {
+   "term": "full backup",
+   "de": "Vollsicherung"
+  },
+  {
+   "term": "incremental backup",
+   "de": "inkrementelle Sicherung"
+  },
+  {
+   "term": "monitoring",
+   "de": "Überwachung (Monitoring)"
+  },
+  {
+   "term": "SSH",
+   "de": "SSH (Secure Shell)"
+  },
+  {
+   "term": "VPN",
+   "de": "VPN (virtuelles privates Netzwerk)"
+  }
+ ],
+ "links": [
+  {
+   "title": "Windows Server documentation (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/windows-server/",
+   "note": "Official documentation for Windows Server administration."
+  },
+  {
+   "title": "Ubuntu Server documentation",
+   "url": "https://ubuntu.com/server/docs",
+   "note": "Official guides for installing and managing Ubuntu Server."
+  },
+  {
+   "title": "BSI - Federal Office for Information Security",
+   "url": "https://www.bsi.bund.de/",
+   "note": "Search phrase: BSI IT-Grundschutz Server. Security guidance in German and English."
+  }
+ ],
+ "next_topics": [
+  "Linux system administration with systemd",
+  "Windows PowerShell for administrators",
+  "Container basics with Docker"
+ ]
+}

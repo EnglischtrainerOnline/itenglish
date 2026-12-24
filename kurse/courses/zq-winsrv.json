@@ -1,0 +1,3069 @@
+{
+ "format": "itenglish-course-v2",
+ "id": "zq-winsrv",
+ "topic": "Windows Server Administration",
+ "topic_de": "Windows-Server-Administration",
+ "lernfeld": "ZQ-WINSRV",
+ "level": "A2-B1",
+ "license": "CC BY-NC 4.0",
+ "author": "Englischtrainer Online",
+ "intro": {
+  "summary": "This course introduces the main tasks of a Windows Server administrator. You learn how Active Directory, Group Policy, DNS, DHCP and file services work together, how PowerShell saves time, how Hyper-V runs virtual machines and how to make a server more secure. Each lesson gives you vocabulary, a workplace dialogue, exercises and speaking practice for your IT job and your exams.",
+  "goals": [
+   "Explain the roles of Active Directory, Group Policy, DNS, DHCP and file services in a company network.",
+   "Use basic PowerShell commands and describe how scripts automate repeated tasks.",
+   "Describe virtual machines in Hyper-V and name basic server hardening measures.",
+   "Speak and write about server problems, solutions and recommendations in simple professional English."
+  ],
+  "minutes": 108
+ },
+ "lessons": [
+  {
+   "id": "L1",
+   "title": "Active Directory Domain Services: Users, Computers and Domains",
+   "title_de": "Active Directory Domain Services: Benutzer, Computer und Domänen",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what Active Directory Domain Services does and why companies use it.",
+    "Students can name the main objects in a domain, such as users, computers, groups and OUs.",
+    "Students can describe how an administrator creates a user account and adds it to a group."
+   ],
+   "explanation": [
+    "Active Directory Domain Services (AD DS) is the central directory of a Windows company network. It stores information about users, computers and groups in one place. Instead of creating an account on every PC, an administrator creates one account in the directory. This makes work faster and safer.",
+    "A domain is a group of users and computers that share the same directory and the same security rules. A server that stores the directory and checks logins is called a domain controller. Most companies run at least two domain controllers. If one fails, the other keeps working, and the controllers copy changes to each other. This copying is called replication.",
+    "Inside a domain, an administrator sorts objects into organizational units (OUs), which work like folders. For example, there can be one OU for Sales and one for Accounting. Users are also put into security groups, such as Sales-Team. It is better to give rights to groups than to single people.",
+    "Here is a typical task. Anna Berger starts work on Monday. The help desk agent opens Active Directory Users and Computers, creates her account in the Sales OU and adds her to the group Sales-Team. On Monday, Anna logs on to her company PC with her new name and password, and she can reach the Sales folders at once.",
+    "Administrators can do the same work in PowerShell. The command `New-ADUser` creates a user account. The command `Get-ADUser -Identity aberger` shows the data of one user. The command `Add-ADGroupMember` adds a user to a group."
+   ],
+   "key_terms": [
+    {
+     "term": "directory service",
+     "de": "Verzeichnisdienst",
+     "definition": "A directory service stores information about users, computers and other objects and makes it easy to find.",
+     "example": "A directory service helps staff find printers and colleagues."
+    },
+    {
+     "term": "domain",
+     "de": "Domäne",
+     "definition": "A domain is a group of users and computers that use the same directory and security rules.",
+     "example": "All computers in our company are members of one domain."
+    },
+    {
+     "term": "domain controller",
+     "de": "Domänencontroller",
+     "definition": "A domain controller is a server that stores the directory and checks user logins.",
+     "example": "The domain controller did not answer, so nobody could log on."
+    },
+    {
+     "term": "organizational unit",
+     "de": "Organisationseinheit (OU)",
+     "definition": "An organizational unit is a container in the directory that is used to sort and manage objects.",
+     "example": "We moved the new laptops into the Sales organizational unit."
+    },
+    {
+     "term": "user account",
+     "de": "Benutzerkonto",
+     "definition": "A user account contains the name, password and rights of one person.",
+     "example": "Every employee gets a personal user account."
+    },
+    {
+     "term": "security group",
+     "de": "Sicherheitsgruppe",
+     "definition": "A security group is a collection of accounts that receive the same rights.",
+     "example": "The security group Finance can open the budget folder."
+    },
+    {
+     "term": "authentication",
+     "de": "Authentifizierung",
+     "definition": "Authentication is the check that a person is really who they say they are.",
+     "example": "Authentication fails if the password is wrong."
+    },
+    {
+     "term": "replication",
+     "de": "Replikation",
+     "definition": "Replication is the copying of directory changes between domain controllers.",
+     "example": "Replication takes a few minutes between the two offices."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a user account",
+     "de": "ein Benutzerkonto anlegen"
+    },
+    {
+     "en": "reset a forgotten password",
+     "de": "ein vergessenes Kennwort zurücksetzen"
+    },
+    {
+     "en": "join the domain",
+     "de": "der Domäne beitreten"
+    },
+    {
+     "en": "add users to groups",
+     "de": "Benutzer zu Gruppen hinzufügen"
+    },
+    {
+     "en": "move users between OUs",
+     "de": "Benutzer zwischen OUs verschieben"
+    },
+    {
+     "en": "promote a server to DC",
+     "de": "einen Server zum Domänencontroller heraufstufen"
+    },
+    {
+     "en": "disable an unused account",
+     "de": "ein ungenutztes Konto deaktivieren"
+    },
+    {
+     "en": "log on to the domain",
+     "de": "sich an der Domäne anmelden"
+    },
+    {
+     "en": "replicate changes between domain controllers",
+     "de": "Änderungen zwischen Domänencontrollern replizieren"
+    },
+    {
+     "en": "unlock a locked user account",
+     "de": "ein gesperrtes Benutzerkonto entsperren"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "She became a new user account yesterday.",
+     "right": "She got a new user account yesterday.",
+     "note_de": "\"become\" bedeutet \"werden\", nicht \"bekommen\". Für \"bekommen\" nimmt man \"get\" oder \"receive\"."
+    },
+    {
+     "wrong": "I have a problem with the login since Monday.",
+     "right": "I have had a problem with the login since Monday.",
+     "note_de": "Mit \"since\" braucht man im Englischen das Present Perfect (have had), nicht das Präsens."
+    },
+    {
+     "wrong": "Please control the user account in the domain.",
+     "right": "Please check the user account in the domain.",
+     "note_de": "\"control\" heißt meist \"steuern\" oder \"kontrollieren\" im Sinne von Macht. Für \"prüfen\" sagt man \"check\"."
+    }
+   ],
+   "ai_followups": [
+    "Can you explain the difference between a domain and an organizational unit with a simple example?",
+    "What happens in a company when the only domain controller is switched off?",
+    "Which PowerShell commands help me to manage users in Active Directory?"
+   ],
+   "recap": [
+    "Active Directory Domain Services stores users, computers and groups in one directory.",
+    "A domain controller checks logins and copies changes to other domain controllers.",
+    "OUs sort objects, and security groups give rights to many users.",
+    "Administrators use graphical tools or PowerShell to manage accounts."
+   ],
+   "topics": [
+    "Active Directory Domain Services"
+   ],
+   "summary_de": "Active Directory Domain Services verwaltet Benutzer, Computer und Gruppen zentral in einer Domäne; Domänencontroller prüfen die Anmeldungen. Ein typischer Stolperstein ist, dass Rechte besser an Gruppen als an einzelne Benutzer vergeben werden.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is the main job of a domain controller?",
+       "options": {
+        "A": "It stores the directory and checks logins",
+        "B": "It prints documents for all employees in the building",
+        "C": "It sends emails to the customers",
+        "D": "It stores the backups of every PC"
+       },
+       "answer": "A",
+       "why": "The domain controller holds the directory and checks who may log on."
+      },
+      {
+       "q": "Why do companies use security groups?",
+       "options": {
+        "A": "They give the same rights to many users at once",
+        "B": "They protect the building from outside visitors",
+        "C": "They delete old files from the server automatically",
+        "D": "They show the price of every software license"
+       },
+       "answer": "B",
+       "why": "Groups make it easy to give or remove rights for many users."
+      },
+      {
+       "q": "What does replication mean in AD DS?",
+       "options": {
+        "A": "Users copy their files to a USB stick",
+        "B": "Domain controllers copy changes to each other",
+        "C": "The help desk makes a copy of a password",
+        "D": "A PC downloads a Windows update at night"
+       },
+       "answer": "B",
+       "why": "Replication keeps all domain controllers up to date."
+      },
+      {
+       "q": "Which tool does a help desk agent use to create a user account with a mouse?",
+       "options": {
+        "A": "Active Directory Users and Computers",
+        "B": "Windows Media Player",
+        "C": "Remote Desktop Connection to another computer",
+        "D": "Microsoft Paint"
+       },
+       "answer": "A",
+       "why": "Active Directory Users and Computers is the classic tool for user objects."
+      },
+      {
+       "q": "What is an organizational unit used for?",
+       "options": {
+        "A": "To sort objects like users and computers into containers",
+        "B": "To increase the speed of the network",
+        "C": "To scan the company network for viruses",
+        "D": "To connect a printer to the Internet"
+       },
+       "answer": "C",
+       "why": "An OU works like a folder for objects in the directory."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "domain",
+      "controller",
+      "account",
+      "group",
+      "replication",
+      "unit",
+      "password"
+     ],
+     "items": [
+      {
+       "text": "A server that checks logins is called a domain ___.",
+       "answer": "controller"
+      },
+      {
+       "text": "All PCs and users of the company belong to one ___.",
+       "answer": "domain"
+      },
+      {
+       "text": "Anna needs a user ___ to log on.",
+       "answer": "account"
+      },
+      {
+       "text": "The help desk adds Anna to the Sales-Team ___.",
+       "answer": "group"
+      },
+      {
+       "text": "Copying changes between servers is called ___.",
+       "answer": "replication"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A domain controller stores the directory of a domain.",
+       "answer": true,
+       "why": "This is the main task of a domain controller."
+      },
+      {
+       "text": "Every PC needs its own list of user names and passwords in a domain.",
+       "answer": false,
+       "why": "The users are stored once in the central directory."
+      },
+      {
+       "text": "An organizational unit can contain user accounts.",
+       "answer": true,
+       "why": "OUs hold users, computers and groups."
+      },
+      {
+       "text": "Authentication means copying data between servers.",
+       "answer": false,
+       "why": "Authentication means checking the identity of a user."
+      },
+      {
+       "text": "It is better to give rights to groups than to single users.",
+       "answer": true,
+       "why": "Groups are easier to manage."
+      }
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "At the help desk of a small company. A new employee starts on Monday.",
+    "lines": [
+     {
+      "speaker": "Anna",
+      "en": "Hello, I am Anna. I can't log on to my PC.",
+      "de": "Guten Tag, ich bin Anna. Ich kann mich an meinem PC nicht anmelden."
+     },
+     {
+      "speaker": "Tom",
+      "en": "Welcome, Anna. Which user name are you using?",
+      "de": "Willkommen, Anna. Welchen Benutzernamen verwenden Sie?"
+     },
+     {
+      "speaker": "Anna",
+      "en": "I'm using aberger and the password from my email.",
+      "de": "Ich verwende aberger und das Kennwort aus meiner E-Mail."
+     },
+     {
+      "speaker": "Tom",
+      "en": "Let me check the domain. I can see your account, but it is still disabled.",
+      "de": "Ich prüfe die Domäne. Ich sehe Ihr Konto, aber es ist noch deaktiviert."
+     },
+     {
+      "speaker": "Tom",
+      "en": "I will enable it now and add you to the group Sales-Team.",
+      "de": "Ich aktiviere es jetzt und füge Sie der Gruppe Sales-Team hinzu."
+     },
+     {
+      "speaker": "Anna",
+      "en": "Thank you. Will I have access to the sales folders then?",
+      "de": "Danke. Habe ich dann Zugriff auf die Vertriebsordner?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "Yes. The group gives you the rights. Please restart the PC and try again.",
+      "de": "Ja. Die Gruppe gibt Ihnen die Rechte. Starten Sie den PC bitte neu und versuchen Sie es noch einmal."
+     },
+     {
+      "speaker": "Anna",
+      "en": "It works. I am in. Thank you very much!",
+      "de": "Es funktioniert. Ich bin drin. Vielen Dank!"
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Active Directory is a central place where we manage...",
+      "example": "Active Directory is a central place where we manage users, computers and groups."
+     },
+     {
+      "phrase": "In my opinion, groups are better than...",
+      "example": "In my opinion, groups are better than single permissions because they save time."
+     },
+     {
+      "phrase": "One advantage of a domain is that...",
+      "example": "One advantage of a domain is that users need only one password for many services."
+     },
+     {
+      "phrase": "I would recommend having at least...",
+      "example": "I would recommend having at least two domain controllers in a company."
+     }
+    ],
+    "questions": [
+     "Why is it useful for a company to manage all users in one directory?",
+     "What are the advantages and disadvantages of having only one domain controller?",
+     "How is managing accounts in a domain different from managing accounts on single PCs?",
+     "What should a help desk agent check first when someone says that a login does not work?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Explain to a colleague how you create a user account in an OU and add it to a security group.",
+    "FIAE": "Tell a team member why an application can use the domain for authentication instead of its own user list."
+   },
+   "related": [
+    {
+     "topic": "Active Directory Domain Services",
+     "keywords": "https://docs.google.com/document/d/1idsThOSsFrMbPeFDBHgAZSgVROFPiYujrmhQIMFobeA/edit",
+     "minilesson": "https://docs.google.com/document/d/1nCmY6qkgwigLSHXN9dLA0WIwjH_h-i8SMr54am-0D_w/edit",
+     "questions": "https://docs.google.com/document/d/1xRWMx3XukRj4OqJqyecCyVedJdl73p0z8fXviHr85Lw/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c513bb6d6ca5fe425175"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "Group Policy: Managing Settings for Many Computers",
+   "title_de": "Gruppenrichtlinien: Einstellungen für viele Computer verwalten",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what Group Policy is and why administrators use it.",
+    "Students can describe how a Group Policy Object is linked, inherited and applied.",
+    "Students can name typical settings, such as password rules and drive mappings, and check them with a command."
+   ],
+   "explanation": [
+    "Group Policy is a feature of Active Directory that controls settings on many computers and for many users at the same time. An administrator does not visit each PC. Instead, the administrator writes the rules once, and the computers download them from the domain controller.",
+    "The rules are stored in a Group Policy Object (GPO). A GPO contains many policy settings, for example a password rule, a desktop background or a blocked USB port. The administrator links the GPO to a site, a domain or an OU. Then it applies to all users and computers in that place.",
+    "Policies follow an order. Local settings are applied first, then site, domain and OU settings. If two settings disagree, the later one usually wins, so the OU setting beats the domain setting. Child OUs inherit the settings of their parent OU. This is called inheritance. With security filtering, an administrator can limit a GPO to certain groups.",
+    "Here is an example. The IT manager wants every Accounting PC to lock the screen after ten minutes. The administrator opens the Group Policy Management Console, creates a GPO, sets the screen lock and links the GPO to the Accounting OU. Soon every Accounting PC follows the new rule.",
+    "Computers refresh their policies automatically. To force it, an administrator types `gpupdate /force` on the PC. To see which policies are active, the command `gpresult /r` shows a short report. These two commands are the first tools for troubleshooting."
+   ],
+   "key_terms": [
+    {
+     "term": "Group Policy Object",
+     "de": "Gruppenrichtlinienobjekt (GPO)",
+     "definition": "A Group Policy Object is a package of settings that can be applied to users and computers.",
+     "example": "The GPO for Accounting locks the screen after ten minutes."
+    },
+    {
+     "term": "policy setting",
+     "de": "Richtlinieneinstellung",
+     "definition": "A policy setting is one single rule inside a Group Policy Object.",
+     "example": "This policy setting blocks the Control Panel for normal users."
+    },
+    {
+     "term": "inheritance",
+     "de": "Vererbung",
+     "definition": "Inheritance means that a child OU receives the settings of its parent OU.",
+     "example": "Because of inheritance, the Sales sub-OU also gets the domain rules."
+    },
+    {
+     "term": "security filtering",
+     "de": "Sicherheitsfilterung",
+     "definition": "Security filtering limits a GPO to selected users, computers or groups.",
+     "example": "With security filtering, only the Managers group gets this GPO."
+    },
+    {
+     "term": "password policy",
+     "de": "Kennwortrichtlinie",
+     "definition": "A password policy defines rules such as minimum length and maximum age of passwords.",
+     "example": "The password policy requires at least twelve characters."
+    },
+    {
+     "term": "drive mapping",
+     "de": "Laufwerkszuordnung",
+     "definition": "A drive mapping connects a network folder to a drive letter such as S:.",
+     "example": "The drive mapping shows the shared Sales folder as drive S:."
+    },
+    {
+     "term": "Group Policy Management Console",
+     "de": "Gruppenrichtlinienverwaltungskonsole",
+     "definition": "The Group Policy Management Console is the main tool to create, link and check GPOs.",
+     "example": "I opened the Group Policy Management Console to edit the GPO."
+    },
+    {
+     "term": "policy refresh",
+     "de": "Richtlinienaktualisierung",
+     "definition": "A policy refresh is the moment when a computer downloads and applies its policies again.",
+     "example": "After the policy refresh, the new wallpaper appeared."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a new GPO",
+     "de": "ein neues GPO erstellen"
+    },
+    {
+     "en": "link a GPO to OUs",
+     "de": "ein GPO mit OUs verknüpfen"
+    },
+    {
+     "en": "block a USB storage device",
+     "de": "USB-Speichergeräte blockieren"
+    },
+    {
+     "en": "enforce a password policy",
+     "de": "eine Kennwortrichtlinie durchsetzen"
+    },
+    {
+     "en": "apply settings to all computers",
+     "de": "Einstellungen auf alle Computer anwenden"
+    },
+    {
+     "en": "force an immediate policy update",
+     "de": "eine sofortige Richtlinienaktualisierung erzwingen"
+    },
+    {
+     "en": "check the applied policies",
+     "de": "die angewendeten Richtlinien prüfen"
+    },
+    {
+     "en": "deploy a network printer",
+     "de": "einen Netzwerkdrucker bereitstellen"
+    },
+    {
+     "en": "limit a GPO with filtering",
+     "de": "ein GPO per Filterung einschränken"
+    },
+    {
+     "en": "disable access to Control Panel",
+     "de": "den Zugriff auf die Systemsteuerung deaktivieren"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "The policy is actual not applied.",
+     "right": "The policy is currently not applied.",
+     "note_de": "\"actual\" ist ein falscher Freund: Es heißt nicht \"aktuell\", sondern \"tatsächlich\". Für \"aktuell\" nimmt man \"current\" oder \"currently\"."
+    },
+    {
+     "wrong": "We must to change the password rule.",
+     "right": "We must change the password rule.",
+     "note_de": "Nach Modalverben wie must, can, should steht der Infinitiv ohne \"to\"."
+    },
+    {
+     "wrong": "The settings are valid for the all users.",
+     "right": "The settings apply to all users.",
+     "note_de": "\"valid\" bedeutet \"gültig\" und passt hier nicht gut. Für \"gelten für\" sagt man \"apply to\". Vor \"all users\" steht kein \"the\"."
+    }
+   ],
+   "ai_followups": [
+    "Why does a policy sometimes not apply to a PC, and how can I find the reason?",
+    "What is the difference between a computer policy and a user policy?",
+    "Can you show me three useful example GPOs for a small company?"
+   ],
+   "recap": [
+    "A Group Policy Object contains settings that apply to users and computers.",
+    "Administrators link GPOs to sites, domains or OUs and use inheritance and filtering.",
+    "The commands gpupdate and gpresult help to refresh and check policies.",
+    "Always test a new GPO on a few computers first."
+   ],
+   "topics": [
+    "Group Policy"
+   ],
+   "summary_de": "Mit Gruppenrichtlinien legt ein Administrator Einstellungen einmal fest und wendet sie auf viele Computer und Benutzer an. Ein typischer Stolperstein ist die Reihenfolge: Eine Einstellung wird nicht angewendet, weil eine andere Richtlinie Vorrang hat oder die Aktualisierung noch nicht stattgefunden hat.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does an administrator link to an OU to change settings for its users?",
+       "options": {
+        "A": "A Group Policy Object",
+        "B": "A shared printer driver",
+        "C": "A backup of the registry",
+        "D": "A graphics card setting"
+       },
+       "answer": "A",
+       "why": "A GPO is linked to an OU and then applies to its objects."
+      },
+      {
+       "q": "Which command forces a computer to download new policies at once?",
+       "options": {
+        "A": "Type `gpresult /r` on the PC",
+        "B": "Type `ipconfig /all` on the PC and read the result",
+        "C": "Type `gpupdate /force` on the PC",
+        "D": "Type `shutdown /r` on the PC"
+       },
+       "answer": "C",
+       "why": "`gpupdate /force` starts a policy refresh immediately."
+      },
+      {
+       "q": "What does security filtering do?",
+       "options": {
+        "A": "It scans incoming emails for dangerous attachments every day",
+        "B": "It limits a GPO to chosen users or groups",
+        "C": "It encrypts every file on the server",
+        "D": "It blocks all websites in the company"
+       },
+       "answer": "B",
+       "why": "Security filtering decides who receives the GPO."
+      },
+      {
+       "q": "A child OU gets the settings of its parent OU. What is this called?",
+       "options": {
+        "A": "Replication",
+        "B": "Deployment",
+        "C": "Authentication",
+        "D": "Inheritance"
+       },
+       "answer": "D",
+       "why": "Settings flow down from parent to child OUs by inheritance."
+      },
+      {
+       "q": "Which tool shows the report of the policies that are active on a PC?",
+       "options": {
+        "A": "Type `gpupdate /force` on the PC",
+        "B": "Type `ping localhost` on the PC",
+        "C": "Type `netstat -an` on the PC",
+        "D": "Type `gpresult /r` on the PC"
+       },
+       "answer": "D",
+       "why": "`gpresult /r` lists the applied GPOs."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "GPO",
+      "policy",
+      "inheritance",
+      "drive",
+      "filtering",
+      "refresh",
+      "console"
+     ],
+     "items": [
+      {
+       "text": "An administrator creates a ___ and links it to an OU.",
+       "answer": "GPO"
+      },
+      {
+       "text": "A password ___ sets the minimum length of passwords.",
+       "answer": "policy"
+      },
+      {
+       "text": "The shared folder appears as drive S: because of a ___ mapping.",
+       "answer": "drive"
+      },
+      {
+       "text": "Security ___ limits a GPO to one group.",
+       "answer": "filtering"
+      },
+      {
+       "text": "The computer downloads the rules again during a policy ___.",
+       "answer": "refresh"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps in the correct order.",
+     "steps_in_order": [
+      "Open the Group Policy Management Console.",
+      "Create a new Group Policy Object.",
+      "Edit the policy settings in the GPO.",
+      "Link the GPO to the right OU.",
+      "Run gpupdate /force on a test PC and check the result."
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator and a help desk agent talk about a rule that does not work on one PC.",
+    "lines": [
+     {
+      "speaker": "Lena",
+      "en": "Hi Marc, the new screen lock rule does not work on my PC.",
+      "de": "Hallo Marc, die neue Regel zur Bildschirmsperre funktioniert auf meinem PC nicht."
+     },
+     {
+      "speaker": "Marc",
+      "en": "Hello Lena. Is your PC in the Accounting OU?",
+      "de": "Hallo Lena. Befindet sich Ihr PC in der OU Accounting?"
+     },
+     {
+      "speaker": "Lena",
+      "en": "I think so, but I am not sure.",
+      "de": "Ich glaube schon, aber ich bin nicht sicher."
+     },
+     {
+      "speaker": "Marc",
+      "en": "Please open a command prompt and type `gpupdate /force`.",
+      "de": "Bitte öffnen Sie die Eingabeaufforderung und geben Sie `gpupdate /force` ein."
+     },
+     {
+      "speaker": "Lena",
+      "en": "Done. It says that the computer policy was updated.",
+      "de": "Erledigt. Es steht dort, dass die Computerrichtlinie aktualisiert wurde."
+     },
+     {
+      "speaker": "Marc",
+      "en": "Good. Now type `gpresult /r` and look for the GPO name.",
+      "de": "Gut. Geben Sie jetzt `gpresult /r` ein und suchen Sie den Namen des GPO."
+     },
+     {
+      "speaker": "Lena",
+      "en": "I can see Accounting Screen Lock in the list.",
+      "de": "Ich sehe Accounting Screen Lock in der Liste."
+     },
+     {
+      "speaker": "Marc",
+      "en": "Perfect. Please restart your PC. The lock should work after that.",
+      "de": "Sehr gut. Starten Sie Ihren PC bitte neu. Danach sollte die Sperre funktionieren."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Group Policy lets us control...",
+      "example": "Group Policy lets us control the settings of hundreds of PCs from one place."
+     },
+     {
+      "phrase": "In my view, a test OU is useful because...",
+      "example": "In my view, a test OU is useful because mistakes only affect a few PCs."
+     },
+     {
+      "phrase": "The main disadvantage is that...",
+      "example": "The main disadvantage is that one wrong setting can affect many users."
+     },
+     {
+      "phrase": "I suggest that we first test the GPO...",
+      "example": "I suggest that we first test the GPO on one computer before we link it to the whole domain."
+     }
+    ],
+    "questions": [
+     "Why is it better to use Group Policy than to change settings on every PC by hand?",
+     "What are the risks of a wrong GPO that is linked to the whole domain?",
+     "How should an administrator decide which settings to block for normal users?",
+     "What would someone say to an employee who is annoyed about a new password rule?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Describe to a colleague how you find out why a policy does not apply to one computer.",
+    "FIAE": "Explain why a development team might need a separate OU and GPO for its test machines."
+   },
+   "related": [
+    {
+     "topic": "Group Policy",
+     "keywords": "https://docs.google.com/document/d/1bhPDnhQ0UlKzgQCdxHt-kv4Q5Bwy3PosF6QlyCk8S3M/edit",
+     "minilesson": "https://docs.google.com/document/d/1A_GXlobyP70HlgLuMEC1mL8vSrvaqY9nAgXWmjs1rPM/edit",
+     "questions": "https://docs.google.com/document/d/1vRcwsmqb-_rVM0IFkQfjPH6jbtE__6ciNxLFeHe2lP8/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c5391d4128231ca0f905"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "DNS and DHCP: Names and Addresses on the Network",
+   "title_de": "DNS und DHCP: Namen und Adressen im Netzwerk",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what a DNS server and a DHCP server do on a Windows network.",
+    "Students can describe how a DNS zone, an A record and a DHCP scope work.",
+    "Students can check name resolution and IP settings with simple commands."
+   ],
+   "explanation": [
+    "Computers find each other with IP addresses, but people prefer names like fileserver01. A DNS server translates a name into an IP address. This is called name resolution. Active Directory needs DNS to work, because computers use DNS to find the domain controllers.",
+    "DNS data is stored in a DNS zone. A zone contains records. The most common record is the A record, which connects a name with an IPv4 address. For example, fileserver01 points to 192.168.10.20. Many companies install DNS on their domain controllers.",
+    "A DHCP server gives IP settings to computers automatically. A new laptop asks for an address, and the server offers one from a DHCP scope, which is a range such as 192.168.10.100 to 192.168.10.200. The address is given as a lease for a fixed time. Servers and printers often get a reservation, so they always receive the same address.",
+    "Here is an example. Sam, a system administrator, installs a new printer. He creates a reservation in the DHCP server, so the printer always has the address 192.168.10.50. Then he adds an A record named printer01 in DNS. Now staff can print to the name and do not need to remember the number.",
+    "Two commands help with problems. `nslookup fileserver01` asks the DNS server for the address of a name. `ipconfig /all` shows the IP address, the DNS server and the lease of a PC. If a name does not resolve, check these two commands first."
+   ],
+   "key_terms": [
+    {
+     "term": "DNS server",
+     "de": "DNS-Server",
+     "definition": "A DNS server translates host names into IP addresses.",
+     "example": "The DNS server returned the wrong address for the printer."
+    },
+    {
+     "term": "DNS zone",
+     "de": "DNS-Zone",
+     "definition": "A DNS zone is a part of the DNS database that contains the records of one domain.",
+     "example": "The zone company.local holds all records of our network."
+    },
+    {
+     "term": "A record",
+     "de": "A-Record (Host-Eintrag)",
+     "definition": "An A record connects a host name with an IPv4 address.",
+     "example": "I added an A record for the new web server."
+    },
+    {
+     "term": "name resolution",
+     "de": "Namensauflösung",
+     "definition": "Name resolution is the process of finding the IP address that belongs to a name.",
+     "example": "Name resolution failed because the DNS server was down."
+    },
+    {
+     "term": "DHCP server",
+     "de": "DHCP-Server",
+     "definition": "A DHCP server gives IP addresses and other network settings to computers automatically.",
+     "example": "The DHCP server gave the laptop a new address."
+    },
+    {
+     "term": "DHCP scope",
+     "de": "DHCP-Bereich",
+     "definition": "A DHCP scope is the range of addresses that a DHCP server can give out.",
+     "example": "The DHCP scope is full, so new devices get no address."
+    },
+    {
+     "term": "lease",
+     "de": "Lease (Adressleihe)",
+     "definition": "A lease is the time during which a computer may use an IP address from DHCP.",
+     "example": "The lease is eight days long."
+    },
+    {
+     "term": "reservation",
+     "de": "Reservierung",
+     "definition": "A reservation always gives the same IP address to one specific device.",
+     "example": "We made a reservation for the network printer."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a new DNS zone",
+     "de": "eine neue DNS-Zone anlegen"
+    },
+    {
+     "en": "create a DNS record",
+     "de": "einen DNS-Eintrag erstellen"
+    },
+    {
+     "en": "resolve a host name",
+     "de": "einen Hostnamen auflösen"
+    },
+    {
+     "en": "flush the DNS cache",
+     "de": "den DNS-Cache leeren"
+    },
+    {
+     "en": "authorize the DHCP server",
+     "de": "den DHCP-Server autorisieren"
+    },
+    {
+     "en": "configure a DHCP scope",
+     "de": "einen DHCP-Bereich konfigurieren"
+    },
+    {
+     "en": "create an address reservation",
+     "de": "eine Adressreservierung erstellen"
+    },
+    {
+     "en": "renew the IP lease",
+     "de": "die IP-Lease erneuern"
+    },
+    {
+     "en": "exclude addresses from the scope",
+     "de": "Adressen vom Bereich ausschließen"
+    },
+    {
+     "en": "check the DNS server address",
+     "de": "die DNS-Serveradresse prüfen"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "The DHCP server gives the address to the computers automatic.",
+     "right": "The DHCP server gives addresses to the computers automatically.",
+     "note_de": "Das Adverb zu \"automatic\" heißt \"automatically\". Adjektiv und Adverb nicht verwechseln."
+    },
+    {
+     "wrong": "The server has a static IP-adress.",
+     "right": "The server has a static IP address.",
+     "note_de": "Im Englischen schreibt man \"address\" mit zwei d und zwei s. Die deutsche Schreibweise \"Adresse\" führt oft zu Fehlern."
+    },
+    {
+     "wrong": "Please make a restart of the DHCP service.",
+     "right": "Please restart the DHCP service.",
+     "note_de": "Im Deutschen sagt man \"einen Neustart machen\". Im Englischen benutzt man das Verb direkt: restart. \"make a restart\" klingt falsch."
+    }
+   ],
+   "ai_followups": [
+    "What exactly happens when a PC asks a DHCP server for an address?",
+    "Why does Active Directory stop working when DNS is broken?",
+    "Can you give me a short troubleshooting checklist for name resolution problems?"
+   ],
+   "recap": [
+    "DNS translates names into IP addresses, and Active Directory depends on it.",
+    "A DHCP server gives IP settings to computers from a scope for a fixed lease time.",
+    "Reservations give important devices the same address every time.",
+    "The commands nslookup and ipconfig /all help to find network problems."
+   ],
+   "topics": [
+    "DNS and DHCP on Windows Server"
+   ],
+   "summary_de": "DNS löst Namen in IP-Adressen auf, und DHCP verteilt IP-Einstellungen automatisch aus einem Bereich. Ein typischer Stolperstein: Eine Adresse, die mit 169.254 beginnt, bedeutet, dass der PC keine Antwort vom DHCP-Server erhalten hat.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does a DNS server do?",
+       "options": {
+        "A": "It gives rights to security groups",
+        "B": "It sends emails to all users",
+        "C": "It stores the backups of the domain",
+        "D": "It translates names into IP addresses"
+       },
+       "answer": "D",
+       "why": "DNS translates host names into IP addresses."
+      },
+      {
+       "q": "What is an A record?",
+       "options": {
+        "A": "A rule that blocks unsafe websites",
+        "B": "A backup copy of a DHCP scope",
+        "C": "A link between a name and an IPv4 address",
+        "D": "A list of all users and computers in the whole domain"
+       },
+       "answer": "C",
+       "why": "An A record maps a name to an IPv4 address."
+      },
+      {
+       "q": "Why does an administrator create a DHCP reservation for a printer?",
+       "options": {
+        "A": "The printer needs more memory than a PC",
+        "B": "The printer will always get the same address",
+        "C": "The printer must be hidden from the network",
+        "D": "The printer can use the Internet faster than other devices"
+       },
+       "answer": "B",
+       "why": "A reservation keeps the address of one device the same."
+      },
+      {
+       "q": "A PC shows the address 169.254.12.7. What is the most likely problem?",
+       "options": {
+        "A": "The DNS zone has too many records",
+        "B": "The user typed a wrong password",
+        "C": "The monitor is not connected",
+        "D": "The PC did not get an address from DHCP"
+       },
+       "answer": "D",
+       "why": "An address starting with 169.254 means that no DHCP server answered."
+      },
+      {
+       "q": "Which command asks the DNS server for the address of a name?",
+       "options": {
+        "A": "Run `ipconfig /renew` on the PC",
+        "B": "Run `ping -t` on the server",
+        "C": "Run `nslookup` with a host name",
+        "D": "Run `gpupdate /force` on the client computer"
+       },
+       "answer": "C",
+       "why": "`nslookup` queries a DNS server."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "DNS zone",
+       "right": "part of the DNS database for one domain"
+      },
+      {
+       "left": "lease",
+       "right": "time that a client may use an address"
+      },
+      {
+       "left": "DHCP scope",
+       "right": "range of addresses for clients"
+      },
+      {
+       "left": "reservation",
+       "right": "fixed address for one device"
+      },
+      {
+       "left": "name resolution",
+       "right": "finding the IP address of a name"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A DNS server translates host names into IP addresses.",
+       "answer": true,
+       "why": "This is the basic job of DNS."
+      },
+      {
+       "text": "A DHCP server is used to store user passwords.",
+       "answer": false,
+       "why": "DHCP gives out IP settings, not passwords."
+      },
+      {
+       "text": "Active Directory needs a working DNS service.",
+       "answer": true,
+       "why": "Computers use DNS to find domain controllers."
+      },
+      {
+       "text": "A lease lasts forever and never ends.",
+       "answer": false,
+       "why": "A lease has a fixed time and must be renewed."
+      },
+      {
+       "text": "The command ipconfig /all shows the DNS server of a PC.",
+       "answer": true,
+       "why": "It lists the IP address, DNS server and lease times."
+      }
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "A help desk agent supports a user who cannot open the file server by name.",
+    "lines": [
+     {
+      "speaker": "Nora",
+      "en": "I can't open \\\\fileserver01. It says that the name was not found.",
+      "de": "Ich kann \\\\fileserver01 nicht öffnen. Es heißt, der Name wurde nicht gefunden."
+     },
+     {
+      "speaker": "Jan",
+      "en": "Let's test the name resolution. Please type `nslookup fileserver01`.",
+      "de": "Lassen Sie uns die Namensauflösung testen. Bitte geben Sie `nslookup fileserver01` ein."
+     },
+     {
+      "speaker": "Nora",
+      "en": "It says that the DNS server is unknown.",
+      "de": "Dort steht, dass der DNS-Server unbekannt ist."
+     },
+     {
+      "speaker": "Jan",
+      "en": "Then please type `ipconfig /all`. What is the DNS server address?",
+      "de": "Dann geben Sie bitte `ipconfig /all` ein. Wie lautet die Adresse des DNS-Servers?"
+     },
+     {
+      "speaker": "Nora",
+      "en": "I see 169.254.12.7 as my IP address and no DNS server.",
+      "de": "Ich sehe 169.254.12.7 als IP-Adresse und keinen DNS-Server."
+     },
+     {
+      "speaker": "Jan",
+      "en": "That means your PC did not get an address from the DHCP server.",
+      "de": "Das bedeutet, dass Ihr PC keine Adresse vom DHCP-Server bekommen hat."
+     },
+     {
+      "speaker": "Nora",
+      "en": "What should I do now?",
+      "de": "Was soll ich jetzt tun?"
+     },
+     {
+      "speaker": "Jan",
+      "en": "Please type `ipconfig /renew`. If it still fails, I will check the DHCP scope.",
+      "de": "Geben Sie bitte `ipconfig /renew` ein. Wenn es weiter nicht klappt, prüfe ich den DHCP-Bereich."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "DNS is the service that...",
+      "example": "DNS is the service that turns a name into an IP address."
+     },
+     {
+      "phrase": "In my experience, many network problems are caused by...",
+      "example": "In my experience, many network problems are caused by wrong DNS settings."
+     },
+     {
+      "phrase": "A big advantage of DHCP is that...",
+      "example": "A big advantage of DHCP is that nobody has to type IP addresses by hand."
+     },
+     {
+      "phrase": "I recommend using a reservation for...",
+      "example": "I recommend using a reservation for printers and servers."
+     }
+    ],
+    "questions": [
+     "Why do people use names instead of IP addresses in a company network?",
+     "What are the advantages and disadvantages of giving every device a fixed IP address by hand?",
+     "How would someone explain to a customer why the Internet works but the file server does not?",
+     "Which devices in an office should get a reservation, and why?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Explain to a user how you use nslookup and ipconfig to find out why a server name does not resolve.",
+    "FIAE": "Tell a colleague why your application should connect to a server by its DNS name and not by its IP address."
+   },
+   "related": [
+    {
+     "topic": "DNS and DHCP on Windows Server",
+     "keywords": "https://docs.google.com/document/d/1hUFXRnMkQNqXr5mxqlM_TyeU5i3ysOl7r4srCKRiPAM/edit",
+     "minilesson": "https://docs.google.com/document/d/1Mr5ocrrqXlEwtlVAbWByY5d7Kf8E-zFdVdyqDiZc4Oo/edit",
+     "questions": "https://docs.google.com/document/d/1kZuL88vPo-oYdEQ161LG9EGwXRVsgC5i2Ra4Iql2GSk/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c5641d4128231ca124ef"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "File Services and Permissions: Sharing Data Safely",
+   "title_de": "Dateidienste und Berechtigungen: Daten sicher freigeben",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain what a file server and a shared folder are.",
+    "Students can describe the difference between share permissions and NTFS permissions.",
+    "Students can explain how groups, inheritance and quotas help to manage access to data."
+   ],
+   "explanation": [
+    "A file server stores documents for many users in one central place. Staff can open the same files from different PCs, and the company can back them up together. On Windows Server, the role File and Storage Services provides this function.",
+    "To make a folder available on the network, an administrator creates a shared folder, also called a share. Users open it with a path like \\\\fileserver01\\Sales. A share has share permissions, which control access over the network. The folder on the disk also has NTFS permissions, which control access on the file system itself.",
+    "Both permission types work together. If they disagree, the more restrictive result wins. Many administrators set the share permission to a wide level and control the details with NTFS permissions. Each folder has an access control list (ACL), which is a list of who may do what. Subfolders inherit the permissions of the parent folder, unless the administrator turns this off.",
+    "A good habit is to give permissions to groups, not to single users. For example, the group Sales-Read can only read the Sales folder, and the group Sales-Edit can change files. When someone changes jobs, the administrator only moves the user to another group. A disk quota can also limit how much space a user or folder may use.",
+    "When someone says that they cannot open a folder, the administrator checks the effective access of that user. The command `icacls D:\\Sales` shows the permissions of a folder. In PowerShell, `Get-SmbShare` lists all shares on the server."
+   ],
+   "key_terms": [
+    {
+     "term": "file server",
+     "de": "Dateiserver",
+     "definition": "A file server is a server that stores files and shares them with users on the network.",
+     "example": "The file server holds the documents of all departments."
+    },
+    {
+     "term": "shared folder",
+     "de": "Freigabeordner",
+     "definition": "A shared folder is a folder that users can open over the network.",
+     "example": "The shared folder Sales is available as drive S:."
+    },
+    {
+     "term": "share permission",
+     "de": "Freigabeberechtigung",
+     "definition": "A share permission controls access to a folder when someone connects over the network.",
+     "example": "The share permission allows everyone to read the folder."
+    },
+    {
+     "term": "NTFS permission",
+     "de": "NTFS-Berechtigung",
+     "definition": "An NTFS permission controls access to files and folders on the disk of the server.",
+     "example": "The NTFS permission blocks the intern from deleting files."
+    },
+    {
+     "term": "access control list",
+     "de": "Zugriffssteuerungsliste (ACL)",
+     "definition": "An access control list contains the rules about who may use a file or folder.",
+     "example": "The access control list shows that the group Sales may read the file."
+    },
+    {
+     "term": "effective access",
+     "de": "effektiver Zugriff",
+     "definition": "Effective access is the real result of all permissions for one user.",
+     "example": "The effective access of Maria is read-only."
+    },
+    {
+     "term": "disk quota",
+     "de": "Datenträgerkontingent (Quota)",
+     "definition": "A disk quota limits how much storage space a user or folder can use.",
+     "example": "A disk quota of 5 GB stops users from filling the disk."
+    },
+    {
+     "term": "Full Control",
+     "de": "Vollzugriff",
+     "definition": "Full Control is the highest permission level that allows reading, changing, deleting and managing permissions.",
+     "example": "Only administrators get Full Control on the Finance folder."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "share a network folder",
+     "de": "einen Ordner im Netzwerk freigeben"
+    },
+    {
+     "en": "assign read-only group permissions",
+     "de": "Leseberechtigungen für Gruppen zuweisen"
+    },
+    {
+     "en": "remove an unnecessary permission",
+     "de": "eine unnötige Berechtigung entfernen"
+    },
+    {
+     "en": "grant Full Control to administrators",
+     "de": "Administratoren Vollzugriff gewähren"
+    },
+    {
+     "en": "check a user's effective access",
+     "de": "den effektiven Zugriff eines Benutzers prüfen"
+    },
+    {
+     "en": "turn off permission inheritance",
+     "de": "die Vererbung von Berechtigungen deaktivieren"
+    },
+    {
+     "en": "set a disk quota",
+     "de": "ein Datenträgerkontingent festlegen"
+    },
+    {
+     "en": "map a network drive",
+     "de": "ein Netzlaufwerk verbinden"
+    },
+    {
+     "en": "restore a deleted file",
+     "de": "eine gelöschte Datei wiederherstellen"
+    },
+    {
+     "en": "take ownership of a folder",
+     "de": "den Besitz eines Ordners übernehmen"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "The user has no rights for this folder.",
+     "right": "The user has no permission for this folder.",
+     "note_de": "\"rights\" im Sinne von \"Berechtigungen\" heißt in der IT meist \"permissions\". \"rights\" bedeutet eher \"Recht/Rechte\" im Sinne von Gesetz."
+    },
+    {
+     "wrong": "The administrator gave me a access to the folder.",
+     "right": "The administrator gave me access to the folder.",
+     "note_de": "\"access\" ist nicht zählbar. Man sagt \"access\", nicht \"an access\" oder \"accesses\"."
+    },
+    {
+     "wrong": "Yesterday I have changed the permissions.",
+     "right": "Yesterday I changed the permissions.",
+     "note_de": "Mit einer genauen Zeitangabe wie \"yesterday\" steht im Englischen das Simple Past, nicht das Present Perfect wie im Deutschen."
+    }
+   ],
+   "ai_followups": [
+    "What is the difference between Read, Modify and Full Control in NTFS?",
+    "How does the AGDLP method help to organize permissions?",
+    "Why can a user open a share but not a file inside it?"
+   ],
+   "recap": [
+    "A file server stores files centrally, and shared folders make them available over the network.",
+    "Share permissions and NTFS permissions work together, and the stricter result wins.",
+    "Groups, inheritance and the ACL help to manage access in a clear way.",
+    "Quotas protect the disk from too much data."
+   ],
+   "topics": [
+    "File Services and Permissions"
+   ],
+   "summary_de": "Ein Dateiserver stellt Daten zentral über Freigaben bereit, und Berechtigungen regeln, wer lesen oder ändern darf. Ein typischer Stolperstein ist, dass Freigabe- und NTFS-Berechtigungen zusammenwirken und die strengere Regel gilt.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What do NTFS permissions control?",
+       "options": {
+        "A": "The time of the daily backup",
+        "B": "The speed of the network connection",
+        "C": "The IP address of the server and its network card",
+        "D": "Access to files and folders on the disk"
+       },
+       "answer": "D",
+       "why": "NTFS permissions are set on the file system itself."
+      },
+      {
+       "q": "A user has Read in the share permission and Modify in NTFS. What is the result over the network?",
+       "options": {
+        "A": "The user can only read the files",
+        "B": "The user can change and delete files",
+        "C": "The user cannot open the share at all",
+        "D": "The user can manage all permissions"
+       },
+       "answer": "A",
+       "why": "The more restrictive permission wins, so the user can only read."
+      },
+      {
+       "q": "Why do administrators give permissions to groups?",
+       "options": {
+        "A": "Groups make the file server much faster",
+        "B": "Groups reduce the size of the files",
+        "C": "It is easier to change access for many people",
+        "D": "It removes the need for a password"
+       },
+       "answer": "C",
+       "why": "Moving a user between groups is faster than editing many folders."
+      },
+      {
+       "q": "What does a disk quota do?",
+       "options": {
+        "A": "It encrypts all files in a folder",
+        "B": "It limits the storage space for a user or folder",
+        "C": "It copies files to another server",
+        "D": "It deletes old files after one year without asking anyone"
+       },
+       "answer": "B",
+       "why": "A quota prevents users from filling up the disk."
+      },
+      {
+       "q": "Which PowerShell cmdlet lists all shares on a server?",
+       "options": {
+        "A": "`Get-Service`",
+        "B": "`Get-ScheduledTask`",
+        "C": "`Get-EventLog`",
+        "D": "`Get-SmbShare`"
+       },
+       "answer": "D",
+       "why": "`Get-SmbShare` shows the shared folders."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "share",
+      "NTFS",
+      "inheritance",
+      "group",
+      "quota",
+      "ACL",
+      "ownership"
+     ],
+     "items": [
+      {
+       "text": "Users open a folder over the network through a ___.",
+       "answer": "share"
+      },
+      {
+       "text": "A ___ permission is stored on the file system of the disk.",
+       "answer": "NTFS"
+      },
+      {
+       "text": "Subfolders get the rights of their parent folder through ___.",
+       "answer": "inheritance"
+      },
+      {
+       "text": "The administrator adds the user to a security ___.",
+       "answer": "group"
+      },
+      {
+       "text": "A disk ___ stops users from using too much space.",
+       "answer": "quota"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A shared folder can be opened by users over the network.",
+       "answer": true,
+       "why": "This is the purpose of a share."
+      },
+      {
+       "text": "If share and NTFS permissions disagree, the more restrictive one wins.",
+       "answer": true,
+       "why": "Windows uses the stricter result."
+      },
+      {
+       "text": "Full Control should be given to all normal users.",
+       "answer": false,
+       "why": "Full Control is too much for normal users."
+      },
+      {
+       "text": "An access control list shows who may use a file or folder.",
+       "answer": true,
+       "why": "The ACL lists accounts and their permissions."
+      },
+      {
+       "text": "It is best to give permissions to single users instead of groups.",
+       "answer": false,
+       "why": "Groups are easier to manage."
+      }
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "A user cannot save files in a shared folder. An administrator investigates.",
+    "lines": [
+     {
+      "speaker": "Eva",
+      "en": "I can open the Projects folder, but I can't save my file there.",
+      "de": "Ich kann den Ordner Projects öffnen, aber ich kann meine Datei dort nicht speichern."
+     },
+     {
+      "speaker": "Karim",
+      "en": "Let me check your permissions. Which group are you in?",
+      "de": "Ich prüfe Ihre Berechtigungen. In welcher Gruppe sind Sie?"
+     },
+     {
+      "speaker": "Eva",
+      "en": "I think I am in Projects-Read.",
+      "de": "Ich glaube, ich bin in Projects-Read."
+     },
+     {
+      "speaker": "Karim",
+      "en": "That explains it. Projects-Read only allows reading files.",
+      "de": "Das erklärt es. Projects-Read erlaubt nur das Lesen von Dateien."
+     },
+     {
+      "speaker": "Eva",
+      "en": "I joined the project team last week. I need to edit files.",
+      "de": "Ich bin letzte Woche in das Projektteam gekommen. Ich muss Dateien bearbeiten."
+     },
+     {
+      "speaker": "Karim",
+      "en": "Then you should be in Projects-Edit. I will move you to that group.",
+      "de": "Dann sollten Sie in Projects-Edit sein. Ich verschiebe Sie in diese Gruppe."
+     },
+     {
+      "speaker": "Eva",
+      "en": "Do I have to restart my PC?",
+      "de": "Muss ich meinen PC neu starten?"
+     },
+     {
+      "speaker": "Karim",
+      "en": "Please log off and log on again. Then the new rights are active.",
+      "de": "Bitte melden Sie sich ab und wieder an. Dann sind die neuen Rechte aktiv."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A shared folder is a folder that...",
+      "example": "A shared folder is a folder that many users can open over the network."
+     },
+     {
+      "phrase": "In my opinion, nobody should have more permissions than...",
+      "example": "In my opinion, nobody should have more permissions than they need for their job."
+     },
+     {
+      "phrase": "The advantage of using groups is that...",
+      "example": "The advantage of using groups is that we only change one place when someone moves."
+     },
+     {
+      "phrase": "I would suggest setting a quota because...",
+      "example": "I would suggest setting a quota because the disk is almost full."
+     }
+    ],
+    "questions": [
+     "Why should not every employee have access to every folder on the file server?",
+     "What are the advantages and disadvantages of using both share and NTFS permissions?",
+     "How would someone explain the difference between reading and modifying a file to a beginner?",
+     "What should an administrator do when a manager asks for access to a confidential folder?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Explain to a colleague how you give a new team read-only access to a shared folder.",
+    "FIAE": "Tell a developer why the application account should only get the permissions it really needs on the file server."
+   },
+   "related": [
+    {
+     "topic": "File Services and Permissions",
+     "keywords": "https://docs.google.com/document/d/1yStXnPLTy5VsaijXr3dpwxv8FTX5CKFJ7hTRfgroxM8/edit",
+     "minilesson": "https://docs.google.com/document/d/15iBxYkATDWG79WrNpAPS2jd5kAZkplVs_CYisUjgYZg/edit",
+     "questions": "https://docs.google.com/document/d/1i5aopjna_sE86jksCbbaa3pN46FLfQaexkLob51bBWc/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c58abb6d6ca5fe42d9cd"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "PowerShell Basics: Commands, Objects and the Pipeline",
+   "title_de": "PowerShell-Grundlagen: Befehle, Objekte und die Pipeline",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what PowerShell is and how a cmdlet name is built.",
+    "Students can use Get-Help, Get-Command and Get-Service to find and read information.",
+    "Students can describe how the pipeline passes objects from one command to the next."
+   ],
+   "explanation": [
+    "PowerShell is a command-line shell and scripting language from Microsoft. Administrators use it to manage Windows Server, users, services and many other things with text commands. It is faster than clicking when the same job must be done many times.",
+    "PowerShell commands are called cmdlets. A cmdlet name has two parts: a verb and a noun, such as `Get-Service` or `Stop-Process`. The verb says what to do, and the noun says what to do it with. This pattern makes commands easy to guess. A cmdlet can have parameters that change its behavior, for example `Get-Service -Name Spooler`.",
+    "Unlike older shells, PowerShell does not pass plain text between commands. It passes objects, which have properties such as Name and Status. The pipeline, written as `|`, sends the objects of one command to the next command. For example, `Get-Service | Where-Object Status -eq Running` shows only the running services.",
+    "Here is a workplace example. A customer says that printing does not work. The administrator types `Get-Service -Name Spooler` and sees that the status is Stopped. Then the administrator types `Start-Service -Name Spooler`. A moment later, printing works again.",
+    "Beginners do not have to remember everything. `Get-Command` finds commands, `Get-Help Get-Service` explains one command, and `Get-Member` shows the properties of an object. Many cmdlets also have short names called aliases, such as `ls` for `Get-ChildItem`."
+   ],
+   "key_terms": [
+    {
+     "term": "PowerShell",
+     "de": "PowerShell",
+     "definition": "PowerShell is a Microsoft shell and scripting language for managing computers and servers.",
+     "example": "Anna opened PowerShell to check the server."
+    },
+    {
+     "term": "cmdlet",
+     "de": "Cmdlet (PowerShell-Befehl)",
+     "definition": "A cmdlet is a PowerShell command that follows the pattern verb-noun.",
+     "example": "Get-Service is a cmdlet that shows services."
+    },
+    {
+     "term": "parameter",
+     "de": "Parameter",
+     "definition": "A parameter is an extra value that changes how a command works.",
+     "example": "The parameter -Name selects one service."
+    },
+    {
+     "term": "pipeline",
+     "de": "Pipeline",
+     "definition": "The pipeline sends the output of one command to the next command.",
+     "example": "With the pipeline, we can sort and filter the results."
+    },
+    {
+     "term": "object",
+     "de": "Objekt",
+     "definition": "An object is a piece of data with properties, such as a service with a name and a status.",
+     "example": "Each service is an object with a Name and a Status."
+    },
+    {
+     "term": "alias",
+     "de": "Alias",
+     "definition": "An alias is a short name for a command.",
+     "example": "The alias dir works like Get-ChildItem."
+    },
+    {
+     "term": "module",
+     "de": "Modul",
+     "definition": "A module is a package of cmdlets for a certain product or task.",
+     "example": "The ActiveDirectory module adds commands for user accounts."
+    },
+    {
+     "term": "property",
+     "de": "Eigenschaft",
+     "definition": "A property is one piece of information that belongs to an object.",
+     "example": "The property Status shows if the service is running."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "open an elevated PowerShell window",
+     "de": "ein PowerShell-Fenster als Administrator öffnen"
+    },
+    {
+     "en": "run a cmdlet",
+     "de": "ein Cmdlet ausführen"
+    },
+    {
+     "en": "filter the output with Where-Object",
+     "de": "die Ausgabe mit Where-Object filtern"
+    },
+    {
+     "en": "list all running services",
+     "de": "alle laufenden Dienste auflisten"
+    },
+    {
+     "en": "restart a stopped service",
+     "de": "einen gestoppten Dienst neu starten"
+    },
+    {
+     "en": "get help for a command",
+     "de": "Hilfe zu einem Befehl abrufen"
+    },
+    {
+     "en": "pipe the output to Sort-Object",
+     "de": "die Ausgabe an Sort-Object weiterleiten"
+    },
+    {
+     "en": "export the results to CSV",
+     "de": "die Ergebnisse als CSV exportieren"
+    },
+    {
+     "en": "import a PowerShell module",
+     "de": "ein PowerShell-Modul importieren"
+    },
+    {
+     "en": "select specific properties",
+     "de": "bestimmte Eigenschaften auswählen"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "I want that the command shows only running services.",
+     "right": "I want the command to show only running services.",
+     "note_de": "Nach \"want\" steht kein \"that\"-Satz. Man sagt: want somebody to do something."
+    },
+    {
+     "wrong": "Use PowerShell for to restart the service.",
+     "right": "Use PowerShell to restart the service.",
+     "note_de": "Für \"um ... zu\" genügt im Englischen \"to\" + Verb. \"for to\" ist falsch."
+    },
+    {
+     "wrong": "Type the command and push Enter.",
+     "right": "Type the command and press Enter.",
+     "note_de": "\"push\" bedeutet \"schieben/drücken\" eines Gegenstands. Eine Taste drückt man mit \"press\"."
+    }
+   ],
+   "ai_followups": [
+    "Can you explain the difference between a cmdlet and a normal Windows command?",
+    "What are the ten most useful PowerShell cmdlets for a beginner administrator?",
+    "Why does PowerShell use objects instead of plain text?"
+   ],
+   "recap": [
+    "PowerShell is a shell and scripting language for managing Windows Server.",
+    "Cmdlets use verb-noun names and can have parameters.",
+    "The pipeline passes objects from one command to the next.",
+    "Get-Command, Get-Help and Get-Member help beginners to learn."
+   ],
+   "topics": [
+    "PowerShell Basics"
+   ],
+   "summary_de": "PowerShell ist die Kommandozeile und Skriptsprache für die Windows-Verwaltung; Cmdlets heißen nach dem Schema Verb-Substantiv. Ein typischer Stolperstein ist, dass die Pipeline Objekte weitergibt und keinen reinen Text.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "How is the name of a cmdlet built?",
+       "options": {
+        "A": "It has a verb and a noun",
+        "B": "It has a number and a letter",
+        "C": "It has a drive and a folder",
+        "D": "It has a user and a password"
+       },
+       "answer": "A",
+       "why": "A cmdlet follows the verb-noun pattern, for example Get-Service."
+      },
+      {
+       "q": "What does the pipeline symbol | do in PowerShell?",
+       "options": {
+        "A": "It deletes the previous command from the history",
+        "B": "It closes the PowerShell window",
+        "C": "It starts a new virtual machine",
+        "D": "It sends objects to the next command"
+       },
+       "answer": "D",
+       "why": "The pipeline passes the output objects to the next command."
+      },
+      {
+       "q": "Which command explains how another cmdlet works?",
+       "options": {
+        "A": "`Get-Process` shows the process list",
+        "B": "`Get-Date` shows the time today",
+        "C": "`Get-Help` shows the documentation",
+        "D": "`Get-Item` shows one file only"
+       },
+       "answer": "C",
+       "why": "`Get-Help` displays help for a cmdlet."
+      },
+      {
+       "q": "What is an alias in PowerShell?",
+       "options": {
+        "A": "A password for a service account",
+        "B": "A short alternative name for a command",
+        "C": "A copy of a virtual hard disk",
+        "D": "A backup of the registry"
+       },
+       "answer": "B",
+       "why": "An alias is a short name, for example ls for Get-ChildItem."
+      },
+      {
+       "q": "What is the result of `Get-Service | Where-Object Status -eq Running`?",
+       "options": {
+        "A": "It lists only the stopped services",
+        "B": "It starts all services on the server",
+        "C": "It lists only the running services",
+        "D": "It deletes the running services"
+       },
+       "answer": "C",
+       "why": "`Where-Object` filters the objects that pass through the pipeline."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "cmdlet",
+      "parameter",
+      "pipeline",
+      "alias",
+      "module",
+      "property",
+      "verb"
+     ],
+     "items": [
+      {
+       "text": "A ___ name has the form verb-noun.",
+       "answer": "cmdlet"
+      },
+      {
+       "text": "The ___ sends the output of one command to another.",
+       "answer": "pipeline"
+      },
+      {
+       "text": "The ___ -Name tells Get-Service which service to show.",
+       "answer": "parameter"
+      },
+      {
+       "text": "The short name ls is an ___ for Get-ChildItem.",
+       "answer": "alias"
+      },
+      {
+       "text": "Status is a ___ of every service object.",
+       "answer": "property"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "PowerShell is only a graphical program with buttons.",
+       "answer": false,
+       "why": "PowerShell is a command-line shell and scripting language."
+      },
+      {
+       "text": "Get-Service is a cmdlet with a verb and a noun.",
+       "answer": true,
+       "why": "Get is the verb and Service is the noun."
+      },
+      {
+       "text": "PowerShell passes objects through the pipeline.",
+       "answer": true,
+       "why": "Objects have properties such as Name and Status."
+      },
+      {
+       "text": "Get-Help is used to shut down the server.",
+       "answer": false,
+       "why": "Get-Help shows documentation."
+      },
+      {
+       "text": "Administrators can use PowerShell to start and stop services.",
+       "answer": true,
+       "why": "Start-Service and Stop-Service do this."
+      }
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator shows a trainee how to check a service in PowerShell.",
+    "lines": [
+     {
+      "speaker": "Paul",
+      "en": "Let's check why the print service is not working. Open PowerShell as administrator.",
+      "de": "Prüfen wir, warum der Druckdienst nicht funktioniert. Öffnen Sie PowerShell als Administrator."
+     },
+     {
+      "speaker": "Mia",
+      "en": "Done. What should I type?",
+      "de": "Erledigt. Was soll ich eingeben?"
+     },
+     {
+      "speaker": "Paul",
+      "en": "Type `Get-Service -Name Spooler`. It shows the status.",
+      "de": "Geben Sie `Get-Service -Name Spooler` ein. Der Befehl zeigt den Status."
+     },
+     {
+      "speaker": "Mia",
+      "en": "The status is Stopped.",
+      "de": "Der Status ist Stopped."
+     },
+     {
+      "speaker": "Paul",
+      "en": "Then use `Start-Service -Name Spooler`. The verb Start does what it says.",
+      "de": "Dann nehmen Sie `Start-Service -Name Spooler`. Das Verb Start macht genau, was es sagt."
+     },
+     {
+      "speaker": "Mia",
+      "en": "I see. Is there a way to find commands when I forget the name?",
+      "de": "Ich verstehe. Kann ich Befehle finden, wenn ich den Namen vergessen habe?"
+     },
+     {
+      "speaker": "Paul",
+      "en": "Yes. Type `Get-Command *service*`. For details, use `Get-Help`.",
+      "de": "Ja. Geben Sie `Get-Command *service*` ein. Für Details nehmen Sie `Get-Help`."
+     },
+     {
+      "speaker": "Mia",
+      "en": "That is very helpful. I will practice at home.",
+      "de": "Das ist sehr hilfreich. Ich werde zu Hause üben."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A cmdlet is a command that...",
+      "example": "A cmdlet is a command that does one clear job, such as showing a service."
+     },
+     {
+      "phrase": "In my opinion, PowerShell is better than clicking when...",
+      "example": "In my opinion, PowerShell is better than clicking when the same job is needed many times."
+     },
+     {
+      "phrase": "A disadvantage for beginners is that...",
+      "example": "A disadvantage for beginners is that they must learn many command names."
+     },
+     {
+      "phrase": "I recommend starting with Get-Help because...",
+      "example": "I recommend starting with Get-Help because it explains every command."
+     }
+    ],
+    "questions": [
+     "Why is it useful for administrators to learn PowerShell and not only to use graphical tools?",
+     "What are the advantages and disadvantages of aliases for beginners?",
+     "How would someone explain the idea of the pipeline to a colleague without IT knowledge?",
+     "Which tasks on a server are easy to do in PowerShell, and which are easier with the mouse?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Describe to a colleague how you check and restart a stopped service on a server with PowerShell.",
+    "FIAE": "Explain to a teammate why PowerShell objects are easier to use in scripts than plain text."
+   },
+   "related": [
+    {
+     "topic": "PowerShell Basics",
+     "keywords": "https://docs.google.com/document/d/1NylWSWMGdM9uYI-bMJqOAWMuBTNmN_3pkVuPdCEEvI0/edit",
+     "minilesson": "https://docs.google.com/document/d/1w5is4ZxgokyPmVJvooQ4qI95M2pp9roYRP6bVRW0Rgg/edit",
+     "questions": "https://docs.google.com/document/d/1C3BekRUfc8dOUdCJQr54c3QGwIJMxTDJtECdyWvs44s/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c7d062d62f85b8365ac7"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "title": "Automating Tasks with PowerShell: Scripts, Loops and Schedules",
+   "title_de": "Aufgaben mit PowerShell automatisieren: Skripte, Schleifen und Zeitpläne",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain why administrators automate repeated tasks with scripts.",
+    "Students can describe variables, loops and error handling in a simple PowerShell script.",
+    "Students can name ways to run a script safely, for example with a scheduled task or remoting."
+   ],
+   "explanation": [
+    "Automation means that a computer does repeated work for you. An administrator who creates 50 user accounts by hand makes mistakes and wastes time. A script does the same job in a few seconds and in the same way every time. This also helps to document what was done.",
+    "A PowerShell script is a text file with the ending .ps1. It contains commands, and it can use variables to store values. A variable starts with a dollar sign, for example `$name = \"Anna\"`. A loop repeats commands. The loop `foreach ($user in $users) { ... }` takes each item of a list one by one. With `Import-Csv`, a script can read a list of names from a CSV file.",
+    "A good script handles problems. With a try and catch block, the script tries a command and reacts if an error happens. For example, if a user already exists, the script writes a message and continues with the next user. This is called error handling. A script should also write a log file, so the team can see what happened.",
+    "Security matters, too. The execution policy decides which scripts may run on a computer. A script should never contain a plain password. With remoting, an administrator can run a command on many servers from one place, for example with `Invoke-Command`. Test every new script on a test system before it runs in production.",
+    "A script can also run by itself. With Task Scheduler or the cmdlet `Register-ScheduledTask`, an administrator starts a script every night at 2 a.m. A typical example is a script that deletes temporary files and writes the result to a log."
+   ],
+   "key_terms": [
+    {
+     "term": "script",
+     "de": "Skript",
+     "definition": "A script is a text file with commands that a computer runs one after another.",
+     "example": "The onboarding script creates the account and the home folder."
+    },
+    {
+     "term": "variable",
+     "de": "Variable",
+     "definition": "A variable is a name that stores a value, such as text or a number.",
+     "example": "The variable $server stores the name of the server."
+    },
+    {
+     "term": "loop",
+     "de": "Schleife",
+     "definition": "A loop repeats the same commands for each item in a list.",
+     "example": "The loop creates one account for every name in the file."
+    },
+    {
+     "term": "execution policy",
+     "de": "Ausführungsrichtlinie",
+     "definition": "The execution policy is a setting that decides which PowerShell scripts may run.",
+     "example": "The execution policy blocked my unsigned script."
+    },
+    {
+     "term": "scheduled task",
+     "de": "geplante Aufgabe",
+     "definition": "A scheduled task starts a program or script at a certain time.",
+     "example": "A scheduled task runs the cleanup every night."
+    },
+    {
+     "term": "remoting",
+     "de": "Remoting (Fernausführung)",
+     "definition": "Remoting means running commands on another computer over the network.",
+     "example": "With remoting, we updated ten servers at once."
+    },
+    {
+     "term": "error handling",
+     "de": "Fehlerbehandlung",
+     "definition": "Error handling means that a script reacts to problems in a planned way.",
+     "example": "Good error handling stops the script before it damages data."
+    },
+    {
+     "term": "log file",
+     "de": "Protokolldatei",
+     "definition": "A log file is a file in which a program writes what it did.",
+     "example": "The log file shows that three accounts already existed."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "write a PowerShell script",
+     "de": "ein PowerShell-Skript schreiben"
+    },
+    {
+     "en": "store values in variables",
+     "de": "Werte in Variablen speichern"
+    },
+    {
+     "en": "read a CSV file",
+     "de": "eine CSV-Datei einlesen"
+    },
+    {
+     "en": "loop through a list",
+     "de": "eine Liste durchlaufen"
+    },
+    {
+     "en": "create users in bulk",
+     "de": "Benutzer in großer Zahl anlegen"
+    },
+    {
+     "en": "catch an error message",
+     "de": "eine Fehlermeldung abfangen"
+    },
+    {
+     "en": "schedule a nightly task",
+     "de": "eine nächtliche Aufgabe planen"
+    },
+    {
+     "en": "run a script remotely",
+     "de": "ein Skript per Fernzugriff ausführen"
+    },
+    {
+     "en": "test a script safely",
+     "de": "ein Skript gefahrlos testen"
+    },
+    {
+     "en": "write results to a log",
+     "de": "Ergebnisse in ein Protokoll schreiben"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "The script makes a lot of work automatic.",
+     "right": "The script automates a lot of work.",
+     "note_de": "\"automatic\" ist ein Adjektiv. Das Verb heißt \"automate\" (automatisieren)."
+    },
+    {
+     "wrong": "Please learn me how to write a loop.",
+     "right": "Please teach me how to write a loop.",
+     "note_de": "\"learn\" heißt \"lernen\", nicht \"beibringen\". Wer jemandem etwas beibringt, \"teaches\" ihn."
+    },
+    {
+     "wrong": "The script runs good on the test server.",
+     "right": "The script runs well on the test server.",
+     "note_de": "\"good\" ist ein Adjektiv. Zu einem Verb passt das Adverb \"well\"."
+    }
+   ],
+   "ai_followups": [
+    "Can you show me a simple script that reads a CSV file and creates accounts?",
+    "How does try and catch work in PowerShell, with an easy example?",
+    "What is the safest way to run scripts on many servers with remoting?"
+   ],
+   "recap": [
+    "Scripts automate repeated tasks and make results consistent.",
+    "Variables store values, and loops repeat commands for each item.",
+    "Error handling and log files make scripts safe and traceable.",
+    "Scheduled tasks and remoting run scripts on time and on many servers."
+   ],
+   "topics": [
+    "Automating Tasks with PowerShell"
+   ],
+   "summary_de": "Mit PowerShell-Skripten lassen sich wiederkehrende Aufgaben schnell und fehlerarm erledigen; Variablen, Schleifen und Fehlerbehandlung bilden die Grundlage. Ein typischer Stolperstein ist, ein neues Skript ohne Test direkt auf einem Produktivserver auszuführen.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "Why do administrators use scripts for repeated tasks?",
+       "options": {
+        "A": "Scripts need less memory than the server",
+        "B": "Scripts do the same job fast and the same way",
+        "C": "Scripts replace the need for passwords",
+        "D": "Scripts remove the need for testing and for backups"
+       },
+       "answer": "B",
+       "why": "Automation saves time and avoids mistakes."
+      },
+      {
+       "q": "What does a loop do in a script?",
+       "options": {
+        "A": "It sends the script to the help desk",
+        "B": "It closes the script after one command",
+        "C": "It encrypts the log file of the server",
+        "D": "It repeats commands for each item in a list"
+       },
+       "answer": "D",
+       "why": "A foreach loop runs the same commands for every item."
+      },
+      {
+       "q": "What is the purpose of a try and catch block?",
+       "options": {
+        "A": "To make the script run faster",
+        "B": "To copy the script to other servers in the network at night",
+        "C": "To store passwords in the script",
+        "D": "To react in a planned way when an error happens"
+       },
+       "answer": "D",
+       "why": "Error handling lets the script continue or stop safely."
+      },
+      {
+       "q": "Which setting decides which scripts may run on a computer?",
+       "options": {
+        "A": "The disk quota of the file server",
+        "B": "The DHCP lease",
+        "C": "The execution policy",
+        "D": "The DNS zone"
+       },
+       "answer": "C",
+       "why": "The execution policy controls script execution."
+      },
+      {
+       "q": "What does remoting allow an administrator to do?",
+       "options": {
+        "A": "Run commands on other computers over the network",
+        "B": "Replace the hard disk of a server",
+        "C": "Write documents without a keyboard",
+        "D": "Change the color of the desktop"
+       },
+       "answer": "A",
+       "why": "Remoting uses commands like Invoke-Command to work on remote computers."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "script",
+      "variable",
+      "loop",
+      "scheduled",
+      "remoting",
+      "log",
+      "policy"
+     ],
+     "items": [
+      {
+       "text": "A PowerShell ___ has the file ending .ps1.",
+       "answer": "script"
+      },
+      {
+       "text": "The name $server is a ___ that stores a value.",
+       "answer": "variable"
+      },
+      {
+       "text": "A ___ creates one account for every name in the list.",
+       "answer": "loop"
+      },
+      {
+       "text": "A ___ task starts the cleanup every night.",
+       "answer": "scheduled"
+      },
+      {
+       "text": "The script writes every action to a ___ file.",
+       "answer": "log"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps for a safe automation in the correct order.",
+     "steps_in_order": [
+      "Describe the task and collect the data, for example in a CSV file.",
+      "Write the script with a loop and error handling.",
+      "Test the script on a test system.",
+      "Check the log file and fix problems.",
+      "Run the script in production or schedule it."
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "Two administrators plan a script for the accounts of ten new trainees.",
+    "lines": [
+     {
+      "speaker": "Ben",
+      "en": "Ten trainees start on Monday. I don't want to create ten accounts by hand.",
+      "de": "Zehn Auszubildende fangen am Montag an. Ich möchte nicht zehn Konten von Hand anlegen."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Good idea. Do we have a list of their names?",
+      "de": "Gute Idee. Haben wir eine Liste mit ihren Namen?"
+     },
+     {
+      "speaker": "Ben",
+      "en": "Yes, HR sent a CSV file. The script can read it with `Import-Csv`.",
+      "de": "Ja, die Personalabteilung hat eine CSV-Datei geschickt. Das Skript kann sie mit `Import-Csv` einlesen."
+     },
+     {
+      "speaker": "Sara",
+      "en": "And then a loop creates one account for each line?",
+      "de": "Und dann legt eine Schleife für jede Zeile ein Konto an?"
+     },
+     {
+      "speaker": "Ben",
+      "en": "Exactly. I also add a try and catch block, in case an account already exists.",
+      "de": "Genau. Ich baue auch einen try-catch-Block ein, falls ein Konto schon existiert."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Please write the results to a log file. We need it for our documentation.",
+      "de": "Bitte schreiben Sie die Ergebnisse in eine Protokolldatei. Wir brauchen sie für unsere Dokumentation."
+     },
+     {
+      "speaker": "Ben",
+      "en": "Of course. First I will test the script on the test domain.",
+      "de": "Natürlich. Zuerst teste ich das Skript in der Testdomäne."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Perfect. Show me the result tomorrow.",
+      "de": "Sehr gut. Zeigen Sie mir das Ergebnis morgen."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A script is useful because it...",
+      "example": "A script is useful because it repeats the same job without mistakes."
+     },
+     {
+      "phrase": "In my opinion, every script needs...",
+      "example": "In my opinion, every script needs a log file and a test run."
+     },
+     {
+      "phrase": "The downside of automation is that...",
+      "example": "The downside of automation is that one wrong line can affect many servers."
+     },
+     {
+      "phrase": "I suggest that we test the script first...",
+      "example": "I suggest that we test the script first on a test server."
+     }
+    ],
+    "questions": [
+     "Why do many companies want their administrators to automate repeated tasks?",
+     "What are the advantages and disadvantages of running a script at night without anyone watching?",
+     "How should someone explain a script to a colleague who has never used one?",
+     "What could go wrong if someone copies a script from the Internet and runs it on a production server?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Explain to a colleague how you run a cleanup script on several servers every night.",
+    "FIAE": "Describe to a teammate how a loop and error handling make a deployment script more reliable."
+   },
+   "related": [
+    {
+     "topic": "Automating Tasks with PowerShell",
+     "keywords": "https://docs.google.com/document/d/10LhmwpDBCInqhBEXGMtaGqKDGXoq__hD5PCBuD1mNlY/edit",
+     "minilesson": "https://docs.google.com/document/d/1e-SbNkDLXGaEyNkT_A3DHD-uCj1aXH1w6Zkt4CBHI2c/edit",
+     "questions": "https://docs.google.com/document/d/1DuK6dZm7NSExUekM_9xt94uW8zjs--liQ4pFmQS6yrM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c7f662d62f85b8368c01"
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "title": "Hyper-V Virtualization: Running Virtual Machines on a Server",
+   "title_de": "Hyper-V-Virtualisierung: Virtuelle Maschinen auf einem Server betreiben",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain what virtualization is and why companies use Hyper-V.",
+    "Students can name the main parts of a Hyper-V environment, such as host, virtual machine, virtual switch and virtual hard disk.",
+    "Students can describe how to create a virtual machine and use checkpoints safely."
+   ],
+   "explanation": [
+    "Virtualization means that one physical server runs several virtual servers at the same time. Each virtual server behaves like a real computer, but it is only software. This saves hardware, space and electricity, and it makes it easy to create new servers quickly.",
+    "Hyper-V is the virtualization role of Windows Server. The physical computer is called the host. The software that shares the hardware between the virtual machines is the hypervisor. Each virtual machine (VM) has its own operating system, memory and processors. A VM stores its data in a virtual hard disk, a file with the ending .vhdx.",
+    "A VM needs a network connection. A virtual switch connects the VMs with each other and with the real network. An external switch reaches the company network, an internal switch connects only the host and its VMs, and a private switch connects only the VMs. The setting dynamic memory lets the host give a VM more or less memory when needed.",
+    "Here is an example. A software team needs a test server for two weeks. The administrator creates a new VM in Hyper-V Manager, gives it 4 GB of memory and a 60 GB virtual hard disk, and connects it to the external switch. Before the team installs a risky update, the administrator takes a checkpoint. If the update fails, the VM goes back to the saved state.",
+    "Administrators can also use PowerShell. The command `Get-VM` lists the virtual machines, `Start-VM -Name TestServer` starts one, and `New-VM` creates one. Remember that all VMs depend on the host. If the host fails, all its VMs stop, so backups and enough resources are important."
+   ],
+   "key_terms": [
+    {
+     "term": "virtualization",
+     "de": "Virtualisierung",
+     "definition": "Virtualization means running several virtual computers on one physical computer.",
+     "example": "Virtualization reduced the number of servers in our office."
+    },
+    {
+     "term": "hypervisor",
+     "de": "Hypervisor",
+     "definition": "A hypervisor is software that shares the hardware of a host between virtual machines.",
+     "example": "Hyper-V is the hypervisor of Windows Server."
+    },
+    {
+     "term": "virtual machine",
+     "de": "virtuelle Maschine (VM)",
+     "definition": "A virtual machine is a software computer with its own operating system and resources.",
+     "example": "The test environment runs in a virtual machine."
+    },
+    {
+     "term": "host server",
+     "de": "Hostserver",
+     "definition": "A host server is the physical computer that runs the virtual machines.",
+     "example": "The host server has 128 GB of memory."
+    },
+    {
+     "term": "virtual switch",
+     "de": "virtueller Switch",
+     "definition": "A virtual switch is a software switch that connects virtual machines to a network.",
+     "example": "The VM cannot reach the Internet because the virtual switch is private."
+    },
+    {
+     "term": "virtual hard disk",
+     "de": "virtuelle Festplatte",
+     "definition": "A virtual hard disk is a file that works like the disk of a virtual machine.",
+     "example": "The virtual hard disk is stored on a fast SSD."
+    },
+    {
+     "term": "checkpoint",
+     "de": "Prüfpunkt (Checkpoint)",
+     "definition": "A checkpoint saves the state of a virtual machine so that it can be restored later.",
+     "example": "We took a checkpoint before installing the update."
+    },
+    {
+     "term": "dynamic memory",
+     "de": "dynamischer Arbeitsspeicher",
+     "definition": "Dynamic memory lets the host change the memory of a virtual machine while it runs.",
+     "example": "Dynamic memory gives busy VMs more RAM."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "create a virtual machine",
+     "de": "eine virtuelle Maschine erstellen"
+    },
+    {
+     "en": "assign memory to a VM",
+     "de": "einer VM Arbeitsspeicher zuweisen"
+    },
+    {
+     "en": "connect VMs to switches",
+     "de": "VMs mit Switches verbinden"
+    },
+    {
+     "en": "take a VM checkpoint",
+     "de": "einen Prüfpunkt der VM erstellen"
+    },
+    {
+     "en": "restore a previous checkpoint",
+     "de": "einen früheren Prüfpunkt wiederherstellen"
+    },
+    {
+     "en": "start and stop a VM",
+     "de": "eine VM starten und beenden"
+    },
+    {
+     "en": "export a virtual machine",
+     "de": "eine virtuelle Maschine exportieren"
+    },
+    {
+     "en": "add a virtual hard disk",
+     "de": "eine virtuelle Festplatte hinzufügen"
+    },
+    {
+     "en": "monitor host resource usage",
+     "de": "die Ressourcenauslastung des Hosts überwachen"
+    },
+    {
+     "en": "install the Hyper-V role",
+     "de": "die Hyper-V-Rolle installieren"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "I need more informations about the virtual machine.",
+     "right": "I need more information about the virtual machine.",
+     "note_de": "\"information\" ist nicht zählbar und hat keine Mehrzahl. Im Deutschen sagt man \"Informationen\", im Englischen nicht \"informations\"."
+    },
+    {
+     "wrong": "We have 10 virtual machines on one Host.",
+     "right": "We have 10 virtual machines on one host.",
+     "note_de": "Im Englischen werden Substantive wie \"host\" kleingeschrieben, auch mitten im Satz. Nur Namen und Marken schreibt man groß."
+    },
+    {
+     "wrong": "The VM needs more memory, because it is slowly.",
+     "right": "The VM needs more memory because it is slow.",
+     "note_de": "\"slowly\" ist ein Adverb. Nach \"is\" steht das Adjektiv \"slow\". Außerdem steht vor \"because\" kein Komma."
+    }
+   ],
+   "ai_followups": [
+    "What is the difference between a Hyper-V checkpoint and a backup?",
+    "How do the three types of virtual switch differ in practice?",
+    "What is the difference between Generation 1 and Generation 2 virtual machines?"
+   ],
+   "recap": [
+    "Virtualization lets one host server run several virtual machines.",
+    "Hyper-V uses virtual switches, virtual hard disks and dynamic memory.",
+    "Checkpoints help to go back after a failed change, but they are not a backup.",
+    "Backups and enough resources protect all VMs on a host."
+   ],
+   "topics": [
+    "Hyper-V Virtualization"
+   ],
+   "summary_de": "Hyper-V betreibt mehrere virtuelle Maschinen auf einem physischen Host; virtuelle Switches, virtuelle Festplatten und Prüfpunkte gehören zu den wichtigsten Bausteinen. Ein typischer Stolperstein ist, dass ein Prüfpunkt kein Ersatz für ein Backup ist.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is the host in a Hyper-V environment?",
+       "options": {
+        "A": "The network cable between two switches",
+        "B": "The virtual disk file of a virtual machine on the host",
+        "C": "The user who creates the first VM",
+        "D": "The physical computer that runs the virtual machines"
+       },
+       "answer": "D",
+       "why": "The host is the physical server."
+      },
+      {
+       "q": "What does a checkpoint allow an administrator to do?",
+       "options": {
+        "A": "Increase the speed of the network",
+        "B": "Go back to a saved state of a VM",
+        "C": "Create a new Active Directory domain",
+        "D": "Copy a user account to another OU"
+       },
+       "answer": "B",
+       "why": "A checkpoint saves the state of a VM before a risky change."
+      },
+      {
+       "q": "Which virtual switch connects VMs with the company network?",
+       "options": {
+        "A": "A private switch for VM traffic only",
+        "B": "An internal switch for host traffic only",
+        "C": "An external switch to the real network",
+        "D": "A backup switch without any ports"
+       },
+       "answer": "C",
+       "why": "An external switch uses the network card of the host."
+      },
+      {
+       "q": "What file type does a Hyper-V virtual hard disk usually have?",
+       "options": {
+        "A": ".backup",
+        "B": ".vhdx",
+        "C": ".ps1",
+        "D": ".csv"
+       },
+       "answer": "B",
+       "why": "VHDX is the virtual hard disk format of Hyper-V."
+      },
+      {
+       "q": "Which PowerShell cmdlet lists all virtual machines on a host?",
+       "options": {
+        "A": "`Get-VM`",
+        "B": "`Get-User`",
+        "C": "`Get-Disk`",
+        "D": "`Get-Host`"
+       },
+       "answer": "A",
+       "why": "`Get-VM` shows the virtual machines."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "hypervisor",
+       "right": "software that shares hardware between VMs"
+      },
+      {
+       "left": "virtual machine",
+       "right": "a software computer with its own system"
+      },
+      {
+       "left": "checkpoint",
+       "right": "saved state that can be restored"
+      },
+      {
+       "left": "virtual switch",
+       "right": "software switch for VM networking"
+      },
+      {
+       "left": "dynamic memory",
+       "right": "memory that the host adjusts automatically"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A host server can run several virtual machines at the same time.",
+       "answer": true,
+       "why": "This is the main idea of virtualization."
+      },
+      {
+       "text": "Each virtual machine needs its own physical server.",
+       "answer": false,
+       "why": "VMs share the hardware of the host."
+      },
+      {
+       "text": "A checkpoint can help after a failed update.",
+       "answer": true,
+       "why": "The VM can go back to the saved state."
+      },
+      {
+       "text": "If the host fails, all its virtual machines can stop.",
+       "answer": true,
+       "why": "All VMs depend on the host."
+      },
+      {
+       "text": "A virtual hard disk is a physical disk in the host.",
+       "answer": false,
+       "why": "It is a file that works like a disk."
+      }
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "A developer asks an administrator for a test server.",
+    "lines": [
+     {
+      "speaker": "Lukas",
+      "en": "Hi Julia, my team needs a test server for two weeks. Is that possible?",
+      "de": "Hallo Julia, mein Team braucht für zwei Wochen einen Testserver. Ist das möglich?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "Yes. I don't need new hardware. I can create a virtual machine on our Hyper-V host.",
+      "de": "Ja. Ich brauche keine neue Hardware. Ich kann auf unserem Hyper-V-Host eine virtuelle Maschine erstellen."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "How much memory can we get?",
+      "de": "Wie viel Arbeitsspeicher können wir bekommen?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "Four gigabytes at first. With dynamic memory, the VM can get more later.",
+      "de": "Zunächst vier Gigabyte. Mit dynamischem Arbeitsspeicher kann die VM später mehr bekommen."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "We will install a big update next week. Is there a safe way to test it?",
+      "de": "Wir installieren nächste Woche ein großes Update. Gibt es einen sicheren Weg, es zu testen?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "Yes. I will take a checkpoint before the update. If something goes wrong, we go back.",
+      "de": "Ja. Ich erstelle vor dem Update einen Prüfpunkt. Wenn etwas schiefgeht, gehen wir zurück."
+     },
+     {
+      "speaker": "Lukas",
+      "en": "That sounds great. When will the server be ready?",
+      "de": "Das klingt super. Wann ist der Server fertig?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "Tomorrow morning. I will send you the IP address by email.",
+      "de": "Morgen früh. Ich schicke Ihnen die IP-Adresse per E-Mail."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Virtualization means that...",
+      "example": "Virtualization means that one server can run many virtual servers."
+     },
+     {
+      "phrase": "In my view, virtual machines are a good choice for...",
+      "example": "In my view, virtual machines are a good choice for test environments."
+     },
+     {
+      "phrase": "One disadvantage is that...",
+      "example": "One disadvantage is that all VMs stop when the host fails."
+     },
+     {
+      "phrase": "I would recommend taking a checkpoint before...",
+      "example": "I would recommend taking a checkpoint before every big update."
+     }
+    ],
+    "questions": [
+     "Why do many companies prefer virtual servers to a lot of physical servers?",
+     "What are the advantages and disadvantages of running many VMs on one host?",
+     "How would someone explain a virtual machine to a customer without IT knowledge?",
+     "When should an administrator use a checkpoint, and when is it not a good idea?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Explain to a customer how you move an old physical server into a virtual machine and keep it safe.",
+    "FIAE": "Describe to your team why a test VM with checkpoints is useful before a new software release."
+   },
+   "related": [
+    {
+     "topic": "Hyper-V Virtualization",
+     "keywords": "https://docs.google.com/document/d/1NdvnkDIBvKhE56UobaIx0MAfUPYYW5eQ_5h078za7Us/edit",
+     "minilesson": "https://docs.google.com/document/d/1fYtXNy9EuXLA-VuehSpl1hFaMq772WkNYdOPXj_WCFU/edit",
+     "questions": "https://docs.google.com/document/d/19B88aXkaqaw3LfdVm1O5QOCFUez3-cAUpAdTcM82wrc/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c81dbb6d6ca5fe461b07"
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "title": "Server Hardening: Making Windows Server Safer",
+   "title_de": "Server-Härtung: Windows Server sicherer machen",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain what server hardening is and why it reduces risk.",
+    "Students can name basic hardening measures, such as patching, least privilege, firewall rules and auditing.",
+    "Students can write a short report that recommends hardening steps for a server."
+   ],
+   "explanation": [
+    "Server hardening means making a server more secure by removing weak points. A fresh server has many features that a company never uses. Each unused feature, open port or old account can give an attacker a chance. The sum of these chances is called the attack surface. Hardening makes the attack surface smaller.",
+    "The first step is to install only the roles and features that are needed. The next step is patching. A security patch fixes a known weakness, so the administrator installs updates regularly, for example with Windows Update or WSUS. Old software and old protocols, such as SMBv1, should be switched off.",
+    "The principle of least privilege means that every person and every service gets only the rights needed for the job. Daily work should not be done with a domain administrator account. Strong passwords, account lockout rules and multi-factor authentication help against a brute-force attack, where an attacker tries many passwords.",
+    "Windows Defender Firewall allows only the network traffic that the server needs. For example, a web server needs port 443, but not Remote Desktop from the whole Internet. The audit policy writes important events to the security log, such as failed logons with Event ID 4625. Reading the log helps the team to find attacks early.",
+    "A security baseline is a ready set of recommended settings, for example from Microsoft or from the BSI. Administrators compare the server with the baseline and fix differences. At the end, they write a short report for the manager: what was checked, what was changed, what risks remain and what they recommend next."
+   ],
+   "key_terms": [
+    {
+     "term": "hardening",
+     "de": "Härtung",
+     "definition": "Hardening is the process of making a system more secure by removing weak points and unneeded features.",
+     "example": "The hardening of the new server took two days."
+    },
+    {
+     "term": "attack surface",
+     "de": "Angriffsfläche",
+     "definition": "The attack surface is the sum of all places where an attacker could try to enter a system.",
+     "example": "Closing unused ports makes the attack surface smaller."
+    },
+    {
+     "term": "least privilege",
+     "de": "Prinzip der minimalen Rechte",
+     "definition": "Least privilege means that users and services get only the rights that they really need.",
+     "example": "Least privilege says that a clerk does not need administrator rights."
+    },
+    {
+     "term": "security patch",
+     "de": "Sicherheitsupdate (Patch)",
+     "definition": "A security patch is a software update that fixes a known security weakness.",
+     "example": "The security patch closed a serious weakness in the server."
+    },
+    {
+     "term": "Windows Defender Firewall",
+     "de": "Windows Defender Firewall",
+     "definition": "Windows Defender Firewall is the built-in firewall that allows or blocks network traffic by rules.",
+     "example": "Windows Defender Firewall blocked the unknown connection."
+    },
+    {
+     "term": "security baseline",
+     "de": "Sicherheitsgrundkonfiguration (Baseline)",
+     "definition": "A security baseline is a recommended set of security settings for a type of system.",
+     "example": "We compared the server with the security baseline."
+    },
+    {
+     "term": "audit policy",
+     "de": "Überwachungsrichtlinie",
+     "definition": "An audit policy defines which security events Windows writes to the security log.",
+     "example": "The audit policy records every failed logon."
+    },
+    {
+     "term": "brute-force attack",
+     "de": "Brute-Force-Angriff",
+     "definition": "A brute-force attack tries many passwords one after another until one works.",
+     "example": "The lockout rule stopped the brute-force attack."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "install the latest security patches",
+     "de": "die neuesten Sicherheitsupdates installieren"
+    },
+    {
+     "en": "disable unused roles and features",
+     "de": "nicht benötigte Rollen und Funktionen deaktivieren"
+    },
+    {
+     "en": "close unnecessary open ports",
+     "de": "unnötige offene Ports schließen"
+    },
+    {
+     "en": "enable account lockout rules",
+     "de": "Kontosperrungsregeln aktivieren"
+    },
+    {
+     "en": "restrict administrator access",
+     "de": "den Administratorzugriff einschränken"
+    },
+    {
+     "en": "configure firewall rules",
+     "de": "Firewallregeln konfigurieren"
+    },
+    {
+     "en": "review the security log",
+     "de": "das Sicherheitsprotokoll auswerten"
+    },
+    {
+     "en": "apply a security baseline",
+     "de": "eine Sicherheitsgrundkonfiguration anwenden"
+    },
+    {
+     "en": "require multi-factor authentication",
+     "de": "Multi-Faktor-Authentifizierung verlangen"
+    },
+    {
+     "en": "report remaining security risks",
+     "de": "verbleibende Sicherheitsrisiken melden"
+    }
+   ],
+   "common_mistakes": [
+    {
+     "wrong": "The server is safe, it has a firewall installed.",
+     "right": "The server is secure because it has a firewall installed.",
+     "note_de": "\"safe\" (ungefährlich) und \"secure\" (gegen Angriffe geschützt) werden im Deutschen beide mit \"sicher\" übersetzt. In der IT-Sicherheit ist meist \"secure\" richtig."
+    },
+    {
+     "wrong": "I am agree with the security baseline.",
+     "right": "I agree with the security baseline.",
+     "note_de": "Im Deutschen sagt man \"ich bin einverstanden\", im Englischen ist \"agree\" ein Verb: I agree. \"am agree\" ist falsch."
+    },
+    {
+     "wrong": "The attack was succesful, because the password was easy.",
+     "right": "The attack was successful because the password was easy.",
+     "note_de": "Die Schreibweise \"successful\" hat zwei c und zwei s. Vor \"because\" steht im Englischen kein Komma."
+    }
+   ],
+   "ai_followups": [
+    "What are the most important hardening steps for a new Windows Server in a small company?",
+    "How do I read the security log to find failed logon attempts?",
+    "What is the difference between a security baseline and a vulnerability scan?"
+   ],
+   "recap": [
+    "Hardening reduces the attack surface of a server.",
+    "Patching, least privilege, firewall rules and account protection are basic measures.",
+    "Audit policies and the security log help to find attacks early.",
+    "A short report explains what was done, which risks remain and what comes next."
+   ],
+   "topics": [
+    "Server Hardening"
+   ],
+   "summary_de": "Bei der Härtung entfernt man unnötige Funktionen, spielt Sicherheitsupdates ein, vergibt nur minimale Rechte und prüft Protokolle. Ein typischer Stolperstein ist die Verwechslung von safe und secure; am Ende steht ein kurzer Bericht mit Empfehlungen.",
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is the goal of server hardening?",
+       "options": {
+        "A": "To make the attack surface smaller",
+        "B": "To raise the speed of the whole company network",
+        "C": "To increase the number of accounts",
+        "D": "To remove all old log files"
+       },
+       "answer": "A",
+       "why": "Hardening removes weak points and unneeded features."
+      },
+      {
+       "q": "What does the principle of least privilege mean?",
+       "options": {
+        "A": "Every user receives full rights",
+        "B": "Rights are limited to what the job needs",
+        "C": "Passwords are shared by all colleagues",
+        "D": "Updates are installed once a year"
+       },
+       "answer": "B",
+       "why": "Users and services get only the rights they need for the job."
+      },
+      {
+       "q": "Why should administrators install security patches regularly?",
+       "options": {
+        "A": "Patches make the screen larger",
+        "B": "Patches reduce the energy bill",
+        "C": "Patches fix known weaknesses in the software",
+        "D": "Patches create more user accounts for the administrators"
+       },
+       "answer": "C",
+       "why": "A patch closes a weakness that attackers may use."
+      },
+      {
+       "q": "What is a brute-force attack?",
+       "options": {
+        "A": "An attack that damages the hardware",
+        "B": "An attack by an angry employee",
+        "C": "An attack with a secret email",
+        "D": "An attack that tries many passwords"
+       },
+       "answer": "D",
+       "why": "The attacker tries password after password until one works."
+      },
+      {
+       "q": "Which log entry is a typical sign of failed logons, with Event ID 4625?",
+       "options": {
+        "A": "Someone tried to log on and failed",
+        "B": "A new file share was created on the server by an admin",
+        "C": "The DHCP lease was renewed",
+        "D": "A checkpoint was deleted"
+       },
+       "answer": "A",
+       "why": "Event ID 4625 records a failed logon attempt."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank.",
+     "bank": [
+      "hardening",
+      "patch",
+      "least",
+      "firewall",
+      "audit",
+      "baseline",
+      "lockout"
+     ],
+     "items": [
+      {
+       "text": "Making a server more secure is called ___.",
+       "answer": "hardening"
+      },
+      {
+       "text": "A security ___ fixes a known weakness.",
+       "answer": "patch"
+      },
+      {
+       "text": "The principle of ___ privilege gives users only the rights they need.",
+       "answer": "least"
+      },
+      {
+       "text": "The ___ allows only the network traffic that the server needs.",
+       "answer": "firewall"
+      },
+      {
+       "text": "An ___ policy records security events in the log.",
+       "answer": "audit"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "Unused roles and open ports make the attack surface bigger.",
+       "answer": true,
+       "why": "Every unused feature can be an entry for attackers."
+      },
+      {
+       "text": "Daily work should be done with a domain administrator account.",
+       "answer": false,
+       "why": "Daily work should use a normal account."
+      },
+      {
+       "text": "A security baseline is a set of recommended settings.",
+       "answer": true,
+       "why": "It helps to compare a server with good practice."
+      },
+      {
+       "text": "Account lockout rules can help against brute-force attacks.",
+       "answer": true,
+       "why": "The account is locked after too many wrong passwords."
+      },
+      {
+       "text": "After hardening, no report is necessary.",
+       "answer": false,
+       "why": "A short report shows what was done and which risks remain."
+      }
+     ]
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator reports the results of a security check to the IT manager.",
+    "lines": [
+     {
+      "speaker": "Erik",
+      "en": "Ms. Weber, I have finished the security check of the new file server.",
+      "de": "Frau Weber, ich habe die Sicherheitsprüfung des neuen Dateiservers abgeschlossen."
+     },
+     {
+      "speaker": "Weber",
+      "en": "Good. What did you find?",
+      "de": "Gut. Was haben Sie gefunden?"
+     },
+     {
+      "speaker": "Erik",
+      "en": "The server missed three security patches, and an old protocol was still active.",
+      "de": "Auf dem Server fehlten drei Sicherheitsupdates, und ein altes Protokoll war noch aktiv."
+     },
+     {
+      "speaker": "Weber",
+      "en": "Is it fixed now?",
+      "de": "Ist das jetzt behoben?"
+     },
+     {
+      "speaker": "Erik",
+      "en": "Yes. I installed the patches, switched off the old protocol and closed two open ports.",
+      "de": "Ja. Ich habe die Updates installiert, das alte Protokoll abgeschaltet und zwei offene Ports geschlossen."
+     },
+     {
+      "speaker": "Weber",
+      "en": "What risks remain?",
+      "de": "Welche Risiken bleiben?"
+     },
+     {
+      "speaker": "Erik",
+      "en": "Two admins still share one account. I recommend personal accounts and multi-factor authentication.",
+      "de": "Zwei Administratoren teilen sich noch ein Konto. Ich empfehle persönliche Konten und Multi-Faktor-Authentifizierung."
+     },
+     {
+      "speaker": "Weber",
+      "en": "Please send me a short written report today. We will plan the change this week.",
+      "de": "Bitte schicken Sie mir heute einen kurzen schriftlichen Bericht. Wir planen die Änderung in dieser Woche."
+     }
+    ]
+   },
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Hardening means that we...",
+      "example": "Hardening means that we remove everything the server does not need."
+     },
+     {
+      "phrase": "In my opinion, the most important measure is...",
+      "example": "In my opinion, the most important measure is regular patching."
+     },
+     {
+      "phrase": "The disadvantage of strict rules is that...",
+      "example": "The disadvantage of strict rules is that users sometimes feel slowed down."
+     },
+     {
+      "phrase": "Based on the check, I recommend that we...",
+      "example": "Based on the check, I recommend that we introduce personal admin accounts."
+     }
+    ],
+    "questions": [
+     "Why is a server that works well not automatically a secure server?",
+     "What are the advantages and disadvantages of very strict security rules for employees?",
+     "How would someone explain the risk of old software to a manager without technical knowledge?",
+     "Which hardening measure should a small company do first, and why?"
+    ]
+   },
+   "track_tasks": {
+    "FISI": "Report to your manager which hardening steps you did on a server and which risks remain.",
+    "FIAE": "Recommend to your team two security measures that protect the server where your application runs."
+   },
+   "related": [
+    {
+     "topic": "Server Hardening",
+     "keywords": "https://docs.google.com/document/d/1Gt3ZTeu6JgnRH1LwmqJIIRdBHScC-Kqec6QzY9PdbJM/edit",
+     "minilesson": "https://docs.google.com/document/d/1puByJZjGciU4pJ7DTreQJHXyEyV0qEhF0yxsXnTvBis/edit",
+     "questions": "https://docs.google.com/document/d/1yKYvFvZV6aSHOlfJ9uLCzLzVghZ2jwxmlDcnuKEeRfM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07c8441d4128231ca515ba"
+    }
+   ]
+  }
+ ],
+ "final_quiz": [
+  {
+   "q": "A new employee needs a user account that can be used on every company PC. Where does the administrator create it?",
+   "options": {
+    "A": "In the central directory of the domain",
+    "B": "On the desktop of each single PC",
+    "C": "In the DNS zone of the company",
+    "D": "In the log file of the firewall"
+   },
+   "answer": "A",
+   "why": "User accounts are stored once in Active Directory."
+  },
+  {
+   "q": "The IT manager wants all Accounting PCs to lock the screen after ten minutes. What is the best solution?",
+   "options": {
+    "A": "Visit every PC and change the setting",
+    "B": "Send an email to each employee",
+    "C": "Buy a new screen for each PC",
+    "D": "Create a GPO and link it to the OU"
+   },
+   "answer": "D",
+   "why": "A linked GPO applies the setting to all computers in the OU."
+  },
+  {
+   "q": "A laptop shows the address 169.254.5.9 and cannot reach the file server. What is the most likely reason?",
+   "options": {
+    "A": "The file server has too many shares for the users",
+    "B": "The laptop got no answer from a DHCP server",
+    "C": "The user has the wrong keyboard layout",
+    "D": "The DNS zone contains an A record"
+   },
+   "answer": "B",
+   "why": "Addresses that start with 169.254 appear when no DHCP address was received."
+  },
+  {
+   "q": "A user can open a shared folder but cannot change a file in it. Which check helps first?",
+   "options": {
+    "A": "The color settings of the monitor",
+    "B": "The size of the PowerShell window",
+    "C": "The effective access of the user",
+    "D": "The brand of the file server"
+   },
+   "answer": "C",
+   "why": "Share and NTFS permissions together decide what the user may do."
+  },
+  {
+   "q": "Which cmdlet name follows the PowerShell verb-noun pattern correctly?",
+   "options": {
+    "A": "`Restart-Server-Now`",
+    "B": "`Restart-Service`",
+    "C": "`Service_Restart`",
+    "D": "`RestartService`"
+   },
+   "answer": "B",
+   "why": "Restart is the verb and Service is the noun."
+  },
+  {
+   "q": "An administrator must create 100 accounts from a CSV file. What is the most efficient method?",
+   "options": {
+    "A": "A script with a loop and error handling",
+    "B": "Typing every account into the mouse tool",
+    "C": "Asking each user to create an account",
+    "D": "Copying the first account 100 times by hand"
+   },
+   "answer": "A",
+   "why": "A script saves time and avoids mistakes in repeated tasks."
+  },
+  {
+   "q": "What is the correct way to run a test environment for two weeks without buying hardware?",
+   "options": {
+    "A": "Install a new physical server in the office",
+    "B": "Create a virtual machine on a Hyper-V host",
+    "C": "Disable the firewall on the domain controller",
+    "D": "Copy all files to a USB stick"
+   },
+   "answer": "B",
+   "why": "Virtual machines use the existing hardware of the host."
+  },
+  {
+   "q": "Why can a checkpoint not replace a backup?",
+   "options": {
+    "A": "It is stored on the same host as the VM",
+    "B": "It can be created only once a year",
+    "C": "It works only for Linux machines",
+    "D": "It deletes all data on the host"
+   },
+   "answer": "A",
+   "why": "If the host disk fails, the checkpoint is lost too."
+  },
+  {
+   "q": "A security check shows an old, unused service with an open port. What should the administrator do first?",
+   "options": {
+    "A": "Open more ports for the service",
+    "B": "Give the service full administrator rights",
+    "C": "Switch off the service and close the port",
+    "D": "Rename the server in DNS"
+   },
+   "answer": "C",
+   "why": "Removing unused features makes the attack surface smaller."
+  },
+  {
+   "q": "Which sentence is the best short recommendation in a security report?",
+   "options": {
+    "A": "I think the server is okay, maybe.",
+    "B": "The server is fine, nobody will attack it.",
+    "C": "Security is a very difficult topic for everyone in IT today.",
+    "D": "I recommend personal admin accounts and regular patching."
+   },
+   "answer": "D",
+   "why": "A good recommendation is clear, specific and based on the check."
+  }
+ ],
+ "final_task": {
+  "title": "Explain a new Windows Server environment to a colleague",
+  "situation": "A new colleague joins the IT team of a small company. In two minutes, explain how the company's Windows Server environment works and how it is kept secure.",
+  "points": [
+   "Say what Active Directory and Group Policy do for users and computers.",
+   "Explain the roles of DNS and DHCP in the network.",
+   "Describe how shared folders and permissions protect data.",
+   "Mention how PowerShell scripts and Hyper-V virtual machines help the team.",
+   "Give two hardening steps and one recommendation for the next month."
+  ],
+  "starters": [
+   "First of all, I would like to explain that...",
+   "Another important part of our network is...",
+   "One advantage of this solution is that...",
+   "Finally, I recommend that we..."
+  ]
+ },
+ "glossary": [
+  {
+   "term": "domain controller",
+   "de": "Domänencontroller"
+  },
+  {
+   "term": "Active Directory",
+   "de": "Active Directory (Verzeichnisdienst)"
+  },
+  {
+   "term": "organizational unit",
+   "de": "Organisationseinheit (OU)"
+  },
+  {
+   "term": "security group",
+   "de": "Sicherheitsgruppe"
+  },
+  {
+   "term": "user account",
+   "de": "Benutzerkonto"
+  },
+  {
+   "term": "Group Policy Object",
+   "de": "Gruppenrichtlinienobjekt (GPO)"
+  },
+  {
+   "term": "policy setting",
+   "de": "Richtlinieneinstellung"
+  },
+  {
+   "term": "inheritance",
+   "de": "Vererbung"
+  },
+  {
+   "term": "DNS zone",
+   "de": "DNS-Zone"
+  },
+  {
+   "term": "A record",
+   "de": "A-Record (Host-Eintrag)"
+  },
+  {
+   "term": "name resolution",
+   "de": "Namensauflösung"
+  },
+  {
+   "term": "DHCP scope",
+   "de": "DHCP-Bereich"
+  },
+  {
+   "term": "lease",
+   "de": "Lease (Adressleihe)"
+  },
+  {
+   "term": "shared folder",
+   "de": "Freigabeordner"
+  },
+  {
+   "term": "NTFS permission",
+   "de": "NTFS-Berechtigung"
+  },
+  {
+   "term": "access control list",
+   "de": "Zugriffssteuerungsliste (ACL)"
+  },
+  {
+   "term": "disk quota",
+   "de": "Datenträgerkontingent (Quota)"
+  },
+  {
+   "term": "cmdlet",
+   "de": "Cmdlet (PowerShell-Befehl)"
+  },
+  {
+   "term": "pipeline",
+   "de": "Pipeline"
+  },
+  {
+   "term": "script",
+   "de": "Skript"
+  },
+  {
+   "term": "loop",
+   "de": "Schleife"
+  },
+  {
+   "term": "scheduled task",
+   "de": "geplante Aufgabe"
+  },
+  {
+   "term": "hypervisor",
+   "de": "Hypervisor"
+  },
+  {
+   "term": "virtual machine",
+   "de": "virtuelle Maschine (VM)"
+  },
+  {
+   "term": "checkpoint",
+   "de": "Prüfpunkt (Checkpoint)"
+  },
+  {
+   "term": "attack surface",
+   "de": "Angriffsfläche"
+  },
+  {
+   "term": "least privilege",
+   "de": "Prinzip der minimalen Rechte"
+  },
+  {
+   "term": "security patch",
+   "de": "Sicherheitsupdate (Patch)"
+  }
+ ],
+ "links": [
+  {
+   "title": "Windows Server documentation (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/windows-server/",
+   "note": "Official free documentation for Active Directory, Group Policy, DNS, DHCP, file services and Hyper-V."
+  },
+  {
+   "title": "PowerShell documentation (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/powershell/",
+   "note": "Official free guides and cmdlet reference for PowerShell."
+  },
+  {
+   "title": "Federal Office for Information Security (BSI)",
+   "url": "https://www.bsi.bund.de/",
+   "note": "German security authority; search for IT-Grundschutz and server hardening."
+  }
+ ],
+ "next_topics": [
+  "Windows Server backup and disaster recovery",
+  "Failover clustering and high availability",
+  "Microsoft Entra ID and hybrid identity"
+ ]
+}

@@ -1,0 +1,3092 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf7",
+  "topic": "Cyber-Physical Systems",
+  "topic_de": "Cyber-physische Systeme",
+  "lernfeld": "LF7",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course introduces cyber-physical systems for IT apprentices. Students learn how sensors, controllers, actuators and networks work together, how to read basic electrical values and circuit diagrams, and how IoT devices communicate and stay secure. The course ends with planning, measuring, testing and explaining a device process in English.",
+    "goals": [
+      "Describe the parts and flows of a cyber-physical system in simple English.",
+      "Explain basic electrical values, Ohm’s law and safety rules.",
+      "Talk about sensors, microcontrollers, IoT communication and security at work.",
+      "Plan, test and explain a device process and report the result."
+    ],
+    "minutes": 103
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "What Is a Cyber-Physical System? Architecture, IPO and Flows",
+      "title_de": "Was ist ein cyber-physisches System? Architektur, EVA und Flüsse",
+      "minutes": 12,
+      "objectives": [
+        "Students can name the main components of a cyber-physical system and say what each one does.",
+        "Students can describe a simple process as input, process and output.",
+        "Students can explain the energy, material and information flows in a device."
+      ],
+      "explanation": [
+        "A cyber-physical system (CPS) connects computer parts with physical parts. The computer part reads data and makes decisions. The physical part measures, moves, heats or cools something in the real world. A smart heating system, a robot in a factory and a modern car are all examples.",
+        "A CPS has several components. A sensor measures a value, for example the temperature. A controller reads the value and decides what to do. An actuator, such as a valve or a motor, carries out the decision. A power supply gives energy to all parts, and a network connection lets the system exchange data. The components work together, so a fault in one part can stop the whole system.",
+        "Every process follows the input–process–output model. Input is what enters the system, process is what the system does with it, and output is the result. Example: a technician checks a smart heating system in an office. Input: the sensor measures 18 degrees. Process: the controller compares 18 with the target value of 21 degrees. Output: the controller opens the valve. Then the sensor measures again. This is a feedback loop.",
+        "In a CPS, three kinds of flows exist. Energy flows from the power supply to the pump and the controller. Material flows through the system; in the heating system, this is the hot water. Information flows as data and commands between the sensor, the controller and the valve. When something fails, a good technician asks: which flow is broken?"
+      ],
+      "key_terms": [
+        {
+          "term": "cyber-physical system",
+          "de": "cyber-physisches System",
+          "definition": "A system that connects computing parts with physical parts and controls a real process.",
+          "example": "A smart heating system measures the room temperature and opens a valve."
+        },
+        {
+          "term": "component",
+          "de": "Komponente, Bauteil",
+          "definition": "One single part of a larger system.",
+          "example": "The pump is an important component of the heating system."
+        },
+        {
+          "term": "controller",
+          "de": "Steuerung, Regler",
+          "definition": "The part that receives values, makes decisions and sends commands.",
+          "example": "The controller sends a command to the valve."
+        },
+        {
+          "term": "input",
+          "de": "Eingabe, Eingang",
+          "definition": "Data or energy that enters a system or a process.",
+          "example": "The room temperature is the input of the heating process."
+        },
+        {
+          "term": "output",
+          "de": "Ausgabe, Ausgang",
+          "definition": "The result or action that leaves a system or a process.",
+          "example": "The output of the controller is a command to open the valve."
+        },
+        {
+          "term": "feedback loop",
+          "de": "Rückkopplung, Regelkreis",
+          "definition": "A process in which the result is measured again and used to correct the next action.",
+          "example": "Thanks to the feedback loop, the room stays at 21 degrees."
+        },
+        {
+          "term": "energy flow",
+          "de": "Energiefluss",
+          "definition": "The movement of electrical or other energy to the parts that need it.",
+          "example": "The energy flow from the power supply drives the pump."
+        },
+        {
+          "term": "material flow",
+          "de": "Materialfluss, Stoffstrom",
+          "definition": "The movement of physical things such as water, air or parts.",
+          "example": "Hot water is the material flow in a heating system."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "connect physical and digital parts",
+          "de": "physische und digitale Teile verbinden"
+        },
+        {
+          "en": "read a sensor value",
+          "de": "einen Sensorwert auslesen"
+        },
+        {
+          "en": "send a control command",
+          "de": "einen Steuerbefehl senden"
+        },
+        {
+          "en": "check the power supply",
+          "de": "die Stromversorgung prüfen"
+        },
+        {
+          "en": "describe the system architecture",
+          "de": "die Systemarchitektur beschreiben"
+        },
+        {
+          "en": "compare input and output",
+          "de": "Ein- und Ausgabe vergleichen"
+        },
+        {
+          "en": "trace the information flow",
+          "de": "den Informationsfluss nachverfolgen"
+        },
+        {
+          "en": "monitor a running process",
+          "de": "einen laufenden Prozess überwachen"
+        },
+        {
+          "en": "isolate a faulty component",
+          "de": "ein fehlerhaftes Bauteil eingrenzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ms. Weber, a facility manager, asks the technician Tom to check a smart heating system in an office building.",
+        "lines": [
+          {
+            "speaker": "Ms. Weber",
+            "en": "The heating in room 204 is too cold. Can you check the system?",
+            "de": "Die Heizung in Raum 204 ist zu kalt. Können Sie das System prüfen?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "Sure. First I look at the architecture. The sensor measures the room temperature and sends it to the controller.",
+            "de": "Gern. Zuerst schaue ich mir die Architektur an. Der Sensor misst die Raumtemperatur und schickt sie an die Steuerung."
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "And then?",
+            "de": "Und dann?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "The controller compares the value with the target value. If the room is too cold, it sends a command to the valve.",
+            "de": "Die Steuerung vergleicht den Wert mit dem Sollwert. Ist der Raum zu kalt, schickt sie einen Befehl an das Ventil."
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "So where can the problem be?",
+            "de": "Wo kann das Problem also liegen?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "In any component. I will check the information flow first. Does the controller get the temperature value?",
+            "de": "An jeder Komponente. Ich prüfe zuerst den Informationsfluss. Bekommt die Steuerung den Temperaturwert?"
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "And the hot water?",
+            "de": "Und das heiße Wasser?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "That is the material flow. If the pump has no power, the energy flow is broken and no hot water arrives.",
+            "de": "Das ist der Materialfluss. Hat die Pumpe keinen Strom, ist der Energiefluss unterbrochen und es kommt kein heißes Wasser an."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The controller becomes the value from the sensor.",
+          "right": "The controller gets the value from the sensor.",
+          "note_de": "Falscher Freund: „become“ heißt „werden“, nicht „bekommen“. Für „bekommen“ nimmt man „get“ oder „receive“."
+        },
+        {
+          "wrong": "Then sends the controller a command to the valve.",
+          "right": "Then the controller sends a command to the valve.",
+          "note_de": "Im Englischen steht das Subjekt vor dem Verb. Die deutsche Inversion („Dann sendet die Steuerung …“) gilt nach „then“ nicht."
+        },
+        {
+          "wrong": "We must control the temperature value every day.",
+          "right": "We must check the temperature value every day.",
+          "note_de": "„control“ heißt steuern oder regeln, nicht „kontrollieren“ im Sinne von prüfen. Für „prüfen“ nimmt man „check“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is a cyber-physical system?",
+              "options": {
+                "A": "A program that runs only on a web server",
+                "B": "A system that links computer parts with physical parts",
+                "C": "A machine that works without any electricity",
+                "D": "A long cable that connects two separate office networks"
+              },
+              "answer": "B",
+              "why": "A CPS combines computing and physical parts to control a real process."
+            },
+            {
+              "q": "In the input–process–output model, which step is the process?",
+              "options": {
+                "A": "The sensor measures the temperature of the room",
+                "B": "The valve opens and hot water flows",
+                "C": "The controller compares the value and decides",
+                "D": "The technician reads the display"
+              },
+              "answer": "C",
+              "why": "The process is what the system does with the input."
+            },
+            {
+              "q": "Hot water moves through the pipes of a heating system. What kind of flow is this?",
+              "options": {
+                "A": "A material flow through the system",
+                "B": "An energy flow from the power plug",
+                "C": "An information flow from the sensor",
+                "D": "A control flow inside the program"
+              },
+              "answer": "A",
+              "why": "Water is a physical thing, so it is a material flow."
+            },
+            {
+              "q": "The pump stops because it gets no electricity. Which flow has the original problem?",
+              "options": {
+                "A": "The material flow in the pipes",
+                "B": "The information flow to the display",
+                "C": "The information flow to the user",
+                "D": "The energy flow"
+              },
+              "answer": "D",
+              "why": "No electricity means the energy flow is broken; the other problems are results."
+            },
+            {
+              "q": "Why do many cyber-physical systems use a feedback loop?",
+              "options": {
+                "A": "The system needs fewer components",
+                "B": "The controller sees the result and then corrects it",
+                "C": "The power supply can be much smaller and cheaper",
+                "D": "The sensor does not need to measure"
+              },
+              "answer": "B",
+              "why": "A feedback loop measures the result again so that the controller can correct it."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "controller",
+            "component",
+            "input",
+            "output",
+            "feedback loop",
+            "energy flow",
+            "material flow"
+          ],
+          "items": [
+            {
+              "text": "The ___ compares the measured value with the target value and decides what to do.",
+              "answer": "controller"
+            },
+            {
+              "text": "Each part of the system, such as the pump or the valve, is a ___.",
+              "answer": "component"
+            },
+            {
+              "text": "The temperature value from the sensor is the ___ of the process.",
+              "answer": "input"
+            },
+            {
+              "text": "Opening the valve is the ___ of the process.",
+              "answer": "output"
+            },
+            {
+              "text": "The measured value goes back to the controller. This is a ___.",
+              "answer": "feedback loop"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of the heating process in the correct order.",
+          "steps_in_order": [
+            "The sensor measures the room temperature.",
+            "The sensor sends the value to the controller.",
+            "The controller compares the value with the target value.",
+            "The controller sends a command to the valve.",
+            "The valve opens and hot water flows into the radiator."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A cyber-physical system is a system that ...",
+            "example": "A cyber-physical system is a system that connects a controller with real machines."
+          },
+          {
+            "phrase": "In my opinion, the most important part is ... because ...",
+            "example": "In my opinion, the controller is the most important part because it makes the decisions."
+          },
+          {
+            "phrase": "One advantage is ..., but a disadvantage is ...",
+            "example": "One advantage is automatic control, but a disadvantage is that a small fault can stop everything."
+          },
+          {
+            "phrase": "I recommend that we check ... first.",
+            "example": "I recommend that we check the energy flow first."
+          }
+        ],
+        "questions": [
+          "Which everyday devices are cyber-physical systems, and why?",
+          "What are the advantages and disadvantages of connecting computers with real machines?",
+          "Why is it useful to think in input, process and output when a device does not work?",
+          "A smart heating system does not heat. Which flow should a technician check first, and why?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me three more examples of cyber-physical systems in a factory?",
+        "What is the difference between a controller and a computer?",
+        "How does a feedback loop work in a simple example?"
+      ],
+      "recap": [
+        "A cyber-physical system connects computer parts with physical parts.",
+        "Its main components are a sensor, a controller, an actuator and a power supply.",
+        "Every process has an input, a process and an output.",
+        "Energy, material and information flow through the system, and a technician checks each flow."
+      ],
+      "topics": [
+        "Cyber-Physical System Architecture and Component Interaction",
+        "Input–Process–Output Behavior",
+        "Energy, Material, and Information Flows"
+      ],
+      "summary_de": "In dieser Lektion lernst du, aus welchen Komponenten ein cyber-physisches System besteht und wie Eingabe, Verarbeitung und Ausgabe zusammenhängen. Außerdem unterscheidest du Energie-, Material- und Informationsfluss. Eine typische Stolperfalle ist der falsche Freund „become“ statt „get“.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a sensor, a controller and a network connection work together in a smart building system.",
+        "FIAE": "Describe the input, process and output of a small program that switches a fan on when the temperature is too high."
+      },
+      "related": [
+        {
+          "topic": "Cyber-Physical System Architecture and Component Interaction",
+          "keywords": "https://docs.google.com/document/d/1YYWXcMh7hcT1SVnXHx_a1cS0LHxC8scvIQ-dEC6rGdg/edit",
+          "minilesson": "https://docs.google.com/document/d/1T35PKOe6L7Pb8T054gyl-iqqIzcxm4JG2WRJ3-KOtR4/edit",
+          "questions": "https://docs.google.com/document/d/1l0CFCq7b38eQxXCgF-dHUH9_3NkNBRgyz3gbj5RNa34/edit",
+          "gimkit": "https://www.gimkit.com/view/6b070fe478d1e7c533235181"
+        },
+        {
+          "topic": "Input–Process–Output Behavior",
+          "keywords": "https://docs.google.com/document/d/1X2i1UiN1visUtehFxkksefwUl1BRfU1zNYYYmLHjn0M/edit",
+          "minilesson": "https://docs.google.com/document/d/1CrP4fKQi-wBwOwijhP6Z2_f0oFfqOrDS7A2fBubVwEc/edit",
+          "questions": "https://docs.google.com/document/d/1qOuCTWnVQt6K7Tg06g1ToXCnktEaM85N7ULmKjKrxuU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07100d7e2a8b81abf8cc0c"
+        },
+        {
+          "topic": "Energy, Material, and Information Flows",
+          "keywords": "https://docs.google.com/document/d/1T9kZ2pLySVEU0b_nn_VzwkWhp8fdnknOVaM4vu_cyAA/edit",
+          "minilesson": "https://docs.google.com/document/d/1cAnUsOWSAuUa8_DiSrgcn009CU0sBjfuP7VeC5WbPws/edit",
+          "questions": "https://docs.google.com/document/d/1HhczGzKESD-ZseIEXoWuold7Ewjq1QOwtGJlyQsOt6A/edit",
+          "gimkit": "https://www.gimkit.com/view/6b071038bb6d6ca5fe736a8d"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Electricity Basics, Ohm’s Law and Circuit Diagrams",
+      "title_de": "Grundlagen der Elektrik, Ohmsches Gesetz und Schaltpläne",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain voltage, current, resistance and power in simple words.",
+        "Students can calculate current and power with Ohm’s law and the power formula.",
+        "Students can name basic safety rules and find important values in a circuit diagram or datasheet."
+      ],
+      "explanation": [
+        "Electricity is the energy source of every cyber-physical system. Four basic values describe it. Voltage (in volts, V) is the electrical push that moves charge through a circuit. Current (in amperes, A) is the amount of charge that flows. Resistance (in ohms, Ω) slows the current down. Power (in watts, W) shows how much energy a device uses every second. A water pipe is a useful comparison: voltage is like the water pressure, current is like the amount of water, and resistance is like a narrow pipe.",
+        "Ohm’s law connects three of these values: voltage = resistance × current, or U = R × I. Example: an apprentice builds a small alarm circuit. The supply is 12 V and the circuit has a resistance of 4 Ω. The current is 12 V ÷ 4 Ω = 3 A. The power is voltage × current: 12 V × 3 A = 36 W. If the resistance becomes higher, the current becomes lower.",
+        "Most parts of a cyber-physical system use low voltage, such as 3.3 V, 5 V or 12 V. These voltages are usually harmless. Mains voltage in Germany is 230 V, and it can be deadly. Only a qualified electrician may work on mains installations. Before working on a device, a technician switches it off, disconnects it from the mains and checks that no voltage is present. A short circuit is also dangerous because a very high current can flow and cause heat or fire.",
+        "A circuit diagram shows how the components are connected. Every component has a standard symbol, and lines show the wires. Letters and numbers, such as R1 or C2, name the parts. The datasheet lists the limits of a component, for example the maximum voltage and current, and it often contains a pinout. Before connecting anything, a technician compares the circuit diagram with the datasheet values."
+      ],
+      "key_terms": [
+        {
+          "term": "voltage",
+          "de": "Spannung",
+          "definition": "The electrical push that moves charge through a circuit, measured in volts.",
+          "example": "The voltage of a USB port is usually 5 V."
+        },
+        {
+          "term": "current",
+          "de": "Strom, Stromstärke",
+          "definition": "The amount of electrical charge that flows through a circuit, measured in amperes.",
+          "example": "A small LED needs a current of only about 20 mA."
+        },
+        {
+          "term": "resistance",
+          "de": "Widerstand",
+          "definition": "The property that slows down the current, measured in ohms.",
+          "example": "A higher resistance means a lower current."
+        },
+        {
+          "term": "power",
+          "de": "Leistung",
+          "definition": "The energy that a device uses every second, measured in watts.",
+          "example": "The power of the pump is 36 W."
+        },
+        {
+          "term": "Ohm’s law",
+          "de": "Ohmsches Gesetz",
+          "definition": "The rule that voltage equals resistance multiplied by current.",
+          "example": "With Ohm’s law, the apprentice calculates a current of 3 A."
+        },
+        {
+          "term": "short circuit",
+          "de": "Kurzschluss",
+          "definition": "A direct connection that lets a very high current flow.",
+          "example": "A damaged cable caused a short circuit and blew the fuse."
+        },
+        {
+          "term": "circuit diagram",
+          "de": "Schaltplan",
+          "definition": "A drawing that shows the components of a circuit and their connections.",
+          "example": "The circuit diagram shows a resistor between the LED and the supply."
+        },
+        {
+          "term": "datasheet",
+          "de": "Datenblatt",
+          "definition": "A document from the manufacturer with the values and limits of a component.",
+          "example": "The datasheet says that the sensor needs 3.3 V."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "switch off the power",
+          "de": "den Strom abschalten"
+        },
+        {
+          "en": "apply Ohm’s law",
+          "de": "das Ohmsche Gesetz anwenden"
+        },
+        {
+          "en": "calculate the current flow",
+          "de": "den Stromfluss berechnen"
+        },
+        {
+          "en": "use a series resistor",
+          "de": "einen Vorwiderstand verwenden"
+        },
+        {
+          "en": "calculate the power consumption",
+          "de": "den Leistungsverbrauch berechnen"
+        },
+        {
+          "en": "disconnect the device from mains",
+          "de": "das Gerät vom Netz trennen"
+        },
+        {
+          "en": "read a circuit diagram",
+          "de": "einen Schaltplan lesen"
+        },
+        {
+          "en": "check the datasheet values",
+          "de": "die Datenblattwerte prüfen"
+        },
+        {
+          "en": "find a short circuit",
+          "de": "einen Kurzschluss finden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ms. Keller, a trainer, helps the apprentice Jonas build a small LED circuit in the lab.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "Ms. Keller, my LED stays dark. Is the circuit diagram wrong?",
+            "de": "Frau Keller, meine LED bleibt dunkel. Ist der Schaltplan falsch?"
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "First, switch off the power. Then we check the values together.",
+            "de": "Schalten Sie zuerst die Spannung ab. Dann prüfen wir die Werte gemeinsam."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "The supply is 9 V, and the resistor has 450 Ω.",
+            "de": "Die Versorgung hat 9 V, und der Widerstand hat 450 Ω."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "Good. Apply Ohm’s law. What is the current?",
+            "de": "Gut. Wenden Sie das Ohmsche Gesetz an. Wie hoch ist der Strom?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "9 V divided by 450 Ω is 0.02 A, so 20 mA.",
+            "de": "9 V geteilt durch 450 Ω sind 0,02 A, also 20 mA."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "That is fine. What does the datasheet say about the maximum current of the LED?",
+            "de": "Das ist in Ordnung. Was sagt das Datenblatt über den maximalen Strom der LED?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "It says 30 mA. So the value is safe. Maybe I connected the LED the wrong way round.",
+            "de": "Es sagt 30 mA. Der Wert ist also sicher. Vielleicht habe ich die LED falsch herum angeschlossen."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "Very possible. Turn it around and test again, but only with the power off while you change it.",
+            "de": "Sehr gut möglich. Drehen Sie sie um und testen Sie erneut, aber ändern Sie sie nur bei abgeschaltetem Strom."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The tension of the battery is 9 volts.",
+          "right": "The voltage of the battery is 9 volts.",
+          "note_de": "„Spannung“ heißt in der Elektrik „voltage“. „Tension“ bedeutet Anspannung oder mechanische Zugspannung."
+        },
+        {
+          "wrong": "The device has a high power consume.",
+          "right": "The device has a high power consumption.",
+          "note_de": "„consume“ ist das Verb. Das Nomen für „Verbrauch“ heißt „consumption“."
+        },
+        {
+          "wrong": "The wire has a short-cut.",
+          "right": "The wire has a short circuit.",
+          "note_de": "Falscher Freund: „short-cut“ ist eine Abkürzung. Ein Kurzschluss heißt „short circuit“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "Which unit measures electrical resistance?",
+              "options": {
+                "A": "The volt, written with the symbol V",
+                "B": "The ampere, written with the symbol A",
+                "C": "The ohm, written with the symbol Ω",
+                "D": "The watt, written with the symbol W"
+              },
+              "answer": "C",
+              "why": "Resistance is measured in ohms."
+            },
+            {
+              "q": "A circuit has 12 V and a resistance of 4 Ω. What is the current?",
+              "options": {
+                "A": "The current is 3 amperes",
+                "B": "The current is 48 amperes",
+                "C": "The current is 8 A",
+                "D": "The current is 0.3 A"
+              },
+              "answer": "A",
+              "why": "Current = 12 V ÷ 4 Ω = 3 A."
+            },
+            {
+              "q": "Why must a technician disconnect a device from the mains before a repair?",
+              "options": {
+                "A": "The device would lose its stored settings",
+                "B": "The sensor would measure a wrong value",
+                "C": "The resistance would become much too high",
+                "D": "Mains voltage of 230 V can be deadly"
+              },
+              "answer": "D",
+              "why": "The mains voltage is dangerous for people."
+            },
+            {
+              "q": "What can happen when a short circuit occurs in a device?",
+              "options": {
+                "A": "A very low current flows and the device stops quietly",
+                "B": "A very high current flows and may cause heat or a fire",
+                "C": "The resistance of all parts becomes higher",
+                "D": "The voltage of the supply becomes lower for hours"
+              },
+              "answer": "B",
+              "why": "A short circuit has almost no resistance, so the current becomes very high."
+            },
+            {
+              "q": "Where does a technician find the maximum voltage of a component?",
+              "options": {
+                "A": "In the datasheet of the component",
+                "B": "In the name of the Wi-Fi network at the company",
+                "C": "In the symbol of the component in the diagram",
+                "D": "In the text of the program on the controller"
+              },
+              "answer": "A",
+              "why": "The manufacturer lists limits in the datasheet."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "voltage",
+            "current",
+            "resistance",
+            "power",
+            "Ohm’s law",
+            "short circuit",
+            "datasheet"
+          ],
+          "items": [
+            {
+              "text": "The ___ of a USB port is usually 5 V.",
+              "answer": "voltage"
+            },
+            {
+              "text": "A higher ___ in a circuit means a lower current at the same voltage.",
+              "answer": "resistance"
+            },
+            {
+              "text": "A technician uses ___ to calculate the current from voltage and resistance.",
+              "answer": "Ohm’s law"
+            },
+            {
+              "text": "The ___ of a device is the voltage multiplied by the current.",
+              "answer": "power"
+            },
+            {
+              "text": "A wire touches the metal case and causes a ___.",
+              "answer": "short circuit"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "voltage",
+              "right": "the electrical push in a circuit, measured in volts"
+            },
+            {
+              "left": "current",
+              "right": "the flow of charge, measured in amperes"
+            },
+            {
+              "left": "resistance",
+              "right": "the property that slows the current, measured in ohms"
+            },
+            {
+              "left": "power",
+              "right": "the energy used every second, measured in watts"
+            },
+            {
+              "left": "datasheet",
+              "right": "a document with the values and limits of a component"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Voltage is like ... and current is like ...",
+            "example": "Voltage is like water pressure, and current is like the amount of water."
+          },
+          {
+            "phrase": "In my opinion, the most important safety rule is ...",
+            "example": "In my opinion, the most important safety rule is to switch off the power first."
+          },
+          {
+            "phrase": "The advantage of low voltage is ..., but a disadvantage is ...",
+            "example": "The advantage of low voltage is safety, but a disadvantage is that the cables must carry more current."
+          },
+          {
+            "phrase": "I recommend that we check ... before we connect ...",
+            "example": "I recommend that we check the datasheet before we connect the sensor."
+          }
+        ],
+        "questions": [
+          "Why is electrical safety important even for low-voltage devices?",
+          "What are the advantages and disadvantages of paper circuit diagrams compared with digital documentation?",
+          "Which is harder for a beginner, Ohm’s law or reading a circuit diagram, and why?",
+          "A customer asks a technician to open a device that is still plugged in. How should the technician react?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain Ohm’s law with one more simple example?",
+        "What do the most common symbols in a circuit diagram mean?",
+        "What is the difference between voltage and current in a water pipe comparison?"
+      ],
+      "recap": [
+        "Voltage, current, resistance and power describe how electricity behaves in a circuit.",
+        "Ohm’s law says that voltage equals resistance times current.",
+        "Technicians switch off the power and disconnect the mains before they work on a device.",
+        "Circuit diagrams and datasheets show the connections and the limits of the components."
+      ],
+      "topics": [
+        "Voltage, Current, Resistance, and Power",
+        "Ohm’s Law and Electrical Safety",
+        "Technical Circuit Diagrams and Device Documentation"
+      ],
+      "summary_de": "In dieser Lektion lernst du Spannung, Strom, Widerstand und Leistung kennen, rechnest mit dem Ohmschen Gesetz und beachtest die wichtigsten Sicherheitsregeln. Du liest außerdem Schaltpläne und Datenblätter. Eine typische Stolperfalle ist der falsche Freund „tension“ statt „voltage“.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to check the power consumption and the datasheet values of a new access point before installing it.",
+        "FIAE": "Explain how a developer uses Ohm’s law to choose a resistor for an LED that is connected to a microcontroller."
+      },
+      "related": [
+        {
+          "topic": "Voltage, Current, Resistance, and Power",
+          "keywords": "https://docs.google.com/document/d/11Onu7af5ylog7S6O6P-ipX8GhBoHNPS1mRVSRGPfdkc/edit",
+          "minilesson": "https://docs.google.com/document/d/1gJhfcrVVcl_HeH57A824OSa7RvlmPPBUO-X86fTuB8Q/edit",
+          "questions": "https://docs.google.com/document/d/1GfPWhKk1O_9g_h8ayIJJV1citGfn2wDf6GcqJuK6pG0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07105f68dfbbcc56117a25"
+        },
+        {
+          "topic": "Ohm’s Law and Electrical Safety",
+          "keywords": "https://docs.google.com/document/d/1CX8KEuj7zIoEB9b5zwqy418x8J29X_L4GL2e291HRPg/edit",
+          "minilesson": "https://docs.google.com/document/d/1Jy9oeFA4ccV6jEChy5MDGjwRX5BDOsIiL11Ip-x4WFU/edit",
+          "questions": "https://docs.google.com/document/d/10ftiVQ5tbfzzFII6f9DwofE19Cotnx2dG5RWUkn9aT4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0710860314b50e35632306"
+        },
+        {
+          "topic": "Technical Circuit Diagrams and Device Documentation",
+          "keywords": "https://docs.google.com/document/d/1HrTNWhgKGKbWoDzXnp1ueLv1-V5Mw0_GYYzAM1wHC2U/edit",
+          "minilesson": "https://docs.google.com/document/d/1owj5VC9kdZR0b0TbHnAuX-lB9fSVTnWl1s9ScjmCFvw/edit",
+          "questions": "https://docs.google.com/document/d/1nBNFbh_f-UHHXxwEr6P6Xl1sBj2Xkf-VUWHbsZogXp4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0710ad02b761a395e5adbd"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Sensors, Actuators and Signals",
+      "title_de": "Sensoren, Aktoren und Signale",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain the difference between a sensor and an actuator and give examples.",
+        "Students can distinguish analog and digital signals.",
+        "Students can describe how an analog-to-digital converter and simple signal processing prepare a value for a program."
+      ],
+      "explanation": [
+        "A sensor changes a physical value into an electrical signal. Examples are temperature, light, motion and pressure sensors. An actuator does the opposite: it changes an electrical signal into a physical action. Motors, valves, relays, buzzers and LEDs are typical actuators. In a cyber-physical system, sensors work like eyes and actuators work like hands.",
+        "Signals can be analog or digital. An analog signal can have any value in a range, for example between 0 and 5 V. Many temperature sensors give an analog signal. A digital signal has only two states: high (1) and low (0). A button gives a digital signal because it is pressed or not pressed. Digital signals are less sensitive to interference.",
+        "A microcontroller works with numbers, so an analog-to-digital converter (ADC) changes the voltage into a number. A 10-bit ADC gives numbers from 0 to 1023. With a 5 V reference, 0 V becomes 0 and 5 V becomes 1023, so a value of 512 means about 2.5 V. The sampling rate says how many times per second the ADC measures. The resolution says how fine the steps are.",
+        "Raw values are often noisy. Signal processing cleans and prepares them. The program can calculate an average of several samples, filter out noise and scale the raw value into a real unit such as degrees Celsius. Example: a technician installs a humidity sensor in a greenhouse. The program reads ten samples, calculates the average and switches a relay on when the humidity is above a threshold of 80 percent. The relay then starts a fan."
+      ],
+      "key_terms": [
+        {
+          "term": "sensor",
+          "de": "Sensor, Messfühler",
+          "definition": "A device that measures a physical value and gives an electrical signal.",
+          "example": "A light sensor measures how bright the room is."
+        },
+        {
+          "term": "actuator",
+          "de": "Aktor, Stellglied",
+          "definition": "A device that changes an electrical signal into a physical action.",
+          "example": "The valve is an actuator that opens when it gets a signal."
+        },
+        {
+          "term": "analog signal",
+          "de": "analoges Signal",
+          "definition": "A signal that can have any value within a range.",
+          "example": "The temperature sensor sends an analog signal between 0 and 3.3 V."
+        },
+        {
+          "term": "digital signal",
+          "de": "digitales Signal",
+          "definition": "A signal that has only two states, high and low.",
+          "example": "A door contact gives a digital signal: open or closed."
+        },
+        {
+          "term": "analog-to-digital converter",
+          "de": "Analog-Digital-Umsetzer, A/D-Wandler",
+          "definition": "A circuit that changes a voltage into a number.",
+          "example": "The analog-to-digital converter turns 2.5 V into the number 512."
+        },
+        {
+          "term": "sampling rate",
+          "de": "Abtastrate",
+          "definition": "The number of measurements per second.",
+          "example": "A sampling rate of ten per second is enough for room temperature."
+        },
+        {
+          "term": "resolution",
+          "de": "Auflösung",
+          "definition": "The size of the smallest step that a converter can show.",
+          "example": "A 10-bit converter has a resolution of 1024 steps."
+        },
+        {
+          "term": "signal noise",
+          "de": "Signalrauschen",
+          "definition": "Small random disturbances that change a signal.",
+          "example": "Signal noise makes the humidity value jump."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "calibrate a light sensor",
+          "de": "einen Lichtsensor kalibrieren"
+        },
+        {
+          "en": "trigger a relay switch",
+          "de": "ein Relais auslösen"
+        },
+        {
+          "en": "drive a small motor",
+          "de": "einen kleinen Motor ansteuern"
+        },
+        {
+          "en": "convert an analog signal",
+          "de": "ein analoges Signal umwandeln"
+        },
+        {
+          "en": "sample the signal regularly",
+          "de": "das Signal regelmäßig abtasten"
+        },
+        {
+          "en": "filter out signal noise",
+          "de": "Signalrauschen herausfiltern"
+        },
+        {
+          "en": "scale the raw value",
+          "de": "den Rohwert skalieren"
+        },
+        {
+          "en": "set a threshold value",
+          "de": "einen Schwellenwert festlegen"
+        },
+        {
+          "en": "choose the sampling rate",
+          "de": "die Abtastrate wählen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Lena, a developer, and Max, a technician, test a humidity sensor in a greenhouse.",
+        "lines": [
+          {
+            "speaker": "Lena",
+            "en": "The humidity sensor gives strange values. They jump all the time.",
+            "de": "Der Feuchtesensor liefert seltsame Werte. Sie springen ständig."
+          },
+          {
+            "speaker": "Max",
+            "en": "That is probably signal noise. How often does the converter measure?",
+            "de": "Das ist wahrscheinlich Signalrauschen. Wie oft misst der Umsetzer?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Ten times per second.",
+            "de": "Zehnmal pro Sekunde."
+          },
+          {
+            "speaker": "Max",
+            "en": "Then calculate the average of ten samples. That filters out most of the noise.",
+            "de": "Dann berechnen Sie den Mittelwert aus zehn Messwerten. Das filtert das meiste Rauschen heraus."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Good idea. When the humidity is above 80 percent, the relay should switch on the fan.",
+            "de": "Gute Idee. Wenn die Luftfeuchtigkeit über 80 Prozent liegt, soll das Relais den Lüfter einschalten."
+          },
+          {
+            "speaker": "Max",
+            "en": "Right. The relay is the actuator here. Please set the threshold value in the code so that we can change it later.",
+            "de": "Richtig. Das Relais ist hier der Aktor. Legen Sie den Schwellenwert bitte im Code fest, damit wir ihn später ändern können."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Okay. I will test it tomorrow morning.",
+            "de": "In Ordnung. Ich teste das morgen früh."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The sensor is very sensible.",
+          "right": "The sensor is very sensitive.",
+          "note_de": "Falscher Freund: „sensible“ heißt vernünftig. „Empfindlich“ heißt „sensitive“."
+        },
+        {
+          "wrong": "The motor is an actor in the system.",
+          "right": "The motor is an actuator in the system.",
+          "note_de": "„Aktor“ heißt im Englischen „actuator“. „Actor“ bedeutet Schauspieler."
+        },
+        {
+          "wrong": "The signal has many noises.",
+          "right": "The signal has a lot of noise.",
+          "note_de": "„noise“ ist unzählbar und hat keinen Plural. Man sagt „a lot of noise“ oder „much noise“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What does an actuator do in a cyber-physical system?",
+              "options": {
+                "A": "It changes a physical value into an electrical signal",
+                "B": "It stores the program of the microcontroller",
+                "C": "It changes an electrical signal into a physical action",
+                "D": "It supplies energy to the whole network"
+              },
+              "answer": "C",
+              "why": "An actuator acts; a sensor measures."
+            },
+            {
+              "q": "A button is either pressed or not pressed. Which signal is this?",
+              "options": {
+                "A": "A digital signal with two states",
+                "B": "An analog signal with many states",
+                "C": "A noisy signal with no state",
+                "D": "A raw signal from the power supply"
+              },
+              "answer": "A",
+              "why": "Two states, high and low, mean a digital signal."
+            },
+            {
+              "q": "A 10-bit ADC shows 0 V as 0 and 5 V as 1023. What does the value 512 mean?",
+              "options": {
+                "A": "About 0.5 V at the input",
+                "B": "About 5 V at the input",
+                "C": "About 12 V at the input of the chip",
+                "D": "About 2.5 V at the input"
+              },
+              "answer": "D",
+              "why": "512 is about half of 1023, so it is about half of 5 V."
+            },
+            {
+              "q": "A sensor value jumps up and down by small amounts. What helps to reduce this?",
+              "options": {
+                "A": "Using a larger power supply for the whole system",
+                "B": "Calculating the average of several samples",
+                "C": "Sending the value to the relay twice",
+                "D": "Switching off the converter every second"
+              },
+              "answer": "B",
+              "why": "Averaging samples smooths out random noise."
+            },
+            {
+              "q": "Why does a program scale a raw value?",
+              "options": {
+                "A": "To make the sensor cheaper to produce",
+                "B": "To increase the voltage of the signal",
+                "C": "To turn the number into a real unit",
+                "D": "To switch the actuator on faster"
+              },
+              "answer": "C",
+              "why": "Scaling converts a raw number into a meaningful unit."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "sensor",
+            "actuator",
+            "analog-to-digital converter",
+            "sampling rate",
+            "signal noise",
+            "analog signal",
+            "resolution"
+          ],
+          "items": [
+            {
+              "text": "A light ___ measures how bright a room is.",
+              "answer": "sensor"
+            },
+            {
+              "text": "A valve is an ___ because it moves when it gets a signal.",
+              "answer": "actuator"
+            },
+            {
+              "text": "The microcontroller needs an ___ to read a voltage as a number.",
+              "answer": "analog-to-digital converter"
+            },
+            {
+              "text": "The converter measures the voltage 100 times per second. This is the ___.",
+              "answer": "sampling rate"
+            },
+            {
+              "text": "Small random disturbances in a signal are called ___.",
+              "answer": "signal noise"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A relay can switch a fan on and off.",
+              "answer": true,
+              "why": "A relay is often used as an actuator for a motor or a fan."
+            },
+            {
+              "text": "A temperature sensor is an actuator.",
+              "answer": false,
+              "why": "A temperature sensor measures; it is not an actuator."
+            },
+            {
+              "text": "A digital signal can have any value between 0 V and 5 V.",
+              "answer": false,
+              "why": "A digital signal has only two states; an analog signal can have any value."
+            },
+            {
+              "text": "A higher sampling rate means more measurements per second.",
+              "answer": true,
+              "why": "The sampling rate is the number of measurements per second."
+            },
+            {
+              "text": "Signal noise is always useful for the program.",
+              "answer": false,
+              "why": "Noise is an unwanted disturbance, so programs try to filter it out."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A sensor is a device that ... and an actuator is a device that ...",
+            "example": "A sensor is a device that measures the temperature, and an actuator is a device that opens a valve."
+          },
+          {
+            "phrase": "In my opinion, digital signals are better when ...",
+            "example": "In my opinion, digital signals are better when a simple on or off decision is enough."
+          },
+          {
+            "phrase": "The advantage of a high sampling rate is ..., but the disadvantage is ...",
+            "example": "The advantage of a high sampling rate is more detail, but the disadvantage is more data."
+          },
+          {
+            "phrase": "I recommend that we use ... to reduce the noise.",
+            "example": "I recommend that we use the average of ten samples to reduce the noise."
+          }
+        ],
+        "questions": [
+          "Which sensors and actuators can people find in a modern kitchen, and what do they do?",
+          "What are the advantages and disadvantages of analog signals compared with digital signals?",
+          "Is it better to filter noise in the hardware or in the program? Why?",
+          "A greenhouse fan switches on and off all the time. What could be the reason, and what could a technician check?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me more examples of sensors and actuators in a smart factory?",
+        "How does an analog-to-digital converter work in simple words?",
+        "What is the difference between resolution and sampling rate?"
+      ],
+      "recap": [
+        "A sensor measures a physical value, and an actuator performs a physical action.",
+        "Analog signals have many values, and digital signals have two states.",
+        "An analog-to-digital converter changes a voltage into a number for the program.",
+        "Averaging, filtering and scaling make raw values useful."
+      ],
+      "topics": [
+        "Sensors and Actuators",
+        "Analog and Digital Signals",
+        "Analog-to-Digital Conversion and Signal Processing"
+      ],
+      "summary_de": "In dieser Lektion lernst du den Unterschied zwischen Sensoren und Aktoren kennen und wie analoge Signale in digitale Zahlen umgewandelt und aufbereitet werden. Du verwendest Begriffe wie Abtastrate, Auflösung und Rauschen. Eine typische Stolperfalle ist der falsche Freund „sensible“ statt „sensitive“.",
+      "track_tasks": {
+        "FISI": "Explain how a temperature sensor and a relay can protect a server room from overheating.",
+        "FIAE": "Describe how a program reads ten samples from an analog input, calculates the average and scales the result to degrees Celsius."
+      },
+      "related": [
+        {
+          "topic": "Sensors and Actuators",
+          "keywords": "https://docs.google.com/document/d/1BJHCtbN9BTMwtjrf5JyYN-BrVPjzS6WJUuLU_FHU_rQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1PquwwV-Tboxyy4J_EEubi2GLyML_a1xEm2FWkLWCG2M/edit",
+          "questions": "https://docs.google.com/document/d/1Jw5YZYD0RPPWKzvR0avdVCIzdJVSW2rk5UuLAryPXXs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0710d7c4c9efe5b0767a7f"
+        },
+        {
+          "topic": "Analog and Digital Signals",
+          "keywords": "https://docs.google.com/document/d/1T50jGNdw3jDjmuxZgNu_OgUz6Mtczu7Q7IKstJWIYNo/edit",
+          "minilesson": "https://docs.google.com/document/d/1FNJtOqcVQeBOvZnsxpdpbKtAQLb-cWGPwJ1oJkTuo3A/edit",
+          "questions": "https://docs.google.com/document/d/1P1EIg_43D1BFP4OVfxsE82B57VoqNuKMp_uAChX4vW4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0710fde34b60a5f89c2c65"
+        },
+        {
+          "topic": "Analog-to-Digital Conversion and Signal Processing",
+          "keywords": "https://docs.google.com/document/d/1e23xiGNNZrABPzi6yFLFsE94p8LZMYcjn71i6B6Gu4I/edit",
+          "minilesson": "https://docs.google.com/document/d/1PRJUyf5HRB2tGNOavhaZ9Cc6VUBw4sAXR9eeY-yPhI8/edit",
+          "questions": "https://docs.google.com/document/d/1Et_D0DmGukdbplLKMRlIb-YBig8uqHtxudpP1BLP8TQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0711261d4128231cd0d80d"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Microcontrollers, GPIO Pins and Simple Control Code",
+      "title_de": "Mikrocontroller, GPIO-Pins und einfacher Steuerungscode",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain what a microcontroller and an embedded system are.",
+        "Students can use a pinout to explain the function and the voltage level of a GPIO pin.",
+        "Students can describe simple control logic with a condition and a loop in a short program."
+      ],
+      "explanation": [
+        "A microcontroller (MCU) is a small computer on one chip. It contains a processor, memory and connections for input and output. It runs one program all the time and controls a device. Examples are the ESP32, the Raspberry Pi Pico and the chip on an Arduino Uno board. An embedded system is a computer system that is built into a device for one special task, for example in a washing machine or a car. The program on the chip is called firmware. A full Raspberry Pi is a single-board computer, not a microcontroller.",
+        "The pins of a microcontroller are called GPIO pins (general-purpose input/output). A program can set a pin as an input, for example to read a button, or as an output, for example to switch on an LED. The pinout is a diagram that shows the function of every pin. Before connecting a part, a technician checks the pinout and the voltage level. An Arduino Uno works with 5 V, but an ESP32 works with 3.3 V, and a 5 V signal can damage an ESP32 pin. A pin gives only a small current, so an LED needs a resistor and a motor needs a driver or a relay.",
+        "A simple Arduino program has two main parts. The `setup()` function runs once at the start and prepares the pins. The `loop()` function runs again and again. Inside the loop, the program reads inputs, checks conditions and sets outputs. Useful commands are `pinMode(pin, OUTPUT)` to set a pin as an output, `digitalRead(pin)` to read a button and `digitalWrite(pin, HIGH)` to switch an output on.",
+        "Example: a developer wants a fan to start when the temperature is above 28 degrees. The logic is: if the temperature is higher than 28, set the fan pin to HIGH; otherwise set it to LOW. In code this is `if (temperature > 28)`. The program stores the temperature in a variable. Then the developer uploads the program to the board and tests it."
+      ],
+      "key_terms": [
+        {
+          "term": "microcontroller",
+          "de": "Mikrocontroller",
+          "definition": "A small computer on one chip that controls a device.",
+          "example": "The microcontroller reads the sensor and switches the fan."
+        },
+        {
+          "term": "embedded system",
+          "de": "eingebettetes System",
+          "definition": "A computer system that is built into a device for one special task.",
+          "example": "A washing machine contains an embedded system."
+        },
+        {
+          "term": "firmware",
+          "de": "Firmware",
+          "definition": "The program that is stored on the chip of a device.",
+          "example": "The technician installs new firmware on the board."
+        },
+        {
+          "term": "GPIO pin",
+          "de": "GPIO-Pin",
+          "definition": "A pin of a chip that a program can use as an input or an output.",
+          "example": "The button is connected to a GPIO pin."
+        },
+        {
+          "term": "pinout",
+          "de": "Pinbelegung",
+          "definition": "A diagram that shows the function of every pin of a chip or board.",
+          "example": "The pinout shows which pin supplies 3.3 V."
+        },
+        {
+          "term": "variable",
+          "de": "Variable",
+          "definition": "A named place in memory where a program stores a value.",
+          "example": "The variable temperature stores the value from the sensor."
+        },
+        {
+          "term": "condition",
+          "de": "Bedingung",
+          "definition": "A test in a program that is either true or false.",
+          "example": "The condition checks if the temperature is above 28."
+        },
+        {
+          "term": "loop",
+          "de": "Schleife",
+          "definition": "A part of a program that repeats again and again.",
+          "example": "The loop reads the button every ten milliseconds."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "flash new firmware",
+          "de": "neue Firmware aufspielen"
+        },
+        {
+          "en": "upload code to the board",
+          "de": "den Code auf das Board hochladen"
+        },
+        {
+          "en": "set a pin to output",
+          "de": "einen Pin als Ausgang festlegen"
+        },
+        {
+          "en": "read a button state",
+          "de": "den Tasterzustand lesen"
+        },
+        {
+          "en": "write a short program",
+          "de": "ein kurzes Programm schreiben"
+        },
+        {
+          "en": "match the voltage level",
+          "de": "den Spannungspegel anpassen"
+        },
+        {
+          "en": "debug a faulty program",
+          "de": "ein fehlerhaftes Programm debuggen"
+        },
+        {
+          "en": "repeat steps in a loop",
+          "de": "Schritte in einer Schleife wiederholen"
+        },
+        {
+          "en": "check the pin layout",
+          "de": "die Pinbelegung prüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "The apprentice Sara wants to connect a sensor to an ESP32 board. Her trainer, Mr. Braun, helps her.",
+        "lines": [
+          {
+            "speaker": "Sara",
+            "en": "I want to connect this 5 V sensor to the ESP32. Is that okay?",
+            "de": "Ich möchte diesen 5-V-Sensor an den ESP32 anschließen. Ist das in Ordnung?"
+          },
+          {
+            "speaker": "Mr. Braun",
+            "en": "Be careful. The GPIO pins of the ESP32 work with 3.3 V. Check the pinout and the datasheet first.",
+            "de": "Vorsicht. Die GPIO-Pins des ESP32 arbeiten mit 3,3 V. Prüfen Sie zuerst die Pinbelegung und das Datenblatt."
+          },
+          {
+            "speaker": "Sara",
+            "en": "The datasheet says that the signal has 5 V. So I must match the voltage level.",
+            "de": "Das Datenblatt sagt, dass das Signal 5 V hat. Ich muss also den Spannungspegel anpassen."
+          },
+          {
+            "speaker": "Mr. Braun",
+            "en": "Correct. Use a small level shifter between the sensor and the pin.",
+            "de": "Richtig. Verwenden Sie einen kleinen Pegelwandler zwischen Sensor und Pin."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Then I set the pin as an input in the setup function.",
+            "de": "Dann lege ich den Pin in der Setup-Funktion als Eingang fest."
+          },
+          {
+            "speaker": "Mr. Braun",
+            "en": "Yes. In the loop, the program reads the pin and switches on the LED when the sensor is active.",
+            "de": "Ja. In der Schleife liest das Programm den Pin und schaltet die LED ein, wenn der Sensor aktiv ist."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Should I upload the code now?",
+            "de": "Soll ich den Code jetzt hochladen?"
+          },
+          {
+            "speaker": "Mr. Braun",
+            "en": "Not yet. Connect the level shifter first, then upload the code and test it.",
+            "de": "Noch nicht. Schließen Sie zuerst den Pegelwandler an, dann laden Sie den Code hoch und testen ihn."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The chip has a own memory.",
+          "right": "The chip has its own memory.",
+          "note_de": "„own“ braucht ein Possessivwort davor: „its own memory“ oder „a memory of its own“. „a own“ ist falsch."
+        },
+        {
+          "wrong": "The program is running since two hours.",
+          "right": "The program has been running for two hours.",
+          "note_de": "Für einen Zeitraum („seit zwei Stunden“) nimmt man „for“ und das Present Perfect Progressive."
+        },
+        {
+          "wrong": "The program makes not what I want.",
+          "right": "The program doesn’t do what I want.",
+          "note_de": "Die Verneinung braucht „do“: „doesn’t do“. Das deutsche „machen“ passt hier nicht zu „make“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is a microcontroller?",
+              "options": {
+                "A": "A large server that stores many databases",
+                "B": "A cable that connects a sensor to a screen",
+                "C": "A program that controls the Wi-Fi router",
+                "D": "A small computer on one chip"
+              },
+              "answer": "D",
+              "why": "A microcontroller combines processor, memory and I/O on one chip."
+            },
+            {
+              "q": "Why is it a problem to connect a 5 V signal to an ESP32 pin?",
+              "options": {
+                "A": "The pin works with 3.3 V and may break",
+                "B": "The pin cannot read digital signals at all",
+                "C": "The signal is too weak for the pin",
+                "D": "The firmware would be deleted from the chip"
+              },
+              "answer": "A",
+              "why": "GPIO pins of the ESP32 are made for 3.3 V."
+            },
+            {
+              "q": "In an Arduino program, which function runs again and again?",
+              "options": {
+                "A": "The function called setup",
+                "B": "The function called loop",
+                "C": "The function called pinMode",
+                "D": "The function called start"
+              },
+              "answer": "B",
+              "why": "The loop function repeats; setup runs once."
+            },
+            {
+              "q": "What does `digitalWrite(ledPin, HIGH)` do?",
+              "options": {
+                "A": "It reads the state of a button",
+                "B": "It sets the pin as an input",
+                "C": "It switches the output pin on",
+                "D": "It deletes the value of the pin"
+              },
+              "answer": "C",
+              "why": "digitalWrite with HIGH sets an output pin to high, so the LED is on."
+            },
+            {
+              "q": "A program contains `if (temperature > 28)`. What is this part?",
+              "options": {
+                "A": "A variable that stores the fan speed",
+                "B": "A loop that repeats the code forever",
+                "C": "A pin that connects the fan to power",
+                "D": "A condition that decides if the fan starts"
+              },
+              "answer": "D",
+              "why": "The if statement tests a condition."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "microcontroller",
+            "firmware",
+            "GPIO pin",
+            "pinout",
+            "variable",
+            "condition",
+            "loop"
+          ],
+          "items": [
+            {
+              "text": "A ___ is a small computer on one chip that controls a device.",
+              "answer": "microcontroller"
+            },
+            {
+              "text": "The program that is stored on the chip is called ___.",
+              "answer": "firmware"
+            },
+            {
+              "text": "Before connecting a sensor, check the ___ to see the function of each pin.",
+              "answer": "pinout"
+            },
+            {
+              "text": "A program stores the measured temperature in a ___.",
+              "answer": "variable"
+            },
+            {
+              "text": "The code inside a ___ is repeated again and again.",
+              "answer": "loop"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a first test in the correct order.",
+          "steps_in_order": [
+            "Check the pinout and the voltage level of the board.",
+            "Connect the LED and the resistor to a GPIO pin.",
+            "Write the program with a setup function and a loop.",
+            "Upload the program to the board.",
+            "Test if the LED switches on."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A microcontroller is a small computer that ...",
+            "example": "A microcontroller is a small computer that controls one device, such as a fan."
+          },
+          {
+            "phrase": "In my opinion, beginners should start with ... because ...",
+            "example": "In my opinion, beginners should start with an LED because the result is easy to see."
+          },
+          {
+            "phrase": "The advantage of an embedded system is ..., but a disadvantage is ...",
+            "example": "The advantage of an embedded system is low cost, but a disadvantage is limited memory."
+          },
+          {
+            "phrase": "I recommend that we check the pinout before ...",
+            "example": "I recommend that we check the pinout before we connect the new sensor."
+          }
+        ],
+        "questions": [
+          "What are the advantages of a microcontroller compared with a normal PC inside a machine?",
+          "Why do many companies use small embedded systems instead of full computers?",
+          "Which is more important for a beginner, reading the pinout or writing code, and why?",
+          "A colleague wants to connect a 5 V sensor to a 3.3 V pin. What should a technician say, and how?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a very short Arduino program with setup and loop?",
+        "What is the difference between a microcontroller and a Raspberry Pi?",
+        "Why do some boards use 3.3 V and others 5 V?"
+      ],
+      "recap": [
+        "A microcontroller is a small computer on one chip, and an embedded system uses it inside a device.",
+        "GPIO pins can work as inputs or outputs, and the pinout shows their functions.",
+        "The voltage level of a signal must match the pin.",
+        "A simple program uses setup, a loop and conditions to control outputs."
+      ],
+      "topics": [
+        "Microcontrollers and Embedded Systems",
+        "GPIO and Device Pinouts",
+        "Basic Control Logic and Microcontroller Code"
+      ],
+      "summary_de": "In dieser Lektion lernst du, was ein Mikrocontroller und ein eingebettetes System sind, wie man eine Pinbelegung liest und wie ein einfaches Steuerungsprogramm mit Bedingung und Schleife aufgebaut ist. Eine typische Stolperfalle ist der falsche Spannungspegel, zum Beispiel 5 V an einem 3,3-V-Pin.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why a technician checks the pinout and the voltage level before connecting a sensor to a board.",
+        "FIAE": "Describe a short program with a setup function and a loop that reads a button and switches an LED on."
+      },
+      "related": [
+        {
+          "topic": "Microcontrollers and Embedded Systems",
+          "keywords": "https://docs.google.com/document/d/1mZC-Fp4Td0HaCaT8ihonXhOV7zKzvTsRW50FwPUQ0_Q/edit",
+          "minilesson": "https://docs.google.com/document/d/1cl0rVVd0uzPltswJiNh103wUhxu4w2EptZ4g2zVT4B8/edit",
+          "questions": "https://docs.google.com/document/d/1xqzvGPneq3-2DAsEf9G4rguYIx0w9TU9Qx7BjgZOjcM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07114c23a22eb4eed65e1c"
+        },
+        {
+          "topic": "GPIO and Device Pinouts",
+          "keywords": "https://docs.google.com/document/d/1bGeWfQusmPqBcWt7_Hu3Qv63-teLnXgr3BMkSTkJrdQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1nP4DfQQZ0aqIZJiMb2KuR4iTEL5re1PjRUtQyKS_nNk/edit",
+          "questions": "https://docs.google.com/document/d/1Yt5Lk4f4k4ZFvH26Ug-xzvz2hToyPxH5qpYbRYxgwt8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b071173c01c3926aca876db"
+        },
+        {
+          "topic": "Basic Control Logic and Microcontroller Code",
+          "keywords": "https://docs.google.com/document/d/1XzhHpFCoZh6vf-OTEms82QcJIDvgpsJA026V_NVnli4/edit",
+          "minilesson": "https://docs.google.com/document/d/1Cp-ZR7s7b6D6EWvVdKJdJD7TOwyHrDOYKIiSIwr62l4/edit",
+          "questions": "https://docs.google.com/document/d/1_3zuAM9C25mpjUJerP9a5ad6_eFgYZlj54lMIeqe4Ow/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07119962d62f85b8643910"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "IoT Devices, Wi-Fi, HTTP and MQTT, and Basic Security",
+      "title_de": "IoT-Geräte, WLAN, HTTP und MQTT sowie grundlegende Sicherheit",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe how an IoT device collects and sends data.",
+        "Students can explain the difference between HTTP and MQTT in simple words.",
+        "Students can name basic security, privacy and device management measures for IoT devices."
+      ],
+      "explanation": [
+        "An IoT device (Internet of Things device) is a small device with sensors or actuators that connects to a network and sends or receives data. Examples are smart thermostats, door sensors and energy meters. The device collects data, such as temperature or energy use, and sends it to a server or a cloud service. Often a gateway connects many small devices to the internet. Good data collection means: collect only the data that is really needed, with a time stamp and a clear device name.",
+        "Many IoT devices connect with Wi-Fi. Small devices such as the ESP32 usually support the 2.4 GHz band. Two protocols are common for data exchange. HTTP works with requests and responses: the device sends an HTTP request to a server, and the server answers. MQTT is a light protocol with publish and subscribe. A device publishes a message to a topic, for example office/room204/temperature. A broker receives the message and sends it to all clients that subscribe to this topic. MQTT needs little data, so it is good for small devices.",
+        "Example: a temperature sensor publishes the value 22.5 as the payload to the topic office/room204/temperature every minute. A dashboard subscribes to the topic and shows the value. By default, MQTT uses port 1883 without encryption and port 8883 with encryption (TLS).",
+        "IoT devices are often attacked, so basic security is important. A technician changes the default password, installs firmware updates, uses encryption and puts the IoT devices in a separate network. Privacy matters too. Under the GDPR (DSGVO), a company needs a clear purpose for personal data, so it collects only necessary data. Device management means keeping an inventory, installing updates and removing old devices from the network."
+      ],
+      "key_terms": [
+        {
+          "term": "IoT device",
+          "de": "IoT-Gerät",
+          "definition": "A small device that has sensors or actuators and sends or receives data over a network.",
+          "example": "The door sensor is an IoT device that reports open and closed."
+        },
+        {
+          "term": "gateway",
+          "de": "Gateway",
+          "definition": "A device that connects small devices with another network, such as the internet.",
+          "example": "The gateway collects the data of 30 sensors and sends it to the cloud."
+        },
+        {
+          "term": "broker",
+          "de": "Broker",
+          "definition": "The MQTT server that receives messages and forwards them to subscribers.",
+          "example": "The broker sends the temperature to the dashboard."
+        },
+        {
+          "term": "topic",
+          "de": "Topic, Thema",
+          "definition": "The name of a channel for MQTT messages.",
+          "example": "The sensor publishes to the topic office/room204/temperature."
+        },
+        {
+          "term": "HTTP request",
+          "de": "HTTP-Anfrage",
+          "definition": "A message from a client to a server that asks for data or sends data.",
+          "example": "The device sends an HTTP request to the server every hour."
+        },
+        {
+          "term": "default password",
+          "de": "Standardpasswort",
+          "definition": "A password that the manufacturer sets at the factory.",
+          "example": "Attackers try the default password of many devices."
+        },
+        {
+          "term": "encryption",
+          "de": "Verschlüsselung",
+          "definition": "A method that makes data unreadable for outsiders.",
+          "example": "Encryption protects the sensor data on the way to the broker."
+        },
+        {
+          "term": "privacy",
+          "de": "Datenschutz, Privatsphäre",
+          "definition": "The protection of personal information.",
+          "example": "The sensors do not collect any personal data, which supports privacy."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "publish a temperature value",
+          "de": "einen Temperaturwert veröffentlichen"
+        },
+        {
+          "en": "subscribe to a topic",
+          "de": "ein Topic abonnieren"
+        },
+        {
+          "en": "send an HTTP request",
+          "de": "eine HTTP-Anfrage senden"
+        },
+        {
+          "en": "connect to the Wi-Fi network",
+          "de": "sich mit dem WLAN verbinden"
+        },
+        {
+          "en": "change the default password",
+          "de": "das Standardpasswort ändern"
+        },
+        {
+          "en": "install a firmware update",
+          "de": "ein Firmware-Update installieren"
+        },
+        {
+          "en": "collect only necessary data",
+          "de": "nur notwendige Daten erheben"
+        },
+        {
+          "en": "keep a device inventory",
+          "de": "ein Geräteinventar führen"
+        },
+        {
+          "en": "separate the IoT network",
+          "de": "das IoT-Netzwerk abtrennen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ms. Neumann, a facility manager, asks the system administrator Karim about 30 new door sensors.",
+        "lines": [
+          {
+            "speaker": "Ms. Neumann",
+            "en": "We want to install 30 door sensors. Is that safe for our network?",
+            "de": "Wir möchten 30 Türsensoren installieren. Ist das sicher für unser Netzwerk?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "Yes, if we follow some rules. First, we change the default password of every device.",
+            "de": "Ja, wenn wir einige Regeln beachten. Zuerst ändern wir das Standardpasswort jedes Geräts."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "What else?",
+            "de": "Was noch?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "We put the sensors in a separate network, and they send their data to the broker with encryption.",
+            "de": "Wir legen die Sensoren in ein eigenes Netzwerk, und sie senden ihre Daten verschlüsselt an den Broker."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "Do the sensors collect personal data?",
+            "de": "Erfassen die Sensoren personenbezogene Daten?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "No. They publish only the state of the door, open or closed, with a time stamp. That is good for privacy.",
+            "de": "Nein. Sie veröffentlichen nur den Zustand der Tür, offen oder geschlossen, mit einem Zeitstempel. Das ist gut für den Datenschutz."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "And later? Who updates the devices?",
+            "de": "Und später? Wer aktualisiert die Geräte?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "I keep an inventory and install every firmware update. Old devices leave the network.",
+            "de": "Ich führe ein Inventar und installiere jedes Firmware-Update. Alte Geräte werden aus dem Netzwerk entfernt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The data is send to the broker every minute.",
+          "right": "The data is sent to the broker every minute.",
+          "note_de": "Das Partizip von „send“ ist „sent“. „send“ ist die Grundform."
+        },
+        {
+          "wrong": "The firmware actualization is ready.",
+          "right": "The firmware update is ready.",
+          "note_de": "Falscher Freund: „Aktualisierung“ heißt hier „update“. Das Wort „actualization“ benutzt man in diesem Zusammenhang nicht."
+        },
+        {
+          "wrong": "The dashboard subscribes the topic.",
+          "right": "The dashboard subscribes to the topic.",
+          "note_de": "Im Deutschen sagt man „ein Topic abonnieren“, im Englischen braucht das Verb die Präposition: „subscribe to“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What does a broker do in MQTT?",
+              "options": {
+                "A": "It measures the room temperature",
+                "B": "It converts analog signals into numbers",
+                "C": "It stores the passwords of all users",
+                "D": "It receives messages and sends them on"
+              },
+              "answer": "D",
+              "why": "The broker is the central MQTT server."
+            },
+            {
+              "q": "Which protocol uses publish and subscribe with topics?",
+              "options": {
+                "A": "MQTT, with a central broker",
+                "B": "HTTP, with requests and responses",
+                "C": "UART, with two data lines",
+                "D": "Wi-Fi, with a router and radio waves"
+              },
+              "answer": "A",
+              "why": "MQTT works with topics and a broker."
+            },
+            {
+              "q": "Why should a technician change the default password of an IoT device?",
+              "options": {
+                "A": "The device needs a new password to start",
+                "B": "A new password makes the sensor measure faster",
+                "C": "Attackers know the default passwords of many devices",
+                "D": "The firmware cannot be updated with the old one"
+              },
+              "answer": "C",
+              "why": "Default passwords are public and easy to guess."
+            },
+            {
+              "q": "A company installs door sensors. Which action supports privacy?",
+              "options": {
+                "A": "Storing every possible value for many years",
+                "B": "Collecting only the data that is really needed",
+                "C": "Sharing the data with all employees and partners",
+                "D": "Keeping the device names secret"
+              },
+              "answer": "B",
+              "why": "Privacy rules ask for data minimization."
+            },
+            {
+              "q": "Why is a separate network useful for IoT devices?",
+              "options": {
+                "A": "A hacked device cannot easily reach the office PCs",
+                "B": "The devices need much less electricity there",
+                "C": "The sensors measure much more exactly and faster",
+                "D": "The Wi-Fi signal travels much further outside"
+              },
+              "answer": "A",
+              "why": "Separation limits the damage of an attack."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "gateway",
+              "right": "a device that connects small IoT devices with the internet"
+            },
+            {
+              "left": "broker",
+              "right": "the server that receives and forwards MQTT messages"
+            },
+            {
+              "left": "topic",
+              "right": "the name of a channel for MQTT messages"
+            },
+            {
+              "left": "encryption",
+              "right": "a method that makes data unreadable for outsiders"
+            },
+            {
+              "left": "default password",
+              "right": "the password that the manufacturer sets at the factory"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "MQTT is a light protocol that is good for small devices.",
+              "answer": true,
+              "why": "MQTT sends very little data, so small devices can use it."
+            },
+            {
+              "text": "An HTTP request goes from a client to a server.",
+              "answer": true,
+              "why": "The client asks and the server answers."
+            },
+            {
+              "text": "A device that publishes a message must know every subscriber.",
+              "answer": false,
+              "why": "The broker forwards the message, so the publisher does not need to know the subscribers."
+            },
+            {
+              "text": "Port 1883 is the default MQTT port with encryption.",
+              "answer": false,
+              "why": "Port 1883 is the default without encryption; port 8883 is used with encryption."
+            },
+            {
+              "text": "Old IoT devices that nobody uses can stay in the network.",
+              "answer": false,
+              "why": "Unused devices are a security risk, so a technician removes them."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An IoT device is a device that ...",
+            "example": "An IoT device is a device that measures something and sends the data over a network."
+          },
+          {
+            "phrase": "In my opinion, ... is more important than ... because ...",
+            "example": "In my opinion, security is more important than price because a hacked device can harm the company."
+          },
+          {
+            "phrase": "The advantage of MQTT is ..., but a disadvantage is ...",
+            "example": "The advantage of MQTT is low data use, but a disadvantage is that a broker is necessary."
+          },
+          {
+            "phrase": "I recommend that we change ... before ...",
+            "example": "I recommend that we change the default passwords before we connect the devices."
+          }
+        ],
+        "questions": [
+          "Which IoT devices can people find in a modern office, and what data do they collect?",
+          "What are the advantages and disadvantages of connecting everyday objects to the internet?",
+          "Is MQTT or HTTP better for a small battery-powered sensor? Why?",
+          "A customer wants to install 50 cheap smart sensors without changing any passwords. What advice should a technician give?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain publish and subscribe with an everyday example?",
+        "What is the difference between Wi-Fi and a gateway?",
+        "Which data is personal data in a smart building?"
+      ],
+      "recap": [
+        "An IoT device collects data with sensors and sends it over a network.",
+        "HTTP uses requests and responses, and MQTT uses topics and a broker.",
+        "Basic security means a new password, updates, encryption and a separate network.",
+        "Device management and privacy continue after the installation."
+      ],
+      "topics": [
+        "IoT Devices and Data Collection",
+        "Wi-Fi, HTTP, and MQTT in IoT",
+        "Basic IoT Security, Privacy, and Device Management"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie IoT-Geräte Daten sammeln und über WLAN mit HTTP oder MQTT senden. Außerdem kennst du die wichtigsten Maßnahmen für Sicherheit, Datenschutz und Geräteverwaltung. Eine typische Stolperfalle ist „subscribe“ ohne „to“.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how a technician protects 30 new IoT sensors with a separate network and new passwords.",
+        "FIAE": "Describe how a program publishes a temperature value to an MQTT topic every minute."
+      },
+      "related": [
+        {
+          "topic": "IoT Devices and Data Collection",
+          "keywords": "https://docs.google.com/document/d/1W7H--TPQeAk3KJqBg2AtBQ6JA_aHJiK7-xWTZnSRVPg/edit",
+          "minilesson": "https://docs.google.com/document/d/1Pihj3JC8LD65hbqcBj3BV1dEWy_a5kvXSkTt9P1wmDI/edit",
+          "questions": "https://docs.google.com/document/d/1keYzTbXwtB51WmtrYC8K2apf_qj7SkkH_npNuEdGOBY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0711c2987d6c3129081201"
+        },
+        {
+          "topic": "Wi-Fi, HTTP, and MQTT in IoT",
+          "keywords": "https://docs.google.com/document/d/1yv6Hcc4iz18rNO1M3DUwlkwIZewgLfztCzS122LdShE/edit",
+          "minilesson": "https://docs.google.com/document/d/1QSvyJZsljb3K-EKo1mABWMZDF1SCQcuZojgATW5dJmQ/edit",
+          "questions": "https://docs.google.com/document/d/1QlSesrSX7zVxa6TcpjP22G9PB-MhpyQft0lNdwsQuvQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0711e923a22eb4eed70e88"
+        },
+        {
+          "topic": "Basic IoT Security, Privacy, and Device Management",
+          "keywords": "https://docs.google.com/document/d/15oQyEa1E0ifV2Z93wVvohQY8A4Qp2fkIIiySV3PE2W4/edit",
+          "minilesson": "https://docs.google.com/document/d/15_vTO6o0wK0G24dxOu6EFEwRMN0K_H6UAVqo9CcGgkw/edit",
+          "questions": "https://docs.google.com/document/d/1WhchlHzoAbpWEmOiCq1xOrng2hyMeyh2uRULaGInD5g/edit",
+          "gimkit": "https://www.gimkit.com/view/6b071210c4c9efe5b0779fe9"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Planning an IoT System: Requirements, Selection and Commissioning",
+      "title_de": "Planung eines IoT-Systems: Anforderungen, Auswahl und Inbetriebnahme",
+      "minutes": 12,
+      "objectives": [
+        "Students can describe requirements for a simple IoT system.",
+        "Students can compare components with selection criteria.",
+        "Students can explain the steps of integration, commissioning and handover."
+      ],
+      "explanation": [
+        "Every IoT project starts with requirements. A requirement says what the system must do or what it must be. Functional requirements describe functions, for example: the system measures the temperature in the server room every minute. Other requirements describe quality, such as accuracy, range, power consumption, security and cost. Example: a customer wants to monitor a server room between 15 and 35 °C with an accuracy of ±0.5 °C and an alarm by email.",
+        "From the requirements, a technician defines selection criteria for the components. Typical criteria are the supply voltage, the interfaces, the accuracy, the power consumption, the size, the price, the availability and the security support, for example firmware updates. Compatibility is very important: the sensor, the board and the software must work together, and the voltage levels must match. The technician compares similar components in a table and writes a bill of materials, a list of all parts with their quantities.",
+        "Integration means connecting all components into one working system. Commissioning means putting the system into operation at the customer’s site. Typical steps are: check the delivered parts, mount the devices, connect the power, configure the network settings, register the device in the platform, test the function and document the final settings.",
+        "At the end comes the handover. The technician shows the customer how the system works and gives the documentation, for example the circuit diagram and the settings. The technician also explains what to do when an alarm occurs. Good documentation saves a lot of time when a problem appears later."
+      ],
+      "key_terms": [
+        {
+          "term": "requirement",
+          "de": "Anforderung",
+          "definition": "A statement about what a system must do or what it must be.",
+          "example": "One requirement is an alarm by email when the room is too warm."
+        },
+        {
+          "term": "selection criterion",
+          "de": "Auswahlkriterium",
+          "definition": "A property that helps to decide between several components.",
+          "example": "Power consumption is an important selection criterion for battery devices."
+        },
+        {
+          "term": "compatibility",
+          "de": "Kompatibilität",
+          "definition": "The ability of different parts to work together without problems.",
+          "example": "The compatibility of the voltage levels must be checked."
+        },
+        {
+          "term": "bill of materials",
+          "de": "Stückliste",
+          "definition": "A list of all parts of a system with their quantities.",
+          "example": "The bill of materials lists three sensor boards and one power supply."
+        },
+        {
+          "term": "integration",
+          "de": "Integration",
+          "definition": "The connection of several components into one working system.",
+          "example": "The integration of the sensor and the gateway took two days."
+        },
+        {
+          "term": "commissioning",
+          "de": "Inbetriebnahme",
+          "definition": "The process of putting a system into operation at the customer’s site.",
+          "example": "Commissioning includes mounting, configuring and testing the devices."
+        },
+        {
+          "term": "configuration",
+          "de": "Konfiguration",
+          "definition": "The settings that define how a device or a system works.",
+          "example": "The configuration contains the Wi-Fi name and the MQTT topic."
+        },
+        {
+          "term": "handover",
+          "de": "Übergabe",
+          "definition": "The moment when the technician gives the finished system to the customer.",
+          "example": "At the handover, the customer receives the documentation."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "define the system requirements",
+          "de": "die Systemanforderungen festlegen"
+        },
+        {
+          "en": "meet the technical requirements",
+          "de": "die technischen Anforderungen erfüllen"
+        },
+        {
+          "en": "check the interface compatibility",
+          "de": "die Schnittstellenkompatibilität prüfen"
+        },
+        {
+          "en": "compare similar components",
+          "de": "ähnliche Komponenten vergleichen"
+        },
+        {
+          "en": "order the missing parts",
+          "de": "die fehlenden Teile bestellen"
+        },
+        {
+          "en": "mount the device securely",
+          "de": "das Gerät sicher montieren"
+        },
+        {
+          "en": "configure the network settings",
+          "de": "die Netzwerkeinstellungen konfigurieren"
+        },
+        {
+          "en": "document the final settings",
+          "de": "die endgültigen Einstellungen dokumentieren"
+        },
+        {
+          "en": "hand over the system",
+          "de": "das System übergeben"
+        }
+      ],
+      "dialogue": {
+        "setting": "Mr. Fischer, a customer, talks to the project technician Nina about monitoring the temperature in his server room.",
+        "lines": [
+          {
+            "speaker": "Mr. Fischer",
+            "en": "We want to monitor the temperature in our server room. What do you need from us?",
+            "de": "Wir möchten die Temperatur in unserem Serverraum überwachen. Was brauchen Sie von uns?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "First, the requirements. Which temperature range do you need, and how accurate must the values be?",
+            "de": "Zuerst die Anforderungen. Welchen Temperaturbereich brauchen Sie, und wie genau müssen die Werte sein?"
+          },
+          {
+            "speaker": "Mr. Fischer",
+            "en": "Between 15 and 35 degrees. Plus or minus half a degree is enough. We also need an alarm by email.",
+            "de": "Zwischen 15 und 35 Grad. Plus minus ein halbes Grad reicht. Außerdem brauchen wir einen Alarm per E-Mail."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Good. Then I compare three sensor boards. The selection criteria are accuracy, Wi-Fi support and price.",
+            "de": "Gut. Dann vergleiche ich drei Sensorboards. Die Auswahlkriterien sind Genauigkeit, WLAN-Unterstützung und Preis."
+          },
+          {
+            "speaker": "Mr. Fischer",
+            "en": "Is compatibility with our network important?",
+            "de": "Ist die Kompatibilität mit unserem Netzwerk wichtig?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Yes. The board must support your Wi-Fi security. I check that in the datasheet before I order the parts.",
+            "de": "Ja. Das Board muss Ihre WLAN-Sicherheit unterstützen. Ich prüfe das im Datenblatt, bevor ich die Teile bestelle."
+          },
+          {
+            "speaker": "Mr. Fischer",
+            "en": "And when is the commissioning?",
+            "de": "Und wann ist die Inbetriebnahme?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Next week. After the final tests, I hand over the system and the documentation.",
+            "de": "Nächste Woche. Nach den letzten Tests übergebe ich das System und die Dokumentation."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We need a sensor who measures humidity.",
+          "right": "We need a sensor that measures humidity.",
+          "note_de": "Im Englischen steht „who“ nur für Personen. Für Dinge nimmt man „that“ oder „which“."
+        },
+        {
+          "wrong": "We must compare all criterias.",
+          "right": "We must compare all criteria.",
+          "note_de": "„criteria“ ist schon der Plural. Die Einzahl heißt „criterion“."
+        },
+        {
+          "wrong": "By the commissioning we found a problem.",
+          "right": "During commissioning we found a problem.",
+          "note_de": "„bei der Inbetriebnahme“ heißt hier „during commissioning“. „By“ passt nicht, und der Artikel fehlt meist."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is a requirement in an IoT project?",
+              "options": {
+                "A": "A list of all parts with their prices",
+                "B": "A statement about what the system must do or be",
+                "C": "A test that the customer signs at the end",
+                "D": "A tool that measures the voltage in a circuit"
+              },
+              "answer": "B",
+              "why": "A requirement describes a needed function or quality."
+            },
+            {
+              "q": "A sensor board works with 3.3 V, but the controller sends 5 V signals. Which criterion is a problem?",
+              "options": {
+                "A": "The price of the sensor board in the shop",
+                "B": "The color of the plastic housing",
+                "C": "The compatibility of the voltage levels",
+                "D": "The length of the power cable"
+              },
+              "answer": "C",
+              "why": "Voltage levels must match, so compatibility is the problem."
+            },
+            {
+              "q": "What is a bill of materials?",
+              "options": {
+                "A": "A list of all parts with their quantities",
+                "B": "A document that shows the wiring of the circuit",
+                "C": "A message that a device sends to the broker",
+                "D": "A list of the passwords of all the devices"
+              },
+              "answer": "A",
+              "why": "A bill of materials lists parts and quantities."
+            },
+            {
+              "q": "What does commissioning mean?",
+              "options": {
+                "A": "Buying the cheapest components for a project",
+                "B": "Writing the first idea for a project plan",
+                "C": "Removing an old system from the network",
+                "D": "Starting the system at the customer’s site"
+              },
+              "answer": "D",
+              "why": "Commissioning is the start of operation at the site."
+            },
+            {
+              "q": "What does a technician do at the handover?",
+              "options": {
+                "A": "Orders the missing parts for the next project",
+                "B": "Shows the system and hands over the documents",
+                "C": "Tests the sensors for the first time in the lab",
+                "D": "Deletes all settings of the devices"
+              },
+              "answer": "B",
+              "why": "At the handover, the customer receives the system and the documents."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "requirement",
+            "selection criterion",
+            "compatibility",
+            "bill of materials",
+            "commissioning",
+            "handover",
+            "configuration"
+          ],
+          "items": [
+            {
+              "text": "The customer says that the system must send an alarm by email. This is a ___.",
+              "answer": "requirement"
+            },
+            {
+              "text": "Price is an important ___ when we choose a sensor.",
+              "answer": "selection criterion"
+            },
+            {
+              "text": "The parts must work together, so we check the ___ of the board and the sensor.",
+              "answer": "compatibility"
+            },
+            {
+              "text": "Putting the system into operation at the customer’s site is called ___.",
+              "answer": "commissioning"
+            },
+            {
+              "text": "After the final test, the technician gives the customer the documentation at the ___.",
+              "answer": "handover"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of the commissioning in the correct order.",
+          "steps_in_order": [
+            "Check that all delivered parts are complete.",
+            "Mount the devices at the right places.",
+            "Connect the power and the network.",
+            "Configure the settings and register the device.",
+            "Test the function and hand over the documentation."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The main requirement is that the system must ...",
+            "example": "The main requirement is that the system must send an alarm when the room is too warm."
+          },
+          {
+            "phrase": "In my opinion, the most important selection criterion is ... because ...",
+            "example": "In my opinion, the most important selection criterion is security because the device is in the network."
+          },
+          {
+            "phrase": "The advantage of a cheap component is ..., but a disadvantage is ...",
+            "example": "The advantage of a cheap component is the low price, but a disadvantage is the short support time."
+          },
+          {
+            "phrase": "I recommend that we compare ... before we order ...",
+            "example": "I recommend that we compare three sensor boards before we order the parts."
+          }
+        ],
+        "questions": [
+          "Which criteria are most important when a company chooses a sensor for a server room?",
+          "What are the advantages and disadvantages of choosing the cheapest component?",
+          "Is it better to use one large integrated device or several small components? Why?",
+          "A customer changes the requirements one day before commissioning. What should the project team do?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me an example of a short requirements list for a smart parking sensor?",
+        "What should a good handover document contain?",
+        "How do technicians compare components in a simple decision table?"
+      ],
+      "recap": [
+        "Requirements describe what the system must do and which quality it needs.",
+        "Selection criteria and compatibility help to choose the right components.",
+        "Commissioning puts the system into operation step by step.",
+        "At the handover, the customer gets the system and the documentation."
+      ],
+      "topics": [
+        "System Requirements and Component Selection Criteria",
+        "IoT Device Integration and Commissioning"
+      ],
+      "summary_de": "In dieser Lektion lernst du, Anforderungen für ein IoT-System zu formulieren, Komponenten nach Kriterien auszuwählen und die Inbetriebnahme bis zur Übergabe zu beschreiben. Eine typische Stolperfalle ist der falsche Plural „criterias“ statt „criteria“.",
+      "track_tasks": {
+        "FISI": "Explain to a customer which requirements and selection criteria matter when choosing a Wi-Fi sensor for a server room.",
+        "FIAE": "Describe how a developer checks the compatibility of a sensor library with a microcontroller before the integration."
+      },
+      "related": [
+        {
+          "topic": "System Requirements and Component Selection Criteria",
+          "keywords": "https://docs.google.com/document/d/11qc-KtcfKHt-AQ50_ZKXytU2JiejCiLMswoIPVAQIZ0/edit",
+          "minilesson": "https://docs.google.com/document/d/1qdMXd5QEh1HaWldd1JvpMGCkHth_roXHM0Yjv-FpPes/edit",
+          "questions": "https://docs.google.com/document/d/1NWv2iCYXeLTnLmobyn9dtPJ28yvncu-8E7ELKNvIXxo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07123702b761a395e72215"
+        },
+        {
+          "topic": "IoT Device Integration and Commissioning",
+          "keywords": "https://docs.google.com/document/d/1Xoty4sGeK5QRp7kY4ccfp7g4mhAOUNR0praZr_Yfsro/edit",
+          "minilesson": "https://docs.google.com/document/d/1H4dqesJijm3pqYq7KqKIH9Zup8r8KiyCMzqqIBxghyI/edit",
+          "questions": "https://docs.google.com/document/d/1bDncrdnuux6b9XMZPbAxCAke8SnwyYHLNdjTH4AlCDs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07125ee34b60a5f89da1ee"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Measuring, Validating and Testing a System",
+      "title_de": "Messen, Validieren und Testen eines Systems",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain how to measure voltage and current with a multimeter.",
+        "Students can calculate a simple energy demand and compare it with a measured value.",
+        "Students can describe a functional test and record the results in a test protocol."
+      ],
+      "explanation": [
+        "Before a system goes live, a technician checks that it works and that its values are correct. A multimeter measures voltage, current and resistance. To measure voltage, the technician connects the meter in parallel with the part. To measure current, the meter must be in series: the circuit is opened and the meter becomes part of the circuit. The technician always sets the correct measuring range first. Never measure current directly across a voltage source, because this can destroy the meter or blow a fuse.",
+        "Energy demand shows how much energy a system needs. Energy is power multiplied by time. Example: a sensor node is the load and needs 0.5 W. It runs 24 hours a day, so the energy per day is 0.5 W × 24 h = 12 Wh. For 20 nodes, the demand is 240 Wh, or 0.24 kWh, per day. Over a year, this is about 88 kWh. The technician compares the calculated value with the measured value. If the difference is inside the tolerance, for example ±10 percent, the validation is successful.",
+        "A functional test checks if the system does what the requirements say. Every test case has a clear action and an expected result. Example: the technician warms the sensor with a hair dryer, and the alarm email must arrive within one minute. Other test cases are: remove the power and check that the device starts again, or disconnect the Wi-Fi and check that the device connects again.",
+        "All tests are recorded in a test protocol. A good protocol contains the test ID, the date, the name of the tester, the test steps, the expected result, the actual result, pass or fail, and comments. A clear protocol is proof for the customer, and it helps to find the cause when a test fails."
+      ],
+      "key_terms": [
+        {
+          "term": "multimeter",
+          "de": "Multimeter, Vielfachmessgerät",
+          "definition": "A tool that measures voltage, current and resistance.",
+          "example": "The technician measures the supply voltage with a multimeter."
+        },
+        {
+          "term": "load",
+          "de": "Last, Verbraucher",
+          "definition": "The part of a circuit that uses electrical energy.",
+          "example": "The sensor node is the load of the power supply."
+        },
+        {
+          "term": "energy demand",
+          "de": "Energiebedarf",
+          "definition": "The amount of energy that a system needs in a period of time.",
+          "example": "The energy demand of the 20 nodes is 0.24 kWh per day."
+        },
+        {
+          "term": "kilowatt-hour",
+          "de": "Kilowattstunde",
+          "definition": "A unit of energy: one kilowatt used for one hour.",
+          "example": "The company pays for every kilowatt-hour from the grid."
+        },
+        {
+          "term": "tolerance",
+          "de": "Toleranz",
+          "definition": "The allowed difference between a measured value and the expected value.",
+          "example": "The measured value is inside the tolerance of ±10 percent."
+        },
+        {
+          "term": "test case",
+          "de": "Testfall",
+          "definition": "One single test with a defined action and an expected result.",
+          "example": "The first test case checks the alarm email."
+        },
+        {
+          "term": "expected result",
+          "de": "erwartetes Ergebnis, Sollergebnis",
+          "definition": "The result that the system should show in a test.",
+          "example": "The expected result is an email within one minute."
+        },
+        {
+          "term": "test protocol",
+          "de": "Prüfprotokoll, Testprotokoll",
+          "definition": "A document that records the tests and their results.",
+          "example": "The tester signs the test protocol after the last test."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "measure the supply voltage",
+          "de": "die Versorgungsspannung messen"
+        },
+        {
+          "en": "connect the meter in series",
+          "de": "das Messgerät in Reihe schalten"
+        },
+        {
+          "en": "set the measuring range",
+          "de": "den Messbereich einstellen"
+        },
+        {
+          "en": "calculate the daily energy demand",
+          "de": "den täglichen Energiebedarf berechnen"
+        },
+        {
+          "en": "compare measured and expected values",
+          "de": "gemessene und erwartete Werte vergleichen"
+        },
+        {
+          "en": "stay within the tolerance",
+          "de": "innerhalb der Toleranz bleiben"
+        },
+        {
+          "en": "run a functional test",
+          "de": "einen Funktionstest durchführen"
+        },
+        {
+          "en": "write a test protocol",
+          "de": "ein Prüfprotokoll schreiben"
+        },
+        {
+          "en": "record the test results",
+          "de": "die Testergebnisse festhalten"
+        }
+      ],
+      "dialogue": {
+        "setting": "The technician Jan and the test engineer Ms. Yilmaz check a new sensor node.",
+        "lines": [
+          {
+            "speaker": "Ms. Yilmaz",
+            "en": "Did you measure the supply voltage of the new node?",
+            "de": "Haben Sie die Versorgungsspannung des neuen Knotens gemessen?"
+          },
+          {
+            "speaker": "Jan",
+            "en": "Yes. It is 5.02 V. That is inside the tolerance.",
+            "de": "Ja. Sie beträgt 5,02 V. Das liegt innerhalb der Toleranz."
+          },
+          {
+            "speaker": "Ms. Yilmaz",
+            "en": "And the current?",
+            "de": "Und der Strom?"
+          },
+          {
+            "speaker": "Jan",
+            "en": "I connected the multimeter in series and set the measuring range. The node takes 100 mA.",
+            "de": "Ich habe das Multimeter in Reihe geschaltet und den Messbereich eingestellt. Der Knoten nimmt 100 mA auf."
+          },
+          {
+            "speaker": "Ms. Yilmaz",
+            "en": "So the power is about 0.5 W. What is the daily energy demand?",
+            "de": "Die Leistung beträgt also etwa 0,5 W. Wie hoch ist der tägliche Energiebedarf?"
+          },
+          {
+            "speaker": "Jan",
+            "en": "0.5 W times 24 hours is 12 Wh per day. The calculated value matches the measured value.",
+            "de": "0,5 W mal 24 Stunden sind 12 Wh pro Tag. Der berechnete Wert stimmt mit dem gemessenen Wert überein."
+          },
+          {
+            "speaker": "Ms. Yilmaz",
+            "en": "Good. Now run the functional test and write everything in the test protocol.",
+            "de": "Gut. Führen Sie jetzt den Funktionstest durch und schreiben Sie alles in das Prüfprotokoll."
+          },
+          {
+            "speaker": "Jan",
+            "en": "Understood. I will record the expected result and the actual result for each test case.",
+            "de": "Verstanden. Ich halte für jeden Testfall das erwartete und das tatsächliche Ergebnis fest."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The measure shows 4.9 volts.",
+          "right": "The measurement shows 4.9 volts.",
+          "note_de": "„measure“ ist meist das Verb oder bedeutet „Maßnahme“. Eine „Messung“ heißt „measurement“."
+        },
+        {
+          "wrong": "The test was successfully.",
+          "right": "The test was successful.",
+          "note_de": "Nach „was“ steht ein Adjektiv: „successful“. „successfully“ ist ein Adverb und passt zu einem Verb."
+        },
+        {
+          "wrong": "Yesterday we have made a test.",
+          "right": "Yesterday we ran a test.",
+          "note_de": "Mit „yesterday“ steht das Simple Past. „einen Test machen“ heißt „run a test“ oder „do a test“, nicht „make a test“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "How does a technician connect a multimeter to measure current?",
+              "options": {
+                "A": "In series with the part, inside the opened circuit",
+                "B": "In parallel with the part, across its pins",
+                "C": "Directly across the terminals of the power supply",
+                "D": "Only to the ground line of the circuit"
+              },
+              "answer": "A",
+              "why": "Current must flow through the meter, so the meter is placed in series."
+            },
+            {
+              "q": "A sensor node needs 2 W and runs for 10 hours. How much energy does it use?",
+              "options": {
+                "A": "5 watt-hours, which is 0.005 kWh",
+                "B": "20 watt-hours, which is 0.02 kWh",
+                "C": "12 watt-hours, which is 0.012 kWh",
+                "D": "200 watt-hours, which is 0.2 kWh"
+              },
+              "answer": "B",
+              "why": "Energy = power × time = 2 W × 10 h = 20 Wh."
+            },
+            {
+              "q": "The calculated demand is 100 Wh, the measured demand is 104 Wh, and the tolerance is ±10 percent. What is the result?",
+              "options": {
+                "A": "The value is outside the tolerance, so the test fails",
+                "B": "The value cannot be compared without a multimeter",
+                "C": "The value is too low, so the sensor must be broken",
+                "D": "The value is within the tolerance, so the test passes"
+              },
+              "answer": "D",
+              "why": "The difference is 4 percent, which is smaller than 10 percent."
+            },
+            {
+              "q": "What belongs in a test protocol?",
+              "options": {
+                "A": "Only the name of the customer and the final price",
+                "B": "The passwords of all devices and of all users",
+                "C": "The test steps, the results and pass or fail",
+                "D": "A copy of the manufacturer’s advertising text"
+              },
+              "answer": "C",
+              "why": "A protocol records the tests and their results."
+            },
+            {
+              "q": "What is the purpose of a functional test?",
+              "options": {
+                "A": "To find the cheapest supplier for the components",
+                "B": "To check that the system does what the requirements say",
+                "C": "To train the staff of the customer for a week",
+                "D": "To replace the circuit diagram of the system"
+              },
+              "answer": "B",
+              "why": "A functional test compares the behavior of the system with the requirements."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for measuring current in the correct order.",
+          "steps_in_order": [
+            "Switch off the power and open the circuit.",
+            "Set the multimeter to the current range.",
+            "Connect the meter in series in the opened circuit.",
+            "Switch on the power and read the value.",
+            "Switch off the power and remove the meter."
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A multimeter measures voltage in parallel with the part.",
+              "answer": true,
+              "why": "For voltage, the meter is connected across the part."
+            },
+            {
+              "text": "Energy in watt-hours is power multiplied by time.",
+              "answer": true,
+              "why": "For example, 2 W for 10 hours is 20 Wh."
+            },
+            {
+              "text": "A functional test only checks the color of the housing.",
+              "answer": false,
+              "why": "A functional test checks the functions of the system."
+            },
+            {
+              "text": "A test protocol records the expected result and the actual result.",
+              "answer": true,
+              "why": "Both results are needed to decide pass or fail."
+            },
+            {
+              "text": "A value outside the tolerance is always a pass.",
+              "answer": false,
+              "why": "Outside the tolerance means that the test fails."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "To measure ..., the technician must ...",
+            "example": "To measure the current, the technician must connect the meter in series."
+          },
+          {
+            "phrase": "In my opinion, a test protocol is important because ...",
+            "example": "In my opinion, a test protocol is important because it is proof for the customer."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of a detailed test is higher quality, but the disadvantage is the extra time."
+          },
+          {
+            "phrase": "I recommend that we repeat the measurement ...",
+            "example": "I recommend that we repeat the measurement with a second multimeter."
+          }
+        ],
+        "questions": [
+          "Why do companies calculate the energy demand before they install many IoT devices?",
+          "What are the advantages and disadvantages of very detailed test protocols?",
+          "Which test is more important for a smart device, a power failure test or a Wi-Fi failure test? Why?",
+          "A measured value is slightly outside the tolerance. What should a technician do next?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me one more example of an energy demand calculation?",
+        "What mistakes do beginners make when they use a multimeter?",
+        "How can I write a clear test case in simple English?"
+      ],
+      "recap": [
+        "A multimeter measures voltage in parallel and current in series.",
+        "Energy demand is power multiplied by time, and the result is compared with the measured value.",
+        "A functional test checks the system against the requirements.",
+        "The test protocol records every test case and its result."
+      ],
+      "topics": [
+        "Electrical Measurements and Energy Demand Validation",
+        "Functional Testing and Measurement Protocols"
+      ],
+      "summary_de": "In dieser Lektion lernst du, Spannung und Strom mit dem Multimeter zu messen, den Energiebedarf zu berechnen und mit Messwerten zu vergleichen. Außerdem führst du Funktionstests durch und hältst sie im Prüfprotokoll fest. Eine typische Stolperfalle ist „successfully“ statt „successful“.",
+      "track_tasks": {
+        "FISI": "Explain how a technician measures the supply voltage of a network device and writes the result in a test protocol.",
+        "FIAE": "Describe a test case for a program that sends an alarm when a sensor value is above a threshold."
+      },
+      "related": [
+        {
+          "topic": "Electrical Measurements and Energy Demand Validation",
+          "keywords": "https://docs.google.com/document/d/1adgFM6ejVa6SrBx2W8wm8xjB2bi50GB-cEvrLcqnJVM/edit",
+          "minilesson": "https://docs.google.com/document/d/1n7SSD6N05HH_7g6zTQTQlMYbGYpDp4ULkJcu5VeHODc/edit",
+          "questions": "https://docs.google.com/document/d/1PAn1CRlgTkC7Ks8yRgLRCuLWqt_uNQB9DH8xPe7c0fM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b071286c01c3926aca99096"
+        },
+        {
+          "topic": "Functional Testing and Measurement Protocols",
+          "keywords": "https://docs.google.com/document/d/1CBDlS7-QJTmMYIfEkwx-OB_JGODD7ZNhyRDXHgWtiEc/edit",
+          "minilesson": "https://docs.google.com/document/d/1WeNtbqIFeFXX3Lh9M6UBx-rND46hU3Ha3w7B-gxJK1w/edit",
+          "questions": "https://docs.google.com/document/d/17eUsA2v_YeERAELpwetOO8PKAFSNbrrKGBbwJq8KQhA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0712ad23a22eb4eed7d50a"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Explaining a Device Process and Communication Buses",
+      "title_de": "Einen Geräteablauf erklären und Kommunikationsbusse",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain a device process in clear steps.",
+        "Students can describe I2C, SPI and UART and name the main difference between them.",
+        "Students can report the cause of a problem, the solution and the next step."
+      ],
+      "explanation": [
+        "At work, technicians often explain how a device or a process works. A clear explanation has a simple structure: first the purpose, then the steps in order, then the components and flows, and finally a problem or a result. Useful words are first, then, next, after that and finally. Example: the goal of the system is to protect the server room. First, the sensor measures the temperature. Then the controller compares the value. If it is too high, the system sends an email.",
+        "Inside a device, components often exchange data over a communication bus. A bus is a set of wires and rules for data exchange. Three buses are very common. I2C uses two wires: SDA for data and SCL for the clock signal. Many devices share the same two wires, and each device has its own device address. SPI uses four wires: MOSI, MISO, SCK and one chip select line for each device. SPI is fast. UART uses two wires, TX and RX, and no clock signal. TX of one device connects to RX of the other device, and both sides must use the same baud rate, for example 9600.",
+        "Older texts say master and slave. Newer documents often say controller and peripheral. The controller starts the communication and the peripheral answers.",
+        "Example: a weather station with an ESP32 reads a temperature sensor over I2C, saves the data on an SD card over SPI and receives the position from a GPS module over UART. A technician explains: the ESP32 is the controller, and it uses three buses because each device needs a different interface. If a bus does not work, the technician checks the wiring, the address and the baud rate.",
+        "Every explanation ends with a short report: what the cause was, what was done and what the next step is. This helps the team and the customer to understand the situation quickly."
+      ],
+      "key_terms": [
+        {
+          "term": "communication bus",
+          "de": "Kommunikationsbus, Datenbus",
+          "definition": "A set of wires and rules that devices use to exchange data.",
+          "example": "The sensor and the microcontroller exchange data over a communication bus."
+        },
+        {
+          "term": "I2C",
+          "de": "I2C",
+          "definition": "A bus with two wires, in which devices have addresses.",
+          "example": "Many sensors use I2C because it needs only two wires."
+        },
+        {
+          "term": "SPI",
+          "de": "SPI",
+          "definition": "A fast bus with four wires and a chip select line for each device.",
+          "example": "The SD card is connected over SPI."
+        },
+        {
+          "term": "UART",
+          "de": "UART, serielle Schnittstelle",
+          "definition": "A simple connection with two wires, TX and RX, and no clock signal.",
+          "example": "The GPS module sends its data over UART."
+        },
+        {
+          "term": "baud rate",
+          "de": "Baudrate",
+          "definition": "The speed of a serial connection.",
+          "example": "Both devices use a baud rate of 9600."
+        },
+        {
+          "term": "clock signal",
+          "de": "Taktsignal",
+          "definition": "A signal that tells the devices when to read each bit of data.",
+          "example": "The clock signal of the I2C bus runs on the SCL wire."
+        },
+        {
+          "term": "device address",
+          "de": "Geräteadresse",
+          "definition": "A number that identifies one device on a bus.",
+          "example": "The controller uses the device address to talk to the sensor."
+        },
+        {
+          "term": "chip select",
+          "de": "Chip-Select-Leitung, Chipauswahl",
+          "definition": "The line that chooses one device on an SPI bus.",
+          "example": "The controller pulls the chip select line low to talk to the SD card."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "scan the bus for devices",
+          "de": "den Bus nach Geräten absuchen"
+        },
+        {
+          "en": "check the device address",
+          "de": "die Geräteadresse prüfen"
+        },
+        {
+          "en": "match the baud rate",
+          "de": "die Baudrate anpassen"
+        },
+        {
+          "en": "wire the SPI pins",
+          "de": "die SPI-Pins verdrahten"
+        },
+        {
+          "en": "cross TX and RX lines",
+          "de": "die TX- und RX-Leitungen kreuzen"
+        },
+        {
+          "en": "explain a process clearly",
+          "de": "einen Ablauf verständlich erklären"
+        },
+        {
+          "en": "describe the process steps",
+          "de": "die Prozessschritte beschreiben"
+        },
+        {
+          "en": "summarize the main steps",
+          "de": "die wichtigsten Schritte zusammenfassen"
+        },
+        {
+          "en": "report the final result",
+          "de": "das Endergebnis melden"
+        }
+      ],
+      "dialogue": {
+        "setting": "The technician Paul reports to his team leader, Ms. Roth, about a weather station that sends no temperature values.",
+        "lines": [
+          {
+            "speaker": "Ms. Roth",
+            "en": "Paul, the weather station sends no temperature values. Can you explain what happens inside?",
+            "de": "Paul, die Wetterstation sendet keine Temperaturwerte. Können Sie erklären, was im Inneren passiert?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "Of course. First, the ESP32 asks the sensor for a value over I2C. Then it saves the value on the SD card over SPI.",
+            "de": "Natürlich. Zuerst fragt der ESP32 den Sensor über I2C nach einem Wert. Dann speichert er den Wert über SPI auf der SD-Karte."
+          },
+          {
+            "speaker": "Ms. Roth",
+            "en": "And where is the problem?",
+            "de": "Und wo liegt das Problem?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "I scanned the I2C bus, but it found no device. The address of the sensor was missing.",
+            "de": "Ich habe den I2C-Bus gescannt, aber er hat kein Gerät gefunden. Die Adresse des Sensors fehlte."
+          },
+          {
+            "speaker": "Ms. Roth",
+            "en": "What was the reason?",
+            "de": "Was war der Grund?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "One wire was loose. I fixed the wiring and scanned the bus again. Now the sensor answers with its address.",
+            "de": "Ein Kabel war lose. Ich habe die Verdrahtung repariert und den Bus erneut gescannt. Jetzt meldet sich der Sensor mit seiner Adresse."
+          },
+          {
+            "speaker": "Ms. Roth",
+            "en": "Good. Please summarize the result in your report.",
+            "de": "Gut. Bitte fassen Sie das Ergebnis in Ihrem Bericht zusammen."
+          },
+          {
+            "speaker": "Paul",
+            "en": "I will. The cause was a loose SDA wire. It is fixed, and the next step is a 24-hour test.",
+            "de": "Mache ich. Die Ursache war ein loses SDA-Kabel. Es ist behoben, und der nächste Schritt ist ein 24-Stunden-Test."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "First I explain you the process.",
+          "right": "First I will explain the process to you.",
+          "note_de": "„erklären“ steht mit Dativ, im Englischen sagt man „explain something to someone“. „explain you“ ist falsch."
+        },
+        {
+          "wrong": "I have a question to the baud rate.",
+          "right": "I have a question about the baud rate.",
+          "note_de": "„eine Frage zu“ heißt „a question about“. „to“ passt hier nicht."
+        },
+        {
+          "wrong": "I will make a short presentation about the process.",
+          "right": "I will give a short presentation about the process.",
+          "note_de": "„eine Präsentation halten“ heißt „give a presentation“, nicht „make“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "Which bus uses the two wires SDA and SCL?",
+              "options": {
+                "A": "SPI, which needs a chip select line per device",
+                "B": "I2C, which gives each device an address",
+                "C": "UART, which uses TX and RX without a clock",
+                "D": "Wi-Fi, which uses radio waves to connect"
+              },
+              "answer": "B",
+              "why": "SDA and SCL belong to I2C."
+            },
+            {
+              "q": "Two devices communicate over UART. What must be the same on both sides?",
+              "options": {
+                "A": "The baud rate of both devices",
+                "B": "The I2C address of both devices",
+                "C": "The chip select pin of both devices",
+                "D": "The color of the cables of both devices"
+              },
+              "answer": "A",
+              "why": "UART has no clock, so both sides must agree on the speed."
+            },
+            {
+              "q": "Why does an SPI device need a chip select line?",
+              "options": {
+                "A": "It supplies the device with electrical power",
+                "B": "It sets the speed of the clock signal",
+                "C": "It stores the address of the device",
+                "D": "The controller uses it to choose one device"
+              },
+              "answer": "D",
+              "why": "Chip select tells one peripheral that it should listen."
+            },
+            {
+              "q": "A UART connection between two boards does not work. Which is a typical wiring mistake?",
+              "options": {
+                "A": "Both boards use the same baud rate",
+                "B": "The ground wires of both boards are connected",
+                "C": "TX is connected to TX instead of to RX",
+                "D": "Both boards are switched on at the same time"
+              },
+              "answer": "C",
+              "why": "TX must go to RX, and RX must go to TX."
+            },
+            {
+              "q": "Which sentence is a good start for explaining a device process?",
+              "options": {
+                "A": "The system has many parts, and all of them are important",
+                "B": "It is difficult to say where the process begins",
+                "C": "The goal of this system is to protect the whole server room",
+                "D": "Many different devices exist in the world today"
+              },
+              "answer": "C",
+              "why": "A clear explanation starts with the purpose."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "I2C",
+            "SPI",
+            "UART",
+            "baud rate",
+            "device address",
+            "clock signal",
+            "chip select"
+          ],
+          "items": [
+            {
+              "text": "Many sensors share the same two wires of an ___ bus.",
+              "answer": "I2C"
+            },
+            {
+              "text": "A fast ___ connection needs one chip select line for each device.",
+              "answer": "SPI"
+            },
+            {
+              "text": "Both sides of a UART connection must use the same ___.",
+              "answer": "baud rate"
+            },
+            {
+              "text": "On an I2C bus, the controller uses the ___ to talk to one sensor.",
+              "answer": "device address"
+            },
+            {
+              "text": "A ___ tells the devices when to read each bit of data.",
+              "answer": "clock signal"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its description.",
+          "pairs": [
+            {
+              "left": "I2C",
+              "right": "two wires and a device address for each device"
+            },
+            {
+              "left": "SPI",
+              "right": "four wires and fast data transfer"
+            },
+            {
+              "left": "UART",
+              "right": "two wires and no clock line"
+            },
+            {
+              "left": "baud rate",
+              "right": "the speed of a serial connection"
+            },
+            {
+              "left": "chip select",
+              "right": "the line that chooses one SPI device"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "First ..., then ..., and finally ...",
+            "example": "First the sensor measures the value, then the controller decides, and finally the valve opens."
+          },
+          {
+            "phrase": "In my opinion, I2C is better when ... because ...",
+            "example": "In my opinion, I2C is better when many sensors share a bus because it needs only two wires."
+          },
+          {
+            "phrase": "The advantage of SPI is ..., but a disadvantage is ...",
+            "example": "The advantage of SPI is high speed, but a disadvantage is that it needs more wires."
+          },
+          {
+            "phrase": "I recommend that we check the wiring before ...",
+            "example": "I recommend that we check the wiring before we change the code."
+          }
+        ],
+        "questions": [
+          "Why is it important that technicians can explain a device process in simple words?",
+          "What are the advantages and disadvantages of I2C compared with SPI?",
+          "Which bus is best for a sensor that sends one value per minute, and why?",
+          "A colleague gives a very long and confusing explanation of a process. How could it be improved?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the difference between I2C, SPI and UART with a simple table?",
+        "How can I practice explaining a technical process in English?",
+        "What does a short problem report for a team leader look like?"
+      ],
+      "recap": [
+        "A clear explanation names the purpose, the steps in order, the components and the result.",
+        "I2C uses two wires and device addresses, SPI uses four wires and is fast, and UART uses TX and RX without a clock.",
+        "When a bus fails, a technician checks the wiring, the address and the baud rate.",
+        "A short report names the cause, the solution and the next step."
+      ],
+      "topics": [
+        "Explaining a Device Process",
+        "Communication Buses: I2C, SPI, and UART"
+      ],
+      "summary_de": "In dieser Lektion lernst du, einen Geräteablauf Schritt für Schritt zu erklären und die Busse I2C, SPI und UART zu unterscheiden. Am Ende berichtest du kurz über Ursache, Lösung und nächsten Schritt. Eine typische Stolperfalle ist „explain you“ statt „explain to you“.",
+      "track_tasks": {
+        "FISI": "Explain to a customer, step by step, how a smart sensor sends a measured value to a dashboard.",
+        "FIAE": "Describe how a program reads a sensor over I2C and prints the value over UART, and report one possible problem."
+      },
+      "related": [
+        {
+          "topic": "Explaining a Device Process",
+          "keywords": "https://docs.google.com/document/d/15RiTKygPKghf6AD0jf4JyIlDcPMtf8yBBx82Ij8EEZM/edit",
+          "minilesson": "https://docs.google.com/document/d/1l96rIU95-BF7viPVYK01RLvvVrSAwHRCCG8LRYHFhcI/edit",
+          "questions": "https://docs.google.com/document/d/1DSl2lciTjlh3ixSH-jtM4yqbCaYFeoJBjbLBNwiFJm8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0712d47e2a8b81abfbabef"
+        },
+        {
+          "topic": "Communication Buses: I2C, SPI, and UART",
+          "keywords": "https://docs.google.com/document/d/1zD5bM_Gk5SkYNayMD7p_NhpQ7AmwAxOKcrs26CJI46U/edit",
+          "minilesson": "https://docs.google.com/document/d/1G4Lx9jhQYgh0PQaC8st6l9a56tD4Q5BhgUSh3uR5rrc/edit",
+          "questions": "https://docs.google.com/document/d/123AYwNX9OYt1d5eN050eadLCo3CZywWM0NXE-9gdVZY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0712fc7e2a8b81abfbd898"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "In a cyber-physical system, which part reads values and sends commands?",
+      "options": {
+        "A": "The sensor reads commands and moves parts",
+        "B": "The actuator measures values and decides",
+        "C": "The controller reads values and sends commands",
+        "D": "The power supply compares values and decides"
+      },
+      "answer": "C",
+      "why": "The controller makes decisions; the sensor measures and the actuator acts."
+    },
+    {
+      "q": "A circuit has 6 V and a resistance of 3 Ω. What is the current?",
+      "options": {
+        "A": "The current is 2 amperes",
+        "B": "The current is 18 amperes",
+        "C": "The current is 9 A",
+        "D": "The current is 0.5 amperes"
+      },
+      "answer": "A",
+      "why": "Current = 6 V ÷ 3 Ω = 2 A."
+    },
+    {
+      "q": "What does an analog-to-digital converter do?",
+      "options": {
+        "A": "It changes a number into a movement",
+        "B": "It changes a signal into heat",
+        "C": "It changes a program into firmware",
+        "D": "It changes a voltage into a number"
+      },
+      "answer": "D",
+      "why": "The converter gives the microcontroller a number for a voltage."
+    },
+    {
+      "q": "Which part of an Arduino program runs once at the start?",
+      "options": {
+        "A": "The function called loop",
+        "B": "The function called setup",
+        "C": "The function called digitalRead",
+        "D": "The function called restart"
+      },
+      "answer": "B",
+      "why": "The setup function runs once; loop repeats."
+    },
+    {
+      "q": "How does MQTT send a value to many clients?",
+      "options": {
+        "A": "The device asks every single client one after another",
+        "B": "The broker measures it with its own sensor",
+        "C": "The device publishes it and the broker forwards it",
+        "D": "The clients publish it back to the sensor"
+      },
+      "answer": "C",
+      "why": "MQTT uses publish and subscribe with a broker."
+    },
+    {
+      "q": "Which document lists all parts of a planned system with their quantities?",
+      "options": {
+        "A": "The test protocol of the system",
+        "B": "The circuit diagram of the board",
+        "C": "The default password list",
+        "D": "The bill of materials"
+      },
+      "answer": "D",
+      "why": "A bill of materials lists parts and quantities."
+    },
+    {
+      "q": "A technician wants to measure the current of a sensor node. What must be done first?",
+      "options": {
+        "A": "Switch off the power and open the circuit",
+        "B": "Connect the meter in parallel with the node",
+        "C": "Set the meter to the resistance range",
+        "D": "Connect the meter across the power supply"
+      },
+      "answer": "A",
+      "why": "For a current measurement, the circuit is opened and the meter is placed in series."
+    },
+    {
+      "q": "A sensor node needs 4 W and runs for 6 hours. How much energy does it use?",
+      "options": {
+        "A": "It uses 10 watt-hours",
+        "B": "It uses 24 watt-hours",
+        "C": "It uses 0.67 watt-hours",
+        "D": "It uses 240 watt-hours"
+      },
+      "answer": "B",
+      "why": "Energy = 4 W × 6 h = 24 Wh."
+    },
+    {
+      "q": "Which bus has no clock line and uses TX and RX?",
+      "options": {
+        "A": "I2C, with an address for each device",
+        "B": "SPI, with a chip select line per device",
+        "C": "UART, with the same baud rate on both sides",
+        "D": "Wi-Fi, with a router and a radio connection to it"
+      },
+      "answer": "C",
+      "why": "UART is asynchronous and needs the same baud rate on both sides."
+    },
+    {
+      "q": "Which measure improves the security of a new IoT sensor?",
+      "options": {
+        "A": "Keep the default password so that the support team can help",
+        "B": "Connect it directly to the main office network",
+        "C": "Turn off all firmware updates for the device",
+        "D": "Change the default password and use a separate network"
+      },
+      "answer": "D",
+      "why": "A new password and network separation reduce the risk of attacks."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a smart device process to a customer",
+    "situation": "A customer has a smart temperature monitoring system in a server room. Give a two-minute explanation of how the system works and what was checked.",
+    "points": [
+      "Say what the system does and why it is useful.",
+      "Name the main components: sensor, controller, alarm or actuator and power supply.",
+      "Describe the process in order: input, process and output.",
+      "Explain how the data travels, for example over Wi-Fi with MQTT, and name one security measure.",
+      "Report one test result and the next step."
+    ],
+    "starters": [
+      "The goal of this system is to ...",
+      "First, the sensor ..., then the controller ...",
+      "To keep the data safe, we ...",
+      "The test showed that ..., and the next step is ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "cyber-physical system",
+      "de": "cyber-physisches System"
+    },
+    {
+      "term": "controller",
+      "de": "Steuerung, Regler"
+    },
+    {
+      "term": "feedback loop",
+      "de": "Rückkopplung, Regelkreis"
+    },
+    {
+      "term": "voltage",
+      "de": "Spannung"
+    },
+    {
+      "term": "current",
+      "de": "Strom, Stromstärke"
+    },
+    {
+      "term": "resistance",
+      "de": "Widerstand"
+    },
+    {
+      "term": "power",
+      "de": "Leistung"
+    },
+    {
+      "term": "Ohm’s law",
+      "de": "Ohmsches Gesetz"
+    },
+    {
+      "term": "short circuit",
+      "de": "Kurzschluss"
+    },
+    {
+      "term": "circuit diagram",
+      "de": "Schaltplan"
+    },
+    {
+      "term": "datasheet",
+      "de": "Datenblatt"
+    },
+    {
+      "term": "sensor",
+      "de": "Sensor, Messfühler"
+    },
+    {
+      "term": "actuator",
+      "de": "Aktor, Stellglied"
+    },
+    {
+      "term": "analog signal",
+      "de": "analoges Signal"
+    },
+    {
+      "term": "analog-to-digital converter",
+      "de": "Analog-Digital-Umsetzer, A/D-Wandler"
+    },
+    {
+      "term": "sampling rate",
+      "de": "Abtastrate"
+    },
+    {
+      "term": "microcontroller",
+      "de": "Mikrocontroller"
+    },
+    {
+      "term": "firmware",
+      "de": "Firmware"
+    },
+    {
+      "term": "GPIO pin",
+      "de": "GPIO-Pin"
+    },
+    {
+      "term": "pinout",
+      "de": "Pinbelegung"
+    },
+    {
+      "term": "IoT device",
+      "de": "IoT-Gerät"
+    },
+    {
+      "term": "broker",
+      "de": "Broker"
+    },
+    {
+      "term": "encryption",
+      "de": "Verschlüsselung"
+    },
+    {
+      "term": "requirement",
+      "de": "Anforderung"
+    },
+    {
+      "term": "commissioning",
+      "de": "Inbetriebnahme"
+    },
+    {
+      "term": "multimeter",
+      "de": "Multimeter, Vielfachmessgerät"
+    },
+    {
+      "term": "tolerance",
+      "de": "Toleranz"
+    },
+    {
+      "term": "test protocol",
+      "de": "Prüfprotokoll, Testprotokoll"
+    },
+    {
+      "term": "baud rate",
+      "de": "Baudrate"
+    },
+    {
+      "term": "communication bus",
+      "de": "Kommunikationsbus, Datenbus"
+    }
+  ],
+  "links": [
+    {
+      "title": "Arduino Documentation",
+      "url": "https://docs.arduino.cc/",
+      "note": "Official guides for boards, pins and simple programs; search for the digitalWrite reference."
+    },
+    {
+      "title": "MQTT.org",
+      "url": "https://mqtt.org/",
+      "note": "Official website with an introduction to the MQTT protocol."
+    },
+    {
+      "title": "BSI – Federal Office for Information Security",
+      "url": "https://www.bsi.bund.de/",
+      "note": "German authority for IT security; search for information on the security of IoT devices."
+    }
+  ],
+  "next_topics": [
+    "Industry 4.0 and industrial automation",
+    "Edge computing and IoT platforms",
+    "Programmable logic controllers (PLC)"
+  ]
+}

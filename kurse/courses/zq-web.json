@@ -1,0 +1,2754 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "zq-web",
+  "topic": "Web Development Basics",
+  "topic_de": "Grundlagen der Webentwicklung",
+  "lernfeld": "ZQ-WEB",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course introduces the basics of web development in simple English. You learn how an HTML page is built, how text, links, images and forms work, and how CSS controls the design. You also learn modern layouts, responsive design and accessibility.",
+    "goals": [
+      "Describe the structure of an HTML page and its main elements.",
+      "Explain how links, images and forms work.",
+      "Use CSS selectors, the box model, Flexbox and Grid in simple examples.",
+      "Explain responsive design and accessibility to colleagues and customers."
+    ],
+    "minutes": 88
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "HTML Document Structure",
+      "title_de": "Aufbau eines HTML-Dokuments",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what HTML is and what a browser does with it.",
+        "Students can name the main parts of a basic HTML page.",
+        "Students can write a simple page with a doctype, head and body."
+      ],
+      "explanation": [
+        "HTML stands for HyperText Markup Language. It is the basic language of every web page. HTML does not calculate anything. It describes the content of a page: headings, paragraphs, links, images and forms. A browser such as Chrome or Firefox reads the HTML file and shows it as a web page.",
+        "HTML uses elements. Most elements have an opening tag and a closing tag, for example `<p>` and `</p>`. The text between the tags is the content. Some elements can have attributes, which give extra information. In `<html lang=\"en\">`, the attribute `lang` tells the browser that the page is in English.",
+        "Every page has the same basic structure. The first line is `<!DOCTYPE html>`. It tells the browser to use modern HTML. Then comes the `<html>` element, which contains everything else. Inside it there are two parts: the `<head>` and the `<body>`. The head holds information about the page, such as the title in `<title>` and the character set in `<meta charset=\"utf-8\">`. The body holds everything that people see.",
+        "Elements can sit inside other elements. This is called nesting. A list contains list items, and a section contains headings and paragraphs. You must close the inner element before you close the outer element. A simple indentation makes the structure easy to read. Since HTML5, we also use meaningful elements such as `<header>`, `<main>` and `<footer>` to show the role of each part of the page.",
+        "Example: Lena works at a small company and has to create a first page for a new product. She creates a file called `index.html`, adds the doctype, a head with a title and a body with one heading and one paragraph. She opens the file in a browser and checks the result. If the page looks wrong, she looks for a missing closing tag first."
+      ],
+      "key_terms": [
+        {
+          "term": "HTML",
+          "de": "HTML (Auszeichnungssprache für Webseiten)",
+          "definition": "HTML is the standard language that describes the content and structure of a web page.",
+          "example": "We write the structure of the page in HTML."
+        },
+        {
+          "term": "tag",
+          "de": "Tag",
+          "definition": "A tag is a keyword in angle brackets that starts or ends an element.",
+          "example": "The closing tag is missing at the end of the paragraph."
+        },
+        {
+          "term": "element",
+          "de": "Element",
+          "definition": "An element is a complete part of a page, usually made of an opening tag, content and a closing tag.",
+          "example": "A heading is an element that shows a title."
+        },
+        {
+          "term": "attribute",
+          "de": "Attribut",
+          "definition": "An attribute adds extra information to an element and has a name and a value.",
+          "example": "The attribute lang tells the browser the language of the page."
+        },
+        {
+          "term": "doctype",
+          "de": "Doctype (Dokumenttyp-Angabe)",
+          "definition": "The doctype is the first line of an HTML file and tells the browser which HTML version to use.",
+          "example": "Without a doctype, some browsers show the page in an old mode."
+        },
+        {
+          "term": "head",
+          "de": "Head (Kopfbereich)",
+          "definition": "The head contains information about the page that visitors do not see directly, such as the title.",
+          "example": "The page title is stored in the head."
+        },
+        {
+          "term": "body",
+          "de": "Body (Dokumentkörper)",
+          "definition": "The body contains all content that is shown in the browser window.",
+          "example": "All text and images belong in the body."
+        },
+        {
+          "term": "nesting",
+          "de": "Verschachtelung",
+          "definition": "Nesting means that one element is placed inside another element.",
+          "example": "Correct nesting makes the code easier to read."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write a simple HTML page",
+          "de": "eine einfache HTML-Seite schreiben"
+        },
+        {
+          "en": "open the HTML file",
+          "de": "die HTML-Datei öffnen"
+        },
+        {
+          "en": "add a closing tag",
+          "de": "ein schließendes Tag ergänzen"
+        },
+        {
+          "en": "set the page language",
+          "de": "die Sprache der Seite festlegen"
+        },
+        {
+          "en": "save the file as index.html",
+          "de": "die Datei als index.html speichern"
+        },
+        {
+          "en": "check the code structure",
+          "de": "die Codestruktur prüfen"
+        },
+        {
+          "en": "indent nested elements correctly",
+          "de": "verschachtelte Elemente korrekt einrücken"
+        },
+        {
+          "en": "define the character set",
+          "de": "den Zeichensatz festlegen"
+        },
+        {
+          "en": "insert a page title",
+          "de": "einen Seitentitel einfügen"
+        },
+        {
+          "en": "find a missing tag",
+          "de": "ein fehlendes Tag finden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Lena, a new web assistant, asks her colleague Tom to check her first page.",
+        "lines": [
+          {
+            "speaker": "Lena",
+            "en": "Tom, my page is empty in the browser. What did I do wrong?",
+            "de": "Tom, meine Seite ist im Browser leer. Was habe ich falsch gemacht?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "Let me see the code. You wrote the text in the head, not in the body.",
+            "de": "Zeigen Sie mal den Code. Sie haben den Text in den Head geschrieben, nicht in den Body."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Oh, I thought the head was the top of the page.",
+            "de": "Oh, ich dachte, der Head wäre der obere Teil der Seite."
+          },
+          {
+            "speaker": "Tom",
+            "en": "No, the head only contains information such as the title. The body shows the content.",
+            "de": "Nein, der Head enthält nur Informationen wie den Titel. Der Body zeigt den Inhalt."
+          },
+          {
+            "speaker": "Lena",
+            "en": "I see. And is the first line, the doctype, really necessary?",
+            "de": "Verstehe. Und ist die erste Zeile, der Doctype, wirklich nötig?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "Yes. It tells the browser to use modern HTML. Please always add it.",
+            "de": "Ja. Er sagt dem Browser, dass er modernes HTML verwenden soll. Bitte fügen Sie ihn immer hinzu."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Okay, I moved the paragraph into the body. Now the text appears.",
+            "de": "Okay, ich habe den Absatz in den Body verschoben. Jetzt erscheint der Text."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Good. Next, add a title and the language attribute.",
+            "de": "Gut. Fügen Sie als Nächstes einen Titel und das Sprachattribut hinzu."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I become an empty page in the browser.",
+          "right": "I get an empty page in the browser.",
+          "note_de": "become heißt werden, nicht bekommen. Für bekommen sagt man get oder receive."
+        },
+        {
+          "wrong": "The actual version of the page is online.",
+          "right": "The current version of the page is online.",
+          "note_de": "actual ist ein falscher Freund: Es heißt tatsächlich. Aktuell heißt current."
+        },
+        {
+          "wrong": "Which tag I should use for the title?",
+          "right": "Which tag should I use for the title?",
+          "note_de": "In englischen Fragen steht das Hilfsverb vor dem Subjekt, anders als im deutschen Nebensatz."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a browser do with an HTML file?",
+              "options": {
+                "A": "It compiles the file into a program for the server.",
+                "B": "It sends the file to a printer without changes.",
+                "C": "It reads the file and shows it as a web page.",
+                "D": "It deletes the tags and keeps only the images."
+              },
+              "answer": "C",
+              "why": "A browser interprets HTML and displays the page."
+            },
+            {
+              "q": "Which line must come first in a modern HTML file?",
+              "options": {
+                "A": "The doctype line",
+                "B": "The closing body tag",
+                "C": "The title of the page",
+                "D": "The heading of the page"
+              },
+              "answer": "A",
+              "why": "The doctype tells the browser to use modern HTML."
+            },
+            {
+              "q": "Where does the visible page content belong?",
+              "options": {
+                "A": "In the head element at the top of the page",
+                "B": "In the doctype line of the file",
+                "C": "In the title of the page",
+                "D": "In the body element of the page"
+              },
+              "answer": "D",
+              "why": "Only the body is displayed in the browser window."
+            },
+            {
+              "q": "What is an attribute?",
+              "options": {
+                "A": "A second closing tag for an element",
+                "B": "Extra information inside a tag",
+                "C": "A comment that the browser ignores",
+                "D": "A part of the page that is never shown"
+              },
+              "answer": "B",
+              "why": "An attribute has a name and a value, such as lang=\"en\"."
+            },
+            {
+              "q": "What does correct nesting mean?",
+              "options": {
+                "A": "All elements are written together in one single line of code.",
+                "B": "The inner element is closed before the outer one.",
+                "C": "Each element is written without any closing tag.",
+                "D": "The outer element is closed before the inner one."
+              },
+              "answer": "B",
+              "why": "Elements must be closed in the reverse order in which they were opened."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "head",
+            "body",
+            "tag",
+            "attribute",
+            "doctype",
+            "link",
+            "form"
+          ],
+          "items": [
+            {
+              "text": "The first line of the file is the ___.",
+              "answer": "doctype"
+            },
+            {
+              "text": "The page title is stored in the ___.",
+              "answer": "head"
+            },
+            {
+              "text": "Text that visitors read belongs in the ___.",
+              "answer": "body"
+            },
+            {
+              "text": "In lang=\"en\", the word lang is an ___.",
+              "answer": "attribute"
+            },
+            {
+              "text": "Every opening ___ needs a closing tag in most cases.",
+              "answer": "tag"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "HTML is a programming language that does calculations.",
+              "answer": false,
+              "why": "HTML only describes content; it does not calculate."
+            },
+            {
+              "text": "The title element belongs in the head.",
+              "answer": true,
+              "why": "The title is information about the page, so it is stored in the head."
+            },
+            {
+              "text": "The browser shows the head content inside the page window.",
+              "answer": false,
+              "why": "The head content is mostly not shown in the page area."
+            },
+            {
+              "text": "An element can contain other elements.",
+              "answer": true,
+              "why": "This is called nesting."
+            },
+            {
+              "text": "The file index.html can only be opened with Chrome.",
+              "answer": false,
+              "why": "Every browser can open an HTML file."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "In simple words, HTML is ...",
+            "example": "In simple words, HTML is the language that describes the content of a web page."
+          },
+          {
+            "phrase": "In my opinion, ... is important because ...",
+            "example": "In my opinion, clean nesting is important because other people must read the code."
+          },
+          {
+            "phrase": "One advantage is that ..., but a disadvantage is that ...",
+            "example": "One advantage is that HTML is easy to learn, but a disadvantage is that it needs many tags."
+          },
+          {
+            "phrase": "I recommend that you ...",
+            "example": "I recommend that you add the doctype and the language attribute to every page."
+          }
+        ],
+        "questions": [
+          "Why is it useful to learn HTML, even if someone uses a website builder?",
+          "What are the advantages and disadvantages of writing HTML by hand?",
+          "How is a web page similar to a document in a word processor, and how is it different?",
+          "A colleague sends a page that is empty in the browser. What should the team check first?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a very small HTML page and explain every line?",
+        "What is the difference between an element and a tag?",
+        "What happens if I forget the doctype or a closing tag?"
+      ],
+      "recap": [
+        "HTML describes the content of a web page.",
+        "A page has a doctype, a head and a body.",
+        "Elements have tags and can have attributes.",
+        "Nesting means one element sits inside another."
+      ],
+      "topics": [
+        "HTML Document Structure"
+      ],
+      "summary_de": "HTML beschreibt Inhalt und Struktur einer Webseite. Jede Seite besteht aus Doctype, Head und Body, und Elemente werden mit Tags und Attributen aufgebaut. Typische Stolperfalle: Text im Head statt im Body oder ein vergessenes schließendes Tag.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how a browser gets an HTML file and shows it as a web page.",
+        "FIAE": "Describe the basic structure of an HTML page and name the role of the head and the body."
+      },
+      "related": [
+        {
+          "topic": "HTML Document Structure",
+          "keywords": "https://docs.google.com/document/d/10Qx7WnoBSffE8lastVlGLwheDE8Z-0qvNSV50gh7F70/edit",
+          "minilesson": "https://docs.google.com/document/d/1SxAnx3p2Sq9x2iwhuyjwv8OJ4cRkmgAdbLJwtbfqhn4/edit",
+          "questions": "https://docs.google.com/document/d/19FySiqQtYTnGBLhurU-7H_z8beXu88xQV_hLg1ISJX0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bde3c01c3926ac6f1713"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Text, Links and Images",
+      "title_de": "Text, Links und Bilder",
+      "minutes": 12,
+      "objectives": [
+        "Students can structure a page with headings, paragraphs and lists.",
+        "Students can create a link and explain the attribute href.",
+        "Students can add an image with a useful text alternative."
+      ],
+      "explanation": [
+        "Text is the most important content of most web pages. HTML gives text a structure. There are six levels of headings, from `<h1>` to `<h6>`. A page normally has one `<h1>` for the main title and smaller headings for the sections. A paragraph is written with `<p>`. Do not use a heading only to make text big, because headings show the structure of the page.",
+        "Lists group related items. An unordered list `<ul>` shows bullet points. An ordered list `<ol>` shows numbers and is good for steps. Each item is written with `<li>`. You can also mark important words: `<strong>` for strong importance and `<em>` for emphasis.",
+        "A hyperlink, or link, takes visitors to another page. It uses the anchor element `<a>` and the attribute `href`, for example `<a href=\"contact.html\">Contact</a>`. The text between the tags is the link text. An absolute URL, such as `https://www.example.com`, contains the full address. A relative path, such as `contact.html`, points to a file in the same project. Use clear link text. \"Download the price list\" is better than \"click here\".",
+        "Images are added with the `<img>` element. It has no closing tag. The attribute `src` gives the path to the image file, and the attribute `alt` gives a short description in words. If the image cannot load, the browser shows this description. Screen readers also read it aloud. Use width and height values, so the page does not jump while the image loads. Common formats are JPEG for photos, PNG for graphics with transparency and SVG for logos and icons.",
+        "Example: Marco is a web developer for a repair shop. He writes a heading for each service, a list of prices and a link to the contact page. He adds a photo of the shop with the description \"Technician repairs a laptop\". Then he tests every link in the browser, because a broken link makes a bad impression on customers."
+      ],
+      "key_terms": [
+        {
+          "term": "heading",
+          "de": "Überschrift",
+          "definition": "A heading is a title that introduces a section of a page.",
+          "example": "The h1 heading shows the main title of the page."
+        },
+        {
+          "term": "paragraph",
+          "de": "Absatz",
+          "definition": "A paragraph is a block of connected text.",
+          "example": "Each paragraph should explain one idea."
+        },
+        {
+          "term": "list item",
+          "de": "Listeneintrag",
+          "definition": "A list item is one entry in an ordered or unordered list.",
+          "example": "Every list item starts with the li tag."
+        },
+        {
+          "term": "hyperlink",
+          "de": "Hyperlink (Verknüpfung)",
+          "definition": "A hyperlink is a clickable element that leads to another page or file.",
+          "example": "The hyperlink opens the contact page."
+        },
+        {
+          "term": "href",
+          "de": "href (Linkziel-Attribut)",
+          "definition": "The href attribute contains the target address of a link.",
+          "example": "The href value is the address of the new page."
+        },
+        {
+          "term": "relative path",
+          "de": "relativer Pfad",
+          "definition": "A relative path describes where a file is, starting from the current file.",
+          "example": "We use a relative path for files inside the project."
+        },
+        {
+          "term": "alt text",
+          "de": "Alternativtext",
+          "definition": "Alt text is a short description of an image that is used when the image is not visible.",
+          "example": "The alt text says what the image shows."
+        },
+        {
+          "term": "src",
+          "de": "src (Quellangabe)",
+          "definition": "The src attribute gives the location of an image file.",
+          "example": "The src value points to the logo file."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "add a page heading",
+          "de": "der Seite eine Überschrift hinzufügen"
+        },
+        {
+          "en": "create a bulleted list",
+          "de": "eine Aufzählungsliste erstellen"
+        },
+        {
+          "en": "link to another page",
+          "de": "auf eine andere Seite verlinken"
+        },
+        {
+          "en": "test all links regularly",
+          "de": "alle Links regelmäßig testen"
+        },
+        {
+          "en": "fix a broken link",
+          "de": "einen defekten Link reparieren"
+        },
+        {
+          "en": "insert an image file",
+          "de": "eine Bilddatei einfügen"
+        },
+        {
+          "en": "write a useful image description",
+          "de": "eine sinnvolle Bildbeschreibung schreiben"
+        },
+        {
+          "en": "compress large photos",
+          "de": "große Fotos komprimieren"
+        },
+        {
+          "en": "open links in new tabs",
+          "de": "Links in neuen Tabs öffnen"
+        },
+        {
+          "en": "choose clear link text",
+          "de": "einen aussagekräftigen Linktext wählen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Marco and his team lead Sara review a new service page for a repair shop.",
+        "lines": [
+          {
+            "speaker": "Sara",
+            "en": "Marco, the page looks good, but I clicked on the repair link and got an error.",
+            "de": "Marco, die Seite sieht gut aus, aber ich habe auf den Reparatur-Link geklickt und eine Fehlermeldung bekommen."
+          },
+          {
+            "speaker": "Marco",
+            "en": "Let me check the href. Oh, I wrote repairs.html, but the file is called repair.html.",
+            "de": "Ich prüfe das href. Oh, ich habe repairs.html geschrieben, aber die Datei heißt repair.html."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Please fix it. Also, the link text says click here. That is not very helpful.",
+            "de": "Bitte korrigieren Sie das. Außerdem lautet der Linktext „hier klicken“. Das ist nicht besonders hilfreich."
+          },
+          {
+            "speaker": "Marco",
+            "en": "You are right. I will change it to View our repair services.",
+            "de": "Sie haben recht. Ich ändere ihn in „Unsere Reparaturleistungen ansehen“."
+          },
+          {
+            "speaker": "Sara",
+            "en": "And what about the photo at the top? The alt text is empty.",
+            "de": "Und was ist mit dem Foto oben? Der Alternativtext ist leer."
+          },
+          {
+            "speaker": "Marco",
+            "en": "I forgot it. I will write: Technician repairs a laptop.",
+            "de": "Das habe ich vergessen. Ich schreibe: „Techniker repariert einen Laptop“."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Great. Is the image file very large? The page loads slowly.",
+            "de": "Super. Ist die Bilddatei sehr groß? Die Seite lädt langsam."
+          },
+          {
+            "speaker": "Marco",
+            "en": "Yes, it is five megabytes. I will compress it and set a width and a height.",
+            "de": "Ja, sie hat fünf Megabyte. Ich komprimiere sie und lege Breite und Höhe fest."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I will make a screenshot of the page.",
+          "right": "I will take a screenshot of the page.",
+          "note_de": "Im Englischen sagt man take a screenshot, nicht make. Das ist eine typische Wortwahl-Falle."
+        },
+        {
+          "wrong": "Click at the link to open the page.",
+          "right": "Click the link to open the page.",
+          "note_de": "Nach click steht kein at. Man sagt click the link oder click on the link."
+        },
+        {
+          "wrong": "The page needs a lot of informations.",
+          "right": "The page needs a lot of information.",
+          "note_de": "information ist nicht zählbar und hat keine Mehrzahl, anders als das deutsche Informationen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which element creates a link?",
+              "options": {
+                "A": "The p element with a src attribute",
+                "B": "The li element with an alt attribute",
+                "C": "The h1 element with a lang attribute",
+                "D": "The a element with an href attribute"
+              },
+              "answer": "D",
+              "why": "The anchor element a uses href to point to the target."
+            },
+            {
+              "q": "What does the alt attribute of an image do?",
+              "options": {
+                "A": "It describes the image in words.",
+                "B": "It sets the size of the image file.",
+                "C": "It names the folder of the image.",
+                "D": "It changes the colour of the image."
+              },
+              "answer": "A",
+              "why": "Alt text is used by screen readers and when the image does not load."
+            },
+            {
+              "q": "Which list is best for a set of numbered steps?",
+              "options": {
+                "A": "An unordered list with the ul element",
+                "B": "A paragraph with the p element",
+                "C": "An ordered list with the ol element",
+                "D": "A heading with the h2 element"
+              },
+              "answer": "C",
+              "why": "An ordered list shows numbers and keeps the order of the steps."
+            },
+            {
+              "q": "Why is click here a weak link text?",
+              "options": {
+                "A": "It is too long for a browser to show.",
+                "B": "It cannot be used without an image.",
+                "C": "It only works with absolute addresses.",
+                "D": "It does not say where the link goes."
+              },
+              "answer": "D",
+              "why": "Clear link text tells people and screen readers the target."
+            },
+            {
+              "q": "What is a relative path?",
+              "options": {
+                "A": "The location of a file seen from the current file",
+                "B": "The full web address with https at the start of the URL",
+                "C": "The size of an image in pixels",
+                "D": "The name of the web server"
+              },
+              "answer": "A",
+              "why": "A relative path such as contact.html starts from the current file."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "href",
+            "src",
+            "alt",
+            "heading",
+            "paragraph",
+            "link text",
+            "list"
+          ],
+          "items": [
+            {
+              "text": "The ___ attribute contains the address of the link target.",
+              "answer": "href"
+            },
+            {
+              "text": "The ___ attribute of an image gives the path to the file.",
+              "answer": "src"
+            },
+            {
+              "text": "The ___ text describes the image for screen readers.",
+              "answer": "alt"
+            },
+            {
+              "text": "Use an h1 ___ for the main title of the page.",
+              "answer": "heading"
+            },
+            {
+              "text": "A ___ is a block of connected text and uses the p tag.",
+              "answer": "paragraph"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "The img element needs a closing tag.",
+              "answer": false,
+              "why": "The img element has no closing tag."
+            },
+            {
+              "text": "A page normally has one h1 heading.",
+              "answer": true,
+              "why": "The h1 is the main title, and smaller headings structure the sections."
+            },
+            {
+              "text": "An absolute URL contains the full web address.",
+              "answer": true,
+              "why": "It starts with https and includes the domain."
+            },
+            {
+              "text": "It is good practice to use h1 only to make text big.",
+              "answer": false,
+              "why": "Headings show structure; size is set with CSS."
+            },
+            {
+              "text": "Photos are usually saved as SVG files.",
+              "answer": false,
+              "why": "Photos are usually JPEG; SVG is for logos and icons."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A hyperlink is something that ...",
+            "example": "A hyperlink is something that takes visitors to another page."
+          },
+          {
+            "phrase": "I think clear link text is better because ...",
+            "example": "I think clear link text is better because people know where the link goes."
+          },
+          {
+            "phrase": "The advantage of small images is ..., but the disadvantage is ...",
+            "example": "The advantage of small images is fast loading, but the disadvantage is lower quality."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we test every link before the page goes online."
+          }
+        ],
+        "questions": [
+          "Why do some web pages feel easier to read than others?",
+          "What are the advantages and disadvantages of using many images on a company website?",
+          "Which is better for a customer, a short page or a long page with many headings?",
+          "A customer says that a link on the site does not work. What should the support team do?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me examples of good and bad link text?",
+        "When should I use a relative path and when an absolute URL?",
+        "How big should an image file be for a web page?"
+      ],
+      "recap": [
+        "Headings, paragraphs and lists give text a clear structure.",
+        "The a element with href creates a link.",
+        "The img element needs src and alt.",
+        "Test links and compress images before a page goes online."
+      ],
+      "topics": [
+        "Text, Links and Images"
+      ],
+      "summary_de": "Überschriften, Absätze und Listen strukturieren Text; Links entstehen mit dem a-Element und dem Attribut href, Bilder mit img, src und alt. Typische Stolperfalle: ein falscher Dateipfad im Link oder ein fehlender Alternativtext.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why a link to a file on the server shows an error and how to find the problem.",
+        "FIAE": "Describe how to add a link and an image with a good alt text to a page."
+      },
+      "related": [
+        {
+          "topic": "Text, Links and Images",
+          "keywords": "https://docs.google.com/document/d/1qF825mBEo9oPm9XxSin_9H1a0iV0Bqx1Rf8wX88sGcI/edit",
+          "minilesson": "https://docs.google.com/document/d/1AeK_sgKCQ7Wtia-PmKstQnXim_VnExRZ6lCKshJNlIY/edit",
+          "questions": "https://docs.google.com/document/d/1dddwb6pTcUr9d115r3VTHgsga7rrGXA8A39GEMYJ-Cw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07be0962d62f85b82a6a45"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Forms",
+      "title_de": "Formulare",
+      "minutes": 13,
+      "objectives": [
+        "Students can describe the purpose of a web form and its main parts.",
+        "Students can build a simple form with labels, input fields and a submit button.",
+        "Students can explain how validation helps users and the server."
+      ],
+      "explanation": [
+        "A form lets visitors send information to a website. Typical examples are a contact form, a login page or an online order. The form element `<form>` surrounds all fields. Its attribute `action` says where the data goes, and the attribute `method` says how it is sent. The method `GET` puts the data in the address. The method `POST` sends the data in the body of the request and is used for logins and orders.",
+        "Most fields use the `<input>` element. The attribute `type` decides what kind of field it is: `text`, `email`, `password`, `number`, `checkbox`, `radio` or `date`. A `<textarea>` is for longer text. A `<select>` element with `<option>` items creates a dropdown menu. Each field needs a `name`, because the server uses the name to find the value.",
+        "Every field needs a label. The `<label>` element tells people what to enter. When it is connected with the field by `for` and `id`, a click on the label selects the field. This also helps screen readers. A placeholder is a light hint inside the field, but it does not replace a label, because it disappears when people start typing.",
+        "The form ends with a button. A `<button type=\"submit\">` sends the form. Validation checks the input. The attribute `required` means that the field cannot be empty. The type `email` checks for an address format. Browser validation is helpful, but it is not enough for security. The server must check all data again, because users can change data before it is sent.",
+        "Example: Aisha builds a contact form for a small hotel. It has fields for name, email address and message, a required checkbox for the privacy policy and a submit button. After testing, she shows the clear error messages to her colleague, who then tries to send the form with an empty field."
+      ],
+      "key_terms": [
+        {
+          "term": "form",
+          "de": "Formular",
+          "definition": "A form is a part of a page where users can enter data and send it to a server.",
+          "example": "The form collects name and email address."
+        },
+        {
+          "term": "input field",
+          "de": "Eingabefeld",
+          "definition": "An input field is a box in which users type or choose a value.",
+          "example": "The input field for the email address is required."
+        },
+        {
+          "term": "label",
+          "de": "Beschriftung (Label)",
+          "definition": "A label is the text that tells users what a field is for.",
+          "example": "Each label is linked to its field with for and id."
+        },
+        {
+          "term": "checkbox",
+          "de": "Kontrollkästchen (Checkbox)",
+          "definition": "A checkbox is a small box that users can turn on or off.",
+          "example": "Users must tick the checkbox to accept the terms."
+        },
+        {
+          "term": "radio button",
+          "de": "Optionsfeld (Radiobutton)",
+          "definition": "A radio button lets users choose exactly one option from a group.",
+          "example": "The radio button group offers three delivery options."
+        },
+        {
+          "term": "dropdown menu",
+          "de": "Dropdown-Menü (Auswahlliste)",
+          "definition": "A dropdown menu is a list from which users choose one entry.",
+          "example": "The dropdown menu shows all available countries."
+        },
+        {
+          "term": "placeholder",
+          "de": "Platzhalter",
+          "definition": "A placeholder is a light hint text that is shown in an empty field.",
+          "example": "The placeholder shows an example address."
+        },
+        {
+          "term": "validation",
+          "de": "Validierung (Eingabeprüfung)",
+          "definition": "Validation checks whether the entered data has the correct format.",
+          "example": "Validation shows an error if the email address is incomplete."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "build a contact form",
+          "de": "ein Kontaktformular erstellen"
+        },
+        {
+          "en": "send the form data",
+          "de": "die Formulardaten absenden"
+        },
+        {
+          "en": "fill in a required field",
+          "de": "ein Pflichtfeld ausfüllen"
+        },
+        {
+          "en": "link label and field",
+          "de": "Label und Feld miteinander verbinden"
+        },
+        {
+          "en": "choose the input type",
+          "de": "den Eingabetyp wählen"
+        },
+        {
+          "en": "show a clear error message",
+          "de": "eine verständliche Fehlermeldung anzeigen"
+        },
+        {
+          "en": "validate the user input",
+          "de": "die Benutzereingabe prüfen"
+        },
+        {
+          "en": "click the submit button",
+          "de": "auf die Schaltfläche zum Absenden klicken"
+        },
+        {
+          "en": "protect personal data",
+          "de": "personenbezogene Daten schützen"
+        },
+        {
+          "en": "accept the privacy policy",
+          "de": "die Datenschutzerklärung akzeptieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Aisha and the hotel manager Mr. Brandt test the new contact form together.",
+        "lines": [
+          {
+            "speaker": "Brandt",
+            "en": "Aisha, I tried the form, but nothing happened when I clicked the button.",
+            "de": "Aisha, ich habe das Formular ausprobiert, aber nichts passierte, als ich auf den Button klickte."
+          },
+          {
+            "speaker": "Aisha",
+            "en": "Did you fill in all the fields? The email field is required.",
+            "de": "Haben Sie alle Felder ausgefüllt? Das E-Mail-Feld ist ein Pflichtfeld."
+          },
+          {
+            "speaker": "Brandt",
+            "en": "I left it empty. But there was no message.",
+            "de": "Ich habe es leer gelassen. Aber es gab keine Meldung."
+          },
+          {
+            "speaker": "Aisha",
+            "en": "Then the validation message is missing. I will add a clear error message next to the field.",
+            "de": "Dann fehlt die Validierungsmeldung. Ich füge neben dem Feld eine verständliche Fehlermeldung hinzu."
+          },
+          {
+            "speaker": "Brandt",
+            "en": "Good. Also, the grey text in the name field disappears when I type. How can people remember the field?",
+            "de": "Gut. Außerdem verschwindet der graue Text im Namensfeld, wenn ich tippe. Wie sollen sich die Leute an das Feld erinnern?"
+          },
+          {
+            "speaker": "Aisha",
+            "en": "That is the placeholder. You are right, a visible label is better. I will add it.",
+            "de": "Das ist der Platzhalter. Sie haben recht, ein sichtbares Label ist besser. Ich füge es hinzu."
+          },
+          {
+            "speaker": "Brandt",
+            "en": "Is it safe to send guest data through this form?",
+            "de": "Ist es sicher, Gästedaten über dieses Formular zu senden?"
+          },
+          {
+            "speaker": "Aisha",
+            "en": "We use the POST method and an encrypted connection. The server also checks the data again.",
+            "de": "Wir verwenden die POST-Methode und eine verschlüsselte Verbindung. Der Server prüft die Daten außerdem noch einmal."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The form controls if the email is correct.",
+          "right": "The form checks if the email is correct.",
+          "note_de": "to control heißt steuern oder regeln. Für prüfen sagt man to check, wie bei kontrollieren."
+        },
+        {
+          "wrong": "I want to become a confirmation email.",
+          "right": "I want to get a confirmation email.",
+          "note_de": "become heißt werden. Für bekommen verwendet man get oder receive."
+        },
+        {
+          "wrong": "He explained me the form.",
+          "right": "He explained the form to me.",
+          "note_de": "Nach explain steht die Person mit to. Im Deutschen sagt man dagegen erklärte mir."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which attribute connects a label with an input field?",
+              "options": {
+                "A": "The href attribute of the label",
+                "B": "The for attribute of the label",
+                "C": "The src attribute of the field",
+                "D": "The alt attribute of the field"
+              },
+              "answer": "B",
+              "why": "The value of for must match the id of the field."
+            },
+            {
+              "q": "When is the POST method a good choice?",
+              "options": {
+                "A": "When the form only shows a fixed image",
+                "B": "When the data must appear in the address",
+                "C": "When the form sends a password or an order",
+                "D": "When the form has no input fields at all"
+              },
+              "answer": "C",
+              "why": "POST sends data in the request body, not in the address."
+            },
+            {
+              "q": "What does the required attribute do?",
+              "options": {
+                "A": "It stops the form if the field is empty.",
+                "B": "It hides the field from the page until it is needed.",
+                "C": "It changes the colour of the label.",
+                "D": "It saves the entry in the browser."
+              },
+              "answer": "A",
+              "why": "A required field must be filled in before the form can be sent."
+            },
+            {
+              "q": "Why must the server check the data again?",
+              "options": {
+                "A": "Browsers can never show error messages.",
+                "B": "Servers cannot save data without a check.",
+                "C": "HTML forms cannot send any text.",
+                "D": "Users can change data before it is sent."
+              },
+              "answer": "D",
+              "why": "Browser validation can be bypassed, so server validation is necessary."
+            },
+            {
+              "q": "Which control lets users choose exactly one option from a small group?",
+              "options": {
+                "A": "A single checkbox",
+                "B": "A text area",
+                "C": "A group of radio buttons",
+                "D": "A submit button"
+              },
+              "answer": "C",
+              "why": "Radio buttons with the same name allow only one choice."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "label",
+            "placeholder",
+            "method",
+            "required",
+            "submit",
+            "checkbox",
+            "textarea"
+          ],
+          "items": [
+            {
+              "text": "The ___ attribute of a form says how the data is sent.",
+              "answer": "method"
+            },
+            {
+              "text": "A ___ field cannot stay empty.",
+              "answer": "required"
+            },
+            {
+              "text": "A visible ___ tells users what to enter.",
+              "answer": "label"
+            },
+            {
+              "text": "A ___ is a light hint that disappears when users type.",
+              "answer": "placeholder"
+            },
+            {
+              "text": "The ___ button sends the form to the server.",
+              "answer": "submit"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match the English term with the German term.",
+          "pairs": [
+            {
+              "left": "input field",
+              "right": "Eingabefeld"
+            },
+            {
+              "left": "dropdown menu",
+              "right": "Auswahlliste"
+            },
+            {
+              "left": "error message",
+              "right": "Fehlermeldung"
+            },
+            {
+              "left": "required field",
+              "right": "Pflichtfeld"
+            },
+            {
+              "left": "privacy policy",
+              "right": "Datenschutzerklärung"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A form is a page element that ...",
+            "example": "A form is a page element that collects data from visitors."
+          },
+          {
+            "phrase": "In my opinion, a label is better than a placeholder because ...",
+            "example": "In my opinion, a label is better than a placeholder because it stays visible."
+          },
+          {
+            "phrase": "The advantage of validation is ..., but the disadvantage is ...",
+            "example": "The advantage of validation is fewer errors, but the disadvantage is more work for developers."
+          },
+          {
+            "phrase": "I recommend that we ...",
+            "example": "I recommend that we also check the data on the server."
+          }
+        ],
+        "questions": [
+          "Why do some people stop filling in a long online form?",
+          "What are the advantages and disadvantages of asking for many details in a contact form?",
+          "Which is better for a customer, a login with a password or a login by email link?",
+          "A hotel gets many empty messages through its form. What could the team change?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a small form with an email field and a submit button?",
+        "What is the difference between GET and POST?",
+        "Why is browser validation not enough for security?"
+      ],
+      "recap": [
+        "A form collects data with input fields, labels and a submit button.",
+        "The method says how the data is sent.",
+        "A label is better than a placeholder.",
+        "Validation must happen in the browser and on the server."
+      ],
+      "topics": [
+        "Forms"
+      ],
+      "summary_de": "Ein Formular besteht aus dem form-Element, Eingabefeldern, Labels und einem Absende-Button; die Methode GET oder POST legt fest, wie die Daten gesendet werden. Typische Stolperfalle: Ein Platzhalter ersetzt kein Label, und die Prüfung im Browser ersetzt keine Prüfung auf dem Server.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why a form should use an encrypted connection and the POST method.",
+        "FIAE": "Describe how you would build and validate a login form with an email field and a password field."
+      },
+      "related": [
+        {
+          "topic": "Forms",
+          "keywords": "https://docs.google.com/document/d/14K6kiLxmXEL6axJ9_b53jSiUCLpuirIXQF6y6wEza3k/edit",
+          "minilesson": "https://docs.google.com/document/d/1rsJSP2lrv25eeESQbSrES5t2R_xs6rZZz9AGWzpZJ1w/edit",
+          "questions": "https://docs.google.com/document/d/1e5kyookgskqK28NbXLyFblfWps9ruQa-FHKK9zNaIqk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c1ed1d4128231c9ce6d9"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "CSS Selectors and the Box Model",
+      "title_de": "CSS-Selektoren und das Box-Modell",
+      "minutes": 13,
+      "objectives": [
+        "Students can write a CSS rule with a selector, a property and a value.",
+        "Students can explain the difference between a class and an ID selector.",
+        "Students can describe the four layers of the box model."
+      ],
+      "explanation": [
+        "HTML describes the content of a page. CSS, or Cascading Style Sheets, describes how the page looks: colors, fonts, spacing and more. CSS is usually written in a separate file, such as `style.css`, which is linked in the head with `<link rel=\"stylesheet\" href=\"style.css\">`. This keeps the content and the design apart, so a team can change the design without touching the text.",
+        "A CSS rule has two parts. The selector says which elements are changed. The declaration block, in curly brackets, says how. Each declaration has a property and a value: `p { color: blue; }` makes all paragraphs blue. An element selector such as `p` chooses all elements of one type. A class selector such as `.note` chooses all elements with `class=\"note\"`. An ID selector such as `#menu` chooses the one element with `id=\"menu\"`. An ID must be used only once on a page, but a class can be used many times.",
+        "When two rules fit the same element, the browser must decide. The more specific rule wins: an ID is stronger than a class, and a class is stronger than an element. If both rules are equally specific, the later rule wins. This is the \"cascade\". Avoid the keyword `!important`, because it makes the code hard to maintain.",
+        "Every element on a page is a rectangular box. The box model has four layers, from inside to outside: the content, the padding, the border and the margin. Padding is the space between the content and the border. The border is a line around the padding. The margin is the space outside the border, between this box and other boxes. With `box-sizing: border-box;` the width includes padding and border, so calculations are easier.",
+        "Example: Jonas has to make a product page look like the company logo. He chooses a class called `.price` for all prices, sets the color and the font size, and adds `padding: 8px;` and `margin-bottom: 16px;`. With the developer tools of the browser, he checks the box of each element and sees which rule is active."
+      ],
+      "key_terms": [
+        {
+          "term": "CSS",
+          "de": "CSS (Formatvorlagen für Webseiten)",
+          "definition": "CSS is a language that controls the design and layout of HTML elements.",
+          "example": "CSS defines the colors and fonts of the page."
+        },
+        {
+          "term": "selector",
+          "de": "Selektor",
+          "definition": "A selector chooses the HTML elements to which a CSS rule applies.",
+          "example": "The selector p chooses all paragraphs."
+        },
+        {
+          "term": "property",
+          "de": "Eigenschaft",
+          "definition": "A property is the aspect of an element that is changed, such as color or width.",
+          "example": "The property font-size changes the text size."
+        },
+        {
+          "term": "declaration",
+          "de": "Deklaration",
+          "definition": "A declaration is a pair of a property and a value inside a CSS rule.",
+          "example": "Each declaration ends with a semicolon."
+        },
+        {
+          "term": "class",
+          "de": "Klasse",
+          "definition": "A class is a name that can be given to many elements, so one rule can style them all.",
+          "example": "The class note is used on three paragraphs."
+        },
+        {
+          "term": "ID",
+          "de": "ID (eindeutige Kennung)",
+          "definition": "An ID is a unique name for exactly one element on a page.",
+          "example": "The ID menu belongs to the navigation bar."
+        },
+        {
+          "term": "box model",
+          "de": "Box-Modell",
+          "definition": "The box model describes how each element is made of content, padding, border and margin.",
+          "example": "The box model explains the extra space around a button."
+        },
+        {
+          "term": "padding",
+          "de": "Innenabstand (Padding)",
+          "definition": "Padding is the space between the content of an element and its border.",
+          "example": "More padding makes the button easier to click."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "link an external stylesheet",
+          "de": "ein externes Stylesheet einbinden"
+        },
+        {
+          "en": "write a CSS rule",
+          "de": "eine CSS-Regel schreiben"
+        },
+        {
+          "en": "change the font size",
+          "de": "die Schriftgröße ändern"
+        },
+        {
+          "en": "select elements by class",
+          "de": "Elemente über die Klasse auswählen"
+        },
+        {
+          "en": "override an existing style",
+          "de": "eine bestehende Formatierung überschreiben"
+        },
+        {
+          "en": "add space around elements",
+          "de": "Abstand um Elemente herum hinzufügen"
+        },
+        {
+          "en": "set a border width",
+          "de": "eine Rahmenbreite festlegen"
+        },
+        {
+          "en": "inspect an element in DevTools",
+          "de": "ein Element in den DevTools untersuchen"
+        },
+        {
+          "en": "avoid duplicate style rules",
+          "de": "doppelte Stilregeln vermeiden"
+        },
+        {
+          "en": "keep the design consistent",
+          "de": "das Design einheitlich halten"
+        }
+      ],
+      "dialogue": {
+        "setting": "Jonas asks his colleague Priya why a button looks different from the others.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "Priya, one button has a green background, but I did not set that color. Why?",
+            "de": "Priya, ein Button hat einen grünen Hintergrund, aber ich habe diese Farbe nicht festgelegt. Warum?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "Let us open the developer tools. Here, an ID rule sets the color to green.",
+            "de": "Öffnen wir die Entwicklertools. Hier legt eine ID-Regel die Farbe auf Grün fest."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "But my class rule says blue. Why does the ID win?",
+            "de": "Aber meine Klassenregel sagt Blau. Warum gewinnt die ID?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "An ID is more specific than a class, so the browser uses the ID rule.",
+            "de": "Eine ID ist spezifischer als eine Klasse, daher verwendet der Browser die ID-Regel."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "I see. Should I add important to my rule?",
+            "de": "Ich verstehe. Soll ich meiner Regel important hinzufügen?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "I would not. It makes the code difficult to change later. Better remove the old ID rule.",
+            "de": "Das würde ich nicht tun. Es macht den Code später schwer änderbar. Besser entfernen Sie die alte ID-Regel."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Okay. And the button is too close to the text. Is that the margin?",
+            "de": "Okay. Und der Button ist zu nah am Text. Ist das der Außenabstand?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "Yes. Add a bottom margin of sixteen pixels, and use padding for the space inside the button.",
+            "de": "Ja. Fügen Sie einen unteren Außenabstand von sechzehn Pixeln hinzu und nutzen Sie Padding für den Platz im Button."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The actual style is too small.",
+          "right": "The current style is too small.",
+          "note_de": "actual bedeutet tatsächlich, nicht aktuell. Für aktuell sagt man current."
+        },
+        {
+          "wrong": "I have changed the color since two hours.",
+          "right": "I have been changing the color for two hours.",
+          "note_de": "Für eine Zeitspanne steht for, nicht since. Since nennt den Startzeitpunkt, und die Handlung dauert noch an."
+        },
+        {
+          "wrong": "The class is more specific as the element.",
+          "right": "The class is more specific than the element.",
+          "note_de": "Nach einem Komparativ steht than, nicht as. Im Deutschen heißt es dagegen als."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does the selector .note choose?",
+              "options": {
+                "A": "The one single element with the ID note",
+                "B": "All elements with the class note",
+                "C": "All paragraphs on the page",
+                "D": "The first element in the body"
+              },
+              "answer": "B",
+              "why": "A dot before a name marks a class selector."
+            },
+            {
+              "q": "Which layer of the box model is outside the border?",
+              "options": {
+                "A": "The padding inside the element",
+                "B": "The content of the element",
+                "C": "The margin around the element",
+                "D": "The class of the element"
+              },
+              "answer": "C",
+              "why": "From inside to outside: content, padding, border, margin."
+            },
+            {
+              "q": "What happens when an ID rule and a class rule conflict?",
+              "options": {
+                "A": "The ID rule wins because it is more specific.",
+                "B": "The class rule wins because it is shorter and was written first.",
+                "C": "The browser shows an error message.",
+                "D": "The browser ignores both rules."
+              },
+              "answer": "A",
+              "why": "An ID selector is stronger than a class selector."
+            },
+            {
+              "q": "Why do developers keep CSS in a separate file?",
+              "options": {
+                "A": "Browsers cannot read CSS inside HTML files.",
+                "B": "Separate files make pages load faster in every case.",
+                "C": "HTML files can only contain text and no tags.",
+                "D": "The design can change without touching the content."
+              },
+              "answer": "D",
+              "why": "Separating design and content makes maintenance easier."
+            },
+            {
+              "q": "What does box-sizing: border-box do?",
+              "options": {
+                "A": "It removes the border from all elements on the page.",
+                "B": "It includes padding and border in the width.",
+                "C": "It adds a new margin to each element.",
+                "D": "It changes the font of the content."
+              },
+              "answer": "B",
+              "why": "With border-box, the set width is the total width of the box."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "selector",
+            "property",
+            "declaration",
+            "padding",
+            "margin",
+            "class",
+            "ID"
+          ],
+          "items": [
+            {
+              "text": "The ___ chooses which elements a rule changes.",
+              "answer": "selector"
+            },
+            {
+              "text": "In color: blue, the word color is the ___.",
+              "answer": "property"
+            },
+            {
+              "text": "The space inside an element, next to the content, is called ___.",
+              "answer": "padding"
+            },
+            {
+              "text": "A ___ can be used on many elements, but an ID only once.",
+              "answer": "class"
+            },
+            {
+              "text": "The space outside the border is the ___.",
+              "answer": "margin"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "A CSS file is normally linked in the head of the HTML page.",
+              "answer": true,
+              "why": "The link element in the head loads the stylesheet."
+            },
+            {
+              "text": "An ID can be used on five elements of the same page.",
+              "answer": false,
+              "why": "An ID must be unique on a page."
+            },
+            {
+              "text": "The element selector p chooses all paragraphs.",
+              "answer": true,
+              "why": "An element selector matches all elements of that type."
+            },
+            {
+              "text": "Padding is the space between two different boxes.",
+              "answer": false,
+              "why": "That is the margin; padding is inside the border."
+            },
+            {
+              "text": "Using important everywhere is good practice.",
+              "answer": false,
+              "why": "Too many important rules make the code hard to maintain."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A selector is used to ...",
+            "example": "A selector is used to choose the elements that get a new style."
+          },
+          {
+            "phrase": "In my opinion, ... is better because ...",
+            "example": "In my opinion, a class is better than an ID because it can be reused."
+          },
+          {
+            "phrase": "The advantage of a separate stylesheet is ..., but the disadvantage is ...",
+            "example": "The advantage of a separate stylesheet is easy maintenance, but the disadvantage is one more file to load."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we use the developer tools to find the active rule."
+          }
+        ],
+        "questions": [
+          "Why is a consistent design important for a company website?",
+          "What are the advantages and disadvantages of using the same CSS file for the whole site?",
+          "Which is easier for a beginner to learn, HTML or CSS, and why?",
+          "A button has the wrong color on a live page. How should a developer find the cause?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain specificity with a simple example?",
+        "What is the difference between padding and margin?",
+        "How do I use the browser developer tools to inspect a box?"
+      ],
+      "recap": [
+        "CSS controls the look of a page.",
+        "A rule has a selector and declarations with properties and values.",
+        "Classes can be reused, IDs are unique.",
+        "The box model has content, padding, border and margin."
+      ],
+      "topics": [
+        "CSS Selectors and the Box Model"
+      ],
+      "summary_de": "CSS legt das Aussehen einer Seite fest: Ein Selektor wählt Elemente aus, Deklarationen aus Eigenschaft und Wert ändern sie. Jedes Element ist eine Box aus Inhalt, Padding, Rahmen und Margin. Typische Stolperfalle: Padding und Margin verwechseln oder eine Regel überschreiben wollen, die spezifischer ist.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to use the browser developer tools to find out why a style on a web page looks wrong.",
+        "FIAE": "Describe a CSS rule with a class selector and explain how padding and margin change the box."
+      },
+      "related": [
+        {
+          "topic": "CSS Selectors and the Box Model",
+          "keywords": "https://docs.google.com/document/d/1j1ICPRzwDyaUNlqrYsmKCQBGMExIJl2gYuI0XoYUK2Q/edit",
+          "minilesson": "https://docs.google.com/document/d/116PPWAEYYhGmTEcQx7J1z2qOSiVakTlH1BBAty8bf7U/edit",
+          "questions": "https://docs.google.com/document/d/1bNBwNjRkys-Zl0sAtp-e1j8Vrn56p2F3UPMkZthbD14/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c21362d62f85b82ebcec"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Layout with Flexbox and Grid",
+      "title_de": "Layout mit Flexbox und Grid",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what a layout is and why modern pages use Flexbox and Grid.",
+        "Students can arrange items in a row or column with Flexbox.",
+        "Students can create a simple grid with columns and gaps."
+      ],
+      "explanation": [
+        "A layout decides where the parts of a page are placed: header, menu, content and footer. In the past, developers used tables and floating boxes for this, which was difficult. Today, CSS has two strong tools: Flexbox and Grid. Both work with a container and its direct children, which are called items.",
+        "Flexbox arranges items in one direction, in a row or in a column. You switch it on with `display: flex;` on the container. The property `flex-direction` sets the main axis: `row` or `column`. The property `justify-content` places the items along the main axis, for example `space-between` or `center`. The property `align-items` places them on the other axis. With `gap: 16px;` you add space between the items. Flexbox is ideal for menus, button groups and cards in a line.",
+        "Grid arranges items in rows and columns at the same time. You switch it on with `display: grid;`. The property `grid-template-columns` defines the columns, for example `repeat(3, 1fr)` creates three equal columns. The unit `fr` means one fraction of the free space. Items can also span several columns. Grid is ideal for a full page layout or a photo gallery.",
+        "How do you choose? Use Flexbox when you arrange one line of items and the content decides the size. Use Grid when you plan a structure with rows and columns first. Both can be combined: a Grid for the page and Flexbox for the menu inside the header. Always test the layout with different text lengths, because real content is rarely perfect.",
+        "Example: Nina must build a start page for an online shop. She uses Grid with three columns for the product cards and Flexbox in the header to put the logo on the left and the menu on the right. When a product name is very long, the card still looks good."
+      ],
+      "key_terms": [
+        {
+          "term": "layout",
+          "de": "Layout (Seitenaufbau)",
+          "definition": "A layout is the arrangement of the parts of a page.",
+          "example": "The layout has a header, a menu and a content area."
+        },
+        {
+          "term": "flex container",
+          "de": "Flex-Container",
+          "definition": "A flex container is an element with display flex whose children are arranged by Flexbox.",
+          "example": "The flex container holds the logo and the menu."
+        },
+        {
+          "term": "flex item",
+          "de": "Flex-Element",
+          "definition": "A flex item is a direct child of a flex container.",
+          "example": "Each flex item can have its own size."
+        },
+        {
+          "term": "main axis",
+          "de": "Hauptachse",
+          "definition": "The main axis is the direction in which Flexbox places its items.",
+          "example": "With a row, the main axis runs from left to right."
+        },
+        {
+          "term": "justify-content",
+          "de": "justify-content (Ausrichtung entlang der Hauptachse)",
+          "definition": "The property justify-content controls the space between items along the main axis.",
+          "example": "We use justify-content to center the buttons."
+        },
+        {
+          "term": "align-items",
+          "de": "align-items (Ausrichtung quer zur Hauptachse)",
+          "definition": "The property align-items controls how items are placed on the cross axis.",
+          "example": "We use align-items to center the icon vertically."
+        },
+        {
+          "term": "grid",
+          "de": "Grid (Raster)",
+          "definition": "A grid is a two-dimensional layout system with rows and columns.",
+          "example": "The gallery uses a grid with four columns."
+        },
+        {
+          "term": "gap",
+          "de": "Abstand zwischen Elementen (Gap)",
+          "definition": "The gap is the space between items in a flex or grid container.",
+          "example": "A gap of one rem separates the cards."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a flexible layout",
+          "de": "ein flexibles Layout erstellen"
+        },
+        {
+          "en": "center items on the page",
+          "de": "Elemente auf der Seite zentrieren"
+        },
+        {
+          "en": "arrange items in a row",
+          "de": "Elemente in einer Reihe anordnen"
+        },
+        {
+          "en": "define three equal columns",
+          "de": "drei gleich breite Spalten definieren"
+        },
+        {
+          "en": "span two grid columns",
+          "de": "sich über zwei Rasterspalten erstrecken"
+        },
+        {
+          "en": "add space between items",
+          "de": "Abstand zwischen Elementen hinzufügen"
+        },
+        {
+          "en": "build a photo gallery",
+          "de": "eine Fotogalerie bauen"
+        },
+        {
+          "en": "wrap items onto new lines",
+          "de": "Elemente in neue Zeilen umbrechen"
+        },
+        {
+          "en": "align text vertically",
+          "de": "Text vertikal ausrichten"
+        },
+        {
+          "en": "test the layout carefully",
+          "de": "das Layout sorgfältig testen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina and her lead developer Karl discuss the layout of a shop page.",
+        "lines": [
+          {
+            "speaker": "Karl",
+            "en": "Nina, how did you build the product area?",
+            "de": "Nina, wie haben Sie den Produktbereich aufgebaut?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "I used Grid with three columns. Each card is one grid item.",
+            "de": "Ich habe Grid mit drei Spalten verwendet. Jede Karte ist ein Grid-Element."
+          },
+          {
+            "speaker": "Karl",
+            "en": "And the header with the logo and the menu?",
+            "de": "Und der Header mit Logo und Menü?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "That is Flexbox. The logo is on the left, and the menu is on the right with space between.",
+            "de": "Das ist Flexbox. Das Logo steht links und das Menü rechts, mit Abstand dazwischen."
+          },
+          {
+            "speaker": "Karl",
+            "en": "Why not use Grid for everything?",
+            "de": "Warum nicht überall Grid verwenden?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Flexbox is simpler for one line of items. Grid is better for rows and columns together.",
+            "de": "Flexbox ist für eine Zeile von Elementen einfacher. Grid ist besser für Zeilen und Spalten zusammen."
+          },
+          {
+            "speaker": "Karl",
+            "en": "Makes sense. Did you test a very long product name?",
+            "de": "Das leuchtet ein. Haben Sie einen sehr langen Produktnamen getestet?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Yes, the card grows, and the other cards keep the same height. It looks fine.",
+            "de": "Ja, die Karte wächst, und die anderen Karten behalten dieselbe Höhe. Es sieht gut aus."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I have a question to the grid layout.",
+          "right": "I have a question about the grid layout.",
+          "note_de": "Das deutsche Frage zu wird im Englischen mit about übersetzt, nicht mit to."
+        },
+        {
+          "wrong": "How looks the layout on a phone?",
+          "right": "What does the layout look like on a phone?",
+          "note_de": "Fragen mit look like brauchen what und does. Die deutsche Wortstellung Wie sieht ... aus lässt sich nicht übertragen."
+        },
+        {
+          "wrong": "I like Flexbox because it is more easier.",
+          "right": "I like Flexbox because it is easier.",
+          "note_de": "Bei Steigerungen mit -er steht kein more. Doppelte Steigerung ist falsch."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which CSS line turns an element into a flex container?",
+              "options": {
+                "A": "flex-direction: grid;",
+                "B": "display: flex;",
+                "C": "justify-content: row;",
+                "D": "align-items: block;"
+              },
+              "answer": "B",
+              "why": "The property display with the value flex switches Flexbox on."
+            },
+            {
+              "q": "What does justify-content do in a row layout?",
+              "options": {
+                "A": "It changes the color of the items.",
+                "B": "It loads the items from a server.",
+                "C": "It sets the font of the items.",
+                "D": "It places items along the main axis."
+              },
+              "answer": "D",
+              "why": "In a row, the main axis runs horizontally."
+            },
+            {
+              "q": "What does repeat(3, 1fr) create in a grid?",
+              "options": {
+                "A": "Three columns of equal width",
+                "B": "Three rows of the same fixed height",
+                "C": "One column with three items",
+                "D": "A gap of three pixels"
+              },
+              "answer": "A",
+              "why": "The unit fr shares the free space equally."
+            },
+            {
+              "q": "When is Grid a better choice than Flexbox?",
+              "options": {
+                "A": "When you only need a single line of buttons",
+                "B": "When a page has no CSS at all",
+                "C": "When you plan rows and columns together",
+                "D": "When the content is only one word"
+              },
+              "answer": "C",
+              "why": "Grid is two-dimensional, Flexbox is one-dimensional."
+            },
+            {
+              "q": "What does the gap property do?",
+              "options": {
+                "A": "It removes the border of items.",
+                "B": "It deletes empty items.",
+                "C": "It changes the order of items.",
+                "D": "It adds space between items."
+              },
+              "answer": "D",
+              "why": "Gap sets the distance between items in a flex or grid container."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "flex",
+            "grid",
+            "gap",
+            "column",
+            "container",
+            "axis",
+            "row"
+          ],
+          "items": [
+            {
+              "text": "To start Flexbox, write display: ___ on the container.",
+              "answer": "flex"
+            },
+            {
+              "text": "A ___ has rows and columns at the same time.",
+              "answer": "grid"
+            },
+            {
+              "text": "The direct children of a flex container are the items of the ___.",
+              "answer": "container"
+            },
+            {
+              "text": "The ___ property adds space between items.",
+              "answer": "gap"
+            },
+            {
+              "text": "With flex-direction ___, the items are placed in a vertical line.",
+              "answer": "column"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "Flexbox arranges items in one direction at a time.",
+              "answer": true,
+              "why": "Flexbox is one-dimensional: a row or a column."
+            },
+            {
+              "text": "Grid can only create a single row.",
+              "answer": false,
+              "why": "Grid works with rows and columns."
+            },
+            {
+              "text": "The unit fr means one fraction of the free space.",
+              "answer": true,
+              "why": "For example, 1fr 1fr gives two equal columns."
+            },
+            {
+              "text": "A Grid and Flexbox can never be used on the same page.",
+              "answer": false,
+              "why": "They are often combined, for example Grid for the page and Flexbox for a menu."
+            },
+            {
+              "text": "Real content, such as long names, should be tested in a layout.",
+              "answer": true,
+              "why": "Real content shows problems that short test text hides."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A layout is ...",
+            "example": "A layout is the arrangement of the parts of a page."
+          },
+          {
+            "phrase": "In my opinion, Grid is better for ... because ...",
+            "example": "In my opinion, Grid is better for whole pages because it controls rows and columns."
+          },
+          {
+            "phrase": "One advantage of Flexbox is that ..., but a disadvantage is that ...",
+            "example": "One advantage of Flexbox is that it is simple, but a disadvantage is that it works in one direction."
+          },
+          {
+            "phrase": "I recommend that we ...",
+            "example": "I recommend that we test the layout with long and short texts."
+          }
+        ],
+        "questions": [
+          "Why do many web designers prefer Flexbox and Grid to old table layouts?",
+          "What are the advantages and disadvantages of using Grid for a whole page?",
+          "Which is easier for a beginner, Flexbox or Grid, and why?",
+          "A product card looks broken when the name is very long. What could a team do?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a simple Flexbox menu with the code explained?",
+        "What is the difference between justify-content and align-items?",
+        "How can I make a grid with three columns and a gap?"
+      ],
+      "recap": [
+        "A layout places the parts of a page.",
+        "Flexbox arranges items in a row or a column.",
+        "Grid arranges items in rows and columns.",
+        "Both tools can be combined on one page."
+      ],
+      "topics": [
+        "Layout with Flexbox and Grid"
+      ],
+      "summary_de": "Flexbox ordnet Elemente in einer Richtung an, Grid in Zeilen und Spalten gleichzeitig; beide arbeiten mit einem Container und seinen direkten Kindelementen. Typische Stolperfalle: die Eigenschaften justify-content und align-items verwechseln, weil sich ihre Achse mit der Richtung ändert.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why a modern page layout can look the same on different browsers.",
+        "FIAE": "Describe how to build a header with Flexbox and a product list with Grid."
+      },
+      "related": [
+        {
+          "topic": "Layout with Flexbox and Grid",
+          "keywords": "https://docs.google.com/document/d/1-tlr5bGc_y5hLEIFJAbadsUHCSJGoYYepjKw7wp7hCQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1Dw63lVFbRL0BrwaxToYk5Lbk24mKa5xHDQlrqitUWcs/edit",
+          "questions": "https://docs.google.com/document/d/1kQEEoyVTugaVxmPttXWBM7wWBbS5nHPwyGDTRWF7aog/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c23a62d62f85b82ee3b4"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Responsive Design",
+      "title_de": "Responsives Design",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain why a page must work on phones, tablets and desktops.",
+        "Students can write a media query for a breakpoint.",
+        "Students can name three techniques for flexible pages."
+      ],
+      "explanation": [
+        "People visit websites on phones, tablets, laptops and big monitors. A responsive page adapts to the size of the screen. One HTML file and one set of styles serve all devices, so a company does not need a separate mobile site. Responsive design is also important for search engines, because they prefer pages that work well on phones.",
+        "The first step is the viewport meta tag in the head: `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`. Without it, a phone shows a tiny copy of the desktop page. The viewport is the visible area of the page in the browser.",
+        "The second step is flexible sizes. Instead of fixed pixel widths, developers use relative units: percent (`%`), `rem` for text sizes and `vw` for a share of the screen width. For images, `max-width: 100%;` stops them from becoming wider than their container. Flexbox and Grid also help, because items can wrap onto new lines when there is not enough space.",
+        "The third step is the media query. It applies CSS only when a condition is true, for example `@media (min-width: 768px) { ... }`. The screen width where the layout changes is called a breakpoint. Many teams use a mobile-first approach: they write the style for small screens first and then add media queries for larger screens. This keeps the basic code simple and fast.",
+        "Example: Tariq is responsible for the website of a sports club. On a phone, the menu is a short list under the logo and the news cards are in one column. At 768 pixels, the menu moves to the right and the cards are in two columns. Tariq tests the page with the device mode of the browser and with a real phone."
+      ],
+      "key_terms": [
+        {
+          "term": "responsive design",
+          "de": "responsives Webdesign",
+          "definition": "Responsive design means that a page adapts its layout to the size of the screen.",
+          "example": "Responsive design saves the club from building two websites."
+        },
+        {
+          "term": "viewport",
+          "de": "Viewport (sichtbarer Bereich)",
+          "definition": "The viewport is the visible area of a web page in the browser window.",
+          "example": "The viewport tag makes the page fit the phone screen."
+        },
+        {
+          "term": "media query",
+          "de": "Media Query (Medienabfrage)",
+          "definition": "A media query applies CSS rules only when a condition, such as a minimum width, is true.",
+          "example": "The media query changes the layout on wide screens."
+        },
+        {
+          "term": "breakpoint",
+          "de": "Breakpoint (Umbruchpunkt)",
+          "definition": "A breakpoint is the screen width at which the layout changes.",
+          "example": "The first breakpoint is at 768 pixels."
+        },
+        {
+          "term": "mobile first",
+          "de": "Mobile-First-Ansatz",
+          "definition": "Mobile first means that developers design for small screens first and then enlarge the layout.",
+          "example": "With mobile first, the base styles are for phones."
+        },
+        {
+          "term": "relative unit",
+          "de": "relative Einheit",
+          "definition": "A relative unit, such as percent or rem, depends on another size instead of a fixed pixel value.",
+          "example": "A relative unit helps text grow with the user settings."
+        },
+        {
+          "term": "fluid layout",
+          "de": "fließendes Layout",
+          "definition": "A fluid layout uses flexible widths, so the page content stretches and shrinks with the window.",
+          "example": "A fluid layout fills the whole width of the phone."
+        },
+        {
+          "term": "device mode",
+          "de": "Gerätemodus",
+          "definition": "Device mode is a browser tool that simulates the screen sizes of phones and tablets.",
+          "example": "We test the menu in device mode."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "design for small screens",
+          "de": "für kleine Bildschirme entwerfen"
+        },
+        {
+          "en": "write a media query",
+          "de": "eine Media Query schreiben"
+        },
+        {
+          "en": "set the viewport tag",
+          "de": "das Viewport-Tag setzen"
+        },
+        {
+          "en": "choose a suitable breakpoint",
+          "de": "einen passenden Breakpoint wählen"
+        },
+        {
+          "en": "scale images with the container",
+          "de": "Bilder mit dem Container skalieren"
+        },
+        {
+          "en": "test on real devices",
+          "de": "auf echten Geräten testen"
+        },
+        {
+          "en": "use relative font sizes",
+          "de": "relative Schriftgrößen verwenden"
+        },
+        {
+          "en": "hide the menu on phones",
+          "de": "das Menü auf Smartphones ausblenden"
+        },
+        {
+          "en": "reduce page loading time",
+          "de": "die Ladezeit der Seite verkürzen"
+        },
+        {
+          "en": "support different screen sizes",
+          "de": "verschiedene Bildschirmgrößen unterstützen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Tariq shows the sports club website to the club manager, Ms. Weber, on her phone.",
+        "lines": [
+          {
+            "speaker": "Weber",
+            "en": "Tariq, the website looks tiny on my phone. I have to zoom in all the time.",
+            "de": "Tariq, die Website sieht auf meinem Handy winzig aus. Ich muss ständig hineinzoomen."
+          },
+          {
+            "speaker": "Tariq",
+            "en": "That is a typical problem. The viewport tag is missing in the head.",
+            "de": "Das ist ein typisches Problem. Im Head fehlt das Viewport-Tag."
+          },
+          {
+            "speaker": "Weber",
+            "en": "Is that all? Do we need a second site for phones?",
+            "de": "Ist das alles? Brauchen wir eine zweite Seite für Handys?"
+          },
+          {
+            "speaker": "Tariq",
+            "en": "No. We use one page that adapts to the screen. We add a viewport tag and some media queries.",
+            "de": "Nein. Wir verwenden eine Seite, die sich dem Bildschirm anpasst. Wir ergänzen ein Viewport-Tag und einige Media Queries."
+          },
+          {
+            "speaker": "Weber",
+            "en": "What will change on a tablet?",
+            "de": "Was ändert sich auf einem Tablet?"
+          },
+          {
+            "speaker": "Tariq",
+            "en": "At 768 pixels, the news cards move into two columns, and the menu goes to the right.",
+            "de": "Ab 768 Pixeln rücken die Nachrichtenkarten in zwei Spalten, und das Menü wandert nach rechts."
+          },
+          {
+            "speaker": "Weber",
+            "en": "And the big team photo? It was cut off yesterday.",
+            "de": "Und das große Teamfoto? Das war gestern abgeschnitten."
+          },
+          {
+            "speaker": "Tariq",
+            "en": "I will set max-width to 100 percent. Then it always fits inside the screen.",
+            "de": "Ich setze max-width auf 100 Prozent. Dann passt es immer in den Bildschirm."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The page looks good on my handy.",
+          "right": "The page looks good on my phone.",
+          "note_de": "Handy ist ein Scheinanglizismus. Im Englischen sagt man phone, mobile phone oder smartphone."
+        },
+        {
+          "wrong": "The site is sensible to the screen size.",
+          "right": "The site is sensitive to the screen size.",
+          "note_de": "sensible bedeutet vernünftig. Für empfindlich oder reagierend nimmt man sensitive."
+        },
+        {
+          "wrong": "Since five years, we use mobile first.",
+          "right": "We have used mobile first for five years.",
+          "note_de": "Bei einer Zeitspanne bis jetzt verwendet man present perfect mit for. Das deutsche Präsens lässt sich nicht übertragen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a responsive page do?",
+              "options": {
+                "A": "It adapts its layout to the screen size.",
+                "B": "It loads only on mobile phones.",
+                "C": "It needs a separate site for each device.",
+                "D": "It is written without any CSS."
+              },
+              "answer": "A",
+              "why": "One page and one set of styles serve all devices."
+            },
+            {
+              "q": "Why is the viewport meta tag important?",
+              "options": {
+                "A": "It encrypts the connection between phone and server.",
+                "B": "It makes the page fit the width of the device.",
+                "C": "It adds a menu to the page automatically.",
+                "D": "It blocks all images on phones."
+              },
+              "answer": "B",
+              "why": "Without it, phones show a small copy of the desktop page."
+            },
+            {
+              "q": "What is a breakpoint?",
+              "options": {
+                "A": "A line of code that stops the browser from loading",
+                "B": "A broken link on a page",
+                "C": "The screen width where the layout changes",
+                "D": "The size of an image in kilobytes"
+              },
+              "answer": "C",
+              "why": "Media queries use breakpoints to change the layout."
+            },
+            {
+              "q": "Which declaration keeps an image inside its container?",
+              "options": {
+                "A": "max-width: 100%;",
+                "B": "position: fixed;",
+                "C": "display: none;",
+                "D": "font-size: 2rem;"
+              },
+              "answer": "A",
+              "why": "The image never becomes wider than its container."
+            },
+            {
+              "q": "What does mobile first mean?",
+              "options": {
+                "A": "Only phones are allowed to open the page.",
+                "B": "Desktop styles are written first and removed step by step later.",
+                "C": "Phones always get a separate website.",
+                "D": "Small screens are designed first, large screens later."
+              },
+              "answer": "D",
+              "why": "Base styles are for phones, and media queries add larger layouts."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "viewport",
+            "media query",
+            "breakpoint",
+            "fluid",
+            "relative",
+            "device mode",
+            "fixed"
+          ],
+          "items": [
+            {
+              "text": "A ___ applies CSS only when a condition is true.",
+              "answer": "media query"
+            },
+            {
+              "text": "The ___ is the visible area of the page.",
+              "answer": "viewport"
+            },
+            {
+              "text": "A unit such as percent is a ___ unit.",
+              "answer": "relative"
+            },
+            {
+              "text": "The browser tool called ___ simulates phone screens.",
+              "answer": "device mode"
+            },
+            {
+              "text": "The layout changes at the first ___ of 768 pixels.",
+              "answer": "breakpoint"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a responsive page project in the correct order.",
+          "steps_in_order": [
+            "Add the viewport meta tag to the head.",
+            "Write the basic styles for small screens with relative units.",
+            "Add a media query for larger screens.",
+            "Test the page in device mode and on a real phone."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Responsive design means that ...",
+            "example": "Responsive design means that one website works well on all screen sizes."
+          },
+          {
+            "phrase": "In my opinion, mobile first is a good idea because ...",
+            "example": "In my opinion, mobile first is a good idea because many people use phones."
+          },
+          {
+            "phrase": "The advantage of one responsive site is ..., but the disadvantage is ...",
+            "example": "The advantage of one responsive site is less maintenance, but the disadvantage is more testing."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we test the page on three real devices before the launch."
+          }
+        ],
+        "questions": [
+          "Why do people leave a website that does not work well on their phone?",
+          "What are the advantages and disadvantages of a separate mobile website?",
+          "Which is better for a small company, a responsive site or a mobile app, and why?",
+          "A customer complains that buttons are too small on a phone. What could the team do?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me a media query example for a tablet and explain it?",
+        "What is the difference between px, rem and percent?",
+        "Which breakpoints do developers commonly use?"
+      ],
+      "recap": [
+        "A responsive page adapts to the screen size.",
+        "The viewport tag is the first step.",
+        "Relative units and flexible images keep content inside the screen.",
+        "Media queries change the layout at breakpoints."
+      ],
+      "topics": [
+        "Responsive Design"
+      ],
+      "summary_de": "Eine responsive Seite passt sich mit einem Viewport-Tag, relativen Einheiten, flexiblen Bildern und Media Queries an jede Bildschirmgröße an. Typische Stolperfalle: das Viewport-Tag vergessen oder nur im Desktop-Browser statt auf echten Geräten testen.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why the company website must be tested on phones, tablets and desktop computers.",
+        "FIAE": "Describe how a media query and a breakpoint change a layout from one column to two columns."
+      },
+      "related": [
+        {
+          "topic": "Responsive Design",
+          "keywords": "https://docs.google.com/document/d/1e8Kywp5HNGLVMd0EcM13o4fcPDrdxV0eNUEz6DCgHHo/edit",
+          "minilesson": "https://docs.google.com/document/d/1OzeKnTS3dFDJfPy4tIlEJ6olTafDpjrGAOb3N4iQiBo/edit",
+          "questions": "https://docs.google.com/document/d/1tOK6HO7G_T0mwBkw81s-J4kjyL5ETSu8aCkqtGYMPmc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c2601d4128231c9d7720"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Accessibility Basics",
+      "title_de": "Grundlagen der Barrierefreiheit",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain why accessible web pages matter for people and companies.",
+        "Students can name four basic rules for an accessible page.",
+        "Students can check a page with the keyboard and report problems."
+      ],
+      "explanation": [
+        "Accessibility means that everyone can use a website, including people with visual, hearing, motor or cognitive disabilities. It also helps people with a broken arm, a bright sun on the screen or a slow connection. As of 2026, European rules require many online services to be accessible, so accessibility is also a business topic and not only a nice extra.",
+        "People use assistive technology. A screen reader reads the page aloud, and some users control the page only with a keyboard or a special switch. Therefore, a developer must write clean code. The most important basic is semantic HTML: use `<h1>` to `<h6>` for headings, `<nav>` for the menu, `<main>` for the main content and `<button>` for buttons. A `<div>` that only looks like a button does not work with a keyboard or a screen reader.",
+        "Four more basics are easy to remember. First, every image that carries information needs a good text alternative, and every form field needs a label. Second, the page must work with the keyboard: the Tab key moves the focus from one element to the next, and a visible focus indicator shows where the focus is. Third, colors need enough contrast. Light grey text on a white background is hard to read. A contrast ratio of at least 4.5 to 1 is recommended for normal text. Fourth, never use color alone to give information, for example an error that is only red.",
+        "The Web Content Accessibility Guidelines, or WCAG, are the international reference for accessible content. They are organized into four principles: content must be perceivable, operable, understandable and robust. Sometimes HTML is not enough, and developers add ARIA attributes, such as `aria-label`, but the rule is: use native HTML first.",
+        "Example: Elena checks the new booking page of a travel company. She puts the mouse away and uses only the Tab key. She finds that the menu button cannot be reached. She reports the problem to the developer and suggests replacing the div with a real button. A free tool for contrast checks confirms that the grey text needs a darker color."
+      ],
+      "key_terms": [
+        {
+          "term": "accessibility",
+          "de": "Barrierefreiheit",
+          "definition": "Accessibility means that people with different abilities can use a website.",
+          "example": "Good accessibility helps all visitors."
+        },
+        {
+          "term": "screen reader",
+          "de": "Screenreader (Bildschirmleseprogramm)",
+          "definition": "A screen reader is a program that reads the content of a screen aloud.",
+          "example": "A screen reader needs correct headings."
+        },
+        {
+          "term": "assistive technology",
+          "de": "assistive Technologie (Hilfsmittel)",
+          "definition": "Assistive technology is hardware or software that helps people with disabilities use a computer.",
+          "example": "Screen readers and special keyboards are assistive technology."
+        },
+        {
+          "term": "semantic element",
+          "de": "semantisches Element",
+          "definition": "A semantic element, such as nav or main, describes the meaning of its content.",
+          "example": "The semantic element nav tells the browser that this is the menu."
+        },
+        {
+          "term": "keyboard navigation",
+          "de": "Tastaturbedienung",
+          "definition": "Keyboard navigation means that users move through a page without a mouse.",
+          "example": "Keyboard navigation must reach every button."
+        },
+        {
+          "term": "focus indicator",
+          "de": "Fokusanzeige",
+          "definition": "A focus indicator is a visible mark that shows which element is active on the page.",
+          "example": "The blue frame is the focus indicator."
+        },
+        {
+          "term": "contrast ratio",
+          "de": "Kontrastverhältnis",
+          "definition": "The contrast ratio is the difference in brightness between text and its background.",
+          "example": "The contrast ratio of the grey text is too low."
+        },
+        {
+          "term": "WCAG",
+          "de": "WCAG (Richtlinien für barrierefreie Webinhalte)",
+          "definition": "WCAG is a set of international guidelines for accessible web content.",
+          "example": "The company wants its site to follow the WCAG."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "improve web accessibility",
+          "de": "die Barrierefreiheit im Web verbessern"
+        },
+        {
+          "en": "test with a screen reader",
+          "de": "mit einem Screenreader testen"
+        },
+        {
+          "en": "use semantic HTML elements",
+          "de": "semantische HTML-Elemente verwenden"
+        },
+        {
+          "en": "check the color contrast",
+          "de": "den Farbkontrast prüfen"
+        },
+        {
+          "en": "navigate with the Tab key",
+          "de": "mit der Tabulatortaste navigieren"
+        },
+        {
+          "en": "show a visible focus",
+          "de": "einen sichtbaren Fokus anzeigen"
+        },
+        {
+          "en": "write a clear text alternative",
+          "de": "eine verständliche Textalternative schreiben"
+        },
+        {
+          "en": "follow accessibility guidelines",
+          "de": "Barrierefreiheitsrichtlinien befolgen"
+        },
+        {
+          "en": "report an accessibility problem",
+          "de": "ein Barrierefreiheitsproblem melden"
+        },
+        {
+          "en": "avoid relying on color",
+          "de": "nicht allein auf Farbe vertrauen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Elena reports the results of an accessibility check to the developer Michael.",
+        "lines": [
+          {
+            "speaker": "Elena",
+            "en": "Michael, I tested the booking page with the keyboard only. The menu button does not work.",
+            "de": "Michael, ich habe die Buchungsseite nur mit der Tastatur getestet. Der Menü-Button funktioniert nicht."
+          },
+          {
+            "speaker": "Michael",
+            "en": "Hmm, I used a div with a click event. It looks like a button.",
+            "de": "Hm, ich habe ein div mit einem Klick-Ereignis verwendet. Es sieht aus wie ein Button."
+          },
+          {
+            "speaker": "Elena",
+            "en": "That is the problem. A div cannot get the focus. Please use a real button element.",
+            "de": "Das ist das Problem. Ein div kann den Fokus nicht erhalten. Bitte verwenden Sie ein echtes Button-Element."
+          },
+          {
+            "speaker": "Michael",
+            "en": "I understand. Anything else?",
+            "de": "Verstehe. Noch etwas?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "Yes. The grey text on the white background has a contrast ratio of only 2 to 1.",
+            "de": "Ja. Der graue Text auf weißem Hintergrund hat nur ein Kontrastverhältnis von 2 zu 1."
+          },
+          {
+            "speaker": "Michael",
+            "en": "What ratio do we need?",
+            "de": "Welches Verhältnis brauchen wir?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "At least 4.5 to 1 for normal text. Also, the error message is only red. Please add a text.",
+            "de": "Mindestens 4,5 zu 1 für normalen Text. Außerdem ist die Fehlermeldung nur rot. Bitte ergänzen Sie einen Text."
+          },
+          {
+            "speaker": "Michael",
+            "en": "Okay. I will fix both problems today, and then you can test again.",
+            "de": "Okay. Ich behebe beide Probleme heute, und dann können Sie noch einmal testen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The page is not barrier free for blind people.",
+          "right": "The page is not accessible to blind people.",
+          "note_de": "Barrierefrei wird im Englischen mit accessible übersetzt. Barrier free ist eine wörtliche Übersetzung, die kaum verwendet wird."
+        },
+        {
+          "wrong": "The contrast is not enough high.",
+          "right": "The contrast is not high enough.",
+          "note_de": "Im Englischen steht enough nach dem Adjektiv. Die deutsche Reihenfolge genug hoch stimmt nicht."
+        },
+        {
+          "wrong": "I can recommend you a free tool.",
+          "right": "I can recommend a free tool to you.",
+          "note_de": "Nach recommend folgt zuerst die Sache, dann die Person mit to. Im Deutschen heißt es empfehlen dir etwas."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a screen reader do?",
+              "options": {
+                "A": "It makes images on the page bigger.",
+                "B": "It changes the colors of all links.",
+                "C": "It reads the content of a page aloud.",
+                "D": "It stores form data on the server."
+              },
+              "answer": "C",
+              "why": "A screen reader is assistive technology for people with visual disabilities."
+            },
+            {
+              "q": "Why is a real button element better than a styled div?",
+              "options": {
+                "A": "It loads faster than any other element on the page.",
+                "B": "It works with the keyboard and screen readers.",
+                "C": "It can show more colors than a div.",
+                "D": "It does not need any CSS at all."
+              },
+              "answer": "B",
+              "why": "Native elements have built-in keyboard and screen reader support."
+            },
+            {
+              "q": "Which contrast ratio is recommended for normal text?",
+              "options": {
+                "A": "At most 1 to 1",
+                "B": "Exactly 2 to 1",
+                "C": "At least 4.5 to 1",
+                "D": "Not more than 3 to 1"
+              },
+              "answer": "C",
+              "why": "A higher contrast makes text easier to read."
+            },
+            {
+              "q": "What is the focus indicator?",
+              "options": {
+                "A": "A mark for the active element",
+                "B": "A button that makes text bigger",
+                "C": "A message that reports an error",
+                "D": "A list of all links on the page"
+              },
+              "answer": "A",
+              "why": "Keyboard users need to see where they are on the page."
+            },
+            {
+              "q": "What is the rule for ARIA attributes?",
+              "options": {
+                "A": "Use ARIA instead of every HTML element.",
+                "B": "Never use ARIA in any project.",
+                "C": "Use ARIA only for color changes.",
+                "D": "Use native HTML first and ARIA only when needed."
+              },
+              "answer": "D",
+              "why": "Native HTML is more reliable than extra ARIA code."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "accessibility",
+            "semantic",
+            "contrast",
+            "focus",
+            "keyboard",
+            "WCAG",
+            "reader"
+          ],
+          "items": [
+            {
+              "text": "People with disabilities need good web ___.",
+              "answer": "accessibility"
+            },
+            {
+              "text": "The Tab key moves the ___ to the next element.",
+              "answer": "focus"
+            },
+            {
+              "text": "Light grey text on white has a low ___ ratio.",
+              "answer": "contrast"
+            },
+            {
+              "text": "The element nav is a ___ element.",
+              "answer": "semantic"
+            },
+            {
+              "text": "A screen ___ reads the page aloud.",
+              "answer": "reader"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "Accessible pages only help people with disabilities.",
+              "answer": false,
+              "why": "They also help people with a slow connection or a bright screen."
+            },
+            {
+              "text": "An error message should not use color alone.",
+              "answer": true,
+              "why": "Some users cannot see the color difference, so a text is needed."
+            },
+            {
+              "text": "A page must be usable with the keyboard only.",
+              "answer": true,
+              "why": "Some users cannot use a mouse."
+            },
+            {
+              "text": "A heading should be used only to make text bigger.",
+              "answer": false,
+              "why": "Headings give the page a structure for screen readers."
+            },
+            {
+              "text": "Every image needs the same alt text.",
+              "answer": false,
+              "why": "Each image needs its own description, and decorative images need none."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Accessibility means that ...",
+            "example": "Accessibility means that everyone can use the website."
+          },
+          {
+            "phrase": "In my opinion, accessibility is important because ...",
+            "example": "In my opinion, accessibility is important because it also helps older users."
+          },
+          {
+            "phrase": "The advantage of semantic HTML is ..., but the disadvantage is ...",
+            "example": "The advantage of semantic HTML is better support, but the disadvantage is that developers must learn more elements."
+          },
+          {
+            "phrase": "I recommend that we ...",
+            "example": "I recommend that we test every new page with the keyboard."
+          }
+        ],
+        "questions": [
+          "Why should companies care about accessibility, even without a legal duty?",
+          "What are the advantages and disadvantages of automatic accessibility checks?",
+          "Which is more important for a shop website, a beautiful design or good accessibility, and why?",
+          "A user cannot reach a button with the keyboard. How should a team report and fix this?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me a short checklist for testing a page with the keyboard?",
+        "What is the difference between alt text and aria-label?",
+        "How can I check the color contrast of my page for free?"
+      ],
+      "recap": [
+        "Accessibility means that everyone can use a website.",
+        "Semantic HTML, text alternatives and labels are the basics.",
+        "Keyboard use, focus and contrast must be checked.",
+        "WCAG is the international reference."
+      ],
+      "topics": [
+        "Accessibility Basics"
+      ],
+      "summary_de": "Barrierefreie Webseiten nutzen semantisches HTML, Textalternativen, Labels, ausreichenden Kontrast und bedienen sich per Tastatur; die WCAG sind die internationale Grundlage. Typische Stolperfalle: ein div statt eines echten Buttons oder Informationen allein über Farbe.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to test a company web page with a screen reader and with the keyboard only.",
+        "FIAE": "Describe why a real button element is better than a div with a click event."
+      },
+      "related": [
+        {
+          "topic": "Accessibility Basics",
+          "keywords": "https://docs.google.com/document/d/1wm9xivrMpwqH8LoGOCah6eSlXz-Iiyzp93bnmF7p5WU/edit",
+          "minilesson": "https://docs.google.com/document/d/1pGrdSVdYCPkVUSGOm5R_xunHRuqiJ7g10tFmFpg6hPo/edit",
+          "questions": "https://docs.google.com/document/d/1t0pMCBQ7U_sC9qo-97ax5xfV3jt_KOAZcCQ5MdxbqJk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c28662d62f85b82f34b2"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "What is the role of the head element in an HTML page?",
+      "options": {
+        "A": "It shows the main content to all visitors of the page.",
+        "B": "It stores page information, such as the title.",
+        "C": "It defines the colors of the page.",
+        "D": "It sends the form data to the server."
+      },
+      "answer": "B",
+      "why": "The head holds information about the page, while the body holds visible content."
+    },
+    {
+      "q": "Which attribute gives the target address of a link?",
+      "options": {
+        "A": "The alt attribute of the img element",
+        "B": "The href attribute of the a element",
+        "C": "The type attribute of the input element",
+        "D": "The class attribute of the p element"
+      },
+      "answer": "B",
+      "why": "The a element uses href to point to the target page."
+    },
+    {
+      "q": "Why should a form field have a visible label?",
+      "options": {
+        "A": "Labels make the form load faster.",
+        "B": "Labels replace the submit button.",
+        "C": "Browsers cannot send forms without labels.",
+        "D": "People must know what to enter and screen readers need it."
+      },
+      "answer": "D",
+      "why": "A label stays visible and helps assistive technology, unlike a placeholder."
+    },
+    {
+      "q": "Which sentence about the form method is correct?",
+      "options": {
+        "A": "POST sends the data in the body.",
+        "B": "GET hides the data from the address.",
+        "C": "POST adds the data to the address.",
+        "D": "GET is the best choice for passwords."
+      },
+      "answer": "A",
+      "why": "POST is used for logins and orders because the data is not in the address."
+    },
+    {
+      "q": "What is the difference between a class and an ID?",
+      "options": {
+        "A": "An ID can be used many times, a class only once.",
+        "B": "A class is used only in HTML and an ID only in CSS.",
+        "C": "A class can be used many times, an ID only once.",
+        "D": "An ID is weaker than a class in every case."
+      },
+      "answer": "C",
+      "why": "An ID must be unique on a page."
+    },
+    {
+      "q": "Which layer of the box model lies directly around the content?",
+      "options": {
+        "A": "The margin of the element",
+        "B": "The class of the element",
+        "C": "The viewport of the page",
+        "D": "The padding of the element"
+      },
+      "answer": "D",
+      "why": "From inside to outside: content, padding, border, margin."
+    },
+    {
+      "q": "Which tool is best for a one-line menu with the logo on the left and links on the right?",
+      "options": {
+        "A": "Flexbox with justify-content",
+        "B": "A table with fixed widths and many rows",
+        "C": "A grid with ten rows",
+        "D": "A frame with scrollbars"
+      },
+      "answer": "A",
+      "why": "Flexbox arranges items in one direction and spreads them out."
+    },
+    {
+      "q": "What does a media query do?",
+      "options": {
+        "A": "It asks the server for a new page of the site each time.",
+        "B": "It applies CSS rules only when a condition is true.",
+        "C": "It reads the data of a form field.",
+        "D": "It compresses the images of a page."
+      },
+      "answer": "B",
+      "why": "For example, it can apply a rule only above a minimum width."
+    },
+    {
+      "q": "What should a developer use for a clickable menu button?",
+      "options": {
+        "A": "A div with a click event",
+        "B": "A span with a bigger font",
+        "C": "A real button element with a clear text",
+        "D": "A paragraph with a blue color"
+      },
+      "answer": "C",
+      "why": "A native button works with the keyboard and screen readers."
+    },
+    {
+      "q": "Why must the server check form data again?",
+      "options": {
+        "A": "Users can change data before it is sent.",
+        "B": "Browsers never run any validation.",
+        "C": "Servers cannot read HTML files.",
+        "D": "Forms are always sent in secret."
+      },
+      "answer": "A",
+      "why": "Browser validation is helpful, but it is not a security measure."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a new web page to a customer",
+    "situation": "A customer has ordered a small website for a repair shop. In a two-minute talk, explain to the customer how the page is built and what you did to make it work well for everyone.",
+    "points": [
+      "Name the main parts of the HTML page and what they contain.",
+      "Describe the links, images and the contact form.",
+      "Explain how CSS, Flexbox or Grid give the page its design.",
+      "Explain how the page adapts to phones and tablets.",
+      "Describe two steps you took for accessibility."
+    ],
+    "starters": [
+      "First, I would like to show you how the page is built ...",
+      "The contact form works like this: ...",
+      "On a phone, the page changes because ...",
+      "To make the site accessible, we ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "HTML",
+      "de": "HTML (Auszeichnungssprache)"
+    },
+    {
+      "term": "browser",
+      "de": "Browser"
+    },
+    {
+      "term": "tag",
+      "de": "Tag"
+    },
+    {
+      "term": "element",
+      "de": "Element"
+    },
+    {
+      "term": "attribute",
+      "de": "Attribut"
+    },
+    {
+      "term": "doctype",
+      "de": "Doctype"
+    },
+    {
+      "term": "head",
+      "de": "Head (Kopfbereich)"
+    },
+    {
+      "term": "body",
+      "de": "Body (Dokumentkörper)"
+    },
+    {
+      "term": "heading",
+      "de": "Überschrift"
+    },
+    {
+      "term": "hyperlink",
+      "de": "Hyperlink"
+    },
+    {
+      "term": "alt text",
+      "de": "Alternativtext"
+    },
+    {
+      "term": "relative path",
+      "de": "relativer Pfad"
+    },
+    {
+      "term": "form",
+      "de": "Formular"
+    },
+    {
+      "term": "input field",
+      "de": "Eingabefeld"
+    },
+    {
+      "term": "label",
+      "de": "Beschriftung (Label)"
+    },
+    {
+      "term": "validation",
+      "de": "Validierung"
+    },
+    {
+      "term": "CSS",
+      "de": "CSS"
+    },
+    {
+      "term": "selector",
+      "de": "Selektor"
+    },
+    {
+      "term": "class",
+      "de": "Klasse"
+    },
+    {
+      "term": "ID",
+      "de": "ID (eindeutige Kennung)"
+    },
+    {
+      "term": "box model",
+      "de": "Box-Modell"
+    },
+    {
+      "term": "padding",
+      "de": "Innenabstand"
+    },
+    {
+      "term": "margin",
+      "de": "Außenabstand"
+    },
+    {
+      "term": "Flexbox",
+      "de": "Flexbox"
+    },
+    {
+      "term": "grid",
+      "de": "Grid (Raster)"
+    },
+    {
+      "term": "viewport",
+      "de": "Viewport"
+    },
+    {
+      "term": "media query",
+      "de": "Media Query"
+    },
+    {
+      "term": "breakpoint",
+      "de": "Breakpoint"
+    },
+    {
+      "term": "accessibility",
+      "de": "Barrierefreiheit"
+    },
+    {
+      "term": "screen reader",
+      "de": "Screenreader"
+    }
+  ],
+  "links": [
+    {
+      "title": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/",
+      "note": "Free reference and tutorials for HTML, CSS and JavaScript; search for Learn web development."
+    },
+    {
+      "title": "W3C Web Accessibility Initiative",
+      "url": "https://www.w3.org/WAI/",
+      "note": "Official introduction to accessibility and the WCAG."
+    },
+    {
+      "title": "web.dev",
+      "url": "https://web.dev/",
+      "note": "Free courses on responsive design and accessible pages."
+    }
+  ],
+  "next_topics": [
+    "JavaScript Basics and the DOM",
+    "HTTP and How Web Servers Work",
+    "Web Performance and SEO Basics"
+  ]
+}

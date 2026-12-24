@@ -1,0 +1,3796 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf12b",
+  "topic": "Customer IT Environments and Integration",
+  "topic_de": "Kunden-IT-Umgebungen und Integration",
+  "lernfeld": "LF12b",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course follows an IT integration project from the first customer visit to the final presentation. You learn to describe the existing environment, compare solutions, plan costs and migration, test the result and hand it over. You also practice explaining and justifying your decisions in English.",
+    "goals": [
+      "Describe a customer's existing environment, requirements and scope",
+      "Compare architectures, suppliers and cloud services and justify a choice",
+      "Plan costs, schedule, migration, backup and rollback",
+      "Explain tests, monitoring, handover and lessons learned in clear English"
+    ],
+    "minutes": 124
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "The Starting Point: Existing Environment, Problem and Assessment",
+      "title_de": "Die Ausgangslage: Bestandsumgebung, Problem und Bestandsaufnahme",
+      "minutes": 12,
+      "objectives": [
+        "Students can describe a customer's existing IT environment and its main problem in simple English.",
+        "Students can name the steps of an infrastructure assessment and the facts it collects.",
+        "Students can explain what a dependency is and describe a simple dependency map."
+      ],
+      "explanation": [
+        "A customer rarely says, \"I need a new network.\" More often the customer says, \"Our system is slow\" or \"We lost data last week.\" These sentences describe a symptom, not the cause. The first task of an IT technician is to understand the existing environment: the servers, the computers, the network, the software, the backups, the users and the real problem.",
+        "Here is a typical example. Weber Logistik is a company with 35 employees. It uses one old file server, a ten-year-old network switch and a backup that nobody has ever tested. The staff complain that files open slowly, and last month the server stopped for a whole day. The technician talks to the office manager, looks into the server room and writes down what she sees.",
+        "This work is called an infrastructure assessment. The technician collects facts: an inventory of all devices (model, age, operating system, role), the network plan, the software and licenses, the number of users, the backup status and the known problems. Useful sources are interviews, existing documents and a look at the real devices. A simple command such as `ping` shows whether a device answers on the network.",
+        "Systems also depend on each other. The accounting program needs the database, the database needs the server, and the server needs the network. This link is called a dependency. A dependency map is a diagram with arrows that shows these links. It helps the team to see what stops when one part is changed or fails. A part that everything depends on, and that exists only once, is a single point of failure.",
+        "Good technicians keep facts and opinions apart. They write down the source of every fact, for example \"from the office manager\" or \"read from the server\". This way, other colleagues can check the information later, and the customer can see that the project plan is based on real data."
+      ],
+      "key_terms": [
+        {
+          "term": "existing environment",
+          "de": "vorhandene IT-Umgebung (Bestandsumgebung)",
+          "definition": "All the IT systems, networks and software that a customer already uses.",
+          "example": "The existing environment of the company has one server and 30 laptops."
+        },
+        {
+          "term": "inventory",
+          "de": "Bestandsliste (Inventar)",
+          "definition": "A list of all devices and software with their important details.",
+          "example": "The technician makes an inventory of every server, switch and printer."
+        },
+        {
+          "term": "pain point",
+          "de": "Problempunkt (Schwachstelle im Alltag)",
+          "definition": "A problem that disturbs the daily work of users.",
+          "example": "Slow file access is the biggest pain point for the sales team."
+        },
+        {
+          "term": "dependency",
+          "de": "Abhängigkeit",
+          "definition": "A link between two systems where one needs the other to work.",
+          "example": "The accounting program has a dependency on the database server."
+        },
+        {
+          "term": "single point of failure",
+          "de": "Single Point of Failure (einzelne Schwachstelle)",
+          "definition": "One part that exists only once and stops the whole system if it fails.",
+          "example": "The only firewall is a single point of failure for the office."
+        },
+        {
+          "term": "legacy system",
+          "de": "Altsystem",
+          "definition": "An old system that the company still needs, although it is outdated.",
+          "example": "The warehouse program is a legacy system from 2008."
+        },
+        {
+          "term": "end of life",
+          "de": "Support-Ende (End of Life)",
+          "definition": "The point when the manufacturer no longer provides updates for a product.",
+          "example": "The server is at end of life, so it gets no security patches."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "assess the existing infrastructure",
+          "de": "die bestehende Infrastruktur bewerten"
+        },
+        {
+          "en": "create a device inventory",
+          "de": "ein Geräteinventar erstellen"
+        },
+        {
+          "en": "interview the end users",
+          "de": "die Endanwender befragen"
+        },
+        {
+          "en": "document the current state",
+          "de": "den Ist-Zustand dokumentieren"
+        },
+        {
+          "en": "identify the main problem",
+          "de": "das Hauptproblem identifizieren"
+        },
+        {
+          "en": "map system dependencies",
+          "de": "Systemabhängigkeiten abbilden"
+        },
+        {
+          "en": "check the warranty status",
+          "de": "den Garantiestatus prüfen"
+        },
+        {
+          "en": "scan the local network",
+          "de": "das lokale Netzwerk scannen"
+        },
+        {
+          "en": "find single points of failure",
+          "de": "Single Points of Failure aufspüren"
+        },
+        {
+          "en": "replace outdated hardware",
+          "de": "veraltete Hardware ersetzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "First visit at Weber Logistik. Anna Meier, an IT consultant, meets the owner, Mr. Weber.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Good morning, Mr. Weber. Could you describe the problem in your own words?",
+            "de": "Guten Morgen, Herr Weber. Könnten Sie das Problem mit Ihren eigenen Worten beschreiben?"
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Our file server is very slow, and last month it stopped for a whole day.",
+            "de": "Unser Dateiserver ist sehr langsam, und letzten Monat stand er einen ganzen Tag still."
+          },
+          {
+            "speaker": "Anna",
+            "en": "How old is the server, and who looks after it?",
+            "de": "Wie alt ist der Server, und wer kümmert sich darum?"
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "It is about ten years old. Our office manager installs the updates when she has time.",
+            "de": "Er ist etwa zehn Jahre alt. Unsere Büroleiterin installiert die Updates, wenn sie Zeit hat."
+          },
+          {
+            "speaker": "Anna",
+            "en": "I see. Which programs depend on this server?",
+            "de": "Verstehe. Welche Programme hängen von diesem Server ab?"
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "The accounting software and the shared folders. Everything stops when the server is down.",
+            "de": "Die Buchhaltungssoftware und die gemeinsamen Ordner. Alles steht still, wenn der Server ausfällt."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Thank you. Today I will make an inventory and draw a dependency map for you.",
+            "de": "Danke. Heute erstelle ich eine Bestandsliste und zeichne eine Abhängigkeitskarte für Sie."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Actually we use Windows Server 2012 R2.",
+          "right": "Currently we use Windows Server 2012 R2.",
+          "note_de": "\"Actually\" heißt \"eigentlich\" oder \"tatsächlich\", nicht \"aktuell\". Für \"aktuell\" sagt man \"currently\"."
+        },
+        {
+          "wrong": "The accounting program depends of the database.",
+          "right": "The accounting program depends on the database.",
+          "note_de": "Nach \"depend\" steht die Präposition \"on\", nicht \"of\"."
+        },
+        {
+          "wrong": "We must control all devices in the list.",
+          "right": "We must check all devices in the list.",
+          "note_de": "\"To control\" bedeutet steuern oder beherrschen. Für \"kontrollieren\" im Sinne von \"prüfen\" verwendet man \"check\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is an inventory in an infrastructure assessment?",
+              "options": {
+                "A": "A plan that shows the price of every part",
+                "B": "A list of devices and software with key details",
+                "C": "A test that measures how fast the network is",
+                "D": "A contract between customer and supplier"
+              },
+              "answer": "B",
+              "why": "An inventory lists what already exists, for example device, model, age and role."
+            },
+            {
+              "q": "Which sentence describes a single point of failure?",
+              "options": {
+                "A": "One backup copy that is stored in the cloud",
+                "B": "One user who knows the password of the server",
+                "C": "One server that has enough free disk space",
+                "D": "One part whose failure stops everything"
+              },
+              "answer": "D",
+              "why": "If a part exists only once and everything depends on it, its failure stops the whole system."
+            },
+            {
+              "q": "Why does a technician draw a dependency map?",
+              "options": {
+                "A": "To see which systems stop if a part changes",
+                "B": "To show the customer the final project price",
+                "C": "To list the licenses of all installed programs",
+                "D": "To train the employees on new software"
+              },
+              "answer": "A",
+              "why": "The map shows the links between systems, so the team can see the effect of a change."
+            },
+            {
+              "q": "Which question helps to find the pain point?",
+              "options": {
+                "A": "Which supplier gave the cheapest offer last year?",
+                "B": "How many monitors does the company plan to buy?",
+                "C": "What problem do the employees notice every day?",
+                "D": "How long did the last team meeting take?"
+              },
+              "answer": "C",
+              "why": "A pain point is a problem that disturbs the daily work, so the technician asks about daily problems."
+            },
+            {
+              "q": "A server is at end of life. What does this mean?",
+              "options": {
+                "A": "The server was switched off for ever",
+                "B": "The server is physically broken and unusable",
+                "C": "The manufacturer ends all support",
+                "D": "The warranty will last another ten years"
+              },
+              "answer": "C",
+              "why": "End of life means that the manufacturer stops support and security updates."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+          "bank": [
+            "dependency",
+            "inventory",
+            "legacy system",
+            "pain point",
+            "protocol",
+            "single point of failure",
+            "warranty"
+          ],
+          "items": [
+            {
+              "text": "The technician makes an ___ of all servers, switches and printers.",
+              "answer": "inventory"
+            },
+            {
+              "text": "Slow file access is the biggest ___ for the sales team.",
+              "answer": "pain point"
+            },
+            {
+              "text": "The accounting program has a ___ on the database server.",
+              "answer": "dependency"
+            },
+            {
+              "text": "A very old system that the company still needs is a ___.",
+              "answer": "legacy system"
+            },
+            {
+              "text": "A firewall that exists only once is a ___.",
+              "answer": "single point of failure"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "An assessment starts with the new design, not with the existing system.",
+              "answer": false,
+              "why": "First, the technician collects facts about what already exists."
+            },
+            {
+              "text": "A dependency map shows which systems need each other.",
+              "answer": true,
+              "why": "The arrows in the diagram show the links between systems."
+            },
+            {
+              "text": "Customers always describe the technical cause of a problem correctly.",
+              "answer": false,
+              "why": "Customers often describe symptoms, so technicians ask more questions."
+            },
+            {
+              "text": "It is useful to write down the source of each fact.",
+              "answer": true,
+              "why": "Colleagues can check the information later."
+            },
+            {
+              "text": "A legacy system is always new and fast.",
+              "answer": false,
+              "why": "A legacy system is old and often hard to replace."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The existing environment consists of ...",
+            "example": "The existing environment consists of one server, a switch and 30 laptops."
+          },
+          {
+            "phrase": "In my opinion, the biggest problem is ...",
+            "example": "In my opinion, the biggest problem is the missing backup test."
+          },
+          {
+            "phrase": "An inventory helps us, but it takes time.",
+            "example": "An inventory helps us to plan, but it takes time to collect all the data."
+          },
+          {
+            "phrase": "I recommend that we first ...",
+            "example": "I recommend that we first interview the end users."
+          }
+        ],
+        "questions": [
+          "Why do customers often describe symptoms and not causes, and how can a technician react?",
+          "Which is more helpful at the first visit: talking to users or checking the devices? Why?",
+          "What are the advantages and disadvantages of a very detailed assessment in a small company?",
+          "How would a technician explain the term single point of failure to a manager without IT knowledge?"
+        ]
+      },
+      "ai_followups": [
+        "What questions should a technician ask in the first customer meeting?",
+        "How can I draw a simple dependency map for a small office?",
+        "What is the difference between a symptom and a root cause?"
+      ],
+      "recap": [
+        "A project starts with the existing environment and the real problem of the customer.",
+        "An assessment collects facts such as devices, software, users and backups.",
+        "A dependency map shows what stops when one part fails or changes."
+      ],
+      "topics": [
+        "The Customer’s Existing Environment and Problem",
+        "Existing Infrastructure Assessment and Dependency Mapping"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie man die Ausgangslage eines Kunden beschreibt und eine Bestandsaufnahme durchführt. Außerdem erstellst du eine Abhängigkeitskarte der Systeme. Ein typischer Stolperstein: Kunden nennen oft Symptome, nicht die eigentliche Ursache.",
+      "track_tasks": {
+        "FISI": "Describe the existing network of a small office and name one single point of failure.",
+        "FIAE": "Explain which software depends on a database and what happens if the database is down."
+      },
+      "related": [
+        {
+          "topic": "The Customer’s Existing Environment and Problem",
+          "keywords": "https://docs.google.com/document/d/14OAGgz8IAfey_ofjKFtzogr043B1I-3g-dvNNMxDxz4/edit",
+          "minilesson": "https://docs.google.com/document/d/1fbr7fuEaS-7uaStv6d5Rz3-ln4K6B6LjZ8ZFpv_siLY/edit",
+          "questions": "https://docs.google.com/document/d/1eoqMqOHIQVHluNEddeKvMFTOiPmKMqLShXAU6z9ZObU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078e8c62d62f85b8f6ea04"
+        },
+        {
+          "topic": "Existing Infrastructure Assessment and Dependency Mapping",
+          "keywords": "https://docs.google.com/document/d/1Z1Tp1S8bksHB2o1_pbW5oEFyCKJ6h0z_MK4sIO-Imcw/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZahpcI881y78nus5UzmjzEuTrmfxGWlSm6L56tNeXHg/edit",
+          "questions": "https://docs.google.com/document/d/16O1s72qqMNXxeDqhHY9zwcEomRsBeVbaZKeAKzySbiA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078eb58864a6cc3ff928ea"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Requirements: Objectives, Scope, Capacity, Availability and Security",
+      "title_de": "Anforderungen: Ziele, Projektumfang, Kapazität, Verfügbarkeit und Sicherheit",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain the difference between functional and non-functional requirements.",
+        "Students can write a measurable project objective and name what is in and out of scope.",
+        "Students can describe capacity, availability and security requirements for a customer system."
+      ],
+      "explanation": [
+        "After the assessment, the project team writes down what the customer needs. A requirement is something that the new system must do or must be. Functional requirements describe functions, for example \"Employees can open shared folders from home.\" Non-functional requirements describe quality, for example speed, availability, security and capacity.",
+        "Good objectives are measurable. \"The network should be faster\" is vague. \"Files open in less than two seconds\" can be tested. The scope says what is included in the project and what is not. At Weber Logistik, the scope includes a new server, new switches, a backup system and the move of the file data. New laptops are out of scope. When the scope grows slowly without a decision, this is called scope creep, and it is a risk for time and budget. Changes should be agreed in writing, and the customer needs clear acceptance criteria.",
+        "Capacity means how much a system can handle: the number of users, the amount of data and the network bandwidth. Weber has 35 users today and expects about 50 in three years. The data grows every year. A technician therefore plans a growth reserve and does not size the system for today only.",
+        "Availability is the share of time in which a system works. 99 percent means about 3.6 days of downtime per year. 99.9 percent means about 8.8 hours, and 99.99 percent means about 53 minutes. Higher availability needs redundancy, for example a second power supply or a second server, and it costs more. The key question for the customer is: how long can the company work without this system?",
+        "Security requirements say who may access which data and how data is protected. Typical points are access control, encryption of sensitive data, logging and regular backups. For personal data, the GDPR (in German: DSGVO) also applies. Each security requirement should be a sentence that can be tested, for example \"Only the finance team can open the payroll folder.\""
+      ],
+      "key_terms": [
+        {
+          "term": "requirement",
+          "de": "Anforderung",
+          "definition": "A need that the new system must fulfil.",
+          "example": "Fast file access is the first requirement of the sales team."
+        },
+        {
+          "term": "non-functional requirement",
+          "de": "nichtfunktionale Anforderung",
+          "definition": "A requirement about quality, such as speed, security or availability.",
+          "example": "Availability of 99.9 percent is a non-functional requirement."
+        },
+        {
+          "term": "scope",
+          "de": "Projektumfang",
+          "definition": "The work and results that are part of the project, and those that are not.",
+          "example": "New laptops are not in the scope of this project."
+        },
+        {
+          "term": "scope creep",
+          "de": "schleichende Umfangserweiterung",
+          "definition": "The slow growth of the scope without a formal decision.",
+          "example": "Many small extra wishes led to scope creep."
+        },
+        {
+          "term": "acceptance criteria",
+          "de": "Abnahmekriterien",
+          "definition": "Conditions that must be met before the customer accepts the result.",
+          "example": "One of the acceptance criteria is a restore time of under two hours."
+        },
+        {
+          "term": "capacity",
+          "de": "Kapazität",
+          "definition": "The amount of users, data or traffic that a system can handle.",
+          "example": "The storage capacity must be enough for five years."
+        },
+        {
+          "term": "availability",
+          "de": "Verfügbarkeit",
+          "definition": "The share of time in which a system works as expected.",
+          "example": "The customer wants an availability of 99.9 percent."
+        },
+        {
+          "term": "uptime",
+          "de": "Betriebszeit (Uptime)",
+          "definition": "The time in which a system is running and usable.",
+          "example": "The monitoring tool shows an uptime of 99.95 percent for last month."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "gather customer requirements",
+          "de": "Kundenanforderungen erfassen"
+        },
+        {
+          "en": "define measurable project objectives",
+          "de": "messbare Projektziele festlegen"
+        },
+        {
+          "en": "agree on the scope",
+          "de": "den Projektumfang abstimmen"
+        },
+        {
+          "en": "exclude items from scope",
+          "de": "Punkte vom Projektumfang ausschließen"
+        },
+        {
+          "en": "avoid uncontrolled scope creep",
+          "de": "schleichende Umfangserweiterung vermeiden"
+        },
+        {
+          "en": "plan a growth reserve",
+          "de": "eine Wachstumsreserve einplanen"
+        },
+        {
+          "en": "estimate future storage needs",
+          "de": "den künftigen Speicherbedarf abschätzen"
+        },
+        {
+          "en": "calculate permitted downtime",
+          "de": "die zulässige Ausfallzeit berechnen"
+        },
+        {
+          "en": "restrict access to data",
+          "de": "den Zugriff auf Daten beschränken"
+        },
+        {
+          "en": "encrypt sensitive data",
+          "de": "sensible Daten verschlüsseln"
+        }
+      ],
+      "dialogue": {
+        "setting": "Requirements meeting. Anna Meier asks the owner, Mr. Weber, about capacity, availability and security.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Mr. Weber, let us talk about the requirements. How many people will use the system in three years?",
+            "de": "Herr Weber, lassen Sie uns über die Anforderungen sprechen. Wie viele Personen werden das System in drei Jahren nutzen?"
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Maybe 50. We want to grow.",
+            "de": "Vielleicht 50. Wir wollen wachsen."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Good. And how long can the company work without the file server?",
+            "de": "Gut. Und wie lange kann das Unternehmen ohne den Dateiserver arbeiten?"
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Not longer than one hour during working time.",
+            "de": "Während der Arbeitszeit nicht länger als eine Stunde."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Then we need high availability, perhaps 99.9 percent. That costs more than a simple server.",
+            "de": "Dann brauchen wir hohe Verfügbarkeit, vielleicht 99,9 Prozent. Das kostet mehr als ein einfacher Server."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "I understand. What about security?",
+            "de": "Verstehe. Wie sieht es mit der Sicherheit aus?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Only the finance team should open the payroll folder. I will write this as a requirement.",
+            "de": "Nur das Finanzteam sollte den Gehaltsordner öffnen können. Das schreibe ich als Anforderung auf."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Good. New laptops have a different budget, so please leave them out.",
+            "de": "Gut. Neue Laptops haben ein anderes Budget, lassen Sie sie bitte weg."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We need more informations about the capacity.",
+          "right": "We need more information about the capacity.",
+          "note_de": "\"Information\" ist im Englischen nicht zählbar und hat keine Pluralform."
+        },
+        {
+          "wrong": "The server must be available since 7 a.m.",
+          "right": "The server must be available from 7 a.m.",
+          "note_de": "\"Since\" bezieht sich auf einen Startpunkt in der Vergangenheit. Für einen Beginn in der Zukunft oder im Plan verwendet man \"from\"."
+        },
+        {
+          "wrong": "The payroll folder contains sensible data.",
+          "right": "The payroll folder contains sensitive data.",
+          "note_de": "\"Sensible\" ist ein falscher Freund. \"Sensibel\" heißt im Englischen \"sensitive\"; \"sensible\" bedeutet \"vernünftig\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which sentence is a non-functional requirement?",
+              "options": {
+                "A": "The system must be 99.9 percent available",
+                "B": "Employees can open shared folders from home",
+                "C": "The administrator can create new user accounts",
+                "D": "The system sends a message after each backup"
+              },
+              "answer": "A",
+              "why": "Availability describes the quality of a system, not a single function."
+            },
+            {
+              "q": "What is scope creep?",
+              "options": {
+                "A": "The project ends earlier than the plan says",
+                "B": "The supplier delivers the hardware too late",
+                "C": "The customer cancels the contract after signing",
+                "D": "The project grows slowly without any decision"
+              },
+              "answer": "D",
+              "why": "Scope creep means extra work is added step by step without an agreement."
+            },
+            {
+              "q": "Which project objective is measurable?",
+              "options": {
+                "A": "The network should feel much faster",
+                "B": "Files open in less than two seconds",
+                "C": "Employees should be happier with IT",
+                "D": "The server room should look more modern"
+              },
+              "answer": "B",
+              "why": "A measurable objective contains a number or a clear test."
+            },
+            {
+              "q": "A system has 99.9 percent availability. How much downtime is that per year?",
+              "options": {
+                "A": "About nine hours per year",
+                "B": "About one hour per year",
+                "C": "About three full days per year",
+                "D": "About one whole month per year"
+              },
+              "answer": "A",
+              "why": "0.1 percent of 8,760 hours is about 8.8 hours."
+            },
+            {
+              "q": "Why does a technician plan a growth reserve?",
+              "options": {
+                "A": "The supplier gives a discount for extra parts",
+                "B": "Old hardware must be kept as a spare",
+                "C": "Users and data will increase in the future",
+                "D": "The law demands double the capacity"
+              },
+              "answer": "C",
+              "why": "A system that fits only today will be too small soon."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "requirement",
+              "right": "something that the new system must do or be"
+            },
+            {
+              "left": "scope",
+              "right": "the work that is included in the project"
+            },
+            {
+              "left": "acceptance criteria",
+              "right": "conditions for the customer to accept the result"
+            },
+            {
+              "left": "capacity",
+              "right": "the amount of users or data that a system can handle"
+            },
+            {
+              "left": "uptime",
+              "right": "the time in which a system is running and usable"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "The scope says what is part of the project and what is not.",
+              "answer": true,
+              "why": "This is the main purpose of a scope statement."
+            },
+            {
+              "text": "An availability of 99 percent means that there is no downtime at all.",
+              "answer": false,
+              "why": "One percent of the year is still about 3.6 days."
+            },
+            {
+              "text": "Security requirements can include access control and encryption.",
+              "answer": true,
+              "why": "Both protect data from unauthorized use."
+            },
+            {
+              "text": "A requirement such as \"fast enough\" is easy to test.",
+              "answer": false,
+              "why": "It has no number, so nobody can measure it."
+            },
+            {
+              "text": "Changes to the scope should be agreed in writing.",
+              "answer": true,
+              "why": "Written agreements help to control time and budget."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A requirement describes what the system must ...",
+            "example": "A requirement describes what the system must do or how well it must work."
+          },
+          {
+            "phrase": "I think this requirement is too vague because ...",
+            "example": "I think this requirement is too vague because nobody can measure it."
+          },
+          {
+            "phrase": "Higher availability reduces downtime, but ...",
+            "example": "Higher availability reduces downtime, but it increases the costs."
+          },
+          {
+            "phrase": "I suggest that we write this as a measurable objective.",
+            "example": "I suggest that we write this as a measurable objective, for example under two seconds."
+          }
+        ],
+        "questions": [
+          "Which requirement is most important for a small company: speed, availability or security? Why?",
+          "What are the advantages and disadvantages of a very strict project scope?",
+          "How should a technician react when a customer asks for a new feature during the project?",
+          "Is availability around the clock necessary for every company? Give reasons."
+        ]
+      },
+      "ai_followups": [
+        "How can a technician turn a vague wish into a measurable requirement?",
+        "What is the difference between functional and non-functional requirements?",
+        "How do availability percentages translate into hours of downtime?"
+      ],
+      "recap": [
+        "Requirements describe what the system must do and how well it must work.",
+        "A clear scope and measurable objectives prevent scope creep.",
+        "Capacity, availability and security need numbers and testable sentences."
+      ],
+      "topics": [
+        "Requirements, Objectives, and Scope",
+        "Capacity, Availability, and Security Requirements"
+      ],
+      "summary_de": "Du lernst, Anforderungen, Ziele und Projektumfang zu formulieren und Kapazität, Verfügbarkeit und Sicherheit mit Zahlen zu beschreiben. Typischer Stolperstein: Wünsche wie \"schneller\" sind nicht messbar und führen zu Streit bei der Abnahme.",
+      "track_tasks": {
+        "FISI": "Explain to a customer what 99.9 percent availability means in hours per year.",
+        "FIAE": "Write two testable requirements for a web application, one for speed and one for security."
+      },
+      "related": [
+        {
+          "topic": "Requirements, Objectives, and Scope",
+          "keywords": "https://docs.google.com/document/d/1bi7xDJW6V8knw9ER4ZMWyiRhOspdbfzQlBlUjPUiCwM/edit",
+          "minilesson": "https://docs.google.com/document/d/1qtwZ-IyWQ3YGi6Jg2dU7Ip2S9zaWB3ld6mhEgN37r_Q/edit",
+          "questions": "https://docs.google.com/document/d/1xy1tpQNh8hEtyrBVL9OOV44LiOsGTpCrjvwr5KKhYHY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078edb1d4128231c653aad"
+        },
+        {
+          "topic": "Capacity, Availability, and Security Requirements",
+          "keywords": "https://docs.google.com/document/d/18Jl-B38MfKf5F7X8EyvBqctclWigVTOAM39-bsuCPGw/edit",
+          "minilesson": "https://docs.google.com/document/d/16wEn_J2xm2mI7ZD0wdxAvRVwfkRxX-Q2G4gkju8SdNQ/edit",
+          "questions": "https://docs.google.com/document/d/1vX8M2FpvcSSbuTOHuokjgXizDnX_-aUZxiSMzg2SNEE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078f06bb6d6ca5fe07e7a3"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Feasibility, Compatibility and Architecture Alternatives",
+      "title_de": "Machbarkeit, Kompatibilität und Architekturvarianten",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what a feasibility check and a compatibility analysis examine.",
+        "Students can describe a proof of concept and why it reduces risk.",
+        "Students can compare network and server architecture alternatives and name their advantages and disadvantages."
+      ],
+      "explanation": [
+        "Before the team chooses a solution, it checks the feasibility. The question is: can the project be done technically, in time, within the budget and by the organization? Technical feasibility is often a question of compatibility. Will the new parts work together with the existing ones? For example: Does the new backup software support the old file server? Does the accounting program run on the new operating system? Does the new switch support the VLANs that the company needs?",
+        "A compatibility analysis uses version numbers, interfaces, protocols, drivers and licenses. The best sources are the manufacturer's compatibility lists and the documentation. Interoperability means that different systems can exchange data and work together. If something is unclear, the team builds a proof of concept: a small test in a lab. The result of the feasibility check is usually \"feasible\", \"feasible with conditions\" or \"not feasible\", together with a list of risks.",
+        "Now the team compares architecture alternatives. In a network, a flat design puts all devices in one network. A segmented design separates groups, for example office computers, servers, guests and printers, with VLANs. A VLAN (virtual local area network) divides one physical network into logical parts. Segmentation improves security and performance, but it needs more planning and configuration.",
+        "For servers, there are several options. On-premises means that the company runs its own servers in its own building. With virtualization, a hypervisor runs several virtual machines on one physical host. In the cloud, a provider runs the systems. A hybrid cloud combines local servers and cloud services. At Weber Logistik, option A is one new physical server, option B is two virtualization hosts, and option C is cloud storage with a local backup.",
+        "A good technician presents all realistic alternatives fairly. Each option gets its advantages, disadvantages and risks. At the end, the technician recommends one option and gives the reasons. The customer decides."
+      ],
+      "key_terms": [
+        {
+          "term": "feasibility study",
+          "de": "Machbarkeitsstudie",
+          "definition": "An examination that shows whether a project can be done technically, in time and within budget.",
+          "example": "The feasibility study shows that the move is possible in one weekend."
+        },
+        {
+          "term": "compatibility",
+          "de": "Kompatibilität",
+          "definition": "The ability of two products or versions to work together without problems.",
+          "example": "The compatibility of the old printer driver with the new system is unclear."
+        },
+        {
+          "term": "interoperability",
+          "de": "Interoperabilität",
+          "definition": "The ability of different systems to exchange data and work together.",
+          "example": "Interoperability between the ERP system and the web shop is important."
+        },
+        {
+          "term": "proof of concept",
+          "de": "Machbarkeitsnachweis (Proof of Concept)",
+          "definition": "A small test that shows that an idea can work in practice.",
+          "example": "The team builds a proof of concept for the new backup software."
+        },
+        {
+          "term": "on-premises",
+          "de": "lokal betrieben (On-Premises)",
+          "definition": "Running the systems on the company's own servers in its own building.",
+          "example": "An on-premises server needs power, cooling and space."
+        },
+        {
+          "term": "hybrid cloud",
+          "de": "Hybrid-Cloud",
+          "definition": "A mix of local systems and cloud services that work together.",
+          "example": "The company uses a hybrid cloud for backups and e-mail."
+        },
+        {
+          "term": "hypervisor",
+          "de": "Hypervisor",
+          "definition": "Software that runs several virtual machines on one physical server.",
+          "example": "The hypervisor shares the CPU and memory between three virtual servers."
+        },
+        {
+          "term": "VLAN",
+          "de": "VLAN (virtuelles lokales Netzwerk)",
+          "definition": "A logical network inside a physical network that separates groups of devices.",
+          "example": "Guests use a VLAN with no access to the company servers."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "run a feasibility study",
+          "de": "eine Machbarkeitsstudie durchführen"
+        },
+        {
+          "en": "check hardware compatibility",
+          "de": "die Hardware-Kompatibilität prüfen"
+        },
+        {
+          "en": "consult the compatibility list",
+          "de": "die Kompatibilitätsliste heranziehen"
+        },
+        {
+          "en": "test a pilot setup",
+          "de": "einen Pilotaufbau testen"
+        },
+        {
+          "en": "build a proof of concept",
+          "de": "einen Machbarkeitsnachweis aufbauen"
+        },
+        {
+          "en": "compare architecture alternatives",
+          "de": "Architekturvarianten vergleichen"
+        },
+        {
+          "en": "segment the network with VLANs",
+          "de": "das Netzwerk mit VLANs segmentieren"
+        },
+        {
+          "en": "virtualize physical servers",
+          "de": "physische Server virtualisieren"
+        },
+        {
+          "en": "host services in the cloud",
+          "de": "Dienste in der Cloud betreiben"
+        },
+        {
+          "en": "identify technical risks",
+          "de": "technische Risiken identifizieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "In the office, two colleagues discuss the results of the compatibility check. Anna Meier is the consultant, Tim Berger is the network engineer.",
+        "lines": [
+          {
+            "speaker": "Tim",
+            "en": "Ms. Meier, I checked the compatibility list. The accounting program is not supported on the newest server system.",
+            "de": "Frau Meier, ich habe die Kompatibilitätsliste geprüft. Die Buchhaltungssoftware wird auf dem neuesten Serversystem nicht unterstützt."
+          },
+          {
+            "speaker": "Anna",
+            "en": "That is a risk. Can we test it before we decide?",
+            "de": "Das ist ein Risiko. Können wir es testen, bevor wir uns entscheiden?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Yes, I can build a small proof of concept in the lab.",
+            "de": "Ja, ich kann im Labor einen kleinen Machbarkeitsnachweis aufbauen."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Good. Which architecture do you prefer, one physical server or virtualization?",
+            "de": "Gut. Welche Architektur bevorzugen Sie, einen physischen Server oder Virtualisierung?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Virtualization. We can run the file server and the accounting server as virtual machines on one host.",
+            "de": "Virtualisierung. Wir können den Dateiserver und den Buchhaltungsserver als virtuelle Maschinen auf einem Host betreiben."
+          },
+          {
+            "speaker": "Anna",
+            "en": "What is the disadvantage?",
+            "de": "Was ist der Nachteil?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "If the host fails, both servers stop. So we need a second host or a very good backup.",
+            "de": "Wenn der Host ausfällt, stehen beide Server still. Wir brauchen also einen zweiten Host oder eine sehr gute Datensicherung."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Then I will show both options to Mr. Weber and explain the risk.",
+            "de": "Dann zeige ich Herrn Weber beide Varianten und erkläre das Risiko."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The new switch is not compatible to the old firewall.",
+          "right": "The new switch is not compatible with the old firewall.",
+          "note_de": "Im Englischen heißt es \"compatible with\", nicht \"compatible to\"."
+        },
+        {
+          "wrong": "I will look if the driver works.",
+          "right": "I will check whether the driver works.",
+          "note_de": "\"Look\" braucht eine Präposition (\"look at\"). Für \"schauen, ob\" verwendet man \"check whether\" oder \"see if\"."
+        },
+        {
+          "wrong": "We keep the servers in the house.",
+          "right": "We keep the servers on the premises.",
+          "note_de": "\"In the house\" klingt wie ein Wohnhaus. Für \"im Haus\" des Unternehmens sagt man \"on the premises\" oder \"in-house\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a feasibility study check?",
+              "options": {
+                "A": "Which employees receive new laptops this year",
+                "B": "Whether the project can be done",
+                "C": "How many tickets the help desk closed last year",
+                "D": "Which supplier gives the highest discount"
+              },
+              "answer": "B",
+              "why": "A feasibility study answers the question whether the project is possible."
+            },
+            {
+              "q": "Why does a VLAN help in a company network?",
+              "options": {
+                "A": "It makes every network cable twice as fast",
+                "B": "It replaces the need for a firewall completely",
+                "C": "It stores the backup data of all users",
+                "D": "It separates device groups on one switch"
+              },
+              "answer": "D",
+              "why": "A VLAN divides one physical network into logical parts."
+            },
+            {
+              "q": "What is a proof of concept?",
+              "options": {
+                "A": "A contract that the customer signs at the end",
+                "B": "A list of all costs of the project",
+                "C": "A manual for the daily work of the administrators",
+                "D": "A small test that shows that an idea can work"
+              },
+              "answer": "D",
+              "why": "A proof of concept reduces risk before a big decision."
+            },
+            {
+              "q": "What does a hypervisor make possible?",
+              "options": {
+                "A": "Connecting two switches with only one cable",
+                "B": "Running several virtual machines on one physical server",
+                "C": "Storing backup copies in another city",
+                "D": "Blocking unwanted e-mails from the internet"
+              },
+              "answer": "B",
+              "why": "The hypervisor shares the hardware between virtual machines."
+            },
+            {
+              "q": "Which option is a hybrid cloud solution?",
+              "options": {
+                "A": "Only physical servers in the company server room",
+                "B": "Only virtual machines on one local host",
+                "C": "Local servers plus some services in a public cloud",
+                "D": "Only services in a public cloud and no local server"
+              },
+              "answer": "C",
+              "why": "Hybrid means a combination of local systems and cloud services."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+          "bank": [
+            "compatibility",
+            "feasibility study",
+            "hybrid cloud",
+            "hypervisor",
+            "on-premises",
+            "proof of concept",
+            "VLAN"
+          ],
+          "items": [
+            {
+              "text": "A ___ shows whether a project is possible in terms of technology, time and money.",
+              "answer": "feasibility study"
+            },
+            {
+              "text": "The manufacturer's list shows the ___ of the new server with the backup software.",
+              "answer": "compatibility"
+            },
+            {
+              "text": "The technician builds a ___ in the lab to test the idea.",
+              "answer": "proof of concept"
+            },
+            {
+              "text": "The company keeps its servers ___ in its own building.",
+              "answer": "on-premises"
+            },
+            {
+              "text": "The ___ runs several virtual machines on one host.",
+              "answer": "hypervisor"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a compatibility check in the correct order.",
+          "steps_in_order": [
+            "List the existing systems and their versions.",
+            "Read the manufacturer's compatibility lists.",
+            "Mark conflicts and unclear points.",
+            "Build a small test setup for the unclear points.",
+            "Write down the result and the risks in a short report."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A proof of concept is a small test that ...",
+            "example": "A proof of concept is a small test that shows whether the idea works."
+          },
+          {
+            "phrase": "I prefer option B because ...",
+            "example": "I prefer option B because it has less downtime."
+          },
+          {
+            "phrase": "Virtualization saves hardware, but ...",
+            "example": "Virtualization saves hardware, but one failing host can stop several servers."
+          },
+          {
+            "phrase": "I recommend that we test it in the lab first.",
+            "example": "I recommend that we test the software in the lab first."
+          }
+        ],
+        "questions": [
+          "When is a cloud solution better than servers in the company, and when is it not?",
+          "What are the advantages and disadvantages of virtualization for a small company?",
+          "How should a technician explain a technical risk to a customer without IT knowledge?",
+          "Why is it important to present more than one architecture alternative to a customer?"
+        ]
+      },
+      "ai_followups": [
+        "How do I read a manufacturer's compatibility list?",
+        "What is the difference between a flat network and a segmented network?",
+        "When does a company need a proof of concept?"
+      ],
+      "recap": [
+        "A feasibility check asks whether a project is possible technically, in time and within budget.",
+        "A compatibility analysis and a proof of concept reduce technical risk.",
+        "Architecture alternatives are compared fairly, and the technician recommends one with reasons."
+      ],
+      "topics": [
+        "System Integration Feasibility and Compatibility Analysis",
+        "Network and Server Architecture Alternatives"
+      ],
+      "summary_de": "Du lernst, Machbarkeit und Kompatibilität zu prüfen und Architekturvarianten für Netzwerk und Server zu vergleichen. Typischer Stolperstein: Kompatibilität wird angenommen, statt in Herstellerlisten oder im Test geprüft zu werden.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why a company should use VLANs for guests and servers.",
+        "FIAE": "Describe why a developer should check the supported versions of a database before the migration."
+      },
+      "related": [
+        {
+          "topic": "System Integration Feasibility and Compatibility Analysis",
+          "keywords": "https://docs.google.com/document/d/1voe6YbpZFk7J9V_D-Bu9tAlKP-XV_l8yO5eInirUYCY/edit",
+          "minilesson": "https://docs.google.com/document/d/13El_cR-Xt4JpM90siXFbDYLfwNSWaipNie3ZrB4ev9w/edit",
+          "questions": "https://docs.google.com/document/d/1yCVgtJomQTfkjEvhROAORQD6V2TaWoI7IZB7laBEjfI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078f2c62d62f85b8f7816f"
+        },
+        {
+          "topic": "Network and Server Architecture Alternatives",
+          "keywords": "https://docs.google.com/document/d/1kNaj8ldrCxDF-_f0sBCSCFD4XHreB3QPAXdMB3JK9pA/edit",
+          "minilesson": "https://docs.google.com/document/d/1fvm5AigZA75hh__csz52P5pQrTcdTrntqOY-68f-4Rg/edit",
+          "questions": "https://docs.google.com/document/d/1cEBqtAeJfJQOhRK6wD4nMDjWcmtZNS8Z0F6fXf1TsFU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078f53bb6d6ca5fe0834f8"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Comparing Hardware, Suppliers and Cloud Services, and Writing Design Documents",
+      "title_de": "Hardware, Lieferanten und Cloud-Dienste vergleichen und Entwurfsdokumente erstellen",
+      "minutes": 12,
+      "objectives": [
+        "Students can compare quotations and services with a decision matrix and clear criteria.",
+        "Students can explain terms such as service level agreement, lead time and vendor lock-in.",
+        "Students can name the main contents of a server and network design document."
+      ],
+      "explanation": [
+        "When the architecture is chosen, the team compares real offers for hardware, suppliers, services and cloud options. A common tool is a decision matrix. The team lists criteria such as price, performance, support, lead time, warranty and security. Each criterion gets a weight, for example from 1 to 5. Each option gets points for each criterion. The weighted points are added up, and the result shows a ranking. In German, this method is called Nutzwertanalyse.",
+        "For hardware, the technician compares the processor, memory, storage type (SSD or hard disk), network ports, redundant power supplies and the warranty. The support contract matters, too: does the supplier send a technician on the next business day? If possible, the team compares at least three quotations. A quotation is a written offer with prices and delivery conditions. The cheapest quotation is not always the best, because delivery time, support and reliability also count.",
+        "For services, the service level agreement (SLA) is important. It defines, for example, the availability, the response time and the support hours. Cloud services come in three main models: SaaS (finished software, such as e-mail), IaaS (virtual servers and storage) and PaaS (a platform for developers). The team checks where the data is stored, whether a GDPR contract exists, how the customer can leave the provider, and how high the monthly costs are. Strong dependence on one provider is called vendor lock-in.",
+        "After the decision, the team writes the design documents. They usually contain a network diagram, an IP address plan with subnets and VLANs, a server specification (CPU, memory, disks, operating system, role), a rack and cabling plan, and rules for names, for example a naming convention such as SRV-FS01 for the first file server. A high-level design gives managers an overview. A low-level design gives technicians the details.",
+        "A design document needs a title, a version number, a date, an author and a change history. It must be clear enough that another technician can build the system without asking questions. The customer reads and approves the design before the team orders the hardware."
+      ],
+      "key_terms": [
+        {
+          "term": "decision matrix",
+          "de": "Entscheidungsmatrix (Nutzwertanalyse)",
+          "definition": "A table that scores options with weighted criteria.",
+          "example": "The decision matrix shows that supplier A has the best total score."
+        },
+        {
+          "term": "quotation",
+          "de": "Angebot (Preisangebot)",
+          "definition": "A written offer from a supplier with prices and conditions.",
+          "example": "We received three quotations for the new switches."
+        },
+        {
+          "term": "service level agreement",
+          "de": "Service-Level-Vereinbarung (SLA)",
+          "definition": "A contract part that defines the quality of a service, such as availability and response time.",
+          "example": "The service level agreement promises a response within four hours."
+        },
+        {
+          "term": "vendor lock-in",
+          "de": "Anbieterabhängigkeit (Vendor Lock-in)",
+          "definition": "A situation where changing the provider is very difficult or expensive.",
+          "example": "Proprietary formats can lead to vendor lock-in."
+        },
+        {
+          "term": "lead time",
+          "de": "Lieferzeit (Vorlaufzeit)",
+          "definition": "The time between the order and the delivery.",
+          "example": "The lead time for the server is two weeks."
+        },
+        {
+          "term": "network diagram",
+          "de": "Netzwerkplan",
+          "definition": "A drawing that shows devices and their connections.",
+          "example": "The network diagram shows the firewall, the switches and the access points."
+        },
+        {
+          "term": "IP address plan",
+          "de": "IP-Adressplan",
+          "definition": "A document that lists networks, address ranges and their use.",
+          "example": "The IP address plan gives each VLAN its own address range."
+        },
+        {
+          "term": "naming convention",
+          "de": "Namenskonvention",
+          "definition": "A rule for how devices and files are named.",
+          "example": "A naming convention helps to find a server quickly."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "compare three quotations",
+          "de": "drei Angebote vergleichen"
+        },
+        {
+          "en": "weight the evaluation criteria",
+          "de": "die Bewertungskriterien gewichten"
+        },
+        {
+          "en": "check the support contract",
+          "de": "den Supportvertrag prüfen"
+        },
+        {
+          "en": "negotiate the delivery time",
+          "de": "die Lieferzeit verhandeln"
+        },
+        {
+          "en": "review the service level agreement",
+          "de": "die Service-Level-Vereinbarung prüfen"
+        },
+        {
+          "en": "avoid vendor lock-in",
+          "de": "Anbieterabhängigkeit vermeiden"
+        },
+        {
+          "en": "draw a network diagram",
+          "de": "einen Netzwerkplan zeichnen"
+        },
+        {
+          "en": "write the IP address plan",
+          "de": "den IP-Adressplan erstellen"
+        },
+        {
+          "en": "define a naming convention",
+          "de": "eine Namenskonvention festlegen"
+        },
+        {
+          "en": "approve the design document",
+          "de": "das Entwurfsdokument freigeben"
+        }
+      ],
+      "dialogue": {
+        "setting": "Anna Meier presents the comparison of three quotations to the owner, Mr. Weber.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "I compared three quotations for the server. This is the decision matrix.",
+            "de": "Ich habe drei Angebote für den Server verglichen. Das ist die Entscheidungsmatrix."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Why is supplier B not first? It is the cheapest.",
+            "de": "Warum steht Lieferant B nicht auf Platz eins? Er ist der günstigste."
+          },
+          {
+            "speaker": "Anna",
+            "en": "The price is good, but the lead time is eight weeks, and support is only by e-mail.",
+            "de": "Der Preis ist gut, aber die Lieferzeit beträgt acht Wochen, und der Support läuft nur per E-Mail."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "That is too long. Our old server could fail any day.",
+            "de": "Das ist zu lang. Unser alter Server könnte jeden Tag ausfallen."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Exactly. Supplier A delivers in two weeks and offers on-site support on the next business day.",
+            "de": "Genau. Lieferant A liefert in zwei Wochen und bietet Vor-Ort-Support am nächsten Werktag."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "And what about the cloud option?",
+            "de": "Und wie sieht es mit der Cloud-Variante aus?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "It is flexible, but the monthly costs are higher. We must also check the service level agreement and the data location.",
+            "de": "Sie ist flexibel, aber die monatlichen Kosten sind höher. Wir müssen außerdem die Service-Level-Vereinbarung und den Speicherort der Daten prüfen."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Please write everything in the design document, so that my team can read it.",
+            "de": "Bitte schreiben Sie alles in das Entwurfsdokument, damit mein Team es lesen kann."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The new server costs the half of the old one.",
+          "right": "The new server costs half as much as the old one.",
+          "note_de": "\"Half\" steht ohne Artikel. Beim Vergleich verwendet man \"half as much as\"."
+        },
+        {
+          "wrong": "This server has a very good price-performance relation.",
+          "right": "This server has a very good price-performance ratio.",
+          "note_de": "\"Verhältnis\" heißt in diesem Zusammenhang \"ratio\". \"Relation\" ist hier kein üblicher Ausdruck."
+        },
+        {
+          "wrong": "We are comparing the quotations since Monday.",
+          "right": "We have been comparing the quotations since Monday.",
+          "note_de": "Bei einer Handlung, die in der Vergangenheit begann und noch andauert, verwendet man im Englischen das Present Perfect Continuous, nicht das Präsens."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is the purpose of a decision matrix?",
+              "options": {
+                "A": "To compare options with weighted criteria",
+                "B": "To record who attended the project meeting",
+                "C": "To plan the cabling inside the server rack",
+                "D": "To store passwords in a safe place"
+              },
+              "answer": "A",
+              "why": "A decision matrix gives points to each option for each weighted criterion."
+            },
+            {
+              "q": "What does a service level agreement usually define?",
+              "options": {
+                "A": "The colors and fonts of the web portal",
+                "B": "Availability and response times",
+                "C": "The number of floors in the data center",
+                "D": "The names of all customer employees"
+              },
+              "answer": "B",
+              "why": "An SLA describes the promised quality of a service."
+            },
+            {
+              "q": "What is vendor lock-in?",
+              "options": {
+                "A": "A security lock on the door of the server room",
+                "B": "A discount for customers who sign for ten years",
+                "C": "A rule that forbids the use of cloud services",
+                "D": "A situation where changing the provider is very hard"
+              },
+              "answer": "D",
+              "why": "Vendor lock-in means the customer depends strongly on one provider."
+            },
+            {
+              "q": "Which document shows how networks and VLANs are organized?",
+              "options": {
+                "A": "The IP address plan of the network",
+                "B": "The training plan for the administrators",
+                "C": "The purchase order for the switches",
+                "D": "The warranty certificate of the server"
+              },
+              "answer": "A",
+              "why": "The IP address plan lists networks, ranges and their use."
+            },
+            {
+              "q": "Why does a design document have a version number and a date?",
+              "options": {
+                "A": "So that the supplier can raise the price",
+                "B": "So that the file looks longer and more complete",
+                "C": "So that readers know which version is current",
+                "D": "So that the customer can skip the approval"
+              },
+              "answer": "C",
+              "why": "Several versions often exist, and only the current one should be used."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "decision matrix",
+              "right": "a table that scores options with weighted criteria"
+            },
+            {
+              "left": "quotation",
+              "right": "a written offer with prices and delivery conditions"
+            },
+            {
+              "left": "service level agreement",
+              "right": "a contract part about availability and response time"
+            },
+            {
+              "left": "vendor lock-in",
+              "right": "strong dependence on one provider"
+            },
+            {
+              "left": "lead time",
+              "right": "the time between order and delivery"
+            },
+            {
+              "left": "naming convention",
+              "right": "a rule for the names of devices and files"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "The cheapest quotation is always the best choice.",
+              "answer": false,
+              "why": "Delivery time, support and reliability also matter."
+            },
+            {
+              "text": "A decision matrix gives numbers to criteria such as price and support.",
+              "answer": true,
+              "why": "The criteria are weighted and the points are added up."
+            },
+            {
+              "text": "A high-level design is for managers, and a low-level design contains technical details.",
+              "answer": true,
+              "why": "The two levels are written for different readers."
+            },
+            {
+              "text": "When using the cloud, the customer never needs to check the data location.",
+              "answer": false,
+              "why": "Data location is important for GDPR and security."
+            },
+            {
+              "text": "A design document should allow another technician to build the system.",
+              "answer": true,
+              "why": "A clear document avoids questions and mistakes."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A decision matrix compares options by ...",
+            "example": "A decision matrix compares options by price, support and lead time."
+          },
+          {
+            "phrase": "I would not choose the cheapest quotation, because ...",
+            "example": "I would not choose the cheapest quotation, because the support is weak."
+          },
+          {
+            "phrase": "The cloud is flexible, but ...",
+            "example": "The cloud is flexible, but the monthly costs add up."
+          },
+          {
+            "phrase": "I suggest that we choose supplier A, because ...",
+            "example": "I suggest that we choose supplier A, because the lead time is short."
+          }
+        ],
+        "questions": [
+          "Is price the most important criterion when a company buys servers? Why or why not?",
+          "What are the advantages and disadvantages of a cloud service compared with a local server?",
+          "How can a technician make a comparison table easy to understand for a manager?",
+          "What could go wrong if a design document is incomplete or old?"
+        ]
+      },
+      "ai_followups": [
+        "How do I choose good criteria for a decision matrix?",
+        "What is the difference between SaaS, IaaS and PaaS?",
+        "What should a network diagram show?"
+      ],
+      "recap": [
+        "A decision matrix helps to compare quotations fairly with weighted criteria.",
+        "An SLA, the lead time and the risk of vendor lock-in are part of the comparison.",
+        "Design documents describe the solution so that others can build and maintain it."
+      ],
+      "topics": [
+        "Hardware, Supplier, Service, and Cloud Comparisons",
+        "Server and Network Infrastructure Design Documents"
+      ],
+      "summary_de": "Du lernst, Hardware, Lieferanten und Cloud-Dienste mit einer Entscheidungsmatrix zu vergleichen und Entwurfsdokumente zu erstellen. Typischer Stolperstein: Der niedrigste Preis wird gewählt, obwohl Lieferzeit und Support nicht passen.",
+      "track_tasks": {
+        "FISI": "Present the result of a decision matrix for three server quotations to a customer.",
+        "FIAE": "Explain to a colleague what an SLA means for an online application that the team develops."
+      },
+      "related": [
+        {
+          "topic": "Hardware, Supplier, Service, and Cloud Comparisons",
+          "keywords": "https://docs.google.com/document/d/1g6vUEFCqwyUwza1bHARfeMuE1po1oh9VBStUixWianc/edit",
+          "minilesson": "https://docs.google.com/document/d/1aBAEjeZ55CZ69jrMeD47mMrxKtHDMlNgA2kaO71xoDs/edit",
+          "questions": "https://docs.google.com/document/d/1lBQbE0hHXNCgdsJIzaReIbovxQ2JLXnCHvWRwTC2gFc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078f7a0314b50e35f9a7ff"
+        },
+        {
+          "topic": "Server and Network Infrastructure Design Documents",
+          "keywords": "https://docs.google.com/document/d/1qfIwSQUJ8ult48N1C-_w2gMcHG3CB_8yzP2wG0p5A_Y/edit",
+          "minilesson": "https://docs.google.com/document/d/1y7rR06F2arYW6R8WsrNsieh6u2-2uzRfNzTjpmTVjTk/edit",
+          "questions": "https://docs.google.com/document/d/1C6rvcR2IFci0-982XntsiyZ47ereiXmisQ-5uqKHmkM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078fa0bb6d6ca5fe087b71"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Costs, Schedule and Procurement",
+      "title_de": "Kosten, Zeitplan und Beschaffung",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain total cost of ownership, work hours and a payback period in simple terms.",
+        "Students can describe project phases, milestones and task dependencies.",
+        "Students can name the steps of procurement and explain how to coordinate stakeholders."
+      ],
+      "explanation": [
+        "Every infrastructure project needs a cost plan. One-time costs are, for example, hardware, licenses, installation work and training. Running costs are, for example, support contracts, cloud fees, electricity and yearly licenses. The total cost of ownership (TCO) adds all costs over the whole lifetime, often five years. A cheap server with high running costs can be more expensive than a better one.",
+        "Work hours are also a cost. The team estimates the hours for each task, for example 16 hours for the installation, 24 hours for the migration and 12 hours for the tests. The hours are multiplied by the hourly rate. Then the team adds a contingency, a cost buffer of perhaps 10 to 20 percent for unexpected work. To justify the investment, the technician shows the benefits: fewer outages, less lost working time and lower risk. The payback period shows how long it takes until the savings repay the investment.",
+        "The schedule divides the project into phases: initiation, planning, implementation, testing, handover and closure. A milestone is an important point in time, for example \"hardware delivered\" or \"acceptance signed\". Tasks have dependencies: the migration cannot start before the new server is installed. The longest chain of dependent tasks is the critical path. If one task on it is late, the whole project is late. A Gantt chart shows the tasks as bars on a timeline.",
+        "Procurement means buying the hardware, software and services. The usual steps are: ask for quotations, compare them, get the budget approved, place the purchase order, check the delivery and pay the invoice. At delivery, the technician checks quantity, model and damage against the order and keeps all documents.",
+        "Many people have an interest in the project. They are called stakeholders: the owner, the project manager, the end users, the supplier, the administrator and sometimes the data protection officer. Good coordination means clear contacts, regular meetings, short weekly status reports and written decisions. Everybody should know who decides what."
+      ],
+      "key_terms": [
+        {
+          "term": "total cost of ownership",
+          "de": "Gesamtbetriebskosten (TCO)",
+          "definition": "All costs of a system over its whole lifetime, not only the purchase price.",
+          "example": "The total cost of ownership of the server is 34,000 euros over five years."
+        },
+        {
+          "term": "contingency",
+          "de": "Kostenpuffer (Reserve)",
+          "definition": "Extra time or money that is planned for unexpected problems.",
+          "example": "The budget contains a contingency of 15 percent."
+        },
+        {
+          "term": "payback period",
+          "de": "Amortisationszeit",
+          "definition": "The time until the savings or income repay the investment.",
+          "example": "The payback period of the new system is about two years."
+        },
+        {
+          "term": "milestone",
+          "de": "Meilenstein",
+          "definition": "An important point in a project, often the end of a phase.",
+          "example": "Delivery of the hardware is the first milestone."
+        },
+        {
+          "term": "critical path",
+          "de": "kritischer Pfad",
+          "definition": "The longest chain of dependent tasks that decides the end date of a project.",
+          "example": "A delay on the critical path delays the whole project."
+        },
+        {
+          "term": "Gantt chart",
+          "de": "Gantt-Diagramm",
+          "definition": "A chart that shows tasks as bars on a timeline.",
+          "example": "The Gantt chart shows that testing starts after the installation."
+        },
+        {
+          "term": "purchase order",
+          "de": "Bestellung (Bestellauftrag)",
+          "definition": "A formal document that orders goods or services from a supplier.",
+          "example": "The company sent the purchase order on Monday."
+        },
+        {
+          "term": "stakeholder",
+          "de": "Beteiligter (Stakeholder)",
+          "definition": "A person or group that has an interest in the project or is affected by it.",
+          "example": "The accounting team is an important stakeholder."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "calculate the total cost",
+          "de": "die Gesamtkosten berechnen"
+        },
+        {
+          "en": "estimate the work hours",
+          "de": "den Arbeitsaufwand schätzen"
+        },
+        {
+          "en": "include a cost buffer",
+          "de": "einen Kostenpuffer einplanen"
+        },
+        {
+          "en": "justify the investment",
+          "de": "die Investition begründen"
+        },
+        {
+          "en": "calculate the payback period",
+          "de": "die Amortisationszeit berechnen"
+        },
+        {
+          "en": "define project milestones",
+          "de": "Projektmeilensteine festlegen"
+        },
+        {
+          "en": "identify task dependencies",
+          "de": "Abhängigkeiten zwischen Aufgaben erkennen"
+        },
+        {
+          "en": "update the project schedule",
+          "de": "den Projektzeitplan aktualisieren"
+        },
+        {
+          "en": "place a purchase order",
+          "de": "eine Bestellung aufgeben"
+        },
+        {
+          "en": "inform all stakeholders",
+          "de": "alle Beteiligten informieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Anna Meier explains costs, schedule and next steps to the owner, Mr. Weber.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "The one-time costs are about 28,000 euros. The running costs are about 3,000 euros a year.",
+            "de": "Die einmaligen Kosten betragen etwa 28.000 Euro. Die laufenden Kosten liegen bei etwa 3.000 Euro im Jahr."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "That is a lot of money. Why should we invest now?",
+            "de": "Das ist viel Geld. Warum sollen wir jetzt investieren?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Last year, the old server failed twice. A day without it costs your company about 2,000 euros.",
+            "de": "Im letzten Jahr ist der alte Server zweimal ausgefallen. Ein Tag ohne ihn kostet Ihr Unternehmen etwa 2.000 Euro."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "And how long will the project take?",
+            "de": "Und wie lange dauert das Projekt?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Eight weeks. The hardware must arrive first, then we install it, and then we migrate the data.",
+            "de": "Acht Wochen. Zuerst muss die Hardware eintreffen, dann installieren wir sie, und dann migrieren wir die Daten."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Who must be informed during the project?",
+            "de": "Wer muss während des Projekts informiert werden?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Your office manager, the accounting team and the supplier. I will send a weekly status report.",
+            "de": "Ihre Büroleiterin, das Buchhaltungsteam und der Lieferant. Ich schicke einen wöchentlichen Statusbericht."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Fine. I will sign the purchase order today.",
+            "de": "Gut. Ich unterschreibe die Bestellung heute."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The project costs 28.000 Euro.",
+          "right": "The project costs 28,000 euros.",
+          "note_de": "Im Englischen trennt man Tausender mit einem Komma. \"28.000\" würde als 28 mit Dezimalstellen gelesen. Auch das Wort \"euros\" bekommt im Plural ein s."
+        },
+        {
+          "wrong": "We must finish the migration until Friday.",
+          "right": "We must finish the migration by Friday.",
+          "note_de": "\"Until\" gilt für eine Dauer, die bis zu einem Zeitpunkt anhält. Für eine Frist (\"bis spätestens\") verwendet man \"by\"."
+        },
+        {
+          "wrong": "I will send you the invoice per e-mail.",
+          "right": "I will send you the invoice by e-mail.",
+          "note_de": "\"Per\" ist im Englischen in dieser Verwendung unüblich. Man sagt \"by e-mail\" oder \"by email\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does total cost of ownership include?",
+              "options": {
+                "A": "Only the purchase price of the hardware",
+                "B": "Only the salary of the project manager",
+                "C": "All costs over the lifetime",
+                "D": "Only the costs of the first month"
+              },
+              "answer": "C",
+              "why": "TCO covers all costs over the whole lifetime, not only the first invoice."
+            },
+            {
+              "q": "Why does a project plan include a contingency?",
+              "options": {
+                "A": "To cover unexpected extra costs",
+                "B": "To give the customer a bonus at the end",
+                "C": "To pay the supplier in advance",
+                "D": "To avoid writing a project schedule"
+              },
+              "answer": "A",
+              "why": "A contingency is a buffer for problems that nobody can predict."
+            },
+            {
+              "q": "One task cannot start before another one is finished. What is this?",
+              "options": {
+                "A": "A cost buffer for the project",
+                "B": "A meeting between two suppliers",
+                "C": "A milestone in the plan",
+                "D": "A dependency between two tasks"
+              },
+              "answer": "D",
+              "why": "Such a link is called a dependency."
+            },
+            {
+              "q": "What does the critical path show?",
+              "options": {
+                "A": "The most expensive tasks in the budget",
+                "B": "The longest chain of dependent tasks",
+                "C": "The tasks with the most employees",
+                "D": "The risks with the highest damage"
+              },
+              "answer": "B",
+              "why": "The critical path decides the earliest possible end date."
+            },
+            {
+              "q": "What does the payback period show?",
+              "options": {
+                "A": "How long it takes until savings repay the investment",
+                "B": "How long the hardware warranty lasts",
+                "C": "How long the supplier needs to deliver",
+                "D": "How long the user training takes"
+              },
+              "answer": "A",
+              "why": "The payback period compares the investment with the savings over time."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+          "bank": [
+            "contingency",
+            "Gantt chart",
+            "milestone",
+            "payback period",
+            "purchase order",
+            "stakeholder",
+            "total cost of ownership"
+          ],
+          "items": [
+            {
+              "text": "The ___ includes the price of the server and the running costs over five years.",
+              "answer": "total cost of ownership"
+            },
+            {
+              "text": "The team adds a ___ of 15 percent for unexpected work.",
+              "answer": "contingency"
+            },
+            {
+              "text": "Delivery of the server is an important ___ in the project.",
+              "answer": "milestone"
+            },
+            {
+              "text": "The ___ shows the tasks as bars on a timeline.",
+              "answer": "Gantt chart"
+            },
+            {
+              "text": "After the approval, the office manager sends the ___ to the supplier.",
+              "answer": "purchase order"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of procurement in the correct order.",
+          "steps_in_order": [
+            "Ask suppliers for quotations.",
+            "Compare the quotations and choose one.",
+            "Get the budget approved.",
+            "Place the purchase order.",
+            "Check the delivery against the order."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The total cost of ownership includes ...",
+            "example": "The total cost of ownership includes the price, the support and the electricity."
+          },
+          {
+            "phrase": "In my opinion, the investment is worth it because ...",
+            "example": "In my opinion, the investment is worth it because outages cost a lot of money."
+          },
+          {
+            "phrase": "The cheaper server saves money now, but ...",
+            "example": "The cheaper server saves money now, but it has higher running costs."
+          },
+          {
+            "phrase": "I recommend that we add a buffer of ... percent.",
+            "example": "I recommend that we add a buffer of 15 percent."
+          }
+        ],
+        "questions": [
+          "How can a technician convince a manager that a new infrastructure is worth the money?",
+          "What are the advantages and disadvantages of a very tight project schedule?",
+          "Which stakeholders are the most difficult to coordinate in an IT project, and why?",
+          "Is it better to buy hardware from one supplier or from several suppliers? Give reasons."
+        ]
+      },
+      "ai_followups": [
+        "How do I estimate work hours for an installation task?",
+        "What is the difference between one-time costs and running costs?",
+        "How can a Gantt chart show dependencies?"
+      ],
+      "recap": [
+        "A cost plan includes one-time costs, running costs, work hours and a buffer.",
+        "Phases, milestones and dependencies make the schedule clear.",
+        "Procurement and stakeholder coordination need clear steps, documents and contacts."
+      ],
+      "topics": [
+        "Costs, Work Hours, and Economic Justification",
+        "Project Phases, Milestones, and Dependencies",
+        "Procurement and Stakeholder Coordination"
+      ],
+      "summary_de": "Du lernst, Kosten, Arbeitsstunden und Wirtschaftlichkeit zu berechnen, einen Projektplan mit Meilensteinen aufzustellen und Beschaffung und Beteiligte zu koordinieren. Typischer Stolperstein: Laufende Kosten und ein Puffer werden vergessen.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why the total cost of ownership is more useful than the purchase price.",
+        "FIAE": "Describe two tasks of a software rollout and explain which one depends on the other."
+      },
+      "related": [
+        {
+          "topic": "Costs, Work Hours, and Economic Justification",
+          "keywords": "https://docs.google.com/document/d/1v80_8erFf0DBxEQPFgAVSSPWNtg342Oz7gcT1Ed8PZ0/edit",
+          "minilesson": "https://docs.google.com/document/d/1RSP_0OWvhwLw-YE_No5uduuAVsp8cHlZ5LrUSB4sXxU/edit",
+          "questions": "https://docs.google.com/document/d/1Robb8kGZGvo6aY3zRGihChBkgG4DdKyXtKYVsRRqHMc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078fc6987d6c31299c4d34"
+        },
+        {
+          "topic": "Project Phases, Milestones, and Dependencies",
+          "keywords": "https://docs.google.com/document/d/17d0ow8dUKUzWDnhU7m3_84zotWWj0tgq0Oq4Kzb8VyY/edit",
+          "minilesson": "https://docs.google.com/document/d/1tlLOhQ9fEwOZdEQnikOOj7hxjJgsNYoAknDtEkDJOd0/edit",
+          "questions": "https://docs.google.com/document/d/1CgHmXrYRrlwuaVghgFj7_ANhtuz_zlrF9X3t731jgqI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0791800314b50e35fbbe48"
+        },
+        {
+          "topic": "Procurement and Stakeholder Coordination",
+          "keywords": "https://docs.google.com/document/d/1WdhYgnGzFDvE7562p7t-saxw2aNB4p0g_C543agV00M/edit",
+          "minilesson": "https://docs.google.com/document/d/12iGqu6ZRwuWZXyqn6l_hzr7c3h_zzZbomUWhrDQOpMo/edit",
+          "questions": "https://docs.google.com/document/d/1SOb3Zg18mhyULSXuf7xhnzP6rg3D8hyRqEamieGb6aY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0791a6c01c3926ac3ef433"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Migration, Backup, Rollback and Installation",
+      "title_de": "Migration, Datensicherung, Rollback und Installation",
+      "minutes": 13,
+      "objectives": [
+        "Students can compare migration strategies and explain cutover, maintenance window and rollback.",
+        "Students can explain the 3-2-1 backup rule, RPO and RTO and why a restore test is necessary.",
+        "Students can describe the main steps of installing, configuring and migrating a new server."
+      ],
+      "explanation": [
+        "A migration moves data, users and services from an old system to a new one. The cutover is the moment when the users switch to the new system. There are three common strategies. With a big bang migration, everybody switches at the same time: it is fast, but risky. With a phased migration, the team moves one department or service after the other. With a parallel run, the old and the new system work side by side for some time: it is safer, but it needs more work. The team agrees on a maintenance window, a time when downtime is allowed, for example a weekend. Before the cutover, the team holds a go/no-go meeting.",
+        "A rollback plan describes how to go back to the old state if the cutover fails. It contains clear criteria and a time limit, for example: \"If the checks are not finished by Sunday at 2 p.m., we switch back.\" For this reason, the old server stays unchanged and powered on until the customer accepts the project. A backup or snapshot before every big change is the second safety net.",
+        "A good backup follows the 3-2-1 rule: three copies of the data, on two different media, and one copy off-site. A full backup copies everything. An incremental backup copies only the changes since the last backup. Two numbers are important. The recovery point objective (RPO) is the maximum data loss that the company accepts, measured in time. The recovery time objective (RTO) is the maximum time until the service works again. A backup is only useful if a restore test shows that the data can really be restored.",
+        "During installation, the technician mounts the server in the rack, connects power and network cables, updates the firmware, installs the operating system and applies all updates. Then the technician configures the network settings, creates shares and permissions, installs the backup agent and removes unneeded services. All settings follow the design document and the naming convention. Every step is documented.",
+        "For the data migration, tools such as `robocopy D:\\Data E:\\Data /E` on Windows (it copies all folders, including empty ones) or `rsync -a /srv/data/ newserver:/srv/data/` on Linux (it copies files and keeps permissions and times) are common. After the copy, the technician compares file numbers and sizes, checks permissions and lets a few pilot users test the new server."
+      ],
+      "key_terms": [
+        {
+          "term": "cutover",
+          "de": "Cutover (Umschaltung auf das neue System)",
+          "definition": "The moment when users start to work on the new system instead of the old one.",
+          "example": "The cutover is planned for Saturday night."
+        },
+        {
+          "term": "maintenance window",
+          "de": "Wartungsfenster",
+          "definition": "A time that is agreed in advance for planned work and downtime.",
+          "example": "The maintenance window starts on Friday at 6 p.m."
+        },
+        {
+          "term": "big bang migration",
+          "de": "Big-Bang-Migration (Umstellung in einem Schritt)",
+          "definition": "A migration where all users and data switch at the same time.",
+          "example": "A big bang migration is fast, but a failure affects everybody."
+        },
+        {
+          "term": "parallel run",
+          "de": "Parallelbetrieb",
+          "definition": "A period in which the old and the new system both work.",
+          "example": "During the parallel run, the team compares the results of both systems."
+        },
+        {
+          "term": "rollback",
+          "de": "Rollback (Rückkehr zum alten Zustand)",
+          "definition": "The return to the previous state after a failed change.",
+          "example": "The rollback took only 30 minutes because the old server was still available."
+        },
+        {
+          "term": "3-2-1 backup rule",
+          "de": "3-2-1-Regel für Datensicherung",
+          "definition": "A rule: three copies, two media types, one copy in another location.",
+          "example": "The 3-2-1 backup rule protects the company from fire and theft."
+        },
+        {
+          "term": "recovery point objective",
+          "de": "Recovery Point Objective (RPO)",
+          "definition": "The maximum amount of data loss, measured in time, that is acceptable.",
+          "example": "A recovery point objective of four hours means one backup every four hours."
+        },
+        {
+          "term": "recovery time objective",
+          "de": "Recovery Time Objective (RTO)",
+          "definition": "The maximum time that is acceptable until a service works again.",
+          "example": "The recovery time objective of the file server is two hours."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "plan the cutover weekend",
+          "de": "das Cutover-Wochenende planen"
+        },
+        {
+          "en": "agree on a maintenance window",
+          "de": "ein Wartungsfenster vereinbaren"
+        },
+        {
+          "en": "prepare a rollback plan",
+          "de": "einen Rollback-Plan vorbereiten"
+        },
+        {
+          "en": "make a go/no-go decision",
+          "de": "eine Go/No-go-Entscheidung treffen"
+        },
+        {
+          "en": "run both systems in parallel",
+          "de": "beide Systeme parallel betreiben"
+        },
+        {
+          "en": "follow the 3-2-1 rule",
+          "de": "die 3-2-1-Regel befolgen"
+        },
+        {
+          "en": "perform a restore test",
+          "de": "einen Wiederherstellungstest durchführen"
+        },
+        {
+          "en": "take a full backup",
+          "de": "eine Vollsicherung erstellen"
+        },
+        {
+          "en": "install the latest firmware",
+          "de": "die neueste Firmware installieren"
+        },
+        {
+          "en": "migrate the file data",
+          "de": "die Dateidaten migrieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Friday afternoon before the cutover. Anna Meier, the project manager, talks to the technician Tim Berger.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Mr. Berger, is the backup of the old server finished?",
+            "de": "Herr Berger, ist die Datensicherung des alten Servers fertig?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Yes. A full backup ran last night, and I did a restore test with three folders. It works.",
+            "de": "Ja. Letzte Nacht lief eine Vollsicherung, und ich habe einen Wiederherstellungstest mit drei Ordnern gemacht. Er funktioniert."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Good. What is our maintenance window?",
+            "de": "Gut. Wie lautet unser Wartungsfenster?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "From Friday 6 p.m. to Sunday 6 p.m. We copy the data first and then switch the users.",
+            "de": "Von Freitag 18 Uhr bis Sonntag 18 Uhr. Wir kopieren zuerst die Daten und schalten dann die Benutzer um."
+          },
+          {
+            "speaker": "Anna",
+            "en": "And if something goes wrong?",
+            "de": "Und wenn etwas schiefgeht?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "We have a rollback plan. If the checks are not finished by Sunday at 2 p.m., we switch back to the old server.",
+            "de": "Wir haben einen Rollback-Plan. Wenn die Prüfungen bis Sonntag 14 Uhr nicht abgeschlossen sind, schalten wir auf den alten Server zurück."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Fine. The old server stays powered on until the acceptance.",
+            "de": "In Ordnung. Der alte Server bleibt bis zur Abnahme eingeschaltet."
+          },
+          {
+            "speaker": "Tim",
+            "en": "Agreed. I will do a go/no-go check with you at five o'clock.",
+            "de": "Einverstanden. Ich mache um fünf Uhr mit Ihnen die Go/No-go-Prüfung."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We become the new server on Monday.",
+          "right": "We get the new server on Monday.",
+          "note_de": "\"Become\" bedeutet \"werden\", nicht \"bekommen\". Für \"bekommen\" verwendet man \"get\" oder \"receive\"."
+        },
+        {
+          "wrong": "We secure the data every night.",
+          "right": "We back up the data every night.",
+          "note_de": "\"Secure\" heißt \"absichern\" oder \"schützen\". Für \"Daten sichern\" im Sinne einer Kopie sagt man \"back up\" (Verb) und \"backup\" (Nomen)."
+        },
+        {
+          "wrong": "The migration needs two days.",
+          "right": "The migration takes two days.",
+          "note_de": "Für die Dauer eines Vorgangs verwendet man \"take\". \"Need\" passt zu Dingen, die man braucht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is an advantage of a parallel run?",
+              "options": {
+                "A": "The costs are lower than with a big bang",
+                "B": "The migration is finished in one hour",
+                "C": "The old system remains a safety net",
+                "D": "No data needs to be copied at all"
+              },
+              "answer": "C",
+              "why": "In a parallel run, users can still work on the old system if there are problems."
+            },
+            {
+              "q": "What does the 3-2-1 backup rule say?",
+              "options": {
+                "A": "Keep three servers, two switches and one firewall",
+                "B": "Keep three copies on two media and one off-site",
+                "C": "Back up three times a day for two weeks",
+                "D": "Use three passwords, two keys and one token"
+              },
+              "answer": "B",
+              "why": "The rule protects data against the loss of one copy, one medium or one location."
+            },
+            {
+              "q": "What does the recovery point objective describe?",
+              "options": {
+                "A": "The time needed to reinstall the operating system",
+                "B": "The number of backup copies on tape",
+                "C": "The size of the backup in gigabytes",
+                "D": "The maximum acceptable data loss in time"
+              },
+              "answer": "D",
+              "why": "RPO tells how old the restored data may be."
+            },
+            {
+              "q": "Why is a restore test necessary?",
+              "options": {
+                "A": "It makes the backup run faster at night",
+                "B": "It deletes old backups automatically",
+                "C": "It is required before every software update",
+                "D": "An untested backup may be useless"
+              },
+              "answer": "D",
+              "why": "Only a restore test proves that the backup works."
+            },
+            {
+              "q": "What does `rsync -a /srv/data/ newserver:/srv/data/` do?",
+              "options": {
+                "A": "It deletes the folder on both servers",
+                "B": "It copies the folder and keeps permissions and times",
+                "C": "It restarts the new server remotely",
+                "D": "It shows the free disk space of the folder"
+              },
+              "answer": "B",
+              "why": "The option -a means archive mode: it keeps permissions, owners and times."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "big bang migration",
+              "right": "all users and data switch at the same time"
+            },
+            {
+              "left": "parallel run",
+              "right": "the old and the new system work side by side"
+            },
+            {
+              "left": "maintenance window",
+              "right": "an agreed time for planned downtime"
+            },
+            {
+              "left": "rollback",
+              "right": "the return to the old state after a failed change"
+            },
+            {
+              "left": "recovery point objective",
+              "right": "the maximum acceptable data loss, measured in time"
+            },
+            {
+              "left": "recovery time objective",
+              "right": "the maximum acceptable time until the service works again"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a cutover in the correct order.",
+          "steps_in_order": [
+            "Take a full backup and test the restore.",
+            "Copy the data to the new server and check it.",
+            "Hold the go/no-go meeting with the team.",
+            "Switch the users to the new server.",
+            "Check the main functions and confirm the cutover."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A rollback plan describes how we ...",
+            "example": "A rollback plan describes how we go back to the old server."
+          },
+          {
+            "phrase": "I think a parallel run is safer because ...",
+            "example": "I think a parallel run is safer because the old system is still available."
+          },
+          {
+            "phrase": "A big bang migration is fast, but ...",
+            "example": "A big bang migration is fast, but a problem affects all users at once."
+          },
+          {
+            "phrase": "I recommend that we test the restore before the cutover.",
+            "example": "I recommend that we test the restore before the cutover starts."
+          }
+        ],
+        "questions": [
+          "Which migration strategy would be best for a small company, and why?",
+          "What are the advantages and disadvantages of doing a cutover over a weekend?",
+          "How can a technician explain RPO and RTO to a manager?",
+          "What should the team do if the checks fail in the middle of a cutover?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a full, an incremental and a differential backup?",
+        "How do I write a good rollback plan?",
+        "What should I check after copying data to a new server?"
+      ],
+      "recap": [
+        "A migration needs a strategy, a maintenance window and a rollback plan.",
+        "A backup follows the 3-2-1 rule, and a restore test proves that it works.",
+        "Installation and data migration follow the design document and are documented step by step."
+      ],
+      "topics": [
+        "Migration Planning, Cutover Strategies, and Rollback",
+        "Backup, Recovery, and Rollback",
+        "Installation, Configuration, and Migration"
+      ],
+      "summary_de": "Du lernst, Migrationsstrategien zu vergleichen, ein Rollback und eine Datensicherung zu planen und einen neuen Server zu installieren und zu konfigurieren. Typischer Stolperstein: Ein Backup wird nie getestet und lässt sich im Ernstfall nicht wiederherstellen.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why the old server must stay switched on after the cutover.",
+        "FIAE": "Describe how a developer can protect a database before a migration, using the words backup and restore."
+      },
+      "related": [
+        {
+          "topic": "Migration Planning, Cutover Strategies, and Rollback",
+          "keywords": "https://docs.google.com/document/d/1EqZmnPrx8sYwcdk7G9e41ha6guld8YwzZSUazuKQJdE/edit",
+          "minilesson": "https://docs.google.com/document/d/1sDJ3FDOwEOD4ptoXKdbLJxsXV1F2156sgRyXACmKGMc/edit",
+          "questions": "https://docs.google.com/document/d/1vOACcKOLz4wzAU097F5xVqC1NLRtEfNH67K_lIS7Pp0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0791cd62d62f85b8fa4ac3"
+        },
+        {
+          "topic": "Backup, Recovery, and Rollback",
+          "keywords": "https://docs.google.com/document/d/1A6WwCoFMA7v-nAJjcjnRUgyDLeYk_mxTc2IsGARZQ60/edit",
+          "minilesson": "https://docs.google.com/document/d/1ue_Au4TGlw3HfP-qquKzP6c32VkZjyAZsgKWAQWHafk/edit",
+          "questions": "https://docs.google.com/document/d/1E9T81Vy8IrxXCP3q4nIgmE17vqJlwVqMPR1_ManGcDM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0791f362d62f85b8fa6d8b"
+        },
+        {
+          "topic": "Installation, Configuration, and Migration",
+          "keywords": "https://docs.google.com/document/d/1R9GK4IzwzYUBUGf5Wdw-N9vmjqvpS1rTHRpPmcxOmUI/edit",
+          "minilesson": "https://docs.google.com/document/d/1gfIiRg-U_1VKQeoR3Uai0Y0s6K_SkV9MBxd2xM_mITQ/edit",
+          "questions": "https://docs.google.com/document/d/1HnPTOrqBdbYPvC8YsdZ80ymQLg-V-lvZ4OSj0ksla68/edit",
+          "gimkit": "https://www.gimkit.com/view/6b079219987d6c31299eb447"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Testing the New Infrastructure: Integration, Function, Performance, Security and Availability",
+      "title_de": "Die neue Infrastruktur testen: Integration, Funktion, Leistung, Sicherheit und Verfügbarkeit",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what an integration test is and what a test case contains.",
+        "Students can name the differences between functional, performance and security tests.",
+        "Students can describe a failover test and a disaster recovery test and report their results."
+      ],
+      "explanation": [
+        "Integration testing checks whether the new parts work together with each other and with the existing systems. It is not enough that a server starts. A user must log in, open a shared folder, print and use the accounting program over the new network. The team writes a test plan with the goal, the scope, the test environment, the test cases, the people responsible and the pass or fail criteria.",
+        "A test case has an ID, a precondition, steps, an expected result, an actual result and a status. The tester compares the expected result with the actual result. For example: \"A finance user can open the payroll folder, and a sales user cannot.\" A functional test checks whether the system does what the requirement says. A performance test checks speed and behavior. A load test simulates many users at the same time. The command `ping` shows the delay of a connection, and `iperf3 -c 192.168.10.5` measures the network throughput to a server that runs `iperf3 -s`.",
+        "Security tests look for weaknesses. A vulnerability scan searches for known problems, such as missing updates and open ports. The team also checks firewall rules, password policies and access rights. A penetration test is an authorized attack simulation by specialists. It needs written permission from the customer.",
+        "Availability tests check the promises of the design. In a failover test, the team switches off one server or pulls one power cable in a planned way and watches whether a second system takes over. A disaster recovery test goes further: it simulates a big loss, for example a broken server room, and the team restores the systems from the backup in the planned order. The team measures the real recovery time and compares it with the target.",
+        "Every test result is recorded with evidence, for example a screenshot or a log file. Problems get a severity, such as critical, major or minor. After a fix, the team repeats the failed test. At the end, the results are compared with the acceptance criteria. Risky tests such as failover and disaster recovery tests happen in an agreed maintenance window."
+      ],
+      "key_terms": [
+        {
+          "term": "integration test",
+          "de": "Integrationstest",
+          "definition": "A test that checks whether several parts work together correctly.",
+          "example": "The integration test shows that the new server works with the accounting program."
+        },
+        {
+          "term": "test case",
+          "de": "Testfall",
+          "definition": "A defined test with steps, an expected result and a status.",
+          "example": "Each test case has a number, steps and an expected result."
+        },
+        {
+          "term": "functional test",
+          "de": "Funktionstest",
+          "definition": "A test that checks whether a function works as required.",
+          "example": "The functional test confirms that only finance users can open the payroll folder."
+        },
+        {
+          "term": "load test",
+          "de": "Lasttest",
+          "definition": "A test that simulates many users or much traffic at the same time.",
+          "example": "The load test used 40 users who copied files at the same time."
+        },
+        {
+          "term": "vulnerability scan",
+          "de": "Schwachstellenscan",
+          "definition": "An automatic search for known security weaknesses.",
+          "example": "The vulnerability scan found one server without a security update."
+        },
+        {
+          "term": "penetration test",
+          "de": "Penetrationstest",
+          "definition": "An authorized attack simulation that looks for ways into a system.",
+          "example": "A penetration test needs the written permission of the customer."
+        },
+        {
+          "term": "failover",
+          "de": "Failover (automatische Umschaltung auf ein Ersatzsystem)",
+          "definition": "The automatic switch to a backup system when the main system fails.",
+          "example": "During the failover, the services moved to the second host."
+        },
+        {
+          "term": "disaster recovery",
+          "de": "Katastrophenwiederherstellung (Disaster Recovery)",
+          "definition": "The process of restoring IT systems after a big failure or loss.",
+          "example": "The disaster recovery plan describes the order in which the servers are restored."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write a test plan",
+          "de": "einen Testplan schreiben"
+        },
+        {
+          "en": "define test cases",
+          "de": "Testfälle definieren"
+        },
+        {
+          "en": "compare expected and actual results",
+          "de": "erwartete und tatsächliche Ergebnisse vergleichen"
+        },
+        {
+          "en": "run a load test",
+          "de": "einen Lasttest durchführen"
+        },
+        {
+          "en": "measure network throughput",
+          "de": "den Netzwerkdurchsatz messen"
+        },
+        {
+          "en": "scan for known vulnerabilities",
+          "de": "nach bekannten Schwachstellen suchen"
+        },
+        {
+          "en": "test the failover function",
+          "de": "die Failover-Funktion testen"
+        },
+        {
+          "en": "simulate a server failure",
+          "de": "einen Serverausfall simulieren"
+        },
+        {
+          "en": "record the test results",
+          "de": "die Testergebnisse protokollieren"
+        },
+        {
+          "en": "repeat the failed test",
+          "de": "den fehlgeschlagenen Test wiederholen"
+        }
+      ],
+      "dialogue": {
+        "setting": "After the installation. Anna Meier reviews the test results with the technician Tim Berger.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Mr. Berger, how did the integration tests go?",
+            "de": "Herr Berger, wie sind die Integrationstests gelaufen?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Most test cases passed. The file shares, printing and the accounting program work.",
+            "de": "Die meisten Testfälle wurden bestanden. Die Dateifreigaben, das Drucken und die Buchhaltungssoftware funktionieren."
+          },
+          {
+            "speaker": "Anna",
+            "en": "What failed?",
+            "de": "Was ist fehlgeschlagen?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "One performance test. Copying a large folder took twice as long as expected.",
+            "de": "Ein Leistungstest. Das Kopieren eines großen Ordners dauerte doppelt so lange wie erwartet."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Do you know the reason?",
+            "de": "Kennen Sie den Grund?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Yes, a switch port ran at only 100 Mbit/s because of a bad cable. I replaced it, and the retest passed.",
+            "de": "Ja, ein Switch-Port lief wegen eines defekten Kabels nur mit 100 Mbit/s. Ich habe es ersetzt, und der erneute Test wurde bestanden."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Good. And the failover test?",
+            "de": "Gut. Und der Failover-Test?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "I switched off one host. The virtual machines restarted on the second host in four minutes, which is inside our target.",
+            "de": "Ich habe einen Host ausgeschaltet. Die virtuellen Maschinen sind in vier Minuten auf dem zweiten Host neu gestartet, das liegt innerhalb unseres Ziels."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The test was failed.",
+          "right": "The test failed.",
+          "note_de": "\"Fail\" ist hier ein intransitives Verb: \"Der Test ist fehlgeschlagen\" heißt \"The test failed\". Eine Passivform \"was failed\" gibt es in diesem Sinn nicht."
+        },
+        {
+          "wrong": "We have to proof the firewall rules.",
+          "right": "We have to check the firewall rules.",
+          "note_de": "\"Proof\" ist ein Nomen (Beweis). Das Verb \"prüfen\" heißt \"check\" oder \"verify\"; \"beweisen\" heißt \"prove\"."
+        },
+        {
+          "wrong": "The test results are enough good.",
+          "right": "The test results are good enough.",
+          "note_de": "Im Englischen steht \"enough\" nach dem Adjektiv: \"good enough\", nicht \"enough good\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is an integration test?",
+              "options": {
+                "A": "A speed test of a single hard disk in a server",
+                "B": "A training course for new employees",
+                "C": "A test of how the parts work together",
+                "D": "A check of the electricity invoice"
+              },
+              "answer": "C",
+              "why": "An integration test checks the cooperation of several parts and systems."
+            },
+            {
+              "q": "What does a test case usually contain?",
+              "options": {
+                "A": "Steps and expected result",
+                "B": "A price list and a delivery date",
+                "C": "A password list for all users",
+                "D": "A drawing of the server room"
+              },
+              "answer": "A",
+              "why": "A test case describes what to do, what should happen and whether it passed."
+            },
+            {
+              "q": "What does a load test show?",
+              "options": {
+                "A": "How long the cables between switches are",
+                "B": "How the system behaves with many users",
+                "C": "Which users have administrator rights",
+                "D": "How much electricity the server needs"
+              },
+              "answer": "B",
+              "why": "A load test simulates many users to find performance limits."
+            },
+            {
+              "q": "Which statement about a penetration test is correct?",
+              "options": {
+                "A": "Anyone may start it without asking the customer",
+                "B": "It only counts the devices in the network",
+                "C": "It replaces the need for a firewall",
+                "D": "Specialists simulate an attack with written permission"
+              },
+              "answer": "D",
+              "why": "A penetration test is an authorized simulated attack."
+            },
+            {
+              "q": "What does a failover test check?",
+              "options": {
+                "A": "Whether a backup system takes over after a failure",
+                "B": "Whether the user manual has enough pages",
+                "C": "Whether the screen resolution is high enough",
+                "D": "Whether the supplier delivers on time"
+              },
+              "answer": "A",
+              "why": "A failover test proves that a second system continues the service."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A test case compares the expected result with the actual result.",
+              "answer": true,
+              "why": "This comparison shows whether the test passed."
+            },
+            {
+              "text": "After a problem is fixed, the failed test does not need to be repeated.",
+              "answer": false,
+              "why": "The team repeats the test to confirm the fix."
+            },
+            {
+              "text": "A penetration test can start without the permission of the customer.",
+              "answer": false,
+              "why": "Written permission is always necessary."
+            },
+            {
+              "text": "A failover test should be planned and approved before it starts.",
+              "answer": true,
+              "why": "It can interrupt services, so it needs an agreed time."
+            },
+            {
+              "text": "A performance test only checks whether a function exists.",
+              "answer": false,
+              "why": "It checks speed and behavior, for example under load."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a failover test in the correct order.",
+          "steps_in_order": [
+            "Announce the test and get the approval.",
+            "Check that all services run normally.",
+            "Switch off one host in a planned way.",
+            "Watch how the services move to the second host.",
+            "Record the result and start the first host again."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The purpose of this test is to check ...",
+            "example": "The purpose of this test is to check whether the second host takes over."
+          },
+          {
+            "phrase": "In my opinion, we should repeat the test because ...",
+            "example": "In my opinion, we should repeat the test because the result was unclear."
+          },
+          {
+            "phrase": "A load test shows real problems, but ...",
+            "example": "A load test shows real problems, but it needs time and preparation."
+          },
+          {
+            "phrase": "I recommend that we run the failover test in the maintenance window.",
+            "example": "I recommend that we run the failover test in the maintenance window on Saturday."
+          }
+        ],
+        "questions": [
+          "Which type of test is most important for a small company: functional, performance or security? Why?",
+          "What are the advantages and disadvantages of testing directly in the production environment?",
+          "How should a technician report a failed test to a customer in a calm and clear way?",
+          "Why do some companies never test their disaster recovery plan, and what are the risks?"
+        ]
+      },
+      "ai_followups": [
+        "How do I write a good test case for a file server?",
+        "What is the difference between a vulnerability scan and a penetration test?",
+        "What does a disaster recovery test measure?"
+      ],
+      "recap": [
+        "Integration tests check that all parts work together with the existing systems.",
+        "Functional, performance and security tests check different qualities of the system.",
+        "Failover and disaster recovery tests prove availability, and all results are recorded."
+      ],
+      "topics": [
+        "IT Infrastructure Integration Testing",
+        "Functional, Performance, and Security Testing",
+        "Availability and Disaster Recovery Testing"
+      ],
+      "summary_de": "Du lernst, Integrations-, Funktions-, Leistungs-, Sicherheits- und Verfügbarkeitstests zu planen, durchzuführen und zu dokumentieren. Typischer Stolperstein: Ein Test wird ohne klares erwartetes Ergebnis durchgeführt und lässt sich deshalb nicht bewerten.",
+      "track_tasks": {
+        "FISI": "Report to a customer that one performance test failed, explain the cause and say how the team fixed it.",
+        "FIAE": "Explain to a colleague how to write a test case for a login function with an expected result."
+      },
+      "related": [
+        {
+          "topic": "IT Infrastructure Integration Testing",
+          "keywords": "https://docs.google.com/document/d/1vc_FljrfPKNVaJctUJf1Kj0ld-oNVOMtOusTVqWvwIk/edit",
+          "minilesson": "https://docs.google.com/document/d/1vSKc1_w1MvgLqtJ_B9kdNznMpPGF-K9nj0OkAjtsl1o/edit",
+          "questions": "https://docs.google.com/document/d/1iJzaXfgMtxlWDjaK0q1KqvrIAjkYB74MxDg4pthWEcc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07923f8864a6cc3ffd0fc3"
+        },
+        {
+          "topic": "Functional, Performance, and Security Testing",
+          "keywords": "https://docs.google.com/document/d/1pyacIgiR_x1FkCSJxfu0j3pR6xIBjzDS5OwKIfmsy10/edit",
+          "minilesson": "https://docs.google.com/document/d/1c197PpDABY3dEq4O5HCOWwbVkjBcGTVHfEjC8HgfWZQ/edit",
+          "questions": "https://docs.google.com/document/d/1UTzIqJObZLWt_BS42ah_i62e-hA4enrT7HtDvFE8K4Y/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0792660314b50e35fca210"
+        },
+        {
+          "topic": "Availability and Disaster Recovery Testing",
+          "keywords": "https://docs.google.com/document/d/1GCia-aqh9ShCMzEQUmdVXjdWU6BerpLkvbUiF0wjCxY/edit",
+          "minilesson": "https://docs.google.com/document/d/14q3Xd_15y6X_oRMkBly6KHOdcunu_Pz0yZ09125zJu0/edit",
+          "questions": "https://docs.google.com/document/d/1-ONv5Vmsgr-W2F9r-CdUtLHxuPnf_dZ5lxaWNvsaT9s/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07928e8864a6cc3ffd8447"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Monitoring, Operational Checks and Corrective Action",
+      "title_de": "Überwachung, Betriebskontrollen und Korrekturmaßnahmen",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what monitoring measures and how thresholds and alerts work.",
+        "Students can describe simple daily operational checks for servers and networks.",
+        "Students can explain the difference between a workaround and a corrective action and report a deviation."
+      ],
+      "explanation": [
+        "After the go-live, the new system must be watched. Monitoring collects measured values, called metrics, for example processor load, memory, disk space, network traffic and the status of services. Tools such as Zabbix, Nagios or PRTG show them on a dashboard. A threshold is a limit value. For example, a disk that is 80 percent full creates a warning, and 90 percent creates a critical alarm. An alert sends an e-mail or a message to the administrator.",
+        "Besides automatic monitoring, administrators do operational checks every day or week. They check the status of the backup jobs, the free disk space, the event logs, waiting updates, the battery of the UPS and the expiry date of certificates. On a Linux server, `df -h` shows the used and free disk space in readable units, and `uptime` shows how long the system is running and how high the load is. On Windows, the Event Viewer shows errors and warnings. A health check is a short routine test, for example: Can a user log in and open a file?",
+        "A deviation is any difference between the plan and the real result. Examples are a failed test, a delay, extra costs or a missing function. Each deviation goes into an issues list with an ID, a description, a severity, an owner, a due date and a status. This list makes problems visible and prevents surprises at the acceptance.",
+        "The team looks for the root cause, not only for the symptom. A simple method is to ask \"Why?\" several times. A workaround is a temporary way to avoid a problem, for example deleting old files to free disk space. A corrective action removes the root cause, for example changing a faulty backup job. A preventive action stops the same problem from happening on other systems.",
+        "If a correction changes the scope, the costs or the schedule, the customer must approve a change request. The team reports deviations early and honestly. An issue is closed only after a retest has confirmed the correction."
+      ],
+      "key_terms": [
+        {
+          "term": "monitoring",
+          "de": "Überwachung (Monitoring)",
+          "definition": "The continuous measurement and observation of systems and services.",
+          "example": "Monitoring shows that the file server has an uptime of 99.9 percent."
+        },
+        {
+          "term": "threshold",
+          "de": "Schwellenwert",
+          "definition": "A limit value that triggers a warning or an alarm when it is crossed.",
+          "example": "The threshold for the disk warning is 80 percent."
+        },
+        {
+          "term": "alert",
+          "de": "Alarmmeldung (Alert)",
+          "definition": "An automatic message that tells the administrator about a problem.",
+          "example": "The monitoring system sent an alert at 6 a.m."
+        },
+        {
+          "term": "health check",
+          "de": "Funktionsprüfung (Health Check)",
+          "definition": "A short routine test that shows whether a service works.",
+          "example": "The daily health check takes five minutes."
+        },
+        {
+          "term": "deviation",
+          "de": "Abweichung",
+          "definition": "A difference between the plan or target and the real result.",
+          "example": "A delay of two days is a deviation from the schedule."
+        },
+        {
+          "term": "root cause",
+          "de": "Grundursache",
+          "definition": "The original reason for a problem, not only its visible effect.",
+          "example": "The root cause of the outage was a failed backup job."
+        },
+        {
+          "term": "corrective action",
+          "de": "Korrekturmaßnahme",
+          "definition": "An action that removes the cause of a problem.",
+          "example": "The corrective action was a change in the backup settings."
+        },
+        {
+          "term": "workaround",
+          "de": "Übergangslösung (Workaround)",
+          "definition": "A temporary way to avoid a problem without removing its cause.",
+          "example": "As a workaround, the technician deleted old temporary files."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "set an alert threshold",
+          "de": "einen Alarmschwellenwert festlegen"
+        },
+        {
+          "en": "watch the monitoring dashboard",
+          "de": "das Monitoring-Dashboard beobachten"
+        },
+        {
+          "en": "check the backup status",
+          "de": "den Backup-Status prüfen"
+        },
+        {
+          "en": "review the event logs",
+          "de": "die Ereignisprotokolle prüfen"
+        },
+        {
+          "en": "monitor disk space usage",
+          "de": "die Festplattenauslastung überwachen"
+        },
+        {
+          "en": "renew an expiring certificate",
+          "de": "ein ablaufendes Zertifikat erneuern"
+        },
+        {
+          "en": "log a deviation",
+          "de": "eine Abweichung erfassen"
+        },
+        {
+          "en": "find the root cause",
+          "de": "die Ursache finden"
+        },
+        {
+          "en": "apply a temporary workaround",
+          "de": "eine vorübergehende Umgehungslösung anwenden"
+        },
+        {
+          "en": "implement a corrective action",
+          "de": "eine Korrekturmaßnahme umsetzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "One week after go-live. The technician Tim Berger talks to the office manager, Ms. Keller, about a monitoring alert.",
+        "lines": [
+          {
+            "speaker": "Tim",
+            "en": "Ms. Keller, the monitoring system sent an alert this morning. The disk of the file server is 85 percent full.",
+            "de": "Frau Keller, das Monitoring-System hat heute Morgen eine Alarmmeldung gesendet. Die Festplatte des Dateiservers ist zu 85 Prozent voll."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "Is that a problem?",
+            "de": "Ist das ein Problem?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "It is a warning. The threshold is 80 percent. But the reason is interesting.",
+            "de": "Es ist eine Warnung. Der Schwellenwert liegt bei 80 Prozent. Aber der Grund ist interessant."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "What caused it?",
+            "de": "Was hat es verursacht?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "A backup job failed last Tuesday and left temporary files. I deleted them as a workaround. As a corrective action, I changed the job settings.",
+            "de": "Ein Backup-Auftrag ist letzten Dienstag fehlgeschlagen und hat temporäre Dateien hinterlassen. Ich habe sie als Übergangslösung gelöscht. Als Korrekturmaßnahme habe ich die Einstellungen des Auftrags geändert."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "Do I need to do anything?",
+            "de": "Muss ich etwas tun?"
+          },
+          {
+            "speaker": "Tim",
+            "en": "Please check the backup status every morning. It takes two minutes.",
+            "de": "Bitte prüfen Sie jeden Morgen den Backup-Status. Das dauert zwei Minuten."
+          },
+          {
+            "speaker": "Ms. Keller",
+            "en": "Fine. Please send me the checklist.",
+            "de": "In Ordnung. Bitte schicken Sie mir die Checkliste."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The system gives alarm when the disk is full.",
+          "right": "The system sends an alert when the disk is full.",
+          "note_de": "\"Alarm geben\" lässt sich nicht wörtlich übersetzen. Man sagt \"send an alert\" oder \"raise an alarm\"."
+        },
+        {
+          "wrong": "The thresholds are not correct set.",
+          "right": "The thresholds are not set correctly.",
+          "note_de": "Zu einem Verb gehört ein Adverb: \"correctly\". Das Adjektiv \"correct\" beschreibt nur Nomen."
+        },
+        {
+          "wrong": "We must pay attention on the disk space.",
+          "right": "We must pay attention to the disk space.",
+          "note_de": "Im Englischen heißt es \"pay attention to\", nicht \"on\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a threshold in monitoring?",
+              "options": {
+                "A": "A tool that copies data to a backup server",
+                "B": "A list of all users with administrator rights",
+                "C": "A limit value that triggers a warning",
+                "D": "A drawing of the network devices"
+              },
+              "answer": "C",
+              "why": "When a measured value crosses the threshold, the system warns the administrator."
+            },
+            {
+              "q": "What does `df -h` show on a Linux server?",
+              "options": {
+                "A": "The network speed between two servers",
+                "B": "The list of all users who are logged in",
+                "C": "The used and free disk space in readable units",
+                "D": "The age of the operating system"
+              },
+              "answer": "C",
+              "why": "The command df reports disk space, and -h means human-readable."
+            },
+            {
+              "q": "What is a workaround?",
+              "options": {
+                "A": "A temporary way around it",
+                "B": "A permanent fix of the root cause",
+                "C": "A report for the project sponsor",
+                "D": "A test with many users"
+              },
+              "answer": "A",
+              "why": "A workaround helps for now, but it does not remove the cause."
+            },
+            {
+              "q": "Why does a technician look for the root cause?",
+              "options": {
+                "A": "To make the final invoice higher",
+                "B": "To avoid talking to the customer",
+                "C": "To skip the retest after the repair work",
+                "D": "To stop the problem from coming back"
+              },
+              "answer": "D",
+              "why": "Only the removal of the root cause prevents the problem from happening again."
+            },
+            {
+              "q": "Which check belongs to a daily operational routine?",
+              "options": {
+                "A": "Replacing all switches in the building",
+                "B": "Reading last night's backup status",
+                "C": "Rewriting the project design document",
+                "D": "Negotiating the price of new licenses"
+              },
+              "answer": "B",
+              "why": "Daily routines are short checks of running systems, such as backup status."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+          "bank": [
+            "alert",
+            "corrective action",
+            "deviation",
+            "health check",
+            "monitoring",
+            "threshold",
+            "workaround"
+          ],
+          "items": [
+            {
+              "text": "The ___ system measures processor load, memory and disk space all the time.",
+              "answer": "monitoring"
+            },
+            {
+              "text": "When the disk is 90 percent full, the system sends an ___ to the administrator.",
+              "answer": "alert"
+            },
+            {
+              "text": "A short ___ shows whether users can log in and open their files.",
+              "answer": "health check"
+            },
+            {
+              "text": "Every difference between the plan and the real result is a ___.",
+              "answer": "deviation"
+            },
+            {
+              "text": "Changing the backup job settings is a ___ because it removes the cause.",
+              "answer": "corrective action"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A threshold defines when a measured value becomes a warning.",
+              "answer": true,
+              "why": "Crossing the limit creates the warning or alarm."
+            },
+            {
+              "text": "An administrator should check the backup status only once a year.",
+              "answer": false,
+              "why": "Backup status needs a daily or at least weekly check."
+            },
+            {
+              "text": "A workaround removes the root cause of a problem for ever.",
+              "answer": false,
+              "why": "A workaround is only a temporary solution."
+            },
+            {
+              "text": "A deviation should be recorded with an owner and a due date.",
+              "answer": true,
+              "why": "This makes sure that somebody is responsible."
+            },
+            {
+              "text": "Monitoring tools can send an alert by e-mail.",
+              "answer": true,
+              "why": "E-mail and messages are common alert channels."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The monitoring system measures ...",
+            "example": "The monitoring system measures disk space, load and the status of services."
+          },
+          {
+            "phrase": "In my opinion, the root cause is ...",
+            "example": "In my opinion, the root cause is a faulty backup job."
+          },
+          {
+            "phrase": "A workaround is quick, but ...",
+            "example": "A workaround is quick, but the problem can come back."
+          },
+          {
+            "phrase": "I recommend that we set a threshold of ... percent.",
+            "example": "I recommend that we set a threshold of 80 percent for the disk."
+          }
+        ],
+        "questions": [
+          "Which values should be monitored first in a small company network, and why?",
+          "What are the advantages and disadvantages of many alerts for an administrator?",
+          "How should a technician explain a deviation to a customer without blaming anybody?",
+          "When is a workaround acceptable, and when must the team find a permanent solution?"
+        ]
+      },
+      "ai_followups": [
+        "Which metrics are important for server monitoring?",
+        "How do I find the root cause of a problem step by step?",
+        "What is the difference between a corrective and a preventive action?"
+      ],
+      "recap": [
+        "Monitoring uses metrics, thresholds and alerts to watch the new system.",
+        "Daily operational checks and health checks find problems early.",
+        "Deviations are recorded, the root cause is found, and a corrective action is verified by a retest."
+      ],
+      "topics": [
+        "Monitoring and Operational Checks",
+        "Deviations and Corrective Action"
+      ],
+      "summary_de": "Du lernst, Überwachung mit Schwellenwerten und Alarmen einzurichten, tägliche Betriebskontrollen durchzuführen und Abweichungen mit Korrekturmaßnahmen zu bearbeiten. Typischer Stolperstein: Eine Übergangslösung wird mit der Korrektur der Ursache verwechselt.",
+      "track_tasks": {
+        "FISI": "Explain to a customer what the monitoring system watches and when the administrator receives an alert.",
+        "FIAE": "Describe how a developer can use logs to find the root cause of an error in an application."
+      },
+      "related": [
+        {
+          "topic": "Monitoring and Operational Checks",
+          "keywords": "https://docs.google.com/document/d/1D2wH9FrLIoC_3BAdgSRjnncq6RVsZ5zAYUAebYTMRiE/edit",
+          "minilesson": "https://docs.google.com/document/d/1oMzHlqPRcf5G5qWLFgoXjF046DPTC0IXdY3z9Y3y8R8/edit",
+          "questions": "https://docs.google.com/document/d/1_ST7B4bwvUzBvIUjkVkLZMpmDISmYmboVNYasMfpZts/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0792f01d4128231c696c4e"
+        },
+        {
+          "topic": "Deviations and Corrective Action",
+          "keywords": "https://docs.google.com/document/d/1hYT98EpRjnOGiCWqbLuEx536Laow08Uh7DFRjuaKsDM/edit",
+          "minilesson": "https://docs.google.com/document/d/1OWN0tKXQ0sKL0eU5CV-hKkMzPoecRqA7fq8kaWjdBLU/edit",
+          "questions": "https://docs.google.com/document/d/1273fzfWmPip4hySr3wInhMQcwZZmDexDKpIgbKMlFng/edit",
+          "gimkit": "https://www.gimkit.com/view/6b079318fd760cf044e60e09"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Training, Acceptance, Handover and Project Review",
+      "title_de": "Schulung, Abnahme, Übergabe und Projektauswertung",
+      "minutes": 13,
+      "objectives": [
+        "Students can describe the difference between end-user training and administrator training.",
+        "Students can name the content of operating instructions and of an acceptance and handover process.",
+        "Students can explain the purpose of a post-implementation review and lessons learned."
+      ],
+      "explanation": [
+        "At the end of the project, the customer must be able to use and run the new system. End users and administrators need different training. End users need short, practical sessions: the new login, the shared folders, printing and where to get help. Administrators need more depth: daily checks, user accounts, backup and restore, monitoring alerts, updates and escalation contacts. Hands-on training works best because the participants practice real tasks themselves. A quick reference card helps afterward.",
+        "The administrators also get operating instructions, often called a runbook. It contains the purpose of the system, an overview, contacts, how to start and stop the services, the daily checks, the backup and restore steps, typical user tasks, the five most common problems and an emergency procedure. The steps are numbered and clear. Passwords do not belong in the document; they are stored in a password manager. Somebody who did not write the runbook should test it.",
+        "Acceptance means that the customer confirms that the result meets the agreed acceptance criteria. The team runs the acceptance tests, often together with the customer. The result can be \"accepted\", \"accepted with open points\" or \"not accepted\". Open points are small defects that get a deadline and an owner. The customer signs an acceptance report, also called a sign-off. The legal effects of the acceptance depend on the contract.",
+        "The team then hands over the as-built documentation: the final network diagram, the IP address plan, the configurations, serial numbers, license information, the test results, the backup concept, the runbook and the support contacts. At the handover meeting, the administrator rights are transferred, project accounts are removed and the responsibilities for support are confirmed.",
+        "A few weeks after go-live, the team holds a post-implementation review. It compares the plan with the real results for time, costs and quality and collects feedback from the users. The team writes down lessons learned: what went well, what did not, and what to do differently next time. The tone is open and fair, because the goal is learning, not blame."
+      ],
+      "key_terms": [
+        {
+          "term": "hands-on training",
+          "de": "praktische Schulung (Hands-on-Training)",
+          "definition": "A training where participants practice real tasks themselves.",
+          "example": "The hands-on training for the administrators lasted two hours."
+        },
+        {
+          "term": "runbook",
+          "de": "Betriebshandbuch (Runbook)",
+          "definition": "A guide with clear steps for operating a system and solving typical problems.",
+          "example": "The runbook explains how to restore a file from the backup."
+        },
+        {
+          "term": "acceptance test",
+          "de": "Abnahmetest",
+          "definition": "A test that checks the result against the agreed acceptance criteria.",
+          "example": "The customer watched the acceptance test of the new server."
+        },
+        {
+          "term": "sign-off",
+          "de": "Freigabe (Abnahme durch Unterschrift)",
+          "definition": "The formal approval of a result by the customer.",
+          "example": "The sign-off took place on Friday afternoon."
+        },
+        {
+          "term": "as-built documentation",
+          "de": "Bestandsdokumentation (Ist-Dokumentation)",
+          "definition": "The documents that describe what was really built and configured.",
+          "example": "The as-built documentation shows the final IP address plan."
+        },
+        {
+          "term": "handover",
+          "de": "Übergabe",
+          "definition": "The transfer of the finished system, the documents and the responsibility to the customer.",
+          "example": "At the handover, the customer received the administrator account."
+        },
+        {
+          "term": "post-implementation review",
+          "de": "Nachprojektbewertung (Post-Implementation Review)",
+          "definition": "A meeting after go-live that compares the plan with the real result.",
+          "example": "The post-implementation review took place six weeks after go-live."
+        },
+        {
+          "term": "lessons learned",
+          "de": "gewonnene Erkenntnisse (Lessons Learned)",
+          "definition": "The experiences of a project that help to do better next time.",
+          "example": "One of the lessons learned was to test the backup earlier."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "train the end users",
+          "de": "die Endanwender schulen"
+        },
+        {
+          "en": "hold an administrator workshop",
+          "de": "einen Administratoren-Workshop abhalten"
+        },
+        {
+          "en": "write step-by-step instructions",
+          "de": "Schritt-für-Schritt-Anleitungen schreiben"
+        },
+        {
+          "en": "create a quick reference card",
+          "de": "eine Kurzanleitung erstellen"
+        },
+        {
+          "en": "run the acceptance test",
+          "de": "den Abnahmetest durchführen"
+        },
+        {
+          "en": "sign the acceptance report",
+          "de": "das Abnahmeprotokoll unterschreiben"
+        },
+        {
+          "en": "list the open issues",
+          "de": "die offenen Punkte auflisten"
+        },
+        {
+          "en": "hand over the documentation",
+          "de": "die Dokumentation übergeben"
+        },
+        {
+          "en": "transfer administrator rights",
+          "de": "Administratorrechte übertragen"
+        },
+        {
+          "en": "collect user feedback",
+          "de": "Rückmeldungen der Anwender einholen"
+        }
+      ],
+      "dialogue": {
+        "setting": "The acceptance meeting at Weber Logistik. Anna Meier and the owner, Mr. Weber, go through the final steps.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Mr. Weber, today is the acceptance meeting. We will run the acceptance tests together.",
+            "de": "Herr Weber, heute ist der Abnahmetermin. Wir führen die Abnahmetests gemeinsam durch."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Good. What happens if something does not work?",
+            "de": "Gut. Was passiert, wenn etwas nicht funktioniert?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "We write it in the list of open issues. Small points can be fixed after the acceptance.",
+            "de": "Wir tragen es in die Liste der offenen Punkte ein. Kleine Punkte können nach der Abnahme behoben werden."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "And the training for my staff?",
+            "de": "Und die Schulung für meine Mitarbeiter?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "The users had their session on Tuesday. Ms. Keller, as administrator, got two hours of hands-on training and this runbook.",
+            "de": "Die Anwender hatten ihre Schulung am Dienstag. Frau Keller hat als Administratorin zwei Stunden praktische Schulung und dieses Betriebshandbuch erhalten."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Does it explain how to restore the backup?",
+            "de": "Wird darin erklärt, wie man die Datensicherung wiederherstellt?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Yes, step by step. After you sign the report, we will meet again in six weeks for a review: what went well, and what can we improve?",
+            "de": "Ja, Schritt für Schritt. Nach Ihrer Unterschrift unter dem Protokoll treffen wir uns in sechs Wochen zu einer Auswertung: Was lief gut, und was können wir verbessern?"
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Tomorrow we make a schooling for the staff.",
+          "right": "Tomorrow we will hold a training session for the staff.",
+          "note_de": "\"Schooling\" bedeutet Schulbildung. Eine Schulung im Beruf heißt \"training\" oder \"training session\"; man \"hält\" oder \"gibt\" sie."
+        },
+        {
+          "wrong": "The customer has signed the protocol.",
+          "right": "The customer has signed the acceptance report.",
+          "note_de": "\"Protocol\" ist ein falscher Freund. Ein Protokoll im Sinne eines Berichts heißt \"report\" oder \"minutes\"; \"protocol\" meint ein Regelwerk, etwa ein Netzwerkprotokoll."
+        },
+        {
+          "wrong": "The manual explains how to restore the backup in details.",
+          "right": "The manual explains how to restore the backup in detail.",
+          "note_de": "Die feste Wendung \"in detail\" steht im Singular."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Who needs hands-on training in backup and restore?",
+              "options": {
+                "A": "The system administrators",
+                "B": "Every employee who only uses e-mail",
+                "C": "The supplier's sales representatives",
+                "D": "The visitors in the reception area"
+              },
+              "answer": "A",
+              "why": "Administrators are responsible for backup and restore."
+            },
+            {
+              "q": "What should a runbook contain?",
+              "options": {
+                "A": "The private opinions of the project team",
+                "B": "The prices of all competing suppliers",
+                "C": "Clear steps for daily tasks and emergencies",
+                "D": "A list of all employee birthdays"
+              },
+              "answer": "C",
+              "why": "A runbook helps administrators to operate the system and solve problems."
+            },
+            {
+              "q": "What does \"accepted with open points\" mean?",
+              "options": {
+                "A": "The customer refuses to pay anything",
+                "B": "Small defects remain and will be fixed by a deadline",
+                "C": "The project starts again from the beginning",
+                "D": "The warranty ends on the same day"
+              },
+              "answer": "B",
+              "why": "Open points are minor issues with an owner and a due date."
+            },
+            {
+              "q": "What is as-built documentation?",
+              "options": {
+                "A": "A plan of what the team wants to build later",
+                "B": "An offer for additional hardware",
+                "C": "A list of ideas from the first meeting",
+                "D": "A record of what was really built"
+              },
+              "answer": "D",
+              "why": "As-built means the final real state, not the plan."
+            },
+            {
+              "q": "What is the main purpose of lessons learned?",
+              "options": {
+                "A": "To find the person who made mistakes",
+                "B": "To prepare the final invoice for the customer",
+                "C": "To replace the acceptance test",
+                "D": "To use experience to improve future projects"
+              },
+              "answer": "D",
+              "why": "Lessons learned are about learning, not blame."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "hands-on training",
+              "right": "a training in which participants practice real tasks"
+            },
+            {
+              "left": "runbook",
+              "right": "a guide for operating a system and solving typical problems"
+            },
+            {
+              "left": "acceptance test",
+              "right": "a test against the agreed acceptance criteria"
+            },
+            {
+              "left": "sign-off",
+              "right": "the formal approval of the result by the customer"
+            },
+            {
+              "left": "handover",
+              "right": "the transfer of the system and documents to the customer"
+            },
+            {
+              "left": "post-implementation review",
+              "right": "a meeting after go-live that compares plan and result"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "Administrators and end users need exactly the same training content.",
+              "answer": false,
+              "why": "Administrators need deeper technical content."
+            },
+            {
+              "text": "A runbook should be tested by somebody who did not write it.",
+              "answer": true,
+              "why": "A new reader quickly finds unclear or missing steps."
+            },
+            {
+              "text": "Passwords should be written openly into the operating instructions.",
+              "answer": false,
+              "why": "Passwords belong in a password manager."
+            },
+            {
+              "text": "A post-implementation review compares the plan with the real result.",
+              "answer": true,
+              "why": "It looks at time, costs and quality."
+            },
+            {
+              "text": "Lessons learned are written down and shared with the team.",
+              "answer": true,
+              "why": "This way, future projects can use the experience."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The purpose of this training is to ...",
+            "example": "The purpose of this training is to show the administrators how to restore a file."
+          },
+          {
+            "phrase": "In my opinion, the best way to learn is ...",
+            "example": "In my opinion, the best way to learn is to practice the real task."
+          },
+          {
+            "phrase": "Written instructions are useful, but ...",
+            "example": "Written instructions are useful, but people also need practice."
+          },
+          {
+            "phrase": "I recommend that we schedule a review in six weeks.",
+            "example": "I recommend that we schedule a review in six weeks, when the first problems are known."
+          }
+        ],
+        "questions": [
+          "What makes a training session for non-technical users successful?",
+          "What are the advantages and disadvantages of recorded videos compared with live training?",
+          "Why should a customer not sign an acceptance report too quickly?",
+          "How can a team talk about mistakes in a lessons learned meeting without blaming anybody?"
+        ]
+      },
+      "ai_followups": [
+        "What should an administrator manual for a small company contain?",
+        "What is the difference between acceptance and handover?",
+        "How do I run a good lessons learned meeting?"
+      ],
+      "recap": [
+        "End users and administrators need different training, and the administrators get a runbook.",
+        "Acceptance is based on the criteria, and the handover includes the as-built documentation.",
+        "A post-implementation review turns the project experience into lessons learned."
+      ],
+      "topics": [
+        "Customer Training and Administrator Operating Instructions",
+        "Acceptance, Documentation, and Handover",
+        "Post-Implementation Review and Lessons Learned"
+      ],
+      "summary_de": "Du lernst, Schulungen und Betriebsanleitungen vorzubereiten, eine Abnahme und Übergabe durchzuführen und das Projekt auszuwerten. Typischer Stolperstein: \"Protocol\" und \"Protokoll\" werden verwechselt; ein Abnahmeprotokoll heißt \"acceptance report\".",
+      "track_tasks": {
+        "FISI": "Explain to a new administrator how to find the backup restore steps in the runbook.",
+        "FIAE": "Describe what a developer should write in the handover documentation of an application."
+      },
+      "related": [
+        {
+          "topic": "Customer Training and Administrator Operating Instructions",
+          "keywords": "https://docs.google.com/document/d/11HToGP1BuwVkDRqYubPnfTKi6uLbGzS9B3baj0RPAoo/edit",
+          "minilesson": "https://docs.google.com/document/d/1nh6IuFcVz6JZBzpG93rNWpsqXpleJgFIJBYb6yz9vD4/edit",
+          "questions": "https://docs.google.com/document/d/1Troeq-75j_nZk_eUiFqaVRBUvEWDqVUD46hiBLx7_d8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07933f1d4128231c69c304"
+        },
+        {
+          "topic": "Acceptance, Documentation, and Handover",
+          "keywords": "https://docs.google.com/document/d/1DXVIkTDe4Jc6QczqbyYTK5UbrOQvtcN2g1Iz7s9GSiM/edit",
+          "minilesson": "https://docs.google.com/document/d/1VPuDntBqv_es-vPOCoM4wOeErBgVzLfvdli1kj7lMAA/edit",
+          "questions": "https://docs.google.com/document/d/1Ke-Vp7DBf-IKpSGl7CaOw3X-NRFfO68TltlB0sxL8ZA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0793658864a6cc3ffe5383"
+        },
+        {
+          "topic": "Post-Implementation Review and Lessons Learned",
+          "keywords": "https://docs.google.com/document/d/1Fm6mq7xLTRqv1IU-iKTYnpqvkgbnY6jr6mVIBsmRYYQ/edit",
+          "minilesson": "https://docs.google.com/document/d/12PhnfhOlx3LfrQhR_pfV_W9R0n2YiCCf5N3O1JaUqaw/edit",
+          "questions": "https://docs.google.com/document/d/1d209oKC3HR_n9HyeI6kX9NcHr_1jK7lEAGuLXMg43KA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07938d0314b50e35fe1626"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Explaining the Project: Presentation and Fachgespräch",
+      "title_de": "Das Projekt erklären: Präsentation und Fachgespräch",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain an architecture, its costs, its tests and a decision to a customer in simple English.",
+        "Students can structure a short project presentation and use key figures.",
+        "Students can answer follow-up questions about their decisions in a professional way."
+      ],
+      "explanation": [
+        "In the last lesson, everything comes together: you must explain a whole project. The audience decides how you speak. A customer manager wants to hear the goal, the benefit, the costs and the risks. A technical colleague wants details about the architecture and the tests. In both cases, start with the main message. Use short sentences, one idea at a time, simple comparisons and no unexplained abbreviations.",
+        "A clear project presentation follows a logical order: (1) the situation and the problem, (2) the goals and the scope, (3) the alternatives and the reasons for the decision, (4) the implementation, (5) the tests and results, (6) the costs and the time compared with the plan, and (7) the conclusion and an outlook. An executive summary of three or four sentences at the beginning gives the audience the main points. Key figures make the results believable, for example \"availability of 99.9 percent\" or \"restore time of 40 minutes\".",
+        "Decisions need a rationale, the reason behind them. Use \"because\" and name the trade-off: what did the team gain, and what did it give up? For example: \"We chose virtualization because it saves hardware. The trade-off is that one host failure can affect several servers, so we added a second host.\" Describe costs in two parts, one-time costs and running costs. Describe tests with the goal, the method and the result.",
+        "In the German IHK exam for IT occupations, candidates present their project and then talk about it with the examiners. This discussion is called the Fachgespräch. The examiners ask follow-up questions about decisions, alternatives, risks, security, costs and about what the candidate would do differently. The exact rules, such as the form and the time, come from the exam regulations of the responsible IHK, so candidates should read the official documents. Good preparation means to rehearse aloud, to know the numbers and to prepare one or two clear visual aids, for example a network diagram.",
+        "When a question comes, listen carefully and ask for clarification if needed. Take a moment to think. Answer directly and briefly, then give a reason or an example. If you do not know a detail, say so honestly and explain how you would find the answer. Stay polite and connect the answer back to the project."
+      ],
+      "key_terms": [
+        {
+          "term": "executive summary",
+          "de": "Kurzfassung (Executive Summary)",
+          "definition": "A short text or talk at the start that gives the most important points.",
+          "example": "The executive summary has only four sentences."
+        },
+        {
+          "term": "rationale",
+          "de": "Begründung",
+          "definition": "The reasons behind a decision.",
+          "example": "The rationale for the decision is lower downtime."
+        },
+        {
+          "term": "trade-off",
+          "de": "Zielkonflikt (Kompromiss)",
+          "definition": "A situation where a gain in one area means a loss in another.",
+          "example": "The trade-off of a cluster is higher cost for better availability."
+        },
+        {
+          "term": "key figure",
+          "de": "Kennzahl",
+          "definition": "An important number that describes a result.",
+          "example": "An uptime of 99.9 percent is the main key figure of the project."
+        },
+        {
+          "term": "project documentation",
+          "de": "Projektdokumentation",
+          "definition": "The written report about a project, including goals, solution, tests and costs.",
+          "example": "The candidate hands in the project documentation before the presentation."
+        },
+        {
+          "term": "technical discussion",
+          "de": "Fachgespräch",
+          "definition": "A discussion in which examiners ask a candidate about the project and its decisions.",
+          "example": "In the technical discussion, the examiners asked about the backup concept."
+        },
+        {
+          "term": "follow-up question",
+          "de": "Nachfrage",
+          "definition": "A further question about something that was just said.",
+          "example": "A follow-up question asked for the reason behind the cluster."
+        },
+        {
+          "term": "visual aid",
+          "de": "Anschauungsmaterial (Visualisierung)",
+          "definition": "A picture, diagram or slide that supports a talk.",
+          "example": "A simple network diagram is a good visual aid."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "present the project results",
+          "de": "die Projektergebnisse präsentieren"
+        },
+        {
+          "en": "summarize the main points",
+          "de": "die wichtigsten Punkte zusammenfassen"
+        },
+        {
+          "en": "justify a technical decision",
+          "de": "eine technische Entscheidung begründen"
+        },
+        {
+          "en": "explain the trade-offs",
+          "de": "die Zielkonflikte erläutern"
+        },
+        {
+          "en": "name the key figures",
+          "de": "die Kennzahlen nennen"
+        },
+        {
+          "en": "compare the alternatives fairly",
+          "de": "die Alternativen fair vergleichen"
+        },
+        {
+          "en": "answer follow-up questions",
+          "de": "Nachfragen beantworten"
+        },
+        {
+          "en": "ask for clarification",
+          "de": "um Klärung bitten"
+        },
+        {
+          "en": "prepare visual aids",
+          "de": "Anschauungsmaterial vorbereiten"
+        },
+        {
+          "en": "rehearse the presentation",
+          "de": "die Präsentation üben"
+        }
+      ],
+      "dialogue": {
+        "setting": "A practice session for the technical discussion. Anna Meier plays the examiner. Jonas Fischer is an apprentice who presents his project.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Mr. Fischer, why did you choose virtualization for the customer?",
+            "de": "Herr Fischer, warum haben Sie sich für Virtualisierung beim Kunden entschieden?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "I chose it because it saves hardware and makes backups easier. The main trade-off is that one host failure can affect several servers.",
+            "de": "Ich habe sie gewählt, weil sie Hardware spart und Datensicherungen einfacher macht. Der wichtigste Zielkonflikt ist, dass der Ausfall eines Hosts mehrere Server betreffen kann."
+          },
+          {
+            "speaker": "Anna",
+            "en": "How did you reduce that risk?",
+            "de": "Wie haben Sie dieses Risiko verringert?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "I used two hosts in a cluster and tested the failover. The services restarted in four minutes.",
+            "de": "Ich habe zwei Hosts in einem Cluster eingesetzt und das Failover getestet. Die Dienste sind in vier Minuten neu gestartet."
+          },
+          {
+            "speaker": "Anna",
+            "en": "What were the total costs?",
+            "de": "Wie hoch waren die Gesamtkosten?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "The one-time costs were about 28,000 euros, which is five percent under the budget.",
+            "de": "Die einmaligen Kosten lagen bei etwa 28.000 Euro, das sind fünf Prozent unter dem Budget."
+          },
+          {
+            "speaker": "Anna",
+            "en": "What would you do differently next time?",
+            "de": "Was würden Sie nächstes Mal anders machen?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "I would test the backup restore earlier and involve the users sooner.",
+            "de": "Ich würde die Wiederherstellung der Datensicherung früher testen und die Anwender eher einbeziehen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I hold a presentation about my project.",
+          "right": "I give a presentation about my project.",
+          "note_de": "Im Deutschen \"hält\" man einen Vortrag, im Englischen \"gibt\" man eine Präsentation (\"give a presentation\")."
+        },
+        {
+          "wrong": "I will explain you the architecture.",
+          "right": "I will explain the architecture to you.",
+          "note_de": "Nach \"explain\" steht zuerst das Objekt (die Sache), die Person folgt mit \"to\": \"explain something to someone\"."
+        },
+        {
+          "wrong": "In the end, we decided for the cloud variant.",
+          "right": "In the end, we decided on the cloud variant.",
+          "note_de": "Im Englischen sagt man \"decide on\" etwas. \"Decide for\" ist falsch; alternativ verwendet man \"choose\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is an executive summary?",
+              "options": {
+                "A": "A detailed list of all installed devices",
+                "B": "A short overview of the key points",
+                "C": "A contract between customer and supplier",
+                "D": "A schedule with all daily tasks"
+              },
+              "answer": "B",
+              "why": "An executive summary gives the main message in a few sentences."
+            },
+            {
+              "q": "Which sentence gives a rationale for a decision?",
+              "options": {
+                "A": "We installed option A on Saturday morning.",
+                "B": "Option A was installed by two technicians.",
+                "C": "We chose A because downtime is lower.",
+                "D": "Option A was delivered by the supplier."
+              },
+              "answer": "C",
+              "why": "A rationale explains the reason, and the word \"because\" introduces it."
+            },
+            {
+              "q": "What is a trade-off?",
+              "options": {
+                "A": "A compromise between two goals",
+                "B": "A discount for buying many devices at once",
+                "C": "A test of the network speed",
+                "D": "A list of open issues"
+              },
+              "answer": "A",
+              "why": "A trade-off means that choosing one benefit means giving up another."
+            },
+            {
+              "q": "What is a follow-up question in the technical discussion?",
+              "options": {
+                "A": "A written exam on mathematics",
+                "B": "A further question about the project",
+                "C": "A request to leave the room",
+                "D": "A greeting at the very end of the talk"
+              },
+              "answer": "B",
+              "why": "Examiners often ask for more detail about a decision or result."
+            },
+            {
+              "q": "What is the best reaction when a candidate does not know a detail?",
+              "options": {
+                "A": "Invent an answer that sounds correct",
+                "B": "Change the topic without saying anything",
+                "C": "Stay silent until the examiner leaves",
+                "D": "Say so and explain how to find out"
+              },
+              "answer": "D",
+              "why": "Honesty and a clear way to find the answer show professional behavior."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+          "bank": [
+            "executive summary",
+            "follow-up question",
+            "key figure",
+            "rationale",
+            "technical discussion",
+            "trade-off",
+            "visual aid"
+          ],
+          "items": [
+            {
+              "text": "An ___ at the start gives the audience the main message in three sentences.",
+              "answer": "executive summary"
+            },
+            {
+              "text": "The ___ for the decision is that the cloud option has lower costs.",
+              "answer": "rationale"
+            },
+            {
+              "text": "The main ___ of the cluster is higher cost for better availability.",
+              "answer": "trade-off"
+            },
+            {
+              "text": "An uptime of 99.9 percent is an important ___ of the project.",
+              "answer": "key figure"
+            },
+            {
+              "text": "A simple network diagram is a good ___ for the presentation.",
+              "answer": "visual aid"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the parts of a project presentation in the correct order.",
+          "steps_in_order": [
+            "Describe the situation and the problem of the customer.",
+            "Present the goals and the scope.",
+            "Explain the alternatives and the reasons for the decision.",
+            "Describe the implementation and the tests.",
+            "Show the costs, the time and the key figures.",
+            "Finish with the conclusion and an outlook."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "In summary, the project ...",
+            "example": "In summary, the project replaced the old server and improved the availability."
+          },
+          {
+            "phrase": "I chose this solution because ...",
+            "example": "I chose this solution because it fits the budget and the growth plan."
+          },
+          {
+            "phrase": "The main advantage is ..., but the disadvantage is ...",
+            "example": "The main advantage is the lower hardware cost, but the disadvantage is the dependence on one host."
+          },
+          {
+            "phrase": "I would recommend this solution to a small company because ...",
+            "example": "I would recommend this solution to a small company because it is simple to manage."
+          }
+        ],
+        "questions": [
+          "How can a technician explain a complex architecture in two minutes to a manager without IT knowledge?",
+          "What are the advantages and disadvantages of using many numbers and key figures in a presentation?",
+          "Which decision in an infrastructure project is the hardest to justify, and why?",
+          "What should someone do if an examiner asks a question that they cannot answer?"
+        ]
+      },
+      "ai_followups": [
+        "How can I practice answering follow-up questions?",
+        "How do I explain a trade-off in simple English?",
+        "What should a good project presentation slide look like?"
+      ],
+      "recap": [
+        "A clear explanation starts with the main message and fits the audience.",
+        "A presentation follows a logical order and uses key figures and a rationale.",
+        "In the technical discussion, honest and direct answers with reasons are best."
+      ],
+      "topics": [
+        "Explaining Architecture, Costs, Tests, and Decisions",
+        "IHK Project Presentation and Fachgespräch"
+      ],
+      "summary_de": "Du übst, Architektur, Kosten, Tests und Entscheidungen verständlich zu erklären und dich auf Präsentation und Fachgespräch vorzubereiten. Typischer Stolperstein: \"I hold a presentation\" ist falsch, richtig ist \"I give a presentation\".",
+      "track_tasks": {
+        "FISI": "Explain to a customer in two minutes why the team chose a cluster of two hosts.",
+        "FIAE": "Justify to an examiner why an application was deployed in a container and name one trade-off."
+      },
+      "related": [
+        {
+          "topic": "Explaining Architecture, Costs, Tests, and Decisions",
+          "keywords": "https://docs.google.com/document/d/1pdA1rSQWvkWHInMh4DyCPrvJuAPBvNAXgoYblrZycAw/edit",
+          "minilesson": "https://docs.google.com/document/d/1lZcCY0buQ6lducNcIg1sc9X1nXR0RJUgWhcLisl-9Rc/edit",
+          "questions": "https://docs.google.com/document/d/1ctU8dcVpTyYw-SdfMjDQYLsGMX4h4lzz_cAmF21d-II/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0793b3fd760cf044e6e0b9"
+        },
+        {
+          "topic": "IHK Project Presentation and Fachgespräch",
+          "keywords": "https://docs.google.com/document/d/1oxNlpZui67Wv4OnRvskuCyXdB4M_aZP9qs_8O3Pu58U/edit",
+          "minilesson": "https://docs.google.com/document/d/1VvbClmm0QNqNqUozsN_7pKg45KvLVBYSYTmuYdLMJkQ/edit",
+          "questions": "https://docs.google.com/document/d/1Ur3kCcrI7uWNJjxHy3stURwTOvGuoHjXHSZS_PY7LbI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0793dabb6d6ca5fe0cd09c"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "A technician wants to know which systems stop if the database server fails. Which document helps most?",
+      "options": {
+        "A": "A dependency map of the systems",
+        "B": "A quotation from the supplier",
+        "C": "A Gantt chart of the project",
+        "D": "A runbook for the administrators"
+      },
+      "answer": "A",
+      "why": "A dependency map shows which systems need each other."
+    },
+    {
+      "q": "A customer wants an availability of 99.9 percent. What does this mean for the planning?",
+      "options": {
+        "A": "The system may be offline for about one month per year",
+        "B": "The system must never have any downtime at all",
+        "C": "Only about nine hours of downtime per year are allowed",
+        "D": "The system needs only one power supply"
+      },
+      "answer": "C",
+      "why": "99.9 percent allows about 8.8 hours of downtime per year."
+    },
+    {
+      "q": "Why does a team build a proof of concept?",
+      "options": {
+        "A": "To train the end users for the cutover",
+        "B": "To sign the acceptance report",
+        "C": "To test an idea early",
+        "D": "To order the hardware faster"
+      },
+      "answer": "C",
+      "why": "A proof of concept reduces technical risk before a big decision."
+    },
+    {
+      "q": "Supplier B is the cheapest, but its lead time is eight weeks. What should the team do?",
+      "options": {
+        "A": "Compare all criteria in the matrix",
+        "B": "Choose supplier B without more checks",
+        "C": "Remove the price from the comparison",
+        "D": "Ask the customer to wait for ever"
+      },
+      "answer": "A",
+      "why": "Price is only one criterion; the matrix shows the whole picture."
+    },
+    {
+      "q": "Which task is on the critical path?",
+      "options": {
+        "A": "A task that is optional for the customer",
+        "B": "A task that costs the most money",
+        "C": "A task that only one person can do",
+        "D": "A task that delays the whole project if it is late"
+      },
+      "answer": "D",
+      "why": "The critical path is the longest chain of dependent tasks."
+    },
+    {
+      "q": "The team wants a safe way back if the cutover fails. What do they need?",
+      "options": {
+        "A": "A bigger maintenance window and nothing else",
+        "B": "A rollback plan with clear criteria and a time limit",
+        "C": "A new quotation from the supplier",
+        "D": "A second training for the users"
+      },
+      "answer": "B",
+      "why": "A rollback plan describes when and how to return to the old state."
+    },
+    {
+      "q": "Which test checks whether a second server takes over after a failure?",
+      "options": {
+        "A": "A failover test of the cluster",
+        "B": "A vulnerability scan of the firewall",
+        "C": "A load test with 40 users",
+        "D": "A functional test of printing"
+      },
+      "answer": "A",
+      "why": "A failover test switches off a system in a planned way and watches the takeover."
+    },
+    {
+      "q": "The administrator deletes old files to free disk space, but a faulty backup job is the cause. What is deleting the files?",
+      "options": {
+        "A": "A corrective action for the cause",
+        "B": "A milestone for the project",
+        "C": "A workaround for the problem",
+        "D": "A root cause of the failure"
+      },
+      "answer": "C",
+      "why": "A workaround helps for now, but it does not remove the cause."
+    },
+    {
+      "q": "What should the customer receive at the handover?",
+      "options": {
+        "A": "The private notes of the technician",
+        "B": "The final documents and a runbook",
+        "C": "The offers of all the other suppliers",
+        "D": "The first draft of the design"
+      },
+      "answer": "B",
+      "why": "The handover includes the final documents and the operating instructions."
+    },
+    {
+      "q": "An examiner asks why the team chose virtualization. Which answer is the best?",
+      "options": {
+        "A": "It was the first option on the list.",
+        "B": "The supplier said that it is modern.",
+        "C": "Every company in the world uses it today.",
+        "D": "It saves hardware, but it has a risk."
+      },
+      "answer": "D",
+      "why": "A good answer gives a reason and names a trade-off."
+    }
+  ],
+  "final_task": {
+    "title": "Two-minute project summary for a customer",
+    "situation": "Imagine that the infrastructure project for a small company with 35 employees is finished. Explain the project to the owner, who is not an IT specialist.",
+    "points": [
+      "the problem of the customer at the start",
+      "the chosen solution and the reason for it",
+      "the main tests and their results",
+      "the costs and the time compared with the plan",
+      "one lesson learned and one recommendation"
+    ],
+    "starters": [
+      "At the start, the company had ...",
+      "We chose this solution because ...",
+      "The tests showed that ...",
+      "In the end, the project ..., and next time we would ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "existing environment",
+      "de": "vorhandene IT-Umgebung"
+    },
+    {
+      "term": "dependency",
+      "de": "Abhängigkeit"
+    },
+    {
+      "term": "single point of failure",
+      "de": "Single Point of Failure"
+    },
+    {
+      "term": "scope",
+      "de": "Projektumfang"
+    },
+    {
+      "term": "acceptance criteria",
+      "de": "Abnahmekriterien"
+    },
+    {
+      "term": "availability",
+      "de": "Verfügbarkeit"
+    },
+    {
+      "term": "feasibility study",
+      "de": "Machbarkeitsstudie"
+    },
+    {
+      "term": "proof of concept",
+      "de": "Machbarkeitsnachweis"
+    },
+    {
+      "term": "hypervisor",
+      "de": "Hypervisor"
+    },
+    {
+      "term": "VLAN",
+      "de": "VLAN"
+    },
+    {
+      "term": "decision matrix",
+      "de": "Entscheidungsmatrix"
+    },
+    {
+      "term": "service level agreement",
+      "de": "Service-Level-Vereinbarung"
+    },
+    {
+      "term": "total cost of ownership",
+      "de": "Gesamtbetriebskosten"
+    },
+    {
+      "term": "milestone",
+      "de": "Meilenstein"
+    },
+    {
+      "term": "critical path",
+      "de": "kritischer Pfad"
+    },
+    {
+      "term": "cutover",
+      "de": "Cutover (Umschaltung)"
+    },
+    {
+      "term": "rollback",
+      "de": "Rollback"
+    },
+    {
+      "term": "3-2-1 backup rule",
+      "de": "3-2-1-Regel"
+    },
+    {
+      "term": "recovery point objective",
+      "de": "Recovery Point Objective (RPO)"
+    },
+    {
+      "term": "recovery time objective",
+      "de": "Recovery Time Objective (RTO)"
+    },
+    {
+      "term": "integration test",
+      "de": "Integrationstest"
+    },
+    {
+      "term": "load test",
+      "de": "Lasttest"
+    },
+    {
+      "term": "failover",
+      "de": "Failover"
+    },
+    {
+      "term": "monitoring",
+      "de": "Überwachung"
+    },
+    {
+      "term": "root cause",
+      "de": "Grundursache"
+    },
+    {
+      "term": "runbook",
+      "de": "Betriebshandbuch"
+    },
+    {
+      "term": "post-implementation review",
+      "de": "Nachprojektbewertung"
+    },
+    {
+      "term": "lessons learned",
+      "de": "gewonnene Erkenntnisse"
+    }
+  ],
+  "links": [
+    {
+      "title": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/",
+      "note": "Free documentation and training for Windows Server, networking and Azure."
+    },
+    {
+      "title": "BSI - Federal Office for Information Security",
+      "url": "https://www.bsi.bund.de/",
+      "note": "German authority with guidance on IT security, backups and emergency planning."
+    },
+    {
+      "title": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/",
+      "note": "Free introductory courses on networking and infrastructure."
+    }
+  ],
+  "next_topics": [
+    "IT service management and change management",
+    "Business continuity and emergency planning",
+    "Infrastructure as code and automation"
+  ]
+}

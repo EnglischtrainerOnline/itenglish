@@ -1,0 +1,3002 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "zq-java",
+  "topic": "Java Programming Basics",
+  "topic_de": "Java-Programmierung: Grundlagen",
+  "lernfeld": "ZQ-JAVA",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course introduces the basic ideas of object-oriented programming in Java. You learn the English words for classes, objects, inheritance, interfaces, exceptions and collections. Every lesson uses short workplace examples and speaking practice, so that you can explain Java code to colleagues and customers.",
+    "goals": [
+      "Explain classes, objects, attributes and methods in simple English.",
+      "Describe encapsulation, inheritance, polymorphism, interfaces and abstract classes.",
+      "Understand how exceptions and collections work in a Java program.",
+      "Talk about Java solutions with colleagues and give a clear recommendation."
+    ],
+    "minutes": 99
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Classes and Objects: The Building Blocks of Java",
+      "title_de": "Klassen und Objekte: die Bausteine von Java",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain the difference between a class and an object in simple words.",
+        "Students can describe what a constructor does and when it runs.",
+        "Students can read a short line of code that creates an object with the keyword new."
+      ],
+      "explanation": [
+        "Java is a programming language. Companies use it for business software, web servers and Android apps. In Java, programs are built from classes and objects. A class is a plan. An object is a real thing that Java creates from this plan while the program runs.",
+        "Here is an example from work. Sam is a developer at an IT service company. He builds a small ticket tool for the help desk. He writes one class called `Ticket`. The class describes what every ticket needs. Later, the program creates many objects: one object for each real support request.",
+        "A simple class looks like this: `public class Ticket { }`. By convention, class names start with a capital letter. A developer saves the code in a file called Ticket.java. Then the compiler translates the source code into bytecode: `javac Ticket.java`. The command `java Ticket` runs the program.",
+        "To create an object, a developer uses the keyword new: `Ticket t1 = new Ticket();`. The word new makes the object in memory. The name t1 is a reference variable. It does not contain the object itself. It points to it. Another line, `Ticket t2 = new Ticket();`, makes a second, separate object. Each object is an instance of the class.",
+        "A constructor is a special part of a class. It has the same name as the class and no return type. It runs automatically when new is used. A constructor often sets the starting values of the new object. If a developer writes no constructor, Java adds an empty one by itself."
+      ],
+      "key_terms": [
+        {
+          "term": "Java",
+          "de": "Java",
+          "definition": "A popular programming language for business software, web servers and Android apps.",
+          "example": "Many banks use Java for their back-end systems."
+        },
+        {
+          "term": "class",
+          "de": "Klasse",
+          "definition": "A plan that describes what its objects have and can do.",
+          "example": "The class Ticket describes every support request."
+        },
+        {
+          "term": "object",
+          "de": "Objekt",
+          "definition": "A real thing that is created from a class while the program runs.",
+          "example": "Each ticket in the system is a separate object."
+        },
+        {
+          "term": "instance",
+          "de": "Instanz",
+          "definition": "An object that was created from a specific class.",
+          "example": "Every ticket object is an instance of the class Ticket."
+        },
+        {
+          "term": "constructor",
+          "de": "Konstruktor",
+          "definition": "A special code block that runs when a new object is created.",
+          "example": "The constructor sets the status of a new ticket to open."
+        },
+        {
+          "term": "reference variable",
+          "de": "Referenzvariable",
+          "definition": "A variable that points to an object in memory.",
+          "example": "The reference variable t1 points to the first ticket."
+        },
+        {
+          "term": "compiler",
+          "de": "Compiler",
+          "definition": "A program that translates source code into bytecode.",
+          "example": "The compiler shows an error when a semicolon is missing."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "define a new class",
+          "de": "eine neue Klasse definieren"
+        },
+        {
+          "en": "create a new object",
+          "de": "ein neues Objekt erzeugen"
+        },
+        {
+          "en": "call the constructor",
+          "de": "den Konstruktor aufrufen"
+        },
+        {
+          "en": "compile the source code",
+          "de": "den Quellcode kompilieren"
+        },
+        {
+          "en": "run a Java program",
+          "de": "ein Java-Programm ausführen"
+        },
+        {
+          "en": "store an object reference",
+          "de": "eine Objektreferenz speichern"
+        },
+        {
+          "en": "follow naming conventions",
+          "de": "Namenskonventionen einhalten"
+        },
+        {
+          "en": "create two separate instances",
+          "de": "zwei getrennte Instanzen erzeugen"
+        },
+        {
+          "en": "declare a reference variable",
+          "de": "eine Referenzvariable deklarieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Sam, a junior developer, asks Lena, a senior developer, about his first Java class during a code review.",
+        "lines": [
+          {
+            "speaker": "Sam",
+            "en": "Lena, I wrote my first class. It is called Ticket.",
+            "de": "Lena, ich habe meine erste Klasse geschrieben. Sie heißt Ticket."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Good. Remember, a class is only a plan. Where do you create the real tickets?",
+            "de": "Gut. Denken Sie daran: Eine Klasse ist nur ein Plan. Wo erzeugen Sie die echten Tickets?"
+          },
+          {
+            "speaker": "Sam",
+            "en": "In the main part of the program. I write Ticket t1 = new Ticket();",
+            "de": "Im Hauptteil des Programms. Ich schreibe Ticket t1 = new Ticket();"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Right. So t1 is a reference to the new object. What happens if you write the line twice?",
+            "de": "Richtig. Also ist t1 eine Referenz auf das neue Objekt. Was passiert, wenn Sie die Zeile zweimal schreiben?"
+          },
+          {
+            "speaker": "Sam",
+            "en": "Then I get two separate objects, two instances of the same class.",
+            "de": "Dann bekomme ich zwei getrennte Objekte, zwei Instanzen derselben Klasse."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Exactly. And your constructor sets the status to open. That is a good start.",
+            "de": "Genau. Und Ihr Konstruktor setzt den Status auf „offen“. Das ist ein guter Anfang."
+          },
+          {
+            "speaker": "Sam",
+            "en": "Thank you. I will compile the code now and run it.",
+            "de": "Danke. Ich kompiliere den Code jetzt und führe ihn aus."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The compilator shows an error in line 5.",
+          "right": "The compiler shows an error in line 5.",
+          "note_de": "Im Englischen heißt es „compiler“, nicht „compilator“. Das Wort endet auf -er."
+        },
+        {
+          "wrong": "A class is an object of the program.",
+          "right": "An object is created from a class.",
+          "note_de": "Die Klasse ist der Plan, das Objekt ist das Ergebnis. Nicht verwechseln!"
+        },
+        {
+          "wrong": "He instanced the class yesterday.",
+          "right": "He created an instance of the class yesterday.",
+          "note_de": "„instanziieren“ heißt auf Englisch „instantiate“ oder „create an instance“, nicht „instance“ als Verb."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a class in Java?",
+              "options": {
+                "A": "A plan that describes what its objects have and can do",
+                "B": "A real thing that exists while the program is running",
+                "C": "A tool that translates source code into bytecode",
+                "D": "A variable that points to another object"
+              },
+              "answer": "A",
+              "why": "A class is only a plan. The objects are created from it."
+            },
+            {
+              "q": "Which keyword creates a new object?",
+              "options": {
+                "A": "class",
+                "B": "create",
+                "C": "new",
+                "D": "static"
+              },
+              "answer": "C",
+              "why": "The keyword new creates an object in memory."
+            },
+            {
+              "q": "What is the job of a constructor?",
+              "options": {
+                "A": "It deletes an object that nobody uses any more",
+                "B": "It sets the starting values of a new object",
+                "C": "It translates the code into machine language",
+                "D": "It prints the result on the screen"
+              },
+              "answer": "B",
+              "why": "A constructor runs when new is used and prepares the object."
+            },
+            {
+              "q": "Look at this line: Ticket t1 = new Ticket(); What is t1?",
+              "options": {
+                "A": "A second class that stores all tickets of a company",
+                "B": "A constructor that creates a new ticket",
+                "C": "A method that returns the ticket number",
+                "D": "A reference to a Ticket object in memory"
+              },
+              "answer": "D",
+              "why": "t1 does not contain the object. It points to it."
+            },
+            {
+              "q": "Two objects are created from the same class. What is true?",
+              "options": {
+                "A": "Each object keeps its own separate data",
+                "B": "Both objects must always contain identical data",
+                "C": "The second object replaces the first object",
+                "D": "Only the first object can call the constructor"
+              },
+              "answer": "A",
+              "why": "Objects are independent of each other."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word from the bank. Two words are extra.",
+          "bank": [
+            "class",
+            "new",
+            "compiler",
+            "constructor",
+            "reference",
+            "loop",
+            "package"
+          ],
+          "items": [
+            {
+              "text": "A ___ is a plan that describes what objects have and can do.",
+              "answer": "class"
+            },
+            {
+              "text": "A developer uses the keyword ___ to create an object.",
+              "answer": "new"
+            },
+            {
+              "text": "The ___ translates Java source code into bytecode.",
+              "answer": "compiler"
+            },
+            {
+              "text": "A ___ has the same name as its class and sets starting values.",
+              "answer": "constructor"
+            },
+            {
+              "text": "The variable t1 holds a ___ to the object in memory.",
+              "answer": "reference"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "Every object is created from a class.",
+              "answer": true,
+              "why": "A class is always the plan for its objects."
+            },
+            {
+              "text": "A class and an object are the same thing.",
+              "answer": false,
+              "why": "A class is the plan. An object is the real thing made from it."
+            },
+            {
+              "text": "A constructor has the same name as its class.",
+              "answer": true,
+              "why": "This is the rule in Java."
+            },
+            {
+              "text": "A developer can create only one object from a class.",
+              "answer": false,
+              "why": "A developer can create as many objects as needed."
+            },
+            {
+              "text": "The Java compiler turns source code into bytecode.",
+              "answer": true,
+              "why": "The command javac does this step."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A class is like a plan for ...",
+            "example": "A class is like a plan for a house, and an object is the house itself."
+          },
+          {
+            "phrase": "In my opinion, ... is easier to understand because ...",
+            "example": "In my opinion, a ticket example is easier to understand because everyone knows tickets from work."
+          },
+          {
+            "phrase": "One advantage of objects is that ...",
+            "example": "One advantage of objects is that each one keeps its own data."
+          },
+          {
+            "phrase": "I recommend that beginners ...",
+            "example": "I recommend that beginners start with small classes such as Ticket or Customer."
+          }
+        ],
+        "questions": [
+          "Why do many companies use classes and objects for large software projects?",
+          "Is it easier for a beginner to learn classes with real-world examples or with abstract code? Why?",
+          "What are the advantages and disadvantages of creating many small classes?",
+          "How would a developer explain the difference between a class and an object to a customer?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a very short Java class with a constructor?",
+        "What is the difference between a class and an object in simple words?",
+        "What happens in memory when Java runs the keyword new?"
+      ],
+      "recap": [
+        "A class is a plan, and an object is created from it.",
+        "The keyword new creates an object, and a reference variable points to it.",
+        "A constructor runs when an object is created and sets its starting values.",
+        "Many objects can come from one class."
+      ],
+      "topics": [
+        "Classes and Objects"
+      ],
+      "summary_de": "In dieser Lektion lernst du, dass eine Klasse der Plan ist und ein Objekt die daraus erzeugte Instanz. Du siehst, wie new ein Objekt erzeugt und wie ein Konstruktor Startwerte setzt. Ein typischer Stolperstein ist, Klasse und Objekt zu verwechseln.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a help desk tool could store each support request as a separate object.",
+        "FIAE": "Describe a simple Customer class and say how a developer creates an object from it with the keyword new."
+      },
+      "related": [
+        {
+          "topic": "Classes and Objects",
+          "keywords": "https://docs.google.com/document/d/13aXMmNx9W7WI4msw7sfjXBsDyxqj4ghN10SXGnuCxpE/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZX1CCxVkVilAWKsu4M_SWcWck7Rf0yfNqOvy2Knw4hI/edit",
+          "questions": "https://docs.google.com/document/d/1vPKxtatysbuur6HDw77ycb9IEH8HhuG0A7j7ltPPi5Y/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bb751d4128231c96873d"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Attributes and Methods: Data and Behavior",
+      "title_de": "Attribute und Methoden: Daten und Verhalten",
+      "minutes": 12,
+      "objectives": [
+        "Students can name the attributes and methods of a simple class.",
+        "Students can explain the parts of a method: name, parameters and return value.",
+        "Students can call a method on an object with the dot notation."
+      ],
+      "explanation": [
+        "In the last lesson, you learned that a class is a plan. Now we look inside the plan. A class has two main parts. Attributes store data. Methods do something with this data. Attributes answer the question \"What does the object have?\" Methods answer the question \"What can the object do?\"",
+        "Example: Priya works on a help desk tool. The class `Ticket` has the attributes `title`, `priority` and `status`. In Java, an attribute is also called a field. A developer writes it with a type and a name: `String title;` or `int priority;`. The type `int` is for whole numbers. The type `String` is for text.",
+        "A method is a named block of code. This method closes a ticket: `public void close() { status = \"closed\"; }`. The word void means that the method gives nothing back. Other methods return a value, for example `public int getPriority() { return priority; }`. A method can also have parameters. They are values that the caller sends to the method: `public void setPriority(int newPriority)`.",
+        "A developer calls a method with a dot: `t1.close();`. The reference variable comes first, then a dot, then the method name and brackets. Arguments go inside the brackets: `t1.setPriority(2);`. The call changes only the object t1. Other tickets stay the same.",
+        "Two more words are useful. A local variable lives only inside one method. The keyword this means \"this object\". It helps when a parameter and an attribute have the same name: `this.title = title;`. A static method belongs to the class, not to one object. The method `main` is static, so Java can start the program without an object."
+      ],
+      "key_terms": [
+        {
+          "term": "attribute",
+          "de": "Attribut",
+          "definition": "A piece of data that belongs to an object, also called a field.",
+          "example": "The attribute status shows if a ticket is open or closed."
+        },
+        {
+          "term": "method",
+          "de": "Methode",
+          "definition": "A named block of code that does a task.",
+          "example": "The method close changes the status of the ticket."
+        },
+        {
+          "term": "parameter",
+          "de": "Parameter",
+          "definition": "A variable in the brackets of a method that receives a value.",
+          "example": "The method setPriority has one parameter of the type int."
+        },
+        {
+          "term": "argument",
+          "de": "Argument",
+          "definition": "The real value that a caller sends to a method.",
+          "example": "In the call setPriority(2), the number 2 is the argument."
+        },
+        {
+          "term": "return value",
+          "de": "Rückgabewert",
+          "definition": "The result that a method sends back to the caller.",
+          "example": "The method getPriority gives a return value of the type int."
+        },
+        {
+          "term": "void",
+          "de": "void",
+          "definition": "A word that shows that a method returns no value.",
+          "example": "A method with void only does an action."
+        },
+        {
+          "term": "local variable",
+          "de": "lokale Variable",
+          "definition": "A variable that exists only inside one method.",
+          "example": "The local variable count disappears when the method ends."
+        },
+        {
+          "term": "this keyword",
+          "de": "this-Schlüsselwort",
+          "definition": "A word that points to the current object.",
+          "example": "With the this keyword, the constructor sets the attribute title."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "declare an attribute",
+          "de": "ein Attribut deklarieren"
+        },
+        {
+          "en": "call a method",
+          "de": "eine Methode aufrufen"
+        },
+        {
+          "en": "pass an argument",
+          "de": "ein Argument übergeben"
+        },
+        {
+          "en": "return a value",
+          "de": "einen Wert zurückgeben"
+        },
+        {
+          "en": "change the attribute value",
+          "de": "den Attributwert ändern"
+        },
+        {
+          "en": "define a method parameter",
+          "de": "einen Methodenparameter definieren"
+        },
+        {
+          "en": "use the dot notation",
+          "de": "die Punktnotation verwenden"
+        },
+        {
+          "en": "read the current status",
+          "de": "den aktuellen Status auslesen"
+        },
+        {
+          "en": "write a short method",
+          "de": "eine kurze Methode schreiben"
+        },
+        {
+          "en": "choose a clear method name",
+          "de": "einen klaren Methodennamen wählen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Priya, a developer, explains the Ticket class to Tom, a new trainee, at her desk.",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "en": "Priya, what is the difference between an attribute and a method?",
+            "de": "Priya, was ist der Unterschied zwischen einem Attribut und einer Methode?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "An attribute stores data, like the title or the priority. A method does something, like closing the ticket.",
+            "de": "Ein Attribut speichert Daten, zum Beispiel den Titel oder die Priorität. Eine Methode tut etwas, zum Beispiel das Ticket schließen."
+          },
+          {
+            "speaker": "Tom",
+            "en": "How do I call the method close?",
+            "de": "Wie rufe ich die Methode close auf?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "You write the name of the object, a dot and the method name: t1.close();",
+            "de": "Sie schreiben den Namen des Objekts, einen Punkt und den Methodennamen: t1.close();"
+          },
+          {
+            "speaker": "Tom",
+            "en": "And if the method needs a number, for example for the priority?",
+            "de": "Und wenn die Methode eine Zahl braucht, zum Beispiel für die Priorität?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "Then you pass an argument: t1.setPriority(2); The method receives it as a parameter.",
+            "de": "Dann übergeben Sie ein Argument: t1.setPriority(2); Die Methode erhält es als Parameter."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Does setPriority return a value?",
+            "de": "Gibt setPriority einen Wert zurück?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "No, it uses void. But getPriority returns the number.",
+            "de": "Nein, sie verwendet void. Aber getPriority gibt die Zahl zurück."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The method has two arguments in the brackets of its definition.",
+          "right": "The method has two parameters in its definition.",
+          "note_de": "In der Definition heißen die Variablen „parameters“. „arguments“ sind die echten Werte beim Aufruf."
+        },
+        {
+          "wrong": "The method gives back nothing, so I write return.",
+          "right": "The method returns nothing, so I write void.",
+          "note_de": "Mit „void“ gibt die Methode keinen Wert zurück. Dafür schreibt man dann kein „return“ mit Wert."
+        },
+        {
+          "wrong": "The function close is in the class Ticket.",
+          "right": "The method close is in the class Ticket.",
+          "note_de": "In Java sagt man „method“, nicht „function“, weil die Methode zu einer Klasse gehört."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What do attributes store in an object?",
+              "options": {
+                "A": "The tasks that the object can do",
+                "B": "The data that the object has",
+                "C": "The name of the compiler",
+                "D": "The result of the last program"
+              },
+              "answer": "B",
+              "why": "Attributes are data. Methods are actions."
+            },
+            {
+              "q": "What does the word void mean in a method?",
+              "options": {
+                "A": "The method can have no name",
+                "B": "The method works only once",
+                "C": "The method is always private",
+                "D": "The method gives no value back"
+              },
+              "answer": "D",
+              "why": "void means: no return value."
+            },
+            {
+              "q": "Which line calls a method correctly?",
+              "options": {
+                "A": "t1.close();",
+                "B": "close.t1();",
+                "C": "t1.close;",
+                "D": "call t1(close);"
+              },
+              "answer": "A",
+              "why": "The object comes first, then a dot, then the method name."
+            },
+            {
+              "q": "What is a parameter?",
+              "options": {
+                "A": "A value that is saved in a file for later",
+                "B": "A line of text that explains the code",
+                "C": "A variable in the brackets that receives a value",
+                "D": "A class that contains only one method"
+              },
+              "answer": "C",
+              "why": "The caller sends an argument, and the method receives it as a parameter."
+            },
+            {
+              "q": "What does the keyword this mean?",
+              "options": {
+                "A": "The class of the object",
+                "B": "The current object itself",
+                "C": "The next object in memory",
+                "D": "The compiler of the program"
+              },
+              "answer": "B",
+              "why": "this points to the object that runs the code."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct definition.",
+          "pairs": [
+            {
+              "left": "attribute",
+              "right": "a piece of data that belongs to an object"
+            },
+            {
+              "left": "method",
+              "right": "a named block of code that does a task"
+            },
+            {
+              "left": "argument",
+              "right": "the real value that is sent to a method"
+            },
+            {
+              "left": "return value",
+              "right": "the result that a method gives back"
+            },
+            {
+              "left": "local variable",
+              "right": "a variable that exists only inside one method"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for calling a method on an object in the correct order.",
+          "steps_in_order": [
+            "Create the object with the keyword new.",
+            "Store the reference in a variable.",
+            "Write the variable name and a dot.",
+            "Write the method name and the arguments.",
+            "Use the return value in the program."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An attribute is ... and a method is ...",
+            "example": "An attribute is a piece of data, and a method is an action of the object."
+          },
+          {
+            "phrase": "I think a short method is better because ...",
+            "example": "I think a short method is better because other developers can read it quickly."
+          },
+          {
+            "phrase": "The disadvantage of too many parameters is that ...",
+            "example": "The disadvantage of too many parameters is that the call becomes hard to read."
+          },
+          {
+            "phrase": "I suggest that the method name ...",
+            "example": "I suggest that the method name starts with a verb, for example close or getStatus."
+          }
+        ],
+        "questions": [
+          "Why is a clear method name important in a team of developers?",
+          "Is it better to write one long method or several short methods? Why?",
+          "What are the advantages and disadvantages of methods with many parameters?",
+          "How would someone explain attributes and methods to a customer with no IT background?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a parameter and an argument?",
+        "Can you show me a Java class with two attributes and two methods?",
+        "When should a method be static?"
+      ],
+      "recap": [
+        "Attributes store the data of an object.",
+        "Methods describe what an object can do.",
+        "A method can have parameters and a return value, or it uses void.",
+        "A developer calls a method with the dot notation."
+      ],
+      "topics": [
+        "Attributes and Methods"
+      ],
+      "summary_de": "Du hast gelernt, dass Attribute die Daten eines Objekts speichern und Methoden Aufgaben ausführen. Außerdem kennst du Parameter, Rückgabewerte, void und den Methodenaufruf mit Punkt. Ein typischer Stolperstein ist der Unterschied zwischen Parameter und Argument.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how a monitoring tool could use attributes such as status and a method such as restart.",
+        "FIAE": "Describe a method with one parameter and one return value, and say how a developer calls it on an object."
+      },
+      "related": [
+        {
+          "topic": "Attributes and Methods",
+          "keywords": "https://docs.google.com/document/d/1qoxvX40HWun9sy88iBk2PC6MeU3rsIJvv8DKrZXQ1Pg/edit",
+          "minilesson": "https://docs.google.com/document/d/1OY0BlHzmGI71X7x-PoPFdIKuA6ZLifeIcCG9c2B6h-A/edit",
+          "questions": "https://docs.google.com/document/d/1nUTKJ1i7NKW3BXjhdxhuV3sB0QmeSrSOkkupq5aWt44/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bb9bbb6d6ca5fe38237d"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Encapsulation: Protecting Data inside Classes",
+      "title_de": "Kapselung: Daten in Klassen schützen",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain why a class should hide its attributes.",
+        "Students can describe the roles of private, public, getters and setters.",
+        "Students can give an example of validation inside a setter."
+      ],
+      "explanation": [
+        "Encapsulation means that a class keeps its data safe inside and shows only a controlled way to use it. Think of a bank counter. Customers cannot walk into the safe. They ask the clerk, and the clerk follows rules. In Java, the class is the safe, and its methods are the clerk.",
+        "A developer controls access with access modifiers. The modifier `private` means that only code inside the same class can use the attribute. The modifier `public` means that all other classes can use it. A good rule is: make attributes private and make only the needed methods public. Example: `private int priority;`.",
+        "Other classes still need to read and change the data. For this, the developer writes getters and setters. A getter reads a value: `public int getPriority() { return priority; }`. A setter changes a value: `public void setPriority(int priority) { this.priority = priority; }`. The names start with get or set by convention.",
+        "Setters can check the new value. This is called validation. Example from work: Ali builds a ticket tool, and valid priorities are 1 to 3. His setter has an if statement: if the number is outside this range, the setter refuses it. Without encapsulation, any class could write `t1.priority = 99;` and break the program.",
+        "Encapsulation has more advantages. A developer can change the inside of a class later, and other classes do not need to change. Errors are easier to find because only one place changes the data. A class can also offer a getter without a setter. Then other classes can read the value, but they cannot change it."
+      ],
+      "key_terms": [
+        {
+          "term": "encapsulation",
+          "de": "Kapselung",
+          "definition": "The idea that a class hides its data and allows access only through methods.",
+          "example": "Encapsulation protects the priority of a ticket from wrong values."
+        },
+        {
+          "term": "access modifier",
+          "de": "Zugriffsmodifizierer",
+          "definition": "A keyword that controls who can use a class, attribute or method.",
+          "example": "The access modifier private hides the attribute."
+        },
+        {
+          "term": "private",
+          "de": "private",
+          "definition": "An access level that allows use only inside the same class.",
+          "example": "The attribute status is private."
+        },
+        {
+          "term": "public",
+          "de": "public",
+          "definition": "An access level that allows use from any other class.",
+          "example": "The method getStatus is public."
+        },
+        {
+          "term": "getter",
+          "de": "Getter",
+          "definition": "A method that returns the value of a private attribute.",
+          "example": "The getter getTitle returns the title of the ticket."
+        },
+        {
+          "term": "setter",
+          "de": "Setter",
+          "definition": "A method that sets a new value for a private attribute.",
+          "example": "The setter setPriority changes the priority."
+        },
+        {
+          "term": "validation",
+          "de": "Validierung",
+          "definition": "A check that a value is correct before the program uses it.",
+          "example": "Validation stops a priority of 99."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "hide the internal data",
+          "de": "die internen Daten verbergen"
+        },
+        {
+          "en": "make an attribute private",
+          "de": "ein Attribut privat machen"
+        },
+        {
+          "en": "provide public getter methods",
+          "de": "öffentliche Getter-Methoden bereitstellen"
+        },
+        {
+          "en": "write a setter method",
+          "de": "eine Setter-Methode schreiben"
+        },
+        {
+          "en": "validate the input value",
+          "de": "den Eingabewert prüfen"
+        },
+        {
+          "en": "restrict direct access",
+          "de": "den direkten Zugriff einschränken"
+        },
+        {
+          "en": "protect data from errors",
+          "de": "Daten vor Fehlern schützen"
+        },
+        {
+          "en": "change the internal structure",
+          "de": "die interne Struktur ändern"
+        },
+        {
+          "en": "grant read-only access",
+          "de": "Lesezugriff gewähren"
+        },
+        {
+          "en": "reject an invalid value",
+          "de": "einen ungültigen Wert ablehnen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ali shows his Ticket class to his team leader Maria in a short review meeting.",
+        "lines": [
+          {
+            "speaker": "Maria",
+            "en": "Ali, why is the attribute priority private?",
+            "de": "Ali, warum ist das Attribut priority privat?"
+          },
+          {
+            "speaker": "Ali",
+            "en": "So that other classes cannot change it directly. They must use the setter.",
+            "de": "Damit andere Klassen es nicht direkt ändern können. Sie müssen den Setter benutzen."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Good. What does the setter do with the new value?",
+            "de": "Gut. Was macht der Setter mit dem neuen Wert?"
+          },
+          {
+            "speaker": "Ali",
+            "en": "It checks the value. Only the numbers 1, 2 and 3 are valid.",
+            "de": "Er prüft den Wert. Nur die Zahlen 1, 2 und 3 sind gültig."
+          },
+          {
+            "speaker": "Maria",
+            "en": "And what happens with a number like 99?",
+            "de": "Und was passiert bei einer Zahl wie 99?"
+          },
+          {
+            "speaker": "Ali",
+            "en": "The setter rejects it, and the old value stays the same.",
+            "de": "Der Setter lehnt sie ab, und der alte Wert bleibt erhalten."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Nice. Do you also have a getter for the title?",
+            "de": "Schön. Haben Sie auch einen Getter für den Titel?"
+          },
+          {
+            "speaker": "Ali",
+            "en": "Yes, but no setter. The title is read-only after creation.",
+            "de": "Ja, aber keinen Setter. Der Titel ist nach dem Erstellen schreibgeschützt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The attribute is secret, so I use the modifier secret.",
+          "right": "The attribute is hidden, so I use the modifier private.",
+          "note_de": "In Java heißt das Schlüsselwort private. Secret ist kein Java-Modifizierer, sondern nur das englische Wort für geheim."
+        },
+        {
+          "wrong": "The setter controls the value before.",
+          "right": "The setter checks the value before it saves it.",
+          "note_de": "„controls“ ist ein falscher Freund. „kontrollieren“ im Sinne von „prüfen“ heißt „check“."
+        },
+        {
+          "wrong": "Encapsulation means that the data is crypted.",
+          "right": "Encapsulation means that the data is hidden inside the class.",
+          "note_de": "Kapselung hat nichts mit Verschlüsselung zu tun. „encrypt“ ist das richtige Verb für Verschlüsseln."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is the main idea of encapsulation?",
+              "options": {
+                "A": "A class copies all of its methods into a file",
+                "B": "A class sends its data to other programs",
+                "C": "A class hides its data and controls access to it",
+                "D": "A class changes its name at runtime"
+              },
+              "answer": "C",
+              "why": "Other classes use methods, not the data directly."
+            },
+            {
+              "q": "Which access modifier allows use only inside the same class?",
+              "options": {
+                "A": "private",
+                "B": "public",
+                "C": "global",
+                "D": "open"
+              },
+              "answer": "A",
+              "why": "private means: only this class can use it."
+            },
+            {
+              "q": "What does a getter do?",
+              "options": {
+                "A": "It deletes the attribute from the object",
+                "B": "It copies the object into a new class",
+                "C": "It starts the program from the beginning",
+                "D": "It reads the value of an attribute"
+              },
+              "answer": "D",
+              "why": "A getter only reads the value."
+            },
+            {
+              "q": "Why does a setter often contain validation?",
+              "options": {
+                "A": "To make the whole program start much faster",
+                "B": "To stop wrong values before they are saved",
+                "C": "To show the value on the screen twice",
+                "D": "To remove the class from memory later"
+              },
+              "answer": "B",
+              "why": "Validation protects the object from invalid data."
+            },
+            {
+              "q": "Which design is the best example of encapsulation?",
+              "options": {
+                "A": "Public attributes that every other class can change",
+                "B": "Private methods without any public method at all",
+                "C": "Private attributes with public getters and setters",
+                "D": "One long method that contains all of the data and rules"
+              },
+              "answer": "C",
+              "why": "The class controls access and can check values."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word from the bank. Two words are extra.",
+          "bank": [
+            "private",
+            "public",
+            "getter",
+            "setter",
+            "validation",
+            "encapsulation",
+            "static"
+          ],
+          "items": [
+            {
+              "text": "The idea of hiding data inside a class is called ___.",
+              "answer": "encapsulation"
+            },
+            {
+              "text": "Ali makes the attribute ___, so other classes cannot use it directly.",
+              "answer": "private"
+            },
+            {
+              "text": "A ___ returns the current value of an attribute.",
+              "answer": "getter"
+            },
+            {
+              "text": "A ___ changes the value of an attribute.",
+              "answer": "setter"
+            },
+            {
+              "text": "Good ___ rejects a priority of 99.",
+              "answer": "validation"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "Encapsulation allows any class to change all attributes directly.",
+              "answer": false,
+              "why": "It does the opposite: it controls access."
+            },
+            {
+              "text": "A getter can exist without a setter.",
+              "answer": true,
+              "why": "Then the value is read-only."
+            },
+            {
+              "text": "A private attribute can be used by every class.",
+              "answer": false,
+              "why": "Only the class itself can use it."
+            },
+            {
+              "text": "A setter can check a new value before saving it.",
+              "answer": true,
+              "why": "This check is called validation."
+            },
+            {
+              "text": "Public methods are the controlled way to use private data.",
+              "answer": true,
+              "why": "Other classes call these methods."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Encapsulation means that ...",
+            "example": "Encapsulation means that the class hides its data and offers methods instead."
+          },
+          {
+            "phrase": "In my opinion, validation is important because ...",
+            "example": "In my opinion, validation is important because wrong data can break a program."
+          },
+          {
+            "phrase": "The main advantage is that ...",
+            "example": "The main advantage is that developers can change the inside of a class without problems."
+          },
+          {
+            "phrase": "I recommend using private attributes because ...",
+            "example": "I recommend using private attributes because they protect the data from mistakes."
+          }
+        ],
+        "questions": [
+          "Why can public attributes cause problems in a big team project?",
+          "Is it always necessary to write a getter and a setter for every attribute? Why or why not?",
+          "What are the advantages and disadvantages of strict validation?",
+          "How would an IT consultant explain encapsulation with an example from everyday life?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a class with a private attribute, a getter and a setter?",
+        "What is the difference between private and public in Java?",
+        "How can a setter check an email address?"
+      ],
+      "recap": [
+        "Encapsulation hides the data inside a class.",
+        "Attributes are usually private, and needed methods are public.",
+        "Getters read values, and setters change values.",
+        "Validation in a setter protects the object from wrong data."
+      ],
+      "topics": [
+        "Encapsulation"
+      ],
+      "summary_de": "Du hast gelernt, dass Kapselung Daten in einer Klasse schützt: Attribute sind meist private, der Zugriff läuft über öffentliche Getter und Setter. Setter können Werte prüfen. Ein typischer Stolperstein ist die Annahme, Kapselung sei dasselbe wie Verschlüsselung.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why a configuration tool should not let every program change the server settings directly.",
+        "FIAE": "Describe how a setter with validation protects a private attribute such as priority or age."
+      },
+      "related": [
+        {
+          "topic": "Encapsulation",
+          "keywords": "https://docs.google.com/document/d/1d4V3K7grBhKlUHdUZRMVVhwCzBsiDAmE1WWBC-ax3Rg/edit",
+          "minilesson": "https://docs.google.com/document/d/1mUkt7l6iChw1p2wyleWm0u8U-BdKWO__faKVLPm9TVc/edit",
+          "questions": "https://docs.google.com/document/d/1O7GGkMz5OB1Hi3stwE8IMTRra4YI_vzTuaIvVEUsq2I/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bbc1c01c3926ac6cf9ae"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Inheritance: Reusing and Extending Classes",
+      "title_de": "Vererbung: Klassen wiederverwenden und erweitern",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain inheritance with the words superclass and subclass.",
+        "Students can describe what the keywords extends and super do.",
+        "Students can say when a method is overridden and why this is useful."
+      ],
+      "explanation": [
+        "Inheritance means that a new class takes over the attributes and methods of an existing class. The new class is the subclass. The existing class is the superclass. This saves time because developers write common code only once. It also keeps the code easier to change.",
+        "Example from work: A company manages user accounts. Every person has a name and an email address. An administrator also has special rights. The developer writes a class `Person` with name and email. Then she writes `public class Admin extends Person { }`. The keyword extends tells Java: Admin is a subclass of Person. An Admin object now has a name and an email without new code.",
+        "A good test for inheritance is the is-a relationship. An Admin is a Person, so inheritance makes sense. A Car is not an Engine, so Car should not inherit from Engine. A Car has an engine, so an attribute is the better solution. Beginners often use inheritance too much. Use it only when the is-a sentence is true.",
+        "A subclass can add new attributes and methods. It can also change a method of its superclass. This is called method overriding. The subclass writes a method with the same name and the same parameters. Developers often add the annotation `@Override` above it. The compiler then checks that the method really exists in the superclass.",
+        "The keyword `super` points to the superclass. A constructor of the subclass can call `super(name, email);` as its first line. This runs the constructor of the superclass first. A method can also use `super.describe();` to use the old behavior and add something new. In Java, a class can extend only one other class."
+      ],
+      "key_terms": [
+        {
+          "term": "inheritance",
+          "de": "Vererbung",
+          "definition": "A feature that lets a class take over the members of another class.",
+          "example": "Inheritance lets Admin use the attributes of Person."
+        },
+        {
+          "term": "superclass",
+          "de": "Oberklasse",
+          "definition": "The class from which another class inherits.",
+          "example": "Person is the superclass of Admin."
+        },
+        {
+          "term": "subclass",
+          "de": "Unterklasse",
+          "definition": "A class that inherits from another class.",
+          "example": "Admin is a subclass of Person."
+        },
+        {
+          "term": "extends",
+          "de": "extends",
+          "definition": "The keyword that creates an inheritance relationship.",
+          "example": "The line class Admin extends Person creates a subclass."
+        },
+        {
+          "term": "super keyword",
+          "de": "super-Schlüsselwort",
+          "definition": "A word that gives access to the superclass.",
+          "example": "The super keyword calls the constructor of Person."
+        },
+        {
+          "term": "method overriding",
+          "de": "Überschreiben von Methoden",
+          "definition": "A change of an inherited method in a subclass.",
+          "example": "Method overriding lets Admin write its own version of describe."
+        },
+        {
+          "term": "is-a relationship",
+          "de": "Ist-ein-Beziehung",
+          "definition": "A test that shows if inheritance is a good choice.",
+          "example": "The is-a relationship is true for Admin and Person."
+        },
+        {
+          "term": "code reuse",
+          "de": "Wiederverwendung von Code",
+          "definition": "The use of existing code in many places.",
+          "example": "Code reuse saves time when many classes need the same attributes."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "extend an existing class",
+          "de": "eine bestehende Klasse erweitern"
+        },
+        {
+          "en": "inherit common attributes",
+          "de": "gemeinsame Attribute erben"
+        },
+        {
+          "en": "override an inherited method",
+          "de": "eine geerbte Methode überschreiben"
+        },
+        {
+          "en": "call the super constructor",
+          "de": "den Konstruktor der Oberklasse aufrufen"
+        },
+        {
+          "en": "create a new subclass",
+          "de": "eine neue Unterklasse erstellen"
+        },
+        {
+          "en": "avoid duplicate code",
+          "de": "doppelten Code vermeiden"
+        },
+        {
+          "en": "build a class hierarchy",
+          "de": "eine Klassenhierarchie aufbauen"
+        },
+        {
+          "en": "add a new method",
+          "de": "eine neue Methode hinzufügen"
+        },
+        {
+          "en": "check the is-a relationship",
+          "de": "die Ist-ein-Beziehung prüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina, a developer, and Jonas, a trainee, plan the user classes for a company portal.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "Nina, we need a Customer class and an Employee class. Both have a name and an email.",
+            "de": "Nina, wir brauchen eine Klasse Customer und eine Klasse Employee. Beide haben einen Namen und eine E-Mail-Adresse."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Then we should not write the same code twice. Let's create a superclass called Person.",
+            "de": "Dann sollten wir den Code nicht doppelt schreiben. Erstellen wir eine Oberklasse namens Person."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "And Customer and Employee extend Person?",
+            "de": "Und Customer und Employee erweitern Person?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Yes. Is an Employee a Person? Yes. So inheritance is a good choice.",
+            "de": "Ja. Ist ein Employee eine Person? Ja. Also ist Vererbung eine gute Wahl."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "What about the method describe? Employees need more text.",
+            "de": "Und die Methode describe? Mitarbeiter brauchen mehr Text."
+          },
+          {
+            "speaker": "Nina",
+            "en": "You can override it in Employee. Use @Override, and call super.describe() first.",
+            "de": "Sie können sie in Employee überschreiben. Verwenden Sie @Override und rufen Sie zuerst super.describe() auf."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Great. That saves a lot of duplicate code.",
+            "de": "Super. Das spart viel doppelten Code."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Admin is the father class of Person.",
+          "right": "Person is the superclass of Admin.",
+          "note_de": "Auf Englisch sagt man „superclass“ und „subclass“, nicht „father class“ oder „child class“ als Fachbegriff."
+        },
+        {
+          "wrong": "The subclass overwrites the method with the same name.",
+          "right": "The subclass overrides the method.",
+          "note_de": "„überschreiben“ bei Methoden heißt „override“. „overwrite“ meint eher Dateien oder Daten."
+        },
+        {
+          "wrong": "A Car is a subclass of Engine.",
+          "right": "A Car has an Engine, so Engine is an attribute of Car.",
+          "note_de": "Vererbung nur bei „ist ein“, nicht bei „hat ein“. Das ist ein typischer Denkfehler."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which keyword creates a subclass in Java?",
+              "options": {
+                "A": "inherits",
+                "B": "extends",
+                "C": "implements",
+                "D": "upgrades"
+              },
+              "answer": "B",
+              "why": "The keyword extends links a subclass to its superclass."
+            },
+            {
+              "q": "In the code class Admin extends Person, which class is the superclass?",
+              "options": {
+                "A": "Person",
+                "B": "Admin",
+                "C": "Object",
+                "D": "Class"
+              },
+              "answer": "A",
+              "why": "The class after extends is the superclass."
+            },
+            {
+              "q": "When is inheritance a good choice?",
+              "options": {
+                "A": "When two classes have a similar name",
+                "B": "When a class needs many attributes",
+                "C": "When two classes are in the same file",
+                "D": "When the sentence \"A is a B\" is true"
+              },
+              "answer": "D",
+              "why": "The is-a relationship is the key test."
+            },
+            {
+              "q": "What does the annotation @Override tell the compiler?",
+              "options": {
+                "A": "The method must be called twice by the program",
+                "B": "The method may not use any parameters",
+                "C": "The method must exist in the superclass",
+                "D": "The method is hidden from all other classes"
+              },
+              "answer": "C",
+              "why": "The compiler shows an error if the method does not exist."
+            },
+            {
+              "q": "What does super(name, email); do in a constructor?",
+              "options": {
+                "A": "It creates a second object of the subclass",
+                "B": "It runs the constructor of the superclass",
+                "C": "It deletes the inherited attributes",
+                "D": "It compiles the superclass again"
+              },
+              "answer": "B",
+              "why": "super calls the superclass constructor with these values."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word from the bank. Two words are extra.",
+          "bank": [
+            "superclass",
+            "subclass",
+            "extends",
+            "override",
+            "super",
+            "hierarchy",
+            "interface"
+          ],
+          "items": [
+            {
+              "text": "Person is the ___ of Admin.",
+              "answer": "superclass"
+            },
+            {
+              "text": "Admin is a ___ of Person.",
+              "answer": "subclass"
+            },
+            {
+              "text": "The keyword ___ connects a subclass to its superclass.",
+              "answer": "extends"
+            },
+            {
+              "text": "A subclass can ___ a method that it inherits.",
+              "answer": "override"
+            },
+            {
+              "text": "The keyword ___ gives access to the superclass.",
+              "answer": "super"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct meaning.",
+          "pairs": [
+            {
+              "left": "inheritance",
+              "right": "a class takes over members of another class"
+            },
+            {
+              "left": "method overriding",
+              "right": "a subclass writes its own version of a method"
+            },
+            {
+              "left": "is-a relationship",
+              "right": "a test that shows if inheritance makes sense"
+            },
+            {
+              "left": "code reuse",
+              "right": "using existing code in many classes"
+            },
+            {
+              "left": "class hierarchy",
+              "right": "a tree of superclasses and subclasses"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Inheritance helps us to ...",
+            "example": "Inheritance helps us to write common code only once."
+          },
+          {
+            "phrase": "In my opinion, inheritance should be used only when ...",
+            "example": "In my opinion, inheritance should be used only when the is-a sentence is true."
+          },
+          {
+            "phrase": "The disadvantage of deep hierarchies is that ...",
+            "example": "The disadvantage of deep hierarchies is that a small change can affect many classes."
+          },
+          {
+            "phrase": "I suggest that the team ...",
+            "example": "I suggest that the team puts shared attributes into a superclass."
+          }
+        ],
+        "questions": [
+          "Why do some developers say that inheritance is used too often?",
+          "Is it better to copy code into two classes or to create a superclass? Why?",
+          "What are the advantages and disadvantages of a long class hierarchy?",
+          "How would someone explain method overriding to a colleague from the network team?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a small example with a superclass and two subclasses?",
+        "What is the difference between method overriding and method overloading?",
+        "Why can a Java class extend only one class?"
+      ],
+      "recap": [
+        "A subclass inherits attributes and methods from its superclass.",
+        "The keyword extends creates the inheritance relationship.",
+        "A subclass can override a method and can use super to reach the superclass.",
+        "Inheritance makes sense only when the is-a sentence is true."
+      ],
+      "topics": [
+        "Inheritance"
+      ],
+      "summary_de": "Du hast gelernt, wie eine Unterklasse mit extends Attribute und Methoden einer Oberklasse übernimmt und Methoden überschreibt. Mit super erreichst du die Oberklasse. Ein typischer Stolperstein ist, Vererbung zu verwenden, obwohl die Ist-ein-Beziehung nicht stimmt.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how different device types, such as Laptop and Server, could share common attributes in one superclass.",
+        "FIAE": "Describe how a subclass overrides one method of its superclass and calls super to keep the old behavior."
+      },
+      "related": [
+        {
+          "topic": "Inheritance",
+          "keywords": "https://docs.google.com/document/d/1HabqFNVseOgFZcCNVaJjaNQfiOFmFA-yMd9mRprZPXg/edit",
+          "minilesson": "https://docs.google.com/document/d/1r7DtWH2ErHddmlngTyqmnbBotOPx8-gIKmwgBA9Uz7g/edit",
+          "questions": "https://docs.google.com/document/d/1hBPKwvIIccPCsLg5DMFNduciWXnq0w5wQV-vL_Tk69g/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bbe7bb6d6ca5fe387d66"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Polymorphism and Interfaces: One Call, Many Behaviors",
+      "title_de": "Polymorphie und Schnittstellen: ein Aufruf, viele Verhaltensweisen",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain polymorphism with a simple workplace example.",
+        "Students can describe an interface as a contract for classes.",
+        "Students can say how the keyword implements is used."
+      ],
+      "explanation": [
+        "Polymorphism means \"many forms\". In Java, one method call can lead to different behavior, depending on the real object. Example: A monitoring tool has a method `sendAlert()`. A class `EmailAlert` sends an email. A class `SmsAlert` sends a text message. The program calls `sendAlert()` and does not need to know which kind of alert it is.",
+        "To make this work, the classes need a common type. Often this type is an interface. An interface is a contract. It lists method names, but it does not contain the work. Example: `public interface Alert { void send(String text); }`. The contract says: every Alert can send a text.",
+        "A class signs the contract with the keyword `implements`: `public class SmsAlert implements Alert { }`. The class must then write the method send. If a method is missing, the compiler shows an error. A class can implement many interfaces. This is different from inheritance, where a class can extend only one class.",
+        "Now the polymorphism step: `Alert a = new SmsAlert();`. The variable has the type Alert, but the object is an SmsAlert. When the program runs `a.send(\"Server down\");`, Java chooses the method of the real object. This choice at runtime is called dynamic binding. Later, the team can add a new class, for example `ChatAlert`, and the old code still works.",
+        "Do not confuse polymorphism with overloading. Overloading means that a class has several methods with the same name but different parameters, for example `print(int x)` and `print(String s)`. The compiler chooses the method before the program runs. Polymorphism chooses the method while the program runs. Both ideas use the same method name, but they solve different problems."
+      ],
+      "key_terms": [
+        {
+          "term": "polymorphism",
+          "de": "Polymorphie",
+          "definition": "The ability of one method call to behave differently for different objects.",
+          "example": "Polymorphism lets the tool send an email or an SMS with the same call."
+        },
+        {
+          "term": "interface",
+          "de": "Schnittstelle (Interface)",
+          "definition": "A contract that lists methods without code.",
+          "example": "The interface Alert lists the method send."
+        },
+        {
+          "term": "implements",
+          "de": "implements",
+          "definition": "The keyword that connects a class to an interface.",
+          "example": "SmsAlert implements Alert."
+        },
+        {
+          "term": "contract",
+          "de": "Vertrag",
+          "definition": "A set of rules that a class must follow.",
+          "example": "The contract says that every Alert has a send method."
+        },
+        {
+          "term": "dynamic binding",
+          "de": "dynamische Bindung",
+          "definition": "The choice of a method while the program is running.",
+          "example": "Dynamic binding chooses the send method of SmsAlert."
+        },
+        {
+          "term": "method overloading",
+          "de": "Überladen von Methoden",
+          "definition": "Several methods with the same name but different parameters.",
+          "example": "Method overloading allows print(int x) and print(String s)."
+        },
+        {
+          "term": "method signature",
+          "de": "Methodensignatur",
+          "definition": "The name and the parameter types of a method.",
+          "example": "Two methods with the same method signature cause an error."
+        },
+        {
+          "term": "loose coupling",
+          "de": "lose Kopplung",
+          "definition": "A design in which classes depend only a little on each other.",
+          "example": "Interfaces help to reach loose coupling between modules."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "implement an interface",
+          "de": "eine Schnittstelle implementieren"
+        },
+        {
+          "en": "define a common contract",
+          "de": "einen gemeinsamen Vertrag festlegen"
+        },
+        {
+          "en": "call the same method",
+          "de": "dieselbe Methode aufrufen"
+        },
+        {
+          "en": "choose the right behavior",
+          "de": "das passende Verhalten wählen"
+        },
+        {
+          "en": "add a new implementation",
+          "de": "eine neue Implementierung hinzufügen"
+        },
+        {
+          "en": "use an interface type",
+          "de": "einen Interface-Typ verwenden"
+        },
+        {
+          "en": "reduce dependencies between classes",
+          "de": "Abhängigkeiten zwischen Klassen verringern"
+        },
+        {
+          "en": "overload a method name",
+          "de": "einen Methodennamen überladen"
+        },
+        {
+          "en": "replace one implementation easily",
+          "de": "eine Implementierung leicht austauschen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Carla, a software engineer, explains the alert system to Max, a new colleague, in a video call.",
+        "lines": [
+          {
+            "speaker": "Max",
+            "en": "Carla, how can our tool send emails and text messages with the same code?",
+            "de": "Carla, wie kann unser Tool E-Mails und SMS mit demselben Code senden?"
+          },
+          {
+            "speaker": "Carla",
+            "en": "We use an interface called Alert. It has one method: send.",
+            "de": "Wir verwenden ein Interface namens Alert. Es hat eine Methode: send."
+          },
+          {
+            "speaker": "Max",
+            "en": "And the classes EmailAlert and SmsAlert implement it?",
+            "de": "Und die Klassen EmailAlert und SmsAlert implementieren es?"
+          },
+          {
+            "speaker": "Carla",
+            "en": "Exactly. In the main program, we only use the type Alert.",
+            "de": "Genau. Im Hauptprogramm verwenden wir nur den Typ Alert."
+          },
+          {
+            "speaker": "Max",
+            "en": "So the program does not know the real class?",
+            "de": "Das Programm kennt also die echte Klasse nicht?"
+          },
+          {
+            "speaker": "Carla",
+            "en": "Right. Java chooses the correct send method at runtime. That is polymorphism.",
+            "de": "Richtig. Java wählt die passende Methode send zur Laufzeit. Das ist Polymorphie."
+          },
+          {
+            "speaker": "Max",
+            "en": "What if we want to add a chat message?",
+            "de": "Was ist, wenn wir eine Chat-Nachricht hinzufügen wollen?"
+          },
+          {
+            "speaker": "Carla",
+            "en": "We write a new class, ChatAlert. The old code does not change.",
+            "de": "Wir schreiben eine neue Klasse, ChatAlert. Der alte Code ändert sich nicht."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The class extends the interface.",
+          "right": "The class implements the interface.",
+          "note_de": "Ein Interface wird mit „implements“ umgesetzt. „extends“ verwendet man für Klassen."
+        },
+        {
+          "wrong": "Polymorphism and overloading are the same thing.",
+          "right": "Overloading is chosen at compile time, polymorphism at runtime.",
+          "note_de": "Beides nutzt denselben Methodennamen, aber die Auswahl passiert zu verschiedenen Zeitpunkten."
+        },
+        {
+          "wrong": "The interface has the function code.",
+          "right": "The interface only lists the methods, and the classes write the code.",
+          "note_de": "„Interface“ ist ein Vertrag. Die Arbeit machen die Klassen, die ihn umsetzen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is an interface in Java?",
+              "options": {
+                "A": "A window that shows the program to all users",
+                "B": "A class that creates the first object",
+                "C": "A contract that lists methods for classes",
+                "D": "A file that contains all variables"
+              },
+              "answer": "C",
+              "why": "An interface says what a class must offer."
+            },
+            {
+              "q": "Which keyword connects a class to an interface?",
+              "options": {
+                "A": "extends",
+                "B": "imports",
+                "C": "connects",
+                "D": "implements"
+              },
+              "answer": "D",
+              "why": "A class implements an interface."
+            },
+            {
+              "q": "What does polymorphism allow a developer to do?",
+              "options": {
+                "A": "Call one method and get different behavior",
+                "B": "Create one class from many other files",
+                "C": "Hide every attribute from other classes",
+                "D": "Run a program on several operating systems"
+              },
+              "answer": "A",
+              "why": "The real object decides which method runs."
+            },
+            {
+              "q": "What happens if a class implements an interface but misses a method?",
+              "options": {
+                "A": "The program deletes the interface",
+                "B": "The compiler shows an error",
+                "C": "The method is created automatically",
+                "D": "The class becomes a subclass of Object"
+              },
+              "answer": "B",
+              "why": "The class must write every method of the contract."
+            },
+            {
+              "q": "Which sentence describes method overloading?",
+              "options": {
+                "A": "A subclass writes its own version of an inherited method",
+                "B": "A class implements two interfaces at the same time",
+                "C": "Methods share one name but have different parameters",
+                "D": "An object changes its type while the program runs"
+              },
+              "answer": "C",
+              "why": "Overloading is about parameters. Overriding is about subclasses."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A class can implement more than one interface.",
+              "answer": true,
+              "why": "Many interfaces are allowed. Only one superclass is allowed."
+            },
+            {
+              "text": "An interface contains the full code of every method.",
+              "answer": false,
+              "why": "An interface lists methods. The class writes the code."
+            },
+            {
+              "text": "Dynamic binding chooses a method while the program runs.",
+              "answer": true,
+              "why": "The real object decides at runtime."
+            },
+            {
+              "text": "Alert a = new SmsAlert(); is possible if SmsAlert implements Alert.",
+              "answer": true,
+              "why": "A variable of an interface type can point to an object of an implementing class."
+            },
+            {
+              "text": "Overloading and polymorphism mean exactly the same thing.",
+              "answer": false,
+              "why": "Overloading uses different parameters. Polymorphism uses different objects."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for using an interface in the correct order.",
+          "steps_in_order": [
+            "Write an interface with the method send.",
+            "Write a class that implements the interface.",
+            "Write the code of the method send in the class.",
+            "Create an object with new and store it in an interface variable.",
+            "Call the method send on the variable."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Polymorphism makes it possible to ...",
+            "example": "Polymorphism makes it possible to send different alerts with the same call."
+          },
+          {
+            "phrase": "In my view, interfaces are useful because ...",
+            "example": "In my view, interfaces are useful because teams can work on classes at the same time."
+          },
+          {
+            "phrase": "One benefit of loose coupling is that ...",
+            "example": "One benefit of loose coupling is that a developer can replace a class without breaking the program."
+          },
+          {
+            "phrase": "I would recommend an interface when ...",
+            "example": "I would recommend an interface when several classes must offer the same methods."
+          }
+        ],
+        "questions": [
+          "Why do big software projects often use interfaces between modules?",
+          "Is polymorphism easy or difficult for a beginner to understand? Why?",
+          "What are the advantages and disadvantages of adding many small interfaces?",
+          "How would a developer explain polymorphism to a project manager?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me a simple example of polymorphism with animals or alerts?",
+        "What is the difference between an interface and a class?",
+        "What does dynamic binding mean in Java?"
+      ],
+      "recap": [
+        "An interface is a contract that lists methods.",
+        "A class signs the contract with implements and writes the code.",
+        "Polymorphism means that the real object decides which method runs.",
+        "Overloading is different: it uses the same name with different parameters."
+      ],
+      "topics": [
+        "Polymorphism and Interfaces"
+      ],
+      "summary_de": "Du hast gelernt, dass ein Interface wie ein Vertrag Methoden festlegt und Klassen ihn mit implements umsetzen. Polymorphie bedeutet, dass das echte Objekt zur Laufzeit bestimmt, welche Methode läuft. Ein typischer Stolperstein ist die Verwechslung von Überladen und Polymorphie.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how one monitoring tool can send alerts by email, SMS or chat with the same command.",
+        "FIAE": "Describe an interface called Payment and say how two classes can implement it in different ways."
+      },
+      "related": [
+        {
+          "topic": "Polymorphism and Interfaces",
+          "keywords": "https://docs.google.com/document/d/1bhJYTRU2e2k_rXDOkCxzdtY8EAEShLfker7FL3uqkTU/edit",
+          "minilesson": "https://docs.google.com/document/d/19wDTs3jNdngQ4WCc9yUniMBk4ZfvCuWWkDlnYT2r5qk/edit",
+          "questions": "https://docs.google.com/document/d/1ujqJiozG5dZg0GqcsOWGTwhIKsmpw0SQ8aqd2CtxWk0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bc0e62d62f85b8287d42"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Abstract Classes: Shared Code with Open Gaps",
+      "title_de": "Abstrakte Klassen: gemeinsamer Code mit offenen Lücken",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what an abstract class and an abstract method are.",
+        "Students can say why a developer cannot create an object from an abstract class.",
+        "Students can compare an abstract class with an interface."
+      ],
+      "explanation": [
+        "An abstract class is a class that is not complete. It is a half-finished plan. It contains code that all subclasses share, and it can leave some parts open. A developer writes it with the keyword `abstract`: `public abstract class Report { }`. Nobody can create an object from it: `new Report()` causes a compiler error.",
+        "Why use such a class? Example from work: A company creates reports for sales, for support tickets and for server uptime. Every report has a title and a date, and every report is printed in the same way. But the content is different for every report. The developer puts the shared parts into the abstract class `Report`. The different parts stay open.",
+        "The open parts are abstract methods. An abstract method has a name and parameters, but no code and no curly brackets: `public abstract String createContent();`. Every concrete subclass must write this method. A concrete class is a normal class that can be used with new. Example: `public class SalesReport extends Report { }` must write `createContent()`.",
+        "An abstract class can also contain normal methods, attributes and constructors. For example, `printReport()` can call `createContent()`. The shared steps are fixed, and only the content changes. This pattern is called the template method pattern. A developer can protect the template with the keyword `final`: a final method cannot be overridden.",
+        "Abstract class or interface? Use an abstract class when classes are closely related and share code or attributes. Use an interface when different classes only need to follow the same contract. A class can extend only one abstract class, but it can implement many interfaces. Many teams start with an interface and add an abstract class when shared code appears."
+      ],
+      "key_terms": [
+        {
+          "term": "abstract class",
+          "de": "abstrakte Klasse",
+          "definition": "A class that cannot be used to create objects directly.",
+          "example": "The abstract class Report holds the title and date for all reports."
+        },
+        {
+          "term": "abstract method",
+          "de": "abstrakte Methode",
+          "definition": "A method without code that subclasses must write.",
+          "example": "The abstract method createContent has no body."
+        },
+        {
+          "term": "concrete class",
+          "de": "konkrete Klasse",
+          "definition": "A complete class that can be used with new.",
+          "example": "SalesReport is a concrete class."
+        },
+        {
+          "term": "instantiate",
+          "de": "instanziieren",
+          "definition": "To create an object from a class.",
+          "example": "A developer cannot instantiate an abstract class."
+        },
+        {
+          "term": "template method",
+          "de": "Template-Methode",
+          "definition": "A method that fixes the steps and leaves some steps to subclasses.",
+          "example": "The method printReport is a template method."
+        },
+        {
+          "term": "final keyword",
+          "de": "final-Schlüsselwort",
+          "definition": "A word that stops a method from being overridden.",
+          "example": "The final keyword protects the template."
+        },
+        {
+          "term": "method body",
+          "de": "Methodenrumpf",
+          "definition": "The code inside the curly brackets of a method.",
+          "example": "An abstract method has no method body."
+        },
+        {
+          "term": "partial implementation",
+          "de": "Teilimplementierung",
+          "definition": "Code that covers only a part of the work.",
+          "example": "An abstract class often offers a partial implementation."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "declare an abstract class",
+          "de": "eine abstrakte Klasse deklarieren"
+        },
+        {
+          "en": "write an abstract method",
+          "de": "eine abstrakte Methode schreiben"
+        },
+        {
+          "en": "implement the missing method",
+          "de": "die fehlende Methode implementieren"
+        },
+        {
+          "en": "share common code",
+          "de": "gemeinsamen Code teilen"
+        },
+        {
+          "en": "create a concrete subclass",
+          "de": "eine konkrete Unterklasse erstellen"
+        },
+        {
+          "en": "leave some steps open",
+          "de": "einige Schritte offenlassen"
+        },
+        {
+          "en": "prevent direct object creation",
+          "de": "die direkte Objekterzeugung verhindern"
+        },
+        {
+          "en": "fix the processing steps",
+          "de": "die Verarbeitungsschritte festlegen"
+        },
+        {
+          "en": "choose between two designs",
+          "de": "zwischen zwei Entwürfen wählen"
+        },
+        {
+          "en": "protect a method from changes",
+          "de": "eine Methode vor Änderungen schützen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Elena, a lead developer, reviews the reporting module with Paul, who works in the same team.",
+        "lines": [
+          {
+            "speaker": "Paul",
+            "en": "Elena, I tried new Report(), but the compiler shows an error.",
+            "de": "Elena, ich habe new Report() versucht, aber der Compiler zeigt einen Fehler."
+          },
+          {
+            "speaker": "Elena",
+            "en": "That is correct. Report is an abstract class. You cannot create objects from it.",
+            "de": "Das ist richtig. Report ist eine abstrakte Klasse. Von ihr kann man keine Objekte erzeugen."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Then how do we get a real report?",
+            "de": "Wie bekommen wir dann einen echten Bericht?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "You create a concrete subclass, for example SalesReport, and write the method createContent.",
+            "de": "Sie erstellen eine konkrete Unterklasse, zum Beispiel SalesReport, und schreiben die Methode createContent."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Why is createContent abstract?",
+            "de": "Warum ist createContent abstrakt?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "Every report has different content, so the superclass cannot know it.",
+            "de": "Jeder Bericht hat einen anderen Inhalt, also kann die Oberklasse ihn nicht kennen."
+          },
+          {
+            "speaker": "Paul",
+            "en": "And the title and the date?",
+            "de": "Und der Titel und das Datum?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "They are in the abstract class, so all reports share them.",
+            "de": "Die stehen in der abstrakten Klasse, also teilen sich alle Berichte diese Teile."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I make an object from the abstract class.",
+          "right": "I cannot instantiate an abstract class.",
+          "note_de": "Abstrakte Klassen sind unvollständig. Man erzeugt Objekte nur von konkreten Unterklassen."
+        },
+        {
+          "wrong": "The abstract method has an empty body with curly brackets.",
+          "right": "The abstract method has no body at all.",
+          "note_de": "Eine abstrakte Methode endet direkt mit einem Semikolon. Leere geschweifte Klammern sind etwas anderes."
+        },
+        {
+          "wrong": "The class Report is abstrakt.",
+          "right": "The class Report is abstract.",
+          "note_de": "Auf Englisch schreibt man „abstract“ mit „ct“ am Ende, nicht wie im Deutschen „abstrakt“ mit „kt“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What can a developer NOT do with an abstract class?",
+              "options": {
+                "A": "Use it as a superclass for other classes",
+                "B": "Create an object from it with new",
+                "C": "Write normal methods inside it",
+                "D": "Add attributes and constructors to it"
+              },
+              "answer": "B",
+              "why": "An abstract class is not complete, so it cannot be instantiated."
+            },
+            {
+              "q": "What is an abstract method?",
+              "options": {
+                "A": "A method with a name but without code",
+                "B": "A method that is hidden from every class",
+                "C": "A method that runs before all other methods",
+                "D": "A method that can be used only once"
+              },
+              "answer": "A",
+              "why": "Subclasses must write the code."
+            },
+            {
+              "q": "What must a concrete subclass do?",
+              "options": {
+                "A": "Delete the attributes of the superclass",
+                "B": "Change its name to the name of the superclass",
+                "C": "Use only static methods in its code",
+                "D": "Write all abstract methods of its superclass"
+              },
+              "answer": "D",
+              "why": "Otherwise the compiler shows an error."
+            },
+            {
+              "q": "When is an abstract class better than an interface?",
+              "options": {
+                "A": "When classes have no connection at all",
+                "B": "When a class needs many different contracts",
+                "C": "When related classes share code and attributes",
+                "D": "When a program has fewer than ten classes"
+              },
+              "answer": "C",
+              "why": "An abstract class can contain shared code."
+            },
+            {
+              "q": "What does the keyword final do to a method?",
+              "options": {
+                "A": "It makes the method run before all others",
+                "B": "It stops subclasses from overriding it",
+                "C": "It removes the method after it was used",
+                "D": "It shows the method to every user"
+              },
+              "answer": "B",
+              "why": "A final method cannot be changed in subclasses."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word from the bank. Two words are extra.",
+          "bank": [
+            "abstract",
+            "concrete",
+            "body",
+            "instantiate",
+            "template",
+            "final",
+            "private"
+          ],
+          "items": [
+            {
+              "text": "The keyword ___ makes a class incomplete.",
+              "answer": "abstract"
+            },
+            {
+              "text": "A developer cannot ___ an abstract class.",
+              "answer": "instantiate"
+            },
+            {
+              "text": "An abstract method has no method ___.",
+              "answer": "body"
+            },
+            {
+              "text": "SalesReport is a ___ class and can be used with new.",
+              "answer": "concrete"
+            },
+            {
+              "text": "The method printReport uses the ___ method pattern.",
+              "answer": "template"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "An abstract class can contain normal methods.",
+              "answer": true,
+              "why": "It can have both normal and abstract methods."
+            },
+            {
+              "text": "A class can extend two abstract classes at the same time.",
+              "answer": false,
+              "why": "Java allows only one superclass."
+            },
+            {
+              "text": "A concrete class must write all inherited abstract methods.",
+              "answer": true,
+              "why": "Otherwise it would be incomplete."
+            },
+            {
+              "text": "An abstract method has curly brackets and code.",
+              "answer": false,
+              "why": "It has no body, only a semicolon."
+            },
+            {
+              "text": "An interface and an abstract class are the same thing.",
+              "answer": false,
+              "why": "An abstract class can contain shared code and attributes. An interface is mainly a contract."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An abstract class is useful when ...",
+            "example": "An abstract class is useful when several reports share the same title and date."
+          },
+          {
+            "phrase": "From my point of view, an interface is better when ...",
+            "example": "From my point of view, an interface is better when the classes are not related."
+          },
+          {
+            "phrase": "A disadvantage of abstract classes is that ...",
+            "example": "A disadvantage of abstract classes is that a class can extend only one of them."
+          },
+          {
+            "phrase": "I suggest that the team starts with ...",
+            "example": "I suggest that the team starts with an interface and adds an abstract class later."
+          }
+        ],
+        "questions": [
+          "Why can a developer not create an object from an abstract class?",
+          "Is it easier to understand an interface or an abstract class? Why?",
+          "What are the advantages and disadvantages of the template method pattern?",
+          "How would someone explain an abstract class with a form or a document template?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me an abstract class with one abstract method and two subclasses?",
+        "When should I choose an abstract class and when an interface?",
+        "Can an abstract class have a constructor?"
+      ],
+      "recap": [
+        "An abstract class is incomplete, so nobody can create an object from it.",
+        "An abstract method has no body, and concrete subclasses must write it.",
+        "Shared code stays in the abstract class.",
+        "Use an interface for a contract and an abstract class for shared code."
+      ],
+      "topics": [
+        "Abstract Classes"
+      ],
+      "summary_de": "Du hast gelernt, dass eine abstrakte Klasse unvollständig ist, gemeinsamen Code enthält und abstrakte Methoden offenlässt, die konkrete Unterklassen schreiben müssen. Außerdem kannst du sie mit einem Interface vergleichen. Ein typischer Stolperstein ist der Versuch, mit new ein Objekt einer abstrakten Klasse zu erzeugen.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a backup tool could share common steps in one abstract class and leave the storage type open.",
+        "FIAE": "Describe an abstract class Report with one abstract method and say what a concrete subclass must do."
+      },
+      "related": [
+        {
+          "topic": "Abstract Classes",
+          "keywords": "https://docs.google.com/document/d/1OmFvINzR7B5J_GYZiQEo-IL38320AL-Fx3QVanvwcuE/edit",
+          "minilesson": "https://docs.google.com/document/d/1VK6ueqoyuEQZImfNp10Ivtx5viX0fw8NhIp5tsFsvvU/edit",
+          "questions": "https://docs.google.com/document/d/1dL9Utku3AE6WO4ZvkOONK7MvD4MHbL0nF1bLKbdnG7M/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bc3462d62f85b8289cd0"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Exceptions in Java: Handling Errors in a Program",
+      "title_de": "Exceptions in Java: Fehler im Programm behandeln",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what an exception is and why Java uses exceptions.",
+        "Students can describe the blocks try, catch and finally.",
+        "Students can read the first lines of a stack trace to find an error."
+      ],
+      "explanation": [
+        "An exception is an event that stops the normal flow of a program. Examples: a file does not exist, the network is down, or a program divides a number by zero. Java does not ignore such problems. It creates an exception object and looks for code that can handle it. If nobody handles it, the program stops and prints an error message.",
+        "Developers handle exceptions with a try-catch block. Example: A tool reads a configuration file. The risky code goes into `try { }`. The code in `catch (IOException e) { }` runs only if this error happens. There the developer can write a log message or show a clear message to the user. The code in `finally { }` always runs, for example to close the file.",
+        "Java has two main groups. A checked exception, such as `IOException`, must be handled or declared. The compiler forces the developer to do this. A runtime exception, such as `NullPointerException` or `ArithmeticException`, is usually a programming error. The compiler does not force the developer to handle it, but the developer should fix the cause.",
+        "A method can pass the problem to its caller. For this, the developer writes `throws IOException` after the method name. A developer can also create an exception with the keyword `throw`: `throw new IllegalArgumentException(\"Priority must be 1 to 3\");`. This is useful in setters with validation. Good messages say what happened and what is wrong.",
+        "When a program crashes, Java prints a stack trace. It shows the type of the exception, the message and the list of method calls. The first lines are the most helpful: they show the class and the line number where the error happened. A support engineer can copy the stack trace into a ticket, and a developer can find the problem faster."
+      ],
+      "key_terms": [
+        {
+          "term": "exception",
+          "de": "Ausnahme (Exception)",
+          "definition": "An event that interrupts the normal flow of a program.",
+          "example": "A missing file causes an exception."
+        },
+        {
+          "term": "try block",
+          "de": "try-Block",
+          "definition": "A block with code that might cause an exception.",
+          "example": "The file reading code is in the try block."
+        },
+        {
+          "term": "catch block",
+          "de": "catch-Block",
+          "definition": "A block that handles a specific exception.",
+          "example": "The catch block writes a message to the log."
+        },
+        {
+          "term": "finally block",
+          "de": "finally-Block",
+          "definition": "A block that always runs, with or without an exception.",
+          "example": "The finally block closes the connection."
+        },
+        {
+          "term": "throw",
+          "de": "throw",
+          "definition": "A keyword that creates and starts an exception.",
+          "example": "The setter uses throw when the priority is invalid."
+        },
+        {
+          "term": "stack trace",
+          "de": "Stack-Trace",
+          "definition": "A list of method calls that shows where an error happened.",
+          "example": "The stack trace shows the line number of the error."
+        },
+        {
+          "term": "checked exception",
+          "de": "geprüfte Exception",
+          "definition": "An exception that the compiler forces a developer to handle.",
+          "example": "IOException is a checked exception."
+        },
+        {
+          "term": "runtime exception",
+          "de": "Laufzeit-Exception",
+          "definition": "An exception that usually shows a programming error.",
+          "example": "NullPointerException is a runtime exception."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "handle an exception",
+          "de": "eine Exception behandeln"
+        },
+        {
+          "en": "throw a new exception",
+          "de": "eine neue Exception auslösen"
+        },
+        {
+          "en": "catch a specific error",
+          "de": "einen bestimmten Fehler abfangen"
+        },
+        {
+          "en": "write an error message",
+          "de": "eine Fehlermeldung schreiben"
+        },
+        {
+          "en": "read the stack trace",
+          "de": "den Stack-Trace lesen"
+        },
+        {
+          "en": "close the file connection",
+          "de": "die Dateiverbindung schließen"
+        },
+        {
+          "en": "log the error details",
+          "de": "die Fehlerdetails protokollieren"
+        },
+        {
+          "en": "find the root cause",
+          "de": "die eigentliche Ursache finden"
+        },
+        {
+          "en": "declare a checked exception",
+          "de": "eine geprüfte Exception deklarieren"
+        },
+        {
+          "en": "prevent the program from crashing",
+          "de": "verhindern, dass das Programm abstürzt"
+        }
+      ],
+      "dialogue": {
+        "setting": "Marta, a support engineer, shows a stack trace to Ben, a developer, after a customer reports a crash.",
+        "lines": [
+          {
+            "speaker": "Marta",
+            "en": "Ben, the customer says that the program crashes when it reads the settings file.",
+            "de": "Ben, der Kunde sagt, dass das Programm abstürzt, wenn es die Einstellungsdatei liest."
+          },
+          {
+            "speaker": "Ben",
+            "en": "Can you send me the stack trace?",
+            "de": "Können Sie mir den Stack-Trace schicken?"
+          },
+          {
+            "speaker": "Marta",
+            "en": "Yes. The first line says FileNotFoundException, and the class is ConfigReader.",
+            "de": "Ja. In der ersten Zeile steht FileNotFoundException, und die Klasse ist ConfigReader."
+          },
+          {
+            "speaker": "Ben",
+            "en": "I see. The file does not exist, and our code does not catch this exception.",
+            "de": "Ich verstehe. Die Datei existiert nicht, und unser Code fängt diese Exception nicht ab."
+          },
+          {
+            "speaker": "Marta",
+            "en": "What will you change?",
+            "de": "Was werden Sie ändern?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "I will add a try-catch block and show a clear message to the user.",
+            "de": "Ich füge einen try-catch-Block hinzu und zeige dem Benutzer eine klare Meldung."
+          },
+          {
+            "speaker": "Marta",
+            "en": "Will you also close the file?",
+            "de": "Werden Sie die Datei auch schließen?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "Yes, in the finally block, so it happens every time.",
+            "de": "Ja, im finally-Block, damit es jedes Mal passiert."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The program throws an error and I catch it with try-catch-block.",
+          "right": "The program throws an exception, and I catch it in a try-catch block.",
+          "note_de": "In Java sagt man „exception“, nicht „error“. „Error“ ist eine eigene, ernstere Klasse. Der Artikel „a“ fehlt oft."
+        },
+        {
+          "wrong": "I make a try-catch around the code.",
+          "right": "I put a try-catch block around the code.",
+          "note_de": "„make“ passt hier nicht. Man sagt „put around“, „add“ oder „write“."
+        },
+        {
+          "wrong": "The finally block runs only when no exception happens.",
+          "right": "The finally block always runs.",
+          "note_de": "„finally“ läuft immer, mit und ohne Exception. Nicht mit „zum Schluss, falls alles gut geht“ verwechseln."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is an exception in Java?",
+              "options": {
+                "A": "A class that cannot have any attributes",
+                "B": "A method that never returns a value",
+                "C": "An event that interrupts the normal program flow",
+                "D": "A file that stores the program code"
+              },
+              "answer": "C",
+              "why": "An exception shows that something unexpected happened."
+            },
+            {
+              "q": "Where does a developer put code that might cause an error?",
+              "options": {
+                "A": "In a try block",
+                "B": "In a finally block",
+                "C": "In a comment",
+                "D": "In a constructor"
+              },
+              "answer": "A",
+              "why": "The try block contains the risky code."
+            },
+            {
+              "q": "When does the finally block run?",
+              "options": {
+                "A": "Only after the program has crashed",
+                "B": "Only when the catch block is empty",
+                "C": "Only when the user asks for it",
+                "D": "Every time, with or without an exception"
+              },
+              "answer": "D",
+              "why": "It is often used to close files or connections."
+            },
+            {
+              "q": "What does a stack trace show?",
+              "options": {
+                "A": "The price of the software license",
+                "B": "The exception type and the method calls",
+                "C": "The list of all users of the program",
+                "D": "The size of the Java installation and files"
+              },
+              "answer": "B",
+              "why": "The first lines show the class and the line of the error."
+            },
+            {
+              "q": "What is a checked exception?",
+              "options": {
+                "A": "An exception that was fixed before the program ran",
+                "B": "An exception that must be handled or declared",
+                "C": "An exception that never appears while the program runs",
+                "D": "An exception that only administrators are able to see"
+              },
+              "answer": "B",
+              "why": "The code must catch it or declare it with throws."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word from the bank. Two words are extra.",
+          "bank": [
+            "try",
+            "catch",
+            "finally",
+            "throw",
+            "throws",
+            "stack trace",
+            "interface"
+          ],
+          "items": [
+            {
+              "text": "The risky code is inside the ___ block.",
+              "answer": "try"
+            },
+            {
+              "text": "The ___ block handles a specific exception.",
+              "answer": "catch"
+            },
+            {
+              "text": "The ___ block runs every time, for example to close a file.",
+              "answer": "finally"
+            },
+            {
+              "text": "A developer uses the keyword ___ to create an exception.",
+              "answer": "throw"
+            },
+            {
+              "text": "The first lines of the ___ show where the error happened.",
+              "answer": "stack trace"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of exception handling in the correct order.",
+          "steps_in_order": [
+            "The program runs the code in the try block.",
+            "An error happens and Java creates an exception.",
+            "Java looks for a matching catch block.",
+            "The catch block handles the problem.",
+            "The finally block runs and closes the file."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An exception happens when ...",
+            "example": "An exception happens when a program cannot find a file."
+          },
+          {
+            "phrase": "In my opinion, a clear error message is important because ...",
+            "example": "In my opinion, a clear error message is important because users know what to do."
+          },
+          {
+            "phrase": "The advantage of try-catch is that ...",
+            "example": "The advantage of try-catch is that the program does not crash."
+          },
+          {
+            "phrase": "I recommend that developers always ...",
+            "example": "I recommend that developers always log the details of an exception."
+          }
+        ],
+        "questions": [
+          "Why is it a bad idea to ignore an exception with an empty catch block?",
+          "Is it better to show users a technical error message or a simple message? Why?",
+          "What are the advantages and disadvantages of checked exceptions?",
+          "How could a support engineer use a stack trace to help a developer?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a small try-catch example with a file?",
+        "What is the difference between throw and throws?",
+        "What does NullPointerException mean and how can I avoid it?"
+      ],
+      "recap": [
+        "An exception interrupts the normal flow of a program.",
+        "A try block holds risky code, and a catch block handles the error.",
+        "The finally block always runs.",
+        "A stack trace helps developers to find the place of the error."
+      ],
+      "topics": [
+        "Exceptions in Java"
+      ],
+      "summary_de": "Du hast gelernt, dass Exceptions den normalen Programmablauf unterbrechen und mit try, catch und finally behandelt werden. Außerdem kannst du einen Stack-Trace lesen. Ein typischer Stolperstein ist der Unterschied zwischen throw und throws.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how a stack trace helps a support engineer to find the reason for a program crash.",
+        "FIAE": "Describe how a developer uses try, catch and finally when a program reads a file."
+      },
+      "related": [
+        {
+          "topic": "Exceptions in Java",
+          "keywords": "https://docs.google.com/document/d/1ML5Ls7Ijvd_yF6YCJSDuVSCR5dRMJcWAIQw9gVUZtPc/edit",
+          "minilesson": "https://docs.google.com/document/d/1R9-52T8carEQGkmE-fyCHCxEBk8zpr4Ia31bOc55yBM/edit",
+          "questions": "https://docs.google.com/document/d/1-XSdXprZelozA8lM9WEIuOPirjmx3G0s1h2JKTmBZ4s/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bc5b1d4128231c974f27"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Collections: Storing and Managing Groups of Objects",
+      "title_de": "Collections: Gruppen von Objekten speichern und verwalten",
+      "minutes": 13,
+      "objectives": [
+        "Students can name the main collection types List, Set and Map and explain when to use each one.",
+        "Students can describe what generics are and why they help.",
+        "Students can explain a short Java collection solution to a colleague and recommend one."
+      ],
+      "explanation": [
+        "A program often needs many objects, not just one. A help desk has hundreds of tickets, and a shop has thousands of customers. A collection is an object that stores a group of other objects. The Java Collections Framework offers ready-made collections, so developers do not need to build them from zero.",
+        "The three most important types are List, Set and Map. A list keeps the order and allows duplicates. A set does not allow duplicates. A map stores key-value pairs: each key points to one value. Example: A list holds the tickets in the order of arrival. A set holds the email addresses of all customers without duplicates. A map finds a customer by the customer number.",
+        "In practice, developers often use these classes: `ArrayList` for a list, `HashSet` for a set and `HashMap` for a map. The code `List<Ticket> tickets = new ArrayList<>();` creates an empty list. The part in the angle brackets is a generic type. It says that this list contains only Ticket objects. The compiler checks this, so wrong types cause an error early.",
+        "Common methods are easy to learn. `tickets.add(t1);` adds an object. `tickets.size();` returns the number of elements. `tickets.get(0);` returns the first element, because Java starts counting at zero. `tickets.remove(t1);` removes an object. For a map, use `put(key, value)` and `get(key)`. A for-each loop goes through all elements: `for (Ticket t : tickets) { }`. This is called to iterate.",
+        "How does a developer choose? Ask three questions. Is the order important? Then use a list. Must every element be unique? Then use a set. Do you need to find a value quickly by a key? Then use a map. At work, a developer should explain the choice in simple words to the team and report the reason. A clear recommendation sounds like this: \"I recommend a HashMap, because we search customers by number.\""
+      ],
+      "key_terms": [
+        {
+          "term": "collection",
+          "de": "Collection (Sammlung)",
+          "definition": "An object that stores a group of other objects.",
+          "example": "A collection holds all open tickets."
+        },
+        {
+          "term": "list",
+          "de": "Liste",
+          "definition": "A collection that keeps the order and allows duplicates.",
+          "example": "The list shows the tickets in the order of arrival."
+        },
+        {
+          "term": "set",
+          "de": "Menge (Set)",
+          "definition": "A collection that does not allow duplicates.",
+          "example": "The set contains each email address only once."
+        },
+        {
+          "term": "map",
+          "de": "Map (Zuordnungstabelle)",
+          "definition": "A collection that stores key-value pairs.",
+          "example": "The map finds a customer by the customer number."
+        },
+        {
+          "term": "key-value pair",
+          "de": "Schlüssel-Wert-Paar",
+          "definition": "A key together with the value that belongs to it.",
+          "example": "The key 4711 and the customer name form a key-value pair."
+        },
+        {
+          "term": "generics",
+          "de": "Generics",
+          "definition": "A feature that sets the type of the objects in a collection.",
+          "example": "Generics make sure that the list holds only tickets."
+        },
+        {
+          "term": "ArrayList",
+          "de": "ArrayList",
+          "definition": "A common list class that grows when needed.",
+          "example": "The developer uses an ArrayList for the ticket queue."
+        },
+        {
+          "term": "iterate",
+          "de": "durchlaufen (iterieren)",
+          "definition": "To go through the elements of a collection one by one.",
+          "example": "A for-each loop can iterate over all tickets."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "add a new element",
+          "de": "ein neues Element hinzufügen"
+        },
+        {
+          "en": "remove an existing element",
+          "de": "ein vorhandenes Element entfernen"
+        },
+        {
+          "en": "loop through all elements",
+          "de": "alle Elemente durchlaufen"
+        },
+        {
+          "en": "store key-value pairs",
+          "de": "Schlüssel-Wert-Paare speichern"
+        },
+        {
+          "en": "avoid duplicate entries",
+          "de": "doppelte Einträge vermeiden"
+        },
+        {
+          "en": "get the list size",
+          "de": "die Listengröße abfragen"
+        },
+        {
+          "en": "specify the generic type",
+          "de": "den generischen Typ angeben"
+        },
+        {
+          "en": "search by customer number",
+          "de": "nach Kundennummer suchen"
+        },
+        {
+          "en": "choose the right collection",
+          "de": "die passende Collection auswählen"
+        },
+        {
+          "en": "keep the original order",
+          "de": "die ursprüngliche Reihenfolge beibehalten"
+        }
+      ],
+      "dialogue": {
+        "setting": "Oliver, a developer, and Sophie, a project manager, discuss how to store customer data for a new application.",
+        "lines": [
+          {
+            "speaker": "Sophie",
+            "en": "Oliver, how will the application store the customers?",
+            "de": "Oliver, wie speichert die Anwendung die Kunden?"
+          },
+          {
+            "speaker": "Oliver",
+            "en": "In a collection. I recommend a HashMap, because we search by customer number.",
+            "de": "In einer Collection. Ich empfehle eine HashMap, weil wir nach Kundennummer suchen."
+          },
+          {
+            "speaker": "Sophie",
+            "en": "Why not a list?",
+            "de": "Warum keine Liste?"
+          },
+          {
+            "speaker": "Oliver",
+            "en": "A list is good when the order is important. For a quick search by key, a map is better.",
+            "de": "Eine Liste ist gut, wenn die Reihenfolge wichtig ist. Für eine schnelle Suche nach einem Schlüssel ist eine Map besser."
+          },
+          {
+            "speaker": "Sophie",
+            "en": "What about email addresses? They must be unique.",
+            "de": "Und was ist mit E-Mail-Adressen? Sie müssen eindeutig sein."
+          },
+          {
+            "speaker": "Oliver",
+            "en": "Then we use a set, because it does not allow duplicates.",
+            "de": "Dann verwenden wir ein Set, weil es keine Duplikate erlaubt."
+          },
+          {
+            "speaker": "Sophie",
+            "en": "Good. Please write a short report for the team with your recommendation.",
+            "de": "Gut. Bitte schreiben Sie einen kurzen Bericht mit Ihrer Empfehlung für das Team."
+          },
+          {
+            "speaker": "Oliver",
+            "en": "Yes, I will send it today.",
+            "de": "Ja, ich schicke ihn heute."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The set can have the same element two times.",
+          "right": "A set cannot contain the same element twice.",
+          "note_de": "Ein Set erlaubt keine Duplikate. Eine Liste erlaubt sie."
+        },
+        {
+          "wrong": "The first element has the index one.",
+          "right": "The first element has the index zero.",
+          "note_de": "Java beginnt bei null zu zählen. Das ist ein häufiger Fehler bei Anfängern."
+        },
+        {
+          "wrong": "I recommend to use a HashMap.",
+          "right": "I recommend using a HashMap.",
+          "note_de": "Nach „recommend“ steht meist die -ing-Form, nicht „to“ mit Infinitiv. Alternativ: „I recommend that we use a HashMap.“"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a collection in Java?",
+              "options": {
+                "A": "A tool that fixes errors in a program",
+                "B": "A file that stores the source code",
+                "C": "A method that prints text on the screen",
+                "D": "An object that stores a group of other objects"
+              },
+              "answer": "D",
+              "why": "Lists, sets and maps are collections."
+            },
+            {
+              "q": "Which collection does NOT allow duplicate elements?",
+              "options": {
+                "A": "Set",
+                "B": "List",
+                "C": "Array",
+                "D": "Queue"
+              },
+              "answer": "A",
+              "why": "A set contains each element only once."
+            },
+            {
+              "q": "Which collection is best for finding a customer by number?",
+              "options": {
+                "A": "A list that keeps the original order",
+                "B": "A map with the number as key",
+                "C": "A set without any key",
+                "D": "A loop that starts at zero"
+              },
+              "answer": "B",
+              "why": "A map finds a value fast through its key."
+            },
+            {
+              "q": "What does List<Ticket> mean?",
+              "options": {
+                "A": "A ticket that holds a list of users",
+                "B": "A class that is named List and Ticket",
+                "C": "A list that holds only Ticket objects",
+                "D": "A method that returns all open tickets"
+              },
+              "answer": "C",
+              "why": "The generic type Ticket limits the content."
+            },
+            {
+              "q": "What does tickets.get(0) return?",
+              "options": {
+                "A": "The first element of the list",
+                "B": "The last element of the list",
+                "C": "The size of the list",
+                "D": "A copy of the whole list"
+              },
+              "answer": "A",
+              "why": "Java starts counting at zero."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct definition.",
+          "pairs": [
+            {
+              "left": "List",
+              "right": "keeps the order and allows duplicates"
+            },
+            {
+              "left": "Set",
+              "right": "does not allow duplicate elements"
+            },
+            {
+              "left": "Map",
+              "right": "stores key-value pairs"
+            },
+            {
+              "left": "generics",
+              "right": "define the type of the stored objects"
+            },
+            {
+              "left": "iterate",
+              "right": "go through all elements one by one"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A list keeps the order of its elements.",
+              "answer": true,
+              "why": "The order of adding is kept."
+            },
+            {
+              "text": "A map stores single values without keys.",
+              "answer": false,
+              "why": "A map always stores key-value pairs."
+            },
+            {
+              "text": "A for-each loop can iterate over a list.",
+              "answer": true,
+              "why": "It goes through each element."
+            },
+            {
+              "text": "An ArrayList can hold objects of any type without generics.",
+              "answer": false,
+              "why": "Generics define the allowed type and the compiler checks it."
+            },
+            {
+              "text": "A developer should explain the choice of a collection to the team.",
+              "answer": true,
+              "why": "A clear reason helps the team to understand and accept the solution."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A collection is useful when ...",
+            "example": "A collection is useful when the program must store many tickets."
+          },
+          {
+            "phrase": "In my opinion, a map is better than a list when ...",
+            "example": "In my opinion, a map is better than a list when the program must search by key."
+          },
+          {
+            "phrase": "The disadvantage of a list is that ...",
+            "example": "The disadvantage of a list is that searching a long list can take a long time."
+          },
+          {
+            "phrase": "I recommend a set because ...",
+            "example": "I recommend a set because email addresses must be unique."
+          }
+        ],
+        "questions": [
+          "Why do developers prefer ready-made collections to building their own?",
+          "Is it better to use a list or a map for a customer database? Why?",
+          "What are the advantages and disadvantages of generics?",
+          "How could a developer present the choice of a collection to a non-technical manager?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a short example with an ArrayList and a for-each loop?",
+        "What is the difference between a HashMap and a HashSet?",
+        "What does the diamond operator <> mean in Java?"
+      ],
+      "recap": [
+        "Collections store groups of objects.",
+        "A list keeps the order, a set avoids duplicates, and a map stores key-value pairs.",
+        "Generics define the type of the elements.",
+        "A developer should explain and recommend a collection in a clear report."
+      ],
+      "topics": [
+        "Collections"
+      ],
+      "summary_de": "Du hast gelernt, dass Collections Gruppen von Objekten speichern: List behält die Reihenfolge, Set vermeidet Duplikate und Map speichert Schlüssel-Wert-Paare. Generics legen den Elementtyp fest. Ein typischer Stolperstein ist, dass die Zählung bei null beginnt.",
+      "track_tasks": {
+        "FISI": "Report to your team which collection type a small inventory tool could use to find devices quickly by serial number.",
+        "FIAE": "Recommend a collection type for a shopping cart application and give one reason for your choice."
+      },
+      "related": [
+        {
+          "topic": "Collections",
+          "keywords": "https://docs.google.com/document/d/11eyQJ7IrjL_UBhT9JMOvfv4L4GYOzQBJ-WS0if1mVUk/edit",
+          "minilesson": "https://docs.google.com/document/d/1drsZGmu-6y_uqgZnsPyssK1eR8ln5cr39_bnhMcE9_w/edit",
+          "questions": "https://docs.google.com/document/d/1bnGaLToH0KEkrDnwpun4NQ6pkAM_GD9pFpI43BoNEUE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bc82c01c3926ac6da0d0"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which statement about classes and objects is correct?",
+      "options": {
+        "A": "A class is created from an object when the program starts",
+        "B": "A class and an object are always the same size",
+        "C": "An object is created from a class with the keyword new",
+        "D": "An object is the plan that the compiler writes"
+      },
+      "answer": "C",
+      "why": "The class is the plan. The object is made from it."
+    },
+    {
+      "q": "What does a method with the word void do?",
+      "options": {
+        "A": "It returns a number to the caller",
+        "B": "It performs an action and gives no value back",
+        "C": "It stops the whole program at once",
+        "D": "It creates a new object from a class"
+      },
+      "answer": "B",
+      "why": "void means: no return value."
+    },
+    {
+      "q": "Why are attributes usually private?",
+      "options": {
+        "A": "To make the program run faster on every computer",
+        "B": "To remove the need for a compiler in the project",
+        "C": "To avoid writing any method in the same class",
+        "D": "To protect the data from changes by other classes"
+      },
+      "answer": "D",
+      "why": "Private attributes support encapsulation."
+    },
+    {
+      "q": "In the code class Employee extends Person, what is Employee?",
+      "options": {
+        "A": "A subclass of Person",
+        "B": "A superclass of Person",
+        "C": "An interface of Person",
+        "D": "A method of Person"
+      },
+      "answer": "A",
+      "why": "The class after extends is the superclass."
+    },
+    {
+      "q": "What does polymorphism allow a program to do?",
+      "options": {
+        "A": "Run two programs at the same time on one screen",
+        "B": "Save an object in a text file",
+        "C": "Use one method call for different object types",
+        "D": "Hide a class from the compiler"
+      },
+      "answer": "C",
+      "why": "The real object decides which method runs."
+    },
+    {
+      "q": "Why can a developer not write new Report() for an abstract class?",
+      "options": {
+        "A": "The class has no name",
+        "B": "The class is incomplete",
+        "C": "The class has too many methods",
+        "D": "The class is stored in another folder"
+      },
+      "answer": "B",
+      "why": "Only concrete subclasses can be instantiated."
+    },
+    {
+      "q": "When does the finally block run?",
+      "options": {
+        "A": "Every time, with or without an exception",
+        "B": "Only when the catch block fails",
+        "C": "Only after a successful try block",
+        "D": "Only when the program ends normally"
+      },
+      "answer": "A",
+      "why": "It is used to clean up, for example to close a file."
+    },
+    {
+      "q": "A program must store email addresses without duplicates. Which collection fits best?",
+      "options": {
+        "A": "A list",
+        "B": "An array of text",
+        "C": "A stack trace",
+        "D": "A set"
+      },
+      "answer": "D",
+      "why": "A set does not allow duplicates."
+    },
+    {
+      "q": "A developer needs to find a customer quickly by the customer number. Which collection fits best?",
+      "options": {
+        "A": "A map with the number as key",
+        "B": "A list in the order of arrival",
+        "C": "A set with only the names",
+        "D": "A loop through all customers"
+      },
+      "answer": "A",
+      "why": "A map uses keys to find values fast."
+    },
+    {
+      "q": "A stack trace shows NullPointerException in Ticket.java, line 12. What should the developer check first?",
+      "options": {
+        "A": "The color of the user interface",
+        "B": "The version of the compiler only",
+        "C": "Line 12 in the class Ticket",
+        "D": "The first line of every class"
+      },
+      "answer": "C",
+      "why": "The stack trace shows where the error happened."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a Java design to a colleague",
+    "situation": "Your team is building a small ticket application in Java. A colleague from another department asks you to explain the design in about two minutes and to recommend how to store the tickets.",
+    "points": [
+      "Explain what a class and an object are, using the class Ticket as an example.",
+      "Say which attributes and methods the class Ticket has and why the attributes are private.",
+      "Describe one example of inheritance or an interface in the application.",
+      "Explain how the program handles an error, for example a missing file, with an exception.",
+      "Recommend a collection type for the tickets and give one clear reason."
+    ],
+    "starters": [
+      "First of all, I would like to explain ...",
+      "One important part of the design is ...",
+      "If an error happens, the program ...",
+      "To sum up, I recommend ... because ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Java",
+      "de": "Java"
+    },
+    {
+      "term": "class",
+      "de": "Klasse"
+    },
+    {
+      "term": "object",
+      "de": "Objekt"
+    },
+    {
+      "term": "instance",
+      "de": "Instanz"
+    },
+    {
+      "term": "constructor",
+      "de": "Konstruktor"
+    },
+    {
+      "term": "reference variable",
+      "de": "Referenzvariable"
+    },
+    {
+      "term": "compiler",
+      "de": "Compiler"
+    },
+    {
+      "term": "attribute",
+      "de": "Attribut"
+    },
+    {
+      "term": "method",
+      "de": "Methode"
+    },
+    {
+      "term": "parameter",
+      "de": "Parameter"
+    },
+    {
+      "term": "return value",
+      "de": "Rückgabewert"
+    },
+    {
+      "term": "encapsulation",
+      "de": "Kapselung"
+    },
+    {
+      "term": "access modifier",
+      "de": "Zugriffsmodifizierer"
+    },
+    {
+      "term": "getter",
+      "de": "Getter"
+    },
+    {
+      "term": "setter",
+      "de": "Setter"
+    },
+    {
+      "term": "inheritance",
+      "de": "Vererbung"
+    },
+    {
+      "term": "superclass",
+      "de": "Oberklasse"
+    },
+    {
+      "term": "subclass",
+      "de": "Unterklasse"
+    },
+    {
+      "term": "method overriding",
+      "de": "Überschreiben von Methoden"
+    },
+    {
+      "term": "polymorphism",
+      "de": "Polymorphie"
+    },
+    {
+      "term": "interface",
+      "de": "Schnittstelle (Interface)"
+    },
+    {
+      "term": "abstract class",
+      "de": "abstrakte Klasse"
+    },
+    {
+      "term": "exception",
+      "de": "Ausnahme (Exception)"
+    },
+    {
+      "term": "stack trace",
+      "de": "Stack-Trace"
+    },
+    {
+      "term": "collection",
+      "de": "Collection (Sammlung)"
+    },
+    {
+      "term": "map",
+      "de": "Map (Zuordnungstabelle)"
+    },
+    {
+      "term": "generics",
+      "de": "Generics"
+    }
+  ],
+  "links": [
+    {
+      "title": "dev.java - The official Java learning site",
+      "url": "https://dev.java/",
+      "note": "Free tutorials and guides from the Java team."
+    },
+    {
+      "title": "The Java Tutorials (Oracle)",
+      "url": "https://docs.oracle.com/javase/tutorial/",
+      "note": "Free official tutorial with lessons on classes, interfaces, exceptions and collections."
+    },
+    {
+      "title": "Java Documentation (Oracle)",
+      "url": "https://docs.oracle.com/en/java/",
+      "note": "Official documentation and API reference for Java."
+    }
+  ],
+  "next_topics": [
+    "Java Streams and Lambda Expressions",
+    "Unit Testing with JUnit",
+    "Design Patterns in Java"
+  ]
+}

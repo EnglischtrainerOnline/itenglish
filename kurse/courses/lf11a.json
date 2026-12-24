@@ -1,0 +1,3977 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf11a",
+  "topic": "Software Design and Programming",
+  "topic_de": "Softwareentwurf und Programmierung",
+  "lernfeld": "LF11a",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course follows the way a software project works, from requirements and design to code, teamwork, web communication, security, testing and release. You learn the English words and phrases that developers use in daily work. Each lesson gives you vocabulary, a dialogue, exercises and speaking practice.",
+    "goals": [
+      "Explain requirements, business rules, algorithms and basic program parts in simple English.",
+      "Describe object-oriented design, UML diagrams, layers and modules.",
+      "Talk about Git, code reviews, databases, REST APIs and secure coding in a team.",
+      "Explain tests, bugs, builds and AI-generated code in short, clear reports."
+    ],
+    "minutes": 140
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Requirements, Business Rules, Algorithms and Program Basics",
+      "title_de": "Anforderungen, Geschäftsregeln, Algorithmen und Programmgrundlagen",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain the difference between functional and non-functional requirements.",
+        "Students can describe a business rule and an algorithm in simple words.",
+        "Students can name the basic building blocks of a program: conditions, loops, methods and data structures."
+      ],
+      "explanation": [
+        "Before developers write code, they must know what the software should do. A requirement is a clear statement about the software. A functional requirement says what the program does, for example: 'The customer can reset the password by email.' A non-functional requirement says how well the program works, for example: 'The login page loads in under two seconds.'",
+        "A small online shop wants a new order system. The project team talks to the owner, Ms. Weber, and writes down both kinds of requirements. Unclear requirements are a common reason why projects get late, so the team checks every sentence with the customer.",
+        "A business rule comes from the company, not from the technology. For example: 'Orders over 50 euros have free shipping.' The application logic is the part of the code that applies such rules. When the company changes a rule, the code must change too, so good developers keep each rule in one clear place.",
+        "An algorithm is a list of clear steps that solves a problem. To calculate an order total, the program starts at zero, adds the price of each item, checks the shipping rule and shows the result. The program behavior is what the program does with a given input. The same input should always give the same output.",
+        "Four building blocks appear in almost every program. A condition lets the program choose a path, for example with `if`. A loop repeats steps, for example with `for` or `while`. A method is a named block of code that we can call again, for example `calculateTotal(cart)`. A data structure stores data in an organized way. An array, for instance, keeps values in a numbered list."
+      ],
+      "key_terms": [
+        {
+          "term": "functional requirement",
+          "de": "funktionale Anforderung",
+          "definition": "A functional requirement describes what the software must do.",
+          "example": "A functional requirement is that the shop sends a confirmation email after each order."
+        },
+        {
+          "term": "non-functional requirement",
+          "de": "nicht-funktionale Anforderung",
+          "definition": "A non-functional requirement describes how well the software must work, for example how fast or how secure it is.",
+          "example": "The team writes a non-functional requirement for the response time of the search."
+        },
+        {
+          "term": "business rule",
+          "de": "Geschäftsregel",
+          "definition": "A business rule is a decision of the company that the software must follow.",
+          "example": "The business rule says that only customers over 18 can buy this product."
+        },
+        {
+          "term": "algorithm",
+          "de": "Algorithmus",
+          "definition": "An algorithm is a series of clear steps that solves a problem.",
+          "example": "The sorting algorithm puts the products in order of price."
+        },
+        {
+          "term": "condition",
+          "de": "Bedingung",
+          "definition": "A condition is a test that is either true or false and controls which code runs.",
+          "example": "The condition checks if the cart contains at least one item."
+        },
+        {
+          "term": "loop",
+          "de": "Schleife",
+          "definition": "A loop repeats the same steps until a stop rule is reached.",
+          "example": "The loop adds the price of every item to the total."
+        },
+        {
+          "term": "method",
+          "de": "Methode",
+          "definition": "A method is a named block of code that does one task and can be called many times.",
+          "example": "The developer writes a method that calculates the shipping cost."
+        },
+        {
+          "term": "array",
+          "de": "Array (Feld)",
+          "definition": "An array is a data structure that stores several values in a fixed order with numbered positions.",
+          "example": "The array stores the prices of all items in the cart."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write down the requirements",
+          "de": "die Anforderungen festhalten"
+        },
+        {
+          "en": "define a business rule",
+          "de": "eine Geschäftsregel festlegen"
+        },
+        {
+          "en": "set a performance goal",
+          "de": "ein Leistungsziel festlegen"
+        },
+        {
+          "en": "describe the expected behavior",
+          "de": "das erwartete Verhalten beschreiben"
+        },
+        {
+          "en": "follow the program flow",
+          "de": "dem Programmablauf folgen"
+        },
+        {
+          "en": "check a condition",
+          "de": "eine Bedingung prüfen"
+        },
+        {
+          "en": "run a loop ten times",
+          "de": "eine Schleife zehnmal durchlaufen"
+        },
+        {
+          "en": "call a method",
+          "de": "eine Methode aufrufen"
+        },
+        {
+          "en": "store values in an array",
+          "de": "Werte in einem Array speichern"
+        }
+      ],
+      "dialogue": {
+        "setting": "A developer and a customer talk about requirements for a new order system.",
+        "lines": [
+          {
+            "speaker": "Anna (developer)",
+            "en": "Mr. Berger, let's write down what the system must do. What happens after an order?",
+            "de": "Herr Berger, lassen Sie uns festhalten, was das System tun muss. Was passiert nach einer Bestellung?"
+          },
+          {
+            "speaker": "Mr. Berger (customer)",
+            "en": "The customer gets a confirmation email. That is very important for us.",
+            "de": "Der Kunde bekommt eine Bestätigungs-E-Mail. Das ist für uns sehr wichtig."
+          },
+          {
+            "speaker": "Anna",
+            "en": "Good, that is a functional requirement. Do you also have wishes about speed?",
+            "de": "Gut, das ist eine funktionale Anforderung. Haben Sie auch Wünsche zur Geschwindigkeit?"
+          },
+          {
+            "speaker": "Mr. Berger",
+            "en": "Yes. The page must load in two seconds, even on a Saturday with many visitors.",
+            "de": "Ja. Die Seite muss in zwei Sekunden laden, auch an einem Samstag mit vielen Besuchern."
+          },
+          {
+            "speaker": "Anna",
+            "en": "That is a non-functional requirement. Now, what is the rule for shipping?",
+            "de": "Das ist eine nicht-funktionale Anforderung. Und wie lautet die Regel für den Versand?"
+          },
+          {
+            "speaker": "Mr. Berger",
+            "en": "Orders over 50 euros have free shipping. Below that, shipping costs 4.90 euros.",
+            "de": "Bestellungen über 50 Euro versenden wir kostenlos. Darunter kostet der Versand 4,90 Euro."
+          },
+          {
+            "speaker": "Anna",
+            "en": "I will put this business rule into one method, so we can change it easily later.",
+            "de": "Ich lege diese Geschäftsregel in eine einzige Methode, damit wir sie später leicht ändern können."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The program becomes an error when the field is empty.",
+          "right": "The program shows an error when the field is empty.",
+          "note_de": "'become' heißt werden, nicht bekommen. Ein Programm 'zeigt' oder 'gibt' einen Fehler aus; man kann auch 'gets an error' sagen."
+        },
+        {
+          "wrong": "We must control the requirements with the customer.",
+          "right": "We must check the requirements with the customer.",
+          "note_de": "'control' bedeutet steuern oder beherrschen. Für kontrollieren im Sinne von prüfen verwendet man 'check' oder 'review'."
+        },
+        {
+          "wrong": "The actual version of the rules is in the wiki.",
+          "right": "The current version of the rules is in the wiki.",
+          "note_de": "Falscher Freund: 'actual' heißt tatsächlich, nicht aktuell. Für aktuell sagt man 'current' oder 'latest'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "Which sentence is a non-functional requirement?",
+              "options": {
+                "A": "The customer can add an item to the cart.",
+                "B": "The shop must work for 500 users at the same time.",
+                "C": "The system sends an order confirmation by email.",
+                "D": "The admin can delete old customer accounts."
+              },
+              "answer": "B",
+              "why": "It describes how well the system works under load, not a single function."
+            },
+            {
+              "q": "What is a business rule?",
+              "options": {
+                "A": "A line of code that starts the program",
+                "B": "A test that finds errors in the code",
+                "C": "A tool that stores all the customer data",
+                "D": "A company rule the software follows"
+              },
+              "answer": "D",
+              "why": "A business rule comes from the company and the software must apply it."
+            },
+            {
+              "q": "What does an algorithm describe?",
+              "options": {
+                "A": "The clear steps that solve a problem",
+                "B": "The colors used on every web page",
+                "C": "The name of a table in a database",
+                "D": "The speed of the whole office network"
+              },
+              "answer": "A",
+              "why": "An algorithm is a series of clear steps for solving a problem."
+            },
+            {
+              "q": "A developer must repeat the same steps for every item in a cart. What helps most?",
+              "options": {
+                "A": "A single if condition",
+                "B": "A longer variable name",
+                "C": "A loop over items",
+                "D": "A written test report"
+              },
+              "answer": "C",
+              "why": "A loop repeats steps for each item."
+            },
+            {
+              "q": "Why do developers put a calculation into a method?",
+              "options": {
+                "A": "They can reuse it in many places",
+                "B": "They can hide it from the customer",
+                "C": "They can skip all later testing",
+                "D": "They can store it as an array"
+              },
+              "answer": "A",
+              "why": "A method can be called again, so the code does not need to be copied."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "functional",
+            "business",
+            "condition",
+            "loop",
+            "method",
+            "algorithm",
+            "array"
+          ],
+          "items": [
+            {
+              "text": "The system sends an email after each order. This describes what the system does, so it is a ___ requirement.",
+              "answer": "functional"
+            },
+            {
+              "text": "Free shipping for orders over 50 euros is a ___ rule of the company.",
+              "answer": "business"
+            },
+            {
+              "text": "The program checks a ___ to decide which path it takes.",
+              "answer": "condition"
+            },
+            {
+              "text": "A ___ repeats the same steps many times.",
+              "answer": "loop"
+            },
+            {
+              "text": "A ___ is a named block of code that we can call again.",
+              "answer": "method"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A functional requirement describes what the software does.",
+              "answer": true,
+              "why": "Functional requirements describe functions and features."
+            },
+            {
+              "text": "A business rule must be the same in every company.",
+              "answer": false,
+              "why": "Each company has its own rules, such as its own shipping prices."
+            },
+            {
+              "text": "An algorithm is a random list of ideas.",
+              "answer": false,
+              "why": "An algorithm is a list of clear steps in a fixed order."
+            },
+            {
+              "text": "A loop is useful when the same steps must run many times.",
+              "answer": true,
+              "why": "A loop repeats steps, so we do not write them again and again."
+            },
+            {
+              "text": "In most programming languages, the first position of an array is 0.",
+              "answer": true,
+              "why": "Most languages start counting positions at 0."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The main idea is that ...",
+            "example": "The main idea is that an algorithm solves a problem in clear steps."
+          },
+          {
+            "phrase": "In my opinion, ... is important because ...",
+            "example": "In my opinion, clear requirements are important because they save time later."
+          },
+          {
+            "phrase": "One advantage is ..., but a disadvantage is ...",
+            "example": "One advantage is that a method can be reused, but a disadvantage is that it needs a good name."
+          },
+          {
+            "phrase": "I recommend that we ...",
+            "example": "I recommend that we ask the customer about the speed of the page."
+          }
+        ],
+        "questions": [
+          "Why do projects often have problems when the requirements are unclear?",
+          "Which is more important for a customer: many features or a fast system? Why?",
+          "How can a team keep business rules easy to change?",
+          "What are the advantages and disadvantages of writing requirements as short sentences?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me five examples of non-functional requirements for a web shop?",
+        "How do I explain the difference between an algorithm and a program in simple English?",
+        "What is a good way to practice reading `if` and `for` code in English?"
+      ],
+      "recap": [
+        "Functional requirements say what the software does.",
+        "Non-functional requirements say how well it works.",
+        "Business rules come from the company and are applied by the application logic.",
+        "Conditions, loops, methods and data structures are the basic building blocks of programs."
+      ],
+      "topics": [
+        "Functional and Non-Functional Requirements",
+        "Business Rules and Application Logic",
+        "Algorithms and Program Behavior",
+        "Conditions, Loops, Methods, and Data Structures"
+      ],
+      "summary_de": "In dieser Lektion lernst du, funktionale und nicht-funktionale Anforderungen zu unterscheiden und Geschäftsregeln, Algorithmen und die Grundbausteine eines Programms auf Englisch zu erklären. Eine typische Stolperfalle ist das Wort 'actual', das nicht 'aktuell', sondern 'tatsächlich' bedeutet.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague one non-functional requirement for a company web server, such as the response time.",
+        "FIAE": "Describe in two sentences how a loop and a condition calculate the total price of a shopping cart."
+      },
+      "related": [
+        {
+          "topic": "Functional and Non-Functional Requirements",
+          "keywords": "https://docs.google.com/document/d/1fk9zS2k2Eq0beBxrvHYA17u9FerjJIc26mROs6aFye0/edit",
+          "minilesson": "https://docs.google.com/document/d/1njv5_0HQvPxolcNuKtr62-YXiej-Qt0f2_9JtuSRAVU/edit",
+          "questions": "https://docs.google.com/document/d/1uvt7SjgdgBlfjryFZfiSarSMdSJ1l7HiMKEQ04YTb1U/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07365b23a22eb4eeffaf4c"
+        },
+        {
+          "topic": "Business Rules and Application Logic",
+          "keywords": "https://docs.google.com/document/d/1UACXVHPlOwtzNyyGh9GMOHP3m55Dxwcxq31GBq8vMJw/edit",
+          "minilesson": "https://docs.google.com/document/d/1O0z-HSbYZEVVpaLXwFmAV7TUvn_6dONHQSDTKsfYCe8/edit",
+          "questions": "https://docs.google.com/document/d/1gD_HaBzekpmiB21V5fLHMVNI0w6luvZdD95bunjI7q0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07368223a22eb4eeffe24a"
+        },
+        {
+          "topic": "Algorithms and Program Behavior",
+          "keywords": "https://docs.google.com/document/d/1eH1hY9XeKFmPjDScdyZVgOMEYY4OSXa1QMnpl4h8erw/edit",
+          "minilesson": "https://docs.google.com/document/d/1uvgqnwCEVdWu60fZjg4uf8RNanabSr9NL0ILramDEgE/edit",
+          "questions": "https://docs.google.com/document/d/1dlCdaeyiV69D1usq0RcSoRX892HOGBtg4cL8M7NUKX4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0736aa824b260a486e6196"
+        },
+        {
+          "topic": "Conditions, Loops, Methods, and Data Structures",
+          "keywords": "https://docs.google.com/document/d/1GhCIYA9gx2u9aWVJ-jcOt2OzPetOhSljOCbifvLymV4/edit",
+          "minilesson": "https://docs.google.com/document/d/1FNpGfh6vF4C-7VeA7smf977AOl2kSevWdLW3ESJworY/edit",
+          "questions": "https://docs.google.com/document/d/1sIn6bMjKl5oBb3wNqoyMdLPqACls-yEsHQlGmAZlTJA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0736d10314b50e358e3204"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Object-Oriented Design, Interfaces and UML Diagrams",
+      "title_de": "Objektorientierter Entwurf, Schnittstellen und UML-Diagramme",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain class, object, encapsulation and inheritance with a simple example.",
+        "Students can describe how an interface supports abstraction and polymorphism.",
+        "Students can name four UML diagrams and say what each one shows."
+      ],
+      "explanation": [
+        "Object-oriented programming organizes code around classes and objects. A class is a plan, for example `Customer`, with data (attributes) and actions (methods). An object is one concrete item made from that plan, for example the customer 'Maria Keller'. The IT help desk of a hotel could use one `Ticket` class and thousands of ticket objects.",
+        "Encapsulation means that a class hides its inner data and offers only safe methods to use it. A bank account class, for example, keeps the balance private and allows changes only through `deposit()` and `withdraw()`. Inheritance lets a new class reuse the code of an existing class. A `Manager` class can extend an `Employee` class and add its own methods.",
+        "An interface is a list of methods that a class promises to offer, without the code inside. This is abstraction: users of the interface only need to know what a class does, not how it does it. Polymorphism means that different classes can answer the same method call in their own way. A `PayPalPayment` and a `CardPayment` can both react to `pay()`.",
+        "Developers use UML (Unified Modeling Language) to draw their ideas. A class diagram shows classes and their relations. A sequence diagram shows the messages between objects in time order. An activity diagram shows the steps and decisions of a process. A use-case diagram shows who uses the system and which goals they have.",
+        "An application has components, which are parts with a clear job, such as a login component or a payment component. Components work together and often depend on each other. The more dependencies a component has, the harder it is to change. A good design therefore keeps dependencies small and clear."
+      ],
+      "key_terms": [
+        {
+          "term": "class",
+          "de": "Klasse",
+          "definition": "A class is a plan that describes the data and the methods of similar objects.",
+          "example": "The class Invoice has a number, a date and a total."
+        },
+        {
+          "term": "object",
+          "de": "Objekt",
+          "definition": "An object is one concrete item that is created from a class.",
+          "example": "The program creates a new object for every customer."
+        },
+        {
+          "term": "encapsulation",
+          "de": "Kapselung",
+          "definition": "Encapsulation means that a class hides its data and allows access only through methods.",
+          "example": "Encapsulation protects the balance from wrong changes."
+        },
+        {
+          "term": "inheritance",
+          "de": "Vererbung",
+          "definition": "Inheritance lets a class take over the attributes and methods of another class.",
+          "example": "Through inheritance, the class Manager gets all methods of Employee."
+        },
+        {
+          "term": "interface",
+          "de": "Schnittstelle (Interface)",
+          "definition": "An interface is a list of methods that a class must offer, without the code inside.",
+          "example": "Both payment classes implement the same interface."
+        },
+        {
+          "term": "polymorphism",
+          "de": "Polymorphie (Vielgestaltigkeit)",
+          "definition": "Polymorphism means that different classes answer the same method call in different ways.",
+          "example": "Thanks to polymorphism, the shop can call pay() for any payment type."
+        },
+        {
+          "term": "class diagram",
+          "de": "Klassendiagramm",
+          "definition": "A class diagram is a UML picture that shows classes, their data, their methods and their relations.",
+          "example": "The class diagram shows that an order has many order items."
+        },
+        {
+          "term": "dependency",
+          "de": "Abhängigkeit",
+          "definition": "A dependency exists when one part of the code needs another part to work.",
+          "example": "The report component has a dependency on the database component."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "define a new class",
+          "de": "eine neue Klasse definieren"
+        },
+        {
+          "en": "create an object instance",
+          "de": "eine Objektinstanz erzeugen"
+        },
+        {
+          "en": "hide internal data fields",
+          "de": "interne Datenfelder verbergen"
+        },
+        {
+          "en": "extend a base class",
+          "de": "eine Basisklasse erweitern"
+        },
+        {
+          "en": "implement an interface",
+          "de": "eine Schnittstelle implementieren"
+        },
+        {
+          "en": "override a parent method",
+          "de": "eine Methode der Elternklasse überschreiben"
+        },
+        {
+          "en": "draw a class diagram",
+          "de": "ein Klassendiagramm zeichnen"
+        },
+        {
+          "en": "show the message flow",
+          "de": "den Nachrichtenfluss darstellen"
+        },
+        {
+          "en": "describe a use case",
+          "de": "einen Anwendungsfall beschreiben"
+        },
+        {
+          "en": "reduce dependencies between components",
+          "de": "Abhängigkeiten zwischen Komponenten verringern"
+        }
+      ],
+      "dialogue": {
+        "setting": "A senior developer explains a design to a trainee before a team meeting.",
+        "lines": [
+          {
+            "speaker": "Lena (senior developer)",
+            "en": "Look at this class diagram. We have a Payment interface and two classes that implement it.",
+            "de": "Schauen Sie sich dieses Klassendiagramm an. Wir haben ein Interface Payment und zwei Klassen, die es implementieren."
+          },
+          {
+            "speaker": "Tim (trainee)",
+            "en": "So both classes must have a pay method?",
+            "de": "Beide Klassen müssen also eine Methode pay haben?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Exactly. The shop calls pay and does not care if it is a card or PayPal. That is polymorphism.",
+            "de": "Genau. Der Shop ruft pay auf und es ist ihm egal, ob es eine Karte oder PayPal ist. Das ist Polymorphie."
+          },
+          {
+            "speaker": "Tim",
+            "en": "And why is the field balance private?",
+            "de": "Und warum ist das Feld balance privat?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "That is encapsulation. Other classes cannot change the balance directly, only through safe methods.",
+            "de": "Das ist Kapselung. Andere Klassen können das Guthaben nicht direkt ändern, sondern nur über sichere Methoden."
+          },
+          {
+            "speaker": "Tim",
+            "en": "Which diagram should I draw to show the order of the messages?",
+            "de": "Welches Diagramm sollte ich zeichnen, um die Reihenfolge der Nachrichten zu zeigen?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "A sequence diagram. Please keep the number of dependencies small.",
+            "de": "Ein Sequenzdiagramm. Bitte halten Sie die Zahl der Abhängigkeiten klein."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We create a new instance from the class.",
+          "right": "We create a new instance of the class.",
+          "note_de": "Im Englischen heißt es 'an instance of a class', nicht 'from'. Die Präposition 'von' wird hier mit 'of' übersetzt."
+        },
+        {
+          "wrong": "Both classes are depending from each other.",
+          "right": "Both classes depend on each other.",
+          "note_de": "'depend' steht mit 'on', nicht mit 'from' oder 'of'. Außerdem benutzt man 'depend' nicht in der -ing-Form für einen Dauerzustand."
+        },
+        {
+          "wrong": "Please explain me the diagram.",
+          "right": "Please explain the diagram to me.",
+          "note_de": "Nach 'explain' folgt zuerst die Sache, dann 'to' und die Person. 'Erklären Sie mir' lässt sich nicht wörtlich übersetzen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is an object?",
+              "options": {
+                "A": "A file that stores all program settings",
+                "B": "A diagram that shows the user steps",
+                "C": "One concrete item created from a class",
+                "D": "A rule that the company writes down"
+              },
+              "answer": "C",
+              "why": "An object is a concrete item that a program creates from a class."
+            },
+            {
+              "q": "Why do developers make a data field private?",
+              "options": {
+                "A": "To protect the data from wrong changes",
+                "B": "To show the data on every single screen",
+                "C": "To make the program start faster",
+                "D": "To copy the data into a new class"
+              },
+              "answer": "A",
+              "why": "Private fields can be changed only through the methods of the class."
+            },
+            {
+              "q": "The class Manager inherits from the class Employee. What does this mean?",
+              "options": {
+                "A": "Manager must be deleted before Employee",
+                "B": "Employee is only a copy of Manager",
+                "C": "Manager cannot use any Employee methods",
+                "D": "Manager gets the data and methods of Employee"
+              },
+              "answer": "D",
+              "why": "A subclass takes over the attributes and methods of its parent class."
+            },
+            {
+              "q": "Which diagram shows the order of messages between objects?",
+              "options": {
+                "A": "A class diagram",
+                "B": "A sequence diagram",
+                "C": "A use-case diagram",
+                "D": "An activity diagram"
+              },
+              "answer": "B",
+              "why": "A sequence diagram shows messages in time order."
+            },
+            {
+              "q": "What does polymorphism allow a program to do?",
+              "options": {
+                "A": "Store data in a numbered list",
+                "B": "Run code without any method",
+                "C": "Create only one object per class",
+                "D": "Call one method on many classes"
+              },
+              "answer": "D",
+              "why": "With polymorphism, one method call works for different classes in their own way."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "class",
+            "encapsulation",
+            "inheritance",
+            "interface",
+            "dependency",
+            "object",
+            "diagram"
+          ],
+          "items": [
+            {
+              "text": "A ___ is a plan that describes the data and methods of many similar objects.",
+              "answer": "class"
+            },
+            {
+              "text": "Hiding the data inside a class is called ___.",
+              "answer": "encapsulation"
+            },
+            {
+              "text": "A student class can reuse the code of a person class through ___.",
+              "answer": "inheritance"
+            },
+            {
+              "text": "An ___ says which methods a class must offer, but not how they work.",
+              "answer": "interface"
+            },
+            {
+              "text": "If class A needs class B to work, class A has a ___ on class B.",
+              "answer": "dependency"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each UML term with its meaning.",
+          "pairs": [
+            {
+              "left": "class diagram",
+              "right": "shows classes, their data and their relations"
+            },
+            {
+              "left": "sequence diagram",
+              "right": "shows messages between objects over time"
+            },
+            {
+              "left": "use-case diagram",
+              "right": "shows who uses the system and for which goals"
+            },
+            {
+              "left": "activity diagram",
+              "right": "shows the steps and decisions of a process"
+            },
+            {
+              "left": "component",
+              "right": "a part of the application with one clear job"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "In simple terms, ... means that ...",
+            "example": "In simple terms, encapsulation means that a class hides its data."
+          },
+          {
+            "phrase": "I prefer ... because ...",
+            "example": "I prefer an interface because the code stays flexible."
+          },
+          {
+            "phrase": "The benefit of ... is that ..., but ...",
+            "example": "The benefit of inheritance is that code is reused, but a long chain of classes is hard to read."
+          },
+          {
+            "phrase": "It would be better to ...",
+            "example": "It would be better to reduce the dependencies between these two components."
+          }
+        ],
+        "questions": [
+          "Why is it useful to draw a diagram before writing the code?",
+          "What are the advantages and disadvantages of inheritance?",
+          "How would someone explain polymorphism to a beginner without technical words?",
+          "Which UML diagram helps most in a meeting with a customer, and why?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain encapsulation with an example from a hotel or a bank?",
+        "What is the difference between an interface and a class in simple English?",
+        "How do I read a UML sequence diagram step by step?"
+      ],
+      "recap": [
+        "A class is a plan and an object is a concrete item made from it.",
+        "Encapsulation hides data and inheritance reuses code.",
+        "Interfaces and polymorphism let different classes work in the same way.",
+        "UML diagrams show structure and behavior, and fewer dependencies make a design easier to change."
+      ],
+      "topics": [
+        "Classes, Objects, Encapsulation, and Inheritance",
+        "Interfaces, Abstraction, and Polymorphism",
+        "UML Class, Sequence, Activity, and Use-Case Diagrams",
+        "Application Components, Layers, and Dependencies"
+      ],
+      "summary_de": "Du lernst die Grundbegriffe der objektorientierten Programmierung, die vier wichtigsten UML-Diagramme und den Begriff der Abhängigkeit zwischen Komponenten auf Englisch zu erklären. Eine typische Stolperfalle sind die Präpositionen: 'instance of', 'depend on' und 'explain to me'.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a dependency between a web server component and a database component can cause problems.",
+        "FIAE": "Describe a class with two attributes and one method, and say which one is private."
+      },
+      "related": [
+        {
+          "topic": "Classes, Objects, Encapsulation, and Inheritance",
+          "keywords": "https://docs.google.com/document/d/1Cso68spiq7AiApbOhmOBv50OX5mkWJv2D_8hjsO2RT0/edit",
+          "minilesson": "https://docs.google.com/document/d/1SoZ8pIBWayNktemF05r5EvtmixBzPBWEeuR16pDA_c4/edit",
+          "questions": "https://docs.google.com/document/d/1zq5z35X-ojuqshSZDGAbrs1VeyznWsu60-16vZltybQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0736f862d62f85b88db7f7"
+        },
+        {
+          "topic": "Interfaces, Abstraction, and Polymorphism",
+          "keywords": "https://docs.google.com/document/d/1FFaEx1PRwqSX0cIg7Ers3jJn85GPzsxJJQ2SgfdPlko/edit",
+          "minilesson": "https://docs.google.com/document/d/10xAt0ALWKnkVjUDEcyFYuBAeJ_vbaigR350eRry-LLw/edit",
+          "questions": "https://docs.google.com/document/d/1EYS66Bez3PmgeLumCnql5JKt8srIvG3ljC49mXeXjNQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07371f23a22eb4ee00938d"
+        },
+        {
+          "topic": "UML Class, Sequence, Activity, and Use-Case Diagrams",
+          "keywords": "https://docs.google.com/document/d/11ctqkfbaazf5PCb4uJ7hxH2eDO5_goiy5dkJhErzPAw/edit",
+          "minilesson": "https://docs.google.com/document/d/1p8uVaBLk9axkHGrTcXzTKTbPxu1nSATLA6k-kjKoFjk/edit",
+          "questions": "https://docs.google.com/document/d/1dSUbVkTmvRTUHhc4KSKaHDR2xe_wwYNwA3oMl37K8Po/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0737471d4128231cfafc2b"
+        },
+        {
+          "topic": "Application Components, Layers, and Dependencies",
+          "keywords": "https://docs.google.com/document/d/1G7O9KTGf3_S2PaWnWwJbkjamF_w-mD7ysc3zm8eIs48/edit",
+          "minilesson": "https://docs.google.com/document/d/1eAZGY-R24xdFWUaWs8QdNNlV2tzDC_FD3bqB3p_sreY/edit",
+          "questions": "https://docs.google.com/document/d/1wBu8uh93UtYsMfMlHnTDq6y9L4uV_zzRwT2uvy0iAcY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0737701d4128231cfb3810"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Architecture, Modules, IDEs and Project Setup",
+      "title_de": "Architektur, Module, Entwicklungsumgebungen und Projekteinrichtung",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe a layered architecture and the idea of separation of concerns.",
+        "Students can explain how modules and component interfaces make software easier to change.",
+        "Students can set up a workspace and describe dependency management and configuration in simple English."
+      ],
+      "explanation": [
+        "Many business applications use a layered architecture. The presentation layer shows the user interface. The business layer applies the rules of the company. The data layer talks to the database. Each layer has its own job, and each layer only talks to the layer next to it. This idea is called separation of concerns: one part of the code solves one kind of problem.",
+        "A good example is an online booking tool for a dentist. The web page asks the business layer if a time slot is free. The business layer applies rules such as 'no appointments on Sunday'. The data layer reads and saves the appointments. When the dentist wants a new design, the team changes only the presentation layer.",
+        "Modular software design means that the program is split into modules. A module is a part of the code with a clear job and a clear component interface. Other modules use the interface and do not need to know the inside. This makes it easy to replace one module, test it alone and let several developers work in parallel.",
+        "Developers write code in an IDE, an integrated development environment. It combines an editor, tools for running the program, and help for finding errors. Before work starts, the developer sets up a workspace: installs the language runtime, opens the project folder, adds useful plugins and checks that the program starts.",
+        "Most projects use code from other developers. A package manager downloads these parts and tracks their version numbers. Settings such as the database address belong in a configuration file or an environment variable, not in the code. This way the same program can run on a test server and on the live server without changes."
+      ],
+      "key_terms": [
+        {
+          "term": "layer",
+          "de": "Schicht",
+          "definition": "A layer is a level of an application that has one main job, such as the user interface or the data access.",
+          "example": "The data layer saves every appointment in the database."
+        },
+        {
+          "term": "separation of concerns",
+          "de": "Trennung der Zuständigkeiten (Separation of Concerns)",
+          "definition": "Separation of concerns is the idea that each part of the code solves only one kind of problem.",
+          "example": "Separation of concerns keeps the price calculation out of the web page code."
+        },
+        {
+          "term": "module",
+          "de": "Modul",
+          "definition": "A module is a separate part of the code with one clear job and a clear interface.",
+          "example": "The team replaced the old email module with a new one."
+        },
+        {
+          "term": "IDE",
+          "de": "Entwicklungsumgebung (IDE)",
+          "definition": "An IDE is a program that combines an editor and tools for writing, running and fixing code.",
+          "example": "The trainee installs the IDE on his laptop on the first day."
+        },
+        {
+          "term": "workspace",
+          "de": "Arbeitsbereich (Workspace)",
+          "definition": "A workspace is the set of project folders and settings that a developer uses in the IDE.",
+          "example": "Her workspace contains the web project and the test project."
+        },
+        {
+          "term": "package manager",
+          "de": "Paketmanager",
+          "definition": "A package manager is a tool that downloads, installs and updates code libraries for a project.",
+          "example": "The package manager installs all libraries from the project file."
+        },
+        {
+          "term": "configuration file",
+          "de": "Konfigurationsdatei",
+          "definition": "A configuration file is a text file that stores the settings of a program.",
+          "example": "The server address is stored in the configuration file."
+        },
+        {
+          "term": "environment variable",
+          "de": "Umgebungsvariable",
+          "definition": "An environment variable is a named value that the operating system gives to a program.",
+          "example": "The program reads the database address from an environment variable."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "keep concerns in separate layers",
+          "de": "Zuständigkeiten in getrennten Schichten halten"
+        },
+        {
+          "en": "call the business layer",
+          "de": "die Geschäftslogikschicht aufrufen"
+        },
+        {
+          "en": "split code into modules",
+          "de": "Code in Module aufteilen"
+        },
+        {
+          "en": "define a component interface",
+          "de": "eine Komponentenschnittstelle festlegen"
+        },
+        {
+          "en": "open the project workspace",
+          "de": "den Projekt-Arbeitsbereich öffnen"
+        },
+        {
+          "en": "install an IDE plugin",
+          "de": "ein IDE-Plugin installieren"
+        },
+        {
+          "en": "add a project dependency",
+          "de": "eine Projektabhängigkeit hinzufügen"
+        },
+        {
+          "en": "update a package version",
+          "de": "eine Paketversion aktualisieren"
+        },
+        {
+          "en": "load the configuration file",
+          "de": "die Konfigurationsdatei laden"
+        },
+        {
+          "en": "set an environment variable",
+          "de": "eine Umgebungsvariable setzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "A new developer sets up her workspace with help from a colleague.",
+        "lines": [
+          {
+            "speaker": "Sara (new developer)",
+            "en": "I have opened the project in the IDE, but the program does not start.",
+            "de": "Ich habe das Projekt in der IDE geöffnet, aber das Programm startet nicht."
+          },
+          {
+            "speaker": "Jonas (colleague)",
+            "en": "Did you run the package manager? The libraries are not installed yet.",
+            "de": "Haben Sie den Paketmanager ausgeführt? Die Bibliotheken sind noch nicht installiert."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Not yet. I will do it now. Where do I find the database settings?",
+            "de": "Noch nicht. Ich mache das jetzt. Wo finde ich die Datenbankeinstellungen?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "They are in the configuration file. The password is an environment variable on your laptop.",
+            "de": "Sie stehen in der Konfigurationsdatei. Das Passwort ist eine Umgebungsvariable auf Ihrem Laptop."
+          },
+          {
+            "speaker": "Sara",
+            "en": "I see. And where do I change the booking rules?",
+            "de": "Verstehe. Und wo ändere ich die Buchungsregeln?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "In the business layer. Please do not put rules into the web page. We keep concerns separate.",
+            "de": "In der Geschäftslogikschicht. Bitte legen Sie keine Regeln in die Webseite. Wir halten die Zuständigkeiten getrennt."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Understood. The program starts now. Thank you!",
+            "de": "Verstanden. Das Programm startet jetzt. Vielen Dank!"
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The code is divided in three layers.",
+          "right": "The code is divided into three layers.",
+          "note_de": "Bei einer Bewegung oder Aufteilung in Teile verwendet man 'into', nicht 'in'. Im Deutschen heißt es dagegen 'in drei Schichten'."
+        },
+        {
+          "wrong": "We must configurate the file before the start.",
+          "right": "We must configure the file before the start.",
+          "note_de": "Das Verb heißt 'configure', nicht 'configurate'. Das Nomen dazu ist 'configuration'."
+        },
+        {
+          "wrong": "I use this IDE since two years.",
+          "right": "I have used this IDE for two years.",
+          "note_de": "Bei einer Zeitspanne bis heute braucht man das Present Perfect mit 'for'. 'since' steht nur mit einem Zeitpunkt, zum Beispiel 'since 2024'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "Which layer applies the rules of the company?",
+              "options": {
+                "A": "The business layer",
+                "B": "The user interface layer",
+                "C": "The data storage layer",
+                "D": "The outer network layer"
+              },
+              "answer": "A",
+              "why": "The business layer contains the application logic and the business rules."
+            },
+            {
+              "q": "What is the main idea of separation of concerns?",
+              "options": {
+                "A": "Every developer has a private computer",
+                "B": "Each part solves one kind of problem",
+                "C": "All code is written in one single file",
+                "D": "Customers never see the user interface"
+              },
+              "answer": "B",
+              "why": "Each part of the code has one clear job."
+            },
+            {
+              "q": "Why do modules have clear interfaces?",
+              "options": {
+                "A": "They never need any testing at all",
+                "B": "They are always written in one language",
+                "C": "Other modules need not know the inside",
+                "D": "They can never be replaced later"
+              },
+              "answer": "C",
+              "why": "Other modules use the interface and do not need to know the inner code."
+            },
+            {
+              "q": "Where should a database address be stored?",
+              "options": {
+                "A": "In the text of the user manual",
+                "B": "In every class that needs it",
+                "C": "In a comment above a method",
+                "D": "In a configuration file or variable"
+              },
+              "answer": "D",
+              "why": "Settings outside the code can be changed without changing the program."
+            },
+            {
+              "q": "What does a package manager do?",
+              "options": {
+                "A": "It installs and updates libraries",
+                "B": "It writes the final test reports",
+                "C": "It draws the UML diagrams",
+                "D": "It copies the project to a USB stick"
+              },
+              "answer": "A",
+              "why": "A package manager downloads, installs and updates libraries."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "layer",
+            "module",
+            "IDE",
+            "package manager",
+            "configuration file",
+            "workspace",
+            "environment variable"
+          ],
+          "items": [
+            {
+              "text": "A ___ is a level of the application, for example the data access level.",
+              "answer": "layer"
+            },
+            {
+              "text": "The ___ combines an editor, tools for running the program and help for errors.",
+              "answer": "IDE"
+            },
+            {
+              "text": "A ___ downloads and updates the libraries of a project.",
+              "answer": "package manager"
+            },
+            {
+              "text": "The file config.yml holds the settings of the program. It is a ___.",
+              "answer": "configuration file"
+            },
+            {
+              "text": "The team replaced the old email ___ with a new one that has the same interface.",
+              "answer": "module"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "In a layered architecture, the data layer talks to the database.",
+              "answer": true,
+              "why": "The data layer reads and saves the data."
+            },
+            {
+              "text": "Business rules belong in the web page code.",
+              "answer": false,
+              "why": "Rules belong in the business layer, so they stay in one place."
+            },
+            {
+              "text": "A modular design makes it easier to replace one part of the software.",
+              "answer": true,
+              "why": "A module with a clear interface can be replaced without changing the other modules."
+            },
+            {
+              "text": "An IDE is a type of database.",
+              "answer": false,
+              "why": "An IDE is a tool for writing and running code."
+            },
+            {
+              "text": "The same program can use different settings on a test server and a live server.",
+              "answer": true,
+              "why": "Configuration files and variables allow different settings for each environment."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The reason for this design is that ...",
+            "example": "The reason for this design is that each layer has only one job."
+          },
+          {
+            "phrase": "Personally, I think ... works better, because ...",
+            "example": "Personally, I think modules work better, because we can test them alone."
+          },
+          {
+            "phrase": "On the one hand ..., on the other hand ...",
+            "example": "On the one hand, layers add structure; on the other hand, they add more code."
+          },
+          {
+            "phrase": "My suggestion is to ...",
+            "example": "My suggestion is to move all settings into a configuration file."
+          }
+        ],
+        "questions": [
+          "Why should business rules not be mixed with the user interface?",
+          "What are the advantages and disadvantages of splitting a program into many modules?",
+          "How can a team help a beginner to set up a workspace quickly?",
+          "Which is better for settings: a configuration file or an environment variable? Why?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain a three-layer architecture with an example from a doctor's office?",
+        "What does a package manager do, and which ones exist for Python or JavaScript?",
+        "How do I describe my workspace setup in a short English report?"
+      ],
+      "recap": [
+        "A layered architecture splits the application into presentation, business and data layers.",
+        "Separation of concerns means that each part has one job.",
+        "Modules with clear interfaces are easy to test and replace.",
+        "An IDE, a package manager and configuration outside the code make a project easy to start and to run on different servers."
+      ],
+      "topics": [
+        "Layered Application Architecture and Separation of Concerns",
+        "Modular Software Design and Component Interfaces",
+        "IDEs and Workspace Setup",
+        "Dependency Management and Application Configuration"
+      ],
+      "summary_de": "Diese Lektion zeigt, wie eine Anwendung in Schichten und Module aufgeteilt wird, wie man eine IDE einrichtet und wie Bibliotheken und Einstellungen verwaltet werden. Eine typische Stolperfalle ist die Präposition 'into' bei 'divided into layers' und die Zeitform bei 'for two years'.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to set an environment variable on a test server and why this is better than changing the code.",
+        "FIAE": "Describe in two sentences how the presentation layer, the business layer and the data layer work together."
+      },
+      "related": [
+        {
+          "topic": "Layered Application Architecture and Separation of Concerns",
+          "keywords": "https://docs.google.com/document/d/1_QeP3SSlOirgm2-0q9hQhgeLheoidlpu86EsiYWqrCA/edit",
+          "minilesson": "https://docs.google.com/document/d/1i91dn2sB6lfmFzT5u_6Yh1IPPb5HW_Hq5pFzI-f7NpQ/edit",
+          "questions": "https://docs.google.com/document/d/1Y82rCJok5YBF6neBdbC3c9M8ZUM_GGAgWY2sq_kOnSo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073798824b260a486f6644"
+        },
+        {
+          "topic": "Modular Software Design and Component Interfaces",
+          "keywords": "https://docs.google.com/document/d/1w3ZPCoz8GxTnsEw_qcQjCZGwatpKaVQgX3-BUPwG6hw/edit",
+          "minilesson": "https://docs.google.com/document/d/18r2HWnOZZ7abAtu2YpmCvczE4ah9kiqyqPImyxsyKZk/edit",
+          "questions": "https://docs.google.com/document/d/10rVFGavv5Bi4dN3yOHGvflIzP0bSjlIazoKR44j2FqA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0737c0987d6c3129322998"
+        },
+        {
+          "topic": "IDEs and Workspace Setup",
+          "keywords": "https://docs.google.com/document/d/1Dt1cMN_6qBQZ8YxGo8dq1bXUJEed0L6UGhj9O87K_sk/edit",
+          "minilesson": "https://docs.google.com/document/d/1JPoch6vy78TRGN_GekpCiGsetAUPVLPOGe0cbmVRb5s/edit",
+          "questions": "https://docs.google.com/document/d/1s4Hx4HhRAS-vHJDCUoUer9UWeXBCSV95R_dnwB9jRMg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0737e723a22eb4ee01770a"
+        },
+        {
+          "topic": "Dependency Management and Application Configuration",
+          "keywords": "https://docs.google.com/document/d/1Awr93Ez72qWrsPQLamU0-FynvpkoM__ykkd3OP2L4zQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1EksJT8yWUdvpzfABREB3C0GWqvoBeXePO70D1xPiMmc/edit",
+          "questions": "https://docs.google.com/document/d/1AP0VQikxlPwHO5Uhe3By-5yQwk4IZlkShyZkAp1bxbA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07380f0314b50e358f95bc"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Libraries, Clean Code, Documentation and Git Basics",
+      "title_de": "Bibliotheken, sauberer Code, Dokumentation und Git-Grundlagen",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain why developers use external libraries and how an application connects to other services.",
+        "Students can describe clean code, refactoring and source code documentation in simple English.",
+        "Students can explain what a Git repository, a commit and a branch are."
+      ],
+      "explanation": [
+        "Developers do not write everything alone. An external library is ready-made code from other people, for example for dates, PDF files or payments. A framework gives the basic structure of a whole application. An application can also connect to other services, such as a payment provider or a map service. This is called integration. Before using a library, the team checks its license, its updates and its documentation.",
+        "Code is read much more often than it is written. Clean code uses meaningful names, short methods and no duplicated parts. Maintainability means that other developers can understand and change the code easily. When old code is hard to read, the team does refactoring: it improves the structure of the code, but the behavior stays the same.",
+        "A small example: a method called `calc2()` has 200 lines. A developer renames it to `calculateShippingCost()`, splits it into three short methods and removes a copy of the same code. The program still gives the same results, but the next developer needs much less time to understand it.",
+        "Source code documentation helps other people to use the code. It includes comments in the code, a README file with start instructions and descriptions of methods. A good comment explains why something is done, not only what the code does. Documentation must be kept up to date, otherwise it is worse than none.",
+        "Git is a version control system. A repository stores all files of a project and their history. A commit is a saved set of changes with a short message, such as 'Fix tax calculation'. A branch is a separate line of work, so a developer can try a new feature without breaking the main code. Small, frequent commits make the history easy to follow."
+      ],
+      "key_terms": [
+        {
+          "term": "library",
+          "de": "Bibliothek (Library)",
+          "definition": "A library is a collection of ready-made code that a program can use.",
+          "example": "The team uses a library to create PDF invoices."
+        },
+        {
+          "term": "framework",
+          "de": "Framework",
+          "definition": "A framework is a larger set of code that gives the basic structure for building an application.",
+          "example": "The web framework handles the routing and the user login."
+        },
+        {
+          "term": "refactoring",
+          "de": "Refactoring (Umstrukturierung des Codes)",
+          "definition": "Refactoring means improving the structure of code without changing what it does.",
+          "example": "After the refactoring, the method was only ten lines long."
+        },
+        {
+          "term": "maintainability",
+          "de": "Wartbarkeit",
+          "definition": "Maintainability describes how easy it is to understand, fix and change the code.",
+          "example": "Short methods improve the maintainability of the project."
+        },
+        {
+          "term": "comment",
+          "de": "Kommentar",
+          "definition": "A comment is a note in the source code that the computer ignores and that explains something to people.",
+          "example": "The comment explains why the discount is limited to 20 percent."
+        },
+        {
+          "term": "repository",
+          "de": "Repository (Code-Archiv)",
+          "definition": "A repository is a place that stores the files of a project together with their full history.",
+          "example": "The whole team works in one repository."
+        },
+        {
+          "term": "commit",
+          "de": "Commit (gespeicherter Änderungsstand)",
+          "definition": "A commit is a saved set of changes in Git with a message that describes it.",
+          "example": "Her commit changes only the tax calculation."
+        },
+        {
+          "term": "branch",
+          "de": "Branch (Entwicklungszweig)",
+          "definition": "A branch is a separate line of development in a Git repository.",
+          "example": "He created a branch for the new search function."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "import an external library",
+          "de": "eine externe Bibliothek einbinden"
+        },
+        {
+          "en": "integrate a third-party service",
+          "de": "einen Drittanbieter-Dienst integrieren"
+        },
+        {
+          "en": "choose meaningful variable names",
+          "de": "aussagekräftige Variablennamen wählen"
+        },
+        {
+          "en": "remove duplicated code",
+          "de": "doppelten Code entfernen"
+        },
+        {
+          "en": "refactor a long method",
+          "de": "eine lange Methode umstrukturieren"
+        },
+        {
+          "en": "write a helpful code comment",
+          "de": "einen hilfreichen Code-Kommentar schreiben"
+        },
+        {
+          "en": "create a new repository",
+          "de": "ein neues Repository anlegen"
+        },
+        {
+          "en": "commit small changes often",
+          "de": "kleine Änderungen oft committen"
+        },
+        {
+          "en": "create a feature branch",
+          "de": "einen Feature-Branch anlegen"
+        },
+        {
+          "en": "switch to another branch",
+          "de": "zu einem anderen Branch wechseln"
+        }
+      ],
+      "dialogue": {
+        "setting": "A mentor reviews the work of a trainee before the trainee saves it in Git.",
+        "lines": [
+          {
+            "speaker": "Mentor",
+            "en": "Your method is called calc2. Nobody will understand this name next month.",
+            "de": "Ihre Methode heißt calc2. Nächsten Monat wird niemand diesen Namen verstehen."
+          },
+          {
+            "speaker": "Trainee",
+            "en": "You are right. I will rename it to calculateShippingCost.",
+            "de": "Sie haben recht. Ich benenne sie in calculateShippingCost um."
+          },
+          {
+            "speaker": "Mentor",
+            "en": "Good. I also see the same code in two places. Please remove the duplicated code.",
+            "de": "Gut. Ich sehe außerdem denselben Code an zwei Stellen. Bitte entfernen Sie den doppelten Code."
+          },
+          {
+            "speaker": "Trainee",
+            "en": "Should I add a comment, too?",
+            "de": "Soll ich auch einen Kommentar ergänzen?"
+          },
+          {
+            "speaker": "Mentor",
+            "en": "Yes, but explain why the rule exists, not only what the code does.",
+            "de": "Ja, aber erklären Sie, warum es die Regel gibt, und nicht nur, was der Code macht."
+          },
+          {
+            "speaker": "Trainee",
+            "en": "Done. Shall I commit everything in one big commit?",
+            "de": "Erledigt. Soll ich alles in einem großen Commit speichern?"
+          },
+          {
+            "speaker": "Mentor",
+            "en": "No. Please create a feature branch and commit small changes with clear messages.",
+            "de": "Nein. Legen Sie bitte einen Feature-Branch an und committen Sie kleine Änderungen mit klaren Nachrichten."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "This code is very sensible to changes.",
+          "right": "This code is very sensitive to changes.",
+          "note_de": "Falscher Freund: 'sensible' heißt vernünftig, nicht sensibel. Für sensibel verwendet man 'sensitive'."
+        },
+        {
+          "wrong": "We have to refactor the code, because it is to long.",
+          "right": "We have to refactor the code, because it is too long.",
+          "note_de": "'to' ist die Präposition, 'too' bedeutet zu (zu lang). Die beiden Wörter werden gleich gesprochen, aber verschieden geschrieben."
+        },
+        {
+          "wrong": "The library has a good documentation.",
+          "right": "The library has good documentation.",
+          "note_de": "'documentation' ist nicht zählbar und hat im Englischen keinen Artikel 'a' und keine Mehrzahl."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "Why do developers use an external library?",
+              "options": {
+                "A": "To avoid writing all code alone",
+                "B": "To hide errors from the customer",
+                "C": "To make the source code longer",
+                "D": "To replace all business rules"
+              },
+              "answer": "A",
+              "why": "A library gives ready-made code, so the team saves time."
+            },
+            {
+              "q": "What does refactoring change?",
+              "options": {
+                "A": "The business rules of the company",
+                "B": "The structure of the code only",
+                "C": "The price of the software license",
+                "D": "The look of the customer logo"
+              },
+              "answer": "B",
+              "why": "Refactoring improves the structure, but the behavior stays the same."
+            },
+            {
+              "q": "What should a good code comment explain?",
+              "options": {
+                "A": "The names of all team members",
+                "B": "The date of the last coffee break",
+                "C": "Why the code does something",
+                "D": "A copy of the whole program"
+              },
+              "answer": "C",
+              "why": "The code shows what happens, so a comment should explain the reason."
+            },
+            {
+              "q": "What is a Git branch?",
+              "options": {
+                "A": "A list of all the customer orders",
+                "B": "A backup of the whole server",
+                "C": "A fast network cable",
+                "D": "A separate line of development"
+              },
+              "answer": "D",
+              "why": "A branch lets a developer work on a feature without touching the main code."
+            },
+            {
+              "q": "A developer saves a set of changes in Git. What is this called?",
+              "options": {
+                "A": "It is called a commit",
+                "B": "It is called a library",
+                "C": "It is called a framework",
+                "D": "It is called a comment"
+              },
+              "answer": "A",
+              "why": "A commit is a saved set of changes with a message."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "library",
+            "commit",
+            "refactoring",
+            "maintainability",
+            "comment",
+            "repository",
+            "branch"
+          ],
+          "items": [
+            {
+              "text": "We use a ___ to create PDF files, because we do not want to write that code ourselves.",
+              "answer": "library"
+            },
+            {
+              "text": "After the ___, the code was cleaner, but the program did the same thing as before.",
+              "answer": "refactoring"
+            },
+            {
+              "text": "Short methods and good names improve the ___ of the code.",
+              "answer": "maintainability"
+            },
+            {
+              "text": "A Git ___ stores all files of a project with their history.",
+              "answer": "repository"
+            },
+            {
+              "text": "A ___ in the source code explains the reason for a rule to other developers.",
+              "answer": "comment"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A good name for a method is calc2.",
+              "answer": false,
+              "why": "A meaningful name tells other developers what the method does."
+            },
+            {
+              "text": "Refactoring changes what the program does.",
+              "answer": false,
+              "why": "Refactoring changes only the structure, not the behavior."
+            },
+            {
+              "text": "Before using a library, a team should check its license.",
+              "answer": true,
+              "why": "The license tells the team if and how the code may be used."
+            },
+            {
+              "text": "Small and frequent commits make the history easy to follow.",
+              "answer": true,
+              "why": "Each commit then describes one clear change."
+            },
+            {
+              "text": "Outdated documentation is always better than no documentation.",
+              "answer": false,
+              "why": "Wrong documentation can mislead people and cause mistakes."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how ... works.",
+            "example": "Let me explain how a branch works: it is a separate line of work."
+          },
+          {
+            "phrase": "I would say that ... is better because ...",
+            "example": "I would say that short methods are better because they are easier to test."
+          },
+          {
+            "phrase": "The advantage is that ..., but the risk is that ...",
+            "example": "The advantage is that a library saves time, but the risk is that it is not updated anymore."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we rename this method before the review."
+          }
+        ],
+        "questions": [
+          "What are the advantages and disadvantages of using many external libraries?",
+          "Why is it a good idea to refactor code before adding new features?",
+          "How much documentation is enough for a small project, and why?",
+          "What makes a commit message helpful for a team?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a bad and a good example of a method name in English?",
+        "How do I write a short README file for a small project?",
+        "What is the difference between a library and a framework?"
+      ],
+      "recap": [
+        "Libraries and frameworks save time, but the team must check license and quality.",
+        "Clean code has clear names, short methods and no duplicated parts.",
+        "Comments and a README file help other people to use the code.",
+        "In Git, a repository stores the history, a commit saves changes and a branch separates work."
+      ],
+      "topics": [
+        "External Libraries and Application Integration",
+        "Clean Code, Maintainability, and Refactoring",
+        "Source Code Documentation",
+        "Git Repositories, Commits, and Branches"
+      ],
+      "summary_de": "Du lernst, warum Entwickler Bibliotheken nutzen, wie sauberer Code und Refactoring die Wartbarkeit verbessern und wie Git-Repositories, Commits und Branches funktionieren. Eine typische Stolperfalle ist das Wort 'documentation', das im Englischen nicht zählbar ist, und der falsche Freund 'sensible'.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why an install script needs a README file with clear start instructions.",
+        "FIAE": "Describe in two sentences how you would refactor a method with 200 lines and name the new methods."
+      },
+      "related": [
+        {
+          "topic": "External Libraries and Application Integration",
+          "keywords": "https://docs.google.com/document/d/1IFRM6J9LJAqsehE8YfDlefnXK3GOlRt8LG1ohxp0qDA/edit",
+          "minilesson": "https://docs.google.com/document/d/1V_fEre-PXIH3A1VPUUIMOeaKuDoiXsMyGI_7-HUBBJ8/edit",
+          "questions": "https://docs.google.com/document/d/1NqFSRYMa1l75EgD96Mg53a_O85Zm81syokJzqialr0g/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073837c01c3926acd375f1"
+        },
+        {
+          "topic": "Clean Code, Maintainability, and Refactoring",
+          "keywords": "https://docs.google.com/document/d/1ZMsRtn_DeyaLpPlguwgSsX3BwBb3H_TKagWVPudKd3k/edit",
+          "minilesson": "https://docs.google.com/document/d/10dDXOvl1c9uJ7gjssuaw7GKylRJ8pWgiIHumpYeNY1M/edit",
+          "questions": "https://docs.google.com/document/d/1kB2N5mRngUmD7CoEEVlQj6CCIeOxnlmb4wM7YAWb5XQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07385ebb6d6ca5fe9f5450"
+        },
+        {
+          "topic": "Source Code Documentation",
+          "keywords": "https://docs.google.com/document/d/1tv7v9bK80_jhpvX_pC56mtSh6Jokp9EVyyp-fTWfLCs/edit",
+          "minilesson": "https://docs.google.com/document/d/1V4LLwgc1ApdxX2u5-WGzwOsC20sTKuTR9kyLyrsV0gc/edit",
+          "questions": "https://docs.google.com/document/d/1kgnbqskT-ykSGwEmph3yhfVGpLHtusjytn1QOzTFSYQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0738c3c01c3926acd41f15"
+        },
+        {
+          "topic": "Git Repositories, Commits, and Branches",
+          "keywords": "https://docs.google.com/document/d/1BZRUF78dlUkEOBYJyHgA7tgOnfFaLcBZnmL72AFT8G0/edit",
+          "minilesson": "https://docs.google.com/document/d/19ajX0DzyQ_wmD_w47dYwOmHAJewRTEQd_Bbs4uCJbAM/edit",
+          "questions": "https://docs.google.com/document/d/11Ykm2i--lWCLPK42W4xNkvStqT_EfG5s9HXldgRvNjc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0738ea050f1aadd8182ffd"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Teamwork: Merging, Pair Programming, Reviews and Feedback",
+      "title_de": "Teamarbeit: Zusammenführen, Pair Programming, Reviews und Kundenfeedback",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain how a team merges branches and solves a merge conflict.",
+        "Students can describe pair programming and the steps of a pull request and a code review.",
+        "Students can explain how iterative development uses customer feedback."
+      ],
+      "explanation": [
+        "A team usually keeps a remote repository on a server, for example on GitHub or GitLab. Each developer clones it to the own laptop, works on a branch and pushes the changes back. To bring the work of two branches together, the team does a merge. Before starting new work, a developer pulls the latest changes, so everybody uses the same base.",
+        "Sometimes two people change the same line of a file. Git cannot decide which change is right, and it reports a merge conflict. The developer opens the file, reads both versions, keeps the correct code, removes the conflict marks and commits the result. A short talk with the colleague often solves the problem faster than guessing.",
+        "In pair programming, two developers work on one task at one computer. The driver types the code and the navigator thinks about the plan and checks for errors. They switch roles often. In remote pair programming, the pair shares the screen in a video call or uses a shared editor. This way, knowledge spreads in the team and errors are found early.",
+        "A pull request asks the team to review and accept the changes of a branch. The author describes the change, and one or more colleagues do a code review: they read the code, write comments, ask questions and finally approve it or ask for changes. A review is not a personal attack. Polite and clear comments help the whole team.",
+        "Iterative development means that the team builds the software in short cycles, called iterations. At the end of each iteration, the customer sees a working version and gives feedback. The team learns early what is wrong and plans the next iteration with this feedback. This is cheaper than finding out after one year that the customer wanted something else."
+      ],
+      "key_terms": [
+        {
+          "term": "merge",
+          "de": "Merge (Zusammenführen)",
+          "definition": "A merge combines the changes of one branch with another branch.",
+          "example": "After the review, she merged the feature branch into the main branch."
+        },
+        {
+          "term": "merge conflict",
+          "de": "Merge-Konflikt",
+          "definition": "A merge conflict happens when two branches change the same part of a file in different ways.",
+          "example": "A merge conflict appeared because both of us changed the same price rule."
+        },
+        {
+          "term": "remote repository",
+          "de": "Remote-Repository (Server-Repository)",
+          "definition": "A remote repository is a copy of the project on a server that the whole team can reach.",
+          "example": "The remote repository is hosted on the company server."
+        },
+        {
+          "term": "pull request",
+          "de": "Pull-Request (Anfrage zur Übernahme von Änderungen)",
+          "definition": "A pull request is a request to review and merge the changes of a branch.",
+          "example": "He opened a pull request with a short description of the change."
+        },
+        {
+          "term": "code review",
+          "de": "Code-Review (Codeprüfung)",
+          "definition": "A code review is a check of the code by a colleague before the changes are accepted.",
+          "example": "The code review found a missing check for empty fields."
+        },
+        {
+          "term": "pair programming",
+          "de": "Pair Programming (Programmieren zu zweit)",
+          "definition": "Pair programming means two developers work together on the same code at the same time.",
+          "example": "Pair programming helped the trainee to learn the project faster."
+        },
+        {
+          "term": "iteration",
+          "de": "Iteration (Entwicklungszyklus)",
+          "definition": "An iteration is a short work cycle that ends with a working version of the software.",
+          "example": "The team plans three new features for the next iteration."
+        },
+        {
+          "term": "feedback cycle",
+          "de": "Feedbackzyklus",
+          "definition": "A feedback cycle is the regular process of showing the software to the customer and collecting opinions.",
+          "example": "A short feedback cycle helps to find wrong ideas early."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "merge a feature branch",
+          "de": "einen Feature-Branch zusammenführen"
+        },
+        {
+          "en": "resolve a merge conflict",
+          "de": "einen Merge-Konflikt auflösen"
+        },
+        {
+          "en": "push changes to the remote",
+          "de": "Änderungen auf den Remote-Server übertragen"
+        },
+        {
+          "en": "pull the latest changes",
+          "de": "die neuesten Änderungen holen"
+        },
+        {
+          "en": "switch the driver role",
+          "de": "die Fahrerrolle wechseln"
+        },
+        {
+          "en": "open a pull request",
+          "de": "einen Pull-Request erstellen"
+        },
+        {
+          "en": "leave a review comment",
+          "de": "einen Review-Kommentar hinterlassen"
+        },
+        {
+          "en": "approve the code changes",
+          "de": "die Codeänderungen freigeben"
+        },
+        {
+          "en": "collect early customer feedback",
+          "de": "frühes Kundenfeedback einholen"
+        },
+        {
+          "en": "plan the next iteration",
+          "de": "die nächste Iteration planen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Two developers solve a merge conflict in a video call.",
+        "lines": [
+          {
+            "speaker": "Mia",
+            "en": "Git shows a merge conflict in the price file. We both changed the same line.",
+            "de": "Git zeigt einen Merge-Konflikt in der Preisdatei. Wir haben beide dieselbe Zeile geändert."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Please share your screen. Let me see both versions.",
+            "de": "Bitte teilen Sie Ihren Bildschirm. Ich möchte beide Versionen sehen."
+          },
+          {
+            "speaker": "Mia",
+            "en": "Here. My version gives a ten percent discount, yours gives fifteen.",
+            "de": "Hier. Meine Version gibt zehn Prozent Rabatt, Ihre fünfzehn."
+          },
+          {
+            "speaker": "Paul",
+            "en": "The customer asked for fifteen in the last feedback meeting. Let's keep my version.",
+            "de": "Der Kunde hat im letzten Feedback-Termin fünfzehn gewünscht. Behalten wir meine Version."
+          },
+          {
+            "speaker": "Mia",
+            "en": "Fine. I will remove the conflict marks and commit the result.",
+            "de": "Gut. Ich entferne die Konfliktmarkierungen und committe das Ergebnis."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Then open a pull request, and I will do the code review today.",
+            "de": "Dann erstellen Sie einen Pull-Request, und ich mache das Code-Review noch heute."
+          },
+          {
+            "speaker": "Mia",
+            "en": "Thanks. Next time we should pull the latest changes every morning.",
+            "de": "Danke. Nächstes Mal sollten wir jeden Morgen die neuesten Änderungen holen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Please look at my pull request and say me your opinion.",
+          "right": "Please look at my pull request and tell me your opinion.",
+          "note_de": "'say' steht ohne Person, 'tell' mit Person. 'Sagen Sie mir' heißt 'tell me', nicht 'say me'."
+        },
+        {
+          "wrong": "The reviewer gave me many informations about the branch.",
+          "right": "The reviewer gave me a lot of information about the branch.",
+          "note_de": "'information' ist nicht zählbar und hat keine Mehrzahl. Im Deutschen sagt man dagegen 'Informationen'."
+        },
+        {
+          "wrong": "I will push the changes when I will be ready.",
+          "right": "I will push the changes when I am ready.",
+          "note_de": "Nach 'when' steht im Englischen kein Futur, sondern das Present Simple: 'when I am ready'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "When does a merge conflict happen?",
+              "options": {
+                "A": "The server is switched off overnight",
+                "B": "Two branches change the same lines",
+                "C": "A developer forgets the coffee",
+                "D": "A library has no valid license"
+              },
+              "answer": "B",
+              "why": "Git cannot choose between two different changes in the same lines."
+            },
+            {
+              "q": "What does the navigator do in pair programming?",
+              "options": {
+                "A": "Types all of the code alone",
+                "B": "Writes the final test report",
+                "C": "Starts the live server again",
+                "D": "Plans and checks the code"
+              },
+              "answer": "D",
+              "why": "The navigator watches, plans and finds errors while the driver types."
+            },
+            {
+              "q": "What is the purpose of a pull request?",
+              "options": {
+                "A": "Delete an old branch from the server",
+                "B": "Install a new library on a laptop",
+                "C": "Ask the team to check the changes",
+                "D": "Draw a diagram for the customer"
+              },
+              "answer": "C",
+              "why": "A pull request starts the review and the merge of a branch."
+            },
+            {
+              "q": "Which comment is the best in a code review?",
+              "options": {
+                "A": "This is bad, so please rewrite it all.",
+                "B": "Everybody knows that this part is wrong.",
+                "C": "Why did you write such a long loop?",
+                "D": "Could you please rename this unclear method?"
+              },
+              "answer": "D",
+              "why": "A good comment is polite, clear and gives a reason."
+            },
+            {
+              "q": "Why do teams use short iterations with customer feedback?",
+              "options": {
+                "A": "They find wrong ideas early",
+                "B": "They never need any tests",
+                "C": "They avoid all meetings",
+                "D": "They write less documentation"
+              },
+              "answer": "A",
+              "why": "The customer sees a working version early and can correct the direction."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "merge",
+            "merge conflict",
+            "remote repository",
+            "pull request",
+            "code review",
+            "pair programming",
+            "iteration"
+          ],
+          "items": [
+            {
+              "text": "The team keeps the project on a ___ so that everybody can reach it.",
+              "answer": "remote repository"
+            },
+            {
+              "text": "After the review, she will ___ the feature branch into the main branch.",
+              "answer": "merge"
+            },
+            {
+              "text": "Two developers share one task in ___, and one of them types.",
+              "answer": "pair programming"
+            },
+            {
+              "text": "He opened a ___ and asked two colleagues to check his changes.",
+              "answer": "pull request"
+            },
+            {
+              "text": "At the end of each ___, the customer sees a working version.",
+              "answer": "iteration"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a team workflow in the correct order.",
+          "steps_in_order": [
+            "Pull the latest changes from the remote repository.",
+            "Create a feature branch and make small commits.",
+            "Push the branch and open a pull request.",
+            "A colleague does a code review and approves the changes.",
+            "Merge the branch into the main branch."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The problem is that ...",
+            "example": "The problem is that we both changed the same line."
+          },
+          {
+            "phrase": "From my point of view, ... is useful because ...",
+            "example": "From my point of view, pair programming is useful because we find errors faster."
+          },
+          {
+            "phrase": "The upside is ..., while the downside is ...",
+            "example": "The upside is quick feedback, while the downside is that it needs more meetings."
+          },
+          {
+            "phrase": "Could we try ...?",
+            "example": "Could we try a short review call instead of long written comments?"
+          }
+        ],
+        "questions": [
+          "How can a reviewer give feedback in a polite and helpful way?",
+          "What are the advantages and disadvantages of remote pair programming?",
+          "Which is better for a small team: many small merges or one big merge per week? Why?",
+          "How should a team react when the customer changes the requirements after an iteration?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me how a merge conflict looks in a text file and how to read it?",
+        "What phrases can I use to write a polite code review comment?",
+        "How do I explain the roles of driver and navigator to a beginner?"
+      ],
+      "recap": [
+        "Teams share code through a remote repository and merge branches.",
+        "A merge conflict is solved by choosing the correct code and committing the result.",
+        "Pair programming and code reviews find errors early and share knowledge.",
+        "Iterations with customer feedback keep the software close to what the customer needs."
+      ],
+      "topics": [
+        "Merges, Conflicts, and Remote Repositories",
+        "Pair and Remote Pair Programming",
+        "Pull Requests and Code Review",
+        "Iterative Development and Customer Feedback Cycles"
+      ],
+      "summary_de": "Diese Lektion behandelt die Zusammenarbeit im Entwicklerteam: Branches zusammenführen, Merge-Konflikte lösen, zu zweit programmieren, Pull-Requests prüfen und Kundenfeedback in kurzen Zyklen einholen. Eine typische Stolperfalle sind 'say' und 'tell' sowie das nicht zählbare Wort 'information'.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a remote repository on a company server helps the team to share scripts.",
+        "FIAE": "Describe in two sentences how you would solve a merge conflict in one file."
+      },
+      "related": [
+        {
+          "topic": "Merges, Conflicts, and Remote Repositories",
+          "keywords": "https://docs.google.com/document/d/1ifwl8uAQu63Kd8koE_9yhGuMKdzzxA5yuF6_9pgkN8c/edit",
+          "minilesson": "https://docs.google.com/document/d/1a9IpZFOi24BnhY-yfAuQ-5DZ-dt1C1huOKMLXg60ggU/edit",
+          "questions": "https://docs.google.com/document/d/1uqQhXzZ4IR9ln-pzKInfkPM5k38U2xLfl9KYW-uT8UA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073912824b260a4871156e"
+        },
+        {
+          "topic": "Pair and Remote Pair Programming",
+          "keywords": "https://docs.google.com/document/d/1KXAswDTwlb5IynwmH7gp_vLDUPUgoJooDbKk8gQjOFg/edit",
+          "minilesson": "https://docs.google.com/document/d/10WFf8ydmydjyT-sf50QwlskkUbBLP4YBY7G94b2Si-o/edit",
+          "questions": "https://docs.google.com/document/d/1mQTlLGBkdcXiatR3Og6bD4LeC93RZCUPyIqhQU0DXpI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07393c987d6c312934104f"
+        },
+        {
+          "topic": "Pull Requests and Code Review",
+          "keywords": "https://docs.google.com/document/d/1tBFobeN2OvN5EZtMXxID8TAl7mvQZIl0boOm3RcwH0I/edit",
+          "minilesson": "https://docs.google.com/document/d/1JytfjO5wjOCxwIujm8tc67J8L_xGR5t7fqHTBIYXgQU/edit",
+          "questions": "https://docs.google.com/document/d/1UrptQBKbLywDZklwyt2hd8X1BygucvAMTke9MKFcn1g/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07396378d1e7c533514235"
+        },
+        {
+          "topic": "Iterative Development and Customer Feedback Cycles",
+          "keywords": "https://docs.google.com/document/d/1Uj2eu8kSYp0rwOxoqqhtOijtXlOY8ynn3XbHVlbVlug/edit",
+          "minilesson": "https://docs.google.com/document/d/1fOH1qbdyYP_joLjay36NUFsIecLK9pRTS8gprUMqlkE/edit",
+          "questions": "https://docs.google.com/document/d/1NlqB5fqyLKWtB58AkKahIjLhMgqlJ8eWYr1IPWAg_kE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0739891d4128231cfdb5a9"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Data and Web Communication: Databases, HTTP and REST APIs",
+      "title_de": "Daten und Webkommunikation: Datenbanken, HTTP und REST-APIs",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe how an application connects to a database and runs CRUD operations in a transaction.",
+        "Students can explain an HTTP request and an HTTP response with method and status code.",
+        "Students can describe a REST API with endpoints and the main HTTP methods."
+      ],
+      "explanation": [
+        "Most business applications need to store data. The application opens a connection to a database with the help of a database driver. Then it sends a query, for example a SQL command, and receives the result. Developers should open a connection only when it is needed and close it afterwards, because open connections use server power.",
+        "Four basic operations work with data: CRUD stands for create, read, update and delete. In SQL, they match `INSERT`, `SELECT`, `UPDATE` and `DELETE`. For example, a hotel application creates a booking, reads the guest list, updates a room number and deletes a cancelled booking.",
+        "Sometimes several steps belong together. When a customer pays, the program must reduce the stock and save the invoice. A transaction groups these steps. If all steps work, the program commits the transaction. If one step fails, the program does a rollback, and the database goes back to the old state. This protects the data from half-finished work.",
+        "Web applications talk through HTTP. The client, for example a browser or a mobile app, sends a request to a server. The request contains a method such as GET or POST, an address and sometimes data. The server sends back a response with a status code. Code 200 means OK, 404 means not found and 500 means a server error.",
+        "A REST API is a common way to offer data over HTTP. Each kind of data has an endpoint, which is an address like `/api/customers/42`. The HTTP method shows the action: `GET` reads, `POST` creates, `PUT` updates and `DELETE` removes. A mobile app can use the same API as the web page, so the company writes the business logic only once."
+      ],
+      "key_terms": [
+        {
+          "term": "query",
+          "de": "Abfrage (Query)",
+          "definition": "A query is a command that asks a database to find or change data.",
+          "example": "The query returns all open orders of the customer."
+        },
+        {
+          "term": "CRUD",
+          "de": "CRUD (Anlegen, Lesen, Ändern, Löschen)",
+          "definition": "CRUD is a short word for the four basic data operations: create, read, update and delete.",
+          "example": "The admin tool offers full CRUD for customer records."
+        },
+        {
+          "term": "transaction",
+          "de": "Transaktion",
+          "definition": "A transaction is a group of database steps that either all succeed or all fail together.",
+          "example": "The payment and the stock change run in one transaction."
+        },
+        {
+          "term": "rollback",
+          "de": "Rollback (Zurücksetzen)",
+          "definition": "A rollback cancels all changes of a transaction and returns the data to the old state.",
+          "example": "The database did a rollback when the second step failed."
+        },
+        {
+          "term": "request",
+          "de": "Anfrage (Request)",
+          "definition": "A request is a message that a client sends to a server to ask for data or an action.",
+          "example": "The browser sends a request for the product list."
+        },
+        {
+          "term": "status code",
+          "de": "Statuscode",
+          "definition": "A status code is a number in an HTTP response that shows whether the request worked.",
+          "example": "The status code 404 means that the page was not found."
+        },
+        {
+          "term": "endpoint",
+          "de": "Endpunkt (Endpoint)",
+          "definition": "An endpoint is a specific address of an API where a client can send requests.",
+          "example": "The endpoint /api/orders returns a list of orders."
+        },
+        {
+          "term": "REST API",
+          "de": "REST-API (Programmierschnittstelle)",
+          "definition": "A REST API is an interface that uses HTTP methods and addresses to let programs exchange data.",
+          "example": "The mobile app gets its data from the REST API of the shop."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "open a database connection",
+          "de": "eine Datenbankverbindung öffnen"
+        },
+        {
+          "en": "run a SQL query",
+          "de": "eine SQL-Abfrage ausführen"
+        },
+        {
+          "en": "read a customer record",
+          "de": "einen Kundendatensatz lesen"
+        },
+        {
+          "en": "update an existing record",
+          "de": "einen vorhandenen Datensatz aktualisieren"
+        },
+        {
+          "en": "commit the transaction",
+          "de": "die Transaktion abschließen"
+        },
+        {
+          "en": "roll back the changes",
+          "de": "die Änderungen zurückrollen"
+        },
+        {
+          "en": "send an HTTP request",
+          "de": "eine HTTP-Anfrage senden"
+        },
+        {
+          "en": "return a status code",
+          "de": "einen Statuscode zurückgeben"
+        },
+        {
+          "en": "call a REST endpoint",
+          "de": "einen REST-Endpunkt aufrufen"
+        },
+        {
+          "en": "use the GET method",
+          "de": "die GET-Methode verwenden"
+        }
+      ],
+      "dialogue": {
+        "setting": "A support developer and a mobile app developer look at an API problem.",
+        "lines": [
+          {
+            "speaker": "Erik (support developer)",
+            "en": "The app shows no orders. Let's check the HTTP response from the server.",
+            "de": "Die App zeigt keine Bestellungen an. Prüfen wir die HTTP-Antwort des Servers."
+          },
+          {
+            "speaker": "Nora (app developer)",
+            "en": "I send a GET request to the endpoint slash api slash orders.",
+            "de": "Ich sende eine GET-Anfrage an den Endpunkt /api/orders."
+          },
+          {
+            "speaker": "Erik",
+            "en": "The status code is 500. That means the server has an error, not the app.",
+            "de": "Der Statuscode ist 500. Das heißt, der Fehler liegt beim Server und nicht bei der App."
+          },
+          {
+            "speaker": "Nora",
+            "en": "Can the database be the reason? The query might fail.",
+            "de": "Könnte die Datenbank der Grund sein? Die Abfrage könnte fehlschlagen."
+          },
+          {
+            "speaker": "Erik",
+            "en": "Yes. The connection is closed. I will open a new database connection and run the query again.",
+            "de": "Ja. Die Verbindung ist geschlossen. Ich öffne eine neue Datenbankverbindung und führe die Abfrage erneut aus."
+          },
+          {
+            "speaker": "Nora",
+            "en": "Please also check that the last transaction was committed and not left open.",
+            "de": "Bitte prüfen Sie auch, ob die letzte Transaktion abgeschlossen und nicht offen geblieben ist."
+          },
+          {
+            "speaker": "Erik",
+            "en": "Good idea. It was rolled back, so the data is safe. The orders are visible again.",
+            "de": "Gute Idee. Sie wurde zurückgerollt, die Daten sind also sicher. Die Bestellungen sind wieder sichtbar."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The app sends a request and waits on the answer.",
+          "right": "The app sends a request and waits for the answer.",
+          "note_de": "Im Englischen sagt man 'wait for', nicht 'wait on'. 'Warten auf' wird hier mit 'for' übersetzt."
+        },
+        {
+          "wrong": "The client asks the server after the customer data.",
+          "right": "The client asks the server for the customer data.",
+          "note_de": "'fragen nach' wird mit 'ask for' übersetzt, nicht mit 'ask after'. 'ask after' bedeutet sich nach jemandem erkundigen."
+        },
+        {
+          "wrong": "A transaction is successfully when all steps work.",
+          "right": "A transaction is successful when all steps work.",
+          "note_de": "Nach 'is' braucht man ein Adjektiv ('successful'). 'successfully' ist ein Adverb und passt zu Verben, zum Beispiel 'works successfully'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What does CRUD stand for?",
+              "options": {
+                "A": "Copy, run, undo and deploy",
+                "B": "Check, repair, update and delete",
+                "C": "Create, read, update and delete",
+                "D": "Connect, request, upload and download"
+              },
+              "answer": "C",
+              "why": "CRUD means create, read, update and delete."
+            },
+            {
+              "q": "What happens at a rollback?",
+              "options": {
+                "A": "All steps of the transaction are saved twice",
+                "B": "The server restarts on its own",
+                "C": "The user gets a new password",
+                "D": "The changes of the transaction are canceled"
+              },
+              "answer": "D",
+              "why": "A rollback puts the data back into the old state."
+            },
+            {
+              "q": "Which HTTP method is normally used to read data?",
+              "options": {
+                "A": "GET",
+                "B": "POST",
+                "C": "PUT",
+                "D": "DELETE"
+              },
+              "answer": "A",
+              "why": "GET asks the server to send data without changing it."
+            },
+            {
+              "q": "A response has the status code 404. What does this mean?",
+              "options": {
+                "A": "The server has a serious internal error",
+                "B": "The requested page was not found",
+                "C": "The user has no network cable",
+                "D": "The request worked perfectly"
+              },
+              "answer": "B",
+              "why": "Status code 404 means not found."
+            },
+            {
+              "q": "Why does a payment use a database transaction?",
+              "options": {
+                "A": "All steps are saved together or not at all",
+                "B": "The screen refreshes automatically",
+                "C": "The SQL code gets shorter",
+                "D": "The customer sees fewer pages"
+              },
+              "answer": "A",
+              "why": "A transaction protects against half-finished work, such as stock changed but no invoice saved."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "query",
+            "endpoint",
+            "status code",
+            "transaction",
+            "rollback",
+            "request",
+            "CRUD"
+          ],
+          "items": [
+            {
+              "text": "The program sends a SQL ___ to the database and gets a list of customers back.",
+              "answer": "query"
+            },
+            {
+              "text": "Create, read, update and delete are the four ___ operations.",
+              "answer": "CRUD"
+            },
+            {
+              "text": "If step two fails, the database does a ___ and the old data stays unchanged.",
+              "answer": "rollback"
+            },
+            {
+              "text": "The address /api/customers/42 is an ___ of the API.",
+              "answer": "endpoint"
+            },
+            {
+              "text": "The server sends the number 200 as a ___ to show that everything worked.",
+              "answer": "status code"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each HTTP method or code with its meaning.",
+          "pairs": [
+            {
+              "left": "GET",
+              "right": "reads data from the server"
+            },
+            {
+              "left": "POST",
+              "right": "creates a new record on the server"
+            },
+            {
+              "left": "DELETE",
+              "right": "removes a record from the server"
+            },
+            {
+              "left": "200",
+              "right": "the request worked"
+            },
+            {
+              "left": "500",
+              "right": "the server has an internal error"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "What happens is that ...",
+            "example": "What happens is that the client sends a request and the server answers with a status code."
+          },
+          {
+            "phrase": "I think the best solution is ...",
+            "example": "I think the best solution is to use a transaction for the payment steps."
+          },
+          {
+            "phrase": "A big plus is ..., but ... can be a problem.",
+            "example": "A big plus is that REST is simple, but too many requests can be a problem."
+          },
+          {
+            "phrase": "My recommendation would be to ...",
+            "example": "My recommendation would be to close the database connection after each query."
+          }
+        ],
+        "questions": [
+          "Why is it important to close a database connection after the work is done?",
+          "What are the advantages and disadvantages of offering data through a REST API?",
+          "How would someone explain the difference between a 404 and a 500 response to a customer?",
+          "In which situations is a database transaction absolutely necessary?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me an example of a GET and a POST request and explain the difference?",
+        "What are the most common HTTP status codes and what do they mean?",
+        "How do I explain a database rollback with an example from a bank?"
+      ],
+      "recap": [
+        "An application connects to a database, sends queries and runs CRUD operations.",
+        "A transaction makes several steps safe, and a rollback cancels them if one step fails.",
+        "HTTP requests have a method, and responses have a status code.",
+        "A REST API offers data at endpoints and uses HTTP methods for the actions."
+      ],
+      "topics": [
+        "Database Access From Applications",
+        "Database Transactions and CRUD Operations",
+        "HTTP Requests and Responses",
+        "REST APIs, Endpoints, and Methods"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie Anwendungen auf Datenbanken zugreifen, was CRUD und Transaktionen bedeuten und wie HTTP-Anfragen, Statuscodes und REST-Endpunkte funktionieren. Eine typische Stolperfalle sind die Präpositionen 'wait for' und 'ask for' sowie 'successful' statt 'successfully'.",
+      "track_tasks": {
+        "FISI": "Explain to a customer what the status code 500 means and what the support team checks first.",
+        "FIAE": "Describe in two sentences how an application reads a customer record through a REST endpoint."
+      },
+      "related": [
+        {
+          "topic": "Database Access From Applications",
+          "keywords": "https://docs.google.com/document/d/1I8MvYZXjkoay2acsPB02HuGvoiDXJIbKKDJBHIWFj4Q/edit",
+          "minilesson": "https://docs.google.com/document/d/1lk9wyJLPwrwItc7sjQ3Sl78ZMffAq6MohKWvRre58Oo/edit",
+          "questions": "https://docs.google.com/document/d/1ABZrg-iSNfc7TidBGQrb3RAJRXFuPpNMBUTOvBp9gLc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0739b0e34b60a5f8ca20af"
+        },
+        {
+          "topic": "Database Transactions and CRUD Operations",
+          "keywords": "https://docs.google.com/document/d/1YGuyxgxWKdM5JMkUxlbqgc5Q3YJ9BYIXUk-GMHV0mtA/edit",
+          "minilesson": "https://docs.google.com/document/d/1OjLubx2cYMwaX4MHkN-JUrtzKxzrlLPvpbobzU-Enwo/edit",
+          "questions": "https://docs.google.com/document/d/1EztI4a8eIdxOT9hXYUfpQeRSaIUTq5tBfMA8fdNaZnw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0739d7e34b60a5f8ca43d9"
+        },
+        {
+          "topic": "HTTP Requests and Responses",
+          "keywords": "https://docs.google.com/document/d/1OotyZpKLBzIyEJzyJngKBHU07oV3s1gIqakoTUHUR3I/edit",
+          "minilesson": "https://docs.google.com/document/d/1YmOU8Vkm1ImnvkpNj1hjTH3DWl4U36jS3xZZZg7PNtI/edit",
+          "questions": "https://docs.google.com/document/d/1rX_zHkZt08EJCnPqGYMlOiHn7jnQJxy55zsGrHp4pcc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0739fe23a22eb4ee03c830"
+        },
+        {
+          "topic": "REST APIs, Endpoints, and Methods",
+          "keywords": "https://docs.google.com/document/d/1VQaZ_REB7ofLzTkn1XNpHRQG2HIvLuPgfcIBYV1xHnU/edit",
+          "minilesson": "https://docs.google.com/document/d/1fnJrHCe57VKgW2nJneaFWLwnkgNiW4BMJCHvBYiKo7g/edit",
+          "questions": "https://docs.google.com/document/d/19GipC59ymnOvvf1ubTyVRB3mSR2nUskZCcnRmteXmhg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073a26050f1aadd81974a1"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "JSON, API Documentation, Secure Coding and Secrets",
+      "title_de": "JSON, API-Dokumentation, sichere Programmierung und Geheimnisschutz",
+      "minutes": 14,
+      "objectives": [
+        "Students can read a simple JSON object and explain why API documentation matters.",
+        "Students can explain input validation, SQL injection and cross-site scripting in simple English.",
+        "Students can name rules for protecting passwords, keys and other secrets in applications."
+      ],
+      "explanation": [
+        "JSON is a text format that APIs often use to send data. It uses pairs of names and values, for example `{\"name\": \"Eva\", \"age\": 31}`. Curly brackets hold an object, and square brackets hold a list. JSON is easy to read for people and easy to process for programs. API documentation describes the endpoints, the required data, the possible answers and the error codes, so other developers can use the API without guessing.",
+        "Secure coding starts with one rule: never trust input. Data from a form, a URL or another system can be wrong or dangerous. Input validation checks the data before the program uses it. The program tests the type, the length and the allowed values. If the data is invalid, the program rejects it and shows a clear error message.",
+        "SQL injection is an attack on the database. The attacker types SQL commands into a form field, and a careless program puts them into its own query. The attacker may then read or change data. The best protection is a prepared statement, where the data is sent separately from the command.",
+        "Cross-site scripting, or XSS, is an attack on the web page. The attacker puts a script into a comment or a profile field. If the application shows this text without escaping it, the script runs in the browser of other users. Developers escape special characters such as the angle brackets before they show user input on a page.",
+        "Secrets are passwords, access keys and tokens. They must never be written into the source code or saved in a public repository. Developers keep them in a secret store or in environment variables and give each key only the rights that it needs. User passwords are stored only as password hashes. If a key is shown by mistake, the team replaces it at once."
+      ],
+      "key_terms": [
+        {
+          "term": "JSON",
+          "de": "JSON (Datenformat)",
+          "definition": "JSON is a simple text format for data with names and values.",
+          "example": "The API sends the order data as JSON."
+        },
+        {
+          "term": "API documentation",
+          "de": "API-Dokumentation",
+          "definition": "API documentation is a description of how to use an API, with endpoints, data and error codes.",
+          "example": "The API documentation lists all endpoints and their parameters."
+        },
+        {
+          "term": "input validation",
+          "de": "Eingabevalidierung",
+          "definition": "Input validation is the check of data before a program accepts and uses it.",
+          "example": "Input validation rejects an email address without an at sign."
+        },
+        {
+          "term": "SQL injection",
+          "de": "SQL-Injection",
+          "definition": "SQL injection is an attack in which someone sends SQL commands through an input field to the database.",
+          "example": "A prepared statement stops a SQL injection in the login form."
+        },
+        {
+          "term": "cross-site scripting",
+          "de": "Cross-Site-Scripting (XSS)",
+          "definition": "Cross-site scripting is an attack in which a harmful script runs in the browser of another user.",
+          "example": "Cross-site scripting can steal the session of a logged-in user."
+        },
+        {
+          "term": "prepared statement",
+          "de": "vorbereitete Anweisung (Prepared Statement)",
+          "definition": "A prepared statement is a SQL command in which the data values are sent separately from the command.",
+          "example": "The developer replaced the string query with a prepared statement."
+        },
+        {
+          "term": "secret",
+          "de": "Geheimnis (geheime Zugangsdaten)",
+          "definition": "A secret is private access information, such as a password, a token or a key.",
+          "example": "The secret must never appear in the source code."
+        },
+        {
+          "term": "password hash",
+          "de": "Passwort-Hash",
+          "definition": "A password hash is a fixed value created from a password in a way that cannot be reversed.",
+          "example": "The database stores only the password hash of each user."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "parse a JSON response",
+          "de": "eine JSON-Antwort einlesen"
+        },
+        {
+          "en": "document an API endpoint",
+          "de": "einen API-Endpunkt dokumentieren"
+        },
+        {
+          "en": "validate user input",
+          "de": "Benutzereingaben validieren"
+        },
+        {
+          "en": "reject invalid data",
+          "de": "ungültige Daten ablehnen"
+        },
+        {
+          "en": "escape special characters",
+          "de": "Sonderzeichen maskieren"
+        },
+        {
+          "en": "use prepared statements",
+          "de": "vorbereitete Anweisungen verwenden"
+        },
+        {
+          "en": "block an injection attack",
+          "de": "einen Injection-Angriff abwehren"
+        },
+        {
+          "en": "hash user passwords",
+          "de": "Benutzerpasswörter hashen"
+        },
+        {
+          "en": "store secrets safely",
+          "de": "Geheimnisse sicher speichern"
+        },
+        {
+          "en": "rotate an access key",
+          "de": "einen Zugriffsschlüssel austauschen"
+        }
+      ],
+      "dialogue": {
+        "setting": "A developer and a security officer review a contact form before release.",
+        "lines": [
+          {
+            "speaker": "Katrin (security officer)",
+            "en": "Let's test the contact form. I type a single quote into the name field.",
+            "de": "Testen wir das Kontaktformular. Ich gebe ein einfaches Anführungszeichen in das Namensfeld ein."
+          },
+          {
+            "speaker": "Ben (developer)",
+            "en": "The page shows a database error. That is a sign of a possible SQL injection.",
+            "de": "Die Seite zeigt einen Datenbankfehler. Das ist ein Hinweis auf eine mögliche SQL-Injection."
+          },
+          {
+            "speaker": "Katrin",
+            "en": "Exactly. Please use prepared statements and validate the input on the server.",
+            "de": "Genau. Bitte verwenden Sie Prepared Statements und validieren Sie die Eingabe auf dem Server."
+          },
+          {
+            "speaker": "Ben",
+            "en": "I will do that. I also see that the form shows the message text without escaping it.",
+            "de": "Mache ich. Mir fällt auch auf, dass das Formular den Nachrichtentext ohne Maskierung anzeigt."
+          },
+          {
+            "speaker": "Katrin",
+            "en": "Right, that allows cross-site scripting. Please escape special characters before you show the text.",
+            "de": "Richtig, das ermöglicht Cross-Site-Scripting. Bitte maskieren Sie Sonderzeichen, bevor Sie den Text anzeigen."
+          },
+          {
+            "speaker": "Ben",
+            "en": "One more question: the API key is still in the code. Is that a problem?",
+            "de": "Noch eine Frage: Der API-Schlüssel steht noch im Code. Ist das ein Problem?"
+          },
+          {
+            "speaker": "Katrin",
+            "en": "Yes, a big one. Move it to an environment variable and rotate the key, because it is in the repository history.",
+            "de": "Ja, ein großes. Verschieben Sie ihn in eine Umgebungsvariable und tauschen Sie den Schlüssel aus, denn er steht im Verlauf des Repositorys."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Passwords must be crypted before saving.",
+          "right": "Passwords must be hashed before saving.",
+          "note_de": "Das Wort 'crypted' gibt es im Englischen nicht. Verschlüsseln heißt 'encrypt'; Passwörter werden aber nicht verschlüsselt, sondern 'gehasht'."
+        },
+        {
+          "wrong": "An attacker can misuse the form for to steal data.",
+          "right": "An attacker can misuse the form to steal data.",
+          "note_de": "Im Deutschen sagt man 'um ... zu'. Im Englischen genügt 'to' oder 'in order to'; 'for to' ist falsch."
+        },
+        {
+          "wrong": "We should not safe keys in the code.",
+          "right": "We should not save keys in the code.",
+          "note_de": "'safe' ist ein Adjektiv (sicher) oder ein Tresor. Das Verb speichern heißt 'save'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is the main idea of input validation?",
+              "options": {
+                "A": "Check the data before using it",
+                "B": "Print all data on the screen",
+                "C": "Copy all data to a second server",
+                "D": "Delete old data every night"
+              },
+              "answer": "A",
+              "why": "Input validation checks type, length and allowed values before the data is used."
+            },
+            {
+              "q": "What is the best protection against SQL injection?",
+              "options": {
+                "A": "A longer password for the admin account",
+                "B": "Prepared statements for all queries",
+                "C": "A faster network connection",
+                "D": "A bigger database server"
+              },
+              "answer": "B",
+              "why": "Prepared statements send the data separately from the SQL command."
+            },
+            {
+              "q": "Where is a database password stored in a safe way?",
+              "options": {
+                "A": "In a comment in the source code",
+                "B": "In a public Git repository",
+                "C": "In a secret store or variable",
+                "D": "On a sticky note on the monitor"
+              },
+              "answer": "C",
+              "why": "Secrets must stay out of the code and out of public places."
+            },
+            {
+              "q": "What does an XSS attack do?",
+              "options": {
+                "A": "It deletes the whole network",
+                "B": "It makes the database much faster",
+                "C": "It cuts the power supply of the main server",
+                "D": "It runs a harmful script for other users"
+              },
+              "answer": "D",
+              "why": "XSS puts a script into a page so that it runs for other users."
+            },
+            {
+              "q": "What does API documentation help developers to do?",
+              "options": {
+                "A": "Use the API correctly",
+                "B": "Hide the API from all users",
+                "C": "Remove all of the status codes",
+                "D": "Skip all tests of the API"
+              },
+              "answer": "A",
+              "why": "It describes endpoints, data and errors clearly."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "JSON",
+            "input validation",
+            "prepared statement",
+            "cross-site scripting",
+            "password hash",
+            "secret",
+            "API documentation"
+          ],
+          "items": [
+            {
+              "text": "The server sends the customer data as ___, a text format with names and values.",
+              "answer": "JSON"
+            },
+            {
+              "text": "Checking the length and type of a form field is part of ___.",
+              "answer": "input validation"
+            },
+            {
+              "text": "A ___ keeps the data of a user apart from the SQL command.",
+              "answer": "prepared statement"
+            },
+            {
+              "text": "The database stores only a ___ and not the real password.",
+              "answer": "password hash"
+            },
+            {
+              "text": "An API key is a ___ and must not be in the source code.",
+              "answer": "secret"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "Data from a web form can always be trusted.",
+              "answer": false,
+              "why": "Users can type wrong or dangerous data, so it must be validated."
+            },
+            {
+              "text": "Escaping special characters helps to stop cross-site scripting.",
+              "answer": true,
+              "why": "The browser then shows the characters as text and does not run them."
+            },
+            {
+              "text": "A developer may save an access key in a public repository.",
+              "answer": false,
+              "why": "Everybody could read and misuse the key."
+            },
+            {
+              "text": "JSON uses pairs of names and values.",
+              "answer": true,
+              "why": "For example, the name is 'age' and the value is 31."
+            },
+            {
+              "text": "If a secret is shown by mistake, nothing needs to be done.",
+              "answer": false,
+              "why": "The team should replace the secret at once."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The risk is that ...",
+            "example": "The risk is that an attacker can read the whole customer table."
+          },
+          {
+            "phrase": "I am convinced that ... is necessary because ...",
+            "example": "I am convinced that input validation is necessary because users make mistakes."
+          },
+          {
+            "phrase": "The advantage of ... is that ..., but it takes ...",
+            "example": "The advantage of prepared statements is that they are safe, but they take a little more work."
+          },
+          {
+            "phrase": "We should make sure that ...",
+            "example": "We should make sure that no password appears in the repository."
+          }
+        ],
+        "questions": [
+          "Why is it dangerous to trust everything that users type into a form?",
+          "What are the advantages and disadvantages of storing secrets in environment variables?",
+          "How should a team react when a developer pushes a password to a public repository?",
+          "Which security topic should every beginner learn first, and why?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show a short example of a JSON object for a customer with an address?",
+        "How do I explain SQL injection to a person without IT knowledge?",
+        "What should a good error message for invalid input say?"
+      ],
+      "recap": [
+        "JSON carries data between systems, and API documentation explains how to use it.",
+        "Input validation checks all data before it is used.",
+        "Prepared statements stop SQL injection and escaping stops cross-site scripting.",
+        "Secrets belong in a secret store or variable, and passwords are saved only as hashes."
+      ],
+      "topics": [
+        "JSON and API Documentation",
+        "Input Validation and Secure Coding",
+        "SQL Injection and Cross-Site Scripting",
+        "Credential and Secrets Protection"
+      ],
+      "summary_de": "Du lernst, JSON-Daten und API-Dokumentation zu lesen, Eingaben zu validieren und Angriffe wie SQL-Injection und Cross-Site-Scripting zu erklären sowie Passwörter und Schlüssel zu schützen. Eine typische Stolperfalle sind 'save' und 'safe' sowie das nicht existierende Wort 'crypted'.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why an access key must never be saved in a public repository and where it should be stored.",
+        "FIAE": "Describe in two sentences how a prepared statement protects a login query from SQL injection."
+      },
+      "related": [
+        {
+          "topic": "JSON and API Documentation",
+          "keywords": "https://docs.google.com/document/d/10r7lHxvO052kGp1bNEy9PFV12aiQ8pllkRZN6OJX6RQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1G2t61LOIfxCuEjkd0AJXhLvgiN1PAZiCeV45q3Kdg5c/edit",
+          "questions": "https://docs.google.com/document/d/1oPkVIJw745_U1GEHmXXiqHvKJB4fCh6317IRJe57Wbs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073a4e62d62f85b891a01f"
+        },
+        {
+          "topic": "Input Validation and Secure Coding",
+          "keywords": "https://docs.google.com/document/d/10JSRSNDbWD_pq7F6k_kTcP-lkB5-0mPIyMrrZErM4k4/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZHuUFpIZj12NmC5yL1QBb_l8-9GT2Ov_3NeLEc4efBw/edit",
+          "questions": "https://docs.google.com/document/d/1jLInVOS-alWcNlEMDXsr_qDttRPoeWMMyTlvvbtxfzo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073a751d4128231cff1040"
+        },
+        {
+          "topic": "SQL Injection and Cross-Site Scripting",
+          "keywords": "https://docs.google.com/document/d/1Qvt8hRLt9z4UhmuYD-JzFtnEb_bnXt7aPgGtCuU2m40/edit",
+          "minilesson": "https://docs.google.com/document/d/1gJ4Hwn7392z-Lpo0MrFSQvE3BGBJyDFr_oQl3BfRqPU/edit",
+          "questions": "https://docs.google.com/document/d/1lkvZ0McvxTs2-VSMfkExW54aSKX7BK9FZIbEtrXzFVs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073a9bbb6d6ca5fea1fd93"
+        },
+        {
+          "topic": "Credential and Secrets Protection",
+          "keywords": "https://docs.google.com/document/d/1GJ5-jiBIYXV7EBLgpjNt35sufHImOZd3IDWhu3e4_T8/edit",
+          "minilesson": "https://docs.google.com/document/d/1RRK99Qn75rRZO_S9KR0YHMT9L8rotPb--N3ZpGfVRwc/edit",
+          "questions": "https://docs.google.com/document/d/1H6SVGBMeIVAyN3YK8-b_VgJJQ8ZZ1rOiucl0eHWd0V4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073ac278d1e7c53352cd33"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Software Testing: Test Cases, Test Levels, Coverage and TDD",
+      "title_de": "Softwaretest: Testfälle, Teststufen, Testabdeckung und TDD",
+      "minutes": 14,
+      "objectives": [
+        "Students can write a simple test case with an expected and an actual result.",
+        "Students can explain equivalence classes and boundary values with a number example.",
+        "Students can name four test levels and explain code coverage and test-driven development."
+      ],
+      "explanation": [
+        "A test case checks one behavior of the software. It has a starting situation, an input, an expected result and, after the test, an actual result. If the actual result is the same as the expected result, the test passes. If not, the test fails and the team looks for the reason. For example: input 'quantity = 3', expected result 'total = 3 times the price'.",
+        "We cannot test every possible input. Equivalence classes help: we group inputs that the program should treat in the same way and test one value from each group. Boundary values are the values at the edge of a group, where errors are common. Imagine a field for the age of a customer that accepts 18 to 99. Valid values are tested at 18 and 99, and invalid values at 17 and 100.",
+        "Tests exist on several levels. A unit test checks one small part, such as a method. An integration test checks that several parts work together, for example the application and the database. A system test checks the whole application in a realistic environment. An acceptance test is done with or for the customer to decide if the software can go live.",
+        "Code coverage shows how much of the code runs during the tests, for example 80 percent. It is a useful number, but it does not prove that the tests are good. A test can run a line of code and still check nothing. Teams use coverage to find parts without any tests.",
+        "Test-driven development, or TDD, changes the order of work. First, the developer writes a failing test. Then he or she writes just enough code to make it pass. At the end, the code is cleaned up and the tests run again. TDD leads to small methods and a good set of tests from the start."
+      ],
+      "key_terms": [
+        {
+          "term": "test case",
+          "de": "Testfall",
+          "definition": "A test case is a description of an input and the result that the software should give.",
+          "example": "The test case checks the discount for an order of exactly 50 euros."
+        },
+        {
+          "term": "equivalence class",
+          "de": "Äquivalenzklasse",
+          "definition": "An equivalence class is a group of inputs that the program should handle in the same way.",
+          "example": "Ages from 18 to 99 form one equivalence class."
+        },
+        {
+          "term": "boundary value",
+          "de": "Grenzwert",
+          "definition": "A boundary value is a value at the edge of an equivalence class, where errors often happen.",
+          "example": "The tester checks the boundary values 17, 18, 99 and 100."
+        },
+        {
+          "term": "unit test",
+          "de": "Unit-Test (Komponententest)",
+          "definition": "A unit test checks one small part of the code, such as one method.",
+          "example": "The unit test checks that the tax method rounds correctly."
+        },
+        {
+          "term": "integration test",
+          "de": "Integrationstest",
+          "definition": "An integration test checks that several parts of the software work together correctly.",
+          "example": "The integration test saves an order and reads it back from the database."
+        },
+        {
+          "term": "system test",
+          "de": "Systemtest",
+          "definition": "A system test checks the complete application in an environment like the live system.",
+          "example": "The system test runs through the whole order process in the browser."
+        },
+        {
+          "term": "acceptance test",
+          "de": "Abnahmetest",
+          "definition": "An acceptance test shows whether the software meets the needs of the customer.",
+          "example": "The customer signs after the acceptance test is passed."
+        },
+        {
+          "term": "code coverage",
+          "de": "Codeabdeckung",
+          "definition": "Code coverage is the percentage of code lines that run during the tests.",
+          "example": "The code coverage of the payment module is 85 percent."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write a test case",
+          "de": "einen Testfall schreiben"
+        },
+        {
+          "en": "compare expected and actual results",
+          "de": "erwartete und tatsächliche Ergebnisse vergleichen"
+        },
+        {
+          "en": "choose a boundary value",
+          "de": "einen Grenzwert auswählen"
+        },
+        {
+          "en": "test every equivalence class",
+          "de": "jede Äquivalenzklasse testen"
+        },
+        {
+          "en": "run all unit tests",
+          "de": "alle Unit-Tests ausführen"
+        },
+        {
+          "en": "run an integration test",
+          "de": "einen Integrationstest durchführen"
+        },
+        {
+          "en": "get customer acceptance",
+          "de": "die Abnahme durch den Kunden erhalten"
+        },
+        {
+          "en": "measure the code coverage",
+          "de": "die Codeabdeckung messen"
+        },
+        {
+          "en": "write the test first",
+          "de": "zuerst den Test schreiben"
+        },
+        {
+          "en": "fix a failing test",
+          "de": "einen fehlschlagenden Test reparieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "A tester and a developer plan test cases for an age field.",
+        "lines": [
+          {
+            "speaker": "Julia (tester)",
+            "en": "The age field accepts values from 18 to 99. Which values should we test?",
+            "de": "Das Altersfeld akzeptiert Werte von 18 bis 99. Welche Werte sollten wir testen?"
+          },
+          {
+            "speaker": "Max (developer)",
+            "en": "One normal value, for example 40, and then the boundary values 17, 18, 99 and 100.",
+            "de": "Einen normalen Wert, zum Beispiel 40, und dann die Grenzwerte 17, 18, 99 und 100."
+          },
+          {
+            "speaker": "Julia",
+            "en": "Good. For 17 the expected result is an error message.",
+            "de": "Gut. Bei 17 ist das erwartete Ergebnis eine Fehlermeldung."
+          },
+          {
+            "speaker": "Max",
+            "en": "I wrote the test first. It fails, as expected, because the method does not exist yet.",
+            "de": "Ich habe den Test zuerst geschrieben. Er schlägt erwartungsgemäß fehl, weil die Methode noch nicht existiert."
+          },
+          {
+            "speaker": "Julia",
+            "en": "Now implement the check, and then run all unit tests again.",
+            "de": "Implementieren Sie jetzt die Prüfung und führen Sie dann alle Unit-Tests noch einmal aus."
+          },
+          {
+            "speaker": "Max",
+            "en": "All tests are green. The code coverage is now 90 percent.",
+            "de": "Alle Tests sind grün. Die Codeabdeckung liegt jetzt bei 90 Prozent."
+          },
+          {
+            "speaker": "Julia",
+            "en": "Great. Tomorrow we do the integration test with the database, and on Friday the customer does the acceptance test.",
+            "de": "Sehr gut. Morgen machen wir den Integrationstest mit der Datenbank, und am Freitag führt der Kunde den Abnahmetest durch."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I made a test and it is green.",
+          "right": "I ran a test and it is green.",
+          "note_de": "Im Deutschen 'macht' man einen Test, im Englischen 'runs' oder 'performs' man ihn. 'make a test' klingt falsch."
+        },
+        {
+          "wrong": "Eventually the input is wrong, so the test can fail.",
+          "right": "Possibly the input is wrong, so the test can fail.",
+          "note_de": "Falscher Freund: 'eventually' heißt schließlich, irgendwann, nicht eventuell. Für eventuell sagt man 'possibly' oder 'perhaps'."
+        },
+        {
+          "wrong": "How much tests do we have for this module?",
+          "right": "How many tests do we have for this module?",
+          "note_de": "'tests' ist zählbar, deshalb heißt es 'how many'. 'how much' steht bei nicht zählbaren Wörtern."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is the expected result in a test case?",
+              "options": {
+                "A": "The result that the program really gives",
+                "B": "The result that the software should give",
+                "C": "The time that the test needs to run",
+                "D": "The name of the person who wrote the code"
+              },
+              "answer": "B",
+              "why": "The expected result is the correct result according to the requirement."
+            },
+            {
+              "q": "A field accepts ages from 18 to 99. Which value is a boundary value?",
+              "options": {
+                "A": "The age 40",
+                "B": "The number 55",
+                "C": "The upper limit 99",
+                "D": "The age 72 years"
+              },
+              "answer": "C",
+              "why": "99 is at the upper edge of the valid range."
+            },
+            {
+              "q": "Which test checks that the application and the database work together?",
+              "options": {
+                "A": "A unit test of one method",
+                "B": "A system test of the screen",
+                "C": "An integration test",
+                "D": "A test of the keyboard"
+              },
+              "answer": "C",
+              "why": "An integration test checks the cooperation of several parts."
+            },
+            {
+              "q": "What does 90 percent code coverage tell us?",
+              "options": {
+                "A": "The program has no hidden errors",
+                "B": "The tests were written by customers",
+                "C": "The customer accepted the software",
+                "D": "Ninety percent of the code is run"
+              },
+              "answer": "D",
+              "why": "Coverage shows how much code runs during tests, not how good the tests are."
+            },
+            {
+              "q": "What is the first step in test-driven development?",
+              "options": {
+                "A": "Write a test that fails",
+                "B": "Deploy the new version to users",
+                "C": "Delete all old tests",
+                "D": "Draw a class diagram"
+              },
+              "answer": "A",
+              "why": "In TDD, the developer first writes a failing test and then the code."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "test case",
+            "equivalence class",
+            "boundary value",
+            "unit test",
+            "integration test",
+            "system test",
+            "acceptance test"
+          ],
+          "items": [
+            {
+              "text": "A ___ describes the input and the expected result of one check.",
+              "answer": "test case"
+            },
+            {
+              "text": "The values 18 to 99 form one ___ for the age field.",
+              "answer": "equivalence class"
+            },
+            {
+              "text": "The number 100 is a ___ because it is just outside the valid range.",
+              "answer": "boundary value"
+            },
+            {
+              "text": "A ___ checks only one small method, for example a tax calculation.",
+              "answer": "unit test"
+            },
+            {
+              "text": "The customer signs the contract after the ___ is passed.",
+              "answer": "acceptance test"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "If the actual result is different from the expected result, the test fails.",
+              "answer": true,
+              "why": "A difference shows that the software does not behave as required."
+            },
+            {
+              "text": "We should test every possible input value.",
+              "answer": false,
+              "why": "That is impossible, so we test one value from each equivalence class."
+            },
+            {
+              "text": "A system test checks the complete application.",
+              "answer": true,
+              "why": "It tests the whole system in a realistic environment."
+            },
+            {
+              "text": "100 percent code coverage proves that the software has no bugs.",
+              "answer": false,
+              "why": "A test can run code without checking the result well."
+            },
+            {
+              "text": "In TDD, the developer writes the code before the test.",
+              "answer": false,
+              "why": "In TDD, the test comes first."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The purpose of this test is to ...",
+            "example": "The purpose of this test is to check the upper limit of the age field."
+          },
+          {
+            "phrase": "I believe we need more tests for ...",
+            "example": "I believe we need more tests for the payment module."
+          },
+          {
+            "phrase": "The benefit of ... is ..., but it can also ...",
+            "example": "The benefit of automated coverage reports is speed, but they can also give a false feeling of safety."
+          },
+          {
+            "phrase": "I would suggest starting with ...",
+            "example": "I would suggest starting with the unit tests for the tax method."
+          }
+        ],
+        "questions": [
+          "Why do testers use boundary values instead of random numbers?",
+          "What are the advantages and disadvantages of test-driven development?",
+          "Is a high code coverage always a sign of good quality? Why or why not?",
+          "Who should do the acceptance test: the developers, the customer or both?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me test cases with boundary values for a password length of 8 to 20 characters?",
+        "What is the difference between an integration test and a system test with an example?",
+        "How do I explain code coverage to a manager in simple English?"
+      ],
+      "recap": [
+        "A test case compares the expected result with the actual result.",
+        "Equivalence classes and boundary values reduce the number of tests.",
+        "Unit, integration, system and acceptance tests check software on different levels.",
+        "Code coverage shows which code runs, and TDD starts with a failing test."
+      ],
+      "topics": [
+        "Test Cases and Expected Versus Actual Results",
+        "Equivalence Classes and Boundary Values",
+        "Unit, Integration, System, and Acceptance Tests",
+        "Code Coverage and Test-Driven Development"
+      ],
+      "summary_de": "In dieser Lektion lernst du, Testfälle mit erwarteten und tatsächlichen Ergebnissen zu schreiben, Äquivalenzklassen und Grenzwerte zu nutzen, die vier Teststufen zu unterscheiden sowie Codeabdeckung und TDD zu erklären. Eine typische Stolperfalle ist der falsche Freund 'eventually' und das Verb 'run' statt 'make' bei Tests.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how you would test a new login page for a company portal, including one boundary value.",
+        "FIAE": "Describe in two sentences a unit test for a method that calculates a discount."
+      },
+      "related": [
+        {
+          "topic": "Test Cases and Expected Versus Actual Results",
+          "keywords": "https://docs.google.com/document/d/1cpX8GW8kusltcRbcZbadASvlqCsq6pfiuTvsrFIgY9c/edit",
+          "minilesson": "https://docs.google.com/document/d/12n-Z7Y_Yw5aCfjnkPgR22fyKWsVhndyUAXm3I3RsyMI/edit",
+          "questions": "https://docs.google.com/document/d/1naINuE5_LQt3_wIfEX3r6iBpqIWvLf-gcozZZmFCcck/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073aea62d62f85b892557c"
+        },
+        {
+          "topic": "Equivalence Classes and Boundary Values",
+          "keywords": "https://docs.google.com/document/d/1YKG_KWr_u2c9wQVU_kLkn9G5ZmOfinrLB4OFVMPPf5s/edit",
+          "minilesson": "https://docs.google.com/document/d/17pO3j7HvyyChEnUyeNtHnb44vZPjOxbyxuqVEw-URB4/edit",
+          "questions": "https://docs.google.com/document/d/1QSLqief05OdzTd9iIYOppTbUzJqNOU0w-pH14IZWGx4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073b111d4128231cffce59"
+        },
+        {
+          "topic": "Unit, Integration, System, and Acceptance Tests",
+          "keywords": "https://docs.google.com/document/d/1f43VXHtBUR4IhnMPg4Dz-pLM0siGpT_rLWc4Ewz-7xE/edit",
+          "minilesson": "https://docs.google.com/document/d/1Kj_A7bF7DhT2dZYS6GoBRSr6YI4l0OYmEQi6FcPbRGE/edit",
+          "questions": "https://docs.google.com/document/d/11EPiiNMkmYe5YngT-r2t5vFUO-GcGdeS7xJcJ0V_bA4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073b3c78d1e7c53353608f"
+        },
+        {
+          "topic": "Code Coverage and Test-Driven Development",
+          "keywords": "https://docs.google.com/document/d/17YsCh3Ok0irProwivFaAEYYmWcyq82Bcb93pHB2HHws/edit",
+          "minilesson": "https://docs.google.com/document/d/12SmLMn7N3B9snI5BXhAnEobWeuR6999Kvzc5uCH8BP8/edit",
+          "questions": "https://docs.google.com/document/d/13AZ2ModqXfIBfL6QsvPlP5vZAmwB19c-qPRyZcWc2TQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073b63e34b60a5f8cc05a1"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Regression Tests, Debugging, Bug Reports and AI Coding Assistants",
+      "title_de": "Regressionstests, Fehlersuche, Fehlerberichte und KI-Programmierassistenten",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain why teams run regression tests and automate them.",
+        "Students can describe an exception, read a stack trace and write a clear bug report with reproduction steps.",
+        "Students can write a simple prompt for an AI coding assistant."
+      ],
+      "explanation": [
+        "When developers change code, they can break something that worked before. A regression test checks that old functions still work after a change. Running the same tests by hand every time is slow and boring, so teams use test automation. A tool runs the tests at the push of a button or after every commit. In a team, one failing automatic test can save hours of customer complaints.",
+        "Programs sometimes meet problems at runtime. An exception is a special event that shows that something went wrong, for example a missing file or a division by zero. The program can catch an exception and react in a safe way, for example with a clear message to the user. If nobody catches it, the program often stops with an error and prints a stack trace, a list of the places in the code where the problem happened.",
+        "Debugging is the search for the cause of an error. A developer reads the error message and the stack trace first. Then he or she uses a debugger, a tool that stops the program at a breakpoint and lets the developer go through the code line by line. At each step, the developer looks at the values of the variables and finds the first line where the result is wrong.",
+        "A good bug report helps the developer to fix the problem quickly. It has a short title, the software version, the steps to reproduce the bug, the expected result and the actual result. Reproduction steps must be so clear that another person can repeat the problem. A report like 'It doesn't work' is not helpful. A report like 'Click Save with an empty name field: the page shows error 500' is much better.",
+        "AI coding assistants can suggest code, explain errors and write tests. A prompt is the text that tells the assistant what to do. A good prompt names the programming language, the goal, the input and the expected output, and gives some context. For example: 'Write a Python function that checks if an email address has an at sign and a dot. Add three unit tests.' The developer must always check the answer."
+      ],
+      "key_terms": [
+        {
+          "term": "regression test",
+          "de": "Regressionstest",
+          "definition": "A regression test checks that functions that worked before still work after a change.",
+          "example": "The regression test found that the login broke after the update."
+        },
+        {
+          "term": "test automation",
+          "de": "Testautomatisierung",
+          "definition": "Test automation means that a tool runs tests without manual work.",
+          "example": "Test automation runs the whole test suite every night."
+        },
+        {
+          "term": "exception",
+          "de": "Ausnahme (Exception)",
+          "definition": "An exception is a special event in a program that signals a problem at runtime.",
+          "example": "The program throws an exception when the file is missing."
+        },
+        {
+          "term": "stack trace",
+          "de": "Stacktrace (Aufrufliste)",
+          "definition": "A stack trace is a list of the code places that were active when an error happened.",
+          "example": "The stack trace shows the error in line 42 of the order module."
+        },
+        {
+          "term": "debugger",
+          "de": "Debugger",
+          "definition": "A debugger is a tool that lets a developer stop a program and look at its state step by step.",
+          "example": "She used the debugger to check the value of the total."
+        },
+        {
+          "term": "breakpoint",
+          "de": "Haltepunkt (Breakpoint)",
+          "definition": "A breakpoint is a marked line where the debugger stops the program.",
+          "example": "He set a breakpoint in the first line of the method."
+        },
+        {
+          "term": "bug report",
+          "de": "Fehlerbericht (Bug-Report)",
+          "definition": "A bug report is a written description of a problem in the software.",
+          "example": "The tester wrote a bug report with a screenshot."
+        },
+        {
+          "term": "prompt",
+          "de": "Prompt (Eingabeaufforderung an die KI)",
+          "definition": "A prompt is the text that a person writes to tell an AI assistant what to do.",
+          "example": "The developer wrote a short prompt for a function with a clear example."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "run the regression suite",
+          "de": "die Regressionstests ausführen"
+        },
+        {
+          "en": "automate repeated tests",
+          "de": "wiederkehrende Tests automatisieren"
+        },
+        {
+          "en": "catch an exception",
+          "de": "eine Exception abfangen"
+        },
+        {
+          "en": "read the stack trace",
+          "de": "den Stacktrace lesen"
+        },
+        {
+          "en": "set a breakpoint",
+          "de": "einen Haltepunkt setzen"
+        },
+        {
+          "en": "step through the code",
+          "de": "den Code schrittweise durchlaufen"
+        },
+        {
+          "en": "report a reproducible bug",
+          "de": "einen reproduzierbaren Fehler melden"
+        },
+        {
+          "en": "list the reproduction steps",
+          "de": "die Schritte zur Reproduktion auflisten"
+        },
+        {
+          "en": "write a clear prompt",
+          "de": "einen klaren Prompt schreiben"
+        },
+        {
+          "en": "give the AI context",
+          "de": "der KI Kontext geben"
+        }
+      ],
+      "dialogue": {
+        "setting": "A tester reports a bug to a developer, who uses a debugger.",
+        "lines": [
+          {
+            "speaker": "Tom (tester)",
+            "en": "I found a bug after the last update. The invoice page shows error 500.",
+            "de": "Ich habe nach dem letzten Update einen Fehler gefunden. Die Rechnungsseite zeigt Fehler 500."
+          },
+          {
+            "speaker": "Eva (developer)",
+            "en": "Can you reproduce it? Please list the reproduction steps.",
+            "de": "Können Sie ihn reproduzieren? Bitte listen Sie die Schritte zur Reproduktion auf."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Yes. Step one: open an order without a delivery address. Step two: click Create Invoice.",
+            "de": "Ja. Schritt eins: eine Bestellung ohne Lieferadresse öffnen. Schritt zwei: auf Rechnung erstellen klicken."
+          },
+          {
+            "speaker": "Eva",
+            "en": "Thank you. I set a breakpoint and step through the code. The stack trace shows a null value.",
+            "de": "Danke. Ich setze einen Haltepunkt und gehe den Code schrittweise durch. Der Stacktrace zeigt einen Null-Wert."
+          },
+          {
+            "speaker": "Tom",
+            "en": "So the program does not catch the exception for the missing address?",
+            "de": "Das Programm fängt die Exception für die fehlende Adresse also nicht ab?"
+          },
+          {
+            "speaker": "Eva",
+            "en": "Correct. I fixed it and asked the AI assistant to write a test for it. I will check the test carefully.",
+            "de": "Richtig. Ich habe den Fehler behoben und den KI-Assistenten gebeten, einen Test dafür zu schreiben. Ich prüfe den Test sorgfältig."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Please add it to the regression suite, so the bug does not come back.",
+            "de": "Bitte nehmen Sie ihn in die Regressionstests auf, damit der Fehler nicht zurückkommt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The program crashes by the start.",
+          "right": "The program crashes at startup.",
+          "note_de": "Im Englischen sagt man 'at startup' oder 'at start', nicht 'by the start'. Die deutsche Präposition 'beim' wird hier mit 'at' übersetzt."
+        },
+        {
+          "wrong": "I can not reproduce the bug at my computer.",
+          "right": "I cannot reproduce the bug on my computer.",
+          "note_de": "Auf einem Computer heißt 'on a computer', nicht 'at'. Außerdem schreibt man 'cannot' zusammen."
+        },
+        {
+          "wrong": "Please make me a function for dates.",
+          "right": "Please write a function for dates for me.",
+          "note_de": "'make me' klingt wie 'zwingen' oder 'machen aus mir'. Für Code sagt man 'write', 'create' oder 'generate'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is the purpose of a regression test?",
+              "options": {
+                "A": "Check that old functions still work",
+                "B": "Draw the first design of the software",
+                "C": "Count the lines of the source code",
+                "D": "Teach new employees the program"
+              },
+              "answer": "A",
+              "why": "A regression test finds problems that a change has caused in old functions."
+            },
+            {
+              "q": "What does a debugger allow a developer to do?",
+              "options": {
+                "A": "Write the whole user manual faster",
+                "B": "Stop the program and look at values",
+                "C": "Send all bug reports to the customer",
+                "D": "Create a new table in the database"
+              },
+              "answer": "B",
+              "why": "A debugger stops the program at a breakpoint and shows the variable values."
+            },
+            {
+              "q": "Which bug report is the most useful?",
+              "options": {
+                "A": "It does not work, so please fix it.",
+                "B": "The new page is not good at all.",
+                "C": "Click Save with an empty name: error 500.",
+                "D": "Maybe something is wrong with the page."
+              },
+              "answer": "C",
+              "why": "It gives clear steps and the actual result."
+            },
+            {
+              "q": "What does a stack trace show?",
+              "options": {
+                "A": "The code places that led to an error",
+                "B": "The list of all the users in the system",
+                "C": "The price of the software license",
+                "D": "The colors of the user interface"
+              },
+              "answer": "A",
+              "why": "A stack trace lists the code locations that were active at the error."
+            },
+            {
+              "q": "What belongs in a good prompt for an AI coding assistant?",
+              "options": {
+                "A": "Only the single word 'code'",
+                "B": "A private password of the company",
+                "C": "The name of the best developer",
+                "D": "The language and the goal"
+              },
+              "answer": "D",
+              "why": "A clear prompt names the language, the goal and the expected result."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "regression test",
+            "test automation",
+            "exception",
+            "stack trace",
+            "debugger",
+            "breakpoint",
+            "prompt"
+          ],
+          "items": [
+            {
+              "text": "A tool runs all tests every night. This is called ___.",
+              "answer": "test automation"
+            },
+            {
+              "text": "The program throws an ___ when the file is missing.",
+              "answer": "exception"
+            },
+            {
+              "text": "The ___ shows the line where the error happened and the methods before it.",
+              "answer": "stack trace"
+            },
+            {
+              "text": "He set a ___ in line 42, and the program stopped there.",
+              "answer": "breakpoint"
+            },
+            {
+              "text": "A ___ checks that the login still works after the update.",
+              "answer": "regression test"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a bug fix in the correct order.",
+          "steps_in_order": [
+            "The tester writes a bug report with reproduction steps.",
+            "The developer repeats the problem on a computer.",
+            "The developer uses the debugger to find the faulty line.",
+            "The developer fixes the code and adds a test.",
+            "The regression suite runs again before the release."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The first thing I would do is ...",
+            "example": "The first thing I would do is read the stack trace."
+          },
+          {
+            "phrase": "In my experience, ... helps because ...",
+            "example": "In my experience, a clear bug report helps because it saves questions."
+          },
+          {
+            "phrase": "A drawback of ... is that ..., but ...",
+            "example": "A drawback of automation is the setup time, but it pays off later."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend checking every AI answer with a unit test."
+          }
+        ],
+        "questions": [
+          "What information should every bug report contain, and why?",
+          "What are the advantages and disadvantages of using an AI coding assistant for a beginner?",
+          "How can a team decide which tests should be automated first?",
+          "What would be a good way to ask an AI assistant for help without sharing company secrets?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a template for a bug report in English?",
+        "How do I read a Java or Python stack trace step by step?",
+        "What is a good prompt to ask an AI assistant to explain an error message?"
+      ],
+      "recap": [
+        "Regression tests check old functions after each change, and automation makes them fast.",
+        "An exception signals a runtime problem, and a stack trace shows where it happened.",
+        "A debugger with breakpoints helps to find the cause, and a bug report needs clear reproduction steps.",
+        "A good prompt gives language, goal and context, and the developer always checks the result."
+      ],
+      "topics": [
+        "Regression Testing and Automation",
+        "Errors, Exceptions, and Debugging",
+        "Bug Reports and Reproduction Steps",
+        "AI Coding Assistants and Prompts"
+      ],
+      "summary_de": "Du lernst, warum Regressionstests und Testautomatisierung wichtig sind, wie Exceptions, Stacktraces und Debugger bei der Fehlersuche helfen, wie ein guter Fehlerbericht aussieht und wie man klare Prompts für KI-Assistenten schreibt. Eine typische Stolperfalle sind die Präpositionen 'at startup' und 'on my computer'.",
+      "track_tasks": {
+        "FISI": "Write a short bug report for a server that does not start after an update, with two reproduction steps.",
+        "FIAE": "Describe in two sentences how you would use a breakpoint to find the cause of a wrong total price."
+      },
+      "related": [
+        {
+          "topic": "Regression Testing and Automation",
+          "keywords": "https://docs.google.com/document/d/1sUNbKyYJDDABdi60Y5nuQy5H1nl9FcBuzkxZpUwgKKU/edit",
+          "minilesson": "https://docs.google.com/document/d/1DRGOCM6tR2Lt8CmrjQnj6c4ANOLHfiivDvygt-xI2Ao/edit",
+          "questions": "https://docs.google.com/document/d/1L-nP2arUtK1rUJV-I7ODLeE897W9gzYyDKzi1LvVxlY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073b8b050f1aadd81b1917"
+        },
+        {
+          "topic": "Errors, Exceptions, and Debugging",
+          "keywords": "https://docs.google.com/document/d/1KhDC0ZnDWeEW3pC2ERvL7z6KkBlgC2fXr3Pbl-56kEY/edit",
+          "minilesson": "https://docs.google.com/document/d/1NE251D4D-_2dC_dfw7OHNsNvMMU9SViiEQr7PWaPv24/edit",
+          "questions": "https://docs.google.com/document/d/195AldL67aE_3I5Q7XhVtxej-rIfNodMzDG_3uDyfzDU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073bb2050f1aadd81b3dc5"
+        },
+        {
+          "topic": "Bug Reports and Reproduction Steps",
+          "keywords": "https://docs.google.com/document/d/18yKg8bafbTX3YfZ9r6AQ8Y72rU7XK6FQxk93qw8HJv0/edit",
+          "minilesson": "https://docs.google.com/document/d/1yPj_XBGqCL4xO2zGvFw6Dv3jOLqzD_Lgr7fpLXm7kVE/edit",
+          "questions": "https://docs.google.com/document/d/1MoXFH1-UE93V9VnTJhlv0OGtxfIqxAgcbgwCjaZGgB0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073bd878d1e7c5335421a8"
+        },
+        {
+          "topic": "AI Coding Assistants and Prompts",
+          "keywords": "https://docs.google.com/document/d/1EkT8xiGsbTqEfAQ-4WawHhtjmaZqCJIj7uMJJEOxm4w/edit",
+          "minilesson": "https://docs.google.com/document/d/1XT28uNpdTCoct3_Dpx8QPyxqqEIUsG_3fuCPSGjO2ZE/edit",
+          "questions": "https://docs.google.com/document/d/1LCIDStLtCgB--Fq5o2vvPKcNatZ_8yJnOSws9jj1TFA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073bff987d6c31293721ab"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Checking AI Code, Builds and Deployment, Reporting and Test Doubles",
+      "title_de": "KI-Code prüfen, Build und Deployment, Berichten und Testattrappen",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain how to test and review code that an AI assistant has written.",
+        "Students can describe a build process and the basic steps of a deployment.",
+        "Students can explain test doubles and report on code, a defect or a test result in clear English."
+      ],
+      "explanation": [
+        "AI-generated code can look correct and still contain mistakes. An AI assistant sometimes invents functions or libraries that do not exist. This is called a hallucination. A developer must read the code, run it and write tests for it. The developer also checks the security: the code must not contain secrets, and it must validate input. The developer, not the AI, is responsible for the result.",
+        "A build turns the source code into a program that can run. The build tool compiles the code, runs the tests and creates a package, called a build artifact. If a test fails, the build stops. Many teams run the build automatically after every push, so errors appear in minutes, not weeks.",
+        "Deployment means to install the new version on a server. First the team deploys to a staging environment, a copy of the live system for the last checks. If everything works, the team deploys to the live system. Good teams keep a short list of release notes and know how to go back to the old version if there is a problem.",
+        "Developers must often explain things to other people. To explain code, say what it does, which input it takes and what it returns. To explain a defect, say what you expected, what really happened, and how many users are affected. To explain test results, give the number of passed and failed tests and the next step. Short, factual sentences work best.",
+        "Some tests cannot use the real database or a real email service. A test double replaces a real part in a test. A stub gives fixed answers, for example a fixed price list. A mock also checks how it was used, for example that the method 'send email' was called exactly once. With test doubles, unit tests are fast and do not depend on other systems."
+      ],
+      "key_terms": [
+        {
+          "term": "hallucination",
+          "de": "Halluzination (erfundene KI-Antwort)",
+          "definition": "A hallucination is an answer of an AI that sounds correct but contains invented or wrong facts.",
+          "example": "The AI suggested a library function that does not exist, which is a typical hallucination."
+        },
+        {
+          "term": "build",
+          "de": "Build (Erstellungsprozess)",
+          "definition": "A build is the process that compiles the code, runs tests and creates a package.",
+          "example": "The build failed because one unit test did not pass."
+        },
+        {
+          "term": "artifact",
+          "de": "Artefakt (Build-Ergebnis)",
+          "definition": "An artifact is a file or package that the build creates, such as a program file.",
+          "example": "The build creates an artifact that the team installs on the server."
+        },
+        {
+          "term": "deployment",
+          "de": "Bereitstellung (Deployment)",
+          "definition": "Deployment is the installation of a new software version on a server.",
+          "example": "The deployment to the live system starts at six in the evening."
+        },
+        {
+          "term": "staging environment",
+          "de": "Staging-Umgebung (Testumgebung vor dem Livegang)",
+          "definition": "A staging environment is a copy of the live system that teams use for final checks.",
+          "example": "The team tests the new version in the staging environment first."
+        },
+        {
+          "term": "test double",
+          "de": "Testdouble (Testersatz)",
+          "definition": "A test double is a simple replacement for a real part of the system in a test.",
+          "example": "A test double replaces the payment service during the unit test."
+        },
+        {
+          "term": "mock",
+          "de": "Mock (Attrappe mit Prüfung)",
+          "definition": "A mock is a test double that also checks how it was called.",
+          "example": "The mock checks that the email method was called exactly once."
+        },
+        {
+          "term": "stub",
+          "de": "Stub (Platzhalter mit festen Antworten)",
+          "definition": "A stub is a test double that returns fixed answers.",
+          "example": "The stub returns a fixed list of three products."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "review AI-generated code",
+          "de": "KI-generierten Code prüfen"
+        },
+        {
+          "en": "check generated code carefully",
+          "de": "generierten Code sorgfältig prüfen"
+        },
+        {
+          "en": "compile the source code",
+          "de": "den Quellcode kompilieren"
+        },
+        {
+          "en": "build the application package",
+          "de": "das Anwendungspaket erstellen"
+        },
+        {
+          "en": "deploy to the staging server",
+          "de": "auf dem Staging-Server bereitstellen"
+        },
+        {
+          "en": "release a new version",
+          "de": "eine neue Version veröffentlichen"
+        },
+        {
+          "en": "explain the test results",
+          "de": "die Testergebnisse erklären"
+        },
+        {
+          "en": "summarize the defect clearly",
+          "de": "den Fehler klar zusammenfassen"
+        },
+        {
+          "en": "use a mock object",
+          "de": "ein Mock-Objekt verwenden"
+        },
+        {
+          "en": "stub the external service",
+          "de": "den externen Dienst durch einen Stub ersetzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "A developer reports the status of a release to the project lead.",
+        "lines": [
+          {
+            "speaker": "Lisa (developer)",
+            "en": "Good morning. I will give a short report on the release. The build was successful.",
+            "de": "Guten Morgen. Ich gebe einen kurzen Bericht zum Release. Der Build war erfolgreich."
+          },
+          {
+            "speaker": "Mr. Hahn (project lead)",
+            "en": "Good. What about the new search function that the AI assistant wrote?",
+            "de": "Gut. Wie sieht es mit der neuen Suchfunktion aus, die der KI-Assistent geschrieben hat?"
+          },
+          {
+            "speaker": "Lisa",
+            "en": "I reviewed the code and found one invented method. I replaced it and wrote three tests.",
+            "de": "Ich habe den Code geprüft und eine erfundene Methode gefunden. Ich habe sie ersetzt und drei Tests geschrieben."
+          },
+          {
+            "speaker": "Mr. Hahn",
+            "en": "How many tests passed?",
+            "de": "Wie viele Tests wurden bestanden?"
+          },
+          {
+            "speaker": "Lisa",
+            "en": "Forty-eight of forty-nine. One test fails because the email service is not available, so I will use a mock.",
+            "de": "Achtundvierzig von neunundvierzig. Ein Test schlägt fehl, weil der E-Mail-Dienst nicht verfügbar ist, daher verwende ich ein Mock."
+          },
+          {
+            "speaker": "Mr. Hahn",
+            "en": "When can we deploy to the staging server?",
+            "de": "Wann können wir auf dem Staging-Server bereitstellen?"
+          },
+          {
+            "speaker": "Lisa",
+            "en": "This afternoon. If the final checks are fine, I recommend that we release the new version on Friday.",
+            "de": "Heute Nachmittag. Wenn die letzten Prüfungen in Ordnung sind, empfehle ich, die neue Version am Freitag zu veröffentlichen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The code from the AI looks good, but I do not trust it blind.",
+          "right": "The code from the AI looks good, but I do not trust it blindly.",
+          "note_de": "'blind' ist ein Adjektiv. Zu einem Verb passt das Adverb 'blindly'. Außerdem sollte man KI-Code nie ungeprüft übernehmen."
+        },
+        {
+          "wrong": "We have to deploy the update until Friday.",
+          "right": "We have to deploy the update by Friday.",
+          "note_de": "'until' beschreibt, wie lange etwas dauert. Für eine Frist ('bis spätestens') verwendet man 'by'."
+        },
+        {
+          "wrong": "The mock is the same like the real service.",
+          "right": "The mock is the same as the real service.",
+          "note_de": "Nach 'the same' steht 'as', nicht 'like'. Das deutsche 'wie' wird hier mit 'as' übersetzt."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the best answer.",
+          "items": [
+            {
+              "q": "What is a hallucination in an AI coding assistant?",
+              "options": {
+                "A": "A very fast answer with no text at all",
+                "B": "A printout of the whole project folder",
+                "C": "An answer that sounds right but is made up",
+                "D": "A message that the server is offline right now"
+              },
+              "answer": "C",
+              "why": "The AI can write code that looks correct but uses things that do not exist."
+            },
+            {
+              "q": "What does a build process normally do?",
+              "options": {
+                "A": "It compiles the code and builds a package",
+                "B": "It deletes the repository after commit",
+                "C": "It writes a user manual for the customer",
+                "D": "It gives every developer a new laptop"
+              },
+              "answer": "A",
+              "why": "A build turns source code into a tested, installable package."
+            },
+            {
+              "q": "Why does a team use a staging environment?",
+              "options": {
+                "A": "To store the old photos of the team",
+                "B": "To test a new version before release",
+                "C": "To reduce the price of the whole software",
+                "D": "To avoid using version control"
+              },
+              "answer": "B",
+              "why": "Staging is a copy of the live system for the final checks."
+            },
+            {
+              "q": "Which sentence explains a test result well?",
+              "options": {
+                "A": "Everything is somehow strange today.",
+                "B": "The tests are somehow not so good.",
+                "C": "We have many problems with many things.",
+                "D": "48 of 49 tests passed; one test fails."
+              },
+              "answer": "D",
+              "why": "It gives numbers, the cause and facts."
+            },
+            {
+              "q": "What is the difference between a stub and a mock?",
+              "options": {
+                "A": "A mock also checks how it was used",
+                "B": "A stub is always slower than a mock",
+                "C": "A mock is a type of database",
+                "D": "A stub only works on live servers"
+              },
+              "answer": "A",
+              "why": "A stub gives fixed answers, and a mock also checks the calls."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank.",
+          "bank": [
+            "hallucination",
+            "build",
+            "artifact",
+            "deployment",
+            "staging environment",
+            "stub",
+            "mock"
+          ],
+          "items": [
+            {
+              "text": "The AI used a function that does not exist. This is a typical ___.",
+              "answer": "hallucination"
+            },
+            {
+              "text": "The ___ compiles the code, runs the tests and creates a package.",
+              "answer": "build"
+            },
+            {
+              "text": "The package that the build creates is called an ___.",
+              "answer": "artifact"
+            },
+            {
+              "text": "The team installs the new version on the live server during the ___.",
+              "answer": "deployment"
+            },
+            {
+              "text": "The test uses a ___ that always returns the same list of three products.",
+              "answer": "stub"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A developer can use AI-generated code without reading or testing it.",
+              "answer": false,
+              "why": "The developer is responsible and must check the code."
+            },
+            {
+              "text": "A failing test can stop the build, so the error is found early.",
+              "answer": true,
+              "why": "Many teams set up the build so that failing tests stop the process."
+            },
+            {
+              "text": "A staging environment is a copy of the live system.",
+              "answer": true,
+              "why": "It is used for final checks before the live release."
+            },
+            {
+              "text": "A test double replaces a real part of the system during a test.",
+              "answer": true,
+              "why": "This makes unit tests faster and independent of other systems."
+            },
+            {
+              "text": "A short bug explanation needs no information about the expected result.",
+              "answer": false,
+              "why": "The expected and the actual result together show what is wrong."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "To sum up, ...",
+            "example": "To sum up, the build is green and the release is ready for staging."
+          },
+          {
+            "phrase": "The main problem is ..., so I suggest ...",
+            "example": "The main problem is the missing email service, so I suggest using a mock."
+          },
+          {
+            "phrase": "One benefit of ... is ..., but one risk is ...",
+            "example": "One benefit of AI code is speed, but one risk is invented functions."
+          },
+          {
+            "phrase": "Based on the results, I recommend ...",
+            "example": "Based on the results, I recommend a second review before the release."
+          }
+        ],
+        "questions": [
+          "How much should a developer trust code that an AI assistant has written?",
+          "What are the advantages and disadvantages of deploying to a staging environment first?",
+          "How can someone explain a technical error to a customer without technical words?",
+          "When is it better to use a mock than the real service in a test?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me a template for a short status report about a release?",
+        "What are typical hallucinations in AI-written code, and how can I find them?",
+        "How do I explain the difference between a mock and a stub with a simple example?"
+      ],
+      "recap": [
+        "AI-generated code must be read, tested and checked for security.",
+        "A build compiles the code, runs tests and creates an artifact, and a deployment installs it.",
+        "Staging helps to find problems before the live release.",
+        "Mocks and stubs replace real parts in tests, and a short, factual report explains code, defects and results."
+      ],
+      "topics": [
+        "Testing and Reviewing AI-Generated Code",
+        "Software Build Processes and Deployment Fundamentals",
+        "Explaining Code, Defects, and Test Results",
+        "Mocking, Stubbing, and Test Doubles"
+      ],
+      "summary_de": "In dieser Lektion lernst du, KI-generierten Code zu prüfen, den Ablauf von Build und Deployment zu beschreiben, Code, Fehler und Testergebnisse klar zu erklären und Mocks und Stubs zu unterscheiden. Eine typische Stolperfalle sind 'by' und 'until' bei Fristen sowie 'blindly' statt 'blind'.",
+      "track_tasks": {
+        "FISI": "Report to your team lead in three sentences how the deployment to the staging server went and what the next step is.",
+        "FIAE": "Explain in two sentences why a developer uses a mock for an email service in a unit test."
+      },
+      "related": [
+        {
+          "topic": "Testing and Reviewing AI-Generated Code",
+          "keywords": "https://docs.google.com/document/d/1rGE5ye5C34aIPNtAKYj7PqSPHtO9estUppvphu3amUk/edit",
+          "minilesson": "https://docs.google.com/document/d/12mphXz5ounvCNAhQpg67mMJWeU01_aP7wx5lZQHQvRg/edit",
+          "questions": "https://docs.google.com/document/d/1BlN6bfDjm8Y1KSzpl86-4IQC0NA54LzFi-fo7eGkIcI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073c2962d62f85b893edbe"
+        },
+        {
+          "topic": "Software Build Processes and Deployment Fundamentals",
+          "keywords": "https://docs.google.com/document/d/17HuT0lLrZ61zNXIcfnpGSKl3m3OSw3yrvy---e95XT8/edit",
+          "minilesson": "https://docs.google.com/document/d/1E6x747Rhb69r0KAZ5lEyIVLXmS17Rvx3oj_NyisJbZk/edit",
+          "questions": "https://docs.google.com/document/d/1BWCoMClnUwlCqCXr6os05cBrDZSwIf3gXmJnCOs29Po/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073c500314b50e3594b5f1"
+        },
+        {
+          "topic": "Explaining Code, Defects, and Test Results",
+          "keywords": "https://docs.google.com/document/d/1LP_KrWVyA7Zp5gTGf_e1ctTL3zR631z_m4ZZiLEHuJQ/edit",
+          "minilesson": "https://docs.google.com/document/d/18fI9ydeFOWnFTWPeQhWx73BHvFawa_KC_PLFUhphqNs/edit",
+          "questions": "https://docs.google.com/document/d/1D7MQ4oQrUp4iHAKQgv3aJJof-EFvbjfBwDaVGm__Btk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073c79987d6c312937ab56"
+        },
+        {
+          "topic": "Mocking, Stubbing, and Test Doubles",
+          "keywords": "https://docs.google.com/document/d/1bAK6C0ltorox1LUYT0stOOD_63GC-NHBdL8rMQPC9M0/edit",
+          "minilesson": "https://docs.google.com/document/d/1jDYGJJjlrVqmkkthqJK5Fv7xel8gtOS9MckdBnEmfDo/edit",
+          "questions": "https://docs.google.com/document/d/1kVvTmO-ty4vtYhkdP08YwXT0OBXfNFQMvS7cNAh7HY8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073d301d4128231c02810c"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which sentence is a non-functional requirement?",
+      "options": {
+        "A": "The user can search for a product.",
+        "B": "The search must answer within one second.",
+        "C": "The admin can add a new category.",
+        "D": "The shop saves every order in the database."
+      },
+      "answer": "B",
+      "why": "It describes how fast the system must work, not a single function."
+    },
+    {
+      "q": "What does encapsulation mean?",
+      "options": {
+        "A": "Two classes always share the same object",
+        "B": "A class is copied into a new file",
+        "C": "A class hides its data from outside",
+        "D": "A diagram shows all the classes"
+      },
+      "answer": "C",
+      "why": "Encapsulation hides the data and allows access only through methods."
+    },
+    {
+      "q": "Where should a program read the database address from?",
+      "options": {
+        "A": "From a comment above the method",
+        "B": "From a fixed line in every single class",
+        "C": "From the title of the web page",
+        "D": "From a configuration file or variable"
+      },
+      "answer": "D",
+      "why": "Settings outside the code can be changed without changing the program."
+    },
+    {
+      "q": "What is the goal of refactoring?",
+      "options": {
+        "A": "To add new features for the customer",
+        "B": "To clean up code and keep its behavior",
+        "C": "To delete all old branches from the server",
+        "D": "To reduce the number of test cases"
+      },
+      "answer": "B",
+      "why": "Refactoring improves the structure but does not change what the code does."
+    },
+    {
+      "q": "What happens when two branches change the same line?",
+      "options": {
+        "A": "Git deletes both changes at once",
+        "B": "The server restarts the project",
+        "C": "Git reports a merge conflict",
+        "D": "The build creates two packages"
+      },
+      "answer": "C",
+      "why": "Git cannot choose between two changes, so a person must solve the conflict."
+    },
+    {
+      "q": "Which HTTP method is normally used to create a new record?",
+      "options": {
+        "A": "200",
+        "B": "500",
+        "C": "404",
+        "D": "301"
+      },
+      "answer": "B",
+      "why": "POST sends new data to the server so that a record is created."
+    },
+    {
+      "q": "How should an application store user passwords?",
+      "options": {
+        "A": "As plain text in a log file",
+        "B": "As a copy in the web page",
+        "C": "In the source code of the login",
+        "D": "Only as password hashes"
+      },
+      "answer": "D",
+      "why": "A hash cannot be turned back into the password, so a stolen database is less dangerous."
+    },
+    {
+      "q": "Which test checks the complete application in a realistic environment?",
+      "options": {
+        "A": "25",
+        "B": "45",
+        "C": "18",
+        "D": "70"
+      },
+      "answer": "C",
+      "why": "A system test checks the whole application together."
+    },
+    {
+      "q": "What does a stack trace help a developer to find?",
+      "options": {
+        "A": "The price of the whole software",
+        "B": "The place where an error happened",
+        "C": "The best name for each variable in code",
+        "D": "The color of the error message"
+      },
+      "answer": "B",
+      "why": "A stack trace lists the code places that were active when the error happened."
+    },
+    {
+      "q": "What should a developer do with code from an AI assistant?",
+      "options": {
+        "A": "Use it at once without a test",
+        "B": "Copy it to the live server",
+        "C": "Send it to the customer",
+        "D": "Read it, run it and test it"
+      },
+      "answer": "D",
+      "why": "The developer is responsible and must check the code."
+    }
+  ],
+  "final_task": {
+    "title": "Two-Minute Project Update for a Customer",
+    "situation": "You are a developer in a small team. The customer wants a short update about the new booking app. Speak for about two minutes and explain the project in simple English.",
+    "points": [
+      "Name two main functions and one non-functional requirement of the app.",
+      "Say how the team works together with Git branches and code review.",
+      "Explain how the app was tested and what the test results are.",
+      "Describe one security measure, such as input validation or protected secrets.",
+      "Give the next step, for example deployment to the staging server and customer feedback."
+    ],
+    "starters": [
+      "First, I would like to give you an update on ...",
+      "The app can ..., and it must also ...",
+      "We tested the app with ..., and the result is ...",
+      "As a next step, I recommend that we ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "functional requirement",
+      "de": "funktionale Anforderung"
+    },
+    {
+      "term": "non-functional requirement",
+      "de": "nicht-funktionale Anforderung"
+    },
+    {
+      "term": "business rule",
+      "de": "Geschäftsregel"
+    },
+    {
+      "term": "algorithm",
+      "de": "Algorithmus"
+    },
+    {
+      "term": "loop",
+      "de": "Schleife"
+    },
+    {
+      "term": "class",
+      "de": "Klasse"
+    },
+    {
+      "term": "encapsulation",
+      "de": "Kapselung"
+    },
+    {
+      "term": "inheritance",
+      "de": "Vererbung"
+    },
+    {
+      "term": "interface",
+      "de": "Schnittstelle"
+    },
+    {
+      "term": "polymorphism",
+      "de": "Polymorphie"
+    },
+    {
+      "term": "class diagram",
+      "de": "Klassendiagramm"
+    },
+    {
+      "term": "layer",
+      "de": "Schicht"
+    },
+    {
+      "term": "module",
+      "de": "Modul"
+    },
+    {
+      "term": "IDE",
+      "de": "Entwicklungsumgebung"
+    },
+    {
+      "term": "package manager",
+      "de": "Paketmanager"
+    },
+    {
+      "term": "refactoring",
+      "de": "Refactoring"
+    },
+    {
+      "term": "repository",
+      "de": "Repository"
+    },
+    {
+      "term": "branch",
+      "de": "Branch (Entwicklungszweig)"
+    },
+    {
+      "term": "merge conflict",
+      "de": "Merge-Konflikt"
+    },
+    {
+      "term": "pull request",
+      "de": "Pull-Request"
+    },
+    {
+      "term": "transaction",
+      "de": "Transaktion"
+    },
+    {
+      "term": "endpoint",
+      "de": "Endpunkt"
+    },
+    {
+      "term": "input validation",
+      "de": "Eingabevalidierung"
+    },
+    {
+      "term": "SQL injection",
+      "de": "SQL-Injection"
+    },
+    {
+      "term": "boundary value",
+      "de": "Grenzwert"
+    },
+    {
+      "term": "regression test",
+      "de": "Regressionstest"
+    },
+    {
+      "term": "stack trace",
+      "de": "Stacktrace"
+    },
+    {
+      "term": "deployment",
+      "de": "Bereitstellung (Deployment)"
+    },
+    {
+      "term": "mock",
+      "de": "Mock (Testattrappe)"
+    }
+  ],
+  "links": [
+    {
+      "title": "Pro Git book (free, official)",
+      "url": "https://git-scm.com/book",
+      "note": "Clear explanations of repositories, commits, branches and merges."
+    },
+    {
+      "title": "OWASP Top Ten",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "note": "Common web security risks such as injection and cross-site scripting."
+    },
+    {
+      "title": "MDN Web Docs: HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+      "note": "Free guide to HTTP requests, responses, methods and status codes."
+    }
+  ],
+  "next_topics": [
+    "Continuous integration and continuous delivery (CI/CD)",
+    "Design patterns in object-oriented programming",
+    "Containers and application deployment"
+  ]
+}

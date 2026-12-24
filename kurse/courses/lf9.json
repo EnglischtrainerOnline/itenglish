@@ -1,0 +1,3887 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf9",
+  "topic": "Network Planning and Services",
+  "topic_de": "Netzwerkplanung und Netzwerkdienste",
+  "lernfeld": "LF9",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course teaches the English you need to plan, build, and run a company network and its services. You work through requirements, cabling, VLANs, routing, servers, virtualization, cloud, containers, core services, storage, backup, monitoring, documentation, and Infrastructure as Code. Each lesson uses realistic workplace situations and ends with speaking practice.",
+    "goals": [
+      "Describe network service requirements, capacity, and design choices in clear English.",
+      "Explain cabling, VLANs, routing, NAT, servers, virtualization, and cloud models.",
+      "Talk about core services, storage, RAID, high availability, and failure analysis.",
+      "Plan backups with RPO, RTO, and the 3-2-1 rule, and explain a recovery plan.",
+      "Report on monitoring, migration, testing, documentation, and Infrastructure as Code."
+    ],
+    "minutes": 138
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Planning a Network: Requirements, Capacity, Design, and Topology",
+      "title_de": "Netzwerk planen: Anforderungen, Kapazität, Entwurf und Topologie",
+      "minutes": 14,
+      "objectives": [
+        "Students can name the main requirements of a network service, such as users, availability, security, and budget.",
+        "Students can estimate the bandwidth and the number of ports that a small office network needs.",
+        "Students can compare two network designs by cost, security, and sustainability and describe a star topology with segments."
+      ],
+      "explanation": [
+        "Before a company builds a network, the team asks one question: What must the network do? The answers are the service requirements. They describe who uses the network, which services the users need (for example email, file sharing, or video calls), how often the services must be available, and how well the data must be protected. A dental practice with 12 employees, for example, needs a patient database every working day from 7 a.m. to 7 p.m. Patient data is sensitive, so the security requirement is high.",
+        "Next, the team estimates the capacity. Bandwidth is the amount of data that a connection can carry per second. It is measured in Mbit/s or Gbit/s. The planner counts users and devices and thinks about their typical activities. For this example, we assume about 5 Mbit/s per user at the same time, so 12 users need about 60 Mbit/s. The planner also adds a capacity reserve of 30 percent or more, because new devices will join later. Other resources matter too: switch ports, IP addresses, storage space, and electric power.",
+        "Then the team compares designs. Design A is one flat network with cheap switches. It costs little, but all devices can see each other, so the security is low. Design B uses separate network segments, managed switches, and a firewall. It costs more, but it protects the patient data much better. Sustainability is part of the comparison too: energy-efficient devices, fewer devices, and a long product life reduce power costs and electronic waste. A good decision looks at the total cost of ownership, not only at the purchase price.",
+        "The topology describes how the devices are connected. In a star topology, every device connects to one central switch. This is the most common layout in offices, because it is easy to extend and one broken cable affects only one device. The central switch, however, is a single point of failure: if it fails, all connected devices lose the network. Segmentation divides the network into smaller parts, for example office PCs, servers, and guest Wi-Fi. Segments limit the damage of an attack and reduce unnecessary traffic."
+      ],
+      "key_terms": [
+        {
+          "term": "service requirement",
+          "de": "Dienstanforderung",
+          "definition": "A service requirement describes what a network service must do for its users.",
+          "example": "The service requirement says that the database must run from 7 a.m. to 7 p.m."
+        },
+        {
+          "term": "availability",
+          "de": "Verfügbarkeit",
+          "definition": "Availability is the share of time in which a service works as expected.",
+          "example": "The online shop needs a very high availability on weekends."
+        },
+        {
+          "term": "bandwidth",
+          "de": "Bandbreite",
+          "definition": "Bandwidth is the maximum amount of data that a connection can transfer per second.",
+          "example": "A video call needs more bandwidth than a normal email."
+        },
+        {
+          "term": "capacity reserve",
+          "de": "Kapazitätsreserve",
+          "definition": "A capacity reserve is extra capacity that a planner adds for future growth.",
+          "example": "We added a capacity reserve of 30 percent for new employees."
+        },
+        {
+          "term": "total cost of ownership (TCO)",
+          "de": "Gesamtbetriebskosten",
+          "definition": "The total cost of ownership is the full cost of a solution over its whole life, including power and maintenance.",
+          "example": "The cheap switch has a higher total cost of ownership because it uses a lot of power."
+        },
+        {
+          "term": "star topology",
+          "de": "Sterntopologie",
+          "definition": "A star topology connects every device to one central device, usually a switch.",
+          "example": "In a star topology, a broken cable stops only one workstation."
+        },
+        {
+          "term": "segmentation",
+          "de": "Segmentierung",
+          "definition": "Segmentation divides a network into smaller parts that can be controlled separately.",
+          "example": "Segmentation keeps the guest Wi-Fi away from the patient data."
+        },
+        {
+          "term": "single point of failure",
+          "de": "Single Point of Failure (einzelne Ausfallstelle)",
+          "definition": "A single point of failure is one part whose failure stops the whole service.",
+          "example": "One central switch without a spare is a single point of failure."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "define service requirements",
+          "de": "Dienstanforderungen festlegen"
+        },
+        {
+          "en": "estimate the required bandwidth",
+          "de": "die benötigte Bandbreite abschätzen"
+        },
+        {
+          "en": "plan for future growth",
+          "de": "für künftiges Wachstum planen"
+        },
+        {
+          "en": "calculate the total cost",
+          "de": "die Gesamtkosten berechnen"
+        },
+        {
+          "en": "compare two network designs",
+          "de": "zwei Netzwerkentwürfe vergleichen"
+        },
+        {
+          "en": "remove single points of failure",
+          "de": "Ausfallstellen beseitigen"
+        },
+        {
+          "en": "reduce energy consumption",
+          "de": "den Energieverbrauch senken"
+        },
+        {
+          "en": "divide the network into segments",
+          "de": "das Netzwerk in Segmente unterteilen"
+        },
+        {
+          "en": "meet security requirements",
+          "de": "Sicherheitsanforderungen erfüllen"
+        },
+        {
+          "en": "connect devices to a switch",
+          "de": "Geräte an einen Switch anschließen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Aylin, a junior network technician, plans a new network with Mr. Brandt, the manager of a dental practice.",
+        "lines": [
+          {
+            "speaker": "Aylin",
+            "en": "Mr. Brandt, which services does the practice need every day?",
+            "de": "Herr Brandt, welche Dienste braucht die Praxis jeden Tag?"
+          },
+          {
+            "speaker": "Mr. Brandt",
+            "en": "We need the patient database, email, and a printer in each room. The database must run from 7 a.m. to 7 p.m.",
+            "de": "Wir brauchen die Patientendatenbank, E-Mail und in jedem Raum einen Drucker. Die Datenbank muss von 7 bis 19 Uhr laufen."
+          },
+          {
+            "speaker": "Aylin",
+            "en": "Good. That is our availability requirement. How many people use the network?",
+            "de": "Gut. Das ist unsere Verfügbarkeitsanforderung. Wie viele Personen nutzen das Netzwerk?"
+          },
+          {
+            "speaker": "Mr. Brandt",
+            "en": "Twelve employees now, but we plan to hire four more next year.",
+            "de": "Zurzeit zwölf Mitarbeitende, aber wir wollen nächstes Jahr vier weitere einstellen."
+          },
+          {
+            "speaker": "Aylin",
+            "en": "Then I will add a capacity reserve. I suggest a star topology with one central switch and a separate segment for the patient data.",
+            "de": "Dann plane ich eine Kapazitätsreserve ein. Ich schlage eine Sterntopologie mit einem zentralen Switch und ein eigenes Segment für die Patientendaten vor."
+          },
+          {
+            "speaker": "Mr. Brandt",
+            "en": "Is that more expensive than one simple network?",
+            "de": "Ist das teurer als ein einfaches Netzwerk?"
+          },
+          {
+            "speaker": "Aylin",
+            "en": "A little, but it is much safer. Guests cannot reach the patient data, and we can choose energy-efficient devices.",
+            "de": "Ein wenig, aber es ist viel sicherer. Gäste kommen nicht an die Patientendaten, und wir können energieeffiziente Geräte wählen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We need more informations about the users.",
+          "right": "We need more information about the users.",
+          "note_de": "Information ist im Englischen unzählbar und hat keine Mehrzahl: nicht informations."
+        },
+        {
+          "wrong": "How much users does the network have?",
+          "right": "How many users does the network have?",
+          "note_de": "Bei zählbaren Dingen wie users verwendet man many, nicht much."
+        },
+        {
+          "wrong": "The costs depend from the design.",
+          "right": "The costs depend on the design.",
+          "note_de": "Im Englischen heißt es depend on (abhängen von), nicht depend from."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a service requirement?",
+              "options": {
+                "A": "A cable that connects two switches",
+                "B": "A report about last year's costs",
+                "C": "A need that the network service must meet",
+                "D": "A tool that scans for viruses"
+              },
+              "answer": "C",
+              "why": "A requirement describes what a service must do for its users."
+            },
+            {
+              "q": "Which unit is used to measure bandwidth?",
+              "options": {
+                "A": "Gigabytes of installed memory",
+                "B": "Watts per connected device",
+                "C": "Users per network segment",
+                "D": "Megabits per second (Mbit/s)"
+              },
+              "answer": "D",
+              "why": "Bandwidth is the amount of data per second, so it is measured in bits per second."
+            },
+            {
+              "q": "Why does a planner add a capacity reserve?",
+              "options": {
+                "A": "Because switches need more cooling",
+                "B": "Because the network will grow",
+                "C": "Because cables lose speed quickly",
+                "D": "Because users often forget passwords"
+              },
+              "answer": "B",
+              "why": "New users and devices will join later, so the network needs extra capacity."
+            },
+            {
+              "q": "What is a typical advantage of a star topology?",
+              "options": {
+                "A": "A broken cable affects only one device",
+                "B": "It needs no switch or hub at all",
+                "C": "All devices share one single cable",
+                "D": "It always costs less than a ring network"
+              },
+              "answer": "A",
+              "why": "In a star, each device has its own cable to the central switch."
+            },
+            {
+              "q": "Which design choice helps sustainability?",
+              "options": {
+                "A": "Energy-efficient devices with a long life",
+                "B": "Cheap devices that must be replaced soon",
+                "C": "Extra cables in every room of the office",
+                "D": "Old switches that run all night at full power"
+              },
+              "answer": "A",
+              "why": "Low power use and a long product life reduce costs and electronic waste."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "availability",
+            "backup",
+            "bandwidth",
+            "firewall",
+            "point",
+            "reserve",
+            "star"
+          ],
+          "items": [
+            {
+              "text": "Our online shop must run 24 hours a day, so the ___ requirement is very high.",
+              "answer": "availability"
+            },
+            {
+              "text": "A network with 50 users needs more ___ than a network with 5 users.",
+              "answer": "bandwidth"
+            },
+            {
+              "text": "We add a ___ of 30 percent so that the network can grow.",
+              "answer": "reserve"
+            },
+            {
+              "text": "In a ___ topology, every device connects to one central switch.",
+              "answer": "star"
+            },
+            {
+              "text": "If one device can stop the whole network, it is a single ___ of failure.",
+              "answer": "point"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "Planners should add a capacity reserve for future growth.",
+              "answer": true,
+              "why": "Networks usually grow, so a reserve avoids early upgrades."
+            },
+            {
+              "text": "The cheapest design is always the best design.",
+              "answer": false,
+              "why": "A good design also considers security, availability, and total cost of ownership."
+            },
+            {
+              "text": "In a star topology, one broken cable usually stops the whole network.",
+              "answer": false,
+              "why": "Only the device on that cable loses the connection."
+            },
+            {
+              "text": "Segmentation divides a network into smaller parts.",
+              "answer": true,
+              "why": "Segments can be controlled and protected separately."
+            },
+            {
+              "text": "Sustainability in network design means buying the cheapest devices.",
+              "answer": false,
+              "why": "It means lower energy use, fewer devices, and a long product life."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A requirement is something the service must do.",
+            "example": "A requirement is something the service must do, for example run every day from 7 a.m. to 7 p.m."
+          },
+          {
+            "phrase": "In my opinion, ... is more important than ...",
+            "example": "In my opinion, security is more important than the lowest price for a medical practice."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of a star topology is easy expansion, but the disadvantage is the central switch."
+          },
+          {
+            "phrase": "I recommend ... because ...",
+            "example": "I recommend two segments because guests should not reach the patient data."
+          }
+        ],
+        "questions": [
+          "Which is more important for a small office network: low cost or high availability? Why?",
+          "What could go wrong if a planner forgets to add a capacity reserve?",
+          "How can a company make a network more sustainable without losing performance?",
+          "Someone wants one flat network for the whole company. What advice would a technician give?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain bandwidth with a simple everyday example?",
+        "How do I calculate a capacity reserve for a small office network?",
+        "What is the difference between a star topology and a mesh topology?"
+      ],
+      "recap": [
+        "Service requirements describe users, services, availability, and security.",
+        "A planner estimates bandwidth and ports and adds a capacity reserve.",
+        "Good designs balance cost, security, and sustainability, not only price.",
+        "A star topology with segments is common, but the central switch is a single point of failure."
+      ],
+      "topics": [
+        "Network Service Requirements",
+        "Network Capacity Planning and Resource Estimation",
+        "Comparing Network Designs for Cost, Security, and Sustainability",
+        "Network Topologies and Segmentation"
+      ],
+      "summary_de": "In dieser Lektion lernst du, Anforderungen an Netzwerkdienste zu sammeln, Bandbreite und Ressourcen grob abzuschätzen und Entwürfe nach Kosten, Sicherheit und Nachhaltigkeit zu vergleichen. Außerdem lernst du die Sterntopologie und die Segmentierung kennen. Ein typischer Stolperstein: information ist im Englischen unzählbar, es heißt nie informations.",
+      "track_tasks": {
+        "FISI": "Describe a star topology with two segments for a small office and explain why segmentation improves security.",
+        "FIAE": "Explain to a customer which service requirements a new web application has, such as availability and the expected number of users."
+      },
+      "related": [
+        {
+          "topic": "Network Service Requirements",
+          "keywords": "https://docs.google.com/document/d/1aXmn1POtQwz3IiZc0AsvBNVb2e7-kEjnA_h5zmjDHVs/edit",
+          "minilesson": "https://docs.google.com/document/d/1E6qUUzh6-Dxdep0RITWVx-CKzR1NBO5NjGDN0iFNIFM/edit",
+          "questions": "https://docs.google.com/document/d/1u7Tff1FWut5jVjUTf3jBoMeZqhbQl92h1w5dXhb-q0Q/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0720febb6d6ca5fe854d61"
+        },
+        {
+          "topic": "Network Capacity Planning and Resource Estimation",
+          "keywords": "https://docs.google.com/document/d/1cDbzxrwsDqDugy1xm2sbmz4e-ZviRwfSmwUYUFkNRhA/edit",
+          "minilesson": "https://docs.google.com/document/d/10fj_Xfkb1Td-tznweut8MEtCI7aDI3ONmzER_CqRV-M/edit",
+          "questions": "https://docs.google.com/document/d/1vic8HusQhftYgXaLH0fyDUTrBr4z7AK_4pMPhPRoYKk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0721260314b50e3575a238"
+        },
+        {
+          "topic": "Comparing Network Designs for Cost, Security, and Sustainability",
+          "keywords": "https://docs.google.com/document/d/1fpPd3nZ1-7Zn8TJebeRm1i0jDPmdoX91FBDBs1uwrdU/edit",
+          "minilesson": "https://docs.google.com/document/d/19RDou1SNmDT6IunFEbLqHBkhNtSPKhBCo_qi7KyyYek/edit",
+          "questions": "https://docs.google.com/document/d/1iVwOAlMm8t44ZO1Vll9Rd8V7BuJCKi-XxAV54p5fxcM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07214e050f1aadd8fdd677"
+        },
+        {
+          "topic": "Network Topologies and Segmentation",
+          "keywords": "https://docs.google.com/document/d/1AYA76oPAnKjglC-zW1FsduTC5lKFq8Rg4gU9bOQanQM/edit",
+          "minilesson": "https://docs.google.com/document/d/1RIcTCt4HsE19bAApAX3aOsTL_k83ALRXnwIWbcMiCIA/edit",
+          "questions": "https://docs.google.com/document/d/1zDSvPWYKlK8cYgGzRkVBd-iATUnINu_IAZeBxaNK5D8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0721767e2a8b81ab0b3715"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Building the LAN: Cabling, Switches, VLANs, and Routing",
+      "title_de": "Das LAN aufbauen: Verkabelung, Switches, VLANs und Routing",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe the parts of a structured cabling system and name basic rules for installing it.",
+        "Students can explain what a managed switch, a VLAN, and a trunk port are and how ports are assigned to a VLAN.",
+        "Students can explain why VLANs need a router and how a static route and a default gateway work."
+      ],
+      "explanation": [
+        "Structured cabling is a planned, standard cabling system for a building. Cables run from wall outlets in the rooms to a patch panel in a network rack. Short patch cables then connect the patch panel to the switch. International standards such as ISO/IEC 11801 describe this kind of installation. For twisted-pair Ethernet, a channel may be 100 meters long at most, including the patch cables. Between buildings or over long distances, technicians use fiber optic cables. A good installer labels both ends of every cable and tests every link, so that later troubleshooting is easy.",
+        "A managed switch can be configured. An administrator connects to it with a console cable, SSH, or a web page and changes its settings. One important setting is the VLAN. A VLAN (virtual LAN) splits one physical switch into several separate logical networks. For example, VLAN 10 is for staff and VLAN 20 is for guests. An access port belongs to one VLAN and connects an end device such as a PC or a printer. A trunk port carries the traffic of several VLANs between two network devices. Frames on a trunk get a VLAN tag (IEEE 802.1Q), so that the receiver knows the VLAN. On Cisco devices, the command `show vlan brief` lists the VLANs and their ports.",
+        "Devices in different VLANs cannot talk to each other directly. Each VLAN is its own IP network with its own address range, so a router or a Layer 3 switch must forward the traffic between them. This is called inter-VLAN routing. Every device in a VLAN uses the router address in its VLAN as the default gateway. The router or Layer 3 switch can also use rules to decide which VLANs may talk to each other. In our example, the guests may use the internet, but they may not reach the staff network.",
+        "A router sends packets between networks. It uses its routing table to choose the next hop. A static route is an entry that an administrator writes by hand. For example, `ip route 10.20.0.0 255.255.255.0 192.168.1.2` on a Cisco router means: send traffic for network 10.20.0.0/24 to the next router at 192.168.1.2. A default route is a static route for all other destinations, usually to the internet provider. Static routes are simple and predictable, so small networks use them often. In big networks, they are hard to maintain by hand. After the change, the technician checks the table with `show ip route` and saves the configuration."
+      ],
+      "key_terms": [
+        {
+          "term": "structured cabling",
+          "de": "strukturierte Verkabelung",
+          "definition": "Structured cabling is a standard cabling system with wall outlets, patch panels, and fixed cables in a building.",
+          "example": "The new office has structured cabling with two outlets at every desk."
+        },
+        {
+          "term": "patch panel",
+          "de": "Patchfeld",
+          "definition": "A patch panel is a panel in a rack where the fixed cables end and where patch cables connect them to the switch.",
+          "example": "The technician plugged a patch cable into port 12 of the patch panel."
+        },
+        {
+          "term": "managed switch",
+          "de": "Managed Switch (konfigurierbarer Switch)",
+          "definition": "A managed switch is a switch that an administrator can configure, for example for VLANs.",
+          "example": "We need a managed switch because the guests must be in a separate VLAN."
+        },
+        {
+          "term": "VLAN",
+          "de": "VLAN (virtuelles lokales Netzwerk)",
+          "definition": "A VLAN is a logical network that is separated from other networks on the same switch.",
+          "example": "The printers are in VLAN 30, away from the office PCs."
+        },
+        {
+          "term": "trunk port",
+          "de": "Trunk-Port",
+          "definition": "A trunk port is a switch port that carries the traffic of several VLANs with VLAN tags.",
+          "example": "The link between the two switches is a trunk port."
+        },
+        {
+          "term": "default gateway",
+          "de": "Standard-Gateway",
+          "definition": "The default gateway is the router address that a device uses to reach other networks.",
+          "example": "Without a default gateway, the PC cannot reach the internet."
+        },
+        {
+          "term": "static route",
+          "de": "statische Route",
+          "definition": "A static route is a route that an administrator enters manually in the routing table.",
+          "example": "We added a static route to the branch office network."
+        },
+        {
+          "term": "routing table",
+          "de": "Routingtabelle",
+          "definition": "A routing table is a list of networks and the paths that a router uses to reach them.",
+          "example": "The routing table shows no path to the new subnet."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "install structured cabling",
+          "de": "strukturierte Verkabelung installieren"
+        },
+        {
+          "en": "label both cable ends",
+          "de": "beide Kabelenden beschriften"
+        },
+        {
+          "en": "test the cable link",
+          "de": "die Kabelstrecke prüfen"
+        },
+        {
+          "en": "create a new VLAN",
+          "de": "ein neues VLAN anlegen"
+        },
+        {
+          "en": "assign ports to a VLAN",
+          "de": "Ports einem VLAN zuweisen"
+        },
+        {
+          "en": "configure a trunk port",
+          "de": "einen Trunk-Port konfigurieren"
+        },
+        {
+          "en": "set the default gateway",
+          "de": "das Standard-Gateway festlegen"
+        },
+        {
+          "en": "add a static route",
+          "de": "eine statische Route hinzufügen"
+        },
+        {
+          "en": "save the configuration",
+          "de": "die Konfiguration speichern"
+        },
+        {
+          "en": "check the routing table",
+          "de": "die Routingtabelle prüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Tom, a network technician, and Lena, an apprentice, set up a new office floor in the server room.",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "en": "Lena, the cables from the offices end at this patch panel. Please label every port.",
+            "de": "Die Kabel aus den Büros enden an diesem Patchfeld. Bitte beschriften Sie jeden Port."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Okay. Should I test the links before I connect the switch?",
+            "de": "In Ordnung. Soll ich die Strecken prüfen, bevor ich den Switch anschließe?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "Yes, please. Then we configure the managed switch. We need VLAN 10 for staff and VLAN 20 for guests.",
+            "de": "Ja, bitte. Danach konfigurieren wir den Managed Switch. Wir brauchen VLAN 10 für die Mitarbeitenden und VLAN 20 für die Gäste."
+          },
+          {
+            "speaker": "Lena",
+            "en": "How do the VLANs reach the router?",
+            "de": "Wie kommen die VLANs zum Router?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "Through a trunk port. It carries both VLANs with tags. The router then does the inter-VLAN routing.",
+            "de": "Über einen Trunk-Port. Er transportiert beide VLANs mit Tags. Der Router übernimmt dann das Inter-VLAN-Routing."
+          },
+          {
+            "speaker": "Lena",
+            "en": "And what is the default gateway for the guests?",
+            "de": "Und was ist das Standard-Gateway für die Gäste?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "It is the router address in VLAN 20. Please check the routing table after the change and save the configuration.",
+            "de": "Das ist die Router-Adresse im VLAN 20. Bitte prüfen Sie nach der Änderung die Routingtabelle und speichern Sie die Konfiguration."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The switch must be configurated first.",
+          "right": "The switch must be configured first.",
+          "note_de": "Das Verb heißt to configure, das Partizip configured. Die Form configurated gibt es nicht."
+        },
+        {
+          "wrong": "The cable is defect.",
+          "right": "The cable is faulty.",
+          "note_de": "Defect ist im Englischen kein Adjektiv. Für defekt sagt man faulty oder defective."
+        },
+        {
+          "wrong": "The port is used from the printer.",
+          "right": "The port is used by the printer.",
+          "note_de": "Im Passiv heißt von im Englischen by, nicht from."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is the job of a patch panel?",
+              "options": {
+                "A": "It stores the backups of all servers",
+                "B": "It measures the speed of the Wi-Fi",
+                "C": "It supplies power to every switch in the rack",
+                "D": "It ends the fixed cables inside the rack"
+              },
+              "answer": "D",
+              "why": "The fixed cables from the rooms end at the patch panel, and short patch cables lead to the switch."
+            },
+            {
+              "q": "How long can a twisted-pair Ethernet channel be at most?",
+              "options": {
+                "A": "10 meters including patch cables",
+                "B": "1,000 meters including patch cables",
+                "C": "100 meters including patch cables",
+                "D": "500 meters with a new cable"
+              },
+              "answer": "C",
+              "why": "Standard twisted-pair Ethernet is limited to 100 meters per channel."
+            },
+            {
+              "q": "What does a VLAN do?",
+              "options": {
+                "A": "It doubles the speed of every cable",
+                "B": "It separates networks logically",
+                "C": "It replaces the need for a firewall",
+                "D": "It stores user passwords centrally"
+              },
+              "answer": "B",
+              "why": "A VLAN splits one physical switch into separate logical networks."
+            },
+            {
+              "q": "Which port carries several VLANs between two switches?",
+              "options": {
+                "A": "A trunk port with VLAN tags",
+                "B": "An access port for one printer",
+                "C": "A console port for the setup",
+                "D": "A power port on the rack"
+              },
+              "answer": "A",
+              "why": "A trunk port uses VLAN tags so that the receiver knows the VLAN of each frame."
+            },
+            {
+              "q": "Why do two VLANs need a router to talk to each other?",
+              "options": {
+                "A": "Switches cannot send any frames",
+                "B": "Each VLAN is a separate IP network",
+                "C": "The cables are too short for VLANs",
+                "D": "VLANs only work with Wi-Fi devices"
+              },
+              "answer": "B",
+              "why": "Traffic between different IP networks must be routed by a router or a Layer 3 switch."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "patch panel",
+              "right": "a panel in the rack where fixed cables end"
+            },
+            {
+              "left": "trunk port",
+              "right": "a switch port that carries several VLANs"
+            },
+            {
+              "left": "default gateway",
+              "right": "the router address for leaving the own network"
+            },
+            {
+              "left": "static route",
+              "right": "a route that an administrator enters by hand"
+            },
+            {
+              "left": "routing table",
+              "right": "a list of known networks and paths to them"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for a new guest VLAN in the correct order.",
+          "steps_in_order": [
+            "Create VLAN 20 on the managed switch.",
+            "Give the VLAN the name Guests.",
+            "Assign the access ports to VLAN 20.",
+            "Configure the trunk port to the router.",
+            "Test the connection with a guest laptop."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A VLAN is a way to ...",
+            "example": "A VLAN is a way to separate the guest network from the staff network on the same switch."
+          },
+          {
+            "phrase": "I think ... is better because ...",
+            "example": "I think a trunk port is better here because it carries both VLANs over one cable."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of a static route is that it is simple, but the disadvantage is the manual work."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we label every cable before we close the rack."
+          }
+        ],
+        "questions": [
+          "Why is it a good idea to label both ends of every cable?",
+          "What are the advantages and disadvantages of separating guests in their own VLAN?",
+          "When is a static route enough, and when is it too much manual work?",
+          "A new colleague cannot reach a printer in another VLAN. What could be the reason?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between an access port and a trunk port?",
+        "Can you show a simple example of inter-VLAN routing step by step?",
+        "Why does a router need a default route?"
+      ],
+      "recap": [
+        "Structured cabling uses outlets, patch panels, and tested, labeled cables.",
+        "A managed switch can create VLANs and use access and trunk ports.",
+        "Different VLANs are different IP networks, so a router must connect them.",
+        "Static routes and the default gateway tell devices where to send traffic."
+      ],
+      "topics": [
+        "Network Installation Standards and Structured Cabling",
+        "Managed Switch Configuration and VLAN Implementation",
+        "VLANs and Inter-VLAN Routing",
+        "Router Configuration and Static Routing"
+      ],
+      "summary_de": "In dieser Lektion lernst du den Aufbau einer strukturierten Verkabelung kennen und wie ein Managed Switch mit VLANs, Access- und Trunk-Ports konfiguriert wird. Du siehst außerdem, warum VLANs einen Router brauchen und wie statische Routen und das Standard-Gateway funktionieren. Ein typischer Stolperstein: Das Passiv wird mit by gebildet (used by), nicht mit from.",
+      "track_tasks": {
+        "FISI": "Explain how you would separate staff and guests with two VLANs, a trunk port, and a router.",
+        "FIAE": "Tell a colleague why a web application in VLAN 20 cannot reach a database in VLAN 10 and what must change."
+      },
+      "related": [
+        {
+          "topic": "Network Installation Standards and Structured Cabling",
+          "keywords": "https://docs.google.com/document/d/1PXIsdLT4w2EU21Uzb7jTL7I2c8rjJK9-9NDrq2s0N7s/edit",
+          "minilesson": "https://docs.google.com/document/d/1KibT5ZaEWOUEtbWGniOyuBtav3YJsKWEXBgHTY6TTpA/edit",
+          "questions": "https://docs.google.com/document/d/1zb8d7o6aBlDZ9kN2Lyt1n66yfZ-YMilkjocs2SXq_WQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0721a6050f1aadd8fe30b5"
+        },
+        {
+          "topic": "Managed Switch Configuration and VLAN Implementation",
+          "keywords": "https://docs.google.com/document/d/1pQrxhOS7yji9wkcg-GMbSEhbU9vBOjGteGG0f81LvA0/edit",
+          "minilesson": "https://docs.google.com/document/d/1h4Xq0FmTeeumhqpaFJmS9T-rmZaXy0lM0b471FoHW3o/edit",
+          "questions": "https://docs.google.com/document/d/1eVr2kPmEkfcMKzpIale7e51DCnC1oYEzs6byyTaNfDc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0721de987d6c312919da3f"
+        },
+        {
+          "topic": "VLANs and Inter-VLAN Routing",
+          "keywords": "https://docs.google.com/document/d/19lFotyiECH6ctX3h2b8syvb5CLpVhkPSW8YGaVoNnIo/edit",
+          "minilesson": "https://docs.google.com/document/d/1xVQqRI8VnN59J94e-YBlBP1Sq8drVN-r-GK85gXdgbo/edit",
+          "questions": "https://docs.google.com/document/d/1w88gfl2kmvpVtUiGj5ZiSpVby6acROMC-RArM4BY4ZE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07220578d1e7c53336a8aa"
+        },
+        {
+          "topic": "Router Configuration and Static Routing",
+          "keywords": "https://docs.google.com/document/d/1palpyhCFjreRUQRFK-0kG08fwce1WjkbeDaWKIhtl9g/edit",
+          "minilesson": "https://docs.google.com/document/d/1z9omkXCjDdbX139IQAT4nN-zrJ_gWgQHkwomktKCiLE/edit",
+          "questions": "https://docs.google.com/document/d/1uDY7kdlszI620Jg8BejmUmsU0EBowbXNH8FoEpNt4Bs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07222d78d1e7c53336d89f"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Hosting Services: NAT, Servers, Cloud Choices, and Virtual Machines",
+      "title_de": "Dienste bereitstellen: NAT, Server, Cloud-Entscheidung und virtuelle Maschinen",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain how NAT and port forwarding make an internal service available to the internet.",
+        "Students can name typical server hardware features, server roles, and operating systems.",
+        "Students can compare on-premises and cloud infrastructure and describe how a hypervisor runs virtual machines."
+      ],
+      "explanation": [
+        "Most company devices use private IP addresses, such as 192.168.1.20. These addresses are not routed on the internet. NAT (Network Address Translation) on the router or firewall changes them to a public address. Many devices can share one public address, because the router also remembers port numbers. If people on the internet must reach an internal web server, the administrator sets up port forwarding. For example, traffic for port 443 goes to the web server at 192.168.1.50. Keep the list of open ports short, because every open port is a possible target. Note that NAT alone is not a firewall.",
+        "A server is a computer that offers a service to other computers. Compared with a normal PC, a server often has more CPU cores, more memory, redundant power supplies, and disks that can be replaced during operation. Many servers are rack servers that fit into a 19-inch rack. Each server has one or more roles, for example file server, print server, web server, mail server, or database server. The operating system is usually a Windows Server version or a Linux distribution. The choice depends on the software, the skills of the team, and the license costs.",
+        "Where should the servers run? With on-premises infrastructure, the company owns the hardware and runs it in its own server room. It has full control, but it must pay for hardware, power, cooling, and staff. With cloud infrastructure, a provider rents out resources over the internet, and the company pays for what it uses. The cloud can grow quickly and needs less hardware work. However, it creates monthly costs, depends on the internet connection, and raises questions about data protection, such as where the data is stored. As of 2026, many companies use a mix of both.",
+        "A hypervisor is software that runs several virtual machines (VMs) on one physical host. Each VM has its own virtual CPU, memory, disk, and operating system, and it behaves like a real computer. A type 1 hypervisor, for example Microsoft Hyper-V, KVM, or VMware ESXi, runs directly on the hardware. This is the usual choice for production servers. A type 2 hypervisor, for example VirtualBox, runs on top of a normal operating system and is good for tests. A small agency can run its web, file, and print servers as three VMs on one host and save hardware. The risk is that a failure of the host stops all VMs."
+      ],
+      "key_terms": [
+        {
+          "term": "NAT",
+          "de": "NAT (Netzwerkadressübersetzung)",
+          "definition": "NAT is a function that translates private IP addresses into public IP addresses and back.",
+          "example": "NAT lets forty laptops use one public address."
+        },
+        {
+          "term": "port forwarding",
+          "de": "Portweiterleitung",
+          "definition": "Port forwarding sends traffic from a port on the public address to a device inside the network.",
+          "example": "With port forwarding, customers can reach the web server on port 443."
+        },
+        {
+          "term": "rack server",
+          "de": "Rack-Server",
+          "definition": "A rack server is a server that is built into a standard 19-inch rack.",
+          "example": "The data center has twenty rack servers in one cabinet."
+        },
+        {
+          "term": "redundant power supply",
+          "de": "redundante Stromversorgung",
+          "definition": "A redundant power supply is a second power unit that takes over when the first one fails.",
+          "example": "The server stayed online because of its redundant power supply."
+        },
+        {
+          "term": "server role",
+          "de": "Serverrolle",
+          "definition": "A server role is the main task of a server, such as file, print, or mail service.",
+          "example": "This server has the role of a file server."
+        },
+        {
+          "term": "on-premises",
+          "de": "lokal betrieben (On-Premises)",
+          "definition": "On-premises means that the company runs the hardware itself in its own building.",
+          "example": "The on-premises servers stand in a locked room."
+        },
+        {
+          "term": "hypervisor",
+          "de": "Hypervisor",
+          "definition": "A hypervisor is software that creates and runs virtual machines on a physical host.",
+          "example": "The hypervisor starts three virtual machines on one server."
+        },
+        {
+          "term": "virtual machine",
+          "de": "virtuelle Maschine",
+          "definition": "A virtual machine is a software-based computer that runs its own operating system on a host.",
+          "example": "We tested the update first on a virtual machine."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "translate private addresses",
+          "de": "private Adressen umsetzen"
+        },
+        {
+          "en": "set up port forwarding",
+          "de": "eine Portweiterleitung einrichten"
+        },
+        {
+          "en": "limit the open ports",
+          "de": "die offenen Ports begrenzen"
+        },
+        {
+          "en": "install the server operating system",
+          "de": "das Server-Betriebssystem installieren"
+        },
+        {
+          "en": "assign a server role",
+          "de": "eine Serverrolle zuweisen"
+        },
+        {
+          "en": "replace a failed disk",
+          "de": "eine ausgefallene Festplatte ersetzen"
+        },
+        {
+          "en": "run services on premises",
+          "de": "Dienste vor Ort betreiben"
+        },
+        {
+          "en": "rent cloud resources",
+          "de": "Cloud-Ressourcen mieten"
+        },
+        {
+          "en": "create a virtual machine",
+          "de": "eine virtuelle Maschine erstellen"
+        },
+        {
+          "en": "allocate CPU and memory",
+          "de": "CPU und Arbeitsspeicher zuweisen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Jonas, a system administrator, and Ms. Weber, the owner of a small design agency, decide where the new servers should run.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "Ms. Weber, your customers must reach the project portal from the internet. I will set up port forwarding on the router.",
+            "de": "Frau Weber, Ihre Kunden müssen das Projektportal aus dem Internet erreichen. Ich richte dafür eine Portweiterleitung am Router ein."
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "Is that safe? I read that open ports are dangerous.",
+            "de": "Ist das sicher? Ich habe gelesen, dass offene Ports gefährlich sind."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "We open only port 443 and nothing else. NAT alone is not enough, so the firewall stays active.",
+            "de": "Wir öffnen nur Port 443 und sonst nichts. NAT allein reicht nicht, deshalb bleibt die Firewall aktiv."
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "Should we buy a new server, or rent resources in the cloud?",
+            "de": "Sollen wir einen neuen Server kaufen oder Ressourcen in der Cloud mieten?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "On-premises gives us full control, but we need hardware, power, and cooling. The cloud has monthly costs, but it grows easily.",
+            "de": "Vor Ort haben wir volle Kontrolle, aber wir brauchen Hardware, Strom und Kühlung. Die Cloud verursacht monatliche Kosten, wächst aber leicht mit."
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "What do you recommend for our small team?",
+            "de": "Was empfehlen Sie für unser kleines Team?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "One rack server with a hypervisor. We create three virtual machines for the file, print, and web services.",
+            "de": "Einen Rack-Server mit Hypervisor. Wir erstellen drei virtuelle Maschinen für Datei-, Druck- und Webdienst."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We rent the servers by a provider.",
+          "right": "We rent the servers from a provider.",
+          "note_de": "Mieten bei jemandem heißt rent from. Die Präposition by passt hier nicht."
+        },
+        {
+          "wrong": "The company becomes a new server next week.",
+          "right": "The company gets a new server next week.",
+          "note_de": "Become ist ein falscher Freund: Es bedeutet werden. Für bekommen sagt man get oder receive."
+        },
+        {
+          "wrong": "The cloud is cheaper like our own server room.",
+          "right": "The cloud is cheaper than our own server room.",
+          "note_de": "Nach einem Komparativ steht than, nicht like."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does NAT do?",
+              "options": {
+                "A": "It encrypts all traffic inside the company",
+                "B": "It stores copies of web pages on disk",
+                "C": "It translates private IP addresses",
+                "D": "It gives names to all network devices"
+              },
+              "answer": "C",
+              "why": "NAT changes private source addresses to a public address so that many devices can share it."
+            },
+            {
+              "q": "Which setting lets internet users reach an internal web server?",
+              "options": {
+                "A": "A second default gateway on the PC",
+                "B": "A faster patch cable in the rack",
+                "C": "A new password for every web server user",
+                "D": "A port forwarding rule on the router"
+              },
+              "answer": "D",
+              "why": "Port forwarding sends incoming traffic on a port to the internal server."
+            },
+            {
+              "q": "Why is a redundant power supply useful in a server?",
+              "options": {
+                "A": "The server uses far less electricity",
+                "B": "The server runs every program faster",
+                "C": "The server never needs any updates at all",
+                "D": "The server keeps running if one fails"
+              },
+              "answer": "D",
+              "why": "A second power unit takes over when the first unit fails."
+            },
+            {
+              "q": "Which company fits a cloud solution well?",
+              "options": {
+                "A": "A firm without any internet connection",
+                "B": "A site that must stay completely offline",
+                "C": "A start-up that needs fast, flexible growth",
+                "D": "A team that wants to own all hardware"
+              },
+              "answer": "C",
+              "why": "The cloud scales quickly, but it needs an internet connection."
+            },
+            {
+              "q": "Where does a type 1 hypervisor run?",
+              "options": {
+                "A": "Directly on the physical hardware",
+                "B": "Inside a web browser on a laptop",
+                "C": "On top of a normal office program",
+                "D": "Only inside another virtual machine"
+              },
+              "answer": "A",
+              "why": "A type 1 hypervisor is installed directly on the server hardware."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "forwarding",
+            "hypervisor",
+            "NAT",
+            "on-premises",
+            "rack",
+            "snapshot",
+            "tower"
+          ],
+          "items": [
+            {
+              "text": "A router can use ___ to let many private devices share one public IP address.",
+              "answer": "NAT"
+            },
+            {
+              "text": "Port ___ sends internet traffic for port 443 to the internal web server.",
+              "answer": "forwarding"
+            },
+            {
+              "text": "A ___ server is built into a 19-inch cabinet.",
+              "answer": "rack"
+            },
+            {
+              "text": "With ___ infrastructure, the company owns and runs the servers in its own building.",
+              "answer": "on-premises"
+            },
+            {
+              "text": "A ___ runs several virtual machines on one physical host.",
+              "answer": "hypervisor"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for publishing a web server in the correct order.",
+          "steps_in_order": [
+            "Give the web server a fixed private IP address.",
+            "Open the NAT settings of the router.",
+            "Create a port forwarding rule for port 443 to the server.",
+            "Test the website from outside the company network."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "NAT means that ...",
+            "example": "NAT means that many private devices share one public IP address."
+          },
+          {
+            "phrase": "In my opinion, the cloud is better when ...",
+            "example": "In my opinion, the cloud is better when a company needs to grow fast."
+          },
+          {
+            "phrase": "The advantage of virtual machines is ..., but the risk is ...",
+            "example": "The advantage of virtual machines is better hardware use, but the risk is a failure of the host."
+          },
+          {
+            "phrase": "I would choose ... because ...",
+            "example": "I would choose on-premises servers because the company wants full control of its data."
+          }
+        ],
+        "questions": [
+          "Why should a company open only the necessary ports on the router?",
+          "What are the advantages and disadvantages of running servers on premises?",
+          "When would a company prefer a Linux server over a Windows server?",
+          "Is it a good idea to put all services of a small company on one physical host? Why or why not?"
+        ]
+      },
+      "ai_followups": [
+        "Why is NAT not the same as a firewall?",
+        "What is the difference between a type 1 and a type 2 hypervisor?",
+        "What costs should a company compare for on-premises and cloud servers?"
+      ],
+      "recap": [
+        "NAT translates private addresses, and port forwarding publishes an internal service.",
+        "Servers have special hardware features and roles, and they run Windows Server or Linux.",
+        "On-premises and cloud infrastructure have different costs, control, and risks.",
+        "A hypervisor runs several virtual machines on one host."
+      ],
+      "topics": [
+        "NAT in Service Environments",
+        "Server Hardware, Roles, and Operating Systems",
+        "On-Premises Versus Cloud Infrastructure",
+        "Virtual Machines and Hypervisors"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie NAT und Portweiterleitung interne Dienste erreichbar machen und woran man Serverhardware, Serverrollen und Betriebssysteme erkennt. Außerdem vergleichst du On-Premises- und Cloud-Betrieb und lernst Hypervisor und virtuelle Maschinen kennen. Ein typischer Stolperstein: Das englische become bedeutet werden, nicht bekommen, und mieten bei heißt rent from.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how port forwarding publishes a web server and why only port 443 should be open.",
+        "FIAE": "Describe why a developer might test a new application on a virtual machine before using the production server."
+      },
+      "related": [
+        {
+          "topic": "NAT in Service Environments",
+          "keywords": "https://docs.google.com/document/d/1nHTNiuLETHmNYQa6ZpeBdxmfWQTkIYLlrd6qaWBeVtA/edit",
+          "minilesson": "https://docs.google.com/document/d/1fCFfHC2bgapQvbCcwUZ0Q6Vr9GM33U_8PSLS1mg7AJg/edit",
+          "questions": "https://docs.google.com/document/d/1UF_vTQK-bMb691L_MMWrG4cj3hIq4SRewSKewitpuQU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072255987d6c31291a4607"
+        },
+        {
+          "topic": "Server Hardware, Roles, and Operating Systems",
+          "keywords": "https://docs.google.com/document/d/13vhCKhfsp8inXurjy40xbnoWdVRff5zaLxNAyrfAGuI/edit",
+          "minilesson": "https://docs.google.com/document/d/1pGGy9aVTPeCvjMhEjqmqnc3O7XeJuiPkXHVILZkypa4/edit",
+          "questions": "https://docs.google.com/document/d/1coS4fHU71QpOIscJGlHyQGemJ_XDZigCyG6bF-PRmxI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07227d987d6c31291a7bb5"
+        },
+        {
+          "topic": "On-Premises Versus Cloud Infrastructure",
+          "keywords": "https://docs.google.com/document/d/1fOnt_0_aiI8vtOmaJAcL96WsFXsVp552sDnDggIlxAo/edit",
+          "minilesson": "https://docs.google.com/document/d/1BxmP9uekZC8JTAcmkSggBYimktjy9mfxJ5yVnpgX0YY/edit",
+          "questions": "https://docs.google.com/document/d/1Dwp-vIkBhS3Th4S4t5vVfQF1wT3cPzYP1SKWMQtP-V8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0722a51d4128231ce3c345"
+        },
+        {
+          "topic": "Virtual Machines and Hypervisors",
+          "keywords": "https://docs.google.com/document/d/1E8e8CqrGv7KJxIZjvL9kQljMmVqbxvcF1INtiDY7K4s/edit",
+          "minilesson": "https://docs.google.com/document/d/1PCLJSVMMVu8Yg29Whynd560n41EsmHDfg2vLXOnLRSI/edit",
+          "questions": "https://docs.google.com/document/d/11da3WFkiw_aQJbNUaJVVLcGG5CC6zXdAQFXA4Zh629Y/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0722cd0314b50e35777855"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Virtual Infrastructure, Cloud Models, and Containers",
+      "title_de": "Virtuelle Infrastruktur, Cloud-Modelle und Container",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain how virtual switches and virtual disks connect virtual machines to the network and to storage.",
+        "Students can distinguish public, private, and hybrid clouds and the service models IaaS, PaaS, and SaaS.",
+        "Students can describe containers, images, and volumes and use two basic Docker commands."
+      ],
+      "explanation": [
+        "Virtual machines need a network and storage, just like real computers. A virtual switch inside the hypervisor connects the virtual network cards of the VMs with each other and with the physical network card of the host. A virtual disk is a file on the host or on shared storage that the VM sees as a hard disk. Administrators can attach more disks or take a snapshot, which saves the state of a VM at one point in time. A snapshot is useful before an update, but it is not a backup, because it usually stays on the same storage.",
+        "Cloud services can be offered in different ways. In a public cloud, a provider such as Microsoft Azure, Amazon Web Services, or Google Cloud serves many customers over the internet. A private cloud is used by only one organization. It can run in the company's own server room or at a provider. A hybrid cloud combines both and connects them. For example, a hospital keeps patient data in its private cloud and uses the public cloud for a public website with changing traffic. The decision depends on cost, control, legal rules, and the need to scale.",
+        "There are also three service models. With IaaS (Infrastructure as a Service), the provider offers virtual machines, storage, and networks, and the customer installs and updates the operating system and the applications. With PaaS (Platform as a Service), the provider also manages the operating system and the runtime, so developers only deploy their application and data. With SaaS (Software as a Service), the customer uses a finished application in the browser, for example email or a ticket system. In all models, the customer stays responsible for the own data and for user access.",
+        "A container packages an application with the libraries that it needs. Containers share the kernel of the host operating system, so they are smaller and start faster than virtual machines. A container image is a read-only template. A container is a running instance of an image. By default, data inside a container disappears when the container is removed, so important data goes into a volume. Docker is a popular container tool. The command `docker run -d -p 8080:80 nginx` starts a web server container in the background and maps port 8080 of the host to port 80 of the container. The command `docker ps` lists the running containers."
+      ],
+      "key_terms": [
+        {
+          "term": "virtual switch",
+          "de": "virtueller Switch",
+          "definition": "A virtual switch is a software switch in the hypervisor that connects virtual machines with each other and with the physical network.",
+          "example": "Both virtual machines are connected to the same virtual switch."
+        },
+        {
+          "term": "hybrid cloud",
+          "de": "Hybrid-Cloud",
+          "definition": "A hybrid cloud is a combination of a private cloud and a public cloud that work together.",
+          "example": "The bank runs sensitive data in a hybrid cloud with a private part."
+        },
+        {
+          "term": "IaaS",
+          "de": "IaaS (Infrastruktur als Dienst)",
+          "definition": "IaaS is a cloud model in which the provider supplies virtual machines, storage, and networks.",
+          "example": "With IaaS, we install the operating system ourselves."
+        },
+        {
+          "term": "PaaS",
+          "de": "PaaS (Plattform als Dienst)",
+          "definition": "PaaS is a cloud model in which the provider supplies a ready platform to run applications.",
+          "example": "The developers use PaaS, so they do not manage any servers."
+        },
+        {
+          "term": "SaaS",
+          "de": "SaaS (Software als Dienst)",
+          "definition": "SaaS is a cloud model in which users work with a finished application over the internet.",
+          "example": "Our ticket system is SaaS, and we only create the user accounts."
+        },
+        {
+          "term": "container",
+          "de": "Container",
+          "definition": "A container is a lightweight package that runs an application with its libraries on the host kernel.",
+          "example": "The web shop runs in a container on the test server."
+        },
+        {
+          "term": "container image",
+          "de": "Container-Image",
+          "definition": "A container image is a read-only template from which containers are started.",
+          "example": "He pulled the latest container image from the registry."
+        },
+        {
+          "term": "volume",
+          "de": "Volume (persistenter Datenspeicher)",
+          "definition": "A volume is storage outside the container that keeps data after the container is removed.",
+          "example": "The database files are stored on a volume."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "attach a virtual disk",
+          "de": "eine virtuelle Festplatte anhängen"
+        },
+        {
+          "en": "take a VM snapshot",
+          "de": "einen Snapshot der VM erstellen"
+        },
+        {
+          "en": "use shared storage",
+          "de": "gemeinsamen Speicher nutzen"
+        },
+        {
+          "en": "move data to the cloud",
+          "de": "Daten in die Cloud verschieben"
+        },
+        {
+          "en": "keep sensitive data in-house",
+          "de": "sensible Daten im eigenen Haus halten"
+        },
+        {
+          "en": "choose a service model",
+          "de": "ein Servicemodell wählen"
+        },
+        {
+          "en": "manage user access",
+          "de": "Benutzerzugriffe verwalten"
+        },
+        {
+          "en": "pull a container image",
+          "de": "ein Container-Image herunterladen"
+        },
+        {
+          "en": "start a container",
+          "de": "einen Container starten"
+        },
+        {
+          "en": "mount a persistent volume",
+          "de": "ein dauerhaftes Volume einbinden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Priya, a cloud administrator, helps Marco, a developer, to choose an environment for a new test application.",
+        "lines": [
+          {
+            "speaker": "Marco",
+            "en": "Priya, I need a test system for our new web application. Should I ask for a virtual machine?",
+            "de": "Ich brauche ein Testsystem für unsere neue Webanwendung. Soll ich eine virtuelle Maschine anfordern?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "That would be IaaS. You get the machine, but you must install and update the operating system yourself.",
+            "de": "Das wäre IaaS. Sie bekommen die Maschine, müssen aber das Betriebssystem selbst installieren und aktualisieren."
+          },
+          {
+            "speaker": "Marco",
+            "en": "I would rather not do that. I only want to deploy my code.",
+            "de": "Das möchte ich lieber nicht tun. Ich will nur meinen Code bereitstellen."
+          },
+          {
+            "speaker": "Priya",
+            "en": "Then PaaS is better. The provider manages the operating system, and you manage the application and the data.",
+            "de": "Dann ist PaaS besser. Der Anbieter verwaltet das Betriebssystem, und Sie verwalten die Anwendung und die Daten."
+          },
+          {
+            "speaker": "Marco",
+            "en": "And for local tests on my laptop?",
+            "de": "Und für lokale Tests auf meinem Laptop?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "Use a container. Pull the image, start the container, and mount a volume for the database files.",
+            "de": "Nehmen Sie einen Container. Laden Sie das Image herunter, starten Sie den Container und binden Sie ein Volume für die Datenbankdateien ein."
+          },
+          {
+            "speaker": "Marco",
+            "en": "Why do I need a volume?",
+            "de": "Warum brauche ich ein Volume?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "Without it, the data is lost when you remove the container.",
+            "de": "Ohne Volume sind die Daten weg, sobald Sie den Container entfernen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We have not to install the software.",
+          "right": "We do not have to install the software.",
+          "note_de": "Die Verneinung von have to bildet man mit do not have to, nicht mit have not to."
+        },
+        {
+          "wrong": "The datas on the volume stay after a restart.",
+          "right": "The data on the volume stays after a restart.",
+          "note_de": "Data hat keine Mehrzahlform datas. Es steht meist mit einem Verb im Singular."
+        },
+        {
+          "wrong": "Pull the actual image from the registry.",
+          "right": "Pull the current image from the registry.",
+          "note_de": "Actual ist ein falscher Freund: Es heißt tatsächlich, nicht aktuell. Aktuell heißt current oder latest."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a virtual switch do?",
+              "options": {
+                "A": "It cools the physical server hardware",
+                "B": "It connects virtual machines to a network",
+                "C": "It protects a room against power loss",
+                "D": "It converts Wi-Fi signals into network cables"
+              },
+              "answer": "B",
+              "why": "The virtual switch links the virtual network cards of the VMs with each other and with the host network."
+            },
+            {
+              "q": "Which service model gives users a finished application?",
+              "options": {
+                "A": "Infrastructure as a Service",
+                "B": "Platform as a Service (PaaS)",
+                "C": "Software as a Service",
+                "D": "Monitoring as a Service"
+              },
+              "answer": "C",
+              "why": "With SaaS, users work with a ready application, for example in the browser."
+            },
+            {
+              "q": "When is a hybrid cloud a good choice?",
+              "options": {
+                "A": "When a company has no internet connection at all",
+                "B": "When all data must stay on one laptop",
+                "C": "When a provider runs only one small server",
+                "D": "When some data must stay in a private cloud"
+              },
+              "answer": "D",
+              "why": "A hybrid cloud combines a private cloud and a public cloud."
+            },
+            {
+              "q": "Why do administrators use a volume with a container?",
+              "options": {
+                "A": "To make the container image read-only",
+                "B": "To keep data after the container is removed",
+                "C": "To start the container faster than a VM",
+                "D": "To change the host operating system"
+              },
+              "answer": "B",
+              "why": "Data inside a container is lost when it is removed, but a volume keeps it."
+            },
+            {
+              "q": "What is a container image?",
+              "options": {
+                "A": "A read-only template for containers",
+                "B": "A picture of the whole server room",
+                "C": "A running copy of an application",
+                "D": "A backup copy of a complete hard disk"
+              },
+              "answer": "A",
+              "why": "Containers are started from an image, which is a template."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "IaaS",
+              "right": "provider supplies virtual machines, storage, and networks"
+            },
+            {
+              "left": "PaaS",
+              "right": "provider supplies a platform for running applications"
+            },
+            {
+              "left": "SaaS",
+              "right": "users work with a finished application online"
+            },
+            {
+              "left": "container image",
+              "right": "a read-only template for containers"
+            },
+            {
+              "left": "volume",
+              "right": "storage that keeps data after a container is removed"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A snapshot is the same as a backup on another device.",
+              "answer": false,
+              "why": "A snapshot usually stays on the same storage, so it does not protect against storage failure."
+            },
+            {
+              "text": "A virtual switch can connect several virtual machines.",
+              "answer": true,
+              "why": "It links the virtual network cards of the VMs and the physical network."
+            },
+            {
+              "text": "In a hybrid cloud, a company uses private and public cloud services together.",
+              "answer": true,
+              "why": "The two parts are connected and work as one solution."
+            },
+            {
+              "text": "With SaaS, the customer installs and updates the operating system.",
+              "answer": false,
+              "why": "With SaaS, the provider manages the platform and the application."
+            },
+            {
+              "text": "A Docker image is a template, and a container is a running instance of it.",
+              "answer": true,
+              "why": "Many containers can be started from the same image."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The main difference between ... and ... is ...",
+            "example": "The main difference between IaaS and PaaS is who manages the operating system."
+          },
+          {
+            "phrase": "In my opinion, a hybrid cloud is useful when ...",
+            "example": "In my opinion, a hybrid cloud is useful when some data must stay inside the company."
+          },
+          {
+            "phrase": "A container is better than a VM when ..., but ...",
+            "example": "A container is better than a VM when speed matters, but it shares the host kernel."
+          },
+          {
+            "phrase": "I would suggest using ... for ...",
+            "example": "I would suggest using SaaS for email, because the provider takes care of updates."
+          }
+        ],
+        "questions": [
+          "Which data should a company keep in a private cloud, and which data can go to a public cloud?",
+          "What are the advantages and disadvantages of PaaS for a small development team?",
+          "Why do many developers like containers more than full virtual machines?",
+          "Someone says that a snapshot is a good backup. What would a technician answer?"
+        ]
+      },
+      "ai_followups": [
+        "Can you compare IaaS, PaaS, and SaaS with a pizza example?",
+        "What happens to the data of a Docker container if no volume is used?",
+        "What does the shared responsibility model mean in the cloud?"
+      ],
+      "recap": [
+        "Virtual switches and virtual disks give virtual machines network and storage.",
+        "Public, private, and hybrid clouds differ in who uses them and where they run.",
+        "IaaS, PaaS, and SaaS differ in what the provider manages.",
+        "Containers start from images, and volumes keep data when a container is removed."
+      ],
+      "topics": [
+        "Virtual Networking and Storage",
+        "Public, Private, and Hybrid Cloud",
+        "IaaS, PaaS, and SaaS",
+        "Containers, Images, Volumes, and Docker"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie virtuelle Switches und virtuelle Festplatten arbeiten, worin sich Public, Private und Hybrid Cloud unterscheiden und was IaaS, PaaS und SaaS bedeuten. Außerdem lernst du Container, Images, Volumes und zwei Docker-Befehle kennen. Ein typischer Stolperstein: data hat kein Plural-s, es heißt nicht datas.",
+      "track_tasks": {
+        "FISI": "Explain the difference between a snapshot and a backup to a colleague who manages virtual machines.",
+        "FIAE": "Describe how a developer starts a web server container and why the database files need a volume."
+      },
+      "related": [
+        {
+          "topic": "Virtual Networking and Storage",
+          "keywords": "https://docs.google.com/document/d/1x-sqtfpHM5JMbdaE1jjwaba335AAC7e701uQGFCIIlM/edit",
+          "minilesson": "https://docs.google.com/document/d/1g4ah1A2dfbo4oV3OakMjKGHo0-8dyLZi1NDCkNAHEPQ/edit",
+          "questions": "https://docs.google.com/document/d/1-QPao7APxpo8VlEAoH987hfFNVxjfPjKTgVqAX3x-zg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0722f5c01c3926acbb531e"
+        },
+        {
+          "topic": "Public, Private, and Hybrid Cloud",
+          "keywords": "https://docs.google.com/document/d/1g3l83OlGX3-GWtFk3QHLO39Wq4VODVXrfE7EOY8ZQFQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1redaedirwCguxiTeGcsYoDzbkMeXOGQoamWMGrk2iJs/edit",
+          "questions": "https://docs.google.com/document/d/13RUamEfulZ0kM4u_oRtw2nFQs_bSHkDDR38_uZzJvAo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07266c1d4128231ce7e444"
+        },
+        {
+          "topic": "IaaS, PaaS, and SaaS",
+          "keywords": "https://docs.google.com/document/d/1xCvk2DkuQCvk97FJ1LUy0BrnvpvY1aM-1UxYp-OYTIY/edit",
+          "minilesson": "https://docs.google.com/document/d/1ul9E-4ej81esPZlDuARaz3s1_zchdWmHVWz5GxBf0fs/edit",
+          "questions": "https://docs.google.com/document/d/1JnD_5ggMB-Ylc-snfqt8LPeiCSggZLqamjROkSTgD-4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072693987d6c31291edd3e"
+        },
+        {
+          "topic": "Containers, Images, Volumes, and Docker",
+          "keywords": "https://docs.google.com/document/d/1sFVSkSyXVUK0ulLSqxhbndmYE4474KNuke8XOR-obTI/edit",
+          "minilesson": "https://docs.google.com/document/d/1uRLILGA1W8m7SJMAEDVVE3OysbkKEFZQWnuvbNVgAa0/edit",
+          "questions": "https://docs.google.com/document/d/1E1PdviW9EW9Ab7WqhiqWUCGBmHblY2B9yaBCrDbtkfQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0726bb78d1e7c5333bb83f"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Core Services: DNS, DHCP, Directory, and Accounts",
+      "title_de": "Kerndienste: DNS, DHCP, Verzeichnisdienst und Benutzerkonten",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain how DNS zones and records turn names into IP addresses.",
+        "Students can describe DHCP scopes, reservations, and relay and the steps of getting an address.",
+        "Students can explain what a directory service does and why permissions are given to groups."
+      ],
+      "explanation": [
+        "People remember names, but computers use IP addresses. The Domain Name System (DNS) translates a name such as www.example.com into an IP address. This process is called name resolution. A client asks its DNS server. If the server does not know the answer, it asks other DNS servers. A DNS zone is the part of the name space that a DNS server manages, with all its records. An A record links a name to an IPv4 address. An MX record names the mail server of a domain. A CNAME record is an alias for another name. The command `nslookup www.example.com` shows the answer of the DNS server.",
+        "The Dynamic Host Configuration Protocol (DHCP) gives IP settings to devices automatically: the IP address, the subnet mask, the default gateway, and the DNS server. The administrator creates a scope, which is a range of addresses, for example 192.168.10.100 to 192.168.10.200. A device keeps its address for a lease time and then renews it. Printers and servers need fixed addresses, so the administrator creates a DHCP reservation for their hardware address. Clients find a DHCP server with a broadcast, and routers do not forward broadcasts. In a network with several subnets, a DHCP relay on the router passes the requests to the DHCP server in another network.",
+        "A directory service is a central database of users, groups, and computers. In Windows networks, this is usually Active Directory, and the server that checks the logins is a domain controller. Other directories use the LDAP protocol. When a computer joins the domain, users can log in with the same account on every PC. The administrator can also apply the same security settings to many computers. A directory service saves time and makes security rules consistent.",
+        "Every employee gets a user account. Accounts with the same job are put into a group, for example Sales or Support. The administrator creates a shared folder on the file server and gives permissions to the group, not to every single user. For example, the group Sales may read and change the folder, but the group Interns may only read it. The principle of least privilege means that users get only the permissions that they need for their work. When a person changes the department, the administrator only changes the group membership."
+      ],
+      "key_terms": [
+        {
+          "term": "DNS zone",
+          "de": "DNS-Zone",
+          "definition": "A DNS zone is the part of the DNS name space that one DNS server manages.",
+          "example": "The zone example.com contains all records of the company website."
+        },
+        {
+          "term": "A record",
+          "de": "A-Record (Adresseintrag)",
+          "definition": "An A record is a DNS entry that links a host name to an IPv4 address.",
+          "example": "The A record for intranet points to 192.168.10.5."
+        },
+        {
+          "term": "DHCP scope",
+          "de": "DHCP-Bereich (Scope)",
+          "definition": "A DHCP scope is the range of IP addresses that a DHCP server may give to clients.",
+          "example": "The scope has 100 addresses for laptops and phones."
+        },
+        {
+          "term": "DHCP reservation",
+          "de": "DHCP-Reservierung",
+          "definition": "A DHCP reservation always gives the same address to one device.",
+          "example": "The printer has a DHCP reservation, so its address never changes."
+        },
+        {
+          "term": "DHCP relay",
+          "de": "DHCP-Relay",
+          "definition": "A DHCP relay is a function on a router that forwards DHCP requests to a server in another network.",
+          "example": "The DHCP relay passes the request to the central server."
+        },
+        {
+          "term": "directory service",
+          "de": "Verzeichnisdienst",
+          "definition": "A directory service stores users, groups, and computers in one central database.",
+          "example": "The directory service checks the password when a user logs in."
+        },
+        {
+          "term": "security group",
+          "de": "Sicherheitsgruppe",
+          "definition": "A security group is a collection of accounts that receive the same permissions.",
+          "example": "The security group Support may open the ticket folder."
+        },
+        {
+          "term": "least privilege",
+          "de": "Prinzip der minimalen Rechte",
+          "definition": "Least privilege means that users get only the permissions that they need.",
+          "example": "Following least privilege, the intern cannot delete files."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "resolve a host name",
+          "de": "einen Hostnamen auflösen"
+        },
+        {
+          "en": "create a DNS record",
+          "de": "einen DNS-Eintrag anlegen"
+        },
+        {
+          "en": "flush the DNS cache",
+          "de": "den DNS-Cache leeren"
+        },
+        {
+          "en": "define an address range",
+          "de": "einen Adressbereich festlegen"
+        },
+        {
+          "en": "reserve an IP address",
+          "de": "eine IP-Adresse reservieren"
+        },
+        {
+          "en": "forward DHCP requests",
+          "de": "DHCP-Anfragen weiterleiten"
+        },
+        {
+          "en": "join the domain",
+          "de": "der Domäne beitreten"
+        },
+        {
+          "en": "add users to groups",
+          "de": "Benutzer zu Gruppen hinzufügen"
+        },
+        {
+          "en": "grant read access",
+          "de": "Lesezugriff gewähren"
+        },
+        {
+          "en": "share a folder",
+          "de": "einen Ordner freigeben"
+        }
+      ],
+      "dialogue": {
+        "setting": "Sofia, a help desk agent, asks Kemal, a system administrator, for help after the office moved to a new floor.",
+        "lines": [
+          {
+            "speaker": "Sofia",
+            "en": "Kemal, the new PCs on the third floor get no IP address. What can be the reason?",
+            "de": "Die neuen PCs im dritten Stock bekommen keine IP-Adresse. Woran kann das liegen?"
+          },
+          {
+            "speaker": "Kemal",
+            "en": "The third floor is a separate subnet. The DHCP server is in the server room, so we need a DHCP relay on the router.",
+            "de": "Der dritte Stock ist ein eigenes Subnetz. Der DHCP-Server steht im Serverraum, also brauchen wir ein DHCP-Relay am Router."
+          },
+          {
+            "speaker": "Sofia",
+            "en": "Okay. And the printer must keep its address. Can you reserve it?",
+            "de": "In Ordnung. Und der Drucker muss seine Adresse behalten. Können Sie sie reservieren?"
+          },
+          {
+            "speaker": "Kemal",
+            "en": "Yes, I create a DHCP reservation for its hardware address. Anything else?",
+            "de": "Ja, ich lege eine DHCP-Reservierung für seine Hardware-Adresse an. Sonst noch etwas?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "A user cannot open the intranet by name, but the IP address works.",
+            "de": "Ein Benutzer kann das Intranet nicht über den Namen öffnen, aber über die IP-Adresse geht es."
+          },
+          {
+            "speaker": "Kemal",
+            "en": "That sounds like a DNS problem. Please run nslookup and check the A record.",
+            "de": "Das klingt nach einem DNS-Problem. Bitte führen Sie nslookup aus und prüfen Sie den A-Record."
+          },
+          {
+            "speaker": "Sofia",
+            "en": "The record points to an old address. Can I change it?",
+            "de": "Der Eintrag zeigt auf eine alte Adresse. Darf ich ihn ändern?"
+          },
+          {
+            "speaker": "Kemal",
+            "en": "No, only the DNS administrators can do that. I will fix it and add you to the group Support.",
+            "de": "Nein, das dürfen nur die DNS-Administratoren. Ich korrigiere ihn und füge Sie der Gruppe Support hinzu."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I want to control if the DNS record exists.",
+          "right": "I want to check if the DNS record exists.",
+          "note_de": "Control ist ein falscher Freund: to control heißt steuern oder beherrschen. Kontrollieren im Sinne von prüfen heißt to check."
+        },
+        {
+          "wrong": "The DHCP server gives the PC a IP address.",
+          "right": "The DHCP server gives the PC an IP address.",
+          "note_de": "Vor einem Vokallaut steht an. IP spricht man ai-pi, also an IP address."
+        },
+        {
+          "wrong": "It exists a reservation for the printer.",
+          "right": "There is a reservation for the printer.",
+          "note_de": "Es gibt heißt im Englischen there is oder there are. It exists passt hier nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does DNS do?",
+              "options": {
+                "A": "It assigns private addresses to all PCs",
+                "B": "It blocks viruses on the network",
+                "C": "It translates names into IP addresses",
+                "D": "It copies files to a second disk"
+              },
+              "answer": "C",
+              "why": "DNS resolves host names to IP addresses."
+            },
+            {
+              "q": "Which record links a name to an IPv4 address?",
+              "options": {
+                "A": "An MX record in the DNS zone",
+                "B": "An A record in the DNS zone",
+                "C": "A PTR record in the DNS zone",
+                "D": "A CNAME record in the DNS zone"
+              },
+              "answer": "B",
+              "why": "An A record contains the IPv4 address for a host name."
+            },
+            {
+              "q": "Why does a network with several subnets need a DHCP relay?",
+              "options": {
+                "A": "Because broadcasts do not cross routers",
+                "B": "Because the switch has too few ports",
+                "C": "Because the DNS zone is too large",
+                "D": "Because clients use static addresses"
+              },
+              "answer": "A",
+              "why": "The relay forwards the client broadcast to the DHCP server in another network."
+            },
+            {
+              "q": "Why is a DHCP reservation useful for a printer?",
+              "options": {
+                "A": "The printer prints every page much faster",
+                "B": "The printer needs no power cable",
+                "C": "The printer never needs a driver",
+                "D": "The printer always gets the same address"
+              },
+              "answer": "D",
+              "why": "Reservations link an address to the hardware address of one device."
+            },
+            {
+              "q": "What is the benefit of giving permissions to groups?",
+              "options": {
+                "A": "Users never need to enter a password",
+                "B": "Folders can never be shared by mistake",
+                "C": "The server always needs much less disk space",
+                "D": "Rights are easier to manage for many users"
+              },
+              "answer": "D",
+              "why": "The administrator changes the group membership instead of many single permissions."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A DNS zone contains the records for a part of the name space.",
+              "answer": true,
+              "why": "The zone is managed by one or more DNS servers."
+            },
+            {
+              "text": "An A record links a name to an IPv4 address.",
+              "answer": true,
+              "why": "This is the most common DNS record type."
+            },
+            {
+              "text": "A DHCP reservation gives a device a new random address every day.",
+              "answer": false,
+              "why": "A reservation always gives the same address to the same device."
+            },
+            {
+              "text": "A DHCP relay helps when the client and the DHCP server are in different networks.",
+              "answer": true,
+              "why": "The relay forwards the requests across the router."
+            },
+            {
+              "text": "Permissions should be given to single users instead of groups.",
+              "answer": false,
+              "why": "Groups make permissions easier to manage and to check."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the DHCP steps in the correct order.",
+          "steps_in_order": [
+            "The client sends a broadcast to find a DHCP server.",
+            "The DHCP server offers an address from its scope.",
+            "The client asks for the offered address.",
+            "The server confirms the address for the lease time."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "DNS is used to ...",
+            "example": "DNS is used to translate names into IP addresses."
+          },
+          {
+            "phrase": "In my opinion, ... is better because ...",
+            "example": "In my opinion, a reservation is better than a fixed address on the printer because we manage it centrally."
+          },
+          {
+            "phrase": "The advantage of a directory service is ..., but ...",
+            "example": "The advantage of a directory service is central control, but the domain controller must be protected."
+          },
+          {
+            "phrase": "I recommend giving permissions to ...",
+            "example": "I recommend giving permissions to groups, not to single users."
+          }
+        ],
+        "questions": [
+          "Why is it a problem when the DNS server is not available?",
+          "What are the advantages and disadvantages of fixed IP addresses compared with DHCP?",
+          "How does a directory service make daily work easier for administrators and for users?",
+          "A manager asks for access to all folders. What should an administrator answer?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between an A record and a CNAME record?",
+        "Why do DHCP broadcasts not cross a router?",
+        "What is the difference between authentication and authorization?"
+      ],
+      "recap": [
+        "DNS zones and records translate names into IP addresses.",
+        "DHCP scopes, reservations, and relays give devices the right network settings.",
+        "A directory service stores users, groups, and computers centrally.",
+        "Permissions go to groups, and users get only the rights that they need."
+      ],
+      "topics": [
+        "DNS Zones, Records, and Name Resolution",
+        "DHCP Scopes, Reservations, and Relay",
+        "Directory Service Basics",
+        "Users, Groups, and Shared Resources"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie DNS-Zonen und -Einträge Namen auflösen, wie DHCP mit Scope, Reservierung und Relay Adressen verteilt und wie ein Verzeichnisdienst Benutzer und Gruppen verwaltet. Dazu kommen Freigaben und das Prinzip der minimalen Rechte. Ein typischer Stolperstein: to control heißt steuern, nicht kontrollieren – für prüfen sagt man to check.",
+      "track_tasks": {
+        "FISI": "Explain to a user why a PC in a new subnet gets no IP address and what a DHCP relay does.",
+        "FIAE": "Describe how an application uses a DNS name instead of a fixed IP address to reach a database server."
+      },
+      "related": [
+        {
+          "topic": "DNS Zones, Records, and Name Resolution",
+          "keywords": "https://docs.google.com/document/d/1mCvZftJVAncYvbGBG5IueLM7iW28ojcEHbA7PxkBlX0/edit",
+          "minilesson": "https://docs.google.com/document/d/1TnDQx3DADA1yRxVCuhdnqAR330y3DxqPx1OUmrgazic/edit",
+          "questions": "https://docs.google.com/document/d/1613c7yB87aCu6p9L8R1JC6WtL0Nj1GOxYexVZZtznMQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0726e27e2a8b81ab1158a8"
+        },
+        {
+          "topic": "DHCP Scopes, Reservations, and Relay",
+          "keywords": "https://docs.google.com/document/d/1Rucgd9pDYR3FLK5QywXTsuvP5egerd-z9MI_bO0kRlg/edit",
+          "minilesson": "https://docs.google.com/document/d/1wwL23XOVQA_EtgWjj5kSL26G3tMlfLi6SYDWhTFicmU/edit",
+          "questions": "https://docs.google.com/document/d/1Jx3Hbueoz7We8lUAMoaMkHUs-HsAqFNfawQlFhFeapo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07270e62d62f85b87b2267"
+        },
+        {
+          "topic": "Directory Service Basics",
+          "keywords": "https://docs.google.com/document/d/1ZqiUa_raWvpLlJ0-1imx-lAJ65s4M1OXaDdCvYSUt0o/edit",
+          "minilesson": "https://docs.google.com/document/d/1ik0ykLLqkYu8A6nkBr91-vdfm6Ln9LgS2_FjDZCfMDA/edit",
+          "questions": "https://docs.google.com/document/d/1Z1YGV9Jre6wlpNf6r4qd2AMvoq5kemF5FhmOvjmixH0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0727350314b50e357c1543"
+        },
+        {
+          "topic": "Users, Groups, and Shared Resources",
+          "keywords": "https://docs.google.com/document/d/1mqYswX_ttvqRy1FKWJcaxVKcWlZmy97elP4WRnYLnho/edit",
+          "minilesson": "https://docs.google.com/document/d/1oCKn5iX6AwnjOa_I4OrjCdAYtuda0yuifWGq6bXcDok/edit",
+          "questions": "https://docs.google.com/document/d/1wxCUPth8enRleCuImew7N9mVFgJ1jLvSs-ZKiwVB_O4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07275d62d62f85b87b7ac2"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Shared Services, Storage, and Failure Analysis",
+      "title_de": "Gemeinsame Dienste, Speicher und Fehleranalyse",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe the purpose of file, print, web, and mail services and name the protocols SMTP and HTTPS.",
+        "Students can compare NAS and SAN and explain RAID 0, 1, 5, 6, and 10 and the limits of RAID.",
+        "Students can follow the dependencies of a service to find the root cause of a failure."
+      ],
+      "explanation": [
+        "Most companies run four basic services. A file server offers shared folders, called file shares, which users open over the network. A print server collects the print jobs in a print queue and sends them to the printers, so the administrator manages drivers and printers in one place. A web server delivers web pages with HTTP or HTTPS, usually on port 80 or 443, and HTTPS needs a valid certificate. A mail server uses SMTP to send email and a protocol such as IMAP to let users read email on the server. For incoming email, the DNS MX record of the domain must point to the mail server.",
+        "Services need storage. A volume is a logical storage area that the operating system uses, for example drive D:. It can be made of one or more disks. A NAS (Network Attached Storage) is a device that offers files over the network with protocols such as SMB or NFS. It is easy to set up and good for file shares and small backups. A SAN (Storage Area Network) is a fast, separate network that gives servers block storage, which looks like a local disk to the server. SANs are more complex and expensive, and companies use them for databases and virtualization clusters.",
+        "RAID combines several disks into one logical unit. RAID 0 spreads data over the disks for speed, but it has no protection: if one disk fails, all data is lost. RAID 1 mirrors the data on two disks. RAID 5 needs at least three disks and stores parity data, so it survives one disk failure. RAID 6 uses two parity blocks and survives two failures. RAID 10 combines mirroring and striping and needs at least four disks. RAID has limits. It is not a backup, because deleted files, ransomware, or a fire affect all disks. A rebuild after a disk failure also takes a long time, and a second failure can destroy the array.",
+        "Services depend on other services. A web application needs the database, the database needs storage, and all of them need the network, DNS, and power. If a user says, The intranet does not work, the technician does not guess. He draws the chain of dependencies and checks it step by step, usually from the bottom to the top: power, cable, network, DNS, server, application. The goal is to find the root cause, not only the symptom. The technician changes one thing at a time, reads the logs, and writes down what he finds."
+      ],
+      "key_terms": [
+        {
+          "term": "file share",
+          "de": "Dateifreigabe",
+          "definition": "A file share is a folder on a server that users can open over the network.",
+          "example": "The team stores all project files on a file share."
+        },
+        {
+          "term": "print queue",
+          "de": "Druckwarteschlange",
+          "definition": "A print queue is a list of print jobs that wait for the printer.",
+          "example": "A broken job blocked the print queue for an hour."
+        },
+        {
+          "term": "SMTP",
+          "de": "SMTP (Protokoll zum Senden von E-Mail)",
+          "definition": "SMTP is the protocol that sends email from a client or server to another mail server.",
+          "example": "The mail server uses SMTP to send the message to the customer."
+        },
+        {
+          "term": "NAS",
+          "de": "NAS (Netzwerkspeicher)",
+          "definition": "A NAS is a storage device that offers files to computers over the network.",
+          "example": "The design team keeps its large files on a NAS."
+        },
+        {
+          "term": "SAN",
+          "de": "SAN (Speichernetzwerk)",
+          "definition": "A SAN is a fast storage network that gives servers block storage like a local disk.",
+          "example": "The virtualization cluster uses a SAN for the virtual disks."
+        },
+        {
+          "term": "RAID",
+          "de": "RAID (Festplattenverbund)",
+          "definition": "RAID combines several disks into one unit to improve speed or protect against disk failure.",
+          "example": "The file server uses RAID 5 with four disks."
+        },
+        {
+          "term": "parity",
+          "de": "Parität (Prüfdaten)",
+          "definition": "Parity is extra data that helps to rebuild the data of a failed disk.",
+          "example": "RAID 5 stores parity on all disks."
+        },
+        {
+          "term": "root cause",
+          "de": "Grundursache",
+          "definition": "The root cause is the original reason for a problem, not just its visible symptom.",
+          "example": "The root cause of the outage was a full disk on the database server."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "map a network drive",
+          "de": "ein Netzlaufwerk verbinden"
+        },
+        {
+          "en": "manage the print queue",
+          "de": "die Druckwarteschlange verwalten"
+        },
+        {
+          "en": "renew the TLS certificate",
+          "de": "das TLS-Zertifikat erneuern"
+        },
+        {
+          "en": "filter spam messages",
+          "de": "Spam-Nachrichten filtern"
+        },
+        {
+          "en": "mount a network share",
+          "de": "eine Netzwerkfreigabe einbinden"
+        },
+        {
+          "en": "rebuild the RAID array",
+          "de": "das RAID-Array neu aufbauen"
+        },
+        {
+          "en": "swap a faulty disk",
+          "de": "eine defekte Festplatte austauschen"
+        },
+        {
+          "en": "map service dependencies",
+          "de": "Dienstabhängigkeiten abbilden"
+        },
+        {
+          "en": "find the root cause",
+          "de": "die Ursache finden"
+        },
+        {
+          "en": "isolate the faulty component",
+          "de": "die fehlerhafte Komponente eingrenzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina, a help desk agent, and Oskar, a system administrator, look for the reason why the intranet does not work.",
+        "lines": [
+          {
+            "speaker": "Nina",
+            "en": "Oskar, five users say that the intranet is not available. The web server looks fine.",
+            "de": "Oskar, fünf Benutzer sagen, dass das Intranet nicht erreichbar ist. Der Webserver sieht gut aus."
+          },
+          {
+            "speaker": "Oskar",
+            "en": "Let us follow the dependencies. The intranet needs the database. Is the database online?",
+            "de": "Dann folgen wir den Abhängigkeiten. Das Intranet braucht die Datenbank. Ist die Datenbank online?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "No, it does not respond. The log says that the volume is not available.",
+            "de": "Nein, sie antwortet nicht. Im Log steht, dass das Volume nicht verfügbar ist."
+          },
+          {
+            "speaker": "Oskar",
+            "en": "The database files are on the NAS. Let me check it. One disk in the RAID 5 array has failed.",
+            "de": "Die Datenbankdateien liegen auf dem NAS. Ich sehe nach. Eine Festplatte im RAID-5-Verbund ist ausgefallen."
+          },
+          {
+            "speaker": "Nina",
+            "en": "But RAID 5 survives one failure, right?",
+            "de": "Aber RAID 5 übersteht einen Ausfall, oder?"
+          },
+          {
+            "speaker": "Oskar",
+            "en": "Yes, the data is safe. The real root cause is a full volume after the rebuild started. I will swap the faulty disk and free some space.",
+            "de": "Ja, die Daten sind sicher. Die eigentliche Grundursache ist ein volles Volume, nachdem der Neuaufbau begonnen hat. Ich tausche die defekte Festplatte aus und schaffe Platz."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Should I tell the users that RAID is a backup?",
+            "de": "Soll ich den Benutzern sagen, dass RAID ein Backup ist?"
+          },
+          {
+            "speaker": "Oskar",
+            "en": "No. RAID is not a backup. We still need a separate copy of the data.",
+            "de": "Nein. RAID ist kein Backup. Wir brauchen trotzdem eine getrennte Kopie der Daten."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The mail server is down since this morning.",
+          "right": "The mail server has been down since this morning.",
+          "note_de": "Bei since und einem Zustand, der noch andauert, braucht man das Present Perfect: has been."
+        },
+        {
+          "wrong": "Send me the file per mail.",
+          "right": "Send me the file by email.",
+          "note_de": "Per Mail heißt im Englischen by email, nicht per mail."
+        },
+        {
+          "wrong": "Do you know where is the NAS?",
+          "right": "Do you know where the NAS is?",
+          "note_de": "In einem eingebetteten Fragesatz bleibt die normale Satzstellung: where the NAS is, nicht where is the NAS."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which service lets users open shared folders?",
+              "options": {
+                "A": "A mail server with spam filters",
+                "B": "A file server with network shares",
+                "C": "A web server with a valid certificate",
+                "D": "A print server with a queue"
+              },
+              "answer": "B",
+              "why": "A file server offers shared folders called file shares."
+            },
+            {
+              "q": "What is the main difference between NAS and SAN?",
+              "options": {
+                "A": "A NAS offers files, and a SAN offers blocks",
+                "B": "A NAS is only used for printing jobs",
+                "C": "A SAN can store only email messages",
+                "D": "A NAS needs no network connection at all"
+              },
+              "answer": "A",
+              "why": "A NAS shares files over the network, and a SAN gives servers block storage."
+            },
+            {
+              "q": "What does RAID 5 offer?",
+              "options": {
+                "A": "No protection if a disk fails",
+                "B": "A second copy in another building",
+                "C": "Protection against one failed disk",
+                "D": "Automatic backup to the cloud every night"
+              },
+              "answer": "C",
+              "why": "RAID 5 uses parity and survives the failure of one disk."
+            },
+            {
+              "q": "Why is RAID not a backup?",
+              "options": {
+                "A": "Deleted files are gone on all disks",
+                "B": "RAID is always slower than any backup",
+                "C": "RAID cannot be used together with a NAS",
+                "D": "RAID needs a new license every single year"
+              },
+              "answer": "A",
+              "why": "RAID protects against a disk failure, but not against deletion, ransomware, or fire."
+            },
+            {
+              "q": "What is a root cause?",
+              "options": {
+                "A": "The first user who calls the help desk",
+                "B": "The newest log entry on a server",
+                "C": "A short-term workaround for the problem",
+                "D": "The original reason for a failure"
+              },
+              "answer": "D",
+              "why": "The root cause is the reason behind the visible symptom."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "file share",
+              "right": "a folder that users open over the network"
+            },
+            {
+              "left": "print queue",
+              "right": "a list of print jobs that wait for the printer"
+            },
+            {
+              "left": "NAS",
+              "right": "storage that offers files over the network"
+            },
+            {
+              "left": "SAN",
+              "right": "a fast network that gives servers block storage"
+            },
+            {
+              "left": "parity",
+              "right": "extra data that helps to rebuild a failed disk"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "RAID 0 can survive the failure of one disk.",
+              "answer": false,
+              "why": "RAID 0 has no redundancy, so one failed disk destroys all data."
+            },
+            {
+              "text": "RAID 1 keeps a copy of the data on a second disk.",
+              "answer": true,
+              "why": "This is called mirroring."
+            },
+            {
+              "text": "RAID replaces the need for a backup.",
+              "answer": false,
+              "why": "RAID does not protect against deletion, ransomware, or a fire."
+            },
+            {
+              "text": "A mail server uses SMTP to send email.",
+              "answer": true,
+              "why": "SMTP transports email between mail servers."
+            },
+            {
+              "text": "In failure analysis, a technician should check the dependencies of a service.",
+              "answer": true,
+              "why": "A service often fails because something below it, such as storage or DNS, fails."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "This service is used for ...",
+            "example": "This service is used for sending and receiving email."
+          },
+          {
+            "phrase": "In my opinion, ... is the better choice for ...",
+            "example": "In my opinion, a NAS is the better choice for a small office."
+          },
+          {
+            "phrase": "The advantage of RAID 6 is ..., but the disadvantage is ...",
+            "example": "The advantage of RAID 6 is higher safety, but the disadvantage is less usable capacity."
+          },
+          {
+            "phrase": "First, I would check ... because ...",
+            "example": "First, I would check the network cable because every service needs the network."
+          }
+        ],
+        "questions": [
+          "Why do some companies choose a NAS instead of a SAN?",
+          "What are the advantages and disadvantages of RAID 5 compared with RAID 10?",
+          "Why should a technician not guess when a service is down?",
+          "A manager says: We have RAID, so we do not need a backup. How could a technician explain the risk?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between SMB and NFS?",
+        "Can you explain RAID 5 parity with a simple example?",
+        "How do I draw a dependency diagram for a web application?"
+      ],
+      "recap": [
+        "File, print, web, and mail services each have a clear task and protocol.",
+        "A NAS offers files over the network, and a SAN gives servers block storage.",
+        "RAID improves speed or availability, but it is not a backup.",
+        "Failure analysis follows the dependencies until the root cause is found."
+      ],
+      "topics": [
+        "File, Print, Web, and Mail Services",
+        "Storage Volumes, NAS, and SAN",
+        "RAID Levels and Their Limitations",
+        "Network Service Dependencies and Failure Analysis"
+      ],
+      "summary_de": "In dieser Lektion lernst du Datei-, Druck-, Web- und Mailserver kennen, den Unterschied zwischen NAS und SAN sowie die wichtigsten RAID-Level mit ihren Grenzen. Außerdem lernst du, Abhängigkeiten von Diensten zu verfolgen, um die Grundursache einer Störung zu finden. Ein typischer Stolperstein: Im eingebetteten Fragesatz bleibt die normale Satzstellung (where the NAS is).",
+      "track_tasks": {
+        "FISI": "Explain why a NAS with RAID 5 still needs a separate backup.",
+        "FIAE": "Describe which services a web application depends on and how a developer finds out which one failed."
+      },
+      "related": [
+        {
+          "topic": "File, Print, Web, and Mail Services",
+          "keywords": "https://docs.google.com/document/d/1xGwKMWf9gBj_R5p7d6gp1Hwy_6wxQTqjc5PhzzjJqnQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1sdG7f8zQ0CrKxsTRyBBXFAu3y2LPZtsl62qvTt7g4NM/edit",
+          "questions": "https://docs.google.com/document/d/1G8JvID3DHAZLOEvUnxuKV9Uo4HfCXqTAXCpzgwaiE2U/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07278423a22eb4eeeeeab1"
+        },
+        {
+          "topic": "Storage Volumes, NAS, and SAN",
+          "keywords": "https://docs.google.com/document/d/1-j15dIRKnLnlVHDm5JR2eIkW29K4KHNAZQN3rNTn5Xc/edit",
+          "minilesson": "https://docs.google.com/document/d/1n2EtrJRM8u9Z6MjkZHEYrJDCW1GEh2ISBsLCTWj0JTQ/edit",
+          "questions": "https://docs.google.com/document/d/1Q8R8WP393h9ONdJykqDEHGEsww0ghHXq3RNdyY5MsYU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0727abc01c3926acc06917"
+        },
+        {
+          "topic": "RAID Levels and Their Limitations",
+          "keywords": "https://docs.google.com/document/d/14RrbkqE3gZOfqfnUIWIiQsLxxiA0wzOhEyNDzUVm1dU/edit",
+          "minilesson": "https://docs.google.com/document/d/1gao2pSzsKw6qP-kTKlUzpWrvmUqP28DTzvJdNbtXajg/edit",
+          "questions": "https://docs.google.com/document/d/1gFPmxK0zu514-VMf3cZLIMVBNNuPK89WZEFRT6pGEuA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0727d3c01c3926acc09aa8"
+        },
+        {
+          "topic": "Network Service Dependencies and Failure Analysis",
+          "keywords": "https://docs.google.com/document/d/1zOWhJZKrmqW3x0e92XtUX0GN8D9HWPS8ABNP2m64Z9c/edit",
+          "minilesson": "https://docs.google.com/document/d/1Io3qtiZbT9MAVZIp2zmIGYaLYCPAdz2y-YsOLsDq2CQ/edit",
+          "questions": "https://docs.google.com/document/d/1EyeAI-JxDT5uAdxtwo1PNNqkJAx96yN1vGgVaf0PnbY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0727fa824b260a485de685"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "High Availability and Backup Basics",
+      "title_de": "Hochverfügbarkeit und Backup-Grundlagen",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain high availability, failover, and load balancing and calculate simple downtime values.",
+        "Students can distinguish full, incremental, and differential backups and say what is needed for a restore.",
+        "Students can compare local, off-site, and cloud backups and explain the 3-2-1 backup principle."
+      ],
+      "explanation": [
+        "High availability means that a service keeps working even when a component fails. The planner removes single points of failure with redundancy: two power supplies, two switches, and several servers in a cluster. If a server fails, a standby server takes over automatically. This is called failover. Availability is often given in percent. An availability of 99.9 percent allows about 8.8 hours of downtime per year, and 99.99 percent allows about 53 minutes. A load balancer is a device or software that distributes the requests of users across several servers. It runs health checks and sends no traffic to a server that does not respond. High availability is not a backup: if a user deletes a file, all servers lose it.",
+        "A backup is a separate copy of data that helps after data loss. A full backup copies all selected data. It needs a lot of time and space, but the restore is simple. An incremental backup copies only the data that changed since the last backup of any type. It is fast and small, but for a restore you need the last full backup and all later incremental backups. A differential backup copies the data that changed since the last full backup. It grows every day, but for a restore you need only the last full backup and the last differential backup. Many companies make a full backup on Sunday and an incremental or differential backup every other night.",
+        "Where should the backup be stored? A local backup, for example on a NAS or an external disk in the same building, is fast and easy to restore. However, a fire, a flood, or a theft can destroy the data and the backup together. An off-site backup is stored in another building or at another location, so it survives a local disaster. A cloud backup is a special kind of off-site backup: a provider stores the encrypted data over the internet. It grows easily, but a large restore depends on the internet speed, and the company must check data protection rules, such as the GDPR.",
+        "The 3-2-1 principle is a simple rule for safe backups. Keep three copies of your data: the original and two backups. Use two different kinds of storage, for example a NAS and tape. Keep one copy off-site. A small company, for example, keeps the data on the server, makes a nightly copy to a NAS in the office, and sends a third encrypted copy to the cloud. Some experts add one more copy that is offline or unchangeable, to protect against ransomware."
+      ],
+      "key_terms": [
+        {
+          "term": "high availability",
+          "de": "Hochverfügbarkeit",
+          "definition": "High availability is the ability of a service to stay online even if a component fails.",
+          "example": "The online shop needs high availability during the Christmas season."
+        },
+        {
+          "term": "failover",
+          "de": "Failover (automatische Umschaltung)",
+          "definition": "Failover is the automatic switch from a failed system to a standby system.",
+          "example": "After the failover, customers did not notice the server problem."
+        },
+        {
+          "term": "load balancer",
+          "de": "Lastverteiler (Load Balancer)",
+          "definition": "A load balancer distributes incoming requests across several servers.",
+          "example": "The load balancer sends each visitor to a free web server."
+        },
+        {
+          "term": "full backup",
+          "de": "Vollsicherung",
+          "definition": "A full backup copies all selected data.",
+          "example": "We make a full backup every Sunday."
+        },
+        {
+          "term": "incremental backup",
+          "de": "inkrementelle Sicherung",
+          "definition": "An incremental backup copies only the data that changed since the last backup of any type.",
+          "example": "The incremental backup on Tuesday took only ten minutes."
+        },
+        {
+          "term": "differential backup",
+          "de": "differenzielle Sicherung",
+          "definition": "A differential backup copies the data that changed since the last full backup.",
+          "example": "The differential backup grows larger every day of the week."
+        },
+        {
+          "term": "off-site copy",
+          "de": "externe Kopie (an einem anderen Standort)",
+          "definition": "An off-site copy is a backup that is stored at another location.",
+          "example": "A copy in the second office is our off-site copy."
+        },
+        {
+          "term": "3-2-1 rule",
+          "de": "3-2-1-Regel",
+          "definition": "The 3-2-1 rule says: three copies, two kinds of storage, and one copy off-site.",
+          "example": "Our backup plan follows the 3-2-1 rule."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "add redundant components",
+          "de": "redundante Komponenten ergänzen"
+        },
+        {
+          "en": "fail over automatically",
+          "de": "automatisch umschalten"
+        },
+        {
+          "en": "distribute traffic across servers",
+          "de": "Datenverkehr auf Server verteilen"
+        },
+        {
+          "en": "run a health check",
+          "de": "eine Zustandsprüfung durchführen"
+        },
+        {
+          "en": "schedule a full backup",
+          "de": "eine Vollsicherung planen"
+        },
+        {
+          "en": "back up changed files",
+          "de": "geänderte Dateien sichern"
+        },
+        {
+          "en": "store a copy off-site",
+          "de": "eine Kopie extern lagern"
+        },
+        {
+          "en": "upload data to the cloud",
+          "de": "Daten in die Cloud hochladen"
+        },
+        {
+          "en": "keep three copies of data",
+          "de": "drei Kopien der Daten aufbewahren"
+        },
+        {
+          "en": "use two different media",
+          "de": "zwei verschiedene Medien nutzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Elena, an IT consultant, advises Mr. Fischer, the owner of an online shop, about availability and backups.",
+        "lines": [
+          {
+            "speaker": "Mr. Fischer",
+            "en": "Elena, last week our shop was offline for three hours because one server failed.",
+            "de": "Elena, letzte Woche war unser Shop drei Stunden offline, weil ein Server ausgefallen ist."
+          },
+          {
+            "speaker": "Elena",
+            "en": "I suggest two web servers behind a load balancer. If one server fails, the other one takes over.",
+            "de": "Ich schlage zwei Webserver hinter einem Load Balancer vor. Fällt ein Server aus, übernimmt der andere."
+          },
+          {
+            "speaker": "Mr. Fischer",
+            "en": "Does that mean that I do not need a backup anymore?",
+            "de": "Heißt das, dass ich kein Backup mehr brauche?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "No. If someone deletes the product database, both servers lose it. You need a backup.",
+            "de": "Nein. Wenn jemand die Produktdatenbank löscht, verlieren beide Server sie. Sie brauchen ein Backup."
+          },
+          {
+            "speaker": "Mr. Fischer",
+            "en": "What kind of backup is best?",
+            "de": "Welche Art von Backup ist am besten?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "A full backup on Sunday and an incremental backup every night. It is fast, but the restore needs all the increments.",
+            "de": "Eine Vollsicherung am Sonntag und jede Nacht eine inkrementelle Sicherung. Das ist schnell, aber für die Wiederherstellung braucht man alle Inkremente."
+          },
+          {
+            "speaker": "Mr. Fischer",
+            "en": "And where should I store it?",
+            "de": "Und wo soll ich sie speichern?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "Follow the 3-2-1 rule: the original, a copy on a NAS, and an encrypted off-site copy in the cloud.",
+            "de": "Folgen Sie der 3-2-1-Regel: das Original, eine Kopie auf einem NAS und eine verschlüsselte externe Kopie in der Cloud."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We must make a security copy every night.",
+          "right": "We must make a backup every night.",
+          "note_de": "Sicherheitskopie heißt im Englischen backup. Security copy ist keine übliche Bezeichnung."
+        },
+        {
+          "wrong": "This is a high available system.",
+          "right": "This is a highly available system.",
+          "note_de": "Vor einem Adjektiv braucht man ein Adverb: highly available."
+        },
+        {
+          "wrong": "The full backup needs many time.",
+          "right": "The full backup takes a lot of time.",
+          "note_de": "Time ist unzählbar, deshalb a lot of time oder much time. Für die Dauer nutzt man take."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a load balancer do?",
+              "options": {
+                "A": "It encrypts every backup on a tape drive",
+                "B": "It shares requests among servers",
+                "C": "It assigns IP addresses to all clients",
+                "D": "It copies files to a second disk drive"
+              },
+              "answer": "B",
+              "why": "A load balancer distributes the requests so that no single server is overloaded."
+            },
+            {
+              "q": "What is the main weakness of a full backup?",
+              "options": {
+                "A": "It cannot be restored very quickly",
+                "B": "It copies only a few single files",
+                "C": "It needs much time and storage space",
+                "D": "It works only with expensive cloud services"
+              },
+              "answer": "C",
+              "why": "A full backup copies everything, so it is large and slow."
+            },
+            {
+              "q": "What is needed to restore from incremental backups?",
+              "options": {
+                "A": "Only the newest incremental backup file",
+                "B": "The last full backup and all later increments",
+                "C": "Only the last differential backup file",
+                "D": "The last full backup of the previous year"
+              },
+              "answer": "B",
+              "why": "Each increment contains only the changes since the previous backup."
+            },
+            {
+              "q": "Why is an off-site backup important?",
+              "options": {
+                "A": "It survives a fire in the main building",
+                "B": "It makes the daily backup much faster",
+                "C": "It replaces all passwords in the company",
+                "D": "It saves electricity in the server room"
+              },
+              "answer": "A",
+              "why": "A copy at another location is not destroyed by a local disaster."
+            },
+            {
+              "q": "Which setup follows the 3-2-1 rule?",
+              "options": {
+                "A": "The original and two copies on the same disk",
+                "B": "Three copies in the same server room",
+                "C": "The original, a NAS copy, and a cloud copy",
+                "D": "One copy on a USB stick at the desk"
+              },
+              "answer": "C",
+              "why": "This setup has three copies, two kinds of storage, and one off-site copy."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "differential",
+            "failover",
+            "full",
+            "incremental",
+            "load",
+            "mirror",
+            "off-site",
+            "parity"
+          ],
+          "items": [
+            {
+              "text": "In a cluster, the standby server takes over during a ___.",
+              "answer": "failover"
+            },
+            {
+              "text": "A ___ balancer distributes the requests of the users across several web servers.",
+              "answer": "load"
+            },
+            {
+              "text": "A ___ backup copies all selected data every time.",
+              "answer": "full"
+            },
+            {
+              "text": "An ___ backup copies only the data that changed since the last backup of any type.",
+              "answer": "incremental"
+            },
+            {
+              "text": "A ___ backup copies the data that changed since the last full backup.",
+              "answer": "differential"
+            },
+            {
+              "text": "A backup in another building is an ___ copy.",
+              "answer": "off-site"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "High availability means that a service keeps working when one component fails.",
+              "answer": true,
+              "why": "Redundancy and failover keep the service online."
+            },
+            {
+              "text": "A restore from incremental backups needs the last full backup and all later increments.",
+              "answer": true,
+              "why": "Every increment contains only the changes since the backup before it."
+            },
+            {
+              "text": "A differential backup copies only the changes since the last backup of any type.",
+              "answer": false,
+              "why": "A differential backup copies the changes since the last full backup."
+            },
+            {
+              "text": "A cloud backup is a kind of off-site backup.",
+              "answer": true,
+              "why": "The data is stored at the location of the provider."
+            },
+            {
+              "text": "High availability makes backups unnecessary.",
+              "answer": false,
+              "why": "Deleted or damaged data is copied to all servers, so a backup is still needed."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "High availability means that ...",
+            "example": "High availability means that the shop stays online when one server fails."
+          },
+          {
+            "phrase": "In my opinion, ... is more useful than ...",
+            "example": "In my opinion, an off-site copy is more useful than a second copy in the same room."
+          },
+          {
+            "phrase": "The advantage of incremental backups is ..., but the disadvantage is ...",
+            "example": "The advantage of incremental backups is speed, but the disadvantage is a longer restore."
+          },
+          {
+            "phrase": "I recommend following the 3-2-1 rule because ...",
+            "example": "I recommend following the 3-2-1 rule because one disaster should not destroy all copies."
+          }
+        ],
+        "questions": [
+          "Why is a high availability cluster not a replacement for a backup?",
+          "What are the advantages and disadvantages of cloud backups for a small company?",
+          "Which is better for a restore: incremental or differential backups? Why?",
+          "A company keeps its only backup in the server room. What risk does this create?"
+        ]
+      },
+      "ai_followups": [
+        "How many hours of downtime does 99.9 percent availability allow per year?",
+        "Can you give an example of a weekly backup plan with full and incremental backups?",
+        "What is the difference between active-active and active-passive clusters?"
+      ],
+      "recap": [
+        "High availability uses redundancy, failover, and load balancing to keep services online.",
+        "Full, incremental, and differential backups differ in speed, size, and restore effort.",
+        "Local, off-site, and cloud backups protect against different risks.",
+        "The 3-2-1 rule means three copies, two kinds of storage, and one off-site copy."
+      ],
+      "topics": [
+        "High Availability and Load Balancing",
+        "Full, Incremental, and Differential Backups",
+        "Local, Off-Site, and Cloud Backups",
+        "The 3-2-1 Backup Principle"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie Hochverfügbarkeit, Failover und Load Balancing Dienste online halten und wie sich Voll-, inkrementelle und differenzielle Sicherungen unterscheiden. Außerdem vergleichst du lokale, externe und Cloud-Backups und lernst die 3-2-1-Regel. Ein typischer Stolperstein: Sicherheitskopie heißt im Englischen backup, nicht security copy.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why two servers and a load balancer do not replace a backup.",
+        "FIAE": "Describe how an application can keep working when one of two application servers fails."
+      },
+      "related": [
+        {
+          "topic": "High Availability and Load Balancing",
+          "keywords": "https://docs.google.com/document/d/1S1TvoBjWXQG2Zb7SQdKknGp8wFj3YtzqK1_TENE1EvQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1vD1-cqaOqGbhEd3znaAX0tampm0f1Uy4w2bH9oWSzgc/edit",
+          "questions": "https://docs.google.com/document/d/1jWaOF7Fg4FaaBwIVpkZ7p59W_quhXTLO-x4shtZYPV4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07282423a22eb4eeef8c1b"
+        },
+        {
+          "topic": "Full, Incremental, and Differential Backups",
+          "keywords": "https://docs.google.com/document/d/1UyiFMLFjQQLBI8RnGkjD09EIE4rPkej3AZUcOUSAk8Q/edit",
+          "minilesson": "https://docs.google.com/document/d/1tTWW2H0iQgaCpo2R99k7I3ImKaxwx3lDoP7jeWG2EaU/edit",
+          "questions": "https://docs.google.com/document/d/15alSRXz1b0ClENHkI8sYvslTV630MZjVXPbPVcJWxbs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07284de34b60a5f8b6141f"
+        },
+        {
+          "topic": "Local, Off-Site, and Cloud Backups",
+          "keywords": "https://docs.google.com/document/d/17-TPRmr-e3Vd8BsxbBDPJc7qX0y0uP3IMlzg5u9IbQw/edit",
+          "minilesson": "https://docs.google.com/document/d/19fgMteknLW6HSvwCsZiF-3ppBw2Om2JqtYfCqVqcgvg/edit",
+          "questions": "https://docs.google.com/document/d/1TbFKJqHphER4qmIf0TUEjdh0ztozh99MsE3BsR7AJ38/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07287662d62f85b87cb871"
+        },
+        {
+          "topic": "The 3-2-1 Backup Principle",
+          "keywords": "https://docs.google.com/document/d/1NLRGvmBDwlOFVYUcSAjPnjKLhkTfdL1Wx-R-7OKMBiY/edit",
+          "minilesson": "https://docs.google.com/document/d/1z4eDN0CxgADOHmuB5W9rYneDyuscIwSb55SvZB5xT3A/edit",
+          "questions": "https://docs.google.com/document/d/106NyZLdPr_l1EqVjq1UD_XTn2AOjZSDGzs_iusNn3hA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07289c23a22eb4eef00411"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Managing Backups: Schedules, Restore Tests, and Disaster Recovery",
+      "title_de": "Backups verwalten: Zeitpläne, Wiederherstellungstests und Notfallwiederherstellung",
+      "minutes": 13,
+      "objectives": [
+        "Students can plan a backup schedule with a retention period and explain why backups are encrypted.",
+        "Students can explain a restore test and the terms RPO and RTO with a simple example.",
+        "Students can describe the difference between disaster recovery and business continuity."
+      ],
+      "explanation": [
+        "A backup schedule says when and how often data is copied. Most backups run at night, in a backup window when few people use the systems. The schedule depends on how much data the company can afford to lose. The retention period says how long a backup is kept. A typical plan keeps daily backups for 14 days, weekly backups for 8 weeks, and monthly backups for 12 months. Older backups are deleted automatically. The company must follow legal and internal rules, and it must not keep personal data longer than necessary.",
+        "Backups contain all important data of a company, so they must be protected. Encryption makes the data unreadable for people without the key. Data should be encrypted when it is sent over the network and when it is stored on disk, tape, or in the cloud. The encryption key is as important as the backup itself. If someone steals the key together with the backup, the protection is gone. If the key is lost, nobody can read the data anymore. Therefore, administrators store the key in a safe place, separate from the backup, and they limit who can use it.",
+        "A backup that was never restored is only a hope. A restore test proves that the data can be recovered. The administrator restores files, a database, or a virtual machine to a test system, checks that the data is complete, and measures the time. Two values guide the planning. The RPO (Recovery Point Objective) is the maximum amount of data that the company can lose, measured in time. With an RPO of one hour, backups must be made at least every hour. The RTO (Recovery Time Objective) is the maximum time until the service works again. With an RTO of four hours, the restore must be finished in four hours. A nightly backup does not meet an RPO of one hour.",
+        "Disaster recovery (DR) is the IT part of the answer to a major failure, such as a fire, a flood, or a ransomware attack. The disaster recovery plan lists the systems in order of importance, the steps to restore them, the people who are responsible, and the contact data. Some companies have a second site that can take over. Business continuity (BC) is wider: it keeps the important business processes running while the IT is down. For example, the sales team writes orders on paper and enters them later. Both plans must be tested in exercises, and they must be updated after every change."
+      ],
+      "key_terms": [
+        {
+          "term": "backup window",
+          "de": "Backup-Zeitfenster",
+          "definition": "The backup window is the period of time in which the backup runs.",
+          "example": "The backup window starts at 11 p.m. and ends at 4 a.m."
+        },
+        {
+          "term": "retention period",
+          "de": "Aufbewahrungsfrist",
+          "definition": "The retention period is the time for which a backup is kept before it is deleted.",
+          "example": "The retention period for monthly backups is twelve months."
+        },
+        {
+          "term": "encryption key",
+          "de": "Verschlüsselungsschlüssel",
+          "definition": "An encryption key is the secret value that locks and unlocks encrypted data.",
+          "example": "The encryption key is stored in a safe, away from the backup tapes."
+        },
+        {
+          "term": "restore test",
+          "de": "Wiederherstellungstest",
+          "definition": "A restore test checks that data from a backup can really be recovered.",
+          "example": "The restore test showed that one backup file was damaged."
+        },
+        {
+          "term": "RPO",
+          "de": "RPO (maximal tolerierbarer Datenverlust)",
+          "definition": "The RPO is the maximum amount of data loss, measured in time, that a company accepts.",
+          "example": "The RPO of the order system is one hour."
+        },
+        {
+          "term": "RTO",
+          "de": "RTO (maximal tolerierbare Ausfallzeit)",
+          "definition": "The RTO is the maximum time that a service may be down before it must work again.",
+          "example": "The RTO of the mail service is four hours."
+        },
+        {
+          "term": "disaster recovery plan",
+          "de": "Notfallwiederherstellungsplan",
+          "definition": "A disaster recovery plan describes how to restore IT systems after a serious failure.",
+          "example": "The disaster recovery plan lists the servers in order of priority."
+        },
+        {
+          "term": "business continuity",
+          "de": "Business Continuity (Geschäftsfortführung)",
+          "definition": "Business continuity means keeping important business processes running during a crisis.",
+          "example": "Business continuity includes a paper process for orders."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "set the backup window",
+          "de": "das Backup-Zeitfenster festlegen"
+        },
+        {
+          "en": "define the retention period",
+          "de": "die Aufbewahrungsfrist festlegen"
+        },
+        {
+          "en": "delete old backups",
+          "de": "alte Sicherungen löschen"
+        },
+        {
+          "en": "encrypt the backup data",
+          "de": "die Sicherungsdaten verschlüsseln"
+        },
+        {
+          "en": "store the key separately",
+          "de": "den Schlüssel getrennt aufbewahren"
+        },
+        {
+          "en": "perform a test restore",
+          "de": "eine Test-Wiederherstellung durchführen"
+        },
+        {
+          "en": "verify data integrity",
+          "de": "die Datenintegrität überprüfen"
+        },
+        {
+          "en": "meet the recovery objectives",
+          "de": "die Wiederherstellungsziele erreichen"
+        },
+        {
+          "en": "activate the recovery plan",
+          "de": "den Wiederherstellungsplan aktivieren"
+        },
+        {
+          "en": "keep critical processes running",
+          "de": "kritische Prozesse am Laufen halten"
+        }
+      ],
+      "dialogue": {
+        "setting": "Hannah, an IT manager, and Ben, a system administrator, review the recovery plan after a ransomware warning.",
+        "lines": [
+          {
+            "speaker": "Hannah",
+            "en": "Ben, what are the RPO and the RTO of the order system?",
+            "de": "Ben, wie lauten RPO und RTO des Bestellsystems?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "The RPO is one hour and the RTO is four hours.",
+            "de": "Der RPO beträgt eine Stunde und der RTO vier Stunden."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "But our backup runs only once a night. That does not meet the RPO.",
+            "de": "Aber unser Backup läuft nur einmal pro Nacht. Das erfüllt den RPO nicht."
+          },
+          {
+            "speaker": "Ben",
+            "en": "You are right. I will schedule an hourly backup of the database and keep the daily full backup.",
+            "de": "Da haben Sie recht. Ich plane ein stündliches Backup der Datenbank ein und behalte die tägliche Vollsicherung."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "When did we do the last restore test?",
+            "de": "Wann haben wir den letzten Wiederherstellungstest gemacht?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "Three months ago. The restore took six hours, so it was too slow for the RTO.",
+            "de": "Vor drei Monaten. Die Wiederherstellung dauerte sechs Stunden, also war sie für den RTO zu langsam."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "Then we must improve it. Where is the encryption key stored?",
+            "de": "Dann müssen wir sie verbessern. Wo wird der Verschlüsselungsschlüssel aufbewahrt?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "In the safe, separate from the backup. The disaster recovery plan describes the whole process.",
+            "de": "Im Tresor, getrennt vom Backup. Der Notfallwiederherstellungsplan beschreibt den ganzen Ablauf."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "How long takes the restore?",
+          "right": "How long does the restore take?",
+          "note_de": "Bei Fragen mit how long braucht man das Hilfsverb do: How long does it take?"
+        },
+        {
+          "wrong": "We have tested the restore yesterday.",
+          "right": "We tested the restore yesterday.",
+          "note_de": "Mit einer genauen Zeitangabe wie yesterday steht das Simple Past, nicht das Present Perfect."
+        },
+        {
+          "wrong": "The plan was not tested since two years.",
+          "right": "The plan has not been tested for two years.",
+          "note_de": "Für einen Zeitraum steht for, nicht since. Mit for braucht man außerdem das Present Perfect."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does the retention period describe?",
+              "options": {
+                "A": "How fast a backup runs",
+                "B": "How many users need a backup",
+                "C": "Which server gets the backup",
+                "D": "How long backups are kept"
+              },
+              "answer": "D",
+              "why": "After the retention period, the old backups can be deleted."
+            },
+            {
+              "q": "Why is the encryption key stored separately from the backup?",
+              "options": {
+                "A": "The backup then runs much faster at night",
+                "B": "The key makes the backup file much smaller",
+                "C": "The restore also works without any key",
+                "D": "A stolen backup stays unreadable"
+              },
+              "answer": "D",
+              "why": "If the key and the backup are stolen together, the encryption gives no protection."
+            },
+            {
+              "q": "A shop has an RPO of one hour. What does that mean?",
+              "options": {
+                "A": "It must restart within one hour",
+                "B": "It can lose at most one hour of data",
+                "C": "It keeps all backups for one hour only",
+                "D": "It runs backups only for one hour"
+              },
+              "answer": "B",
+              "why": "The RPO is the maximum acceptable data loss, measured in time."
+            },
+            {
+              "q": "What does the RTO describe?",
+              "options": {
+                "A": "How quickly the service must work again",
+                "B": "How much data the company may lose",
+                "C": "How long the backups must be kept",
+                "D": "How many copies of the data must exist overall"
+              },
+              "answer": "A",
+              "why": "The RTO is the maximum acceptable time until the service works again."
+            },
+            {
+              "q": "Which action belongs to business continuity?",
+              "options": {
+                "A": "Buying a larger server for the cloud team",
+                "B": "Changing the color of the company website",
+                "C": "Using paper orders while the system is down",
+                "D": "Deleting all backups after only one day"
+              },
+              "answer": "C",
+              "why": "Business continuity keeps important business processes running when IT is not available."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its definition.",
+          "pairs": [
+            {
+              "left": "backup window",
+              "right": "the time when the backup runs"
+            },
+            {
+              "left": "retention period",
+              "right": "the time for which a backup is kept"
+            },
+            {
+              "left": "RPO",
+              "right": "the maximum acceptable data loss in time"
+            },
+            {
+              "left": "RTO",
+              "right": "the maximum acceptable time until the service works"
+            },
+            {
+              "left": "disaster recovery plan",
+              "right": "the steps to restore IT systems after a major failure"
+            },
+            {
+              "left": "business continuity",
+              "right": "keeping important processes running in a crisis"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a restore test in the correct order.",
+          "steps_in_order": [
+            "Choose a backup and prepare a test system.",
+            "Restore the data to the test system.",
+            "Check that the data is complete and opens correctly.",
+            "Write down the restore time and the result."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The RPO tells us ...",
+            "example": "The RPO tells us how much data the company can lose."
+          },
+          {
+            "phrase": "In my opinion, ... is the biggest risk because ...",
+            "example": "In my opinion, an untested backup is the biggest risk because nobody knows if it works."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of a short retention period is low storage cost, but the disadvantage is less history."
+          },
+          {
+            "phrase": "I recommend testing ... because ...",
+            "example": "I recommend testing the restore every quarter because systems change."
+          }
+        ],
+        "questions": [
+          "Why is a backup without a restore test only a hope?",
+          "What are the advantages and disadvantages of keeping backups for a very long time?",
+          "Which is more important for an online shop: a low RPO or a low RTO? Why?",
+          "How could a hospital continue its work when the IT systems are down?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give an example of RPO and RTO for a hospital?",
+        "What is the difference between a hot site and a cold site?",
+        "How do administrators protect an encryption key?"
+      ],
+      "recap": [
+        "A backup schedule and a retention period say when data is copied and how long it is kept.",
+        "Encryption protects backups, but the key must be stored safely and separately.",
+        "Restore tests prove that the RPO and the RTO can be met.",
+        "Disaster recovery restores IT systems, and business continuity keeps the business running."
+      ],
+      "topics": [
+        "Backup Schedules, Retention, and Encryption",
+        "Restore Testing, RPO, and RTO",
+        "Disaster Recovery and Business Continuity"
+      ],
+      "summary_de": "In dieser Lektion lernst du, Backup-Zeitpläne und Aufbewahrungsfristen festzulegen und Sicherungen zu verschlüsseln. Außerdem lernst du Wiederherstellungstests sowie RPO und RTO kennen und verstehst den Unterschied zwischen Disaster Recovery und Business Continuity. Ein typischer Stolperstein: Mit yesterday steht das Simple Past, und bei einem Zeitraum braucht man for plus Present Perfect.",
+      "track_tasks": {
+        "FISI": "Explain to your manager why the nightly backup does not meet an RPO of one hour.",
+        "FIAE": "Describe how an application team can test a database restore and measure the restore time."
+      },
+      "related": [
+        {
+          "topic": "Backup Schedules, Retention, and Encryption",
+          "keywords": "https://docs.google.com/document/d/17eGgoYpacnEx17KoAQdU3ahYXK1kfknPDMUAnS-u5Q4/edit",
+          "minilesson": "https://docs.google.com/document/d/1T96Kz09skrEvbhx169BR-wgUFHniJiUcEqH4Fo_VUII/edit",
+          "questions": "https://docs.google.com/document/d/1slcGae74rcGaU-L7uAzdE-1rVMLD5vLXOP7ELbdjpiA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0728c478d1e7c5333e225a"
+        },
+        {
+          "topic": "Restore Testing, RPO, and RTO",
+          "keywords": "https://docs.google.com/document/d/1qdFBFMIE2DWulJ3sGcIBei9Il3gqnCUSChMU04grRP4/edit",
+          "minilesson": "https://docs.google.com/document/d/1MEmTFiJ1lk2jxSxm8CXAZrGkfpv9LBsHc8X3oNBnIFI/edit",
+          "questions": "https://docs.google.com/document/d/1oWIEYWAhWtN_LJr07EFgSVQaT-izNKMGVEsybJGZEAM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0728eb23a22eb4eef05ab6"
+        },
+        {
+          "topic": "Disaster Recovery and Business Continuity",
+          "keywords": "https://docs.google.com/document/d/1fDI1E9BQpkz46TE9fyo1s7yQXOdI3_saH0_q2fWDPGU/edit",
+          "minilesson": "https://docs.google.com/document/d/1pOWZm-Gf0qGQ1fLmsh6hRIdzKdMWfq6J8zvUVyqwSYA/edit",
+          "questions": "https://docs.google.com/document/d/1qajHj6Jgmg2Hd7Oq33vLmvv-KpYfVKST-GrBCCO3N7o/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0729140314b50e357e22d9"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Operating the Network: Monitoring, Analysis, Migration, and Testing",
+      "title_de": "Das Netzwerk betreiben: Überwachung, Analyse, Migration und Tests",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain how monitoring, logs, and alerts help administrators to find problems early.",
+        "Students can describe what Wireshark does and use two simple display filters.",
+        "Students can plan a service migration with tests and explain network performance values and an acceptance test."
+      ],
+      "explanation": [
+        "Monitoring means that a tool checks systems and services all the time. It collects metrics such as CPU load, free disk space, bandwidth, response time, and the status of services. Tools such as Zabbix, Nagios, or PRTG show the values in graphs. Logs are written records of events, for example a failed login or a stopped service. Many companies send the logs of all devices to a central syslog server. An alert is a message that the tool sends when a value passes a threshold, for example when a disk is 90 percent full. Good thresholds avoid too many false alarms, because staff soon ignore alerts that come too often.",
+        "Wireshark is a free program for packet analysis. It captures the packets on a network card and shows them in detail. A technician uses it to find out why a service is slow or why a connection fails, for example by looking at DNS requests or repeated packets. A display filter shows only the packets that you want to see. The filter `dns` shows only DNS traffic, and the filter `ip.addr == 192.168.10.5` shows only traffic of one device. Capture traffic only with permission, because it can contain private data. Encrypted traffic, such as HTTPS, hides its content.",
+        "In a service migration, a service moves to a new server or to the cloud. A good plan lists the service and its dependencies, the risks, the people who are informed, and a maintenance window in which the service may be offline. The team makes a backup first and prepares a rollback plan, which describes how to go back to the old system if the migration fails. Then it moves the data, often in stages. Migration tests check that the data is complete, that users can log in, that the functions work, and that the speed is good. After the migration, the team watches the monitoring closely.",
+        "Network performance is measured with a few important values. Bandwidth or throughput is the amount of data per second. Latency is the delay of a connection in milliseconds. Packet loss is the share of lost packets. The command `ping 192.168.10.5` shows latency and packet loss. A tool such as iperf3 measures throughput between two computers. At the end of a project, the customer and the supplier perform an acceptance test. They compare the measured values with the requirements from the planning phase, and they sign an acceptance report if the results are good."
+      ],
+      "key_terms": [
+        {
+          "term": "threshold",
+          "de": "Schwellenwert",
+          "definition": "A threshold is a limit value that starts an alert when it is passed.",
+          "example": "The alert threshold for disk space is 90 percent."
+        },
+        {
+          "term": "alert",
+          "de": "Alarm (Warnmeldung)",
+          "definition": "An alert is a message that a monitoring tool sends when something needs attention.",
+          "example": "The administrator received an alert about the full disk."
+        },
+        {
+          "term": "syslog",
+          "de": "Syslog (zentrale Protokollierung)",
+          "definition": "Syslog is a standard for sending log messages to a central log server.",
+          "example": "All switches send their logs to the syslog server."
+        },
+        {
+          "term": "packet capture",
+          "de": "Paketmitschnitt",
+          "definition": "A packet capture is a recording of the packets on a network connection.",
+          "example": "The packet capture showed many repeated DNS requests."
+        },
+        {
+          "term": "display filter",
+          "de": "Anzeigefilter",
+          "definition": "A display filter in Wireshark shows only the captured packets that match a rule.",
+          "example": "He used a display filter to show only DNS packets."
+        },
+        {
+          "term": "rollback plan",
+          "de": "Rückfallplan",
+          "definition": "A rollback plan describes how to return to the old system if a change fails.",
+          "example": "The rollback plan allowed us to restore the old server in one hour."
+        },
+        {
+          "term": "latency",
+          "de": "Latenz (Verzögerung)",
+          "definition": "Latency is the time that a packet needs to travel to its destination.",
+          "example": "The latency to the cloud server is only 12 milliseconds."
+        },
+        {
+          "term": "acceptance test",
+          "de": "Abnahmetest",
+          "definition": "An acceptance test checks if a system meets the agreed requirements of the customer.",
+          "example": "The customer signed the report after the acceptance test."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "set an alert threshold",
+          "de": "einen Schwellenwert für Alarme festlegen"
+        },
+        {
+          "en": "collect log data",
+          "de": "Protokolldaten sammeln"
+        },
+        {
+          "en": "send alerts by email",
+          "de": "Alarme per E-Mail senden"
+        },
+        {
+          "en": "capture network traffic",
+          "de": "Netzwerkverkehr mitschneiden"
+        },
+        {
+          "en": "apply a display filter",
+          "de": "einen Anzeigefilter anwenden"
+        },
+        {
+          "en": "plan a maintenance window",
+          "de": "ein Wartungsfenster planen"
+        },
+        {
+          "en": "prepare a rollback plan",
+          "de": "einen Rückfallplan vorbereiten"
+        },
+        {
+          "en": "migrate data in stages",
+          "de": "Daten schrittweise migrieren"
+        },
+        {
+          "en": "measure packet loss",
+          "de": "Paketverlust messen"
+        },
+        {
+          "en": "sign the acceptance report",
+          "de": "das Abnahmeprotokoll unterschreiben"
+        }
+      ],
+      "dialogue": {
+        "setting": "Mia, a network technician, and Jan, a colleague, finish the migration of a file server to a new virtual machine.",
+        "lines": [
+          {
+            "speaker": "Mia",
+            "en": "Jan, the migration is finished. The monitoring shows all services in green.",
+            "de": "Die Migration ist abgeschlossen. Das Monitoring zeigt alle Dienste grün."
+          },
+          {
+            "speaker": "Jan",
+            "en": "Good. Did you test the logins and the file access?",
+            "de": "Gut. Haben Sie die Anmeldungen und den Dateizugriff getestet?"
+          },
+          {
+            "speaker": "Mia",
+            "en": "Yes, everything works. But the users say that opening folders is slow.",
+            "de": "Ja, alles funktioniert. Aber die Benutzer sagen, dass das Öffnen von Ordnern langsam ist."
+          },
+          {
+            "speaker": "Jan",
+            "en": "Let us capture some traffic with Wireshark and use the display filter dns.",
+            "de": "Lassen Sie uns mit Wireshark etwas Verkehr mitschneiden und den Anzeigefilter dns verwenden."
+          },
+          {
+            "speaker": "Mia",
+            "en": "I see many repeated DNS requests. The new server has the wrong DNS address.",
+            "de": "Ich sehe viele wiederholte DNS-Anfragen. Der neue Server hat die falsche DNS-Adresse."
+          },
+          {
+            "speaker": "Jan",
+            "en": "Please correct it. After that, measure the latency and the throughput again.",
+            "de": "Bitte korrigieren Sie sie. Messen Sie danach Latenz und Durchsatz noch einmal."
+          },
+          {
+            "speaker": "Mia",
+            "en": "The values are good now. Can we start the acceptance test with the customer?",
+            "de": "Die Werte sind jetzt gut. Können wir den Abnahmetest mit dem Kunden beginnen?"
+          },
+          {
+            "speaker": "Jan",
+            "en": "Yes. Keep the rollback plan ready until the customer signs the acceptance report.",
+            "de": "Ja. Halten Sie den Rückfallplan bereit, bis der Kunde das Abnahmeprotokoll unterschreibt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Wireshark shows me which pakets are sent.",
+          "right": "Wireshark shows me which packets are sent.",
+          "note_de": "Das englische Wort schreibt man packet, mit c und ck. Es ist kein Paket mit k."
+        },
+        {
+          "wrong": "He explained me the test results.",
+          "right": "He explained the test results to me.",
+          "note_de": "Nach explain steht die Sache direkt, die Person folgt mit to: explain something to someone."
+        },
+        {
+          "wrong": "Please sign the acceptance protocol.",
+          "right": "Please sign the acceptance report.",
+          "note_de": "Protocol ist ein falscher Freund. Ein Protokoll im Sinne von Niederschrift heißt report, record oder minutes."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is the purpose of an alert?",
+              "options": {
+                "A": "To delete old log files automatically",
+                "B": "To speed up the network connection",
+                "C": "To install updates on every single server",
+                "D": "To inform staff when a value is too high"
+              },
+              "answer": "D",
+              "why": "An alert tells administrators early that a value has passed its threshold."
+            },
+            {
+              "q": "Which tool shows single packets on a network?",
+              "options": {
+                "A": "Wireshark, a packet analyzer",
+                "B": "A spreadsheet with a backup plan",
+                "C": "A printer with a very long queue",
+                "D": "A browser with many bookmarks"
+              },
+              "answer": "A",
+              "why": "Wireshark captures packets and shows their details."
+            },
+            {
+              "q": "Why does a migration plan include a rollback plan?",
+              "options": {
+                "A": "To make the new system run faster",
+                "B": "To go back to the old system if it fails",
+                "C": "To save energy during the migration",
+                "D": "To avoid all tests after the migration is done"
+              },
+              "answer": "B",
+              "why": "A rollback plan reduces the risk of a failed migration."
+            },
+            {
+              "q": "Which value describes the delay of a connection?",
+              "options": {
+                "A": "Bandwidth measured in megabits",
+                "B": "Storage measured in gigabytes",
+                "C": "Latency measured in milliseconds",
+                "D": "Availability measured in percent per year"
+              },
+              "answer": "C",
+              "why": "Latency is measured in milliseconds and shows how long packets need to arrive."
+            },
+            {
+              "q": "What is the goal of an acceptance test?",
+              "options": {
+                "A": "To find the cheapest supplier for us",
+                "B": "To install the operating system again",
+                "C": "To create a completely new backup plan",
+                "D": "To check the system against the requirements"
+              },
+              "answer": "D",
+              "why": "The customer compares the results with the agreed requirements and accepts or rejects the work."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "acceptance",
+            "capture",
+            "filter",
+            "latency",
+            "rollback",
+            "syslog",
+            "threshold"
+          ],
+          "items": [
+            {
+              "text": "The alert starts when disk usage goes above the ___ of 90 percent.",
+              "answer": "threshold"
+            },
+            {
+              "text": "Wireshark can ___ network packets from a network card.",
+              "answer": "capture"
+            },
+            {
+              "text": "Use a display ___ to show only DNS packets.",
+              "answer": "filter"
+            },
+            {
+              "text": "A ___ plan describes how to return to the old system if the migration fails.",
+              "answer": "rollback"
+            },
+            {
+              "text": "The customer checks the new network in an ___ test.",
+              "answer": "acceptance"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the migration steps in the correct order.",
+          "steps_in_order": [
+            "Make a full backup of the old server.",
+            "Restore the data on the new server in a test setup.",
+            "Test logins, functions, and speed.",
+            "Switch the users to the new server in the maintenance window.",
+            "Watch the monitoring after the change."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "This tool is used to ...",
+            "example": "This tool is used to capture and analyze network packets."
+          },
+          {
+            "phrase": "In my opinion, ... is more important than ...",
+            "example": "In my opinion, good thresholds are more important than many alerts."
+          },
+          {
+            "phrase": "The advantage of a phased migration is ..., but the disadvantage is ...",
+            "example": "The advantage of a phased migration is low risk, but the disadvantage is a longer project."
+          },
+          {
+            "phrase": "Before we start, I suggest that we ...",
+            "example": "Before we start, I suggest that we write down the measured values."
+          }
+        ],
+        "questions": [
+          "Why can too many alerts be a problem for an IT team?",
+          "What are the advantages and disadvantages of capturing network traffic with Wireshark?",
+          "How could a team reduce the risk of a service migration?",
+          "A customer is not satisfied with the new network. How should the technician use the measured values?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a capture filter and a display filter in Wireshark?",
+        "Can you explain latency, jitter, and packet loss in simple words?",
+        "What should an acceptance report contain?"
+      ],
+      "recap": [
+        "Monitoring, logs, and alerts show problems before users complain.",
+        "Wireshark captures packets, and display filters show only the important ones.",
+        "A migration needs a backup, tests, a maintenance window, and a rollback plan.",
+        "Measured performance values are compared with the requirements in an acceptance test."
+      ],
+      "topics": [
+        "Monitoring, Logs, and Alerts",
+        "Wireshark and Traffic Analysis",
+        "Service Migration and Migration Testing",
+        "Network Performance Measurements and Acceptance Testing"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie Monitoring, Logs und Alarme Probleme früh zeigen und wie Wireshark mit Anzeigefiltern den Netzwerkverkehr analysiert. Außerdem planst du eine Dienstmigration mit Tests und Rückfallplan und lernst Leistungswerte sowie den Abnahmetest kennen. Ein typischer Stolperstein: Protocol ist ein falscher Freund, ein Protokoll im Sinne einer Niederschrift heißt report.",
+      "track_tasks": {
+        "FISI": "Explain how you would find out with Wireshark why a file server is slow after a migration.",
+        "FIAE": "Describe how a developer can use measured latency values to explain a slow application to a customer."
+      },
+      "related": [
+        {
+          "topic": "Monitoring, Logs, and Alerts",
+          "keywords": "https://docs.google.com/document/d/1MmScRPWrfOq2sqtgFIs5-6VzkY3D7xulBpPF-7bxTl8/edit",
+          "minilesson": "https://docs.google.com/document/d/1kX-c_-hTvcbUZ5PmpIA8FRDsXWhJsVHtPL2GuzClUnY/edit",
+          "questions": "https://docs.google.com/document/d/1O2R6HXQ6a0J0S0agNOil2oBDtlkHULk70jVq8e1y1hU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07293b824b260a485f3d63"
+        },
+        {
+          "topic": "Wireshark and Traffic Analysis",
+          "keywords": "https://docs.google.com/document/d/1t6p2-wbKYHfHU3l8pbyYW1cn4IwEFMvyrSyHgnzu8aE/edit",
+          "minilesson": "https://docs.google.com/document/d/1tHr-LaFHMWiLcDKmMAPZdCAnGuichlvlwr1NmhUzpsg/edit",
+          "questions": "https://docs.google.com/document/d/1ffFdpVi2JuAz0ssK2eF4GCqdzm4C1pxnVNT0QUHl6Xc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07296262d62f85b87dbcb0"
+        },
+        {
+          "topic": "Service Migration and Migration Testing",
+          "keywords": "https://docs.google.com/document/d/1lp_DWcm7LRifrnH9J6Shg_kXk3ZwK55c-LXWlYg2nt0/edit",
+          "minilesson": "https://docs.google.com/document/d/11k7z_SfgVVGVkV_rsKKGjSzMg0d0BxWXisrEZmzxY1w/edit",
+          "questions": "https://docs.google.com/document/d/1RWKDtaNUsxMwSYsjhzpYq7ZnMds0qSM-jurvcjTjPO0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0729890314b50e357ea8d4"
+        },
+        {
+          "topic": "Network Performance Measurements and Acceptance Testing",
+          "keywords": "https://docs.google.com/document/d/1hNxGKUQtTfpUVAZUVDPyaAoKjx_dNx6X5CazrxKFozM/edit",
+          "minilesson": "https://docs.google.com/document/d/1JVhr55FVschSYZXb3KhhtSCxNL5H-4HmfABocGTJDWU/edit",
+          "questions": "https://docs.google.com/document/d/1N8PqHdE7ltyK2m2dkAQ0SHGtcrwjEUmr5Xi5iWPkmCQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0729b1987d6c3129223654"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Documentation, Reporting, and Infrastructure as Code",
+      "title_de": "Dokumentation, Berichten und Infrastructure as Code",
+      "minutes": 13,
+      "objectives": [
+        "Students can name the main documents of a network installation and keep them current.",
+        "Students can explain a service architecture or a recovery plan in simple words and in a clear order.",
+        "Students can describe Infrastructure as Code with Terraform or OpenTofu and name the basic commands."
+      ],
+      "explanation": [
+        "After an installation, the work is not finished until it is documented. Network documentation includes a network diagram that shows the devices and connections, an IP address plan with subnets, VLANs, and fixed addresses, and a device list with model, serial number, and location. It also contains the configuration backups, a change log, the contact list, and the recovery plan. Passwords do not belong in these documents. They are stored in a password manager. Documentation must be current: when someone changes the network, he or she updates the documents on the same day. Otherwise, the documents help nobody in an emergency.",
+        "Technicians often have to explain a service architecture or a recovery plan to a customer, a manager, or a new colleague. A clear explanation has a simple order. First, say what the service does and who uses it. Second, show the main parts in a diagram, from the users to the network, the servers, and the data. Third, explain what happens when a part fails and how the backup, the RPO, and the RTO protect the business. For a recovery plan, name the trigger, the people, and the steps in order. Use plain words, short sentences, and examples, and ask at the end if everything is clear.",
+        "Infrastructure as Code (IaC) means that administrators describe servers, networks, and rules in text files instead of clicking in a web console. Terraform is a well-known IaC tool. OpenTofu is an open-source fork of Terraform that started in 2023 and uses very similar files and commands. The files describe the wanted result, for example one virtual machine with a network card. A provider is a plug-in that talks to a cloud or a hypervisor. Because the files are text, the team can store them in Git, review changes, and build the same environment again and again.",
+        "The usual workflow has three steps. The command `tofu init` (or `terraform init`) prepares the working folder. The command `tofu plan` shows which changes would be made, without changing anything. After a colleague has checked the plan, `tofu apply` creates or changes the resources. The tool keeps a state file that records what it has built, so it must be protected and must not be edited by hand. Secrets such as passwords must not be written into the code. At the end of a project, write a short report for the customer: what was built, how it is protected, what the recovery plan is, and where the documents are stored."
+      ],
+      "key_terms": [
+        {
+          "term": "network diagram",
+          "de": "Netzwerkplan",
+          "definition": "A network diagram is a drawing that shows devices, connections, and addresses of a network.",
+          "example": "The new technician studied the network diagram before the first visit."
+        },
+        {
+          "term": "IP address plan",
+          "de": "IP-Adressplan",
+          "definition": "An IP address plan lists the subnets, VLANs, and fixed IP addresses of a network.",
+          "example": "The IP address plan shows that the printers use the range .200 to .230."
+        },
+        {
+          "term": "change log",
+          "de": "Änderungsprotokoll",
+          "definition": "A change log is a list of all changes to a system with date, reason, and author.",
+          "example": "The change log says that the firewall rule was added on Monday."
+        },
+        {
+          "term": "Infrastructure as Code",
+          "de": "Infrastructure as Code (Infrastruktur als Code)",
+          "definition": "Infrastructure as Code means describing infrastructure in text files that a tool can run.",
+          "example": "With Infrastructure as Code, we build the test environment in ten minutes."
+        },
+        {
+          "term": "Terraform",
+          "de": "Terraform",
+          "definition": "Terraform is an Infrastructure as Code tool that creates and changes resources from configuration files.",
+          "example": "Terraform created the virtual machines in the cloud."
+        },
+        {
+          "term": "OpenTofu",
+          "de": "OpenTofu",
+          "definition": "OpenTofu is an open-source fork of Terraform that uses similar files and commands.",
+          "example": "The team switched from Terraform to OpenTofu without rewriting the files."
+        },
+        {
+          "term": "provider",
+          "de": "Provider (Plug-in für eine Plattform)",
+          "definition": "In Terraform, a provider is a plug-in that connects the tool with a platform such as a cloud or a hypervisor.",
+          "example": "The provider lets the tool create virtual machines in the data center."
+        },
+        {
+          "term": "state file",
+          "de": "State-Datei (Statusdatei)",
+          "definition": "A state file is a file in which the tool records the resources that it manages.",
+          "example": "Never edit the state file by hand."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "draw a network diagram",
+          "de": "ein Netzwerkdiagramm zeichnen"
+        },
+        {
+          "en": "update the IP address plan",
+          "de": "den IP-Adressplan aktualisieren"
+        },
+        {
+          "en": "record every configuration change",
+          "de": "jede Konfigurationsänderung dokumentieren"
+        },
+        {
+          "en": "keep the documentation current",
+          "de": "die Dokumentation aktuell halten"
+        },
+        {
+          "en": "walk through the recovery plan",
+          "de": "den Wiederherstellungsplan durchgehen"
+        },
+        {
+          "en": "explain the architecture simply",
+          "de": "die Architektur einfach erklären"
+        },
+        {
+          "en": "review the planned changes",
+          "de": "die geplanten Änderungen prüfen"
+        },
+        {
+          "en": "apply the configuration",
+          "de": "die Konfiguration anwenden"
+        },
+        {
+          "en": "store code in Git",
+          "de": "Code in Git speichern"
+        },
+        {
+          "en": "write a short report",
+          "de": "einen kurzen Bericht schreiben"
+        }
+      ],
+      "dialogue": {
+        "setting": "Karim, a system administrator, explains the new service architecture and the recovery plan to Ms. Neumann, the IT manager.",
+        "lines": [
+          {
+            "speaker": "Karim",
+            "en": "Ms. Neumann, the new shop runs on two web servers behind a load balancer. The database is on a RAID 10 storage.",
+            "de": "Frau Neumann, der neue Shop läuft auf zwei Webservern hinter einem Load Balancer. Die Datenbank liegt auf einem RAID-10-Speicher."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "What happens if one web server fails?",
+            "de": "Was passiert, wenn ein Webserver ausfällt?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "The load balancer sends all customers to the other server. The shop stays online.",
+            "de": "Der Load Balancer schickt alle Kunden zum anderen Server. Der Shop bleibt online."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "And if someone deletes the database?",
+            "de": "Und wenn jemand die Datenbank löscht?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "Then we start the recovery plan. First, we restore last night's full backup. Second, we apply the hourly copies. The RTO is four hours.",
+            "de": "Dann starten wir den Wiederherstellungsplan. Zuerst spielen wir die Vollsicherung der letzten Nacht ein. Danach wenden wir die stündlichen Kopien an. Der RTO beträgt vier Stunden."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "Is the infrastructure documented?",
+            "de": "Ist die Infrastruktur dokumentiert?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "Yes. The network diagram and the IP address plan are in the wiki, and the servers are described with OpenTofu files in Git.",
+            "de": "Ja. Netzwerkplan und IP-Adressplan stehen im Wiki, und die Server sind mit OpenTofu-Dateien in Git beschrieben."
+          },
+          {
+            "speaker": "Ms. Neumann",
+            "en": "Thank you. Please write a short report for the management by Friday.",
+            "de": "Danke. Bitte schreiben Sie bis Freitag einen kurzen Bericht für die Geschäftsleitung."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I have an overview about all devices.",
+          "right": "I have an overview of all devices.",
+          "note_de": "Im Englischen sagt man an overview of, nicht about."
+        },
+        {
+          "wrong": "I am agree with the plan.",
+          "right": "I agree with the plan.",
+          "note_de": "Agree ist ein Verb. Es gibt kein to be agree. Ich bin einverstanden heißt I agree."
+        },
+        {
+          "wrong": "Please pay attention that the plan is current.",
+          "right": "Please make sure that the plan is current.",
+          "note_de": "Darauf achten, dass heißt im Englischen make sure that. Pay attention that gibt es nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which document shows how the devices are connected?",
+              "options": {
+                "A": "The invoice archive",
+                "B": "The network diagram",
+                "C": "The vendor price list",
+                "D": "The user manual list"
+              },
+              "answer": "B",
+              "why": "A network diagram shows the devices and their connections."
+            },
+            {
+              "q": "What does an IP address plan list?",
+              "options": {
+                "A": "Subnets, VLANs, and fixed addresses",
+                "B": "Passwords of all administrators",
+                "C": "Prices and delivery dates of switches",
+                "D": "Names of all users and their logon times"
+              },
+              "answer": "A",
+              "why": "The plan shows how the address space is divided and used."
+            },
+            {
+              "q": "What helps a customer to understand an architecture?",
+              "options": {
+                "A": "A long list of all technical terms",
+                "B": "A printout of all the log files",
+                "C": "A simple diagram and plain words",
+                "D": "A table of every open network port"
+              },
+              "answer": "C",
+              "why": "A clear order, a diagram, and simple language make an explanation easier."
+            },
+            {
+              "q": "What does the command tofu plan do?",
+              "options": {
+                "A": "It shows the planned changes before applying",
+                "B": "It deletes all the existing servers",
+                "C": "It creates all the changes immediately",
+                "D": "It edits the state file by hand"
+              },
+              "answer": "A",
+              "why": "The plan command only shows the changes. The apply command makes them."
+            },
+            {
+              "q": "What is OpenTofu?",
+              "options": {
+                "A": "A backup tool for virtual disks",
+                "B": "A mail server for small companies",
+                "C": "A switch for the server room",
+                "D": "An open-source fork of Terraform"
+              },
+              "answer": "D",
+              "why": "OpenTofu started in 2023 as an open-source fork of Terraform."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A network diagram should be updated when the network changes.",
+              "answer": true,
+              "why": "Outdated documents can cause mistakes during an emergency."
+            },
+            {
+              "text": "Passwords should be written in the network diagram.",
+              "answer": false,
+              "why": "Passwords belong in a password manager."
+            },
+            {
+              "text": "With Infrastructure as Code, the infrastructure is described in text files.",
+              "answer": true,
+              "why": "The files can be stored in Git, reviewed, and used again."
+            },
+            {
+              "text": "The command terraform plan creates the new resources immediately.",
+              "answer": false,
+              "why": "The plan command only shows the planned changes. The apply command creates them."
+            },
+            {
+              "text": "A speaker should use as many technical terms as possible when explaining a recovery plan to a customer.",
+              "answer": false,
+              "why": "Plain words and a clear order are better for non-experts."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the Infrastructure as Code workflow in the correct order.",
+          "steps_in_order": [
+            "Write the configuration files for the servers.",
+            "Run `tofu init` to prepare the working folder.",
+            "Run `tofu plan` to see the planned changes.",
+            "Let a colleague check the plan.",
+            "Run `tofu apply` to create the resources."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how ... works.",
+            "example": "Let me explain how the recovery plan works."
+          },
+          {
+            "phrase": "In my opinion, ... is worth the effort because ...",
+            "example": "In my opinion, good documentation is worth the effort because it saves time in an emergency."
+          },
+          {
+            "phrase": "The advantage of Infrastructure as Code is ..., but the risk is ...",
+            "example": "The advantage of Infrastructure as Code is repeatable builds, but the risk is a damaged state file."
+          },
+          {
+            "phrase": "I recommend that we ... so that ...",
+            "example": "I recommend that we store the files in Git so that every change can be reviewed."
+          }
+        ],
+        "questions": [
+          "Why is outdated documentation sometimes worse than no documentation?",
+          "What are the advantages and disadvantages of Infrastructure as Code for a small IT team?",
+          "How could someone explain a recovery plan to a customer without technical words?",
+          "What should a short report after a network project contain, and what can be left out?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show a very small example of a Terraform configuration file?",
+        "What is the difference between Terraform and OpenTofu?",
+        "How can I practice explaining an architecture in English?"
+      ],
+      "recap": [
+        "Network documentation includes diagrams, an address plan, a change log, and the recovery plan.",
+        "A good explanation has a simple order: purpose, parts, failure, and recovery.",
+        "Infrastructure as Code describes infrastructure in text files that can be reviewed and reused.",
+        "Plan first, check the plan, and then apply it. At the end, write a short report."
+      ],
+      "topics": [
+        "Installation, Configuration, and Network Documentation",
+        "Explaining a Service Architecture or Recovery Plan",
+        "Infrastructure as Code: Terraform and OpenTofu"
+      ],
+      "summary_de": "In dieser Lektion lernst du, welche Dokumente zu einer Netzwerkinstallation gehören und wie du eine Dienstarchitektur oder einen Wiederherstellungsplan klar erklärst. Außerdem lernst du Infrastructure as Code mit Terraform und OpenTofu kennen. Ein typischer Stolperstein: Darauf achten, dass heißt make sure that, und es heißt an overview of, nicht about.",
+      "track_tasks": {
+        "FISI": "Explain the recovery plan of a web shop to a manager in three short steps.",
+        "FIAE": "Describe how a developer can use OpenTofu files in Git to build the same test environment several times."
+      },
+      "related": [
+        {
+          "topic": "Installation, Configuration, and Network Documentation",
+          "keywords": "https://docs.google.com/document/d/1fc51k1g9rt7cXQLmz4b51ci8BK2pZ4SJprclVQvIbxM/edit",
+          "minilesson": "https://docs.google.com/document/d/1HFBZ6NCefFCYKC364zhmkOfd4YrhfoOf6L6DxG4fgn0/edit",
+          "questions": "https://docs.google.com/document/d/13-hCSkjjg_gZFX9IqKlCQ6-Cs45-ip9rvYoMoFfTffg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0729d8987d6c3129225a4e"
+        },
+        {
+          "topic": "Explaining a Service Architecture or Recovery Plan",
+          "keywords": "https://docs.google.com/document/d/1VNcBmUanzej3tStY788_QegzDkQiXxUZqES-KYo1eXQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1kTcjR4gFNOofoWySQ42gIR1v3v6nuxUsbnAq2YY6mb8/edit",
+          "questions": "https://docs.google.com/document/d/1Lzd9LkER8BumI0x-rViPCaxOWXXNVfT2znOAmRjNIlw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0729ffbb6d6ca5fe8e8933"
+        },
+        {
+          "topic": "Infrastructure as Code: Terraform and OpenTofu",
+          "keywords": "https://docs.google.com/document/d/1ARjwmV22NQV8hZDn4-YRcXa-cfQKoEACzEpnWEArs5w/edit",
+          "minilesson": "https://docs.google.com/document/d/18yV2yuvNpgmU9yjT9K21QN0VuzhItYr3leNNUH7hbus/edit",
+          "questions": "https://docs.google.com/document/d/18HUMu-aXzZZd_s3IF-tjQjGk4HZpbDL8nWftd3nzN2E/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072a260314b50e357f67d9"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which choice most clearly lowers the total cost of ownership of a network?",
+      "options": {
+        "A": "Cheap switches that need early replacement",
+        "B": "Energy-efficient devices with a long life",
+        "C": "Extra devices that run day and night",
+        "D": "A design without any capacity reserve"
+      },
+      "answer": "B",
+      "why": "The total cost includes power, maintenance, and replacement, not only the purchase price."
+    },
+    {
+      "q": "A guest laptop in VLAN 20 must reach a server in VLAN 10. What is needed?",
+      "options": {
+        "A": "A longer patch cable for the laptop",
+        "B": "A second trunk port on the laptop",
+        "C": "A router that routes between the VLANs",
+        "D": "A bigger DHCP scope for the VLAN"
+      },
+      "answer": "C",
+      "why": "Different VLANs are different IP networks, so traffic must be routed."
+    },
+    {
+      "q": "What is a risk of running many virtual machines on one host?",
+      "options": {
+        "A": "Each VM needs its own power plant",
+        "B": "VMs can never use a virtual switch",
+        "C": "A hypervisor cannot create snapshots",
+        "D": "A host failure stops all of them"
+      },
+      "answer": "D",
+      "why": "All VMs depend on the same physical host, so it becomes a single point of failure."
+    },
+    {
+      "q": "Which cloud model lets developers deploy code without managing the operating system?",
+      "options": {
+        "A": "Infrastructure as a Service",
+        "B": "A private rack server in the office",
+        "C": "Platform as a Service",
+        "D": "A local virtual machine"
+      },
+      "answer": "C",
+      "why": "With PaaS, the provider manages the operating system and the runtime."
+    },
+    {
+      "q": "A user opens the intranet by IP address but not by name. Which service is the likely problem?",
+      "options": {
+        "A": "The mail server queue",
+        "B": "The DNS name resolution",
+        "C": "The printer driver setup",
+        "D": "The RAID controller cache"
+      },
+      "answer": "B",
+      "why": "If the IP address works but the name does not, the name cannot be resolved."
+    },
+    {
+      "q": "Why can a RAID 5 array still lead to data loss?",
+      "options": {
+        "A": "Deleted files and ransomware hit all disks",
+        "B": "The parity data is never used in RAID",
+        "C": "RAID 5 works only with a single disk",
+        "D": "RAID 5 cannot be used inside any NAS"
+      },
+      "answer": "A",
+      "why": "RAID protects against disk failure, but it is not a backup."
+    },
+    {
+      "q": "A weekly plan has a full backup on Sunday and differential backups on other days. What does a restore of Thursday night need?",
+      "options": {
+        "A": "Only the differential backup of Thursday night",
+        "B": "All incremental backups of the last year",
+        "C": "Only the full backup that ran on Sunday",
+        "D": "The Sunday full backup and the newest differential"
+      },
+      "answer": "D",
+      "why": "A differential backup contains all changes since the last full backup."
+    },
+    {
+      "q": "A company has an RTO of two hours, but a test restore took five hours. What should it do?",
+      "options": {
+        "A": "Change the RTO in the report only",
+        "B": "Delete the test results from the file",
+        "C": "Improve the restore process or tools",
+        "D": "Ignore the test until a real disaster"
+      },
+      "answer": "C",
+      "why": "The test shows that the objective is not met, so the process must improve."
+    },
+    {
+      "q": "A monitoring alert shows a disk that is 95 percent full. What is a good next step?",
+      "options": {
+        "A": "Turn off the monitoring tool for a week",
+        "B": "Find the cause, then free some disk space",
+        "C": "Delete the newest backup of the server",
+        "D": "Wait until the disk is completely full and fails"
+      },
+      "answer": "B",
+      "why": "The technician should find out the cause and act before the service fails."
+    },
+    {
+      "q": "Where should administrators keep the passwords of the network devices?",
+      "options": {
+        "A": "In a password manager",
+        "B": "In the network diagram file",
+        "C": "In the public change log",
+        "D": "In an email to the whole team"
+      },
+      "answer": "A",
+      "why": "Passwords must not be written in documents that many people can read."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a Service Architecture and Recovery Plan",
+    "situation": "A customer runs a small web shop and asks how the new IT service is built and what happens after a failure. In two minutes, explain the architecture and the recovery plan to the customer in simple English.",
+    "points": [
+      "Say what the service does, who uses it, and which main parts it has, such as web servers, a load balancer, and a database.",
+      "Explain how the network is divided into segments or VLANs and how the services are protected.",
+      "Describe the backup plan: schedule, retention, encryption, and the 3-2-1 rule.",
+      "Explain the RPO, the RTO, and how the restore is tested.",
+      "Name the documentation and the monitoring, and end with one recommendation."
+    ],
+    "starters": [
+      "The service is built from ...",
+      "If a server fails, then ...",
+      "Our backups follow ...",
+      "I recommend ... because ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "bandwidth",
+      "de": "Bandbreite"
+    },
+    {
+      "term": "segmentation",
+      "de": "Segmentierung"
+    },
+    {
+      "term": "single point of failure",
+      "de": "einzelne Ausfallstelle (Single Point of Failure)"
+    },
+    {
+      "term": "structured cabling",
+      "de": "strukturierte Verkabelung"
+    },
+    {
+      "term": "VLAN",
+      "de": "VLAN (virtuelles lokales Netzwerk)"
+    },
+    {
+      "term": "trunk port",
+      "de": "Trunk-Port"
+    },
+    {
+      "term": "default gateway",
+      "de": "Standard-Gateway"
+    },
+    {
+      "term": "static route",
+      "de": "statische Route"
+    },
+    {
+      "term": "NAT",
+      "de": "NAT (Netzwerkadressübersetzung)"
+    },
+    {
+      "term": "port forwarding",
+      "de": "Portweiterleitung"
+    },
+    {
+      "term": "hypervisor",
+      "de": "Hypervisor"
+    },
+    {
+      "term": "virtual machine",
+      "de": "virtuelle Maschine"
+    },
+    {
+      "term": "hybrid cloud",
+      "de": "Hybrid-Cloud"
+    },
+    {
+      "term": "container",
+      "de": "Container"
+    },
+    {
+      "term": "DNS zone",
+      "de": "DNS-Zone"
+    },
+    {
+      "term": "DHCP scope",
+      "de": "DHCP-Bereich (Scope)"
+    },
+    {
+      "term": "directory service",
+      "de": "Verzeichnisdienst"
+    },
+    {
+      "term": "least privilege",
+      "de": "Prinzip der minimalen Rechte"
+    },
+    {
+      "term": "NAS",
+      "de": "NAS (Netzwerkspeicher)"
+    },
+    {
+      "term": "SAN",
+      "de": "SAN (Speichernetzwerk)"
+    },
+    {
+      "term": "RAID",
+      "de": "RAID (Festplattenverbund)"
+    },
+    {
+      "term": "high availability",
+      "de": "Hochverfügbarkeit"
+    },
+    {
+      "term": "incremental backup",
+      "de": "inkrementelle Sicherung"
+    },
+    {
+      "term": "3-2-1 rule",
+      "de": "3-2-1-Regel"
+    },
+    {
+      "term": "RPO",
+      "de": "RPO (maximal tolerierbarer Datenverlust)"
+    },
+    {
+      "term": "RTO",
+      "de": "RTO (maximal tolerierbare Ausfallzeit)"
+    },
+    {
+      "term": "disaster recovery plan",
+      "de": "Notfallwiederherstellungsplan"
+    },
+    {
+      "term": "rollback plan",
+      "de": "Rückfallplan"
+    },
+    {
+      "term": "acceptance test",
+      "de": "Abnahmetest"
+    },
+    {
+      "term": "Infrastructure as Code",
+      "de": "Infrastructure as Code (Infrastruktur als Code)"
+    }
+  ],
+  "links": [
+    {
+      "title": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/",
+      "note": "Free introductory courses on networking, VLANs, routing, and network services."
+    },
+    {
+      "title": "Wireshark Documentation",
+      "url": "https://www.wireshark.org/docs/",
+      "note": "Official user guide with explanations of capture and display filters."
+    },
+    {
+      "title": "BSI (Federal Office for Information Security)",
+      "url": "https://www.bsi.bund.de/",
+      "note": "Search the site for: IT-Grundschutz Datensicherung (backup concept)."
+    }
+  ],
+  "next_topics": [
+    "Container orchestration with Kubernetes",
+    "Zero Trust network design and VPN access",
+    "Network automation with Ansible"
+  ]
+}

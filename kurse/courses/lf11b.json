@@ -1,0 +1,3943 @@
+{
+ "format": "itenglish-course-v2",
+ "id": "lf11b",
+ "topic": "Security Analysis and Risk Management",
+ "topic_de": "Sicherheitsanalyse und Risikomanagement",
+ "lernfeld": "LF11b",
+ "level": "A2-B1",
+ "license": "CC BY-NC 4.0",
+ "author": "Englischtrainer Online",
+ "intro": {
+  "summary": "This course follows a security project from the first customer talk to the final report. You learn to name protection needs, assets, risks and safeguards, and to explain networks, firewalls, access control, monitoring, backups and incident response in simple English. You also practice presenting findings and residual risk to customers.",
+  "goals": [
+   "Describe protection needs, threats, risks and safeguards in clear English.",
+   "Explain network segmentation, firewalls, VPNs, identity management and hardening.",
+   "Talk about logs, incidents, backups and recovery at work.",
+   "Present assessment results, residual risk and priorities to a customer."
+  ],
+  "minutes": 138
+ },
+ "lessons": [
+  {
+   "id": "L1",
+   "title": "Protection Needs, Assets and Vulnerabilities",
+   "title_de": "Schutzbedarf, Informationswerte und Schwachstellen",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what a protection need is and name the three basic security goals.",
+    "Students can list information assets and describe how systems depend on each other.",
+    "Students can describe what a vulnerability scan and an attack surface are."
+   ],
+   "explanation": [
+    "Every security project starts with one question: what must we protect, and how much? A customer's protection need describes how strong the security must be for their data and systems. We often rate it as normal, high or very high. From the protection need we write security requirements, for example 'Only the HR team may open payroll files.'",
+    "Three goals guide this work. Confidentiality means only authorized people can see data. Integrity means data stays correct and nobody changes it by mistake or on purpose. Availability means systems and data work when people need them. A hospital, for example, has a very high need for availability, because doctors need patient records at any time.",
+    "Next, we identify the information assets. An information asset is anything of value to the company: databases, servers, laptops, documents, but also cloud accounts and know-how. We write each asset in a list and name its owner. Then we check the dependencies. The web shop needs the database, the database needs the storage system, and all of them need the network. If one part fails, others fail too.",
+    "Finally, we look for weak points. A vulnerability is a weakness, such as old software or a default password. A vulnerability scan is a tool that checks systems for known weaknesses. The attack surface is the sum of all places where an attacker could try to get in: open ports, web forms, user accounts and remote access. A smaller attack surface means less risk.",
+    "Example: a help desk agent joins a project for a small law firm. Together with the partner, she rates client files as 'very high' for confidentiality. She lists the file server, the laptops and the email system as assets. Then she runs a vulnerability scan and finds an old server with open ports. The team closes the ports and the attack surface becomes smaller."
+   ],
+   "key_terms": [
+    {
+     "term": "protection need",
+     "de": "Schutzbedarf",
+     "definition": "The level of security that data or a system needs, based on possible damage.",
+     "example": "The customer's payroll data has a very high protection need."
+    },
+    {
+     "term": "confidentiality",
+     "de": "Vertraulichkeit",
+     "definition": "The goal that only authorized people can read information.",
+     "example": "Encryption helps to keep customer files confidential."
+    },
+    {
+     "term": "integrity",
+     "de": "Integrität",
+     "definition": "The goal that data stays complete and correct.",
+     "example": "A checksum shows that the file has not been changed."
+    },
+    {
+     "term": "availability",
+     "de": "Verfügbarkeit",
+     "definition": "The goal that systems and data are ready to use when needed.",
+     "example": "The online shop needs high availability on Black Friday."
+    },
+    {
+     "term": "information asset",
+     "de": "Informationswert",
+     "definition": "Any data, system or device that has value for a company.",
+     "example": "The customer database is the most important information asset."
+    },
+    {
+     "term": "dependency",
+     "de": "Abhängigkeit",
+     "definition": "A link where one system needs another system to work.",
+     "example": "The mail server has a dependency on the DNS service."
+    },
+    {
+     "term": "vulnerability",
+     "de": "Schwachstelle",
+     "definition": "A weakness in software, hardware or a process that an attacker can use.",
+     "example": "The old firmware has a known vulnerability."
+    },
+    {
+     "term": "attack surface",
+     "de": "Angriffsfläche",
+     "definition": "All points where an attacker can try to enter a system.",
+     "example": "Every open port makes the attack surface bigger."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "define protection needs",
+     "de": "Schutzbedarf festlegen"
+    },
+    {
+     "en": "document security requirements",
+     "de": "Sicherheitsanforderungen dokumentieren"
+    },
+    {
+     "en": "classify customer data",
+     "de": "Kundendaten klassifizieren"
+    },
+    {
+     "en": "list all information assets",
+     "de": "alle Informationswerte auflisten"
+    },
+    {
+     "en": "map system dependencies",
+     "de": "Systemabhängigkeiten abbilden"
+    },
+    {
+     "en": "run a vulnerability scan",
+     "de": "einen Schwachstellenscan durchführen"
+    },
+    {
+     "en": "reduce the attack surface",
+     "de": "die Angriffsfläche verkleinern"
+    },
+    {
+     "en": "close unused network ports",
+     "de": "nicht genutzte Netzwerkports schließen"
+    },
+    {
+     "en": "rate the business impact",
+     "de": "die Geschäftsauswirkung bewerten"
+    }
+   ],
+   "dialogue": {
+    "setting": "A help desk agent and a project lead meet a customer for a security kickoff.",
+    "lines": [
+     {
+      "speaker": "Anna (help desk agent)",
+      "en": "Which data is most important for your company?",
+      "de": "Welche Daten sind für Ihr Unternehmen am wichtigsten?"
+     },
+     {
+      "speaker": "Mr. Klein (customer)",
+      "en": "Our client files. If they leak, we lose our clients' trust.",
+      "de": "Unsere Mandantenakten. Wenn sie öffentlich werden, verlieren wir das Vertrauen unserer Mandanten."
+     },
+     {
+      "speaker": "Anna",
+      "en": "Then the protection need for confidentiality is very high. Where are the files stored?",
+      "de": "Dann ist der Schutzbedarf für die Vertraulichkeit sehr hoch. Wo sind die Akten gespeichert?"
+     },
+     {
+      "speaker": "Mr. Klein",
+      "en": "On a file server in the basement and on some laptops.",
+      "de": "Auf einem Dateiserver im Keller und auf einigen Laptops."
+     },
+     {
+      "speaker": "Anna",
+      "en": "I will add the server and the laptops to the asset list. Does the server depend on other systems?",
+      "de": "Ich nehme den Server und die Laptops in die Liste der Informationswerte auf. Hängt der Server von anderen Systemen ab?"
+     },
+     {
+      "speaker": "Mr. Klein",
+      "en": "Yes, it needs the domain controller for logins and a backup system.",
+      "de": "Ja, er braucht den Domänencontroller für die Anmeldung und ein Backup-System."
+     },
+     {
+      "speaker": "Anna",
+      "en": "Good. Next week I will run a vulnerability scan to see our attack surface.",
+      "de": "Gut. Nächste Woche führe ich einen Schwachstellenscan durch, um die Angriffsfläche zu sehen."
+     },
+     {
+      "speaker": "Mr. Klein",
+      "en": "Please tell us before you start the scan.",
+      "de": "Bitte sagen Sie uns vorher Bescheid, bevor Sie den Scan starten."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We must hold the data confidential.",
+     "right": "We must keep the data confidential.",
+     "note_de": "'halten' heißt hier 'keep'. 'Hold' bedeutet festhalten oder abhalten, aber nicht 'etwas dauerhaft in einem Zustand halten'."
+    },
+    {
+     "wrong": "The system is not available since two hours.",
+     "right": "The system has not been available for two hours.",
+     "note_de": "Mit 'for' und einer Zeitdauer benutzt man im Englischen das Present Perfect, nicht das Präsens wie im Deutschen ('seit zwei Stunden')."
+    },
+    {
+     "wrong": "We must control the server for weaknesses.",
+     "right": "We must check the server for weaknesses.",
+     "note_de": "'kontrollieren' ist ein falscher Freund: 'control' heißt steuern oder beherrschen. Für 'prüfen' sagt man 'check'."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "Which security goal means that only authorized people can read data?",
+       "options": {
+        "A": "Confidentiality means that only authorized people can read the data.",
+        "B": "Availability means that the system works at any time of day.",
+        "C": "Integrity means that nobody changes the data in a wrong way.",
+        "D": "Redundancy means that a second copy of the data exists."
+       },
+       "answer": "A",
+       "why": "Confidentiality is about who may read information."
+      },
+      {
+       "q": "What is an information asset?",
+       "options": {
+        "A": "A free security update from a vendor",
+        "B": "A weak default password for admins",
+        "C": "A server with valuable data",
+        "D": "A blocked firewall rule"
+       },
+       "answer": "C",
+       "why": "An asset is anything of value, such as a server or a file."
+      },
+      {
+       "q": "What does a vulnerability scan do?",
+       "options": {
+        "A": "It deletes old files from the file server immediately, every night.",
+        "B": "It checks systems for known weaknesses and reports them.",
+        "C": "It encrypts all customer data on the laptops.",
+        "D": "It blocks every attacker at the network edge."
+       },
+       "answer": "B",
+       "why": "A scan only finds and reports weaknesses; it does not fix or block anything."
+      },
+      {
+       "q": "Why does a team map system dependencies?",
+       "options": {
+        "A": "To make every password longer and safer",
+        "B": "To install new software on all clients",
+        "C": "To reduce the electricity bill of the server room",
+        "D": "To see which systems fail when one system fails"
+       },
+       "answer": "D",
+       "why": "Dependencies show the knock-on effect of a failure."
+      },
+      {
+       "q": "How can a technician reduce the attack surface?",
+       "options": {
+        "A": "By opening more ports for remote support",
+        "B": "By giving every user admin rights",
+        "C": "By switching off the backup system",
+        "D": "By closing unused ports"
+       },
+       "answer": "D",
+       "why": "Fewer entry points mean a smaller attack surface."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "confidential",
+      "dependency",
+      "dependency",
+      "integrity",
+      "protection",
+      "surface",
+      "vulnerability"
+     ],
+     "items": [
+      {
+       "text": "The ___ need of the hospital's patient data is very high.",
+       "answer": "protection"
+      },
+      {
+       "text": "A bank must keep customer data ___, so only staff can read it.",
+       "answer": "confidential"
+      },
+      {
+       "text": "A ___ is a weakness that an attacker can use.",
+       "answer": "vulnerability"
+      },
+      {
+       "text": "The web shop has a ___ on the database server.",
+       "answer": "dependency"
+      },
+      {
+       "text": "Every open port makes the attack ___ bigger.",
+       "answer": "surface"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "Availability means that systems work when people need them.",
+       "answer": true,
+       "why": "This is the definition of availability."
+      },
+      {
+       "text": "A vulnerability scan automatically repairs all weaknesses.",
+       "answer": false,
+       "why": "A scan only finds weaknesses. People must fix them."
+      },
+      {
+       "text": "Security requirements come from the protection need.",
+       "answer": true,
+       "why": "The higher the need, the stronger the requirements."
+      },
+      {
+       "text": "An information asset is only a piece of hardware.",
+       "answer": false,
+       "why": "Data, accounts and know-how are assets too."
+      },
+      {
+       "text": "A smaller attack surface usually means less risk.",
+       "answer": true,
+       "why": "There are fewer places where an attacker can enter."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Our protection need is very high, so we need strong requirements.",
+      "example": "Use this to explain why a customer needs stronger safeguards."
+     },
+     {
+      "phrase": "In my opinion, availability matters most for an online shop.",
+      "example": "Use this to give a reasoned view about security goals."
+     },
+     {
+      "phrase": "The advantage of a scan is that it finds problems early; the disadvantage is that it can slow down systems.",
+      "example": "Use this to compare benefits and costs."
+     },
+     {
+      "phrase": "I recommend that we close all unused ports first.",
+      "example": "Use this to suggest a first practical step."
+     }
+    ],
+    "questions": [
+     "Why is it a problem when a company does not know all of its assets?",
+     "Which security goal is most important for a hospital, and why?",
+     "Is it better to run a vulnerability scan every week or every month? What are the advantages and disadvantages?",
+     "How would someone explain the attack surface to a customer without IT knowledge?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a threat and a vulnerability?",
+    "Which tools can run a vulnerability scan?",
+    "How does a company decide between normal, high and very high protection needs?"
+   ],
+   "recap": [
+    "A protection need describes how much security data and systems need.",
+    "The three goals are confidentiality, integrity and availability.",
+    "Assets and dependencies show what we must protect.",
+    "A vulnerability scan finds weaknesses and helps to reduce the attack surface."
+   ],
+   "topics": [
+    "Customer Protection Needs and Security Requirements",
+    "Information Asset Identification and System Dependencies",
+    "Vulnerability Assessment and Attack Surface Analysis"
+   ],
+   "summary_de": "Diese Lektion erklärt Schutzbedarf, die drei Schutzziele, Informationswerte, Abhängigkeiten, Schwachstellen und Angriffsfläche. Ein typischer Stolperstein ist der Unterschied zwischen 'integrity' (Korrektheit der Daten) und 'confidentiality' (Vertraulichkeit).",
+   "track_tasks": {
+    "FISI": "Explain to a customer why you list all servers and their dependencies before you run a vulnerability scan.",
+    "FIAE": "Describe to a colleague which parts of a web application belong to its attack surface."
+   },
+   "related": [
+    {
+     "topic": "Customer Protection Needs and Security Requirements",
+     "keywords": "https://docs.google.com/document/d/1I1sX9kH_krI-LuOPZdnrChCGAOIv7JH9jEi5DOiC-2k/edit",
+     "minilesson": "https://docs.google.com/document/d/17F1oGkhpVggYv68GB9SQR3u05GWWyYxLDf7VhIIf-l0/edit",
+     "questions": "https://docs.google.com/document/d/1nTRzYhz_XHwhfvCctSOlv1l_6EQd7CizVxFxxqSejMI/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0786488864a6cc3fef9ea7"
+    },
+    {
+     "topic": "Information Asset Identification and System Dependencies",
+     "keywords": "https://docs.google.com/document/d/1_W_0NLWf6COQDBgz8Z3DgeD8kuxfNX_syNAeNFUKSy8/edit",
+     "minilesson": "https://docs.google.com/document/d/1NFuwEsyowXXctixQoyCrYvRZO9hD_pQLyXzSRuxVXTM/edit",
+     "questions": "https://docs.google.com/document/d/1azJL55GSdS7-omJsgxO1z8KDTKP1lOSqXS_EOws4HHk/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07866e0314b50e35efaabc"
+    },
+    {
+     "topic": "Vulnerability Assessment and Attack Surface Analysis",
+     "keywords": "https://docs.google.com/document/d/12uvwLLlAUpjOMOZ-phhawBwIYn8zG7DlmEu1HvbrHts/edit",
+     "minilesson": "https://docs.google.com/document/d/1KbRVaJ_fcGPlLGvUbWGwixLEtnD_2Dl-d61cs4LIXVQ/edit",
+     "questions": "https://docs.google.com/document/d/1XTnCq0RIrKzZX1Pr1F3Fotxy_u6wAUo5iq6efYHFYFs/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0786948864a6cc3feffb46"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "Threats, Risk and Safeguards",
+   "title_de": "Bedrohungen, Risiko und Schutzmaßnahmen",
+   "minutes": 13,
+   "objectives": [
+    "Students can describe a threat model and name typical threats to a company.",
+    "Students can explain how likelihood and impact create a risk level.",
+    "Students can compare the four ways to treat a risk and give examples of technical and organizational safeguards."
+   ],
+   "explanation": [
+    "A threat is something that can cause damage: a hacker, a virus, a power failure or a careless employee. Threat modeling means that a team thinks about these threats in an organized way. The team asks: What are we protecting? Who could attack it? How could they do it? The answer is a threat model, often a simple table or a drawing of the system.",
+    "Then we assess the risk. A risk combines two things: the likelihood that something happens and the impact, which means the damage if it happens. We often use a scale from low to high. A lost laptop is quite likely, but the impact is small if the disk is encrypted. A fire in the server room is unlikely, but the impact is huge. Risk assessment helps us to decide what to fix first.",
+    "For each important risk, the company chooses a treatment. There are four common options. First, mitigate: reduce the risk with safeguards. Second, avoid: stop the risky activity. Third, transfer: let another party carry the risk, for example with insurance or a cloud provider contract. Fourth, accept: do nothing, because the risk is small or the safeguard is too expensive. Risk acceptance needs a clear decision by a responsible manager, and we write it down.",
+    "Safeguards are the actions that reduce risk. Technical safeguards are tools and settings, such as firewalls, encryption and backups. Organizational safeguards are rules and people-related measures, such as security policies, training and access approval processes. Good security uses both. A strong lock does not help if employees give the key to strangers.",
+    "Example: a system administrator reviews the risk 'ransomware on the file server'. Likelihood: medium. Impact: high. She mitigates with backups, patching and an email filter (technical), and with training for staff (organizational). The remaining small risk is accepted by the managing director in writing."
+   ],
+   "key_terms": [
+    {
+     "term": "threat",
+     "de": "Bedrohung",
+     "definition": "Anything that can harm information or systems.",
+     "example": "A phishing email is a common threat to employees."
+    },
+    {
+     "term": "threat model",
+     "de": "Bedrohungsmodell",
+     "definition": "A structured description of what we protect and how it could be attacked.",
+     "example": "The team draws a threat model of the new web portal."
+    },
+    {
+     "term": "likelihood",
+     "de": "Eintrittswahrscheinlichkeit",
+     "definition": "How probable it is that a bad event happens.",
+     "example": "The likelihood of a disk failure grows with the age of the disk."
+    },
+    {
+     "term": "risk",
+     "de": "Risiko",
+     "definition": "The combination of how likely a bad event is and how much damage it causes.",
+     "example": "The risk of data loss is high without a backup."
+    },
+    {
+     "term": "risk transfer",
+     "de": "Risikoübertragung",
+     "definition": "Moving the financial or legal burden of a risk to another party.",
+     "example": "Cyber insurance is a form of risk transfer."
+    },
+    {
+     "term": "risk acceptance",
+     "de": "Risikoakzeptanz",
+     "definition": "The informed decision to live with a risk and do nothing more.",
+     "example": "The manager signed the risk acceptance for the old printer."
+    },
+    {
+     "term": "technical safeguard",
+     "de": "technische Schutzmaßnahme",
+     "definition": "A tool or setting that protects systems, for example encryption.",
+     "example": "Disk encryption is a technical safeguard for laptops."
+    },
+    {
+     "term": "organizational safeguard",
+     "de": "organisatorische Schutzmaßnahme",
+     "definition": "A rule, process or training that reduces risk through people and procedures.",
+     "example": "A visitor policy is an organizational safeguard."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "identify possible threats",
+     "de": "mögliche Bedrohungen identifizieren"
+    },
+    {
+     "en": "build a threat model",
+     "de": "ein Bedrohungsmodell erstellen"
+    },
+    {
+     "en": "estimate the likelihood",
+     "de": "die Eintrittswahrscheinlichkeit abschätzen"
+    },
+    {
+     "en": "rank risks by impact",
+     "de": "Risiken nach Auswirkung einstufen"
+    },
+    {
+     "en": "mitigate the risk",
+     "de": "das Risiko mindern"
+    },
+    {
+     "en": "avoid the risk completely",
+     "de": "das Risiko vollständig vermeiden"
+    },
+    {
+     "en": "transfer risk to insurance",
+     "de": "das Risiko auf eine Versicherung übertragen"
+    },
+    {
+     "en": "approve the risk acceptance",
+     "de": "die Risikoakzeptanz genehmigen"
+    },
+    {
+     "en": "apply technical safeguards",
+     "de": "technische Schutzmaßnahmen umsetzen"
+    },
+    {
+     "en": "write a security policy",
+     "de": "eine Sicherheitsrichtlinie verfassen"
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator and a manager discuss a risk assessment for laptops.",
+    "lines": [
+     {
+      "speaker": "Lena (administrator)",
+      "en": "I rated the risk of a stolen laptop as medium likelihood and high impact.",
+      "de": "Ich habe das Risiko eines gestohlenen Laptops mit mittlerer Wahrscheinlichkeit und hoher Auswirkung bewertet."
+     },
+     {
+      "speaker": "Mr. Roth (manager)",
+      "en": "Why is the impact high?",
+      "de": "Warum ist die Auswirkung hoch?"
+     },
+     {
+      "speaker": "Lena",
+      "en": "Because the laptops contain customer offers. Without encryption, a thief can read them.",
+      "de": "Weil auf den Laptops Kundenangebote liegen. Ohne Verschlüsselung kann ein Dieb sie lesen."
+     },
+     {
+      "speaker": "Mr. Roth",
+      "en": "What do you suggest?",
+      "de": "Was schlagen Sie vor?"
+     },
+     {
+      "speaker": "Lena",
+      "en": "I suggest disk encryption as a technical safeguard and a short training as an organizational safeguard.",
+      "de": "Ich schlage eine Festplattenverschlüsselung als technische Maßnahme und eine kurze Schulung als organisatorische Maßnahme vor."
+     },
+     {
+      "speaker": "Mr. Roth",
+      "en": "Can we transfer the risk with insurance instead?",
+      "de": "Können wir das Risiko stattdessen über eine Versicherung übertragen?"
+     },
+     {
+      "speaker": "Lena",
+      "en": "Insurance pays for the laptop, but not for a data leak. I recommend mitigation.",
+      "de": "Die Versicherung zahlt den Laptop, aber keinen Datenverlust an Dritte. Ich empfehle, das Risiko zu mindern."
+     },
+     {
+      "speaker": "Mr. Roth",
+      "en": "Agreed. Please write it down in the risk register.",
+      "de": "Einverstanden. Bitte tragen Sie es in das Risikoregister ein."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The risk is eventually high.",
+     "right": "The risk may be high.",
+     "note_de": "'eventuell' heißt auf Englisch 'possibly' oder 'maybe'. 'Eventually' bedeutet 'schließlich' oder 'am Ende'."
+    },
+    {
+     "wrong": "We must realize a safeguard before the audit.",
+     "right": "We must implement a safeguard before the audit.",
+     "note_de": "'realisieren' im Sinne von 'umsetzen' heißt 'implement'. 'To realize' bedeutet meistens 'erkennen' oder 'merken'."
+    },
+    {
+     "wrong": "The probability of the attack is middle.",
+     "right": "The probability of the attack is medium.",
+     "note_de": "'mittel' ist hier 'medium'. 'Middle' beschreibt eine Position, zum Beispiel 'in the middle'."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What two factors create a risk level?",
+       "options": {
+        "A": "Price and brand decide how high a risk is.",
+        "B": "Likelihood and impact together decide the risk level.",
+        "C": "Speed and storage capacity define how risky a system is.",
+        "D": "Age and location of the server give the risk."
+       },
+       "answer": "B",
+       "why": "Risk is likelihood combined with impact."
+      },
+      {
+       "q": "Which option is risk transfer?",
+       "options": {
+        "A": "Buying cyber insurance",
+        "B": "Closing all open ports",
+        "C": "Writing a password rule",
+        "D": "Deleting the old data"
+       },
+       "answer": "A",
+       "why": "Insurance moves the financial burden to another party."
+      },
+      {
+       "q": "What is an organizational safeguard?",
+       "options": {
+        "A": "A router that blocks unwanted traffic from outside",
+        "B": "A tool that encrypts the whole hard disk",
+        "C": "A rule for staff, such as a visitor policy",
+        "D": "A program that scans all files for malware"
+       },
+       "answer": "C",
+       "why": "Rules, processes and training are organizational measures."
+      },
+      {
+       "q": "When can a company accept a risk?",
+       "options": {
+        "A": "When nobody has time to read the risk list",
+        "B": "When the risk is high but the safeguard is boring",
+        "C": "When the risk is small and a manager decides",
+        "D": "When the IT team likes the old system"
+       },
+       "answer": "C",
+       "why": "Acceptance needs an informed, documented decision."
+      },
+      {
+       "q": "What does a threat model show?",
+       "options": {
+        "A": "What we protect and how it could be attacked",
+        "B": "How fast the network runs at night in the office",
+        "C": "Which employees work in the office",
+        "D": "How much the licenses cost this year"
+       },
+       "answer": "A",
+       "why": "A threat model describes assets and possible attacks."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "acceptance",
+      "ignore",
+      "likelihood",
+      "manual",
+      "mitigate",
+      "technical",
+      "transfer"
+     ],
+     "items": [
+      {
+       "text": "A fire in the server room has a low ___ but a huge impact.",
+       "answer": "likelihood"
+      },
+      {
+       "text": "To ___ a risk means to reduce it with safeguards.",
+       "answer": "mitigate"
+      },
+      {
+       "text": "A firewall is a ___ safeguard.",
+       "answer": "technical"
+      },
+      {
+       "text": "A manager must approve the risk ___ in writing.",
+       "answer": "acceptance"
+      },
+      {
+       "text": "A cyber insurance contract is a way to ___ the risk.",
+       "answer": "transfer"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "threat",
+       "right": "something that can cause damage"
+      },
+      {
+       "left": "impact",
+       "right": "the damage if an event happens"
+      },
+      {
+       "left": "mitigate",
+       "right": "reduce a risk with safeguards"
+      },
+      {
+       "left": "risk register",
+       "right": "a list of known risks and decisions"
+      },
+      {
+       "left": "avoid",
+       "right": "stop the risky activity"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The main threat in my view is a careless employee.",
+      "example": "Use this to give an opinion about threats."
+     },
+     {
+      "phrase": "A risk means that something bad is possible and could cause damage.",
+      "example": "Use this to explain a term to a customer."
+     },
+     {
+      "phrase": "The advantage of acceptance is that it saves money, but the disadvantage is that damage can still happen.",
+      "example": "Use this to weigh a treatment option."
+     },
+     {
+      "phrase": "I recommend that we mitigate this risk first.",
+      "example": "Use this to suggest a priority."
+     }
+    ],
+    "questions": [
+     "Which is more dangerous for a small company: a technical threat or a careless employee? Why?",
+     "When is risk acceptance a good decision, and when is it a bad one?",
+     "Is insurance a real protection or only a financial help? What do people think?",
+     "How would someone explain likelihood and impact to a manager with no IT background?"
+    ]
+   },
+   "ai_followups": [
+    "Can you give me an example of a simple threat model for a web shop?",
+    "What is the difference between risk mitigation and risk avoidance?",
+    "How do companies write a risk register?"
+   ],
+   "recap": [
+    "A threat model shows what we protect and how it could be attacked.",
+    "Risk is likelihood combined with impact.",
+    "We can mitigate, avoid, transfer or accept a risk.",
+    "Good security needs technical and organizational safeguards."
+   ],
+   "topics": [
+    "Threat Modeling and Risk Assessment",
+    "Risk Treatment Strategies and Risk Acceptance",
+    "Technical and Organizational Safeguards"
+   ],
+   "summary_de": "Diese Lektion zeigt, wie man Bedrohungen modelliert, Risiken aus Wahrscheinlichkeit und Auswirkung bewertet und mit vier Strategien behandelt. Ein typischer Stolperstein ist der Unterschied zwischen technischen und organisatorischen Schutzmaßnahmen.",
+   "track_tasks": {
+    "FISI": "Explain to a manager why encrypting laptops and training staff together reduce the risk of data theft.",
+    "FIAE": "Describe a threat to a login form and name one technical safeguard that reduces the risk."
+   },
+   "related": [
+    {
+     "topic": "Threat Modeling and Risk Assessment",
+     "keywords": "https://docs.google.com/document/d/1JlS3NzkNmbUGGbxpYFVf2WVt7mMmeIR6A4fzb0f3ZnU/edit",
+     "minilesson": "https://docs.google.com/document/d/1V4xMXYIxbtXUbPwiudSCKgRFDZIm_xq8rb4RLZm39n4/edit",
+     "questions": "https://docs.google.com/document/d/1RUsQFQ3d2uPG8MSzA1J1t2eKFYAGUqhSnSmOUvO3x4w/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0786bbfd760cf044d90607"
+    },
+    {
+     "topic": "Risk Treatment Strategies and Risk Acceptance",
+     "keywords": "https://docs.google.com/document/d/1bHEaIgOGhpvKBd8UUVrjRKYV0y3nJaGNiouUGH4mC7U/edit",
+     "minilesson": "https://docs.google.com/document/d/1dY0uV8a_Xeu30eCGokO1oiZ4V3Dm6CREApgDpkfn-SE/edit",
+     "questions": "https://docs.google.com/document/d/17B9mkJcdkFDDqrmAL1gYzrOdk40fDh5Rd7rTJGql9RI/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0786e362d62f85b8ee8937"
+    },
+    {
+     "topic": "Technical and Organizational Safeguards",
+     "keywords": "https://docs.google.com/document/d/1wlNBDylsTBrzbPGP9EQR3A3wjTjI5jlYraBoo4uvpLc/edit",
+     "minilesson": "https://docs.google.com/document/d/1yh2AA5GQHDiPjB_tn9bjpBIll8CVQmXsGVsCbYCsF7Y/edit",
+     "questions": "https://docs.google.com/document/d/1s9wkKqimCV0MSh6-qVnxDDQbSD29ch5jJR6l75lBi1I/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078709bb6d6ca5fefef228"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "Network Zones, VLANs, NAT and DMZ",
+   "title_de": "Netzwerkzonen, VLANs, NAT und DMZ",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain why a company divides its network into zones.",
+    "Students can describe what a VLAN does and how it supports segmentation.",
+    "Students can explain NAT and say why public servers belong in a DMZ."
+   ],
+   "explanation": [
+    "A flat network is a network where every device can talk to every other device. This is dangerous: if an attacker infects one laptop, he can reach the servers too. Segmentation means that we divide the network into smaller parts, called network zones. Typical zones are office, servers, guests and management. Traffic between zones passes a firewall, so we can control it.",
+    "A VLAN (virtual LAN) is a common way to build zones. One physical switch can carry several VLANs, and each VLAN works like a separate network. A device in the guest VLAN cannot see a device in the server VLAN, unless a router or firewall allows it. Between switches, a trunk port carries traffic of several VLANs. On a Cisco switch, `show vlan brief` lists all VLANs and their ports.",
+    "NAT (Network Address Translation) changes IP addresses on their way through a router or firewall. Inside the company we use private IP addresses, such as 192.168.1.20. These addresses are not routed on the internet. NAT replaces them with one public address, so many devices can share it. As a side effect, outsiders cannot see the internal addresses. With port forwarding, the firewall sends traffic for one external port, for example 443, to one internal server.",
+    "Some servers must be reachable from the internet, for example a web server or a mail gateway. We do not put them in the normal office network. Instead, we place them in a DMZ (demilitarized zone), a separate zone between the internet and the internal network. The firewall allows the internet to reach the DMZ, but allows only very limited traffic from the DMZ to the inside. If someone hacks the web server, the internal network is still protected.",
+    "Example: a small company wants to host its own web shop. The system administrator creates a DMZ VLAN, puts the web server there and forwards port 443 to it. The database stays in the server zone. The firewall allows only the web server to ask the database on one port. The guest Wi-Fi gets its own VLAN with internet access only."
+   ],
+   "key_terms": [
+    {
+     "term": "network zone",
+     "de": "Netzwerkzone",
+     "definition": "A part of the network with a similar purpose and similar security needs.",
+     "example": "The finance team works in a separate network zone."
+    },
+    {
+     "term": "segmentation",
+     "de": "Segmentierung",
+     "definition": "Dividing a network into smaller parts to limit access and damage.",
+     "example": "Segmentation stopped the malware from reaching the servers."
+    },
+    {
+     "term": "VLAN",
+     "de": "VLAN (virtuelles LAN)",
+     "definition": "A virtual network on a switch that separates traffic from other VLANs.",
+     "example": "The printers are in VLAN 20."
+    },
+    {
+     "term": "trunk port",
+     "de": "Trunk-Port",
+     "definition": "A switch port that carries the traffic of several VLANs.",
+     "example": "The link between the two switches is a trunk port."
+    },
+    {
+     "term": "NAT",
+     "de": "NAT (Adressumsetzung)",
+     "definition": "A method that translates IP addresses between networks.",
+     "example": "NAT lets all laptops use one public IP address."
+    },
+    {
+     "term": "private IP address",
+     "de": "private IP-Adresse",
+     "definition": "An address for internal networks that is not routed on the internet.",
+     "example": "The printer has the private IP address 192.168.1.50."
+    },
+    {
+     "term": "port forwarding",
+     "de": "Portweiterleitung",
+     "definition": "A rule that sends traffic from an external port to an internal device.",
+     "example": "Port forwarding sends port 443 to the web server."
+    },
+    {
+     "term": "DMZ",
+     "de": "DMZ (entmilitarisierte Zone)",
+     "definition": "A separate zone for servers that must be reachable from the internet.",
+     "example": "The mail gateway sits in the DMZ."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "divide the network into zones",
+     "de": "das Netzwerk in Zonen aufteilen"
+    },
+    {
+     "en": "separate guest and office traffic",
+     "de": "Gast- und Büroverkehr trennen"
+    },
+    {
+     "en": "create a new VLAN",
+     "de": "ein neues VLAN anlegen"
+    },
+    {
+     "en": "assign ports to a VLAN",
+     "de": "Ports einem VLAN zuweisen"
+    },
+    {
+     "en": "configure a trunk port",
+     "de": "einen Trunk-Port konfigurieren"
+    },
+    {
+     "en": "translate private IP addresses",
+     "de": "private IP-Adressen umsetzen"
+    },
+    {
+     "en": "set up port forwarding",
+     "de": "eine Portweiterleitung einrichten"
+    },
+    {
+     "en": "place servers in the DMZ",
+     "de": "Server in der DMZ platzieren"
+    },
+    {
+     "en": "limit traffic between zones",
+     "de": "den Verkehr zwischen Zonen begrenzen"
+    },
+    {
+     "en": "hide internal IP addresses",
+     "de": "interne IP-Adressen verbergen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A network technician and a colleague plan a DMZ for a new web server.",
+    "lines": [
+     {
+      "speaker": "Jonas (technician)",
+      "en": "The new web server must be reachable from the internet.",
+      "de": "Der neue Webserver muss aus dem Internet erreichbar sein."
+     },
+     {
+      "speaker": "Petra (colleague)",
+      "en": "Then we should not put it in the office network.",
+      "de": "Dann sollten wir ihn nicht ins Büronetz stellen."
+     },
+     {
+      "speaker": "Jonas",
+      "en": "Right. I will create a DMZ VLAN and place the server there.",
+      "de": "Richtig. Ich lege ein DMZ-VLAN an und stelle den Server dorthin."
+     },
+     {
+      "speaker": "Petra",
+      "en": "How do users from outside find the server?",
+      "de": "Wie finden Nutzer von außen den Server?"
+     },
+     {
+      "speaker": "Jonas",
+      "en": "The firewall uses NAT and port forwarding. Port 443 goes to the web server.",
+      "de": "Die Firewall nutzt NAT und Portweiterleitung. Port 443 geht an den Webserver."
+     },
+     {
+      "speaker": "Petra",
+      "en": "And what about the database?",
+      "de": "Und was ist mit der Datenbank?"
+     },
+     {
+      "speaker": "Jonas",
+      "en": "It stays in the server zone. Only the web server may ask it on one port.",
+      "de": "Sie bleibt in der Serverzone. Nur der Webserver darf sie auf einem Port ansprechen."
+     },
+     {
+      "speaker": "Petra",
+      "en": "Good. Then a hacked web server cannot reach the whole network.",
+      "de": "Gut. Dann kann ein gehackter Webserver nicht das ganze Netzwerk erreichen."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We divide the network in three zones.",
+     "right": "We divide the network into three zones.",
+     "note_de": "Bei einer Aufteilung in Teile benutzt man 'into', nicht 'in'. 'In' beschreibt nur den Ort."
+    },
+    {
+     "wrong": "The web server stands in the DMZ.",
+     "right": "The web server is in the DMZ.",
+     "note_de": "'stehen' wird bei Geräten nicht mit 'stand' übersetzt. Man sagt 'is in' oder 'is located in'."
+    },
+    {
+     "wrong": "The guests get an own VLAN.",
+     "right": "The guests get their own VLAN.",
+     "note_de": "'ein eigenes' heißt 'their own'. 'An own' gibt es im Englischen nicht; 'own' steht immer nach einem Possessivwort."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What is the main reason for network segmentation?",
+       "options": {
+        "A": "It makes every cable in the building much shorter.",
+        "B": "It gives every device a public IP address.",
+        "C": "It stops all users from using the internet.",
+        "D": "It limits how far an attacker can move."
+       },
+       "answer": "D",
+       "why": "Zones are separated by a firewall, so damage stays small."
+      },
+      {
+       "q": "What does a VLAN do?",
+       "options": {
+        "A": "It encrypts every email in the company",
+        "B": "It separates traffic on one switch",
+        "C": "It repairs broken cables in the building",
+        "D": "It scans all files for viruses"
+       },
+       "answer": "B",
+       "why": "A VLAN creates virtual networks on the same physical switch."
+      },
+      {
+       "q": "Why do companies use NAT?",
+       "options": {
+        "A": "To let many devices share one public IP address",
+        "B": "To make the internet connection a lot faster for everyone",
+        "C": "To give every guest an administrator account",
+        "D": "To delete old data from servers"
+       },
+       "answer": "A",
+       "why": "NAT translates private addresses to a public one."
+      },
+      {
+       "q": "Where does a public web server belong?",
+       "options": {
+        "A": "In the same zone as the payroll database",
+        "B": "In the guest Wi-Fi network of the office",
+        "C": "In the DMZ, between internet and LAN",
+        "D": "On the personal laptop of the administrator"
+       },
+       "answer": "C",
+       "why": "The DMZ limits damage if the web server is hacked."
+      },
+      {
+       "q": "What does a trunk port carry?",
+       "options": {
+        "A": "Only one single user",
+        "B": "Traffic of several VLANs",
+        "C": "Only wireless radio signals",
+        "D": "Only backup copies"
+       },
+       "answer": "B",
+       "why": "A trunk port connects switches and carries many VLANs."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "backup",
+      "DMZ",
+      "NAT",
+      "Port",
+      "router",
+      "trunk",
+      "VLANs"
+     ],
+     "items": [
+      {
+       "text": "Guests and employees should use different ___ for security.",
+       "answer": "VLANs"
+      },
+      {
+       "text": "A ___ port connects two switches and carries several VLANs.",
+       "answer": "trunk"
+      },
+      {
+       "text": "With ___, many laptops share one public address.",
+       "answer": "NAT"
+      },
+      {
+       "text": "A server that must be reachable from the internet is placed in the ___.",
+       "answer": "DMZ"
+      },
+      {
+       "text": "___ forwarding sends port 443 to an internal web server.",
+       "answer": "Port"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps for a guest VLAN in the correct order.",
+     "steps_in_order": [
+      "Plan which devices belong to the guest zone.",
+      "Create the new VLAN on the switch.",
+      "Assign the access ports to the new VLAN.",
+      "Allow the VLAN on the trunk port.",
+      "Add firewall rules that allow internet access only."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A DMZ is a separate zone for servers that outsiders can reach.",
+      "example": "Use this to explain a term to a customer."
+     },
+     {
+      "phrase": "In my opinion, every company needs a guest VLAN.",
+      "example": "Use this to give an opinion about segmentation."
+     },
+     {
+      "phrase": "The advantage of segmentation is less damage; the disadvantage is more planning work.",
+      "example": "Use this to compare benefits and costs."
+     },
+     {
+      "phrase": "I recommend that we put the web server in the DMZ.",
+      "example": "Use this to suggest a design decision."
+     }
+    ],
+    "questions": [
+     "Why is a flat network risky even for a small company?",
+     "Is NAT a security feature, or is it only a way to save public addresses? What do people think?",
+     "How would someone explain a DMZ to a customer using an example from daily life?",
+     "Which zones should a hospital build, and why?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a VLAN and a subnet?",
+    "How does port forwarding work step by step?",
+    "Can a DMZ also be built in the cloud?"
+   ],
+   "recap": [
+    "Segmentation divides a network into zones and limits damage.",
+    "VLANs separate traffic on one switch, and trunk ports carry several VLANs.",
+    "NAT translates private addresses and port forwarding sends traffic to one server.",
+    "A DMZ protects the internal network from public servers."
+   ],
+   "topics": [
+    "Network Zones, VLANs, and Segmentation",
+    "NAT and DMZ Design"
+   ],
+   "summary_de": "Diese Lektion behandelt Netzwerkzonen, VLANs, Segmentierung, NAT und DMZ-Design. Ein typischer Stolperstein ist die Annahme, NAT allein sei eine Firewall; es versteckt nur Adressen und ersetzt keine Regeln.",
+   "track_tasks": {
+    "FISI": "Explain to a colleague why the guest Wi-Fi must be in its own VLAN.",
+    "FIAE": "Describe why a web application and its database should not run in the same network zone."
+   },
+   "related": [
+    {
+     "topic": "Network Zones, VLANs, and Segmentation",
+     "keywords": "https://docs.google.com/document/d/1IF-OJSFFftjOKgVpjoia7g8js2CNq6U6xhaA1Nu2rY8/edit",
+     "minilesson": "https://docs.google.com/document/d/1lIbmD8b0ngpVXr4dKcBpBB44Pho9dxvOAhPVlisEJ_o/edit",
+     "questions": "https://docs.google.com/document/d/1Dnq3TcfkHIUCQ4EOU3SlCwz1EORQJceCCS-eO4TQEW8/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07873062d62f85b8eede8d"
+    },
+    {
+     "topic": "NAT and DMZ Design",
+     "keywords": "https://docs.google.com/document/d/1YnWSUkFd1PkgaNEZQkfjX_nXBIx63KBUw78Os2TxhXo/edit",
+     "minilesson": "https://docs.google.com/document/d/1LjymbJjZRcYdWvu_nzpc6vILsDRbeQlfuyXb6YOqzvw/edit",
+     "questions": "https://docs.google.com/document/d/16nXLTRaXcQ0wnkJIgzHINnl5uWrVUhsM7jbstTfc-VU/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0787940314b50e35f0fa08"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "Firewalls and Intrusion Detection",
+   "title_de": "Firewalls und Angriffserkennung",
+   "minutes": 14,
+   "objectives": [
+    "Students can read and explain a simple firewall rule and the default-deny principle.",
+    "Students can compare a stateful firewall with a next-generation firewall.",
+    "Students can explain the difference between an IDS and an IPS."
+   ],
+   "explanation": [
+    "A firewall controls which network traffic may pass. It works with rules. Each rule says which source, destination, port and protocol is allowed or denied. The firewall checks the rules from top to bottom and uses the first rule that fits, so the order is important. A good access policy follows the default-deny principle: everything is blocked, and we allow only what the business needs.",
+    "A simple example on Linux: `sudo ufw default deny incoming` blocks all incoming traffic, and `sudo ufw allow 22/tcp` allows SSH. Every new rule needs an owner, a reason and a review date. Old rules that nobody understands are a security risk, so administrators clean them up regularly.",
+    "A packet filter checks every packet alone. A stateful firewall also remembers connections. If a user starts a web request from inside, the firewall knows that the answer belongs to this request and lets it back in. Unrequested traffic from outside is blocked. This is safer and easier to configure than a simple filter.",
+    "A next-generation firewall (NGFW) goes further. It sees which application is used, not only the port. It can block a certain app, check encrypted traffic in some setups, filter web categories and use threat intelligence. The price is higher and the firewall needs more computing power, so the team must plan the hardware.",
+    "An intrusion detection system (IDS) watches traffic or hosts and sends an alert when it sees an attack. An intrusion prevention system (IPS) sits in the traffic path and can also block the attack. Both use signatures of known attacks and sometimes behavior analysis. A false positive is an alert for harmless traffic. If there are too many false positives, people ignore alerts, so the team must tune the rules."
+   ],
+   "key_terms": [
+    {
+     "term": "firewall rule",
+     "de": "Firewall-Regel",
+     "definition": "An instruction that allows or blocks traffic based on address, port and protocol.",
+     "example": "The firewall rule allows HTTPS to the web server."
+    },
+    {
+     "term": "default deny",
+     "de": "standardmäßig verbieten (Default Deny)",
+     "definition": "A policy that blocks everything unless a rule allows it.",
+     "example": "The firewall follows default deny for all incoming traffic."
+    },
+    {
+     "term": "access control list",
+     "de": "Zugriffssteuerungsliste",
+     "definition": "A list of rules that permit or deny access to a resource.",
+     "example": "The router uses an access control list on its interface."
+    },
+    {
+     "term": "stateful firewall",
+     "de": "zustandsbehaftete Firewall",
+     "definition": "A firewall that tracks connections and allows answers to known requests.",
+     "example": "The stateful firewall allows the reply to the web request."
+    },
+    {
+     "term": "next-generation firewall",
+     "de": "Next-Generation-Firewall",
+     "definition": "A firewall that also recognizes applications and users and uses threat data.",
+     "example": "The next-generation firewall blocked an unknown file-sharing app."
+    },
+    {
+     "term": "intrusion detection system",
+     "de": "Angriffserkennungssystem (IDS)",
+     "definition": "A system that watches for attacks and sends alerts.",
+     "example": "The intrusion detection system raised an alert at night."
+    },
+    {
+     "term": "intrusion prevention system",
+     "de": "Angriffsverhinderungssystem (IPS)",
+     "definition": "A system that detects attacks and blocks them automatically.",
+     "example": "The intrusion prevention system stopped the port scan."
+    },
+    {
+     "term": "false positive",
+     "de": "Fehlalarm",
+     "definition": "An alert about activity that is actually harmless.",
+     "example": "The backup job caused a false positive in the IDS."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "write a firewall rule",
+     "de": "eine Firewall-Regel schreiben"
+    },
+    {
+     "en": "deny all traffic by default",
+     "de": "standardmäßig jeden Verkehr verbieten"
+    },
+    {
+     "en": "allow only required ports",
+     "de": "nur benötigte Ports erlauben"
+    },
+    {
+     "en": "review the rule order",
+     "de": "die Regelreihenfolge prüfen"
+    },
+    {
+     "en": "block traffic from this address",
+     "de": "Verkehr von dieser Adresse blockieren"
+    },
+    {
+     "en": "track the connection state",
+     "de": "den Verbindungsstatus verfolgen"
+    },
+    {
+     "en": "enable intrusion prevention",
+     "de": "die Angriffsverhinderung aktivieren"
+    },
+    {
+     "en": "tune the detection rules",
+     "de": "die Erkennungsregeln anpassen"
+    },
+    {
+     "en": "investigate a false alarm",
+     "de": "einen Fehlalarm untersuchen"
+    },
+    {
+     "en": "log blocked connection attempts",
+     "de": "blockierte Verbindungsversuche protokollieren"
+    }
+   ],
+   "dialogue": {
+    "setting": "A firewall administrator and a manager review the firewall after an alert.",
+    "lines": [
+     {
+      "speaker": "Marco (administrator)",
+      "en": "The IPS blocked a port scan from the internet last night.",
+      "de": "Das IPS hat letzte Nacht einen Portscan aus dem Internet blockiert."
+     },
+     {
+      "speaker": "Ms. Weber (manager)",
+      "en": "Is our firewall a simple packet filter?",
+      "de": "Ist unsere Firewall ein einfacher Paketfilter?"
+     },
+     {
+      "speaker": "Marco",
+      "en": "No, it is a stateful firewall. It tracks connections and blocks unrequested traffic.",
+      "de": "Nein, es ist eine Stateful Firewall. Sie verfolgt Verbindungen und blockiert unaufgeforderten Verkehr."
+     },
+     {
+      "speaker": "Ms. Weber",
+      "en": "Could we block certain apps, too?",
+      "de": "Könnten wir auch bestimmte Anwendungen blockieren?"
+     },
+     {
+      "speaker": "Marco",
+      "en": "Only with a next-generation firewall. It recognizes applications, not only ports.",
+      "de": "Nur mit einer Next-Generation-Firewall. Sie erkennt Anwendungen, nicht nur Ports."
+     },
+     {
+      "speaker": "Ms. Weber",
+      "en": "What about the many alerts in the log?",
+      "de": "Und was ist mit den vielen Meldungen im Protokoll?"
+     },
+     {
+      "speaker": "Marco",
+      "en": "Most are false positives. I will tune the rules so that we see fewer of them.",
+      "de": "Die meisten sind Fehlalarme. Ich passe die Regeln an, damit wir weniger davon sehen."
+     },
+     {
+      "speaker": "Ms. Weber",
+      "en": "Good. Please also review the old rules.",
+      "de": "Gut. Bitte prüfen Sie auch die alten Regeln."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The firewall lets pass the traffic.",
+     "right": "The firewall allows the traffic to pass.",
+     "note_de": "Im Englischen steht das Objekt direkt nach dem Verb: 'let the traffic pass' oder 'allow the traffic'. Die deutsche Wortstellung 'lässt passieren den Verkehr' ist falsch."
+    },
+    {
+     "wrong": "The IDS gives an alarm.",
+     "right": "The IDS raises an alert.",
+     "note_de": "'Alarm geben' übersetzt man mit 'raise an alert' oder 'send an alert'. 'Give an alarm' ist kein üblicher Ausdruck."
+    },
+    {
+     "wrong": "The firewall must be configurated.",
+     "right": "The firewall must be configured.",
+     "note_de": "Das Verb heißt 'to configure', also 'configured'. Die Form 'configurated' gibt es nicht, auch wenn das Substantiv 'configuration' heißt."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What does 'default deny' mean?",
+       "options": {
+        "A": "Everything is allowed until a rule blocks it later.",
+        "B": "Only the administrator may open the firewall.",
+        "C": "All traffic is logged but never blocked.",
+        "D": "Everything is blocked unless a rule allows it."
+       },
+       "answer": "D",
+       "why": "Default deny is the safest basic policy."
+      },
+      {
+       "q": "What is the advantage of a stateful firewall?",
+       "options": {
+        "A": "It checks each packet without any memory.",
+        "B": "It removes viruses from every email attachment.",
+        "C": "It replaces all passwords with tokens.",
+        "D": "It tracks connections and allows replies."
+       },
+       "answer": "D",
+       "why": "A stateful firewall remembers the state of connections."
+      },
+      {
+       "q": "What can a next-generation firewall recognize?",
+       "options": {
+        "A": "Which color the network cable has",
+        "B": "Which application sends the data",
+        "C": "Which floor the server room is on",
+        "D": "Which brand the switch comes from"
+       },
+       "answer": "B",
+       "why": "An NGFW identifies the application, not only the port."
+      },
+      {
+       "q": "What is the main difference between an IDS and an IPS?",
+       "options": {
+        "A": "An IPS can block attacks, but an IDS only reports.",
+        "B": "An IDS blocks traffic, while an IPS only prints reports.",
+        "C": "An IPS works only on paper, and an IDS only in the cloud.",
+        "D": "An IDS is for hardware, and an IPS is for software only."
+       },
+       "answer": "A",
+       "why": "IDS detects and alerts; IPS also prevents."
+      },
+      {
+       "q": "What is a false positive?",
+       "options": {
+        "A": "A missed real attack on a server",
+        "B": "A deleted firewall rule",
+        "C": "An alert for harmless activity",
+        "D": "A very fast scan"
+       },
+       "answer": "C",
+       "why": "A false positive is a wrong alarm."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "bottom",
+      "deny",
+      "false",
+      "IDS",
+      "packet",
+      "random",
+      "stateful"
+     ],
+     "items": [
+      {
+       "text": "The firewall checks the rules from top to ___.",
+       "answer": "bottom"
+      },
+      {
+       "text": "A good policy is to ___ all traffic by default.",
+       "answer": "deny"
+      },
+      {
+       "text": "An ___ sends an alert but does not block the attack.",
+       "answer": "IDS"
+      },
+      {
+       "text": "A ___ firewall remembers the state of connections.",
+       "answer": "stateful"
+      },
+      {
+       "text": "Too many ___ positives make people ignore alerts.",
+       "answer": "false"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "The order of firewall rules is not important.",
+       "answer": false,
+       "why": "The firewall uses the first matching rule, so the order matters."
+      },
+      {
+       "text": "A next-generation firewall can see which application is used.",
+       "answer": true,
+       "why": "This is a main feature of an NGFW."
+      },
+      {
+       "text": "An IPS sits in the traffic path and can block attacks.",
+       "answer": true,
+       "why": "This is why it can prevent attacks."
+      },
+      {
+       "text": "Old firewall rules never need a review.",
+       "answer": false,
+       "why": "Old rules can create hidden risks and must be cleaned up."
+      },
+      {
+       "text": "A false positive is a real attack.",
+       "answer": false,
+       "why": "A false positive is a harmless event that triggers an alert."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The firewall allows only the traffic that the business needs.",
+      "example": "Use this to explain default deny."
+     },
+     {
+      "phrase": "In my opinion, a next-generation firewall is worth the price for most companies.",
+      "example": "Use this to give a reasoned view."
+     },
+     {
+      "phrase": "The advantage of an IPS is fast reaction; the disadvantage is that it can block good traffic by mistake.",
+      "example": "Use this to weigh pros and cons."
+     },
+     {
+      "phrase": "I recommend that we review all old rules every six months.",
+      "example": "Use this to suggest a routine."
+     }
+    ],
+    "questions": [
+     "Why is default deny safer than default allow?",
+     "Is a next-generation firewall necessary for a small office, or is a stateful firewall enough? What do people think?",
+     "What could go wrong if an IPS blocks traffic by mistake?",
+     "How would someone explain the difference between an IDS and an IPS to a manager?"
+    ]
+   },
+   "ai_followups": [
+    "How do I read a firewall rule such as 'allow tcp any to 10.0.0.5 port 443'?",
+    "What are signatures in an IDS?",
+    "What is the difference between a host-based and a network-based IDS?"
+   ],
+   "recap": [
+    "Firewall rules use the first match, and default deny blocks everything else.",
+    "A stateful firewall tracks connections.",
+    "A next-generation firewall also recognizes applications.",
+    "An IDS reports attacks, and an IPS can also block them."
+   ],
+   "topics": [
+    "Firewall Rules and Access Policies",
+    "Stateful and Next-Generation Firewalls",
+    "Intrusion Detection and Prevention"
+   ],
+   "summary_de": "Diese Lektion behandelt Firewall-Regeln, Zugriffsrichtlinien, Stateful- und Next-Generation-Firewalls sowie IDS und IPS. Ein typischer Stolperstein ist die Reihenfolge der Regeln: Die erste passende Regel gilt.",
+   "track_tasks": {
+    "FISI": "Explain to a manager why the firewall blocks all incoming traffic except HTTPS to the web server.",
+    "FIAE": "Describe to a colleague how a false positive from an intrusion detection system can affect a web application."
+   },
+   "related": [
+    {
+     "topic": "Firewall Rules and Access Policies",
+     "keywords": "https://docs.google.com/document/d/1SXTBQQncCTWA8JB8d1klQ_ITuh5gPIm6zf4bZaNLvcM/edit",
+     "minilesson": "https://docs.google.com/document/d/1t4_8b7ieh1fZI3EggDlfLRSICsPoR5uoQ_d7czBYnY0/edit",
+     "questions": "https://docs.google.com/document/d/1xMloXFJfVVqeWH_7Ca-jUi5rdQjMpbFHtx7pDdrMJrM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0787babb6d6ca5feffcf24"
+    },
+    {
+     "topic": "Stateful and Next-Generation Firewalls",
+     "keywords": "https://docs.google.com/document/d/1MxHbdcJ6_yVQ8UAsTulRfI_S2C7mk9EbvjIOzkrFp10/edit",
+     "minilesson": "https://docs.google.com/document/d/1ucHNg9vby8NzdktRuHFupmyOikecJtkkwElraBvjnK8/edit",
+     "questions": "https://docs.google.com/document/d/1V9KHZJALbI8OywjP1jeaC8eXBaFkLO8ffgTH6cVS_QM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0787e1fd760cf044da3036"
+    },
+    {
+     "topic": "Intrusion Detection and Prevention",
+     "keywords": "https://docs.google.com/document/d/1klNDjOzJgT0qbP2oAU3OyL9QIod_8UA7IQCg1SRj5k0/edit",
+     "minilesson": "https://docs.google.com/document/d/1i6AGK192N-3qd4wWsi1iXIpKd2iVVJLzClqlG4THz8c/edit",
+     "questions": "https://docs.google.com/document/d/1FYxAouzUx4MXNhd73AY6R6wPQlhJc1s87jtkm4oF4Yk/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078807bb6d6ca5fe003837"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "VPN, Identity and Access Control",
+   "title_de": "VPN, Identität und Zugriffssteuerung",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain the difference between a site-to-site VPN and a remote access VPN.",
+    "Students can describe authentication, authorization and the lifecycle of a user account.",
+    "Students can explain least privilege and role-based access control."
+   ],
+   "explanation": [
+    "A VPN (virtual private network) creates an encrypted tunnel through the internet. Data in the tunnel is protected, even if the internet line is not. A site-to-site VPN connects two company networks, for example the head office and a branch office. The routers or firewalls at both sites build the tunnel, and users do not notice it. A remote access VPN connects one person, for example an employee at home, to the company network. The employee starts a VPN client on the laptop and logs in.",
+    "A VPN protects the connection, but it does not protect the laptop itself. An infected laptop can bring malware into the company network. For this reason, many companies add a second factor for the VPN login and give VPN users only access to the systems they need.",
+    "Identity and access management (IAM) answers three questions: Who is this person? What may this person do? Who approved it? Authentication proves the identity, for example with a password. Authorization decides which resources the person may use. IAM also manages the account lifecycle: when a new employee joins, we create an account; when someone changes jobs, we change the rights; when someone leaves, we disable the account the same day.",
+    "The principle of least privilege says that every person gets only the rights that are needed for the job. Role-based access control (RBAC) helps to do this. We do not give rights to each person one by one. We create roles, such as 'accountant' or 'help desk', give the rights to the role and then assign people to roles. This is faster and easier to audit.",
+    "Privileged accounts, such as domain administrators, are especially dangerous, because they can change everything. Good practice: use a separate admin account only for admin work, give admin rights for a limited time, log all actions, and review the list of administrators every quarter. Example: a help desk agent may reset passwords, but she cannot change firewall rules."
+   ],
+   "key_terms": [
+    {
+     "term": "VPN",
+     "de": "VPN (virtuelles privates Netzwerk)",
+     "definition": "A service that sends data through an encrypted tunnel over the internet.",
+     "example": "Employees use the VPN to reach the file server from home."
+    },
+    {
+     "term": "site-to-site VPN",
+     "de": "Standort-zu-Standort-VPN",
+     "definition": "A VPN that connects two whole networks permanently.",
+     "example": "A site-to-site VPN links the office in Linz with the warehouse."
+    },
+    {
+     "term": "remote access VPN",
+     "de": "Fernzugriffs-VPN",
+     "definition": "A VPN that connects a single user to the company network.",
+     "example": "The sales manager starts the remote access VPN in the hotel."
+    },
+    {
+     "term": "authentication",
+     "de": "Authentifizierung",
+     "definition": "The process that proves who someone is.",
+     "example": "Authentication with a password and a code is stronger than a password alone."
+    },
+    {
+     "term": "authorization",
+     "de": "Autorisierung",
+     "definition": "The decision about what an identified user may do.",
+     "example": "Authorization allows the accountant to open invoices but not the server settings."
+    },
+    {
+     "term": "least privilege",
+     "de": "Prinzip der minimalen Rechte",
+     "definition": "The rule that people get only the rights they need for their work.",
+     "example": "Least privilege reduces the damage of a stolen account."
+    },
+    {
+     "term": "role-based access control",
+     "de": "rollenbasierte Zugriffssteuerung",
+     "definition": "A method that gives rights to roles instead of single persons.",
+     "example": "With role-based access control, a new accountant gets all rights in one step."
+    },
+    {
+     "term": "privileged account",
+     "de": "privilegiertes Konto",
+     "definition": "An account with extra rights, such as an administrator account.",
+     "example": "Every privileged account must be logged and reviewed."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "set up a VPN tunnel",
+     "de": "einen VPN-Tunnel einrichten"
+    },
+    {
+     "en": "connect two company sites",
+     "de": "zwei Firmenstandorte verbinden"
+    },
+    {
+     "en": "grant remote access",
+     "de": "Fernzugriff gewähren"
+    },
+    {
+     "en": "encrypt the VPN connection",
+     "de": "die VPN-Verbindung verschlüsseln"
+    },
+    {
+     "en": "verify a user's identity",
+     "de": "die Identität eines Benutzers prüfen"
+    },
+    {
+     "en": "create a user account",
+     "de": "ein Benutzerkonto anlegen"
+    },
+    {
+     "en": "assign users to a role",
+     "de": "Benutzer einer Rolle zuweisen"
+    },
+    {
+     "en": "apply least privilege",
+     "de": "das Prinzip der minimalen Rechte anwenden"
+    },
+    {
+     "en": "remove unused admin rights",
+     "de": "nicht genutzte Admin-Rechte entfernen"
+    },
+    {
+     "en": "review access rights regularly",
+     "de": "Zugriffsrechte regelmäßig überprüfen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A system administrator and a new HR manager talk about access to the company network.",
+    "lines": [
+     {
+      "speaker": "Sven (administrator)",
+      "en": "Welcome. I will create your user account and your VPN access today.",
+      "de": "Willkommen. Ich lege heute Ihr Benutzerkonto und Ihren VPN-Zugang an."
+     },
+     {
+      "speaker": "Ms. Bauer (HR manager)",
+      "en": "Can I open all folders on the file server?",
+      "de": "Kann ich alle Ordner auf dem Dateiserver öffnen?"
+     },
+     {
+      "speaker": "Sven",
+      "en": "No. You get the HR role. It allows access to personnel files and nothing else.",
+      "de": "Nein. Sie bekommen die Rolle Personal. Sie erlaubt den Zugriff auf Personalakten und sonst nichts."
+     },
+     {
+      "speaker": "Ms. Bauer",
+      "en": "Why not more rights? It would be easier.",
+      "de": "Warum nicht mehr Rechte? Das wäre einfacher."
+     },
+     {
+      "speaker": "Sven",
+      "en": "It is safer. If someone steals your password, they can reach only HR files. We call this least privilege.",
+      "de": "Es ist sicherer. Wenn jemand Ihr Passwort stiehlt, erreicht er nur Personaldaten. Das nennen wir minimale Rechte."
+     },
+     {
+      "speaker": "Ms. Bauer",
+      "en": "And from home, I use the VPN?",
+      "de": "Und von zu Hause nutze ich das VPN?"
+     },
+     {
+      "speaker": "Sven",
+      "en": "Yes. You install the VPN client and log in with your password and a code.",
+      "de": "Ja. Sie installieren den VPN-Client und melden sich mit Passwort und Code an."
+     },
+     {
+      "speaker": "Ms. Bauer",
+      "en": "Thank you. That sounds clear.",
+      "de": "Danke. Das klingt klar."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "He has no rights to open the file.",
+     "right": "He does not have permission to open the file.",
+     "note_de": "'Rechte' im Sinne von Zugriffsrechten heißt 'permissions' oder 'access rights'. 'Rights' meint eher Grund- oder Bürgerrechte."
+    },
+    {
+     "wrong": "The new colleague becomes access to the server.",
+     "right": "The new colleague gets access to the server.",
+     "note_de": "'bekommen' heißt 'get' oder 'receive'. 'Become' bedeutet 'werden' und ist ein klassischer falscher Freund."
+    },
+    {
+     "wrong": "Admins should work with as less rights as possible.",
+     "right": "Admins should work with as few rights as possible.",
+     "note_de": "'Rights' kann man zählen, deshalb 'few' und nicht 'less'. Mit zählbaren Dingen sagt man 'fewer' und 'as few as'."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What does a site-to-site VPN connect?",
+       "options": {
+        "A": "One employee and a public hotspot in a café",
+        "B": "A printer and a monitor on one desk",
+        "C": "Two company networks, such as two offices",
+        "D": "A phone and its charger"
+       },
+       "answer": "C",
+       "why": "Site-to-site VPNs link whole networks."
+      },
+      {
+       "q": "What is authentication?",
+       "options": {
+        "A": "Proving who a user is",
+        "B": "Choosing a new desk for staff",
+        "C": "Deleting the old log files",
+        "D": "Copying a database to disk"
+       },
+       "answer": "A",
+       "why": "Authentication proves the identity."
+      },
+      {
+       "q": "What does least privilege mean?",
+       "options": {
+        "A": "Everyone gets administrator rights for a short test.",
+        "B": "Nobody gets any right until the end of the year.",
+        "C": "Only the managers get a password for their account.",
+        "D": "Everyone gets only the rights needed for the job."
+       },
+       "answer": "D",
+       "why": "Least privilege limits damage from stolen accounts."
+      },
+      {
+       "q": "What is the advantage of role-based access control?",
+       "options": {
+        "A": "Every user needs a different password for every file.",
+        "B": "Rights go to roles, so changes are easy to audit.",
+        "C": "The administrator must set each right again every day.",
+        "D": "The system no longer needs any logging or review."
+       },
+       "answer": "B",
+       "why": "RBAC reduces work and makes audits easier."
+      },
+      {
+       "q": "What should happen to an account when an employee leaves?",
+       "options": {
+        "A": "The account is disabled on the same day.",
+        "B": "The account stays active for one more year.",
+        "C": "The password is sent to the next employee.",
+        "D": "The account is renamed and kept open."
+       },
+       "answer": "A",
+       "why": "Fast deprovisioning prevents misuse."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "access",
+      "Authorization",
+      "backup",
+      "firewall",
+      "privileged",
+      "RBAC",
+      "tunnel"
+     ],
+     "items": [
+      {
+       "text": "A VPN sends data through an encrypted ___.",
+       "answer": "tunnel"
+      },
+      {
+       "text": "An employee at home uses a remote ___ VPN.",
+       "answer": "access"
+      },
+      {
+       "text": "___ decides what a user may do after the login.",
+       "answer": "Authorization"
+      },
+      {
+       "text": "A domain administrator has a ___ account.",
+       "answer": "privileged"
+      },
+      {
+       "text": "With ___, we create roles and assign users to them.",
+       "answer": "RBAC"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A remote access VPN connects one user to the company network.",
+       "answer": true,
+       "why": "That is the purpose of a remote access VPN."
+      },
+      {
+       "text": "A VPN protects a laptop from every virus.",
+       "answer": false,
+       "why": "The VPN protects the connection, not the device."
+      },
+      {
+       "text": "Authentication and authorization mean exactly the same.",
+       "answer": false,
+       "why": "Authentication proves identity, authorization gives rights."
+      },
+      {
+       "text": "Admins should use a separate account for admin work.",
+       "answer": true,
+       "why": "This reduces the risk if the daily account is stolen."
+      },
+      {
+       "text": "Privileged accounts do not need a review.",
+       "answer": false,
+       "why": "They are dangerous, so they must be reviewed regularly."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A VPN is an encrypted tunnel between two points.",
+      "example": "Use this to explain a term to a customer."
+     },
+     {
+      "phrase": "In my opinion, every administrator needs two accounts.",
+      "example": "Use this to give an opinion."
+     },
+     {
+      "phrase": "The advantage of RBAC is faster work; the disadvantage is that roles need careful planning.",
+      "example": "Use this to compare."
+     },
+     {
+      "phrase": "I recommend that we review all admin accounts every quarter.",
+      "example": "Use this to give advice."
+     }
+    ],
+    "questions": [
+     "Should a company allow remote access VPN from private laptops? What are the advantages and disadvantages?",
+     "Why do many accounts stay active after employees leave, and how can companies stop this?",
+     "How would someone explain the difference between authentication and authorization to a beginner?",
+     "Is least privilege practical in a small company with few staff?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between IPsec and SSL VPN?",
+    "What is the joiner-mover-leaver process in IAM?",
+    "How does just-in-time admin access work?"
+   ],
+   "recap": [
+    "A VPN builds an encrypted tunnel for site-to-site or remote access.",
+    "Authentication proves identity and authorization gives rights.",
+    "Least privilege means only the rights that the job needs.",
+    "RBAC and careful control of admin accounts reduce risk."
+   ],
+   "topics": [
+    "Site-to-Site and Remote Access VPN",
+    "Identity and Access Management",
+    "Privileged Access and Role-Based Access Control"
+   ],
+   "summary_de": "Diese Lektion erklärt Standort-zu-Standort- und Fernzugriffs-VPNs, Identitäts- und Zugriffsverwaltung, minimale Rechte und rollenbasierte Zugriffssteuerung. Ein typischer Stolperstein ist die Verwechslung von Authentifizierung und Autorisierung.",
+   "track_tasks": {
+    "FISI": "Explain to a new employee how to connect to the company network from home with the VPN client.",
+    "FIAE": "Describe how roles and permissions could be used in a web application with customers and administrators."
+   },
+   "related": [
+    {
+     "topic": "Site-to-Site and Remote Access VPN",
+     "keywords": "https://docs.google.com/document/d/1SVvBMKY-9HI-tJLLqslsa0cdkgrdp-pG0gefnQ5B2m4/edit",
+     "minilesson": "https://docs.google.com/document/d/1bZGGs2mIM1SK95Bl5EqNrAjgrPwpIIaOVkby4IW8mO0/edit",
+     "questions": "https://docs.google.com/document/d/1WJu3QEOIYppSKGNQmV_ydmueZsLP6mxH2OYX2gGJvK4/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07882efd760cf044da88d4"
+    },
+    {
+     "topic": "Identity and Access Management",
+     "keywords": "https://docs.google.com/document/d/1UnCTvzG4nEP7JtLaMLXVh3B6HHv-pk4C18Z8JVgvo40/edit",
+     "minilesson": "https://docs.google.com/document/d/1Ek7Xz2e_ISQcRJxCeEPlxrTKfwdRNLRR945PUHvEei8/edit",
+     "questions": "https://docs.google.com/document/d/1-zEIijjs94DAWtFEEYt_tqHil9MWFN3TVPNCGbBCXT4/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078855c01c3926ac34df95"
+    },
+    {
+     "topic": "Privileged Access and Role-Based Access Control",
+     "keywords": "https://docs.google.com/document/d/1Ae_uvyWfYpJ4CU-3oEeQt9ZPSPW2QF2xBn2kOayY5mA/edit",
+     "minilesson": "https://docs.google.com/document/d/1RNj3zqeLQx4Niuqpx4C7lwX1EJQ4s-4M6z175-s_UKI/edit",
+     "questions": "https://docs.google.com/document/d/1Iyv5ySXb1EkUV-rjsaJ-4ph95kpr4dDdKrQr__TuytM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07887cc01c3926ac34fd60"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "title": "Strong Login, Certificates and Server Hardening",
+   "title_de": "Starke Anmeldung, Zertifikate und Server-Härtung",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain multi-factor authentication, certificates and TLS in simple words.",
+    "Students can describe how administrators work on servers in a secure way.",
+    "Students can name basic hardening steps for Windows and Linux servers."
+   ],
+   "explanation": [
+    "A password alone is weak: people reuse it, and attackers steal it. Multi-factor authentication (MFA) asks for two or more proofs of identity: something you know (a password), something you have (a phone or a security key) and something you are (a fingerprint). If an attacker steals the password, he still needs the second factor. MFA is especially important for VPN, email and admin accounts.",
+    "Certificates solve another problem: How do I know that a website is real? A digital certificate links a public key to a name, such as www.example.com. A certificate authority (CA) signs it. A PKI (public key infrastructure) is the whole system of CAs, certificates and rules. TLS is the protocol that uses certificates to encrypt web traffic; the lock symbol in the browser shows it. Certificates expire, so someone must renew them in time. An expired certificate causes errors and lost trust.",
+    "Secure administration means that admins work in a protected way. Use encrypted tools: `ssh admin@server01` opens a secure shell on a Linux server, and keys are better than passwords. Use a jump host, a hardened server through which admins reach the others. Do not log in as administrator all day, do not use the same password everywhere, and log all admin sessions.",
+    "Hardening means reducing the attack surface of a server. The basic steps are: install only required software, disable unused services, remove default accounts, set strong password and lockout rules, enable the firewall, and keep the system updated. On Linux, `systemctl disable --now cups` stops and disables the print service if it is not needed. On Windows, administrators use Group Policy to apply the same settings to many servers.",
+    "Many teams use a security baseline, which is a documented list of required settings. After hardening, someone checks the server against the baseline. Example: an administrator prepares a new file server. She turns off the unused print service, enables MFA for admin logins and installs a valid TLS certificate for the management web page."
+   ],
+   "key_terms": [
+    {
+     "term": "multi-factor authentication",
+     "de": "Multi-Faktor-Authentifizierung",
+     "definition": "A login that needs two or more different proofs of identity.",
+     "example": "Multi-factor authentication stops most password attacks."
+    },
+    {
+     "term": "digital certificate",
+     "de": "digitales Zertifikat",
+     "definition": "An electronic document that links a public key to an identity.",
+     "example": "The browser checks the digital certificate of the bank."
+    },
+    {
+     "term": "certificate authority",
+     "de": "Zertifizierungsstelle",
+     "definition": "An organization that issues and signs digital certificates.",
+     "example": "A certificate authority signed the certificate of the shop."
+    },
+    {
+     "term": "PKI",
+     "de": "PKI (Public-Key-Infrastruktur)",
+     "definition": "The system of CAs, certificates and rules that manages public keys.",
+     "example": "The company runs its own PKI for laptops and servers."
+    },
+    {
+     "term": "TLS",
+     "de": "TLS (Transportverschlüsselung)",
+     "definition": "A protocol that encrypts data between a client and a server.",
+     "example": "TLS protects the login data of the customer."
+    },
+    {
+     "term": "secure shell",
+     "de": "Secure Shell (SSH)",
+     "definition": "A tool for encrypted remote access to a command line.",
+     "example": "The administrator uses secure shell to manage the Linux server."
+    },
+    {
+     "term": "jump host",
+     "de": "Jump-Host (Sprungserver)",
+     "definition": "A hardened server that admins use to reach other servers.",
+     "example": "Admins connect to the servers only through the jump host."
+    },
+    {
+     "term": "hardening",
+     "de": "Härtung",
+     "definition": "Making a system safer by removing weak points and unused functions.",
+     "example": "Hardening reduced the number of open services on the server."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "enable multi-factor authentication",
+     "de": "Multi-Faktor-Authentifizierung aktivieren"
+    },
+    {
+     "en": "request a digital certificate",
+     "de": "ein digitales Zertifikat beantragen"
+    },
+    {
+     "en": "renew an expiring certificate",
+     "de": "ein ablaufendes Zertifikat erneuern"
+    },
+    {
+     "en": "check the certificate chain",
+     "de": "die Zertifikatskette prüfen"
+    },
+    {
+     "en": "enforce TLS encryption",
+     "de": "TLS-Verschlüsselung erzwingen"
+    },
+    {
+     "en": "log in with SSH keys",
+     "de": "sich mit SSH-Schlüsseln anmelden"
+    },
+    {
+     "en": "use a jump host",
+     "de": "einen Jump-Host verwenden"
+    },
+    {
+     "en": "disable unused services",
+     "de": "nicht benötigte Dienste deaktivieren"
+    },
+    {
+     "en": "apply a security baseline",
+     "de": "eine Sicherheits-Baseline anwenden"
+    },
+    {
+     "en": "turn off default accounts",
+     "de": "Standardkonten ausschalten"
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator and a colleague prepare a new Linux server for production.",
+    "lines": [
+     {
+      "speaker": "Nina (administrator)",
+      "en": "Before the server goes live, I will harden it.",
+      "de": "Bevor der Server in Betrieb geht, härte ich ihn."
+     },
+     {
+      "speaker": "Tim (colleague)",
+      "en": "What are your first steps?",
+      "de": "Was sind Ihre ersten Schritte?"
+     },
+     {
+      "speaker": "Nina",
+      "en": "I disable unused services, remove default accounts and enable the firewall.",
+      "de": "Ich deaktiviere nicht benötigte Dienste, entferne Standardkonten und aktiviere die Firewall."
+     },
+     {
+      "speaker": "Tim",
+      "en": "How do we log in to the server?",
+      "de": "Wie melden wir uns am Server an?"
+     },
+     {
+      "speaker": "Nina",
+      "en": "With SSH keys and MFA, through the jump host only.",
+      "de": "Mit SSH-Schlüsseln und MFA, nur über den Jump-Host."
+     },
+     {
+      "speaker": "Tim",
+      "en": "What about the web interface? It still shows a browser warning.",
+      "de": "Und die Weboberfläche? Sie zeigt noch eine Browserwarnung."
+     },
+     {
+      "speaker": "Nina",
+      "en": "The certificate has expired. I will request a new one and enforce TLS.",
+      "de": "Das Zertifikat ist abgelaufen. Ich beantrage ein neues und erzwinge TLS."
+     },
+     {
+      "speaker": "Tim",
+      "en": "Great. Then we compare the result with our security baseline.",
+      "de": "Super. Dann vergleichen wir das Ergebnis mit unserer Sicherheits-Baseline."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The certificate is outdated.",
+     "right": "The certificate has expired.",
+     "note_de": "'abgelaufen' bei Zertifikaten heißt 'expired'. 'Outdated' bedeutet 'veraltet' und passt zu Software, nicht zu einem Ablaufdatum."
+    },
+    {
+     "wrong": "We make a hardening of the server.",
+     "right": "We harden the server.",
+     "note_de": "Im Englischen benutzt man hier das Verb 'harden'. 'Make a hardening' ist eine wörtliche Übersetzung von 'eine Härtung machen'."
+    },
+    {
+     "wrong": "You must authenticate you with a code.",
+     "right": "You must authenticate yourself with a code.",
+     "note_de": "Das Reflexivpronomen heißt 'yourself'. Im Englischen sagt man nicht 'authenticate you', wenn man sich selbst meint."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What makes MFA stronger than a password alone?",
+       "options": {
+        "A": "It uses a longer user name for every single login.",
+        "B": "It lets users share one password in a team.",
+        "C": "It needs a second proof, such as a phone code.",
+        "D": "It removes the need for updates on servers."
+       },
+       "answer": "C",
+       "why": "A stolen password is not enough with MFA."
+      },
+      {
+       "q": "What does a certificate authority do?",
+       "options": {
+        "A": "It repairs broken network cables on request.",
+        "B": "It issues and signs digital certificates.",
+        "C": "It stores all passwords of every user.",
+        "D": "It blocks spam emails before delivery."
+       },
+       "answer": "B",
+       "why": "The CA vouches for the identity in the certificate."
+      },
+      {
+       "q": "What does TLS protect?",
+       "options": {
+        "A": "The paper that is loaded in a printer",
+        "B": "The power cable of an office laptop",
+        "C": "The color scheme of a web page",
+        "D": "Data sent between a client and server"
+       },
+       "answer": "D",
+       "why": "TLS encrypts network traffic."
+      },
+      {
+       "q": "Why do admins use a jump host?",
+       "options": {
+        "A": "To avoid using any password anywhere on the network",
+        "B": "To make all servers run twice as fast",
+        "C": "To remove the need for a firewall",
+        "D": "To reach servers through one hardened entry point"
+       },
+       "answer": "D",
+       "why": "A single protected entry point is easier to control and log."
+      },
+      {
+       "q": "What is hardening?",
+       "options": {
+        "A": "Installing every available program for testing",
+        "B": "Reducing weak points and unused functions on a server",
+        "C": "Making a server physically heavier and bigger",
+        "D": "Giving all users admin rights for a day"
+       },
+       "answer": "B",
+       "why": "Hardening shrinks the attack surface."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "backup",
+      "baseline",
+      "browser",
+      "certificate",
+      "disable",
+      "keys",
+      "sessions"
+     ],
+     "items": [
+      {
+       "text": "An expired ___ causes a warning in the browser.",
+       "answer": "certificate"
+      },
+      {
+       "text": "On Linux, admins often use SSH ___ instead of passwords.",
+       "answer": "keys"
+      },
+      {
+       "text": "We must ___ unused services on the server.",
+       "answer": "disable"
+      },
+      {
+       "text": "A security ___ is a list of required settings.",
+       "answer": "baseline"
+      },
+      {
+       "text": "An administrator should log all admin ___.",
+       "answer": "sessions"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "PKI",
+       "right": "system for certificates and public keys"
+      },
+      {
+       "left": "TLS",
+       "right": "encryption for network traffic"
+      },
+      {
+       "left": "jump host",
+       "right": "hardened server for admin access"
+      },
+      {
+       "left": "default account",
+       "right": "account that comes with the system"
+      },
+      {
+       "left": "MFA",
+       "right": "login with two or more proofs"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A certificate proves that a website belongs to its owner.",
+      "example": "Use this to explain a term to a customer."
+     },
+     {
+      "phrase": "In my opinion, MFA should be mandatory for all employees.",
+      "example": "Use this to give a view."
+     },
+     {
+      "phrase": "The advantage of hardening is a smaller attack surface; the disadvantage is more work for the team.",
+      "example": "Use this to compare."
+     },
+     {
+      "phrase": "I recommend that we renew all certificates 30 days before they expire.",
+      "example": "Use this to give advice."
+     }
+    ],
+    "questions": [
+     "Is MFA annoying for users, or is the extra step worth it? What do people think?",
+     "What could happen when a company forgets to renew a certificate?",
+     "Which is better for admins, passwords or SSH keys? Why?",
+     "How would someone explain hardening to a customer with a new server?"
+    ]
+   },
+   "ai_followups": [
+    "How does a TLS handshake work in simple steps?",
+    "What is the difference between a self-signed certificate and one from a public CA?",
+    "Which hardening tools exist for Windows and Linux?"
+   ],
+   "recap": [
+    "MFA adds a second proof of identity to the login.",
+    "Certificates, CAs and PKI support TLS encryption.",
+    "Secure administration uses SSH keys, jump hosts and logging.",
+    "Hardening removes unused services and default accounts."
+   ],
+   "topics": [
+    "MFA, Certificates, PKI, and TLS",
+    "Secure Administration",
+    "Windows and Linux Server Hardening"
+   ],
+   "summary_de": "Diese Lektion behandelt MFA, Zertifikate, PKI, TLS, sichere Administration und die Härtung von Windows- und Linux-Servern. Ein typischer Stolperstein ist, dass Zertifikate ablaufen und bei Verlängerung vergessen werden.",
+   "track_tasks": {
+    "FISI": "Explain to a colleague how an administrator logs in to a server with an SSH key through a jump host.",
+    "FIAE": "Describe why a web application needs a valid TLS certificate and what happens when it expires."
+   },
+   "related": [
+    {
+     "topic": "MFA, Certificates, PKI, and TLS",
+     "keywords": "https://docs.google.com/document/d/1dD76gRE11BNoDVaBjQ7PWDhsfvsuefjZXI4Wm1J5Nm0/edit",
+     "minilesson": "https://docs.google.com/document/d/15OPIWSllV09E3TZAgOGERZX09En2EUTbDdZp1zUFRI4/edit",
+     "questions": "https://docs.google.com/document/d/1JrZwUQBZqokcsT9c5MIk3jsnzi_cxrEyznSnhDvW8mY/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0788a21d4128231c5eac78"
+    },
+    {
+     "topic": "Secure Administration",
+     "keywords": "https://docs.google.com/document/d/1jho0GnY7FbbSY_DKWRj8hP8hQjNIFabUzj_W0WTJ-Aw/edit",
+     "minilesson": "https://docs.google.com/document/d/1BLYkmmW7X2xpLIqohuB1L3rZaneoPKZLSsPDgDz61C0/edit",
+     "questions": "https://docs.google.com/document/d/1a-G9-98CgpdI_qtqCDj4Cvi_C0hrn7EQX3xJ74UEP9U/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0788c8987d6c312994f22e"
+    },
+    {
+     "topic": "Windows and Linux Server Hardening",
+     "keywords": "https://docs.google.com/document/d/1x2_AMjSyJueDJbOa3cGBEzttg5NXDb44OzdEGjGqKJc/edit",
+     "minilesson": "https://docs.google.com/document/d/1dYLUJrWNh-o17yGLIdxR3skt7T56gSoHgfHMdmreHAI/edit",
+     "questions": "https://docs.google.com/document/d/1qmIVwC3PSEBel8GFrVtwQuSND2XAK0FGclrYw6kHJmA/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0788efbb6d6ca5fe013e27"
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "title": "Endpoint Protection, Patching and Change Control",
+   "title_de": "Endgeräteschutz, Patch-Management und Änderungskontrolle",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain what endpoint protection does and why patches are important.",
+    "Students can describe a simple patch management process.",
+    "Students can explain why security changes need approval, a rollback plan and a later review."
+   ],
+   "explanation": [
+    "An endpoint is any device that connects to the network: a laptop, a desktop PC, a smartphone or a server. Endpoints are the most common entry point for attackers, because users click links and open attachments. Endpoint protection software scans files, blocks malware and watches suspicious behavior. A modern tool is EDR (endpoint detection and response). It records what happens on a device and helps the team to react quickly, for example by isolating an infected laptop from the network.",
+    "A patch is a small software update that fixes an error or a security hole. Attackers know about old holes and search for unpatched systems, so patch management is a basic duty. The process is: find out which patches are available, rate their urgency, test them on a few systems, install them in a planned time window, and check the result. On Linux, `sudo apt update` refreshes the package list. On Windows, `Get-HotFix` shows installed updates in PowerShell.",
+    "Not every patch can be installed at once. Servers often need a maintenance window, a planned time when users know that systems may be unavailable. Important security patches get a high priority, but a short test is still necessary, because a bad update can stop an application from working.",
+    "Security changes need change management. A change is any planned modification of systems, rules or settings, such as a new firewall rule. A change request describes what will change, why, who is affected and what the risk is. A manager or a change board approves it. Every change also needs a rollback plan, which is a list of steps to go back to the old state if something goes wrong.",
+    "Over time, settings can change without a record. This is called configuration drift. To find it, the team does a configuration review and compares the real settings with the baseline. Example: a help desk agent opens an emergency firewall port on Friday. Nobody writes it down. Three months later, the review finds the open port and the team closes it."
+   ],
+   "key_terms": [
+    {
+     "term": "endpoint",
+     "de": "Endgerät",
+     "definition": "A device such as a laptop, PC, phone or server that connects to the network.",
+     "example": "Each endpoint needs protection software."
+    },
+    {
+     "term": "endpoint detection and response",
+     "de": "Endpoint Detection and Response (EDR)",
+     "definition": "A tool that records activity on devices and helps to find and stop attacks.",
+     "example": "The endpoint detection and response tool showed which file started the attack."
+    },
+    {
+     "term": "patch",
+     "de": "Patch (Korrekturupdate)",
+     "definition": "A small update that fixes an error or a security hole.",
+     "example": "The vendor released a patch for the critical error."
+    },
+    {
+     "term": "patch management",
+     "de": "Patch-Management",
+     "definition": "The process of finding, testing, installing and checking patches.",
+     "example": "Good patch management closes security holes quickly."
+    },
+    {
+     "term": "maintenance window",
+     "de": "Wartungsfenster",
+     "definition": "A planned time in which systems may be changed or unavailable.",
+     "example": "The server update runs in the maintenance window on Sunday night."
+    },
+    {
+     "term": "change request",
+     "de": "Änderungsantrag",
+     "definition": "A formal request that describes a planned change and its risk.",
+     "example": "The administrator submitted a change request for the new firewall rule."
+    },
+    {
+     "term": "rollback plan",
+     "de": "Rückfallplan",
+     "definition": "A list of steps to return to the old state after a failed change.",
+     "example": "The rollback plan saved the team after the faulty update."
+    },
+    {
+     "term": "configuration drift",
+     "de": "Konfigurationsabweichung",
+     "definition": "The slow, unplanned difference between the real settings and the approved baseline.",
+     "example": "Configuration drift left one server without the required settings."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "install the latest patches",
+     "de": "die neuesten Patches installieren"
+    },
+    {
+     "en": "test patches before rollout",
+     "de": "Patches vor der Verteilung testen"
+    },
+    {
+     "en": "schedule a maintenance window",
+     "de": "ein Wartungsfenster planen"
+    },
+    {
+     "en": "scan endpoints for malware",
+     "de": "Endgeräte auf Schadsoftware prüfen"
+    },
+    {
+     "en": "isolate an infected laptop",
+     "de": "einen infizierten Laptop isolieren"
+    },
+    {
+     "en": "submit a change request",
+     "de": "einen Änderungsantrag einreichen"
+    },
+    {
+     "en": "get approval for changes",
+     "de": "Änderungen genehmigen lassen"
+    },
+    {
+     "en": "prepare a rollback plan",
+     "de": "einen Rückfallplan vorbereiten"
+    },
+    {
+     "en": "compare settings with the baseline",
+     "de": "Einstellungen mit der Baseline vergleichen"
+    },
+    {
+     "en": "detect configuration drift",
+     "de": "Konfigurationsabweichungen erkennen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A system administrator and a team lead plan a patch for the server cluster.",
+    "lines": [
+     {
+      "speaker": "Ayla (administrator)",
+      "en": "A critical patch for the web servers was released today.",
+      "de": "Heute wurde ein kritischer Patch für die Webserver veröffentlicht."
+     },
+     {
+      "speaker": "Mr. Dietz (team lead)",
+      "en": "Can we install it right away?",
+      "de": "Können wir ihn sofort installieren?"
+     },
+     {
+      "speaker": "Ayla",
+      "en": "I would test it on one server first. Then I will submit a change request.",
+      "de": "Ich würde ihn zuerst auf einem Server testen. Dann reiche ich einen Änderungsantrag ein."
+     },
+     {
+      "speaker": "Mr. Dietz",
+      "en": "When can we do it?",
+      "de": "Wann können wir das machen?"
+     },
+     {
+      "speaker": "Ayla",
+      "en": "In the maintenance window on Saturday night. I will also prepare a rollback plan.",
+      "de": "Im Wartungsfenster in der Nacht auf Samstag. Ich bereite auch einen Rückfallplan vor."
+     },
+     {
+      "speaker": "Mr. Dietz",
+      "en": "What if the patch breaks the application?",
+      "de": "Was, wenn der Patch die Anwendung kaputt macht?"
+     },
+     {
+      "speaker": "Ayla",
+      "en": "Then we go back to the old state in about 20 minutes.",
+      "de": "Dann gehen wir in etwa 20 Minuten zum alten Zustand zurück."
+     },
+     {
+      "speaker": "Mr. Dietz",
+      "en": "Okay, I approve the change. Please document the result.",
+      "de": "Gut, ich genehmige die Änderung. Bitte dokumentieren Sie das Ergebnis."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We must actualize the antivirus software.",
+     "right": "We must update the antivirus software.",
+     "note_de": "'aktualisieren' heißt 'update'. Das englische 'actualize' bedeutet 'verwirklichen' und ist ein falscher Freund."
+    },
+    {
+     "wrong": "We played the patch in on Monday.",
+     "right": "We installed the patch on Monday.",
+     "note_de": "'einspielen' heißt im IT-Englisch 'install' oder 'apply'. 'Play in' ist wörtlich übersetzt und bedeutet etwas ganz anderes."
+    },
+    {
+     "wrong": "The change was done without approve.",
+     "right": "The change was done without approval.",
+     "note_de": "Nach 'without' folgt ein Substantiv. 'Approve' ist das Verb, das Substantiv heißt 'approval'."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What is an endpoint?",
+       "options": {
+        "A": "A device such as a laptop or a phone",
+        "B": "A cable between two switches in the wall",
+        "C": "A password that has expired last week",
+        "D": "A room where servers are stored"
+       },
+       "answer": "A",
+       "why": "Endpoints are the devices that users and systems work with."
+      },
+      {
+       "q": "Why is patch management important?",
+       "options": {
+        "A": "It makes every computer smaller and quieter.",
+        "B": "It removes the need for any backup system.",
+        "C": "It closes known security holes before attackers use them.",
+        "D": "It lets users choose any software they like."
+       },
+       "answer": "C",
+       "why": "Attackers search for unpatched systems."
+      },
+      {
+       "q": "What is a maintenance window?",
+       "options": {
+        "A": "A broken screen",
+        "B": "A list of old logins",
+        "C": "A planned time for changes",
+        "D": "A bug in the code"
+       },
+       "answer": "C",
+       "why": "Users know that systems may be unavailable in this period."
+      },
+      {
+       "q": "What does a rollback plan describe?",
+       "options": {
+        "A": "The steps to go back after a bad change",
+        "B": "The prices of new hardware for next year",
+        "C": "The names of all new employees in the team",
+        "D": "The colors of the company logo"
+       },
+       "answer": "A",
+       "why": "A rollback plan limits the damage of a bad change."
+      },
+      {
+       "q": "What is configuration drift?",
+       "options": {
+        "A": "Settings are copied to a second server on purpose.",
+        "B": "The baseline is updated by the change board.",
+        "C": "Passwords are changed every month by policy.",
+        "D": "Settings slowly differ from the baseline."
+       },
+       "answer": "D",
+       "why": "Drift happens when changes are not documented."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "change",
+      "isolate",
+      "patch",
+      "printer",
+      "review",
+      "test",
+      "vendor"
+     ],
+     "items": [
+      {
+       "text": "EDR can ___ an infected laptop from the network.",
+       "answer": "isolate"
+      },
+      {
+       "text": "A security ___ fixes a known hole in the software.",
+       "answer": "patch"
+      },
+      {
+       "text": "Before the rollout, we ___ the patch on a test server.",
+       "answer": "test"
+      },
+      {
+       "text": "Every change needs a ___ request and an approval.",
+       "answer": "change"
+      },
+      {
+       "text": "A configuration ___ compares the real settings with the baseline.",
+       "answer": "review"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "Endpoints are only servers in the data center.",
+       "answer": false,
+       "why": "Laptops, PCs and phones are endpoints too."
+      },
+      {
+       "text": "A short test of a security patch is still useful.",
+       "answer": true,
+       "why": "A bad update can stop an application."
+      },
+      {
+       "text": "A change needs no approval if it is urgent.",
+       "answer": false,
+       "why": "Even urgent changes need approval, but the process can be shorter."
+      },
+      {
+       "text": "A rollback plan helps to go back after a failed change.",
+       "answer": true,
+       "why": "This is the purpose of a rollback plan."
+      },
+      {
+       "text": "Configuration reviews compare real settings with a baseline.",
+       "answer": true,
+       "why": "The review finds drift and undocumented changes."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A patch is a small update that fixes a security hole.",
+      "example": "Use this to explain a term to a customer."
+     },
+     {
+      "phrase": "In my opinion, automatic updates are the best choice for laptops.",
+      "example": "Use this to give a view."
+     },
+     {
+      "phrase": "The advantage of testing is fewer failures; the disadvantage is that patching takes longer.",
+      "example": "Use this to compare."
+     },
+     {
+      "phrase": "I recommend that we install critical patches within a week.",
+      "example": "Use this to give advice."
+     }
+    ],
+    "questions": [
+     "Should patches be installed automatically, or should an administrator approve them first? Why?",
+     "Is a formal change process too slow for a small company? What do people think?",
+     "What could happen when someone changes a firewall rule without a record?",
+     "How would someone explain EDR to a customer who only knows antivirus?"
+    ]
+   },
+   "ai_followups": [
+    "How do I decide which patch is most urgent?",
+    "What is the difference between antivirus and EDR?",
+    "How do companies document changes in a small team?"
+   ],
+   "recap": [
+    "Endpoints are the most common entry points, so they need protection.",
+    "Patch management means find, rate, test, install and check.",
+    "Changes need a request, an approval and a rollback plan.",
+    "Reviews find configuration drift against the baseline."
+   ],
+   "topics": [
+    "Endpoint Protection and Patch Management",
+    "Security Change Management and Configuration Reviews"
+   ],
+   "summary_de": "Diese Lektion behandelt Endgeräteschutz, Patch-Management, Änderungsanträge, Rückfallpläne und Konfigurationsprüfungen. Ein typischer Stolperstein ist, dass undokumentierte Notänderungen später als Abweichung auffallen.",
+   "track_tasks": {
+    "FISI": "Explain to a colleague how a patch is tested, approved and installed in a maintenance window.",
+    "FIAE": "Describe to a colleague why a code change for a web application needs a rollback plan."
+   },
+   "related": [
+    {
+     "topic": "Endpoint Protection and Patch Management",
+     "keywords": "https://docs.google.com/document/d/1EPC_foG9_JOAM54j_vQl_E2ctreWm5GsMJHtHq-4ntY/edit",
+     "minilesson": "https://docs.google.com/document/d/13kYIU-7SLUd5BNaYiR2c6k1ychR8KHTc3MD6QIRdyZQ/edit",
+     "questions": "https://docs.google.com/document/d/1jXrCm9yvdCjmQz-Qi7jnY9vAUu-KBOCnUSnPoD9eEAQ/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078915987d6c3129953743"
+    },
+    {
+     "topic": "Security Change Management and Configuration Reviews",
+     "keywords": "https://docs.google.com/document/d/1W04YwESSfYPDVYCLX9WyruTmNcL4ACz-AbssT3o9LI8/edit",
+     "minilesson": "https://docs.google.com/document/d/19vIKi-8oGI7gxOuaa-dNioLJR_ylFCeQRTDZGIHhma4/edit",
+     "questions": "https://docs.google.com/document/d/1ziEXlf7ME3ednkP9Chy4POFLLUSDu1k1s9r3efrVrFQ/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07893c1d4128231c5f3ebf"
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "title": "Logs, Monitoring and Incident Response",
+   "title_de": "Protokolle, Überwachung und Vorfallbehandlung",
+   "minutes": 14,
+   "objectives": [
+    "Students can describe what security logs show and name signs of suspicious activity.",
+    "Students can explain how event correlation and alert prioritization help a security team.",
+    "Students can describe the main steps of incident response and why documentation matters."
+   ],
+   "explanation": [
+    "Systems write log files: records of events such as logins, errors and changes. Security logs show who did what and when. Typical signs of suspicious activity are many failed logins, a login at night from a foreign country, a new admin account, or a large data transfer. On Linux, `grep \"Failed password\" /var/log/auth.log` lists failed SSH logins. On Windows, Event ID 4625 means a failed logon.",
+    "A company has hundreds of systems, so reading logs by hand is impossible. A SIEM (security information and event management) system collects logs in one place. It correlates events: it connects small events from different systems into one picture. Ten failed logins on the VPN, followed by one success and a new file transfer, can mean a stolen account. Alone, each event looks harmless.",
+    "Monitoring creates many alerts, and not every alert is important. Alert prioritization means that the team sorts alerts by severity and by the value of the affected system. An alert about the domain controller gets attention before an alert about a test laptop. If the team gets too many alerts, people stop reading them. So we tune the thresholds and remove noise.",
+    "If an attack is real, it becomes a security incident. A good response plan has clear steps: detect and report, assess the severity, contain the damage (for example, isolate the system), remove the cause, recover the service and learn from it. Roles must be clear: who decides, who communicates with the customer, who works on the system.",
+    "Documentation is part of the work, not an extra. We write down times, actions, affected systems and decisions. We keep evidence, such as logs, unchanged. The final incident report names the root cause, the damage and the improvements. Example: a help desk agent sees a ransomware message on one PC. She unplugs the network cable, informs the security team, and writes down the exact time and the file name."
+   ],
+   "key_terms": [
+    {
+     "term": "log file",
+     "de": "Protokolldatei",
+     "definition": "A file in which a system records events in time order.",
+     "example": "The log file shows a login at 3 a.m."
+    },
+    {
+     "term": "SIEM",
+     "de": "SIEM (Sicherheits-Ereignisverwaltung)",
+     "definition": "A system that collects, connects and analyzes security logs from many sources.",
+     "example": "The SIEM sent an alert about the unusual login."
+    },
+    {
+     "term": "event correlation",
+     "de": "Ereigniskorrelation",
+     "definition": "Connecting separate events to find a pattern that may show an attack.",
+     "example": "Event correlation linked the failed logins to the new admin account."
+    },
+    {
+     "term": "indicator of compromise",
+     "de": "Kompromittierungsindikator",
+     "definition": "A trace, such as a strange file or IP address, that shows a system may be attacked.",
+     "example": "A known bad IP address is an indicator of compromise."
+    },
+    {
+     "term": "security incident",
+     "de": "Sicherheitsvorfall",
+     "definition": "An event that damages or threatens the security of information or systems.",
+     "example": "The stolen laptop was reported as a security incident."
+    },
+    {
+     "term": "containment",
+     "de": "Eindämmung",
+     "definition": "Actions that stop an attack from spreading.",
+     "example": "Disconnecting the PC was the first step of containment."
+    },
+    {
+     "term": "root cause",
+     "de": "Ursache (Grundursache)",
+     "definition": "The main reason why a problem happened.",
+     "example": "The root cause was a missing patch."
+    },
+    {
+     "term": "incident report",
+     "de": "Vorfallbericht",
+     "definition": "A document that describes an incident, its causes and the lessons learned.",
+     "example": "The incident report went to the customer on Monday."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "review the security logs",
+     "de": "die Sicherheitsprotokolle prüfen"
+    },
+    {
+     "en": "spot failed login attempts",
+     "de": "fehlgeschlagene Anmeldeversuche erkennen"
+    },
+    {
+     "en": "collect logs centrally",
+     "de": "Protokolle zentral sammeln"
+    },
+    {
+     "en": "correlate events across systems",
+     "de": "Ereignisse systemübergreifend korrelieren"
+    },
+    {
+     "en": "set an alert threshold",
+     "de": "einen Alarmschwellenwert festlegen"
+    },
+    {
+     "en": "rank alerts by severity",
+     "de": "Alarme nach Schweregrad einstufen"
+    },
+    {
+     "en": "contain the incident",
+     "de": "den Vorfall eindämmen"
+    },
+    {
+     "en": "preserve digital evidence",
+     "de": "digitale Beweise sichern"
+    },
+    {
+     "en": "find the root cause",
+     "de": "die Ursache finden"
+    },
+    {
+     "en": "write an incident report",
+     "de": "einen Vorfallbericht schreiben"
+    }
+   ],
+   "dialogue": {
+    "setting": "A security analyst and a help desk agent react to a suspicious login.",
+    "lines": [
+     {
+      "speaker": "Kara (analyst)",
+      "en": "The SIEM raised a high alert: a login from another country at 3 a.m.",
+      "de": "Das SIEM hat einen hohen Alarm ausgelöst: eine Anmeldung aus einem anderen Land um 3 Uhr nachts."
+     },
+     {
+      "speaker": "Leo (help desk)",
+      "en": "That account belongs to our sales manager. He is on vacation in Spain.",
+      "de": "Das Konto gehört unserem Vertriebsleiter. Er ist im Urlaub in Spanien."
+     },
+     {
+      "speaker": "Kara",
+      "en": "Then it may be a stolen account. Please disable it now.",
+      "de": "Dann könnte das Konto gestohlen sein. Bitte sperren Sie es jetzt."
+     },
+     {
+      "speaker": "Leo",
+      "en": "Done. Should I reset the password?",
+      "de": "Erledigt. Soll ich das Passwort zurücksetzen?"
+     },
+     {
+      "speaker": "Kara",
+      "en": "Yes, but first I will save the logs as evidence. Did you see other failed logins?",
+      "de": "Ja, aber zuerst sichere ich die Protokolle als Beweis. Haben Sie weitere fehlgeschlagene Anmeldungen gesehen?"
+     },
+     {
+      "speaker": "Leo",
+      "en": "Yes, twenty attempts in ten minutes before the success.",
+      "de": "Ja, zwanzig Versuche in zehn Minuten vor dem Erfolg."
+     },
+     {
+      "speaker": "Kara",
+      "en": "That is a typical pattern. I will start the incident report with these times.",
+      "de": "Das ist ein typisches Muster. Ich beginne den Vorfallbericht mit diesen Zeiten."
+     },
+     {
+      "speaker": "Leo",
+      "en": "I will write down my steps, too.",
+      "de": "Ich schreibe meine Schritte auch auf."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The attacker has accessed the system yesterday.",
+     "right": "The attacker accessed the system yesterday.",
+     "note_de": "Mit einer genauen Zeitangabe wie 'yesterday' benutzt man das Simple Past. Das Present Perfect passt hier nicht."
+    },
+    {
+     "wrong": "The attack happened yesterday night.",
+     "right": "The attack happened last night.",
+     "note_de": "'gestern Nacht' heißt 'last night'. 'Yesterday night' ist eine wörtliche Übersetzung und wird nicht benutzt."
+    },
+    {
+     "wrong": "The incident is critic for the customer.",
+     "right": "The incident is critical for the customer.",
+     "note_de": "Das Adjektiv heißt 'critical'. 'Critic' ist ein Substantiv und bedeutet 'Kritiker'."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What can be a sign of suspicious activity?",
+       "options": {
+        "A": "A user opens an email from a colleague",
+        "B": "Many failed logins, then one success",
+        "C": "The monitor turns off after ten minutes",
+        "D": "A printer prints a normal invoice"
+       },
+       "answer": "B",
+       "why": "This pattern may show password guessing."
+      },
+      {
+       "q": "What does a SIEM do?",
+       "options": {
+        "A": "It collects security logs from many systems.",
+        "B": "It repairs hardware faults in the server room.",
+        "C": "It replaces all passwords by fingerprints.",
+        "D": "It writes the weekly newsletter for staff."
+       },
+       "answer": "A",
+       "why": "A SIEM gives one central view of events."
+      },
+      {
+       "q": "What is alert prioritization?",
+       "options": {
+        "A": "Deleting all alerts after only one day",
+        "B": "Sending every alert to every employee",
+        "C": "Sorting alerts by severity and value",
+        "D": "Stopping all monitoring during the night"
+       },
+       "answer": "C",
+       "why": "The team handles the most important alerts first."
+      },
+      {
+       "q": "What is the purpose of containment?",
+       "options": {
+        "A": "To find a new supplier for hardware",
+        "B": "To stop the attack from spreading",
+        "C": "To increase the speed of the network",
+        "D": "To hide the incident from the customer"
+       },
+       "answer": "B",
+       "why": "Containment limits the damage."
+      },
+      {
+       "q": "Why does a team keep logs unchanged after an incident?",
+       "options": {
+        "A": "Old logs make a computer run faster.",
+        "B": "Logs must always be printed on paper.",
+        "C": "Nobody ever needs logs after an incident.",
+        "D": "They may be evidence and help to find the root cause."
+       },
+       "answer": "D",
+       "why": "Evidence must stay unchanged to be reliable."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "backup",
+      "contain",
+      "correlate",
+      "patch",
+      "priority",
+      "report",
+      "root"
+     ],
+     "items": [
+      {
+       "text": "A SIEM can ___ events from different systems into one picture.",
+       "answer": "correlate"
+      },
+      {
+       "text": "Important alerts get a high ___ and are handled first.",
+       "answer": "priority"
+      },
+      {
+       "text": "We must ___ the incident before it spreads.",
+       "answer": "contain"
+      },
+      {
+       "text": "The ___ cause explains why the incident happened.",
+       "answer": "root"
+      },
+      {
+       "text": "The final incident ___ lists the damage and the improvements.",
+       "answer": "report"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps of incident response in the correct order.",
+     "steps_in_order": [
+      "Detect and report the suspicious event.",
+      "Assess how serious the incident is.",
+      "Contain the damage, for example by isolating the system.",
+      "Remove the cause and recover the service.",
+      "Document the incident and the lessons learned."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The logs show who did what and when.",
+      "example": "Use this to explain why logs matter."
+     },
+     {
+      "phrase": "In my opinion, a small company still needs central log collection.",
+      "example": "Use this to give an opinion."
+     },
+     {
+      "phrase": "The advantage of a SIEM is a clear overview; the disadvantage is the effort to set it up.",
+      "example": "Use this to compare."
+     },
+     {
+      "phrase": "I recommend that we disable the account first and then reset the password.",
+      "example": "Use this to suggest an action."
+     }
+    ],
+    "questions": [
+     "Which alerts should an analyst read first, and why?",
+     "Is it better to isolate an infected computer immediately or to watch the attacker first? What are the advantages and disadvantages?",
+     "Why do some companies delay reporting incidents, and what is the risk?",
+     "How would someone explain the value of documentation to a busy colleague?"
+    ]
+   },
+   "ai_followups": [
+    "What does a typical incident response plan contain?",
+    "What is the difference between an event and an incident?",
+    "How long should a company keep security logs?"
+   ],
+   "recap": [
+    "Logs and a SIEM help to find suspicious activity.",
+    "Correlation connects small events to a pattern.",
+    "Alerts need priorities, and incidents need clear steps.",
+    "Good documentation protects evidence and supports learning."
+   ],
+   "topics": [
+    "Security Logs and Suspicious Activity",
+    "Security Monitoring, Event Correlation, and Alert Prioritization",
+    "Incident Response and Documentation"
+   ],
+   "summary_de": "Diese Lektion behandelt Sicherheitsprotokolle, SIEM, Korrelation, Alarm-Priorisierung sowie Vorfallbehandlung und Dokumentation. Ein typischer Stolperstein ist die Verwechslung von Ereignis (event) und Sicherheitsvorfall (incident).",
+   "track_tasks": {
+    "FISI": "Explain to a colleague how to react when a help desk agent sees many failed logins on the VPN.",
+    "FIAE": "Describe which events a web application should write to its log to help detect misuse."
+   },
+   "related": [
+    {
+     "topic": "Security Logs and Suspicious Activity",
+     "keywords": "https://docs.google.com/document/d/1gPuyiWPim8TiBXcFLCkCkNNgu_exJcJLo06EH024qGQ/edit",
+     "minilesson": "https://docs.google.com/document/d/1aTdsvyyL71UJ63pa6QYcspmh44kw735n3JeswxkHsjM/edit",
+     "questions": "https://docs.google.com/document/d/1Bc6P4I1aWDCZIedIj8aH-Jo854EtTCEb1j6cR2BPuYo/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0789660314b50e35f2f2c7"
+    },
+    {
+     "topic": "Security Monitoring, Event Correlation, and Alert Prioritization",
+     "keywords": "https://docs.google.com/document/d/1mBP4YOlBTu3Ff477f4vLrVVLNqboAe7GNUogxfrGShM/edit",
+     "minilesson": "https://docs.google.com/document/d/17cthVQsVv3axY3RckcKtWftnUVCClHRaobKudBickJo/edit",
+     "questions": "https://docs.google.com/document/d/18puKGTdlr_r1XUad7PtVLib1ZUS1oXMkwUxd9pDHZJY/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07898c62d62f85b8f174ca"
+    },
+    {
+     "topic": "Incident Response and Documentation",
+     "keywords": "https://docs.google.com/document/d/10TD_2v7fxMnPBdGi8-Seyr3-aNQg0cEYnpcJsGLst8I/edit",
+     "minilesson": "https://docs.google.com/document/d/1YqYosHnzjMbbjoWZtcel7csqN-XUdmcA6hYR7pq3Vcs/edit",
+     "questions": "https://docs.google.com/document/d/1-Vzg8CASrc2QCWjxygfnCX1ah-uZWKVwjS1JGp9hTXI/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0789b3c01c3926ac3629be"
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "title": "Backup, Business Continuity and Control Testing",
+   "title_de": "Datensicherung, Betriebskontinuität und Wirksamkeitsprüfung",
+   "minutes": 14,
+   "objectives": [
+    "Students can explain how to protect backups and why restore tests are necessary.",
+    "Students can describe failover, RTO, RPO and a business continuity plan.",
+    "Students can explain how a company checks whether its security controls really work."
+   ],
+   "explanation": [
+    "A backup is a copy of data that helps after a disk failure, an error or an attack. Today attackers often try to delete or encrypt the backups first, so backups need protection. A good rule is 3-2-1: three copies, on two different media, with one copy offsite. An immutable backup cannot be changed or deleted for a fixed time, even by an administrator. Backups should also be encrypted, and access to them needs strict control. The command `sha256sum backup.tar.gz` creates a checksum that helps to find a damaged file.",
+    "A backup that nobody has tested is only a hope. A restore test means that the team really restores files or a whole server and checks the result. It shows how long recovery takes and whether the data is complete. Two numbers are important. The RTO (recovery time objective) is the maximum time that a service may be down. The RPO (recovery point objective) is the maximum amount of data that may be lost, measured in time. An RPO of one hour means the last backup must not be older than one hour.",
+    "For critical systems, a restore may take too long. Failover means that a standby system takes over automatically or by a simple switch when the main system fails. A cluster of two servers and a second internet line are examples. Failover needs regular tests, too, otherwise the standby may not work when needed.",
+    "A business continuity plan (BCP) describes how the company keeps its most important processes running during a crisis, such as a fire, a power cut or a ransomware attack. It lists critical services, contact persons, alternative workplaces and the order of recovery. The plan must be updated and practiced, for example in a yearly exercise.",
+    "How do we know that our safeguards work? We verify controls. We test them: we check firewall rules, try a restore, scan for weaknesses, or hire a penetration test, where an expert tries to break in with the customer's permission. Each test has a goal, a scope, a result and an action list. Example: a technician disables the main firewall node in a test window and checks that the standby takes over in under one minute."
+   ],
+   "key_terms": [
+    {
+     "term": "3-2-1 rule",
+     "de": "3-2-1-Regel",
+     "definition": "A backup rule: three copies, two media types, one copy offsite.",
+     "example": "The company follows the 3-2-1 rule for all file servers."
+    },
+    {
+     "term": "immutable backup",
+     "de": "unveränderliche Datensicherung",
+     "definition": "A backup that nobody can change or delete during a fixed period.",
+     "example": "The immutable backup survived the ransomware attack."
+    },
+    {
+     "term": "restore test",
+     "de": "Wiederherstellungstest",
+     "definition": "A test in which data is really restored to check that the backup works.",
+     "example": "The monthly restore test found a damaged tape."
+    },
+    {
+     "term": "RTO",
+     "de": "RTO (Wiederanlaufzeit)",
+     "definition": "The maximum time that a service may be unavailable.",
+     "example": "The RTO for the web shop is two hours."
+    },
+    {
+     "term": "RPO",
+     "de": "RPO (maximaler Datenverlust)",
+     "definition": "The maximum amount of data, measured in time, that may be lost.",
+     "example": "With an RPO of 15 minutes, the backup runs every quarter hour."
+    },
+    {
+     "term": "failover",
+     "de": "Failover (Ausfallumschaltung)",
+     "definition": "The switch to a standby system when the main system fails.",
+     "example": "Failover moved the database to the second server."
+    },
+    {
+     "term": "business continuity plan",
+     "de": "Notfallplan (Betriebskontinuitätsplan)",
+     "definition": "A plan that keeps important business processes running during a crisis.",
+     "example": "The business continuity plan lists the order of recovery."
+    },
+    {
+     "term": "penetration test",
+     "de": "Penetrationstest",
+     "definition": "An authorized attack by experts to find weaknesses.",
+     "example": "The penetration test found an open admin page."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "encrypt the backup data",
+     "de": "die Sicherungsdaten verschlüsseln"
+    },
+    {
+     "en": "store a copy offsite",
+     "de": "eine Kopie extern lagern"
+    },
+    {
+     "en": "test the restore process",
+     "de": "den Wiederherstellungsprozess testen"
+    },
+    {
+     "en": "define recovery time objectives",
+     "de": "Wiederanlaufzeiten festlegen"
+    },
+    {
+     "en": "switch to the standby server",
+     "de": "auf den Standby-Server umschalten"
+    },
+    {
+     "en": "monitor the cluster health",
+     "de": "den Zustand des Clusters überwachen"
+    },
+    {
+     "en": "update the continuity plan",
+     "de": "den Notfallplan aktualisieren"
+    },
+    {
+     "en": "verify security controls",
+     "de": "Sicherheitsmaßnahmen überprüfen"
+    },
+    {
+     "en": "run a penetration test",
+     "de": "einen Penetrationstest durchführen"
+    },
+    {
+     "en": "document the test results",
+     "de": "die Testergebnisse dokumentieren"
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator and a manager talk about a backup problem after a restore test.",
+    "lines": [
+     {
+      "speaker": "Emre (administrator)",
+      "en": "Our restore test failed. The file server backup was incomplete.",
+      "de": "Unser Wiederherstellungstest ist fehlgeschlagen. Die Sicherung des Dateiservers war unvollständig."
+     },
+     {
+      "speaker": "Ms. Kraus (manager)",
+      "en": "How bad is that?",
+      "de": "Wie schlimm ist das?"
+     },
+     {
+      "speaker": "Emre",
+      "en": "If the server had failed today, we would have lost two days of data. Our RPO is only four hours.",
+      "de": "Wäre der Server heute ausgefallen, hätten wir zwei Tage Daten verloren. Unser RPO beträgt nur vier Stunden."
+     },
+     {
+      "speaker": "Ms. Kraus",
+      "en": "What will you do?",
+      "de": "Was werden Sie tun?"
+     },
+     {
+      "speaker": "Emre",
+      "en": "I will repair the backup job, encrypt the data and move a copy offsite.",
+      "de": "Ich repariere den Sicherungsjob, verschlüssele die Daten und lagere eine Kopie extern."
+     },
+     {
+      "speaker": "Ms. Kraus",
+      "en": "And the database server?",
+      "de": "Und der Datenbankserver?"
+     },
+     {
+      "speaker": "Emre",
+      "en": "It has failover to a standby server. I will test it next week in a maintenance window.",
+      "de": "Er hat Failover auf einen Standby-Server. Ich teste es nächste Woche im Wartungsfenster."
+     },
+     {
+      "speaker": "Ms. Kraus",
+      "en": "Please add the results to the continuity plan.",
+      "de": "Bitte tragen Sie die Ergebnisse in den Notfallplan ein."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We must backup the data every night.",
+     "right": "We must back up the data every night.",
+     "note_de": "Das Verb schreibt man getrennt: 'to back up'. 'Backup' ist das Substantiv, 'make a backup' ist ebenfalls korrekt."
+    },
+    {
+     "wrong": "I control if the backup works.",
+     "right": "I check whether the backup works.",
+     "note_de": "'kontrollieren, ob' heißt 'check whether'. 'Control' bedeutet 'steuern', und 'if' ist nach 'check' weniger üblich als 'whether'."
+    },
+    {
+     "wrong": "The failover happens automatic.",
+     "right": "The failover happens automatically.",
+     "note_de": "Zu einem Verb gehört ein Adverb auf '-ally' oder '-ly'. Im Deutschen ist 'automatisch' beides, im Englischen nicht."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What does the 3-2-1 rule say?",
+       "options": {
+        "A": "Make one copy every three days on two disks.",
+        "B": "Use three passwords, two keys and one token.",
+        "C": "Delete two copies after every single week.",
+        "D": "Keep three copies on two media types, with one copy offsite."
+       },
+       "answer": "D",
+       "why": "The rule protects against many kinds of failure."
+      },
+      {
+       "q": "What is an immutable backup?",
+       "options": {
+        "A": "A backup that is stored only on paper in a drawer",
+        "B": "A backup that cannot be changed for a fixed time",
+        "C": "A backup that every user can edit",
+        "D": "A backup with a very long file name"
+       },
+       "answer": "B",
+       "why": "Ransomware cannot encrypt or delete it."
+      },
+      {
+       "q": "What does RPO describe?",
+       "options": {
+        "A": "The maximum data loss, measured in time",
+        "B": "The number of users on the file server",
+        "C": "The color of the status light on the rack",
+        "D": "The speed of the internet line"
+       },
+       "answer": "A",
+       "why": "An RPO of one hour allows one hour of lost data."
+      },
+      {
+       "q": "What is failover?",
+       "options": {
+        "A": "A user types the password two times by mistake.",
+        "B": "A server is switched off to save energy at night.",
+        "C": "A standby system takes over when the main system fails.",
+        "D": "A backup is moved to a smaller disk."
+       },
+       "answer": "C",
+       "why": "Failover reduces downtime."
+      },
+      {
+       "q": "Why does a team run a restore test?",
+       "options": {
+        "A": "To make the backup files larger for storage",
+        "B": "To remove the need for a continuity plan",
+        "C": "To check that the data can be restored",
+        "D": "To test the new color of the login page"
+       },
+       "answer": "C",
+       "why": "An untested backup may not work when needed."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "document",
+      "firewall",
+      "offsite",
+      "penetration",
+      "plan",
+      "RTO",
+      "spreadsheet"
+     ],
+     "items": [
+      {
+       "text": "A backup copy should be stored ___, away from the main site.",
+       "answer": "offsite"
+      },
+      {
+       "text": "The ___ is the maximum time that a service may be down.",
+       "answer": "RTO"
+      },
+      {
+       "text": "A ___ test is an authorized attack by experts.",
+       "answer": "penetration"
+      },
+      {
+       "text": "A business continuity ___ lists critical services and contacts.",
+       "answer": "plan"
+      },
+      {
+       "text": "After a test, the team must ___ the results.",
+       "answer": "document"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A backup that was never tested is safe to trust.",
+       "answer": false,
+       "why": "Only a restore test shows that the backup works."
+      },
+      {
+       "text": "Attackers sometimes try to delete backups first.",
+       "answer": true,
+       "why": "This is why backups need protection."
+      },
+      {
+       "text": "Failover needs no tests after the first setup.",
+       "answer": false,
+       "why": "Standby systems must be tested regularly."
+      },
+      {
+       "text": "A penetration test needs the permission of the customer.",
+       "answer": true,
+       "why": "Without permission, it would be an illegal attack."
+      },
+      {
+       "text": "An RTO of two hours means the service may be down for up to two hours.",
+       "answer": true,
+       "why": "RTO is the maximum accepted downtime."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A restore test shows whether the backup really works.",
+      "example": "Use this to explain a test to a customer."
+     },
+     {
+      "phrase": "In my opinion, every backup should be encrypted.",
+      "example": "Use this to give a view."
+     },
+     {
+      "phrase": "The advantage of failover is short downtime; the disadvantage is the extra cost.",
+      "example": "Use this to compare."
+     },
+     {
+      "phrase": "I recommend that we run a restore test every month.",
+      "example": "Use this to give advice."
+     }
+    ],
+    "questions": [
+     "Which is worse for a company: losing a day of data or a day of downtime? Why?",
+     "Is an offsite copy in the cloud safe enough, or should companies also keep a copy in their own building? What do people think?",
+     "Why do many companies never test their business continuity plan?",
+     "How would someone explain RTO and RPO to a manager using one simple example?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a full, incremental and differential backup?",
+    "How is a penetration test different from a vulnerability scan?",
+    "What belongs in a business continuity plan for a small company?"
+   ],
+   "recap": [
+    "Backups need encryption, offsite copies and regular restore tests.",
+    "RTO and RPO define downtime and data loss.",
+    "Failover and a continuity plan keep key processes running.",
+    "Tests show whether security controls really work."
+   ],
+   "topics": [
+    "Backup Security and Recovery Testing",
+    "Failover and Business Continuity",
+    "Security Control Verification and Effectiveness Testing"
+   ],
+   "summary_de": "Diese Lektion behandelt die Absicherung von Backups, Wiederherstellungstests, Failover, Notfallplanung sowie die Prüfung der Wirksamkeit von Schutzmaßnahmen. Ein typischer Stolperstein ist die Verwechslung von RTO (Ausfallzeit) und RPO (Datenverlust).",
+   "track_tasks": {
+    "FISI": "Explain to a manager why the team runs a restore test and what the RTO and RPO mean.",
+    "FIAE": "Describe how a developer can make sure that a database backup of a web application is complete."
+   },
+   "related": [
+    {
+     "topic": "Backup Security and Recovery Testing",
+     "keywords": "https://docs.google.com/document/d/18TLv5zLteNg1HRMwNqgmucwoK7-71IYf79gMJ0n00Sk/edit",
+     "minilesson": "https://docs.google.com/document/d/178VlkjKuhXLpIXU8Nr22R3BkLSp44jKIQnobrCftl-4/edit",
+     "questions": "https://docs.google.com/document/d/1TLuECmIQP9utSc6xlXVmpafg_p3eYRCGCsgAbBBoJf0/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0789d9987d6c312995fdb0"
+    },
+    {
+     "topic": "Failover and Business Continuity",
+     "keywords": "https://docs.google.com/document/d/1HX_-biIPxeOOPVyn3fFo3_XXKDLHpaZQo_kD2Qis4Yo/edit",
+     "minilesson": "https://docs.google.com/document/d/1zuHQD-QBDgR2QK-K1pBjrc447o4HwQ1-FaZeVuElikw/edit",
+     "questions": "https://docs.google.com/document/d/1DliTFpDyqnvt20oL0V4__IbMYWjW0-cEATSlgFK5HIQ/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078a00fd760cf044dc4256"
+    },
+    {
+     "topic": "Security Control Verification and Effectiveness Testing",
+     "keywords": "https://docs.google.com/document/d/1OUZ_EiZ8nopI-js2ypNAl4KkfMTMJOCclN6quva93g4/edit",
+     "minilesson": "https://docs.google.com/document/d/1bbB0fla9VaosASbnNsrmGqZBo5ZVjzomGRzn9nWcWwQ/edit",
+     "questions": "https://docs.google.com/document/d/12MqvpeFaPa_fTS6LOZtEDo_WU4mNeU2q6VI9lgEu2DE/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078a251d4128231c602c70"
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "title": "Assessment Reports, Residual Risk and Remediation",
+   "title_de": "Bewertungsberichte, Restrisiko und Behebung von Schwachstellen",
+   "minutes": 15,
+   "objectives": [
+    "Students can describe how a security assessment leads to improvements.",
+    "Students can structure a customer report with findings, ratings and recommendations.",
+    "Students can explain residual risk and prioritize vulnerability fixes."
+   ],
+   "explanation": [
+    "A security assessment is a structured review of a customer's security. The team checks documents, interviews staff, inspects settings, scans systems and compares the result with the agreed requirements. The result is a list of findings: each finding describes a weakness, where it was found and why it matters. Security is never finished, so the assessment starts a cycle of improvement: assess, fix, check again.",
+    "The customer report must be clear for two groups. Managers read the executive summary, a one-page overview in plain language with the most important findings and costs. Technicians read the details: evidence, affected systems and steps to repair. Each finding gets a severity rating, such as low, medium, high or critical. Many tools use the CVSS score from 0 to 10 for vulnerabilities. Every finding also needs a recommendation: one concrete action, an owner and a date.",
+    "Even after all safeguards, some risk remains. This is the residual risk. It is normal, but the customer must understand it and decide whether to accept it. A good explanation is short and honest: 'With the new firewall and backups, an attack is much less likely. A small risk remains: a new, unknown weakness can still be used. We recommend regular updates and a yearly test.' Never promise 100 percent security.",
+    "Remediation means fixing a vulnerability. A company usually finds more vulnerabilities than it can fix at once, so it prioritizes. Important questions are: How severe is the weakness? Is there a known exploit, which is a tool or method that uses the weakness? Is the system reachable from the internet? How valuable is the system? A critical hole on a public web server comes first. A low-rated issue on an isolated test PC can wait.",
+    "Example: a security consultant presents her report to a small company. She shows three high findings, explains the residual risk after the planned fixes and proposes a plan: patch the web server this week, enable MFA this month and review the firewall rules next quarter. The managing director agrees and names an owner for each task. After the fixes, the consultant checks that the weaknesses are really gone."
+   ],
+   "key_terms": [
+    {
+     "term": "security assessment",
+     "de": "Sicherheitsbewertung",
+     "definition": "A structured review that checks how well systems and processes are protected.",
+     "example": "The security assessment took two weeks."
+    },
+    {
+     "term": "finding",
+     "de": "Feststellung (Befund)",
+     "definition": "A documented weakness or problem found during an assessment.",
+     "example": "The report lists twelve findings."
+    },
+    {
+     "term": "CVSS",
+     "de": "CVSS (Bewertungsskala für Schwachstellen)",
+     "definition": "A scoring system from 0 to 10 for the severity of vulnerabilities.",
+     "example": "The vulnerability has a CVSS score of 9.8."
+    },
+    {
+     "term": "recommendation",
+     "de": "Empfehlung",
+     "definition": "A concrete suggestion for how to fix a problem.",
+     "example": "The recommendation is to enable MFA for all admins."
+    },
+    {
+     "term": "residual risk",
+     "de": "Restrisiko",
+     "definition": "The risk that remains after safeguards are in place.",
+     "example": "The managing director accepted the residual risk."
+    },
+    {
+     "term": "remediation",
+     "de": "Behebung (Schwachstellenbehebung)",
+     "definition": "The process of fixing a vulnerability.",
+     "example": "Remediation of the critical findings must finish this week."
+    },
+    {
+     "term": "exploit",
+     "de": "Exploit",
+     "definition": "A tool or method that uses a vulnerability to attack a system.",
+     "example": "A public exploit exists for this weakness."
+    },
+    {
+     "term": "executive summary",
+     "de": "Zusammenfassung für die Geschäftsleitung",
+     "definition": "A short overview of a report for managers.",
+     "example": "The executive summary fits on one page."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "conduct a security assessment",
+     "de": "eine Sicherheitsbewertung durchführen"
+    },
+    {
+     "en": "rate each finding by severity",
+     "de": "jeden Befund nach Schweregrad bewerten"
+    },
+    {
+     "en": "prioritize critical vulnerabilities",
+     "de": "kritische Schwachstellen priorisieren"
+    },
+    {
+     "en": "recommend practical improvements",
+     "de": "praktische Verbesserungen empfehlen"
+    },
+    {
+     "en": "present results to the customer",
+     "de": "dem Kunden die Ergebnisse vorstellen"
+    },
+    {
+     "en": "write an executive summary",
+     "de": "eine Zusammenfassung für die Geschäftsleitung schreiben"
+    },
+    {
+     "en": "explain the residual risk",
+     "de": "das Restrisiko erklären"
+    },
+    {
+     "en": "agree on a remediation plan",
+     "de": "einen Plan zur Behebung vereinbaren"
+    },
+    {
+     "en": "track open findings",
+     "de": "offene Befunde nachverfolgen"
+    },
+    {
+     "en": "verify the fix afterwards",
+     "de": "die Behebung anschließend überprüfen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A security consultant presents the assessment results to a customer.",
+    "lines": [
+     {
+      "speaker": "Hanna (consultant)",
+      "en": "We found three high findings. The most urgent is an unpatched web server.",
+      "de": "Wir haben drei hohe Befunde festgestellt. Der dringendste ist ein ungepatchter Webserver."
+     },
+     {
+      "speaker": "Mr. Fuchs (customer)",
+      "en": "How dangerous is it?",
+      "de": "Wie gefährlich ist das?"
+     },
+     {
+      "speaker": "Hanna",
+      "en": "It has a CVSS score of 9.8, and a public exploit exists. The server is reachable from the internet.",
+      "de": "Es hat einen CVSS-Wert von 9,8, und ein öffentlicher Exploit existiert. Der Server ist aus dem Internet erreichbar."
+     },
+     {
+      "speaker": "Mr. Fuchs",
+      "en": "So we must fix it first?",
+      "de": "Wir müssen es also zuerst beheben?"
+     },
+     {
+      "speaker": "Hanna",
+      "en": "Yes. I recommend patching it this week. Then we enable MFA and review the firewall rules.",
+      "de": "Ja. Ich empfehle, ihn diese Woche zu patchen. Danach aktivieren wir MFA und prüfen die Firewall-Regeln."
+     },
+     {
+      "speaker": "Mr. Fuchs",
+      "en": "Will the company be completely safe then?",
+      "de": "Ist das Unternehmen dann völlig sicher?"
+     },
+     {
+      "speaker": "Hanna",
+      "en": "No system is 100 percent safe. A small residual risk remains, but it is much lower than today.",
+      "de": "Kein System ist hundertprozentig sicher. Ein kleines Restrisiko bleibt, aber es ist viel niedriger als heute."
+     },
+     {
+      "speaker": "Mr. Fuchs",
+      "en": "That is clear. Please send the plan, and we will name an owner for each task.",
+      "de": "Das ist klar. Bitte senden Sie den Plan, wir benennen für jede Aufgabe einen Verantwortlichen."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We recommend you to install the patch.",
+     "right": "We recommend installing the patch.",
+     "note_de": "'recommend' wird nicht mit 'jemanden + to + Verb' gebildet. Richtig sind 'recommend doing' oder 'recommend that you install'."
+    },
+    {
+     "wrong": "We must prioritize after the severity.",
+     "right": "We must prioritize by severity.",
+     "note_de": "'nach' im Sinne von 'gemäß' heißt hier 'by'. 'After' bezieht sich nur auf die Zeit."
+    },
+    {
+     "wrong": "Please give me a feedback about the report.",
+     "right": "Please give me feedback on the report.",
+     "note_de": "'Feedback' ist unzählbar und hat keinen Artikel 'a'. Nach 'feedback' folgt meist 'on'."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the best answer.",
+     "items": [
+      {
+       "q": "What is a finding in a security assessment?",
+       "options": {
+        "A": "A documented weakness and its reason",
+        "B": "A new password for the auditor",
+        "C": "A free gift for the customer after the audit",
+        "D": "A new color for the report cover"
+       },
+       "answer": "A",
+       "why": "Findings describe what was found and why it matters."
+      },
+      {
+       "q": "Who mainly reads the executive summary?",
+       "options": {
+        "A": "Only technicians who repair the servers",
+        "B": "Only attackers who look for weaknesses",
+        "C": "Only users who forgot their passwords",
+        "D": "Managers who need a short plain-language overview"
+       },
+       "answer": "D",
+       "why": "The summary avoids technical detail."
+      },
+      {
+       "q": "What is residual risk?",
+       "options": {
+        "A": "The risk of a broken keyboard on a desk",
+        "B": "The risk that remains after the fixes",
+        "C": "The risk before any project starts",
+        "D": "The risk of a long meeting"
+       },
+       "answer": "B",
+       "why": "After safeguards, a smaller risk still remains."
+      },
+      {
+       "q": "Which weakness should a team usually fix first?",
+       "options": {
+        "A": "A critical hole on a public web server",
+        "B": "A low-rated issue on an isolated test PC",
+        "C": "A spelling error in an old document",
+        "D": "A missing logo on the intranet page"
+       },
+       "answer": "A",
+       "why": "Severity, exploit and exposure decide the priority."
+      },
+      {
+       "q": "What should the consultant do after the customer has applied the fixes?",
+       "options": {
+        "A": "Delete the report from all systems",
+        "B": "Promise that the company is 100 percent safe",
+        "C": "Check that the weaknesses are really gone",
+        "D": "Ask the customer to stop all future updates"
+       },
+       "answer": "C",
+       "why": "A recheck closes the improvement cycle."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the word bank.",
+     "bank": [
+      "executive",
+      "exploit",
+      "finding",
+      "license",
+      "policy",
+      "prioritize",
+      "residual"
+     ],
+     "items": [
+      {
+       "text": "Each ___ in the report has a severity rating.",
+       "answer": "finding"
+      },
+      {
+       "text": "The ___ summary is a one-page overview for managers.",
+       "answer": "executive"
+      },
+      {
+       "text": "A public ___ makes a vulnerability more dangerous.",
+       "answer": "exploit"
+      },
+      {
+       "text": "We must ___ the fixes because we cannot repair everything at once.",
+       "answer": "prioritize"
+      },
+      {
+       "text": "No system is perfect, so a ___ risk always remains.",
+       "answer": "residual"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A good report promises 100 percent security.",
+       "answer": false,
+       "why": "No system is completely safe, and an honest report says so."
+      },
+      {
+       "text": "A recommendation should name an action, an owner and a date.",
+       "answer": true,
+       "why": "This makes the fix clear and trackable."
+      },
+      {
+       "text": "A CVSS score of 9.8 means a low risk.",
+       "answer": false,
+       "why": "A score near 10 means a very severe vulnerability."
+      },
+      {
+       "text": "Prioritization considers severity, exploit and exposure.",
+       "answer": true,
+       "why": "These factors show which weakness is most urgent."
+      },
+      {
+       "text": "A security assessment is finished when the report is sent.",
+       "answer": false,
+       "why": "Fixes must be checked, and the cycle starts again."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The main finding is an unpatched web server that is reachable from the internet.",
+      "example": "Use this to report a result."
+     },
+     {
+      "phrase": "In my opinion, honesty about residual risk builds trust with the customer.",
+      "example": "Use this to give a view."
+     },
+     {
+      "phrase": "The advantage of fixing everything is high security; the disadvantage is high cost and time.",
+      "example": "Use this to compare."
+     },
+     {
+      "phrase": "I recommend that we patch the critical server this week.",
+      "example": "Use this to give a clear recommendation."
+     }
+    ],
+    "questions": [
+     "How should someone explain residual risk to a customer who wants 100 percent security?",
+     "Which is more useful for a manager: a long technical report or a short summary with three actions? Why?",
+     "What could go wrong when a team fixes vulnerabilities in the wrong order?",
+     "Is it fair to give customers a deadline for critical findings? What do people think?"
+    ]
+   },
+   "ai_followups": [
+    "How can I write a clear recommendation for a customer in simple English?",
+    "What is the difference between CVSS and a business risk rating?",
+    "How do teams track findings until they are fixed?"
+   ],
+   "recap": [
+    "An assessment produces findings, ratings and recommendations.",
+    "The executive summary is for managers, and the details are for technicians.",
+    "Residual risk always remains and must be explained honestly.",
+    "Remediation starts with the most severe and most exposed weaknesses."
+   ],
+   "topics": [
+    "Security Assessment and Improvement",
+    "Customer Security Assessment Reports and Recommendations",
+    "Explaining Residual Risk and Safeguards",
+    "Vulnerability Remediation and Patch Prioritization"
+   ],
+   "summary_de": "Diese Lektion behandelt Sicherheitsbewertungen, Kundenberichte, Empfehlungen, die Erklärung des Restrisikos und die Priorisierung der Schwachstellenbehebung. Ein typischer Stolperstein ist das Versprechen absoluter Sicherheit; Restrisiko bleibt immer.",
+   "track_tasks": {
+    "FISI": "Explain to a customer the three most important findings of a security assessment and your recommended order of fixes.",
+    "FIAE": "Present to a project team which vulnerability in a web application should be fixed first and why."
+   },
+   "related": [
+    {
+     "topic": "Security Assessment and Improvement",
+     "keywords": "https://docs.google.com/document/d/1QXc1TdPGNUhKHv5LfivLLCpNw-WJP146Nb15ua0YR7Q/edit",
+     "minilesson": "https://docs.google.com/document/d/146rQXjRvJEAgRzZe1p7YYmRQfmdIlaGJp0Nxc3WLrMQ/edit",
+     "questions": "https://docs.google.com/document/d/1mSD14UB8n77FD8BadSSxbhuEpHHzAQarGBzMucB4ty4/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078a4b8864a6cc3ff432cc"
+    },
+    {
+     "topic": "Customer Security Assessment Reports and Recommendations",
+     "keywords": "https://docs.google.com/document/d/1n_dUm7kWYCpVN8z0t0DNlhiqi3pjEgVJ8HPYXnVW5Bo/edit",
+     "minilesson": "https://docs.google.com/document/d/1A4mMlNIE3kMd6xjh3fIXAf6zQhDIcS8D90NK2Z-jnDM/edit",
+     "questions": "https://docs.google.com/document/d/1oveVvSpXkJQG6WW13ut8IctLbbVZyGvpRA6GjY9DsWs/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078a72c01c3926ac3706f3"
+    },
+    {
+     "topic": "Explaining Residual Risk and Safeguards",
+     "keywords": "https://docs.google.com/document/d/1flp8lOTtYRMmWH9fZLIimEgOY9LL-uAUfIEhLKfcByE/edit",
+     "minilesson": "https://docs.google.com/document/d/1cul68tzokK4w9E1a9MbuM1aVdbLQPGVusPmWeDR93HM/edit",
+     "questions": "https://docs.google.com/document/d/1oItM31RwFS3KbFbz06VQDOQSrRd1dIB4ZgF1X4r9BIU/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078a988864a6cc3ff49ee9"
+    },
+    {
+     "topic": "Vulnerability Remediation and Patch Prioritization",
+     "keywords": "https://docs.google.com/document/d/1rVM37uQ2pcO7fHjaIFIAF2PppOXDHsR50UQO0tG4Y0Y/edit",
+     "minilesson": "https://docs.google.com/document/d/1dANT_I7s83s5NnY4RR-twpYej5d0aFOl4f_FgGAruz8/edit",
+     "questions": "https://docs.google.com/document/d/1A9MQoJHKjB6H7bPj8hZ5t3GQwd0JO0P9jTaklEg_SY0/edit",
+     "gimkit": "https://www.gimkit.com/view/6b078abe1d4128231c60f5fc"
+    }
+   ]
+  }
+ ],
+ "final_quiz": [
+  {
+   "q": "Which security goal means that data stays correct and unchanged?",
+   "options": {
+    "A": "Availability",
+    "B": "Integrity",
+    "C": "Confidentiality",
+    "D": "Authorization"
+   },
+   "answer": "B",
+   "why": "Integrity means data is complete and correct."
+  },
+  {
+   "q": "A team lets an insurance company carry the financial risk. Which treatment is this?",
+   "options": {
+    "A": "It is risk avoidance.",
+    "B": "It is risk mitigation.",
+    "C": "It is risk acceptance.",
+    "D": "It is risk transfer."
+   },
+   "answer": "D",
+   "why": "Insurance transfers the financial burden."
+  },
+  {
+   "q": "Where should a public web server be placed?",
+   "options": {
+    "A": "In the guest VLAN",
+    "B": "In the payroll zone",
+    "C": "Next to the backup disks",
+    "D": "In a DMZ"
+   },
+   "answer": "D",
+   "why": "A DMZ limits the damage if the server is hacked."
+  },
+  {
+   "q": "What does the default-deny principle mean for a firewall?",
+   "options": {
+    "A": "All traffic may pass unless a rule blocks it.",
+    "B": "Only traffic that a rule allows may pass.",
+    "C": "Only the administrator may see the rules.",
+    "D": "The firewall must be switched off at night."
+   },
+   "answer": "B",
+   "why": "Everything else is blocked."
+  },
+  {
+   "q": "What is the difference between an IDS and an IPS?",
+   "options": {
+    "A": "An IPS can block attacks, while an IDS only alerts.",
+    "B": "An IDS can block attacks in real time, while an IPS only alerts.",
+    "C": "An IDS is hardware, and an IPS is only a password.",
+    "D": "An IDS and an IPS do exactly the same work."
+   },
+   "answer": "A",
+   "why": "IPS sits in the traffic path and can prevent attacks."
+  },
+  {
+   "q": "What does least privilege mean?",
+   "options": {
+    "A": "Users get no rights during the first year.",
+    "B": "Users share one account to save work.",
+    "C": "Users get only the rights they need for their job.",
+    "D": "Users get all rights until a problem appears."
+   },
+   "answer": "C",
+   "why": "This limits the damage of a stolen account."
+  },
+  {
+   "q": "Why does an administrator renew a TLS certificate before it expires?",
+   "options": {
+    "A": "To make the server louder",
+    "B": "To change the color of the web page",
+    "C": "To avoid browser warnings and lost trust",
+    "D": "To delete old user accounts"
+   },
+   "answer": "C",
+   "why": "An expired certificate causes errors."
+  },
+  {
+   "q": "What is the purpose of a rollback plan?",
+   "options": {
+    "A": "To go back after a failed change",
+    "B": "To choose the color of the new logo",
+    "C": "To list all employees by age",
+    "D": "To order new office chairs"
+   },
+   "answer": "A",
+   "why": "It limits the damage of a failed change."
+  },
+  {
+   "q": "What does an RPO of one hour mean?",
+   "options": {
+    "A": "The service may be down for one hour.",
+    "B": "The backup takes exactly one hour to copy.",
+    "C": "The firewall checks each packet for one hour.",
+    "D": "The company may lose up to one hour of data."
+   },
+   "answer": "D",
+   "why": "RPO measures acceptable data loss in time."
+  },
+  {
+   "q": "What should a customer report say about residual risk?",
+   "options": {
+    "A": "No risk remains after the fixes.",
+    "B": "Some risk remains and the customer decides.",
+    "C": "The risk is not important for managers.",
+    "D": "The risk is the problem of the next auditor."
+   },
+   "answer": "B",
+   "why": "An honest report explains what remains and who decides."
+  }
+ ],
+ "final_task": {
+  "title": "Explain Your Security Plan to a Customer",
+  "situation": "A small accounting firm asks for a short security plan after an assessment. You have two minutes to explain the plan to the managing director, who has no IT background.",
+  "points": [
+   "Say which data and systems need the highest protection and why.",
+   "Describe two main risks and how likely they are.",
+   "Explain two safeguards, one technical and one organizational.",
+   "Say how the firm will detect problems and react to an incident.",
+   "Explain the residual risk and recommend the next three steps."
+  ],
+  "starters": [
+   "The most important data of your firm is ...",
+   "The biggest risk at the moment is ...",
+   "To reduce this risk, we recommend ...",
+   "Even after these measures, a small risk remains, because ..."
+  ]
+ },
+ "glossary": [
+  {
+   "term": "protection need",
+   "de": "Schutzbedarf"
+  },
+  {
+   "term": "confidentiality",
+   "de": "Vertraulichkeit"
+  },
+  {
+   "term": "integrity",
+   "de": "Integrität"
+  },
+  {
+   "term": "availability",
+   "de": "Verfügbarkeit"
+  },
+  {
+   "term": "information asset",
+   "de": "Informationswert"
+  },
+  {
+   "term": "vulnerability",
+   "de": "Schwachstelle"
+  },
+  {
+   "term": "attack surface",
+   "de": "Angriffsfläche"
+  },
+  {
+   "term": "threat",
+   "de": "Bedrohung"
+  },
+  {
+   "term": "risk",
+   "de": "Risiko"
+  },
+  {
+   "term": "risk acceptance",
+   "de": "Risikoakzeptanz"
+  },
+  {
+   "term": "safeguard",
+   "de": "Schutzmaßnahme"
+  },
+  {
+   "term": "segmentation",
+   "de": "Segmentierung"
+  },
+  {
+   "term": "VLAN",
+   "de": "VLAN"
+  },
+  {
+   "term": "DMZ",
+   "de": "DMZ"
+  },
+  {
+   "term": "firewall rule",
+   "de": "Firewall-Regel"
+  },
+  {
+   "term": "intrusion prevention system",
+   "de": "Angriffsverhinderungssystem"
+  },
+  {
+   "term": "VPN",
+   "de": "VPN"
+  },
+  {
+   "term": "authentication",
+   "de": "Authentifizierung"
+  },
+  {
+   "term": "least privilege",
+   "de": "Prinzip der minimalen Rechte"
+  },
+  {
+   "term": "TLS",
+   "de": "TLS"
+  },
+  {
+   "term": "hardening",
+   "de": "Härtung"
+  },
+  {
+   "term": "patch management",
+   "de": "Patch-Management"
+  },
+  {
+   "term": "change request",
+   "de": "Änderungsantrag"
+  },
+  {
+   "term": "SIEM",
+   "de": "SIEM"
+  },
+  {
+   "term": "incident response",
+   "de": "Vorfallbehandlung"
+  },
+  {
+   "term": "restore test",
+   "de": "Wiederherstellungstest"
+  },
+  {
+   "term": "failover",
+   "de": "Failover"
+  },
+  {
+   "term": "penetration test",
+   "de": "Penetrationstest"
+  },
+  {
+   "term": "residual risk",
+   "de": "Restrisiko"
+  },
+  {
+   "term": "remediation",
+   "de": "Behebung"
+  }
+ ],
+ "links": [
+  {
+   "title": "BSI – Federal Office for Information Security (German)",
+   "url": "https://www.bsi.bund.de",
+   "note": "Official German guidance on IT security, including IT-Grundschutz."
+  },
+  {
+   "title": "OWASP – Open Worldwide Application Security Project",
+   "url": "https://owasp.org",
+   "note": "Free guides and tools for application security and common web risks."
+  },
+  {
+   "title": "Microsoft Learn",
+   "url": "https://learn.microsoft.com",
+   "note": "Free training and documentation. Search phrase: Windows Server security baseline."
+  }
+ ],
+ "next_topics": [
+  "Zero Trust architecture",
+  "Security awareness training for employees",
+  "Cloud security and shared responsibility"
+ ]
+}

@@ -1,0 +1,3806 @@
+{
+ "format": "itenglish-course-v2",
+ "id": "lf8",
+ "topic": "Data Sources and Data Exchange",
+ "topic_de": "Datenquellen und Datenaustausch",
+ "lernfeld": "LF8",
+ "level": "A2-B1",
+ "license": "CC BY-NC 4.0",
+ "author": "Englischtrainer Online",
+ "intro": {
+  "summary": "This course shows how companies find, check, protect and exchange data between systems. You learn data formats, APIs, access rules, data transfer, testing and documentation. You also practice explaining a data flow in clear workplace English.",
+  "goals": [
+   "Describe data formats, sources and their reliability in simple English.",
+   "Explain data protection, access and secure transfer rules for shared data.",
+   "Describe mapping, ETL, API calls, errors, migration and testing.",
+   "Explain a data flow and hand over a process to users."
+  ],
+  "minutes": 132
+ },
+ "lessons": [
+  {
+   "id": "L1",
+   "title": "Data Formats and Character Encoding",
+   "title_de": "Datenformate und Zeichenkodierung",
+   "minutes": 13,
+   "objectives": [
+    "Students can name structured, semi-structured and unstructured data and give an example of each.",
+    "Students can describe a CSV, a JSON and an XML file in simple words.",
+    "Students can explain what a character encoding is and why UTF-8 matters."
+   ],
+   "explanation": [
+    "Every company works with data. Some data is structured: it has fixed rows and columns, like a customer table. Some data is semi-structured: it has labels, but its shape can change, like a JSON file. Some data is unstructured: it has no fixed shape, like emails, photos or PDF scans. A help desk agent can meet all three kinds in one day.",
+    "Files store data and move it between systems. A CSV file (comma-separated values) is a simple text file. Each line is one record, and a comma separates the values, for example `name,city`. JSON writes data as key-value pairs, for example `{\"name\": \"Ana\"}`. XML uses tags, for example `<name>Ana</name>`. JSON is short and very common in web applications. XML is longer, but many business systems still use it.",
+    "Computers store text as numbers. A character encoding is a table that links each character to a number. ASCII only covers basic English letters. UTF-8 covers nearly all languages, including German umlauts. Today, UTF-8 is the usual standard for new files and web pages.",
+    "Here is a typical workplace case. Lena, a technician, gets a CSV export from an old system. The name Müller looks like MÃ¼ller. The file uses UTF-8, but her program reads it with another encoding. Lena opens the file again, selects UTF-8, and the names are correct. She also notes the encoding in the project documentation."
+   ],
+   "key_terms": [
+    {
+     "term": "structured data",
+     "de": "strukturierte Daten",
+     "definition": "Data that is stored in fixed rows and columns.",
+     "example": "A customer table is structured data."
+    },
+    {
+     "term": "semi-structured data",
+     "de": "semistrukturierte Daten",
+     "definition": "Data that has labels but no strict table shape.",
+     "example": "A JSON file with optional fields is semi-structured data."
+    },
+    {
+     "term": "unstructured data",
+     "de": "unstrukturierte Daten",
+     "definition": "Data without a fixed shape, such as text, images or audio.",
+     "example": "The company stores thousands of unstructured emails."
+    },
+    {
+     "term": "delimiter",
+     "de": "Trennzeichen",
+     "definition": "A character that separates values in a text file.",
+     "example": "The delimiter in this file is a semicolon."
+    },
+    {
+     "term": "key-value pair",
+     "de": "Schlüssel-Wert-Paar",
+     "definition": "A label and its value, written together.",
+     "example": "In the pair \"city\": \"Graz\", the key is city."
+    },
+    {
+     "term": "tag",
+     "de": "Tag (Auszeichnungselement)",
+     "definition": "A marker in XML that opens or closes an element.",
+     "example": "The tag <price> starts the price element."
+    },
+    {
+     "term": "character encoding",
+     "de": "Zeichenkodierung",
+     "definition": "A table that links characters to numbers.",
+     "example": "The wrong character encoding changes ü into strange symbols."
+    },
+    {
+     "term": "UTF-8",
+     "de": "UTF-8 (Standard-Zeichenkodierung)",
+     "definition": "A common encoding that supports almost all languages.",
+     "example": "We save all new files as UTF-8."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "store data in a table",
+     "de": "Daten in einer Tabelle speichern"
+    },
+    {
+     "en": "open a CSV file",
+     "de": "eine CSV-Datei öffnen"
+    },
+    {
+     "en": "separate values with commas",
+     "de": "Werte durch Kommas trennen"
+    },
+    {
+     "en": "parse a JSON file",
+     "de": "eine JSON-Datei einlesen und auswerten"
+    },
+    {
+     "en": "read an XML document",
+     "de": "ein XML-Dokument lesen"
+    },
+    {
+     "en": "search unstructured text data",
+     "de": "unstrukturierte Textdaten durchsuchen"
+    },
+    {
+     "en": "choose the right format",
+     "de": "das passende Format wählen"
+    },
+    {
+     "en": "save a file as UTF-8",
+     "de": "eine Datei als UTF-8 speichern"
+    },
+    {
+     "en": "fix broken special characters",
+     "de": "fehlerhafte Sonderzeichen beheben"
+    },
+    {
+     "en": "check the file encoding",
+     "de": "die Dateikodierung prüfen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A help desk technician asks a colleague about strange characters in a customer export.",
+    "lines": [
+     {
+      "speaker": "Lena",
+      "en": "I opened the customer export, but the names look strange.",
+      "de": "Ich habe den Kundenexport geöffnet, aber die Namen sehen seltsam aus."
+     },
+     {
+      "speaker": "Mark",
+      "en": "What exactly do you see?",
+      "de": "Was sehen Sie genau?"
+     },
+     {
+      "speaker": "Lena",
+      "en": "I see \"MÃ¼ller\" instead of \"Müller\".",
+      "de": "Ich sehe \"MÃ¼ller\" statt \"Müller\"."
+     },
+     {
+      "speaker": "Mark",
+      "en": "That is an encoding problem. Which file format is it?",
+      "de": "Das ist ein Kodierungsproblem. Welches Dateiformat ist es?"
+     },
+     {
+      "speaker": "Lena",
+      "en": "It is a CSV file from the old system.",
+      "de": "Es ist eine CSV-Datei aus dem alten System."
+     },
+     {
+      "speaker": "Mark",
+      "en": "Open it again and choose UTF-8 as the encoding.",
+      "de": "Öffnen Sie sie noch einmal und wählen Sie UTF-8 als Kodierung."
+     },
+     {
+      "speaker": "Lena",
+      "en": "That works. Now all the special characters are correct.",
+      "de": "Das funktioniert. Jetzt sind alle Sonderzeichen korrekt."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I became the CSV file by email.",
+     "right": "I received the CSV file by email.",
+     "note_de": "\"become\" heißt werden. Für bekommen verwendet man \"get\" oder \"receive\"."
+    },
+    {
+     "wrong": "The database contains many datas.",
+     "right": "The database contains a lot of data.",
+     "note_de": "\"Data\" ist unzählbar. Es gibt kein \"datas\"."
+    },
+    {
+     "wrong": "The CSV file is structurated.",
+     "right": "The CSV file is structured.",
+     "note_de": "Das Adjektiv heißt \"structured\", nicht \"structurated\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "Which example is structured data?",
+       "options": {
+        "A": "A customer table with fixed columns",
+        "B": "A folder full of holiday photos",
+        "C": "A voice message from a customer",
+        "D": "A long email with free text"
+       },
+       "answer": "A",
+       "why": "A table with fixed columns and rows is structured data."
+      },
+      {
+       "q": "What does a delimiter do in a CSV file?",
+       "options": {
+        "A": "It encrypts every value in a row",
+        "B": "It deletes all empty lines in the file",
+        "C": "It separates one value from the next",
+        "D": "It adds a title to each column"
+       },
+       "answer": "C",
+       "why": "A delimiter, often a comma, marks where one value ends."
+      },
+      {
+       "q": "Which format writes data between tags such as <city>Graz</city>?",
+       "options": {
+        "A": "CSV",
+        "B": "JSON",
+        "C": "UTF-8",
+        "D": "XML"
+       },
+       "answer": "D",
+       "why": "XML uses opening and closing tags."
+      },
+      {
+       "q": "What is a character encoding?",
+       "options": {
+        "A": "A method that hides text from hackers",
+        "B": "A table that links characters to numbers",
+        "C": "A rule that sorts all the records by name",
+        "D": "A tool that compresses large text files"
+       },
+       "answer": "B",
+       "why": "Computers store text as numbers, and the encoding defines which number means which character."
+      },
+      {
+       "q": "Why is UTF-8 a good choice for German text?",
+       "options": {
+        "A": "It only supports English letters and digits",
+        "B": "It removes all commas from the data",
+        "C": "It makes every file smaller than ASCII",
+        "D": "It can store umlauts and many other characters"
+       },
+       "answer": "D",
+       "why": "UTF-8 covers nearly all characters, including ä, ö, ü and ß."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+     "bank": [
+      "structured",
+      "delimiter",
+      "key-value pair",
+      "encoding",
+      "unstructured",
+      "tag",
+      "record"
+     ],
+     "items": [
+      {
+       "text": "A customer table with fixed columns is ___ data.",
+       "answer": "structured"
+      },
+      {
+       "text": "In a CSV file, a comma is often the ___.",
+       "answer": "delimiter"
+      },
+      {
+       "text": "In JSON, \"city\": \"Graz\" is a ___.",
+       "answer": "key-value pair"
+      },
+      {
+       "text": "Wrong umlauts often point to a problem with the file ___.",
+       "answer": "encoding"
+      },
+      {
+       "text": "Emails and photos are examples of ___ data.",
+       "answer": "unstructured"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A JSON file is a binary file that only a database can open.",
+       "answer": false,
+       "why": "JSON is a text format. Any text editor can open it."
+      },
+      {
+       "text": "XML uses tags to mark the data.",
+       "answer": true,
+       "why": "Every XML element has an opening and a closing tag."
+      },
+      {
+       "text": "UTF-8 can store German umlauts.",
+       "answer": true,
+       "why": "UTF-8 supports ä, ö, ü and ß."
+      },
+      {
+       "text": "A scanned PDF is a typical example of structured data.",
+       "answer": false,
+       "why": "A scan is an image. It has no fixed fields."
+      },
+      {
+       "text": "In a CSV file, each line is usually one record.",
+       "answer": true,
+       "why": "Each line holds the values of one record."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "In simple terms, ... is ...",
+      "example": "In simple terms, JSON is a text format for structured data."
+     },
+     {
+      "phrase": "In my opinion, ... is better for ...",
+      "example": "In my opinion, JSON is better for web applications."
+     },
+     {
+      "phrase": "One advantage of ... is ..., but ...",
+      "example": "One advantage of CSV is its simplicity, but it has no data types."
+     },
+     {
+      "phrase": "I would recommend using ... for ...",
+      "example": "I would recommend using UTF-8 for all new files."
+     }
+    ],
+    "questions": [
+     "Why do many companies prefer JSON to XML for web applications?",
+     "What problems can happen when someone opens a file with the wrong encoding?",
+     "Which kind of data is hardest to analyze, and why?",
+     "A colleague wants to send a table to a customer. Which file format would be a good choice, and why?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between JSON and XML?",
+    "Why do umlauts look wrong in some CSV files?",
+    "How can a beginner check the encoding of a file?"
+   ],
+   "recap": [
+    "Data can be structured, semi-structured or unstructured.",
+    "CSV, JSON and XML are common formats for exchanging data.",
+    "A character encoding links characters to numbers, and UTF-8 is the usual standard."
+   ],
+   "topics": [
+    "Structured, Semi-Structured, and Unstructured Data",
+    "Files, CSV, JSON, and XML",
+    "Character Encoding"
+   ],
+   "summary_de": "Daten sind strukturiert, semistrukturiert oder unstrukturiert, und CSV, JSON und XML sind die gängigen Austauschformate. Die Zeichenkodierung bestimmt, wie Text in Zahlen gespeichert wird. Ein typischer Stolperstein sind falsche Umlaute durch eine falsche Kodierung.",
+   "track_tasks": {
+    "FISI": "Explain to a colleague why a CSV export from an old system shows broken umlauts and how to fix it.",
+    "FIAE": "Describe in two sentences why you would use JSON instead of XML for a small web application."
+   },
+   "related": [
+    {
+     "topic": "Structured, Semi-Structured, and Unstructured Data",
+     "keywords": "https://docs.google.com/document/d/1yL-2qCxnsRTRXUgRcnh7lX3gbTvy2hd11b4hit26tkY/edit",
+     "minilesson": "https://docs.google.com/document/d/1b8Jxf7iGxj7kGFFJe1STgHtbdIrbOA9zO2yVQMutx0I/edit",
+     "questions": "https://docs.google.com/document/d/1MhgNf9Rc6oVXvFPGOpN-JeHjcVDusRKuHsoV2Yq73MA/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0717279845ab5f86fa9793"
+    },
+    {
+     "topic": "Files, CSV, JSON, and XML",
+     "keywords": "https://docs.google.com/document/d/1bqUgtA_2n72tpdXFkEBupHVX_w7pWNjnRxZLdeYq1v0/edit",
+     "minilesson": "https://docs.google.com/document/d/1nVg6_gvFHpK3hXmB-nHWu2D5_tDorBLK8He1pabUZko/edit",
+     "questions": "https://docs.google.com/document/d/1XX94nF_xq75zdwFrTD5wJYkCuRXvgh1XyNXdgHccHpM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07174e7e2a8b81ab00382e"
+    },
+    {
+     "topic": "Character Encoding",
+     "keywords": "https://docs.google.com/document/d/1FqdvQ2YiQ2PJQuL84p9-LGI6ea7yZet1CkdsW_iO5W8/edit",
+     "minilesson": "https://docs.google.com/document/d/1Ql62YP31bV9_D7gkTsh273ylEBJtqKDuDQWVBh9mByc/edit",
+     "questions": "https://docs.google.com/document/d/1XoOntca--5aTqZRZcCkMqxSjwM-UGUX9wSg8WR8-VKs/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0717759845ab5f86faf3cd"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "Choosing Data Sources: Databases, APIs and Reliability",
+   "title_de": "Datenquellen auswählen: Datenbanken, APIs und Verlässlichkeit",
+   "minutes": 13,
+   "objectives": [
+    "Students can name databases and APIs as data sources and explain how they differ.",
+    "Students can check the structure and reliability of a data source.",
+    "Students can give three criteria for choosing a suitable source."
+   ],
+   "explanation": [
+    "A data source is a place where a program or a person gets data. Two very common sources are databases and APIs. A database is an organized store of data, often with tables. People and programs ask it questions with a query, for example in SQL. An API is an interface that lets programs request data from another system in a defined way.",
+    "Before a team uses a source, it checks the structure. The schema describes tables, fields and data types. A clear schema makes the import easier. The team also checks reliability: Who owns the source? Is it updated often? Are values missing or wrong? Completeness and timeliness are two important points.",
+    "Then the team decides if the source is suitable. A source is suitable if it fits the purpose of the project. The team looks at the content, the format, the update rate, the cost and the access rules. A free source with old data may be a poor choice for a daily report.",
+    "Example: A sales team needs a daily report on orders. The warehouse database is updated every minute and has an owner. An old spreadsheet on a shared drive has no owner and many empty cells. The team chooses the database, and the API of the web shop adds the online orders."
+   ],
+   "key_terms": [
+    {
+     "term": "data source",
+     "de": "Datenquelle",
+     "definition": "A place where data comes from.",
+     "example": "The web shop is our main data source."
+    },
+    {
+     "term": "database",
+     "de": "Datenbank",
+     "definition": "An organized store of data that programs can query.",
+     "example": "The customer database holds all contact details."
+    },
+    {
+     "term": "query",
+     "de": "Abfrage",
+     "definition": "A request for specific data from a database.",
+     "example": "The query returns all orders from today."
+    },
+    {
+     "term": "API",
+     "de": "API (Programmierschnittstelle)",
+     "definition": "An interface that lets programs exchange data.",
+     "example": "The weather service offers an API."
+    },
+    {
+     "term": "schema",
+     "de": "Schema",
+     "definition": "The planned structure of tables, fields and data types.",
+     "example": "The schema shows that each order has a date."
+    },
+    {
+     "term": "reliability",
+     "de": "Verlässlichkeit",
+     "definition": "The degree to which people can trust a source.",
+     "example": "The reliability of this source is low, because nobody updates it."
+    },
+    {
+     "term": "completeness",
+     "de": "Vollständigkeit",
+     "definition": "The degree to which all needed values are present.",
+     "example": "Completeness is poor if half of the phone numbers are empty."
+    },
+    {
+     "term": "timeliness",
+     "de": "Aktualität",
+     "definition": "How up to date the data is.",
+     "example": "Timeliness matters for daily stock reports."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "use a database as source",
+     "de": "eine Datenbank als Quelle nutzen"
+    },
+    {
+     "en": "run a database query",
+     "de": "eine Datenbankabfrage ausführen"
+    },
+    {
+     "en": "call an external API",
+     "de": "eine externe API aufrufen"
+    },
+    {
+     "en": "read the table schema",
+     "de": "das Tabellenschema lesen"
+    },
+    {
+     "en": "check the source owner",
+     "de": "den Eigentümer der Quelle prüfen"
+    },
+    {
+     "en": "find missing values",
+     "de": "fehlende Werte finden"
+    },
+    {
+     "en": "compare two data sources",
+     "de": "zwei Datenquellen vergleichen"
+    },
+    {
+     "en": "assess data reliability",
+     "de": "die Verlässlichkeit der Daten bewerten"
+    },
+    {
+     "en": "define selection criteria",
+     "de": "Auswahlkriterien festlegen"
+    },
+    {
+     "en": "reject an unsuitable source",
+     "de": "eine ungeeignete Quelle ablehnen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Two colleagues choose a data source for a new daily sales report.",
+    "lines": [
+     {
+      "speaker": "Nina",
+      "en": "We need data for the daily sales report. Which source should we use?",
+      "de": "Wir brauchen Daten für den täglichen Verkaufsbericht. Welche Quelle sollen wir nehmen?"
+     },
+     {
+      "speaker": "Paul",
+      "en": "The warehouse database is updated every minute.",
+      "de": "Die Lagerdatenbank wird jede Minute aktualisiert."
+     },
+     {
+      "speaker": "Nina",
+      "en": "And the old spreadsheet on the shared drive?",
+      "de": "Und die alte Tabelle auf dem Netzlaufwerk?"
+     },
+     {
+      "speaker": "Paul",
+      "en": "I would not use it. It has no owner and many empty cells.",
+      "de": "Ich würde sie nicht verwenden. Sie hat keinen Eigentümer und viele leere Zellen."
+     },
+     {
+      "speaker": "Nina",
+      "en": "What about the online orders?",
+      "de": "Was ist mit den Online-Bestellungen?"
+     },
+     {
+      "speaker": "Paul",
+      "en": "The web shop has an API. We can request them every hour.",
+      "de": "Der Webshop hat eine API. Wir können sie jede Stunde abrufen."
+     },
+     {
+      "speaker": "Nina",
+      "en": "Good. Please check the schema and write down the fields we need.",
+      "de": "Gut. Bitte prüfen Sie das Schema und notieren Sie die Felder, die wir brauchen."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "This source is not actual.",
+     "right": "This source is not up to date.",
+     "note_de": "\"actual\" heißt tatsächlich. Für aktuell sagt man \"current\" oder \"up to date\"."
+    },
+    {
+     "wrong": "I have a question to the API.",
+     "right": "I have a question about the API.",
+     "note_de": "Nach \"question\" folgt \"about\", nicht \"to\"."
+    },
+    {
+     "wrong": "The informations are reliable.",
+     "right": "The information is reliable.",
+     "note_de": "\"Information\" ist unzählbar und hat keine Pluralform."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does a query do?",
+       "options": {
+        "A": "It encrypts a table before the backup",
+        "B": "It deletes old files from a server",
+        "C": "It asks a database for specific data",
+        "D": "It translates a file into German"
+       },
+       "answer": "C",
+       "why": "A query is a request for data, for example in SQL."
+      },
+      {
+       "q": "Why do companies often use an API as a data source?",
+       "options": {
+        "A": "It gives programs controlled data access",
+        "B": "It stores every company file on a USB stick",
+        "C": "It removes the need for any password or login",
+        "D": "It turns unstructured data into printed paper"
+       },
+       "answer": "A",
+       "why": "An API offers a defined way for programs to request data."
+      },
+      {
+       "q": "A source has many missing values. Which quality is poor?",
+       "options": {
+        "A": "Speed",
+        "B": "Completeness",
+        "C": "Colour",
+        "D": "Price"
+       },
+       "answer": "B",
+       "why": "Completeness means that all needed values are present."
+      },
+      {
+       "q": "Which source is the most reliable for current stock levels?",
+       "options": {
+        "A": "A table copied to Excel last year",
+        "B": "The live warehouse database",
+        "C": "A printout from the old office",
+        "D": "A spreadsheet that nobody owns"
+       },
+       "answer": "B",
+       "why": "Current, owned and maintained data is more reliable."
+      },
+      {
+       "q": "Why should a team check a source before choosing it?",
+       "options": {
+        "A": "Every source is already perfect for any task",
+        "B": "The file format is the only thing that matters",
+        "C": "The source must fit the project goal",
+        "D": "A free source never has any problems at all"
+       },
+       "answer": "C",
+       "why": "A source must be suitable for the goal, not just available."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "data source",
+       "right": "a place where data comes from"
+      },
+      {
+       "left": "database",
+       "right": "an organized store of data"
+      },
+      {
+       "left": "API",
+       "right": "an interface that lets programs exchange data"
+      },
+      {
+       "left": "schema",
+       "right": "the planned structure of tables and fields"
+      },
+      {
+       "left": "reliability",
+       "right": "how much people can trust the data"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A database is only a source for structured data.",
+       "answer": false,
+       "why": "Many databases also store documents and other flexible data."
+      },
+      {
+       "text": "The same API can serve many different applications.",
+       "answer": true,
+       "why": "An API offers one defined way to request data."
+      },
+      {
+       "text": "An old, unchecked spreadsheet is always a reliable source.",
+       "answer": false,
+       "why": "Without an owner and updates, its data may be wrong."
+      },
+      {
+       "text": "Timeliness means that the data is up to date.",
+       "answer": true,
+       "why": "Old data can lead to wrong decisions."
+      },
+      {
+       "text": "Cost and access rules can be selection criteria.",
+       "answer": true,
+       "why": "A good source must also be affordable and allowed."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A data source is useful when ...",
+      "example": "A data source is useful when it is complete and up to date."
+     },
+     {
+      "phrase": "I think we should choose ... because ...",
+      "example": "I think we should choose the database because it has an owner."
+     },
+     {
+      "phrase": "The main problem with ... is that ...",
+      "example": "The main problem with this spreadsheet is that nobody updates it."
+     },
+     {
+      "phrase": "I suggest checking ... before ...",
+      "example": "I suggest checking the schema before we import the data."
+     }
+    ],
+    "questions": [
+     "Which is better as a data source for a company: a database or an API, and why?",
+     "What can go wrong when a team uses a source that nobody owns?",
+     "How can someone quickly test whether a source is reliable?",
+     "A manager wants to use free data from the internet. What questions should the team ask first?"
+    ]
+   },
+   "ai_followups": [
+    "How does an API differ from a database?",
+    "What criteria help me choose a data source?",
+    "How can I check data completeness in a CSV file?"
+   ],
+   "recap": [
+    "Databases and APIs are common data sources.",
+    "A team checks structure, reliability and timeliness first.",
+    "A suitable source fits the purpose, the format and the access rules."
+   ],
+   "topics": [
+    "Databases and APIs as Data Sources",
+    "Evaluating Source Structure and Reliability",
+    "Data Source Selection and Suitability Criteria"
+   ],
+   "summary_de": "Datenbanken und APIs sind häufige Datenquellen. Vor der Nutzung prüft man Struktur, Verlässlichkeit und Aktualität und wählt die Quelle, die zum Zweck passt. Ein typischer Stolperstein ist, eine Quelle nur wegen der leichten Verfügbarkeit zu nehmen.",
+   "track_tasks": {
+    "FISI": "Compare two possible sources for a server monitoring report and say which one is more reliable.",
+    "FIAE": "Explain in two sentences why a developer should read the schema before writing code that uses a database."
+   },
+   "related": [
+    {
+     "topic": "Databases and APIs as Data Sources",
+     "keywords": "https://docs.google.com/document/d/1TsKgffIqppcuTLmBTGoljbVVI6h1wJACyQZSZDGUM9k/edit",
+     "minilesson": "https://docs.google.com/document/d/1WihHDzHWrcNqyWo1JVZBkCySH9UButgCzNozMwiE1Xc/edit",
+     "questions": "https://docs.google.com/document/d/1myWSmP2oo-4wL0hU8uZjssvSa1i5Y2YVVLcrTyLoMjY/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07179cc4c9efe5b07d5ad0"
+    },
+    {
+     "topic": "Evaluating Source Structure and Reliability",
+     "keywords": "https://docs.google.com/document/d/1X0bc9MabT15hwq6YpwqNITXBPhkuqboeRDTKZIRC8N8/edit",
+     "minilesson": "https://docs.google.com/document/d/1R6J9Z2QcbVRM9T-vC3KeAx5F6Yx6SGAQugrcSHX9KL0/edit",
+     "questions": "https://docs.google.com/document/d/1fc0XwIGwEJ2XujBLX0uvezocStDRMPQDYl99HkRkQXI/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0719af050f1aadd8f56515"
+    },
+    {
+     "topic": "Data Source Selection and Suitability Criteria",
+     "keywords": "https://docs.google.com/document/d/16iF6rZdL6lQPtS1gzCAU5EstTuep84ULFGztElIcx-Y/edit",
+     "minilesson": "https://docs.google.com/document/d/1wyWdZdoJLryJhwXm1HLdT1Xwun_LqKTuWUgXkU_jl9k/edit",
+     "questions": "https://docs.google.com/document/d/1Loh5ReBuvgtPdHkekpj5a3-23aHtXzr-4pUbSqAeOlE/edit",
+     "gimkit": "https://www.gimkit.com/view/6b0719e578d1e7c5332d7dbe"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "Ownership, Lawful Use and Data Quality",
+   "title_de": "Verantwortung, rechtmäßige Nutzung und Datenqualität",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain who owns data and why governance rules matter.",
+    "Students can check if a planned use of personal data is lawful.",
+    "Students can describe who is responsible for data quality."
+   ],
+   "explanation": [
+    "Every dataset needs an owner. The data owner decides who may use the data and for what purpose. Many companies also name a data steward, who looks after daily quality and rules. Together, these roles and rules are called data governance. Without them, nobody knows who may change a table or who must fix an error.",
+    "Many datasets contain personal data. This is information about a person who can be identified, for example a name or an email address. In the EU, the GDPR (in German: DSGVO) sets the rules. A company needs a legal basis, such as consent or a contract, and it may use the data only for a clear purpose. Before a team uses a source, it asks: Are we allowed to access this data? Are we allowed to use it for this new task?",
+    "Data quality is also a responsibility. Errors, duplicates and old values move from one system to the next. The owner sets the quality rules, the steward checks them, and every user reports problems. A good team does not just fix the same error again and again. It finds the cause in the source.",
+    "Example: A marketing team wants to use support tickets to send advertising emails. The support team collected the addresses only for customer service. The data protection officer says that the new purpose needs a new legal basis. The team waits and asks for advice."
+   ],
+   "key_terms": [
+    {
+     "term": "data owner",
+     "de": "Dateneigentümer",
+     "definition": "The person or role that decides how a dataset is used.",
+     "example": "The data owner approved the access request."
+    },
+    {
+     "term": "data governance",
+     "de": "Data Governance (Datenverwaltung und -steuerung)",
+     "definition": "The rules and roles for managing data in a company.",
+     "example": "Our data governance defines who may delete records."
+    },
+    {
+     "term": "data steward",
+     "de": "Datenverwalter",
+     "definition": "A person who looks after the daily quality of a dataset.",
+     "example": "The data steward corrects wrong postal codes."
+    },
+    {
+     "term": "personal data",
+     "de": "personenbezogene Daten",
+     "definition": "Information about an identifiable person.",
+     "example": "A phone number is personal data."
+    },
+    {
+     "term": "consent",
+     "de": "Einwilligung",
+     "definition": "A person's free permission to use their data.",
+     "example": "The customer gave consent to the newsletter."
+    },
+    {
+     "term": "legal basis",
+     "de": "Rechtsgrundlage",
+     "definition": "A legal reason that allows a company to use data.",
+     "example": "A contract can be a legal basis for processing."
+    },
+    {
+     "term": "purpose limitation",
+     "de": "Zweckbindung",
+     "definition": "The rule that data may only be used for its original purpose.",
+     "example": "Purpose limitation stops us from reusing the addresses for ads."
+    },
+    {
+     "term": "data quality",
+     "de": "Datenqualität",
+     "definition": "How correct, complete and consistent the data is.",
+     "example": "Poor data quality causes wrong invoices."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "name a data owner",
+     "de": "einen Dateneigentümer benennen"
+    },
+    {
+     "en": "define data governance rules",
+     "de": "Regeln für die Data Governance festlegen"
+    },
+    {
+     "en": "request access to data",
+     "de": "Zugriff auf Daten beantragen"
+    },
+    {
+     "en": "comply with the GDPR",
+     "de": "die DSGVO einhalten"
+    },
+    {
+     "en": "obtain the customer's consent",
+     "de": "die Einwilligung des Kunden einholen"
+    },
+    {
+     "en": "document the legal basis",
+     "de": "die Rechtsgrundlage dokumentieren"
+    },
+    {
+     "en": "use data for one purpose",
+     "de": "Daten für einen Zweck nutzen"
+    },
+    {
+     "en": "report a data error",
+     "de": "einen Datenfehler melden"
+    },
+    {
+     "en": "correct wrong customer records",
+     "de": "falsche Kundendatensätze korrigieren"
+    },
+    {
+     "en": "remove duplicate entries",
+     "de": "doppelte Einträge entfernen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A developer and a data protection officer talk about reusing customer data.",
+    "lines": [
+     {
+      "speaker": "Tom",
+      "en": "We want to use the support tickets for a marketing campaign.",
+      "de": "Wir möchten die Support-Tickets für eine Marketingkampagne verwenden."
+     },
+     {
+      "speaker": "Dr. Berg",
+      "en": "Who is the data owner of the ticket system?",
+      "de": "Wer ist der Dateneigentümer des Ticketsystems?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "The head of customer service.",
+      "de": "Die Leiterin des Kundenservice."
+     },
+     {
+      "speaker": "Dr. Berg",
+      "en": "Did the customers agree to advertising emails?",
+      "de": "Haben die Kunden Werbe-E-Mails zugestimmt?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "No. We collected the addresses for support only.",
+      "de": "Nein. Wir haben die Adressen nur für den Support erhoben."
+     },
+     {
+      "speaker": "Dr. Berg",
+      "en": "Then the purpose is different. We need a legal basis first.",
+      "de": "Dann ist der Zweck ein anderer. Wir brauchen zuerst eine Rechtsgrundlage."
+     },
+     {
+      "speaker": "Tom",
+      "en": "I understand. I will ask the owner and wait for your answer.",
+      "de": "Verstanden. Ich frage die Eigentümerin und warte auf Ihre Antwort."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The data protection is important.",
+     "right": "Data protection is important.",
+     "note_de": "Bei allgemeinen Begriffen steht im Englischen kein Artikel."
+    },
+    {
+     "wrong": "Who is responsible of the data?",
+     "right": "Who is responsible for the data?",
+     "note_de": "Im Englischen heißt es \"responsible for\", nicht \"of\"."
+    },
+    {
+     "wrong": "The data quality must be controlled every month.",
+     "right": "The data quality must be checked every month.",
+     "note_de": "\"control\" heißt steuern oder beherrschen. Für kontrollieren sagt man \"check\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "Who decides how a dataset may be used?",
+       "options": {
+        "A": "The newest team member",
+        "B": "Any customer who sends an email",
+        "C": "The company that built the server",
+        "D": "The data owner"
+       },
+       "answer": "D",
+       "why": "The data owner is responsible for decisions about the data."
+      },
+      {
+       "q": "What is personal data?",
+       "options": {
+        "A": "Information about an identifiable person",
+        "B": "Any file that is saved on a laptop",
+        "C": "A table with only server names",
+        "D": "Data from a public weather map"
+       },
+       "answer": "A",
+       "why": "A name, an email address or an ID can identify a person."
+      },
+      {
+       "q": "A team wants to reuse customer data for a new purpose. What must it check first?",
+       "options": {
+        "A": "Whether the file is large enough",
+        "B": "Whether the table has many columns",
+        "C": "Whether the new use is allowed",
+        "D": "Whether the format is XML"
+       },
+       "answer": "C",
+       "why": "Data may only be used for a clear and lawful purpose."
+      },
+      {
+       "q": "What does data governance mean?",
+       "options": {
+        "A": "Rules and roles for managing data",
+        "B": "A fast way to copy data",
+        "C": "A special type of database",
+        "D": "A tool that finds and fixes network errors"
+       },
+       "answer": "A",
+       "why": "Governance defines who is responsible and which rules apply."
+      },
+      {
+       "q": "Who is responsible for data quality?",
+       "options": {
+        "A": "Only the person who typed the last record",
+        "B": "Only the internet provider of the company",
+        "C": "Nobody, because data fixes itself over time",
+        "D": "The owner and the users together"
+       },
+       "answer": "D",
+       "why": "Quality is a shared task, with clear roles."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+     "bank": [
+      "owner",
+      "consent",
+      "legal basis",
+      "purpose",
+      "steward",
+      "format",
+      "quality"
+     ],
+     "items": [
+      {
+       "text": "The data ___ decides who may use a dataset.",
+       "answer": "owner"
+      },
+      {
+       "text": "The company needs a ___ before it uses personal data.",
+       "answer": "legal basis"
+      },
+      {
+       "text": "A customer can give ___ for a newsletter.",
+       "answer": "consent"
+      },
+      {
+       "text": "The data ___ checks every day that the records are correct.",
+       "answer": "steward"
+      },
+      {
+       "text": "Data may only be used for a clear ___.",
+       "answer": "purpose"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "Everybody in a company may copy any dataset.",
+       "answer": false,
+       "why": "Access depends on roles and rules."
+      },
+      {
+       "text": "A customer email address is personal data.",
+       "answer": true,
+       "why": "It can identify a person."
+      },
+      {
+       "text": "The GDPR is only about large companies.",
+       "answer": false,
+       "why": "It applies to organizations of every size that process personal data."
+      },
+      {
+       "text": "A clear owner makes data problems easier to solve.",
+       "answer": true,
+       "why": "Someone can decide and act."
+      },
+      {
+       "text": "Wrong data in a source is not a problem for the next system.",
+       "answer": false,
+       "why": "Errors move on to every system that uses the data."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The data owner is the person who ...",
+      "example": "The data owner is the person who approves all access requests."
+     },
+     {
+      "phrase": "In my opinion, ... is a risk because ...",
+      "example": "In my opinion, reusing old data is a risk because the purpose may be different."
+     },
+     {
+      "phrase": "An advantage of clear rules is that ...",
+      "example": "An advantage of clear rules is that everybody knows who decides."
+     },
+     {
+      "phrase": "I recommend asking ... before ...",
+      "example": "I recommend asking the data protection officer before we start."
+     }
+    ],
+    "questions": [
+     "Why is it a problem when nobody owns a dataset?",
+     "Is it better to fix data errors in the source or in the target system, and why?",
+     "When should a company ask customers for consent, and when is a contract enough?",
+     "What could happen if a team reuses data for a new purpose without asking?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a data owner and a data steward?",
+    "What counts as personal data?",
+    "How can a team improve data quality in a source?"
+   ],
+   "recap": [
+    "A data owner decides about use, and governance rules define roles.",
+    "Personal data needs a legal basis and a clear purpose.",
+    "Data quality is a shared responsibility, and errors should be fixed at the source."
+   ],
+   "topics": [
+    "Data Ownership and Governance",
+    "Evaluating Lawful Access and Permitted Use",
+    "Responsibility for Data Quality"
+   ],
+   "summary_de": "Jeder Datensatz braucht eine Eigentümerin oder einen Eigentümer, und Governance-Regeln legen Rollen fest. Personenbezogene Daten dürfen nur mit Rechtsgrundlage und für einen klaren Zweck genutzt werden. Ein typischer Stolperstein ist, Daten ohne Prüfung für einen neuen Zweck wiederzuverwenden.",
+   "track_tasks": {
+    "FISI": "Tell a colleague who must approve access to a shared network folder with customer files and why.",
+    "FIAE": "Explain in two sentences why a developer should ask the data owner before using production data for tests."
+   },
+   "related": [
+    {
+     "topic": "Data Ownership and Governance",
+     "keywords": "https://docs.google.com/document/d/14wCbEu-v1-msj8FPpOB-0vZztjdwMhqW6VJlvyaiXDQ/edit",
+     "minilesson": "https://docs.google.com/document/d/1LPpcnnTgZv622Qwb93QQveYp_H6XQNTFyK14SpM44_k/edit",
+     "questions": "https://docs.google.com/document/d/1VaifLxMPC6p-9nWpcNfRLPkAAs_D2w7iw5yhelq2Fuw/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071a0cc01c3926acb15338"
+    },
+    {
+     "topic": "Evaluating Lawful Access and Permitted Use",
+     "keywords": "https://docs.google.com/document/d/1BauJPz5yf1cEabds3HzAMYpHFa-IFNQQs5HfIZ3855I/edit",
+     "minilesson": "https://docs.google.com/document/d/1HzWNh4D7f-_3ehEjN9js1J5oX-T1e7IyjNvkZ3nHhgw/edit",
+     "questions": "https://docs.google.com/document/d/1XuZEChzhSNyl6O1WFpmcGj051UIHcsYJ4MowYCUbKLk/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071a34050f1aadd8f602b1"
+    },
+    {
+     "topic": "Responsibility for Data Quality",
+     "keywords": "https://docs.google.com/document/d/14m0q7j-XiWBJwGsXzbnNW5D2FZgs2qcc9WG2ugq-zTY/edit",
+     "minilesson": "https://docs.google.com/document/d/1pDlPRjvL-1gSN8UiBBdek0s4dEAOA8m18WnRjBqdYiM/edit",
+     "questions": "https://docs.google.com/document/d/1NpD_2Glug62KAcZ8aNMnsesa8L2V8-Bj7kvBZI_iAEA/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071a5b62d62f85b86d7370"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "Protecting Shared Data: Minimization, Access and Secure Transfer",
+   "title_de": "Geteilte Daten schützen: Minimierung, Zugriff und sichere Übertragung",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain data minimization and apply it to a simple export.",
+    "Students can describe authentication and permissions for shared data.",
+    "Students can name ways to transfer and store data securely."
+   ],
+   "explanation": [
+    "When teams share data, they share risk. The first rule is data minimization: collect, send and keep only the data that the task really needs. If a report needs the city and the order total, the export should not include the full address or the date of birth. Less data means less risk and less work.",
+    "The second rule is controlled access. Authentication checks who a user is, for example with a password and a code from a phone (multi-factor authentication). Authorization checks what the user may do after the login. A good system uses the principle of least privilege: each person gets only the permissions needed for the job. Administrators check the permission lists regularly.",
+    "The third rule is secure transfer and storage. Data in transit moves between systems, so it needs an encrypted connection, such as HTTPS or SFTP. These use TLS, a standard method that protects the connection. Data at rest is stored on a disk or in the cloud, so it needs encryption, access control and backups. Keys and passwords must never be saved in a shared file.",
+    "Example: A system administrator sends a monthly export to an external partner. She removes private columns, uploads the file by SFTP and gives the partner read access for 30 days. After that, she removes the account."
+   ],
+   "key_terms": [
+    {
+     "term": "data minimization",
+     "de": "Datenminimierung",
+     "definition": "The rule to use only the data that is really needed.",
+     "example": "Data minimization keeps the export small."
+    },
+    {
+     "term": "authentication",
+     "de": "Authentifizierung",
+     "definition": "The check of who a user is.",
+     "example": "Authentication needs a password and a code."
+    },
+    {
+     "term": "authorization",
+     "de": "Autorisierung",
+     "definition": "The check of what a user is allowed to do.",
+     "example": "Authorization lets the partner read but not change the file."
+    },
+    {
+     "term": "least privilege",
+     "de": "Prinzip der minimalen Rechte",
+     "definition": "The rule that users get only the rights they need.",
+     "example": "Least privilege limits the damage of a hacked account."
+    },
+    {
+     "term": "multi-factor authentication",
+     "de": "Mehr-Faktor-Authentifizierung",
+     "definition": "A login with two or more proofs of identity.",
+     "example": "Multi-factor authentication is now required for the portal."
+    },
+    {
+     "term": "encryption",
+     "de": "Verschlüsselung",
+     "definition": "A method that makes data unreadable without a key.",
+     "example": "Encryption protects the files on the laptop."
+    },
+    {
+     "term": "TLS",
+     "de": "TLS (Transportverschlüsselung)",
+     "definition": "A standard that protects data on a network connection.",
+     "example": "TLS protects the connection to the API."
+    },
+    {
+     "term": "data at rest",
+     "de": "ruhende Daten (gespeicherte Daten)",
+     "definition": "Data that is stored on a disk or in the cloud.",
+     "example": "We encrypt all data at rest on the file server."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "remove unnecessary data columns",
+     "de": "unnötige Datenspalten entfernen"
+    },
+    {
+     "en": "grant read-only access",
+     "de": "Lesezugriff gewähren"
+    },
+    {
+     "en": "revoke user permissions",
+     "de": "Benutzerrechte entziehen"
+    },
+    {
+     "en": "enable two-step login",
+     "de": "die Anmeldung in zwei Schritten aktivieren"
+    },
+    {
+     "en": "review access rights regularly",
+     "de": "Zugriffsrechte regelmäßig überprüfen"
+    },
+    {
+     "en": "upload a file via SFTP",
+     "de": "eine Datei per SFTP hochladen"
+    },
+    {
+     "en": "protect data in transit",
+     "de": "Daten bei der Übertragung schützen"
+    },
+    {
+     "en": "encrypt stored backups",
+     "de": "gespeicherte Backups verschlüsseln"
+    },
+    {
+     "en": "store keys separately",
+     "de": "Schlüssel getrennt aufbewahren"
+    },
+    {
+     "en": "send a secure download link",
+     "de": "einen sicheren Download-Link senden"
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator and a project manager plan a data transfer to an external partner.",
+    "lines": [
+     {
+      "speaker": "Sara",
+      "en": "The partner needs our monthly orders. Should I send the whole table?",
+      "de": "Der Partner braucht unsere monatlichen Bestellungen. Soll ich die ganze Tabelle schicken?"
+     },
+     {
+      "speaker": "Jonas",
+      "en": "No. Send only the columns that the partner needs.",
+      "de": "Nein. Schicken Sie nur die Spalten, die der Partner braucht."
+     },
+     {
+      "speaker": "Sara",
+      "en": "So I remove the customer names and addresses?",
+      "de": "Ich entferne also die Kundennamen und Adressen?"
+     },
+     {
+      "speaker": "Jonas",
+      "en": "Yes, and keep the order ID and the total.",
+      "de": "Ja, und behalten Sie die Bestell-ID und die Summe."
+     },
+     {
+      "speaker": "Sara",
+      "en": "How should I transfer the file?",
+      "de": "Wie soll ich die Datei übertragen?"
+     },
+     {
+      "speaker": "Jonas",
+      "en": "Use SFTP and give the partner read-only access for 30 days.",
+      "de": "Nutzen Sie SFTP und geben Sie dem Partner 30 Tage lang nur Lesezugriff."
+     },
+     {
+      "speaker": "Sara",
+      "en": "Understood. I will also turn on two-step login for the partner account.",
+      "de": "Verstanden. Ich aktiviere auch die Anmeldung in zwei Schritten für das Partnerkonto."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "These are sensible customer data.",
+     "right": "This is sensitive customer data.",
+     "note_de": "\"sensible\" heißt vernünftig. Für sensibel sagt man \"sensitive\". \"Data\" wird hier meist im Singular verwendet."
+    },
+    {
+     "wrong": "The data is protected for unauthorized access.",
+     "right": "The data is protected from unauthorized access.",
+     "note_de": "Nach \"protect\" folgt \"from\" oder \"against\", nicht \"for\"."
+    },
+    {
+     "wrong": "He has no rights to open the file.",
+     "right": "He does not have permission to open the file.",
+     "note_de": "\"rights\" meint oft juristische Rechte. Für Zugriffsrechte nutzt man \"permission\" oder \"access\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does data minimization mean?",
+       "options": {
+        "A": "Making every file as small as possible",
+        "B": "Collecting and sharing only the data that is needed",
+        "C": "Deleting all data after one day",
+        "D": "Copying all data to a second server"
+       },
+       "answer": "B",
+       "why": "Minimization is about the amount of data, not the file size."
+      },
+      {
+       "q": "What is the difference between authentication and authorization?",
+       "options": {
+        "A": "Authentication proves identity; authorization defines permissions",
+        "B": "Authentication encrypts files; authorization deletes them",
+        "C": "Authentication is for servers; authorization is for printers",
+        "D": "Authentication sets the price; authorization sets the format and the file size"
+       },
+       "answer": "A",
+       "why": "First the system checks the identity, then it checks the permissions."
+      },
+      {
+       "q": "Which rule follows the principle of least privilege?",
+       "options": {
+        "A": "Every user gets full administrator rights",
+        "B": "Only managers may ever read any data",
+        "C": "Each user gets only the access needed for the job",
+        "D": "All users share one common team password for easy work"
+       },
+       "answer": "C",
+       "why": "Least privilege reduces damage if an account is misused."
+      },
+      {
+       "q": "Why is multi-factor authentication safer than a password alone?",
+       "options": {
+        "A": "It makes every password much longer and harder",
+        "B": "A stolen password alone is not enough",
+        "C": "It removes the need for any user account",
+        "D": "It speeds up every large file transfer"
+       },
+       "answer": "B",
+       "why": "A second factor, such as a code on a phone, is also needed."
+      },
+      {
+       "q": "Which transfer method protects data in transit?",
+       "options": {
+        "A": "A plain FTP connection",
+        "B": "An unprotected email attachment",
+        "C": "A link without any password",
+        "D": "An SFTP or HTTPS connection"
+       },
+       "answer": "D",
+       "why": "SFTP and HTTPS encrypt the connection."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+     "bank": [
+      "encryption",
+      "authentication",
+      "permission",
+      "TLS",
+      "minimization",
+      "backup",
+      "format"
+     ],
+     "items": [
+      {
+       "text": "A password and a code are two steps of ___.",
+       "answer": "authentication"
+      },
+      {
+       "text": "The user has no ___ to open this folder.",
+       "answer": "permission"
+      },
+      {
+       "text": "We use ___ to turn readable data into unreadable code.",
+       "answer": "encryption"
+      },
+      {
+       "text": "HTTPS uses ___ to protect the connection.",
+       "answer": "TLS"
+      },
+      {
+       "text": "Data ___ means we collect only what we need.",
+       "answer": "minimization"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "Sensitive data should be sent in plain text by email.",
+       "answer": false,
+       "why": "Plain text can be read on the way."
+      },
+      {
+       "text": "Authorization decides which data a user may open.",
+       "answer": true,
+       "why": "It defines the permissions after login."
+      },
+      {
+       "text": "Encrypting stored files helps if a laptop is stolen.",
+       "answer": true,
+       "why": "The thief cannot read the data without the key."
+      },
+      {
+       "text": "A shared password for the whole team is good practice.",
+       "answer": false,
+       "why": "Nobody can see who did what, and one leak affects all."
+      },
+      {
+       "text": "Sending only the needed columns follows data minimization.",
+       "answer": true,
+       "why": "Less data means less risk."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "To protect the data, we should ...",
+      "example": "To protect the data, we should encrypt the file and use SFTP."
+     },
+     {
+      "phrase": "In my opinion, ... is necessary because ...",
+      "example": "In my opinion, two-step login is necessary because passwords can be stolen."
+     },
+     {
+      "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+      "example": "The advantage of strict access rules is safety, but the disadvantage is more work."
+     },
+     {
+      "phrase": "I strongly recommend ... for ...",
+      "example": "I strongly recommend SFTP for all transfers to external partners."
+     }
+    ],
+    "questions": [
+     "Why is it better to send less data than too much data?",
+     "What are the advantages and disadvantages of strict access rules for a team?",
+     "How can someone explain the difference between data in transit and data at rest to a beginner?",
+     "A colleague wants to share a password list by email. What should the team say?"
+    ]
+   },
+   "ai_followups": [
+    "How does multi-factor authentication work?",
+    "What is the difference between HTTPS and SFTP?",
+    "How do I decide who gets access to a dataset?"
+   ],
+   "recap": [
+    "Data minimization means sharing only the data that is needed.",
+    "Authentication checks who a user is, and authorization checks what the user may do.",
+    "Data in transit and data at rest both need protection."
+   ],
+   "topics": [
+    "Data Minimization",
+    "Authentication and Permissions for Shared Data",
+    "Secure Transfer and Storage"
+   ],
+   "summary_de": "Wer Daten teilt, sollte nur das Nötigste weitergeben und den Zugriff über Authentifizierung und Berechtigungen steuern. Übertragung und Speicherung brauchen Verschlüsselung, zum Beispiel per HTTPS oder SFTP. Ein typischer Stolperstein ist die Verwechslung von Authentifizierung und Autorisierung.",
+   "track_tasks": {
+    "FISI": "Explain to a partner company how they log in to a secure file server and which permissions they get.",
+    "FIAE": "Describe in two sentences why an API token must not be saved in the source code."
+   },
+   "related": [
+    {
+     "topic": "Data Minimization",
+     "keywords": "https://docs.google.com/document/d/1aHANqRQMHswU403uHUTO0Ck-fI91AFWfrzA4k20iwuY/edit",
+     "minilesson": "https://docs.google.com/document/d/1dsEz91wBYxb0NxSAlJkz7yt0UNPPpFT3SH0tzmxY1O8/edit",
+     "questions": "https://docs.google.com/document/d/1OAo3U0wuuOv4ogWzrn2zDNRZ2L3yoIC6tmtlY5XZbe8/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071a82987d6c3129116847"
+    },
+    {
+     "topic": "Authentication and Permissions for Shared Data",
+     "keywords": "https://docs.google.com/document/d/1E2LnNpxL80y9MNIlpsvmaNu6TxKoaKlsYWl1SUU-t5k/edit",
+     "minilesson": "https://docs.google.com/document/d/1aeQ0LfMbpeivueRKN56RL7tqmeq3mNaWrHMRQdI8DtE/edit",
+     "questions": "https://docs.google.com/document/d/1ghkR9sPkxcsi7Mpg-cct1AIdIR2bJGk22BjeK0eMfA8/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071aa99845ab5f86fe6311"
+    },
+    {
+     "topic": "Secure Transfer and Storage",
+     "keywords": "https://docs.google.com/document/d/115Z1T4RcxUVtoJiSZsINy7KwTjxLxFwmqAJ70Tp-ut4/edit",
+     "minilesson": "https://docs.google.com/document/d/1gLPlCOmoDj6sc6ZVpj41dc5uBFg15EqoSVAtqT9nMzg/edit",
+     "questions": "https://docs.google.com/document/d/11pTYh0PWj9VSRVUCsYVzgAcHJlMHIFCSoqzuADKeeSw/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071acf0314b50e356e4959"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "Mapping, Import, Export and Transformation",
+   "title_de": "Mapping, Import, Export und Transformation",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain data mapping between a source system and a target system.",
+    "Students can describe import, export and serialization in simple words.",
+    "Students can describe extraction, transformation and combination as steps of ETL."
+   ],
+   "explanation": [
+    "When a company changes or connects systems, data must move from a source system to a target system. The two systems rarely use the same field names or formats. Data mapping is a list that shows which source field goes to which target field. A mapping can also include rules, for example: \"Change the date format\" or \"Join first name and last name\".",
+    "To move data, one system exports it and another system imports it. An export writes data to a file or sends it to another program. An import reads the data and saves it in the target. Serialization turns data in memory into a format such as JSON or XML, so it can be saved or sent. The receiving system then reads the format and rebuilds the data.",
+    "Many teams use the ETL process: extract, transform, load. In the extract step, the team reads the data from the source. In the transform step, it cleans the data, changes formats and removes duplicates. It may also combine data from several sources with a join, for example customers and orders. In the load step, it writes the result into the target. Good teams test each step with a small sample first.",
+    "Example: A company moves from an old customer list to a new CRM. A technician exports the old list as CSV. The mapping shows that \"Nachname\" becomes \"last_name\". The technician removes duplicate entries, changes the date format and imports a test file with ten rows before the full import."
+   ],
+   "key_terms": [
+    {
+     "term": "data mapping",
+     "de": "Datenzuordnung (Mapping)",
+     "definition": "A plan that links source fields to target fields.",
+     "example": "The data mapping shows where each field goes."
+    },
+    {
+     "term": "source system",
+     "de": "Quellsystem",
+     "definition": "The system that provides the data.",
+     "example": "The old ERP is the source system."
+    },
+    {
+     "term": "target system",
+     "de": "Zielsystem",
+     "definition": "The system that receives the data.",
+     "example": "The new CRM is the target system."
+    },
+    {
+     "term": "field",
+     "de": "Feld",
+     "definition": "A place for one value in a record.",
+     "example": "The field \"email\" holds the email address."
+    },
+    {
+     "term": "serialization",
+     "de": "Serialisierung",
+     "definition": "The conversion of data into a format that can be saved or sent.",
+     "example": "Serialization turns the object into JSON."
+    },
+    {
+     "term": "ETL",
+     "de": "ETL (Extrahieren, Transformieren, Laden)",
+     "definition": "A process that extracts, transforms and loads data.",
+     "example": "The nightly ETL job fills the report database."
+    },
+    {
+     "term": "data cleansing",
+     "de": "Datenbereinigung",
+     "definition": "The correction or removal of wrong and duplicate data.",
+     "example": "Data cleansing removed 200 duplicate customers."
+    },
+    {
+     "term": "join",
+     "de": "Verknüpfung (Join)",
+     "definition": "A step that combines records from two sources by a shared key.",
+     "example": "A join links each order to its customer."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "map source fields to targets",
+     "de": "Quellfelder Zielfeldern zuordnen"
+    },
+    {
+     "en": "export data as CSV",
+     "de": "Daten als CSV exportieren"
+    },
+    {
+     "en": "import a test file",
+     "de": "eine Testdatei importieren"
+    },
+    {
+     "en": "serialize an object to JSON",
+     "de": "ein Objekt in JSON serialisieren"
+    },
+    {
+     "en": "extract data from a source",
+     "de": "Daten aus einer Quelle extrahieren"
+    },
+    {
+     "en": "transform the date format",
+     "de": "das Datumsformat umwandeln"
+    },
+    {
+     "en": "clean up customer records",
+     "de": "Kundendatensätze bereinigen"
+    },
+    {
+     "en": "combine data from two sources",
+     "de": "Daten aus zwei Quellen kombinieren"
+    },
+    {
+     "en": "load data into the target",
+     "de": "Daten in das Ziel laden"
+    },
+    {
+     "en": "run the import job",
+     "de": "den Importjob ausführen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A technician and a project lead prepare the move to a new CRM system.",
+    "lines": [
+     {
+      "speaker": "Anna",
+      "en": "The mapping is ready. \"Nachname\" goes to \"last_name\".",
+      "de": "Das Mapping ist fertig. \"Nachname\" wird zu \"last_name\"."
+     },
+     {
+      "speaker": "Ben",
+      "en": "What about the date of birth?",
+      "de": "Und das Geburtsdatum?"
+     },
+     {
+      "speaker": "Anna",
+      "en": "The old system uses 24.12.1990. The new one needs 1990-12-24.",
+      "de": "Das alte System nutzt 24.12.1990. Das neue braucht 1990-12-24."
+     },
+     {
+      "speaker": "Ben",
+      "en": "Then add a conversion rule. Did you remove the duplicates?",
+      "de": "Dann ergänzen Sie eine Umwandlungsregel. Haben Sie die Duplikate entfernt?"
+     },
+     {
+      "speaker": "Anna",
+      "en": "Yes, I found about 200 duplicate customers.",
+      "de": "Ja, ich habe etwa 200 doppelte Kunden gefunden."
+     },
+     {
+      "speaker": "Ben",
+      "en": "Good. Please import a test file with ten rows first.",
+      "de": "Gut. Bitte importieren Sie zuerst eine Testdatei mit zehn Zeilen."
+     },
+     {
+      "speaker": "Anna",
+      "en": "Of course. I will send you the result this afternoon.",
+      "de": "Natürlich. Ich schicke Ihnen das Ergebnis heute Nachmittag."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We must translate the file to JSON.",
+     "right": "We must convert the file to JSON.",
+     "note_de": "\"translate\" bezieht sich auf Sprachen. Für umwandeln sagt man \"convert\"."
+    },
+    {
+     "wrong": "We must delete the double records.",
+     "right": "We must delete the duplicate records.",
+     "note_de": "\"double\" heißt doppelt im Sinne von zweifach. Für Duplikate sagt man \"duplicate\"."
+    },
+    {
+     "wrong": "I will make the import tomorrow.",
+     "right": "I will run the import tomorrow.",
+     "note_de": "Einen Import \"macht\" man nicht. Man führt ihn aus: \"run\" oder \"do\" the import."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does data mapping describe?",
+       "options": {
+        "A": "Which server has the fastest disk",
+        "B": "Which user may delete a table",
+        "C": "Which source field goes to which target field",
+        "D": "Which file uses the most storage space on a disk"
+       },
+       "answer": "C",
+       "why": "A mapping links fields of the source to fields of the target."
+      },
+      {
+       "q": "What is serialization?",
+       "options": {
+        "A": "Turning data into a format that can be saved or sent",
+        "B": "Deleting all duplicate records",
+        "C": "Sorting a table by customer name",
+        "D": "Checking a password policy"
+       },
+       "answer": "A",
+       "why": "A program serializes an object, for example into JSON."
+      },
+      {
+       "q": "In the ETL process, what happens in the transform step?",
+       "options": {
+        "A": "The data is deleted from the source system",
+        "B": "The data is cleaned and converted",
+        "C": "The data is loaded into the target system",
+        "D": "The data is copied without any changes"
+       },
+       "answer": "B",
+       "why": "Transform comes between extract and load."
+      },
+      {
+       "q": "A source stores the date as 24.12.2026, but the target needs 2026-12-24. What is needed?",
+       "options": {
+        "A": "A new network cable",
+        "B": "A bigger monitor on the desk",
+        "C": "A faster network connection to the server",
+        "D": "A conversion rule in the mapping"
+       },
+       "answer": "D",
+       "why": "The mapping needs a rule that changes the date format."
+      },
+      {
+       "q": "Why does a team remove duplicate records before the import?",
+       "options": {
+        "A": "They make the file look more modern",
+        "B": "They are not allowed in any CSV file",
+        "C": "They would create wrong totals in the target",
+        "D": "They always cause a network error during import"
+       },
+       "answer": "C",
+       "why": "Duplicates can double revenue or customer counts."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+     "bank": [
+      "source",
+      "target",
+      "mapping",
+      "join",
+      "cleansing",
+      "export",
+      "field"
+     ],
+     "items": [
+      {
+       "text": "The data comes from the ___ system.",
+       "answer": "source"
+      },
+      {
+       "text": "The new CRM is the ___ system.",
+       "answer": "target"
+      },
+      {
+       "text": "The ___ table says that \"surname\" goes to \"last_name\".",
+       "answer": "mapping"
+      },
+      {
+       "text": "A ___ combines customers and orders by customer ID.",
+       "answer": "join"
+      },
+      {
+       "text": "Data ___ removes errors and duplicates.",
+       "answer": "cleansing"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "source system",
+       "right": "the system that provides the data"
+      },
+      {
+       "left": "target system",
+       "right": "the system that receives the data"
+      },
+      {
+       "left": "serialization",
+       "right": "turning data into a transferable format"
+      },
+      {
+       "left": "field",
+       "right": "one single value place in a record"
+      },
+      {
+       "left": "ETL",
+       "right": "extract, transform, load"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A mapping shows ...",
+      "example": "A mapping shows which source field goes to which target field."
+     },
+     {
+      "phrase": "In my opinion, it is important to ... before ...",
+      "example": "In my opinion, it is important to test with a small file before the full import."
+     },
+     {
+      "phrase": "The advantage of ... is that ..., but ...",
+      "example": "The advantage of automatic ETL is that it saves time, but it needs careful testing."
+     },
+     {
+      "phrase": "I would suggest ... first.",
+      "example": "I would suggest cleaning the data first."
+     }
+    ],
+    "questions": [
+     "Why do two systems often need a mapping between them?",
+     "What can go wrong if a team imports data without a test file?",
+     "Is it better to clean data in the source or during the transformation, and why?",
+     "How would someone explain ETL to a colleague who works in sales?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between import and export?",
+    "Why is serialization needed for APIs?",
+    "What is an example of a join in a business process?"
+   ],
+   "recap": [
+    "A data mapping links source fields to target fields.",
+    "Import, export and serialization move data between systems.",
+    "ETL means extract, transform and load."
+   ],
+   "topics": [
+    "Data Mapping Between Source and Target Systems",
+    "Data Import, Export, and Serialization",
+    "Data Extraction, Transformation, and Combination"
+   ],
+   "summary_de": "Ein Mapping legt fest, welches Quellfeld in welches Zielfeld geht. Daten werden exportiert, serialisiert, importiert und im ETL-Prozess bereinigt und kombiniert. Ein typischer Stolperstein sind unterschiedliche Formate, zum Beispiel beim Datum.",
+   "track_tasks": {
+    "FISI": "Explain to a customer how you export the data from the old server and import it into the new one.",
+    "FIAE": "Describe in two sentences how a program serializes an object to JSON and sends it to another service."
+   },
+   "related": [
+    {
+     "topic": "Data Mapping Between Source and Target Systems",
+     "keywords": "https://docs.google.com/document/d/1ht9oFsA19vd47NU0rkJx-Sgy_lIzJszLZSw-zqOsbF4/edit",
+     "minilesson": "https://docs.google.com/document/d/1pqcIPbmVY4V0c3EcZUGobDgAm29XfUhOrSHRmmjM470/edit",
+     "questions": "https://docs.google.com/document/d/1omHJ150-1QSi4PYYfZR6-tMkLJGeVui-QBeIznA1Uos/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071af602b761a395f0354a"
+    },
+    {
+     "topic": "Data Import, Export, and Serialization",
+     "keywords": "https://docs.google.com/document/d/182bmlEfdk0ZnuD4JGkFgwy-4dWKN4CPFWLg_iraNhNg/edit",
+     "minilesson": "https://docs.google.com/document/d/16dRM70HHgOIF3Z-GI3nW8FlCgzOAtQTyZ9ap1s1g6fI/edit",
+     "questions": "https://docs.google.com/document/d/1JNP4lDQE63-Xw1W0VdERt-bCFvpQy5sBufnqlyeNzpk/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071b1d987d6c3129121678"
+    },
+    {
+     "topic": "Data Extraction, Transformation, and Combination",
+     "keywords": "https://docs.google.com/document/d/16gmqmI2xMFDLHFvfqi0G2vE0L-q7wu84xyWOoUmJ4ME/edit",
+     "minilesson": "https://docs.google.com/document/d/1nLv_lU0KzWfdH_Kt8nLfw0-BiRTuatj91AYLXuJJbjI/edit",
+     "questions": "https://docs.google.com/document/d/1nf3kJb5pywj-ZeMzVpvKBPdmVc5NUaI162ndqFB-I6U/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071b4502b761a395f085f4"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "title": "Processing Scripts and API Requests",
+   "title_de": "Verarbeitungsskripte und API-Anfragen",
+   "minutes": 14,
+   "objectives": [
+    "Students can describe what simple Bash and Python scripts do with data files.",
+    "Students can explain the parts of an API request and an API response.",
+    "Students can read a short command or code line and say what it does."
+   ],
+   "explanation": [
+    "A script is a short program that automates a task. Bash scripts run in the Linux command line. Python scripts can do more complex work. Both can read files, filter lines and write results. Useful Bash commands are `head -n 5 orders.csv` (shows the first five lines), `wc -l orders.csv` (counts the lines) and `cut -d \",\" -f 1 orders.csv` (prints the first column). With a pipe, you can chain commands: `grep \"Graz\" orders.csv | wc -l` counts all lines with Graz.",
+    "In Python, a variable stores a value, and a loop repeats steps for every row. The module `csv` reads CSV files, and the module `json` works with JSON. For example, `json.loads(text)` converts JSON text into Python data. Beginners should test a script on a small file first and read every error message carefully.",
+    "Many systems exchange data through an API. The client sends a request to an endpoint, which is a URL. The request has an HTTP method: GET reads data, POST sends new data, PUT or PATCH changes data, and DELETE removes it. A request can also have headers, for example for the login token, and a body with JSON data. The server sends a response with a status code and, often, JSON data.",
+    "You can test an API from the command line with `curl https://api.example.com/orders`. In Python, the library requests offers `requests.get(url)`. Example: Max, a junior developer, writes a Python script. It calls the shop API every morning, reads the JSON response and counts the new orders. A colleague checks the script before it goes live."
+   ],
+   "key_terms": [
+    {
+     "term": "script",
+     "de": "Skript",
+     "definition": "A short program that automates a task.",
+     "example": "The script copies the export file every night."
+    },
+    {
+     "term": "variable",
+     "de": "Variable",
+     "definition": "A named place that stores a value in a program.",
+     "example": "The variable file_name holds the name of the CSV file."
+    },
+    {
+     "term": "loop",
+     "de": "Schleife",
+     "definition": "A structure that repeats steps for many items.",
+     "example": "The loop reads each row of the file."
+    },
+    {
+     "term": "pipe",
+     "de": "Pipe (Verkettung von Befehlen)",
+     "definition": "A Bash symbol that sends the output of one command to the next.",
+     "example": "With a pipe, grep passes its result to wc."
+    },
+    {
+     "term": "request",
+     "de": "Anfrage (Request)",
+     "definition": "A message in which a client asks a server for something.",
+     "example": "The request asks for all orders from today."
+    },
+    {
+     "term": "response",
+     "de": "Antwort (Response)",
+     "definition": "The message that a server sends back to the client.",
+     "example": "The response contains the status code and the data."
+    },
+    {
+     "term": "endpoint",
+     "de": "Endpunkt",
+     "definition": "The URL that an API offers for a certain function.",
+     "example": "The endpoint /orders returns all orders."
+    },
+    {
+     "term": "HTTP method",
+     "de": "HTTP-Methode",
+     "definition": "A word such as GET or POST that tells the server what to do.",
+     "example": "The HTTP method POST creates a new customer."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "write a short script",
+     "de": "ein kurzes Skript schreiben"
+    },
+    {
+     "en": "run a Bash script",
+     "de": "ein Bash-Skript ausführen"
+    },
+    {
+     "en": "count lines in a file",
+     "de": "Zeilen in einer Datei zählen"
+    },
+    {
+     "en": "filter lines with grep",
+     "de": "Zeilen mit grep filtern"
+    },
+    {
+     "en": "loop through all rows",
+     "de": "alle Zeilen durchlaufen"
+    },
+    {
+     "en": "set a variable",
+     "de": "eine Variable setzen"
+    },
+    {
+     "en": "send a GET request",
+     "de": "eine GET-Anfrage senden"
+    },
+    {
+     "en": "call the API endpoint",
+     "de": "den API-Endpunkt aufrufen"
+    },
+    {
+     "en": "read the JSON response",
+     "de": "die JSON-Antwort lesen"
+    },
+    {
+     "en": "add an authorization header",
+     "de": "einen Authorization-Header hinzufügen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A junior developer shows a colleague a small script for daily order data.",
+    "lines": [
+     {
+      "speaker": "Max",
+      "en": "I wrote a small Python script for the daily orders.",
+      "de": "Ich habe ein kleines Python-Skript für die täglichen Bestellungen geschrieben."
+     },
+     {
+      "speaker": "Eva",
+      "en": "What does it do?",
+      "de": "Was macht es?"
+     },
+     {
+      "speaker": "Max",
+      "en": "It sends a GET request to the shop API and reads the JSON response.",
+      "de": "Es sendet eine GET-Anfrage an die Shop-API und liest die JSON-Antwort."
+     },
+     {
+      "speaker": "Eva",
+      "en": "And then?",
+      "de": "Und dann?"
+     },
+     {
+      "speaker": "Max",
+      "en": "A loop goes through all orders and counts the new ones.",
+      "de": "Eine Schleife geht alle Bestellungen durch und zählt die neuen."
+     },
+     {
+      "speaker": "Eva",
+      "en": "Did you test it on a small file first?",
+      "de": "Haben Sie es zuerst mit einer kleinen Datei getestet?"
+     },
+     {
+      "speaker": "Max",
+      "en": "Yes, I did. Could you check the code before I use it every morning?",
+      "de": "Ja. Könnten Sie den Code prüfen, bevor ich ihn jeden Morgen nutze?"
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The script runs since two hours.",
+     "right": "The script has been running for two hours.",
+     "note_de": "Bei einer Zeitspanne bis jetzt nutzt man die Verlaufsform des Present Perfect mit \"for\", nicht \"since\" mit dem Präsens."
+    },
+    {
+     "wrong": "The script shows always an error.",
+     "right": "The script always shows an error.",
+     "note_de": "Im Englischen steht \"always\" meist vor dem Vollverb, nicht dahinter."
+    },
+    {
+     "wrong": "I will make a script for the import.",
+     "right": "I will write a script for the import.",
+     "note_de": "Ein Skript \"macht\" man nicht. Man schreibt es: \"write a script\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does the command `wc -l orders.csv` do?",
+       "options": {
+        "A": "It deletes the first line of the file",
+        "B": "It counts the lines in the file",
+        "C": "It shows only the first five lines",
+        "D": "It sorts the file by customer name"
+       },
+       "answer": "B",
+       "why": "The option -l tells wc to count lines."
+      },
+      {
+       "q": "Which HTTP method is normally used to read data?",
+       "options": {
+        "A": "GET",
+        "B": "POST",
+        "C": "PUT",
+        "D": "DELETE"
+       },
+       "answer": "A",
+       "why": "GET requests data. POST usually creates data."
+      },
+      {
+       "q": "What does a pipe (|) do in Bash?",
+       "options": {
+        "A": "It saves the output as a PDF file",
+        "B": "It stops the script after an error",
+        "C": "It copies a file to a server",
+        "D": "It passes the output of one command to the next"
+       },
+       "answer": "D",
+       "why": "With a pipe, the result of the first command becomes the input of the second."
+      },
+      {
+       "q": "In Python, what does `json.loads(text)` do?",
+       "options": {
+        "A": "It sends JSON text to a server",
+        "B": "It encrypts the JSON text with a key",
+        "C": "It converts JSON text into Python data",
+        "D": "It deletes the original JSON file from the disk"
+       },
+       "answer": "C",
+       "why": "The function reads a JSON string and builds Python objects."
+      },
+      {
+       "q": "What is an API endpoint?",
+       "options": {
+        "A": "The last line of a Bash script",
+        "B": "The password of an API user",
+        "C": "The error message of a server",
+        "D": "A URL that an API offers"
+       },
+       "answer": "D",
+       "why": "A client calls the endpoint to get or send data."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+     "bank": [
+      "script",
+      "variable",
+      "loop",
+      "pipe",
+      "request",
+      "response",
+      "endpoint"
+     ],
+     "items": [
+      {
+       "text": "A ___ repeats the same steps for every row.",
+       "answer": "loop"
+      },
+      {
+       "text": "The client sends a ___ to the server.",
+       "answer": "request"
+      },
+      {
+       "text": "The server answers with a ___ that contains the data.",
+       "answer": "response"
+      },
+      {
+       "text": "A ___ stores a value, for example a file name.",
+       "answer": "variable"
+      },
+      {
+       "text": "The ___ is the URL that the client calls.",
+       "answer": "endpoint"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps of an API call in the correct order.",
+     "steps_in_order": [
+      "The script builds the request with the endpoint and the method.",
+      "The script sends the request to the server.",
+      "The server processes the request.",
+      "The server sends back a response with a status code.",
+      "The script reads the data in the response."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "This command ...",
+      "example": "This command counts all lines in the file."
+     },
+     {
+      "phrase": "In my opinion, ... is easier than ... for ...",
+      "example": "In my opinion, Python is easier than Bash for complex data tasks."
+     },
+     {
+      "phrase": "One advantage of a script is that ..., but ...",
+      "example": "One advantage of a script is that it saves time, but it needs testing."
+     },
+     {
+      "phrase": "I recommend testing ... with ... first.",
+      "example": "I recommend testing the script with a small file first."
+     }
+    ],
+    "questions": [
+     "Why is it useful to automate a data task with a script?",
+     "When is Bash enough, and when is Python the better tool?",
+     "What can go wrong when someone runs a new script on real production data?",
+     "How would someone explain request and response to a beginner?"
+    ]
+   },
+   "ai_followups": [
+    "What do `grep` and `cut` do in Bash?",
+    "How do I read a CSV file in Python?",
+    "What are the parts of an HTTP request?"
+   ],
+   "recap": [
+    "Scripts automate repeated data tasks in Bash or Python.",
+    "An API request has an endpoint, a method and sometimes headers and a body.",
+    "The server answers with a response that has a status code and often data."
+   ],
+   "topics": [
+    "Basic Bash or Python Processing Scripts",
+    "API Requests and Responses"
+   ],
+   "summary_de": "Mit kurzen Bash- oder Python-Skripten lassen sich Datenaufgaben automatisieren. Eine API-Anfrage besteht aus Endpunkt, HTTP-Methode und oft Header und Body, die Antwort liefert einen Statuscode und meist Daten. Ein typischer Stolperstein ist, ein neues Skript gleich an echten Daten zu testen.",
+   "track_tasks": {
+    "FISI": "Explain to a colleague what a short Bash command with grep and a pipe does to a log file.",
+    "FIAE": "Describe in two sentences how a Python script sends a GET request and reads the JSON response."
+   },
+   "related": [
+    {
+     "topic": "Basic Bash or Python Processing Scripts",
+     "keywords": "https://docs.google.com/document/d/1OVdPoXlc39dhah1voCjWzcltfhfz2QA8wFc6focAdiE/edit",
+     "minilesson": "https://docs.google.com/document/d/1Nvp1_76RHuzqIwdy1nUM96kmHvgNKPLolpC8cckI5WU/edit",
+     "questions": "https://docs.google.com/document/d/1Jip0D5En4oqA_E57tBdmjV7bNXK3bV5_KLzXMOU-m2g/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071b6d23a22eb4eee111ba"
+    },
+    {
+     "topic": "API Requests and Responses",
+     "keywords": "https://docs.google.com/document/d/1yI49t5IMydREkrVG83izICMOe8Fi4qecOkZ-bnfMVJU/edit",
+     "minilesson": "https://docs.google.com/document/d/1wJZCiCGT1WiE4WBin3R1FQG9_GqEgtSg9OXFcjioGNw/edit",
+     "questions": "https://docs.google.com/document/d/17MYFSh0OPXVImRCuC34pBpHLMLuA5PSVEDqRIOCMCuM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071b93bb6d6ca5fe7f1c20"
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "title": "API Errors and Data Transmission",
+   "title_de": "API-Fehler und Datenübertragung",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain common HTTP status codes and what to do next.",
+    "Students can describe simple error handling for an API call.",
+    "Students can explain how data moves between systems and what a protocol is."
+   ],
+   "explanation": [
+    "Every API response has a status code. Codes that begin with 2 mean success, for example 200 OK. Codes that begin with 4 mean a client error: the request has a problem. Common examples are 400 Bad Request, 401 Unauthorized (login missing or invalid), 403 Forbidden (no permission), 404 Not Found and 429 Too Many Requests. Codes that begin with 5 mean a server error, for example 500 Internal Server Error or 503 Service Unavailable.",
+    "A good script checks the status code before it uses the data. For 401, it checks the token or the login. For 404, it checks the URL. For 429, the script waits, because the API has a rate limit. For 500 or 503, the script can retry after a pause, but not endlessly. It also sets a timeout, so it does not wait forever. The script writes every error to a log and, after several failed tries, sends an alert to the administrator.",
+    "Systems send data with a protocol, which is a set of rules. APIs usually use HTTPS, and file transfers often use SFTP. A message has a header with information about the message and a payload with the actual data. Network latency, which is the delay, and the size of the payload decide how long a transfer takes. Large files can be compressed or sent in smaller parts.",
+    "Example: A nightly script gets a 429 response from a partner API. It waits 60 seconds and tries again. After three failed tries, it writes the error to the log and sends an email to the system administrator. The next morning, the team sees the problem and asks the partner about the rate limit."
+   ],
+   "key_terms": [
+    {
+     "term": "status code",
+     "de": "Statuscode",
+     "definition": "A number in a response that shows if a request worked.",
+     "example": "The status code 200 means that everything is fine."
+    },
+    {
+     "term": "client error",
+     "de": "Client-Fehler",
+     "definition": "An error that is caused by the request, shown by a 4xx code.",
+     "example": "A wrong URL causes a client error."
+    },
+    {
+     "term": "server error",
+     "de": "Serverfehler",
+     "definition": "An error on the server side, shown by a 5xx code.",
+     "example": "The server error 503 means that the service is not available."
+    },
+    {
+     "term": "retry",
+     "de": "Wiederholungsversuch",
+     "definition": "A new attempt to send a failed request.",
+     "example": "The script makes a retry after 60 seconds."
+    },
+    {
+     "term": "timeout",
+     "de": "Zeitüberschreitung (Timeout)",
+     "definition": "The maximum time that a program waits for a reply.",
+     "example": "A timeout of 30 seconds stops the call."
+    },
+    {
+     "term": "rate limit",
+     "de": "Ratenbegrenzung (Rate-Limit)",
+     "definition": "The maximum number of requests that an API allows in a period.",
+     "example": "The rate limit is 100 requests per minute."
+    },
+    {
+     "term": "protocol",
+     "de": "Protokoll",
+     "definition": "A set of rules for exchanging data.",
+     "example": "HTTPS is a protocol for secure web traffic."
+    },
+    {
+     "term": "payload",
+     "de": "Nutzdaten (Payload)",
+     "definition": "The actual data in a message, without the header.",
+     "example": "The payload is a JSON list of orders."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "check the status code",
+     "de": "den Statuscode prüfen"
+    },
+    {
+     "en": "handle a 404 error",
+     "de": "einen 404-Fehler behandeln"
+    },
+    {
+     "en": "renew an expired token",
+     "de": "ein abgelaufenes Token erneuern"
+    },
+    {
+     "en": "retry a failed request",
+     "de": "eine fehlgeschlagene Anfrage wiederholen"
+    },
+    {
+     "en": "set a request timeout",
+     "de": "ein Anfrage-Timeout festlegen"
+    },
+    {
+     "en": "respect the rate limit",
+     "de": "das Rate-Limit einhalten"
+    },
+    {
+     "en": "write errors to a log",
+     "de": "Fehler in ein Protokoll schreiben"
+    },
+    {
+     "en": "choose a transfer protocol",
+     "de": "ein Übertragungsprotokoll wählen"
+    },
+    {
+     "en": "send the JSON payload",
+     "de": "die JSON-Nutzdaten senden"
+    },
+    {
+     "en": "reduce network latency",
+     "de": "die Netzwerklatenz verringern"
+    }
+   ],
+   "dialogue": {
+    "setting": "An administrator and a developer look at a failed nightly data transfer.",
+    "lines": [
+     {
+      "speaker": "Kai",
+      "en": "The nightly transfer failed. The log shows a 429 error.",
+      "de": "Die nächtliche Übertragung ist fehlgeschlagen. Das Protokoll zeigt einen 429-Fehler."
+     },
+     {
+      "speaker": "Lisa",
+      "en": "That means too many requests. We reached the rate limit.",
+      "de": "Das bedeutet zu viele Anfragen. Wir haben das Rate-Limit erreicht."
+     },
+     {
+      "speaker": "Kai",
+      "en": "Does the script try again?",
+      "de": "Versucht das Skript es noch einmal?"
+     },
+     {
+      "speaker": "Lisa",
+      "en": "Not yet. It stops at the first error.",
+      "de": "Noch nicht. Es bricht beim ersten Fehler ab."
+     },
+     {
+      "speaker": "Kai",
+      "en": "Then please add a retry with a 60-second pause and a timeout.",
+      "de": "Dann ergänzen Sie bitte einen Wiederholungsversuch mit 60 Sekunden Pause und ein Timeout."
+     },
+     {
+      "speaker": "Lisa",
+      "en": "And after three failed tries?",
+      "de": "Und nach drei fehlgeschlagenen Versuchen?"
+     },
+     {
+      "speaker": "Kai",
+      "en": "Write the error to the log and send an email to the administrator.",
+      "de": "Schreiben Sie den Fehler ins Protokoll und senden Sie eine E-Mail an den Administrator."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "Eventually the server is overloaded.",
+     "right": "Possibly the server is overloaded.",
+     "note_de": "\"eventually\" heißt schließlich. Für eventuell sagt man \"possibly\" oder \"maybe\"."
+    },
+    {
+     "wrong": "In the moment the API is not available.",
+     "right": "At the moment the API is not available.",
+     "note_de": "\"at the moment\" heißt im Moment. \"In the moment\" ist falsch."
+    },
+    {
+     "wrong": "We must wait to the response.",
+     "right": "We must wait for the response.",
+     "note_de": "Nach \"wait\" folgt \"for\", wenn man auf etwas wartet."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does the status code 404 mean?",
+       "options": {
+        "A": "The requested resource was not found",
+        "B": "The server crashed during the request",
+        "C": "The password was entered too often",
+        "D": "The data was sent successfully"
+       },
+       "answer": "A",
+       "why": "404 Not Found means that the URL points to nothing."
+      },
+      {
+       "q": "Which code usually means that login data is missing or invalid?",
+       "options": {
+        "A": "403",
+        "B": "401",
+        "C": "404",
+        "D": "500"
+       },
+       "answer": "B",
+       "why": "401 Unauthorized means that authentication failed."
+      },
+      {
+       "q": "A script receives status code 429. What is the best reaction?",
+       "options": {
+        "A": "Wait and then try again more slowly",
+        "B": "Send the same request ten times faster",
+        "C": "Delete the API token and log in again",
+        "D": "Change the file format from JSON to XML"
+       },
+       "answer": "A",
+       "why": "429 means too many requests, so the client must slow down."
+      },
+      {
+       "q": "Why should a script set a timeout?",
+       "options": {
+        "A": "It receives encrypted data from the server",
+        "B": "It sorts the data by date automatically",
+        "C": "It does not wait forever for a reply",
+        "D": "It always gets the status code 200"
+       },
+       "answer": "C",
+       "why": "A timeout ends the wait after a fixed time."
+      },
+      {
+       "q": "What does the payload of a message contain?",
+       "options": {
+        "A": "Only the error code of the server",
+        "B": "The actual data that is sent",
+        "C": "The log file of the client",
+        "D": "The address of the router"
+       },
+       "answer": "B",
+       "why": "Headers describe the message, and the payload is the content."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each status code with its meaning.",
+     "pairs": [
+      {
+       "left": "200",
+       "right": "request successful"
+      },
+      {
+       "left": "401",
+       "right": "login missing or invalid"
+      },
+      {
+       "left": "403",
+       "right": "access not allowed for this user"
+      },
+      {
+       "left": "404",
+       "right": "resource not found"
+      },
+      {
+       "left": "503",
+       "right": "server temporarily unavailable"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide: true or false?",
+     "items": [
+      {
+       "text": "A 5xx code means that the problem is probably on the server side.",
+       "answer": true,
+       "why": "5xx codes are server errors."
+      },
+      {
+       "text": "A script should retry a failed request again and again without a pause.",
+       "answer": false,
+       "why": "Too many fast retries can overload the server."
+      },
+      {
+       "text": "Status code 200 means that the request was successful.",
+       "answer": true,
+       "why": "200 OK is the normal success code."
+      },
+      {
+       "text": "A 403 error means the user is logged in but has no permission.",
+       "answer": true,
+       "why": "The server knows the user, but refuses access."
+      },
+      {
+       "text": "Plain HTTP encrypts all data by default.",
+       "answer": false,
+       "why": "Only HTTPS uses encryption."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The status code ... means that ...",
+      "example": "The status code 401 means that the login is missing or wrong."
+     },
+     {
+      "phrase": "In my opinion, a script should ... when ...",
+      "example": "In my opinion, a script should wait and retry when the server is busy."
+     },
+     {
+      "phrase": "One advantage of ... is ..., but one disadvantage is ...",
+      "example": "One advantage of retries is fewer failures, but one disadvantage is a longer runtime."
+     },
+     {
+      "phrase": "I would recommend ... in case of ...",
+      "example": "I would recommend writing a log entry in case of an error."
+     }
+    ],
+    "questions": [
+     "Why is it important to read the status code before using the data?",
+     "What are the advantages and disadvantages of automatic retries?",
+     "How would someone explain the difference between a 4xx and a 5xx error to a customer?",
+     "What should a team do when a partner API is often unavailable?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between 401 and 403?",
+    "How do I choose a good retry strategy?",
+    "Why is HTTPS safer than HTTP?"
+   ],
+   "recap": [
+    "Status codes show if a request worked: 2xx success, 4xx client error, 5xx server error.",
+    "A good script checks codes, sets a timeout, retries carefully and writes a log.",
+    "Systems send data with a protocol, and the payload is the actual content."
+   ],
+   "topics": [
+    "API Error Handling and HTTP Status Codes",
+    "Data Transmission Between Systems"
+   ],
+   "summary_de": "HTTP-Statuscodes zeigen, ob eine Anfrage erfolgreich war: 2xx steht für Erfolg, 4xx für Client-Fehler und 5xx für Serverfehler. Ein gutes Skript prüft den Code, nutzt Timeout und Wiederholungsversuche und schreibt ein Protokoll. Ein typischer Stolperstein ist die Verwechslung von 401 und 403.",
+   "track_tasks": {
+    "FISI": "Tell a customer in simple words why an automatic file transfer failed with a server error and what the team will do next.",
+    "FIAE": "Explain in two sentences how a script should react to the status codes 429 and 500."
+   },
+   "related": [
+    {
+     "topic": "API Error Handling and HTTP Status Codes",
+     "keywords": "https://docs.google.com/document/d/1DNwpc9fwbk74RoHjuxAPbxSYOdUga3PIn2pN-HNRZtU/edit",
+     "minilesson": "https://docs.google.com/document/d/1NaSoLyUjpzRz7F3OMg7RHFwqRVujUnz4feRiPjZ7Q2Q/edit",
+     "questions": "https://docs.google.com/document/d/1wMXyqKJh5ac-UT68OWj9Cw8PMKxM6OHA9muRjq8bosM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071bbac01c3926acb31b82"
+    },
+    {
+     "topic": "Data Transmission Between Systems",
+     "keywords": "https://docs.google.com/document/d/1_Ruodi3j-IN1R7zjxJ5A-8Ra3-qcx7ITUYay9VB8ug8/edit",
+     "minilesson": "https://docs.google.com/document/d/1tzonjT9xaZk97Hh6DnS8ROwZKzj1z7VZAGrCKLTqbfw/edit",
+     "questions": "https://docs.google.com/document/d/114uI8jZvhsYKXOa6Bk9g9wSt1PMJ-Z4_tHNIK9V_GJI/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071be1bb6d6ca5fe7f6670"
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "title": "Synchronization, Migration and Teamwork with Version Control",
+   "title_de": "Synchronisation, Migration und Teamarbeit mit Versionskontrolle",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain the difference between synchronization and migration.",
+    "Students can name the main steps of a safe data migration.",
+    "Students can describe commits, branches and merges in simple words."
+   ],
+   "explanation": [
+    "Synchronization keeps data the same in two or more systems. In one-way sync, changes go from the source to the target. In two-way sync, changes can go in both directions. A conflict happens when the same record is changed in two places. The team then needs a rule, for example \"the newest change wins\", or a person decides. An incremental update sends only the changes since the last run. A full copy sends everything and takes longer.",
+    "Data migration moves data permanently from an old system to a new one. A safe migration has clear steps: plan, back up, test with sample data, move the data in a planned time window, check the result and switch off the old system. The date of the final switch is called the cutover. A rollback plan describes how to go back if something fails. Migrations often take place at the weekend, so fewer users are affected.",
+    "Teams also work together on integration scripts and configuration files. They use version control, for example Git. A commit saves a snapshot of the changes with a short message, for example `git commit -m \"Add order mapping\"`. The command `git status` shows the current state, and `git log` shows the history. A branch is a separate line of work. A merge combines two branches. Before a merge, a colleague often reviews the changes in a pull request. Passwords and tokens never belong in a repository.",
+    "Example: Two administrators change the same customer record in two systems. The sync tool reports a conflict. The team decides that the CRM is the leading system, and the conflict is solved. Afterwards, a developer fixes the sync rule on a new branch, and a colleague reviews it."
+   ],
+   "key_terms": [
+    {
+     "term": "synchronization",
+     "de": "Synchronisation",
+     "definition": "The process of keeping data the same in several systems.",
+     "example": "The synchronization runs every night."
+    },
+    {
+     "term": "data migration",
+     "de": "Datenmigration",
+     "definition": "The permanent move of data to a new system.",
+     "example": "The data migration to the new ERP takes one weekend."
+    },
+    {
+     "term": "conflict",
+     "de": "Konflikt",
+     "definition": "A situation where one record was changed in two places.",
+     "example": "The tool reports a conflict for customer 4711."
+    },
+    {
+     "term": "incremental update",
+     "de": "inkrementelle Aktualisierung",
+     "definition": "An update that sends only the changes since the last run.",
+     "example": "An incremental update needs only a few minutes."
+    },
+    {
+     "term": "rollback",
+     "de": "Rollback (Zurücksetzen)",
+     "definition": "A return to an earlier, working state.",
+     "example": "After the failed import, the team started a rollback."
+    },
+    {
+     "term": "version control",
+     "de": "Versionskontrolle",
+     "definition": "A system that saves the history of changes to files.",
+     "example": "Version control shows who changed the mapping."
+    },
+    {
+     "term": "commit",
+     "de": "Commit (gespeicherter Änderungsstand)",
+     "definition": "A saved snapshot of changes with a message.",
+     "example": "Each commit has a short, clear message."
+    },
+    {
+     "term": "branch",
+     "de": "Branch (Entwicklungszweig)",
+     "definition": "A separate line of work in a repository.",
+     "example": "I created a branch for the new mapping."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "synchronize two databases",
+     "de": "zwei Datenbanken synchronisieren"
+    },
+    {
+     "en": "resolve a data conflict",
+     "de": "einen Datenkonflikt lösen"
+    },
+    {
+     "en": "run an incremental update",
+     "de": "eine inkrementelle Aktualisierung ausführen"
+    },
+    {
+     "en": "plan the cutover date",
+     "de": "den Umstellungstermin planen"
+    },
+    {
+     "en": "run a test migration",
+     "de": "eine Testmigration durchführen"
+    },
+    {
+     "en": "prepare a rollback plan",
+     "de": "einen Rollback-Plan vorbereiten"
+    },
+    {
+     "en": "back up the old system",
+     "de": "das Altsystem sichern"
+    },
+    {
+     "en": "commit the changes",
+     "de": "die Änderungen committen"
+    },
+    {
+     "en": "create a new branch",
+     "de": "einen neuen Branch anlegen"
+    },
+    {
+     "en": "review a pull request",
+     "de": "eine Pull-Request prüfen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A project lead and an administrator plan the migration to a new ERP system.",
+    "lines": [
+     {
+      "speaker": "Hanna",
+      "en": "When do we move the data to the new ERP?",
+      "de": "Wann ziehen wir die Daten ins neue ERP um?"
+     },
+     {
+      "speaker": "Ivo",
+      "en": "I suggest next weekend. Fewer users work then.",
+      "de": "Ich schlage das nächste Wochenende vor. Dann arbeiten weniger Nutzer."
+     },
+     {
+      "speaker": "Hanna",
+      "en": "Did we run a test migration?",
+      "de": "Haben wir eine Testmigration durchgeführt?"
+     },
+     {
+      "speaker": "Ivo",
+      "en": "Yes. It worked with the sample data, and I made a backup of the old system.",
+      "de": "Ja. Sie hat mit den Beispieldaten funktioniert, und ich habe das Altsystem gesichert."
+     },
+     {
+      "speaker": "Hanna",
+      "en": "What if something fails on Saturday?",
+      "de": "Und wenn am Samstag etwas schiefgeht?"
+     },
+     {
+      "speaker": "Ivo",
+      "en": "We have a rollback plan. We can return to the old system in two hours.",
+      "de": "Wir haben einen Rollback-Plan. Wir können in zwei Stunden zum Altsystem zurückkehren."
+     },
+     {
+      "speaker": "Hanna",
+      "en": "Good. Please push the final script to the repository, and I will review it.",
+      "de": "Gut. Bitte laden Sie das finale Skript ins Repository hoch, dann prüfe ich es."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "We must finish the migration until Friday.",
+     "right": "We must finish the migration by Friday.",
+     "note_de": "Für eine Frist (bis spätestens) sagt man \"by\". \"until\" beschreibt eine Dauer."
+    },
+    {
+     "wrong": "Please take a look to the branch.",
+     "right": "Please take a look at the branch.",
+     "note_de": "Die feste Wendung heißt \"take a look at\"."
+    },
+    {
+     "wrong": "The migration will be done in the weekend.",
+     "right": "The migration will be done on the weekend.",
+     "note_de": "Im amerikanischen Englisch sagt man \"on the weekend\", nicht \"in the weekend\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is the difference between one-way and two-way synchronization?",
+       "options": {
+        "A": "In one-way sync, the target changes the source",
+        "B": "One-way sync works only with XML files",
+        "C": "Two-way sync never needs any rules",
+        "D": "In two-way sync, changes go in both directions"
+       },
+       "answer": "D",
+       "why": "One-way sync copies changes in one direction only."
+      },
+      {
+       "q": "What does an incremental update send?",
+       "options": {
+        "A": "A complete copy of all data every time",
+        "B": "Only the passwords of all users",
+        "C": "The old and the new schema together",
+        "D": "Only the changes since the last run"
+       },
+       "answer": "D",
+       "why": "Incremental updates save time because they send less data."
+      },
+      {
+       "q": "Why does a team prepare a rollback plan?",
+       "options": {
+        "A": "The migration runs twice as fast",
+        "B": "It can go back if the migration fails",
+        "C": "The old system is deleted at once",
+        "D": "The users do not need a login any more"
+       },
+       "answer": "B",
+       "why": "A rollback returns the systems to the earlier state."
+      },
+      {
+       "q": "What is a Git branch?",
+       "options": {
+        "A": "A backup of the server hardware",
+        "B": "A password for the repository",
+        "C": "A separate line of work in a project",
+        "D": "A special kind of table in a relational database"
+       },
+       "answer": "C",
+       "why": "Developers use branches to work without disturbing the main version."
+      },
+      {
+       "q": "What does `git commit -m \"Add order mapping\"` do?",
+       "options": {
+        "A": "It saves a snapshot with a message",
+        "B": "It deletes the order mapping file",
+        "C": "It sends the mapping to the customer",
+        "D": "It downloads new data from an API"
+       },
+       "answer": "A",
+       "why": "A commit records the current changes in the history."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "commit",
+       "right": "a saved snapshot with a message"
+      },
+      {
+       "left": "branch",
+       "right": "a separate line of work"
+      },
+      {
+       "left": "merge",
+       "right": "to combine the changes of two branches"
+      },
+      {
+       "left": "conflict",
+       "right": "the same record changed in two places"
+      },
+      {
+       "left": "rollback",
+       "right": "a return to the earlier state"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps of a data migration in the correct order.",
+     "steps_in_order": [
+      "The team plans the migration and makes a backup.",
+      "The team tests the migration with sample data.",
+      "The team moves the data in the planned time window.",
+      "The team checks the data in the new system.",
+      "The team switches off the old system."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Synchronization means that ...",
+      "example": "Synchronization means that both systems have the same data."
+     },
+     {
+      "phrase": "In my opinion, ... is safer than ...",
+      "example": "In my opinion, a test migration is safer than a direct move."
+     },
+     {
+      "phrase": "The advantage of ... is ..., but ... can be a problem.",
+      "example": "The advantage of two-way sync is flexibility, but conflicts can be a problem."
+     },
+     {
+      "phrase": "I recommend ... before we ...",
+      "example": "I recommend a rollback plan before we start the migration."
+     }
+    ],
+    "questions": [
+     "Why is a backup so important before a migration?",
+     "What are the advantages and disadvantages of two-way synchronization?",
+     "Should a team migrate at the weekend or at night, and why?",
+     "How does version control help a team that works on the same script?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between sync and migration?",
+    "How do I solve a Git merge conflict?",
+    "What belongs in a good rollback plan?"
+   ],
+   "recap": [
+    "Synchronization keeps systems the same, and migration moves data to a new system.",
+    "A safe migration needs a plan, a backup, tests and a rollback plan.",
+    "Version control with commits and branches supports teamwork."
+   ],
+   "topics": [
+    "Data Synchronization and Migration Fundamentals",
+    "Collaborative Data Integration and Version Control"
+   ],
+   "summary_de": "Synchronisation hält mehrere Systeme auf demselben Stand, Migration verlegt Daten dauerhaft in ein neues System. Eine sichere Migration braucht Backup, Tests und einen Rollback-Plan, und Teams arbeiten mit Git, Commits und Branches. Ein typischer Stolperstein sind Konflikte, wenn ein Datensatz an zwei Stellen geändert wurde.",
+   "track_tasks": {
+    "FISI": "Explain to a manager why the team needs a backup and a rollback plan before the weekend migration.",
+    "FIAE": "Describe in two sentences how a developer uses a branch and a pull request to change an integration script."
+   },
+   "related": [
+    {
+     "topic": "Data Synchronization and Migration Fundamentals",
+     "keywords": "https://docs.google.com/document/d/1-gtK5WGN_sSNO4A8-TJnsFB6mgQIhYsh0Gvb1Dc5BpQ/edit",
+     "minilesson": "https://docs.google.com/document/d/1kk1zoXpu6dyzniqjl5FDSi5B_V8LpAqCt62p9FpJdvE/edit",
+     "questions": "https://docs.google.com/document/d/1QxJFncEcR5NTNZIKBiuNzSo02uSYZOgI33NZ9YuY1lg/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071c08c01c3926acb3930c"
+    },
+    {
+     "topic": "Collaborative Data Integration and Version Control",
+     "keywords": "https://docs.google.com/document/d/1oYFxuftoW-W8pcDJ5Ipb1IPVvTKL4c4hEDOsLNCZ4Go/edit",
+     "minilesson": "https://docs.google.com/document/d/14Kfa0z_y1-XfJ2hHk0kQNIOJNXqbCz1b-doHroBAZfo/edit",
+     "questions": "https://docs.google.com/document/d/1Lp3Pp5DVVJAf6Oy1Un8kU4BcxwYeG0Mb3MxTGQcUr38/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071c2fcb2fbb810e62b11f"
+    }
+   ]
+  },
+  {
+   "id": "L9",
+   "title": "Consistency, Integration Testing and Documentation",
+   "title_de": "Konsistenz, Integrationstests und Dokumentation",
+   "minutes": 13,
+   "objectives": [
+    "Students can explain consistency, validation and interoperability.",
+    "Students can describe the steps of a simple integration test.",
+    "Students can name the content of a data flow diagram and of interface documentation."
+   ],
+   "explanation": [
+    "Consistent data has no contradictions, inside a system or between systems. The same customer has the same address everywhere, and the totals add up. Validation checks data against rules, for example: a required field is not empty, a date has the right format, and an age is not negative. Interoperability means that different systems can work together, because they use common formats and standards, such as JSON, XML, CSV, UTF-8 and HTTP.",
+    "An integration test checks if connected systems exchange data correctly. The team uses test data, not real customer data. It sends known records through the process, compares the number of records in the source and in the target, and checks some important fields. For files, a checksum helps. The command `sha256sum export.csv` shows a checksum. If the checksum is the same before and after the transfer, the file did not change.",
+    "Good documentation makes the process clear for other people. A data flow diagram shows the source, the steps, the target and the direction of the data. Interface documentation describes the endpoints, the formats, the fields, the error codes, the owner and the update schedule. A changelog lists changes from version to version. The team must keep the documents current. Old documentation is worse than no documentation, because it misleads people.",
+    "Example: A technician tests a new order interface. She sends 50 test orders and finds only 48 in the target. The log shows two rejected records with an invalid date. She corrects the mapping, repeats the test and then updates the diagram and the interface documentation."
+   ],
+   "key_terms": [
+    {
+     "term": "consistency",
+     "de": "Konsistenz",
+     "definition": "The state in which data has no contradictions.",
+     "example": "Consistency means that all systems show the same address."
+    },
+    {
+     "term": "validation",
+     "de": "Validierung",
+     "definition": "The check of data against defined rules.",
+     "example": "Validation rejects dates in the wrong format."
+    },
+    {
+     "term": "interoperability",
+     "de": "Interoperabilität",
+     "definition": "The ability of different systems to work together.",
+     "example": "Interoperability depends on common standards."
+    },
+    {
+     "term": "integration test",
+     "de": "Integrationstest",
+     "definition": "A test that checks if connected systems work together.",
+     "example": "The integration test found two rejected records."
+    },
+    {
+     "term": "test data",
+     "de": "Testdaten",
+     "definition": "Sample data that is used for tests instead of real data.",
+     "example": "We created test data with fictional customers."
+    },
+    {
+     "term": "checksum",
+     "de": "Prüfsumme",
+     "definition": "A short value that changes when a file changes.",
+     "example": "The checksum shows that the file arrived without damage."
+    },
+    {
+     "term": "data flow diagram",
+     "de": "Datenflussdiagramm",
+     "definition": "A drawing that shows how data moves between systems.",
+     "example": "The data flow diagram has three boxes and two arrows."
+    },
+    {
+     "term": "interface documentation",
+     "de": "Schnittstellendokumentation",
+     "definition": "A description of how two systems exchange data.",
+     "example": "The interface documentation lists all fields and error codes."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "check data consistency",
+     "de": "Datenkonsistenz prüfen"
+    },
+    {
+     "en": "validate required fields",
+     "de": "Pflichtfelder validieren"
+    },
+    {
+     "en": "ensure systems work together",
+     "de": "sicherstellen, dass Systeme zusammenarbeiten"
+    },
+    {
+     "en": "run an integration test",
+     "de": "einen Integrationstest durchführen"
+    },
+    {
+     "en": "create realistic test data",
+     "de": "realistische Testdaten erstellen"
+    },
+    {
+     "en": "compare record counts",
+     "de": "Datensatzanzahlen vergleichen"
+    },
+    {
+     "en": "verify a file checksum",
+     "de": "eine Datei-Prüfsumme verifizieren"
+    },
+    {
+     "en": "draw a data flow diagram",
+     "de": "ein Datenflussdiagramm zeichnen"
+    },
+    {
+     "en": "document the interface fields",
+     "de": "die Schnittstellenfelder dokumentieren"
+    },
+    {
+     "en": "keep the documentation current",
+     "de": "die Dokumentation aktuell halten"
+    }
+   ],
+   "dialogue": {
+    "setting": "A technician reports the result of an integration test to a team lead.",
+    "lines": [
+     {
+      "speaker": "Mia",
+      "en": "I sent 50 test orders through the interface.",
+      "de": "Ich habe 50 Testbestellungen durch die Schnittstelle geschickt."
+     },
+     {
+      "speaker": "Leon",
+      "en": "How many arrived in the target system?",
+      "de": "Wie viele sind im Zielsystem angekommen?"
+     },
+     {
+      "speaker": "Mia",
+      "en": "Only 48. Two records were rejected because of an invalid date.",
+      "de": "Nur 48. Zwei Datensätze wurden wegen eines ungültigen Datums abgelehnt."
+     },
+     {
+      "speaker": "Leon",
+      "en": "Is that a problem in the data or in the mapping?",
+      "de": "Liegt das an den Daten oder am Mapping?"
+     },
+     {
+      "speaker": "Mia",
+      "en": "It is the mapping. It does not convert the format 24.12.2026.",
+      "de": "Es liegt am Mapping. Es wandelt das Format 24.12.2026 nicht um."
+     },
+     {
+      "speaker": "Leon",
+      "en": "Please fix it and repeat the test. Then update the documentation.",
+      "de": "Bitte beheben Sie das und wiederholen Sie den Test. Aktualisieren Sie danach die Dokumentation."
+     },
+     {
+      "speaker": "Mia",
+      "en": "Yes, and I will add the new rule to the data flow diagram.",
+      "de": "Ja, und ich ergänze die neue Regel im Datenflussdiagramm."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "How much records are in the file?",
+     "right": "How many records are in the file?",
+     "note_de": "Zählbare Dinge wie \"records\" brauchen \"many\", nicht \"much\"."
+    },
+    {
+     "wrong": "I will write a documentation for the interface.",
+     "right": "I will write documentation for the interface.",
+     "note_de": "\"documentation\" ist unzählbar, also ohne \"a\" und ohne Plural."
+    },
+    {
+     "wrong": "Let us make a test with the new file.",
+     "right": "Let us run a test with the new file.",
+     "note_de": "Einen Test \"macht\" man nicht, man führt ihn aus: \"run a test\" oder \"do a test\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does data validation check?",
+       "options": {
+        "A": "How fast the server sends the data",
+        "B": "Who owns the source system",
+        "C": "Whether data follows the defined rules",
+        "D": "Which file format is the oldest in use today"
+       },
+       "answer": "C",
+       "why": "Validation tests values against rules such as type, range and format."
+      },
+      {
+       "q": "What does interoperability mean?",
+       "options": {
+        "A": "All systems come from one manufacturer",
+        "B": "Different systems can exchange and use data together",
+        "C": "Every file is saved as a PDF",
+        "D": "All users share one login account"
+       },
+       "answer": "B",
+       "why": "Common formats and standards make this possible."
+      },
+      {
+       "q": "Why does a team use test data in an integration test?",
+       "options": {
+        "A": "It makes the target system faster in daily use",
+        "B": "It removes the need for a mapping",
+        "C": "It proves that the source is complete",
+        "D": "It protects real customer data during testing"
+       },
+       "answer": "D",
+       "why": "Test data is safe and its results are easy to compare."
+      },
+      {
+       "q": "What can a checksum show?",
+       "options": {
+        "A": "Whether a file changed on the way",
+        "B": "Which user created the file last week",
+        "C": "How many columns the table has in total",
+        "D": "Which encoding the text file is using"
+       },
+       "answer": "A",
+       "why": "A changed file has a different checksum."
+      },
+      {
+       "q": "What belongs in interface documentation?",
+       "options": {
+        "A": "Only the holiday plan of the team",
+        "B": "Endpoints, formats, fields and error codes",
+        "C": "Only the price of the server hardware",
+        "D": "Only the colour scheme of the company website"
+       },
+       "answer": "B",
+       "why": "The documentation tells others how to use the interface."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete the sentences with words from the bank. Two words are extra.",
+     "bank": [
+      "consistency",
+      "validation",
+      "interoperability",
+      "test data",
+      "checksum",
+      "diagram",
+      "documentation",
+      "mapping"
+     ],
+     "items": [
+      {
+       "text": "If one customer has two different addresses, the data has a problem with ___.",
+       "answer": "consistency"
+      },
+      {
+       "text": "A rule that rejects an email address without an @ sign is part of data ___.",
+       "answer": "validation"
+      },
+      {
+       "text": "Two systems that exchange data without problems show good ___.",
+       "answer": "interoperability"
+      },
+      {
+       "text": "The team uses ___ instead of real customer data for the test.",
+       "answer": "test data"
+      },
+      {
+       "text": "The ___ of the file is the same before and after the transfer.",
+       "answer": "checksum"
+      },
+      {
+       "text": "A data flow ___ shows the path from the source to the target.",
+       "answer": "diagram"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "integration test",
+       "right": "checks that connected systems work together"
+      },
+      {
+       "left": "data flow diagram",
+       "right": "shows the path of data between systems"
+      },
+      {
+       "left": "changelog",
+       "right": "lists the changes of each version"
+      },
+      {
+       "left": "test data",
+       "right": "sample records for safe testing"
+      },
+      {
+       "left": "interface documentation",
+       "right": "describes how systems exchange data"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Consistency means ...",
+      "example": "Consistency means that every system shows the same customer address."
+     },
+     {
+      "phrase": "In my opinion, ... is necessary because ...",
+      "example": "In my opinion, an integration test is necessary because errors are expensive later."
+     },
+     {
+      "phrase": "An advantage of good documentation is ..., but ...",
+      "example": "An advantage of good documentation is faster support, but it must be updated."
+     },
+     {
+      "phrase": "I would suggest testing ... with ... before ...",
+      "example": "I would suggest testing the interface with test data before the go-live."
+     }
+    ],
+    "questions": [
+     "Why is old documentation sometimes worse than no documentation?",
+     "What are the advantages and disadvantages of testing with real customer data?",
+     "How would someone explain a data flow diagram to a colleague from another department?",
+     "What should a team do when a test shows that the record counts are different?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between validation and a test?",
+    "What should I put into a data flow diagram?",
+    "How do I check if a file changed during transfer?"
+   ],
+   "recap": [
+    "Consistency, validation and interoperability keep data reliable across systems.",
+    "An integration test uses test data and compares records and checksums.",
+    "A data flow diagram and interface documentation explain the process to other people."
+   ],
+   "topics": [
+    "Consistency, Validation, and Interoperability",
+    "Integration Testing and Data Exchange Verification",
+    "Data Flow and Interface Documentation"
+   ],
+   "summary_de": "Konsistenz, Validierung und Interoperabilität sorgen dafür, dass Systeme zuverlässig zusammenarbeiten. Ein Integrationstest mit Testdaten vergleicht Datensätze und Prüfsummen, und Datenflussdiagramm sowie Schnittstellendokumentation erklären den Ablauf. Ein typischer Stolperstein ist veraltete Dokumentation.",
+   "track_tasks": {
+    "FISI": "Report to a team lead how many test records arrived in the target system and which error you found.",
+    "FIAE": "Explain in two sentences which fields and error codes a developer should write in the interface documentation."
+   },
+   "related": [
+    {
+     "topic": "Consistency, Validation, and Interoperability",
+     "keywords": "https://docs.google.com/document/d/1qL91JZfkZTCezGLDxRrZlg8Oou0zwVUFJ15x0shg3JE/edit",
+     "minilesson": "https://docs.google.com/document/d/1_uBuBvSeHRpexm9oeAl-Dqj84lqJnKKwdZyh7UyV3sw/edit",
+     "questions": "https://docs.google.com/document/d/1iXwUFrIEPHynyvk0iSeIJdP1IEDxIJopKGeRyeg5e-M/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071c56e34b60a5f8a8d4f8"
+    },
+    {
+     "topic": "Integration Testing and Data Exchange Verification",
+     "keywords": "https://docs.google.com/document/d/1HMrW3Wr-Zzh8-ddM9y_nvLPxgqR-PZzLXtqlJnKYChY/edit",
+     "minilesson": "https://docs.google.com/document/d/1taTop_RX5H_ccoZdgasqzj4jJOwmIJO9YktDopjg7Lo/edit",
+     "questions": "https://docs.google.com/document/d/16ohS6qIP4KxFgpGy2CnarQs85ETWQaK9v5vNb5ozuvI/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071c7e987d6c312913c9ca"
+    },
+    {
+     "topic": "Data Flow and Interface Documentation",
+     "keywords": "https://docs.google.com/document/d/1aluvochCbPBA9egUXelwoTubhFWaYqCQu2QtCZjko8Y/edit",
+     "minilesson": "https://docs.google.com/document/d/1cLHzvex6KcWOG3vv0dnmsOpnurLm9Q1rTm5JfuamvmQ/edit",
+     "questions": "https://docs.google.com/document/d/1OMLQposWIepgRreqrZlBscTy77NW0Acp0I2V3T8rBfw/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071ca5bb6d6ca5fe805b22"
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "title": "Handover, Explaining the Data Flow and Schema Compatibility",
+   "title_de": "Übergabe, Erklären des Datenflusses und Schema-Kompatibilität",
+   "minutes": 14,
+   "objectives": [
+    "Students can write and present simple user instructions for a handover.",
+    "Students can explain source, transformation and target to a non-expert.",
+    "Students can explain schema validation, compatibility and breaking changes."
+   ],
+   "explanation": [
+    "At the end of an integration project, the team hands the process over to the users or to the operations team. A good handover includes user instructions (how to start the process and what to check), a runbook (how to operate it and fix common errors), the documentation, the test results, known limitations and a contact person. A short meeting where the customer can ask questions and try the process is very useful.",
+    "Many people want a simple explanation of the data flow. Use three parts. First, the source: where does the data come from? Second, the transformation: what do we change? For example, we clean the data, convert formats and combine tables. Third, the target: where does the data go, and who uses it? Use short sentences, avoid technical words and give one example, such as an order that moves from the web shop to the invoice system.",
+    "A schema describes the structure that data must follow: the fields, the data types and the mandatory fields. Schema validation checks if a file or message matches the schema. JSON Schema is used for JSON, and XSD is used for XML. A record with the text \"abc\" in a number field is rejected with an error message. This protects the target system from bad data.",
+    "Compatibility matters when a schema changes. A change is backward compatible if old programs still work, for example when a new optional field is added. A breaking change, such as removing or renaming a field, stops old programs. The team should avoid breaking changes, announce changes early and use version numbers, for example v1 and v2."
+   ],
+   "key_terms": [
+    {
+     "term": "handover",
+     "de": "Übergabe",
+     "definition": "The transfer of a finished project to the people who will use it.",
+     "example": "The handover took place on Friday."
+    },
+    {
+     "term": "user instructions",
+     "de": "Bedienungsanleitung",
+     "definition": "A short guide that explains how to use a process or a tool.",
+     "example": "The user instructions have six clear steps."
+    },
+    {
+     "term": "runbook",
+     "de": "Betriebshandbuch (Runbook)",
+     "definition": "A step-by-step guide for running a process and fixing problems.",
+     "example": "The runbook explains what to do if the import fails."
+    },
+    {
+     "term": "schema validation",
+     "de": "Schemavalidierung",
+     "definition": "A check that data matches the defined structure.",
+     "example": "Schema validation rejected the file with a wrong field."
+    },
+    {
+     "term": "JSON Schema",
+     "de": "JSON Schema",
+     "definition": "A standard way to describe the rules for JSON data.",
+     "example": "The JSON Schema says that email is a required text field."
+    },
+    {
+     "term": "XSD",
+     "de": "XSD (XML-Schemadefinition)",
+     "definition": "A file that describes the rules for an XML document.",
+     "example": "The partner sent us an XSD for the order file."
+    },
+    {
+     "term": "backward compatibility",
+     "de": "Abwärtskompatibilität",
+     "definition": "The ability of a new version to work with old programs.",
+     "example": "Backward compatibility protects existing users."
+    },
+    {
+     "term": "breaking change",
+     "de": "inkompatible Änderung (Breaking Change)",
+     "definition": "A change that makes old programs stop working.",
+     "example": "Renaming the field was a breaking change."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "hand over the project",
+     "de": "das Projekt übergeben"
+    },
+    {
+     "en": "write clear user instructions",
+     "de": "eine klare Bedienungsanleitung schreiben"
+    },
+    {
+     "en": "update the runbook",
+     "de": "das Runbook aktualisieren"
+    },
+    {
+     "en": "list known limitations",
+     "de": "bekannte Einschränkungen auflisten"
+    },
+    {
+     "en": "explain the data flow",
+     "de": "den Datenfluss erklären"
+    },
+    {
+     "en": "summarize the transformation steps",
+     "de": "die Transformationsschritte zusammenfassen"
+    },
+    {
+     "en": "validate against a schema",
+     "de": "gegen ein Schema validieren"
+    },
+    {
+     "en": "define mandatory fields",
+     "de": "Pflichtfelder festlegen"
+    },
+    {
+     "en": "avoid breaking changes",
+     "de": "inkompatible Änderungen vermeiden"
+    },
+    {
+     "en": "announce a schema change",
+     "de": "eine Schemaänderung ankündigen"
+    }
+   ],
+   "dialogue": {
+    "setting": "A project member hands over a finished data interface to a department head.",
+    "lines": [
+     {
+      "speaker": "Julia",
+      "en": "Today I want to hand over the order interface to your team.",
+      "de": "Heute möchte ich die Bestellschnittstelle an Ihr Team übergeben."
+     },
+     {
+      "speaker": "Mr. Roth",
+      "en": "Can you explain in simple words how it works?",
+      "de": "Können Sie in einfachen Worten erklären, wie sie funktioniert?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "Of course. The source is the web shop. We clean the data and change the date format. The target is the invoice system.",
+      "de": "Natürlich. Die Quelle ist der Webshop. Wir bereinigen die Daten und ändern das Datumsformat. Das Ziel ist das Rechnungssystem."
+     },
+     {
+      "speaker": "Mr. Roth",
+      "en": "What happens if an order has a wrong field?",
+      "de": "Was passiert, wenn eine Bestellung ein falsches Feld hat?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "Schema validation rejects it and writes a message to the log.",
+      "de": "Die Schemavalidierung lehnt sie ab und schreibt eine Meldung ins Protokoll."
+     },
+     {
+      "speaker": "Mr. Roth",
+      "en": "And where do we find the steps for daily work?",
+      "de": "Und wo finden wir die Schritte für die tägliche Arbeit?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "In the user instructions and the runbook. My contact details are on the first page.",
+      "de": "In der Bedienungsanleitung und im Runbook. Meine Kontaktdaten stehen auf der ersten Seite."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I explained him the process.",
+     "right": "I explained the process to him.",
+     "note_de": "Nach \"explain\" folgt die Sache direkt, die Person mit \"to\"."
+    },
+    {
+     "wrong": "The file is not conform to the schema.",
+     "right": "The file does not conform to the schema.",
+     "note_de": "\"conform\" ist ein Verb. Es gibt kein Adjektiv \"conform\" im Sinne von konform."
+    },
+    {
+     "wrong": "We hand over the project at Monday.",
+     "right": "We hand over the project on Monday.",
+     "note_de": "Vor Wochentagen verwendet man \"on\"."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does schema validation check?",
+       "options": {
+        "A": "Whether the server hardware is new",
+        "B": "Whether the data owner is available",
+        "C": "Whether data matches the defined structure",
+        "D": "Whether the file is encrypted"
+       },
+       "answer": "C",
+       "why": "A schema defines fields, types and rules, and validation tests the data against them."
+      },
+      {
+       "q": "Which change is most likely a breaking change?",
+       "options": {
+        "A": "Removing a field that other systems read",
+        "B": "Adding an optional field to the schema",
+        "C": "Fixing a spelling error in the manual",
+        "D": "Adding a comment to the top of a script file"
+       },
+       "answer": "A",
+       "why": "Programs that expect the field will fail."
+      },
+      {
+       "q": "What is the purpose of a runbook?",
+       "options": {
+        "A": "It lists the prices of all services",
+        "B": "It stores the passwords of the users",
+        "C": "It shows the colours of the dashboard",
+        "D": "It explains how to run a process"
+       },
+       "answer": "D",
+       "why": "A runbook gives step-by-step help for daily operation and common errors."
+      },
+      {
+       "q": "A customer asks what happens to the data in the middle. Which answer fits best?",
+       "options": {
+        "A": "We store it on paper and send it by post",
+        "B": "We clean it, change the formats and combine it",
+        "C": "We delete it and wait for new data",
+        "D": "We copy it without any changes at all, every time"
+       },
+       "answer": "B",
+       "why": "This describes the transformation step in simple words."
+      },
+      {
+       "q": "A new version only adds an optional field, and old programs still work. What is this?",
+       "options": {
+        "A": "The new version is a breaking change",
+        "B": "The new version is not validated yet",
+        "C": "The new version is a failed migration attempt",
+        "D": "The new version is backward compatible"
+       },
+       "answer": "D",
+       "why": "Backward compatible changes do not stop existing programs."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each term with its meaning.",
+     "pairs": [
+      {
+       "left": "JSON Schema",
+       "right": "describes the rules for a JSON document"
+      },
+      {
+       "left": "XSD",
+       "right": "describes the rules for an XML document"
+      },
+      {
+       "left": "mandatory field",
+       "right": "a field that must have a value"
+      },
+      {
+       "left": "breaking change",
+       "right": "a change that stops old programs from working"
+      },
+      {
+       "left": "runbook",
+       "right": "a step-by-step guide for operating a process"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps of a project handover in the correct order.",
+     "steps_in_order": [
+      "The team finishes the final tests.",
+      "The team writes the user instructions and the runbook.",
+      "The team shows the process in a handover meeting.",
+      "The customer asks questions and tries the process.",
+      "The team names a contact person for support."
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "First, the source is ... Then ... Finally, ...",
+      "example": "First, the source is the web shop. Then we clean the data. Finally, it goes to the invoice system."
+     },
+     {
+      "phrase": "In my opinion, a good handover needs ...",
+      "example": "In my opinion, a good handover needs short and clear user instructions."
+     },
+     {
+      "phrase": "The advantage of strict validation is ..., but ...",
+      "example": "The advantage of strict validation is clean data, but it may reject many records."
+     },
+     {
+      "phrase": "I recommend announcing ... early because ...",
+      "example": "I recommend announcing schema changes early because other teams must adapt."
+     }
+    ],
+    "questions": [
+     "What makes user instructions easy to follow for a beginner?",
+     "Why can a small change in a schema cause big problems for other teams?",
+     "How would someone explain source, transformation and target to a customer without IT knowledge?",
+     "What are the advantages and disadvantages of strict schema validation?"
+    ]
+   },
+   "ai_followups": [
+    "What should a handover document include?",
+    "How can I avoid breaking changes in an API?",
+    "What is the difference between JSON Schema and XSD?"
+   ],
+   "recap": [
+    "A good handover includes user instructions, a runbook and a contact person.",
+    "A simple explanation names the source, the transformation and the target.",
+    "Schema validation and compatibility rules protect systems from bad data and breaking changes."
+   ],
+   "topics": [
+    "User Instructions and Handover",
+    "Explaining Source, Transformation, and Target",
+    "Data Schema Validation and Compatibility"
+   ],
+   "summary_de": "Bei der Übergabe erhalten die Anwender Bedienungsanleitung, Runbook und einen Ansprechpartner. Quelle, Transformation und Ziel lassen sich mit kurzen Sätzen erklären, und Schemavalidierung schützt vor fehlerhaften Daten. Ein typischer Stolperstein sind inkompatible Änderungen am Schema, die alte Programme stoppen.",
+   "track_tasks": {
+    "FISI": "Present a short report to a department head: name the source, the transformation and the target of the new data interface.",
+    "FIAE": "Explain in two sentences why renaming a field in a JSON API is a breaking change and how to announce it."
+   },
+   "related": [
+    {
+     "topic": "User Instructions and Handover",
+     "keywords": "https://docs.google.com/document/d/1DlfVtUwezGqSCTy9BjhgBZ2CVD2xecJs_pd5ySnOgoQ/edit",
+     "minilesson": "https://docs.google.com/document/d/1cFnGJIJG13S-uKBI-HgB9cnqXWAYuwll2J6OuqWUxdk/edit",
+     "questions": "https://docs.google.com/document/d/1dytA-CyapJR2qWI8TOaX6w6kjLTNfq__NrvnPPKZaJU/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071ccc23a22eb4eee2c482"
+    },
+    {
+     "topic": "Explaining Source, Transformation, and Target",
+     "keywords": "https://docs.google.com/document/d/1JUMd0HLRBV_CLve5_MsEt7N0IXay2TVGBQA12Kt7AHo/edit",
+     "minilesson": "https://docs.google.com/document/d/1NGMZlF4yD9pxUVmAwBVlODzjgsKFAu4H0qvTSWkXmr8/edit",
+     "questions": "https://docs.google.com/document/d/1JMOkAS9fPwjEKf9AJQcyxCn-eI56WAW1e5swalwhHRA/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071cf4c01c3926acb48ceb"
+    },
+    {
+     "topic": "Data Schema Validation and Compatibility",
+     "keywords": "https://docs.google.com/document/d/1a_ERz-DFvD42XtkmZeGU6hEW8WhqQAPE58qYuFw3I-0/edit",
+     "minilesson": "https://docs.google.com/document/d/1L1mPyj09Mzc6F_N2fwqo5Is4vmXzoZ3YawzZEL1Fhac/edit",
+     "questions": "https://docs.google.com/document/d/1DA0vgYpKjwAaezCaCOL3Y9qqJn6l_PECQxtXZu7_6_Y/edit",
+     "gimkit": "https://www.gimkit.com/view/6b071d1f62d62f85b8706f7d"
+    }
+   ]
+  }
+ ],
+ "final_quiz": [
+  {
+   "q": "A JSON file is usually which kind of data?",
+   "options": {
+    "A": "Semi-structured data with labeled values",
+    "B": "Unstructured data without any labels",
+    "C": "Binary data for databases only",
+    "D": "An encoding table for text"
+   },
+   "answer": "A",
+   "why": "JSON has keys and values, but its shape can change."
+  },
+  {
+   "q": "A team needs data that is current every hour. Which source fits best?",
+   "options": {
+    "A": "A spreadsheet from three years ago",
+    "B": "A printed report from last month",
+    "C": "A database or an API that updates hourly",
+    "D": "A file with no known owner at all in the company"
+   },
+   "answer": "C",
+   "why": "The source must be up to date and have an owner."
+  },
+  {
+   "q": "A company wants to use customer addresses for a new purpose. What should it check first?",
+   "options": {
+    "A": "Whether the addresses fit on one page",
+    "B": "Whether there is a legal basis for the new purpose",
+    "C": "Whether the table has a nice layout",
+    "D": "Whether the file name is short enough to remember easily"
+   },
+   "answer": "B",
+   "why": "Personal data needs a legal basis and a clear purpose."
+  },
+  {
+   "q": "Which action follows the rule of data minimization?",
+   "options": {
+    "A": "Sending only the columns that the partner needs",
+    "B": "Sending the whole database to be safe",
+    "C": "Keeping all old exports for ever",
+    "D": "Collecting extra data for later ideas"
+   },
+   "answer": "A",
+   "why": "Minimization means using only the data that is needed."
+  },
+  {
+   "q": "What is the purpose of a mapping table?",
+   "options": {
+    "A": "It stores the passwords for the import",
+    "B": "It measures the speed of the network",
+    "C": "It links source fields to target fields",
+    "D": "It counts the users of a system in the company"
+   },
+   "answer": "C",
+   "why": "A mapping shows where each source field goes."
+  },
+  {
+   "q": "What does the command `grep \"Graz\" orders.csv | wc -l` return?",
+   "options": {
+    "A": "The first line that contains Graz",
+    "B": "All lines without the word Graz",
+    "C": "A copy of the file orders.csv with all lines",
+    "D": "The number of lines that contain Graz"
+   },
+   "answer": "D",
+   "why": "grep filters the lines, and wc -l counts them."
+  },
+  {
+   "q": "A script receives the status code 503. What does it most likely mean?",
+   "options": {
+    "A": "The user typed a wrong password",
+    "B": "The request was successful",
+    "C": "The user sent a request to a wrong URL",
+    "D": "The server is temporarily unavailable"
+   },
+   "answer": "D",
+   "why": "503 Service Unavailable is a server error."
+  },
+  {
+   "q": "Which step comes right before the team switches off the old system in a migration?",
+   "options": {
+    "A": "Checking the data in the new system",
+    "B": "Planning the migration date",
+    "C": "Making the first backup",
+    "D": "Writing the user instructions for the team"
+   },
+   "answer": "A",
+   "why": "The team checks the result before the old system is switched off."
+  },
+  {
+   "q": "What does an integration test compare?",
+   "options": {
+    "A": "The names of two project managers",
+    "B": "The age of two databases",
+    "C": "The number of records in the source and the target",
+    "D": "The versions of two web browsers"
+   },
+   "answer": "C",
+   "why": "Matching counts show that records were not lost."
+  },
+  {
+   "q": "What happens when a record does not match the schema?",
+   "options": {
+    "A": "The target system corrects it by itself",
+    "B": "The validation rejects it and reports an error",
+    "C": "The schema changes to fit the new record at once",
+    "D": "The record moves to the source system"
+   },
+   "answer": "B",
+   "why": "Schema validation protects the target from bad data."
+  }
+ ],
+ "final_task": {
+  "title": "Explain a Data Exchange Process to a Colleague",
+  "situation": "Your team has connected the web shop to the invoice system. A colleague from another department asks you to explain the process in about two minutes.",
+  "points": [
+   "Name the source of the data and its format.",
+   "Describe the transformation steps, for example cleaning and converting.",
+   "Name the target system and who uses the data.",
+   "Explain one security or data protection rule that you follow.",
+   "Say how the team tests the process and what happens when an error occurs."
+  ],
+  "starters": [
+   "The data comes from ... and has the format ...",
+   "Before the data goes to the target, we ...",
+   "To protect the data, we ...",
+   "If an error happens, the script ..."
+  ]
+ },
+ "glossary": [
+  {
+   "term": "structured data",
+   "de": "strukturierte Daten"
+  },
+  {
+   "term": "semi-structured data",
+   "de": "semistrukturierte Daten"
+  },
+  {
+   "term": "unstructured data",
+   "de": "unstrukturierte Daten"
+  },
+  {
+   "term": "CSV file",
+   "de": "CSV-Datei"
+  },
+  {
+   "term": "JSON",
+   "de": "JSON"
+  },
+  {
+   "term": "XML",
+   "de": "XML"
+  },
+  {
+   "term": "character encoding",
+   "de": "Zeichenkodierung"
+  },
+  {
+   "term": "data source",
+   "de": "Datenquelle"
+  },
+  {
+   "term": "API",
+   "de": "API (Programmierschnittstelle)"
+  },
+  {
+   "term": "data owner",
+   "de": "Dateneigentümer"
+  },
+  {
+   "term": "personal data",
+   "de": "personenbezogene Daten"
+  },
+  {
+   "term": "data quality",
+   "de": "Datenqualität"
+  },
+  {
+   "term": "data minimization",
+   "de": "Datenminimierung"
+  },
+  {
+   "term": "authentication",
+   "de": "Authentifizierung"
+  },
+  {
+   "term": "authorization",
+   "de": "Autorisierung"
+  },
+  {
+   "term": "encryption",
+   "de": "Verschlüsselung"
+  },
+  {
+   "term": "data mapping",
+   "de": "Datenzuordnung (Mapping)"
+  },
+  {
+   "term": "serialization",
+   "de": "Serialisierung"
+  },
+  {
+   "term": "ETL",
+   "de": "ETL (Extrahieren, Transformieren, Laden)"
+  },
+  {
+   "term": "endpoint",
+   "de": "Endpunkt"
+  },
+  {
+   "term": "status code",
+   "de": "Statuscode"
+  },
+  {
+   "term": "rate limit",
+   "de": "Ratenbegrenzung (Rate-Limit)"
+  },
+  {
+   "term": "synchronization",
+   "de": "Synchronisation"
+  },
+  {
+   "term": "data migration",
+   "de": "Datenmigration"
+  },
+  {
+   "term": "rollback",
+   "de": "Rollback (Zurücksetzen)"
+  },
+  {
+   "term": "version control",
+   "de": "Versionskontrolle"
+  },
+  {
+   "term": "integration test",
+   "de": "Integrationstest"
+  },
+  {
+   "term": "schema validation",
+   "de": "Schemavalidierung"
+  },
+  {
+   "term": "breaking change",
+   "de": "inkompatible Änderung (Breaking Change)"
+  }
+ ],
+ "links": [
+  {
+   "title": "MDN Web Docs: HTTP response status codes",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+   "note": "Free reference for all HTTP status codes with short explanations."
+  },
+  {
+   "title": "Python documentation",
+   "url": "https://docs.python.org/3/",
+   "note": "Official documentation, including the csv and json modules."
+  },
+  {
+   "title": "BSI: Bundesamt für Sicherheit in der Informationstechnik",
+   "url": "https://www.bsi.bund.de/",
+   "note": "German federal office with guidance on secure data transfer and storage."
+  }
+ ],
+ "next_topics": [
+  "Data pipelines and workflow automation",
+  "REST API design and OpenAPI",
+  "SQL joins and database normalization"
+ ]
+}

@@ -1,0 +1,3809 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf10a",
+  "topic": "User Interfaces and Frontend Design",
+  "topic_de": "Benutzeroberflächen und Frontend-Design",
+  "lernfeld": "LF10a",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course teaches the English you need to plan, build, test and explain user interfaces. You start with business processes and user needs, learn the basics of HTML, CSS, accessibility and JavaScript, and finish with usability tests, costs and debugging in the browser. Every lesson includes vocabulary, a workplace dialogue, exercises and speaking practice.",
+    "goals": [
+      "Describe user needs, user stories and acceptance criteria in simple English",
+      "Explain the roles of UI, UX, frontend and backend",
+      "Talk about HTML, CSS, JavaScript and accessibility with the right terms",
+      "Describe a screen, a design choice and a browser bug in a short report"
+    ],
+    "minutes": 135
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "From Business Process to User Requirements",
+      "title_de": "Vom Geschäftsprozess zu Anforderungen an die Benutzeroberfläche",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain what a business process is and why a team models it.",
+        "Students can describe the needs of users in simple words.",
+        "Students can write a simple user story with two acceptance criteria."
+      ],
+      "explanation": [
+        "A business process is a series of steps that a company repeats to reach a result. An example is a vacation request: an employee asks for days off, a manager says yes or no, and the HR department updates the calendar. Before a team designs a screen, it often draws a process model. This is a diagram with boxes and arrows. It shows who does what and in which order.",
+        "Every step in which a person uses software needs a user interface (UI). The process model shows these steps and helps the team to see what each screen must do. Many teams use swimlanes: each lane in the diagram belongs to one role, for example employee, manager or HR.",
+        "User-centered design means that the team starts with the people who will use the software. The team asks: What do users want to do? What slows them down? User needs come from interviews, observation and surveys. A persona is a made-up but realistic user, for example \"Lena, 34, works in sales and uses her phone all day\". Personas help the team to think about real people, not only about technology.",
+        "Needs become requirements. A user story is one short sentence: \"As a [role], I want [goal], so that [benefit].\" A use case is longer. It describes step by step how a user and the system work together, with a main flow and alternative flows, for example when an error happens. Acceptance criteria are clear conditions that must be true when a story is finished. A tester must be able to check each one with yes or no.",
+        "Example: Anna, a business analyst, models the vacation process of a medium-sized company. Her story is: \"As an employee, I want to request vacation online, so that I do not have to fill in a paper form.\" She adds two acceptance criteria: The employee can choose a start date and an end date. The system shows an error message if the end date is before the start date."
+      ],
+      "key_terms": [
+        {
+          "term": "business process",
+          "de": "Geschäftsprozess",
+          "definition": "A series of steps that a company repeats to reach a result.",
+          "example": "The vacation request is a business process with three steps."
+        },
+        {
+          "term": "process model",
+          "de": "Prozessmodell",
+          "definition": "A diagram that shows the steps, roles and order of a process.",
+          "example": "Anna draws a process model before the team designs any screen."
+        },
+        {
+          "term": "requirement",
+          "de": "Anforderung",
+          "definition": "A statement about what the software must do or be.",
+          "example": "One requirement says that the system must send a confirmation email."
+        },
+        {
+          "term": "user need",
+          "de": "Nutzerbedürfnis",
+          "definition": "Something a person wants to achieve or a problem that person has.",
+          "example": "A key user need is to see the remaining vacation days quickly."
+        },
+        {
+          "term": "persona",
+          "de": "Persona",
+          "definition": "A made-up but realistic user that represents a group of real users.",
+          "example": "The team created a persona for a busy sales employee."
+        },
+        {
+          "term": "user story",
+          "de": "User Story",
+          "definition": "A short sentence that says who wants what and why.",
+          "example": "The first user story is about requesting vacation online."
+        },
+        {
+          "term": "use case",
+          "de": "Anwendungsfall",
+          "definition": "A step-by-step description of how a user and a system reach a goal together.",
+          "example": "The use case includes an alternative flow for a rejected request."
+        },
+        {
+          "term": "acceptance criteria",
+          "de": "Akzeptanzkriterien",
+          "definition": "Clear conditions that must be true before a story counts as finished.",
+          "example": "The acceptance criteria say how the error message must look."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "model a business process",
+          "de": "einen Geschäftsprozess modellieren"
+        },
+        {
+          "en": "draw a process diagram",
+          "de": "ein Prozessdiagramm zeichnen"
+        },
+        {
+          "en": "gather user requirements",
+          "de": "Anforderungen der Nutzer erfassen"
+        },
+        {
+          "en": "interview future users",
+          "de": "künftige Nutzer befragen"
+        },
+        {
+          "en": "create a user persona",
+          "de": "eine Persona erstellen"
+        },
+        {
+          "en": "write a user story",
+          "de": "eine User Story schreiben"
+        },
+        {
+          "en": "define acceptance criteria",
+          "de": "Akzeptanzkriterien festlegen"
+        },
+        {
+          "en": "describe the main flow",
+          "de": "den Hauptablauf beschreiben"
+        },
+        {
+          "en": "identify a process step",
+          "de": "einen Prozessschritt identifizieren"
+        },
+        {
+          "en": "solve a user problem",
+          "de": "ein Nutzerproblem lösen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Anna, a business analyst, talks to Tom, a developer, about the new vacation request screen.",
+        "lines": [
+          {
+            "speaker": "Anna",
+            "en": "Tom, I finished the process model for vacation requests. Please have a look.",
+            "de": "Tom, ich habe das Prozessmodell für Urlaubsanträge fertiggestellt. Bitte schauen Sie es sich an."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Thanks. I see three roles: employee, manager and HR. Which steps need a screen?",
+            "de": "Danke. Ich sehe drei Rollen: Mitarbeiter, Vorgesetzte und Personalabteilung. Welche Schritte brauchen eine Oberfläche?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "All three. The employee sends the request, the manager approves it, and HR checks the calendar.",
+            "de": "Alle drei. Der Mitarbeiter schickt den Antrag, die Führungskraft genehmigt ihn und die Personalabteilung prüft den Kalender."
+          },
+          {
+            "speaker": "Tom",
+            "en": "What do the users really need? Did you talk to them?",
+            "de": "Was brauchen die Nutzer wirklich? Haben Sie mit ihnen gesprochen?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Yes, I interviewed six employees. They want to see their remaining days at once and avoid paper forms.",
+            "de": "Ja, ich habe sechs Mitarbeiter befragt. Sie wollen ihre Resttage sofort sehen und Papierformulare vermeiden."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Good. Can you write that as a user story with acceptance criteria?",
+            "de": "Gut. Können Sie das als User Story mit Akzeptanzkriterien aufschreiben?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Sure. The first criterion is that the end date cannot be before the start date.",
+            "de": "Natürlich. Das erste Kriterium lautet, dass das Enddatum nicht vor dem Startdatum liegen darf."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Perfect. Then I can test that rule clearly.",
+            "de": "Perfekt. Dann kann ich diese Regel eindeutig testen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We make an interview with the users tomorrow.",
+          "right": "We conduct an interview with the users tomorrow.",
+          "note_de": "Im Englischen sagt man nicht \"make an interview\". Man führt ein Interview durch: conduct (oder do) an interview."
+        },
+        {
+          "wrong": "The criteria is clear and a tester can check it.",
+          "right": "The criteria are clear and a tester can check them.",
+          "note_de": "Criteria ist der Plural von criterion. Deshalb steht das Verb im Plural: The criteria are ..."
+        },
+        {
+          "wrong": "We must make the actual process faster.",
+          "right": "We must make the current process faster.",
+          "note_de": "Falscher Freund: actual heißt \"tatsächlich\", nicht \"aktuell\". Für \"aktuell\" sagt man current."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a business process?",
+              "options": {
+                "A": "A program that stores all company data",
+                "B": "A tool that draws screens for users",
+                "C": "A series of steps that leads to a result",
+                "D": "A list of people who work in the IT department"
+              },
+              "answer": "C",
+              "why": "A business process is a series of repeated steps that reaches a result."
+            },
+            {
+              "q": "Why do teams create personas?",
+              "options": {
+                "A": "To count the daily logins of all users",
+                "B": "To replace interviews with the real users",
+                "C": "To test the speed of the company server",
+                "D": "To think about real users and their needs"
+              },
+              "answer": "D",
+              "why": "A persona is a realistic made-up user that helps the team think about people."
+            },
+            {
+              "q": "Which sentence is a user story?",
+              "options": {
+                "A": "Managers approve all requests by email or on paper.",
+                "B": "As a manager, I want to approve requests online, so that I save time.",
+                "C": "The approval screen must have a green button and a short heading.",
+                "D": "The database stores each approved request in a table named requests."
+              },
+              "answer": "B",
+              "why": "A user story names a role, a goal and a benefit."
+            },
+            {
+              "q": "What does a good acceptance criterion look like?",
+              "options": {
+                "A": "It lists every feature for the next ten years",
+                "B": "It describes the colors of the whole company",
+                "C": "A tester can check it with yes or no",
+                "D": "It explains the history of the project team"
+              },
+              "answer": "C",
+              "why": "Acceptance criteria must be clear and testable."
+            },
+            {
+              "q": "What does a use case describe?",
+              "options": {
+                "A": "How a user and a system work together",
+                "B": "How much the project costs every month",
+                "C": "Which programming language the team uses",
+                "D": "Who has the key to the server room"
+              },
+              "answer": "A",
+              "why": "A use case describes the interaction with a main flow and alternative flows."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word or phrase from the box.",
+          "bank": [
+            "acceptance criteria",
+            "backend",
+            "firewall",
+            "persona",
+            "process model",
+            "requirement",
+            "user story"
+          ],
+          "items": [
+            {
+              "text": "The team draws a ___ to show who does what in the vacation process.",
+              "answer": "process model"
+            },
+            {
+              "text": "Lena is a ___, a made-up user that helps the team think about real people.",
+              "answer": "persona"
+            },
+            {
+              "text": "Each ___ says in one sentence who wants what and why.",
+              "answer": "user story"
+            },
+            {
+              "text": "The ___ tell the team exactly when a story is finished.",
+              "answer": "acceptance criteria"
+            },
+            {
+              "text": "A ___ says what the software must do, for example: The system must send an email.",
+              "answer": "requirement"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A business process is always done only by software.",
+              "answer": false,
+              "why": "Many processes include people, paper or phone calls, not only software."
+            },
+            {
+              "text": "User needs can come from interviews and observation.",
+              "answer": true,
+              "why": "Talking to users and watching them are typical ways to find needs."
+            },
+            {
+              "text": "An acceptance criterion should be vague so that nobody can fail it.",
+              "answer": false,
+              "why": "A criterion must be clear so that a tester can check it."
+            },
+            {
+              "text": "A use case can include an alternative flow, for example an error.",
+              "answer": true,
+              "why": "Use cases describe the main flow and also other possible paths."
+            },
+            {
+              "text": "User-centered design starts with the technology, not with the users.",
+              "answer": false,
+              "why": "It starts with the users and their needs."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A business process is ...",
+            "example": "A business process is a series of steps, for example handling a customer complaint."
+          },
+          {
+            "phrase": "In my opinion, we should ...",
+            "example": "In my opinion, we should talk to the users before we draw any screens."
+          },
+          {
+            "phrase": "The advantage of a process model is that ...",
+            "example": "The advantage of a process model is that everybody can see the same steps."
+          },
+          {
+            "phrase": "I recommend that we ...",
+            "example": "I recommend that we write acceptance criteria for every user story."
+          }
+        ],
+        "questions": [
+          "Why do some projects fail when the team does not talk to the future users?",
+          "Which is better for a team: short user stories or long requirement documents? Why?",
+          "How could a help desk agent help a team to find user needs?",
+          "What are the advantages and disadvantages of showing a process as a diagram?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me three more examples of user stories for an online shop?",
+        "What is the difference between a use case and a user story?",
+        "How many acceptance criteria should a user story have?"
+      ],
+      "recap": [
+        "A business process is a series of steps that reaches a result.",
+        "A process model shows roles, steps and order.",
+        "User needs lead to requirements, for example user stories and use cases.",
+        "Acceptance criteria must be clear enough for a yes-or-no check."
+      ],
+      "topics": [
+        "Business Process Modeling for User Interface Requirements",
+        "User Needs and User-Centered Design",
+        "User Stories, Use Cases, and Acceptance Criteria"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie aus einem Geschäftsprozess über Nutzerbedürfnisse konkrete Anforderungen werden: User Stories, Anwendungsfälle und Akzeptanzkriterien. Ein typischer Stolperstein ist das Wort \"actual\", das nicht \"aktuell\" bedeutet, sondern \"tatsächlich\".",
+      "track_tasks": {
+        "FISI": "Describe to a colleague how a ticket moves from the help desk agent to the system administrator in a simple process model.",
+        "FIAE": "Explain to a teammate one user story for a login screen and name two acceptance criteria for it."
+      },
+      "related": [
+        {
+          "topic": "Business Process Modeling for User Interface Requirements",
+          "keywords": "https://docs.google.com/document/d/1SnagdMqRvRbGEB7XKrZTMWw0Pcuq8M2H3LmF-jXSTp4/edit",
+          "minilesson": "https://docs.google.com/document/d/1IVzYoA5U95Ftr7uPkwbxTr_RafolAxf8APaguCN67eY/edit",
+          "questions": "https://docs.google.com/document/d/1CUwGdXBhEI7XhJ6sKKDSnGoHXzIN5g4zi2J2VbqP534/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072f4d0314b50e35853a2e"
+        },
+        {
+          "topic": "User Needs and User-Centered Design",
+          "keywords": "https://docs.google.com/document/d/12U5n6aL-8J2HF6lXyFrBSE5kdH-JEMzTvrBhOSEQzk4/edit",
+          "minilesson": "https://docs.google.com/document/d/1zZjAETgziD3Phy-z4tXdjF4ZuCdebybOeS05nin_Lg8/edit",
+          "questions": "https://docs.google.com/document/d/1OI4EfKV8JSqX9x_9OhmD78VlRl-uJgZgT9kCHXtaU7w/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072f7462d62f85b884b92c"
+        },
+        {
+          "topic": "User Stories, Use Cases, and Acceptance Criteria",
+          "keywords": "https://docs.google.com/document/d/1Ruz2lwMCCKtU19K6La2lFeVnjK6BysOyH8M7JVggv-M/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZMZqgMCDWLcIi8o6EejPLw8y1pCupKgpZg1kSjRlMyo/edit",
+          "questions": "https://docs.google.com/document/d/1JGoOY43PC9CXBXMGO4qBNKpqtHwTxzP9E4ZU8CVJzzg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072f9b1d4128231cf2240f"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "UI, UX, Frontend and Backend",
+      "title_de": "UI, UX, Frontend und Backend",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain the difference between UI and UX with an example.",
+        "Students can name typical tasks of the frontend and of the backend.",
+        "Students can explain why the backend must check data again."
+      ],
+      "explanation": [
+        "The user interface (UI) is everything a person sees and touches: buttons, menus, text fields, icons and colors. User experience (UX) is bigger. It describes how a person feels when using a product from start to finish. Is it easy to understand? Is it fast? Does it help me to reach my goal?",
+        "UI and UX are not the same. Imagine a beautiful banking app with a perfect color design. If a customer needs eight taps to send money, the UI is good, but the UX is poor. The opposite is also possible: a plain screen can give a very good UX if it is simple and clear. Good teams work on both together.",
+        "Most web applications have two sides. The frontend is the part that runs on the user's device, in the browser or in an app. It shows pages and collects input. It is built with HTML, CSS and JavaScript. The backend runs on a server. It contains the business logic, which means the rules of the company. It also talks to the database and checks who is allowed to do what.",
+        "The client sends a request and the server sends back a response. Example: In an online shop, the frontend shows the product page and the Buy button. When a customer clicks the button, the backend checks the stock, calculates the price and saves the order. The frontend can also check simple things, such as an empty field, but the backend must always check again, because users or attackers can change data in the browser."
+      ],
+      "key_terms": [
+        {
+          "term": "user interface",
+          "de": "Benutzeroberfläche",
+          "definition": "Everything a person sees and uses to work with software.",
+          "example": "The user interface of the app has a menu, a search box and three buttons."
+        },
+        {
+          "term": "user experience",
+          "de": "Nutzererlebnis (User Experience)",
+          "definition": "The whole feeling of a person who uses a product, from the first click to the goal.",
+          "example": "The new checkout improved the user experience because it needs only two steps."
+        },
+        {
+          "term": "interaction",
+          "de": "Interaktion",
+          "definition": "An action of a user and the reaction of the system, such as a click and a message.",
+          "example": "Each interaction with the form should give clear feedback."
+        },
+        {
+          "term": "frontend",
+          "de": "Frontend",
+          "definition": "The part of an application that runs on the user's device and shows the interface.",
+          "example": "The frontend shows the product list and collects the order."
+        },
+        {
+          "term": "backend",
+          "de": "Backend",
+          "definition": "The part of an application that runs on a server and handles data and rules.",
+          "example": "The backend saves the order in the database."
+        },
+        {
+          "term": "client",
+          "de": "Client",
+          "definition": "A program or device, for example a browser, that asks a server for data.",
+          "example": "The browser is the client in this example."
+        },
+        {
+          "term": "server",
+          "de": "Server",
+          "definition": "A computer or program that answers requests from clients.",
+          "example": "The server sends the product data to the browser."
+        },
+        {
+          "term": "business logic",
+          "de": "Geschäftslogik",
+          "definition": "The rules of a company written as software, for example how a price is calculated.",
+          "example": "The business logic gives a discount for orders over 100 euros."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "improve the user experience",
+          "de": "die User Experience verbessern"
+        },
+        {
+          "en": "design a clear interface",
+          "de": "eine übersichtliche Oberfläche gestalten"
+        },
+        {
+          "en": "handle user input safely",
+          "de": "Benutzereingaben sicher verarbeiten"
+        },
+        {
+          "en": "run code in the browser",
+          "de": "Code im Browser ausführen"
+        },
+        {
+          "en": "store data on the server",
+          "de": "Daten auf dem Server speichern"
+        },
+        {
+          "en": "send a login request",
+          "de": "eine Anmeldeanfrage senden"
+        },
+        {
+          "en": "check the stock level",
+          "de": "den Lagerbestand prüfen"
+        },
+        {
+          "en": "separate frontend and backend",
+          "de": "Frontend und Backend trennen"
+        },
+        {
+          "en": "apply the business rules",
+          "de": "die Geschäftsregeln anwenden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Mia, a UX designer, and Jonas, a backend developer, discuss the checkout page of an online shop.",
+        "lines": [
+          {
+            "speaker": "Mia",
+            "en": "Jonas, customers leave the checkout page. The design looks fine, but people still give up.",
+            "de": "Jonas, die Kunden verlassen die Bezahlseite. Das Design sieht gut aus, aber trotzdem brechen viele ab."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "So the UI is good, but the UX is not. How many steps does the page have?",
+            "de": "Das UI ist also gut, aber die UX nicht. Wie viele Schritte hat die Seite?"
+          },
+          {
+            "speaker": "Mia",
+            "en": "Six steps. I want to reduce them to three in the frontend.",
+            "de": "Sechs Schritte. Ich möchte sie im Frontend auf drei reduzieren."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "That works. But please remember that the backend must still check every order.",
+            "de": "Das geht. Aber bitte denken Sie daran, dass das Backend jede Bestellung trotzdem prüfen muss."
+          },
+          {
+            "speaker": "Mia",
+            "en": "Why? The form already shows an error when a field is empty.",
+            "de": "Warum? Das Formular zeigt doch schon einen Fehler an, wenn ein Feld leer ist."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "A user can change data in the browser. The server checks the price and the stock level again.",
+            "de": "Ein Nutzer kann Daten im Browser verändern. Der Server prüft Preis und Lagerbestand noch einmal."
+          },
+          {
+            "speaker": "Mia",
+            "en": "I understand. The frontend helps the user, and the backend protects the business.",
+            "de": "Ich verstehe. Das Frontend hilft dem Nutzer, und das Backend schützt das Unternehmen."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Exactly. Send me your new design and I will adapt the interface to the server.",
+            "de": "Genau. Schicken Sie mir Ihren neuen Entwurf, dann passe ich die Schnittstelle an den Server an."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The touchscreen is very sensible, it reacts to every touch.",
+          "right": "The touchscreen is very sensitive, it reacts to every touch.",
+          "note_de": "Falscher Freund: sensible heißt \"vernünftig\". Das deutsche \"sensibel\" heißt auf Englisch sensitive."
+        },
+        {
+          "wrong": "The users make many errors by the registration.",
+          "right": "The users make many errors during the registration.",
+          "note_de": "\"Bei der Anmeldung\" ist hier eine Zeitspanne: during the registration. Mit by sagt man das nicht."
+        },
+        {
+          "wrong": "The backend controls if there is enough stock.",
+          "right": "The backend checks if there is enough stock.",
+          "note_de": "Falscher Freund: to control heißt \"steuern, beherrschen\". \"Prüfen\" heißt to check."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "A banking app looks beautiful, but sending money takes eight taps. What is the problem?",
+              "options": {
+                "A": "The backend is too slow for the users.",
+                "B": "The UX is good, but the UI is poor.",
+                "C": "The UI is good, but the UX is poor.",
+                "D": "Both the UI and the UX are perfect."
+              },
+              "answer": "C",
+              "why": "A nice design does not help if the whole experience is complicated."
+            },
+            {
+              "q": "Where does frontend code usually run?",
+              "options": {
+                "A": "In the browser on the user's device",
+                "B": "On the database server of the company",
+                "C": "Inside the backup system at night",
+                "D": "Only in the room with the servers"
+              },
+              "answer": "A",
+              "why": "The frontend runs on the client, for example in a browser."
+            },
+            {
+              "q": "Why must the backend check the data again?",
+              "options": {
+                "A": "Because HTML cannot show any errors",
+                "B": "Because the browser deletes all data",
+                "C": "Because a server cannot read forms",
+                "D": "Because users can change data in the browser"
+              },
+              "answer": "D",
+              "why": "Data from the frontend is not safe. The server must always validate it."
+            },
+            {
+              "q": "Which task belongs to the backend?",
+              "options": {
+                "A": "Showing a button in a different color",
+                "B": "Saving a new order in the database",
+                "C": "Changing the font size of a heading",
+                "D": "Opening a menu on a small phone"
+              },
+              "answer": "B",
+              "why": "Databases and business rules are backend tasks."
+            },
+            {
+              "q": "What does UX mean?",
+              "options": {
+                "A": "The color and fonts of one screen",
+                "B": "The program code that runs on a web server",
+                "C": "The speed of the company network",
+                "D": "The whole experience of using a product"
+              },
+              "answer": "D",
+              "why": "UX is the complete experience, not only the look."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct meaning.",
+          "pairs": [
+            {
+              "left": "user interface",
+              "right": "the buttons, menus and text that a person sees and uses"
+            },
+            {
+              "left": "user experience",
+              "right": "the whole feeling of a person who uses a product"
+            },
+            {
+              "left": "frontend",
+              "right": "the part of an application that runs on the user's device"
+            },
+            {
+              "left": "backend",
+              "right": "the part that runs on a server and handles data and rules"
+            },
+            {
+              "left": "business logic",
+              "right": "the rules of a company written as software"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "UI and UX mean exactly the same thing.",
+              "answer": false,
+              "why": "UI is what a person sees and uses. UX is the whole experience."
+            },
+            {
+              "text": "A plain screen can still give a good user experience.",
+              "answer": true,
+              "why": "Simple and clear screens often work very well."
+            },
+            {
+              "text": "The frontend usually runs on the user's device.",
+              "answer": true,
+              "why": "It runs in the browser or in an app."
+            },
+            {
+              "text": "The browser checks everything, so the backend does not need to check data.",
+              "answer": false,
+              "why": "Data from the browser can be changed, so the backend must check it again."
+            },
+            {
+              "text": "Business logic is the rules of a company written as software.",
+              "answer": true,
+              "why": "An example is how the price or a discount is calculated."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The main difference is that ...",
+            "example": "The main difference is that the UI is what you see and the UX is how it feels."
+          },
+          {
+            "phrase": "From my point of view, ...",
+            "example": "From my point of view, a simple screen is better than a beautiful but confusing one."
+          },
+          {
+            "phrase": "One disadvantage of doing it only in the frontend is that ...",
+            "example": "One disadvantage of doing it only in the frontend is that users can change the data."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we check the order in the backend as well."
+          }
+        ],
+        "questions": [
+          "Can a product have a beautiful UI and a bad UX? What would that look like?",
+          "Which is more important for a customer: a fast checkout or a nice design? Why?",
+          "What could go wrong if a developer checks data only in the frontend?",
+          "How could a team decide which tasks belong to the frontend and which to the backend?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the difference between UI and UX with a second example?",
+        "What technologies do frontend and backend developers use?",
+        "What happens technically between a click and the answer from the server?"
+      ],
+      "recap": [
+        "UI is what people see and use, UX is the whole experience.",
+        "The frontend runs on the user's device and shows the interface.",
+        "The backend runs on a server and contains the business logic and the database.",
+        "The backend must check all data again, even if the frontend has checked it."
+      ],
+      "topics": [
+        "UI Versus UX",
+        "Frontend Versus Backend Responsibilities"
+      ],
+      "summary_de": "Du lernst den Unterschied zwischen UI (was man sieht) und UX (wie sich die Nutzung anfühlt) und die Aufgabenverteilung zwischen Frontend und Backend. Ein typischer Stolperstein: Das Backend muss Eingaben immer erneut prüfen, auch wenn das Frontend sie schon geprüft hat.",
+      "track_tasks": {
+        "FISI": "Explain to a customer which parts of a web application run on the server and which parts run in the browser.",
+        "FIAE": "Describe to a colleague which checks you do in the frontend and which checks you leave to the backend."
+      },
+      "related": [
+        {
+          "topic": "UI Versus UX",
+          "keywords": "https://docs.google.com/document/d/1Zx9Mb82Yr7gNKiX6MwAKhbN8PplPkxs7gVOK-fee1uE/edit",
+          "minilesson": "https://docs.google.com/document/d/1xjlVdI8cAEbbRm7EgBEs2l2IokD4UWl0S3Zk45TyVPQ/edit",
+          "questions": "https://docs.google.com/document/d/1Ei-vCfc276qzDEpuABH8GXliL3kTL3XDuphs3pMwNIE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072fc51d4128231cf25b0c"
+        },
+        {
+          "topic": "Frontend Versus Backend Responsibilities",
+          "keywords": "https://docs.google.com/document/d/1wNaFGAkOr9n3JXDjBweIpQqlr_nKSgH4E0v20ddpWYM/edit",
+          "minilesson": "https://docs.google.com/document/d/1Z2gMpkyklTQ40nUkRmd4X2jyO8EFusYkQ4AQUql0Clc/edit",
+          "questions": "https://docs.google.com/document/d/11Krn6rNGB6H8LkuJnNAnfhdO7pHts6n3g-DnvI64EPQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b072fecbb6d6ca5fe954be1"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Planning Screens: Navigation, Wireframes and Visual Design",
+      "title_de": "Bildschirme planen: Navigation, Wireframes und visuelles Design",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain how information architecture helps people find content.",
+        "Students can name the difference between a wireframe, a mockup and a prototype.",
+        "Students can describe how size, color and fonts guide the eye."
+      ],
+      "explanation": [
+        "Information architecture (IA) is the way a website or an app organizes its content so that people find things easily. A team groups the content, gives each group a clear name and decides how many levels the structure has. A sitemap shows all pages as a tree. Navigation is the way users move through the structure, for example with a main menu, a search box or breadcrumbs. Important content should be reachable in a few clicks.",
+        "The names in a menu must be words that users understand, not internal company words. A simple method is card sorting: users get cards with topics and put them into groups that make sense to them. Example: Karim designs an intranet for the help desk. The users sort the cards and call one group \"Help\" instead of \"Service desk ticket portal\".",
+        "Before the team writes code, it plans the screens. A wireframe is a simple black-and-white sketch that shows the layout: where the heading, the menu and the buttons are. A mockup is a realistic picture of the final design with colors, fonts and images. A prototype is a clickable model. Users can try it, so the team finds problems early. Tools such as Figma are popular for this work.",
+        "Visual hierarchy means that the most important element is seen first. Designers use size, color, contrast, position and white space for this. Typography is the choice of fonts and sizes. A good rule is to use no more than two fonts, to make headings bigger and bolder than body text, and to keep body text at about 16 pixels or larger. A color palette has a main color, a second color and neutral colors such as grey. In Karim's design, \"Create a ticket\" is the biggest heading and the main button is blue. All other buttons are grey."
+      ],
+      "key_terms": [
+        {
+          "term": "information architecture",
+          "de": "Informationsarchitektur",
+          "definition": "The way content is organized and named so that users can find it.",
+          "example": "Good information architecture puts all help articles in one clear group."
+        },
+        {
+          "term": "navigation menu",
+          "de": "Navigationsmenü",
+          "definition": "A list of links that helps users move between the main areas of a site.",
+          "example": "The navigation menu at the top has five items."
+        },
+        {
+          "term": "sitemap",
+          "de": "Sitemap",
+          "definition": "A plan that shows all pages of a website and how they are connected.",
+          "example": "The sitemap shows that the help area has three sub-pages."
+        },
+        {
+          "term": "wireframe",
+          "de": "Wireframe",
+          "definition": "A simple sketch of a screen that shows the layout without colors and images.",
+          "example": "The wireframe shows where the search box and the button will be."
+        },
+        {
+          "term": "prototype",
+          "de": "Prototyp",
+          "definition": "A clickable model of an application that users can test before it is built.",
+          "example": "The team tested the prototype with five employees."
+        },
+        {
+          "term": "mockup",
+          "de": "Mockup",
+          "definition": "A realistic picture of the final design with colors, fonts and images.",
+          "example": "The mockup shows the real company logo and colors."
+        },
+        {
+          "term": "visual hierarchy",
+          "de": "visuelle Hierarchie",
+          "definition": "The order in which the eye sees the elements of a screen.",
+          "example": "A big heading and a blue button create a clear visual hierarchy."
+        },
+        {
+          "term": "typography",
+          "de": "Typografie",
+          "definition": "The choice and use of fonts, sizes and line spacing.",
+          "example": "Clear typography makes long texts easier to read."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "organize the page content",
+          "de": "die Seiteninhalte ordnen"
+        },
+        {
+          "en": "build a navigation menu",
+          "de": "ein Navigationsmenü aufbauen"
+        },
+        {
+          "en": "draw a sitemap",
+          "de": "eine Sitemap zeichnen"
+        },
+        {
+          "en": "sketch a simple wireframe",
+          "de": "einen einfachen Wireframe skizzieren"
+        },
+        {
+          "en": "build a clickable prototype",
+          "de": "einen klickbaren Prototyp bauen"
+        },
+        {
+          "en": "choose a color palette",
+          "de": "eine Farbpalette auswählen"
+        },
+        {
+          "en": "highlight the main button",
+          "de": "die wichtigste Schaltfläche hervorheben"
+        },
+        {
+          "en": "leave enough white space",
+          "de": "genug Weißraum lassen"
+        },
+        {
+          "en": "limit the number of fonts",
+          "de": "die Anzahl der Schriftarten begrenzen"
+        },
+        {
+          "en": "sort topics into groups",
+          "de": "Themen in Gruppen einteilen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Karim, a UX designer, and Sabine, a project manager, review a wireframe of the intranet help page.",
+        "lines": [
+          {
+            "speaker": "Sabine",
+            "en": "Karim, thank you for the wireframe. Why is there no color yet?",
+            "de": "Karim, danke für den Wireframe. Warum gibt es noch keine Farben?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "A wireframe only shows the layout. First we check the structure, then we choose colors.",
+            "de": "Ein Wireframe zeigt nur das Layout. Erst prüfen wir die Struktur, dann wählen wir die Farben."
+          },
+          {
+            "speaker": "Sabine",
+            "en": "I see. Why is the button \"Create a ticket\" so big?",
+            "de": "Ich verstehe. Warum ist die Schaltfläche \"Ticket erstellen\" so groß?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "It is the most common task, so it has the highest place in the visual hierarchy.",
+            "de": "Das ist die häufigste Aufgabe, deshalb steht sie in der visuellen Hierarchie ganz oben."
+          },
+          {
+            "speaker": "Sabine",
+            "en": "And the menu? Some names sound strange to me.",
+            "de": "Und das Menü? Einige Bezeichnungen klingen für mich seltsam."
+          },
+          {
+            "speaker": "Karim",
+            "en": "We tested them with card sorting. The employees wanted \"Help\" instead of \"Service portal\".",
+            "de": "Wir haben sie mit Card Sorting getestet. Die Mitarbeiter wollten \"Hilfe\" statt \"Service-Portal\"."
+          },
+          {
+            "speaker": "Sabine",
+            "en": "Good idea. Can we try the design before we build it?",
+            "de": "Gute Idee. Können wir den Entwurf ausprobieren, bevor wir ihn bauen?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "Yes, next week I will send you a clickable prototype.",
+            "de": "Ja, nächste Woche schicke ich Ihnen einen klickbaren Prototyp."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The menu has too many points.",
+          "right": "The menu has too many items.",
+          "note_de": "Ein \"Menüpunkt\" heißt auf Englisch menu item. Point ist hier das falsche Wort."
+        },
+        {
+          "wrong": "I can not read the text good.",
+          "right": "I cannot read the text well.",
+          "note_de": "Nach dem Verb steht das Adverb well, nicht das Adjektiv good. Außerdem schreibt man cannot zusammen."
+        },
+        {
+          "wrong": "The navigation is bad, people lose themselves on the page.",
+          "right": "The navigation is bad, people get lost on the page.",
+          "note_de": "\"Sich verirren\" heißt to get lost. To lose oneself bedeutet etwas anderes."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is information architecture?",
+              "options": {
+                "A": "The way servers are connected in a data center",
+                "B": "Organizing and naming content so people find it",
+                "C": "The design of a company building and its offices",
+                "D": "The way a database stores its tables"
+              },
+              "answer": "B",
+              "why": "Information architecture means organizing and naming content for users."
+            },
+            {
+              "q": "What does a wireframe show?",
+              "options": {
+                "A": "The final design with all fonts and photos",
+                "B": "The code that the developers have written",
+                "C": "The results of a usability test session",
+                "D": "A simple sketch of the screen layout"
+              },
+              "answer": "D",
+              "why": "A wireframe is a simple layout sketch."
+            },
+            {
+              "q": "Which statement about a prototype is correct?",
+              "options": {
+                "A": "Users can click through it before coding starts",
+                "B": "It is a written list of all pages on the site",
+                "C": "It is the final version of the program code",
+                "D": "It is a document with the company colors only"
+              },
+              "answer": "A",
+              "why": "A prototype is a clickable model for testing early."
+            },
+            {
+              "q": "How can a designer guide the eye to the main button?",
+              "options": {
+                "A": "With small grey text at the bottom",
+                "B": "With five different fonts on the same page",
+                "C": "With a larger size and a strong color",
+                "D": "With the same size for all buttons"
+              },
+              "answer": "C",
+              "why": "Size and color create a visual hierarchy."
+            },
+            {
+              "q": "Why do teams use card sorting?",
+              "options": {
+                "A": "To check how fast a page loads",
+                "B": "To find menu names that users understand",
+                "C": "To find security problems in a form",
+                "D": "To count the visitors of a website per month"
+              },
+              "answer": "B",
+              "why": "Card sorting shows how users group and name content."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word or phrase from the box.",
+          "bank": [
+            "hierarchy",
+            "mockup",
+            "prototype",
+            "server",
+            "sitemap",
+            "typography",
+            "wireframe"
+          ],
+          "items": [
+            {
+              "text": "A ___ shows all pages of a website as a tree.",
+              "answer": "sitemap"
+            },
+            {
+              "text": "The designer sends a ___ with colors, fonts and images for approval.",
+              "answer": "mockup"
+            },
+            {
+              "text": "A big heading and a strong color create a clear visual ___.",
+              "answer": "hierarchy"
+            },
+            {
+              "text": "The choice of fonts and text sizes is called ___.",
+              "answer": "typography"
+            },
+            {
+              "text": "Users click through the ___ to try the new design.",
+              "answer": "prototype"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Collect and group the content",
+            "Draw a sitemap",
+            "Sketch wireframes for the key screens",
+            "Build a clickable prototype",
+            "Test the prototype with users"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The purpose of ... is to ...",
+            "example": "The purpose of a wireframe is to check the layout before we choose colors."
+          },
+          {
+            "phrase": "I think a clear menu is important because ...",
+            "example": "I think a clear menu is important because users do not want to search for ten minutes."
+          },
+          {
+            "phrase": "The advantage of a prototype is that ...",
+            "example": "The advantage of a prototype is that we find problems before we write code."
+          },
+          {
+            "phrase": "I would recommend using ...",
+            "example": "I would recommend using only two fonts and one main color."
+          }
+        ],
+        "questions": [
+          "What makes a menu easy or difficult to understand for a new employee?",
+          "Which is more useful early in a project: a wireframe or a mockup? Why?",
+          "What are the advantages and disadvantages of many colors on a screen?",
+          "How could a team test a navigation structure before building the website?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me an example of a good and a bad navigation menu?",
+        "What is the difference between a wireframe, a mockup and a prototype in one sentence each?",
+        "Which free tools can beginners use to draw wireframes?"
+      ],
+      "recap": [
+        "Information architecture organizes and names content so that users can find it.",
+        "A wireframe shows the layout, a mockup shows the final look, and a prototype is clickable.",
+        "Visual hierarchy guides the eye with size, color, contrast and white space.",
+        "Good typography uses few fonts and clear sizes."
+      ],
+      "topics": [
+        "Information Architecture and Navigation Design",
+        "Wireframes, Prototypes, and Mockups",
+        "Visual Hierarchy, Typography, and Color"
+      ],
+      "summary_de": "Du lernst, wie man Inhalte logisch ordnet, Bildschirme mit Wireframe, Mockup und Prototyp plant und mit Größe, Farbe und Schrift den Blick lenkt. Ein typischer Stolperstein: Wireframe, Mockup und Prototyp werden oft verwechselt, obwohl sie unterschiedliche Aufgaben haben.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a user finds the page for resetting a password in a simple navigation menu.",
+        "FIAE": "Describe to a teammate how a prototype of a login screen helps to find problems before coding."
+      },
+      "related": [
+        {
+          "topic": "Information Architecture and Navigation Design",
+          "keywords": "https://docs.google.com/document/d/1izJiMC0WhDuVMxBaKsrNL1hgxhhfsoMQAIgU7LBHkDY/edit",
+          "minilesson": "https://docs.google.com/document/d/12BWjx2Jl6azLGkKt7a4Oz_kczUvrfnxv5voKsFLAJtc/edit",
+          "questions": "https://docs.google.com/document/d/1m94x4tgTLmaJX1JzHiTFB4Xym0JBZQhpL31GFuYsJq8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0730150314b50e358606ca"
+        },
+        {
+          "topic": "Wireframes, Prototypes, and Mockups",
+          "keywords": "https://docs.google.com/document/d/1HjRQu803FUSm6oHJAiUUsg3MBJGV7ejS6nSHqtHDZfc/edit",
+          "minilesson": "https://docs.google.com/document/d/1a7wkf7RpmkZCPZAz9LPOt5Y4MzKETjbe4jICE5pYXI0/edit",
+          "questions": "https://docs.google.com/document/d/1cwYrK4h7l1V-CLhrIf6EXrXJGiVr5f_xIpIqiZSEIfs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0730790314b50e35867669"
+        },
+        {
+          "topic": "Visual Hierarchy, Typography, and Color",
+          "keywords": "https://docs.google.com/document/d/1SVpl6Oa1Nk-ksjg_8X4rzXBILWWbGGkK4h-v87jn62k/edit",
+          "minilesson": "https://docs.google.com/document/d/1P1tAWzeLzRK4IsXztw_P6BzCek2Lsyr1x7WB2XdMUXI/edit",
+          "questions": "https://docs.google.com/document/d/1JMgQEk_mlYKtTFlB7SDGf063VPQjuhtfyN8hRFbmmF8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0730a178d1e7c533471b69"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "HTML Structure: Elements, Links, Images and Forms",
+      "title_de": "HTML-Struktur: Elemente, Links, Bilder und Formulare",
+      "minutes": 13,
+      "objectives": [
+        "Students can describe the parts of an HTML element.",
+        "Students can choose semantic elements for the main areas of a page.",
+        "Students can explain why every form field needs a label and every image needs alt text."
+      ],
+      "explanation": [
+        "HTML gives a web page its structure. It is not a programming language. It describes content with elements. An element usually has a start tag, content and an end tag: `<p>Hello</p>` is a paragraph. Attributes give extra information, for example `<a href=\"https://example.com\">` tells the browser where a link goes.",
+        "Semantic elements describe the meaning of a part of the page. Examples are `<header>` for the top area, `<nav>` for the main navigation, `<main>` for the central content and `<footer>` for the bottom area. They are better than many `<div>` boxes, because browsers, search engines and screen readers understand them. Headings go from `<h1>` to `<h6>` in the right order. A page usually has one `<h1>`.",
+        "A hyperlink uses the element `<a>` with the attribute `href`. The link text should make sense alone: \"Download the price list\" is better than \"click here\". An image uses `<img src=\"logo.png\" alt=\"Company logo\">`. The alt text describes the picture for people who cannot see it. If an image is only decoration, the alt text stays empty.",
+        "A form uses the element `<form>` with fields such as `<input>`, `<select>` and `<textarea>`, and a `<button>` to send it. Every field needs a label: `<label for=\"email\">Email</label><input id=\"email\" type=\"email\">`. The label and the field are connected by `for` and `id`. A click on the label puts the cursor in the field, and a screen reader reads the label aloud. A placeholder inside the field is not a replacement for a label, because it disappears when people start to type.",
+        "Example: Leon, a junior developer, builds a contact form for the support page. His senior colleague Nadine checks the code and finds two problems: one input has no label, and the logo has no alt text. Leon fixes both in five minutes."
+      ],
+      "key_terms": [
+        {
+          "term": "HTML element",
+          "de": "HTML-Element",
+          "definition": "A building block of a web page, usually made of a start tag, content and an end tag.",
+          "example": "The paragraph is an HTML element."
+        },
+        {
+          "term": "tag",
+          "de": "Tag",
+          "definition": "The part in angle brackets that marks the start or end of an element.",
+          "example": "Every opening tag needs a closing tag."
+        },
+        {
+          "term": "attribute",
+          "de": "Attribut",
+          "definition": "An extra piece of information inside a start tag, such as href or alt.",
+          "example": "The attribute type=\"email\" tells the browser to expect an email address."
+        },
+        {
+          "term": "semantic element",
+          "de": "semantisches Element",
+          "definition": "An element whose name shows the meaning of its content, such as nav or footer.",
+          "example": "A semantic element like main helps screen readers to find the content."
+        },
+        {
+          "term": "hyperlink",
+          "de": "Hyperlink",
+          "definition": "A clickable text or image that leads to another page or place.",
+          "example": "The hyperlink leads to the price list."
+        },
+        {
+          "term": "alt text",
+          "de": "Alternativtext",
+          "definition": "A short text that describes an image for people who cannot see it.",
+          "example": "The alt text says \"Company logo\"."
+        },
+        {
+          "term": "form",
+          "de": "Formular",
+          "definition": "An area of a page where users enter data and send it to a server.",
+          "example": "The contact form has three fields and a button."
+        },
+        {
+          "term": "label",
+          "de": "Beschriftung (Label)",
+          "definition": "The visible text that tells users what to enter in a form field.",
+          "example": "The label \"Email\" is connected to the input field."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write semantic HTML",
+          "de": "semantisches HTML schreiben"
+        },
+        {
+          "en": "use heading levels correctly",
+          "de": "Überschriftenebenen korrekt verwenden"
+        },
+        {
+          "en": "close every HTML tag",
+          "de": "jedes HTML-Tag schließen"
+        },
+        {
+          "en": "add an alt attribute",
+          "de": "ein alt-Attribut hinzufügen"
+        },
+        {
+          "en": "write meaningful link text",
+          "de": "aussagekräftige Linktexte schreiben"
+        },
+        {
+          "en": "insert an image file",
+          "de": "eine Bilddatei einfügen"
+        },
+        {
+          "en": "create a contact form",
+          "de": "ein Kontaktformular erstellen"
+        },
+        {
+          "en": "label every input field",
+          "de": "jedes Eingabefeld beschriften"
+        },
+        {
+          "en": "set the input type",
+          "de": "den Eingabetyp festlegen"
+        },
+        {
+          "en": "mark up the main content",
+          "de": "den Hauptinhalt auszeichnen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Leon, a junior frontend developer, and Nadine, a senior developer, do a code review of a contact form.",
+        "lines": [
+          {
+            "speaker": "Nadine",
+            "en": "Leon, I looked at your contact form. The structure is good, but I found two problems.",
+            "de": "Leon, ich habe mir Ihr Kontaktformular angesehen. Die Struktur ist gut, aber ich habe zwei Probleme gefunden."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Thank you. What is the first one?",
+            "de": "Danke. Was ist das erste?"
+          },
+          {
+            "speaker": "Nadine",
+            "en": "The email field has only a placeholder, but no label. Please add a label element.",
+            "de": "Das E-Mail-Feld hat nur einen Platzhalter, aber kein Label. Bitte fügen Sie ein Label-Element hinzu."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Why is a placeholder not enough?",
+            "de": "Warum reicht ein Platzhalter nicht aus?"
+          },
+          {
+            "speaker": "Nadine",
+            "en": "It disappears when you type, and screen readers may not read it well.",
+            "de": "Er verschwindet beim Tippen, und Screenreader lesen ihn möglicherweise nicht gut vor."
+          },
+          {
+            "speaker": "Leon",
+            "en": "I see. And the second problem?",
+            "de": "Ich verstehe. Und das zweite Problem?"
+          },
+          {
+            "speaker": "Nadine",
+            "en": "The company logo has no alt attribute. Add a short description, for example \"Company logo\".",
+            "de": "Das Firmenlogo hat kein alt-Attribut. Fügen Sie eine kurze Beschreibung hinzu, zum Beispiel \"Firmenlogo\"."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Done. I also changed the link text from \"click here\" to \"Read our privacy policy\".",
+            "de": "Erledigt. Ich habe außerdem den Linktext von \"hier klicken\" in \"Datenschutzerklärung lesen\" geändert."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Please make a click on the button.",
+          "right": "Please click the button.",
+          "note_de": "Im Englischen sagt man nicht \"make a click\". Das Verb to click reicht: Please click the button."
+        },
+        {
+          "wrong": "Enter your e-mail adress in the field.",
+          "right": "Enter your email address in the field.",
+          "note_de": "Das Wort address schreibt man mit zwei d: address. Die Schreibweise \"adress\" ist ein häufiger Fehler."
+        },
+        {
+          "wrong": "The label is belonging to the input field.",
+          "right": "The label belongs to the input field.",
+          "note_de": "To belong steht nicht in der Verlaufsform (-ing). Richtig ist die einfache Form: belongs."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does an end tag do?",
+              "options": {
+                "A": "It closes the element that was opened",
+                "B": "It starts the next section of the page",
+                "C": "It sends the form data to a server",
+                "D": "It adds a new color to the text"
+              },
+              "answer": "A",
+              "why": "Most elements have a start tag and an end tag."
+            },
+            {
+              "q": "Which element is best for the main navigation of a page?",
+              "options": {
+                "A": "The nav element with a list of links",
+                "B": "The footer element with copyright text",
+                "C": "The img element with a logo file",
+                "D": "The textarea element with a long text"
+              },
+              "answer": "A",
+              "why": "The nav element marks the main navigation."
+            },
+            {
+              "q": "What is good link text?",
+              "options": {
+                "A": "Click here for more",
+                "B": "Read this page now",
+                "C": "Download the price list",
+                "D": "Link to the page"
+              },
+              "answer": "C",
+              "why": "Link text should make sense when it is read alone."
+            },
+            {
+              "q": "Why does an informative image need alt text?",
+              "options": {
+                "A": "The browser needs it to make the image bigger",
+                "B": "The server uses it to store the image file",
+                "C": "Search engines delete every image without it",
+                "D": "Blind users can still get the content"
+              },
+              "answer": "D",
+              "why": "Alt text describes the image, for example for screen reader users."
+            },
+            {
+              "q": "How are a label and an input field connected?",
+              "options": {
+                "A": "Both elements are written in the same line",
+                "B": "The for and id attributes have the same value",
+                "C": "The label is always placed inside the footer",
+                "D": "The placeholder repeats the exact text of the label"
+              },
+              "answer": "B",
+              "why": "The label uses for, and the input uses a matching id."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct meaning.",
+          "pairs": [
+            {
+              "left": "`<nav>`",
+              "right": "a block with the main navigation links"
+            },
+            {
+              "left": "`<main>`",
+              "right": "the central content of the page"
+            },
+            {
+              "left": "`<footer>`",
+              "right": "the bottom area, for example with contact or legal links"
+            },
+            {
+              "left": "`<label>`",
+              "right": "the text that describes one form field"
+            },
+            {
+              "left": "`<img>`",
+              "right": "an element that shows a picture"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "HTML is a programming language with loops and variables.",
+              "answer": false,
+              "why": "HTML describes the structure of content. It has no loops or variables."
+            },
+            {
+              "text": "A page should usually have one h1 heading.",
+              "answer": true,
+              "why": "One main heading shows the topic of the page clearly."
+            },
+            {
+              "text": "A placeholder can replace a label in a form.",
+              "answer": false,
+              "why": "A placeholder disappears when users type, so a label is still needed."
+            },
+            {
+              "text": "A decorative image can have an empty alt text.",
+              "answer": true,
+              "why": "Screen readers then skip pictures that give no information."
+            },
+            {
+              "text": "The link text \"click here\" is a good choice for every link.",
+              "answer": false,
+              "why": "It does not say where the link goes when it is read alone."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An HTML element consists of ...",
+            "example": "An HTML element consists of a start tag, content and an end tag."
+          },
+          {
+            "phrase": "In my opinion, semantic HTML is better because ...",
+            "example": "In my opinion, semantic HTML is better because other developers understand it faster."
+          },
+          {
+            "phrase": "The disadvantage of a placeholder instead of a label is that ...",
+            "example": "The disadvantage of a placeholder instead of a label is that it disappears when people type."
+          },
+          {
+            "phrase": "I recommend adding ...",
+            "example": "I recommend adding alt text to every informative image."
+          }
+        ],
+        "questions": [
+          "Why is it a problem when a link says only \"click here\"?",
+          "Which is better for a beginner: writing a form with a label or with a placeholder only? Why?",
+          "How could a team check that a page uses semantic elements correctly?",
+          "What are the advantages and disadvantages of using many div elements?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a complete HTML page with header, main and footer?",
+        "What is the difference between the div element and the section element?",
+        "How do I write good alt text for a chart?"
+      ],
+      "recap": [
+        "An HTML element has a start tag, content and an end tag, and attributes add information.",
+        "Semantic elements such as nav and main describe the meaning of page areas.",
+        "Good links have meaningful text, and informative images have alt text.",
+        "Every form field needs a label that is connected with for and id."
+      ],
+      "topics": [
+        "HTML Structure and Semantic Elements",
+        "Links, Images, Forms, and Labels"
+      ],
+      "summary_de": "Du lernst den Aufbau von HTML-Elementen, die wichtigsten semantischen Elemente sowie Links, Bilder und Formulare mit passenden Labels. Ein typischer Stolperstein: Ein Platzhalter im Eingabefeld ersetzt kein Label.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why the contact form of a company website must have labels and clear link texts.",
+        "FIAE": "Describe to a colleague how you structure a page with header, nav, main and footer."
+      },
+      "related": [
+        {
+          "topic": "HTML Structure and Semantic Elements",
+          "keywords": "https://docs.google.com/document/d/1uEekXHQ44neI4gzkRUUnO1SN2aUAH6oySkf1-NZiouU/edit",
+          "minilesson": "https://docs.google.com/document/d/16UUH-oeG8Grr7ch37bZfhmkNxYhQM-9e6bkXLUE11dE/edit",
+          "questions": "https://docs.google.com/document/d/1doXV0kZmGkq0Paxw0Ilks4mK0UWMiWA9muL-aYsin8o/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0730c8050f1aadd80ef2e2"
+        },
+        {
+          "topic": "Links, Images, Forms, and Labels",
+          "keywords": "https://docs.google.com/document/d/1AgmQm88At5py52L7uzgxjPr18PgOdEq3mfRoksugAxQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1QA4NRrEg3mZSCUKtacu-vubIKP9zaDeSAhzO7u6h6wU/edit",
+          "questions": "https://docs.google.com/document/d/1gR2EBzvw47Man_TVjNIcRUJOuDBuCINrAzL-ap3hY64/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0730ef987d6c31292a487a"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "CSS: Selectors, Box Model, Flexbox, Grid and Responsive Design",
+      "title_de": "CSS: Selektoren, Box-Modell, Flexbox, Grid und Responsive Design",
+      "minutes": 14,
+      "objectives": [
+        "Students can read and write a simple CSS rule with a selector and declarations.",
+        "Students can explain the parts of the box model.",
+        "Students can describe how flexbox, grid and media queries make a page responsive."
+      ],
+      "explanation": [
+        "CSS controls how HTML looks: colors, fonts, spacing and layout. A CSS rule has a selector and declarations: `p { color: navy; }` selects all paragraphs and makes the text navy blue. A selector can name an element (`p`), a class (`.button`) or an id (`#header`). Classes are best for styling, because they can be used on many elements. An id must be unique on a page.",
+        "Every element is a box. The box model has four parts from inside to outside: content, padding, border and margin. Padding is the space between the content and the border. Margin is the space outside the border. For example, `padding: 16px;` gives space inside a button, and `margin-bottom: 24px;` gives space below it. With `box-sizing: border-box;` the width includes padding and border, so layouts are easier to calculate.",
+        "Flexbox puts items in one direction, in a row or in a column: `display: flex; gap: 16px;`. It is good for menus and button groups. With `justify-content: space-between;` the items spread over the whole line. Grid has rows and columns at the same time: `display: grid; grid-template-columns: repeat(3, 1fr);` makes three equal columns. Grid is good for whole page layouts and product lists.",
+        "Responsive design means that a page adapts to different screen sizes. Many teams use a mobile-first approach: they style the small screen first and add rules for larger screens later. A media query applies rules only above or below a screen width: `@media (min-width: 768px) { ... }`. The HTML also needs this line in the head: `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`.",
+        "Example: Hannah, a frontend developer, shows the product list in one column on phones and in three columns on desktop computers. She uses grid and one media query."
+      ],
+      "key_terms": [
+        {
+          "term": "selector",
+          "de": "Selektor",
+          "definition": "The part of a CSS rule that chooses which elements get the style.",
+          "example": "The selector .button chooses all elements with the class button."
+        },
+        {
+          "term": "CSS class",
+          "de": "CSS-Klasse",
+          "definition": "A name that can be given to many elements so that they share the same style.",
+          "example": "The CSS class warning makes the text red."
+        },
+        {
+          "term": "box model",
+          "de": "Box-Modell",
+          "definition": "The model that describes every element as content, padding, border and margin.",
+          "example": "In the box model, margin is the space outside the border."
+        },
+        {
+          "term": "padding",
+          "de": "Innenabstand (Padding)",
+          "definition": "The space between the content of a box and its border.",
+          "example": "More padding makes the button easier to tap."
+        },
+        {
+          "term": "margin",
+          "de": "Außenabstand (Margin)",
+          "definition": "The space outside the border of a box.",
+          "example": "A large margin separates the heading from the text above."
+        },
+        {
+          "term": "flexbox",
+          "de": "Flexbox",
+          "definition": "A CSS layout method that arranges items in a row or in a column.",
+          "example": "Flexbox puts the three menu links in one row."
+        },
+        {
+          "term": "grid",
+          "de": "CSS-Grid",
+          "definition": "A CSS layout method that arranges items in rows and columns.",
+          "example": "The grid shows twelve products in three columns."
+        },
+        {
+          "term": "media query",
+          "de": "Media Query",
+          "definition": "A CSS rule that applies only when the screen meets a condition, such as a minimum width.",
+          "example": "A media query changes the layout on screens wider than 768 pixels."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "select an HTML element",
+          "de": "ein HTML-Element auswählen"
+        },
+        {
+          "en": "style the heading text",
+          "de": "den Überschriftentext formatieren"
+        },
+        {
+          "en": "add a CSS class",
+          "de": "eine CSS-Klasse hinzufügen"
+        },
+        {
+          "en": "increase the inner padding",
+          "de": "den Innenabstand vergrößern"
+        },
+        {
+          "en": "reduce the outer margin",
+          "de": "den Außenabstand verringern"
+        },
+        {
+          "en": "center items with flexbox",
+          "de": "Elemente mit Flexbox zentrieren"
+        },
+        {
+          "en": "define grid columns",
+          "de": "Rasterspalten definieren"
+        },
+        {
+          "en": "set a fixed width",
+          "de": "eine feste Breite festlegen"
+        },
+        {
+          "en": "write a media query",
+          "de": "eine Media Query schreiben"
+        },
+        {
+          "en": "design a mobile-first layout",
+          "de": "ein Mobile-First-Layout entwerfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Hannah, a frontend developer, and Marek, a tester, talk about a product list that looks wrong on a phone.",
+        "lines": [
+          {
+            "speaker": "Marek",
+            "en": "Hannah, the product list looks broken on my phone. The cards are too wide and the text touches the border.",
+            "de": "Hannah, die Produktliste sieht auf meinem Handy kaputt aus. Die Karten sind zu breit, und der Text berührt den Rand."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "Thanks for the report. Which width does your screen have?",
+            "de": "Danke für die Meldung. Welche Breite hat Ihr Bildschirm?"
+          },
+          {
+            "speaker": "Marek",
+            "en": "About 390 pixels. On the desktop everything is fine.",
+            "de": "Etwa 390 Pixel. Auf dem Desktop ist alles in Ordnung."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "I see the problem. I used a fixed width for the cards. I will use grid with one column on small screens.",
+            "de": "Ich sehe das Problem. Ich habe eine feste Breite für die Karten verwendet. Ich nehme Grid mit einer Spalte für kleine Bildschirme."
+          },
+          {
+            "speaker": "Marek",
+            "en": "And the text? It has no space to the border.",
+            "de": "Und der Text? Er hat keinen Abstand zum Rand."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "I will increase the padding to 16 pixels. That is a one-line change.",
+            "de": "Ich vergrößere den Innenabstand auf 16 Pixel. Das ist eine Änderung in einer Zeile."
+          },
+          {
+            "speaker": "Marek",
+            "en": "Great. On screens wider than 768 pixels we want three columns.",
+            "de": "Prima. Auf Bildschirmen, die breiter als 768 Pixel sind, wollen wir drei Spalten."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "Then I will add a media query for that. Please test it again tomorrow.",
+            "de": "Dann füge ich dafür eine Media Query hinzu. Bitte testen Sie es morgen noch einmal."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The text is too near at the border.",
+          "right": "The text is too close to the border.",
+          "note_de": "Nach close steht to, nicht at. Near wird ohne Präposition verwendet: near the border."
+        },
+        {
+          "wrong": "I tested the layout on my handy.",
+          "right": "I tested the layout on my cell phone.",
+          "note_de": "Falscher Freund: Ein \"Handy\" heißt im amerikanischen Englisch cell phone (britisch: mobile phone). Handy ist kein englisches Wort für das Telefon."
+        },
+        {
+          "wrong": "The table is too broad for the small screen.",
+          "right": "The table is too wide for the small screen.",
+          "note_de": "Für die Breite von Dingen sagt man wide. Broad passt eher zu abstrakten Begriffen wie \"a broad topic\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does the selector `.button` choose?",
+              "options": {
+                "A": "The one element with the id button",
+                "B": "Every link on the whole page",
+                "C": "Every element with the class button",
+                "D": "The first paragraph after the main heading"
+              },
+              "answer": "C",
+              "why": "A dot in front of a name selects a class."
+            },
+            {
+              "q": "Which part of the box model is outside the border?",
+              "options": {
+                "A": "The inner padding of the box",
+                "B": "The outer margin of the box",
+                "C": "The text content of the box",
+                "D": "The total width of the box"
+              },
+              "answer": "B",
+              "why": "Margin is the space outside the border."
+            },
+            {
+              "q": "When is flexbox a good choice?",
+              "options": {
+                "A": "For storing user data in a database",
+                "B": "For a row or column of items, like a menu",
+                "C": "For writing a function in JavaScript",
+                "D": "For checking passwords on the server"
+              },
+              "answer": "B",
+              "why": "Flexbox arranges items in one direction."
+            },
+            {
+              "q": "What does a media query do?",
+              "options": {
+                "A": "It downloads video files from the server",
+                "B": "It checks the spelling of a long text",
+                "C": "It sends the form data to the backend",
+                "D": "It changes styles for some screens"
+              },
+              "answer": "D",
+              "why": "Media queries make layouts respond to the screen width."
+            },
+            {
+              "q": "What does a mobile-first approach mean?",
+              "options": {
+                "A": "The small screen is styled first, then larger ones",
+                "B": "Only phones can open the website",
+                "C": "The desktop version is built before everything else",
+                "D": "The page needs an app in the app store"
+              },
+              "answer": "A",
+              "why": "Mobile first starts with the smallest screen and adds rules for larger ones."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word or phrase from the box.",
+          "bank": [
+            "class",
+            "grid",
+            "margin",
+            "media query",
+            "padding",
+            "selector",
+            "tag"
+          ],
+          "items": [
+            {
+              "text": "The space inside a box between the content and the border is called ___.",
+              "answer": "padding"
+            },
+            {
+              "text": "A ___ shows items in rows and columns at the same time.",
+              "answer": "grid"
+            },
+            {
+              "text": "The space outside the border of a box is called ___.",
+              "answer": "margin"
+            },
+            {
+              "text": "A ___ in CSS starts with a dot, for example .card.",
+              "answer": "class"
+            },
+            {
+              "text": "A ___ changes the layout when the screen is wider than 768 pixels.",
+              "answer": "media query"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A CSS rule consists of a selector and declarations.",
+              "answer": true,
+              "why": "The selector chooses elements and the declarations set the style."
+            },
+            {
+              "text": "An id may be used for many elements on the same page.",
+              "answer": false,
+              "why": "An id must be unique on a page. Classes can be used many times."
+            },
+            {
+              "text": "With border-box, the width includes padding and border.",
+              "answer": true,
+              "why": "This makes layouts easier to calculate."
+            },
+            {
+              "text": "Flexbox cannot put items in a column.",
+              "answer": false,
+              "why": "Flexbox can use a row or a column."
+            },
+            {
+              "text": "Responsive design means that a page adapts to different screen sizes.",
+              "answer": true,
+              "why": "Layouts change for phones, tablets and desktops."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A selector is used to ...",
+            "example": "A selector is used to choose the elements that get a style."
+          },
+          {
+            "phrase": "In my view, mobile first is useful because ...",
+            "example": "In my view, mobile first is useful because many users visit a site on a phone."
+          },
+          {
+            "phrase": "The advantage of grid over flexbox is that ...",
+            "example": "The advantage of grid over flexbox is that it handles rows and columns together."
+          },
+          {
+            "phrase": "I would suggest using ...",
+            "example": "I would suggest using a class instead of an id for the button style."
+          }
+        ],
+        "questions": [
+          "Why do many developers prefer classes to ids for styling?",
+          "Which is better for a menu: flexbox or grid? Why?",
+          "What are the advantages and disadvantages of fixed widths in a layout?",
+          "How could a team test a website on many different screen sizes?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the box model with a simple drawing in text?",
+        "When should I use flexbox and when should I use grid?",
+        "What are common breakpoints for phones, tablets and desktops?"
+      ],
+      "recap": [
+        "A CSS rule has a selector and declarations.",
+        "The box model has content, padding, border and margin.",
+        "Flexbox arranges items in one direction, and grid uses rows and columns.",
+        "Media queries and a mobile-first approach make a layout responsive."
+      ],
+      "topics": [
+        "CSS Selectors, the Box Model, and Styling",
+        "Flexbox, Grid, and Responsive Design"
+      ],
+      "summary_de": "Du lernst CSS-Regeln mit Selektoren, das Box-Modell sowie die Layoutverfahren Flexbox und Grid und wie Media Queries eine Seite responsiv machen. Ein typischer Stolperstein: Padding (innen) und Margin (außen) werden häufig verwechselt.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to test a company website on a phone, a tablet and a desktop screen.",
+        "FIAE": "Describe to a teammate how you would build a product list with grid that shows one column on phones and three columns on desktops."
+      },
+      "related": [
+        {
+          "topic": "CSS Selectors, the Box Model, and Styling",
+          "keywords": "https://docs.google.com/document/d/1LKSLoCRuxblUwna9wZsKn-ZEQT1DTk7ec8UWn17RZ7I/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZyLmLgW2CoRC5PjHBPbdA2uBCOv5GJqDvUnPxDByY04/edit",
+          "questions": "https://docs.google.com/document/d/1UeIsgXDU0Vd2N2qMDSfwCcjLbM9oj_mo732W3ZCVcNE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073118e34b60a5f8c007ac"
+        },
+        {
+          "topic": "Flexbox, Grid, and Responsive Design",
+          "keywords": "https://docs.google.com/document/d/1lbxGVpLquj_hS-0Qum7VtL_dZCQMRWKfmeorm1sWbhg/edit",
+          "minilesson": "https://docs.google.com/document/d/1xy_i48C1J67nlAp9fobV2eEX51Ler26WTOVaccJsqvo/edit",
+          "questions": "https://docs.google.com/document/d/1_GNM7TI2dmWTpZWujYuiakqifILxP17TTAA9KKvQXQs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07313f824b260a48680c41"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Accessibility: WCAG, Contrast, Keyboard and Screen Readers",
+      "title_de": "Barrierefreiheit: WCAG, Kontrast, Tastatur und Screenreader",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain what accessibility means and why it matters.",
+        "Students can name the four WCAG principles and give the minimum contrast values for text.",
+        "Students can test a page with the keyboard and describe what a screen reader needs."
+      ],
+      "explanation": [
+        "Accessibility means that everyone can use a website or an app. This includes people who are blind, have low vision, are deaf, have motor problems or find reading difficult. It also helps people with a broken arm or with a bright screen in the sun. Many people use assistive technology, for example a screen reader that reads the page aloud.",
+        "The most important standard is WCAG, the Web Content Accessibility Guidelines of the W3C. WCAG 2.2 is widely used as of 2026. It has four principles, often called POUR: content must be perceivable, operable, understandable and robust. WCAG has three conformance levels: A, AA and AAA. Level AA is the usual target for companies.",
+        "Contrast is the difference in brightness between text and background. It is measured as a contrast ratio. For level AA, normal text needs at least 4.5 to 1, and large text needs at least 3 to 1. Light grey text on a white background often fails this test. Color alone must not carry meaning: an error should not only be red, it should also have an icon or a text. Readable text also needs enough size, enough line spacing and short lines, and people must be able to zoom the page.",
+        "Every function must work with the keyboard: Tab moves to the next element, Shift+Tab goes back, Enter and Space activate buttons. Focus is the element that is currently selected. A visible focus indicator, for example an outline, shows where the user is. Never write `outline: none;` without a good replacement. The tab order must follow the visual order. A skip link at the top, such as \"Skip to main content\", saves keyboard users from tabbing through the whole menu.",
+        "A screen reader needs real headings, labels, alt text and landmarks such as `<nav>` and `<main>`. Example: Priya, a tester, unplugs her mouse and uses the free screen reader NVDA. She finds that a button has no name and that the focus disappears in a pop-up. Tobias, the developer, fixes both problems."
+      ],
+      "key_terms": [
+        {
+          "term": "accessibility",
+          "de": "Barrierefreiheit",
+          "definition": "The quality of being usable for all people, including people with disabilities.",
+          "example": "Accessibility is part of every good design."
+        },
+        {
+          "term": "WCAG",
+          "de": "WCAG (Web Content Accessibility Guidelines)",
+          "definition": "An international standard with rules for accessible web content.",
+          "example": "The company wants to meet WCAG level AA."
+        },
+        {
+          "term": "assistive technology",
+          "de": "Hilfstechnologie",
+          "definition": "Hardware or software that helps people with disabilities to use a computer.",
+          "example": "A screen reader is one kind of assistive technology."
+        },
+        {
+          "term": "screen reader",
+          "de": "Screenreader",
+          "definition": "A program that reads the content of a screen aloud or shows it in braille.",
+          "example": "The screen reader reads the heading and the button name."
+        },
+        {
+          "term": "contrast ratio",
+          "de": "Kontrastverhältnis",
+          "definition": "A number that shows how different the brightness of text and background is.",
+          "example": "A contrast ratio of 4.5 to 1 is the minimum for normal text at level AA."
+        },
+        {
+          "term": "focus indicator",
+          "de": "Fokusanzeige",
+          "definition": "A visible mark, such as an outline, around the element that is selected with the keyboard.",
+          "example": "The focus indicator is a blue line around the button."
+        },
+        {
+          "term": "tab order",
+          "de": "Tab-Reihenfolge",
+          "definition": "The order in which elements get focus when a user presses the Tab key.",
+          "example": "The tab order should follow the visual order."
+        },
+        {
+          "term": "skip link",
+          "de": "Skip-Link (Sprunglink)",
+          "definition": "A link at the top of a page that jumps directly to the main content.",
+          "example": "The skip link helps keyboard users to avoid the long menu."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "meet accessibility requirements",
+          "de": "Barrierefreiheitsanforderungen erfüllen"
+        },
+        {
+          "en": "follow the WCAG guidelines",
+          "de": "die WCAG-Richtlinien befolgen"
+        },
+        {
+          "en": "test with a screen reader",
+          "de": "mit einem Screenreader testen"
+        },
+        {
+          "en": "check the contrast ratio",
+          "de": "das Kontrastverhältnis prüfen"
+        },
+        {
+          "en": "increase the text contrast",
+          "de": "den Textkontrast erhöhen"
+        },
+        {
+          "en": "enlarge the font size",
+          "de": "die Schriftgröße vergrößern"
+        },
+        {
+          "en": "navigate with the keyboard",
+          "de": "mit der Tastatur navigieren"
+        },
+        {
+          "en": "show a visible focus",
+          "de": "einen sichtbaren Fokus anzeigen"
+        },
+        {
+          "en": "fix the tab order",
+          "de": "die Tab-Reihenfolge korrigieren"
+        },
+        {
+          "en": "add a skip link",
+          "de": "einen Skip-Link hinzufügen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Priya, a QA tester, and Tobias, a frontend developer, discuss the results of an accessibility test.",
+        "lines": [
+          {
+            "speaker": "Priya",
+            "en": "Tobias, I tested the order form with the keyboard only. I found three problems.",
+            "de": "Tobias, ich habe das Bestellformular nur mit der Tastatur getestet. Ich habe drei Probleme gefunden."
+          },
+          {
+            "speaker": "Tobias",
+            "en": "Thanks, Priya. What is the most serious one?",
+            "de": "Danke, Priya. Welches ist das schwerwiegendste?"
+          },
+          {
+            "speaker": "Priya",
+            "en": "In the pop-up, the focus disappears. I cannot see where I am.",
+            "de": "Im Pop-up verschwindet der Fokus. Ich kann nicht sehen, wo ich bin."
+          },
+          {
+            "speaker": "Tobias",
+            "en": "I removed the outline because the designer did not like it. I will add a better focus indicator.",
+            "de": "Ich habe die Umrandung entfernt, weil sie dem Designer nicht gefiel. Ich füge eine bessere Fokusanzeige hinzu."
+          },
+          {
+            "speaker": "Priya",
+            "en": "The second problem is the contrast. The grey help text has a ratio of only 2.5 to 1.",
+            "de": "Das zweite Problem ist der Kontrast. Der graue Hilfetext hat nur ein Verhältnis von 2,5 zu 1."
+          },
+          {
+            "speaker": "Tobias",
+            "en": "For level AA we need 4.5 to 1. I will use a darker grey.",
+            "de": "Für Stufe AA brauchen wir 4,5 zu 1. Ich nehme ein dunkleres Grau."
+          },
+          {
+            "speaker": "Priya",
+            "en": "Third, the screen reader says only \"button\" for the icon. It needs a name.",
+            "de": "Drittens sagt der Screenreader bei dem Symbol nur \"Schaltfläche\". Es braucht einen Namen."
+          },
+          {
+            "speaker": "Tobias",
+            "en": "Understood. I will fix all three today, and then you can test again.",
+            "de": "Verstanden. Ich behebe alle drei heute, und dann können Sie noch einmal testen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Our website is not barrier-free.",
+          "right": "Our website is not accessible.",
+          "note_de": "Das deutsche \"barrierefrei\" heißt auf Englisch accessible. Barrier-free wird in diesem Sinn kaum verwendet."
+        },
+        {
+          "wrong": "Please let the focus visible.",
+          "right": "Please keep the focus visible.",
+          "note_de": "\"Lassen\" im Sinne von \"belassen\" heißt hier to keep. Let braucht ein Objekt und ein Verb: let him go."
+        },
+        {
+          "wrong": "The screen reader reads the text loud.",
+          "right": "The screen reader reads the text aloud.",
+          "note_de": "\"Laut vorlesen\" heißt to read aloud. Loud beschreibt die Lautstärke eines Geräuschs."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does accessibility mean for a website?",
+              "options": {
+                "A": "It loads in less than one second on every device",
+                "B": "It has many colors and some animations",
+                "C": "It is stored on a very fast server",
+                "D": "People with different abilities can use it"
+              },
+              "answer": "D",
+              "why": "Accessibility means that everyone can use a website, not only some people."
+            },
+            {
+              "q": "Which list shows the four WCAG principles?",
+              "options": {
+                "A": "Fast, cheap, small, secure",
+                "B": "Simple, clean, modern, colorful",
+                "C": "Perceivable, operable, understandable, robust",
+                "D": "Visible, loud, large, bright"
+              },
+              "answer": "C",
+              "why": "The principles are known as POUR."
+            },
+            {
+              "q": "What is the minimum contrast ratio for normal text at level AA?",
+              "options": {
+                "A": "At least 4.5 to 1",
+                "B": "At least 3 to 1",
+                "C": "At least 2 to 1",
+                "D": "At least 10 to 1"
+              },
+              "answer": "A",
+              "why": "Normal text needs 4.5 to 1 and large text needs 3 to 1 at level AA."
+            },
+            {
+              "q": "Why should a page have a visible focus indicator?",
+              "options": {
+                "A": "Mouse users need it to scroll the page",
+                "B": "Keyboard users can see the selected element",
+                "C": "Search engines use it to rank the page",
+                "D": "Screen readers cannot read the page without it"
+              },
+              "answer": "B",
+              "why": "The focus indicator shows the position of keyboard users."
+            },
+            {
+              "q": "What is the purpose of a skip link?",
+              "options": {
+                "A": "It removes all links from the page",
+                "B": "It plays a sound when a link is clicked",
+                "C": "It jumps to the main content",
+                "D": "It blocks users who use a keyboard"
+              },
+              "answer": "C",
+              "why": "A skip link saves keyboard users from tabbing through the whole menu."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct meaning.",
+          "pairs": [
+            {
+              "left": "Perceivable",
+              "right": "Users can see or hear the content"
+            },
+            {
+              "left": "Operable",
+              "right": "Users can use all functions, also with a keyboard"
+            },
+            {
+              "left": "Understandable",
+              "right": "Text and behavior are clear and predictable"
+            },
+            {
+              "left": "Robust",
+              "right": "Content works with browsers and assistive technology"
+            },
+            {
+              "left": "Level AA",
+              "right": "The usual target level of WCAG for companies"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A screen reader reads the content of a page aloud.",
+              "answer": true,
+              "why": "Screen readers also show text in braille for some users."
+            },
+            {
+              "text": "Light grey text on a white background is always good for contrast.",
+              "answer": false,
+              "why": "Light grey on white often fails the minimum contrast ratio."
+            },
+            {
+              "text": "Color alone is enough to show an error.",
+              "answer": false,
+              "why": "Add an icon or a text so that color-blind users also see the error."
+            },
+            {
+              "text": "All functions of a page must work without a mouse.",
+              "answer": true,
+              "why": "Many users depend on the keyboard."
+            },
+            {
+              "text": "It is a good idea to remove the focus outline without a replacement.",
+              "answer": false,
+              "why": "Without a focus indicator, keyboard users cannot see where they are."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Accessibility means that ...",
+            "example": "Accessibility means that people with different abilities can use the product."
+          },
+          {
+            "phrase": "In my opinion, ... is a must because ...",
+            "example": "In my opinion, keyboard access is a must because many users cannot use a mouse."
+          },
+          {
+            "phrase": "The disadvantage of ignoring accessibility is that ...",
+            "example": "The disadvantage of ignoring accessibility is that some customers cannot use the service."
+          },
+          {
+            "phrase": "I strongly recommend testing with ...",
+            "example": "I strongly recommend testing with a screen reader before every release."
+          }
+        ],
+        "questions": [
+          "Why should a company care about accessibility if only a few customers need it?",
+          "Which is more important for readable text: size or contrast? Why?",
+          "What are the advantages and disadvantages of testing with real users who use a screen reader?",
+          "How could a team check keyboard access in ten minutes?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the four WCAG principles with one example each?",
+        "How do I calculate or check a contrast ratio?",
+        "What is the difference between WCAG level A, AA and AAA?"
+      ],
+      "recap": [
+        "Accessibility means that everyone can use a website, with or without assistive technology.",
+        "WCAG has four principles, and level AA is the usual target.",
+        "Normal text needs a contrast ratio of at least 4.5 to 1 at level AA.",
+        "Keyboard access, a visible focus and good structure help keyboard and screen reader users."
+      ],
+      "topics": [
+        "Accessibility and WCAG Terminology",
+        "Contrast and Readable Text",
+        "Keyboard Access, Focus, and Screen Readers"
+      ],
+      "summary_de": "Du lernst die Grundbegriffe der Barrierefreiheit, die vier WCAG-Prinzipien, die Mindestkontraste für Text sowie Tastaturbedienung, Fokus und Screenreader. Ein typischer Stolperstein: \"barrierefrei\" heißt auf Englisch nicht \"barrier-free\", sondern \"accessible\".",
+      "track_tasks": {
+        "FISI": "Explain to a customer how you check the accessibility of an internal web portal with a keyboard and a screen reader.",
+        "FIAE": "Describe to a colleague how you fix a button that has no visible focus and no accessible name."
+      },
+      "related": [
+        {
+          "topic": "Accessibility and WCAG Terminology",
+          "keywords": "https://docs.google.com/document/d/1QKDSMeGLqEsquvpJZUikLTqANp-YxZ25QMLYPwF_cnk/edit",
+          "minilesson": "https://docs.google.com/document/d/1TFTRf5vzZjnz_mlurHA_CeHfUK_K0i9Cs2Y1naZHrUw/edit",
+          "questions": "https://docs.google.com/document/d/1HZAj1MOGWSmCPHDO2C_HMhMook5VOpSsPCU4ValvUtk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073167e34b60a5f8c054c0"
+        },
+        {
+          "topic": "Contrast and Readable Text",
+          "keywords": "https://docs.google.com/document/d/19aRG6fSAKzJ04BaLjOcSWXagRNoW1IiFnjKQAPfwiW8/edit",
+          "minilesson": "https://docs.google.com/document/d/1REdnPeF9VbAPBxblzN7KIt-KSfm88ywgz6FHk8yetsE/edit",
+          "questions": "https://docs.google.com/document/d/12NINAT4iYz2x00zkVQZX8QnXTVtosS9zPnxxIM-00Fw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07319862d62f85b887479a"
+        },
+        {
+          "topic": "Keyboard Access, Focus, and Screen Readers",
+          "keywords": "https://docs.google.com/document/d/1I_VA4yCMld_pzq05gneW4BVEUiY4bmuZuDleFBCN300/edit",
+          "minilesson": "https://docs.google.com/document/d/1qirUIoCm1Nly41IQpplu_VbAPzAMry6rxDQMvEbLaGU/edit",
+          "questions": "https://docs.google.com/document/d/1eQ3mIbeANtf82gulQNJG1kBQU1-fNCdJSeURXE60Phs/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0731bfc01c3926accb8a4c"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "JavaScript: Variables, the DOM, Events and Form Validation",
+      "title_de": "JavaScript: Variablen, DOM, Ereignisse und Formularvalidierung",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain what a variable, a function and an object are.",
+        "Students can describe how JavaScript finds and changes an element on a page.",
+        "Students can explain how good form validation and error messages help users."
+      ],
+      "explanation": [
+        "JavaScript makes a web page interactive. A variable stores a value that the program can use later: `let count = 0;` creates a variable that can change, and `const userName = \"Mia\";` creates a value that stays the same. A function is a named block of code that you can run again and again: `function showMessage(text) { ... }`. An object groups related data: `const user = { name: \"Mia\", role: \"admin\" };`. You read a value with `user.name`.",
+        "The browser turns the HTML page into a tree of elements. This tree is the DOM, the Document Object Model. JavaScript can read and change the DOM. `document.querySelector(\"#message\")` finds the element with the id message. `element.textContent = \"Saved\";` changes its text, and `element.classList.add(\"error\");` adds a CSS class.",
+        "An event is something that happens on the page: a click, a key press or the sending of a form. An event listener waits for an event and then runs a function: `button.addEventListener(\"click\", showMessage);`. The page reacts only when the user acts, so the code does not run all the time.",
+        "Form validation checks the input before it is sent. HTML already helps with attributes such as `required`, `type=\"email\"` and `minlength`. JavaScript can add more rules, for example that a password needs a number. A good validation message is close to the field, uses plain words and says how to fix the problem: \"Please enter a valid email address, for example name@example.com.\" A message like \"Error 17\" does not help anybody. A short success message also gives feedback. Remember: the backend must validate the data again.",
+        "Example: Sofia, a developer, builds a registration form. When the email field is empty, her script shows a red message under the field and puts the focus back in the field. Daniel from customer support tests it and says that people now understand the problem at once."
+      ],
+      "key_terms": [
+        {
+          "term": "variable",
+          "de": "Variable",
+          "definition": "A named place in a program that stores a value which can change.",
+          "example": "The variable count stores the number of items in the cart."
+        },
+        {
+          "term": "function",
+          "de": "Funktion",
+          "definition": "A named block of code that does one task and can be used again.",
+          "example": "The function showMessage displays a text on the page."
+        },
+        {
+          "term": "object",
+          "de": "Objekt",
+          "definition": "A group of related values with names, for example a name and a role.",
+          "example": "The object user contains a name and an email address."
+        },
+        {
+          "term": "DOM",
+          "de": "DOM (Document Object Model)",
+          "definition": "The tree of elements that the browser creates from an HTML page.",
+          "example": "JavaScript changes the DOM when it adds an error message."
+        },
+        {
+          "term": "event",
+          "de": "Ereignis (Event)",
+          "definition": "Something that happens on a page, such as a click or a key press.",
+          "example": "The click event starts the check of the form."
+        },
+        {
+          "term": "event listener",
+          "de": "Event-Listener",
+          "definition": "A piece of code that waits for an event and then runs a function.",
+          "example": "An event listener on the button checks the form after each click."
+        },
+        {
+          "term": "form validation",
+          "de": "Formularvalidierung",
+          "definition": "The check of user input for missing or wrong values before it is processed.",
+          "example": "Form validation stops users from sending an empty name."
+        },
+        {
+          "term": "validation message",
+          "de": "Validierungsmeldung",
+          "definition": "A short text that tells users what is wrong with an input and how to fix it.",
+          "example": "The validation message appears directly under the email field."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "declare a new variable",
+          "de": "eine neue Variable deklarieren"
+        },
+        {
+          "en": "return a calculated value",
+          "de": "einen berechneten Wert zurückgeben"
+        },
+        {
+          "en": "read an object property",
+          "de": "eine Objekteigenschaft auslesen"
+        },
+        {
+          "en": "select a DOM element",
+          "de": "ein DOM-Element auswählen"
+        },
+        {
+          "en": "change the page text",
+          "de": "den Seitentext ändern"
+        },
+        {
+          "en": "add an event listener",
+          "de": "einen Event-Listener hinzufügen"
+        },
+        {
+          "en": "handle a click event",
+          "de": "ein Klickereignis behandeln"
+        },
+        {
+          "en": "check required fields",
+          "de": "Pflichtfelder prüfen"
+        },
+        {
+          "en": "show an error message",
+          "de": "eine Fehlermeldung anzeigen"
+        },
+        {
+          "en": "validate the email format",
+          "de": "das E-Mail-Format validieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Sofia, a developer, and Daniel, a customer support lead, test the registration form together.",
+        "lines": [
+          {
+            "speaker": "Daniel",
+            "en": "Sofia, many customers call us because the registration does not work. They say there is no message.",
+            "de": "Sofia, viele Kunden rufen uns an, weil die Registrierung nicht funktioniert. Sie sagen, es gebe keine Meldung."
+          },
+          {
+            "speaker": "Sofia",
+            "en": "I see. The old form sent the data to the server and only then showed an error. That took too long.",
+            "de": "Ich verstehe. Das alte Formular hat die Daten erst an den Server geschickt und dann einen Fehler angezeigt. Das dauerte zu lange."
+          },
+          {
+            "speaker": "Daniel",
+            "en": "What did you change?",
+            "de": "Was haben Sie geändert?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "I added an event listener to the submit button. It checks the fields before sending.",
+            "de": "Ich habe dem Absenden-Button einen Event-Listener hinzugefügt. Er prüft die Felder vor dem Senden."
+          },
+          {
+            "speaker": "Daniel",
+            "en": "And what does the user see when the email is wrong?",
+            "de": "Und was sieht der Nutzer, wenn die E-Mail-Adresse falsch ist?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "A short message under the field: \"Please enter a valid email address.\" The focus goes back to the field.",
+            "de": "Eine kurze Meldung unter dem Feld: \"Bitte geben Sie eine gültige E-Mail-Adresse ein.\" Der Fokus springt zurück in das Feld."
+          },
+          {
+            "speaker": "Daniel",
+            "en": "That is much clearer. Does the server still check the data?",
+            "de": "Das ist viel klarer. Prüft der Server die Daten trotzdem noch?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "Yes, of course. The browser check is only for convenience, not for security.",
+            "de": "Ja, natürlich. Die Prüfung im Browser dient nur der Bequemlichkeit, nicht der Sicherheit."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "If the name is empty, we become an error message.",
+          "right": "If the name is empty, we get an error message.",
+          "note_de": "Falscher Freund: to become heißt \"werden\". \"Bekommen\" heißt to get oder to receive."
+        },
+        {
+          "wrong": "The event listener hears on the button.",
+          "right": "The event listener listens for a click on the button.",
+          "note_de": "Nach to listen steht to oder for, nicht on. Man sagt: listen for an event. To hear braucht kein Verhältniswort."
+        },
+        {
+          "wrong": "We must proof the email address before sending.",
+          "right": "We must check the email address before sending.",
+          "note_de": "Falscher Freund: to proof gibt es in diesem Sinn nicht. \"Prüfen\" heißt to check oder to validate."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a variable do?",
+              "options": {
+                "A": "It stores a value that can change",
+                "B": "It draws a border around some text",
+                "C": "It sends data to a computer",
+                "D": "It deletes the page from the browser"
+              },
+              "answer": "A",
+              "why": "A variable is a named place for a value."
+            },
+            {
+              "q": "What is the DOM?",
+              "options": {
+                "A": "The password list on the server",
+                "B": "A program that translates JavaScript for browsers",
+                "C": "The tree of elements built from the HTML",
+                "D": "The color scheme of the website"
+              },
+              "answer": "C",
+              "why": "JavaScript can read and change the DOM."
+            },
+            {
+              "q": "What does an event listener do?",
+              "options": {
+                "A": "It stores all passwords in the browser memory",
+                "B": "It changes the font of the page",
+                "C": "It sends an email every minute",
+                "D": "It waits for an event and then reacts"
+              },
+              "answer": "D",
+              "why": "A listener reacts when a user clicks, types or sends a form."
+            },
+            {
+              "q": "Which validation message is the most helpful?",
+              "options": {
+                "A": "Invalid input. Contact the system administrator for help.",
+                "B": "Please enter a valid email address, for example name@example.com.",
+                "C": "Something went wrong with the registration form, try again.",
+                "D": "Error 17 occurred in the form validation module."
+              },
+              "answer": "B",
+              "why": "A good message names the problem and shows how to fix it."
+            },
+            {
+              "q": "Why must the backend validate data again?",
+              "options": {
+                "A": "Users can change data in the browser",
+                "B": "The browser cannot run any JavaScript code",
+                "C": "HTML does not allow any required fields",
+                "D": "Servers always process forms much faster"
+              },
+              "answer": "A",
+              "why": "Browser checks are for convenience, not for security."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete each sentence with a word or phrase from the box.",
+          "bank": [
+            "backend",
+            "DOM",
+            "event listener",
+            "function",
+            "object",
+            "validation message",
+            "variable"
+          ],
+          "items": [
+            {
+              "text": "A ___ stores a value that can change, for example a counter.",
+              "answer": "variable"
+            },
+            {
+              "text": "The ___ is the tree of elements that the browser builds from the HTML page.",
+              "answer": "DOM"
+            },
+            {
+              "text": "An ___ waits for a click and then starts a function.",
+              "answer": "event listener"
+            },
+            {
+              "text": "A ___ groups related data such as a name and a role.",
+              "answer": "object"
+            },
+            {
+              "text": "The ___ appears below the field and says how to fix the input.",
+              "answer": "validation message"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Find the button with querySelector",
+            "Add a click event listener",
+            "Read the value from the input field",
+            "Check whether the value is empty",
+            "Show an error message under the field"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A variable is used to ...",
+            "example": "A variable is used to store a value, for example the number of items in a cart."
+          },
+          {
+            "phrase": "In my opinion, a validation message should ...",
+            "example": "In my opinion, a validation message should say how to fix the problem."
+          },
+          {
+            "phrase": "The advantage of checking in the browser is that ...",
+            "example": "The advantage of checking in the browser is that users get feedback immediately."
+          },
+          {
+            "phrase": "I recommend that developers always ...",
+            "example": "I recommend that developers always validate the data on the server as well."
+          }
+        ],
+        "questions": [
+          "Why is a message like \"Error 17\" a bad choice for a registration form?",
+          "Which is better for users: an error message under each field or one message at the top? Why?",
+          "What are the advantages and disadvantages of validating a form only when it is sent?",
+          "How could a beginner learn JavaScript in a way that fits a busy job?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a very small JavaScript example that changes the text of a heading?",
+        "What is the difference between let, const and var?",
+        "How do I show an error message for an empty field step by step?"
+      ],
+      "recap": [
+        "Variables, functions and objects store values, run code and group data.",
+        "The DOM is the tree of the page, and JavaScript can change it.",
+        "Event listeners react to clicks, typing and sending a form.",
+        "Good validation messages are clear and helpful, and the backend validates again."
+      ],
+      "topics": [
+        "JavaScript Variables, Functions, and Objects",
+        "DOM Manipulation and Events",
+        "Form Validation and User Feedback"
+      ],
+      "summary_de": "Du lernst Variablen, Funktionen und Objekte in JavaScript, den Zugriff auf das DOM mit Ereignissen und die Validierung von Formularen mit hilfreichen Meldungen. Ein typischer Stolperstein: Das englische \"become\" heißt nicht \"bekommen\", sondern \"werden\".",
+      "track_tasks": {
+        "FISI": "Explain to a customer why a registration form shows a message under the field when the email address is wrong.",
+        "FIAE": "Describe to a teammate how you add an event listener to a button and show a validation message."
+      },
+      "related": [
+        {
+          "topic": "JavaScript Variables, Functions, and Objects",
+          "keywords": "https://docs.google.com/document/d/1SdoS7CYuIuNzmRoliDjkaTRJDR66KJoaEq5ax7Xd4JA/edit",
+          "minilesson": "https://docs.google.com/document/d/1PBW5f__V226AxNBijdrLbJKjSwvMk3GZ5nimTUEmi24/edit",
+          "questions": "https://docs.google.com/document/d/1HORpSW0RXwF8pduQdM7IVLIqZfi2JcMFm7GdpftEGj0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0731e7987d6c31292b7add"
+        },
+        {
+          "topic": "DOM Manipulation and Events",
+          "keywords": "https://docs.google.com/document/d/1xiKHrVP7TBSwOKFhw5kmMUkyFuLYbhoAfY8Ran9sus4/edit",
+          "minilesson": "https://docs.google.com/document/d/1YS2C8vlAk12qr4fAyW5Sa6PVDQGxHP45TuX3Zq_gJFM/edit",
+          "questions": "https://docs.google.com/document/d/1P2KpULN2G8mtDBFBOAuVQEB84ha5HdX4k-NisGAy-s0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07320e23a22eb4eefa696a"
+        },
+        {
+          "topic": "Form Validation and User Feedback",
+          "keywords": "https://docs.google.com/document/d/1W97zmFGeTllLgmh7BeJD5LtGkT0nf2DJsuUdKSPMyhQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZgEbAyZ81J_x089doyrFRgy35zYhmAV-e3eMnZPTa4Y/edit",
+          "questions": "https://docs.google.com/document/d/1FGmG8gRKIS8UZ0JL2HrmPZMMQZ86XVI0jAo85QvSBh8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b073235c01c3926accc19b2"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Components, Data Flow and State",
+      "title_de": "Komponenten, Datenfluss und Zustand",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain why teams build reusable components and use software libraries.",
+        "Students can describe how data moves between the frontend and the backend.",
+        "Students can explain what state is and name common states of a data screen."
+      ],
+      "explanation": [
+        "A component is a reusable part of a user interface, for example a button, a search box or a product card. A team builds it once and uses it in many places. This gives a consistent look, less code and easy changes: if the button component changes, all buttons change. A design system is a collection of components and rules that a company uses in all its products.",
+        "A software library is a collection of ready-made code that a team can use, for example for charts or date pickers. A framework gives a whole structure for an application. A simple rule: with a library, your code calls the library; with a framework, the framework calls your code. Libraries save time, but a team must check the license, keep the version up to date and watch for security problems. Well-known examples are React, Vue and Angular.",
+        "A user interface and a backend system exchange data in a clear path. The user clicks, the frontend sends an HTTP request to an API, the backend reads or writes the database and sends back a response, and the frontend shows the result. An API is an interface that lets programs talk to each other. The data is often in JSON, a simple text format: `{\"id\": 7, \"status\": \"shipped\"}`. In JavaScript, `fetch(\"/api/orders\")` asks the server for data. The status code in the response tells the result: 200 means OK, 404 means not found and 500 means a server error.",
+        "State is the data that can change while an application runs and that decides what the screen shows. Examples are the items in a shopping cart, the logged-in user or the text in a search box. When the state changes, the interface updates, which is often called a re-render. A screen that loads data usually has four states: loading, success, empty and error. Each state needs its own display, for example a loading spinner or a message such as \"No orders found\". Teams try to keep one source of truth for each piece of data, so that two parts of the screen never show different values.",
+        "Example: Elena, a frontend developer, builds an order list with an order card component. At first the list stays empty, because the backend sends a 500 error. Elena adds an error state with a clear message and a retry button."
+      ],
+      "key_terms": [
+        {
+          "term": "component",
+          "de": "Komponente",
+          "definition": "A reusable part of a user interface, such as a button or a card.",
+          "example": "The order card is a component that the team uses on three pages."
+        },
+        {
+          "term": "software library",
+          "de": "Softwarebibliothek",
+          "definition": "A collection of ready-made code that developers can use in their own project.",
+          "example": "The team uses a software library for the date picker."
+        },
+        {
+          "term": "framework",
+          "de": "Framework",
+          "definition": "A larger code base that gives the structure of an application and calls the code of the developer.",
+          "example": "The framework decides how the pages and routes are organized."
+        },
+        {
+          "term": "API",
+          "de": "API (Programmierschnittstelle)",
+          "definition": "An interface that lets one program ask another program for data or actions.",
+          "example": "The frontend calls the order API to get the list."
+        },
+        {
+          "term": "JSON",
+          "de": "JSON",
+          "definition": "A simple text format for data with names and values, used by many APIs.",
+          "example": "The server sends the order data as JSON."
+        },
+        {
+          "term": "HTTP request",
+          "de": "HTTP-Anfrage",
+          "definition": "A message from a client to a server that asks for data or sends data.",
+          "example": "The browser sends an HTTP request when the page opens."
+        },
+        {
+          "term": "state",
+          "de": "Zustand (State)",
+          "definition": "The data that can change while an application runs and decides what the screen shows.",
+          "example": "The state of the cart changes when the customer adds a product."
+        },
+        {
+          "term": "re-render",
+          "de": "erneutes Rendern",
+          "definition": "The update of a screen after the state has changed.",
+          "example": "A re-render shows the new number of items in the cart."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "build a reusable component",
+          "de": "eine wiederverwendbare Komponente bauen"
+        },
+        {
+          "en": "import a software library",
+          "de": "eine Softwarebibliothek importieren"
+        },
+        {
+          "en": "update the library version",
+          "de": "die Bibliotheksversion aktualisieren"
+        },
+        {
+          "en": "call an API endpoint",
+          "de": "einen API-Endpunkt aufrufen"
+        },
+        {
+          "en": "fetch the order data",
+          "de": "die Bestelldaten abrufen"
+        },
+        {
+          "en": "parse a JSON response",
+          "de": "eine JSON-Antwort auslesen"
+        },
+        {
+          "en": "handle an error response",
+          "de": "eine Fehlerantwort behandeln"
+        },
+        {
+          "en": "show a loading spinner",
+          "de": "einen Ladeindikator anzeigen"
+        },
+        {
+          "en": "update the application state",
+          "de": "den Anwendungszustand aktualisieren"
+        },
+        {
+          "en": "keep one source of truth",
+          "de": "eine zentrale Datenquelle verwenden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Elena, a frontend developer, and Marcus, a backend developer, find out why the order list is empty.",
+        "lines": [
+          {
+            "speaker": "Elena",
+            "en": "Marcus, my order list stays empty. The order card component works, but there is no data.",
+            "de": "Marcus, meine Bestellliste bleibt leer. Die Komponente für die Bestellkarte funktioniert, aber es kommen keine Daten."
+          },
+          {
+            "speaker": "Marcus",
+            "en": "Let me check the log. Your frontend sends an HTTP request to the orders API, right?",
+            "de": "Ich schaue ins Log. Ihr Frontend schickt eine HTTP-Anfrage an die Bestell-API, richtig?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "Yes. In the network panel the answer has status 500.",
+            "de": "Ja. Im Netzwerk-Panel hat die Antwort den Status 500."
+          },
+          {
+            "speaker": "Marcus",
+            "en": "That is a server error. A database query fails because of a wrong field name. I will fix it today.",
+            "de": "Das ist ein Serverfehler. Eine Datenbankabfrage schlägt wegen eines falschen Feldnamens fehl. Ich behebe das heute."
+          },
+          {
+            "speaker": "Elena",
+            "en": "Thank you. In the meantime I will add an error state so users see a clear message.",
+            "de": "Danke. In der Zwischenzeit füge ich einen Fehlerzustand hinzu, damit die Nutzer eine klare Meldung sehen."
+          },
+          {
+            "speaker": "Marcus",
+            "en": "Good idea. Will you also show a loading spinner while the data arrives?",
+            "de": "Gute Idee. Zeigen Sie auch einen Ladeindikator an, während die Daten ankommen?"
+          },
+          {
+            "speaker": "Elena",
+            "en": "Yes. The state has four values: loading, success, empty and error.",
+            "de": "Ja. Der Zustand hat vier Werte: Laden, Erfolg, leer und Fehler."
+          },
+          {
+            "speaker": "Marcus",
+            "en": "Perfect. When the API works again, the list will update by itself.",
+            "de": "Perfekt. Sobald die API wieder funktioniert, aktualisiert sich die Liste von selbst."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The component is reusable, so we can use him on every page.",
+          "right": "The component is reusable, so we can use it on every page.",
+          "note_de": "Im Englischen werden Dinge mit it bezeichnet, nicht mit he oder him, auch wenn das deutsche Wort männlich oder weiblich ist (die Komponente, der Button)."
+        },
+        {
+          "wrong": "The page is loading since five seconds.",
+          "right": "The page has been loading for five seconds.",
+          "note_de": "Für eine Zeitdauer steht for, nicht since. Since nennt den Startpunkt. Dazu braucht man die Verlaufsform des Present Perfect: has been loading."
+        },
+        {
+          "wrong": "When the state changes, the screen actualizes itself.",
+          "right": "When the state changes, the screen updates itself.",
+          "note_de": "Falscher Freund: to actualize bedeutet \"verwirklichen\". \"Aktualisieren\" heißt to update."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Why do teams build reusable components?",
+              "options": {
+                "A": "They give a consistent look and save code",
+                "B": "They make the server run much faster at night",
+                "C": "They replace the need for a database",
+                "D": "They stop users from using a keyboard"
+              },
+              "answer": "A",
+              "why": "A component is built once and used in many places."
+            },
+            {
+              "q": "What is a simple difference between a library and a framework?",
+              "options": {
+                "A": "A library is always slower than a framework",
+                "B": "A framework can only be used on servers",
+                "C": "With a framework, the framework calls your code",
+                "D": "A library cannot be used in a browser"
+              },
+              "answer": "C",
+              "why": "With a library, your code calls the library. With a framework, it is the other way around."
+            },
+            {
+              "q": "What does an HTTP status code of 404 mean?",
+              "options": {
+                "A": "The request was successful",
+                "B": "The data was not found",
+                "C": "The server has a serious error",
+                "D": "The user may not log in"
+              },
+              "answer": "B",
+              "why": "404 means not found. 200 means OK and 500 means a server error."
+            },
+            {
+              "q": "What is state in a user interface?",
+              "options": {
+                "A": "The physical place where the server is installed",
+                "B": "Data that changes and controls the screen",
+                "C": "A color theme for the whole application",
+                "D": "The size of the screen in pixels"
+              },
+              "answer": "B",
+              "why": "When state changes, the interface updates."
+            },
+            {
+              "q": "Which list shows the typical states of a data screen?",
+              "options": {
+                "A": "Open, closed, locked and hidden",
+                "B": "Start, middle, end and restart",
+                "C": "Created, updated, archived and deleted",
+                "D": "Loading, success, empty and error"
+              },
+              "answer": "D",
+              "why": "A screen that loads data should handle all four of these states."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct meaning.",
+          "pairs": [
+            {
+              "left": "200",
+              "right": "The request worked and the server sent the data"
+            },
+            {
+              "left": "404",
+              "right": "The server could not find the page or the data"
+            },
+            {
+              "left": "500",
+              "right": "The server had an internal error"
+            },
+            {
+              "left": "JSON",
+              "right": "A text format for data with names and values"
+            },
+            {
+              "left": "component",
+              "right": "A reusable part of a user interface"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "The user clicks a button",
+            "The frontend sends an HTTP request",
+            "The backend reads the data from the database",
+            "The backend sends a JSON response",
+            "The frontend updates the screen"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A component is ...",
+            "example": "A component is a reusable part of the interface, for example a button or a card."
+          },
+          {
+            "phrase": "I think using a library is a good idea because ...",
+            "example": "I think using a library is a good idea because we do not have to write a date picker ourselves."
+          },
+          {
+            "phrase": "The disadvantage of using a library is that ...",
+            "example": "The disadvantage of using a library is that we must update it and watch for security problems."
+          },
+          {
+            "phrase": "I would recommend showing ...",
+            "example": "I would recommend showing a clear error message when the server does not answer."
+          }
+        ],
+        "questions": [
+          "Why is it useful when all buttons in a company's apps come from one component?",
+          "Which is better for a small team: a ready-made library or its own code? Why?",
+          "What are the advantages and disadvantages of showing a loading spinner?",
+          "How could a team find out why a screen shows old data?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the data flow between a browser and a backend with a small shop example?",
+        "What is a REST API in simple words?",
+        "How do I choose between React, Vue and Angular for a first project?"
+      ],
+      "recap": [
+        "Components are reusable parts of an interface.",
+        "Libraries and frameworks save time but need updates and checks.",
+        "The frontend sends an HTTP request to an API, and the backend answers with data, often as JSON.",
+        "State is changing data, and a good screen handles loading, success, empty and error."
+      ],
+      "topics": [
+        "Reusable UI Components and Software Libraries",
+        "Data Flow Between User Interfaces and Backend Systems",
+        "User Interface State Management"
+      ],
+      "summary_de": "Du lernst wiederverwendbare Komponenten und Softwarebibliotheken kennen, den Datenfluss zwischen Oberfläche und Backend über HTTP-Anfragen, APIs und JSON sowie den Zustand einer Oberfläche. Ein typischer Stolperstein: Ein Bildschirm braucht nicht nur den Erfolgszustand, sondern auch Laden, leer und Fehler.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why an order list can be empty and how you find out whether the cause is in the network or in the server.",
+        "FIAE": "Describe to a colleague how your component shows the loading, empty and error state of an API call."
+      },
+      "related": [
+        {
+          "topic": "Reusable UI Components and Software Libraries",
+          "keywords": "https://docs.google.com/document/d/1PSliKi7v8K34i-EwEuGgoytomtnw8ylczzmBpB5e5z0/edit",
+          "minilesson": "https://docs.google.com/document/d/1mN4v_C3en1vRb1YIAXrbGhUkbDf36klpyRxWzdEi71c/edit",
+          "questions": "https://docs.google.com/document/d/1iYvfQntlV-sO3wCrTxqTgueoh_Z3d7LkpXcArKN0NAE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07325e824b260a48695626"
+        },
+        {
+          "topic": "Data Flow Between User Interfaces and Backend Systems",
+          "keywords": "https://docs.google.com/document/d/1Ik4936DllVGZhOjmPjX5PdLE9ALWHjRwU73G7FtUvxI/edit",
+          "minilesson": "https://docs.google.com/document/d/1s39MMmcP5591nmD3AaYpRvOiwCPWOZt_FoEm5T3eOxk/edit",
+          "questions": "https://docs.google.com/document/d/14eL9NALqxjjIpbMfQMl8-nKqki0yQlUc4i7RWqtL_FY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07328662d62f85b8886d8c"
+        },
+        {
+          "topic": "User Interface State Management",
+          "keywords": "https://docs.google.com/document/d/1dGkgQudTSj-IRqzlhTIX3NuSsjBbNYVKKhTfRa6txLE/edit",
+          "minilesson": "https://docs.google.com/document/d/1WqaDeboRVXUPleo-XMTzW4Cjss2hPG4ElxXEx91LaxQ/edit",
+          "questions": "https://docs.google.com/document/d/14PJ-g4SE5DBpiVmesbTPxdfa234zTrhwzWfD5BSkuFY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0732aee34b60a5f8c1e7c6"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Usability Testing and Development Costs",
+      "title_de": "Usability-Tests und Entwicklungskosten",
+      "minutes": 13,
+      "objectives": [
+        "Students can describe the steps of a simple usability test.",
+        "Students can explain how teams collect and use user feedback.",
+        "Students can compare the time saved by a new process with the development costs."
+      ],
+      "explanation": [
+        "In a usability test, real users try to do realistic tasks with a product or a prototype while the team watches. The goal is to find problems early. The test checks the design, not the people. Even a small test with about five participants can show the biggest problems.",
+        "A simple usability test has these steps: define the goals, write task scenarios, find participants, run the sessions, analyze the results and fix the problems. A task scenario is a short, realistic situation, for example \"Book one day of vacation for next Friday.\" A moderator guides the session and does not give hints. Participants often use the think-aloud method: they say what they see and think while they work. Useful measures are the task completion rate, the time on task and the number of errors. Feedback also comes from surveys, support tickets and feedback buttons. Look for patterns: one comment is an idea, but five similar comments are a problem.",
+        "Teams also need to talk about costs. Development costs are mainly working hours multiplied by an hourly rate, plus tools, hosting and later maintenance. A cost saving of a new process is the time saved per case multiplied by the number of cases and the hourly cost. The payback period shows how long it takes until the savings are as high as the development costs.",
+        "Example: The old vacation process takes 10 minutes per request. The new online form takes 4 minutes. That saves 6 minutes. With 1,200 requests per year, the company saves 7,200 minutes, which is 120 hours. At 40 euros per hour, this is 4,800 euros per year. The development takes 100 hours at 60 euros per hour, so it costs 6,000 euros. The payback period is 6,000 divided by 4,800, which is 1.25 years, or about 15 months. These numbers are estimates. Benefits such as fewer errors and happier employees are harder to measure, but they also count."
+      ],
+      "key_terms": [
+        {
+          "term": "usability test",
+          "de": "Usability-Test",
+          "definition": "A test in which real users try to complete tasks so that a team can find problems.",
+          "example": "The usability test showed that nobody found the Send button."
+        },
+        {
+          "term": "task scenario",
+          "de": "Aufgabenszenario",
+          "definition": "A short, realistic situation that a test participant must solve.",
+          "example": "The first task scenario asks participants to book one day of vacation."
+        },
+        {
+          "term": "think-aloud method",
+          "de": "Methode des lauten Denkens",
+          "definition": "A test method in which participants say their thoughts out loud while they work.",
+          "example": "With the think-aloud method, we heard why users hesitated."
+        },
+        {
+          "term": "task completion rate",
+          "de": "Aufgabenerfolgsquote",
+          "definition": "The share of participants who finish a task successfully.",
+          "example": "The task completion rate was 80 percent."
+        },
+        {
+          "term": "feedback",
+          "de": "Rückmeldung (Feedback)",
+          "definition": "Comments from users about what they like or find difficult.",
+          "example": "The feedback from support shows that the form is confusing."
+        },
+        {
+          "term": "cost saving",
+          "de": "Kosteneinsparung",
+          "definition": "The money that a company saves when a process becomes cheaper.",
+          "example": "The cost saving of the new form is 4,800 euros per year."
+        },
+        {
+          "term": "development cost",
+          "de": "Entwicklungskosten",
+          "definition": "The money that a company spends on building software, mainly working hours.",
+          "example": "The development cost of the new screen is 6,000 euros."
+        },
+        {
+          "term": "payback period",
+          "de": "Amortisationszeit",
+          "definition": "The time until the savings of a project are as high as its costs.",
+          "example": "The payback period of the project is about 15 months."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "run a usability test",
+          "de": "einen Usability-Test durchführen"
+        },
+        {
+          "en": "recruit test participants",
+          "de": "Testpersonen gewinnen"
+        },
+        {
+          "en": "write a task scenario",
+          "de": "ein Aufgabenszenario schreiben"
+        },
+        {
+          "en": "observe user behavior",
+          "de": "das Nutzerverhalten beobachten"
+        },
+        {
+          "en": "record the test session",
+          "de": "die Testsitzung aufzeichnen"
+        },
+        {
+          "en": "collect user feedback",
+          "de": "Nutzerfeedback sammeln"
+        },
+        {
+          "en": "prioritize the biggest problems",
+          "de": "die größten Probleme priorisieren"
+        },
+        {
+          "en": "calculate the time saved",
+          "de": "die eingesparte Zeit berechnen"
+        },
+        {
+          "en": "estimate the development effort",
+          "de": "den Entwicklungsaufwand schätzen"
+        },
+        {
+          "en": "compare costs and benefits",
+          "de": "Kosten und Nutzen vergleichen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Lisa, a UX researcher, presents test results and a cost estimate to Mr. Weber, the head of the HR department.",
+        "lines": [
+          {
+            "speaker": "Lisa",
+            "en": "Mr. Weber, we tested the new vacation form with five employees. Four of them finished the task without help.",
+            "de": "Herr Weber, wir haben das neue Urlaubsformular mit fünf Mitarbeitern getestet. Vier von ihnen haben die Aufgabe ohne Hilfe geschafft."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "That sounds good. What was the problem for the fifth person?",
+            "de": "Das klingt gut. Was war das Problem bei der fünften Person?"
+          },
+          {
+            "speaker": "Lisa",
+            "en": "She did not see the Send button. We will make it bigger and test again.",
+            "de": "Sie hat die Schaltfläche zum Senden nicht gesehen. Wir machen sie größer und testen noch einmal."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "And what about the costs? Is the project worth the money?",
+            "de": "Und wie sieht es mit den Kosten aus? Lohnt sich das Projekt?"
+          },
+          {
+            "speaker": "Lisa",
+            "en": "The development costs about 6,000 euros. The new process saves around 4,800 euros per year.",
+            "de": "Die Entwicklung kostet etwa 6.000 Euro. Der neue Prozess spart rund 4.800 Euro pro Jahr."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "So the payback period is a little more than one year?",
+            "de": "Die Amortisationszeit liegt also bei etwas mehr als einem Jahr?"
+          },
+          {
+            "speaker": "Lisa",
+            "en": "Exactly, about 15 months. These are estimates, but we used real numbers from the old process.",
+            "de": "Genau, etwa 15 Monate. Das sind Schätzungen, aber wir haben echte Zahlen aus dem alten Prozess verwendet."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Thank you. Please send me the report, and I will decide this week.",
+            "de": "Danke. Bitte schicken Sie mir den Bericht, dann entscheide ich diese Woche."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The test persons found three problems.",
+          "right": "The test participants found three problems.",
+          "note_de": "Für \"Testpersonen\" sagt man im Englischen test participants. Test persons ist unüblich."
+        },
+        {
+          "wrong": "We got many feedbacks from the users.",
+          "right": "We got a lot of feedback from the users.",
+          "note_de": "Feedback ist nicht zählbar und hat keinen Plural. Man sagt a lot of feedback oder some feedback."
+        },
+        {
+          "wrong": "Please explain me the result.",
+          "right": "Please explain the result to me.",
+          "note_de": "Nach explain steht zuerst das Objekt, dann to + Person: explain something to someone."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is the main goal of a usability test?",
+              "options": {
+                "A": "To measure how fast the server answers",
+                "B": "To check how many employees work in IT",
+                "C": "To find problems in the design early",
+                "D": "To prove that the design is perfect"
+              },
+              "answer": "C",
+              "why": "Usability tests find problems, so the team can fix them."
+            },
+            {
+              "q": "What does the think-aloud method mean?",
+              "options": {
+                "A": "The team writes down every click on a large board",
+                "B": "Participants say their thoughts while they work",
+                "C": "The team writes the code out loud",
+                "D": "Users must stay silent during the test"
+              },
+              "answer": "B",
+              "why": "Thinking aloud shows why users hesitate or make mistakes."
+            },
+            {
+              "q": "The new form saves 6 minutes per request. How many hours are saved for 1,200 requests?",
+              "options": {
+                "A": "Exactly 120 hours",
+                "B": "Exactly 12 hours",
+                "C": "Exactly 7,200 hours",
+                "D": "Exactly 72 hours"
+              },
+              "answer": "A",
+              "why": "6 x 1,200 = 7,200 minutes, which is 120 hours."
+            },
+            {
+              "q": "What does the payback period show?",
+              "options": {
+                "A": "How many users can use the product",
+                "B": "How long the development team works",
+                "C": "How fast the interface answers a click",
+                "D": "When the savings equal the costs"
+              },
+              "answer": "D",
+              "why": "It compares the project costs with the yearly savings."
+            },
+            {
+              "q": "A project costs 6,000 euros and saves 4,800 euros per year. What is the payback period?",
+              "options": {
+                "A": "About 1.25 years",
+                "B": "About 0.8 years",
+                "C": "About 2 years",
+                "D": "About 6 months"
+              },
+              "answer": "A",
+              "why": "6,000 divided by 4,800 is 1.25 years."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A usability test judges the intelligence of the participants.",
+              "answer": false,
+              "why": "The test checks the design, not the people."
+            },
+            {
+              "text": "Even a small group of about five participants can show big problems.",
+              "answer": true,
+              "why": "Small tests are quick and often very useful."
+            },
+            {
+              "text": "The moderator should give hints during the task.",
+              "answer": false,
+              "why": "Hints change the result. The moderator should stay neutral."
+            },
+            {
+              "text": "Feedback can come from surveys and support tickets.",
+              "answer": true,
+              "why": "Teams use many sources to find patterns."
+            },
+            {
+              "text": "Development costs are mainly working hours multiplied by an hourly rate.",
+              "answer": true,
+              "why": "Tools, hosting and maintenance are added."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Define the goals of the test",
+            "Write realistic task scenarios",
+            "Run the sessions and watch the users",
+            "Analyze the results and list the problems",
+            "Fix the biggest problems and test again"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The aim of the test is to ...",
+            "example": "The aim of the test is to find problems before the release."
+          },
+          {
+            "phrase": "In my experience, user feedback is useful because ...",
+            "example": "In my experience, user feedback is useful because it shows problems we do not see ourselves."
+          },
+          {
+            "phrase": "The disadvantage of a small test is that ...",
+            "example": "The disadvantage of a small test is that rare problems may stay hidden."
+          },
+          {
+            "phrase": "My recommendation is to ...",
+            "example": "My recommendation is to start the project because the payback period is about 15 months."
+          }
+        ],
+        "questions": [
+          "Why can a small test with five participants still be worth the effort?",
+          "Which is more convincing for a manager: user feedback or cost numbers? Why?",
+          "What are the advantages and disadvantages of testing with colleagues instead of real customers?",
+          "How could a team measure the time saved by a new process?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me a sample task scenario for testing a login screen?",
+        "How do I write a short usability test report for a manager?",
+        "What other costs besides working hours does a software project have?"
+      ],
+      "recap": [
+        "A usability test shows real users trying realistic tasks.",
+        "Feedback from tests, surveys and support helps teams to find patterns.",
+        "Cost savings are the time saved multiplied by the number of cases and the hourly cost.",
+        "The payback period compares development costs with yearly savings."
+      ],
+      "topics": [
+        "Usability Testing and Feedback",
+        "Evaluating Process Cost Savings and Development Costs"
+      ],
+      "summary_de": "Du lernst, wie ein einfacher Usability-Test abläuft, wie Feedback ausgewertet wird und wie man Kosteneinsparungen und Entwicklungskosten vergleicht. Ein typischer Stolperstein: Das Wort \"feedback\" ist im Englischen nicht zählbar und hat keinen Plural.",
+      "track_tasks": {
+        "FISI": "Explain to a manager how you collect feedback from users of an internal help desk portal and what you do with it.",
+        "FIAE": "Describe to a colleague how you test a new checkout screen with five participants and which numbers you report."
+      },
+      "related": [
+        {
+          "topic": "Usability Testing and Feedback",
+          "keywords": "https://docs.google.com/document/d/1DPlJtiQb4TN2V3TnvMd3hKU9lcyHlrw4CSLuQAK976M/edit",
+          "minilesson": "https://docs.google.com/document/d/1mhKQmEqnSoYKzlEDCK7vZQKfoJl__lj9m5_oFnvBEr4/edit",
+          "questions": "https://docs.google.com/document/d/1oKsblgtoQzlyMEDlJuEHxoDnXZo14LEYSDMIGBbLRrQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0732d6e34b60a5f8c20ce7"
+        },
+        {
+          "topic": "Evaluating Process Cost Savings and Development Costs",
+          "keywords": "https://docs.google.com/document/d/1oIn2rQ-wEjE4HLpSqIBmdmOxjuAxpxUH72XdvLdrOBc/edit",
+          "minilesson": "https://docs.google.com/document/d/1RPribG6k7umcLVp6OPnJxtFS6OHdfZ3tld7yuD-41Yo/edit",
+          "questions": "https://docs.google.com/document/d/19dv4S8M7lT52lOrT0762WsCTBXGdpbZYBV8aVcvdVTI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0732fee34b60a5f8c23b70"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Describing Designs and Debugging in the Browser",
+      "title_de": "Designs beschreiben und Fehler im Browser suchen",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe a screen, a user journey and a design choice in clear English.",
+        "Students can open the browser developer tools and name their main panels.",
+        "Students can explain the steps of a frontend debugging process in a short report."
+      ],
+      "explanation": [
+        "To describe a screen, start with its purpose, then name the main parts from top to bottom and from left to right, and end with the actions. Useful phrases are: \"At the top, there is ...\", \"On the left side, you can see ...\", \"Below the heading, there is ...\" and \"When the user clicks the button, the page shows ...\". Use the present simple tense.",
+        "A user journey describes all steps that a person takes to reach a goal, for example from the first search to the confirmation email. The places where the person meets the service, such as the website, an email or a phone call, are called touchpoints. When you explain a design choice, give the choice, the reason and the benefit for the user, and mention a limit if there is one: \"We chose a single-column form because it is easier to read on a phone. The disadvantage is that the page is longer.\"",
+        "All modern browsers have developer tools. Open them with F12 or with a right click and Inspect. The Elements panel (the element inspector) shows the HTML and CSS of the page, and you can change values to test ideas. The Console shows messages and JavaScript errors, and `console.log(value)` prints a value for you. The Network tab shows every request with its status code and time. In the Sources or Debugger panel you can set a breakpoint, which stops the code at one line so that you can look at the variables. A device toolbar simulates a phone screen.",
+        "A good debugging process has clear steps. First, reproduce the problem. Second, read the error message in the console. Third, find the cause with the inspector, the network tab or a breakpoint. Fourth, change the code and test again. Changes in the developer tools are only temporary, so copy the fix into the source files. Example: Jana, a developer, gets a report that the Send button does nothing. The console shows a TypeError with the word null, and the network tab shows that no request is sent. The script looks for an element with a wrong id. She fixes the id and the button works.",
+        "Finish with a short report for your team or customer: what the problem was, what you found, what you changed and what you recommend. A bug report also needs the steps to reproduce the problem, the expected result, the actual result, the browser and a screenshot."
+      ],
+      "key_terms": [
+        {
+          "term": "user journey",
+          "de": "User Journey (Nutzerreise)",
+          "definition": "All steps a person takes to reach a goal, from the first contact to the result.",
+          "example": "The user journey starts with a search and ends with the confirmation email."
+        },
+        {
+          "term": "touchpoint",
+          "de": "Berührungspunkt (Touchpoint)",
+          "definition": "A place where a person meets a service, such as a website, an email or a call.",
+          "example": "The help desk call is the last touchpoint in the journey."
+        },
+        {
+          "term": "design choice",
+          "de": "Designentscheidung",
+          "definition": "A decision about how a screen or a function looks or works.",
+          "example": "The design choice for one column makes the form easier to read on a phone."
+        },
+        {
+          "term": "developer tools",
+          "de": "Entwicklertools",
+          "definition": "A set of tools in the browser that helps developers to inspect and debug a page.",
+          "example": "Press F12 to open the developer tools."
+        },
+        {
+          "term": "console",
+          "de": "Konsole",
+          "definition": "The tool panel that shows messages and errors from the page and the JavaScript code.",
+          "example": "The console shows a red error message."
+        },
+        {
+          "term": "element inspector",
+          "de": "Element-Inspektor",
+          "definition": "The tool that shows the HTML and CSS of an element and lets you change it for a test.",
+          "example": "In the element inspector, Jana changes the margin and sees the result at once."
+        },
+        {
+          "term": "network tab",
+          "de": "Netzwerk-Tab",
+          "definition": "The tool panel that lists all requests of the page with their status and time.",
+          "example": "The network tab shows that no request is sent."
+        },
+        {
+          "term": "breakpoint",
+          "de": "Haltepunkt (Breakpoint)",
+          "definition": "A marked line in the code where the program stops so that a developer can inspect it.",
+          "example": "She sets a breakpoint in the function that sends the form."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "describe the user journey",
+          "de": "die User Journey beschreiben"
+        },
+        {
+          "en": "explain a design decision",
+          "de": "eine Designentscheidung erklären"
+        },
+        {
+          "en": "justify the chosen layout",
+          "de": "das gewählte Layout begründen"
+        },
+        {
+          "en": "open the developer tools",
+          "de": "die Entwicklertools öffnen"
+        },
+        {
+          "en": "inspect an HTML element",
+          "de": "ein HTML-Element untersuchen"
+        },
+        {
+          "en": "read the console error",
+          "de": "die Fehlermeldung in der Konsole lesen"
+        },
+        {
+          "en": "set a breakpoint",
+          "de": "einen Haltepunkt setzen"
+        },
+        {
+          "en": "monitor network requests",
+          "de": "Netzwerkanfragen überwachen"
+        },
+        {
+          "en": "reproduce the problem",
+          "de": "das Problem reproduzieren"
+        },
+        {
+          "en": "report a frontend bug",
+          "de": "einen Frontend-Fehler melden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Murat, a help desk agent, reports a bug to Jana, a frontend developer, who debugs it in the browser.",
+        "lines": [
+          {
+            "speaker": "Murat",
+            "en": "Jana, a customer says that the Send button on the contact page does nothing.",
+            "de": "Jana, ein Kunde sagt, dass die Schaltfläche \"Senden\" auf der Kontaktseite nichts tut."
+          },
+          {
+            "speaker": "Jana",
+            "en": "Thanks. Can you describe what the customer did before the problem happened?",
+            "de": "Danke. Können Sie beschreiben, was der Kunde getan hat, bevor das Problem auftrat?"
+          },
+          {
+            "speaker": "Murat",
+            "en": "He filled in all fields and clicked the button. Nothing happened, and he used Firefox.",
+            "de": "Er hat alle Felder ausgefüllt und auf die Schaltfläche geklickt. Es ist nichts passiert, und er hat Firefox benutzt."
+          },
+          {
+            "speaker": "Jana",
+            "en": "I can reproduce it. I opened the developer tools and the console shows an error with the word null.",
+            "de": "Ich kann es reproduzieren. Ich habe die Entwicklertools geöffnet, und die Konsole zeigt einen Fehler mit dem Wort null."
+          },
+          {
+            "speaker": "Murat",
+            "en": "What does that mean?",
+            "de": "Was bedeutet das?"
+          },
+          {
+            "speaker": "Jana",
+            "en": "The script looks for an element with the wrong id, so it cannot add the click listener. The network tab shows no request.",
+            "de": "Das Skript sucht ein Element mit einer falschen ID und kann deshalb den Klick-Listener nicht hinzufügen. Der Netzwerk-Tab zeigt keine Anfrage."
+          },
+          {
+            "speaker": "Murat",
+            "en": "Can you fix it today? The customer is waiting.",
+            "de": "Können Sie es heute beheben? Der Kunde wartet."
+          },
+          {
+            "speaker": "Jana",
+            "en": "Yes. I will fix the id and test it in three browsers. I will send you a short report this afternoon.",
+            "de": "Ja. Ich korrigiere die ID und teste in drei Browsern. Ich schicke Ihnen heute Nachmittag einen kurzen Bericht."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The button is in the left upper corner.",
+          "right": "The button is in the upper-left corner.",
+          "note_de": "Im Englischen steht \"oben\" vor \"links\": the upper-left corner. Die Reihenfolge \"left upper\" ist falsch."
+        },
+        {
+          "wrong": "We have decided us for a single-column layout.",
+          "right": "We decided on a single-column layout.",
+          "note_de": "\"Sich entscheiden für\" heißt to decide on. Das Verb ist nicht reflexiv, und \"us\" ist hier falsch."
+        },
+        {
+          "wrong": "I have debugged the code yesterday.",
+          "right": "I debugged the code yesterday.",
+          "note_de": "Mit einer genauen Zeitangabe wie yesterday steht das Simple Past, nicht das Present Perfect."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which sentence describes a screen well?",
+              "options": {
+                "A": "On the screen is a thing with some stuff on it.",
+                "B": "At the top, there is a search box, and below it a list.",
+                "C": "First you install the program on a server and wait.",
+                "D": "The screen is blue and I think that it looks very nice."
+              },
+              "answer": "B",
+              "why": "A good description names the position and the elements."
+            },
+            {
+              "q": "What is a touchpoint?",
+              "options": {
+                "A": "A button that works with a finger",
+                "B": "A part of the code that fails",
+                "C": "A tool that finds every mistake in the code",
+                "D": "A place where a person meets a service"
+              },
+              "answer": "D",
+              "why": "Websites, emails and phone calls are touchpoints."
+            },
+            {
+              "q": "Which tool panel shows the status code of every request?",
+              "options": {
+                "A": "The element inspector",
+                "B": "The device toolbar",
+                "C": "The network tab",
+                "D": "The font settings"
+              },
+              "answer": "C",
+              "why": "The network tab lists requests with status and time."
+            },
+            {
+              "q": "What does a breakpoint do?",
+              "options": {
+                "A": "It deletes all errors from the console",
+                "B": "It adds a new button to the page",
+                "C": "It saves the page for later offline use",
+                "D": "It stops the code at one chosen line"
+              },
+              "answer": "D",
+              "why": "Breakpoints help developers to inspect variables step by step."
+            },
+            {
+              "q": "What should you do first when a user reports a frontend bug?",
+              "options": {
+                "A": "Try to reproduce the problem",
+                "B": "Rewrite the whole page",
+                "C": "Update every software library",
+                "D": "Ask for a new server"
+              },
+              "answer": "A",
+              "why": "You can only fix a problem reliably when you can reproduce it."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct meaning.",
+          "pairs": [
+            {
+              "left": "element inspector",
+              "right": "shows and changes the HTML and CSS of the page"
+            },
+            {
+              "left": "console",
+              "right": "shows JavaScript messages and errors"
+            },
+            {
+              "left": "network tab",
+              "right": "lists all requests with status code and time"
+            },
+            {
+              "left": "breakpoint",
+              "right": "stops the code at one marked line"
+            },
+            {
+              "left": "device toolbar",
+              "right": "simulates the screen of a phone or tablet"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Reproduce the problem",
+            "Read the error message in the console",
+            "Find the cause with the inspector or the network tab",
+            "Change the code and test again",
+            "Write a short report with the result"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The screen shows ...",
+            "example": "The screen shows a list of orders with a search box at the top."
+          },
+          {
+            "phrase": "We chose ... because ...",
+            "example": "We chose a single-column form because it is easier to read on a phone."
+          },
+          {
+            "phrase": "The disadvantage of this design is that ...",
+            "example": "The disadvantage of this design is that the page becomes longer."
+          },
+          {
+            "phrase": "I would advise that we ...",
+            "example": "I would advise that we test the fix in three browsers before the release."
+          }
+        ],
+        "questions": [
+          "What makes a description of a screen easy to follow for someone who cannot see it?",
+          "Which is more useful when debugging: reading the console or setting a breakpoint? Why?",
+          "What are the advantages and disadvantages of changing code directly in the developer tools?",
+          "How could a help desk agent write a bug report that saves a developer time?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me a model description of a login screen in simple English?",
+        "What do the most common error messages in the browser console mean?",
+        "How do I write a good bug report for a frontend problem?"
+      ],
+      "recap": [
+        "To describe a screen, name the purpose, the main parts and the actions.",
+        "A user journey shows all steps and touchpoints of a person.",
+        "The console, the element inspector, the network tab and breakpoints help to find frontend errors.",
+        "A short report names the problem, the cause, the fix and the next step."
+      ],
+      "topics": [
+        "Describing a Screen, User Journey, or Design Choice",
+        "Browser Developer Tools and Frontend Debugging"
+      ],
+      "summary_de": "Du lernst, einen Bildschirm, eine User Journey und eine Designentscheidung klar zu beschreiben, und du nutzt die Entwicklertools des Browsers für die Fehlersuche. Ein typischer Stolperstein: Mit Zeitangaben wie \"yesterday\" benutzt man das Simple Past, nicht das Present Perfect.",
+      "track_tasks": {
+        "FISI": "Report to a customer in three sentences what caused a broken contact form and how you found the error with the browser tools.",
+        "FIAE": "Recommend to your team how to describe and justify the design of a new form, and name one limit of your choice."
+      },
+      "related": [
+        {
+          "topic": "Describing a Screen, User Journey, or Design Choice",
+          "keywords": "https://docs.google.com/document/d/1Y970PBgaCV5-A7Tzh8Xjt5w_T964EFElXWvJIm9AY0Q/edit",
+          "minilesson": "https://docs.google.com/document/d/1FhQJcHpN2mmb3X4rciGSTVoVLZVHUmFfkwY6WvZtGKo/edit",
+          "questions": "https://docs.google.com/document/d/1K6qoNliR50WDWaIGHZCdCO0nw5mbw1NiG7-A81sPyQc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07332578d1e7c53349fba6"
+        },
+        {
+          "topic": "Browser Developer Tools and Frontend Debugging",
+          "keywords": "https://docs.google.com/document/d/1ZdyakvSMdVx3gg12O1QQg4aT-2sptKMPukoESRDd0Ys/edit",
+          "minilesson": "https://docs.google.com/document/d/1OpgQv7yepBkG3i6c8N2Kn7wQTnY6dBqd6-iFWLh5r5o/edit",
+          "questions": "https://docs.google.com/document/d/1mCT-tZ9A6Q13dCLqrtYyTrU2wwzyMzFA3Zm93SUFH80/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07334d824b260a486a76d0"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which sentence is a good acceptance criterion?",
+      "options": {
+        "A": "An error appears if the end date is before the start date.",
+        "B": "The form must be easy and pleasant for every user.",
+        "C": "The system should be modern and nice to use.",
+        "D": "The page must look great on all screens, phones and desktops."
+      },
+      "answer": "A",
+      "why": "A good criterion is clear and a tester can check it with yes or no."
+    },
+    {
+      "q": "Why does the backend check data that the frontend has already checked?",
+      "options": {
+        "A": "The browser cannot show any error messages",
+        "B": "Frontend code never runs on a user device",
+        "C": "Users can change data in the browser",
+        "D": "HTML forms are always sent twice to a server"
+      },
+      "answer": "C",
+      "why": "Data from the browser is not safe, so the backend validates it again."
+    },
+    {
+      "q": "What is a wireframe?",
+      "options": {
+        "A": "A realistic picture with the final colors and photos",
+        "B": "A clickable model that users can test on a screen",
+        "C": "A list of all pages of a website",
+        "D": "A simple sketch of the layout of a screen"
+      },
+      "answer": "D",
+      "why": "A wireframe shows the layout without colors and images."
+    },
+    {
+      "q": "Why should every form field have a label?",
+      "options": {
+        "A": "The server needs the label text to save the data",
+        "B": "Screen readers can tell users what to type",
+        "C": "Browsers refuse forms with no label",
+        "D": "The label makes the field wider on every phone"
+      },
+      "answer": "B",
+      "why": "A label describes the field for all users, including screen reader users."
+    },
+    {
+      "q": "Which CSS part is the space outside the border of a box?",
+      "options": {
+        "A": "The margin of the box",
+        "B": "The padding of the box",
+        "C": "The content of the box",
+        "D": "The width of the box"
+      },
+      "answer": "A",
+      "why": "Margin is outside the border and padding is inside."
+    },
+    {
+      "q": "What does a visible focus indicator help with?",
+      "options": {
+        "A": "Search engines can read the page faster",
+        "B": "Mouse users can scroll through the page",
+        "C": "Keyboard users can see the selected element",
+        "D": "Screen readers can play the page as music"
+      },
+      "answer": "C",
+      "why": "The focus indicator shows where keyboard users are on the page."
+    },
+    {
+      "q": "Where should a validation message appear?",
+      "options": {
+        "A": "Only in the console of the browser",
+        "B": "At the very end of the page footer",
+        "C": "In a pop-up window with no text inside",
+        "D": "Close to the field that has the problem"
+      },
+      "answer": "D",
+      "why": "A message near the field helps users to find and fix the problem."
+    },
+    {
+      "q": "What does a frontend usually receive from an API?",
+      "options": {
+        "A": "A new database server for the company",
+        "B": "Data in a format such as JSON",
+        "C": "The full source code of the backend",
+        "D": "A printed copy of the whole page"
+      },
+      "answer": "B",
+      "why": "APIs usually answer with structured data such as JSON."
+    },
+    {
+      "q": "A project costs 3,000 euros and saves 1,500 euros per year. What is the payback period?",
+      "options": {
+        "A": "It takes two years",
+        "B": "It takes one year",
+        "C": "It takes four years",
+        "D": "It takes six months"
+      },
+      "answer": "A",
+      "why": "3,000 divided by 1,500 is 2 years."
+    },
+    {
+      "q": "Which sentence explains a design choice with a reason?",
+      "options": {
+        "A": "The form has one column with three fields and a send button.",
+        "B": "A single column is something that I personally like a lot.",
+        "C": "We used one column because phones have narrow screens.",
+        "D": "Please open the form and click the button now."
+      },
+      "answer": "C",
+      "why": "A design choice needs a reason and a benefit for the user."
+    }
+  ],
+  "final_task": {
+    "title": "Present a new screen to a colleague",
+    "situation": "Your team has built a new vacation request screen. Explain to a colleague from another department, in about two minutes, how the screen works, why it was designed this way and what the tests showed.",
+    "points": [
+      "The purpose of the screen and the user need behind it",
+      "The main parts of the screen, from top to bottom",
+      "One design choice with a reason and a benefit for the user",
+      "One accessibility or validation feature",
+      "The test result and your recommendation, including time or cost"
+    ],
+    "starters": [
+      "The purpose of this screen is to ...",
+      "At the top, there is ... and below it you can see ...",
+      "We chose ... because ...",
+      "Our test showed that ..., so I recommend ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "business process",
+      "de": "Geschäftsprozess"
+    },
+    {
+      "term": "process model",
+      "de": "Prozessmodell"
+    },
+    {
+      "term": "user story",
+      "de": "User Story"
+    },
+    {
+      "term": "acceptance criteria",
+      "de": "Akzeptanzkriterien"
+    },
+    {
+      "term": "persona",
+      "de": "Persona"
+    },
+    {
+      "term": "user interface",
+      "de": "Benutzeroberfläche"
+    },
+    {
+      "term": "user experience",
+      "de": "Nutzererlebnis (User Experience)"
+    },
+    {
+      "term": "frontend",
+      "de": "Frontend"
+    },
+    {
+      "term": "backend",
+      "de": "Backend"
+    },
+    {
+      "term": "wireframe",
+      "de": "Wireframe"
+    },
+    {
+      "term": "prototype",
+      "de": "Prototyp"
+    },
+    {
+      "term": "visual hierarchy",
+      "de": "visuelle Hierarchie"
+    },
+    {
+      "term": "semantic element",
+      "de": "semantisches Element"
+    },
+    {
+      "term": "alt text",
+      "de": "Alternativtext"
+    },
+    {
+      "term": "label",
+      "de": "Beschriftung (Label)"
+    },
+    {
+      "term": "CSS class",
+      "de": "CSS-Klasse"
+    },
+    {
+      "term": "box model",
+      "de": "Box-Modell"
+    },
+    {
+      "term": "flexbox",
+      "de": "Flexbox"
+    },
+    {
+      "term": "media query",
+      "de": "Media Query"
+    },
+    {
+      "term": "accessibility",
+      "de": "Barrierefreiheit"
+    },
+    {
+      "term": "contrast ratio",
+      "de": "Kontrastverhältnis"
+    },
+    {
+      "term": "screen reader",
+      "de": "Screenreader"
+    },
+    {
+      "term": "event listener",
+      "de": "Event-Listener"
+    },
+    {
+      "term": "form validation",
+      "de": "Formularvalidierung"
+    },
+    {
+      "term": "component",
+      "de": "Komponente"
+    },
+    {
+      "term": "API",
+      "de": "API (Programmierschnittstelle)"
+    },
+    {
+      "term": "state",
+      "de": "Zustand (State)"
+    },
+    {
+      "term": "usability test",
+      "de": "Usability-Test"
+    },
+    {
+      "term": "payback period",
+      "de": "Amortisationszeit"
+    },
+    {
+      "term": "developer tools",
+      "de": "Entwicklertools"
+    }
+  ],
+  "links": [
+    {
+      "title": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/",
+      "note": "Free documentation and tutorials for HTML, CSS, JavaScript and the browser developer tools."
+    },
+    {
+      "title": "W3C Web Accessibility Initiative (WAI)",
+      "url": "https://www.w3.org/WAI/",
+      "note": "Official information about WCAG and accessible web design."
+    },
+    {
+      "title": "web.dev",
+      "url": "https://web.dev/",
+      "note": "Free learning paths on responsive design, accessibility and good web practices."
+    }
+  ],
+  "next_topics": [
+    "Design systems and component libraries",
+    "Frontend performance and loading speed",
+    "Automated testing for user interfaces"
+  ]
+}

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><script>/* TITLE-RELOAD:EARLY */try{ if(sessionStorage.getItem("gwRst")){ sessionStorage.removeItem("gwRst"); var ks=[],i,k; for(i=0;i<localStorage.length;i++){ k=localStorage.key(i); if(/^[a-z]{2}Set\d+$/.test(k)) ks.push(k); } ks.forEach(function(x){ localStorage.removeItem(x); }); } }catch(e){}</script><script src="gateway-color.js"></script><script src="gwlook.js" data-part="start"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT English Learning Gateway | Startseite</title>
+<meta name="claude:search" content="Startseite des IT English Learning Gateway: ein Lernportal für Fachinformatiker/innen mit IT-Englisch nach Lernfeldern. Dunkles Design mit Cyan-Akzent, Titelbild mit Team, Themenwolken je Lernfeld und Einstieg in das Gateway. Auch: Cover page, Landing page, Englischtrainer Online.">
+<meta name="description" content="Lernportal für Fachinformatiker/innen: IT-Englisch nach Lernfeldern mit Keywords, Mini-Lektionen, Gesprächsfragen, Lernpfaden, Grammatik und Lerntools.">
+<meta name="theme-color" content="#070d14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Englischtrainer Online">
+<meta property="og:title" content="IT English Learning Gateway">
+<meta property="og:description" content="IT-Englisch für Fachinformatiker/innen: Themenpool nach Lernfeldern, Grammatik, Aufgaben und Lerntools.">
+<meta property="og:url" content="https://englischtraineronline.github.io/itenglish/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="IT English Learning Gateway">
+<meta name="twitter:description" content="IT-Englisch für Fachinformatiker/innen: Themenpool nach Lernfeldern, Grammatik, Aufgaben und Lerntools.">
+<style>
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+:where(button,input,select,textarea){font-family:inherit}:where(code,kbd,samp,pre){font-family:'IBM Plex Mono',ui-monospace,monospace}
+/* Layout idea: two-column cover. Title, intro and Enter button on the left; the team painting on the right. */
+:root {
+  --bg: #070d14;
+  --surface: #0e1722;
+  --line: #1f3040;
+  --cyan: #00b2ca;
+  --text: #e8f1f5;
+  --muted: #92a8b8;
+  --display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--display);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 55% 50% at 78% 38%, rgba(0,178,202,.20), transparent 70%),
+    radial-gradient(circle, rgba(0,178,202,.17) 1px, transparent 1.4px) 0 0 / 30px 30px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+  pointer-events: none;
+}
+/* Punkte im Hintergrund: eine zweite, etwas größere Punktlage blendet sehr langsam ein und aus */
+body { isolation: isolate; }
+body::after {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle, rgba(0,190,215,.35) 1.3px, transparent 1.9px) 0 0 / 30px 30px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+  pointer-events: none;
+  opacity: .3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body::after { animation: dotpulse 6s ease-in-out infinite alternate; }
+}
+@keyframes dotpulse { from { opacity: 0; } to { opacity: 1; } }
+@media print { body::after { display: none; } }
+.page {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+/* top bar */
+.bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted);
+}
+.bar b { color: var(--text); font-weight: 500; }
+.bar a.site { color: inherit; text-decoration: none; text-transform: none; letter-spacing: .04em; }
+.bar a.site:hover { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
+.bar a.site:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 3px; }
+.bar a.li { display: inline-flex; vertical-align: -4px; margin-left: 12px; color: var(--cyan); text-decoration: none; }
+.bar a.li:hover { color: var(--text); }
+.bar a.li:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 3px; }
+.bar a.li svg, .bar .ico svg { width: 18px; height: 18px; flex: none; }
+.bar .ico { display: inline-flex; vertical-align: -4px; margin-right: 8px; color: var(--cyan); letter-spacing: 0; }
+.bar .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); margin-right: 8px; box-shadow: 0 0 10px var(--cyan); }
+
+/* hero */
+.hero {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+.eyebrow {
+  font-family: var(--mono); font-size: .82rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--cyan);
+}
+h1 {
+  margin-top: 14px;
+  text-wrap: balance;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+  line-height: 1.02; letter-spacing: -.02em;
+}
+h1 span { display: block; font-weight: 300; color: var(--cyan); letter-spacing: -.01em; }
+.lede {
+  margin-top: 24px; max-width: 30em;
+  text-wrap: pretty;
+  font-size: 1.08rem; color: var(--muted);
+}
+.lede strong { color: var(--text); font-weight: 600; }
+
+/* enter button */
+.enter {
+  margin-top: 36px;
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 16px 30px;
+  border-radius: 999px;
+  border: 1.5px solid var(--cyan);
+  background: rgba(0,178,202,.10);
+  color: var(--text); text-decoration: none;
+  font-weight: 600; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 0 32px rgba(0,178,202,.22);
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+.enter svg { width: 20px; height: 20px; transition: transform .2s; }
+.enter:hover { background: var(--cyan); color: #04141a; box-shadow: 0 0 44px rgba(0,178,202,.5); }
+.enter:hover svg { transform: translateX(4px); }
+.enter:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+/* picture. COVER-TINT: --tint is the filter the script below builds from the current page colours; --pre evens out bright pictures first */
+#coverPic { filter: var(--pre, brightness(1)) var(--tint, brightness(1)); }
+.pic { position: relative; margin: 0; }
+.pic img {
+  position: relative;
+  display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 22px;
+  border: 1px solid rgba(0,178,202,.55);
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 50px rgba(0,178,202,.18);
+  background: var(--surface);
+}
+
+.pic-sw { margin-top: 14px; }
+.pic-sw .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pic-sw .cap { margin: 0; text-align: center; line-height: 1.3; font-size: 1rem; color: var(--text); }
+.pic-sw .cap b { font-weight: 600; }
+.pic-sw .cap span { display: block; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+.pic-sw button { flex: none; padding: 0; cursor: pointer; color: var(--cyan); background: var(--surface); border: 1px solid var(--line); transition: border-color .15s, opacity .15s; }
+.pic-sw .ar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.pic-sw .ar svg { width: 20px; height: 20px; }
+.pic-sw .roll { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: 12px auto 0; padding: 0 18px 0 14px; border-radius: 999px; font-family: inherit; font-size: .95rem; font-weight: 600; line-height: 1; }
+.pic-sw .roll svg { width: 24px; height: 24px; }
+@media (prefers-reduced-motion: no-preference) { .pic-sw .roll.go svg { animation: cvroll .55s cubic-bezier(.2,.8,.3,1); } }
+@keyframes cvroll { from { transform: rotate(0) scale(1); } 45% { transform: rotate(230deg) scale(1.25); } to { transform: rotate(360deg) scale(1); } }
+.pic-sw button:hover { border-color: var(--cyan); opacity: 1; }
+.pic-sw button:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+
+footer {
+  margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center;
+  font-size: .78rem; color: var(--muted);
+}
+footer b { color: var(--text); font-weight: 600; }
+footer p { max-width: 60em; margin: 0 auto; line-height: 1.65; }
+footer p + p { margin-top: 10px; }
+footer a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
+footer a:hover { color: var(--text); }
+footer a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 3px; }
+
+
+/* word clouds */
+.clouds { margin-top: 64px; }
+.cloud-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 24px; }
+.cloud-wrap { display: block; color: inherit; text-decoration: none; transition: transform .2s, filter .2s; filter: drop-shadow(0 0 1px var(--cyan)) drop-shadow(0 0 1px var(--cyan)) drop-shadow(0 0 18px rgba(0,178,202,.22)); }
+.cloud-wrap:hover, .cloud-wrap:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 0 1.5px var(--text)) drop-shadow(0 0 1.5px var(--cyan)) drop-shadow(0 0 26px rgba(0,178,202,.45)); outline: none; }
+.cloud-card {
+  clip-path: url(#cloudShape);
+  background: linear-gradient(180deg, #14263a 0%, #0e1a28 100%);
+  padding: 5.4rem 17% 3.2rem;
+  min-height: 24rem;
+  display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  text-align: center;
+}
+.cloud-card header { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cloud-card .tag { font-size: 1.7rem; font-weight: 500; letter-spacing: .06em; line-height: 1.1; text-transform: none; }
+.tag { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+.cloud-card h3 { font-size: 1.6rem; font-weight: 700; line-height: 1.15; max-width: 19rem; text-wrap: balance; }
+.cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 12px; line-height: 1.25; }
+.cloud span { white-space: nowrap; color: var(--muted); }
+.cloud .w1 { font-size: .8rem; font-weight: 400; }
+.cloud .w2 { font-size: .98rem; font-weight: 500; color: #b9cbd8; }
+.cloud .w3 { font-size: 1.2rem; font-weight: 600; color: var(--text); }
+.cloud .w4 { font-size: 1.55rem; font-weight: 800; color: var(--cyan); letter-spacing: -.01em; }
+@media (max-width: 860px) { .cloud-grid { grid-template-columns: 1fr; } .cloud-card { padding: 5.2rem 16% 3rem; } }
+@media (max-width: 480px) { .cloud-card { padding: 7.4rem 17% 3rem; min-height: 26rem; } .cloud-card .tag { font-size: 1.3rem; letter-spacing: 0; } .cloud { gap: 2px 10px; } .cloud-card h3 { font-size: 1.3rem; max-width: 13.5rem; } }
+
+/* Gateway menu (same entries as the Gateway; Startseite = this page) */
+.gnav { position: sticky; top: 0; z-index: 50; background: rgba(7,13,20,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.gnav .in { position: relative; max-width: 1120px; margin: 0 auto; padding: 6px 24px; min-height: 56px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
+.gnav .brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; white-space: nowrap; padding: 8px 0; }
+.gnav .brand span { color: var(--cyan); font-weight: 300; }
+.gnav ul { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0 0 0 auto; padding: 0; }
+.gnav .nl, .gnav summary { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .9rem; white-space: nowrap; cursor: pointer; list-style: none; transition: color .2s, border-color .2s; }
+.gnav summary::-webkit-details-marker { display: none; }
+.gnav summary svg { width: 14px; height: 14px; transition: transform .2s; }
+.gnav details[open] summary svg { transform: rotate(180deg); }
+.gnav .nl:hover, .gnav summary:hover, .gnav details[open] summary { color: var(--text); border-color: var(--line); }
+.gnav .nl[aria-current="page"] { background: var(--cyan); border-color: var(--cyan); color: #04141a; font-weight: 600; }
+.gnav .nl:focus-visible, .gnav summary:focus-visible, .gnav .brand:focus-visible, .gnav .menu a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.gnav details { position: relative; }
+.gnav .menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 230px; padding: 6px; background: var(--surface); border: 1px solid var(--cyan); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+.gnav .menu.r { left: auto; right: 0; }
+.gnav .menu a { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: .92rem; }
+.gnav .menu a:hover { background: rgba(255,255,255,.08); }
+.gnav .menu a.ov { color: var(--cyan); font-weight: 600; border-bottom: 1px solid var(--line); border-radius: 10px 10px 0 0; margin-bottom: 4px; }
+.gnav .kurs { margin-left: 0; padding-left: 14px; border-left: 1px solid var(--line); }
+@media (max-width: 720px) {
+  .gnav .in { padding: 4px 16px; }
+  .gnav ul { margin-left: 0; width: 100%; }
+  .gnav details { position: static; }
+  .gnav .menu, .gnav .menu.r { left: 16px; right: 16px; min-width: 0; }
+  .gnav .kurs { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .gnav .nl, .gnav summary, .gnav summary svg { transition: none; } }
+
+/* entrance */
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow, h1, .lede, .enter, .pic, footer {
+    animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  h1 { animation-delay: .08s; } .lede { animation-delay: .18s; } .enter { animation-delay: .28s; }
+  .pic { animation-delay: .2s; } footer { animation-delay: .45s; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .enter, .enter svg, .cloud-wrap { transition: none; } }
+
+/* tablet and phone */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 44px; margin-top: 32px; }
+  .pic { max-width: 520px; width: calc(100% - 18px); }
+  footer { margin-top: 52px; }
+}
+
+/* Lerntools-Menü: identisch zum Themenpool */
+.gnav{--lt-accent:#00B2CA;--lt-ink:#031E24;--lt-surface:#111923;--lt-surface2:#17232F;--lt-line:#243443;--lt-text:#E8F0F5;--lt-muted:#93A8B8}
+.gnav .in{position:relative}
+.gnav .nlwrap{display:flex;align-items:center;border-radius:999px;border:1px solid var(--lt-line)}
+.gnav .nlwrap.on{border-color:var(--lt-accent);background:var(--lt-accent)}
+.gnav .nlwrap a.nl{padding-right:4px;border:0}
+.gnav .nl-caret{display:flex;align-items:center;justify-content:center;width:32px;min-height:44px;padding:0 8px 0 0;background:none;border:0;border-radius:0 999px 999px 0;color:var(--lt-muted);cursor:pointer}
+.gnav .nl-caret svg{width:14px;height:14px;transition:transform .15s}
+.gnav .nl-caret[aria-expanded=true] svg{transform:rotate(180deg)}
+.gnav .nlwrap:hover .nl-caret,.gnav .nlwrap:hover a.nl{color:var(--lt-text)}
+.gnav .nlwrap.on a.nl,.gnav .nlwrap.on .nl-caret{color:var(--lt-ink);font-weight:600}
+.gnav .submenu{position:absolute;z-index:60;min-width:230px;padding:6px;background:var(--lt-surface);border:1px solid var(--lt-accent);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.gnav .submenu[hidden]{display:none}
+.gnav .submenu a.sl{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;color:var(--lt-text);font-weight:500;font-size:14.5px;white-space:nowrap;text-decoration:none}
+.gnav .submenu a.sl:hover{background:var(--lt-surface2);color:var(--lt-accent)}
+.gnav .submenu a.sl[aria-current=page]{background:var(--lt-accent);color:var(--lt-ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){.gnav .nl-caret svg{transition:none}}
+.gnav .gameTab{position:relative;align-self:flex-start;flex:none;display:flex;align-items:center;justify-content:center;width:46px;height:68px;margin:-6px 0 0 -4px;padding:0;box-sizing:border-box;border:1.5px solid var(--lt-accent);border-top:0;border-radius:0 0 23px 23px;background:var(--lt-surface);color:var(--lt-accent);cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.45),0 0 14px rgba(0,178,202,.22);transition:background .2s,color .2s,height .15s}
+.gnav .gameTab svg{width:24px;height:24px;margin-top:10px}
+.gnav .gameTab:hover,.gnav .gameTab[aria-expanded=true]{background:var(--lt-accent);color:var(--lt-ink)}
+.gnav .gameTab:hover{height:72px}
+.gnav .gameTab:focus-visible{outline:2px solid var(--lt-text);outline-offset:3px}
+@media (max-width:720px){.gnav .gameTab{position:absolute;right:16px;top:0;margin:0;height:60px}.gnav .gameTab:hover{height:62px}.gnav .brand{padding-right:64px}}
+@media (prefers-reduced-motion:reduce){.gnav .gameTab{transition:none}}
+@media print{.gnav .gameTab{display:none!important}}
+
+/* Verbundene Menüleiste: ein durchgehender Balken statt einzelner Buttons */
+.gnav ul{flex-wrap:nowrap;gap:0;background:var(--lt-surface);border:1px solid var(--lt-line);border-radius:999px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.gnav ul>li{display:flex;align-items:stretch;flex:none}
+.gnav ul>li+li,.gnav ul>li.kurs{margin:0;padding:0;border-left:1px solid var(--lt-line)}
+.gnav ul>li>details{display:flex}
+.gnav ul>li>.nl,.gnav ul>li>details>summary,.gnav .nlwrap{border:0;border-radius:0}
+.gnav ul>li>.nl,.gnav ul>li>details>summary{padding:0 18px}
+.gnav .nlwrap a.nl{padding:0 2px 0 18px}
+.gnav ul>li:first-child>.nl{border-radius:999px 0 0 999px}
+.gnav ul>li:last-child>.nl{border-radius:0 999px 999px 0}
+.gnav ul>li>.nl:hover,.gnav ul>li>details>summary:hover,.gnav ul>li>details[open]>summary,.gnav .nlwrap:hover{background:var(--lt-surface2);color:var(--lt-text)}
+.gnav ul>li>.nl[aria-current=page],.gnav ul>li>.nl[aria-current=page]:hover,.gnav .nlwrap.on,.gnav .nlwrap.on:hover{background:var(--lt-accent);color:var(--lt-ink)}
+.gnav .nlwrap a.nl:hover{background:none}
+@media (max-width:720px){.gnav ul{overflow-x:auto;scrollbar-width:none}}
+@media (max-width:720px){.gnav ul>li>.nl,.gnav ul>li>details>summary{padding:0 9px;font-size:.82rem}.gnav .nlwrap a.nl{padding:0 0 0 9px;font-size:.82rem}.gnav .nl-caret{width:24px;padding:0 6px 0 0}.gnav summary{gap:3px}}
+/* Kursinfos: dark gray button */
+.gnav ul>li.kurs>details>summary{background:#2f353d;color:var(--lt-text)}
+.gnav ul>li.kurs>details>summary:hover,.gnav ul>li.kurs>details[open]>summary{background:#3d444e;color:var(--lt-text)}
+</style>
+</head>
+<body>
+<nav class="gnav" aria-label="Hauptnavigation"><div class="in">
+  <a class="brand" href="./" target="_top" aria-label="IT English Learning Gateway, Startseite">IT English <span>Learning Gateway</span></a>
+  <ul>
+    <li><a class="nl" href="./" target="_top" aria-current="page">Startseite</a></li>
+    <li class="kurs"><details><summary>Kursinfos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu">
+      <a class="ov" href="gateway/#course" target="_top">Kursinfos: Übersicht</a>
+      <a href="gateway/#durchsagen" target="_top">Durchsagen</a>
+      <a href="gateway/#willkommen" target="_top">Willkommen</a>
+      <a href="gateway/#aufgaben" target="_top">Gruppenaufgaben</a>
+      <a href="gateway/#selbstlernen" target="_top">Selbstlernaufgaben</a>
+      <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+      <a href="gateway/#praesentationen" target="_top">Folien</a>
+      <a href="gateway/#notes" target="_top">Notizen</a>
+      <a href="gateway/#zusammenfassungen" target="_top">Zusammenfassungen</a>
+    </div></details></li>
+    <li><div class="nlwrap"><a class="nl" href="gateway/#lerntools" target="_top">Lerntools</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subTools" aria-label="Untermenü von Lerntools öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
+    <li><div class="nlwrap" data-routes="computergeschichte,gaming,tutorials"><a class="nl" href="gateway/#prompts" target="_top">Prompts</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subKI" aria-label="Untermenü von Prompts öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
+    <li><div class="nlwrap"><a class="nl" href="gateway/#sprache" target="_top">Sprache</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subSprache" aria-label="Untermenü von Sprache öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
+    <li><a class="nl" href="gateway/#pool" target="_top">Themenpool</a></li>
+  </ul>
+  <button type="button" class="gameTab" aria-expanded="false" aria-haspopup="true" aria-controls="subEdu" aria-label="Edutainment: Chill Zone, Cinema, Quiz Zone, Tech Arcade und Virtlantis" title="Edutainment: Chill Zone, Cinema, Quiz Zone, Tech Arcade &amp; Virtlantis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 11a2.5 2.5 0 0 1 .3-4.98A3 3 0 0 1 12 4a3 3 0 0 1 6 1.6 2.5 2.5 0 0 1 .5 5.4"/><path d="M4.5 11h15l-1.6 10H6.1z"/><path d="M9.5 11.5l.6 9M14.5 11.5l-.6 9"/></svg></button>
+<div class="submenu" id="subEdu" aria-label="Edutainment" role="menu" hidden>
+    <a class="sl" role="menuitem" href="gateway/#chillzone" target="_top">Chill Zone</a>
+    <a class="sl" role="menuitem" href="gateway/#edutainment" target="_top">Cinema</a>
+    <a class="sl" role="menuitem" href="gateway/#quizzone" target="_top">Quiz Zone</a>
+    <a class="sl" role="menuitem" href="tech-arcade/" target="_top">Tech Arcade</a>
+        <a class="sl" role="menuitem" href="gateway/#virtual-world" target="_top">Virtlantis</a>
+  </div>
+<div class="submenu" id="subSprache" data-grouped="1" role="menu" aria-label="Sprache" hidden>
+    <a class="sl" role="menuitem" href="gateway/#einstufung" target="_top">Einstufungstest</a>
+    <a class="sl" role="menuitem" href="gateway/#lernpfad" target="_top">Lernpfad</a>
+    <a class="sl" role="menuitem" href="gateway/#lerntipps" target="_top">Lerntipps</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="gateway/#grammar" target="_top">Grammatik</a>
+    <a class="sl" role="menuitem" href="gateway/#fehler" target="_top">Häufige Fehler</a>
+    <a class="sl" role="menuitem" href="gateway/#phrasal" target="_top">Phrasal Verbs</a>
+    <a class="sl" role="menuitem" href="gateway/#phrasen" target="_top">Phrase Bank</a>
+<a class="sl" role="menuitem" href="gateway/#satzbau" target="_top">Sentence Circuit</a>
+    <a class="sl" role="menuitem" href="gateway/#tensetrainer" target="_top">Tense Trainer</a>
+    <a class="sl" role="menuitem" href="gateway/#linking" target="_top">Verbindungswörter</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="gateway/#techclouds" target="_top">Tech Term Clouds</a>
+    <a class="sl" role="menuitem" href="gateway/#tipptrainer" target="_top">Tipptrainer</a>
+    <a class="sl" role="menuitem" href="gateway/#vocabviz" target="_top">Vocab Visualizer</a>
+    <a class="sl" role="menuitem" href="gateway/#lexicon" target="_top">Vokabeltrainer</a>
+  </div>
+<div class="submenu" id="subKI" data-grouped="1" role="menu" aria-label="Prompts" hidden>
+    <a class="sl" role="menuitem" href="gateway/#prompts" target="_top">Prompts: Übersicht</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="gateway/#computergeschichte" target="_top">Computergeschichte-Prompts</a>
+    <a class="sl" role="menuitem" href="gateway/#gaming" target="_top">Gaming-Prompts</a>
+    <a class="sl" role="menuitem" href="gateway/#tutorials" target="_top">Tutorial-Prompts</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="gateway/#trainerprompts" target="_top">Trainer-Prompts</a>
+  </div>
+<div class="submenu" id="subTools" data-grouped="1" role="menu" aria-label="Lerntools" hidden>
+    <a class="sl" role="menuitem" href="gateway/#email" target="_top">E-Mail-Trainer</a>
+    <a class="sl" role="menuitem" href="live-captioner/" target="_top">Live-Captioner</a>
+    <a class="sl" role="menuitem" href="gateway/#praesentieren" target="_top">Präsentieren</a>
+    <a class="sl" role="menuitem" href="gateway/#pruefung" target="_top">Prüfungstrainer</a>
+    <a class="sl" role="menuitem" href="gateway/#recherche" target="_top">Recherche</a>
+    <a class="sl" role="menuitem" href="tech-news/" target="_top">Tech News</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="gateway/#arbeitsblatt" target="_top">Arbeitsblatt-Generator</a>
+    <a class="sl" role="menuitem" href="gateway/#mindmap" target="_top">Mindmap-Generator</a>
+    <a class="sl" role="menuitem" href="https://claude.ai/artifact/BZhck6PqPRXEBiGz74rZHp" target="_top">Prompt-Generator</a>
+    <a class="sl" role="menuitem" href="roadmap-generator/" target="_top">Roadmap-Generator</a>
+    <a class="sl" role="menuitem" href="spickzettel-generator/" target="_top">Spickzettel-Generator</a>
+    <a class="sl" role="menuitem" href="gateway/#tests" target="_top">Test-Generator</a>
+  </div>
+</div></nav>
+<main class="page">
+
+  <div class="bar">
+    <span><span class="ico" aria-hidden="true"><svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></span><b><a class="site" href="https://www.englischtraineronline.com" target="_blank" rel="noopener">www.englischtraineronline.com</a></b><a class="li" href="https://my.visualcv.com/englischtraineronline/" target="_blank" rel="noopener" aria-label="Lebenslauf" title="Lebenslauf"><svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="12.5" r="1.8"/><path d="M8.8 18c.4-1.6 1.7-2.4 3.2-2.4s2.8.8 3.2 2.4"/></svg></a><a class="li" href="https://www.linkedin.com/in/englischtraineronline/" target="_blank" rel="noopener" aria-label="LinkedIn-Profil" title="LinkedIn"><svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8h.01M12 16v-5M12 13.5c0-1.4 1-2.5 2.5-2.5S17 12 17 13.5V16"/></svg></a></span>
+<div class="gwtools">
+<!-- COLOR-SWITCHER:BEGIN (Farben der Seite; nutzt window.GWThemes aus lesson-themes.js. Die Auswahl der ersten Ansicht steht in PICK) -->
+<style data-nt>
+.gwtools{display:flex;align-items:center;gap:8px;margin-left:auto}
+.gwcol{position:relative;flex:none;z-index:41;text-transform:none;letter-spacing:0;font:500 14px/1.3 var(--display,system-ui,sans-serif);color:var(--text)}
+.gwcol summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap;transition:border-color .2s}
+.gwcol summary::-webkit-details-marker{display:none}
+.gwcol summary i{width:16px;height:16px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--cyan)}
+.gwcol summary svg{width:14px;height:14px;transition:transform .2s}
+.gwcol details[open] summary svg{transform:rotate(180deg)}
+.gwcol summary:hover,.gwcol details[open] summary{border-color:var(--cyan)}
+.gwcol :focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.gwcol .gwcol-m{position:absolute;right:0;top:calc(100% + 8px);box-sizing:border-box;width:356px;max-width:calc(100vw - 16px);padding:14px;background:var(--surface);border:1px solid var(--cyan);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.gwcol .gwcol-now{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.gwcol .gwcol-now b{color:var(--text);font-weight:600}
+.gwcol select,.gwcol .gwcol-f button{font:500 14px/1.3 inherit;font-family:inherit;min-height:40px;box-sizing:border-box;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;cursor:pointer}
+.gwcol select{width:100%}
+.gwcol select option{background:#111923;color:#E8F0F5}
+.gwcol .gwcol-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0;max-height:min(312px,48vh);overflow-y:auto}
+.gwcol .gwcol-g button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 2px;font:500 12px/1.2 var(--display,system-ui,sans-serif);color:var(--text);background:none;border:1px solid transparent;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+.gwcol .gwcol-g button:focus-visible{outline-offset:-2px}
+.gwcol .gwcol-g i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--k1) 50%,var(--k2) 50%)}
+.gwcol .gwcol-g button:hover{background:rgba(255,255,255,.07)}
+.gwcol .gwcol-g button[aria-pressed="true"]{border-color:var(--cyan);background:rgba(255,255,255,.07)}
+.gwcol .gwcol-f{display:flex;gap:8px}
+.gwcol .gwcol-f button{flex:1}
+.gwcol select:hover,.gwcol .gwcol-f button:hover{border-color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){.gwcol summary,.gwcol summary svg{transition:none}}
+@media print{.gwcol{display:none}}
+</style>
+<div class="gwcol" id="gwcol"><details><summary aria-label="Farben der Seite wählen"><i aria-hidden="true"></i><span>Farben</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="gwcol-m"><p class="gwcol-now" aria-live="polite">Aktuell: <b>Standard</b></p><select aria-label="Farbgruppe"><option value="">Auswahl</option></select><div class="gwcol-g" role="group" aria-label="Farbschemas"></div><div class="gwcol-f"><button type="button" data-a="dice">Zufall</button><button type="button" data-a="std">Standard</button></div></div></details></div>
+<script>
+(function(){
+  var PICK=['Cherry','Tangerine','Sunshine','Lime','Jade','Cobalt','Lavender','Orchid','Flamingo','Latte','Silver'];
+  var root=document.getElementById('gwcol'),d=root.querySelector('details'),s=d.querySelector('summary'),m=root.querySelector('.gwcol-m'),sel=root.querySelector('select'),grid=root.querySelector('.gwcol-g'),now=root.querySelector('.gwcol-now b'),ready=false;
+  function T(){ return window.GWThemes; }
+  function css(c){ return typeof c==='string'?c:T().css(c); }
+  function cur(){ var c=T().cur().col; return T().colors.filter(function(x){ return x.id&&x.col===c; })[0]||null; }
+  function mark(){
+    if(!T()) return; var c=cur(),id=c?c.id:'';
+    now.textContent=c?c.name:(T().cur().base?'Standard':'wie Design \u201e'+T().cur().name+'\u201c');
+    [].forEach.call(grid.children,function(b){ b.setAttribute('aria-pressed',String(b.dataset.c===id&&(id!==''||!!T().cur().base))); });
+  }
+  function tile(id,name,a,b){ var x=document.createElement('button'),i=document.createElement('i'),t=document.createElement('span'); x.type='button'; x.dataset.c=id; i.setAttribute('aria-hidden','true'); i.style.setProperty('--k1',a); i.style.setProperty('--k2',b); t.textContent=name; x.appendChild(i); x.appendChild(t); grid.appendChild(x); }
+  function fill(){
+    var g=sel.value,L=g?T().colors.filter(function(x){ return x.id&&x.set===g; }):PICK.map(function(n){ return T().colors.filter(function(x){ return x.name===n; })[0]; }).filter(Boolean);
+    grid.innerHTML=''; grid.scrollTop=0;
+    if(!g) tile('','Standard',css(T().base.col[0]),css(T().base.col[3]));
+    L.forEach(function(x){ tile(x.id,x.name,css(x.col[0]),css(x.col[4])); }); mark();
+  }
+  function init(){ if(ready) return true; if(!T()) return false; ready=true; var seen={}; T().colors.forEach(function(x){ if(x.id&&!seen[x.set]){ seen[x.set]=1; var o=document.createElement('option'); o.value=o.textContent=x.set; sel.appendChild(o); } }); fill(); return true; }
+  function place(){ m.style.transform=''; var r=m.getBoundingClientRect(),W=document.documentElement.clientWidth,dx=0; if(r.right>W-8) dx=W-8-r.right; if(r.left+dx<8) dx=8-r.left; if(dx) m.style.transform='translateX('+dx+'px)'; }
+  function open(){ if(!d.open) return; if(!init()) setTimeout(open,150); place(); }
+  d.addEventListener('toggle',open);
+  window.addEventListener('resize',function(){ if(d.open) place(); });
+  sel.addEventListener('change',function(){ if(ready) fill(); });
+  m.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||!T()) return;
+    if(b.dataset.a==='dice'){ var c=cur(),L=T().colors.filter(function(x){ return x.id&&x!==c&&(!sel.value||x.set===sel.value); }); T().setColors(L[Math.random()*L.length|0].id); }
+    else if(b.dataset.a==='std'||b.dataset.c==='') T().reset();
+    else T().setColors(b.dataset.c); });
+  window.addEventListener('gt:change',mark);
+  document.addEventListener('click',function(e){ if(d.open&&!root.contains(e.target)) d.open=false; });
+  root.addEventListener('keydown',function(e){ if(e.key==='Escape'&&d.open){ d.open=false; s.focus(); } });
+})();
+</script>
+<!-- COLOR-SWITCHER:END -->
+<!-- GATEWAY-SWITCHER:BEGIN v1 (same code in every gateway; only data-gwsw differs. To add a gateway, extend GATEWAYS in all gateways.) -->
+<div class="gwsw gwsw--right" data-gwsw="it"></div>
+<script>
+(function(){
+var GATEWAYS=[
+{id:'it',name:'IT English',color:'#00B2CA',url:'./'},
+{id:'business',name:'Business English',color:'#B5E655',url:'https://claude.ai/artifact/QqFNKexV118cLnnbW5T5Su'},
+{id:'electrical',name:'Electrical Engineering English',color:'#FFB400',url:'https://claude.ai/artifact/Ctie9gr8HnVE3VuR9wpQGQ'},
+{id:'structural',name:'Structural Engineering English',color:'#8B61FF',url:'https://claude.ai/artifact/NeaVP6Kg3gTfyrBgAocbKL'},
+{id:'abitur',name:'Abitur / Matura English',color:'#F5A623',url:'https://claude.ai/artifact/UtKn1VJx11JMc5mAC7jgCe'},
+{id:'logistics',name:'Logistics and Transport English',color:'#457AF7',url:'https://claude.ai/artifact/7aoEw3jXhh5CXYrazgx4my'},
+{id:'finance',name:'Finance and Banking English',color:'#2BAB33',url:'https://claude.ai/artifact/UchnFiZpaL6r1NGTU6Smdy'},
+{id:'marketing',name:'Marketing and Media English',color:'#F50A8F',url:'https://claude.ai/artifact/HxyFR7sEYt4uST7vEq7nvD'},
+{id:'tourism',name:'Tourism and Travel English',color:'#E6620A',url:'https://claude.ai/artifact/HMaNn4ZrPyCgKqGyGEBUfQ'},
+{id:'hospitality',name:'Hospitality English',color:'#F62354',url:'https://claude.ai/artifact/YTVHP3Ad69Q4ZuEWeSAmSW'},
+{id:'aviation',name:'Aviation Services English',color:'#0A8AE6',url:'https://claude.ai/artifact/RReBC3DkQzetiWxEmpgzeR'},
+{id:'aircraft',name:'Aircraft Maintenance English',color:'#6C6EF9',url:'https://claude.ai/artifact/HyM26tCE76CUXkjY8TpBWT'},
+{id:'medical',name:'Medical Practice English',color:'#0AE6AB',url:'https://claude.ai/artifact/AzVVEqxr6ff26y9A5EEPAf'},
+{id:'correspondence',name:'Business Correspondence English',color:'#D419F5',url:'https://claude.ai/artifact/LnhcqKxrEaNr73dZYFgsEX'},
+{id:'customs',name:'Customs and Foreign Trade English',color:'#C95E70',url:'https://claude.ai/artifact/3Ztfj8n2thLkbEQmcLj8kG'},
+{id:'events',name:'Events and Trade Fairs English',color:'#EFA106',url:'https://claude.ai/artifact/MrjtZWPfxZ17QJHcSXybTB'},
+{id:'maritime',name:'Maritime and Port English',color:'#0093B8',url:'https://claude.ai/artifact/7N8fKWNDDezNXUg72Q6Cgt'},
+{id:'mechanical',name:'Mechanical Engineering and Metalworking English',color:'#839AB9',url:'https://claude.ai/artifact/TyM2FV3X1bT5Qyw2YuJ1qs'},
+{id:'chemical',name:'Chemical, Pharmaceutical and Laboratory English',color:'#AB55F1',url:'https://claude.ai/artifact/HRxLoDeSinLsUKcYShqLr1'},
+{id:'energy',name:'Energy and Renewables English',color:'#7CE60A',url:'https://claude.ai/artifact/D3pLYhK1rkJq4TFWszLmFv'},
+{id:'automotive',name:'Automotive English',color:'#E34B3B',url:'https://claude.ai/artifact/1wvNNPjUxdEwqh2mjspWbM'},
+{id:'culinary',name:'Culinary and Gastronomy English',color:'#C68C53',url:'https://claude.ai/artifact/KN7kEzNAtGpZkZcciyxcTc'},
+{id:'insurance',name:'Insurance English',color:'#9581CF',url:'https://claude.ai/artifact/YQ5FXPrgGyaoTchdidWVXe'},
+{id:'callcenter',name:'Customer Service and Call Center English',color:'#5FB654',url:'https://claude.ai/artifact/WX1hJXyZGY9BNMq4pu7ctg'},
+{id:'ecommerce',name:'E-Commerce and Retail English',color:'#0AE662',url:'https://claude.ai/artifact/En2Y4eG2Rg5HpiQP9bgEu6'},
+{id:'realestate',name:'Real Estate English',color:'#E6E20A',url:'https://claude.ai/artifact/1mAsjojPfo7NhefxbYfuqS'},
+{id:'accounting',name:'Accounting and Tax English',color:'#EB0ACD',url:'https://claude.ai/artifact/8Gb9G3AeMo12i6RccWy8cZ'},
+{id:'construction',name:'Construction and Building Trades English',color:'#4FE60A',url:'https://claude.ai/artifact/J4fq3yip6yxcWA72TnupRf'},
+{id:'agriculture',name:'Agriculture, Forestry and Horticulture English',color:'#0AE6D7',url:'https://claude.ai/artifact/8DFvYPZMFAH81vL3Q7LgNH'},
+{id:'nursing',name:'Nursing and Care English',color:'#0AE63D',url:'https://claude.ai/artifact/D3TwvCTbZErEoq5YSYZaYK'},
+{id:'pharmacy',name:'Pharmacy English',color:'#F51971',url:'https://claude.ai/artifact/TLqBCwwvmjcwqZpXjqsaTo'},
+{id:'physiotherapy',name:'Physiotherapy and Therapy English',color:'#F0430A',url:'https://claude.ai/artifact/JwA6CSb9oXebe3vdTp6i9C'},
+{id:'socialwork',name:'Social Work and Education English',color:'#C9E60A',url:'https://claude.ai/artifact/UrY9VfedQxnRChVoQmDtN5'},
+{id:'security',name:'Security and Protection English',color:'#C040F7',url:'https://claude.ai/artifact/6ez1Fzr6sMzVeeHeDG5Hj7'},
+{id:'emergency',name:'Police, Fire and Emergency Services English',color:'#5973F8',url:'https://claude.ai/artifact/UWzvtNzYKCK5xvEDYMdvgX'},
+{id:'publicadmin',name:'Public Administration English',color:'#7D6CF9',url:'https://claude.ai/artifact/SqxnHeRg1D5T2SYCjpdGVt'},
+{id:'legal',name:'Legal English',color:'#9B5DF8',url:'https://claude.ai/artifact/1uQvG7s6TSuF8pYV3CcuRC'},
+{id:'gaming',name:'Gaming English',color:'#F00AAF',url:'https://claude.ai/artifact/BLTXEvkC4b3cUg9sy743Y5'},
+{id:'hobby',name:'Hobby English',color:'#E6C10A',url:'https://claude.ai/artifact/GZNQ5yh4wC3Fxwpr2emUJQ'},
+{id:'sports',name:'Sports English',color:'#E20AE6',url:'https://claude.ai/artifact/Kv3xKfkDq6k1eugJkXKoov'},
+{id:'cybersecurity',name:'Cybersecurity English',color:'#F6282E',url:'https://claude.ai/artifact/Rrj3Jt2j7DwcVcXSqi8Yr9'}
+];
+GATEWAYS.sort(function(a,b){return a.name.localeCompare(b.name,'en',{sensitivity:'base'});}); // sorted A-Z
+var root=document.querySelector('[data-gwsw]');if(!root)return;
+var cur=root.getAttribute('data-gwsw');
+var st=document.createElement('style');
+st.textContent=`
+.gwsw{position:relative;flex:none;z-index:40;text-transform:none;letter-spacing:0;font:500 14px/1.3 var(--display,system-ui,sans-serif);--gc:var(--accent,var(--cyan,#00B2CA))}
+.gwsw--right{margin-left:auto}
+.gwsw summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line,#2a3a48);background:var(--surface,#111923);color:var(--text,#e8f0f5);white-space:nowrap;transition:border-color .2s}
+.gwsw summary::-webkit-details-marker{display:none}
+.gwsw summary svg{width:16px;height:16px;flex:none}
+.gwsw .gwsw-chev{width:14px;height:14px;transition:transform .2s}
+.gwsw details[open] .gwsw-chev{transform:rotate(180deg)}
+.gwsw summary:hover,.gwsw details[open] summary{border-color:var(--gc)}
+.gwsw summary:focus-visible,.gwsw .gwsw-item:focus-visible{outline:2px solid var(--gc);outline-offset:2px}
+.gwsw .gwsw-menu{position:absolute;left:0;top:calc(100% + 8px);width:max-content;min-width:260px;max-width:calc(100vw - 16px);padding:8px;background:var(--surface,#111923);border:1px solid var(--gc);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.gwsw--right .gwsw-menu{left:auto;right:0}
+.gwsw .gwsw-hd{padding:8px 12px 6px;font:500 11px var(--mono,ui-monospace,monospace);letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#93a8b8)}
+.gwsw .gwsw-menu .gwsw-item{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 12px;margin:0;border-radius:10px;background:none;border:0;color:var(--text,#e8f0f5);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.gwsw .gwsw-menu a.gwsw-item:hover{background:rgba(255,255,255,.08)}
+.gwsw .gwsw-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.gwsw .gwsw-menu .gwsw-off{cursor:not-allowed;-webkit-user-select:none;user-select:none}
+.gwsw .gwsw-menu .gwsw-off>span:not(.gwsw-uc){color:#6b7c8a;opacity:.75}
+.gwsw .gwsw-menu .gwsw-off .gwsw-dot{background:#4a5865!important}
+.gwsw .gwsw-uc{margin-left:auto;padding-left:12px;display:inline-flex;align-items:center;color:#FFB400}
+.gwsw .gwsw-uc svg{width:19px;height:19px}
+.gwsw .gwsw-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.gwsw .gwsw-menu a.gwsw-item.gwsw-now{position:relative;margin-bottom:10px;padding:10px 14px;border:1px solid var(--gn,var(--gc));background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));box-shadow:0 0 18px rgba(0,178,202,.22),inset 3px 0 0 var(--gn,var(--gc));font-weight:700}
+.gwsw .gwsw-menu a.gwsw-item.gwsw-now::after{content:"";position:absolute;left:8px;right:8px;bottom:-7px;height:1px;background:var(--line,#2a3a48)}
+.gwsw .gwsw-now .gwsw-dot{width:12px;height:12px;box-shadow:0 0 10px var(--gn,var(--gc))}
+.gwsw .gwsw-now .gwsw-cur{color:var(--gn,var(--gc));font-weight:600}
+.gwsw .gwsw-cur{margin-left:auto;padding-left:12px;font:500 11px var(--mono,ui-monospace,monospace);letter-spacing:.1em;text-transform:uppercase;color:var(--muted,#93a8b8)}
+@media(prefers-reduced-motion:reduce){.gwsw summary,.gwsw .gwsw-chev{transition:none}}
+`;
+document.head.appendChild(st);
+var ordered=GATEWAYS.filter(function(g){return g.id===cur;}).concat(GATEWAYS.filter(function(g){return g.id!==cur;}));
+var items=ordered.map(function(g){var c=g.id===cur;return `<a class='gwsw-item${c?' gwsw-now':''}' href='${g.url}' target='_top'${c?` aria-current='true' style='--gn:${g.color}'`:''}><span class='gwsw-dot' style='background:${g.color}'></span><span>${g.name}</span>${c?`<span class='gwsw-cur'>aktuell</span>`:(g.id!=='it'?`<span class='gwsw-uc' title='In Arbeit (under construction)'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='2' y='5.5' width='20' height='6.5' rx='1'/><path d='M6 12l4-6.5M11 12l4-6.5M16 12l4-6.5'/><path d='M5 12v8M19 12v8M3 20h4M17 20h4'/></svg><span class='gwsw-sr'>In Arbeit</span></span>`:'')}</a>`;}).join('');
+root.innerHTML=`<details><summary aria-label='Gateway wechseln'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><rect x='4' y='4' width='6.5' height='6.5' rx='1.5'/><rect x='13.5' y='4' width='6.5' height='6.5' rx='1.5'/><rect x='4' y='13.5' width='6.5' height='6.5' rx='1.5'/><rect x='13.5' y='13.5' width='6.5' height='6.5' rx='1.5'/></svg><span>Gateways</span><svg class='gwsw-chev' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M6 9l6 6 6-6'/></svg></summary><div class='gwsw-menu'><div class='gwsw-hd' aria-hidden='true'>Gateway wählen</div>${items}</div></details>`;
+var d=root.querySelector('details'),s=d.querySelector('summary'),m=d.querySelector('.gwsw-menu');
+function place(){m.style.transform='';var r=m.getBoundingClientRect(),W=document.documentElement.clientWidth,dx=0;if(r.right>W-8)dx=W-8-r.right;if(r.left+dx<8)dx=8-r.left;if(dx)m.style.transform='translateX('+dx+'px)';}
+function list(){return Array.prototype.slice.call(d.querySelectorAll('.gwsw-item'));}
+d.addEventListener('toggle',function(){if(d.open)place();});
+window.addEventListener('resize',function(){if(d.open)place();});
+document.addEventListener('click',function(e){if(d.open&&!root.contains(e.target))d.open=false;});
+root.addEventListener('keydown',function(e){
+if(e.key==='Escape'&&d.open){d.open=false;s.focus();return;}
+if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+var l=list(),i=l.indexOf(document.activeElement),down=e.key==='ArrowDown';
+if(!d.open){if(down){e.preventDefault();d.open=true;l[0].focus();}return;}
+e.preventDefault();
+if(i<0){(down?l[0]:l[l.length-1]).focus();return;}
+l[(i+(down?1:l.length-1))%l.length].focus();
+});
+})();
+</script>
+<!-- GATEWAY-SWITCHER:END -->
+</div>
+  </div>
+
+  <section class="hero">
+    <div class="copy">
+      <p class="eyebrow">Startseite</p>
+      <h1>IT English<span>Learning Gateway</span></h1>
+      <p class="lede" lang="de">Technisches Englisch für <strong>Fachinformatiker/innen</strong>. Baue deinen IT-Wortschatz nach Lernfeldern auf, übe das Sprechen über Technik und bereite dich auf den Berufsalltag und deine Prüfungen vor.</p>
+      <style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:22px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-24">24. Dezember 2026</time></b></p>
+
+      <!-- Enter button destination: the multipage Gateway -->
+      <a class="enter" id="enter" href="gateway/#pool" target="_top">
+        Zum Themenpool
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <figure class="pic">
+      <img id="coverPic" src="cover-dc.webp" width="1254" height="1254" alt="Drei Figuren mit Kapuzen gehen durch einen Gang voller Server auf ein helles Tor zu">
+      <!-- COVER-SWITCHER: arrows and dice are shown; the hidden buttons are the picture list; to add a picture, add a button with data-id, data-src, data-name and data-alt (bright pictures also data-pre). Any picture is recoloured to the page's colour scheme automatically -->
+      <div class="pic-sw" id="coverSw" role="group" aria-label="Titelbild wechseln">
+        <div class="nav">
+        <button type="button" class="ar" data-step="-1" aria-label="Vorheriges Bild" title="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <p class="cap" aria-live="polite"><b id="coverName">Rechenzentrum</b><span id="coverNo">1 / 9</span></p>
+        <button type="button" class="ar" data-step="1" aria-label="Nächstes Bild" title="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <button type="button" class="roll" id="coverRoll" aria-label="Würfeln: zufälliges Bild zeigen" title="Zufälliges Bild zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"></g></svg>Würfeln</button>
+        <div class="ths" hidden>
+        <button type="button" class="th" data-id="dc" data-src="cover-dc.webp" data-name="Rechenzentrum" data-alt="Drei Figuren mit Kapuzen gehen durch einen Gang voller Server auf ein helles Tor zu" aria-pressed="true" aria-label="Bild 1: Rechenzentrum" title="Rechenzentrum"></button>
+        <button type="button" class="th" data-id="lowpoly" data-pre="brightness(.95)" data-src="cover-lowpoly.webp" data-name="Low Poly" data-alt="Bild aus Dreiecken: drei Figuren mit Kapuzen vor einem leuchtenden Tor" aria-pressed="false" aria-label="Bild 2: Low Poly" title="Low Poly"></button>
+        <button type="button" class="th" data-id="iso" data-pre="brightness(.6) contrast(1.15)" data-src="cover-iso.webp" data-name="Isometrische Insel" data-alt="Schwebende Insel mit Serverschränken, leuchtendem Tor und drei kleinen Figuren" aria-pressed="false" aria-label="Bild 3: Isometrische Insel" title="Isometrische Insel"></button>
+        <button type="button" class="th" data-id="paper" data-pre="brightness(.72)" data-src="cover-paper.webp" data-name="Papierschnitt" data-alt="Papierschnitt aus mehreren Schichten: drei Figuren mit Kapuzen vor einer Sonne, darunter IT-Symbole" aria-pressed="false" aria-label="Bild 4: Papierschnitt" title="Papierschnitt"></button>
+        <button type="button" class="th" data-id="aurora" data-pre="brightness(.72)" data-src="cover-aurora.webp" data-name="Nordlicht" data-alt="Drei Figuren mit Winterkapuzen und Schals vor einem Tor aus Eis, darüber Nordlichter" aria-pressed="false" aria-label="Bild 5: Nordlicht" title="Nordlicht"></button>
+        <button type="button" class="th" data-id="lino" data-pre="brightness(.72)" data-src="cover-lino.webp" data-name="Linolschnitt" data-alt="Linolschnitt: drei Figuren mit Kapuzen vor einem Torbogen mit Strahlen" aria-pressed="false" aria-label="Bild 6: Linolschnitt" title="Linolschnitt"></button>
+        <button type="button" class="th" data-id="space" data-pre="brightness(.8)" data-src="cover-space.webp" data-name="Weltraum" data-alt="Drei Astronauten mit Code-Symbolen im Visier vor einem runden Sternentor, mit Planeten und Satellit" aria-pressed="false" aria-label="Bild 7: Weltraum" title="Weltraum"></button>
+        <button type="button" class="th" data-id="comic" data-pre="brightness(.62)" data-src="cover-comic.webp" data-name="Comic" data-alt="Comic-Bild mit Sprechblasen „Hello!“ und „World!“: drei Figuren mit Kapuzen hinter einem Laptop" aria-pressed="false" aria-label="Bild 8: Comic" title="Comic"></button>
+        <button type="button" class="th" data-id="ascii" data-src="cover-ascii.webp" data-name="ASCII-Code" data-alt="Bild aus Code-Zeichen: drei Figuren mit Kapuzen und leuchtenden Symbolen als Gesicht vor einem Torbogen" aria-pressed="false" aria-label="Bild 9: ASCII-Code" title="ASCII-Code"></button>
+        </div>
+      </div>
+      <script>
+      (function(){
+        var pic=document.getElementById('coverPic'), sw=document.getElementById('coverSw'), KEY='cvLast'; /* last picture shown; not named xxSet1, so a click on the page title keeps it and also moves on */
+        var th=[].slice.call(sw.querySelectorAll('.th')), cur=0;
+        function show(i,now){
+          cur=(i+th.length)%th.length;
+          var b=th[cur];
+          if(pic.getAttribute('src')!==b.dataset.src){
+            var im=new Image(), put=function(){ if(th[cur]===b){ pic.src=b.dataset.src; pic.alt=b.dataset.alt; pic.style.setProperty('--pre',b.dataset.pre||'brightness(1)'); } };
+            if(now) put(); else { im.onload=im.onerror=put; im.src=b.dataset.src; }
+          }
+          document.getElementById('coverName').textContent=b.dataset.name;
+          document.getElementById('coverNo').textContent=(cur+1)+' / '+th.length;
+          th.forEach(function(x,n){ x.setAttribute('aria-pressed', n===cur?'true':'false'); });
+          deck=deck.filter(function(x){ return x!==b.dataset.id; });
+          try{ localStorage.setItem(KEY,b.dataset.id); localStorage.setItem('cvDeck',deck.join(' ')); }catch(e){}
+        }
+        /* COVER-SHUFFLE: random picture for the dice and for every page load. cvDeck = pictures still to come in this round, so each one appears once before any repeats */
+        var deck=[], roll=document.getElementById('coverRoll'), face=0;
+        function draw(last){
+          var ids=th.map(function(x){ return x.dataset.id; });
+          deck=deck.filter(function(x){ return ids.indexOf(x)>-1&&x!==last; });
+          if(!deck.length) deck=ids.filter(function(x){ return x!==last; });
+          return ids.indexOf(deck[Math.floor(Math.random()*deck.length)]);
+        }
+        function pips(){ /* a new number of dots with every roll */
+          var P=['','11','0022','001122','00022022','0002112022','000102202122'], n;
+          do{ n=1+Math.floor(Math.random()*6); }while(n===face); face=n;
+          roll.querySelector('g').innerHTML=P[n].match(/../g).map(function(p){ return '<circle cx="'+(7+5*p[0])+'" cy="'+(7+5*p[1])+'" r="1.8"/>'; }).join('');
+        }
+        roll.addEventListener('animationend',function(){ roll.classList.remove('go'); });
+        sw.addEventListener('click',function(e){
+          var b=e.target.closest('button'); if(!b) return;
+          if(b===roll){ pips(); roll.classList.remove('go'); void roll.offsetWidth; roll.classList.add('go'); show(draw(th[cur].dataset.id)); return; }
+          show(b.dataset.step ? cur+Number(b.dataset.step) : th.indexOf(b));
+        });
+        var last=null;
+        try{ last=localStorage.getItem(KEY); deck=(localStorage.getItem('cvDeck')||'').split(' '); }catch(e){}
+        pips(); show(draw(last),true);
+      })();
+      </script>
+      <script>
+      /* COVER-TINT: recolours every title picture to the page's current colours.
+         Reads --bg, --cyan (accent) and --text from the page, so any scheme that changes these is followed at once.
+         Darkness -> --bg, middle tones -> accent, light -> tint of --text; warm areas -> neighbouring hue of the accent. */
+      (function(){
+        var fig=document.querySelector('figure.pic'), box=document.createElement('div'), last='', n=0, wait=0;
+        box.setAttribute('aria-hidden','true'); box.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
+        fig.appendChild(box);
+        var probe=document.createElement('i'); box.appendChild(probe);
+        var holder=document.createElement('div'); box.appendChild(holder);
+        function rgb(v){ probe.style.color=''; probe.style.color=v; var m=getComputedStyle(probe).color.match(/[\d.]+/g); return m?m.slice(0,3).map(function(x){ return x/255; }):[0,0,0]; }
+        function mix(a,b,t){ return a.map(function(x,i){ return x+(b[i]-x)*t; }); }
+        function turn(c,deg){
+          var mx=Math.max.apply(0,c), mn=Math.min.apply(0,c), d=mx-mn, l=(mx+mn)/2, h=0, s=d?d/(1-Math.abs(2*l-1)):0;
+          if(d) h=mx===c[0]?((c[1]-c[2])/d+6)%6:mx===c[1]?(c[2]-c[0])/d+2:(c[0]-c[1])/d+4;
+          h=(h*60+deg+360)%360; s=Math.min(1,s)*.8; l=Math.min(.68,l+.12);
+          var C=(1-Math.abs(2*l-1))*s, X=C*(1-Math.abs(h/60%2-1)), m=l-C/2, k=Math.floor(h/60);
+          return [[C,X,0],[X,C,0],[0,C,X],[0,X,C],[X,0,C],[C,0,X]][k].map(function(v){ return v+m; });
+        }
+        function ramp(bg,c,hi){
+          var st=[mix(bg,[0,0,0],.35),mix(bg,c,.24),mix(bg,c,.62),c,mix(c,hi,.55),hi];
+          return ['R','G','B'].map(function(ch,i){ return '<feFunc'+ch+' type="table" tableValues="'+st.map(function(x){ return x[i].toFixed(3); }).join(' ')+'"/>'; }).join('');
+        }
+        function paint(){
+          wait=0;
+          var cs=getComputedStyle(document.documentElement), v=['--bg','--cyan','--text'].map(function(k){ return cs.getPropertyValue(k).trim(); }), key=v.join('|');
+          if(key===last) return; last=key;
+          var bg=rgb(v[0]), a=rgb(v[1]), hi=mix(rgb(v[2]),a,.12), id='gwTint'+(++n), g='.34 .42 .24 0 0 ';
+          holder.innerHTML='<svg width="0" height="0"><filter id="'+id+'" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">'+
+            '<feColorMatrix in="SourceGraphic" type="matrix" values="'+g+g+g+'0 0 0 1 0" result="l"/>'+
+            '<feComponentTransfer in="l" result="cool">'+ramp(bg,a,hi)+'</feComponentTransfer>'+
+            '<feComponentTransfer in="l" result="warm">'+ramp(bg,turn(a,-35),hi)+'</feComponentTransfer>'+
+            '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 -2.6 0 -.12" result="m"/>'+
+            '<feComposite in="warm" in2="m" operator="in" result="w"/>'+
+            '<feMerge><feMergeNode in="cool"/><feMergeNode in="w"/></feMerge></filter></svg>';
+          fig.style.setProperty('--tint','url(#'+id+')');
+        }
+        function soon(){ if(!wait) wait=requestAnimationFrame(paint); }
+        paint();
+        /* timer bar schemes announce themselves; anything else that recolours the page changes an attribute or a style block */
+        window.addEventListener('gt:change',function(){ soon(); setTimeout(soon,60); setTimeout(soon,400); });
+        window.addEventListener('load',soon);
+        var mo=new MutationObserver(soon);
+        mo.observe(document.documentElement,{attributes:true}); mo.observe(document.body,{attributes:true});
+        mo.observe(document.head,{childList:true,subtree:true,characterData:true});
+      })();
+      </script>
+    </figure>
+  </section>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="cloudShape" clipPathUnits="objectBoundingBox"><path d="M0.17 0.93 L0.83 0.93 A0.17 0.21 0 0 0 0.83 0.54 A0.19 0.27 0 0 0 0.60 0.19 A0.20 0.25 0 0 0 0.30 0.27 A0.17 0.20 0 0 0 0.12 0.53 A0.12 0.21 0 0 0 0.17 0.93 Z"/></clipPath></defs></svg>
+  <section class="clouds" aria-label="Vocabulary from every Lernfeld">
+    <div class="cloud-grid">
+      <a class="cloud-wrap" href="gateway/#lf1" target="_top" aria-label="Zum Themenpool: LF1, The Company and Your Role in It">
+      <article class="cloud-card">
+        <header><span class="tag">LF1</span><h3>The Company and Your Role in It</h3></header>
+        <p class="cloud">
+          <span class="w3">stakeholder</span>
+          <span class="w1">organization chart</span>
+          <span class="w2">department</span>
+          <span class="w1">job role</span>
+          <span class="w4">mission statement</span>
+          <span class="w2">workflow</span>
+          <span class="w1">teamwork</span>
+          <span class="w3">customer</span>
+          <span class="w1">business process</span>
+          <span class="w2">responsibility</span>
+          <span class="w1">supplier</span>
+          <span class="w2">deadline</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf2" target="_top" aria-label="Zum Themenpool: LF2, Equipping Workplaces to Customer Requirements">
+      <article class="cloud-card">
+        <header><span class="tag">LF2</span><h3>Equipping Workplaces to Customer Requirements</h3></header>
+        <p class="cloud">
+          <span class="w1">workstation</span>
+          <span class="w4">hardware</span>
+          <span class="w2">motherboard</span>
+          <span class="w1">RAM</span>
+          <span class="w3">monitor</span>
+          <span class="w1">peripherals</span>
+          <span class="w2">requirements</span>
+          <span class="w1">quotation</span>
+          <span class="w2">ergonomics</span>
+          <span class="w3">SSD</span>
+          <span class="w1">operating system</span>
+          <span class="w2">installation</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf3" target="_top" aria-label="Zum Themenpool: LF3, Connecting Clients to Networks">
+      <article class="cloud-card">
+        <header><span class="tag">LF3</span><h3>Connecting Clients to Networks</h3></header>
+        <p class="cloud">
+          <span class="w1">IP address</span>
+          <span class="w3">router</span>
+          <span class="w1">switch</span>
+          <span class="w2">subnet mask</span>
+          <span class="w1">DHCP</span>
+          <span class="w2">DNS</span>
+          <span class="w3">Ethernet</span>
+          <span class="w1">Wi-Fi</span>
+          <span class="w2">gateway</span>
+          <span class="w3">cabling</span>
+          <span class="w1">topology</span>
+          <span class="w2">ping</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf4" target="_top" aria-label="Zum Themenpool: LF4, Assessing Protection Needs">
+      <article class="cloud-card">
+        <header><span class="tag">LF4</span><h3>Assessing Protection Needs</h3></header>
+        <p class="cloud">
+          <span class="w2">confidentiality</span>
+          <span class="w1">integrity</span>
+          <span class="w2">availability</span>
+          <span class="w3">risk</span>
+          <span class="w1">threat</span>
+          <span class="w2">vulnerability</span>
+          <span class="w3">GDPR</span>
+          <span class="w1">encryption</span>
+          <span class="w2">password</span>
+          <span class="w1">backup</span>
+          <span class="w4">phishing</span>
+          <span class="w2">access control</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf5" target="_top" aria-label="Zum Themenpool: LF5, Adapting Software to Manage Data">
+      <article class="cloud-card">
+        <header><span class="tag">LF5</span><h3>Adapting Software to Manage Data</h3></header>
+        <p class="cloud">
+          <span class="w3">database</span>
+          <span class="w1">SQL</span>
+          <span class="w2">table</span>
+          <span class="w3">query</span>
+          <span class="w1">primary key</span>
+          <span class="w2">schema</span>
+          <span class="w1">data model</span>
+          <span class="w4">application</span>
+          <span class="w2">record</span>
+          <span class="w1">normalization</span>
+          <span class="w3">entity</span>
+          <span class="w1">interface</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf6" target="_top" aria-label="Zum Themenpool: LF6, Handling Service Requests">
+      <article class="cloud-card">
+        <header><span class="tag">LF6</span><h3>Handling Service Requests</h3></header>
+        <p class="cloud">
+          <span class="w3">ticket</span>
+          <span class="w1">helpdesk</span>
+          <span class="w2">incident</span>
+          <span class="w1">priority</span>
+          <span class="w4">SLA</span>
+          <span class="w2">troubleshooting</span>
+          <span class="w1">escalation</span>
+          <span class="w3">remote support</span>
+          <span class="w1">root cause</span>
+          <span class="w2">knowledge base</span>
+          <span class="w1">workaround</span>
+          <span class="w2">resolution</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf7" target="_top" aria-label="Zum Themenpool: LF7, Extending Cyber-Physical Systems">
+      <article class="cloud-card">
+        <header><span class="tag">LF7</span><h3>Extending Cyber-Physical Systems</h3></header>
+        <p class="cloud">
+          <span class="w1">sensor</span>
+          <span class="w4">actuator</span>
+          <span class="w2">IoT</span>
+          <span class="w1">microcontroller</span>
+          <span class="w3">Raspberry Pi</span>
+          <span class="w1">embedded system</span>
+          <span class="w2">automation</span>
+          <span class="w1">MQTT</span>
+          <span class="w2">smart factory</span>
+          <span class="w3">firmware</span>
+          <span class="w1">signal</span>
+          <span class="w2">Industry 4.0</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf8" target="_top" aria-label="Zum Themenpool: LF8, Providing Data Across Systems">
+      <article class="cloud-card">
+        <header><span class="tag">LF8</span><h3>Providing Data Across Systems</h3></header>
+        <p class="cloud">
+          <span class="w1">API</span>
+          <span class="w3">JSON</span>
+          <span class="w1">REST</span>
+          <span class="w2">XML</span>
+          <span class="w1">integration</span>
+          <span class="w2">data format</span>
+          <span class="w3">synchronization</span>
+          <span class="w1">middleware</span>
+          <span class="w2">CSV</span>
+          <span class="w3">authentication</span>
+          <span class="w1">endpoint</span>
+          <span class="w2">ETL</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf9" target="_top" aria-label="Zum Themenpool: LF9, Providing Networks and Services">
+      <article class="cloud-card">
+        <header><span class="tag">LF9</span><h3>Providing Networks and Services</h3></header>
+        <p class="cloud">
+          <span class="w2">VLAN</span>
+          <span class="w1">VPN</span>
+          <span class="w2">routing</span>
+          <span class="w3">server</span>
+          <span class="w1">load balancer</span>
+          <span class="w2">virtualization</span>
+          <span class="w3">cloud</span>
+          <span class="w1">DNS</span>
+          <span class="w2">monitoring</span>
+          <span class="w1">redundancy</span>
+          <span class="w4">bandwidth</span>
+          <span class="w2">wireless</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf10a" target="_top" aria-label="Zum Themenpool: LF10a–12a, FIAE: Application Development">
+      <article class="cloud-card">
+        <header><span class="tag">LF10a–12a</span><h3>FIAE: Application Development</h3></header>
+        <p class="cloud">
+          <span class="w3">user interface</span>
+          <span class="w1">UX</span>
+          <span class="w2">wireframe</span>
+          <span class="w3">accessibility</span>
+          <span class="w1">framework</span>
+          <span class="w2">object-oriented</span>
+          <span class="w1">class</span>
+          <span class="w4">unit test</span>
+          <span class="w2">version control</span>
+          <span class="w1">Git</span>
+          <span class="w3">agile</span>
+          <span class="w1">code review</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#lf10b" target="_top" aria-label="Zum Themenpool: LF10b–12b, FISI: Systems Integration">
+      <article class="cloud-card">
+        <header><span class="tag">LF10b–12b</span><h3>FISI: Systems Integration</h3></header>
+        <p class="cloud">
+          <span class="w3">Linux</span>
+          <span class="w1">PowerShell</span>
+          <span class="w2">Active Directory</span>
+          <span class="w1">automation</span>
+          <span class="w4">script</span>
+          <span class="w2">hypervisor</span>
+          <span class="w1">container</span>
+          <span class="w3">patch management</span>
+          <span class="w1">log file</span>
+          <span class="w2">hardening</span>
+          <span class="w1">disaster recovery</span>
+          <span class="w2">cron job</span>
+        </p>
+      </article>
+      </a>
+      <a class="cloud-wrap" href="gateway/#pool" target="_top" aria-label="Zum Themenpool: Extra tracks, IT management, office and certificates">
+      <article class="cloud-card">
+        <header><span class="tag">Extra tracks</span><h3>IT management, office and certificates</h3></header>
+        <p class="cloud">
+          <span class="w1">procurement</span>
+          <span class="w4">invoice</span>
+          <span class="w2">marketing</span>
+          <span class="w1">sales</span>
+          <span class="w3">budget</span>
+          <span class="w1">business correspondence</span>
+          <span class="w2">event planning</span>
+          <span class="w1">Scrum</span>
+          <span class="w2">ITIL</span>
+          <span class="w3">Kanban</span>
+          <span class="w1">SAP</span>
+          <span class="w2">Python</span>
+        </p>
+      </article>
+      </a>
+    </div>
+  </section>
+  <footer lang="de">
+    <p><b>Hinweis:</b> Das IT English Learning Gateway und der Themenpool werden laufend erweitert und aktualisiert. Inhalte, Links und Struktur können sich daher jederzeit ändern. Alle Lerninhalte stehen unter der Creative-Commons-Lizenz <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a> (Namensnennung, nicht kommerziell): Du darfst sie frei nutzen, kopieren, verändern, weiterentwickeln und in anderen Formaten weitergeben, solange das nicht kommerziell geschieht. Bitte nenne die Quelle (Englischtrainer Online, <svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:1.15em;height:1.15em;vertical-align:-.22em"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg> www.englischtraineronline.com) und kennzeichne Änderungen. Sharing is caring! 🤝</p>
+    <p><b>Feedback:</b> Du hast einen Verbesserungsvorschlag für das Gateway oder einen Fehler gefunden, der korrigiert werden sollte? Schreib mir gern an <a href="mailto:englischtraineronline@startmail.com">englischtraineronline@startmail.com</a>. Danke für deine Hilfe!</p>
+    <p class="flinks"><a href="gateway/#impressum" target="_top">Impressum</a> · <a href="gateway/#datenschutz" target="_top">Datenschutz</a></p>
+  </footer>
+
+</main>
+<script>
+(function(){
+  var ds=document.querySelectorAll('.gnav details');
+  ds.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ds.forEach(function(o){if(o!==d)o.open=false;});});});
+  document.addEventListener('click',function(e){ds.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')ds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus();}});});
+})();
+</script>
+<script>
+/* Lerntools-Menü: identisch zum Themenpool */
+["subTools","subEdu","subSprache","subKI"].forEach(function(sid){
+  var m=document.getElementById(sid), c=document.querySelector('.gnav [aria-controls="'+sid+'"]'), g=c&&(c.closest(".nlwrap")||c), host=m&&m.parentNode; if(!g||!c||!m) return;
+  var t=null;
+  function place(){ var r=g.getBoundingClientRect(), h=host.getBoundingClientRect(), w=m.offsetWidth||230, W=document.documentElement.clientWidth; var left=Math.max(8,Math.min(r.left,W-w-8)); m.style.top=(r.bottom-h.top+6)+"px"; m.style.left=(left-h.left)+"px"; }
+  function open(){ clearTimeout(t); document.querySelectorAll(".gnav details[open]").forEach(function(d){ d.removeAttribute("open"); }); document.querySelectorAll(".gnav .submenu").forEach(function(o){ if(o!==m) o.hidden=true; }); document.querySelectorAll(".gnav .nl-caret,.gnav .gameTab").forEach(function(o){ if(o!==c) o.setAttribute("aria-expanded","false"); }); m.hidden=false; place(); c.setAttribute("aria-expanded","true"); }
+  function close(){ clearTimeout(t); m.hidden=true; c.setAttribute("aria-expanded","false"); }
+  /* Popcorn-Symbol: Klick bei offenem Menü öffnet die Chill Zone (Touch: 1. Tippen = Menü, 2. Tippen = Chill Zone) */
+  var was=null, home=sid==="subEdu"&&m.querySelector('a[href$="#chillzone"]');
+  c.addEventListener("pointerdown",function(e){ was=e.pointerType==="mouse"||!m.hidden; });
+  c.addEventListener("click",function(e){ e.preventDefault(); var go=was===null?!m.hidden:was; was=null; if(home){ if(go){ home.click(); close(); } else open(); return; } if(m.hidden) open(); else close(); });
+  if(window.matchMedia&&window.matchMedia("(hover:hover)").matches){ [g,m].forEach(function(el){ el.addEventListener("mouseenter",open); el.addEventListener("mouseleave",function(){ t=setTimeout(close,180); }); }); }
+  document.addEventListener("click",function(e){ if(!m.hidden&&!g.contains(e.target)&&!m.contains(e.target)) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!m.hidden){ close(); c.focus(); } });
+  document.querySelectorAll(".gnav details").forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open&&!m.hidden) close(); }); });
+  window.addEventListener("resize",function(){ if(!m.hidden) place(); });
+});
+</script>
+<script>/* HOME-RELOAD: "Startseite" und der Gateway-Name im Menü laden diese Seite immer neu. Der Link allein ändert hier nur den Farbzusatz nach dem #, ohne neu zu laden. */
+window.addEventListener("click",function(e){
+  var a=e.target&&e.target.closest&&e.target.closest('.gnav a.brand,.gnav a.nl[aria-current="page"]');
+  if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  try{ history.scrollRestoration="manual"; }catch(x){}
+  try{ if(location.hash) history.replaceState(null,"",location.pathname+location.search); }catch(x){}
+  window.scrollTo(0,0);
+  location.reload();
+},true);
+</script>
+<script>/* TITLE-RELOAD:BEGIN (same snippet in every Gateway artifact) */
+(function(){
+  var SEL=".page>header h1,header.page h1,header.top h1,header.mast h1,section.hero h1";
+  try{ var st=document.createElement("style"); st.textContent=SEL.split(",").map(function(s){return s+"{cursor:pointer}";}).join("")+SEL.split(",").map(function(s){return s+":hover{opacity:.85}";}).join("")+SEL.split(",").map(function(s){return s+":focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:6px}";}).join("")+SEL.split(",").map(function(s){return s+"{-webkit-user-select:none;user-select:none}";}).join("")+"@media print{"+SEL+"{cursor:auto}}"; document.head.appendChild(st); }catch(e){}
+  function go(){
+    try{ var h=location.hash, b=h.split("?")[0]; if(b!==h&&history.replaceState) history.replaceState(null,"",b||(location.pathname+location.search)); }catch(e){}
+    /* fresh start: forget saved selections (xxSet1 keys; progress stays) and undo what was typed or ticked, so the browser restores nothing */
+    try{ sessionStorage.setItem("gwRst","1"); }catch(e){}
+    try{ var ks=[],i,k; for(i=0;i<localStorage.length;i++){ k=localStorage.key(i); if(/^[a-z]{2}Set\d+$/.test(k)) ks.push(k); } ks.forEach(function(x){ localStorage.removeItem(x); }); }catch(e){}
+    try{ var c=document.querySelectorAll("input,select,textarea"), j, o, e2; for(j=0;j<c.length;j++){ e2=c[j];
+      if(e2.tagName==="SELECT"){ var any=false; for(o=0;o<e2.options.length;o++){ e2.options[o].selected=e2.options[o].defaultSelected; if(e2.options[o].defaultSelected) any=true; } if(!any&&!e2.multiple&&e2.options.length) e2.selectedIndex=0; }
+      else if(e2.type==="checkbox"||e2.type==="radio") e2.checked=e2.defaultChecked;
+      else if(e2.type==="file"){ try{ e2.value=""; }catch(x){} }
+      else e2.value=e2.defaultValue; } }catch(e){}
+    try{ var s=window.getSelection&&window.getSelection(); if(s&&s.removeAllRanges) s.removeAllRanges(); }catch(e){}
+    location.reload();
+  }
+  function prep(){ var l=document.querySelectorAll(SEL); for(var i=0;i<l.length;i++){ var e=l[i]; if(e.getAttribute("data-rl")) continue; e.setAttribute("data-rl","1"); e.setAttribute("role","link"); e.setAttribute("tabindex","0"); e.setAttribute("title","Seite neu laden"); } }
+  document.addEventListener("click",function(e){ var t=e.target; if(!t||!t.closest||!t.closest(SEL)) return; if(t.closest("a,button,input,select,textarea,label")) return; e.preventDefault(); go(); });
+  document.addEventListener("keydown",function(e){ if(e.key!=="Enter") return; var t=e.target; if(t&&t.matches&&t.matches(SEL)){ e.preventDefault(); go(); } });
+  prep(); document.addEventListener("DOMContentLoaded",prep);
+  try{ var tm=0; new MutationObserver(function(){ if(tm) return; tm=setTimeout(function(){ tm=0; prep(); },600); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+/* TITLE-RELOAD:END */</script>
+<script src="lesson-timer.js"></script>
+</body>
+</html>

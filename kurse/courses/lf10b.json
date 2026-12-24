@@ -1,0 +1,3926 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf10b",
+  "topic": "Server Infrastructure and Storage",
+  "topic_de": "Serverinfrastruktur und Speicher",
+  "lernfeld": "LF10b",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course covers the daily work of a server administrator: server roles, capacity, storage and virtualization, directory services, permissions, containers, scripting, automation, updates, monitoring, backups and documentation. You learn the English terms and phrases that you need to explain server administration to colleagues, customers and managers.",
+    "goals": [
+      "Describe server roles, storage, virtualization and directory services in clear English.",
+      "Explain scripts, automation, updates, monitoring and backups to colleagues and managers.",
+      "Write and present simple documentation and handovers for server environments."
+    ],
+    "minutes": 120
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Server Roles, Capacity and Storage Basics",
+      "title_de": "Serverrollen, Kapazität und Speichergrundlagen",
+      "minutes": 12,
+      "objectives": [
+        "Students can name typical Windows Server and Linux server roles and explain what each role does.",
+        "Students can describe how an administrator plans CPU, memory and disk capacity for a new server.",
+        "Students can explain the common RAID levels 0, 1, 5, 6 and 10 and their advantages and disadvantages."
+      ],
+      "explanation": [
+        "A server is a computer that offers a service to other computers in a network. The service is called a role. A file server stores documents, a web server delivers websites, and a print server manages printers. One physical server can have several roles, but many companies give each important role its own server.",
+        "Windows Server uses Server Manager to add roles such as File and Storage Services, DNS Server or Active Directory Domain Services. On Linux you usually install a package for the role, for example Apache or Nginx for a web server and Samba for file sharing. The idea is the same on both systems: one role, one clear task.",
+        "Before a company buys a server, the administrator does capacity planning. He or she estimates the workload: How many users will connect? How much data will they store? The admin then chooses enough CPU cores, RAM and disk space. A good plan also keeps some headroom, for example 30 percent free resources, so the server can handle growth and peak times.",
+        "Disks can fail, so servers store data on several disks that work together. This is called RAID. RAID 1 copies all data to two disks. RAID 5 spreads data and parity information over at least three disks and survives one failed disk. RAID 6 survives two failed disks. RAID 10 combines mirroring and striping and is fast and safe, but it needs more disks.",
+        "Example: Maria is a system administrator at a small law firm. The firm needs a file server for 25 employees. She chooses Windows Server with 32 GB of RAM and four disks in RAID 10. She also buys one spare disk. When a disk fails, the server keeps working and Maria replaces the faulty disk the next morning. RAID is not a backup, however: it protects against disk failure, not against deleted files or ransomware."
+      ],
+      "key_terms": [
+        {
+          "term": "server role",
+          "de": "Serverrolle",
+          "definition": "A server role is the main task that a server performs for other computers.",
+          "example": "The new server has the DHCP server role."
+        },
+        {
+          "term": "workload",
+          "de": "Arbeitslast, Last",
+          "definition": "The workload is the amount of work that a system has to handle.",
+          "example": "The workload of the web server is highest on Monday mornings."
+        },
+        {
+          "term": "headroom",
+          "de": "Leistungsreserve",
+          "definition": "Headroom is free capacity that is kept for growth and peak times.",
+          "example": "We keep 30 percent headroom on every server."
+        },
+        {
+          "term": "resource allocation",
+          "de": "Ressourcenzuteilung",
+          "definition": "Resource allocation means giving CPU, memory and storage to a server or application.",
+          "example": "Poor resource allocation made the database very slow."
+        },
+        {
+          "term": "RAID",
+          "de": "RAID (redundanter Festplattenverbund)",
+          "definition": "RAID combines several disks into one logical unit to improve speed or protect against disk failure.",
+          "example": "The server uses RAID 5 for its data disks."
+        },
+        {
+          "term": "parity",
+          "de": "Parität, Paritätsinformation",
+          "definition": "Parity is extra calculated data that helps to rebuild the data of a failed disk.",
+          "example": "RAID 5 stores parity on all disks."
+        },
+        {
+          "term": "hot spare",
+          "de": "Hot-Spare-Platte",
+          "definition": "A hot spare is an unused disk that starts replacing a failed disk automatically.",
+          "example": "The hot spare took over after the disk failed."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "assign a server role",
+          "de": "einem Server eine Rolle zuweisen"
+        },
+        {
+          "en": "install the file server role",
+          "de": "die Dateiserver-Rolle installieren"
+        },
+        {
+          "en": "size the server memory",
+          "de": "den Arbeitsspeicher des Servers dimensionieren"
+        },
+        {
+          "en": "monitor CPU and RAM usage",
+          "de": "die CPU- und RAM-Auslastung überwachen"
+        },
+        {
+          "en": "plan for future growth",
+          "de": "für zukünftiges Wachstum planen"
+        },
+        {
+          "en": "leave enough free headroom",
+          "de": "ausreichend Reserve einplanen"
+        },
+        {
+          "en": "configure a RAID 1 mirror",
+          "de": "einen RAID-1-Spiegel konfigurieren"
+        },
+        {
+          "en": "replace a failed disk",
+          "de": "eine defekte Festplatte austauschen"
+        },
+        {
+          "en": "rebuild the RAID array",
+          "de": "das RAID-Array neu aufbauen"
+        },
+        {
+          "en": "add a hot spare",
+          "de": "eine Hot-Spare-Platte hinzufügen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Maria and her manager Tom plan a new file server for a law firm.",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "en": "How many people will use the new file server?",
+            "de": "Wie viele Personen werden den neuen Dateiserver nutzen?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "About 25 now, but the firm wants to hire ten more people next year.",
+            "de": "Etwa 25 jetzt, aber die Kanzlei will nächstes Jahr zehn weitere Leute einstellen."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Then we should plan for growth. How much memory do you suggest?",
+            "de": "Dann sollten wir das Wachstum einplanen. Wie viel Arbeitsspeicher schlagen Sie vor?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "32 GB is enough today, and the board has free slots for more.",
+            "de": "32 GB reichen heute aus, und auf dem Board sind noch Steckplätze frei."
+          },
+          {
+            "speaker": "Tom",
+            "en": "And the disks? I want the data to be safe.",
+            "de": "Und die Festplatten? Ich möchte, dass die Daten sicher sind."
+          },
+          {
+            "speaker": "Maria",
+            "en": "I recommend four disks in RAID 10 and one hot spare.",
+            "de": "Ich empfehle vier Festplatten in RAID 10 und eine Hot-Spare-Platte."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Is RAID the same as a backup?",
+            "de": "Ist RAID dasselbe wie eine Datensicherung?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "No. RAID protects against a broken disk, but a backup protects against deleted files.",
+            "de": "Nein. RAID schützt vor einer defekten Festplatte, aber ein Backup schützt vor gelöschten Dateien."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We need more storage place on the server.",
+          "right": "We need more storage space on the server.",
+          "note_de": "Im Englischen sagt man storage space, nicht storage place. Place bedeutet Ort oder Stelle."
+        },
+        {
+          "wrong": "The RAID is working since two years.",
+          "right": "The RAID has been working for two years.",
+          "note_de": "Mit since/for und einem Zeitraum braucht man das Present Perfect (has been working) und for statt since."
+        },
+        {
+          "wrong": "The server has a defect disk.",
+          "right": "The server has a faulty disk.",
+          "note_de": "Defect ist kein normales Adjektiv für defekt. Man sagt faulty, broken oder failed."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a server role?",
+              "options": {
+                "A": "A user account with administrator rights on a PC",
+                "B": "The main task of a server",
+                "C": "A cable that connects a server to a switch",
+                "D": "A backup copy of all files on a server"
+              },
+              "answer": "B",
+              "why": "A role describes the service that a server offers, such as file sharing or printing."
+            },
+            {
+              "q": "Why does an administrator plan headroom?",
+              "options": {
+                "A": "To make the server cheaper to buy",
+                "B": "To keep the server running at its absolute limit all the time",
+                "C": "To avoid the need for any backups",
+                "D": "To handle growth and peak times without problems"
+              },
+              "answer": "D",
+              "why": "Free capacity protects the server when more users or data arrive."
+            },
+            {
+              "q": "Which RAID level copies the data to two disks?",
+              "options": {
+                "A": "RAID 1",
+                "B": "RAID 5",
+                "C": "RAID 0",
+                "D": "RAID 6"
+              },
+              "answer": "A",
+              "why": "RAID 1 is mirroring: both disks hold the same data."
+            },
+            {
+              "q": "What does RAID 5 need at least?",
+              "options": {
+                "A": "Three disks for data and parity",
+                "B": "Five disks in a rack",
+                "C": "Two disks that hold exactly the same data",
+                "D": "Four disks plus a tape drive"
+              },
+              "answer": "A",
+              "why": "RAID 5 spreads data and parity over at least three disks."
+            },
+            {
+              "q": "What does a hot spare do?",
+              "options": {
+                "A": "It replaces a failed disk automatically",
+                "B": "It stores a second copy of the backup",
+                "C": "It cools the server in summer",
+                "D": "It increases the speed of the whole company network"
+              },
+              "answer": "A",
+              "why": "The hot spare starts to rebuild the array when a disk fails."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "workload",
+            "headroom",
+            "parity",
+            "role",
+            "resource allocation",
+            "mirroring",
+            "backup"
+          ],
+          "items": [
+            {
+              "text": "A file server is a server ___ that stores and shares documents.",
+              "answer": "role"
+            },
+            {
+              "text": "The ___ of the web server doubles during a sale.",
+              "answer": "workload"
+            },
+            {
+              "text": "We keep 30 percent ___ for future growth.",
+              "answer": "headroom"
+            },
+            {
+              "text": "RAID 5 uses ___ to rebuild the data of a failed disk.",
+              "answer": "parity"
+            },
+            {
+              "text": "RAID 1 uses ___ to save the same data on two disks.",
+              "answer": "mirroring"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "RAID is a replacement for a backup.",
+              "answer": false,
+              "why": "RAID does not protect against deleted files or ransomware."
+            },
+            {
+              "text": "A server can have more than one role.",
+              "answer": true,
+              "why": "Small companies often combine several roles on one server."
+            },
+            {
+              "text": "RAID 6 can survive two failed disks.",
+              "answer": true,
+              "why": "RAID 6 stores two sets of parity data."
+            },
+            {
+              "text": "Capacity planning only looks at disk space.",
+              "answer": false,
+              "why": "It also looks at CPU, memory and network."
+            },
+            {
+              "text": "RAID 10 combines mirroring and striping.",
+              "answer": true,
+              "why": "This makes it both fast and safe."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A server role is a task that a server does for ...",
+            "example": "A server role is a task that a server does for all users in the network."
+          },
+          {
+            "phrase": "In my opinion, RAID 10 is better than RAID 5 because ...",
+            "example": "In my opinion, RAID 10 is better than RAID 5 because it is faster during a rebuild."
+          },
+          {
+            "phrase": "The advantage of one role per server is ..., but the disadvantage is ...",
+            "example": "The advantage of one role per server is stability, but the disadvantage is higher cost."
+          },
+          {
+            "phrase": "I recommend that we plan ... because ...",
+            "example": "I recommend that we plan 30 percent headroom because the company will grow."
+          }
+        ],
+        "questions": [
+          "Should a small company run several roles on one server, or one role per server? Why?",
+          "What are the advantages and disadvantages of RAID 5 compared with RAID 10?",
+          "How would an administrator explain to a manager why RAID is not a backup?",
+          "What could happen if someone forgets capacity planning for a new server?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the difference between RAID 5 and RAID 6 with a simple drawing in words?",
+        "Which server roles does a typical small company need on Windows Server?",
+        "How do I calculate the usable disk space of a RAID 10 array?"
+      ],
+      "recap": [
+        "A server role is the main task of a server.",
+        "Capacity planning looks at workload, CPU, memory and disk space and keeps some headroom.",
+        "RAID protects against disk failure, but it is not a backup."
+      ],
+      "topics": [
+        "Windows Server and Linux Server Roles",
+        "Server Capacity Planning and Resource Allocation",
+        "Server Storage Architectures and RAID Configuration"
+      ],
+      "summary_de": "In dieser Lektion lernst du typische Serverrollen unter Windows Server und Linux kennen, planst die Kapazität eines Servers und vergleichst die RAID-Level. Ein typischer Stolperstein: RAID ist kein Ersatz für ein Backup.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why you plan 30 percent headroom and a hot spare for a new file server.",
+        "FIAE": "Explain why a developer needs a test server with its own CPU and memory resources and not just a shared server role."
+      },
+      "related": [
+        {
+          "topic": "Windows Server and Linux Server Roles",
+          "keywords": "https://docs.google.com/document/d/1U8-U25mHUdoWaL6z62nGkLpqK3Fj58x7GO0H52QlQ-U/edit",
+          "minilesson": "https://docs.google.com/document/d/1LsDZ0CKKgl2RAW6SmUbzHQWC4K0TRGIVLk44_GoDNjI/edit",
+          "questions": "https://docs.google.com/document/d/1P2m38lOAgVVl8PdivnSSAubM_JFZVZ_Sf_PH-PKCmjA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077c4962d62f85b8e300db"
+        },
+        {
+          "topic": "Server Capacity Planning and Resource Allocation",
+          "keywords": "https://docs.google.com/document/d/18g8SNwza9Vg8hOmw9biAhEzhB0SpNKx-_2TVO9zZbbU/edit",
+          "minilesson": "https://docs.google.com/document/d/19P6m6u1LKAskwLDYhzeRmZY48NOrhwUac2bJpHpdMSE/edit",
+          "questions": "https://docs.google.com/document/d/1kJrFN3Og5A216XDFrycUIzlj5Br408H_7Dy9mEQalTA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077c6f987d6c3129876c60"
+        },
+        {
+          "topic": "Server Storage Architectures and RAID Configuration",
+          "keywords": "https://docs.google.com/document/d/19kz6thOm33Dub29IM1zAktiQ5TKylQQU8ZrgyhsxrfM/edit",
+          "minilesson": "https://docs.google.com/document/d/1CQEQE2qczVI0I_za-Cf3FmZtStxWwYAn1K-9-sUzfPo/edit",
+          "questions": "https://docs.google.com/document/d/1cguxhPVwOpzDBt-wvE8P_d2cgjs6fBcF93oaqSUUhLA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077cf1401a321fd277eac0"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Shared Storage, Virtualization and Server Installation",
+      "title_de": "Gemeinsamer Speicher, Virtualisierung und Server-Installation",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain the difference between NAS and SAN and name a typical use for each.",
+        "Students can describe what a hypervisor does and name Proxmox, VMware and Hyper-V as examples.",
+        "Students can list the main steps of a server installation and the first configuration settings."
+      ],
+      "explanation": [
+        "A NAS (Network-Attached Storage) is a storage device that users reach over the normal network. It shares files with protocols such as SMB or NFS. A NAS is simple and cheap, so small offices use it for shared folders and backups.",
+        "A SAN (Storage Area Network) is a fast, separate network for storage. Servers see a SAN disk like a local disk, because the SAN gives them a block device called a LUN. Common connections are Fibre Channel and iSCSI. Companies use a SAN for databases and virtual machines that need high speed and high availability.",
+        "Virtualization lets one physical server run many virtual machines (VMs). A program called a hypervisor shares CPU, memory and disk between the VMs. Proxmox VE is an open-source hypervisor based on Linux. VMware ESXi is common in large companies. Hyper-V is built into Windows Server. Before a risky change, an administrator can take a snapshot of a VM and go back if something goes wrong.",
+        "A new server installation follows clear steps. The admin boots from an installation image, chooses the language and the disk, and installs the system. After the first start, the initial configuration begins: set the hostname, set a static IP address, set the time zone, create an administrator account, and install all updates. Only then the server should get its roles.",
+        "Example: Jonas works for an IT service company. His customer needs a file server and a test system. Jonas installs Proxmox on one physical server, creates two VMs and stores the VM disks on a SAN. On the file server VM he sets a static IP address and installs updates. He takes a snapshot before every big change."
+      ],
+      "key_terms": [
+        {
+          "term": "NAS",
+          "de": "NAS (netzwerkgebundener Speicher)",
+          "definition": "A NAS is a storage device that shares files over the network.",
+          "example": "The team saves its project files on the NAS."
+        },
+        {
+          "term": "SAN",
+          "de": "SAN (Speichernetzwerk)",
+          "definition": "A SAN is a fast storage network that gives servers block storage.",
+          "example": "The database servers use the SAN for their data."
+        },
+        {
+          "term": "LUN",
+          "de": "LUN (logische Speichereinheit)",
+          "definition": "A LUN is a logical part of a SAN that a server sees as one disk.",
+          "example": "The admin created a 500 GB LUN for the mail server."
+        },
+        {
+          "term": "hypervisor",
+          "de": "Hypervisor",
+          "definition": "A hypervisor is software that runs and manages virtual machines.",
+          "example": "Proxmox is the hypervisor on this host."
+        },
+        {
+          "term": "virtual machine",
+          "de": "virtuelle Maschine",
+          "definition": "A virtual machine is a software computer that runs on a physical host.",
+          "example": "We run ten virtual machines on one host."
+        },
+        {
+          "term": "snapshot",
+          "de": "Snapshot, Momentaufnahme",
+          "definition": "A snapshot saves the state of a VM at one point in time.",
+          "example": "I took a snapshot before the update."
+        },
+        {
+          "term": "installation image",
+          "de": "Installationsabbild",
+          "definition": "An installation image is a file with the data needed to install an operating system.",
+          "example": "He copied the installation image to a USB stick."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "mount a network share",
+          "de": "eine Netzwerkfreigabe einbinden"
+        },
+        {
+          "en": "connect to an iSCSI target",
+          "de": "sich mit einem iSCSI-Target verbinden"
+        },
+        {
+          "en": "create a new LUN",
+          "de": "eine neue LUN anlegen"
+        },
+        {
+          "en": "create a virtual machine",
+          "de": "eine virtuelle Maschine erstellen"
+        },
+        {
+          "en": "assign virtual CPU cores",
+          "de": "virtuelle CPU-Kerne zuweisen"
+        },
+        {
+          "en": "take a VM snapshot",
+          "de": "einen Snapshot der VM erstellen"
+        },
+        {
+          "en": "boot from installation media",
+          "de": "vom Installationsmedium starten"
+        },
+        {
+          "en": "set a static IP address",
+          "de": "eine statische IP-Adresse festlegen"
+        },
+        {
+          "en": "set the server hostname",
+          "de": "den Hostnamen des Servers festlegen"
+        },
+        {
+          "en": "apply the latest updates",
+          "de": "die neuesten Updates einspielen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Jonas and his colleague Ana prepare a new virtual file server.",
+        "lines": [
+          {
+            "speaker": "Ana",
+            "en": "Is the new host ready for the virtual machines?",
+            "de": "Ist der neue Host bereit für die virtuellen Maschinen?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Yes, Proxmox is installed and the SAN is connected over iSCSI.",
+            "de": "Ja, Proxmox ist installiert und das SAN ist über iSCSI verbunden."
+          },
+          {
+            "speaker": "Ana",
+            "en": "Good. How much memory does the file server VM get?",
+            "de": "Gut. Wie viel Arbeitsspeicher bekommt die VM für den Dateiserver?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "16 GB and four virtual CPU cores. We can change that later.",
+            "de": "16 GB und vier virtuelle CPU-Kerne. Das können wir später ändern."
+          },
+          {
+            "speaker": "Ana",
+            "en": "What do we do after the installation?",
+            "de": "Was machen wir nach der Installation?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "I set the hostname and a static IP address, then I install all updates.",
+            "de": "Ich lege den Hostnamen und eine statische IP-Adresse fest und installiere dann alle Updates."
+          },
+          {
+            "speaker": "Ana",
+            "en": "Please take a snapshot before you install the file server role.",
+            "de": "Bitte erstellen Sie einen Snapshot, bevor Sie die Dateiserver-Rolle installieren."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Of course. Then I can go back quickly if there is a problem.",
+            "de": "Natürlich. Dann kann ich schnell zurückgehen, wenn es ein Problem gibt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We become a new server next week.",
+          "right": "We get a new server next week.",
+          "note_de": "Falscher Freund: bekommen heißt get oder receive. Become bedeutet werden."
+        },
+        {
+          "wrong": "The SAN is more expensive as the NAS.",
+          "right": "The SAN is more expensive than the NAS.",
+          "note_de": "Nach dem Komparativ steht than, nicht as."
+        },
+        {
+          "wrong": "I have installed the server yesterday.",
+          "right": "I installed the server yesterday.",
+          "note_de": "Mit einer genauen Zeitangabe wie yesterday steht das Simple Past, nicht das Present Perfect."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "How do users reach a NAS?",
+              "options": {
+                "A": "By inserting a tape into a drive",
+                "B": "Only with a special Fibre Channel cable",
+                "C": "Directly through a USB cable to the server",
+                "D": "Over the normal network"
+              },
+              "answer": "D",
+              "why": "A NAS shares files over the network."
+            },
+            {
+              "q": "What does a SAN give to a server?",
+              "options": {
+                "A": "A printer for the office",
+                "B": "A block device that looks like a local disk",
+                "C": "A complete website with all company documents",
+                "D": "A list of all user accounts"
+              },
+              "answer": "B",
+              "why": "The server sees the LUN as its own disk."
+            },
+            {
+              "q": "Which software shares CPU and memory between VMs?",
+              "options": {
+                "A": "A browser",
+                "B": "A text editor",
+                "C": "A hypervisor",
+                "D": "A firewall"
+              },
+              "answer": "C",
+              "why": "The hypervisor runs the virtual machines on the host."
+            },
+            {
+              "q": "Which hypervisor is built into Windows Server?",
+              "options": {
+                "A": "VMware ESXi",
+                "B": "Proxmox",
+                "C": "Hyper-V",
+                "D": "Docker"
+              },
+              "answer": "C",
+              "why": "Hyper-V is a Windows Server role."
+            },
+            {
+              "q": "Why does an admin take a snapshot before a big change?",
+              "options": {
+                "A": "To be able to go back to the old state",
+                "B": "To delete old user accounts",
+                "C": "To make the VM run faster",
+                "D": "To install a new hypervisor"
+              },
+              "answer": "A",
+              "why": "A snapshot saves the state of the VM so the admin can restore it."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "hostname",
+            "LUN",
+            "snapshot",
+            "hypervisor",
+            "static",
+            "image",
+            "share"
+          ],
+          "items": [
+            {
+              "text": "The admin created a new ___ on the SAN for the database.",
+              "answer": "LUN"
+            },
+            {
+              "text": "The server needs a ___ IP address so users can always find it.",
+              "answer": "static"
+            },
+            {
+              "text": "First, the admin copies the installation ___ to a USB stick.",
+              "answer": "image"
+            },
+            {
+              "text": "A NAS can ___ folders with many users.",
+              "answer": "share"
+            },
+            {
+              "text": "Proxmox is an open-source ___.",
+              "answer": "hypervisor"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A NAS is usually simpler and cheaper than a SAN.",
+              "answer": true,
+              "why": "Small offices often choose a NAS for this reason."
+            },
+            {
+              "text": "A virtual machine needs its own physical server.",
+              "answer": false,
+              "why": "Many VMs can run on one physical host."
+            },
+            {
+              "text": "VMware ESXi and Proxmox are examples of hypervisors.",
+              "answer": true,
+              "why": "Both run virtual machines."
+            },
+            {
+              "text": "The initial configuration happens before the installation.",
+              "answer": false,
+              "why": "It begins after the first start of the new system."
+            },
+            {
+              "text": "iSCSI sends storage commands over an IP network.",
+              "answer": true,
+              "why": "That is why a SAN can also use normal Ethernet."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A NAS is a device that ...",
+            "example": "A NAS is a device that shares files with all users in the network."
+          },
+          {
+            "phrase": "In my opinion, virtualization is useful because ...",
+            "example": "In my opinion, virtualization is useful because it saves hardware and energy."
+          },
+          {
+            "phrase": "The advantage of a SAN is ..., but the disadvantage is ...",
+            "example": "The advantage of a SAN is high speed, but the disadvantage is the higher cost."
+          },
+          {
+            "phrase": "I recommend that we take a snapshot before ...",
+            "example": "I recommend that we take a snapshot before we update the database server."
+          }
+        ],
+        "questions": [
+          "When should a company choose a NAS and when a SAN?",
+          "What are the advantages and disadvantages of running many VMs on one host?",
+          "How would someone explain virtualization to a manager without IT knowledge?",
+          "Which first steps are the most important after a server installation, and why?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a snapshot and a backup of a virtual machine?",
+        "Can you compare Proxmox, VMware and Hyper-V in a short table?",
+        "What is the difference between iSCSI and Fibre Channel?"
+      ],
+      "recap": [
+        "A NAS shares files, and a SAN gives block storage to servers.",
+        "A hypervisor runs several virtual machines on one host.",
+        "After the installation, the admin sets the hostname, a static IP address and installs updates."
+      ],
+      "topics": [
+        "Network-Attached Storage and Storage Area Networks",
+        "Virtualization With Proxmox, VMware, and Hyper-V",
+        "Server Installation and Initial Configuration"
+      ],
+      "summary_de": "Du vergleichst NAS und SAN, lernst die Aufgaben eines Hypervisors kennen und übst die ersten Schritte nach einer Server-Installation. Ein typischer Stolperstein: Ein Snapshot ersetzt kein Backup.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why you store the VM disks on a SAN and not on a NAS.",
+        "FIAE": "Describe how a developer can use a VM snapshot to test a risky software update."
+      },
+      "related": [
+        {
+          "topic": "Network-Attached Storage and Storage Area Networks",
+          "keywords": "https://docs.google.com/document/d/1omW59n1rt4oWbdepvwUchpnsVu4FhTmsw8TTgYV9kDU/edit",
+          "minilesson": "https://docs.google.com/document/d/1UL40bUMPvq8CzfkfAJSrRisyuOZb8jey90wEnrzgHLQ/edit",
+          "questions": "https://docs.google.com/document/d/1AcjeHg36pjzYVobT3TD0wcA_CU94JveB9VbeU_9EDxM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077d181d4128231c51ad01"
+        },
+        {
+          "topic": "Virtualization With Proxmox, VMware, and Hyper-V",
+          "keywords": "https://docs.google.com/document/d/1sLzzRo2S701ImHj59JTfjCV0n3DZ3-X9BVzMon6mAAc/edit",
+          "minilesson": "https://docs.google.com/document/d/1cUT4qEmIHb9mhUcqjclHrIKoxGwgawd6k7GWwvnfNjE/edit",
+          "questions": "https://docs.google.com/document/d/1Snqu6WCf8JQKuzfPCI8MOHkcwcXpvYnkyABaN5el2DI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077d3d62d62f85b8e3fc40"
+        },
+        {
+          "topic": "Server Installation and Initial Configuration",
+          "keywords": "https://docs.google.com/document/d/1-KEsNJMRYQkyL8_zdrE2UoO2gJfXfsoyCTeXrlOSZtQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1EIs6mki5b5-Qxwa310QclFhTHrYXWwNTNorNoQKsJ74/edit",
+          "questions": "https://docs.google.com/document/d/1PvFqXVO-vLaMT9JnUE98GMpWhx-L_HLX2HnqPe-xNEc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077d6362d62f85b8e427f2"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Baselines, DNS, DHCP and Domain Controllers",
+      "title_de": "Baselines, DNS, DHCP und Domänencontroller",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what a configuration baseline is and why configuration changes must be documented.",
+        "Students can describe how DNS and DHCP work together in a server environment.",
+        "Students can explain the role of Active Directory and a domain controller in a company network."
+      ],
+      "explanation": [
+        "A configuration baseline is the approved standard setup of a server. It lists the operating system version, the installed roles, important settings and security options. When every new server starts from the same baseline, the servers are easier to manage and easier to secure. If a server slowly changes and no longer matches its baseline, we call this configuration drift.",
+        "DNS (Domain Name System) turns names into IP addresses. When a user types a server name, the DNS server answers with the correct address. Admins create DNS records, for example an A record for a name and its IPv4 address. DHCP (Dynamic Host Configuration Protocol) gives IP addresses to clients automatically. The DHCP server has a scope, which is a range of addresses, and it gives out each address as a lease for a limited time.",
+        "DNS and DHCP work together. A client gets an address, a gateway and the DNS server address from DHCP. Printers and servers often get a reserved address, so their address never changes. On Windows Server, the roles DNS Server and DHCP Server are often installed on the same machine. On Linux, admins often use BIND or dnsmasq for DNS and the ISC DHCP server or Kea for DHCP.",
+        "Active Directory (AD) is the directory service of Microsoft. It stores users, computers and groups in one central database. A server that holds a copy of this database and checks logins is called a domain controller (DC). Companies usually run at least two domain controllers, so the network keeps working when one of them fails. The domain controllers replicate changes to each other.",
+        "Example: Lena is a junior administrator. Her company opens a new office. She installs a server from the company baseline, creates a DHCP scope for 100 clients and adds DNS records for the printers. Then she promotes the server to a second domain controller. She writes every change in the documentation, so her colleagues can find it."
+      ],
+      "key_terms": [
+        {
+          "term": "configuration baseline",
+          "de": "Konfigurationsbasis, Baseline",
+          "definition": "A configuration baseline is the approved standard configuration of a system.",
+          "example": "Every new web server follows the same baseline."
+        },
+        {
+          "term": "configuration drift",
+          "de": "Konfigurationsabweichung",
+          "definition": "Configuration drift happens when a system slowly changes and no longer matches its baseline.",
+          "example": "A manual change caused configuration drift on the test server."
+        },
+        {
+          "term": "DNS record",
+          "de": "DNS-Eintrag",
+          "definition": "A DNS record is an entry that links a name to data such as an IP address.",
+          "example": "She added a DNS record for the new printer."
+        },
+        {
+          "term": "DHCP lease",
+          "de": "DHCP-Lease, Adressvergabe auf Zeit",
+          "definition": "A DHCP lease is an IP address that a client may use for a limited time.",
+          "example": "The lease expires after eight days."
+        },
+        {
+          "term": "scope",
+          "de": "DHCP-Bereich, Adressbereich",
+          "definition": "A scope is the range of IP addresses that a DHCP server can give out.",
+          "example": "The scope contains 100 addresses."
+        },
+        {
+          "term": "Active Directory",
+          "de": "Active Directory",
+          "definition": "Active Directory is a Microsoft directory service that stores users, computers and groups.",
+          "example": "All employees log in with their Active Directory account."
+        },
+        {
+          "term": "domain controller",
+          "de": "Domänencontroller",
+          "definition": "A domain controller is a server that stores the AD database and checks logins.",
+          "example": "The second domain controller keeps the network running during maintenance."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "define a configuration baseline",
+          "de": "eine Konfigurationsbasis festlegen"
+        },
+        {
+          "en": "document every configuration change",
+          "de": "jede Konfigurationsänderung dokumentieren"
+        },
+        {
+          "en": "detect configuration drift",
+          "de": "Konfigurationsabweichungen erkennen"
+        },
+        {
+          "en": "create a DNS record",
+          "de": "einen DNS-Eintrag anlegen"
+        },
+        {
+          "en": "resolve a host name",
+          "de": "einen Hostnamen auflösen"
+        },
+        {
+          "en": "configure a DHCP scope",
+          "de": "einen DHCP-Bereich konfigurieren"
+        },
+        {
+          "en": "reserve an IP address",
+          "de": "eine IP-Adresse reservieren"
+        },
+        {
+          "en": "renew the DHCP lease",
+          "de": "die DHCP-Lease erneuern"
+        },
+        {
+          "en": "promote a server to DC",
+          "de": "einen Server zum Domänencontroller heraufstufen"
+        },
+        {
+          "en": "replicate directory changes",
+          "de": "Verzeichnisänderungen replizieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Lena and her team leader Marek prepare a new office network.",
+        "lines": [
+          {
+            "speaker": "Marek",
+            "en": "Which settings does the new server use?",
+            "de": "Welche Einstellungen verwendet der neue Server?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "It follows our baseline, so it has the same security settings as all other servers.",
+            "de": "Er folgt unserer Baseline, also hat er dieselben Sicherheitseinstellungen wie alle anderen Server."
+          },
+          {
+            "speaker": "Marek",
+            "en": "Good. Is DHCP ready for the new office?",
+            "de": "Gut. Ist DHCP für das neue Büro bereit?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Yes. The scope has 100 addresses, and the printers get reserved addresses.",
+            "de": "Ja. Der Bereich hat 100 Adressen, und die Drucker bekommen reservierte Adressen."
+          },
+          {
+            "speaker": "Marek",
+            "en": "What about DNS? People must find the printers by name.",
+            "de": "Und DNS? Die Leute müssen die Drucker über den Namen finden."
+          },
+          {
+            "speaker": "Lena",
+            "en": "I created the DNS records this morning and tested the name resolution.",
+            "de": "Ich habe die DNS-Einträge heute Morgen angelegt und die Namensauflösung getestet."
+          },
+          {
+            "speaker": "Marek",
+            "en": "Will the server also be a domain controller?",
+            "de": "Wird der Server auch ein Domänencontroller sein?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Yes, I will promote it today, so we have two domain controllers.",
+            "de": "Ja, ich stufe ihn heute herauf, dann haben wir zwei Domänencontroller."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The DHCP server gives a IP address to the client.",
+          "right": "The DHCP server gives an IP address to the client.",
+          "note_de": "Vor einem Vokallaut steht an: an IP address (gesprochen: eye-pee)."
+        },
+        {
+          "wrong": "The DNS server translate the names into addresses.",
+          "right": "The DNS server translates the names into addresses.",
+          "note_de": "In der dritten Person Singular braucht das Verb im Present Simple ein -s."
+        },
+        {
+          "wrong": "She has a lot of knowledges about Active Directory.",
+          "right": "She has a lot of knowledge about Active Directory.",
+          "note_de": "Knowledge ist nicht zählbar und hat keine Pluralform."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a configuration baseline?",
+              "options": {
+                "A": "A list of all user passwords",
+                "B": "An approved standard setup for a server",
+                "C": "A backup of the whole network",
+                "D": "A detailed cable plan for the whole server room"
+              },
+              "answer": "B",
+              "why": "The baseline defines the standard settings for every new server."
+            },
+            {
+              "q": "What does a DNS server do?",
+              "options": {
+                "A": "It gives IP addresses to clients",
+                "B": "It turns names into IP addresses",
+                "C": "It stores all company backups on tape",
+                "D": "It checks the power supply"
+              },
+              "answer": "B",
+              "why": "DNS resolves names to addresses."
+            },
+            {
+              "q": "What is a DHCP lease?",
+              "options": {
+                "A": "A password for a domain account",
+                "B": "A contract for a new server",
+                "C": "A DNS record for a printer",
+                "D": "An IP address that a client may use for some time"
+              },
+              "answer": "D",
+              "why": "The client must renew its lease after the time ends."
+            },
+            {
+              "q": "Why do companies use two domain controllers?",
+              "options": {
+                "A": "To get two different names for the whole company",
+                "B": "To make DNS records unnecessary",
+                "C": "To keep logins working if one DC fails",
+                "D": "To store more photos"
+              },
+              "answer": "C",
+              "why": "A second DC gives redundancy."
+            },
+            {
+              "q": "What is configuration drift?",
+              "options": {
+                "A": "A server that no longer matches its baseline",
+                "B": "A new type of cable",
+                "C": "A faster and more stable network connection for users",
+                "D": "A failed disk in a RAID"
+              },
+              "answer": "A",
+              "why": "Manual changes can move a server away from its baseline."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "scope",
+            "lease",
+            "record",
+            "baseline",
+            "replicate",
+            "drift",
+            "reserve"
+          ],
+          "items": [
+            {
+              "text": "The DHCP ___ contains 100 IP addresses.",
+              "answer": "scope"
+            },
+            {
+              "text": "Every new server starts from the same ___.",
+              "answer": "baseline"
+            },
+            {
+              "text": "The admin added a DNS ___ for the file server.",
+              "answer": "record"
+            },
+            {
+              "text": "Domain controllers ___ their changes to each other.",
+              "answer": "replicate"
+            },
+            {
+              "text": "We ___ an address for the printer so it never changes.",
+              "answer": "reserve"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "DHCP gives IP addresses to clients automatically.",
+              "answer": true,
+              "why": "This saves the admin from setting each address by hand."
+            },
+            {
+              "text": "A domain controller stores the Active Directory database.",
+              "answer": true,
+              "why": "It also checks the logins of users."
+            },
+            {
+              "text": "DNS and DHCP can never run on the same server.",
+              "answer": false,
+              "why": "Small networks often run both on one server."
+            },
+            {
+              "text": "Configuration changes do not need documentation.",
+              "answer": false,
+              "why": "Documentation helps the team find and undo changes."
+            },
+            {
+              "text": "A DHCP lease is valid for an unlimited time.",
+              "answer": false,
+              "why": "A lease has a limited time and must be renewed."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A configuration baseline is a standard that ...",
+            "example": "A configuration baseline is a standard that every new server must follow."
+          },
+          {
+            "phrase": "In my opinion, DHCP reservations are useful because ...",
+            "example": "In my opinion, DHCP reservations are useful because printers keep the same address."
+          },
+          {
+            "phrase": "The advantage of two domain controllers is ..., but the disadvantage is ...",
+            "example": "The advantage of two domain controllers is availability, but the disadvantage is extra maintenance."
+          },
+          {
+            "phrase": "I recommend that we document ... because ...",
+            "example": "I recommend that we document every DNS change because it helps with troubleshooting."
+          }
+        ],
+        "questions": [
+          "Why is it a problem when servers in a company have different settings?",
+          "What are the advantages and disadvantages of using DHCP for all devices?",
+          "How would an admin explain DNS to a new colleague without IT knowledge?",
+          "What could happen if a company has only one domain controller?"
+        ]
+      },
+      "ai_followups": [
+        "What are the most common DNS record types and what do they do?",
+        "How can an admin check configuration drift on many servers?",
+        "What happens in a domain when a domain controller fails?"
+      ],
+      "recap": [
+        "A baseline is the approved standard setup for servers.",
+        "DNS turns names into addresses and DHCP gives addresses to clients.",
+        "A domain controller stores the Active Directory database and checks logins."
+      ],
+      "topics": [
+        "Server Configuration Management and Configuration Baselines",
+        "DNS and DHCP in Server Environments",
+        "Active Directory and Domain Controllers"
+      ],
+      "summary_de": "Du lernst, warum Server eine einheitliche Konfigurationsbasis brauchen, wie DNS und DHCP zusammenarbeiten und welche Aufgabe ein Domänencontroller in Active Directory hat. Ein typischer Stolperstein: DNS übersetzt Namen, DHCP vergibt Adressen, beides wird oft verwechselt.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how a new client gets its IP address and finds the file server by name.",
+        "FIAE": "Explain why a developer should use a host name from DNS and not a fixed IP address in a program."
+      },
+      "related": [
+        {
+          "topic": "Server Configuration Management and Configuration Baselines",
+          "keywords": "https://docs.google.com/document/d/1VOSOrKC9_o0A975TBYrks3idtCmKPOBLOib7_sCwVX8/edit",
+          "minilesson": "https://docs.google.com/document/d/1pVpBnUXcd5VRu5QNeXY_7ia5gdGB9ylIJBn8V6V7Dyw/edit",
+          "questions": "https://docs.google.com/document/d/19qT1Lft5Z0qCVg_TUFc-31x4y2FpxkVO5B6xCplqK14/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077d89987d6c31298893a3"
+        },
+        {
+          "topic": "DNS and DHCP in Server Environments",
+          "keywords": "https://docs.google.com/document/d/1419a1IpGrZknMZnF6AyB-dgDylFxbm_1tcrENoPmasc/edit",
+          "minilesson": "https://docs.google.com/document/d/123qdUlastP7jskZcp8BOkpoCVniRezuhrVbZn0bvkaU/edit",
+          "questions": "https://docs.google.com/document/d/1yT1uW81VxTuF0_rtEABx2Unms3egvlS4Pckv6215ryk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077db0c01c3926ac293a31"
+        },
+        {
+          "topic": "Active Directory and Domain Controllers",
+          "keywords": "https://docs.google.com/document/d/1S-HCb1SfuGwhi5Vz1AWyfpC-P1ffkSuU3IINktizx18/edit",
+          "minilesson": "https://docs.google.com/document/d/1PKTYutIoKX6iCXYWy7xE2jWibypiz0pKkrNaqv1-lBw/edit",
+          "questions": "https://docs.google.com/document/d/14wh_2Mxm2nrg3k4wYyTx1rjwIRrFW2GNgaNKimrGPY0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077dd61d4128231c5291b5"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Directory Services: Accounts, LDAP, Kerberos and Remote Access",
+      "title_de": "Verzeichnisdienste: Konten, LDAP, Kerberos und Fernzugriff",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain how user accounts, groups and organizational units are used to structure a directory.",
+        "Students can describe in simple words what LDAP and Kerberos do.",
+        "Students can explain how an administrator logs in to a domain and connects to a server remotely."
+      ],
+      "explanation": [
+        "In a directory, every person and device is an object. A user account belongs to one person and contains the name, the password and other data. Many users with the same job are put into a security group, for example Accounting or Helpdesk. Permissions are given to the group and not to each person. When someone changes jobs, the admin only changes the group membership.",
+        "An organizational unit (OU) is a folder in Active Directory. OUs show the structure of the company, for example one OU per location or department. Admins use OUs to organize objects and to apply Group Policy settings. They can also give a team leader the right to reset passwords only inside one OU.",
+        "LDAP (Lightweight Directory Access Protocol) is a standard protocol to search and change directory data. Active Directory and many Linux directory services understand LDAP. Kerberos is the protocol that proves who a user is. After a successful login, the user receives a ticket from the domain controller. The ticket works like a temporary pass: the user can show it to file servers and other services without sending the password again.",
+        "When a user logs in to a domain computer, the computer contacts a domain controller. The domain controller checks the account with Kerberos and the user can work. For remote administration, admins use RDP (Remote Desktop Protocol) for Windows servers and SSH (Secure Shell) for Linux servers. Both methods should be protected, for example with strong passwords, keys or multi-factor authentication.",
+        "Example: Tarik starts as a new help desk agent on Monday. The admin creates his user account in the OU Helpdesk and adds him to the group Helpdesk-Users. On Monday Tarik logs in to the domain and gets his Kerberos ticket automatically. Later, the admin connects to a Linux server with SSH to check a service, and never uses a shared password."
+      ],
+      "key_terms": [
+        {
+          "term": "user account",
+          "de": "Benutzerkonto",
+          "definition": "A user account identifies one person in a system and stores login data.",
+          "example": "The admin created a user account for the new employee."
+        },
+        {
+          "term": "security group",
+          "de": "Sicherheitsgruppe",
+          "definition": "A security group collects users so that permissions can be given to all of them at once.",
+          "example": "The security group Accounting can open the finance folder."
+        },
+        {
+          "term": "organizational unit",
+          "de": "Organisationseinheit (OU)",
+          "definition": "An organizational unit is a container in Active Directory that holds objects such as users and computers.",
+          "example": "The OU Berlin holds all accounts of the Berlin office."
+        },
+        {
+          "term": "LDAP",
+          "de": "LDAP",
+          "definition": "LDAP is a protocol to search and manage entries in a directory.",
+          "example": "The mail program reads addresses from the directory with LDAP."
+        },
+        {
+          "term": "Kerberos",
+          "de": "Kerberos",
+          "definition": "Kerberos is an authentication protocol that uses tickets instead of passwords on the network.",
+          "example": "Kerberos proves the identity of a user to the file server."
+        },
+        {
+          "term": "ticket",
+          "de": "Ticket (Kerberos)",
+          "definition": "A ticket is a temporary proof of identity that a user receives after login.",
+          "example": "The ticket is valid for ten hours."
+        },
+        {
+          "term": "SSH",
+          "de": "SSH (sichere Shell)",
+          "definition": "SSH is a protocol for an encrypted remote connection to a command line.",
+          "example": "He connected to the Linux server over SSH."
+        },
+        {
+          "term": "RDP",
+          "de": "RDP (Remotedesktopprotokoll)",
+          "definition": "RDP is a protocol that shows the desktop of a remote Windows computer.",
+          "example": "The admin used RDP to open the Windows server desktop."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a user account",
+          "de": "ein Benutzerkonto anlegen"
+        },
+        {
+          "en": "add users to groups",
+          "de": "Benutzer zu Gruppen hinzufügen"
+        },
+        {
+          "en": "create an organizational unit",
+          "de": "eine Organisationseinheit erstellen"
+        },
+        {
+          "en": "query the LDAP directory",
+          "de": "das LDAP-Verzeichnis abfragen"
+        },
+        {
+          "en": "request a Kerberos ticket",
+          "de": "ein Kerberos-Ticket anfordern"
+        },
+        {
+          "en": "log in to the domain",
+          "de": "sich an der Domäne anmelden"
+        },
+        {
+          "en": "reset a forgotten password",
+          "de": "ein vergessenes Passwort zurücksetzen"
+        },
+        {
+          "en": "connect with remote desktop",
+          "de": "sich per Remotedesktop verbinden"
+        },
+        {
+          "en": "open an SSH session",
+          "de": "eine SSH-Sitzung öffnen"
+        },
+        {
+          "en": "disable an unused account",
+          "de": "ein ungenutztes Konto deaktivieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Admin Sofia helps the new help desk agent Tarik on his first day.",
+        "lines": [
+          {
+            "speaker": "Tarik",
+            "en": "I cannot log in to the domain. What is wrong?",
+            "de": "Ich kann mich nicht an der Domäne anmelden. Was ist falsch?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "Let me check. Your account is in the OU Helpdesk, so that is correct.",
+            "de": "Ich prüfe das. Ihr Konto ist in der OU Helpdesk, das ist also richtig."
+          },
+          {
+            "speaker": "Tarik",
+            "en": "I typed my password three times, but it did not work.",
+            "de": "Ich habe mein Passwort dreimal eingegeben, aber es hat nicht funktioniert."
+          },
+          {
+            "speaker": "Sofia",
+            "en": "The account is locked after three wrong tries. I can unlock it and reset the password.",
+            "de": "Das Konto wird nach drei falschen Versuchen gesperrt. Ich kann es entsperren und das Passwort zurücksetzen."
+          },
+          {
+            "speaker": "Tarik",
+            "en": "Thank you. How do I reach the servers later?",
+            "de": "Danke. Wie erreiche ich später die Server?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "For Windows servers you use remote desktop, and for Linux servers you use SSH.",
+            "de": "Für Windows-Server nutzen Sie den Remotedesktop und für Linux-Server SSH."
+          },
+          {
+            "speaker": "Tarik",
+            "en": "Do I get a ticket for each server?",
+            "de": "Bekomme ich für jeden Server ein Ticket?"
+          },
+          {
+            "speaker": "Sofia",
+            "en": "Kerberos handles that. After login, it requests the tickets for you.",
+            "de": "Das übernimmt Kerberos. Nach der Anmeldung fordert es die Tickets für Sie an."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The user must login to the domain first.",
+          "right": "The user must log in to the domain first.",
+          "note_de": "Als Verb schreibt man log in (zwei Wörter). Login ist das Nomen."
+        },
+        {
+          "wrong": "All members of the group have an access to the folder.",
+          "right": "All members of the group have access to the folder.",
+          "note_de": "Access ist in dieser Bedeutung nicht zählbar und hat keinen Artikel."
+        },
+        {
+          "wrong": "I typed three times a wrong password.",
+          "right": "I typed a wrong password three times.",
+          "note_de": "Die Häufigkeit (three times) steht im englischen Satz meist am Ende, nicht vor dem Objekt."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Why do admins give permissions to groups?",
+              "options": {
+                "A": "Groups never need passwords",
+                "B": "Groups replace all user accounts in the whole domain",
+                "C": "Groups make the network faster",
+                "D": "Groups are easier to manage than single users"
+              },
+              "answer": "D",
+              "why": "When a person changes jobs, only the group membership changes."
+            },
+            {
+              "q": "What is an organizational unit used for?",
+              "options": {
+                "A": "To encrypt the disks of a server",
+                "B": "To print documents on all printers in the office",
+                "C": "To organize objects and apply policies",
+                "D": "To send emails to customers"
+              },
+              "answer": "C",
+              "why": "OUs structure the directory and allow delegated tasks and policies."
+            },
+            {
+              "q": "What does Kerberos do after a successful login?",
+              "options": {
+                "A": "It copies the files to a NAS",
+                "B": "It deletes the user account",
+                "C": "It installs all pending updates",
+                "D": "It gives the user a ticket"
+              },
+              "answer": "D",
+              "why": "The ticket proves the identity of the user to services."
+            },
+            {
+              "q": "Which protocol is used to search directory data?",
+              "options": {
+                "A": "LDAP",
+                "B": "SMTP",
+                "C": "DHCP",
+                "D": "HTTP"
+              },
+              "answer": "A",
+              "why": "LDAP is the standard protocol for directory queries."
+            },
+            {
+              "q": "Which tool is typical for remote access to a Linux server?",
+              "options": {
+                "A": "SSH",
+                "B": "Paint",
+                "C": "RDP",
+                "D": "Excel"
+              },
+              "answer": "A",
+              "why": "SSH opens an encrypted command line session."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "ticket",
+            "unit",
+            "account",
+            "group",
+            "remote",
+            "unlock",
+            "policy"
+          ],
+          "items": [
+            {
+              "text": "The admin created a new user ___ for Tarik.",
+              "answer": "account"
+            },
+            {
+              "text": "Kerberos gives the user a ___ after the login.",
+              "answer": "ticket"
+            },
+            {
+              "text": "The OU is an organizational ___ in Active Directory.",
+              "answer": "unit"
+            },
+            {
+              "text": "Permissions are given to a security ___, not to each person.",
+              "answer": "group"
+            },
+            {
+              "text": "The admin can ___ the account after three wrong password tries.",
+              "answer": "unlock"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A user account can be shared by the whole team.",
+              "answer": false,
+              "why": "Each person should have a personal account, so actions can be traced."
+            },
+            {
+              "text": "LDAP can be used to search a directory.",
+              "answer": true,
+              "why": "Many applications use LDAP to look up users."
+            },
+            {
+              "text": "RDP is mostly used for Linux command lines.",
+              "answer": false,
+              "why": "RDP shows the desktop of Windows computers; SSH is typical for Linux."
+            },
+            {
+              "text": "A Kerberos ticket is valid for a limited time.",
+              "answer": true,
+              "why": "After it expires, the user gets a new one."
+            },
+            {
+              "text": "An OU can show the structure of a company.",
+              "answer": true,
+              "why": "Admins often create one OU per department or site."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A security group is a collection of ...",
+            "example": "A security group is a collection of users who need the same permissions."
+          },
+          {
+            "phrase": "In my opinion, personal accounts are better than shared accounts because ...",
+            "example": "In my opinion, personal accounts are better than shared accounts because we can see who did what."
+          },
+          {
+            "phrase": "The advantage of Kerberos is ..., but the disadvantage is ...",
+            "example": "The advantage of Kerberos is that passwords are not sent again, but it needs correct time on all computers."
+          },
+          {
+            "phrase": "I recommend that we use SSH keys because ...",
+            "example": "I recommend that we use SSH keys because they are safer than simple passwords."
+          }
+        ],
+        "questions": [
+          "Why should an admin never share one account between several people?",
+          "What are the advantages and disadvantages of structuring a company with OUs?",
+          "How would someone explain a Kerberos ticket with an example from daily life?",
+          "What could happen if remote desktop is open to the internet without protection?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a user account and a security group?",
+        "How does the Kerberos login process work step by step in simple words?",
+        "How can I make SSH access to a Linux server more secure?"
+      ],
+      "recap": [
+        "Users are organized in groups and organizational units.",
+        "LDAP searches directory data, and Kerberos proves the identity of a user with tickets.",
+        "Admins use RDP for Windows servers and SSH for Linux servers."
+      ],
+      "topics": [
+        "Users, Groups, and Organizational Units",
+        "LDAP and Kerberos",
+        "Domain Login and Remote Administration"
+      ],
+      "summary_de": "Du lernst, wie Benutzer, Gruppen und Organisationseinheiten ein Verzeichnis ordnen, wie LDAP und Kerberos arbeiten und wie sich Administratoren an der Domäne anmelden und Server aus der Ferne verwalten. Ein typischer Stolperstein: Das Verb heißt log in, das Nomen login.",
+      "track_tasks": {
+        "FISI": "Explain to a new colleague how to connect to a Windows server and a Linux server remotely.",
+        "FIAE": "Explain how an application can check a user against a directory with LDAP."
+      },
+      "related": [
+        {
+          "topic": "Users, Groups, and Organizational Units",
+          "keywords": "https://docs.google.com/document/d/1zVAqq_YbGZ-T5Zvyg131TrzcAjj6zBlGgBpkNFyONSs/edit",
+          "minilesson": "https://docs.google.com/document/d/1I8kx8MwNEApvKvmkIWXYVdNmiNy87xZ-DsShxfM2JqQ/edit",
+          "questions": "https://docs.google.com/document/d/1CrBaeBb4CN68GW66ZVcR0FYgyBHknb0fbnoOLk4Q0y4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077dfcc01c3926ac297a61"
+        },
+        {
+          "topic": "LDAP and Kerberos",
+          "keywords": "https://docs.google.com/document/d/1IBwn_Nlswa90xlTk9eAXrkZEVPRGtgs8oDYR4kplBuY/edit",
+          "minilesson": "https://docs.google.com/document/d/1YoCCP14i8G7HOBGxSgy6FuZ8abwg2adAwKl7WYcSSag/edit",
+          "questions": "https://docs.google.com/document/d/1EruKd-hQz5cOeJFKFezkAGwaBmSKVN_A9t44HzGJdnI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077e211d4128231c52cff6"
+        },
+        {
+          "topic": "Domain Login and Remote Administration",
+          "keywords": "https://docs.google.com/document/d/1TVFVAdy0X9pFzFKRXufsjOF95lhAQ9ODxmK-Z5HWRT8/edit",
+          "minilesson": "https://docs.google.com/document/d/1WeOK9sqv7DngE7OHYPmoVRs2PrdjODyjcFQDk_6Lwxg/edit",
+          "questions": "https://docs.google.com/document/d/1d-W0wOoUlXtdnI-KPqLy9-KCH6XjCE6hNu3cck39Jao/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077e48bb6d6ca5fef5152f"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Policies, File Shares and Web Servers",
+      "title_de": "Richtlinien, Dateifreigaben und Webserver",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain how Group Policy and permissions control what users may do.",
+        "Students can describe how a file share and file-system permissions work together.",
+        "Students can explain what a web server and a reverse proxy do."
+      ],
+      "explanation": [
+        "Group Policy lets an administrator control many computers and users from one place. The admin creates a Group Policy Object (GPO), sets rules such as a password length or a desktop background, and links the GPO to an OU. Every computer or user in this OU receives the rules automatically. This keeps settings consistent and saves a lot of manual work.",
+        "A permission says who may do what with a file or folder. Typical permissions are read, write and full control. They are stored in an access control list (ACL). Admins follow the principle of least privilege: each person gets only the access that the job needs. Permissions can be inherited, which means that a subfolder takes the permissions of its parent folder.",
+        "A file share is a folder that other computers can open over the network. Windows uses SMB shares and Linux often uses Samba or NFS. Two layers protect a share: the share permissions control access over the network, and the NTFS permissions control access to the files themselves. If both layers differ, the stricter rule wins. Good practice is to give permissions to groups, not to single users.",
+        "A web server is a server that delivers web pages and applications to browsers over HTTP or HTTPS. Common web servers are Apache, Nginx and IIS. A reverse proxy stands in front of one or more web servers. It receives the requests from users and forwards them to the right server in the background. It can also handle the TLS certificate, balance the load and hide the internal servers.",
+        "Example: Noah works in IT support at a school. He creates a GPO that blocks the Control Panel for students and links it to the OU Students. He also creates a share for the teachers with read and write access for the group Teachers and read-only access for the group Students. For the school website, he sets up Nginx as a reverse proxy with a TLS certificate."
+      ],
+      "key_terms": [
+        {
+          "term": "Group Policy Object",
+          "de": "Gruppenrichtlinienobjekt (GPO)",
+          "definition": "A Group Policy Object is a set of rules that is applied to users and computers in a domain.",
+          "example": "The GPO sets a minimum password length of twelve characters."
+        },
+        {
+          "term": "least privilege",
+          "de": "Prinzip der minimalen Rechte",
+          "definition": "Least privilege means that a user gets only the rights that the job needs.",
+          "example": "Least privilege reduces the damage of a hacked account."
+        },
+        {
+          "term": "access control list",
+          "de": "Zugriffssteuerungsliste (ACL)",
+          "definition": "An access control list stores who may access a file or folder and how.",
+          "example": "The access control list shows that Students can only read."
+        },
+        {
+          "term": "file share",
+          "de": "Dateifreigabe",
+          "definition": "A file share is a folder that users can open over the network.",
+          "example": "The file share Projects is available as drive P:."
+        },
+        {
+          "term": "inheritance",
+          "de": "Vererbung",
+          "definition": "Inheritance means that a subfolder receives the permissions of its parent folder.",
+          "example": "Because of inheritance, the new folder has the same permissions."
+        },
+        {
+          "term": "web server",
+          "de": "Webserver",
+          "definition": "A web server is software and hardware that delivers web pages to browsers.",
+          "example": "The web server delivers the company website."
+        },
+        {
+          "term": "reverse proxy",
+          "de": "Reverse-Proxy",
+          "definition": "A reverse proxy receives requests for web servers and forwards them to the right server.",
+          "example": "The reverse proxy sends all requests to two internal servers."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "link a Group Policy",
+          "de": "eine Gruppenrichtlinie verknüpfen"
+        },
+        {
+          "en": "grant read access",
+          "de": "Lesezugriff gewähren"
+        },
+        {
+          "en": "remove write permissions",
+          "de": "Schreibrechte entziehen"
+        },
+        {
+          "en": "share a network folder",
+          "de": "einen Netzwerkordner freigeben"
+        },
+        {
+          "en": "set NTFS permissions",
+          "de": "NTFS-Berechtigungen setzen"
+        },
+        {
+          "en": "check effective permissions",
+          "de": "effektive Berechtigungen prüfen"
+        },
+        {
+          "en": "follow the least privilege principle",
+          "de": "das Prinzip der minimalen Rechte befolgen"
+        },
+        {
+          "en": "configure a virtual host",
+          "de": "einen virtuellen Host konfigurieren"
+        },
+        {
+          "en": "forward requests to a backend",
+          "de": "Anfragen an ein Backend weiterleiten"
+        },
+        {
+          "en": "install a TLS certificate",
+          "de": "ein TLS-Zertifikat installieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Noah and his colleague Eva set up a new school network.",
+        "lines": [
+          {
+            "speaker": "Eva",
+            "en": "Can the students change files in the teachers' folder?",
+            "de": "Können die Schüler Dateien im Ordner der Lehrer ändern?"
+          },
+          {
+            "speaker": "Noah",
+            "en": "No. The group Students has read-only access, and the group Teachers can write.",
+            "de": "Nein. Die Gruppe Schüler hat nur Lesezugriff, und die Gruppe Lehrer darf schreiben."
+          },
+          {
+            "speaker": "Eva",
+            "en": "Did you give the rights to single users?",
+            "de": "Haben Sie die Rechte einzelnen Benutzern gegeben?"
+          },
+          {
+            "speaker": "Noah",
+            "en": "No, only to groups. That is easier to manage and follows least privilege.",
+            "de": "Nein, nur Gruppen. Das ist einfacher zu verwalten und folgt dem Prinzip der minimalen Rechte."
+          },
+          {
+            "speaker": "Eva",
+            "en": "What about the computers in the classroom?",
+            "de": "Und die Computer im Klassenraum?"
+          },
+          {
+            "speaker": "Noah",
+            "en": "A GPO blocks the Control Panel there. I linked it to the OU Students.",
+            "de": "Eine GPO sperrt dort die Systemsteuerung. Ich habe sie mit der OU Schüler verknüpft."
+          },
+          {
+            "speaker": "Eva",
+            "en": "And the school website?",
+            "de": "Und die Schul-Website?"
+          },
+          {
+            "speaker": "Noah",
+            "en": "Nginx works as a reverse proxy and forwards the requests to the web server.",
+            "de": "Nginx arbeitet als Reverse-Proxy und leitet die Anfragen an den Webserver weiter."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The web server runs on Port 80.",
+          "right": "The web server runs on port 80.",
+          "note_de": "Im Englischen werden Nomen kleingeschrieben, auch port, server und file."
+        },
+        {
+          "wrong": "The user have no access to the share.",
+          "right": "The user has no access to the share.",
+          "note_de": "Bei he, she, it und the user heißt es has, nicht have."
+        },
+        {
+          "wrong": "The permissions are depending on the group.",
+          "right": "The permissions depend on the group.",
+          "note_de": "Depend wird nicht in der Verlaufsform verwendet. Es heißt depend on, nicht are depending on."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does a Group Policy Object do?",
+              "options": {
+                "A": "It stores all emails of a company for ten years",
+                "B": "It copies files to the cloud",
+                "C": "It applies rules to users and computers",
+                "D": "It prints the permission list"
+              },
+              "answer": "C",
+              "why": "A GPO delivers settings to everyone in the linked OU."
+            },
+            {
+              "q": "What does least privilege mean?",
+              "options": {
+                "A": "Every user gets full control",
+                "B": "Only managers may use a computer",
+                "C": "The cheapest available software is installed everywhere",
+                "D": "A user gets only the rights that the job needs"
+              },
+              "answer": "D",
+              "why": "This limits the damage if an account is misused."
+            },
+            {
+              "q": "What is inheritance in file permissions?",
+              "options": {
+                "A": "A file moves to another server",
+                "B": "A user receives the password of a friend",
+                "C": "A subfolder takes the rights of its parent folder",
+                "D": "A share is copied to a USB stick"
+              },
+              "answer": "C",
+              "why": "Inheritance saves work when many folders need the same rules."
+            },
+            {
+              "q": "What happens if share and NTFS permissions are different?",
+              "options": {
+                "A": "The newer rule always wins here",
+                "B": "The user can choose a rule",
+                "C": "The stricter rule wins",
+                "D": "The server shuts down at once"
+              },
+              "answer": "C",
+              "why": "The most restrictive combination applies to the user."
+            },
+            {
+              "q": "What does a reverse proxy do?",
+              "options": {
+                "A": "It forwards user requests to web servers",
+                "B": "It repairs broken disks",
+                "C": "It creates new user accounts for all web servers",
+                "D": "It encrypts the backup tapes"
+              },
+              "answer": "A",
+              "why": "It sits in front of the servers and distributes the requests."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "share",
+            "GPO",
+            "ACL",
+            "certificate",
+            "inherited",
+            "proxy",
+            "denied"
+          ],
+          "items": [
+            {
+              "text": "The admin linked the ___ to the OU Students.",
+              "answer": "GPO"
+            },
+            {
+              "text": "The ___ lists who may open the folder.",
+              "answer": "ACL"
+            },
+            {
+              "text": "The users open the folder over the network ___.",
+              "answer": "share"
+            },
+            {
+              "text": "The web server needs a TLS ___ for HTTPS.",
+              "answer": "certificate"
+            },
+            {
+              "text": "Permissions are ___ from the parent folder.",
+              "answer": "inherited"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "It is better to give permissions to groups than to single users.",
+              "answer": true,
+              "why": "Groups make administration easier."
+            },
+            {
+              "text": "Group Policy settings must be changed on each computer by hand.",
+              "answer": false,
+              "why": "A GPO applies the settings automatically."
+            },
+            {
+              "text": "Apache and Nginx are examples of web servers.",
+              "answer": true,
+              "why": "Both deliver web pages over HTTP or HTTPS."
+            },
+            {
+              "text": "A reverse proxy always stores the user passwords.",
+              "answer": false,
+              "why": "It forwards requests; it is not a password store."
+            },
+            {
+              "text": "Full control is the right permission for every normal user.",
+              "answer": false,
+              "why": "This breaks the principle of least privilege."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A GPO is a set of rules that ...",
+            "example": "A GPO is a set of rules that applies to all computers in an OU."
+          },
+          {
+            "phrase": "In my opinion, least privilege is important because ...",
+            "example": "In my opinion, least privilege is important because it limits the damage of mistakes."
+          },
+          {
+            "phrase": "The advantage of a reverse proxy is ..., but the disadvantage is ...",
+            "example": "The advantage of a reverse proxy is better security, but the disadvantage is one more system to maintain."
+          },
+          {
+            "phrase": "I recommend that we give permissions to groups because ...",
+            "example": "I recommend that we give permissions to groups because it is easier to manage."
+          }
+        ],
+        "questions": [
+          "Why might a company use Group Policy instead of setting each computer by hand?",
+          "What are the advantages and disadvantages of strict file permissions?",
+          "How would someone explain a reverse proxy to a customer?",
+          "What problems could appear if everyone has full control of a share?"
+        ]
+      },
+      "ai_followups": [
+        "How do share permissions and NTFS permissions work together?",
+        "What is the difference between a forward proxy and a reverse proxy?",
+        "How can an admin check which GPOs apply to a computer?"
+      ],
+      "recap": [
+        "Group Policy applies rules to users and computers in an OU.",
+        "Permissions control access to files, and least privilege gives only the rights that are needed.",
+        "A reverse proxy forwards requests to web servers and can handle the TLS certificate."
+      ],
+      "topics": [
+        "Group Policy and Permissions",
+        "File Shares and File-System Permissions",
+        "Web Servers and Reverse Proxies"
+      ],
+      "summary_de": "Du lernst, wie Gruppenrichtlinien und Berechtigungen Zugriffe steuern, wie Freigabe- und Dateisystemrechte zusammenwirken und wofür Webserver und Reverse-Proxys eingesetzt werden. Ein typischer Stolperstein: Bei Freigabe- und NTFS-Rechten gilt die strengere Regel.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how you protect a department folder with groups and permissions.",
+        "FIAE": "Explain why a developer should put a reverse proxy in front of a web application."
+      },
+      "related": [
+        {
+          "topic": "Group Policy and Permissions",
+          "keywords": "https://docs.google.com/document/d/1cryPv-kTuKlx3wFlQO7BzH061nc0ezLgRYlDDv7qgms/edit",
+          "minilesson": "https://docs.google.com/document/d/1OL6XNSnC9wjV1Q5zuxvyGvgtk5yvAaDDA7uVUJBTJGk/edit",
+          "questions": "https://docs.google.com/document/d/12IM2DTIl0liCyig0qEpAfM5Y7h_o1-hkWkYGBoWbH9Y/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077e6dfd760cf044cf8307"
+        },
+        {
+          "topic": "File Shares and File-System Permissions",
+          "keywords": "https://docs.google.com/document/d/1pWi26n_lHIPaHfm1ZrEI-zgzhmLXCrAfE-9b8xaZ-4M/edit",
+          "minilesson": "https://docs.google.com/document/d/1Zh_IR7Mm_MOO1hMhB4vi0WFI-rCS3AxZx6bGz7YBbks/edit",
+          "questions": "https://docs.google.com/document/d/1CSYDUkrJVAwefyU7QKUs6MSs02wU3yRqgvCOGcPaHPg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077e9262d62f85b8e57615"
+        },
+        {
+          "topic": "Web Servers and Reverse Proxies",
+          "keywords": "https://docs.google.com/document/d/1PwphgUZh8olmvdSnDsto26MMwsq8RYMLl09QMHNpgUU/edit",
+          "minilesson": "https://docs.google.com/document/d/1r8-2FyztFxsXMy4K2ng6ib0KPODMyHmTSPOwacCVH-c/edit",
+          "questions": "https://docs.google.com/document/d/1tLRkuEABUQCwvSpLwLhKTBP-vp0EaSPpEKUkCi8b38s/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077eb80314b50e35e72bd6"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Containers and Command-Line Shells",
+      "title_de": "Container und Kommandozeilen-Shells",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what a container is and how it differs from a virtual machine.",
+        "Students can use basic Docker commands to start, list and stop containers.",
+        "Students can describe the purpose of PowerShell, Bash and Zsh and write a simple command."
+      ],
+      "explanation": [
+        "A container is a small, isolated package that contains an application and everything that it needs to run. Containers share the kernel of the host operating system, so they start in seconds and need less memory than virtual machines. Docker is the most common tool for containers. A container is created from a container image, which is a read-only template.",
+        "Basic Docker commands: `docker pull nginx` downloads an image. `docker run -d -p 8080:80 nginx` starts a web server container in the background and maps port 8080 on the host to port 80 in the container. `docker ps` lists running containers, and `docker stop` stops one. Data inside a container disappears when the container is deleted, so important data is stored in a volume.",
+        "A shell is a program that reads typed commands and runs them. PowerShell is the modern shell of Microsoft. Its commands are called cmdlets and have a verb-noun name, for example `Get-Service` or `Restart-Service`. PowerShell passes objects through a pipeline with the symbol `|`, so `Get-Service | Where-Object Status -eq Running` shows only running services.",
+        "On Linux and macOS, admins use Bash or Zsh. Typical commands are `ls` to list files, `cd` to change the folder and `cat` to show a file. A shell script is a text file with several commands. On Linux it starts with a line called shebang, such as `#!/bin/bash`. Before you can run it, you make it executable with `chmod +x script.sh`. Zsh is very similar to Bash, but it offers more comfort, for example better auto-completion.",
+        "Example: Ilse is a junior admin. She tests a new web application in Docker on her laptop, because she can start and delete the container in seconds. On the Windows servers she uses PowerShell to list all stopped services. On the Linux servers she uses Bash to find large log files. Typing commands is faster than clicking through menus when she has to check ten servers."
+      ],
+      "key_terms": [
+        {
+          "term": "container",
+          "de": "Container",
+          "definition": "A container is an isolated package with an application and its files that runs on a shared kernel.",
+          "example": "The web application runs in a container."
+        },
+        {
+          "term": "container image",
+          "de": "Container-Image",
+          "definition": "A container image is a read-only template that is used to create containers.",
+          "example": "She pulled the image from a registry."
+        },
+        {
+          "term": "volume",
+          "de": "Volume (persistenter Speicher)",
+          "definition": "A volume is storage outside a container that keeps data after the container is deleted.",
+          "example": "The database data is stored in a volume."
+        },
+        {
+          "term": "cmdlet",
+          "de": "Cmdlet",
+          "definition": "A cmdlet is a PowerShell command with a verb-noun name.",
+          "example": "Get-Service is a cmdlet that lists services."
+        },
+        {
+          "term": "pipeline",
+          "de": "Pipeline",
+          "definition": "A pipeline passes the output of one command as input to the next command.",
+          "example": "The pipeline filters the list of services."
+        },
+        {
+          "term": "shell",
+          "de": "Shell, Kommandozeileninterpreter",
+          "definition": "A shell is a program in which users type commands.",
+          "example": "Bash is the default shell on many Linux servers."
+        },
+        {
+          "term": "shebang",
+          "de": "Shebang",
+          "definition": "A shebang is the first line of a script that names the program which runs it.",
+          "example": "The shebang of the script is #!/bin/bash."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "pull a container image",
+          "de": "ein Container-Image herunterladen"
+        },
+        {
+          "en": "start a Docker container",
+          "de": "einen Docker-Container starten"
+        },
+        {
+          "en": "stop a running container",
+          "de": "einen laufenden Container stoppen"
+        },
+        {
+          "en": "mount a persistent volume",
+          "de": "ein persistentes Volume einbinden"
+        },
+        {
+          "en": "list running containers",
+          "de": "laufende Container auflisten"
+        },
+        {
+          "en": "run a PowerShell cmdlet",
+          "de": "ein PowerShell-Cmdlet ausführen"
+        },
+        {
+          "en": "filter the command output",
+          "de": "die Befehlsausgabe filtern"
+        },
+        {
+          "en": "write a shell script",
+          "de": "ein Shell-Skript schreiben"
+        },
+        {
+          "en": "make a script executable",
+          "de": "ein Skript ausführbar machen"
+        },
+        {
+          "en": "open a terminal window",
+          "de": "ein Terminalfenster öffnen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ilse shows her trainee Paul how to test an application with Docker.",
+        "lines": [
+          {
+            "speaker": "Paul",
+            "en": "Why do you not use a virtual machine for the test?",
+            "de": "Warum benutzen Sie für den Test keine virtuelle Maschine?"
+          },
+          {
+            "speaker": "Ilse",
+            "en": "A container starts in seconds and needs less memory.",
+            "de": "Ein Container startet in Sekunden und braucht weniger Arbeitsspeicher."
+          },
+          {
+            "speaker": "Paul",
+            "en": "How do I see which containers are running?",
+            "de": "Wie sehe ich, welche Container laufen?"
+          },
+          {
+            "speaker": "Ilse",
+            "en": "Open a terminal and type docker ps.",
+            "de": "Öffnen Sie ein Terminal und geben Sie docker ps ein."
+          },
+          {
+            "speaker": "Paul",
+            "en": "And if I delete the container, is the data gone?",
+            "de": "Und wenn ich den Container lösche, sind die Daten weg?"
+          },
+          {
+            "speaker": "Ilse",
+            "en": "Yes, unless you store them in a volume.",
+            "de": "Ja, es sei denn, Sie speichern sie in einem Volume."
+          },
+          {
+            "speaker": "Paul",
+            "en": "On the Windows server I use PowerShell, right?",
+            "de": "Auf dem Windows-Server benutze ich PowerShell, richtig?"
+          },
+          {
+            "speaker": "Ilse",
+            "en": "Right. For example, Get-Service shows all services and their status.",
+            "de": "Richtig. Zum Beispiel zeigt Get-Service alle Dienste und ihren Status an."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We use Docker for to run applications.",
+          "right": "We use Docker to run applications.",
+          "note_de": "Nach for steht nicht to. Entweder to run oder for running."
+        },
+        {
+          "wrong": "I want that the script runs every night.",
+          "right": "I want the script to run every night.",
+          "note_de": "Nach want steht kein dass-Satz. Man sagt want somebody to do something."
+        },
+        {
+          "wrong": "The shell script have to be executable.",
+          "right": "The shell script has to be executable.",
+          "note_de": "Das Subjekt ist dritte Person Singular, deshalb has to."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What do containers share with the host?",
+              "options": {
+                "A": "The password of the administrator account on the host",
+                "B": "The kernel of the operating system",
+                "C": "The cables of the network",
+                "D": "The paper of the printer"
+              },
+              "answer": "B",
+              "why": "This is why containers are light and fast."
+            },
+            {
+              "q": "What does docker ps do?",
+              "options": {
+                "A": "It deletes all images from the host",
+                "B": "It lists running containers",
+                "C": "It starts a new virtual machine",
+                "D": "It installs the latest PowerShell version"
+              },
+              "answer": "B",
+              "why": "docker ps shows the running containers."
+            },
+            {
+              "q": "Why does an admin use a volume?",
+              "options": {
+                "A": "To make the monitor larger",
+                "B": "To send emails faster",
+                "C": "To change the host name",
+                "D": "To keep data after the container is deleted"
+              },
+              "answer": "D",
+              "why": "Data inside a container is lost when the container is removed."
+            },
+            {
+              "q": "What is a PowerShell cmdlet?",
+              "options": {
+                "A": "A hardware part inside a physical server",
+                "B": "A command with a verb-noun name",
+                "C": "A type of network cable",
+                "D": "A backup tape"
+              },
+              "answer": "B",
+              "why": "Get-Service and Restart-Service are examples."
+            },
+            {
+              "q": "What does chmod +x script.sh do?",
+              "options": {
+                "A": "It renames the server",
+                "B": "It deletes the script",
+                "C": "It copies the script to a NAS device in the office",
+                "D": "It makes the script executable"
+              },
+              "answer": "D",
+              "why": "The x permission allows the file to be run."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "image",
+            "pipeline",
+            "shell",
+            "volume",
+            "cmdlet",
+            "kernel",
+            "script"
+          ],
+          "items": [
+            {
+              "text": "The container is created from an ___.",
+              "answer": "image"
+            },
+            {
+              "text": "In the PowerShell ___, the output of one command goes to the next command.",
+              "answer": "pipeline"
+            },
+            {
+              "text": "Bash is a ___ for Linux servers.",
+              "answer": "shell"
+            },
+            {
+              "text": "Get-Service is a PowerShell ___.",
+              "answer": "cmdlet"
+            },
+            {
+              "text": "Important database files should be stored in a ___.",
+              "answer": "volume"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A container always includes a full operating system.",
+              "answer": false,
+              "why": "Containers share the kernel of the host."
+            },
+            {
+              "text": "Docker can run a web server in a container.",
+              "answer": true,
+              "why": "For example, with the Nginx image."
+            },
+            {
+              "text": "PowerShell passes objects through the pipeline.",
+              "answer": true,
+              "why": "This makes filtering and sorting easy."
+            },
+            {
+              "text": "Zsh and Bash are shells for Linux and macOS.",
+              "answer": true,
+              "why": "Both read and run typed commands."
+            },
+            {
+              "text": "Deleting a container also deletes the files in a volume automatically.",
+              "answer": false,
+              "why": "A volume keeps its data unless it is removed separately."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A container is a package that contains ...",
+            "example": "A container is a package that contains an application and its files."
+          },
+          {
+            "phrase": "In my opinion, the command line is better than the mouse because ...",
+            "example": "In my opinion, the command line is better than the mouse because I can repeat commands quickly."
+          },
+          {
+            "phrase": "The advantage of containers is ..., but the disadvantage is ...",
+            "example": "The advantage of containers is speed, but the disadvantage is that beginners must learn new tools."
+          },
+          {
+            "phrase": "I recommend that we test this in a container because ...",
+            "example": "I recommend that we test this in a container because we can delete it afterwards."
+          }
+        ],
+        "questions": [
+          "When is a container a better choice than a virtual machine, and when is it not?",
+          "What are the advantages and disadvantages of working only in the command line?",
+          "How would someone explain a pipeline to a beginner?",
+          "Why might a company use both Windows and Linux shells?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a container image and a running container?",
+        "Can you show me five basic PowerShell cmdlets for server administration?",
+        "What are the main differences between Bash and Zsh?"
+      ],
+      "recap": [
+        "Containers are small isolated packages that share the host kernel.",
+        "Docker commands start, list and stop containers, and volumes keep important data.",
+        "PowerShell, Bash and Zsh let admins control servers with typed commands."
+      ],
+      "topics": [
+        "Docker and Container Management",
+        "Windows PowerShell",
+        "Bash and Zsh Shell Scripting"
+      ],
+      "summary_de": "Du lernst, was Container sind, wie du sie mit Docker startest und stoppst und wie PowerShell, Bash und Zsh auf Servern verwendet werden. Ein typischer Stolperstein: Daten im Container gehen verloren, wenn sie nicht in einem Volume liegen.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how you list all stopped services on a Windows server with PowerShell.",
+        "FIAE": "Explain why a developer starts a test database in a Docker container."
+      },
+      "related": [
+        {
+          "topic": "Docker and Container Management",
+          "keywords": "https://docs.google.com/document/d/131X2i33gaLPjwXia4KnSygfuQCHhyjtfSx1Sm8IqZlk/edit",
+          "minilesson": "https://docs.google.com/document/d/14FTLN3KmmqFHV_Oqb-6vYSI0sZ9_9zmc-Zs5N6X0Nrg/edit",
+          "questions": "https://docs.google.com/document/d/1s1zFXoJCzk_qDzMOOTtntq3XK0UEGLFANT09ip8pG18/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077edf0314b50e35e7512f"
+        },
+        {
+          "topic": "Windows PowerShell",
+          "keywords": "https://docs.google.com/document/d/1dG5NscgwEE7_5Vq_Qa5bbBbjso_ro_EEpj5EI16tTAs/edit",
+          "minilesson": "https://docs.google.com/document/d/1QSnZz_C39P14dqBKXdcLHS7mDcuTCiypXiYb_M_bTdE/edit",
+          "questions": "https://docs.google.com/document/d/1E0pPnwHzV2UX0qa-o6WaGnYTIB-TEh9Mrr5_6wUw-Iw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077f051d4128231c53ac03"
+        },
+        {
+          "topic": "Bash and Zsh Shell Scripting",
+          "keywords": "https://docs.google.com/document/d/1z3_sG-nF0ibNnZHbCi7awz4I5QBy37IImbpDJXxa0T0/edit",
+          "minilesson": "https://docs.google.com/document/d/1e89kr8x9GzwDbrwYGCzxNTXjQ_nTB1-2o8v-2e8xwWw/edit",
+          "questions": "https://docs.google.com/document/d/1aG1trqA2mQRC37I8p2vKhvhpxkv9Wvo2_lZQFG6AGzY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077f2ebb6d6ca5fef60a6e"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Scripting Logic and Automated Administration",
+      "title_de": "Skriptlogik und automatisierte Administration",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain script parameters, variables, conditions and loops with simple examples.",
+        "Students can describe how a script handles errors with exit codes and try-catch blocks.",
+        "Students can explain how scripts automate recurring tasks such as creating user accounts and groups."
+      ],
+      "explanation": [
+        "A script is more useful when it is flexible. A parameter lets the user give the script a value when it starts, for example `./backup.sh /data`. Inside the script, a variable stores a value, such as a folder name. A conditional statement like `if` lets the script decide: if the folder does not exist, the script stops. A loop repeats commands, for example for every file in a folder or every row in a list.",
+        "Things go wrong, so good scripts include error handling. Every Linux command returns an exit code: 0 means success and any other number means an error. The script can check this code with `$?`. In PowerShell, admins use a try-catch block. The commands in `try` run normally, and if an error happens, the commands in `catch` run, for example to write a message to a log file. Without error handling, a script may continue after a failure and cause more damage.",
+        "Many administration tasks repeat every day or week: cleaning old files, checking free disk space, creating reports. An admin writes the steps once as a script and runs the script again and again. Automation saves time, avoids typing errors and gives the same result every time. The admin should add comments to the script, so that colleagues can understand it.",
+        "A common example is user administration. When ten new employees start, the HR department sends a CSV file with names and departments. A script reads the file row by row. For each row it creates an account, sets a start password that must be changed, and adds the user to the correct group. In PowerShell, the cmdlets `Import-Csv` and `New-ADUser` do this. On Linux, the command `useradd` creates a user. A second script can disable the accounts of people who leave the company.",
+        "Example: Karl is a system administrator at a hospital. Every month, about 20 new staff members arrive. Before, Karl created each account by hand and needed two hours. Now he runs one script with the CSV file as a parameter. The script logs every created account and writes an error when a user name already exists. The work takes five minutes."
+      ],
+      "key_terms": [
+        {
+          "term": "parameter",
+          "de": "Parameter",
+          "definition": "A parameter is a value that is given to a script when it starts.",
+          "example": "The script needs the folder name as a parameter."
+        },
+        {
+          "term": "variable",
+          "de": "Variable",
+          "definition": "A variable is a named place where a script stores a value.",
+          "example": "The variable holds the name of the backup folder."
+        },
+        {
+          "term": "conditional statement",
+          "de": "bedingte Anweisung",
+          "definition": "A conditional statement runs commands only if a condition is true.",
+          "example": "The conditional statement checks if the file exists."
+        },
+        {
+          "term": "loop",
+          "de": "Schleife",
+          "definition": "A loop repeats commands several times.",
+          "example": "The loop creates one account for each row."
+        },
+        {
+          "term": "exit code",
+          "de": "Exit-Code, Rückgabewert",
+          "definition": "An exit code is a number that shows if a command ended successfully.",
+          "example": "Exit code 0 means that the command worked."
+        },
+        {
+          "term": "try-catch block",
+          "de": "Try-Catch-Block",
+          "definition": "A try-catch block runs commands and handles errors that happen in them.",
+          "example": "The try-catch block writes the error to the log."
+        },
+        {
+          "term": "CSV file",
+          "de": "CSV-Datei",
+          "definition": "A CSV file is a text file in which values are separated by commas.",
+          "example": "HR sends a CSV file with the new employees."
+        },
+        {
+          "term": "onboarding",
+          "de": "Onboarding, Einarbeitung neuer Mitarbeiter",
+          "definition": "Onboarding is the process of preparing accounts and access for new employees.",
+          "example": "Automated onboarding saves the help desk a lot of time."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "pass a script parameter",
+          "de": "einen Skriptparameter übergeben"
+        },
+        {
+          "en": "check the exit code",
+          "de": "den Exit-Code prüfen"
+        },
+        {
+          "en": "use a conditional statement",
+          "de": "eine bedingte Anweisung verwenden"
+        },
+        {
+          "en": "loop through a file list",
+          "de": "eine Dateiliste durchlaufen"
+        },
+        {
+          "en": "handle script errors",
+          "de": "Skriptfehler behandeln"
+        },
+        {
+          "en": "log an error message",
+          "de": "eine Fehlermeldung protokollieren"
+        },
+        {
+          "en": "import a CSV file",
+          "de": "eine CSV-Datei importieren"
+        },
+        {
+          "en": "create users in bulk",
+          "de": "Benutzer massenhaft anlegen"
+        },
+        {
+          "en": "automate repetitive tasks",
+          "de": "wiederkehrende Aufgaben automatisieren"
+        },
+        {
+          "en": "disable leavers' accounts",
+          "de": "Konten ausgeschiedener Mitarbeiter deaktivieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Karl explains the new onboarding script to his colleague Mia.",
+        "lines": [
+          {
+            "speaker": "Mia",
+            "en": "I heard that you automated the user creation. How does it work?",
+            "de": "Ich habe gehört, dass Sie die Benutzeranlage automatisiert haben. Wie funktioniert das?"
+          },
+          {
+            "speaker": "Karl",
+            "en": "HR sends a CSV file, and I pass it to the script as a parameter.",
+            "de": "Die Personalabteilung schickt eine CSV-Datei, und ich übergebe sie dem Skript als Parameter."
+          },
+          {
+            "speaker": "Mia",
+            "en": "What does the script do with the file?",
+            "de": "Was macht das Skript mit der Datei?"
+          },
+          {
+            "speaker": "Karl",
+            "en": "A loop reads every row, creates the account and adds the user to the right group.",
+            "de": "Eine Schleife liest jede Zeile, legt das Konto an und fügt den Benutzer der richtigen Gruppe hinzu."
+          },
+          {
+            "speaker": "Mia",
+            "en": "What happens if a user name already exists?",
+            "de": "Was passiert, wenn ein Benutzername schon existiert?"
+          },
+          {
+            "speaker": "Karl",
+            "en": "The try-catch block catches the error and writes it to the log. Then the script goes on.",
+            "de": "Der Try-Catch-Block fängt den Fehler ab und schreibt ihn ins Protokoll. Dann läuft das Skript weiter."
+          },
+          {
+            "speaker": "Mia",
+            "en": "That saves a lot of time.",
+            "de": "Das spart viel Zeit."
+          },
+          {
+            "speaker": "Karl",
+            "en": "Yes, two hours of work now take five minutes, and there are no typing errors.",
+            "de": "Ja, aus zwei Stunden Arbeit werden fünf Minuten, und es gibt keine Tippfehler."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The parameter is optional, he has a default value.",
+          "right": "The parameter is optional, it has a default value.",
+          "note_de": "Im Deutschen ist Parameter männlich, im Englischen ist ein Ding it, nicht he."
+        },
+        {
+          "wrong": "I must to check the exit code first.",
+          "right": "I must check the exit code first.",
+          "note_de": "Nach must steht der Infinitiv ohne to."
+        },
+        {
+          "wrong": "Error handling is very important by automation.",
+          "right": "Error handling is very important in automation.",
+          "note_de": "Im Englischen sagt man in automation. By passt hier nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a script parameter?",
+              "options": {
+                "A": "A special cable that connects two servers in a rack",
+                "B": "A value that is given to a script at the start",
+                "C": "A type of disk",
+                "D": "A password for the BIOS"
+              },
+              "answer": "B",
+              "why": "Parameters make a script flexible."
+            },
+            {
+              "q": "What does a loop do?",
+              "options": {
+                "A": "It deletes the script after it was used once",
+                "B": "It encrypts the output",
+                "C": "It restarts the whole server",
+                "D": "It repeats commands several times"
+              },
+              "answer": "D",
+              "why": "A loop can process every row of a file."
+            },
+            {
+              "q": "What does exit code 0 usually mean?",
+              "options": {
+                "A": "The command ended successfully",
+                "B": "The command failed",
+                "C": "The disk is completely full and cannot be used",
+                "D": "The script is empty"
+              },
+              "answer": "A",
+              "why": "On Linux, 0 is success and other numbers are errors."
+            },
+            {
+              "q": "Why does a script need error handling?",
+              "options": {
+                "A": "To react safely when something goes wrong",
+                "B": "To make the monitor brighter",
+                "C": "To hide the script from users",
+                "D": "To use more memory"
+              },
+              "answer": "A",
+              "why": "Without it, a script may continue after a failure and cause damage."
+            },
+            {
+              "q": "What is the advantage of automated user creation?",
+              "options": {
+                "A": "It is always much slower than manual work for admins",
+                "B": "It needs no password",
+                "C": "It avoids typing errors and saves time",
+                "D": "It removes all groups"
+              },
+              "answer": "C",
+              "why": "A script gives the same result every time."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "parameter",
+            "loop",
+            "variable",
+            "catch",
+            "CSV",
+            "exit",
+            "onboarding"
+          ],
+          "items": [
+            {
+              "text": "HR sends a ___ file with the names of the new staff.",
+              "answer": "CSV"
+            },
+            {
+              "text": "The script reads the folder name as a ___.",
+              "answer": "parameter"
+            },
+            {
+              "text": "A ___ repeats the commands for every user.",
+              "answer": "loop"
+            },
+            {
+              "text": "The ___ block writes the error to a log file.",
+              "answer": "catch"
+            },
+            {
+              "text": "Automated ___ creates accounts for new employees.",
+              "answer": "onboarding"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of an automated user creation in the correct order.",
+          "steps_in_order": [
+            "Read the CSV file from HR",
+            "Loop through each row of the file",
+            "Create the user account",
+            "Add the user to the correct group",
+            "Write the result to the log file"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A loop is a way to ...",
+            "example": "A loop is a way to repeat the same commands for many users."
+          },
+          {
+            "phrase": "In my opinion, error handling is necessary because ...",
+            "example": "In my opinion, error handling is necessary because scripts often run without anyone watching."
+          },
+          {
+            "phrase": "The advantage of automation is ..., but the disadvantage is ...",
+            "example": "The advantage of automation is speed, but the disadvantage is that a mistake can affect many users."
+          },
+          {
+            "phrase": "I recommend that we add comments because ...",
+            "example": "I recommend that we add comments because other admins must understand the script."
+          }
+        ],
+        "questions": [
+          "Which tasks in IT administration are best for automation, and which are not?",
+          "What are the advantages and disadvantages of a script that creates many accounts at once?",
+          "How would someone explain an exit code to a colleague who has never written a script?",
+          "What could go wrong if a script has no error handling?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show a simple Bash script with a parameter and an if statement?",
+        "How does try-catch work in PowerShell, with a short example?",
+        "What should a CSV file for user creation contain?"
+      ],
+      "recap": [
+        "Parameters, variables, conditions and loops make scripts flexible.",
+        "Exit codes and try-catch blocks handle errors.",
+        "Scripts automate recurring tasks such as creating accounts and groups from a CSV file."
+      ],
+      "topics": [
+        "Script Parameters, Logic, and Error Handling",
+        "Automating Recurring Administration Tasks",
+        "Automated User Account and Group Administration"
+      ],
+      "summary_de": "Du lernst die Bausteine eines Skripts, wie Fehler mit Exit-Codes und Try-Catch behandelt werden und wie Skripte wiederkehrende Aufgaben wie die Benutzeranlage automatisieren. Ein typischer Stolperstein: Ein Skript ohne Fehlerbehandlung läuft nach einem Fehler einfach weiter.",
+      "track_tasks": {
+        "FISI": "Explain to a manager how a script creates 20 user accounts from a CSV file.",
+        "FIAE": "Explain how a developer uses a parameter and a try-catch block in an admin script."
+      },
+      "related": [
+        {
+          "topic": "Script Parameters, Logic, and Error Handling",
+          "keywords": "https://docs.google.com/document/d/1TlCjmlbFLReGKASmstKw45ue_PXF2_iCkB_GKFSgVcI/edit",
+          "minilesson": "https://docs.google.com/document/d/1LvBteCkJvPAx_PQ8OyTxCWaN08ng9u7JzeQf-rUpmXM/edit",
+          "questions": "https://docs.google.com/document/d/1DZ_0VjQyrCss039RZIq0DKUqXZm9DoeGFJX1VoUg92s/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077f54bb6d6ca5fef63322"
+        },
+        {
+          "topic": "Automating Recurring Administration Tasks",
+          "keywords": "https://docs.google.com/document/d/1kLmuF2vTvltp-MCYnIDnoHoYb_Q-z2O9LnM2stxcwdQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1Pyzoa5SkKTTx0f-_WmtdqnnuA4pG2QCgy-HJbEX7ywg/edit",
+          "questions": "https://docs.google.com/document/d/1UvmEzcQrF1951hMSvmaZqj75R7_2zbVKNrcm41sLyOY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077f7cfd760cf044d08e11"
+        },
+        {
+          "topic": "Automated User Account and Group Administration",
+          "keywords": "https://docs.google.com/document/d/129JZlunhAqnUfWAICf_NudsphaiF9Ah8gqCGO9nqPSQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1lafTNuZxm_9TStHHr-Oe-PaAmJTtCvjoyxsa2685Dsk/edit",
+          "questions": "https://docs.google.com/document/d/1vVE0Nkw57ikUyj8QR1Nz4OPKvlleu3OSO5WP3hTDVho/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077fa4bb6d6ca5fef68a01"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Scheduled Jobs, Script Testing and Server Maintenance",
+      "title_de": "Zeitgesteuerte Aufgaben, Skripttests und Serverwartung",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain how cron and Task Scheduler start jobs at a fixed time.",
+        "Students can describe how an admin tests and corrects a script before it runs on production servers.",
+        "Students can explain how server updates are planned, installed and checked."
+      ],
+      "explanation": [
+        "Administration jobs should run without a person. On Linux, the cron service starts jobs at fixed times. An admin edits the job list with `crontab -e`. A line like `0 2 * * * /usr/local/bin/backup.sh` starts the script every day at 2 a.m. On Windows, the Task Scheduler does the same. Admins can create tasks in the graphical tool or with PowerShell. Every job should write a log file, so the admin can see later if it worked.",
+        "Job management means more than starting a script. The admin checks the job history, watches for failed runs and makes sure that two jobs do not block each other. If a job fails, the system or the script should send a message to the admin. Jobs also need clear names and a short description, so that colleagues know what they do and why.",
+        "A script that works on a laptop can still destroy data on a server. Therefore admins test scripts in a test environment, which is a copy of the real system without real customer data. A dry run shows what the script would do without really doing it. The admin reads the log, fixes errors and tests again. Only when the results are correct, the script goes to the production servers.",
+        "Servers also need updates. A patch is a small update that fixes a bug or a security vulnerability. The admin plans a maintenance window, for example Sunday at 10 p.m., and tells the users in advance. Before the update, the admin makes a backup or a snapshot. After the update, the admin restarts the necessary services, checks the logs and tests the most important functions. If something is broken, the admin does a rollback.",
+        "Example: Yara looks after twenty Linux servers. She uses `sudo apt update` and `sudo apt upgrade` to install patches. She tests the patches first on a test server. Then a cron job installs them on all servers on the first Sunday of each month. The next morning she checks the job log and tests the web application."
+      ],
+      "key_terms": [
+        {
+          "term": "cron job",
+          "de": "Cron-Job",
+          "definition": "A cron job is a task that the Linux cron service starts at a fixed time.",
+          "example": "The cron job deletes old log files every night."
+        },
+        {
+          "term": "Task Scheduler",
+          "de": "Aufgabenplanung",
+          "definition": "The Task Scheduler is the Windows tool that starts tasks at set times or events.",
+          "example": "She created a Task Scheduler task for the daily report."
+        },
+        {
+          "term": "dry run",
+          "de": "Probelauf",
+          "definition": "A dry run shows what a script would do without making real changes.",
+          "example": "He did a dry run before deleting the old accounts."
+        },
+        {
+          "term": "test environment",
+          "de": "Testumgebung",
+          "definition": "A test environment is a safe copy of a system that is used for testing.",
+          "example": "The update was first installed in the test environment."
+        },
+        {
+          "term": "patch",
+          "de": "Patch",
+          "definition": "A patch is a small update that fixes an error or a security problem.",
+          "example": "The patch closes a critical security hole."
+        },
+        {
+          "term": "maintenance window",
+          "de": "Wartungsfenster",
+          "definition": "A maintenance window is a planned time in which servers may be changed or restarted.",
+          "example": "The maintenance window is Sunday from 10 p.m. to 2 a.m."
+        },
+        {
+          "term": "rollback",
+          "de": "Rollback, Zurücksetzen",
+          "definition": "A rollback returns a system to an earlier working state.",
+          "example": "The admin did a rollback after the update failed."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "schedule a recurring job",
+          "de": "einen wiederkehrenden Auftrag planen"
+        },
+        {
+          "en": "edit the crontab file",
+          "de": "die Crontab-Datei bearbeiten"
+        },
+        {
+          "en": "create a scheduled task",
+          "de": "eine geplante Aufgabe erstellen"
+        },
+        {
+          "en": "check the job history",
+          "de": "den Auftragsverlauf prüfen"
+        },
+        {
+          "en": "perform a dry run",
+          "de": "einen Probelauf durchführen"
+        },
+        {
+          "en": "use a test environment",
+          "de": "eine Testumgebung verwenden"
+        },
+        {
+          "en": "install security patches",
+          "de": "Sicherheitspatches installieren"
+        },
+        {
+          "en": "plan a maintenance window",
+          "de": "ein Wartungsfenster planen"
+        },
+        {
+          "en": "roll back an update",
+          "de": "ein Update zurücknehmen"
+        },
+        {
+          "en": "restart the affected service",
+          "de": "den betroffenen Dienst neu starten"
+        }
+      ],
+      "dialogue": {
+        "setting": "Yara and her colleague Ben plan the monthly updates.",
+        "lines": [
+          {
+            "speaker": "Ben",
+            "en": "When do we install the new patches?",
+            "de": "Wann installieren wir die neuen Patches?"
+          },
+          {
+            "speaker": "Yara",
+            "en": "On Sunday night, in the maintenance window from 10 p.m. to 2 a.m.",
+            "de": "Am Sonntagabend, im Wartungsfenster von 22 bis 2 Uhr."
+          },
+          {
+            "speaker": "Ben",
+            "en": "Did you test the update script?",
+            "de": "Haben Sie das Update-Skript getestet?"
+          },
+          {
+            "speaker": "Yara",
+            "en": "Yes, I did a dry run and then a real test in the test environment.",
+            "de": "Ja, ich habe einen Probelauf gemacht und dann einen echten Test in der Testumgebung."
+          },
+          {
+            "speaker": "Ben",
+            "en": "What if the update breaks the web application?",
+            "de": "Was ist, wenn das Update die Webanwendung kaputt macht?"
+          },
+          {
+            "speaker": "Yara",
+            "en": "I take a snapshot first. Then I can do a rollback in a few minutes.",
+            "de": "Ich erstelle vorher einen Snapshot. Dann kann ich in wenigen Minuten ein Rollback machen."
+          },
+          {
+            "speaker": "Ben",
+            "en": "How do we know that the cron job worked?",
+            "de": "Woher wissen wir, dass der Cron-Job funktioniert hat?"
+          },
+          {
+            "speaker": "Yara",
+            "en": "The script writes a log file, and it sends me an email if there is an error.",
+            "de": "Das Skript schreibt eine Protokolldatei und schickt mir eine E-Mail, wenn es einen Fehler gibt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We make a test before the update.",
+          "right": "We run a test before the update.",
+          "note_de": "Im Englischen sagt man run a test oder do a test, nicht make a test."
+        },
+        {
+          "wrong": "After the update the server need a restart.",
+          "right": "After the update the server needs a restart.",
+          "note_de": "In der dritten Person Singular braucht das Verb ein -s: the server needs."
+        },
+        {
+          "wrong": "The patch closes a critical security lack.",
+          "right": "The patch closes a critical security vulnerability.",
+          "note_de": "Lack bedeutet Mangel. Eine Sicherheitslücke heißt security vulnerability oder security hole."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which service starts jobs at fixed times on Linux?",
+              "options": {
+                "A": "Spooler",
+                "B": "Paint",
+                "C": "Cron",
+                "D": "Bluetooth"
+              },
+              "answer": "C",
+              "why": "Cron reads the crontab and starts the jobs."
+            },
+            {
+              "q": "What is the purpose of a dry run?",
+              "options": {
+                "A": "To free disk space on the server",
+                "B": "To show what a script would do without changes",
+                "C": "To remove the user passwords",
+                "D": "To restart the network card"
+              },
+              "answer": "B",
+              "why": "A dry run helps to find errors safely."
+            },
+            {
+              "q": "Why do admins use a test environment?",
+              "options": {
+                "A": "To save electricity in the data center every month",
+                "B": "To avoid log files",
+                "C": "To try changes without risk for real data",
+                "D": "To replace the production server"
+              },
+              "answer": "C",
+              "why": "A test copy protects the production system."
+            },
+            {
+              "q": "What is a maintenance window?",
+              "options": {
+                "A": "A broken monitor",
+                "B": "A graphical part of the Windows operating system",
+                "C": "A time for planned changes and restarts",
+                "D": "A lock on the server room"
+              },
+              "answer": "C",
+              "why": "Users are told in advance so they can plan."
+            },
+            {
+              "q": "What does a rollback do?",
+              "options": {
+                "A": "It installs more patches on all other servers",
+                "B": "It returns the system to an earlier state",
+                "C": "It creates a new user",
+                "D": "It copies the log file"
+              },
+              "answer": "B",
+              "why": "A rollback is the way back if an update fails."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "patch",
+            "cron",
+            "log",
+            "snapshot",
+            "window",
+            "dry run",
+            "restart"
+          ],
+          "items": [
+            {
+              "text": "A ___ job starts the backup script every night.",
+              "answer": "cron"
+            },
+            {
+              "text": "The admin writes the result of each job to a ___ file.",
+              "answer": "log"
+            },
+            {
+              "text": "The ___ fixes a security vulnerability.",
+              "answer": "patch"
+            },
+            {
+              "text": "The update runs in the maintenance ___.",
+              "answer": "window"
+            },
+            {
+              "text": "Before the update, he takes a ___ of the VM.",
+              "answer": "snapshot"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "A script that works on a laptop is always safe on a server.",
+              "answer": false,
+              "why": "Servers can have other data, settings and risks."
+            },
+            {
+              "text": "Task Scheduler is a Windows tool for scheduled tasks.",
+              "answer": true,
+              "why": "It starts tasks at times or events."
+            },
+            {
+              "text": "Admins should tell users before a maintenance window.",
+              "answer": true,
+              "why": "Users can then plan their work."
+            },
+            {
+              "text": "A job needs no log, because it always works.",
+              "answer": false,
+              "why": "Logs show if a job failed or worked."
+            },
+            {
+              "text": "Patches only make programs look nicer.",
+              "answer": false,
+              "why": "They fix errors and security problems."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A cron job is a task that ...",
+            "example": "A cron job is a task that runs automatically at a fixed time."
+          },
+          {
+            "phrase": "In my opinion, testing is important because ...",
+            "example": "In my opinion, testing is important because a wrong script can delete real data."
+          },
+          {
+            "phrase": "The advantage of a maintenance window is ..., but the disadvantage is ...",
+            "example": "The advantage of a maintenance window is planning, but the disadvantage is work at night."
+          },
+          {
+            "phrase": "I recommend that we install the patch ... because ...",
+            "example": "I recommend that we install the patch tonight because the vulnerability is critical."
+          }
+        ],
+        "questions": [
+          "Should updates be installed automatically, or should an admin check them first? Why?",
+          "What are the advantages and disadvantages of running jobs at night?",
+          "How would someone explain a rollback to a manager?",
+          "What could happen if a team skips the test environment?"
+        ]
+      },
+      "ai_followups": [
+        "How do I read the five time fields of a cron expression?",
+        "What is a good checklist for a server update?",
+        "How can an admin test a PowerShell script safely?"
+      ],
+      "recap": [
+        "Cron and Task Scheduler start jobs at fixed times, and logs show the result.",
+        "Scripts are tested in a test environment, and a dry run shows planned actions.",
+        "Updates are planned in a maintenance window with a backup or snapshot and a rollback plan."
+      ],
+      "topics": [
+        "Scheduled Administration Tasks and Job Management",
+        "Administrative Script Testing and Error Handling",
+        "Server Updates and Maintenance"
+      ],
+      "summary_de": "Du lernst, wie Cron und die Aufgabenplanung Jobs automatisch starten, wie Skripte vor dem Einsatz getestet werden und wie Updates im Wartungsfenster geplant werden. Ein typischer Stolperstein: Ohne Testumgebung und Rollback-Plan kann ein Update den Betrieb stören.",
+      "track_tasks": {
+        "FISI": "Explain to colleagues how you schedule and check the monthly update of twenty Linux servers.",
+        "FIAE": "Explain how a developer tests an admin script with a dry run before it goes live."
+      },
+      "related": [
+        {
+          "topic": "Scheduled Administration Tasks and Job Management",
+          "keywords": "https://docs.google.com/document/d/131uKScjq-rQ_foEaVpeuS48nUcjNNSyKAUOk1A6VDi4/edit",
+          "minilesson": "https://docs.google.com/document/d/1tlrlsANXf4kEhgjkXHdAXmsbfdfFs_Zk4MA2x9Oy8L4/edit",
+          "questions": "https://docs.google.com/document/d/14azsQjzUPw9-_PYtx4a33lk8ZOSApmb8EQ1kXBrk1yY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077fcc0314b50e35e846dc"
+        },
+        {
+          "topic": "Administrative Script Testing and Error Handling",
+          "keywords": "https://docs.google.com/document/d/1mqe5hAqGMv_byYNOL1b5w7vP0J1PEptQKAxo9rWvU_g/edit",
+          "minilesson": "https://docs.google.com/document/d/10ANMBW531s1SCKaJoKuTXbIURkB2gFwiZUrkPGJRBuk/edit",
+          "questions": "https://docs.google.com/document/d/1_Oo3Y7eqthpcmB8F8HoybuH-NWgrPr7eCNKuta_2d4E/edit",
+          "gimkit": "https://www.gimkit.com/view/6b077ff1401a321fd27b3f87"
+        },
+        {
+          "topic": "Server Updates and Maintenance",
+          "keywords": "https://docs.google.com/document/d/1JFW8lZTAeFuyvnq3hxUscMNh4tlMSMWv_vMiSj_Fvsc/edit",
+          "minilesson": "https://docs.google.com/document/d/1wBpl6pzlJ_3ewoIQxC65Gg1pT_ohGa2ZPJRAjPCM7ro/edit",
+          "questions": "https://docs.google.com/document/d/1S5fCvd8wxFaAvCb6VcmDzNEafoYx1Tn7ri37fbqo_mU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078017c01c3926ac2b9472"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Monitoring, Backup and Performance Checks",
+      "title_de": "Überwachung, Datensicherung und Leistungsprüfung",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain how monitoring, logs and alerts help an admin to find problems early.",
+        "Students can describe a backup job and why restore tests are necessary.",
+        "Students can explain how an admin tests a service and finds a performance bottleneck."
+      ],
+      "explanation": [
+        "Monitoring means that a system watches servers and services all the time. It measures values like CPU load, free disk space, memory use and whether a service is running. Well-known tools are Zabbix, Nagios and Prometheus. The admin sets a threshold, for example 90 percent disk usage. When the value is higher, the system sends an alert by email or message. This way the admin can act before users notice a problem.",
+        "Logs are text records of events: logins, errors, service starts and warnings. On Linux, many logs are in `/var/log`, and `journalctl` shows the system journal. On Windows, the Event Viewer shows the logs. When a problem happens, the admin reads the log entries from the time of the problem and looks for errors. Too many alerts are also a problem, because people start to ignore them. Good alerts are few, clear and important.",
+        "A backup job copies data to another place on a schedule. A full backup copies everything. An incremental backup copies only the data that changed since the last backup, so it is faster and smaller. Each backup has a retention period, which says how long the company keeps it. A good rule is the 3-2-1 rule: three copies, two different media and one copy in another place.",
+        "A backup is only useful if the data can be restored. Therefore admins do a restore test regularly: they restore a file or a whole server to a test system and check that the data is complete and readable. Many companies find only during an emergency that their backups do not work. A restore test avoids this.",
+        "Admins also test their services and performance. They check that a web server answers, that a database accepts connections and that a login works. A benchmark measures how fast a system works under a certain load, and the response time shows how long a service needs to answer. A bottleneck is the part that limits the speed, for example a slow disk. Example: Hanna sees that a file server is slow. Monitoring shows 100 percent disk usage, so she moves the data to faster disks."
+      ],
+      "key_terms": [
+        {
+          "term": "threshold",
+          "de": "Schwellenwert",
+          "definition": "A threshold is a limit value that triggers an alert when it is passed.",
+          "example": "The threshold for free disk space is ten percent."
+        },
+        {
+          "term": "alert",
+          "de": "Alarm, Warnmeldung",
+          "definition": "An alert is a message that warns the admin about a problem.",
+          "example": "The alert arrived at 3 a.m. because the disk was full."
+        },
+        {
+          "term": "incremental backup",
+          "de": "inkrementelle Sicherung",
+          "definition": "An incremental backup copies only the data that changed since the last backup.",
+          "example": "The incremental backup runs every night and takes ten minutes."
+        },
+        {
+          "term": "retention period",
+          "de": "Aufbewahrungsfrist",
+          "definition": "A retention period is the time for which backups are kept.",
+          "example": "The retention period for backups is 30 days."
+        },
+        {
+          "term": "restore test",
+          "de": "Wiederherstellungstest",
+          "definition": "A restore test checks if data can be restored from a backup.",
+          "example": "The team does a restore test every quarter."
+        },
+        {
+          "term": "benchmark",
+          "de": "Benchmark, Leistungsvergleich",
+          "definition": "A benchmark is a test that measures the performance of a system.",
+          "example": "The benchmark shows that the new disks are twice as fast."
+        },
+        {
+          "term": "bottleneck",
+          "de": "Engpass, Flaschenhals",
+          "definition": "A bottleneck is the part of a system that limits its performance.",
+          "example": "The network card is the bottleneck of the backup."
+        },
+        {
+          "term": "response time",
+          "de": "Antwortzeit",
+          "definition": "Response time is the time that a service needs to answer a request.",
+          "example": "The response time of the website is under one second."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "set an alert threshold",
+          "de": "einen Alarmschwellenwert festlegen"
+        },
+        {
+          "en": "review the system logs",
+          "de": "die Systemprotokolle prüfen"
+        },
+        {
+          "en": "send an alert email",
+          "de": "eine Alarm-E-Mail senden"
+        },
+        {
+          "en": "schedule a nightly backup",
+          "de": "eine nächtliche Sicherung planen"
+        },
+        {
+          "en": "verify the backup integrity",
+          "de": "die Integrität der Sicherung prüfen"
+        },
+        {
+          "en": "restore a deleted file",
+          "de": "eine gelöschte Datei wiederherstellen"
+        },
+        {
+          "en": "test the restore process",
+          "de": "den Wiederherstellungsprozess testen"
+        },
+        {
+          "en": "measure the response time",
+          "de": "die Antwortzeit messen"
+        },
+        {
+          "en": "find the performance bottleneck",
+          "de": "den Leistungsengpass finden"
+        },
+        {
+          "en": "check service availability",
+          "de": "die Dienstverfügbarkeit prüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Hanna and her colleague Olaf talk about a slow file server.",
+        "lines": [
+          {
+            "speaker": "Olaf",
+            "en": "The file server is very slow today. What does the monitoring say?",
+            "de": "Der Dateiserver ist heute sehr langsam. Was sagt die Überwachung?"
+          },
+          {
+            "speaker": "Hanna",
+            "en": "The disk usage is at 100 percent, and we got an alert at 3 a.m.",
+            "de": "Die Datenträgerauslastung liegt bei 100 Prozent, und wir haben um 3 Uhr nachts einen Alarm bekommen."
+          },
+          {
+            "speaker": "Olaf",
+            "en": "Is the backup job the reason?",
+            "de": "Ist der Backup-Job der Grund?"
+          },
+          {
+            "speaker": "Hanna",
+            "en": "Yes. The full backup runs at night and uses all disk speed. The disk is the bottleneck.",
+            "de": "Ja. Die vollständige Sicherung läuft nachts und nutzt die gesamte Plattengeschwindigkeit. Die Platte ist der Engpass."
+          },
+          {
+            "speaker": "Olaf",
+            "en": "Can we use an incremental backup instead?",
+            "de": "Können wir stattdessen eine inkrementelle Sicherung verwenden?"
+          },
+          {
+            "speaker": "Hanna",
+            "en": "Good idea. That is faster and smaller. I also want to run a restore test this week.",
+            "de": "Gute Idee. Die ist schneller und kleiner. Ich möchte diese Woche auch einen Wiederherstellungstest machen."
+          },
+          {
+            "speaker": "Olaf",
+            "en": "Why? Is the backup not working?",
+            "de": "Warum? Funktioniert die Sicherung nicht?"
+          },
+          {
+            "speaker": "Hanna",
+            "en": "I think so, but only a restore test can prove it.",
+            "de": "Ich denke schon, aber nur ein Wiederherstellungstest kann das beweisen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The monitoring system alarms me when the disk is full.",
+          "right": "The monitoring system alerts me when the disk is full.",
+          "note_de": "Das Verb alarm bedeutet erschrecken. Für alarmieren sagt man alert."
+        },
+        {
+          "wrong": "The backup failed because of the disk was full.",
+          "right": "The backup failed because the disk was full.",
+          "note_de": "Nach because of steht ein Nomen (because of a full disk), nach because ein ganzer Satz."
+        },
+        {
+          "wrong": "I cannot remember me how the restore works.",
+          "right": "I cannot remember how the restore works.",
+          "note_de": "Remember ist im Englischen nicht reflexiv, anders als sich erinnern."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What happens when a value passes a threshold?",
+              "options": {
+                "A": "The server deletes the logs",
+                "B": "The system sends an alert",
+                "C": "The disk is formatted at once",
+                "D": "The user is logged out of all systems"
+              },
+              "answer": "B",
+              "why": "The threshold triggers a warning."
+            },
+            {
+              "q": "What does an incremental backup copy?",
+              "options": {
+                "A": "Only the passwords",
+                "B": "All files and settings on the whole server every single time",
+                "C": "Only the operating system files",
+                "D": "Only the data that changed since the last backup"
+              },
+              "answer": "D",
+              "why": "This makes the backup faster and smaller."
+            },
+            {
+              "q": "Why does an admin do a restore test?",
+              "options": {
+                "A": "To make the server colder",
+                "B": "To check that the data can really be restored",
+                "C": "To delete old backups quickly",
+                "D": "To change the user names"
+              },
+              "answer": "B",
+              "why": "A backup is only useful if the restore works."
+            },
+            {
+              "q": "What is a bottleneck?",
+              "options": {
+                "A": "A special kind of fast network cable for servers",
+                "B": "A type of backup tape",
+                "C": "The part that limits the speed of a system",
+                "D": "A strong password"
+              },
+              "answer": "C",
+              "why": "A slow disk can be the bottleneck of a server."
+            },
+            {
+              "q": "What does the 3-2-1 rule describe?",
+              "options": {
+                "A": "Three passwords, two users, one disk per server rack",
+                "B": "Three admins, two servers, one room",
+                "C": "Three copies, two media, one copy elsewhere",
+                "D": "Three updates, two reboots, one test"
+              },
+              "answer": "C",
+              "why": "It is a common best practice for backups."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "threshold",
+            "alert",
+            "retention",
+            "response",
+            "benchmark",
+            "logs",
+            "incremental"
+          ],
+          "items": [
+            {
+              "text": "The ___ for free disk space is ten percent.",
+              "answer": "threshold"
+            },
+            {
+              "text": "An ___ backup copies only changed data.",
+              "answer": "incremental"
+            },
+            {
+              "text": "The backups are kept for 30 days, which is the ___ period.",
+              "answer": "retention"
+            },
+            {
+              "text": "The admin reads the ___ to find the error.",
+              "answer": "logs"
+            },
+            {
+              "text": "A ___ measures how fast a system works.",
+              "answer": "benchmark"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statement is true or false.",
+          "items": [
+            {
+              "text": "Monitoring can warn the admin before users notice a problem.",
+              "answer": true,
+              "why": "Alerts help to react early."
+            },
+            {
+              "text": "A backup is good as soon as the job ends without a message.",
+              "answer": false,
+              "why": "Only a restore test shows that the data can be restored."
+            },
+            {
+              "text": "Too many alerts can be a problem.",
+              "answer": true,
+              "why": "People start to ignore them."
+            },
+            {
+              "text": "Event Viewer is a log tool on Windows.",
+              "answer": true,
+              "why": "It shows system and application events."
+            },
+            {
+              "text": "A bottleneck makes a system faster.",
+              "answer": false,
+              "why": "A bottleneck limits the speed."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Monitoring is a way to ...",
+            "example": "Monitoring is a way to find problems before users notice them."
+          },
+          {
+            "phrase": "In my opinion, restore tests are important because ...",
+            "example": "In my opinion, restore tests are important because a backup that cannot be restored is useless."
+          },
+          {
+            "phrase": "The advantage of an incremental backup is ..., but the disadvantage is ...",
+            "example": "The advantage of an incremental backup is speed, but the disadvantage is a more complex restore."
+          },
+          {
+            "phrase": "I recommend that we set the threshold to ... because ...",
+            "example": "I recommend that we set the threshold to 85 percent because we need time to react."
+          }
+        ],
+        "questions": [
+          "Which values should a company monitor on every server, and why?",
+          "What are the advantages and disadvantages of many alerts?",
+          "How would someone explain the difference between full and incremental backups to a manager?",
+          "What problems could appear if a company never tests its backups?"
+        ]
+      },
+      "ai_followups": [
+        "How do I read a Linux log file with journalctl?",
+        "What is the difference between full, incremental and differential backups?",
+        "How can an admin find the bottleneck on a slow server?"
+      ],
+      "recap": [
+        "Monitoring and alerts show problems early, and logs help to find the cause.",
+        "Backup jobs copy data on a schedule, and restore tests prove that the data can be restored.",
+        "Service tests, benchmarks and response times help to find performance bottlenecks."
+      ],
+      "topics": [
+        "Monitoring, Logs, and Alerts",
+        "Backup Jobs and Restore Checks",
+        "Server Service Testing and Performance Evaluation"
+      ],
+      "summary_de": "Du lernst, wie Überwachung, Logs und Alarme Probleme früh anzeigen, wie Backup-Jobs geplant und mit Wiederherstellungstests geprüft werden und wie du Dienste und Leistung bewertest. Ein typischer Stolperstein: Ein Backup gilt erst als gut, wenn die Wiederherstellung getestet wurde.",
+      "track_tasks": {
+        "FISI": "Explain to a manager why you run a restore test every three months.",
+        "FIAE": "Explain how a developer can measure the response time of a web application."
+      },
+      "related": [
+        {
+          "topic": "Monitoring, Logs, and Alerts",
+          "keywords": "https://docs.google.com/document/d/1YQZLY8q7BeLK6O0RcyunPyE5BkqHoC-XHwPpqgwY_SE/edit",
+          "minilesson": "https://docs.google.com/document/d/1upiFws6_njmU45qa0Z78Ci-abgrY7GdiamGDpCaEnak/edit",
+          "questions": "https://docs.google.com/document/d/1_Bm25yDTggp-izv-zFgWQhclXLVSgy8xjrsBbjpqlpI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07803dfd760cf044d150dd"
+        },
+        {
+          "topic": "Backup Jobs and Restore Checks",
+          "keywords": "https://docs.google.com/document/d/1Lr6dRHtMzFpnDTCBmW0potbfXIur1lappWRgKDenXJk/edit",
+          "minilesson": "https://docs.google.com/document/d/14zlTmStRLTuUJCi56v3EMoyqFyhR2WomHNcoXxdjfyI/edit",
+          "questions": "https://docs.google.com/document/d/1vrc-Rz-pAhvxz-ANtyjBVVfhiJuzke_2YIv2vyZI4c4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078063987d6c31298b7e97"
+        },
+        {
+          "topic": "Server Service Testing and Performance Evaluation",
+          "keywords": "https://docs.google.com/document/d/1OtLhBwvvNXnvGGPgJbrKCC_GkiHMeADMgEX-HGzvgAI/edit",
+          "minilesson": "https://docs.google.com/document/d/1Ek0S_rVqKOuts64Yt5K6_q5bLwlqT0BNfN8pGKqQJAk/edit",
+          "questions": "https://docs.google.com/document/d/1J1I1MYJ_byUhDOEg4h2aQqrlUMdwFDtlwbjHcJ7rtQU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07808a0314b50e35e8fcd2"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Documentation, Database Operations and Desired State Automation",
+      "title_de": "Dokumentation, Datenbankbetrieb und Automatisierung des Soll-Zustands",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain why configuration and operating documentation is important and what it contains.",
+        "Students can explain an administration procedure to a colleague in clear, simple steps.",
+        "Students can describe the basics of large-scale database administration and automated configuration management with a desired state."
+      ],
+      "explanation": [
+        "Good documentation keeps a server environment under control. Configuration documentation describes how a system is built: IP addresses, roles, settings and dependencies. Operating documentation describes how to run it: how to restart a service, how to restore a backup and who to call in an emergency. A runbook is a step-by-step guide for a typical task or problem. A change log lists every change with date, reason and name. Outdated documentation is dangerous, so the admin updates it after every change.",
+        "Admins must also explain procedures to colleagues, customers and managers. Use short sentences and a clear order: first, next, then, finally. Name the goal at the start, give each step one action and say what the result should be. For managers, focus on the effect and the risk. For colleagues, add commands and details. When an admin leaves a project or a shift, a handover makes sure that the next person knows the status, open tasks and risks.",
+        "Large companies run databases with many users and a lot of data. A database administrator keeps them fast, available and safe. Replication copies data from a main database to one or more copies, so that the system keeps working if a server fails and reads can be shared. A database index works like the index of a book: it helps the database to find rows quickly. Admins also check slow queries, plan backups and watch disk space.",
+        "With many servers, manual changes lead to configuration drift. Tools like Ansible, Puppet and PowerShell DSC use a desired state: the admin writes down how the system should look, for example that a service is installed and running. The tool compares the real state with the desired state and corrects the difference. In Ansible, this description is a playbook, started with `ansible-playbook site.yml`. A good playbook is idempotent, which means that running it twice gives the same result and causes no extra changes.",
+        "Example: Sven is the lead administrator of a logistics company. He describes the database cluster, the baseline and the backup times in the documentation. A new colleague, Lisa, takes over the night shift. Sven gives her a handover with the runbook for a failed database server. Then he explains to the manager in two minutes why an Ansible playbook now keeps all web servers in the same state."
+      ],
+      "key_terms": [
+        {
+          "term": "runbook",
+          "de": "Runbook, Betriebshandbuch für eine Aufgabe",
+          "definition": "A runbook is a step-by-step guide for a typical operating task or problem.",
+          "example": "The runbook explains how to restart the database."
+        },
+        {
+          "term": "change log",
+          "de": "Änderungsprotokoll",
+          "definition": "A change log is a list of all changes with date, reason and author.",
+          "example": "Every patch is written in the change log."
+        },
+        {
+          "term": "handover",
+          "de": "Übergabe",
+          "definition": "A handover is the transfer of a task or system with all important information to another person.",
+          "example": "The handover includes the status of the open tickets."
+        },
+        {
+          "term": "replication",
+          "de": "Replikation",
+          "definition": "Replication copies data from one database to another database automatically.",
+          "example": "Replication keeps a second database server up to date."
+        },
+        {
+          "term": "database index",
+          "de": "Datenbankindex",
+          "definition": "A database index is a structure that helps the database to find rows quickly.",
+          "example": "A new index made the search ten times faster."
+        },
+        {
+          "term": "desired state",
+          "de": "Soll-Zustand",
+          "definition": "The desired state is the configuration that a system should have.",
+          "example": "The tool corrects every difference from the desired state."
+        },
+        {
+          "term": "playbook",
+          "de": "Playbook",
+          "definition": "A playbook is an Ansible file that describes the steps and the desired state for servers.",
+          "example": "The playbook installs Nginx on all web servers."
+        },
+        {
+          "term": "idempotent",
+          "de": "idempotent",
+          "definition": "An idempotent task gives the same result when it is run once or many times.",
+          "example": "The idempotent playbook changes nothing on the second run."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write a runbook",
+          "de": "ein Runbook schreiben"
+        },
+        {
+          "en": "update the documentation",
+          "de": "die Dokumentation aktualisieren"
+        },
+        {
+          "en": "record every change",
+          "de": "jede Änderung festhalten"
+        },
+        {
+          "en": "hand over the system",
+          "de": "das System übergeben"
+        },
+        {
+          "en": "explain each step clearly",
+          "de": "jeden Schritt klar erklären"
+        },
+        {
+          "en": "set up database replication",
+          "de": "die Datenbankreplikation einrichten"
+        },
+        {
+          "en": "create a database index",
+          "de": "einen Datenbankindex anlegen"
+        },
+        {
+          "en": "tune slow queries",
+          "de": "langsame Abfragen optimieren"
+        },
+        {
+          "en": "define the desired state",
+          "de": "den Soll-Zustand definieren"
+        },
+        {
+          "en": "run an Ansible playbook",
+          "de": "ein Ansible-Playbook ausführen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Sven hands over the night shift to his colleague Lisa and reports to manager Frau Weber.",
+        "lines": [
+          {
+            "speaker": "Sven",
+            "en": "Lisa, here is the handover. The runbook for the database server is in the wiki.",
+            "de": "Lisa, hier ist die Übergabe. Das Runbook für den Datenbankserver steht im Wiki."
+          },
+          {
+            "speaker": "Lisa",
+            "en": "What do I do if the main database fails?",
+            "de": "Was mache ich, wenn die Hauptdatenbank ausfällt?"
+          },
+          {
+            "speaker": "Sven",
+            "en": "Replication keeps a copy on the second server. The runbook shows how to switch to it.",
+            "de": "Die Replikation hält eine Kopie auf dem zweiten Server. Das Runbook zeigt, wie man dorthin umschaltet."
+          },
+          {
+            "speaker": "Lisa",
+            "en": "Did you write today's changes in the change log?",
+            "de": "Haben Sie die heutigen Änderungen im Änderungsprotokoll festgehalten?"
+          },
+          {
+            "speaker": "Sven",
+            "en": "Yes, and I updated the documentation. Frau Weber, may I give you a short report?",
+            "de": "Ja, und ich habe die Dokumentation aktualisiert. Frau Weber, darf ich Ihnen kurz berichten?"
+          },
+          {
+            "speaker": "Frau Weber",
+            "en": "Please do. What is the result of the new Ansible playbook?",
+            "de": "Bitte gern. Was ist das Ergebnis des neuen Ansible-Playbooks?"
+          },
+          {
+            "speaker": "Sven",
+            "en": "All web servers now have the same desired state, so configuration drift is gone.",
+            "de": "Alle Webserver haben jetzt denselben Soll-Zustand, also gibt es keine Konfigurationsabweichungen mehr."
+          },
+          {
+            "speaker": "Frau Weber",
+            "en": "Good. I recommend that we use it for the other servers too.",
+            "de": "Gut. Ich empfehle, es auch für die anderen Server zu verwenden."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I explain you the procedure step by step.",
+          "right": "I will explain the procedure to you step by step.",
+          "note_de": "Nach explain steht die Person mit to: explain something to somebody."
+        },
+        {
+          "wrong": "The documentation is not actual any more.",
+          "right": "The documentation is not up to date any more.",
+          "note_de": "Falscher Freund: aktuell heißt current oder up to date. Actual bedeutet tatsächlich."
+        },
+        {
+          "wrong": "He gave me an advice for the new database.",
+          "right": "He gave me some advice for the new database.",
+          "note_de": "Advice ist nicht zählbar. Man sagt some advice oder a piece of advice."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a runbook?",
+              "options": {
+                "A": "A list of all passwords of the administrators",
+                "B": "A tool that cools servers",
+                "C": "A type of backup tape",
+                "D": "A step-by-step guide for an operating task"
+              },
+              "answer": "D",
+              "why": "Runbooks help in normal work and in emergencies."
+            },
+            {
+              "q": "Why is outdated documentation dangerous?",
+              "options": {
+                "A": "It leads to wrong actions during problems",
+                "B": "It makes servers faster",
+                "C": "It deletes user accounts that are not in use",
+                "D": "It replaces backups"
+              },
+              "answer": "A",
+              "why": "People follow wrong steps if the document is wrong."
+            },
+            {
+              "q": "What does database replication do?",
+              "options": {
+                "A": "It prints reports",
+                "B": "It deletes old users",
+                "C": "It copies data to another database automatically",
+                "D": "It changes the server name"
+              },
+              "answer": "C",
+              "why": "A second database can take over if the first fails."
+            },
+            {
+              "q": "What does a database index help with?",
+              "options": {
+                "A": "Finding rows quickly",
+                "B": "Cooling the disks in the rack",
+                "C": "Sending alerts by email",
+                "D": "Creating Wi-Fi networks"
+              },
+              "answer": "A",
+              "why": "An index works like the index of a book."
+            },
+            {
+              "q": "What does an idempotent playbook do when it runs twice?",
+              "options": {
+                "A": "It deletes the second copy of every file on the disk",
+                "B": "It doubles the memory",
+                "C": "It shuts the server down",
+                "D": "It gives the same result without extra changes"
+              },
+              "answer": "D",
+              "why": "Idempotent tasks are safe to repeat."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "runbook",
+            "handover",
+            "replication",
+            "desired",
+            "change log",
+            "index",
+            "playbook"
+          ],
+          "items": [
+            {
+              "text": "The ___ shows the steps to restart the database.",
+              "answer": "runbook"
+            },
+            {
+              "text": "Every patch is recorded in the ___.",
+              "answer": "change log"
+            },
+            {
+              "text": "During the ___, Sven tells Lisa the status of all tasks.",
+              "answer": "handover"
+            },
+            {
+              "text": "The tool compares the real state with the ___ state.",
+              "answer": "desired"
+            },
+            {
+              "text": "An Ansible ___ describes how the servers should be configured.",
+              "answer": "playbook"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a clear procedure explanation in the correct order.",
+          "steps_in_order": [
+            "Name the goal of the procedure",
+            "Describe each step with one action",
+            "Say what the result should be",
+            "Mention risks and what to do if something fails",
+            "Ask if there are questions"
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Documentation is important because ...",
+            "example": "Documentation is important because a new colleague can find answers without asking."
+          },
+          {
+            "phrase": "In my opinion, automation with a desired state is useful because ...",
+            "example": "In my opinion, automation with a desired state is useful because all servers stay the same."
+          },
+          {
+            "phrase": "The advantage of replication is ..., but the disadvantage is ...",
+            "example": "The advantage of replication is availability, but the disadvantage is extra cost and work."
+          },
+          {
+            "phrase": "I recommend that we write a runbook for ... because ...",
+            "example": "I recommend that we write a runbook for the database restore because it is a critical task."
+          }
+        ],
+        "questions": [
+          "Why do many admins find documentation boring, and how could a team make it easier?",
+          "What are the advantages and disadvantages of tools like Ansible compared with manual administration?",
+          "How would someone explain a difficult procedure to a manager in two minutes?",
+          "What information is most important in a handover at the end of a shift?"
+        ]
+      },
+      "ai_followups": [
+        "What should a good runbook for a failed server contain?",
+        "What is the difference between Ansible, Puppet and PowerShell DSC?",
+        "How does an index make a database query faster, in simple words?"
+      ],
+      "recap": [
+        "Configuration and operating documentation, runbooks and change logs keep a server environment under control.",
+        "A clear explanation names the goal, uses simple steps and mentions the result and the risks.",
+        "Large databases use replication and indexes, and desired state tools like Ansible keep many servers consistent."
+      ],
+      "topics": [
+        "Configuration and Operating Documentation",
+        "Explaining Administration Procedures",
+        "Large-Scale Database Administration",
+        "Automated Configuration Management and Desired State"
+      ],
+      "summary_de": "Du lernst, wie Konfigurations- und Betriebsdokumentation aufgebaut ist, wie du Abläufe verständlich erklärst und übergibst, was bei großen Datenbanken wichtig ist und wie Werkzeuge wie Ansible einen Soll-Zustand durchsetzen. Ein typischer Stolperstein: Veraltete Dokumentation ist schlimmer als gar keine.",
+      "track_tasks": {
+        "FISI": "Report to a manager in two minutes how documentation and a handover keep a server environment safe.",
+        "FIAE": "Recommend to a team how a playbook and a database index can improve the deployment of an application."
+      },
+      "related": [
+        {
+          "topic": "Configuration and Operating Documentation",
+          "keywords": "https://docs.google.com/document/d/1Tmz9Cm0r4bl0ybr-qFX7X8gYYI2XxdFWgsg1vEGCzFU/edit",
+          "minilesson": "https://docs.google.com/document/d/1AD9tZmvwRdKuIbbB92giHyWfCUYNTxgwTf-eSIB4SDg/edit",
+          "questions": "https://docs.google.com/document/d/1p_i0M2GQKSvF-isqnAueBIXQKrN8zXrSF401asovRUI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b078389401a321fd27f5d56"
+        },
+        {
+          "topic": "Explaining Administration Procedures",
+          "keywords": "https://docs.google.com/document/d/1AUSMSaEYqhcVrwy_htg8aSzfEH_rfRyRU82RPEb_cIU/edit",
+          "minilesson": "https://docs.google.com/document/d/1e38XArEFzTUagIGV_3KUqMGdG8ZrRUQNHmNuhkiTRy8/edit",
+          "questions": "https://docs.google.com/document/d/1FBOyc11LP_yzK1i6Rzw3LgQRAvehwuTxUk9UGhroOiE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0783b0987d6c31298f2493"
+        },
+        {
+          "topic": "Large-Scale Database Administration",
+          "keywords": "https://docs.google.com/document/d/1FeaSHXRX0yDiiXcY70pn_DqYctSOwRlSPnFtsFGrYZw/edit",
+          "minilesson": "https://docs.google.com/document/d/1XUdCxQC2Sz7yw3NhLi_eqQ7BveAza_DAoaeF6TXVoMY/edit",
+          "questions": "https://docs.google.com/document/d/17rdzzmGd71uhyi5v4sHkuDtyMaE-DQ438-g9rHZqEyI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0783d6401a321fd27fa1e1"
+        },
+        {
+          "topic": "Automated Configuration Management and Desired State",
+          "keywords": "https://docs.google.com/document/d/1HtkhjpqOiaNNNo7kM_G9okWK2o9tuFkXGHmV0HXHTAc/edit",
+          "minilesson": "https://docs.google.com/document/d/17lrpQo8DsWl95xt39aEOgB3tyyrRBdYO-icWrEB4my4/edit",
+          "questions": "https://docs.google.com/document/d/1gjRI-edBu1VvyZkdFRyBwC4p3sl0dxn3LkOHiTxvZCU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0783fcbb6d6ca5fefb4326"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which RAID level survives the failure of two disks?",
+      "options": {
+        "A": "RAID 6",
+        "B": "RAID 0",
+        "C": "RAID 1",
+        "D": "RAID 5"
+      },
+      "answer": "A",
+      "why": "RAID 6 stores two sets of parity data."
+    },
+    {
+      "q": "What is the main difference between a NAS and a SAN?",
+      "options": {
+        "A": "A NAS is a virtual machine, and a SAN is a router with ports",
+        "B": "A NAS shares files, and a SAN gives block storage",
+        "C": "A NAS stores only emails and a SAN only photos",
+        "D": "A NAS needs no network and a SAN needs a printer"
+      },
+      "answer": "B",
+      "why": "A SAN delivers LUNs that servers see as local disks."
+    },
+    {
+      "q": "Why does an admin take a snapshot before a risky change?",
+      "options": {
+        "A": "To be able to go back to the earlier state",
+        "B": "To make the hypervisor cheaper",
+        "C": "To delete the old backups",
+        "D": "To change the host name"
+      },
+      "answer": "A",
+      "why": "A snapshot saves the VM state for a quick return."
+    },
+    {
+      "q": "What does a DHCP server do?",
+      "options": {
+        "A": "It scans all files for viruses and malware",
+        "B": "It stores the Active Directory database",
+        "C": "It translates names into addresses",
+        "D": "It gives IP addresses to clients"
+      },
+      "answer": "D",
+      "why": "DHCP assigns addresses with a lease."
+    },
+    {
+      "q": "What is the job of a domain controller?",
+      "options": {
+        "A": "It prints documents for the whole office and the guests",
+        "B": "It stores the AD database and checks logins",
+        "C": "It copies tape drives to the cloud",
+        "D": "It measures the room temperature"
+      },
+      "answer": "B",
+      "why": "Domain controllers authenticate users with Kerberos."
+    },
+    {
+      "q": "What does least privilege mean?",
+      "options": {
+        "A": "Every user gets full control of all shares",
+        "B": "Users get only the access that the job needs",
+        "C": "Only the manager may use a server in the data center",
+        "D": "Passwords are never changed"
+      },
+      "answer": "B",
+      "why": "This reduces damage if an account is misused."
+    },
+    {
+      "q": "What does a Docker volume do?",
+      "options": {
+        "A": "It makes the screen louder",
+        "B": "It starts a second hypervisor on the same host machine",
+        "C": "It keeps data after the container is removed",
+        "D": "It deletes the container image"
+      },
+      "answer": "C",
+      "why": "Volumes store data outside the container."
+    },
+    {
+      "q": "Why does a script need a try-catch block?",
+      "options": {
+        "A": "To add more users",
+        "B": "To make the script longer",
+        "C": "To hide the file names",
+        "D": "To handle errors safely"
+      },
+      "answer": "D",
+      "why": "The catch part reacts when an error happens."
+    },
+    {
+      "q": "What should an admin do before a server update?",
+      "options": {
+        "A": "Switch off the monitoring and the log files",
+        "B": "Remove the test environment",
+        "C": "Delete all old user accounts first",
+        "D": "Tell the users and make a snapshot or backup"
+      },
+      "answer": "D",
+      "why": "Preparation allows a rollback if the update fails."
+    },
+    {
+      "q": "What does an idempotent Ansible playbook do?",
+      "options": {
+        "A": "It gives the same result when it runs again",
+        "B": "It restarts every server twice",
+        "C": "It removes the desired state from all the servers",
+        "D": "It encrypts all documents"
+      },
+      "answer": "A",
+      "why": "Repeated runs make no extra changes."
+    }
+  ],
+  "final_task": {
+    "title": "Explain your server environment to a new colleague",
+    "situation": "A new colleague joins the IT team. In a two-minute talk, explain how the company server environment is built and kept safe.",
+    "points": [
+      "Name the main server roles and the storage that the company uses.",
+      "Explain how virtualization, Active Directory and permissions are organized.",
+      "Describe how scripts and scheduled jobs automate recurring tasks.",
+      "Explain how updates, monitoring and backups with restore tests protect the servers.",
+      "Say where the documentation is and what to do in an emergency."
+    ],
+    "starters": [
+      "First, I would like to explain how our servers are organized.",
+      "The most important part is ... because ...",
+      "To keep the servers safe, we ...",
+      "If there is a problem, please check the documentation and ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "server role",
+      "de": "Serverrolle"
+    },
+    {
+      "term": "workload",
+      "de": "Arbeitslast"
+    },
+    {
+      "term": "headroom",
+      "de": "Leistungsreserve"
+    },
+    {
+      "term": "RAID",
+      "de": "RAID"
+    },
+    {
+      "term": "parity",
+      "de": "Parität"
+    },
+    {
+      "term": "hot spare",
+      "de": "Hot-Spare-Platte"
+    },
+    {
+      "term": "NAS",
+      "de": "NAS"
+    },
+    {
+      "term": "SAN",
+      "de": "SAN"
+    },
+    {
+      "term": "LUN",
+      "de": "LUN"
+    },
+    {
+      "term": "hypervisor",
+      "de": "Hypervisor"
+    },
+    {
+      "term": "snapshot",
+      "de": "Snapshot"
+    },
+    {
+      "term": "configuration baseline",
+      "de": "Konfigurationsbasis"
+    },
+    {
+      "term": "DHCP lease",
+      "de": "DHCP-Lease"
+    },
+    {
+      "term": "domain controller",
+      "de": "Domänencontroller"
+    },
+    {
+      "term": "organizational unit",
+      "de": "Organisationseinheit"
+    },
+    {
+      "term": "Kerberos",
+      "de": "Kerberos"
+    },
+    {
+      "term": "Group Policy Object",
+      "de": "Gruppenrichtlinienobjekt"
+    },
+    {
+      "term": "least privilege",
+      "de": "Prinzip der minimalen Rechte"
+    },
+    {
+      "term": "reverse proxy",
+      "de": "Reverse-Proxy"
+    },
+    {
+      "term": "container image",
+      "de": "Container-Image"
+    },
+    {
+      "term": "cmdlet",
+      "de": "Cmdlet"
+    },
+    {
+      "term": "exit code",
+      "de": "Exit-Code"
+    },
+    {
+      "term": "cron job",
+      "de": "Cron-Job"
+    },
+    {
+      "term": "dry run",
+      "de": "Probelauf"
+    },
+    {
+      "term": "maintenance window",
+      "de": "Wartungsfenster"
+    },
+    {
+      "term": "retention period",
+      "de": "Aufbewahrungsfrist"
+    },
+    {
+      "term": "restore test",
+      "de": "Wiederherstellungstest"
+    },
+    {
+      "term": "bottleneck",
+      "de": "Engpass"
+    },
+    {
+      "term": "runbook",
+      "de": "Runbook"
+    },
+    {
+      "term": "desired state",
+      "de": "Soll-Zustand"
+    }
+  ],
+  "links": [
+    {
+      "title": "Microsoft Learn: Windows Server documentation",
+      "url": "https://learn.microsoft.com/",
+      "note": "Official documentation for Windows Server, Active Directory and PowerShell. Search for Windows Server."
+    },
+    {
+      "title": "Docker Docs",
+      "url": "https://docs.docker.com/",
+      "note": "Official Docker documentation for containers, images and volumes."
+    },
+    {
+      "title": "Ansible Documentation",
+      "url": "https://docs.ansible.com/",
+      "note": "Official documentation for playbooks and desired state automation."
+    }
+  ],
+  "next_topics": [
+    "Infrastructure as Code with Terraform",
+    "Kubernetes basics for administrators",
+    "Disaster recovery planning and high availability"
+  ]
+}

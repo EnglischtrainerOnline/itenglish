@@ -1,0 +1,3034 @@
+{
+ "format": "itenglish-course-v2",
+ "id": "zq-py",
+ "topic": "Python Basics",
+ "topic_de": "Python-Grundlagen",
+ "lernfeld": "ZQ-PY",
+ "level": "A2-B1",
+ "license": "CC BY-NC 4.0",
+ "author": "Englischtrainer Online",
+ "intro": {
+  "summary": "This course introduces the basics of Python for beginners without programming experience. Students learn syntax, data types, operators, conditions, loops, collections, functions, strings, input and output, error handling and modules. Each lesson combines technical vocabulary with practical speaking tasks from the IT workplace.",
+  "goals": [
+   "Explain basic Python code in simple English.",
+   "Use the technical vocabulary of programming correctly.",
+   "Read and write short scripts with variables, loops, functions and error handling.",
+   "Describe and recommend packages and tools to colleagues."
+  ],
+  "minutes": 102
+ },
+ "lessons": [
+  {
+   "id": "L1",
+   "title": "Python Syntax, Variables and Data Types",
+   "title_de": "Python-Syntax, Variablen und Datentypen",
+   "minutes": 12,
+   "objectives": [
+    "Students can explain what Python is and what a Python script does.",
+    "Students can write simple lines of code with correct indentation and comments.",
+    "Students can create variables and name the basic data types int, float, str and bool."
+   ],
+   "explanation": [
+    "Python is a popular programming language. People use it for automation, web applications, data analysis and many other tasks. It is easy to read, so it is a good first language for beginners. You write your instructions in a text file, a so-called script. A program called the interpreter reads the script line by line and runs it.",
+    "Every language has rules for how code must look. These rules are the syntax. In Python, indentation is very important: the spaces at the start of a line show which lines belong together. Most people use four spaces for each level. A line with a hash sign (#) is a comment. Python ignores comments, but they help other people understand your code.",
+    "A variable is a name for a value that the program remembers. You create it with the equals sign: `server_name = \"web01\"`. Here, `=` does not mean \"is equal to\". It means \"store the value on the right under the name on the left\". Good names are short and clear, for example `disk_usage`. Names cannot start with a number and cannot contain spaces.",
+    "Every value has a data type. The four basic types are `int` (whole numbers like 42), `float` (numbers with a decimal point like 3.5), `str` (text in quotation marks like \"web01\") and `bool` (only `True` or `False`). The function `type()` shows the type of a value, for example `type(3.5)` returns `float`. Python uses a point, not a comma, for decimals.",
+    "Example from work: Sam is a junior system administrator. He wants to save the name of a server and its free disk space. He writes `server_name = \"web01\"` and `free_gb = 120.5`, and then he adds a comment line above them. Now every colleague can see what the two variables mean."
+   ],
+   "key_terms": [
+    {
+     "term": "syntax",
+     "de": "die Syntax",
+     "definition": "The set of rules that describes how correct code is written.",
+     "example": "If you forget a quotation mark, you break the syntax of the line."
+    },
+    {
+     "term": "indentation",
+     "de": "die Einrückung",
+     "definition": "The spaces at the start of a line that show which lines belong together.",
+     "example": "In Python, the indentation of a line is part of the syntax."
+    },
+    {
+     "term": "variable",
+     "de": "die Variable",
+     "definition": "A name that stores a value so the program can use it later.",
+     "example": "The variable `user_count` stores the number of logged-in users."
+    },
+    {
+     "term": "data type",
+     "de": "der Datentyp",
+     "definition": "The kind of value, for example a whole number, a decimal number or text.",
+     "example": "The data type of 42 is `int`."
+    },
+    {
+     "term": "integer",
+     "de": "die Ganzzahl",
+     "definition": "A whole number without a decimal point, called `int` in Python.",
+     "example": "The number of printers in the office is an integer."
+    },
+    {
+     "term": "float",
+     "de": "die Gleitkommazahl",
+     "definition": "A number with a decimal point, called `float` in Python.",
+     "example": "The value 99.9 is a float, not an integer."
+    },
+    {
+     "term": "boolean",
+     "de": "der Wahrheitswert (Boolean)",
+     "definition": "A value that is either `True` or `False`.",
+     "example": "The boolean `is_online = True` shows that the server is available."
+    },
+    {
+     "term": "comment",
+     "de": "der Kommentar",
+     "definition": "A note in the code that starts with # and is ignored by Python.",
+     "example": "Please add a comment that explains this variable."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "write a Python script",
+     "de": "ein Python-Skript schreiben"
+    },
+    {
+     "en": "run a Python program",
+     "de": "ein Python-Programm ausführen"
+    },
+    {
+     "en": "create a new variable",
+     "de": "eine neue Variable anlegen"
+    },
+    {
+     "en": "assign a value",
+     "de": "einen Wert zuweisen"
+    },
+    {
+     "en": "indent the code block",
+     "de": "den Codeblock einrücken"
+    },
+    {
+     "en": "add a comment line",
+     "de": "eine Kommentarzeile hinzufügen"
+    },
+    {
+     "en": "check the data type",
+     "de": "den Datentyp prüfen"
+    },
+    {
+     "en": "convert text to a number",
+     "de": "Text in eine Zahl umwandeln"
+    },
+    {
+     "en": "follow the syntax rules",
+     "de": "die Syntaxregeln befolgen"
+    },
+    {
+     "en": "store the server name",
+     "de": "den Servernamen speichern"
+    }
+   ],
+   "dialogue": {
+    "setting": "Sam, a junior administrator, asks the developer Maria for help with his first Python script.",
+    "lines": [
+     {
+      "speaker": "Sam",
+      "en": "Maria, I wrote my first script, but Python shows an error in line 3.",
+      "de": "Maria, ich habe mein erstes Skript geschrieben, aber Python zeigt in Zeile 3 einen Fehler an."
+     },
+     {
+      "speaker": "Maria",
+      "en": "Let me look. The line under the `if` is not indented. Python needs four spaces there.",
+      "de": "Ich schaue nach. Die Zeile unter dem `if` ist nicht eingerückt. Python braucht dort vier Leerzeichen."
+     },
+     {
+      "speaker": "Sam",
+      "en": "I see. And what is a good name for the variable with the disk space?",
+      "de": "Ich verstehe. Und was ist ein guter Name für die Variable mit dem Speicherplatz?"
+     },
+     {
+      "speaker": "Maria",
+      "en": "Use something clear, like `free_gb`. Avoid names with spaces or a number at the start.",
+      "de": "Nehmen Sie etwas Klares, zum Beispiel `free_gb`. Vermeiden Sie Namen mit Leerzeichen oder einer Zahl am Anfang."
+     },
+     {
+      "speaker": "Sam",
+      "en": "The value is 120.5. Is that an integer?",
+      "de": "Der Wert ist 120.5. Ist das eine Ganzzahl?"
+     },
+     {
+      "speaker": "Maria",
+      "en": "No, it has a decimal point, so it is a float. You can check it with `type(free_gb)`.",
+      "de": "Nein, er hat einen Dezimalpunkt, also ist es ein Float. Sie können das mit `type(free_gb)` prüfen."
+     },
+     {
+      "speaker": "Sam",
+      "en": "Thanks. Should I also add a comment?",
+      "de": "Danke. Soll ich auch einen Kommentar hinzufügen?"
+     },
+     {
+      "speaker": "Maria",
+      "en": "Yes, always. A short comment helps the next person who reads your code.",
+      "de": "Ja, immer. Ein kurzer Kommentar hilft der nächsten Person, die Ihren Code liest."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "Python makes an error in line 3.",
+     "right": "Python shows an error in line 3.",
+     "note_de": "Im Deutschen \"macht\" man Fehler. Ein Programm macht aber keinen Fehler, es zeigt oder meldet einen (shows / raises an error)."
+    },
+    {
+     "wrong": "The price is 9,99 euros, so I write price = 9,99.",
+     "right": "The price is 9.99 euros, so I write price = 9.99.",
+     "note_de": "Im Englischen und in Python steht vor den Nachkommastellen ein Punkt, kein Komma."
+    },
+    {
+     "wrong": "I write a comment with a hashtag.",
+     "right": "I write a comment with a hash sign (#).",
+     "note_de": "\"Hashtag\" ist der Begriff für Social Media. Das Zeichen # heißt in der Programmierung hash sign (oder number sign)."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does Python use to show which lines belong together?",
+       "options": {
+        "A": "Curly brackets around each group of lines",
+        "B": "Indentation at the start of the lines",
+        "C": "A semicolon at the end of every line",
+        "D": "The word end after the last line"
+       },
+       "answer": "B",
+       "why": "Python uses indentation, not brackets or end words."
+      },
+      {
+       "q": "Which line stores the text \"web01\" in a variable?",
+       "options": {
+        "A": "`server = \"web01\"`",
+        "B": "`\"web01\" = server`",
+        "C": "`server == \"web01\"`",
+        "D": "`server -> \"web01\"`"
+       },
+       "answer": "A",
+       "why": "The name goes on the left of =, the value on the right."
+      },
+      {
+       "q": "Why does `free_gb = 120.5` create a float?",
+       "options": {
+        "A": "The name ends with the letters gb.",
+        "B": "The value is larger than one hundred.",
+        "C": "The value is written without quotes.",
+        "D": "The value contains a decimal point."
+       },
+       "answer": "D",
+       "why": "A number with a decimal point is a float."
+      },
+      {
+       "q": "What does the function `type()` do?",
+       "options": {
+        "A": "It changes the type of a variable permanently.",
+        "B": "It writes text on the screen.",
+        "C": "It shows the data type of a value.",
+        "D": "It deletes a variable from memory."
+       },
+       "answer": "C",
+       "why": "`type()` returns the data type, for example `int`."
+      },
+      {
+       "q": "Which variable name is correct in Python?",
+       "options": {
+        "A": "`2nd_server`",
+        "B": "`free gb`",
+        "C": "`disk-space-gb`",
+        "D": "`disk_space`"
+       },
+       "answer": "D",
+       "why": "Names may contain letters, numbers and underscores, but cannot start with a number."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete each sentence with a word from the box. Two words are extra.",
+     "bank": [
+      "syntax",
+      "indentation",
+      "comment",
+      "variable",
+      "boolean",
+      "integer",
+      "float"
+     ],
+     "items": [
+      {
+       "text": "A ___ starts with # and Python ignores it.",
+       "answer": "comment"
+      },
+      {
+       "text": "The spaces at the start of a line are called ___.",
+       "answer": "indentation"
+      },
+      {
+       "text": "A ___ stores a value under a name.",
+       "answer": "variable"
+      },
+      {
+       "text": "The value 42 is an ___.",
+       "answer": "integer"
+      },
+      {
+       "text": "A ___ can only be True or False.",
+       "answer": "boolean"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "Python reads the script with a program called the interpreter.",
+       "answer": true,
+       "why": "The interpreter reads and runs the code line by line."
+      },
+      {
+       "text": "In Python, the equals sign = checks if two values are the same.",
+       "answer": false,
+       "why": "A single = stores a value. Two equals signs == compare values."
+      },
+      {
+       "text": "The value `\"42\"` in quotation marks is a str, not an int.",
+       "answer": true,
+       "why": "Everything inside quotation marks is text."
+      },
+      {
+       "text": "A variable name can start with a number.",
+       "answer": false,
+       "why": "Names must start with a letter or an underscore."
+      },
+      {
+       "text": "Python uses a comma as the decimal separator.",
+       "answer": false,
+       "why": "Python uses a point, for example 3.5."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "Python is a scripting language, so it reads the code line by line.",
+      "example": "Python reads the code line by line, so you can test small parts quickly."
+     },
+     {
+      "phrase": "In my opinion, four spaces are the best choice for indentation.",
+      "example": "In my opinion, four spaces are the best choice because the code stays easy to read."
+     },
+     {
+      "phrase": "One advantage of variables is that you can change a value in one place.",
+      "example": "One advantage of variables is that you can change a value in one place. One disadvantage is that bad names make code hard to read."
+     },
+     {
+      "phrase": "I recommend writing a short comment above difficult lines.",
+      "example": "I recommend writing a short comment above difficult lines, so your colleagues understand them."
+     }
+    ],
+    "questions": [
+     "Why might Python use indentation instead of brackets?",
+     "Is it better for a beginner to write many comments or only a few?",
+     "What are the advantages and disadvantages of very short variable names like x?",
+     "In a help desk team, who could use a simple Python script, and for what task?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between an int and a float?",
+    "Why does Python give an error when the indentation is wrong?",
+    "How can someone choose good variable names?"
+   ],
+   "recap": [
+    "Python is an easy language that runs scripts with an interpreter.",
+    "Syntax rules, especially indentation, must be correct.",
+    "A variable stores a value, and each value has a data type such as int, float, str or bool."
+   ],
+   "topics": [
+    "Python Syntax, Variables and Data Types"
+   ],
+   "summary_de": "Python ist eine leicht lesbare Sprache, deren Skripte ein Interpreter ausführt. Variablen speichern Werte mit einem Datentyp wie int, float, str oder bool. Ein typischer Stolperstein ist die Einrückung: Sie ist in Python Teil der Syntax.",
+   "track_tasks": {
+    "FISI": "Write a short script that stores a server name and its free disk space in two variables and explain the data types.",
+    "FIAE": "Explain to a new colleague why indentation and comments are important when several developers work on the same code."
+   },
+   "related": [
+    {
+     "topic": "Python Syntax, Variables and Data Types",
+     "keywords": "https://docs.google.com/document/d/1-GbCbdOXCQyZd8jy3twR4GRiIPzguO-XTYIjzxDoi-8/edit",
+     "minilesson": "https://docs.google.com/document/d/11svNtf4EDZeN7l_BbtrprsNrbX9vqm-9G-AAwIYT9LY/edit",
+     "questions": "https://docs.google.com/document/d/1YezSZnESVaqY8ka4aMFKmceSv9L7wls7wlremRdDItg/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b8d90314b50e35276ed0"
+    }
+   ]
+  },
+  {
+   "id": "L2",
+   "title": "Operators and Expressions",
+   "title_de": "Operatoren und Ausdrücke",
+   "minutes": 12,
+   "objectives": [
+    "Students can use arithmetic operators to calculate values in Python.",
+    "Students can compare values and combine conditions with comparison and logical operators.",
+    "Students can predict the result of a simple expression by applying the order of operations."
+   ],
+   "explanation": [
+    "An operator is a symbol that does something with values. The values are called operands. In `5 + 3`, the plus sign is the operator and 5 and 3 are the operands. An expression is a piece of code that Python can calculate and that gives a result. So `5 + 3` is an expression, and its result is 8.",
+    "The arithmetic operators are `+`, `-`, `*` and `/`. Be careful: `/` always gives a float, so `10 / 2` is 5.0. For a whole-number result, use floor division `//`: `7 // 2` is 3. The modulo operator `%` gives the remainder: `7 % 2` is 1. The operator `**` means power, so `3 ** 2` is 9. A short form is `x += 1`, which means \"add 1 to x\".",
+    "Comparison operators compare two values and return a boolean: `==` (equal), `!=` (not equal), `<`, `>`, `<=` and `>=`. Remember: one equals sign stores a value, two equals signs compare values. Logical operators connect several results: `and` is True only if both sides are True, `or` is True if at least one side is True, and `not` turns True into False.",
+    "Python follows the usual order of operations. Power comes first, then multiplication and division, then addition and subtraction. So `2 + 3 * 4` is 14, not 20. If you want a different order, use parentheses: `(2 + 3) * 4` is 20. Parentheses also make long expressions easier to read.",
+    "Example from work: Priya works at the help desk. A server has 500 GB of storage and 450 GB are used. She writes `usage = used / total * 100` and gets 90.0. Then she tests `usage > 85 and online` to find out if she must send a warning."
+   ],
+   "key_terms": [
+    {
+     "term": "operator",
+     "de": "der Operator",
+     "definition": "A symbol that performs an action on one or more values.",
+     "example": "The plus sign is the operator in the expression `a + b`."
+    },
+    {
+     "term": "operand",
+     "de": "der Operand",
+     "definition": "A value that an operator works with.",
+     "example": "In `10 - 4`, the numbers 10 and 4 are the operands."
+    },
+    {
+     "term": "expression",
+     "de": "der Ausdruck",
+     "definition": "A piece of code that Python calculates to get a value.",
+     "example": "`total / 2` is an expression that returns half of the total."
+    },
+    {
+     "term": "modulo",
+     "de": "der Modulo-Operator (Rest)",
+     "definition": "The operator `%` that returns the remainder of a division.",
+     "example": "Use modulo to check if a number is even."
+    },
+    {
+     "term": "floor division",
+     "de": "die ganzzahlige Division",
+     "definition": "The operator `//` that divides and cuts off the decimal part.",
+     "example": "With floor division, `9 // 2` returns 4."
+    },
+    {
+     "term": "comparison operator",
+     "de": "der Vergleichsoperator",
+     "definition": "An operator that compares two values and returns True or False.",
+     "example": "The comparison operator `>=` checks if a value is at least as big as another."
+    },
+    {
+     "term": "logical operator",
+     "de": "der logische Operator",
+     "definition": "An operator such as `and`, `or` or `not` that connects boolean values.",
+     "example": "The logical operator `and` needs two true conditions."
+    },
+    {
+     "term": "precedence",
+     "de": "die Rangfolge (Operatorrangfolge)",
+     "definition": "The order in which Python calculates the parts of an expression.",
+     "example": "Multiplication has a higher precedence than addition."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "calculate the disk usage",
+     "de": "den Speicherverbrauch berechnen"
+    },
+    {
+     "en": "divide two numbers",
+     "de": "zwei Zahlen dividieren"
+    },
+    {
+     "en": "compare two values",
+     "de": "zwei Werte vergleichen"
+    },
+    {
+     "en": "combine two conditions",
+     "de": "zwei Bedingungen verknüpfen"
+    },
+    {
+     "en": "use the modulo operator",
+     "de": "den Modulo-Operator verwenden"
+    },
+    {
+     "en": "square a number",
+     "de": "eine Zahl quadrieren"
+    },
+    {
+     "en": "round the result",
+     "de": "das Ergebnis runden"
+    },
+    {
+     "en": "increase a counter by one",
+     "de": "einen Zähler um eins erhöhen"
+    },
+    {
+     "en": "evaluate an expression",
+     "de": "einen Ausdruck auswerten"
+    },
+    {
+     "en": "use brackets to group",
+     "de": "Klammern zum Gruppieren verwenden"
+    }
+   ],
+   "dialogue": {
+    "setting": "Priya from the help desk asks the developer Tom how to calculate the disk usage of a server.",
+    "lines": [
+     {
+      "speaker": "Priya",
+      "en": "Tom, the server has 500 GB and 450 GB are used. How do I get the percentage?",
+      "de": "Tom, der Server hat 500 GB und 450 GB sind belegt. Wie bekomme ich den Prozentsatz?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "Divide the used space by the total space and multiply by 100. That is `used / total * 100`.",
+      "de": "Teilen Sie den belegten Speicher durch den Gesamtspeicher und multiplizieren Sie mit 100. Das ist `used / total * 100`."
+     },
+     {
+      "speaker": "Priya",
+      "en": "I get 90.0. Why is there a decimal point?",
+      "de": "Ich bekomme 90.0. Warum steht da ein Dezimalpunkt?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "The operator `/` always returns a float. You can use `//` if you want a whole number.",
+      "de": "Der Operator `/` liefert immer einen Float. Sie können `//` verwenden, wenn Sie eine ganze Zahl möchten."
+     },
+     {
+      "speaker": "Priya",
+      "en": "Now I want a warning if usage is over 85 and the server is online.",
+      "de": "Jetzt möchte ich eine Warnung, wenn die Auslastung über 85 liegt und der Server online ist."
+     },
+     {
+      "speaker": "Tom",
+      "en": "Then write `usage > 85 and online`. Both parts must be True.",
+      "de": "Dann schreiben Sie `usage > 85 and online`. Beide Teile müssen True sein."
+     },
+     {
+      "speaker": "Priya",
+      "en": "And if the order of a calculation is unclear?",
+      "de": "Und wenn die Reihenfolge einer Berechnung unklar ist?"
+     },
+     {
+      "speaker": "Tom",
+      "en": "Use parentheses. They make the order clear for everyone.",
+      "de": "Verwenden Sie Klammern. Sie machen die Reihenfolge für alle klar."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The rest of 10 divided by 3 is 1.",
+     "right": "The remainder of 10 divided by 3 is 1.",
+     "note_de": "\"Rest\" ist hier kein englisches Wort für den Divisionsrest. Es heißt remainder. Rest bedeutet Ruhe oder Pause."
+    },
+    {
+     "wrong": "The comparison returns wrong.",
+     "right": "The comparison returns False.",
+     "note_de": "Im Deutschen sagt man \"falsch\", im Englischen heißt der Wahrheitswert False. Wrong bedeutet \"nicht richtig\", nicht den Wert False."
+    },
+    {
+     "wrong": "Put the calculation in round clamps.",
+     "right": "Put the calculation in parentheses.",
+     "note_de": "\"Klammer\" wird nicht mit clamp übersetzt. Runde Klammern heißen im amerikanischen Englisch parentheses."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does `7 % 3` return?",
+       "options": {
+        "A": "The sum of both numbers, which is 10",
+        "B": "The quotient as a decimal, which is 2.33",
+        "C": "The remainder, which is 1",
+        "D": "The power of both numbers, which is 343"
+       },
+       "answer": "C",
+       "why": "Modulo returns the remainder: 7 divided by 3 is 2 with remainder 1."
+      },
+      {
+       "q": "Which expression is True only if usage is over 90 and the server is online?",
+       "options": {
+        "A": "`usage > 90 and online`",
+        "B": "`usage > 90 or online == True`",
+        "C": "`usage = 90 and online`",
+        "D": "`usage > 90 not online`"
+       },
+       "answer": "A",
+       "why": "`and` needs both sides to be True. A single = is not a comparison."
+      },
+      {
+       "q": "What does `x += 1` do?",
+       "options": {
+        "A": "It compares x with the number 1 and shows the result.",
+        "B": "It adds 1 to x and stores the new value in x.",
+        "C": "It writes the text x plus one on the screen.",
+        "D": "It deletes the value 1 from the variable x."
+       },
+       "answer": "B",
+       "why": "`+=` is a short form for `x = x + 1`."
+      },
+      {
+       "q": "Which part of `2 + 3 * 4` does Python calculate first?",
+       "options": {
+        "A": "The addition 2 + 3, because it stands first on the left side of the line",
+        "B": "The multiplication 3 * 4, because it has higher precedence",
+        "C": "The whole line from right to left",
+        "D": "The addition and multiplication at the same time"
+       },
+       "answer": "B",
+       "why": "Multiplication comes before addition, so the result is 14."
+      },
+      {
+       "q": "Which operator checks that two values are different?",
+       "options": {
+        "A": "The operator `==` for equal values",
+        "B": "The operator `>=`",
+        "C": "The operator `//`",
+        "D": "The operator `!=`"
+       },
+       "answer": "D",
+       "why": "`!=` means \"not equal\"."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each operator with its meaning.",
+     "pairs": [
+      {
+       "left": "`//`",
+       "right": "floor division with a whole-number result"
+      },
+      {
+       "left": "`%`",
+       "right": "remainder of a division"
+      },
+      {
+       "left": "`**`",
+       "right": "raising a number to a power"
+      },
+      {
+       "left": "`!=`",
+       "right": "check that two values are different"
+      },
+      {
+       "left": "`==`",
+       "right": "check that two values are equal"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "The expression `10 / 2` returns the integer 5.",
+       "answer": false,
+       "why": "The operator `/` always returns a float, so the result is 5.0."
+      },
+      {
+       "text": "In `8 - 3`, the numbers 8 and 3 are the operands.",
+       "answer": true,
+       "why": "Operands are the values that an operator works with."
+      },
+      {
+       "text": "The logical operator `or` is True if at least one side is True.",
+       "answer": true,
+       "why": "`or` needs only one True side."
+      },
+      {
+       "text": "The expression `(2 + 3) * 4` returns 14.",
+       "answer": false,
+       "why": "The parentheses are calculated first, so the result is 20."
+      },
+      {
+       "text": "The operator `not` turns True into False.",
+       "answer": true,
+       "why": "`not` reverses a boolean value."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "In this expression, the operator is used to calculate the total.",
+      "example": "In this expression, the operator `*` is used to calculate the total price."
+     },
+     {
+      "phrase": "In my opinion, parentheses make an expression clearer.",
+      "example": "In my opinion, parentheses make an expression clearer, even when they are not necessary."
+     },
+     {
+      "phrase": "One advantage of short forms like `+=` is that the code is shorter.",
+      "example": "One advantage of short forms like `+=` is that the code is shorter. One disadvantage is that beginners may find them confusing."
+     },
+     {
+      "phrase": "I suggest using modulo for tasks that repeat every few steps.",
+      "example": "I suggest using modulo to check if a number is even or odd."
+     }
+    ],
+    "questions": [
+     "Is it better to write long expressions in one line or to split them into steps?",
+     "What are the advantages and disadvantages of using parentheses everywhere?",
+     "In which workplace situation can the modulo operator help someone?",
+     "Why is it dangerous when a beginner mixes up = and ==?"
+    ]
+   },
+   "ai_followups": [
+    "Why does 10 / 2 give 5.0 and not 5?",
+    "How can someone remember the order of operations?",
+    "When do developers use the modulo operator?"
+   ],
+   "recap": [
+    "Operators work with operands, and an expression gives a result.",
+    "Comparison operators return True or False, and logical operators connect them.",
+    "Precedence decides the order of calculation, and parentheses can change it."
+   ],
+   "topics": [
+    "Operators and Expressions"
+   ],
+   "summary_de": "Operatoren verarbeiten Operanden, und ein Ausdruck liefert ein Ergebnis. Vergleichsoperatoren geben True oder False zurück, logische Operatoren verknüpfen mehrere Bedingungen. Ein typischer Stolperstein ist die Verwechslung von = (Zuweisung) und == (Vergleich).",
+   "track_tasks": {
+    "FISI": "Explain how to calculate the free disk space of a server in percent and how to test if it is below ten percent.",
+    "FIAE": "Describe an expression that checks if a user is an adult and has a valid account, and explain the operators you use."
+   },
+   "related": [
+    {
+     "topic": "Operators and Expressions",
+     "keywords": "https://docs.google.com/document/d/14VZeLppzwjuj8PL6W-_CYJK3EayUiWxE9juvDx4EmJ8/edit",
+     "minilesson": "https://docs.google.com/document/d/1vgs6eFAbuCzsoTL7MFXg8PSuKGhAtmyCjETX9LqH4nI/edit",
+     "questions": "https://docs.google.com/document/d/1uUVykapI-ckyo8Vq2AGIOnZyEXAEqyVbR2DRxYCXp4w/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b900bb6d6ca5fe355a35"
+    }
+   ]
+  },
+  {
+   "id": "L3",
+   "title": "Conditions and Loops",
+   "title_de": "Bedingungen und Schleifen",
+   "minutes": 13,
+   "objectives": [
+    "Students can write if, elif and else statements that react to different cases.",
+    "Students can use for and while loops to repeat a task.",
+    "Students can stop or skip a loop with break and continue and avoid an infinite loop."
+   ],
+   "explanation": [
+    "A program often has to decide something. For this, Python uses an if statement. It tests a condition, which is an expression that is True or False. If the condition is True, Python runs the indented block below it. With `else`, you define what happens if the condition is False. With `elif` (short for \"else if\"), you test another condition. Python checks the cases from top to bottom and runs only the first block that fits.",
+    "A loop repeats code. A for loop goes through a series of values, for example every item of a list. The function `range(5)` creates the numbers 0, 1, 2, 3 and 4, so `for i in range(5):` runs five times. Each run of the loop body is one iteration. Note that `range(5)` starts at 0 and does not include 5.",
+    "A while loop repeats code as long as a condition is True. Here you must make sure that the condition becomes False at some point. For example, you can increase a counter with `count += 1` in every iteration. If the condition never becomes False, you get an infinite loop, and the program does not stop. In that case, you can stop it with Ctrl+C.",
+    "Two keywords control a loop from inside. `break` ends the loop immediately. `continue` skips the rest of the current iteration and starts the next one. Both are often used together with an if statement.",
+    "Example from work: Omar is a system administrator. He has a list of servers and wants to check each one. He writes a for loop over the list. Inside the loop, an if statement tests if the server answers. If it does not answer, the script prints a warning. Without a loop, Omar would have to write the same lines again and again."
+   ],
+   "key_terms": [
+    {
+     "term": "condition",
+     "de": "die Bedingung",
+     "definition": "An expression that is either True or False and controls what happens next.",
+     "example": "The condition `age >= 18` is True for an adult."
+    },
+    {
+     "term": "if statement",
+     "de": "die if-Anweisung",
+     "definition": "A statement that runs a block of code only if a condition is True.",
+     "example": "The if statement sends a warning when the disk is almost full."
+    },
+    {
+     "term": "loop",
+     "de": "die Schleife",
+     "definition": "A structure that repeats a block of code.",
+     "example": "A loop checks every server in the list."
+    },
+    {
+     "term": "iteration",
+     "de": "der Schleifendurchlauf (Iteration)",
+     "definition": "One single run of the code inside a loop.",
+     "example": "After the third iteration, the counter is 3."
+    },
+    {
+     "term": "for loop",
+     "de": "die for-Schleife",
+     "definition": "A loop that goes through the items of a sequence one by one.",
+     "example": "A for loop can print the name of each user."
+    },
+    {
+     "term": "while loop",
+     "de": "die while-Schleife",
+     "definition": "A loop that repeats as long as its condition is True.",
+     "example": "The while loop ends when the counter reaches ten."
+    },
+    {
+     "term": "infinite loop",
+     "de": "die Endlosschleife",
+     "definition": "A loop that never ends because its condition stays True.",
+     "example": "A missing `count += 1` can cause an infinite loop."
+    },
+    {
+     "term": "break statement",
+     "de": "die break-Anweisung",
+     "definition": "A statement that ends a loop immediately.",
+     "example": "The break statement stops the search after the first match."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "check a condition",
+     "de": "eine Bedingung prüfen"
+    },
+    {
+     "en": "execute a code block",
+     "de": "einen Codeblock ausführen"
+    },
+    {
+     "en": "loop through a list",
+     "de": "eine Liste durchlaufen"
+    },
+    {
+     "en": "repeat a task ten times",
+     "de": "eine Aufgabe zehnmal wiederholen"
+    },
+    {
+     "en": "stop the loop early",
+     "de": "die Schleife vorzeitig beenden"
+    },
+    {
+     "en": "skip the current item",
+     "de": "das aktuelle Element überspringen"
+    },
+    {
+     "en": "count from one to ten",
+     "de": "von eins bis zehn zählen"
+    },
+    {
+     "en": "avoid an infinite loop",
+     "de": "eine Endlosschleife vermeiden"
+    },
+    {
+     "en": "handle the else case",
+     "de": "den else-Fall behandeln"
+    },
+    {
+     "en": "test several cases in order",
+     "de": "mehrere Fälle der Reihe nach testen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Lena, a trainee, asks the administrator Omar how to check many servers in one script.",
+    "lines": [
+     {
+      "speaker": "Lena",
+      "en": "Omar, I have a list of twenty servers. Do I have to write twenty lines?",
+      "de": "Omar, ich habe eine Liste mit zwanzig Servern. Muss ich zwanzig Zeilen schreiben?"
+     },
+     {
+      "speaker": "Omar",
+      "en": "No. Use a for loop. It goes through the list and runs the same code for each server.",
+      "de": "Nein. Verwenden Sie eine for-Schleife. Sie geht die Liste durch und führt für jeden Server denselben Code aus."
+     },
+     {
+      "speaker": "Lena",
+      "en": "And how do I react if a server does not answer?",
+      "de": "Und wie reagiere ich, wenn ein Server nicht antwortet?"
+     },
+     {
+      "speaker": "Omar",
+      "en": "Inside the loop, add an if statement. If the server is down, print a warning. Otherwise, use `else`.",
+      "de": "Fügen Sie in der Schleife eine if-Anweisung hinzu. Wenn der Server ausgefallen ist, geben Sie eine Warnung aus. Andernfalls verwenden Sie `else`."
+     },
+     {
+      "speaker": "Lena",
+      "en": "Can I stop the loop after the first problem?",
+      "de": "Kann ich die Schleife nach dem ersten Problem beenden?"
+     },
+     {
+      "speaker": "Omar",
+      "en": "Yes, with `break`. If you only want to skip one server, use `continue`.",
+      "de": "Ja, mit `break`. Wenn Sie nur einen Server überspringen möchten, verwenden Sie `continue`."
+     },
+     {
+      "speaker": "Lena",
+      "en": "Last question: my first test never stopped.",
+      "de": "Letzte Frage: Mein erster Test hat nie aufgehört."
+     },
+     {
+      "speaker": "Omar",
+      "en": "That was probably an infinite loop. Press Ctrl+C and check the condition of your while loop.",
+      "de": "Das war wahrscheinlich eine Endlosschleife. Drücken Sie Strg+C und prüfen Sie die Bedingung Ihrer while-Schleife."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The loop runs so long the counter is smaller than five.",
+     "right": "The loop runs as long as the counter is smaller than five.",
+     "note_de": "\"So lange\" ist im Englischen nicht \"so long\". Für \"solange\" sagt man as long as."
+    },
+    {
+     "wrong": "The script repeats the check for ten times.",
+     "right": "The script repeats the check ten times.",
+     "note_de": "Im Deutschen sagt man \"zehn Mal\", im Englischen steht vor times keine Präposition for."
+    },
+    {
+     "wrong": "The script looks if the number is bigger than ten.",
+     "right": "The script checks if the number is bigger than ten.",
+     "note_de": "\"Nachsehen, ob\" wird nicht mit look if übersetzt. Für Prüfungen verwendet man check if oder check whether."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does the code `for i in range(3): print(i)` print?",
+       "options": {
+        "A": "It prints 1, 2 and 3.",
+        "B": "It prints 0, 1, 2 and 3.",
+        "C": "It prints only the number 3.",
+        "D": "It prints 0, 1 and 2."
+       },
+       "answer": "D",
+       "why": "`range(3)` creates 0, 1 and 2."
+      },
+      {
+       "q": "Which keyword tests a second condition after an if?",
+       "options": {
+        "A": "The keyword `else`, which has no condition at all",
+        "B": "The keyword `elif`, which has its own condition",
+        "C": "The keyword `then`, as in some other languages",
+        "D": "The keyword `next`, which skips the block"
+       },
+       "answer": "B",
+       "why": "`elif` stands for \"else if\" and has its own condition."
+      },
+      {
+       "q": "Why can the loop `while True:` be a problem?",
+       "options": {
+        "A": "It never runs, because True is not a number.",
+        "B": "It always runs exactly once and then stops.",
+        "C": "It can run forever if nothing ends it.",
+        "D": "It changes the value of True after each run."
+       },
+       "answer": "C",
+       "why": "The condition is always True, so only `break` or Ctrl+C can stop it."
+      },
+      {
+       "q": "What does `continue` do inside a loop?",
+       "options": {
+        "A": "It skips the rest of this iteration and starts the next one.",
+        "B": "It ends the whole loop at once and continues after the loop body.",
+        "C": "It starts the loop again from the very beginning.",
+        "D": "It prints the current item on the screen."
+       },
+       "answer": "A",
+       "why": "`continue` jumps to the next iteration."
+      },
+      {
+       "q": "A counter starts at 0 and `while count < 3:` adds 1 each time. How often does the loop run?",
+       "options": {
+        "A": "The loop runs two times.",
+        "B": "The loop runs four times.",
+        "C": "The loop runs three times.",
+        "D": "The loop runs forever without stopping."
+       },
+       "answer": "C",
+       "why": "The counter values 0, 1 and 2 are smaller than 3, so there are three iterations."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete each sentence with a word from the box. Two words are extra.",
+     "bank": [
+      "else",
+      "for",
+      "while",
+      "iteration",
+      "break",
+      "if",
+      "continue"
+     ],
+     "items": [
+      {
+       "text": "The ___ block runs when the condition is False.",
+       "answer": "else"
+      },
+      {
+       "text": "A ___ loop goes through every item of a list.",
+       "answer": "for"
+      },
+      {
+       "text": "A ___ loop repeats code as long as a condition is True.",
+       "answer": "while"
+      },
+      {
+       "text": "One run of the loop body is called one ___.",
+       "answer": "iteration"
+      },
+      {
+       "text": "Use ___ to leave a loop before it is finished.",
+       "answer": "break"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps of a while loop that counts to three in the correct order.",
+     "steps_in_order": [
+      "Set the counter to 1",
+      "Check if the counter is smaller than or equal to 3",
+      "Print the value of the counter",
+      "Add 1 to the counter and go back to the check"
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "There are three cases, so I use if, elif and else.",
+      "example": "There are three cases, so I use if, elif and else to cover all of them."
+     },
+     {
+      "phrase": "In my opinion, a for loop is easier than a while loop.",
+      "example": "In my opinion, a for loop is easier for beginners because it ends by itself."
+     },
+     {
+      "phrase": "One advantage of loops is that you write the code only once.",
+      "example": "One advantage of loops is that people write the code only once. One disadvantage is that mistakes can repeat many times."
+     },
+     {
+      "phrase": "I recommend testing a while loop with a small number first.",
+      "example": "I recommend testing a while loop with a small number first, so an infinite loop is easy to stop."
+     }
+    ],
+    "questions": [
+     "When is a while loop a better choice than a for loop?",
+     "What are the advantages and disadvantages of using break in a loop?",
+     "Which tasks in an IT team does someone repeat so often that a loop is useful?",
+     "How could a beginner find out why a loop never ends?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between break and continue?",
+    "Why does range(5) start at 0?",
+    "How can someone stop an infinite loop safely?"
+   ],
+   "recap": [
+    "An if statement runs code only if a condition is True, and elif and else cover other cases.",
+    "A for loop goes through a sequence, and a while loop runs as long as its condition is True.",
+    "Break ends a loop, continue skips one iteration, and a missing change of the condition causes an infinite loop."
+   ],
+   "topics": [
+    "Conditions and Loops"
+   ],
+   "summary_de": "Mit if, elif und else entscheidet ein Programm, welcher Codeblock läuft. Schleifen wiederholen Aufgaben: for geht eine Folge durch, while läuft, solange die Bedingung wahr ist. Ein typischer Stolperstein ist die Endlosschleife, wenn sich die Bedingung nie ändert.",
+   "track_tasks": {
+    "FISI": "Explain how a loop and an if statement can check a list of servers and print a warning for each server that is down.",
+    "FIAE": "Describe a loop that goes through a list of orders and uses continue to skip the orders that are already paid."
+   },
+   "related": [
+    {
+     "topic": "Conditions and Loops",
+     "keywords": "https://docs.google.com/document/d/1VUBO4uMjplQh2WEd6CRe6sjcZiM2J5-vyge2dA-kbeA/edit",
+     "minilesson": "https://docs.google.com/document/d/16rzd5xcLZPeEGDlvO3gQz6jMPy8RjRY12cdZ97VO0HE/edit",
+     "questions": "https://docs.google.com/document/d/1UU8-V7xFF1D_aAaL9ALJxRWFHsxORrjntkxi7Fg2rVY/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b9260314b50e3527a820"
+    }
+   ]
+  },
+  {
+   "id": "L4",
+   "title": "Lists, Tuples and Dictionaries",
+   "title_de": "Listen, Tupel und Dictionaries",
+   "minutes": 13,
+   "objectives": [
+    "Students can create lists and tuples and access their elements by index.",
+    "Students can add, change and remove elements in a list.",
+    "Students can store and look up data in a dictionary with keys and values."
+   ],
+   "explanation": [
+    "Often a program must handle many values together, for example a list of server names. For this, Python has collection types. A list is an ordered collection in square brackets: `servers = [\"web01\", \"db01\", \"mail01\"]`. Each element has an index, which is its position. The first element has the index 0, so `servers[0]` is \"web01\". The index -1 gives the last element.",
+    "A list is mutable, which means you can change it after you create it. With `servers.append(\"app01\")` you add an element at the end. With `servers.remove(\"db01\")` you delete a certain element. `servers.sort()` sorts the list, and `len(servers)` returns the number of elements. A for loop can go through all elements of a list.",
+    "A tuple looks like a list, but it uses round brackets: `point = (3, 4)`. A tuple is immutable. You cannot change it after you create it. This is useful for values that must stay the same, for example the coordinates of a point or the days of the week. You read a tuple with an index, just like a list.",
+    "A dictionary stores data as key-value pairs in curly brackets: `user = {\"name\": \"Eva\", \"phone\": \"5501\"}`. You do not use an index, you use the key to find the value: `user[\"phone\"]` returns \"5501\". Keys must be unique. You can add or change a pair with `user[\"room\"] = \"B12\"`. A dictionary is perfect for data with names, such as a user record.",
+    "Example from work: Julia is a developer for an internal help desk tool. She stores the names of open tickets in a list, the fixed office hours in a tuple and the details of each user in a dictionary. This way, each kind of data is in the type that fits it best."
+   ],
+   "key_terms": [
+    {
+     "term": "list",
+     "de": "die Liste",
+     "definition": "An ordered collection of elements that you can change.",
+     "example": "The list `printers` contains the names of all office printers."
+    },
+    {
+     "term": "tuple",
+     "de": "das Tupel",
+     "definition": "An ordered collection of elements that you cannot change.",
+     "example": "A tuple is a good choice for the coordinates of a point."
+    },
+    {
+     "term": "dictionary",
+     "de": "das Dictionary (Wörterbuch)",
+     "definition": "A collection of key-value pairs, where each key leads to a value.",
+     "example": "The dictionary stores the name and the phone number of each user."
+    },
+    {
+     "term": "index",
+     "de": "der Index",
+     "definition": "The position number of an element, starting at 0.",
+     "example": "The index of the first element in a list is 0."
+    },
+    {
+     "term": "element",
+     "de": "das Element",
+     "definition": "A single value inside a list or tuple.",
+     "example": "The list has five elements."
+    },
+    {
+     "term": "key",
+     "de": "der Schlüssel",
+     "definition": "The unique name that is used to find a value in a dictionary.",
+     "example": "The key \"phone\" leads to the value 5501."
+    },
+    {
+     "term": "mutable",
+     "de": "veränderbar",
+     "definition": "Describes an object that can be changed after it is created.",
+     "example": "A list is mutable, so you can add new elements."
+    },
+    {
+     "term": "immutable",
+     "de": "unveränderbar",
+     "definition": "Describes an object that cannot be changed after it is created.",
+     "example": "A tuple is immutable, so its values stay the same."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "append an item",
+     "de": "ein Element anhängen"
+    },
+    {
+     "en": "remove the last element",
+     "de": "das letzte Element entfernen"
+    },
+    {
+     "en": "access an element by index",
+     "de": "per Index auf ein Element zugreifen"
+    },
+    {
+     "en": "sort a list alphabetically",
+     "de": "eine Liste alphabetisch sortieren"
+    },
+    {
+     "en": "count the list items",
+     "de": "die Listenelemente zählen"
+    },
+    {
+     "en": "store fixed values",
+     "de": "feste Werte speichern"
+    },
+    {
+     "en": "look up a key",
+     "de": "einen Schlüssel nachschlagen"
+    },
+    {
+     "en": "add a key-value pair",
+     "de": "ein Schlüssel-Wert-Paar hinzufügen"
+    },
+    {
+     "en": "loop over dictionary keys",
+     "de": "die Schlüssel eines Dictionarys durchlaufen"
+    },
+    {
+     "en": "change a dictionary value",
+     "de": "einen Wert im Dictionary ändern"
+    }
+   ],
+   "dialogue": {
+    "setting": "Julia, a developer, shows Ben from the support team how she stores ticket data in Python.",
+    "lines": [
+     {
+      "speaker": "Ben",
+      "en": "Julia, why do you use a list for the tickets?",
+      "de": "Julia, warum verwenden Sie für die Tickets eine Liste?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "New tickets arrive all the time, and a list is mutable. I can append a new ticket at the end.",
+      "de": "Ständig kommen neue Tickets herein, und eine Liste ist veränderbar. Ich kann ein neues Ticket am Ende anhängen."
+     },
+     {
+      "speaker": "Ben",
+      "en": "How do you get the first ticket?",
+      "de": "Wie bekommen Sie das erste Ticket?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "With the index 0. In Python, the first element always has the index 0, not 1.",
+      "de": "Mit dem Index 0. In Python hat das erste Element immer den Index 0, nicht 1."
+     },
+     {
+      "speaker": "Ben",
+      "en": "And the office hours? I see round brackets there.",
+      "de": "Und die Bürozeiten? Dort sehe ich runde Klammern."
+     },
+     {
+      "speaker": "Julia",
+      "en": "That is a tuple. The hours never change, so an immutable type is a good fit.",
+      "de": "Das ist ein Tupel. Die Zeiten ändern sich nie, deshalb passt ein unveränderbarer Typ gut."
+     },
+     {
+      "speaker": "Ben",
+      "en": "What about the user data?",
+      "de": "Und was ist mit den Benutzerdaten?"
+     },
+     {
+      "speaker": "Julia",
+      "en": "I use a dictionary. With the key \"phone\", I look up the phone number of a user.",
+      "de": "Dafür nutze ich ein Dictionary. Mit dem Schlüssel \"phone\" schlage ich die Telefonnummer eines Benutzers nach."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "How many elements has the list?",
+     "right": "How many elements does the list have?",
+     "note_de": "Im Deutschen heißt es \"Wie viele Elemente hat die Liste?\". Im Englischen braucht die Frage das Hilfsverb do: does the list have."
+    },
+    {
+     "wrong": "The key and the value are separated by a double point.",
+     "right": "The key and the value are separated by a colon.",
+     "note_de": "\"Doppelpunkt\" ist im Englischen kein double point. Das Zeichen : heißt colon."
+    },
+    {
+     "wrong": "The list is sorted after the alphabet.",
+     "right": "The list is sorted alphabetically.",
+     "note_de": "\"Nach dem Alphabet\" übersetzt man nicht wörtlich. Richtig sind alphabetically oder in alphabetical order."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is `servers[0]` if `servers = [\"web01\", \"db01\", \"mail01\"]`?",
+       "options": {
+        "A": "The first element, which is \"web01\"",
+        "B": "The second element, which is \"db01\"",
+        "C": "The last element, which is \"mail01\"",
+        "D": "An error, because there is no index 0"
+       },
+       "answer": "A",
+       "why": "The index of the first element is 0."
+      },
+      {
+       "q": "Which of these cannot be changed after it is created?",
+       "options": {
+        "A": "A list of server names",
+        "B": "A dictionary of user data",
+        "C": "A tuple with fixed values",
+        "D": "A variable that counts tickets"
+       },
+       "answer": "C",
+       "why": "A tuple is immutable."
+      },
+      {
+       "q": "How can someone read the phone number from the dictionary `user`?",
+       "options": {
+        "A": "With `user[1]`, because the phone is second",
+        "B": "With `user[\"phone\"]`, using the key",
+        "C": "With `user.phone()`, as a function",
+        "D": "With `user(\"phone\")`, as a call"
+       },
+       "answer": "B",
+       "why": "In a dictionary, you use the key in square brackets."
+      },
+      {
+       "q": "What does `len(names)` return?",
+       "options": {
+        "A": "The first name of the list",
+        "B": "The text of all names joined together in one line",
+        "C": "The index of the last name",
+        "D": "The number of elements in the list"
+       },
+       "answer": "D",
+       "why": "`len()` counts the elements."
+      },
+      {
+       "q": "What does `names.append(\"Eva\")` do?",
+       "options": {
+        "A": "It deletes the name Eva from the list.",
+        "B": "It sorts the list so that Eva is first.",
+        "C": "It adds Eva at the end of the list.",
+        "D": "It replaces all names with Eva."
+       },
+       "answer": "C",
+       "why": "`append()` adds an element at the end."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each code line with its meaning.",
+     "pairs": [
+      {
+       "left": "`names[0]`",
+       "right": "the first element of the list"
+      },
+      {
+       "left": "`names.append(\"Eva\")`",
+       "right": "adds Eva at the end of the list"
+      },
+      {
+       "left": "`len(names)`",
+       "right": "the number of elements"
+      },
+      {
+       "left": "`user[\"name\"]`",
+       "right": "the value for the key name"
+      },
+      {
+       "left": "`point = (3, 4)`",
+       "right": "a tuple with two fixed values"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "A list is written in square brackets.",
+       "answer": true,
+       "why": "Lists use square brackets, tuples use round brackets."
+      },
+      {
+       "text": "The first element of a list has the index 1.",
+       "answer": false,
+       "why": "Python starts counting at 0."
+      },
+      {
+       "text": "A tuple can be changed with the method `append()`.",
+       "answer": false,
+       "why": "A tuple is immutable, so it has no `append()` method."
+      },
+      {
+       "text": "In a dictionary, each key should be unique.",
+       "answer": true,
+       "why": "A key leads to exactly one value."
+      },
+      {
+       "text": "A dictionary is a good type for the data of one user.",
+       "answer": true,
+       "why": "Names like name or phone can be used as keys."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A list is a good choice here, because the data can change.",
+      "example": "A list is a good choice here, because the data can change at any time."
+     },
+     {
+      "phrase": "In my opinion, a dictionary is the clearest type for records.",
+      "example": "In my opinion, a dictionary is the clearest type for records, because the keys explain the values."
+     },
+     {
+      "phrase": "One advantage of tuples is that the values are safe from changes.",
+      "example": "One advantage of tuples is that the values are safe from changes. One disadvantage is that you cannot add elements."
+     },
+     {
+      "phrase": "I recommend using a dictionary when you need names for the data.",
+      "example": "I recommend using a dictionary when a program needs names for each value."
+     }
+    ],
+    "questions": [
+     "Why might programming languages start counting at zero?",
+     "What are the advantages and disadvantages of using immutable data?",
+     "In an IT team, which data would someone store in a dictionary, and which in a list?",
+     "Is it better to use a list of dictionaries or many separate lists? Why?"
+    ]
+   },
+   "ai_followups": [
+    "What is the difference between a list and a tuple?",
+    "How can someone avoid an error when a key is missing in a dictionary?",
+    "Can a list contain different data types?"
+   ],
+   "recap": [
+    "A list is an ordered, mutable collection, and its elements have an index that starts at 0.",
+    "A tuple is like a list, but it is immutable.",
+    "A dictionary stores key-value pairs and finds values with unique keys."
+   ],
+   "topics": [
+    "Lists, Tuples and Dictionaries"
+   ],
+   "summary_de": "Listen sind geordnete, veränderbare Sammlungen, Tupel sind unveränderbar, und Dictionaries speichern Schlüssel-Wert-Paare. Der Zugriff erfolgt per Index oder per Schlüssel. Ein typischer Stolperstein ist, dass der Index bei 0 beginnt und nicht bei 1.",
+   "track_tasks": {
+    "FISI": "Explain how a list of server names can grow and how a script can read the first and the last server.",
+    "FIAE": "Describe a dictionary for one customer with three keys and explain how a program can read and change a value."
+   },
+   "related": [
+    {
+     "topic": "Lists, Tuples and Dictionaries",
+     "keywords": "https://docs.google.com/document/d/1R2v4YTX_DV9H7V4D6-M0uwZqPcMTjNB0JeCbaYH2XbY/edit",
+     "minilesson": "https://docs.google.com/document/d/13reNKGksrQAd-KmbKi-2gqWnKCDOPcY8hzbw3d0wsyA/edit",
+     "questions": "https://docs.google.com/document/d/1yUu2Vrbwxbgs1NwunKqbhVR4vEcxsqW-siGuaclnkn8/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b94d0314b50e3527d485"
+    }
+   ]
+  },
+  {
+   "id": "L5",
+   "title": "Functions and Parameters",
+   "title_de": "Funktionen und Parameter",
+   "minutes": 13,
+   "objectives": [
+    "Students can define a function with the keyword def and call it.",
+    "Students can use parameters, arguments and default values correctly.",
+    "Students can explain the difference between printing a value and returning a value."
+   ],
+   "explanation": [
+    "A function is a named block of code that does one job. You write it once and use it many times. This saves time, avoids repeated code and makes programs easier to test. You already know built-in functions such as `print()`, `len()` and `type()`. Now you create your own functions.",
+    "You define a function with the keyword `def`, a name, round brackets and a colon. The indented lines below are the function body: `def greet(name):` and then `print(\"Hello, \" + name)`. The word `name` is a parameter. It is a placeholder for a value that the function receives. When you call the function with `greet(\"Eva\")`, the value \"Eva\" is the argument.",
+    "Functions can have several parameters, for example `def percent_used(used, total):`. A parameter can have a default value: `def greet(name, greeting=\"Hello\"):`. If the caller does not give a second argument, Python uses \"Hello\". Parameters with default values come after the others.",
+    "Many functions give back a result with `return`. For example, `return used / total * 100` sends the number to the place where the function was called. The function ends at `return`. Do not confuse `print()` and `return`: print only shows a value on the screen, but return gives the value to the program, which can store it in a variable. Variables created inside a function are local variables. They exist only while the function runs.",
+    "Example from work: Nina writes a script for the IT department. She needs the disk usage in percent for many servers. Instead of copying the calculation, she creates the function `percent_used(used, total)`. Her trainee Marco calls it for each server and stores the returned value in a variable."
+   ],
+   "key_terms": [
+    {
+     "term": "function",
+     "de": "die Funktion",
+     "definition": "A named block of code that performs one task and can be used again.",
+     "example": "The function `send_report()` creates and sends the daily report."
+    },
+    {
+     "term": "parameter",
+     "de": "der Parameter",
+     "definition": "A variable name in the function definition that receives a value.",
+     "example": "The function has two parameters, `used` and `total`."
+    },
+    {
+     "term": "argument",
+     "de": "das Argument",
+     "definition": "The actual value that someone passes to a function when calling it.",
+     "example": "In `greet(\"Eva\")`, the text \"Eva\" is the argument."
+    },
+    {
+     "term": "return value",
+     "de": "der Rückgabewert",
+     "definition": "The result that a function sends back to the place where it was called.",
+     "example": "The return value of `len(names)` is the number of names."
+    },
+    {
+     "term": "function call",
+     "de": "der Funktionsaufruf",
+     "definition": "A line of code that runs a function.",
+     "example": "The function call `percent_used(450, 500)` returns 90.0."
+    },
+    {
+     "term": "default value",
+     "de": "der Standardwert",
+     "definition": "A value that a parameter uses when the caller gives no argument.",
+     "example": "The default value of the parameter `greeting` is \"Hello\"."
+    },
+    {
+     "term": "local variable",
+     "de": "die lokale Variable",
+     "definition": "A variable that exists only inside the function where it was created.",
+     "example": "The local variable `result` is not available outside the function."
+    },
+    {
+     "term": "built-in function",
+     "de": "die eingebaute Funktion",
+     "definition": "A function that Python already provides, so nobody has to write it.",
+     "example": "`print()` is a built-in function."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "define a new function",
+     "de": "eine neue Funktion definieren"
+    },
+    {
+     "en": "call a function",
+     "de": "eine Funktion aufrufen"
+    },
+    {
+     "en": "pass an argument",
+     "de": "ein Argument übergeben"
+    },
+    {
+     "en": "return a result",
+     "de": "ein Ergebnis zurückgeben"
+    },
+    {
+     "en": "set a default value",
+     "de": "einen Standardwert festlegen"
+    },
+    {
+     "en": "reuse code in functions",
+     "de": "Code in Funktionen wiederverwenden"
+    },
+    {
+     "en": "name the parameters clearly",
+     "de": "die Parameter klar benennen"
+    },
+    {
+     "en": "print the return value",
+     "de": "den Rückgabewert ausgeben"
+    },
+    {
+     "en": "use a built-in function",
+     "de": "eine eingebaute Funktion verwenden"
+    },
+    {
+     "en": "test the function",
+     "de": "die Funktion testen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Nina, a developer, explains functions to her trainee Marco.",
+    "lines": [
+     {
+      "speaker": "Marco",
+      "en": "Nina, I copied the same calculation into five places. Is that bad?",
+      "de": "Nina, ich habe dieselbe Berechnung an fünf Stellen kopiert. Ist das schlecht?"
+     },
+     {
+      "speaker": "Nina",
+      "en": "Yes, because you must change it in five places later. Put it into a function instead.",
+      "de": "Ja, denn Sie müssen sie später an fünf Stellen ändern. Packen Sie sie stattdessen in eine Funktion."
+     },
+     {
+      "speaker": "Marco",
+      "en": "How do I start?",
+      "de": "Wie fange ich an?"
+     },
+     {
+      "speaker": "Nina",
+      "en": "Write `def percent_used(used, total):` and put the calculation in the indented body.",
+      "de": "Schreiben Sie `def percent_used(used, total):` und setzen Sie die Berechnung in den eingerückten Funktionskörper."
+     },
+     {
+      "speaker": "Marco",
+      "en": "What are `used` and `total`?",
+      "de": "Was sind `used` und `total`?"
+     },
+     {
+      "speaker": "Nina",
+      "en": "They are parameters. When you call the function with `percent_used(450, 500)`, the numbers are the arguments.",
+      "de": "Das sind Parameter. Wenn Sie die Funktion mit `percent_used(450, 500)` aufrufen, sind die Zahlen die Argumente."
+     },
+     {
+      "speaker": "Marco",
+      "en": "And how do I get the result out of the function?",
+      "de": "Und wie bekomme ich das Ergebnis aus der Funktion heraus?"
+     },
+     {
+      "speaker": "Nina",
+      "en": "Use `return`. Then you can store the value in a variable. If you only print it, the program cannot use it later.",
+      "de": "Verwenden Sie `return`. Dann können Sie den Wert in einer Variablen speichern. Wenn Sie ihn nur ausgeben, kann das Programm ihn später nicht verwenden."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The function becomes two parameters.",
+     "right": "The function takes two parameters.",
+     "note_de": "\"Bekommen\" ist nicht become. Im Englischen sagt man, eine Funktion takes oder has Parameter. Become bedeutet \"werden\"."
+    },
+    {
+     "wrong": "The parameter has a standard value of ten.",
+     "right": "The parameter has a default value of ten.",
+     "note_de": "\"Standardwert\" heißt im Englischen default value. Standard bedeutet eher \"Norm\" oder \"üblich\"."
+    },
+    {
+     "wrong": "The function delivers 42 to the main program.",
+     "right": "The function returns 42 to the main program.",
+     "note_de": "\"Liefern\" wird in der Programmierung nicht mit deliver übersetzt. Eine Funktion returns einen Wert."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does the line `def greet(name):` do?",
+       "options": {
+        "A": "It prints the word name on the screen of the user.",
+        "B": "It defines a function with one parameter.",
+        "C": "It calls the function named greet once.",
+        "D": "It creates a variable that stores a text."
+       },
+       "answer": "B",
+       "why": "`def` starts a function definition."
+      },
+      {
+       "q": "What does the keyword `return` do in a function?",
+       "options": {
+        "A": "It prints a value on the screen and continues.",
+        "B": "It starts the function again from the top.",
+        "C": "It deletes all local variables of the function.",
+        "D": "It ends the function and sends a value back."
+       },
+       "answer": "D",
+       "why": "`return` gives the result to the place of the call."
+      },
+      {
+       "q": "With `def add(a, b=2): return a + b`, what is the result of `add(5)`?",
+       "options": {
+        "A": "It returns 7, because b has the default value 2.",
+        "B": "It returns 5, because b is simply ignored.",
+        "C": "It returns an error, because b has no value.",
+        "D": "It returns 52, because Python joins both values as text."
+       },
+       "answer": "A",
+       "why": "Without a second argument, Python uses the default value 2."
+      },
+      {
+       "q": "In the call `power(3, 2)`, which parts are the arguments?",
+       "options": {
+        "A": "The names power and def",
+        "B": "The words a and b",
+        "C": "The values 3 and 2",
+        "D": "The brackets and the comma"
+       },
+       "answer": "C",
+       "why": "Arguments are the actual values in the call."
+      },
+      {
+       "q": "Why do developers write their own functions?",
+       "options": {
+        "A": "To make the computer run faster in every case",
+        "B": "To reuse code instead of repeating it",
+        "C": "To avoid using the built-in functions",
+        "D": "To hide the code from other developers"
+       },
+       "answer": "B",
+       "why": "A function is written once and used many times."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete each sentence with a word from the box. Two words are extra.",
+     "bank": [
+      "parameter",
+      "argument",
+      "return",
+      "default",
+      "local",
+      "call",
+      "def"
+     ],
+     "items": [
+      {
+       "text": "Use the keyword ___ to create a new function.",
+       "answer": "def"
+      },
+      {
+       "text": "A ___ is a placeholder in the function definition.",
+       "answer": "parameter"
+      },
+      {
+       "text": "The value that someone passes in the call is an ___.",
+       "answer": "argument"
+      },
+      {
+       "text": "The keyword ___ sends a result back to the caller.",
+       "answer": "return"
+      },
+      {
+       "text": "A ___ value is used when no argument is given.",
+       "answer": "default"
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps for writing and using a function in the correct order.",
+     "steps_in_order": [
+      "Write def and the function name with round brackets",
+      "Add the parameters inside the round brackets",
+      "Write the indented body with the calculation",
+      "Finish the body with return and the result",
+      "Call the function with the arguments"
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "A function is useful when the same steps appear several times.",
+      "example": "A function is useful when the same steps appear in several places in a program."
+     },
+     {
+      "phrase": "In my opinion, a function should do only one job.",
+      "example": "In my opinion, a function should do only one job, so that it is easy to test."
+     },
+     {
+      "phrase": "One advantage of functions is that the code is reusable.",
+      "example": "One advantage of functions is that the code is reusable. One disadvantage is that too many small functions can be hard to follow."
+     },
+     {
+      "phrase": "I recommend choosing clear names for functions.",
+      "example": "I recommend choosing clear names such as `percent_used` instead of `f1`."
+     }
+    ],
+    "questions": [
+     "When is a piece of code worth putting into a function?",
+     "What are the advantages and disadvantages of functions with many parameters?",
+     "How would someone explain the difference between print and return to a beginner?",
+     "Which tasks in an IT team could be solved with a small reusable function?"
+    ]
+   },
+   "ai_followups": [
+    "Why does a function need return if it can already print?",
+    "What happens if an argument is missing?",
+    "What is the difference between a parameter and an argument?"
+   ],
+   "recap": [
+    "A function is a named, reusable block of code that is defined with def.",
+    "Parameters receive the arguments of a call, and default values are used when an argument is missing.",
+    "Return sends a result back, and local variables exist only inside the function."
+   ],
+   "topics": [
+    "Functions and Parameters"
+   ],
+   "summary_de": "Funktionen sind benannte, wiederverwendbare Codeblöcke, die mit def definiert werden. Parameter nehmen die Argumente des Aufrufs auf, und return gibt ein Ergebnis zurück. Ein typischer Stolperstein ist die Verwechslung von print und return: print zeigt nur etwas an, return liefert den Wert an das Programm.",
+   "track_tasks": {
+    "FISI": "Explain how a function can calculate the free disk space of a server and return the result to a monitoring script.",
+    "FIAE": "Describe a function with two parameters and a default value, and explain what the caller gets back."
+   },
+   "related": [
+    {
+     "topic": "Functions and Parameters",
+     "keywords": "https://docs.google.com/document/d/1VDdloKkkPhUh0kjnxU17HnGOP4QZBGIrZTx7TM8BJXs/edit",
+     "minilesson": "https://docs.google.com/document/d/1b9sQ9El-z0BgUX8e71BN8CgogLo_mqIfvvgIrTgxysc/edit",
+     "questions": "https://docs.google.com/document/d/1FqYD5ODqMahm_ZaLM3WTIlIgb6bSke3T-qkA5PNXHkU/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b9730314b50e3527f799"
+    }
+   ]
+  },
+  {
+   "id": "L6",
+   "title": "Strings and Input and Output",
+   "title_de": "Zeichenketten sowie Ein- und Ausgabe",
+   "minutes": 13,
+   "objectives": [
+    "Students can create and change strings with common string methods and f-strings.",
+    "Students can read user input and display output on the screen.",
+    "Students can read from and write to a simple text file."
+   ],
+   "explanation": [
+    "A string is a piece of text in quotation marks, such as `\"web01\"` or `'Hello'`. You can join strings with the plus sign. This is called concatenation: `\"web\" + \"01\"` gives `\"web01\"`. You cannot join a string and a number directly. First convert the number with `str()`. A more comfortable way is the f-string: `f\"Server {name} has {free} GB\"`. Python puts the values of the variables into the curly brackets.",
+    "Strings have many methods. A method is a function that belongs to a value and is called with a point. `text.lower()` makes all letters small, `text.upper()` makes them capital letters, and `text.strip()` removes spaces at the start and the end. With `text.replace(\"a\", \"b\")` you exchange a part of the text. `text.split()` cuts a text into a list of words. `len(text)` returns the number of characters. Strings are immutable, so a method returns a new string and does not change the old one.",
+    "A program talks to the user through output and input. The function `print()` shows text on the screen, the console output. The function `input()` shows a question and waits until the user types an answer and presses Enter: `name = input(\"Your name: \")`. Important: `input()` always returns a string. If you need a number, convert it: `age = int(input(\"Age: \"))`. A special character like `\\n` creates a newline.",
+    "Programs also read and write files. The line `with open(\"log.txt\", \"r\") as file:` opens a text file for reading. The mode \"w\" is for writing and replaces the old content. The mode \"a\" appends new text at the end. The `with` block closes the file automatically when it ends. Inside, `file.read()` returns the whole text, and `file.write(\"text\")` writes text.",
+    "Example from work: Sophie writes a small tool for the help desk. It asks the agent for a ticket number, builds a message with an f-string and writes it into a log file. A colleague can open the file later and see all reports."
+   ],
+   "key_terms": [
+    {
+     "term": "string",
+     "de": "die Zeichenkette (String)",
+     "definition": "A sequence of characters, for example a word or a sentence.",
+     "example": "The string \"Hello\" has five characters."
+    },
+    {
+     "term": "concatenation",
+     "de": "die Verkettung",
+     "definition": "The joining of two or more strings with the plus sign.",
+     "example": "The concatenation of \"web\" and \"01\" is \"web01\"."
+    },
+    {
+     "term": "f-string",
+     "de": "der f-String",
+     "definition": "A string with the letter f in front that inserts variables into curly brackets.",
+     "example": "Use an f-string to build the message for the user."
+    },
+    {
+     "term": "string method",
+     "de": "die String-Methode",
+     "definition": "A function that belongs to a string and works on its text.",
+     "example": "The string method `strip()` removes extra spaces."
+    },
+    {
+     "term": "user input",
+     "de": "die Benutzereingabe",
+     "definition": "The text that a person types into a program.",
+     "example": "The program asks for the user input before it continues."
+    },
+    {
+     "term": "console output",
+     "de": "die Konsolenausgabe",
+     "definition": "The text that a program displays in the terminal window.",
+     "example": "The console output shows the result of the calculation."
+    },
+    {
+     "term": "text file",
+     "de": "die Textdatei",
+     "definition": "A file that stores plain readable text without special formatting.",
+     "example": "The script saves the results in a text file."
+    },
+    {
+     "term": "newline",
+     "de": "der Zeilenumbruch",
+     "definition": "A special character that moves the text to the next line.",
+     "example": "The character `\\n` creates a newline in a string."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "ask the user for input",
+     "de": "den Benutzer nach einer Eingabe fragen"
+    },
+    {
+     "en": "print a message",
+     "de": "eine Meldung ausgeben"
+    },
+    {
+     "en": "join two strings",
+     "de": "zwei Zeichenketten verbinden"
+    },
+    {
+     "en": "format text with variables",
+     "de": "Text mit Variablen formatieren"
+    },
+    {
+     "en": "convert text to lowercase",
+     "de": "Text in Kleinbuchstaben umwandeln"
+    },
+    {
+     "en": "remove extra spaces",
+     "de": "überflüssige Leerzeichen entfernen"
+    },
+    {
+     "en": "split a text line",
+     "de": "eine Textzeile aufteilen"
+    },
+    {
+     "en": "replace part of text",
+     "de": "einen Textteil ersetzen"
+    },
+    {
+     "en": "read a text file",
+     "de": "eine Textdatei lesen"
+    },
+    {
+     "en": "write results to file",
+     "de": "Ergebnisse in eine Datei schreiben"
+    }
+   ],
+   "dialogue": {
+    "setting": "Sophie, a developer, shows Karim from the support team how his ticket tool handles text.",
+    "lines": [
+     {
+      "speaker": "Karim",
+      "en": "Sophie, the tool asks for a ticket number. How does that work?",
+      "de": "Sophie, das Tool fragt nach einer Ticketnummer. Wie funktioniert das?"
+     },
+     {
+      "speaker": "Sophie",
+      "en": "With `input()`. It shows a question and waits until the agent types something.",
+      "de": "Mit `input()`. Die Funktion zeigt eine Frage an und wartet, bis der Mitarbeiter etwas eingibt."
+     },
+     {
+      "speaker": "Karim",
+      "en": "I typed 25, but the calculation failed.",
+      "de": "Ich habe 25 eingegeben, aber die Berechnung ist fehlgeschlagen."
+     },
+     {
+      "speaker": "Sophie",
+      "en": "That is normal. `input()` always returns a string. Convert it with `int()` first.",
+      "de": "Das ist normal. `input()` gibt immer einen String zurück. Wandeln Sie ihn zuerst mit `int()` um."
+     },
+     {
+      "speaker": "Karim",
+      "en": "And how do I build the message with the name and the number?",
+      "de": "Und wie baue ich die Meldung mit Namen und Nummer zusammen?"
+     },
+     {
+      "speaker": "Sophie",
+      "en": "Use an f-string, for example `f\"Ticket {number} is open\"`. It is easier than joining strings with a plus.",
+      "de": "Verwenden Sie einen f-String, zum Beispiel `f\"Ticket {number} is open\"`. Das ist einfacher, als Strings mit einem Plus zu verbinden."
+     },
+     {
+      "speaker": "Karim",
+      "en": "Can the tool save the message?",
+      "de": "Kann das Tool die Meldung speichern?"
+     },
+     {
+      "speaker": "Sophie",
+      "en": "Yes. Open a file with `with open(\"log.txt\", \"a\")` and write the text. Mode \"a\" keeps the old lines.",
+      "de": "Ja. Öffnen Sie eine Datei mit `with open(\"log.txt\", \"a\")` und schreiben Sie den Text. Der Modus \"a\" behält die alten Zeilen."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "The program gives the text out on the screen.",
+     "right": "The program prints the text on the screen.",
+     "note_de": "\"Ausgeben\" wird nicht mit give out übersetzt. Für die Bildschirmausgabe verwendet man print oder display."
+    },
+    {
+     "wrong": "I translate the input into a number with int().",
+     "right": "I convert the input into a number with int().",
+     "note_de": "\"Umwandeln\" heißt im Englischen convert. Translate gilt nur für Sprachen."
+    },
+    {
+     "wrong": "The program asks the user after his name.",
+     "right": "The program asks the user for his name.",
+     "note_de": "Im Deutschen \"fragt man nach\" etwas. Im Englischen heißt es ask for, nicht ask after."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does `input()` return when the user types 25?",
+       "options": {
+        "A": "A string with the text 25",
+        "B": "An integer with the value 25",
+        "C": "A float with the value 25.0",
+        "D": "A boolean with the value True"
+       },
+       "answer": "A",
+       "why": "`input()` always returns a string, so conversion is needed."
+      },
+      {
+       "q": "Which line prints \"Hello Eva\" if `name = \"Eva\"`?",
+       "options": {
+        "A": "`print(\"f Hello {name}\")`",
+        "B": "`print(f\"Hello name\")`",
+        "C": "`print(\"Hello\" - name)`",
+        "D": "`print(f\"Hello {name}\")`"
+       },
+       "answer": "D",
+       "why": "An f-string puts the value of name into the curly brackets."
+      },
+      {
+       "q": "What does `\"  web01  \".strip()` return?",
+       "options": {
+        "A": "The text \"WEB01\" with every letter in capitals",
+        "B": "The text \"web\" without the number",
+        "C": "The text \"web01\" without spaces at both ends",
+        "D": "The list [\"web01\"] with one element"
+       },
+       "answer": "C",
+       "why": "`strip()` removes spaces at the start and at the end."
+      },
+      {
+       "q": "What does `open(\"log.txt\", \"w\")` do?",
+       "options": {
+        "A": "It reads the file and shows the whole text on the screen of the console.",
+        "B": "It opens the file for writing and replaces its content.",
+        "C": "It adds new text at the end of the file.",
+        "D": "It deletes the file from the hard disk."
+       },
+       "answer": "B",
+       "why": "The mode \"w\" is for writing. It replaces the old content."
+      },
+      {
+       "q": "Why do developers use `with open(...)` for files?",
+       "options": {
+        "A": "It makes the file bigger and faster.",
+        "B": "It changes the file into a string.",
+        "C": "It keeps the file secret from all other programs on the same computer.",
+        "D": "It closes the file automatically at the end of the block."
+       },
+       "answer": "D",
+       "why": "The `with` block closes the file for the program."
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each string method or function with its job.",
+     "pairs": [
+      {
+       "left": "`upper()`",
+       "right": "changes all letters to capital letters"
+      },
+      {
+       "left": "`strip()`",
+       "right": "removes spaces at the start and the end"
+      },
+      {
+       "left": "`split()`",
+       "right": "cuts a text into a list of words"
+      },
+      {
+       "left": "`replace(\"a\", \"b\")`",
+       "right": "exchanges one part of the text for another"
+      },
+      {
+       "left": "`len(text)`",
+       "right": "returns the number of characters"
+      },
+      {
+       "left": "`input()`",
+       "right": "reads text that the user types"
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "An f-string starts with the letter f before the quotation mark.",
+       "answer": true,
+       "why": "The f shows that Python must insert the variables."
+      },
+      {
+       "text": "The expression `\"web\" + 1` joins the text and the number correctly.",
+       "answer": false,
+       "why": "A number must first be converted with `str()`."
+      },
+      {
+       "text": "The method `lower()` changes the original string.",
+       "answer": false,
+       "why": "Strings are immutable, so the method returns a new string."
+      },
+      {
+       "text": "The file mode \"a\" adds new text at the end of a file.",
+       "answer": true,
+       "why": "\"a\" stands for append."
+      },
+      {
+       "text": "The function `print()` waits until the user types something.",
+       "answer": false,
+       "why": "`input()` waits for the user, `print()` only shows text."
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The first step is to ask the user for the ticket number.",
+      "example": "The first step is to ask the user for the ticket number and to convert it into an integer."
+     },
+     {
+      "phrase": "In my opinion, f-strings are easier to read than a long plus chain.",
+      "example": "In my opinion, f-strings are easier to read than a long chain of plus signs."
+     },
+     {
+      "phrase": "One advantage of log files is that the results are saved.",
+      "example": "One advantage of log files is that the results are saved. One disadvantage is that old data can fill the disk."
+     },
+     {
+      "phrase": "I recommend using the with statement for files.",
+      "example": "I recommend using the with statement for files, so they are always closed correctly."
+     }
+    ],
+    "questions": [
+     "Why is it important to check and clean what a user types into a program?",
+     "What are the advantages and disadvantages of saving results in a text file?",
+     "Which text tasks in an IT team could a short Python script do faster than a person?",
+     "Is it better to build messages with f-strings or with plus signs? Why?"
+    ]
+   },
+   "ai_followups": [
+    "Why does input() always return a string?",
+    "What happens if someone opens a file in mode w by mistake?",
+    "How can someone split a line of a log file into parts?"
+   ],
+   "recap": [
+    "Strings are text, and string methods return new strings.",
+    "An f-string inserts variables into text, and input() always returns a string.",
+    "Files are opened with open(), and the with statement closes them automatically."
+   ],
+   "topics": [
+    "Strings and Input and Output"
+   ],
+   "summary_de": "Strings sind Texte, und String-Methoden liefern immer einen neuen String zurück. Mit print() und input() kommuniziert ein Programm mit dem Benutzer, und mit open() liest und schreibt es Dateien. Ein typischer Stolperstein ist, dass input() immer einen String liefert und Zahlen erst umgewandelt werden müssen.",
+   "track_tasks": {
+    "FISI": "Explain how a script can ask for a hostname, build a message with an f-string and save it in a log file.",
+    "FIAE": "Describe how a program can clean a user's text with strip and lower before it compares it with a stored value."
+   },
+   "related": [
+    {
+     "topic": "Strings and Input and Output",
+     "keywords": "https://docs.google.com/document/d/1x9uXeYTilBF7GMGvA2digaJfKic6lI-LJ_Mb0QyJrq4/edit",
+     "minilesson": "https://docs.google.com/document/d/1wYo-lzxgwTnENsKqfcmw9q4wGgoN1Ja-ll8082RhKyQ/edit",
+     "questions": "https://docs.google.com/document/d/1ByUcd7YILVzsyjLrC80orxDFRRAgVK27V3OamVRv6eY/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b9990314b50e352813d2"
+    }
+   ]
+  },
+  {
+   "id": "L7",
+   "title": "Errors and Exceptions",
+   "title_de": "Fehler und Ausnahmen",
+   "minutes": 13,
+   "objectives": [
+    "Students can tell the difference between syntax errors, exceptions and logic errors.",
+    "Students can read a traceback and find the line that causes a problem.",
+    "Students can handle an exception with try, except and finally."
+   ],
+   "explanation": [
+    "Every programmer makes errors, so it is important to understand them. There are three main kinds. A syntax error means that the code breaks the rules of the language, for example a missing colon. Python finds it before the program starts. A runtime error happens while the program runs, for example when it divides by zero. Python then raises an exception. A logic error is the hardest to find: the program runs without an error message, but the result is wrong.",
+    "When an exception is not handled, the program stops and Python prints a traceback. It lists the lines that were running when the problem happened. Read it from the bottom: the last line shows the type of the exception, such as `ValueError` or `FileNotFoundError`, and a short message. The lines above show the file and the line number. This tells you where to look.",
+    "You can handle exceptions so that a program does not crash. Put the risky code into a try block and write the reaction into an except block: `try:` then `number = int(text)` and `except ValueError:` then `print(\"Please type a number\")`. If no exception happens, Python skips the except block. An optional `finally` block runs in every case, for example to close a file.",
+    "You can also raise an exception yourself with `raise`. For example, `raise ValueError(\"Disk size must be positive\")` stops the function when it gets an invalid value. Do not catch every exception without a reason. Catch the specific types that you expect, and show a message that helps the user.",
+    "Example from work: Ahmed writes a tool that reads a number from the keyboard. A user types the word \"ten\" and the tool crashes with a ValueError. Ahmed adds a try-except block. Now the tool asks again, and the support team gets no more complaints."
+   ],
+   "key_terms": [
+    {
+     "term": "syntax error",
+     "de": "der Syntaxfehler",
+     "definition": "A mistake that breaks the rules of the language, so Python cannot start the program.",
+     "example": "A missing colon after `if` causes a syntax error."
+    },
+    {
+     "term": "exception",
+     "de": "die Ausnahme (Exception)",
+     "definition": "An error that happens while the program runs and stops it if nobody handles it.",
+     "example": "Dividing by zero raises an exception."
+    },
+    {
+     "term": "traceback",
+     "de": "der Traceback (Fehlerprotokoll)",
+     "definition": "A list of the code lines that were running when an exception happened.",
+     "example": "The traceback shows the line number of the problem."
+    },
+    {
+     "term": "try-except block",
+     "de": "der try-except-Block",
+     "definition": "A structure that tries some code and reacts to an exception if it occurs.",
+     "example": "A try-except block catches the error from a wrong input."
+    },
+    {
+     "term": "logic error",
+     "de": "der Logikfehler",
+     "definition": "A mistake in the idea of the program, so it runs but gives a wrong result.",
+     "example": "Using `+` instead of `-` is a logic error."
+    },
+    {
+     "term": "debugging",
+     "de": "die Fehlersuche (Debugging)",
+     "definition": "The process of finding and removing errors in a program.",
+     "example": "Debugging is easier when the code is clean and short."
+    },
+    {
+     "term": "finally clause",
+     "de": "der finally-Block",
+     "definition": "A block that runs at the end, whether an exception happened or not.",
+     "example": "The finally clause closes the connection."
+    },
+    {
+     "term": "raise statement",
+     "de": "die raise-Anweisung",
+     "definition": "A statement that creates an exception on purpose.",
+     "example": "A raise statement stops the function with a clear message."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "fix a syntax error",
+     "de": "einen Syntaxfehler beheben"
+    },
+    {
+     "en": "read the traceback",
+     "de": "den Traceback lesen"
+    },
+    {
+     "en": "catch an exception",
+     "de": "eine Ausnahme abfangen"
+    },
+    {
+     "en": "raise a custom error",
+     "de": "einen eigenen Fehler auslösen"
+    },
+    {
+     "en": "handle invalid user input",
+     "de": "ungültige Benutzereingaben behandeln"
+    },
+    {
+     "en": "find the failing line",
+     "de": "die fehlerhafte Zeile finden"
+    },
+    {
+     "en": "print values for debugging",
+     "de": "Werte zur Fehlersuche ausgeben"
+    },
+    {
+     "en": "divide by zero",
+     "de": "durch null teilen"
+    },
+    {
+     "en": "open a missing file",
+     "de": "eine fehlende Datei öffnen"
+    },
+    {
+     "en": "show a helpful message",
+     "de": "eine hilfreiche Meldung anzeigen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Ahmed, a junior developer, asks his colleague Claudia why his tool crashes.",
+    "lines": [
+     {
+      "speaker": "Ahmed",
+      "en": "Claudia, my tool stops when someone types a word instead of a number.",
+      "de": "Claudia, mein Tool bricht ab, wenn jemand ein Wort statt einer Zahl eingibt."
+     },
+     {
+      "speaker": "Claudia",
+      "en": "Show me the traceback. Always read it from the bottom.",
+      "de": "Zeigen Sie mir den Traceback. Lesen Sie ihn immer von unten."
+     },
+     {
+      "speaker": "Ahmed",
+      "en": "The last line says ValueError: invalid literal for int().",
+      "de": "Die letzte Zeile sagt ValueError: invalid literal for int()."
+     },
+     {
+      "speaker": "Claudia",
+      "en": "That is an exception. `int()` cannot convert the word \"ten\". The line above shows the line number.",
+      "de": "Das ist eine Exception. `int()` kann das Wort \"ten\" nicht umwandeln. Die Zeile darüber zeigt die Zeilennummer."
+     },
+     {
+      "speaker": "Ahmed",
+      "en": "How can I stop the crash?",
+      "de": "Wie kann ich den Absturz verhindern?"
+     },
+     {
+      "speaker": "Claudia",
+      "en": "Put the conversion into a try block and catch the ValueError in an except block.",
+      "de": "Setzen Sie die Umwandlung in einen try-Block und fangen Sie den ValueError in einem except-Block ab."
+     },
+     {
+      "speaker": "Ahmed",
+      "en": "What should the except block do?",
+      "de": "Was soll der except-Block tun?"
+     },
+     {
+      "speaker": "Claudia",
+      "en": "Show a helpful message and ask again. Do not hide the problem silently.",
+      "de": "Zeigen Sie eine hilfreiche Meldung und fragen Sie erneut. Verstecken Sie das Problem nicht stillschweigend."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "Python cannot divide through zero.",
+     "right": "Python cannot divide by zero.",
+     "note_de": "\"Durch null teilen\" ist im Englischen divide by zero. Die Präposition through passt hier nicht."
+    },
+    {
+     "wrong": "The exception was not catched.",
+     "right": "The exception was not caught.",
+     "note_de": "Catch ist ein unregelmäßiges Verb: catch, caught, caught. Die Form catched gibt es nicht."
+    },
+    {
+     "wrong": "The program shows a mistake message.",
+     "right": "The program shows an error message.",
+     "note_de": "\"Fehlermeldung\" heißt im Englischen error message. Mistake beschreibt einen Fehler, den eine Person macht."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What is a syntax error?",
+       "options": {
+        "A": "A mistake against the rules of the language, found before the program runs",
+        "B": "A wrong result that Python shows without any message, although all lines run",
+        "C": "An exception that happens only when a file is missing",
+        "D": "A warning that the computer has too little memory"
+       },
+       "answer": "A",
+       "why": "Python finds a syntax error when it reads the code, before the program runs."
+      },
+      {
+       "q": "What does Python do with `10 / 0` if nobody handles the problem?",
+       "options": {
+        "A": "It raises a ZeroDivisionError exception.",
+        "B": "It returns 0 and the program continues quietly.",
+        "C": "It returns infinity as a float.",
+        "D": "It skips the line without a message."
+       },
+       "answer": "A",
+       "why": "Division by zero raises an exception."
+      },
+      {
+       "q": "Where should someone start reading a traceback?",
+       "options": {
+        "A": "At the first line, because it shows the time",
+        "B": "At the line that contains the word try",
+        "C": "At the last line, which names the error type and message",
+        "D": "At the middle line, because it shows the file"
+       },
+       "answer": "C",
+       "why": "The last line has the exception type and the message."
+      },
+      {
+       "q": "What is the job of `except ValueError:`?",
+       "options": {
+        "A": "It stops the program in every case.",
+        "B": "It runs when a value has the wrong form.",
+        "C": "It converts every value into an integer.",
+        "D": "It runs before the try block starts."
+       },
+       "answer": "B",
+       "why": "The except block reacts to the named exception."
+      },
+      {
+       "q": "When does a `finally` block run?",
+       "options": {
+        "A": "Always, whether an exception happened or not",
+        "B": "Only when an exception happened",
+        "C": "Only when no exception happened",
+        "D": "Only when the user presses a key"
+       },
+       "answer": "A",
+       "why": "`finally` is for clean-up and runs in every case."
+      }
+     ]
+    },
+    {
+     "type": "truefalse",
+     "instruction": "Decide if each statement is true or false.",
+     "items": [
+      {
+       "text": "A logic error shows a traceback, so it is easy to find.",
+       "answer": false,
+       "why": "A logic error gives no message. The program runs but the result is wrong."
+      },
+      {
+       "text": "A traceback shows the line number of the problem.",
+       "answer": true,
+       "why": "The lines above the last line show files and line numbers."
+      },
+      {
+       "text": "If no exception happens, Python skips the except block.",
+       "answer": true,
+       "why": "The except block runs only when its exception occurs."
+      },
+      {
+       "text": "It is a good habit to catch every exception and show no message.",
+       "answer": false,
+       "why": "Hidden problems are hard to find. Catch specific exceptions and show a helpful message."
+      },
+      {
+       "text": "The `raise` statement can create an exception on purpose.",
+       "answer": true,
+       "why": "For example, a function can raise a ValueError for an invalid value."
+      }
+     ]
+    },
+    {
+     "type": "sequence",
+     "instruction": "Put the steps of simple debugging in the correct order.",
+     "steps_in_order": [
+      "Read the last line of the traceback and note the error type",
+      "Find the line number in the traceback",
+      "Look at the line and the values of its variables",
+      "Fix the code or add a try-except block",
+      "Run the program again to test the fix"
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "The error happens because the value has the wrong type.",
+      "example": "The error happens because the value has the wrong type, so Python raises a ValueError."
+     },
+     {
+      "phrase": "In my opinion, a clear error message is very important.",
+      "example": "In my opinion, a clear error message is very important, because it saves a lot of time."
+     },
+     {
+      "phrase": "One advantage of try-except is that the program does not crash.",
+      "example": "One advantage of try-except is that the program does not crash. One disadvantage is that it can hide real problems."
+     },
+     {
+      "phrase": "I recommend catching only the exceptions that you expect.",
+      "example": "I recommend catching only the exceptions that people expect, such as a wrong input."
+     }
+    ],
+    "questions": [
+     "Is it better for a program to stop at the first error or to continue? Why?",
+     "What are the advantages and disadvantages of hiding technical errors from users?",
+     "Which errors can happen in an IT support tool that reads files from a server?",
+     "How could a team make debugging easier for a new colleague?"
+    ]
+   },
+   "ai_followups": [
+    "Why is a logic error harder to find than a syntax error?",
+    "Which exception types appear most often for beginners?",
+    "How can someone test the error handling of a program?"
+   ],
+   "recap": [
+    "Syntax errors break the rules, exceptions happen at runtime and logic errors give wrong results.",
+    "The traceback is read from the bottom, and it shows the exception type and the line number.",
+    "A try-except block handles exceptions, and finally always runs."
+   ],
+   "topics": [
+    "Errors and Exceptions"
+   ],
+   "summary_de": "Es gibt Syntaxfehler, Ausnahmen zur Laufzeit und Logikfehler. Der Traceback wird von unten gelesen und zeigt Fehlerart und Zeilennummer. Ein typischer Stolperstein ist, alle Ausnahmen still abzufangen, sodass echte Probleme unsichtbar bleiben.",
+   "track_tasks": {
+    "FISI": "Explain how a script can handle a missing log file with a try-except block and tell the user what to do next.",
+    "FIAE": "Describe how a function can raise an exception for an invalid argument and how the calling code can catch it."
+   },
+   "related": [
+    {
+     "topic": "Errors and Exceptions",
+     "keywords": "https://docs.google.com/document/d/1LpccQxzpwRkK6X3X_HP7BQFC8VuvhqsSq5p9rjNL4T8/edit",
+     "minilesson": "https://docs.google.com/document/d/1GBxgcpt1kv7Md0iTbTDW4cq4onWPJI5gbbw7sBKXQpw/edit",
+     "questions": "https://docs.google.com/document/d/1-hQntuTkW66d-JK9z95EZnHuCbS6tU4LWQbPsiXfNzM/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b9bf1d4128231c94b701"
+    }
+   ]
+  },
+  {
+   "id": "L8",
+   "title": "Modules and Packages",
+   "title_de": "Module und Pakete",
+   "minutes": 13,
+   "objectives": [
+    "Students can import a module and use its functions in a script.",
+    "Students can explain the difference between a module, a package and the standard library.",
+    "Students can install a package with pip and keep projects separate with a virtual environment."
+   ],
+   "explanation": [
+    "No programmer writes everything from zero. Python code is organized in modules. A module is a single file with Python code, for example `math.py`. With an import statement, you load a module into your script: `import math`. Then you use its functions with a point: `math.sqrt(16)` returns 4.0. You can also import a single name: `from datetime import date`.",
+    "A package is a folder that groups several related modules. Python comes with a large standard library. It includes modules such as `math` for calculations, `random` for random numbers, `os` for operating system tasks, `json` for JSON data and `datetime` for dates and times. You do not need to install them. You can also write your own module: save your functions in `tools.py` and write `import tools` in another file.",
+    "Many useful packages are not part of the standard library. They are third-party packages from other developers. The Python Package Index (PyPI) is the online collection of them. The tool `pip` installs them: `pip install requests`. With `pip list`, you see the installed packages, and `pip freeze` shows them with their versions. Always read the documentation of a package before you use it, and install only packages from sources that you trust.",
+    "Different projects may need different versions of the same package. A virtual environment solves this problem. It is a separate folder with its own Python packages for one project. You create it with `python -m venv venv` and activate it before you work. Then `pip install` only changes this environment. With `pip freeze > requirements.txt`, you save the dependencies. A colleague can install the same packages with `pip install -r requirements.txt`.",
+    "Example from work: Tanja builds a script that reads data from a web service. She creates a virtual environment, installs the package `requests` and imports it in her script. Then she saves a requirements file, so her team lead Ivan can run the script on his computer with the same versions."
+   ],
+   "key_terms": [
+    {
+     "term": "module",
+     "de": "das Modul",
+     "definition": "A single Python file with code that other programs can import.",
+     "example": "The module `math` contains functions for calculations."
+    },
+    {
+     "term": "package",
+     "de": "das Paket",
+     "definition": "A folder that groups several related modules.",
+     "example": "The package contains modules for reading and writing data."
+    },
+    {
+     "term": "import statement",
+     "de": "die Import-Anweisung",
+     "definition": "A line of code that loads a module so the program can use it.",
+     "example": "An import statement is usually at the top of the script."
+    },
+    {
+     "term": "standard library",
+     "de": "die Standardbibliothek",
+     "definition": "The large collection of modules that comes with Python.",
+     "example": "The standard library already has a module for dates and times."
+    },
+    {
+     "term": "pip",
+     "de": "pip (Paketmanager)",
+     "definition": "The tool that installs and removes Python packages.",
+     "example": "Use pip to install the package `requests`."
+    },
+    {
+     "term": "virtual environment",
+     "de": "die virtuelle Umgebung",
+     "definition": "A separate folder with its own Python packages for one project.",
+     "example": "A virtual environment keeps the packages of two projects apart."
+    },
+    {
+     "term": "third-party package",
+     "de": "das Drittanbieter-Paket",
+     "definition": "A package from other developers that is not part of the standard library.",
+     "example": "The package `requests` is a popular third-party package."
+    },
+    {
+     "term": "dependency",
+     "de": "die Abhängigkeit",
+     "definition": "A package that a program needs in order to run.",
+     "example": "The script has two dependencies, which are listed in a text file."
+    }
+   ],
+   "collocations": [
+    {
+     "en": "import a module",
+     "de": "ein Modul importieren"
+    },
+    {
+     "en": "install a package with pip",
+     "de": "ein Paket mit pip installieren"
+    },
+    {
+     "en": "create a virtual environment",
+     "de": "eine virtuelle Umgebung erstellen"
+    },
+    {
+     "en": "activate the environment",
+     "de": "die Umgebung aktivieren"
+    },
+    {
+     "en": "list the installed packages",
+     "de": "die installierten Pakete auflisten"
+    },
+    {
+     "en": "write a custom module",
+     "de": "ein eigenes Modul schreiben"
+    },
+    {
+     "en": "read the documentation",
+     "de": "die Dokumentation lesen"
+    },
+    {
+     "en": "check the package version",
+     "de": "die Paketversion prüfen"
+    },
+    {
+     "en": "save the dependencies list",
+     "de": "die Abhängigkeitsliste speichern"
+    },
+    {
+     "en": "use the standard library",
+     "de": "die Standardbibliothek nutzen"
+    }
+   ],
+   "dialogue": {
+    "setting": "Ivan, a team lead, asks the developer Tanja how her new script works on other computers.",
+    "lines": [
+     {
+      "speaker": "Ivan",
+      "en": "Tanja, can I run your script on my laptop?",
+      "de": "Tanja, kann ich Ihr Skript auf meinem Laptop ausführen?"
+     },
+     {
+      "speaker": "Tanja",
+      "en": "Yes, but first create a virtual environment. It keeps the packages of this project separate.",
+      "de": "Ja, aber erstellen Sie zuerst eine virtuelle Umgebung. Sie hält die Pakete dieses Projekts getrennt."
+     },
+     {
+      "speaker": "Ivan",
+      "en": "Which packages do I need?",
+      "de": "Welche Pakete brauche ich?"
+     },
+     {
+      "speaker": "Tanja",
+      "en": "Only one third-party package, `requests`. The rest comes from the standard library.",
+      "de": "Nur ein Drittanbieter-Paket, `requests`. Der Rest stammt aus der Standardbibliothek."
+     },
+     {
+      "speaker": "Ivan",
+      "en": "How do I install it?",
+      "de": "Wie installiere ich es?"
+     },
+     {
+      "speaker": "Tanja",
+      "en": "Activate the environment and run `pip install -r requirements.txt`. The file lists all dependencies.",
+      "de": "Aktivieren Sie die Umgebung und führen Sie `pip install -r requirements.txt` aus. Die Datei listet alle Abhängigkeiten auf."
+     },
+     {
+      "speaker": "Ivan",
+      "en": "Good. Would you recommend this package for our other tools?",
+      "de": "Gut. Würden Sie dieses Paket auch für unsere anderen Tools empfehlen?"
+     },
+     {
+      "speaker": "Tanja",
+      "en": "Yes. It is well documented and widely used. I suggest we use it in all new scripts.",
+      "de": "Ja. Es ist gut dokumentiert und weit verbreitet. Ich schlage vor, dass wir es in allen neuen Skripten verwenden."
+     }
+    ]
+   },
+   "common_mistakes": [
+    {
+     "wrong": "I installed the package over pip.",
+     "right": "I installed the package with pip.",
+     "note_de": "\"Über pip\" wird nicht mit over übersetzt. Werkzeuge nennt man mit with oder using."
+    },
+    {
+     "wrong": "I have to make an update of the package.",
+     "right": "I have to update the package.",
+     "note_de": "\"Ein Update machen\" ist ein typischer Fehler. Im Englischen verwendet man das Verb update oder do an update."
+    },
+    {
+     "wrong": "Where can I find the documentation to this module?",
+     "right": "Where can I find the documentation for this module?",
+     "note_de": "\"Dokumentation zu\" wird mit for übersetzt, nicht mit to."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "mc",
+     "instruction": "Choose the correct answer.",
+     "items": [
+      {
+       "q": "What does the line `import math` do?",
+       "options": {
+        "A": "It checks if the number is correct.",
+        "B": "It creates a new file called math.",
+        "C": "It saves the script as a module.",
+        "D": "It loads the module math so the script can use it."
+       },
+       "answer": "D",
+       "why": "An import statement makes the functions of a module available."
+      },
+      {
+       "q": "What is the difference between a module and a package?",
+       "options": {
+        "A": "A module is always third-party, a package is not.",
+        "B": "A module is a folder, a package is a single line.",
+        "C": "A module is a file, and a package is a folder of modules.",
+        "D": "A module is a loop, and a package is a variable."
+       },
+       "answer": "C",
+       "why": "A module is one file, and a package groups modules in a folder."
+      },
+      {
+       "q": "Why do developers use a virtual environment?",
+       "options": {
+        "A": "To make every script run twice as fast",
+        "B": "To keep the packages of each project separate",
+        "C": "To change the Python version of the computer",
+        "D": "To hide the source code from other people"
+       },
+       "answer": "B",
+       "why": "Each project gets its own packages and versions."
+      },
+      {
+       "q": "Which command installs the package requests?",
+       "options": {
+        "A": "`import requests --install`",
+        "B": "`python install requests`",
+        "C": "`pip get requests.py`",
+        "D": "`pip install requests`"
+       },
+       "answer": "D",
+       "why": "`pip install` followed by the package name installs it."
+      },
+      {
+       "q": "Why do developers save a file called requirements.txt?",
+       "options": {
+        "A": "Colleagues can install the same packages with one command.",
+        "B": "Python needs this file to start any script.",
+        "C": "The file makes the packages download faster.",
+        "D": "The file replaces the import statements."
+       },
+       "answer": "A",
+       "why": "The file lists the dependencies and their versions."
+      }
+     ]
+    },
+    {
+     "type": "gapfill",
+     "instruction": "Complete each sentence with a word from the box. Two words are extra.",
+     "bank": [
+      "module",
+      "package",
+      "import",
+      "pip",
+      "environment",
+      "dependency",
+      "alias"
+     ],
+     "items": [
+      {
+       "text": "A ___ is a single Python file with code that others can use.",
+       "answer": "module"
+      },
+      {
+       "text": "A ___ is a folder that groups several modules.",
+       "answer": "package"
+      },
+      {
+       "text": "Use the keyword ___ to load a module into a script.",
+       "answer": "import"
+      },
+      {
+       "text": "The tool ___ installs packages from the Python Package Index.",
+       "answer": "pip"
+      },
+      {
+       "text": "A virtual ___ keeps the packages of one project separate.",
+       "answer": "environment"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instruction": "Match each command with its meaning.",
+     "pairs": [
+      {
+       "left": "`import math`",
+       "right": "loads the module math"
+      },
+      {
+       "left": "`from datetime import date`",
+       "right": "loads only the name date from a module"
+      },
+      {
+       "left": "`pip install requests`",
+       "right": "installs a third-party package"
+      },
+      {
+       "left": "`python -m venv venv`",
+       "right": "creates a virtual environment"
+      },
+      {
+       "left": "`pip freeze`",
+       "right": "lists the installed packages with versions"
+      }
+     ]
+    }
+   ],
+   "speaking": {
+    "phrases": [
+     {
+      "phrase": "This module is part of the standard library.",
+      "example": "This module is part of the standard library, so nobody has to install it."
+     },
+     {
+      "phrase": "In my opinion, a virtual environment is necessary for every project.",
+      "example": "In my opinion, a virtual environment is necessary for every project, because versions can differ."
+     },
+     {
+      "phrase": "One advantage of packages is that developers save time.",
+      "example": "One advantage of packages is that developers save time. One disadvantage is that every dependency can bring new risks."
+     },
+     {
+      "phrase": "I recommend this package for the task.",
+      "example": "I recommend this package for the task, because it is well documented and widely used."
+     }
+    ],
+    "questions": [
+     "How can someone decide if a third-party package is safe and reliable?",
+     "What are the advantages and disadvantages of using many packages in one project?",
+     "Why might a team insist on a requirements file for every script?",
+     "Which small tools could an IT department build with only the standard library?"
+    ]
+   },
+   "ai_followups": [
+    "Why is it risky to install packages from unknown sources?",
+    "What is the difference between pip list and pip freeze?",
+    "How can someone split a long script into several modules?"
+   ],
+   "recap": [
+    "A module is a Python file, and a package is a folder of modules.",
+    "The standard library comes with Python, and pip installs third-party packages from PyPI.",
+    "A virtual environment and a requirements file keep projects separate and repeatable."
+   ],
+   "topics": [
+    "Modules and Packages"
+   ],
+   "summary_de": "Ein Modul ist eine Python-Datei, ein Paket ist ein Ordner mit mehreren Modulen. Die Standardbibliothek wird mitgeliefert, weitere Pakete installiert pip in einer virtuellen Umgebung. Ein typischer Stolperstein ist, Pakete ohne virtuelle Umgebung zu installieren, sodass Projekte sich gegenseitig stören.",
+   "track_tasks": {
+    "FISI": "Report to your team lead which packages a monitoring script needs and recommend how to install them safely.",
+    "FIAE": "Recommend a package for a small web application, explain why it fits and describe how the team can install the same version."
+   },
+   "related": [
+    {
+     "topic": "Modules and Packages",
+     "keywords": "https://docs.google.com/document/d/1ebOZ_UB-TUYar03G1Kq2CiaFLaFULCHZLpkFB88cRnA/edit",
+     "minilesson": "https://docs.google.com/document/d/1omsp1gwlA1OyLm3UpJWFdh105efHjmyyRwa-SGbrN4w/edit",
+     "questions": "https://docs.google.com/document/d/18BqV5hioOi3mN51l8HbM-dE3uDqRxI1hbWeGwzPT_m8/edit",
+     "gimkit": "https://www.gimkit.com/view/6b07b9e662d62f85b8261ea0"
+    }
+   ]
+  }
+ ],
+ "final_quiz": [
+  {
+   "q": "Which data type does the value 3.5 have in Python?",
+   "options": {
+    "A": "float, because it has a decimal point",
+    "B": "int, because it is a number",
+    "C": "str, because it contains a point",
+    "D": "bool, because it is not zero"
+   },
+   "answer": "A",
+   "why": "A number with a decimal point is a float."
+  },
+  {
+   "q": "What is the result of `2 + 3 * 4`?",
+   "options": {
+    "A": "20, because Python calculates from left to right",
+    "B": "14, because multiplication comes first",
+    "C": "9, because it ignores the last number",
+    "D": "24, because it adds all numbers first"
+   },
+   "answer": "B",
+   "why": "Multiplication has higher precedence than addition."
+  },
+  {
+   "q": "What does the `break` statement do in a loop?",
+   "options": {
+    "A": "It skips one iteration only.",
+    "B": "It starts the loop again.",
+    "C": "It ends the loop at once.",
+    "D": "It prints the current item."
+   },
+   "answer": "C",
+   "why": "`break` leaves the loop immediately."
+  },
+  {
+   "q": "Which data type stores key-value pairs?",
+   "options": {
+    "A": "A list in square brackets",
+    "B": "A tuple with fixed values",
+    "C": "A string with several words",
+    "D": "A dictionary with keys and values"
+   },
+   "answer": "D",
+   "why": "A dictionary uses keys to find values."
+  },
+  {
+   "q": "What is the difference between print and return in a function?",
+   "options": {
+    "A": "Print only shows a value, return gives it back to the program.",
+    "B": "Print saves a value, return shows it on the screen.",
+    "C": "Print ends the function, return starts it again.",
+    "D": "Print and return do exactly the same job."
+   },
+   "answer": "A",
+   "why": "The returned value can be stored in a variable."
+  },
+  {
+   "q": "Which string method removes spaces at the start and the end?",
+   "options": {
+    "A": "`replace()`, which changes letters",
+    "B": "`strip()`, which cuts the spaces",
+    "C": "`split()`, which makes a list",
+    "D": "`upper()`, which changes the case"
+   },
+   "answer": "B",
+   "why": "`strip()` removes surrounding spaces."
+  },
+  {
+   "q": "Which block contains the reaction to an exception?",
+   "options": {
+    "A": "The try block",
+    "B": "The finally block",
+    "C": "The except block",
+    "D": "The else statement"
+   },
+   "answer": "C",
+   "why": "The except block handles the exception that the try block raised."
+  },
+  {
+   "q": "Which tool installs third-party packages from PyPI?",
+   "options": {
+    "A": "The command `print`",
+    "B": "The operator `//`",
+    "C": "The keyword `def`",
+    "D": "The tool pip"
+   },
+   "answer": "D",
+   "why": "`pip` downloads and installs packages."
+  },
+  {
+   "q": "What is a loop called that never ends because its condition stays True?",
+   "options": {
+    "A": "An infinite loop",
+    "B": "A for loop",
+    "C": "A nested list",
+    "D": "A default value"
+   },
+   "answer": "A",
+   "why": "Without a change of the condition, a while loop can run forever."
+  },
+  {
+   "q": "A program runs without an error message, but the result is wrong. What kind of problem is this?",
+   "options": {
+    "A": "A syntax error, because the code is wrong",
+    "B": "A logic error, because the idea is wrong",
+    "C": "A missing import, because pip is old",
+    "D": "A traceback, because Python is slow"
+   },
+   "answer": "B",
+   "why": "A logic error does not stop the program, but the result is not correct."
+  }
+ ],
+ "final_task": {
+  "title": "Explain a small Python script to a colleague",
+  "situation": "A colleague from the help desk wants to understand your first Python script. The script asks for a server name, checks its disk usage with a function and writes a warning into a log file. Explain it in about two minutes.",
+  "points": [
+   "Say what the script does and why it is useful.",
+   "Name the variables and data types that the script uses.",
+   "Explain the function, its parameters and its return value.",
+   "Describe the loop or condition that checks the servers.",
+   "Explain how the script handles errors and which packages it needs."
+  ],
+  "starters": [
+   "The purpose of this script is to ...",
+   "First, the script stores ... in a variable called ...",
+   "If the condition is True, the script ...",
+   "I recommend that we ... because ..."
+  ]
+ },
+ "glossary": [
+  {
+   "term": "syntax",
+   "de": "die Syntax"
+  },
+  {
+   "term": "indentation",
+   "de": "die Einrückung"
+  },
+  {
+   "term": "variable",
+   "de": "die Variable"
+  },
+  {
+   "term": "data type",
+   "de": "der Datentyp"
+  },
+  {
+   "term": "integer",
+   "de": "die Ganzzahl"
+  },
+  {
+   "term": "float",
+   "de": "die Gleitkommazahl"
+  },
+  {
+   "term": "boolean",
+   "de": "der Wahrheitswert (Boolean)"
+  },
+  {
+   "term": "operator",
+   "de": "der Operator"
+  },
+  {
+   "term": "expression",
+   "de": "der Ausdruck"
+  },
+  {
+   "term": "condition",
+   "de": "die Bedingung"
+  },
+  {
+   "term": "loop",
+   "de": "die Schleife"
+  },
+  {
+   "term": "iteration",
+   "de": "der Schleifendurchlauf"
+  },
+  {
+   "term": "list",
+   "de": "die Liste"
+  },
+  {
+   "term": "tuple",
+   "de": "das Tupel"
+  },
+  {
+   "term": "dictionary",
+   "de": "das Dictionary"
+  },
+  {
+   "term": "index",
+   "de": "der Index"
+  },
+  {
+   "term": "function",
+   "de": "die Funktion"
+  },
+  {
+   "term": "parameter",
+   "de": "der Parameter"
+  },
+  {
+   "term": "argument",
+   "de": "das Argument"
+  },
+  {
+   "term": "return value",
+   "de": "der Rückgabewert"
+  },
+  {
+   "term": "string",
+   "de": "die Zeichenkette (String)"
+  },
+  {
+   "term": "f-string",
+   "de": "der f-String"
+  },
+  {
+   "term": "exception",
+   "de": "die Ausnahme (Exception)"
+  },
+  {
+   "term": "traceback",
+   "de": "der Traceback"
+  },
+  {
+   "term": "debugging",
+   "de": "die Fehlersuche (Debugging)"
+  },
+  {
+   "term": "module",
+   "de": "das Modul"
+  },
+  {
+   "term": "package",
+   "de": "das Paket"
+  },
+  {
+   "term": "pip",
+   "de": "pip (Paketmanager)"
+  },
+  {
+   "term": "virtual environment",
+   "de": "die virtuelle Umgebung"
+  },
+  {
+   "term": "dependency",
+   "de": "die Abhängigkeit"
+  }
+ ],
+ "links": [
+  {
+   "title": "The Python Tutorial (official documentation)",
+   "url": "https://docs.python.org/3/tutorial/",
+   "note": "Free, official introduction to Python for beginners."
+  },
+  {
+   "title": "The Python Standard Library",
+   "url": "https://docs.python.org/3/library/",
+   "note": "Official reference for built-in functions and modules."
+  },
+  {
+   "title": "Python Package Index (PyPI)",
+   "url": "https://pypi.org/",
+   "note": "The official online collection of third-party Python packages."
+  }
+ ],
+ "next_topics": [
+  "Object-oriented programming in Python",
+  "Working with JSON data and APIs",
+  "Testing Python code with pytest"
+ ]
+}

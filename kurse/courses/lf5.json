@@ -1,0 +1,3911 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf5",
+  "topic": "Databases and Data Modeling",
+  "topic_de": "Datenbanken und Datenmodellierung",
+  "lernfeld": "LF5",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course connects databases, programming and software development for IT vocational training. Learners start with tables, keys and SQL, continue with algorithms and code, and finish with requirements, testing, documentation and storage decisions. Every lesson builds practical vocabulary and speaking skills for the workplace.",
+    "goals": [
+      "Describe a relational database with tables, keys, relationships and normalization in simple English.",
+      "Read and explain simple SQL queries, short code examples and algorithms.",
+      "Explain requirements, tests, documentation and storage decisions to colleagues and customers."
+    ],
+    "minutes": 137
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Data, Tables, Entities and Keys",
+      "title_de": "Daten, Tabellen, Entitäten und Schlüssel",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain the difference between data and information and name records and fields.",
+        "Students can describe a relational database with tables, rows and columns.",
+        "Students can name entities and attributes and explain primary and foreign keys."
+      ],
+      "explanation": [
+        "Data are raw facts, for example numbers, names or dates. The number 4711 or the word Berlin alone does not tell us much. Information is data with a clear meaning. When a help desk agent reads 'Customer 4711 in Berlin has a broken laptop', the data become information. Companies store data so that people can find information quickly.",
+        "A relational database stores data in tables. A table looks like a grid. Each column holds one kind of data, for example the city. Each row is one record, which means all data about one item, for example one customer. A field is one single piece of data in a record, such as the last name Schmidt. In some tools, for example Microsoft Access, the word field also names the column.",
+        "An entity is a thing about which a company stores data, for example a customer, a product or an order. Usually each entity gets its own table. The properties of an entity are called attributes. A customer has the attributes first name, last name, city and email. In the table, each attribute becomes a column.",
+        "The primary key is a column that identifies each row. Its values must be unique and never empty, for example a customer number. A foreign key is a column that refers to the primary key of another table. It connects the two tables, so we do not have to copy all customer data into every order.",
+        "Here is a workplace example. Maria is a junior administrator in a bike shop. She gets an Excel list with customers and orders. She creates a customers table with the primary key customer_id and an orders table. In the orders table, the column customer_id is a foreign key. Now the shop can see which customer made which order."
+      ],
+      "key_terms": [
+        {
+          "term": "data",
+          "de": "Daten",
+          "definition": "Raw facts such as numbers, words or dates without a clear meaning.",
+          "example": "The sensor sends data every second."
+        },
+        {
+          "term": "information",
+          "de": "Information",
+          "definition": "Data that has a clear meaning for a reader.",
+          "example": "The report turns the raw data into useful information."
+        },
+        {
+          "term": "record",
+          "de": "Datensatz",
+          "definition": "One row of a table with all data about one item.",
+          "example": "Each record in the customers table describes one person."
+        },
+        {
+          "term": "field",
+          "de": "Feld",
+          "definition": "One single piece of data inside a record.",
+          "example": "Please fill in the email field before you save."
+        },
+        {
+          "term": "relational database",
+          "de": "relationale Datenbank",
+          "definition": "A database that stores data in tables which are linked to each other.",
+          "example": "The shop uses a relational database for customers and orders."
+        },
+        {
+          "term": "entity",
+          "de": "Entität",
+          "definition": "A thing or object about which a company stores data.",
+          "example": "In our model, Product is an entity."
+        },
+        {
+          "term": "primary key",
+          "de": "Primärschlüssel",
+          "definition": "A column whose unique values identify every row of a table.",
+          "example": "The customer number is the primary key of the table."
+        },
+        {
+          "term": "foreign key",
+          "de": "Fremdschlüssel",
+          "definition": "A column that refers to the primary key of another table.",
+          "example": "The foreign key links each order to a customer."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "store customer data",
+          "de": "Kundendaten speichern"
+        },
+        {
+          "en": "create a new table",
+          "de": "eine neue Tabelle anlegen"
+        },
+        {
+          "en": "add a new record",
+          "de": "einen neuen Datensatz hinzufügen"
+        },
+        {
+          "en": "fill in a field",
+          "de": "ein Feld ausfüllen"
+        },
+        {
+          "en": "define a primary key",
+          "de": "einen Primärschlüssel festlegen"
+        },
+        {
+          "en": "link two tables together",
+          "de": "zwei Tabellen miteinander verknüpfen"
+        },
+        {
+          "en": "identify each row uniquely",
+          "de": "jede Zeile eindeutig identifizieren"
+        },
+        {
+          "en": "turn data into information",
+          "de": "Daten in Informationen umwandeln"
+        },
+        {
+          "en": "list the entity attributes",
+          "de": "die Attribute einer Entität auflisten"
+        },
+        {
+          "en": "refer to another key",
+          "de": "auf einen anderen Schlüssel verweisen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Maria and Tom plan the database for a small bike shop.",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "en": "Maria, we need a database for our bike shop. Where do we start?",
+            "de": "Maria, wir brauchen eine Datenbank für unseren Fahrradladen. Womit fangen wir an?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "First we list the entities. For example Customer, Product and Order.",
+            "de": "Zuerst listen wir die Entitäten auf. Zum Beispiel Kunde, Produkt und Bestellung."
+          },
+          {
+            "speaker": "Tom",
+            "en": "And what do we store about a customer?",
+            "de": "Und was speichern wir über einen Kunden?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "The attributes, for example first name, last name, city and email. Each attribute becomes a column.",
+            "de": "Die Attribute, zum Beispiel Vorname, Nachname, Stadt und E-Mail. Jedes Attribut wird eine Spalte."
+          },
+          {
+            "speaker": "Tom",
+            "en": "How do we find one customer quickly?",
+            "de": "Wie finden wir schnell einen bestimmten Kunden?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Every customer gets a unique customer_id. This is the primary key of the table.",
+            "de": "Jeder Kunde bekommt eine eindeutige customer_id. Das ist der Primärschlüssel der Tabelle."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Then the orders table needs the customer_id too, right?",
+            "de": "Dann braucht die Bestelltabelle die customer_id auch, richtig?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Yes. There it is a foreign key. It points to the customer in the customers table.",
+            "de": "Ja. Dort ist sie ein Fremdschlüssel. Sie verweist auf den Kunden in der Kundentabelle."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The database contains many datas.",
+          "right": "The database contains a lot of data.",
+          "note_de": "Im Englischen sagt man im IT-Alltag nicht 'datas'. Data wird wie ein Sammelbegriff benutzt: a lot of data, much data."
+        },
+        {
+          "wrong": "I need an information about the customer.",
+          "right": "I need some information about the customer.",
+          "note_de": "Information ist nicht zählbar. Es gibt kein 'an information' und kein 'informations'. Sage some information oder a piece of information."
+        },
+        {
+          "wrong": "The foreign key shows to the primary key.",
+          "right": "The foreign key points to the primary key.",
+          "note_de": "Für das deutsche 'verweist auf' sagt man im Englischen points to oder refers to, nicht 'shows to'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "Which statement describes information correctly?",
+              "options": {
+                "A": "A single number without any context",
+                "B": "Data that has a clear meaning for the reader",
+                "C": "A table without any rows",
+                "D": "A column that is always empty"
+              },
+              "answer": "B",
+              "why": "Information is data with a clear meaning."
+            },
+            {
+              "q": "What is a record in a table?",
+              "options": {
+                "A": "A single column with the same kind of data",
+                "B": "A rule that connects two tables together",
+                "C": "A name that identifies the database server",
+                "D": "One complete row of related data"
+              },
+              "answer": "D",
+              "why": "A record is one row with all data about one item."
+            },
+            {
+              "q": "Which column is the best primary key for a customers table?",
+              "options": {
+                "A": "customer_id, a unique number for each person",
+                "B": "last_name, the family name that many people share",
+                "C": "city, the town where the customer lives",
+                "D": "first_name, the given name of the customer"
+              },
+              "answer": "A",
+              "why": "The customer_id is unique and never empty, so it identifies each row."
+            },
+            {
+              "q": "Where does a foreign key point to?",
+              "options": {
+                "A": "To the first row of the same customers table",
+                "B": "To the name of the server",
+                "C": "To the primary key of another table",
+                "D": "To the last column of any table"
+              },
+              "answer": "C",
+              "why": "A foreign key refers to the primary key of another table."
+            },
+            {
+              "q": "A shop stores data about products. What is Product in database modeling?",
+              "options": {
+                "A": "An attribute of the orders table",
+                "B": "An entity that usually gets its own table",
+                "C": "A foreign key without any values",
+                "D": "A record in the customers table of the shop"
+              },
+              "answer": "B",
+              "why": "A thing about which data is stored is an entity."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank. Two words are extra.",
+          "bank": [
+            "column",
+            "data",
+            "foreign key",
+            "information",
+            "primary key",
+            "record",
+            "schema"
+          ],
+          "items": [
+            {
+              "text": "The numbers 4711 and 31 are only ___ until we know what they mean.",
+              "answer": "data"
+            },
+            {
+              "text": "'Customer 4711 has a broken laptop' is ___, because it has a clear meaning.",
+              "answer": "information"
+            },
+            {
+              "text": "Each row in the customers table is one ___ with all data about one customer.",
+              "answer": "record"
+            },
+            {
+              "text": "The ___ makes every row unique, for example the customer_id.",
+              "answer": "primary key"
+            },
+            {
+              "text": "The column customer_id in the orders table is a ___ that refers to the customers table.",
+              "answer": "foreign key"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct definition.",
+          "pairs": [
+            {
+              "left": "table",
+              "right": "a grid of rows and columns for one entity"
+            },
+            {
+              "left": "row",
+              "right": "one record with the data of one item"
+            },
+            {
+              "left": "column",
+              "right": "a vertical list of values of the same kind"
+            },
+            {
+              "left": "attribute",
+              "right": "a property of an entity, such as last name"
+            },
+            {
+              "left": "entity",
+              "right": "a thing about which a company stores data"
+            },
+            {
+              "left": "relational database",
+              "right": "a database that stores data in linked tables"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "In simple terms, ... is ...",
+            "example": "In simple terms, a record is one row of a table."
+          },
+          {
+            "phrase": "I think ... is important because ...",
+            "example": "I think a primary key is important because it prevents confusion between two customers."
+          },
+          {
+            "phrase": "One advantage of ... is that ...",
+            "example": "One advantage of a relational database is that the data stay organized in clear tables."
+          },
+          {
+            "phrase": "I recommend using ... because ...",
+            "example": "I recommend using a customer number as the primary key because last names are not unique."
+          }
+        ],
+        "questions": [
+          "Why do many small companies still keep customer data in Excel lists instead of a database?",
+          "What are the advantages and disadvantages of storing all data in one big table?",
+          "Which attribute would be a bad primary key for a customers table, and why?",
+          "How can a database help a help desk agent solve a customer problem faster?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a primary key and a foreign key? Please give a simple example.",
+        "Can you show me a small customers table with five records and explain each column?",
+        "Why is a customer number a better primary key than a last name?"
+      ],
+      "recap": [
+        "Data become information when they have a meaning.",
+        "A relational database stores entities in tables with rows and columns.",
+        "A record is a row, and attributes are the columns.",
+        "A primary key identifies a row, and a foreign key links to another table."
+      ],
+      "topics": [
+        "Data, Information, Records, and Fields",
+        "Relational Databases, Tables, Rows, and Columns",
+        "Entities and Attributes",
+        "Primary and Foreign Keys"
+      ],
+      "summary_de": "Daten werden zu Informationen, wenn sie eine Bedeutung haben. In einer relationalen Datenbank speichert man Entitäten in Tabellen mit Zeilen (Datensätzen) und Spalten (Attributen). Ein Primärschlüssel identifiziert jede Zeile, ein Fremdschlüssel verknüpft Tabellen. Eine typische Stolperfalle: 'data' und 'information' sind im Englischen nicht zählbar.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague why the help desk ticket system needs a unique ticket number as the primary key.",
+        "FIAE": "Describe the attributes of a User entity for a new app and say which one should be the primary key."
+      },
+      "related": [
+        {
+          "topic": "Data, Information, Records, and Fields",
+          "keywords": "https://docs.google.com/document/d/17XOXBISM7jk10uSQ0RYd28Ih4m1Yh29Egin2a_8pj7s/edit",
+          "minilesson": "https://docs.google.com/document/d/1eVG_lPQnpBy0-8TpcpW-llj3uf1uyaaKE14kvWDxYBA/edit",
+          "questions": "https://docs.google.com/document/d/10vmJ_z8LSNzgg_1xpgIGSnJHKYx44F3sDaAfNZVF0p4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06f9779845ab5f86dbdfa6"
+        },
+        {
+          "topic": "Relational Databases, Tables, Rows, and Columns",
+          "keywords": "https://docs.google.com/document/d/1V3jxflT4gTequH-cPYzn-XKVLgVNeHDWSvHdILkAjp8/edit",
+          "minilesson": "https://docs.google.com/document/d/1ppbh8XThwY_KL37XZZp2wa0OebH8gKurUq2tUczDtGw/edit",
+          "questions": "https://docs.google.com/document/d/18zOYVhGL9K0lJCm_98y8ORLoM3EKudNXIK77OxuODNw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06f99e9845ab5f86dc01b6"
+        },
+        {
+          "topic": "Entities and Attributes",
+          "keywords": "https://docs.google.com/document/d/1ySnQA-Gst-kY8eP9Gez9sluzeSEMFREKTlUkPSrt8To/edit",
+          "minilesson": "https://docs.google.com/document/d/1Og5QObP5ltuNjHaj734wPi-aX7GXlMU8sqrtnAo24Rc/edit",
+          "questions": "https://docs.google.com/document/d/101NjYPvh-TMsBL2fpdnjuTIWzQu4hgjlE-xv8WyD6QU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06f9c4e34b60a5f884316c"
+        },
+        {
+          "topic": "Primary and Foreign Keys",
+          "keywords": "https://docs.google.com/document/d/1iad6nkjO1AY4KRE9AL9N7jkboT3llmvKElRS8gPx2rw/edit",
+          "minilesson": "https://docs.google.com/document/d/1lrVaY1VJLAT36xNYZPrIdtzqFEr2sSYL1kSi3whxhds/edit",
+          "questions": "https://docs.google.com/document/d/1YYTlEkwsg_8_lfkHNV3qQM3MwKafj0Poz9KN5cNUFmw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06f9ebc01c3926ac9049ed"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Relationships, ER Models, Schemas and Redundancy",
+      "title_de": "Beziehungen, ER-Modelle, Schemata und Redundanz",
+      "minutes": 14,
+      "objectives": [
+        "Students can describe one-to-one, one-to-many and many-to-many relationships with their cardinalities.",
+        "Students can explain how an ER diagram, a data model and a schema are connected.",
+        "Students can explain redundancy and name three types of anomalies."
+      ],
+      "explanation": [
+        "Tables are connected by relationships. There are three main types: one-to-one (1:1), one-to-many (1:n) and many-to-many (n:m). The cardinality tells us how many records on one side can belong to records on the other side. One customer can place many orders, but each order belongs to only one customer. This is a one-to-many relationship. The foreign key is always on the many side, here in the orders table.",
+        "A relational database cannot store a many-to-many relationship directly. An order can contain many products, and a product can appear in many orders. To solve this, we create a junction table, for example order_items. It has two foreign keys, one to the orders table and one to the products table. So a many-to-many relationship becomes two one-to-many relationships.",
+        "Entity-relationship modeling (ER modeling) helps us to plan a database before we build it. In an ER diagram, entities are boxes, and relationships are lines between them. Symbols at the end of the lines show the cardinality. A data model is the general plan for how data are organized. A schema is the exact structure in the database: the tables, columns, data types, keys and relationships. The schema describes the structure, not the data inside.",
+        "Redundancy means that the same data are stored more than once. Imagine that the full address of a customer is copied into every order. This wastes space and causes anomalies. In an update anomaly, someone changes the address in one order, but the old address stays in other orders. In an insert anomaly, we cannot add a new product because no order exists yet. In a delete anomaly, we lose the customer data when we delete the last order.",
+        "Here is an example from work. Leon, a trainee, finds an old Excel sheet of a bike shop. The address of each customer appears in every order row. Maria shows him how to draw an ER diagram with the entities Customer, Order and Product. After that, the address is stored only once, in the customers table."
+      ],
+      "key_terms": [
+        {
+          "term": "relationship",
+          "de": "Beziehung",
+          "definition": "A logical connection between two entities or tables.",
+          "example": "The relationship between Customer and Order is one-to-many."
+        },
+        {
+          "term": "cardinality",
+          "de": "Kardinalität",
+          "definition": "The number of records on each side of a relationship.",
+          "example": "The cardinality of this relationship is 1:n."
+        },
+        {
+          "term": "many-to-many relationship",
+          "de": "n:m-Beziehung",
+          "definition": "A relationship in which many records of one table belong to many records of another table.",
+          "example": "Products and orders have a many-to-many relationship."
+        },
+        {
+          "term": "ER diagram",
+          "de": "ER-Diagramm",
+          "definition": "A drawing that shows entities, attributes and the relationships between them.",
+          "example": "The ER diagram shows five entities and four relationships."
+        },
+        {
+          "term": "data model",
+          "de": "Datenmodell",
+          "definition": "An abstract description of how data are organized and connected.",
+          "example": "The team agrees on the data model before the developers start coding."
+        },
+        {
+          "term": "schema",
+          "de": "Schema",
+          "definition": "The formal structure of a database with its tables, columns, keys and relationships.",
+          "example": "The schema of our shop database contains six tables."
+        },
+        {
+          "term": "redundancy",
+          "de": "Redundanz",
+          "definition": "The same data stored more than once.",
+          "example": "Redundancy wastes storage space and can cause wrong data."
+        },
+        {
+          "term": "anomaly",
+          "de": "Anomalie",
+          "definition": "An error or contradiction in the data that comes from bad table design.",
+          "example": "An update anomaly appears when only one copy of the data is changed."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "draw an ER diagram",
+          "de": "ein ER-Diagramm zeichnen"
+        },
+        {
+          "en": "model a one-to-many relationship",
+          "de": "eine 1:n-Beziehung modellieren"
+        },
+        {
+          "en": "create a junction table",
+          "de": "eine Zwischentabelle anlegen"
+        },
+        {
+          "en": "set the cardinality",
+          "de": "die Kardinalität festlegen"
+        },
+        {
+          "en": "design a database schema",
+          "de": "ein Datenbankschema entwerfen"
+        },
+        {
+          "en": "avoid redundant data",
+          "de": "redundante Daten vermeiden"
+        },
+        {
+          "en": "fix an update anomaly",
+          "de": "eine Änderungsanomalie beheben"
+        },
+        {
+          "en": "connect tables through keys",
+          "de": "Tabellen über Schlüssel verbinden"
+        },
+        {
+          "en": "describe the data model",
+          "de": "das Datenmodell beschreiben"
+        },
+        {
+          "en": "remove duplicate customer data",
+          "de": "doppelte Kundendaten entfernen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Maria explains the ER diagram of the bike shop to the trainee Leon.",
+        "lines": [
+          {
+            "speaker": "Leon",
+            "en": "Maria, why does the customer address appear in every order row?",
+            "de": "Maria, warum steht die Kundenadresse in jeder Bestellzeile?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "That is redundancy. The same data are stored many times.",
+            "de": "Das ist Redundanz. Dieselben Daten werden mehrfach gespeichert."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Is that a problem?",
+            "de": "Ist das ein Problem?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Yes. If a customer moves, we must change many rows. If we forget one, we get an update anomaly.",
+            "de": "Ja. Wenn ein Kunde umzieht, müssen wir viele Zeilen ändern. Wenn wir eine vergessen, entsteht eine Änderungsanomalie."
+          },
+          {
+            "speaker": "Leon",
+            "en": "So how do we solve it?",
+            "de": "Wie lösen wir das also?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "We draw an ER diagram. One customer has many orders, so it is a one-to-many relationship.",
+            "de": "Wir zeichnen ein ER-Diagramm. Ein Kunde hat viele Bestellungen, also ist es eine 1:n-Beziehung."
+          },
+          {
+            "speaker": "Leon",
+            "en": "And the address goes into the customers table only?",
+            "de": "Und die Adresse steht dann nur in der Kundentabelle?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Exactly. The orders table only keeps the customer_id as a foreign key.",
+            "de": "Genau. Die Bestelltabelle behält nur die customer_id als Fremdschlüssel."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The database scheme shows all tables and keys.",
+          "right": "The database schema shows all tables and keys.",
+          "note_de": "Das deutsche 'Schema' heißt in der IT schema. 'Scheme' bedeutet eher 'Plan' oder 'Intrige' und passt hier nicht."
+        },
+        {
+          "wrong": "An order has many positions.",
+          "right": "An order has many line items.",
+          "note_de": "'Position' im Sinne einer Bestellposition heißt line item. 'Positions' bedeutet eher Stellungen oder Stellen."
+        },
+        {
+          "wrong": "We store the address redundant in each order.",
+          "right": "We store the address redundantly in each order.",
+          "note_de": "Nach einem Verb braucht das Englische ein Adverb: redundantly. Im Deutschen darf das Adjektiv stehen, im Englischen nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "Which relationship describes one customer with many orders?",
+              "options": {
+                "A": "One-to-many, with the foreign key in the orders table",
+                "B": "One-to-one, with the foreign key in the customers table",
+                "C": "Many-to-many, with a junction table for customers",
+                "D": "One-to-many, with the foreign key in the customers table"
+              },
+              "answer": "A",
+              "why": "The foreign key is always on the many side, here in the orders table."
+            },
+            {
+              "q": "Why do we need a junction table for a many-to-many relationship?",
+              "options": {
+                "A": "A junction table makes the primary key of every table shorter",
+                "B": "A junction table stores the passwords of all database users",
+                "C": "A relational table cannot store many-to-many links directly",
+                "D": "A relational table cannot store more than one foreign key"
+              },
+              "answer": "C",
+              "why": "A junction table turns one n:m relationship into two 1:n relationships."
+            },
+            {
+              "q": "What does an ER diagram show?",
+              "options": {
+                "A": "The speed of queries and the size of each disk",
+                "B": "The users who may change data in the tables",
+                "C": "The backup plan for the data center",
+                "D": "Entities, attributes and the relationships between them"
+              },
+              "answer": "D",
+              "why": "An ER diagram is a drawing of entities, attributes and relationships."
+            },
+            {
+              "q": "What is a database schema?",
+              "options": {
+                "A": "The data that users enter into the tables every day",
+                "B": "The structure of tables, columns, keys and relationships",
+                "C": "A backup copy of all records on another server",
+                "D": "A list of users with their passwords and rights"
+              },
+              "answer": "B",
+              "why": "A schema describes the structure, not the data."
+            },
+            {
+              "q": "A customer moves, but the old address stays in some orders. Which problem is this?",
+              "options": {
+                "A": "An insert anomaly caused by a missing key",
+                "B": "An update anomaly caused by redundant data",
+                "C": "A delete anomaly caused by a foreign key in the orders table",
+                "D": "A cardinality error caused by a schema"
+              },
+              "answer": "B",
+              "why": "Only some copies of the same data were changed, so the data contradict each other."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide whether each statement is true or false.",
+          "items": [
+            {
+              "text": "In a one-to-many relationship, the foreign key is on the many side.",
+              "answer": true,
+              "why": "The many side, for example the orders table, stores the key of the one side."
+            },
+            {
+              "text": "A relational database can store a many-to-many relationship directly without an extra table.",
+              "answer": false,
+              "why": "We need a junction table with two foreign keys."
+            },
+            {
+              "text": "A schema describes the structure of a database, not the data inside it.",
+              "answer": true,
+              "why": "The schema lists tables, columns, data types, keys and relationships."
+            },
+            {
+              "text": "Redundancy means that the same data are stored more than once.",
+              "answer": true,
+              "why": "Redundant data cost space and can cause anomalies."
+            },
+            {
+              "text": "An insert anomaly means that two users change the same record at the same time.",
+              "answer": false,
+              "why": "An insert anomaly means that we cannot add some data without other data."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of designing an ER model in the correct order.",
+          "steps_in_order": [
+            "Find the entities, for example Customer, Order and Product.",
+            "List the attributes of each entity.",
+            "Choose a primary key for each entity.",
+            "Draw the relationships between the entities.",
+            "Set the cardinality of each relationship."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "This diagram shows that ...",
+            "example": "This diagram shows that one customer can place many orders."
+          },
+          {
+            "phrase": "In my opinion, ... is better because ...",
+            "example": "In my opinion, a junction table is better than a long text field because it keeps the data clean."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of redundancy is faster reading, but the disadvantage is the risk of wrong data."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we draw the ER diagram before we create any tables."
+          }
+        ],
+        "questions": [
+          "Why is it a good idea to draw an ER diagram before anyone creates tables?",
+          "When could a little redundancy be acceptable in a database?",
+          "Which many-to-many relationships exist in everyday life, for example in a school or a hospital?",
+          "How should a developer explain a data model to a manager who has no technical background?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me three examples of one-to-many relationships from an online shop?",
+        "How does a junction table work? Please show the columns of order_items.",
+        "What is the difference between a data model and a schema?"
+      ],
+      "recap": [
+        "Relationships connect tables, and cardinality shows how many records belong together.",
+        "A many-to-many relationship needs a junction table.",
+        "An ER diagram plans the data model, and the schema is the real structure in the database.",
+        "Redundancy causes update, insert and delete anomalies."
+      ],
+      "topics": [
+        "Relationships and Cardinalities",
+        "Entity Relationship Modeling",
+        "Data Models and Database Schemas",
+        "Redundancy and Database Anomalies"
+      ],
+      "summary_de": "Beziehungen verbinden Tabellen, und die Kardinalität zeigt, wie viele Datensätze zusammengehören. Eine n:m-Beziehung braucht eine Zwischentabelle. Mit einem ER-Diagramm plant man das Datenmodell, das Schema ist die tatsächliche Struktur in der Datenbank. Eine typische Stolperfalle: 'schema' wird im Englischen nicht 'scheme' geschrieben.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why the company stores the address only once in a customers table.",
+        "FIAE": "Describe a many-to-many relationship in your app and say which junction table you would create."
+      },
+      "related": [
+        {
+          "topic": "Relationships and Cardinalities",
+          "keywords": "https://docs.google.com/document/d/1uiH-9Qh0WlgfC1KxLNmD0R0SlO3-E3SWKr-NLwCyGO8/edit",
+          "minilesson": "https://docs.google.com/document/d/1redh-NssBJ1oMACpxdpenV4UNSR6evggYz8_N7NPCcA/edit",
+          "questions": "https://docs.google.com/document/d/1ZK-sFlHj3tResXWOzrY0M7oPFOJjaZ93L9p5t03fiwE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fa1278d1e7c5330c8420"
+        },
+        {
+          "topic": "Entity Relationship Modeling",
+          "keywords": "https://docs.google.com/document/d/1nNARE1CLM2Aa9qjexV6ITgpzBqayW6T13KHV5B4SMrw/edit",
+          "minilesson": "https://docs.google.com/document/d/1hUO8s114wz9_uCjvPJBfidHmkhrhKfOEl4v0gEbzZJs/edit",
+          "questions": "https://docs.google.com/document/d/1drpXWDU8c6FCvQfdiH6_Ytm8gOORVRlqg4TSY-A_Z_8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fa3b824b260a482d7289"
+        },
+        {
+          "topic": "Data Models and Database Schemas",
+          "keywords": "https://docs.google.com/document/d/1i0OfP0WIR_50_pWF_gkNQifvs_yjIWn9X4N1fCL4Dgo/edit",
+          "minilesson": "https://docs.google.com/document/d/16YklRK4GfnFdBeKMbWcPXJuhKtqZF_o9IuGXUHmI8nM/edit",
+          "questions": "https://docs.google.com/document/d/1mhAwny8KL9JQLNbLzwu3SXC81Va_3aqPONPXwxx1l6w/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fa6378d1e7c5330ccfe4"
+        },
+        {
+          "topic": "Redundancy and Database Anomalies",
+          "keywords": "https://docs.google.com/document/d/1rf46nUsVMtWR-Vta5HuS5KT33ppT0HeTKsnbGOuh4sc/edit",
+          "minilesson": "https://docs.google.com/document/d/14VM1VIyDvX0IpM1l3J5GaKaq9ZbPtrzr-ZgLFeRjj_Q/edit",
+          "questions": "https://docs.google.com/document/d/1OzAojv9zKenNR_n5epdvtTCKKCfX7Bl9NptsyAvwleg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fa8a050f1aadd8d4d994"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Normalization, Constraints and Basic SQL",
+      "title_de": "Normalisierung, Constraints und SQL-Grundlagen",
+      "minutes": 15,
+      "objectives": [
+        "Students can explain normalization and the first three normal forms in simple words.",
+        "Students can describe constraints and referential integrity.",
+        "Students can read and explain simple SQL queries with filtering, sorting, joins and aggregation."
+      ],
+      "explanation": [
+        "Normalization means that we organize tables in a way that reduces redundancy and avoids anomalies. We do it step by step in normal forms. In the first normal form (1NF), every field holds only one value, so a cell never contains a list of phone numbers. In the second normal form (2NF), every non-key column depends on the whole primary key. In the third normal form (3NF), non-key columns depend only on the key, not on other non-key columns. For example, the city depends on the postal code, so we can move it to its own table.",
+        "A constraint is a rule that the database enforces automatically. Common constraints are PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL and CHECK. Referential integrity means that every foreign key value must match an existing primary key value. So the database does not allow an order for customer 999 if this customer does not exist. It also protects customers who still have orders from being deleted by mistake.",
+        "SQL (Structured Query Language) is the standard language for relational databases. A query is a request for data. The four basic operations are `SELECT` (read data), `INSERT` (add a record), `UPDATE` (change a record) and `DELETE` (remove a record). For example, `SELECT first_name, city FROM customers;` shows two columns of all customers. The command `CREATE TABLE` builds a new table.",
+        "We can make a query more precise. `WHERE city = 'Berlin'` filters the rows. `ORDER BY last_name` sorts the result, and `DESC` sorts from high to low. A join combines rows of two tables: `FROM customers c JOIN orders o ON c.customer_id = o.customer_id` uses the primary key and the foreign key. Aggregate functions such as `COUNT`, `SUM` and `AVG` calculate one value from many rows. With `GROUP BY city` we get one result per city.",
+        "Here is an example from work. Leon must create a report of all orders from Berlin, sorted by date, with the customer name. He joins the customers and orders tables, adds a WHERE clause and an ORDER BY clause. Always check the WHERE clause before you run `UPDATE` or `DELETE`. Without it, the command changes every row."
+      ],
+      "key_terms": [
+        {
+          "term": "normalization",
+          "de": "Normalisierung",
+          "definition": "The process of organizing tables to reduce redundancy and anomalies.",
+          "example": "After normalization, the address is stored only once."
+        },
+        {
+          "term": "normal form",
+          "de": "Normalform",
+          "definition": "A set of rules that describes how well a table is organized.",
+          "example": "Most business databases are designed in the third normal form."
+        },
+        {
+          "term": "constraint",
+          "de": "Constraint (Einschränkung)",
+          "definition": "A rule that the database checks automatically for every change.",
+          "example": "The NOT NULL constraint stops empty last names."
+        },
+        {
+          "term": "referential integrity",
+          "de": "referenzielle Integrität",
+          "definition": "The rule that every foreign key value matches an existing primary key value.",
+          "example": "Referential integrity prevents orders for unknown customers."
+        },
+        {
+          "term": "SQL",
+          "de": "SQL",
+          "definition": "The standard language for working with relational databases.",
+          "example": "The analyst uses SQL to find all open tickets."
+        },
+        {
+          "term": "query",
+          "de": "Abfrage",
+          "definition": "A request to the database to read or change data.",
+          "example": "The query takes less than one second."
+        },
+        {
+          "term": "join",
+          "de": "Join (Verknüpfung)",
+          "definition": "An operation that combines rows of two tables by matching key values.",
+          "example": "A join shows each order with the name of its customer."
+        },
+        {
+          "term": "aggregate function",
+          "de": "Aggregatfunktion",
+          "definition": "A function that calculates one value from many rows, such as a sum or a count.",
+          "example": "COUNT is an aggregate function that counts rows."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "normalize a database table",
+          "de": "eine Datenbanktabelle normalisieren"
+        },
+        {
+          "en": "split data into tables",
+          "de": "Daten auf Tabellen aufteilen"
+        },
+        {
+          "en": "enforce referential integrity",
+          "de": "referenzielle Integrität erzwingen"
+        },
+        {
+          "en": "add a NOT NULL constraint",
+          "de": "eine NOT-NULL-Einschränkung hinzufügen"
+        },
+        {
+          "en": "run a SQL query",
+          "de": "eine SQL-Abfrage ausführen"
+        },
+        {
+          "en": "select specific columns",
+          "de": "bestimmte Spalten auswählen"
+        },
+        {
+          "en": "filter rows by condition",
+          "de": "Zeilen nach einer Bedingung filtern"
+        },
+        {
+          "en": "sort results by date",
+          "de": "Ergebnisse nach Datum sortieren"
+        },
+        {
+          "en": "join two tables",
+          "de": "zwei Tabellen per Join verknüpfen"
+        },
+        {
+          "en": "calculate the average price",
+          "de": "den Durchschnittspreis berechnen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Leon and Maria prepare a sales report.",
+        "lines": [
+          {
+            "speaker": "Leon",
+            "en": "The manager wants all customers from Berlin, sorted by last name.",
+            "de": "Der Chef möchte alle Kunden aus Berlin, nach Nachnamen sortiert."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Then use SELECT with a WHERE clause and ORDER BY.",
+            "de": "Dann nehmen Sie SELECT mit einer WHERE-Klausel und ORDER BY."
+          },
+          {
+            "speaker": "Leon",
+            "en": "She also wants the order dates. They are in another table.",
+            "de": "Sie möchte auch die Bestelldaten. Die stehen in einer anderen Tabelle."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Then you need a join. It matches customer_id in both tables.",
+            "de": "Dann brauchen Sie einen Join. Er vergleicht die customer_id in beiden Tabellen."
+          },
+          {
+            "speaker": "Leon",
+            "en": "And for the total revenue per city I use SUM and GROUP BY?",
+            "de": "Und für den Gesamtumsatz pro Stadt verwende ich SUM und GROUP BY?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Yes, that is right. The result has one row per city.",
+            "de": "Ja, genau. Das Ergebnis hat eine Zeile pro Stadt."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Can I also delete the old test orders?",
+            "de": "Kann ich auch die alten Testbestellungen löschen?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Yes, but check the WHERE clause first. Referential integrity may block the delete.",
+            "de": "Ja, aber prüfen Sie zuerst die WHERE-Klausel. Die referenzielle Integrität kann das Löschen blockieren."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "With SELECT I become all customers from Berlin.",
+          "right": "With SELECT I get all customers from Berlin.",
+          "note_de": "Das deutsche 'bekommen' ist ein falscher Freund: become heißt 'werden'. Für 'erhalten' sagt man get oder receive."
+        },
+        {
+          "wrong": "Calculate the average from all order prices.",
+          "right": "Calculate the average of all order prices.",
+          "note_de": "Nach average, sum und total steht im Englischen of, nicht from: the sum of, the average of."
+        },
+        {
+          "wrong": "This constraint prevents that wrong data are saved.",
+          "right": "This constraint prevents wrong data from being saved.",
+          "note_de": "Nach prevent folgt kein dass-Satz. Man sagt prevent something from being done."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "A cell contains the text '0176 111, 0176 222'. Which rule is broken?",
+              "options": {
+                "A": "The second normal form, because the key has two columns",
+                "B": "The third normal form, because the city depends on the postal code",
+                "C": "The first normal form, because the field holds two values",
+                "D": "No rule, because phone numbers can be stored as text"
+              },
+              "answer": "C",
+              "why": "In the first normal form every field holds only one value."
+            },
+            {
+              "q": "What does referential integrity mean?",
+              "options": {
+                "A": "Every foreign key value matches an existing primary key",
+                "B": "Every table has at least one hundred records",
+                "C": "Every user can read all tables in the database",
+                "D": "Every column in a table has the same data type"
+              },
+              "answer": "A",
+              "why": "Referential integrity protects the link between a foreign key and its primary key."
+            },
+            {
+              "q": "Which statement adds a new customer to the table?",
+              "options": {
+                "A": "`SELECT last_name FROM customers WHERE city = 'Berg';`",
+                "B": "`UPDATE customers SET last_name = 'Berg';`",
+                "C": "`DELETE FROM customers WHERE last_name = 'Berg';`",
+                "D": "`INSERT INTO customers (last_name) VALUES ('Berg');`"
+              },
+              "answer": "D",
+              "why": "INSERT adds a new record."
+            },
+            {
+              "q": "What does `SELECT city, COUNT(*) FROM customers GROUP BY city;` return?",
+              "options": {
+                "A": "The names of all customers in each city",
+                "B": "The customer count for each city",
+                "C": "The first customer from every city",
+                "D": "The cities that have no customers"
+              },
+              "answer": "B",
+              "why": "GROUP BY makes one group per city, and COUNT counts the rows in each group."
+            },
+            {
+              "q": "Which clause sorts the result from the highest to the lowest price?",
+              "options": {
+                "A": "`ORDER BY price ASC LIMIT 10`",
+                "B": "`GROUP BY price DESC`",
+                "C": "`ORDER BY price DESC`",
+                "D": "`WHERE price DESC`"
+              },
+              "answer": "C",
+              "why": "ORDER BY sorts, and DESC means descending order."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank. Two words are extra.",
+          "bank": [
+            "COUNT",
+            "DELETE",
+            "join",
+            "NOT NULL",
+            "SELECT",
+            "UPDATE",
+            "WHERE"
+          ],
+          "items": [
+            {
+              "text": "The ___ constraint makes sure that a column cannot be empty.",
+              "answer": "NOT NULL"
+            },
+            {
+              "text": "To read data from a table, we use the ___ statement.",
+              "answer": "SELECT"
+            },
+            {
+              "text": "Use the ___ clause to show only the rows that meet a condition.",
+              "answer": "WHERE"
+            },
+            {
+              "text": "A ___ combines rows from two tables by matching key values.",
+              "answer": "join"
+            },
+            {
+              "text": "The function ___ counts the number of rows in a result.",
+              "answer": "COUNT"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide whether each statement is true or false.",
+          "items": [
+            {
+              "text": "Normalization reduces redundancy by splitting data into several tables.",
+              "answer": true,
+              "why": "Each fact is then stored only once."
+            },
+            {
+              "text": "With referential integrity, an order may point to a customer who does not exist.",
+              "answer": false,
+              "why": "A foreign key value must match an existing primary key value."
+            },
+            {
+              "text": "A WHERE clause filters the rows of a result.",
+              "answer": true,
+              "why": "Only rows that meet the condition are shown."
+            },
+            {
+              "text": "The SQL statement SELECT changes existing records in a table.",
+              "answer": false,
+              "why": "SELECT only reads data. UPDATE changes records."
+            },
+            {
+              "text": "A join can combine data from two tables.",
+              "answer": true,
+              "why": "The join uses matching values, for example a primary key and a foreign key."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "This query returns ...",
+            "example": "This query returns all customers from Berlin, sorted by last name."
+          },
+          {
+            "phrase": "I prefer ... because ...",
+            "example": "I prefer a join to two separate queries because the database does the work."
+          },
+          {
+            "phrase": "A normalized database avoids ..., but ...",
+            "example": "A normalized database avoids redundancy, but some queries need more joins."
+          },
+          {
+            "phrase": "I would recommend adding ... so that ...",
+            "example": "I would recommend adding a NOT NULL constraint so that nobody saves a customer without a name."
+          }
+        ],
+        "questions": [
+          "Why is it useful that the database itself checks rules such as NOT NULL and UNIQUE?",
+          "When should a team accept less normalization to make reports faster?",
+          "What could go wrong if someone runs an UPDATE statement without a WHERE clause?",
+          "How could a help desk agent use SQL to find all open tickets of one customer?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the first three normal forms with one simple table example?",
+        "What is the difference between WHERE and HAVING in SQL?",
+        "Please show me a join between customers and orders and explain every part."
+      ],
+      "recap": [
+        "Normalization splits data into tables to reduce redundancy.",
+        "Constraints and referential integrity protect the quality of the data.",
+        "SQL uses SELECT, INSERT, UPDATE and DELETE for the basic operations.",
+        "WHERE filters, ORDER BY sorts, a join combines tables, and GROUP BY works with aggregate functions."
+      ],
+      "topics": [
+        "Database Normalization",
+        "Constraints and Referential Integrity",
+        "SQL Terminology and Basic Operations",
+        "Filtering, Sorting, Joins, and Aggregation"
+      ],
+      "summary_de": "Die Normalisierung zerlegt Daten in Tabellen und vermeidet Redundanz. Constraints und referenzielle Integrität schützen die Datenqualität. Mit SQL liest, ergänzt, ändert und löscht man Daten und kann mit WHERE, ORDER BY, Joins und Aggregatfunktionen gezielt auswerten. Eine typische Stolperfalle: 'bekommen' heißt im Englischen get, nicht 'become'.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how referential integrity protects the data in the ticket database.",
+        "FIAE": "Describe a SQL query with a join and a WHERE clause that your application could use."
+      },
+      "related": [
+        {
+          "topic": "Database Normalization",
+          "keywords": "https://docs.google.com/document/d/1xgjfIIP0T9zeqsvFE88ajh6xfKp-TIsUFfw1C7iXSEc/edit",
+          "minilesson": "https://docs.google.com/document/d/1fwnv1P0maegoQsNTIuqkXnE88ny-gIX3EOFTRYyqGj0/edit",
+          "questions": "https://docs.google.com/document/d/1eJf8RkamCIBl2zWInQdhgiXu6dE3B8Uj5IUwFDxqMnE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fab3987d6c3129efeb9c"
+        },
+        {
+          "topic": "Constraints and Referential Integrity",
+          "keywords": "https://docs.google.com/document/d/1Fp6jsuOrClDwJqtWiKSUfjDk4g9Bti-Z8dDPwq3KWg4/edit",
+          "minilesson": "https://docs.google.com/document/d/1E0YDMWgTRB64lHhwoUI8xvdy1RYyFTNTCpnPIStxZfs/edit",
+          "questions": "https://docs.google.com/document/d/1vTqsQXOaLj-FOw3LE_mUGP9McLUxtv4RuN1skCEri1Q/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fada1d4128231cb9335c"
+        },
+        {
+          "topic": "SQL Terminology and Basic Operations",
+          "keywords": "https://docs.google.com/document/d/1CNnmH2mpeB_Bk_vSK8zbKO6rtwyj-kXtSbv1czC73v4/edit",
+          "minilesson": "https://docs.google.com/document/d/1B2ZwPk1vyJmnj-twXEvJjC49FweQMAni_QVq7o1n-nU/edit",
+          "questions": "https://docs.google.com/document/d/1P68E7utYuWvL7djoaHF9A82DHVwAFNCveHtQMStbn70/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fb029845ab5f86dda9be"
+        },
+        {
+          "topic": "Filtering, Sorting, Joins, and Aggregation",
+          "keywords": "https://docs.google.com/document/d/1ATxMv_DczHlKs9XViGr413LJNw2e_0aab67cW2nbt28/edit",
+          "minilesson": "https://docs.google.com/document/d/1nIAP6B6TfEC3kUmc4x8J7ByUxK9X5QFRIYkBeQOIca4/edit",
+          "questions": "https://docs.google.com/document/d/18tgaCepEfSfbd06hiH61nYCtQzEVtGchI6hMrUw5K9Q/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fb2acb2fbb810e40115e"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Transactions, Data Quality and Permissions",
+      "title_de": "Transaktionen, Datenqualität und Berechtigungen",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain transactions and the four ACID properties.",
+        "Students can explain the difference between data consistency and data accuracy.",
+        "Students can describe basic permissions, roles and administration tasks in a database."
+      ],
+      "explanation": [
+        "A transaction is a group of database operations that belong together. The database treats them as one unit: either all steps succeed, or none of them counts. Think of a bank transfer. The system subtracts 100 euros from account A and adds 100 euros to account B. If the second step fails, the first step must be undone. In SQL, we start a transaction (for example with `BEGIN`), confirm it with `COMMIT` or cancel it with `ROLLBACK`.",
+        "Reliable database systems follow the ACID rules. Atomicity means all or nothing. Consistency means that a transaction moves the database from one valid state to another valid state and respects all constraints. Isolation means that transactions at the same time do not disturb each other. Durability means that committed changes stay saved, even after a crash or a power failure.",
+        "Data consistency means that data follow the rules and do not contradict each other. Data accuracy means that data are correct and match reality. A database can be consistent but not accurate: a postal code can have the right format and still belong to the wrong city. To improve quality, teams use constraints, data validation in forms, drop-down lists, regular checks for duplicates and one clear source for each fact.",
+        "Not everybody should be able to do everything in a database. The database administrator (DBA) creates user accounts and gives permissions. With `GRANT SELECT ON tickets TO support_team;` the support team may read the table. With `REVOKE` we take a permission away. A role groups several permissions, so the administrator can manage many users easily. The principle of least privilege says that every user gets only the permissions that the work really needs.",
+        "Basic administration tasks include regular backups, test restores, strong passwords, reading the log files and installing updates. Here is an example. Maria creates a read-only role for the help desk and a separate role for developers. After that, she tests whether she can restore last night's backup."
+      ],
+      "key_terms": [
+        {
+          "term": "transaction",
+          "de": "Transaktion",
+          "definition": "A group of database operations that succeed or fail together.",
+          "example": "The money transfer is one transaction with two updates."
+        },
+        {
+          "term": "ACID",
+          "de": "ACID (Atomarität, Konsistenz, Isolation, Dauerhaftigkeit)",
+          "definition": "Four properties that make transactions reliable.",
+          "example": "The database system follows the ACID rules."
+        },
+        {
+          "term": "commit",
+          "de": "Commit (Transaktion bestätigen)",
+          "definition": "To save the changes of a transaction permanently.",
+          "example": "After the commit, all users can see the new order."
+        },
+        {
+          "term": "rollback",
+          "de": "Rollback (Zurückrollen)",
+          "definition": "The undoing of all changes of an unfinished transaction.",
+          "example": "The system started a rollback after the error."
+        },
+        {
+          "term": "data consistency",
+          "de": "Datenkonsistenz",
+          "definition": "The state in which data follow all rules and do not contradict each other.",
+          "example": "Data consistency means that the stock is the same in both tables."
+        },
+        {
+          "term": "data validation",
+          "de": "Datenvalidierung",
+          "definition": "A check that data are complete, in the right format and within allowed values.",
+          "example": "Data validation rejects an email address without an @ sign."
+        },
+        {
+          "term": "permission",
+          "de": "Berechtigung",
+          "definition": "The right to do a specific action, such as reading or changing a table.",
+          "example": "The trainee has no permission to delete records."
+        },
+        {
+          "term": "backup",
+          "de": "Datensicherung (Backup)",
+          "definition": "A copy of data that can be used to restore it after a failure.",
+          "example": "Maria checks the backup log every morning."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "start a new transaction",
+          "de": "eine neue Transaktion starten"
+        },
+        {
+          "en": "commit the changes",
+          "de": "die Änderungen bestätigen"
+        },
+        {
+          "en": "roll back a transaction",
+          "de": "eine Transaktion zurückrollen"
+        },
+        {
+          "en": "guarantee data consistency",
+          "de": "Datenkonsistenz sicherstellen"
+        },
+        {
+          "en": "validate user input",
+          "de": "Benutzereingaben prüfen"
+        },
+        {
+          "en": "correct inaccurate data",
+          "de": "fehlerhafte Daten korrigieren"
+        },
+        {
+          "en": "grant read access",
+          "de": "Lesezugriff erteilen"
+        },
+        {
+          "en": "revoke a permission",
+          "de": "eine Berechtigung entziehen"
+        },
+        {
+          "en": "assign a user role",
+          "de": "eine Benutzerrolle zuweisen"
+        },
+        {
+          "en": "restore data from backup",
+          "de": "Daten aus einem Backup wiederherstellen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina, a developer, asks Maria about a problem in the online shop.",
+        "lines": [
+          {
+            "speaker": "Nina",
+            "en": "A customer paid for an order, but the stock number is still the old one.",
+            "de": "Ein Kunde hat eine Bestellung bezahlt, aber der Lagerbestand zeigt noch die alte Zahl."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Did both updates run in one transaction?",
+            "de": "Liefen beide Updates in einer Transaktion?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "No. The payment worked, and then the server crashed.",
+            "de": "Nein. Die Zahlung hat funktioniert, und dann ist der Server abgestürzt."
+          },
+          {
+            "speaker": "Maria",
+            "en": "With a transaction, the database would do a rollback after the crash. Nothing would be half done.",
+            "de": "Mit einer Transaktion würde die Datenbank nach dem Absturz ein Rollback machen. Nichts wäre halb erledigt."
+          },
+          {
+            "speaker": "Nina",
+            "en": "So atomicity means all or nothing?",
+            "de": "Atomarität bedeutet also alles oder nichts?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Exactly. And durability means that the data survive a power failure after the commit.",
+            "de": "Genau. Und Dauerhaftigkeit bedeutet, dass die Daten nach dem Commit einen Stromausfall überstehen."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Who may change the stock table?",
+            "de": "Wer darf die Lagerbestandstabelle ändern?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Only developers and the admin role. The help desk gets read-only access. We follow the principle of least privilege.",
+            "de": "Nur die Entwickler und die Admin-Rolle. Der Helpdesk bekommt nur Lesezugriff. Wir folgen dem Prinzip der minimalen Rechte."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "Please control the permissions of the new user.",
+          "right": "Please check the permissions of the new user.",
+          "note_de": "Das deutsche 'kontrollieren' im Sinne von 'prüfen' heißt check. Das englische control bedeutet 'steuern' oder 'beherrschen'."
+        },
+        {
+          "wrong": "We have used transactions since two years.",
+          "right": "We have used transactions for two years.",
+          "note_de": "Für einen Zeitraum steht for, für einen Startpunkt since: for two years, since 2024."
+        },
+        {
+          "wrong": "Regular backups keep the data save.",
+          "right": "Regular backups keep the data safe.",
+          "note_de": "Das deutsche 'sicher' heißt safe oder secure. Save bedeutet 'speichern' oder 'sparen'."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "What happens when a transaction is rolled back?",
+              "options": {
+                "A": "All changes become permanent for every user",
+                "B": "All changes of the unfinished transaction are undone",
+                "C": "The whole database is deleted from the server",
+                "D": "Only the last row of the table is saved"
+              },
+              "answer": "B",
+              "why": "A rollback cancels all changes since the start of the transaction."
+            },
+            {
+              "q": "Which ACID property means all or nothing?",
+              "options": {
+                "A": "Atomicity, because all steps work or none",
+                "B": "Durability, because the data survive a power cut",
+                "C": "Consistency, because the data follow all rules",
+                "D": "Isolation, because parallel transactions stay separate"
+              },
+              "answer": "A",
+              "why": "Atomicity means that a transaction is done completely or not at all."
+            },
+            {
+              "q": "A postal code has the right format but belongs to another city. What is true?",
+              "options": {
+                "A": "The data are accurate, but they break a constraint",
+                "B": "The data are redundant, but they are accurate",
+                "C": "The data are normalized, but they are not durable",
+                "D": "The data follow the rules, but they are not accurate"
+              },
+              "answer": "D",
+              "why": "The format check passes, but the value does not match reality."
+            },
+            {
+              "q": "Which command gives the support team read access to a table?",
+              "options": {
+                "A": "`REVOKE SELECT ON tickets FROM support_team;`",
+                "B": "`GRANT DELETE ON tickets TO support_team;`",
+                "C": "`GRANT SELECT ON tickets TO support_team;`",
+                "D": "`DROP TABLE tickets;`"
+              },
+              "answer": "C",
+              "why": "GRANT SELECT allows reading."
+            },
+            {
+              "q": "What does the principle of least privilege mean?",
+              "options": {
+                "A": "Users get only the permissions they need for their work",
+                "B": "Every user gets the permissions of the administrator and the owner",
+                "C": "Users share one account to save time",
+                "D": "Only new users get permissions in the database"
+              },
+              "answer": "A",
+              "why": "Fewer permissions mean less risk."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with the correct definition.",
+          "pairs": [
+            {
+              "left": "atomicity",
+              "right": "all steps of a transaction succeed, or none of them does"
+            },
+            {
+              "left": "consistency",
+              "right": "a transaction leaves the database in a valid state"
+            },
+            {
+              "left": "isolation",
+              "right": "transactions at the same time do not disturb each other"
+            },
+            {
+              "left": "durability",
+              "right": "committed changes survive a crash"
+            },
+            {
+              "left": "least privilege",
+              "right": "every user gets only the permissions that are needed"
+            },
+            {
+              "left": "data validation",
+              "right": "a check of the input before it is saved"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a money transfer transaction in the correct order.",
+          "steps_in_order": [
+            "Start the transaction with BEGIN.",
+            "Subtract the amount from the first account.",
+            "Add the amount to the second account.",
+            "Confirm all changes with COMMIT.",
+            "The new balances are visible to all users."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "This means that all steps ...",
+            "example": "This means that all steps of the transfer succeed, or the database cancels them all."
+          },
+          {
+            "phrase": "I think ... is essential because ...",
+            "example": "I think a tested backup is essential because a broken backup is useless."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but ...",
+            "example": "The advantage of strict permissions is more security, but the administrator has more work."
+          },
+          {
+            "phrase": "I recommend giving ... only ...",
+            "example": "I recommend giving the help desk only read access to the customer table."
+          }
+        ],
+        "questions": [
+          "Why is it dangerous when a program updates two related tables without a transaction?",
+          "What are the advantages and disadvantages of giving all developers administrator rights?",
+          "How can a company check that its data are accurate and not only consistent?",
+          "Which tasks should a database administrator do every week, and why?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain ACID with a simple online shop example?",
+        "What is the difference between a role and a single permission?",
+        "How often should a company test its database backups?"
+      ],
+      "recap": [
+        "A transaction groups operations, and COMMIT or ROLLBACK ends it.",
+        "ACID means atomicity, consistency, isolation and durability.",
+        "Consistent data follow the rules, and accurate data match reality.",
+        "Permissions, roles and backups keep a database safe."
+      ],
+      "topics": [
+        "Transactions and ACID",
+        "Data Consistency and Accuracy",
+        "Database Permissions and Administration Basics"
+      ],
+      "summary_de": "Eine Transaktion fasst mehrere Schritte zusammen, die entweder ganz oder gar nicht gelten (ACID). Konsistente Daten halten die Regeln ein, korrekte Daten stimmen mit der Realität überein. Berechtigungen, Rollen und Backups gehören zu den Grundaufgaben der Datenbankadministration. Eine typische Stolperfalle: 'sicher' heißt safe, nicht 'save'.",
+      "track_tasks": {
+        "FISI": "Explain to a new colleague which permissions the help desk needs for the ticket database and why.",
+        "FIAE": "Describe a function in an app that needs a transaction and say what happens after an error."
+      },
+      "related": [
+        {
+          "topic": "Transactions and ACID",
+          "keywords": "https://docs.google.com/document/d/1nx-FXV38bcA12_UlFtDJo_52K-2DsBkRSiMr4LcNnu4/edit",
+          "minilesson": "https://docs.google.com/document/d/1zQUChimcp_NQOI2fnFwuoQCUMPuaYmyE9gtC0hK9jSU/edit",
+          "questions": "https://docs.google.com/document/d/1jMjLmuTYGcyZWm2qe6Ntmgkm536olNR4hof1oAb1px0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fb522ee01c419e9129f2"
+        },
+        {
+          "topic": "Data Consistency and Accuracy",
+          "keywords": "https://docs.google.com/document/d/1FiEa27NgCM_bpPbx6kpnE5CEEJtFn0f2MmKHQFnUELY/edit",
+          "minilesson": "https://docs.google.com/document/d/1h3QdANZVpApzMb7Af-faXR8mLiQqRtylc1nZo4Ox_C0/edit",
+          "questions": "https://docs.google.com/document/d/1dD-tH8bTISw2R65u2AyrpEMGOImThNU-Tr6Kvw2BpOw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fb7d7e2a8b81abe392fb"
+        },
+        {
+          "topic": "Database Permissions and Administration Basics",
+          "keywords": "https://docs.google.com/document/d/1uvTfEGBAAadxhBTvGm-1lWWi8rCxLIITY1pLqMMotSw/edit",
+          "minilesson": "https://docs.google.com/document/d/1U4SBwxUtn6vHhnmhQJxgsxoJyClrGcSSxcxjEFSYZ5k/edit",
+          "questions": "https://docs.google.com/document/d/11QRomYW4zQ6-RxdRE0042U8RnFJx_d_p5Q8n_mhohjQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fe90bb6d6ca5fe60cdc7"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Algorithms, Pseudocode and Variables",
+      "title_de": "Algorithmen, Pseudocode und Variablen",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what an algorithm is and describe one in simple steps.",
+        "Students can read pseudocode, flowcharts and activity diagrams.",
+        "Students can name variables, constants, operators and data types and explain their use."
+      ],
+      "explanation": [
+        "Programming logic means thinking in clear steps. An algorithm is a sequence of steps that solves a problem. A recipe is an algorithm, and so is the way a program checks a password. A good algorithm is clear, correct and finite, which means that it ends after a certain number of steps. Before developers write code, they plan the solution first.",
+        "Pseudocode describes an algorithm in simple, structured language. It is not a real programming language, so a computer cannot run it. Example: IF password length is less than 8 THEN show an error ELSE accept the password. A flowchart shows the same steps with symbols: an oval for start and end, a rectangle for an action, a diamond for a decision and arrows for the flow. An activity diagram is a similar diagram from the modeling language UML. It can also show parallel activities and who does which task.",
+        "A variable is a named place in memory that stores a value, and the value can change. Example: `age = 25`. A constant also has a name, but its value does not change while the program runs, for example `MAX_ATTEMPTS = 3`. Constants make code easier to read and to change.",
+        "Operators work with values. Arithmetic operators calculate (`+`, `-`, `*`, `/`). Comparison operators compare two values (`==` for equal, `!=` for not equal, `<` and `>`). Logical operators combine conditions: AND, OR and NOT. Be careful: in many languages a single `=` assigns a value, but `==` compares two values.",
+        "Every value has a data type. An integer is a whole number, a float is a number with decimals, a string is text, and a boolean is either true or false. The data type decides which operations are possible. Here is an example from work. Nina plans a password check for the help desk. She writes pseudocode, draws an activity diagram and then writes `if len(password) >= 8:` in Python."
+      ],
+      "key_terms": [
+        {
+          "term": "algorithm",
+          "de": "Algorithmus",
+          "definition": "A clear sequence of steps that solves a problem.",
+          "example": "The algorithm sorts the tickets by priority."
+        },
+        {
+          "term": "pseudocode",
+          "de": "Pseudocode",
+          "definition": "A simple, structured description of an algorithm that is not a real programming language.",
+          "example": "We wrote the pseudocode on the whiteboard."
+        },
+        {
+          "term": "flowchart",
+          "de": "Flussdiagramm (Programmablaufplan)",
+          "definition": "A diagram that shows the steps of an algorithm with symbols and arrows.",
+          "example": "The flowchart has one decision and two end points."
+        },
+        {
+          "term": "activity diagram",
+          "de": "Aktivitätsdiagramm",
+          "definition": "A UML diagram that shows activities, decisions and the flow between them.",
+          "example": "The activity diagram shows the steps of the support process."
+        },
+        {
+          "term": "variable",
+          "de": "Variable",
+          "definition": "A named place in memory that stores a value that can change.",
+          "example": "The variable counter increases by one in each round."
+        },
+        {
+          "term": "constant",
+          "de": "Konstante",
+          "definition": "A named value that does not change while the program runs.",
+          "example": "The constant MAX_ATTEMPTS is set to three."
+        },
+        {
+          "term": "operator",
+          "de": "Operator",
+          "definition": "A symbol that performs an operation on one or more values.",
+          "example": "The operator + adds two numbers."
+        },
+        {
+          "term": "data type",
+          "de": "Datentyp",
+          "definition": "A category of values, such as integer, string or boolean, that decides which operations are allowed.",
+          "example": "The data type of a last name is string."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "design a simple algorithm",
+          "de": "einen einfachen Algorithmus entwerfen"
+        },
+        {
+          "en": "break a problem down",
+          "de": "ein Problem in Teilschritte zerlegen"
+        },
+        {
+          "en": "write the pseudocode first",
+          "de": "zuerst den Pseudocode schreiben"
+        },
+        {
+          "en": "draw a flowchart",
+          "de": "ein Flussdiagramm zeichnen"
+        },
+        {
+          "en": "create an activity diagram",
+          "de": "ein Aktivitätsdiagramm erstellen"
+        },
+        {
+          "en": "declare a variable",
+          "de": "eine Variable deklarieren"
+        },
+        {
+          "en": "assign a value",
+          "de": "einen Wert zuweisen"
+        },
+        {
+          "en": "define a constant value",
+          "de": "einen konstanten Wert festlegen"
+        },
+        {
+          "en": "compare two values",
+          "de": "zwei Werte vergleichen"
+        },
+        {
+          "en": "convert text to number",
+          "de": "Text in eine Zahl umwandeln"
+        }
+      ],
+      "dialogue": {
+        "setting": "Leon asks Nina for help with a password check for the help desk.",
+        "lines": [
+          {
+            "speaker": "Leon",
+            "en": "Nina, the help desk needs a tool that checks new passwords. Where do I start?",
+            "de": "Nina, der Helpdesk braucht ein Tool, das neue Passwörter prüft. Wo fange ich an?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Start with the algorithm. What are the steps?",
+            "de": "Fangen Sie mit dem Algorithmus an. Was sind die Schritte?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "First read the password. Then check the length. If it is shorter than eight characters, show an error.",
+            "de": "Zuerst das Passwort einlesen. Dann die Länge prüfen. Wenn es kürzer als acht Zeichen ist, einen Fehler anzeigen."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Good. Write that as pseudocode, and then draw an activity diagram.",
+            "de": "Gut. Schreiben Sie das als Pseudocode und zeichnen Sie danach ein Aktivitätsdiagramm."
+          },
+          {
+            "speaker": "Leon",
+            "en": "The diamond is the decision, right?",
+            "de": "Die Raute ist die Entscheidung, richtig?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Yes. The arrows show the flow. Which variables do you need?",
+            "de": "Ja. Die Pfeile zeigen den Ablauf. Welche Variablen brauchen Sie?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "One for the password, one for its length, and a constant for the minimum length.",
+            "de": "Eine für das Passwort, eine für dessen Länge und eine Konstante für die Mindestlänge."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Perfect. The password is a string, and the length is an integer. Now we can code it.",
+            "de": "Perfekt. Das Passwort ist ein String, und die Länge ist ein Integer. Jetzt können wir es programmieren."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The algorithm exists of five steps.",
+          "right": "The algorithm consists of five steps.",
+          "note_de": "Das deutsche 'besteht aus' heißt consists of. 'Exists of' gibt es im Englischen nicht."
+        },
+        {
+          "wrong": "The data type decides, what we can do with a value.",
+          "right": "The data type decides what we can do with a value.",
+          "note_de": "Im Englischen steht vor einem Nebensatz mit what, that oder if kein Komma. Das deutsche Kommaschema gilt hier nicht."
+        },
+        {
+          "wrong": "The new algorithm is as fast like the old one.",
+          "right": "The new algorithm is as fast as the old one.",
+          "note_de": "Beim Vergleich heißt 'so schnell wie' as fast as. Das deutsche 'wie' wird nicht mit like übersetzt."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "What is an algorithm?",
+              "options": {
+                "A": "A programming language for building web pages and apps",
+                "B": "A database table with many columns",
+                "C": "A device that stores variables",
+                "D": "A clear sequence of steps that solves a problem"
+              },
+              "answer": "D",
+              "why": "An algorithm is a step-by-step solution to a problem."
+            },
+            {
+              "q": "Which flowchart symbol shows a decision?",
+              "options": {
+                "A": "A rectangle with one exit arrow",
+                "B": "A diamond with a yes exit and a no exit",
+                "C": "An oval at the end of the chart",
+                "D": "A small circle with a number"
+              },
+              "answer": "B",
+              "why": "A diamond shows a decision with different exits."
+            },
+            {
+              "q": "What is the difference between a variable and a constant?",
+              "options": {
+                "A": "A variable can change its value, but a constant cannot",
+                "B": "A constant can change its value, but a variable cannot",
+                "C": "A variable stores only text, but a constant stores numbers",
+                "D": "A constant lives in a database, but a variable does not"
+              },
+              "answer": "A",
+              "why": "The value of a constant stays the same while the program runs."
+            },
+            {
+              "q": "Which data type is best for the last name of a customer?",
+              "options": {
+                "A": "Integer",
+                "B": "Boolean",
+                "C": "String",
+                "D": "Float"
+              },
+              "answer": "C",
+              "why": "A name is text, and text is stored as a string."
+            },
+            {
+              "q": "What does the expression `age >= 18` do?",
+              "options": {
+                "A": "It assigns the value 18 to the variable age for later use",
+                "B": "It adds 18 to the value of the variable age",
+                "C": "It deletes the variable age from memory",
+                "D": "It compares age with 18 and returns true or false"
+              },
+              "answer": "D",
+              "why": ">= is a comparison operator, so the result is true or false."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank. Two words are extra.",
+          "bank": [
+            "constant",
+            "flowchart",
+            "integer",
+            "operator",
+            "pseudocode",
+            "string",
+            "variable"
+          ],
+          "items": [
+            {
+              "text": "Before developers write code, they often describe the steps in ___.",
+              "answer": "pseudocode"
+            },
+            {
+              "text": "A ___ shows an algorithm with symbols and arrows.",
+              "answer": "flowchart"
+            },
+            {
+              "text": "In `MAX_ATTEMPTS = 3`, the name MAX_ATTEMPTS is a ___ because the value never changes.",
+              "answer": "constant"
+            },
+            {
+              "text": "A ___ stores a value that can change while the program runs.",
+              "answer": "variable"
+            },
+            {
+              "text": "An ___ data type stores whole numbers such as 42.",
+              "answer": "integer"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide whether each statement is true or false.",
+          "items": [
+            {
+              "text": "An algorithm must end after a certain number of steps.",
+              "answer": true,
+              "why": "A good algorithm is finite and does not run forever."
+            },
+            {
+              "text": "A computer can run pseudocode directly.",
+              "answer": false,
+              "why": "Pseudocode is not a real programming language."
+            },
+            {
+              "text": "In an activity diagram, a diamond shows a decision.",
+              "answer": true,
+              "why": "Decisions are shown as diamonds with different exits."
+            },
+            {
+              "text": "A constant changes its value while the program runs.",
+              "answer": false,
+              "why": "A constant keeps the same value."
+            },
+            {
+              "text": "In many languages, the operator == compares two values.",
+              "answer": true,
+              "why": "A single = usually assigns a value."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "First we ..., then we ..., and finally we ...",
+            "example": "First we read the password, then we check its length, and finally we show a message."
+          },
+          {
+            "phrase": "In my opinion, ... is useful because ...",
+            "example": "In my opinion, a flowchart is useful because everybody in the team can read it."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but ...",
+            "example": "The advantage of pseudocode is that everyone can read it, but a computer cannot run it."
+          },
+          {
+            "phrase": "I suggest using ... for ...",
+            "example": "I suggest using a constant for the minimum password length."
+          }
+        ],
+        "questions": [
+          "Why should developers plan an algorithm before they write code?",
+          "Which is easier for a beginner to understand, pseudocode or a flowchart, and why?",
+          "What problems can appear when a program uses the wrong data type for a value?",
+          "Which everyday office processes could people describe as an algorithm?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me the same algorithm as pseudocode and as a flowchart?",
+        "What is the difference between = and == in programming?",
+        "What data types does Python have, and when do people use each one?"
+      ],
+      "recap": [
+        "An algorithm is a clear sequence of steps that solves a problem.",
+        "Pseudocode, flowcharts and activity diagrams help to plan before coding.",
+        "Variables store values that change, and constants store values that stay the same.",
+        "Operators and data types decide what a program can do with its values."
+      ],
+      "topics": [
+        "Programming Logic and Algorithms",
+        "Pseudocode, Flowcharts, and Activity Diagrams",
+        "Variables, Constants, Operators, and Data Types"
+      ],
+      "summary_de": "Ein Algorithmus ist eine eindeutige Abfolge von Schritten zur Lösung eines Problems. Man plant ihn mit Pseudocode, Flussdiagramm oder Aktivitätsdiagramm. Variablen und Konstanten speichern Werte, Operatoren und Datentypen bestimmen, was damit möglich ist. Eine typische Stolperfalle: Das einzelne = weist zu, == vergleicht.",
+      "track_tasks": {
+        "FISI": "Describe the steps of a simple algorithm for checking whether a server is online.",
+        "FIAE": "Explain the difference between a variable and a constant using an example from a web shop."
+      },
+      "related": [
+        {
+          "topic": "Programming Logic and Algorithms",
+          "keywords": "https://docs.google.com/document/d/1hG44_64Tm20cayN-QCg2bgaXKfZG-n0c6ws0s9BDV58/edit",
+          "minilesson": "https://docs.google.com/document/d/1azk_06oaIDb6Hzf4w7UpGXwBn8TiBVs9b0x04Ko7VLE/edit",
+          "questions": "https://docs.google.com/document/d/1DpLfZkgjJCsMmmctX9yFkD-AbQv3N-faB1Ok4m_WEnM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06feb8824b260a4831db50"
+        },
+        {
+          "topic": "Pseudocode, Flowcharts, and Activity Diagrams",
+          "keywords": "https://docs.google.com/document/d/19hbfMuE2dFiBqK9cyEBofIZafg9sv8jgHK0BpSNRlPM/edit",
+          "minilesson": "https://docs.google.com/document/d/1BSoeeY4AAZF5ThKm7UrukIYs1l9MZiNkLDfqLt4CCic/edit",
+          "questions": "https://docs.google.com/document/d/1-_NqhQht81yjUfaa-ViE_IcGm-4-0v-J5ER15pPQ79o/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fee023a22eb4eec2e9e5"
+        },
+        {
+          "topic": "Variables, Constants, Operators, and Data Types",
+          "keywords": "https://docs.google.com/document/d/1arESCWtvQBtjA8gb1wmZu4wH3B1LqvM-_LHIbUc6EfA/edit",
+          "minilesson": "https://docs.google.com/document/d/1E9BkO3I0QEUhAR8KHDOs6VqU7YbTt5SBI0nmVB09eKA/edit",
+          "questions": "https://docs.google.com/document/d/1Ene0KQWyUwXumeVSvnBOqObFcvYMxFopddSOnP-8w3Y/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06ff080314b50e3550f8a9"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Control Flow, Collections and Debugging",
+      "title_de": "Kontrollstrukturen, Sammlungen und Fehlersuche",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain conditions, loops and functions and use them in simple examples.",
+        "Students can describe strings, arrays, lists and other collections.",
+        "Students can name types of errors and describe the steps of debugging."
+      ],
+      "explanation": [
+        "A condition is an expression that is either true or false. With an if statement, a program decides what to do: `if stock > 0:` runs the code only when the product is in stock. With `else`, we define what happens in the other case. A loop repeats code. A `for` loop runs once for each item, for example `for ticket in tickets:`. A `while` loop runs as long as a condition is true. Be careful: a loop that never ends is called an infinite loop.",
+        "A function is a named block of code that does one job. We write it once and use it many times. The values that go into the function are called parameters, and the result comes back with `return`. Example: `def add_tax(price):` defines a function with one parameter. Functions avoid copy and paste, and they are easier to test.",
+        "A string is a sequence of characters, so it stores text. The command `len(name)` returns the number of characters. An array is an ordered collection of items of the same type, and it usually has a fixed size. A list is also ordered, but it can grow and shrink, for example `names.append(\"Eva\")` adds an item at the end. In most languages, the index of the first item is 0, so `names[0]` is the first name. Other collections are dictionaries with key and value pairs.",
+        "Programmers meet three kinds of errors. A syntax error means that the code is not valid, so the program cannot start. A runtime error happens while the program runs, for example when a number is divided by zero. This creates an exception, and we can handle it with `try` and `except`. A logic error is the hardest: the program runs without any message, but the result is wrong.",
+        "Debugging means finding and fixing errors. First, read the error message. Then reproduce the problem and find the line that causes it. Use print statements or a debugger with breakpoints to see the values of the variables. Fix the bug and test again. For example, Leon's report function showed a wrong total because the loop skipped the first item of the list."
+      ],
+      "key_terms": [
+        {
+          "term": "condition",
+          "de": "Bedingung",
+          "definition": "An expression that is true or false and decides which code runs.",
+          "example": "The condition stock > 0 checks whether the product is available."
+        },
+        {
+          "term": "loop",
+          "de": "Schleife",
+          "definition": "A structure that repeats code for each item or while a condition is true.",
+          "example": "The loop checks every ticket in the list."
+        },
+        {
+          "term": "function",
+          "de": "Funktion",
+          "definition": "A named block of code that does one job and can be used many times.",
+          "example": "The function calculates the price with tax."
+        },
+        {
+          "term": "string",
+          "de": "Zeichenkette (String)",
+          "definition": "A sequence of characters that stores text.",
+          "example": "The string Berlin has six characters."
+        },
+        {
+          "term": "array",
+          "de": "Array (Feld)",
+          "definition": "An ordered collection of items of the same type with a fixed size.",
+          "example": "The array holds the five test results."
+        },
+        {
+          "term": "list",
+          "de": "Liste",
+          "definition": "An ordered collection of items that can grow or shrink.",
+          "example": "The program adds each new ticket to the list."
+        },
+        {
+          "term": "exception",
+          "de": "Ausnahme (Exception)",
+          "definition": "An error during runtime that interrupts the normal flow of a program.",
+          "example": "A division by zero causes an exception."
+        },
+        {
+          "term": "debugging",
+          "de": "Fehlersuche (Debugging)",
+          "definition": "The process of finding and fixing errors in code.",
+          "example": "Debugging took longer than writing the function."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write an if statement",
+          "de": "eine if-Anweisung schreiben"
+        },
+        {
+          "en": "check a condition",
+          "de": "eine Bedingung prüfen"
+        },
+        {
+          "en": "loop through a list",
+          "de": "eine Liste durchlaufen"
+        },
+        {
+          "en": "avoid an infinite loop",
+          "de": "eine Endlosschleife vermeiden"
+        },
+        {
+          "en": "call a function",
+          "de": "eine Funktion aufrufen"
+        },
+        {
+          "en": "pass a parameter",
+          "de": "einen Parameter übergeben"
+        },
+        {
+          "en": "return a value",
+          "de": "einen Wert zurückgeben"
+        },
+        {
+          "en": "add a new list item",
+          "de": "ein neues Listenelement hinzufügen"
+        },
+        {
+          "en": "handle an exception",
+          "de": "eine Ausnahme behandeln"
+        },
+        {
+          "en": "fix a bug",
+          "de": "einen Fehler beheben"
+        }
+      ],
+      "dialogue": {
+        "setting": "Leon shows Nina a problem in his report function.",
+        "lines": [
+          {
+            "speaker": "Leon",
+            "en": "Nina, my report function shows a wrong total. There is no error message, though.",
+            "de": "Nina, meine Berichtsfunktion zeigt eine falsche Summe an. Es gibt aber keine Fehlermeldung."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Then it is probably a logic error. The program runs, but the result is wrong. Show me the loop.",
+            "de": "Dann ist es wahrscheinlich ein Logikfehler. Das Programm läuft, aber das Ergebnis stimmt nicht. Zeigen Sie mir die Schleife."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Here. It goes through the list of orders and adds each price to the total.",
+            "de": "Hier. Sie läuft durch die Bestellliste und addiert jeden Preis zur Summe."
+          },
+          {
+            "speaker": "Nina",
+            "en": "I see the problem. The loop starts at index 1, but a list starts at index 0. You skip the first order.",
+            "de": "Ich sehe das Problem. Die Schleife beginnt bei Index 1, aber eine Liste beginnt bei Index 0. Sie überspringen die erste Bestellung."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Oh, I see. And yesterday I got an exception when the list was empty.",
+            "de": "Ach so. Und gestern bekam ich eine Exception, als die Liste leer war."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Use try and except to handle it, or check the condition first with an if statement.",
+            "de": "Verwenden Sie try und except, um sie zu behandeln, oder prüfen Sie zuerst die Bedingung mit einer if-Anweisung."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Should I put the calculation in a separate function?",
+            "de": "Soll ich die Berechnung in eine eigene Funktion legen?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "Yes. Give it a clear name and pass the list as a parameter. Then we can test it easily.",
+            "de": "Ja. Geben Sie ihr einen klaren Namen und übergeben Sie die Liste als Parameter. Dann können wir sie leicht testen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I found the fail in the loop.",
+          "right": "I found the bug in the loop.",
+          "note_de": "Das deutsche 'Fehler' heißt im Code bug oder error. Fail ist ein Verb, das Nomen dazu ist failure."
+        },
+        {
+          "wrong": "The index starts by zero.",
+          "right": "The index starts at zero.",
+          "note_de": "Für einen Startpunkt braucht das Englische at, nicht by: starts at zero, starts at 1."
+        },
+        {
+          "wrong": "How much items are in the list?",
+          "right": "How many items are in the list?",
+          "note_de": "Items kann man zählen, deshalb heißt es how many. How much steht nur bei nicht zählbaren Wörtern, zum Beispiel data."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "What does a loop do?",
+              "options": {
+                "A": "It stops the whole program when a user makes an error in a form",
+                "B": "It stores one value under a short name",
+                "C": "It repeats code for each item or while a condition is true",
+                "D": "It translates code into another language"
+              },
+              "answer": "C",
+              "why": "A loop repeats a block of code."
+            },
+            {
+              "q": "Which index belongs to the first item of a list in most languages?",
+              "options": {
+                "A": "Index 0, because lists start at zero",
+                "B": "Index 1, because counting starts at one",
+                "C": "Index 2, because the first item is a header",
+                "D": "Index 10, because indexes start at ten"
+              },
+              "answer": "A",
+              "why": "Most languages start counting at 0."
+            },
+            {
+              "q": "What does a function parameter do?",
+              "options": {
+                "A": "It stops the function after an error",
+                "B": "It repeats the function many times",
+                "C": "It changes the name of the function",
+                "D": "It passes a value into the function"
+              },
+              "answer": "D",
+              "why": "Parameters are the inputs of a function."
+            },
+            {
+              "q": "A program runs without any message, but the total is wrong. What kind of error is this?",
+              "options": {
+                "A": "A syntax error in the code",
+                "B": "A logic error in the code",
+                "C": "A hardware error in the server",
+                "D": "A network error on the cable"
+              },
+              "answer": "B",
+              "why": "The code is valid and runs, but the logic is wrong."
+            },
+            {
+              "q": "Which code structure handles an exception in Python?",
+              "options": {
+                "A": "A for loop with a break line",
+                "B": "A def line with a return line",
+                "C": "A try block with an except block",
+                "D": "An if line that has no matching else line"
+              },
+              "answer": "C",
+              "why": "try and except catch runtime errors."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each piece of code with its meaning.",
+          "pairs": [
+            {
+              "left": "`for ticket in tickets:`",
+              "right": "repeats the code for each item in a list"
+            },
+            {
+              "left": "`while attempts < 3:`",
+              "right": "repeats the code as long as the condition is true"
+            },
+            {
+              "left": "`if stock > 0:`",
+              "right": "runs the code only when the condition is true"
+            },
+            {
+              "left": "`def add_tax(price):`",
+              "right": "defines a function with one parameter"
+            },
+            {
+              "left": "`len(name)`",
+              "right": "returns the number of characters in a string"
+            },
+            {
+              "left": "`names.append(\"Eva\")`",
+              "right": "adds an item to the end of a list"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide whether each statement is true or false.",
+          "items": [
+            {
+              "text": "An infinite loop never ends because its condition stays true.",
+              "answer": true,
+              "why": "The program repeats the code forever."
+            },
+            {
+              "text": "A syntax error appears when the code is not valid, so the program cannot start.",
+              "answer": true,
+              "why": "The computer cannot read the code."
+            },
+            {
+              "text": "In most lists, the first item has the index 1.",
+              "answer": false,
+              "why": "In most languages the first item has the index 0."
+            },
+            {
+              "text": "A function can be used only once in a program.",
+              "answer": false,
+              "why": "We write a function once and can call it many times."
+            },
+            {
+              "text": "A logic error always shows an error message.",
+              "answer": false,
+              "why": "With a logic error, the program runs, but the result is wrong."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "This loop goes through ... and ...",
+            "example": "This loop goes through all tickets and counts the open ones."
+          },
+          {
+            "phrase": "I find ... easier because ...",
+            "example": "I find a function easier to test because it does only one job."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the risk is ...",
+            "example": "The advantage of a while loop is flexibility, but the risk is an infinite loop."
+          },
+          {
+            "phrase": "I recommend reading ... first and then ...",
+            "example": "I recommend reading the error message first and then reproducing the problem."
+          }
+        ],
+        "questions": [
+          "Why do many programmers say that debugging is a normal part of the job?",
+          "When is a list better than an array, and when is it not?",
+          "How can small functions help a team to work on one program?",
+          "What should a beginner do when an error message is not clear?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain the difference between a for loop and a while loop with two short examples?",
+        "What are the most common error messages in Python, and what do they mean?",
+        "How does a debugger with breakpoints work?"
+      ],
+      "recap": [
+        "Conditions decide, loops repeat and functions bundle code.",
+        "Strings, arrays and lists store text and groups of values.",
+        "Syntax errors, runtime errors and logic errors are different problems.",
+        "Debugging means reading the message, reproducing the error and fixing the bug."
+      ],
+      "topics": [
+        "Conditions, Loops, and Functions",
+        "Strings, Arrays, Lists, and Other Collections",
+        "Errors, Exceptions, and Debugging"
+      ],
+      "summary_de": "Bedingungen entscheiden, Schleifen wiederholen und Funktionen bündeln Code. Strings, Arrays und Listen speichern Text und Wertegruppen, wobei der Index meist bei 0 beginnt. Syntaxfehler, Laufzeitfehler (Exceptions) und Logikfehler erfordern unterschiedliche Fehlersuche. Eine typische Stolperfalle: 'how much items' ist falsch, richtig ist 'how many items'.",
+      "track_tasks": {
+        "FISI": "Explain how a short script can loop through a list of servers and report which ones are offline.",
+        "FIAE": "Describe how you would find the bug in a function that returns the wrong total."
+      },
+      "related": [
+        {
+          "topic": "Conditions, Loops, and Functions",
+          "keywords": "https://docs.google.com/document/d/1fOcI4wtDGAQLzgSXKhl4tkmgx6YKwDTSXG8t-mf6CmE/edit",
+          "minilesson": "https://docs.google.com/document/d/1nu740OtUC8DPdConI6G8OKWnyB7cjfaWhVsfs_Cdpjg/edit",
+          "questions": "https://docs.google.com/document/d/1YmUoEyOlrzuh1XYLcKqVlk0mNOTgR59MUO-M2OcAtOY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06ff2f91ac408be3face31"
+        },
+        {
+          "topic": "Strings, Arrays, Lists, and Other Collections",
+          "keywords": "https://docs.google.com/document/d/1HiXOTbG8h2Kt0XlJm21X2kJk9b_-cKPhl3nVgGSomnk/edit",
+          "minilesson": "https://docs.google.com/document/d/1LooV7jk4ev-kLijtznExJWAZtP1ajzx9Seig0oUsKpY/edit",
+          "questions": "https://docs.google.com/document/d/1kk-7eEbdWFVV2pi_32aV4r29Ge-r7VP8ZPbFltv3sbA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06ff55c4c9efe5b063f71d"
+        },
+        {
+          "topic": "Errors, Exceptions, and Debugging",
+          "keywords": "https://docs.google.com/document/d/1vpwkswKo3ueb3AYW2esTSm2bTkEin0x2MNtMyh5FFPQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1bAKA4VHVwWEH4mp8emx3ajXPdnGRx5rXh2ruponv_Eo/edit",
+          "questions": "https://docs.google.com/document/d/1AeVxgEgGywknzzNR_CO8cPW9PDUuQ3_3GL2xnatsd7A/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06ff7ebb6d6ca5fe61cc80"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Reading and Explaining Code, Queries and Models",
+      "title_de": "Code lesen sowie Datenmodelle, Abfragen und Algorithmen erklären",
+      "minutes": 13,
+      "objectives": [
+        "Students can read a short code example and predict its output.",
+        "Students can choose clear names for variables and functions.",
+        "Students can explain a data model, a query and an algorithm in a clear structure."
+      ],
+      "explanation": [
+        "To read a short piece of code, go from top to bottom. First find the input and the output. Then read each statement, which is a single instruction. Look at this example: `total = 0` sets a start value, `for price in prices:` goes through a list, `total = total + price` adds each price, and `print(total)` shows the result. A dry run helps: choose a small input, for example the prices 5 and 10, and write down the value of total after each step. The output is 15.",
+        "Comments help other people to understand the code. In Python, a comment starts with `#`. A good comment explains why the code does something, not only what it does. Clear names make many comments unnecessary.",
+        "Names should say what a variable is or what a function does. Bad names are `x`, `tmp` or `calc()`. Better names are `item_count` and `calculate_total_price()`. Variables are usually nouns, and functions are usually verbs. Teams agree on a naming convention. Python and SQL often use snake_case, with lowercase words and underscores. Java and JavaScript often use camelCase, for example `customerCount`. Constants are written in capital letters, for example `MAX_ATTEMPTS`.",
+        "At work, you often must explain something to a colleague or customer. For a data model, name the entities, their most important attributes, the keys and the relationships with their cardinalities. For a query, say which tables it uses, how it filters and joins the data and what the result shows. For an algorithm, use this order: purpose, input, main steps and decisions, output and a short example with numbers.",
+        "Here is an example. In a code review, Maria asks Leon to explain his function. He says: 'The function calculates the total price of an order. The input is a list of prices. The output is the sum with a discount of ten percent.' Then Maria asks him to rename the function from `calc` to `calculate_total_price`."
+      ],
+      "key_terms": [
+        {
+          "term": "statement",
+          "de": "Anweisung",
+          "definition": "A single instruction in a program.",
+          "example": "Each statement in this script has its own line."
+        },
+        {
+          "term": "comment",
+          "de": "Kommentar",
+          "definition": "A note in the code that the computer ignores.",
+          "example": "The comment explains why the discount is ten percent."
+        },
+        {
+          "term": "input",
+          "de": "Eingabe",
+          "definition": "The data that a program, a function or an algorithm receives.",
+          "example": "The input is a list of prices."
+        },
+        {
+          "term": "output",
+          "de": "Ausgabe",
+          "definition": "The result that a program, a function or an algorithm produces.",
+          "example": "The output is the total price."
+        },
+        {
+          "term": "dry run",
+          "de": "Schreibtischtest",
+          "definition": "A manual check in which a person follows the code step by step and writes down the values.",
+          "example": "A dry run showed that the loop skips the last item."
+        },
+        {
+          "term": "readability",
+          "de": "Lesbarkeit",
+          "definition": "How easy it is for people to read and understand code.",
+          "example": "Short functions improve the readability of the code."
+        },
+        {
+          "term": "naming convention",
+          "de": "Namenskonvention",
+          "definition": "A team rule for how to write the names of variables, functions and files.",
+          "example": "Our naming convention uses English names."
+        },
+        {
+          "term": "snake_case",
+          "de": "snake_case (Schreibweise mit Unterstrichen)",
+          "definition": "A style in which words in a name are lowercase and connected with underscores.",
+          "example": "The variable customer_count uses snake_case."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "read the code carefully",
+          "de": "den Code sorgfältig lesen"
+        },
+        {
+          "en": "trace the program flow",
+          "de": "den Programmablauf nachverfolgen"
+        },
+        {
+          "en": "predict the output",
+          "de": "die Ausgabe vorhersagen"
+        },
+        {
+          "en": "add a short comment",
+          "de": "einen kurzen Kommentar hinzufügen"
+        },
+        {
+          "en": "follow naming conventions",
+          "de": "Namenskonventionen einhalten"
+        },
+        {
+          "en": "choose a meaningful name",
+          "de": "einen aussagekräftigen Namen wählen"
+        },
+        {
+          "en": "rename a variable",
+          "de": "eine Variable umbenennen"
+        },
+        {
+          "en": "explain the query logic",
+          "de": "die Logik der Abfrage erklären"
+        },
+        {
+          "en": "walk through an algorithm",
+          "de": "einen Algorithmus durchgehen"
+        },
+        {
+          "en": "summarize the data model",
+          "de": "das Datenmodell zusammenfassen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Maria reviews Leon's code in a short code review.",
+        "lines": [
+          {
+            "speaker": "Maria",
+            "en": "Leon, let's look at your code. What does the function calc do?",
+            "de": "Leon, schauen wir uns Ihren Code an. Was macht die Funktion calc?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "It calculates the total price of an order.",
+            "de": "Sie berechnet den Gesamtpreis einer Bestellung."
+          },
+          {
+            "speaker": "Maria",
+            "en": "The name does not say that. A better name is calculate_total_price.",
+            "de": "Der Name sagt das nicht. Ein besserer Name ist calculate_total_price."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Right. And the variable x should be item_count, I guess.",
+            "de": "Stimmt. Und die Variable x sollte wohl item_count heißen."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Yes. Use snake_case, as our naming convention says. Now explain the input and the output.",
+            "de": "Ja. Verwenden Sie snake_case, so wie es unsere Namenskonvention verlangt. Erklären Sie jetzt die Eingabe und die Ausgabe."
+          },
+          {
+            "speaker": "Leon",
+            "en": "The input is a list of prices. The output is the sum with a discount of ten percent.",
+            "de": "Die Eingabe ist eine Preisliste. Die Ausgabe ist die Summe mit zehn Prozent Rabatt."
+          },
+          {
+            "speaker": "Maria",
+            "en": "Please do a dry run with the prices 5 and 10.",
+            "de": "Bitte machen Sie einen Schreibtischtest mit den Preisen 5 und 10."
+          },
+          {
+            "speaker": "Leon",
+            "en": "The sum is 15, minus ten percent is 13.5. The output is correct.",
+            "de": "Die Summe ist 15, minus zehn Prozent sind 13,5. Die Ausgabe stimmt."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The code is good readable.",
+          "right": "The code is easy to read.",
+          "note_de": "Das deutsche 'gut lesbar' wird im Englischen mit easy to read oder readable ausgedrückt. 'Good readable' ist falsch."
+        },
+        {
+          "wrong": "I will explain you the query.",
+          "right": "I will explain the query to you.",
+          "note_de": "Nach explain steht im Englischen zuerst die Sache, dann to und die Person. 'Explain you' gibt es nicht."
+        },
+        {
+          "wrong": "What means this line?",
+          "right": "What does this line mean?",
+          "note_de": "Fragen mit what brauchen im Englischen das Hilfsverb do: What does this line mean?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "What is a dry run?",
+              "options": {
+                "A": "A manual check of the code, step by step",
+                "B": "A fully automatic test of the whole program",
+                "C": "A comment that explains the purpose of the code",
+                "D": "A process that deletes all unused variables"
+              },
+              "answer": "A",
+              "why": "In a dry run, a person writes down the values after each step."
+            },
+            {
+              "q": "The list `prices = [5, 10, 20]` is added up in a loop, starting with `total = 0`. What is the final total?",
+              "options": {
+                "A": "30, because the loop skips the last price",
+                "B": "20, because only the last price is kept",
+                "C": "35, because 5 + 10 + 20 is 35",
+                "D": "15, because only two prices are added"
+              },
+              "answer": "C",
+              "why": "All three prices are added to the start value 0."
+            },
+            {
+              "q": "Which name is best for a variable that stores the number of open tickets?",
+              "options": {
+                "A": "x",
+                "B": "open_ticket_count",
+                "C": "tmp1",
+                "D": "data"
+              },
+              "answer": "B",
+              "why": "A good name says clearly what the variable stores."
+            },
+            {
+              "q": "Which variable name follows snake_case?",
+              "options": {
+                "A": "`orderTotalPrice`",
+                "B": "`OrderTotalPrice`",
+                "C": "`ORDER-TOTAL-PRICE-EUR`",
+                "D": "`order_total_price`"
+              },
+              "answer": "D",
+              "why": "In snake_case, the words are lowercase and connected with underscores."
+            },
+            {
+              "q": "What should the first sentence of a query explanation say?",
+              "options": {
+                "A": "What the query is used for",
+                "B": "How many letters the code has",
+                "C": "Who wrote the query first",
+                "D": "How long the query ran"
+              },
+              "answer": "A",
+              "why": "Start with the purpose, then explain the details."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank. Two words are extra.",
+          "bank": [
+            "comment",
+            "convention",
+            "input",
+            "output",
+            "readability",
+            "statement",
+            "syntax"
+          ],
+          "items": [
+            {
+              "text": "A ___ is a note in the code that the computer ignores.",
+              "answer": "comment"
+            },
+            {
+              "text": "The data that a function receives are called the ___.",
+              "answer": "input"
+            },
+            {
+              "text": "The result that a function gives back is called the ___.",
+              "answer": "output"
+            },
+            {
+              "text": "Our team has a naming ___: all names are in English and in snake_case.",
+              "answer": "convention"
+            },
+            {
+              "text": "Short functions with clear names improve the ___ of the code.",
+              "answer": "readability"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of explaining an algorithm to a colleague in the correct order.",
+          "steps_in_order": [
+            "Say what the purpose of the algorithm is.",
+            "Describe the input.",
+            "Explain the main steps and decisions.",
+            "Describe the output.",
+            "Give a short example with real numbers."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The purpose of this function is to ...",
+            "example": "The purpose of this function is to calculate the total price of an order."
+          },
+          {
+            "phrase": "I think a better name would be ...",
+            "example": "I think a better name would be calculate_total_price."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but ...",
+            "example": "The advantage of short names is less typing, but long clear names are easier to understand."
+          },
+          {
+            "phrase": "I recommend that we agree on ...",
+            "example": "I recommend that we agree on one naming convention for the whole team."
+          }
+        ],
+        "questions": [
+          "Why do experienced developers say that code is read more often than it is written?",
+          "What makes a variable name good or bad, and who decides that?",
+          "How can someone explain a database query to a manager without technical knowledge?",
+          "When is a comment helpful, and when is it a waste of time?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me five short Python examples to practice reading code?",
+        "What is the difference between snake_case and camelCase, and when do teams use each?",
+        "How can I explain a SQL query in simple English in three sentences?"
+      ],
+      "recap": [
+        "Read code from top to bottom and find the input and the output first.",
+        "A dry run shows the values after each step.",
+        "Clear names and a team naming convention make code easier to read.",
+        "Explain a model, a query or an algorithm in a fixed order: purpose, parts, result, example."
+      ],
+      "topics": [
+        "Reading Short Code Examples",
+        "Clear Variable and Function Names",
+        "Explaining a Data Model, Query, and Algorithm"
+      ],
+      "summary_de": "Kurzen Code liest man von oben nach unten, sucht zuerst Eingabe und Ausgabe und prüft ihn mit einem Schreibtischtest. Klare Namen und eine Namenskonvention verbessern die Lesbarkeit. Datenmodelle, Abfragen und Algorithmen erklärt man in fester Reihenfolge: Zweck, Bestandteile, Ergebnis, Beispiel. Eine typische Stolperfalle: 'What means this?' ist falsch, richtig ist 'What does this mean?'.",
+      "track_tasks": {
+        "FISI": "Explain to a customer in simple English what a short SQL query for the list of open tickets does.",
+        "FIAE": "Rename a function called calc to a clear name and explain your choice to the team."
+      },
+      "related": [
+        {
+          "topic": "Reading Short Code Examples",
+          "keywords": "https://docs.google.com/document/d/15YqDd9PmXJBNH2WkMgugMs8vLHSAt7rhPxAl2aqReGk/edit",
+          "minilesson": "https://docs.google.com/document/d/1sD7Amht_pms-WdeLlH00IyF-2fdihSKA1_9gS-zWPfo/edit",
+          "questions": "https://docs.google.com/document/d/1GaVyOMhiD140j9nDpX6WCKdmOsEHwFELu29D5AvKGjc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06ffab9845ab5f86e243c9"
+        },
+        {
+          "topic": "Clear Variable and Function Names",
+          "keywords": "https://docs.google.com/document/d/1HJl_NHSB102Vk6ahKPtTBvtgzg3K7q2Ely0CXNFDxY8/edit",
+          "minilesson": "https://docs.google.com/document/d/1e-d4IgWy1P_orU488AWvcco5ufXXDuwN0DjVbe4Ry5Q/edit",
+          "questions": "https://docs.google.com/document/d/12k55FK_o7rHZAtD074pywkGMROAVBXB3IG0i335aZbM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06ffd423a22eb4eec40422"
+        },
+        {
+          "topic": "Explaining a Data Model, Query, and Algorithm",
+          "keywords": "https://docs.google.com/document/d/11noW--fy_7KlrFa-phOFIxocFAw5hfrDTfjhVveZuTg/edit",
+          "minilesson": "https://docs.google.com/document/d/1Em_N_d9s-W87fkMZizx1_I6qJRFYxOuv6zQCT9PiA8M/edit",
+          "questions": "https://docs.google.com/document/d/1I4wRde9d_tU0FwkKePjoQxWv7TKdogpdKxyW83xyrpg/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06fffd91ac408be3fb9e31"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Requirements, Development Models and Existing Code",
+      "title_de": "Anforderungen, Vorgehensmodelle und bestehender Code",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain requirements, stakeholders and the difference between functional and non-functional requirements.",
+        "Students can describe the main development phases and compare the waterfall model with agile development.",
+        "Students can explain how to analyze existing code and plan a safe modification."
+      ],
+      "explanation": [
+        "Requirements analysis means finding out what an application must do. A requirement is a need or a condition that the software must meet. Stakeholders are people with an interest in the project, for example customers, users, managers and the support team. Developers collect requirements in interviews, workshops and by watching how people work. A functional requirement says what the system does: 'Users can reset their password.' A non-functional requirement says how well it works: 'The page loads in two seconds.' Good requirements are clear, measurable and testable.",
+        "Many teams write requirements as user stories: 'As a help desk agent, I want to search tickets by number so that I find them quickly.' Most software work is not new development but modification. A change request describes what must change, why and how important it is.",
+        "Software development usually has these phases: analysis, design, implementation, testing, deployment and maintenance. In the waterfall model, the phases follow each other, and each phase ends before the next one starts. This works well when the requirements are clear and stable. In agile development, for example Scrum, the team works in short cycles called sprints, often two weeks. After each sprint, the customer sees working software and gives feedback. This model reacts well to changes.",
+        "Before you change existing code, you must understand it. Read the documentation and the tickets, run the program and look at the tests. Search the code for a name, for example with `grep -r \"customer_email\" .` on Linux. Check the history with `git log`. Old code that is still in use, often without comments or tests, is called legacy code. An impact analysis shows which parts of the system a change affects, such as the database, the forms, the reports and the interfaces.",
+        "Then you plan the modification in small steps. Estimate the effort, name the risks, create a separate branch in version control, plan the tests and prepare a way back. Here is an example. Nina must add an email field to a customer form. She checks the table, the form, the report and the interface before she writes any code."
+      ],
+      "key_terms": [
+        {
+          "term": "requirement",
+          "de": "Anforderung",
+          "definition": "A need or condition that a software system must meet.",
+          "example": "The main requirement of the customer is a faster search."
+        },
+        {
+          "term": "stakeholder",
+          "de": "Stakeholder (Beteiligter)",
+          "definition": "A person or group with an interest in a project.",
+          "example": "The stakeholders meet every Friday to discuss the progress."
+        },
+        {
+          "term": "functional requirement",
+          "de": "funktionale Anforderung",
+          "definition": "A requirement that describes what the system must do.",
+          "example": "A functional requirement says that users can reset their password."
+        },
+        {
+          "term": "non-functional requirement",
+          "de": "nichtfunktionale Anforderung",
+          "definition": "A requirement that describes how well the system must work, for example speed or security.",
+          "example": "Loading the page in two seconds is a non-functional requirement."
+        },
+        {
+          "term": "waterfall model",
+          "de": "Wasserfallmodell",
+          "definition": "A development model in which the phases follow each other in a fixed order.",
+          "example": "The waterfall model works well when the requirements are stable."
+        },
+        {
+          "term": "agile development",
+          "de": "agile Entwicklung",
+          "definition": "A way of developing software in short cycles with frequent feedback.",
+          "example": "Agile development lets the team react to changes quickly."
+        },
+        {
+          "term": "legacy code",
+          "de": "Altcode (Legacy-Code)",
+          "definition": "Old code that is still in use, often with little documentation or few tests.",
+          "example": "The legacy code has no comments and no tests."
+        },
+        {
+          "term": "impact analysis",
+          "de": "Auswirkungsanalyse",
+          "definition": "A check of which parts of a system a change will affect.",
+          "example": "The impact analysis shows that three reports use the old field."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "gather user requirements",
+          "de": "Anforderungen der Nutzer erfassen"
+        },
+        {
+          "en": "interview the stakeholders",
+          "de": "die Stakeholder befragen"
+        },
+        {
+          "en": "write a user story",
+          "de": "eine User Story schreiben"
+        },
+        {
+          "en": "define clear acceptance criteria",
+          "de": "klare Abnahmekriterien festlegen"
+        },
+        {
+          "en": "prioritize the requirements",
+          "de": "die Anforderungen priorisieren"
+        },
+        {
+          "en": "follow a development model",
+          "de": "einem Vorgehensmodell folgen"
+        },
+        {
+          "en": "plan the next sprint",
+          "de": "den nächsten Sprint planen"
+        },
+        {
+          "en": "analyze the existing code",
+          "de": "den bestehenden Code analysieren"
+        },
+        {
+          "en": "assess the change impact",
+          "de": "die Auswirkungen der Änderung bewerten"
+        },
+        {
+          "en": "plan a safe modification",
+          "de": "eine sichere Änderung planen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina talks to Ms. Weber, the owner of the bike shop, about a new function.",
+        "lines": [
+          {
+            "speaker": "Ms. Weber",
+            "en": "We want customers to see the status of their order online.",
+            "de": "Wir möchten, dass Kunden den Status ihrer Bestellung online sehen können."
+          },
+          {
+            "speaker": "Nina",
+            "en": "I see. That is a functional requirement. Who will use this function?",
+            "de": "Verstehe. Das ist eine funktionale Anforderung. Wer wird diese Funktion nutzen?"
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "Customers and the support team.",
+            "de": "Die Kunden und das Support-Team."
+          },
+          {
+            "speaker": "Nina",
+            "en": "And how fast must the page load?",
+            "de": "Und wie schnell muss die Seite laden?"
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "Within two seconds. Our customers do not like to wait.",
+            "de": "Innerhalb von zwei Sekunden. Unsere Kunden warten nicht gern."
+          },
+          {
+            "speaker": "Nina",
+            "en": "That is a non-functional requirement. I will write a user story and send it to you.",
+            "de": "Das ist eine nichtfunktionale Anforderung. Ich schreibe eine User Story und schicke sie Ihnen."
+          },
+          {
+            "speaker": "Ms. Weber",
+            "en": "Good. Will you build everything at once?",
+            "de": "Gut. Bauen Sie alles auf einmal?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "No. We work in sprints of two weeks, so you can see progress and give feedback.",
+            "de": "Nein. Wir arbeiten in Sprints von zwei Wochen, damit Sie Fortschritte sehen und Feedback geben können."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The customer wants that the page loads fast.",
+          "right": "The customer wants the page to load fast.",
+          "note_de": "Nach want folgt kein dass-Satz. Man sagt want somebody to do something."
+        },
+        {
+          "wrong": "The actual version of the software is 2.1.",
+          "right": "The current version of the software is 2.1.",
+          "note_de": "Das deutsche 'aktuell' heißt current oder latest. Actual bedeutet 'tatsächlich'."
+        },
+        {
+          "wrong": "I have a question to this requirement.",
+          "right": "I have a question about this requirement.",
+          "note_de": "Eine Frage zu einem Thema heißt a question about. Die Präposition to passt hier nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "Which sentence is a non-functional requirement?",
+              "options": {
+                "A": "The user can reset the password by email",
+                "B": "The agent can print a ticket as a PDF",
+                "C": "The system sends a message after each order",
+                "D": "The search results must appear within two seconds"
+              },
+              "answer": "D",
+              "why": "Speed describes how well the system works, not what it does."
+            },
+            {
+              "q": "Which development model uses short cycles and frequent feedback?",
+              "options": {
+                "A": "Agile development with sprints",
+                "B": "The waterfall model with fixed phases",
+                "C": "A single release without any tests",
+                "D": "A project without any requirements"
+              },
+              "answer": "A",
+              "why": "Agile teams work in sprints and show working software often."
+            },
+            {
+              "q": "When does the waterfall model work best?",
+              "options": {
+                "A": "When the customer changes the goals every week",
+                "B": "When the requirements are clear and stable",
+                "C": "When nobody knows what the product should do",
+                "D": "When the team has no time for testing"
+              },
+              "answer": "B",
+              "why": "The waterfall model needs a clear plan at the start."
+            },
+            {
+              "q": "What is the main goal of an impact analysis?",
+              "options": {
+                "A": "To measure the speed of the network",
+                "B": "To choose the cheapest programming language",
+                "C": "To find out which parts a change will affect",
+                "D": "To count the lines of code in a file and its folder"
+              },
+              "answer": "C",
+              "why": "An impact analysis shows the effects of a change before the work starts."
+            },
+            {
+              "q": "Which user story has the correct structure?",
+              "options": {
+                "A": "Tickets are searched by number in the database table.",
+                "B": "The system must be fast and secure at any time of the day.",
+                "C": "As an agent, I want to find tickets so that I save time.",
+                "D": "Agents like tickets, and a good search is useful for them."
+              },
+              "answer": "C",
+              "why": "A user story names a role, a wish and a reason."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide whether each statement is true or false.",
+          "items": [
+            {
+              "text": "Stakeholders are only the developers of the software.",
+              "answer": false,
+              "why": "Stakeholders include customers, users, managers and others."
+            },
+            {
+              "text": "A functional requirement describes what the system must do.",
+              "answer": true,
+              "why": "A non-functional requirement describes how well it works."
+            },
+            {
+              "text": "Legacy code is always new code with good documentation.",
+              "answer": false,
+              "why": "Legacy code is old code, often with little documentation."
+            },
+            {
+              "text": "Before changing existing code, a developer should understand it first.",
+              "answer": true,
+              "why": "Without understanding, a change can break other parts."
+            },
+            {
+              "text": "In agile development, the team delivers working software in short cycles.",
+              "answer": true,
+              "why": "Short cycles are called sprints in Scrum."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each development phase with its main task.",
+          "pairs": [
+            {
+              "left": "analysis",
+              "right": "collect and write down the requirements"
+            },
+            {
+              "left": "design",
+              "right": "plan the structure of the software"
+            },
+            {
+              "left": "implementation",
+              "right": "write the code"
+            },
+            {
+              "left": "testing",
+              "right": "check that the software works as required"
+            },
+            {
+              "left": "maintenance",
+              "right": "fix errors and make changes after the release"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The main requirement is that ...",
+            "example": "The main requirement is that customers can see the status of their order."
+          },
+          {
+            "phrase": "In my opinion, ... suits this project better because ...",
+            "example": "In my opinion, agile development suits this project better because the requirements will change."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of the waterfall model is a clear plan, but the disadvantage is that late changes are expensive."
+          },
+          {
+            "phrase": "Before we change the code, I recommend that we ...",
+            "example": "Before we change the code, I recommend that we run an impact analysis."
+          }
+        ],
+        "questions": [
+          "Why do many software projects fail because of unclear requirements?",
+          "When would a team choose the waterfall model instead of an agile model?",
+          "What are the risks of changing old code without any tests?",
+          "How can a developer find out what a legacy program does when nobody remembers?"
+        ]
+      },
+      "ai_followups": [
+        "Can you write three user stories for a help desk ticket system?",
+        "What are the typical phases of the V-model, and how is it different from the waterfall model?",
+        "How does a team estimate the effort of a change in old code?"
+      ],
+      "recap": [
+        "Requirements describe what the software must do and how well.",
+        "Stakeholders give input, and user stories write it down in a simple form.",
+        "The waterfall model uses fixed phases, and agile development uses short sprints.",
+        "Before a change, analyze the existing code and plan small, safe steps."
+      ],
+      "topics": [
+        "Software Requirements Analysis and Application Modification",
+        "Software Development Phases and Development Models",
+        "Existing Code Analysis and Modification Planning"
+      ],
+      "summary_de": "Anforderungen beschreiben, was eine Software tun muss (funktional) und wie gut (nichtfunktional). Vorgehensmodelle wie Wasserfall und agile Entwicklung organisieren die Phasen der Entwicklung. Vor jeder Änderung analysiert man den bestehenden Code und plant kleine, sichere Schritte. Eine typische Stolperfalle: 'aktuell' heißt im Englischen current, nicht 'actual'.",
+      "track_tasks": {
+        "FISI": "Explain to a customer how the support team can test a new feature before the company starts to use it.",
+        "FIAE": "Write one functional requirement and one non-functional requirement for a customer portal."
+      },
+      "related": [
+        {
+          "topic": "Software Requirements Analysis and Application Modification",
+          "keywords": "https://docs.google.com/document/d/1XehA6ppWXt6MEzhJSuhtpMlHQQd15CJsz7ZcDnyzSG0/edit",
+          "minilesson": "https://docs.google.com/document/d/1Dv5mTasPa0_Pmy2Ut0FLNJ1z83BE5KXbPvZzoSOW6SQ/edit",
+          "questions": "https://docs.google.com/document/d/1X04WyvvfWimY45yCpuEP00fACuZ26fGiMirt8z0t7po/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07002691ac408be3fbd047"
+        },
+        {
+          "topic": "Software Development Phases and Development Models",
+          "keywords": "https://docs.google.com/document/d/1SKtHETPlvHiLWC2PxPxqZcqobQOovpy5RT0OvuSya0c/edit",
+          "minilesson": "https://docs.google.com/document/d/1-PbrL0vGvkLlWqcbjZvMWGp6xfF4xVtOYUMOqUrer-0/edit",
+          "questions": "https://docs.google.com/document/d/12err9dGant9AFwfSIsp-J-kgP4lc-Db_MbYmiGH4K28/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07005078d1e7c5331317da"
+        },
+        {
+          "topic": "Existing Code Analysis and Modification Planning",
+          "keywords": "https://docs.google.com/document/d/1aLkcpuv3y8hgxar0ZG3ME4DgF1UIJZk3fvhQOHyYcPQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1t-FApbCAT8Cp2Bu_xNC6sy8UE90IP3a1P9Anult6SWI/edit",
+          "questions": "https://docs.google.com/document/d/1a5PMGysWktvYHjgvtJ7yFlxSQ2xxG_xWjGR0HIjQ6us/edit",
+          "gimkit": "https://www.gimkit.com/view/6b070077cb2fbb810e455ed6"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Testing and Documentation",
+      "title_de": "Testen und Dokumentation",
+      "minutes": 14,
+      "objectives": [
+        "Students can write a simple test case with test data and an expected result.",
+        "Students can explain functional testing and check requirements against test results.",
+        "Students can describe technical documentation and document a change clearly."
+      ],
+      "explanation": [
+        "A test case describes one test. It has an ID, a purpose, the steps, the test data and the expected result. The expected result is what the software should do according to the requirement. The actual result is what really happens. If the two results are different, the tester has found a defect. Example: steps: enter the user anna and the correct password. Expected result: the dashboard appears.",
+        "A good test case has one purpose, clear steps, concrete data and an expected result that anyone can check. Test normal cases, error cases and boundary values. If a field accepts the numbers 1 to 100, test 0, 1, 100 and 101, because errors often happen at the limits.",
+        "A functional test checks whether the software does what the requirements say. The tester does not need to read the code. Requirements verification means that every requirement has at least one test case. A simple table shows the link between requirement, test case and result. After a change, the team repeats earlier tests in a regression test to check that nothing else is broken. In an acceptance test, the customer decides whether the software meets their needs.",
+        "Documentation keeps knowledge in the company. Technical documentation describes how a system is built: the architecture, the database schema, the interfaces and the installation. User documentation, for example a manual, explains how to use the software. Documentation must be updated after every change, or people will trust wrong information.",
+        "Change documentation records what changed, why, who changed it and when. With version control, we write a clear commit message, for example `git commit -m \"Fix email check in customer form, ticket 245\"`. The changelog lists the changes of each version. Here is an example: Nina fixes a defect, the tester repeats the test, and then Nina updates the documentation and the changelog."
+      ],
+      "key_terms": [
+        {
+          "term": "test case",
+          "de": "Testfall",
+          "definition": "A description of one test with steps, data and an expected result.",
+          "example": "Each test case has an ID and a clear purpose."
+        },
+        {
+          "term": "expected result",
+          "de": "erwartetes Ergebnis",
+          "definition": "What the software should do according to the requirement.",
+          "example": "The expected result is the message Login successful."
+        },
+        {
+          "term": "test data",
+          "de": "Testdaten",
+          "definition": "The input values that a tester uses in a test.",
+          "example": "The test data include a valid and an invalid password."
+        },
+        {
+          "term": "functional test",
+          "de": "Funktionstest",
+          "definition": "A test that checks whether the software does what the requirements say.",
+          "example": "The functional test of the search took two hours."
+        },
+        {
+          "term": "regression test",
+          "de": "Regressionstest",
+          "definition": "A repeated test after a change to check that nothing else is broken.",
+          "example": "The team runs the regression test before every release."
+        },
+        {
+          "term": "acceptance test",
+          "de": "Abnahmetest",
+          "definition": "A test in which the customer checks whether the software meets their needs.",
+          "example": "The customer signs the report of the acceptance test."
+        },
+        {
+          "term": "technical documentation",
+          "de": "technische Dokumentation",
+          "definition": "A description of how a system is built and how it works, for developers and administrators.",
+          "example": "The technical documentation includes the database schema."
+        },
+        {
+          "term": "changelog",
+          "de": "Änderungsprotokoll (Changelog)",
+          "definition": "A list of all changes in each version of the software.",
+          "example": "The changelog says that version 2.1 fixes the login bug."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write a test case",
+          "de": "einen Testfall schreiben"
+        },
+        {
+          "en": "define the expected result",
+          "de": "das erwartete Ergebnis festlegen"
+        },
+        {
+          "en": "compare the actual result",
+          "de": "das tatsächliche Ergebnis vergleichen"
+        },
+        {
+          "en": "prepare the test data",
+          "de": "die Testdaten vorbereiten"
+        },
+        {
+          "en": "run a functional test",
+          "de": "einen Funktionstest durchführen"
+        },
+        {
+          "en": "verify the requirements",
+          "de": "die Anforderungen überprüfen"
+        },
+        {
+          "en": "report a defect",
+          "de": "einen Fehler melden"
+        },
+        {
+          "en": "repeat the regression test",
+          "de": "den Regressionstest wiederholen"
+        },
+        {
+          "en": "update the documentation",
+          "de": "die Dokumentation aktualisieren"
+        },
+        {
+          "en": "record every change",
+          "de": "jede Änderung dokumentieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Hannah, a tester, talks to the developer Nina about a test result.",
+        "lines": [
+          {
+            "speaker": "Hannah",
+            "en": "Nina, I ran test case TC-12 for the new email field.",
+            "de": "Nina, ich habe den Testfall TC-12 für das neue E-Mail-Feld durchgeführt."
+          },
+          {
+            "speaker": "Nina",
+            "en": "What was the expected result?",
+            "de": "Was war das erwartete Ergebnis?"
+          },
+          {
+            "speaker": "Hannah",
+            "en": "The system must reject an invalid address. But it saved the address anna.example.com without an @ sign.",
+            "de": "Das System muss eine ungültige Adresse ablehnen. Aber es hat die Adresse anna.example.com ohne @-Zeichen gespeichert."
+          },
+          {
+            "speaker": "Nina",
+            "en": "So the actual result is different. That is a defect.",
+            "de": "Das tatsächliche Ergebnis weicht also ab. Das ist ein Fehler."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "Exactly. I will report it. After your fix, I will repeat the test and run the regression test.",
+            "de": "Genau. Ich melde ihn. Nach Ihrer Korrektur wiederhole ich den Test und führe den Regressionstest durch."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Thanks. I will update the documentation and the changelog.",
+            "de": "Danke. Ich aktualisiere die Dokumentation und das Änderungsprotokoll."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "Please also write a clear commit message with the ticket number.",
+            "de": "Bitte schreiben Sie auch eine klare Commit-Nachricht mit der Ticketnummer."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Of course. For example: Fix email check, ticket 245.",
+            "de": "Natürlich. Zum Beispiel: Fix email check, ticket 245."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The test is failed.",
+          "right": "The test failed.",
+          "note_de": "Im Deutschen sagt man 'ist fehlgeschlagen'. Im Englischen ist fail ein Verb ohne Passiv: The test failed oder The test has failed."
+        },
+        {
+          "wrong": "We test the form on errors.",
+          "right": "We test the form for errors.",
+          "note_de": "Das deutsche 'auf Fehler testen' heißt im Englischen test for errors. 'On errors' ist falsch."
+        },
+        {
+          "wrong": "Please finish the documentation until Friday.",
+          "right": "Please finish the documentation by Friday.",
+          "note_de": "Für eine Frist ('bis spätestens') sagt man by. Until beschreibt einen Zeitraum, der bis zu diesem Zeitpunkt dauert."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "What belongs in a good test case?",
+              "options": {
+                "A": "A long story about the history of the project",
+                "B": "Steps, test data and a clear expected result",
+                "C": "Only the final decision of the manager",
+                "D": "The source code of the whole program"
+              },
+              "answer": "B",
+              "why": "A test case needs steps, data and an expected result."
+            },
+            {
+              "q": "A field accepts ages from 18 to 65. Which values are the best boundary tests?",
+              "options": {
+                "A": "30, 40, 50 and 60",
+                "B": "1, 2, 3 and 4",
+                "C": "100, 200, 300 and 400",
+                "D": "17, 18, 65 and 66"
+              },
+              "answer": "D",
+              "why": "Errors often happen at the limits, so we test just below, at and just above them."
+            },
+            {
+              "q": "What is a regression test?",
+              "options": {
+                "A": "A repeated test to check that nothing else broke",
+                "B": "A first test of a program that does not exist yet",
+                "C": "A test of the speed of a network cable",
+                "D": "A test that only the customer is allowed to run"
+              },
+              "answer": "A",
+              "why": "A regression test repeats earlier tests after a change."
+            },
+            {
+              "q": "The expected result is an error message, but the form is saved. What should the tester do?",
+              "options": {
+                "A": "Change the expected result to match the actual one",
+                "B": "Delete the test case from the list",
+                "C": "Report a defect and describe the difference",
+                "D": "Mark the test as passed because the form works"
+              },
+              "answer": "C",
+              "why": "A difference between the expected and the actual result is a defect."
+            },
+            {
+              "q": "Which commit message is the clearest?",
+              "options": {
+                "A": "Some changes and small fixes in several files",
+                "B": "Updated a few files again today after lunch",
+                "C": "Fix email check in customer form (#245)",
+                "D": "Final version, really the final one now"
+              },
+              "answer": "C",
+              "why": "A good message says what changed and names the ticket."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the word bank. Two words are extra.",
+          "bank": [
+            "acceptance",
+            "changelog",
+            "defect",
+            "expected",
+            "legacy",
+            "regression",
+            "test case"
+          ],
+          "items": [
+            {
+              "text": "A ___ describes one test with steps, test data and an expected result.",
+              "answer": "test case"
+            },
+            {
+              "text": "The ___ result is what the software should do according to the requirement.",
+              "answer": "expected"
+            },
+            {
+              "text": "If the actual result differs from the expected result, the tester reports a ___.",
+              "answer": "defect"
+            },
+            {
+              "text": "After a change, the team repeats earlier tests in a ___ test.",
+              "answer": "regression"
+            },
+            {
+              "text": "A ___ lists all changes in each version of the software.",
+              "answer": "changelog"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of running a test case in the correct order.",
+          "steps_in_order": [
+            "Prepare the test data.",
+            "Follow the steps of the test case.",
+            "Compare the actual result with the expected result.",
+            "Report a defect if the results are different.",
+            "Repeat the test after the fix."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The expected result is ..., but the actual result is ...",
+            "example": "The expected result is a success message, but the actual result is an error."
+          },
+          {
+            "phrase": "I think ... is more important than ...",
+            "example": "I think clear test cases are more important than a large number of test cases."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but ...",
+            "example": "The advantage of automated tests is speed, but someone must maintain them."
+          },
+          {
+            "phrase": "I suggest that we document ...",
+            "example": "I suggest that we document every change in the changelog."
+          }
+        ],
+        "questions": [
+          "Why should testers write down the expected result before they run a test?",
+          "Which kinds of documentation are most useful for a new team member, and why?",
+          "What can happen if nobody documents a change to an application?",
+          "When is manual testing better than automated testing?"
+        ]
+      },
+      "ai_followups": [
+        "Can you write three test cases for a login form with expected results?",
+        "What is the difference between verification and validation in software testing?",
+        "How should a good commit message look, and what are common mistakes?"
+      ],
+      "recap": [
+        "A test case has steps, test data and an expected result.",
+        "A difference between the expected and the actual result is a defect.",
+        "Functional tests, regression tests and acceptance tests check different things.",
+        "Documentation and change records keep the knowledge of the team up to date."
+      ],
+      "topics": [
+        "Software Test Cases and Expected Results",
+        "Functional Testing and Requirements Verification",
+        "Software Documentation and Change Documentation"
+      ],
+      "summary_de": "Ein Testfall beschreibt Schritte, Testdaten und das erwartete Ergebnis, und jede Abweichung vom tatsächlichen Ergebnis ist ein Fehler. Funktionstests prüfen die Anforderungen, Regressionstests prüfen nach Änderungen, dass nichts anderes kaputtgegangen ist. Technische Dokumentation und Änderungsprotokolle halten das Wissen im Team aktuell. Eine typische Stolperfalle: 'bis Freitag' als Frist heißt by Friday, nicht 'until Friday'.",
+      "track_tasks": {
+        "FISI": "Explain how you would test a new backup script and what the expected result is.",
+        "FIAE": "Describe a test case with test data and an expected result for a registration form."
+      },
+      "related": [
+        {
+          "topic": "Software Test Cases and Expected Results",
+          "keywords": "https://docs.google.com/document/d/1n8XRzw_k8300gnJdY0fuvkwP-s8DCt8hlZKN3zRNZI8/edit",
+          "minilesson": "https://docs.google.com/document/d/1OxwI5AtCldn9Bi8bOzLfFK57stwCYIUrr8uRjeqtmok/edit",
+          "questions": "https://docs.google.com/document/d/10Xp3bAnqKX15gRRG_wjQqp6j7VJEBIojXy4ma6cb5JU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0700a1c4c9efe5b0654e4e"
+        },
+        {
+          "topic": "Functional Testing and Requirements Verification",
+          "keywords": "https://docs.google.com/document/d/1fc7DmdzVUQ5RM4d4GH5LoWTHsZVU1Rlt53mTkH0xHBA/edit",
+          "minilesson": "https://docs.google.com/document/d/1ItX9cErTAUBGiwVZRy6-IbVjzUb9ZDuN8c4TN4BZx1w/edit",
+          "questions": "https://docs.google.com/document/d/1875KSCLMmLTIwk_OI49u1bl_hZEJ6ZyCu6kXWL-eeSo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0700c8c01c3926ac976a4d"
+        },
+        {
+          "topic": "Software Documentation and Change Documentation",
+          "keywords": "https://docs.google.com/document/d/1ImdShLr8kBvrWHrCDRMpD3WJJQ37-AMeb65z7w4U9rY/edit",
+          "minilesson": "https://docs.google.com/document/d/1J17pRsqItc4wt-SKMoFoO9FaBcTa1otHgRmecazAOFI/edit",
+          "questions": "https://docs.google.com/document/d/1nV3w11Kld9xfo4biFVMA0NT8p1x6uLPWymNLJ60gAFc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b0700f002b761a395d47fe8"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Storage Solutions and Indexes",
+      "title_de": "Speicherlösungen und Indizes",
+      "minutes": 13,
+      "objectives": [
+        "Students can name storage requirements and compare relational databases, NoSQL databases, file storage and cloud storage.",
+        "Students can explain how an index and an execution plan help to improve query performance.",
+        "Students can report a short recommendation for a storage solution and a slow query."
+      ],
+      "explanation": [
+        "Before a team chooses a storage solution, it must know the storage requirements. What kind of data is it: structured tables, documents, images or log files? How much data exists today, and how much will exist in three years? How fast must access be, which means what response time do users expect? How many users work at the same time? How important are consistency, security, data protection (DSGVO) and backups? Budget and skills also matter.",
+        "There are several options. A relational database stores structured data with relationships, constraints and ACID, for example customers and orders. A NoSQL database stores flexible data, for example documents or key-value pairs, and it is often used for very large or changing data. A file server or file storage keeps documents, images and backups. Cloud storage is offered by a provider over the internet, and the company pays for what it uses. It scales easily, but the team must check costs, provider and data protection. Scalability means that a system can handle more data or more users.",
+        "To decide, compare the options with your criteria and then recommend one solution. Many companies use a mix. A bike shop, for example, can store orders in a relational database and product photos in cloud storage.",
+        "Query performance is important because slow queries make users wait. An index is an extra data structure that helps the database to find rows faster, like the index of a book. Without an index, the database may do a full table scan and read every row. Example: `CREATE INDEX idx_customers_last_name ON customers (last_name);` creates an index on the column last_name. Indexes help with WHERE, JOIN and ORDER BY. But they need space and make INSERT, UPDATE and DELETE slower, so we index only columns that are often searched.",
+        "To check a slow query, look at the execution plan, for example with `EXPLAIN SELECT * FROM customers WHERE last_name = 'Berg';`. It shows whether the database uses an index. Also select only the columns that you need and limit the rows with WHERE. At the end of an analysis, report briefly: the problem, the cause, your recommendation and the expected effect."
+      ],
+      "key_terms": [
+        {
+          "term": "storage requirement",
+          "de": "Speicheranforderung",
+          "definition": "A need that a storage solution must meet, such as capacity, speed or security.",
+          "example": "The main storage requirement is fast access to order data."
+        },
+        {
+          "term": "scalability",
+          "de": "Skalierbarkeit",
+          "definition": "The ability of a system to handle more data or more users.",
+          "example": "Scalability is important because the shop is growing quickly."
+        },
+        {
+          "term": "NoSQL database",
+          "de": "NoSQL-Datenbank",
+          "definition": "A database that does not use fixed tables and is often used for flexible or very large data.",
+          "example": "The app stores user profiles in a NoSQL database."
+        },
+        {
+          "term": "cloud storage",
+          "de": "Cloud-Speicher",
+          "definition": "Storage that a provider offers over the internet, usually paid by use.",
+          "example": "The company keeps its product photos in cloud storage."
+        },
+        {
+          "term": "index",
+          "de": "Index",
+          "definition": "An extra data structure that helps the database to find rows faster.",
+          "example": "An index on last_name speeds up the customer search."
+        },
+        {
+          "term": "full table scan",
+          "de": "vollständiger Tabellenscan",
+          "definition": "A search in which the database reads every row of a table.",
+          "example": "A full table scan is slow on a table with millions of rows."
+        },
+        {
+          "term": "execution plan",
+          "de": "Ausführungsplan",
+          "definition": "A description of the steps that the database uses to run a query.",
+          "example": "The execution plan shows that the query uses an index."
+        },
+        {
+          "term": "response time",
+          "de": "Antwortzeit",
+          "definition": "The time between a request and the answer.",
+          "example": "The response time of the search is under one second."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "estimate the storage capacity",
+          "de": "den Speicherbedarf abschätzen"
+        },
+        {
+          "en": "plan for future growth",
+          "de": "für zukünftiges Wachstum planen"
+        },
+        {
+          "en": "compare storage options",
+          "de": "Speicherlösungen vergleichen"
+        },
+        {
+          "en": "choose a suitable database",
+          "de": "eine geeignete Datenbank auswählen"
+        },
+        {
+          "en": "store files in the cloud",
+          "de": "Dateien in der Cloud speichern"
+        },
+        {
+          "en": "create an index",
+          "de": "einen Index anlegen"
+        },
+        {
+          "en": "speed up a query",
+          "de": "eine Abfrage beschleunigen"
+        },
+        {
+          "en": "check the execution plan",
+          "de": "den Ausführungsplan prüfen"
+        },
+        {
+          "en": "avoid a full table scan",
+          "de": "einen vollständigen Tabellenscan vermeiden"
+        },
+        {
+          "en": "recommend a storage solution",
+          "de": "eine Speicherlösung empfehlen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Maria reports her recommendation to the manager, Mr. Keller.",
+        "lines": [
+          {
+            "speaker": "Mr. Keller",
+            "en": "Maria, where should we store the product photos and the order data?",
+            "de": "Maria, wo sollen wir die Produktfotos und die Bestelldaten speichern?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "The order data are structured and need ACID, so I recommend a relational database.",
+            "de": "Die Bestelldaten sind strukturiert und brauchen ACID, deshalb empfehle ich eine relationale Datenbank."
+          },
+          {
+            "speaker": "Mr. Keller",
+            "en": "And the photos?",
+            "de": "Und die Fotos?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Photos are files. Cloud storage is flexible and grows easily with our needs.",
+            "de": "Fotos sind Dateien. Cloud-Speicher ist flexibel und wächst leicht mit unserem Bedarf."
+          },
+          {
+            "speaker": "Mr. Keller",
+            "en": "What about the slow customer search?",
+            "de": "Und was ist mit der langsamen Kundensuche?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "The query does a full table scan. I checked the execution plan.",
+            "de": "Die Abfrage macht einen vollständigen Tabellenscan. Ich habe den Ausführungsplan geprüft."
+          },
+          {
+            "speaker": "Mr. Keller",
+            "en": "Can you fix it?",
+            "de": "Können Sie das beheben?"
+          },
+          {
+            "speaker": "Maria",
+            "en": "Yes. I will create an index on the last name column. The search will be much faster, and writing will be only a little slower.",
+            "de": "Ja. Ich lege einen Index auf die Spalte für den Nachnamen an. Die Suche wird viel schneller, und das Schreiben wird nur etwas langsamer."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We expect a strong grow of the data.",
+          "right": "We expect strong growth of the data.",
+          "note_de": "Das Nomen zu grow ist growth. 'Grow' ist nur das Verb, also 'wachsen'."
+        },
+        {
+          "wrong": "The index makes the search more fast.",
+          "right": "The index makes the search faster.",
+          "note_de": "Kurze Adjektive wie fast bilden den Komparativ mit -er: faster. 'More fast' ist falsch."
+        },
+        {
+          "wrong": "I recommend you a relational database.",
+          "right": "I recommend a relational database to you.",
+          "note_de": "Nach recommend steht erst die Sache, dann to und die Person. Alternativ: I recommend that you use a relational database."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer (A, B, C or D).",
+          "items": [
+            {
+              "q": "Which storage solution fits structured order data that needs ACID?",
+              "options": {
+                "A": "A folder with loose text files on a desktop PC",
+                "B": "A spreadsheet on a USB stick",
+                "C": "A relational database with constraints",
+                "D": "An archive of old backup tapes"
+              },
+              "answer": "C",
+              "why": "A relational database stores structured data with ACID transactions."
+            },
+            {
+              "q": "What does scalability mean?",
+              "options": {
+                "A": "A system can handle more data or more users",
+                "B": "A system has a very large screen for all users",
+                "C": "A system works only for one user",
+                "D": "A system never needs a backup"
+              },
+              "answer": "A",
+              "why": "Scalable systems can grow with the demand."
+            },
+            {
+              "q": "What does an index do?",
+              "options": {
+                "A": "It deletes duplicate rows automatically",
+                "B": "It encrypts every column of a table",
+                "C": "It copies the table to another server",
+                "D": "It helps the database to find rows faster"
+              },
+              "answer": "D",
+              "why": "An index works like the index of a book."
+            },
+            {
+              "q": "What is a disadvantage of too many indexes?",
+              "options": {
+                "A": "Writing data becomes slower and needs more space",
+                "B": "Reading data always becomes impossible",
+                "C": "The primary key stops working",
+                "D": "The database loses all foreign keys"
+              },
+              "answer": "A",
+              "why": "Every index must be updated when data change."
+            },
+            {
+              "q": "Which tool shows whether a query uses an index?",
+              "options": {
+                "A": "The changelog of the project",
+                "B": "The execution plan of the query",
+                "C": "The user manual of the app",
+                "D": "The test report of the customer"
+              },
+              "answer": "B",
+              "why": "EXPLAIN shows the execution plan."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each item with the best use.",
+          "pairs": [
+            {
+              "left": "relational database",
+              "right": "orders and customers with clear relationships"
+            },
+            {
+              "left": "NoSQL database",
+              "right": "flexible documents or very large amounts of data"
+            },
+            {
+              "left": "file server",
+              "right": "office documents that a team shares in the company network"
+            },
+            {
+              "left": "cloud storage",
+              "right": "photos or backups that need space that grows easily"
+            },
+            {
+              "left": "index",
+              "right": "faster searches on a column that is often used"
+            },
+            {
+              "left": "execution plan",
+              "right": "a description of how the database runs a query"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide whether each statement is true or false.",
+          "items": [
+            {
+              "text": "A full table scan reads every row of a table.",
+              "answer": true,
+              "why": "That is why it is slow on large tables."
+            },
+            {
+              "text": "An index makes INSERT statements faster.",
+              "answer": false,
+              "why": "The database must update the index, so writing becomes a little slower."
+            },
+            {
+              "text": "Before choosing a storage solution, a team should estimate the amount of data and the growth.",
+              "answer": true,
+              "why": "Capacity and growth are basic storage requirements."
+            },
+            {
+              "text": "Cloud storage never needs any data protection checks.",
+              "answer": false,
+              "why": "The company must check the provider, the location and the DSGVO rules."
+            },
+            {
+              "text": "The execution plan can show whether a query uses an index.",
+              "answer": true,
+              "why": "It lists the steps that the database uses."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Based on the requirements, I recommend ... because ...",
+            "example": "Based on the requirements, I recommend a relational database because the data are structured."
+          },
+          {
+            "phrase": "In my opinion, ... is too ... because ...",
+            "example": "In my opinion, a NoSQL database is too complex for a small shop."
+          },
+          {
+            "phrase": "The advantage of ... is ..., but the disadvantage is ...",
+            "example": "The advantage of an index is faster reading, but the disadvantage is slower writing."
+          },
+          {
+            "phrase": "To sum up, we should ...",
+            "example": "To sum up, we should use a relational database for orders and cloud storage for photos."
+          }
+        ],
+        "questions": [
+          "Which questions should a team ask before it chooses a storage solution?",
+          "When is cloud storage a good idea for a company, and when is it risky?",
+          "Why should developers not create an index on every column?",
+          "How would someone report a slow query and a possible solution to a manager?"
+        ]
+      },
+      "ai_followups": [
+        "Can you compare a relational database and a NoSQL database in a simple table?",
+        "How do I read the output of an EXPLAIN statement for a beginner?",
+        "What are typical storage requirements for a small online shop?"
+      ],
+      "recap": [
+        "Storage requirements include data type, capacity, speed, users, security and budget.",
+        "Relational databases, NoSQL databases, file storage and cloud storage fit different needs.",
+        "An index speeds up reading but slows down writing a little.",
+        "Report a problem briefly: cause, recommendation and expected effect."
+      ],
+      "topics": [
+        "Data Storage Requirements and Storage Solution Selection",
+        "Database Indexes and Query Performance"
+      ],
+      "summary_de": "Bevor man eine Speicherlösung wählt, klärt man Datenart, Menge, Wachstum, Geschwindigkeit, Sicherheit und Budget. Relationale Datenbanken, NoSQL-Datenbanken, Dateispeicher und Cloud-Speicher passen zu unterschiedlichen Anforderungen. Ein Index beschleunigt Abfragen, kostet aber Speicherplatz und verlangsamt das Schreiben. Eine typische Stolperfalle: 'Wachstum' heißt growth, nicht 'grow'.",
+      "track_tasks": {
+        "FISI": "Report to your manager which storage solution you recommend for the company's backups and why.",
+        "FIAE": "Explain to a colleague why a slow search in your application needs an index."
+      },
+      "related": [
+        {
+          "topic": "Data Storage Requirements and Storage Solution Selection",
+          "keywords": "https://docs.google.com/document/d/1AAsB9eaDaYYhn60DsW0k6TzLCin33Waxa8BKN6u9X0g/edit",
+          "minilesson": "https://docs.google.com/document/d/1nagferDX5fVvxjaf_uwKvgxj5gGxXzn5zm-hAud268M/edit",
+          "questions": "https://docs.google.com/document/d/1tQ1UpB4S5WIvVqtqb1Oqkc0zWzlwi6CT3GjhvWY57cI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07011702b761a395d4ac9d"
+        },
+        {
+          "topic": "Database Indexes and Query Performance",
+          "keywords": "https://docs.google.com/document/d/12GX_OMYZmgPyX4Y_h7yqO4NiMJY3f2zwF0OXATT22GE/edit",
+          "minilesson": "https://docs.google.com/document/d/16phm2sE1MTcjrqr90PavJZdJAfLgR6rZKQ8kuRoyQkA/edit",
+          "questions": "https://docs.google.com/document/d/1gMq2LBVtYkvDmccr9qrhKYM0yZNqa4RQi8X_Ghp1EAI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07013e9845ab5f86e3cbc4"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Why does an orders table contain the column customer_id?",
+      "options": {
+        "A": "It is a primary key that makes every customer unique",
+        "B": "It is an attribute that stores the price of the order",
+        "C": "It is a constraint that blocks all new orders",
+        "D": "It is a foreign key that links each order to a customer"
+      },
+      "answer": "D",
+      "why": "The foreign key refers to the primary key of the customers table."
+    },
+    {
+      "q": "A shop wants to store which products belong to which orders. Which design is correct?",
+      "options": {
+        "A": "A single column with a list of product names",
+        "B": "A junction table with two foreign keys",
+        "C": "A second primary key in the customers table",
+        "D": "A copy of every product in each order row"
+      },
+      "answer": "B",
+      "why": "A many-to-many relationship needs a junction table."
+    },
+    {
+      "q": "What does `SELECT last_name FROM customers WHERE city = 'Berlin' ORDER BY last_name;` return?",
+      "options": {
+        "A": "The number of customers in each city",
+        "B": "The last names of all customers in random order, not sorted",
+        "C": "Every last name that appears in the orders table",
+        "D": "The sorted last names of all customers from Berlin"
+      },
+      "answer": "D",
+      "why": "WHERE filters the rows, and ORDER BY sorts the result."
+    },
+    {
+      "q": "Which ACID property protects committed data after a power failure?",
+      "options": {
+        "A": "Atomicity, because all steps are done or none",
+        "B": "Durability, because committed data stay saved",
+        "C": "Isolation, because transactions do not disturb each other",
+        "D": "Consistency, because all rules stay valid"
+      },
+      "answer": "B",
+      "why": "Durability means that committed changes survive a crash."
+    },
+    {
+      "q": "Which information is best stored in a boolean variable?",
+      "options": {
+        "A": "Whether a user account is active or not",
+        "B": "The full name of the user as written in the form",
+        "C": "The number of failed logins",
+        "D": "The date of the last login"
+      },
+      "answer": "A",
+      "why": "A boolean has only two values, true or false."
+    },
+    {
+      "q": "A loop never stops because its condition always stays true. What is this called?",
+      "options": {
+        "A": "A syntax error in the code",
+        "B": "A boolean value in memory",
+        "C": "A dry run of the algorithm",
+        "D": "An infinite loop"
+      },
+      "answer": "D",
+      "why": "A loop that never ends is an infinite loop."
+    },
+    {
+      "q": "Which variable name is the clearest for the number of failed logins?",
+      "options": {
+        "A": "fl",
+        "B": "failed_login_count",
+        "C": "counter2",
+        "D": "this_is_the_number_of_failed_logins"
+      },
+      "answer": "B",
+      "why": "A good name is short but says exactly what the variable stores."
+    },
+    {
+      "q": "The app must be available 99 percent of the time. What kind of requirement is this?",
+      "options": {
+        "A": "A non-functional requirement about availability",
+        "B": "A functional requirement about passwords",
+        "C": "A user story about the budget of the whole project",
+        "D": "A test case about the changelog"
+      },
+      "answer": "A",
+      "why": "It describes how well the system works, not a function."
+    },
+    {
+      "q": "A field accepts the numbers 1 to 100, and the requirement says that invalid values are rejected. What is the expected result for the input 101?",
+      "options": {
+        "A": "The system saves the value without any message",
+        "B": "The system silently changes the value to 100",
+        "C": "The system deletes all other values",
+        "D": "The system shows an error and rejects the value"
+      },
+      "answer": "D",
+      "why": "The requirement says that invalid values are rejected."
+    },
+    {
+      "q": "A customer search on a large table is slow. Which first step is most useful?",
+      "options": {
+        "A": "Delete the primary key of the table and its index",
+        "B": "Copy the table into a spreadsheet",
+        "C": "Check the execution plan and consider an index",
+        "D": "Change every column to the string type"
+      },
+      "answer": "C",
+      "why": "The execution plan shows why the query is slow, and an index can speed it up."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a Small Database Solution to a Customer",
+    "situation": "A small bike shop wants to replace its Excel lists with a database and a simple application. In two minutes, explain to the owner how you would plan the data, build and test the software and choose the storage.",
+    "points": [
+      "Name the main entities, their attributes, the keys and one relationship with its cardinality.",
+      "Explain how normalization, constraints and transactions protect the data.",
+      "Describe one simple SQL query or algorithm in plain words with input and output.",
+      "Say how the team will analyze the requirements, test the application and document the changes.",
+      "Recommend a storage solution and one step to keep queries fast, for example an index."
+    ],
+    "starters": [
+      "First, I will explain which tables we need ...",
+      "One advantage of this design is that ...",
+      "To check that the software works, we will ...",
+      "To sum up, I recommend ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "data",
+      "de": "Daten"
+    },
+    {
+      "term": "record",
+      "de": "Datensatz"
+    },
+    {
+      "term": "relational database",
+      "de": "relationale Datenbank"
+    },
+    {
+      "term": "primary key",
+      "de": "Primärschlüssel"
+    },
+    {
+      "term": "foreign key",
+      "de": "Fremdschlüssel"
+    },
+    {
+      "term": "cardinality",
+      "de": "Kardinalität"
+    },
+    {
+      "term": "ER diagram",
+      "de": "ER-Diagramm"
+    },
+    {
+      "term": "schema",
+      "de": "Schema"
+    },
+    {
+      "term": "redundancy",
+      "de": "Redundanz"
+    },
+    {
+      "term": "anomaly",
+      "de": "Anomalie"
+    },
+    {
+      "term": "normalization",
+      "de": "Normalisierung"
+    },
+    {
+      "term": "constraint",
+      "de": "Constraint (Einschränkung)"
+    },
+    {
+      "term": "referential integrity",
+      "de": "referenzielle Integrität"
+    },
+    {
+      "term": "SQL",
+      "de": "SQL (Datenbanksprache)"
+    },
+    {
+      "term": "join",
+      "de": "Join (Verknüpfung)"
+    },
+    {
+      "term": "transaction",
+      "de": "Transaktion"
+    },
+    {
+      "term": "commit",
+      "de": "Commit (Transaktion bestätigen)"
+    },
+    {
+      "term": "rollback",
+      "de": "Rollback (Zurückrollen)"
+    },
+    {
+      "term": "permission",
+      "de": "Berechtigung"
+    },
+    {
+      "term": "algorithm",
+      "de": "Algorithmus"
+    },
+    {
+      "term": "pseudocode",
+      "de": "Pseudocode"
+    },
+    {
+      "term": "variable",
+      "de": "Variable"
+    },
+    {
+      "term": "function",
+      "de": "Funktion"
+    },
+    {
+      "term": "exception",
+      "de": "Ausnahme (Exception)"
+    },
+    {
+      "term": "requirement",
+      "de": "Anforderung"
+    },
+    {
+      "term": "agile development",
+      "de": "agile Entwicklung"
+    },
+    {
+      "term": "test case",
+      "de": "Testfall"
+    },
+    {
+      "term": "regression test",
+      "de": "Regressionstest"
+    },
+    {
+      "term": "index",
+      "de": "Index"
+    },
+    {
+      "term": "scalability",
+      "de": "Skalierbarkeit"
+    }
+  ],
+  "links": [
+    {
+      "title": "PostgreSQL Documentation",
+      "url": "https://www.postgresql.org/docs/",
+      "note": "Official documentation with SQL tutorials, data types, indexes and transactions."
+    },
+    {
+      "title": "The Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/",
+      "note": "Official beginner tutorial for variables, conditions, loops, functions, lists and exceptions."
+    },
+    {
+      "title": "Manifesto for Agile Software Development",
+      "url": "https://agilemanifesto.org/",
+      "note": "The short original statement of the values of agile development."
+    }
+  ],
+  "next_topics": [
+    "SQL subqueries and views",
+    "Unit testing and test automation",
+    "Version control with Git"
+  ]
+}

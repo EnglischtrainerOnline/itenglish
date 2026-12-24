@@ -1,0 +1,2968 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "zq-sql",
+  "topic": "SQL and Relational Databases",
+  "topic_de": "SQL und relationale Datenbanken",
+  "lernfeld": "ZQ-SQL",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course teaches the basics of SQL and relational databases in simple, practical English. You learn how data is stored in tables, how to read, filter, join and summarize it, how to change it safely and how to design clean tables. Every lesson uses realistic workplace situations.",
+    "goals": [
+      "Explain how a relational database stores data in connected tables.",
+      "Write basic SQL queries with SELECT, WHERE, JOIN and GROUP BY.",
+      "Change data safely with INSERT, UPDATE and DELETE.",
+      "Create tables with constraints and explain normalization to a colleague."
+    ],
+    "minutes": 102
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Relational Database Concepts",
+      "title_de": "Konzepte relationaler Datenbanken",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain what a relational database is and why companies use it.",
+        "Students can name the parts of a table: row, column, field and record.",
+        "Students can describe how a primary key and a foreign key connect two tables."
+      ],
+      "explanation": [
+        "A database is an organized collection of data. Companies use databases to store customers, orders, products and employees in one safe place. Many programs, such as web shops and help desk tools, read from a database all the time.",
+        "A relational database stores data in tables. A table looks like a spreadsheet. Each column describes one property, for example the name or the email address. Each row is one record, for example one customer. The place where a row and a column meet is called a field.",
+        "Every table needs a column that identifies each row. This column is the primary key. For example, each customer has a unique customer_id. Another table, such as orders, can store this number in a column called customer_id. This column is a foreign key. It creates a relationship between the two tables.",
+        "A database management system (DBMS) is the software that runs the database. Examples are MySQL, PostgreSQL, SQL Server and Oracle. People talk to the DBMS with SQL. SQL stands for Structured Query Language.",
+        "Example: Mia works at a help desk. A customer calls and asks about order 1042. Mia does not search many files. She asks the database for the order, and the foreign key shows her which customer made it."
+      ],
+      "key_terms": [
+        {
+          "term": "relational database",
+          "de": "relationale Datenbank",
+          "definition": "A database that stores data in tables that are connected to each other.",
+          "example": "Our company uses a relational database for all orders."
+        },
+        {
+          "term": "table",
+          "de": "Tabelle",
+          "definition": "A structure with rows and columns that holds data about one kind of thing.",
+          "example": "The table customers holds one row per customer."
+        },
+        {
+          "term": "row",
+          "de": "Zeile",
+          "definition": "One complete entry in a table, also called a record.",
+          "example": "Each row in the table describes one employee."
+        },
+        {
+          "term": "column",
+          "de": "Spalte",
+          "definition": "A part of a table that stores one kind of information for all rows.",
+          "example": "The column email stores the address of every customer."
+        },
+        {
+          "term": "primary key",
+          "de": "Primärschlüssel",
+          "definition": "A column whose values are unique and identify each row.",
+          "example": "The primary key of the table is the customer number."
+        },
+        {
+          "term": "foreign key",
+          "de": "Fremdschlüssel",
+          "definition": "A column that refers to the primary key of another table.",
+          "example": "The foreign key in orders points to the customers table."
+        },
+        {
+          "term": "DBMS",
+          "de": "Datenbankmanagementsystem",
+          "definition": "The software that stores, protects and manages the data.",
+          "example": "The administrator installed a DBMS on the new server."
+        },
+        {
+          "term": "schema",
+          "de": "Schema",
+          "definition": "The plan that describes the tables, columns and relationships of a database.",
+          "example": "The schema shows how all tables are connected."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "design a relational database",
+          "de": "eine relationale Datenbank entwerfen"
+        },
+        {
+          "en": "store data in tables",
+          "de": "Daten in Tabellen speichern"
+        },
+        {
+          "en": "add a new record",
+          "de": "einen neuen Datensatz hinzufügen"
+        },
+        {
+          "en": "define a unique identifier",
+          "de": "einen eindeutigen Bezeichner festlegen"
+        },
+        {
+          "en": "link two tables together",
+          "de": "zwei Tabellen miteinander verknüpfen"
+        },
+        {
+          "en": "connect to the database server",
+          "de": "sich mit dem Datenbankserver verbinden"
+        },
+        {
+          "en": "draw an entity relationship diagram",
+          "de": "ein Entity-Relationship-Diagramm zeichnen"
+        },
+        {
+          "en": "manage user access rights",
+          "de": "Benutzerzugriffsrechte verwalten"
+        },
+        {
+          "en": "back up the database",
+          "de": "die Datenbank sichern"
+        }
+      ],
+      "dialogue": {
+        "setting": "Mia, a help desk agent, asks Tom, a database administrator, how the order data is organized.",
+        "lines": [
+          {
+            "speaker": "Mia",
+            "en": "Tom, where does our system keep the customer data?",
+            "de": "Tom, wo speichert unser System die Kundendaten?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "In a relational database. Every customer is one row in the table customers.",
+            "de": "In einer relationalen Datenbank. Jeder Kunde ist eine Zeile in der Tabelle customers."
+          },
+          {
+            "speaker": "Mia",
+            "en": "And where are the orders?",
+            "de": "Und wo sind die Bestellungen?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "In a second table called orders. It has a foreign key that points to the customer.",
+            "de": "In einer zweiten Tabelle namens orders. Sie hat einen Fremdschlüssel, der auf den Kunden verweist."
+          },
+          {
+            "speaker": "Mia",
+            "en": "So the customer number is the link between the tables?",
+            "de": "Die Kundennummer ist also die Verbindung zwischen den Tabellen?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "Yes. In customers it is the primary key, so every number appears only once there.",
+            "de": "Ja. In customers ist sie der Primärschlüssel, also kommt jede Nummer dort nur einmal vor."
+          },
+          {
+            "speaker": "Mia",
+            "en": "That makes it easy to find all orders of one customer.",
+            "de": "Dann lassen sich alle Bestellungen eines Kunden leicht finden."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Exactly. Please do not change the schema without asking me first.",
+            "de": "Genau. Bitte ändern Sie das Schema nicht, ohne mich vorher zu fragen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I saved all informations in the database.",
+          "right": "I saved all the information in the database.",
+          "note_de": "\"Information\" ist nicht zählbar und hat im Englischen keine Mehrzahl."
+        },
+        {
+          "wrong": "The table has five lines.",
+          "right": "The table has five rows.",
+          "note_de": "\"Line\" meint meist eine Textzeile. Bei Tabellen heißt die Zeile \"row\", ein Eintrag ist ein \"record\"."
+        },
+        {
+          "wrong": "Please give me the data base.",
+          "right": "Please give me the database.",
+          "note_de": "Database schreibt man zusammen, und \"data\" ist hier kein eigenes Wort. Auch \"Data Bank\" ist falsch."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does one row in a table usually describe?",
+              "options": {
+                "A": "one record, such as a customer",
+                "B": "one property of every customer",
+                "C": "one rule for all the tables",
+                "D": "one user of the database system"
+              },
+              "answer": "A",
+              "why": "A row is one record. A column is one property."
+            },
+            {
+              "q": "Which key connects an order to its customer?",
+              "options": {
+                "A": "the password of the administrator",
+                "B": "the foreign key in orders",
+                "C": "the name of the database server",
+                "D": "the first column of any table"
+              },
+              "answer": "B",
+              "why": "A foreign key refers to the primary key of another table."
+            },
+            {
+              "q": "What is a DBMS?",
+              "options": {
+                "A": "a table that stores customers",
+                "B": "a plan with all the column names",
+                "C": "a program that manages the data",
+                "D": "a key that identifies one row"
+              },
+              "answer": "C",
+              "why": "A DBMS is the software that manages the database."
+            },
+            {
+              "q": "What must be true for a primary key?",
+              "options": {
+                "A": "each value is a long text",
+                "B": "each value is kept secret",
+                "C": "each value is a whole number",
+                "D": "each value is unique"
+              },
+              "answer": "D",
+              "why": "A primary key value identifies exactly one row, so it must be unique."
+            },
+            {
+              "q": "What does SQL stand for?",
+              "options": {
+                "A": "Simple Question List",
+                "B": "Structured Query Language",
+                "C": "Server Quality Level",
+                "D": "System Query Library"
+              },
+              "answer": "B",
+              "why": "SQL means Structured Query Language."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with the words from the bank.",
+          "bank": [
+            "tables",
+            "row",
+            "column",
+            "primary",
+            "foreign",
+            "server",
+            "cell"
+          ],
+          "items": [
+            {
+              "text": "A relational database stores data in ___.",
+              "answer": "tables"
+            },
+            {
+              "text": "Each ___ in a table is one record.",
+              "answer": "row"
+            },
+            {
+              "text": "The ___ describes one property, such as the email address.",
+              "answer": "column"
+            },
+            {
+              "text": "The ___ key identifies each row in a table.",
+              "answer": "primary"
+            },
+            {
+              "text": "A ___ key points to another table.",
+              "answer": "foreign"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "A company decides what data it needs to store.",
+            "The team designs the tables and the schema.",
+            "The administrator installs the DBMS.",
+            "The team creates the tables in the database.",
+            "Users add and read records."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how a foreign key works. It links an order to a customer."
+          },
+          {
+            "phrase": "In my opinion, this is important because ...",
+            "example": "In my opinion, a primary key is important because it prevents confusion between records."
+          },
+          {
+            "phrase": "The main advantage is that ...",
+            "example": "The main advantage is that all data is stored in one place."
+          },
+          {
+            "phrase": "I would recommend that ...",
+            "example": "I would recommend that every table has a primary key."
+          }
+        ],
+        "questions": [
+          "Why do many companies use databases instead of spreadsheets?",
+          "What are the advantages and disadvantages of storing data in many connected tables?",
+          "Which data in a small company should be stored in a database, and why?",
+          "How would someone explain a foreign key to a person without IT knowledge?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain primary key and foreign key with a simple example?",
+        "What is the difference between a database and a DBMS?",
+        "How is a relational database different from a spreadsheet?"
+      ],
+      "recap": [
+        "A relational database stores data in connected tables.",
+        "Rows are records and columns are properties.",
+        "A primary key identifies a row and a foreign key links to another table.",
+        "A DBMS is the software that manages the database."
+      ],
+      "topics": [
+        "Relational Database Concepts"
+      ],
+      "summary_de": "In dieser Lektion lernst du, dass relationale Datenbanken Daten in verbundenen Tabellen speichern. Typische Stolperfalle: Zeile (row) und Spalte (column) werden oft verwechselt, ebenso Primär- und Fremdschlüssel.",
+      "track_tasks": {
+        "FISI": "Explain to a new colleague how the tables customers and orders are connected in a database.",
+        "FIAE": "Describe a database schema for a small web shop and name the primary keys."
+      },
+      "related": [
+        {
+          "topic": "Relational Database Concepts",
+          "keywords": "https://docs.google.com/document/d/1dJXcYDufvYyj8iXw05TIaHPqK7-uqlbnIR9UcYSMIgI/edit",
+          "minilesson": "https://docs.google.com/document/d/1WZqRybINfk6JmLwhGym_e3TJe-F9ZlH4LBGKTki2jHs/edit",
+          "questions": "https://docs.google.com/document/d/1a1RiDvHFPHglA3KaeTyobKWjqz1nwWBx2Sc9nSvAsFw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bca91d4128231c979de6"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "SELECT Queries",
+      "title_de": "SELECT-Abfragen",
+      "minutes": 12,
+      "objectives": [
+        "Students can write a simple SELECT statement with SELECT and FROM.",
+        "Students can choose columns, use an alias and remove duplicates with DISTINCT.",
+        "Students can explain what a result set is and how to limit its size."
+      ],
+      "explanation": [
+        "A query is a question to the database. In SQL, the most important query is the SELECT statement. It reads data and does not change anything. Because of this, it is the safest statement for beginners.",
+        "The basic form is `SELECT column FROM table;`. After SELECT you write the columns you want. After FROM you write the table. For example, `SELECT first_name, last_name FROM employees;` shows two columns of every employee. The semicolon ends the statement.",
+        "If you want all columns, use the star: `SELECT * FROM employees;`. This is fine for a quick look. In real projects, name the columns you need. This makes the result easier to read and the query faster.",
+        "`SELECT DISTINCT city FROM customers;` shows each city only once. `SELECT first_name AS name FROM employees;` gives the column a new heading. This new name is called an alias. To see only a few rows, use `LIMIT 10` in MySQL and PostgreSQL. SQL Server uses `SELECT TOP 10` instead.",
+        "Example: Ben, a support technician, wants a list of all laptops in the table devices. He writes `SELECT device_name, location FROM devices;` and gets a result set with two columns. The database returns the rows, and Ben copies them into his report."
+      ],
+      "key_terms": [
+        {
+          "term": "query",
+          "de": "Abfrage",
+          "definition": "A request to the database to read or change data.",
+          "example": "Run this query again to see the new data."
+        },
+        {
+          "term": "SELECT statement",
+          "de": "SELECT-Anweisung",
+          "definition": "An SQL command that reads data from one or more tables.",
+          "example": "A SELECT statement never changes the stored data."
+        },
+        {
+          "term": "keyword",
+          "de": "Schlüsselwort",
+          "definition": "A word with a fixed meaning in SQL, such as FROM.",
+          "example": "SELECT and FROM are keywords in every query."
+        },
+        {
+          "term": "alias",
+          "de": "Alias",
+          "definition": "A temporary name for a column or a table inside a query.",
+          "example": "The alias total_price makes the report easier to read."
+        },
+        {
+          "term": "DISTINCT",
+          "de": "DISTINCT (eindeutige Werte)",
+          "definition": "A keyword that removes duplicate rows from the result.",
+          "example": "DISTINCT shows each department only once."
+        },
+        {
+          "term": "result set",
+          "de": "Ergebnismenge",
+          "definition": "The rows and columns that a query returns.",
+          "example": "The result set contains 120 rows."
+        },
+        {
+          "term": "wildcard",
+          "de": "Platzhalter",
+          "definition": "A symbol that stands for something else, such as * for all columns.",
+          "example": "The star is a wildcard for all columns."
+        },
+        {
+          "term": "LIMIT",
+          "de": "LIMIT (Zeilenbegrenzung)",
+          "definition": "A clause that restricts the number of returned rows.",
+          "example": "LIMIT 5 returns only the first five rows."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "write a simple query",
+          "de": "eine einfache Abfrage schreiben"
+        },
+        {
+          "en": "run the query",
+          "de": "die Abfrage ausführen"
+        },
+        {
+          "en": "select all columns",
+          "de": "alle Spalten auswählen"
+        },
+        {
+          "en": "list specific columns only",
+          "de": "nur bestimmte Spalten auflisten"
+        },
+        {
+          "en": "return the result set",
+          "de": "die Ergebnismenge zurückgeben"
+        },
+        {
+          "en": "remove duplicate values",
+          "de": "doppelte Werte entfernen"
+        },
+        {
+          "en": "rename a column heading",
+          "de": "eine Spaltenüberschrift umbenennen"
+        },
+        {
+          "en": "limit the number of rows",
+          "de": "die Zeilenanzahl begrenzen"
+        },
+        {
+          "en": "end with a semicolon",
+          "de": "mit einem Semikolon enden"
+        }
+      ],
+      "dialogue": {
+        "setting": "Ben, a new support technician, asks his colleague Lena for help with his first query.",
+        "lines": [
+          {
+            "speaker": "Ben",
+            "en": "Lena, I need a list of all devices with their location. Can you help me?",
+            "de": "Lena, ich brauche eine Liste aller Geräte mit ihrem Standort. Können Sie mir helfen?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Sure. Which table has the data?",
+            "de": "Gern. In welcher Tabelle stehen die Daten?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "The table is called devices. I wrote SELECT star FROM devices.",
+            "de": "Die Tabelle heißt devices. Ich habe SELECT Stern FROM devices geschrieben."
+          },
+          {
+            "speaker": "Lena",
+            "en": "That works, but it shows every column. Name only the columns you need.",
+            "de": "Das funktioniert, zeigt aber jede Spalte. Nennen Sie nur die Spalten, die Sie brauchen."
+          },
+          {
+            "speaker": "Ben",
+            "en": "So SELECT device_name, location FROM devices?",
+            "de": "Also SELECT device_name, location FROM devices?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Right. Add a semicolon at the end. If you only want each location once, use DISTINCT.",
+            "de": "Richtig. Setzen Sie am Ende ein Semikolon. Wenn Sie jeden Standort nur einmal sehen wollen, nehmen Sie DISTINCT."
+          },
+          {
+            "speaker": "Ben",
+            "en": "Good idea. Can I test the query on the production system?",
+            "de": "Gute Idee. Kann ich die Abfrage im Produktivsystem testen?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "A SELECT is safe because it only reads. Still, use LIMIT for big tables.",
+            "de": "Ein SELECT ist sicher, weil er nur liest. Nutzen Sie bei großen Tabellen trotzdem LIMIT."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I executed the query and became 20 rows.",
+          "right": "I ran the query and got 20 rows.",
+          "note_de": "Falscher Freund: \"become\" heißt \"werden\", nicht \"bekommen\". Für \"bekommen\" nimmt man \"get\"."
+        },
+        {
+          "wrong": "How many lines has the result?",
+          "right": "How many rows does the result set have?",
+          "note_de": "Im Englischen braucht die Frage \"does ... have\"; \"has\" steht nicht vor dem Subjekt. Bei Tabellen sagt man \"rows\"."
+        },
+        {
+          "wrong": "Select all datas from the table.",
+          "right": "Select all data from the table.",
+          "note_de": "\"Data\" wird als Sammelbegriff verwendet; \"datas\" gibt es im Englischen nicht."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which statement reads the columns name and city from the table customers?",
+              "options": {
+                "A": "READ name, city OF the table customers;",
+                "B": "SELECT customers FROM name, city;",
+                "C": "SELECT name, city FROM customers;",
+                "D": "FROM customers SELECT name, city;"
+              },
+              "answer": "C",
+              "why": "SELECT comes first, then the columns, then FROM and the table."
+            },
+            {
+              "q": "What does the star in SELECT * FROM orders; mean?",
+              "options": {
+                "A": "the total number of all the rows",
+                "B": "only the first column",
+                "C": "a column called star",
+                "D": "every column of the table"
+              },
+              "answer": "D",
+              "why": "The star is a wildcard for all columns."
+            },
+            {
+              "q": "What does DISTINCT do in a query?",
+              "options": {
+                "A": "It removes duplicate rows.",
+                "B": "It sorts the rows by name and city.",
+                "C": "It deletes rows from the table for good.",
+                "D": "It counts all values in a column."
+              },
+              "answer": "A",
+              "why": "DISTINCT shows each value only once."
+            },
+            {
+              "q": "What is an alias?",
+              "options": {
+                "A": "a password for the database",
+                "B": "a key that identifies a row",
+                "C": "a temporary name in a query",
+                "D": "a copy of the whole big table"
+              },
+              "answer": "C",
+              "why": "An alias renames a column or table for this query only."
+            },
+            {
+              "q": "Why do many teams avoid SELECT * in big projects?",
+              "options": {
+                "A": "It changes the stored data.",
+                "B": "It is not allowed in SQL.",
+                "C": "It deletes the old columns.",
+                "D": "It returns too much data."
+              },
+              "answer": "D",
+              "why": "Naming columns makes the result clearer and the query faster."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with the words from the bank.",
+          "bank": [
+            "SELECT",
+            "FROM",
+            "alias",
+            "set",
+            "DISTINCT",
+            "WHERE",
+            "DELETE"
+          ],
+          "items": [
+            {
+              "text": "A ___ statement reads data from a table.",
+              "answer": "SELECT"
+            },
+            {
+              "text": "The keyword ___ names the table.",
+              "answer": "FROM"
+            },
+            {
+              "text": "A new name for a column is an ___.",
+              "answer": "alias"
+            },
+            {
+              "text": "The rows that a query returns are the result ___.",
+              "answer": "set"
+            },
+            {
+              "text": "Use ___ to see each value only once.",
+              "answer": "DISTINCT"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "query",
+              "right": "a request to the database"
+            },
+            {
+              "left": "wildcard",
+              "right": "a symbol for all columns"
+            },
+            {
+              "left": "LIMIT",
+              "right": "restricts the number of rows"
+            },
+            {
+              "left": "alias",
+              "right": "a temporary name in a query"
+            },
+            {
+              "left": "semicolon",
+              "right": "ends an SQL statement"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how SELECT works. It only reads data from a table."
+          },
+          {
+            "phrase": "In my opinion, ... is better because ...",
+            "example": "In my opinion, naming columns is better because the result is easier to read."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that the star is fast to type, but the disadvantage is that it returns too much data."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend using LIMIT when you test a query on a large table."
+          }
+        ],
+        "questions": [
+          "Is it better for beginners to learn SQL by typing queries or by using a graphical tool? Why?",
+          "What are the advantages and disadvantages of using the star in a query?",
+          "How can a team make sure that nobody breaks the production data while testing queries?",
+          "In which situations is DISTINCT useful in a company report?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me five easy SELECT examples for an employees table?",
+        "What is the difference between LIMIT and TOP?",
+        "Why does my query show duplicate rows?"
+      ],
+      "recap": [
+        "A SELECT statement reads data and does not change it.",
+        "SELECT lists the columns and FROM names the table.",
+        "DISTINCT removes duplicates and an alias renames a column.",
+        "LIMIT keeps a result set short."
+      ],
+      "topics": [
+        "SELECT Queries"
+      ],
+      "summary_de": "In dieser Lektion lernst du, mit SELECT und FROM Daten aus einer Tabelle zu lesen. Typische Stolperfalle: Der Stern (*) liefert alle Spalten, was in großen Projekten unübersichtlich und langsam sein kann.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to list the names and locations of all devices from a table.",
+        "FIAE": "Describe how a developer can show only the first ten rows of a large table."
+      },
+      "related": [
+        {
+          "topic": "SELECT Queries",
+          "keywords": "https://docs.google.com/document/d/1tgcpfp-aN6FaVjNrNHg1XoYDgdw5G_rnzV1Euhve1MI/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZeArhoJYQZfiop1xO03sVeyeHHgkycJKUoa4rTeaR9g/edit",
+          "questions": "https://docs.google.com/document/d/1jSBkMRrMmL4e-BuzuNVs0mjEoozN2KpTPUQzhJI8W9s/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bcd41d4128231c97c2b7"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Filtering and Sorting",
+      "title_de": "Filtern und Sortieren",
+      "minutes": 12,
+      "objectives": [
+        "Students can filter rows with WHERE and comparison operators.",
+        "Students can combine conditions with AND, OR and NOT and use IN, BETWEEN and LIKE.",
+        "Students can sort a result set with ORDER BY and handle NULL values correctly."
+      ],
+      "explanation": [
+        "Most tables have thousands of rows. You rarely need all of them. The WHERE clause filters the rows. Only rows that match the condition appear in the result. Example: `SELECT * FROM employees WHERE city = 'Vienna';` shows only employees in Vienna. Text values are written in single quotes.",
+        "A condition uses a comparison operator: `=` equal, `<>` not equal, `>` greater than, `<` less than, `>=` and `<=`. You can join conditions with AND and OR. AND means both conditions must be true. OR means at least one must be true. NOT turns a condition around.",
+        "Three useful shortcuts: `IN ('Vienna', 'Graz')` checks a list. `BETWEEN 10 AND 20` checks a range. `LIKE 'M%'` finds text that starts with M. The percent sign stands for any number of characters.",
+        "NULL means that a value is missing or unknown. It is not zero and not an empty text. You cannot test it with `=`. Write `WHERE phone IS NULL` or `IS NOT NULL`.",
+        "To sort the result, add `ORDER BY` at the end. `ORDER BY salary DESC` puts the highest salary first. ASC means ascending and is the default. Example: Sara, a help desk agent, lists all open tickets from the last week and sorts them by priority, so she sees the urgent ones first."
+      ],
+      "key_terms": [
+        {
+          "term": "WHERE clause",
+          "de": "WHERE-Klausel",
+          "definition": "The part of a query that filters rows by a condition.",
+          "example": "The WHERE clause keeps only the open tickets."
+        },
+        {
+          "term": "condition",
+          "de": "Bedingung",
+          "definition": "A test that is true or false for each row.",
+          "example": "The condition price > 100 is true for expensive items."
+        },
+        {
+          "term": "comparison operator",
+          "de": "Vergleichsoperator",
+          "definition": "A symbol such as = or > that compares two values.",
+          "example": "The operator <> means not equal."
+        },
+        {
+          "term": "logical operator",
+          "de": "logischer Operator",
+          "definition": "A word such as AND, OR or NOT that combines conditions.",
+          "example": "Use a logical operator to combine two filters."
+        },
+        {
+          "term": "pattern",
+          "de": "Suchmuster",
+          "definition": "Text with wildcards that LIKE compares with a column.",
+          "example": "The pattern 'A%' matches every name that starts with A."
+        },
+        {
+          "term": "NULL",
+          "de": "NULL (fehlender Wert)",
+          "definition": "A marker for a missing or unknown value.",
+          "example": "The column phone contains NULL for some customers."
+        },
+        {
+          "term": "ORDER BY",
+          "de": "ORDER BY (Sortierung)",
+          "definition": "A clause that sorts the result set by one or more columns.",
+          "example": "ORDER BY name sorts the list from A to Z."
+        },
+        {
+          "term": "ascending",
+          "de": "aufsteigend",
+          "definition": "Sorted from the smallest to the largest value, or from A to Z.",
+          "example": "The list is in ascending order by date."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "filter rows with WHERE",
+          "de": "Zeilen mit WHERE filtern"
+        },
+        {
+          "en": "combine two conditions",
+          "de": "zwei Bedingungen kombinieren"
+        },
+        {
+          "en": "check a list of values",
+          "de": "eine Liste von Werten prüfen"
+        },
+        {
+          "en": "search for a text pattern",
+          "de": "nach einem Textmuster suchen"
+        },
+        {
+          "en": "find missing phone numbers",
+          "de": "fehlende Telefonnummern finden"
+        },
+        {
+          "en": "sort by last name",
+          "de": "nach Nachname sortieren"
+        },
+        {
+          "en": "sort in descending order",
+          "de": "in absteigender Reihenfolge sortieren"
+        },
+        {
+          "en": "compare a value with another",
+          "de": "einen Wert mit einem anderen vergleichen"
+        },
+        {
+          "en": "exclude closed tickets",
+          "de": "geschlossene Tickets ausschließen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Sara, a help desk agent, asks the database administrator Max how to find urgent tickets.",
+        "lines": [
+          {
+            "speaker": "Sara",
+            "en": "Max, I only want open tickets from Vienna, not the whole table.",
+            "de": "Max, ich möchte nur offene Tickets aus Wien, nicht die ganze Tabelle."
+          },
+          {
+            "speaker": "Max",
+            "en": "Use a WHERE clause: WHERE status = 'open' AND city = 'Vienna'.",
+            "de": "Nehmen Sie eine WHERE-Klausel: WHERE status = 'open' AND city = 'Vienna'."
+          },
+          {
+            "speaker": "Sara",
+            "en": "What if I want tickets from Vienna or Graz?",
+            "de": "Und wenn ich Tickets aus Wien oder Graz möchte?"
+          },
+          {
+            "speaker": "Max",
+            "en": "Write city IN ('Vienna', 'Graz'). That is shorter than two OR conditions.",
+            "de": "Schreiben Sie city IN ('Vienna', 'Graz'). Das ist kürzer als zwei OR-Bedingungen."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Some tickets have no assigned agent. I tried agent = NULL, but I get nothing.",
+            "de": "Manche Tickets haben keinen zugewiesenen Bearbeiter. Ich habe agent = NULL versucht, aber bekomme nichts."
+          },
+          {
+            "speaker": "Max",
+            "en": "NULL is special. Write agent IS NULL instead.",
+            "de": "NULL ist besonders. Schreiben Sie stattdessen agent IS NULL."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Thanks. And how do I show the urgent tickets first?",
+            "de": "Danke. Und wie zeige ich die dringenden Tickets zuerst an?"
+          },
+          {
+            "speaker": "Max",
+            "en": "Add ORDER BY priority DESC at the end of the query.",
+            "de": "Hängen Sie ORDER BY priority DESC ans Ende der Abfrage."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The query shows only lines who fit the condition.",
+          "right": "The query shows only rows that match the condition.",
+          "note_de": "Bei Sachen nimmt man \"that\" statt \"who\". Außerdem heißt \"fit\" hier \"match\" (passen zu einer Bedingung)."
+        },
+        {
+          "wrong": "The query is giving back only the rows since the price is low.",
+          "right": "The query returns only the rows where the price is low.",
+          "note_de": "„since“ ist zeitlich oder kausal, nicht „wo“. Für Bedingungen sagt man where. „give back“ klingt im Alltag okay, in der IT sagt man return."
+        },
+        {
+          "wrong": "Sort the list after the price.",
+          "right": "Sort the list by price.",
+          "note_de": "Im Deutschen \"sortieren nach\", im Englischen \"sort by\". \"After\" bedeutet hier \"danach\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which query shows only employees from Graz?",
+              "options": {
+                "A": "SELECT * FROM staff WHERE city='Graz';",
+                "B": "SELECT * FROM staff IF city = 'Graz';",
+                "C": "SELECT city FROM staff ORDER 'Graz';",
+                "D": "SELECT * FROM staff LIKE city 'Graz';"
+              },
+              "answer": "A",
+              "why": "WHERE filters rows with a condition."
+            },
+            {
+              "q": "What does the condition price BETWEEN 10 AND 20 check?",
+              "options": {
+                "A": "whether the price is below 20",
+                "B": "whether the price is 10 to 20",
+                "C": "whether the price is missing",
+                "D": "whether the price is exactly 10"
+              },
+              "answer": "B",
+              "why": "BETWEEN checks a range, including both end values."
+            },
+            {
+              "q": "Which condition finds rows where the phone number is missing?",
+              "options": {
+                "A": "phone = ''",
+                "B": "phone LIKE '%'",
+                "C": "phone = 0",
+                "D": "phone IS NULL"
+              },
+              "answer": "D",
+              "why": "NULL is tested with IS NULL, not with =."
+            },
+            {
+              "q": "What does LIKE 'M%' find?",
+              "options": {
+                "A": "every text that begins with the letter M",
+                "B": "every text that contains the letter M",
+                "C": "every text that has exactly one letter",
+                "D": "every text that ends with the letter M"
+              },
+              "answer": "A",
+              "why": "The percent sign stands for any number of characters after M."
+            },
+            {
+              "q": "What does ORDER BY salary DESC do?",
+              "options": {
+                "A": "It hides all empty salaries.",
+                "B": "It puts the top salary first.",
+                "C": "It deletes the lowest salaries.",
+                "D": "It shows the lowest salary first."
+              },
+              "answer": "B",
+              "why": "DESC means descending, from high to low."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statements are true or false.",
+          "items": [
+            {
+              "text": "AND is true only if both conditions are true.",
+              "answer": true,
+              "why": "Both parts must match."
+            },
+            {
+              "text": "NULL is the same as the number zero.",
+              "answer": false,
+              "why": "NULL means unknown or missing, not zero."
+            },
+            {
+              "text": "ASC is the default sort order.",
+              "answer": true,
+              "why": "If you write only ORDER BY name, the order is ascending."
+            },
+            {
+              "text": "The percent sign in LIKE stands for exactly one character.",
+              "answer": false,
+              "why": "It stands for any number of characters, including none."
+            },
+            {
+              "text": "IN lets you check a list of values.",
+              "answer": true,
+              "why": "For example, IN ('Vienna', 'Graz')."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Decide which rows you need.",
+            "Write the SELECT and FROM parts.",
+            "Add a WHERE clause with the condition.",
+            "Add ORDER BY at the end.",
+            "Run the query and check the result set."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how WHERE works. It keeps only the rows that match a condition."
+          },
+          {
+            "phrase": "In my opinion, ... is useful because ...",
+            "example": "In my opinion, IN is useful because it makes long conditions shorter."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that LIKE is flexible, but the disadvantage is that it can be slow on big tables."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend testing a new filter on a small table first."
+          }
+        ],
+        "questions": [
+          "Why do many beginners make mistakes with NULL, and how can a trainer explain it well?",
+          "What are the advantages and disadvantages of searching with LIKE?",
+          "Which filters would a help desk need every day, and why?",
+          "Should reports always be sorted? Why or why not?"
+        ]
+      },
+      "ai_followups": [
+        "Can you give me examples of AND, OR and NOT with an employees table?",
+        "Why does WHERE phone = NULL return no rows?",
+        "What is the difference between LIKE and the equals sign?"
+      ],
+      "recap": [
+        "WHERE filters rows with a condition.",
+        "AND, OR and NOT combine conditions, and IN, BETWEEN and LIKE are shortcuts.",
+        "NULL is tested with IS NULL.",
+        "ORDER BY sorts the result in ascending or descending order."
+      ],
+      "topics": [
+        "Filtering and Sorting"
+      ],
+      "summary_de": "In dieser Lektion lernst du, Zeilen mit WHERE zu filtern und das Ergebnis mit ORDER BY zu sortieren. Typische Stolperfalle: Fehlende Werte (NULL) prüft man mit IS NULL, nicht mit dem Gleichheitszeichen.",
+      "track_tasks": {
+        "FISI": "Explain how to find all open tickets from one city and sort them by priority.",
+        "FIAE": "Describe how a developer can find all users whose email address is missing."
+      },
+      "related": [
+        {
+          "topic": "Filtering and Sorting",
+          "keywords": "https://docs.google.com/document/d/1lK5KEFItJVZt7msi66ofggv7WsKa8RXiCeSd7PIItfY/edit",
+          "minilesson": "https://docs.google.com/document/d/1585I80i1EF7VhR7rBAOf3Fw0OQ1lKvoFuwCZL5TM8ek/edit",
+          "questions": "https://docs.google.com/document/d/1VIkfH06-Bg30sfE7VFFRBz1pz_W1vcKKx22gf_XmOHw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bcfb62d62f85b82952af"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Joins",
+      "title_de": "Joins (Tabellen verknüpfen)",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain why data from several tables must be joined.",
+        "Students can write an INNER JOIN and a LEFT JOIN with an ON condition.",
+        "Students can use table aliases and avoid ambiguous column names."
+      ],
+      "explanation": [
+        "In a relational database, data is split into several tables. Customers are in one table and orders are in another. To see a customer name next to an order, you must combine the tables. This is called a join. A join uses the key columns that connect the tables.",
+        "The most common type is the INNER JOIN. It returns only rows that have a match in both tables. Example: `SELECT customers.name, orders.order_date FROM customers INNER JOIN orders ON customers.customer_id = orders.customer_id;`. The ON clause names the join condition.",
+        "A LEFT JOIN returns all rows from the left table, even if there is no match on the right. For these rows, the columns of the right table are NULL. This is useful if you look for customers who have never ordered. Add `WHERE orders.order_id IS NULL` to find them.",
+        "Long table names make queries hard to read. Give each table a short alias: `FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id`. If two tables have a column with the same name, the database does not know which one you mean. The error is called an ambiguous column. Write the alias in front of the column, for example `c.customer_id`.",
+        "Example: Nina, a developer, builds a report for the sales team. She joins customers and orders to show who bought what. Then she uses a LEFT JOIN to find customers without orders, so the team can call them."
+      ],
+      "key_terms": [
+        {
+          "term": "join",
+          "de": "Join (Verknüpfung)",
+          "definition": "An operation that combines rows from two or more tables.",
+          "example": "A join shows the customer name with each order."
+        },
+        {
+          "term": "INNER JOIN",
+          "de": "INNER JOIN",
+          "definition": "A join that returns only rows with a match in both tables.",
+          "example": "An INNER JOIN hides customers without orders."
+        },
+        {
+          "term": "LEFT JOIN",
+          "de": "LEFT JOIN",
+          "definition": "A join that keeps all rows from the left table.",
+          "example": "A LEFT JOIN also shows customers without orders."
+        },
+        {
+          "term": "join condition",
+          "de": "Verknüpfungsbedingung",
+          "definition": "The rule that says which columns of two tables must match.",
+          "example": "The join condition compares the two customer numbers."
+        },
+        {
+          "term": "table alias",
+          "de": "Tabellenalias",
+          "definition": "A short temporary name for a table in a query.",
+          "example": "The table alias o stands for orders."
+        },
+        {
+          "term": "ambiguous column",
+          "de": "mehrdeutige Spalte",
+          "definition": "A column name that exists in more than one table of the query.",
+          "example": "The database shows an error for the ambiguous column."
+        },
+        {
+          "term": "matching row",
+          "de": "passende Zeile",
+          "definition": "A row in one table that has a partner row in the other table.",
+          "example": "Every order has a matching row in the customers table."
+        },
+        {
+          "term": "RIGHT JOIN",
+          "de": "RIGHT JOIN",
+          "definition": "A join that keeps all rows from the right table.",
+          "example": "A RIGHT JOIN is a LEFT JOIN with the tables swapped."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "join two tables together",
+          "de": "zwei Tabellen verknüpfen"
+        },
+        {
+          "en": "write the join condition",
+          "de": "die Verknüpfungsbedingung schreiben"
+        },
+        {
+          "en": "match customers with orders",
+          "de": "Kunden den Bestellungen zuordnen"
+        },
+        {
+          "en": "keep all left rows",
+          "de": "alle Zeilen der linken Tabelle behalten"
+        },
+        {
+          "en": "find customers without orders",
+          "de": "Kunden ohne Bestellungen finden"
+        },
+        {
+          "en": "fix an ambiguous column",
+          "de": "eine mehrdeutige Spalte beheben"
+        },
+        {
+          "en": "use a short table alias",
+          "de": "einen kurzen Tabellenalias verwenden"
+        },
+        {
+          "en": "compare two key columns",
+          "de": "zwei Schlüsselspalten vergleichen"
+        },
+        {
+          "en": "combine data from tables",
+          "de": "Daten aus Tabellen kombinieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "Nina, a developer, shows her colleague Paul how to build a sales report with a join.",
+        "lines": [
+          {
+            "speaker": "Nina",
+            "en": "Paul, I need the customer name next to every order. The names are in another table.",
+            "de": "Paul, ich brauche den Kundennamen neben jeder Bestellung. Die Namen stehen in einer anderen Tabelle."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Then you need a join. Which column links the tables?",
+            "de": "Dann brauchen Sie einen Join. Welche Spalte verbindet die Tabellen?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "The customer_id. It is in both tables.",
+            "de": "Die customer_id. Sie steht in beiden Tabellen."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Write FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id.",
+            "de": "Schreiben Sie FROM customers c INNER JOIN orders o ON c.customer_id = o.customer_id."
+          },
+          {
+            "speaker": "Nina",
+            "en": "I got an error before. It said ambiguous column.",
+            "de": "Vorhin kam ein Fehler. Es hieß \"ambiguous column\"."
+          },
+          {
+            "speaker": "Paul",
+            "en": "That happens when you write only customer_id. Use c.customer_id with the alias.",
+            "de": "Das passiert, wenn Sie nur customer_id schreiben. Nehmen Sie c.customer_id mit dem Alias."
+          },
+          {
+            "speaker": "Nina",
+            "en": "The sales team also wants customers who have never ordered.",
+            "de": "Das Vertriebsteam möchte auch Kunden, die noch nie bestellt haben."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Use a LEFT JOIN and filter for orders where the order number IS NULL.",
+            "de": "Nehmen Sie einen LEFT JOIN und filtern Sie auf Bestellungen, bei denen die Bestellnummer NULL ist."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I want to bind the two tables.",
+          "right": "I want to join the two tables.",
+          "note_de": "\"Binden\" ist hier ein falscher Freund: \"bind\" passt nicht. Tabellen verknüpft man mit \"join\"."
+        },
+        {
+          "wrong": "The tables have a connection over the customer number.",
+          "right": "The tables are connected by the customer number.",
+          "note_de": "Im Englischen verbindet man \"by\" oder \"through\" etwas, nicht \"over\". Die Passivform ist hier natürlicher."
+        },
+        {
+          "wrong": "A left join shows also customers without orders.",
+          "right": "A left join also shows customers without orders.",
+          "note_de": "Im Englischen steht \"also\" vor dem Vollverb, nicht dahinter wie bei \"auch\" im Deutschen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does an INNER JOIN return?",
+              "options": {
+                "A": "every possible pair of all rows",
+                "B": "all rows from the left table",
+                "C": "rows with a match in both tables",
+                "D": "only rows without any match at all"
+              },
+              "answer": "C",
+              "why": "INNER JOIN keeps only rows that have a partner in both tables."
+            },
+            {
+              "q": "Which part of a join query names the connecting columns?",
+              "options": {
+                "A": "the ON clause",
+                "B": "the ORDER BY clause",
+                "C": "the DISTINCT keyword",
+                "D": "the SELECT list"
+              },
+              "answer": "A",
+              "why": "ON contains the join condition."
+            },
+            {
+              "q": "Why is a LEFT JOIN useful for finding customers without orders?",
+              "options": {
+                "A": "It counts the orders of each customer.",
+                "B": "It keeps customers without any orders.",
+                "C": "It deletes all orders from the table.",
+                "D": "It sorts the customers by their orders."
+              },
+              "answer": "B",
+              "why": "Unmatched customers appear with NULL in the order columns."
+            },
+            {
+              "q": "What causes an ambiguous column error?",
+              "options": {
+                "A": "The table has too many rows.",
+                "B": "The query has no semicolon.",
+                "C": "The same name is in two tables.",
+                "D": "The join condition uses a number."
+              },
+              "answer": "C",
+              "why": "The database cannot decide which table the column belongs to."
+            },
+            {
+              "q": "What is the main purpose of a table alias?",
+              "options": {
+                "A": "to protect the table with a password",
+                "B": "to copy the table to a new file",
+                "C": "to delete duplicate rows quickly",
+                "D": "to give a short name for a table"
+              },
+              "answer": "D",
+              "why": "An alias makes queries shorter and easier to read."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "INNER JOIN",
+              "right": "returns only rows with a match in both tables"
+            },
+            {
+              "left": "LEFT JOIN",
+              "right": "keeps all rows from the first table"
+            },
+            {
+              "left": "ON clause",
+              "right": "contains the join condition"
+            },
+            {
+              "left": "table alias",
+              "right": "a short temporary name for a table"
+            },
+            {
+              "left": "ambiguous column",
+              "right": "a column name that exists in two tables"
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with the words from the bank.",
+          "bank": [
+            "join",
+            "ON",
+            "NULL",
+            "alias",
+            "matching",
+            "sorted",
+            "deleted"
+          ],
+          "items": [
+            {
+              "text": "A ___ combines rows from two tables.",
+              "answer": "join"
+            },
+            {
+              "text": "The ___ clause names the matching columns.",
+              "answer": "ON"
+            },
+            {
+              "text": "In a LEFT JOIN, missing right-side values are ___.",
+              "answer": "NULL"
+            },
+            {
+              "text": "Write the ___ in front of the column name.",
+              "answer": "alias"
+            },
+            {
+              "text": "An INNER JOIN returns only ___ rows.",
+              "answer": "matching"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how a join works. It combines two tables with a shared column."
+          },
+          {
+            "phrase": "In my opinion, ... is better because ...",
+            "example": "In my opinion, an alias is better because the query becomes shorter."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that a join combines tables, but the disadvantage is that big joins can be slow."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend using a LEFT JOIN to find missing orders."
+          }
+        ],
+        "questions": [
+          "Why is data split into several tables instead of one large table?",
+          "What are the advantages and disadvantages of an INNER JOIN compared with a LEFT JOIN?",
+          "Which business questions need a join, and which do not?",
+          "How could a team find out why a join returns too few rows?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me INNER JOIN and LEFT JOIN with the same two tables?",
+        "What happens if I forget the ON clause?",
+        "How do I join three tables in one query?"
+      ],
+      "recap": [
+        "A join combines data from several tables.",
+        "INNER JOIN returns only matching rows and LEFT JOIN keeps all left rows.",
+        "The ON clause holds the join condition.",
+        "Aliases make queries shorter and prevent ambiguous columns."
+      ],
+      "topics": [
+        "Joins"
+      ],
+      "summary_de": "In dieser Lektion lernst du, mit INNER JOIN und LEFT JOIN Daten aus mehreren Tabellen zu verknüpfen. Typische Stolperfalle: Ein INNER JOIN blendet Zeilen ohne Partner aus, die ein LEFT JOIN noch zeigt.",
+      "track_tasks": {
+        "FISI": "Explain to a manager how to list all customers together with their orders.",
+        "FIAE": "Describe how a developer can find users who have no entries in another table."
+      },
+      "related": [
+        {
+          "topic": "Joins",
+          "keywords": "https://docs.google.com/document/d/1FBMOkXly6QjbguMeyrZcrOY2ZWOHHqNMT_0DBhRINKQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1fSpJz2FIUwdetMGCvVIacHy6rVj9wRLaLPqGxCEr2cA/edit",
+          "questions": "https://docs.google.com/document/d/19tJSYVFpLsoFTa_Ua8KaheiW5GHWzGV5mJ7M7575A_0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bd21bb6d6ca5fe399886"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Aggregation and Grouping",
+      "title_de": "Aggregation und Gruppierung",
+      "minutes": 13,
+      "objectives": [
+        "Students can use COUNT, SUM, AVG, MIN and MAX to summarize data.",
+        "Students can group rows with GROUP BY and explain the result.",
+        "Students can filter groups with HAVING and explain the difference from WHERE."
+      ],
+      "explanation": [
+        "Sometimes you do not need single rows. You need a summary: How many tickets are open? What is the total of all invoices? An aggregate function calculates one value from many rows. The most common ones are COUNT, SUM, AVG, MIN and MAX.",
+        "`SELECT COUNT(*) FROM tickets;` counts all rows. `SELECT SUM(price) FROM orders;` adds all prices. `AVG` gives the average, `MIN` the smallest and `MAX` the largest value. Note: `COUNT(column)` ignores NULL values, but `COUNT(*)` counts every row.",
+        "To get a summary for each group, use GROUP BY. Example: `SELECT department, COUNT(*) FROM employees GROUP BY department;` shows how many employees each department has. Every column in the SELECT list must be either in the GROUP BY clause or inside an aggregate function.",
+        "WHERE and HAVING both filter, but at different times. WHERE filters single rows before they are grouped. HAVING filters the groups after the calculation. Example: `HAVING COUNT(*) > 5` keeps only departments with more than five employees. You cannot use an aggregate function in WHERE.",
+        "Example: Tom, a system administrator, wants to know which server room has the most open incidents. He groups the incident table by room, counts the rows and sorts the result with ORDER BY. The room with the highest count is at the top."
+      ],
+      "key_terms": [
+        {
+          "term": "aggregate function",
+          "de": "Aggregatfunktion",
+          "definition": "A function that calculates one value from many rows.",
+          "example": "COUNT is an aggregate function."
+        },
+        {
+          "term": "COUNT",
+          "de": "COUNT (Anzahl)",
+          "definition": "A function that returns the number of rows or values.",
+          "example": "COUNT(*) shows how many tickets exist."
+        },
+        {
+          "term": "SUM",
+          "de": "SUM (Summe)",
+          "definition": "A function that adds all values of a numeric column.",
+          "example": "SUM(amount) gives the total of all invoices."
+        },
+        {
+          "term": "AVG",
+          "de": "AVG (Durchschnitt)",
+          "definition": "A function that returns the average of a numeric column.",
+          "example": "AVG(salary) shows the average salary."
+        },
+        {
+          "term": "MIN and MAX",
+          "de": "MIN und MAX (Minimum und Maximum)",
+          "definition": "Functions that return the smallest and the largest value.",
+          "example": "MAX(price) finds the most expensive product."
+        },
+        {
+          "term": "GROUP BY",
+          "de": "GROUP BY (Gruppierung)",
+          "definition": "A clause that puts rows with the same value into one group.",
+          "example": "GROUP BY city creates one group for each city."
+        },
+        {
+          "term": "HAVING",
+          "de": "HAVING (Gruppenfilter)",
+          "definition": "A clause that filters groups after the aggregation.",
+          "example": "HAVING keeps only groups with more than ten rows."
+        },
+        {
+          "term": "grouping column",
+          "de": "Gruppierungsspalte",
+          "definition": "The column whose values define the groups.",
+          "example": "The grouping column is department."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "count all open tickets",
+          "de": "alle offenen Tickets zählen"
+        },
+        {
+          "en": "calculate the total amount",
+          "de": "den Gesamtbetrag berechnen"
+        },
+        {
+          "en": "find the highest value",
+          "de": "den höchsten Wert finden"
+        },
+        {
+          "en": "group rows by department",
+          "de": "Zeilen nach Abteilung gruppieren"
+        },
+        {
+          "en": "filter groups with HAVING",
+          "de": "Gruppen mit HAVING filtern"
+        },
+        {
+          "en": "show the average salary",
+          "de": "das Durchschnittsgehalt anzeigen"
+        },
+        {
+          "en": "summarize data for a report",
+          "de": "Daten für einen Bericht zusammenfassen"
+        },
+        {
+          "en": "ignore missing values",
+          "de": "fehlende Werte ignorieren"
+        },
+        {
+          "en": "name the grouping column",
+          "de": "die Gruppierungsspalte benennen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Tom, a system administrator, asks his colleague Eva how to count incidents per server room.",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "en": "Eva, my boss wants to know how many incidents each server room had this year.",
+            "de": "Eva, mein Chef möchte wissen, wie viele Störungen jeder Serverraum dieses Jahr hatte."
+          },
+          {
+            "speaker": "Eva",
+            "en": "Then you need GROUP BY. Which table has the incidents?",
+            "de": "Dann brauchen Sie GROUP BY. In welcher Tabelle stehen die Störungen?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "The table incidents. It has a column called room.",
+            "de": "In der Tabelle incidents. Sie hat eine Spalte namens room."
+          },
+          {
+            "speaker": "Eva",
+            "en": "Write SELECT room, COUNT(*) FROM incidents GROUP BY room.",
+            "de": "Schreiben Sie SELECT room, COUNT(*) FROM incidents GROUP BY room."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Good. Now he only wants rooms with more than ten incidents.",
+            "de": "Gut. Jetzt möchte er nur Räume mit mehr als zehn Störungen."
+          },
+          {
+            "speaker": "Eva",
+            "en": "Add HAVING COUNT(*) > 10. WHERE does not work for this, because the count is calculated later.",
+            "de": "Ergänzen Sie HAVING COUNT(*) > 10. WHERE geht hier nicht, weil die Anzahl erst später berechnet wird."
+          },
+          {
+            "speaker": "Tom",
+            "en": "And can I show the worst room first?",
+            "de": "Und kann ich den schlimmsten Raum zuerst anzeigen?"
+          },
+          {
+            "speaker": "Eva",
+            "en": "Yes. Add ORDER BY COUNT(*) DESC at the end.",
+            "de": "Ja. Hängen Sie ORDER BY COUNT(*) DESC ans Ende."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The sum of the tickets is 40.",
+          "right": "The total number of tickets is 40.",
+          "note_de": "\"Sum\" ist die mathematische Summe (SUM). Für \"Gesamtzahl\" sagt man \"total number\"."
+        },
+        {
+          "wrong": "I want to make a group after department.",
+          "right": "I want to group by department.",
+          "note_de": "Im Englischen gruppiert man \"by\" etwas. \"Make a group\" und \"after\" sind hier falsch."
+        },
+        {
+          "wrong": "The result is grouped after the department since we use GROUP BY.",
+          "right": "The result is grouped by department because we use GROUP BY.",
+          "note_de": "„gruppiert nach“ heißt im Englischen grouped by. Zur Begründung nimmt man because, nicht since in Verbindung mit dem Deutschen „da“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which function adds all values in a column?",
+              "options": {
+                "A": "MAX",
+                "B": "SUM",
+                "C": "COUNT",
+                "D": "AVG"
+              },
+              "answer": "B",
+              "why": "SUM calculates the total of a numeric column."
+            },
+            {
+              "q": "What does GROUP BY city do?",
+              "options": {
+                "A": "It deletes cities that appear twice.",
+                "B": "It sorts all rows by city only.",
+                "C": "It creates one group for each city.",
+                "D": "It joins the table with a city table."
+              },
+              "answer": "C",
+              "why": "Rows with the same city value are put into one group."
+            },
+            {
+              "q": "What is the difference between COUNT(*) and COUNT(phone)?",
+              "options": {
+                "A": "COUNT(*) skips rows where phone is NULL.",
+                "B": "COUNT(phone) adds all phone numbers.",
+                "C": "COUNT(*) counts only the unique rows.",
+                "D": "COUNT(phone) skips rows where phone is NULL."
+              },
+              "answer": "D",
+              "why": "COUNT(column) ignores NULL values, COUNT(*) counts every row."
+            },
+            {
+              "q": "When is HAVING used instead of WHERE?",
+              "options": {
+                "A": "to filter groups after counting",
+                "B": "to remove all duplicate values",
+                "C": "to sort the groups by their size",
+                "D": "to join two tables by their key"
+              },
+              "answer": "A",
+              "why": "HAVING filters the groups, WHERE filters single rows."
+            },
+            {
+              "q": "Which query shows the highest price?",
+              "options": {
+                "A": "SELECT COUNT(price) FROM top;",
+                "B": "SELECT TOP(price) FROM products;",
+                "C": "SELECT MAX(price) FROM items;",
+                "D": "SELECT SUM(price) FROM products;"
+              },
+              "answer": "C",
+              "why": "MAX returns the largest value of a column."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statements are true or false.",
+          "items": [
+            {
+              "text": "AVG returns the average of a numeric column.",
+              "answer": true,
+              "why": "AVG means average."
+            },
+            {
+              "text": "WHERE can filter the result of COUNT(*) directly.",
+              "answer": false,
+              "why": "Aggregates are filtered with HAVING."
+            },
+            {
+              "text": "Every column in the SELECT list must be grouped or inside an aggregate function.",
+              "answer": true,
+              "why": "Otherwise the query is not valid in standard SQL."
+            },
+            {
+              "text": "MIN returns the largest value.",
+              "answer": false,
+              "why": "MIN returns the smallest value, MAX the largest."
+            },
+            {
+              "text": "GROUP BY creates one result row for each group.",
+              "answer": true,
+              "why": "Each group becomes one row in the result."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Choose the table and the grouping column.",
+            "Write SELECT with the column and COUNT(*).",
+            "Add the FROM clause and the GROUP BY clause.",
+            "Add HAVING to keep only large groups.",
+            "Add ORDER BY to sort the groups."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how GROUP BY works. It makes one group for each value."
+          },
+          {
+            "phrase": "In my opinion, ... is important because ...",
+            "example": "In my opinion, HAVING is important because it filters the finished groups."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that a summary is short, but the disadvantage is that single details are hidden."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend checking the totals with a second query."
+          }
+        ],
+        "questions": [
+          "Why do managers often prefer summaries to long lists of rows?",
+          "What are the advantages and disadvantages of calculating totals in the database instead of in a spreadsheet?",
+          "Which summary would help a help desk team improve its service, and why?",
+          "How can a team check that a calculated total is correct?"
+        ]
+      },
+      "ai_followups": [
+        "Can you explain WHERE and HAVING with one example table?",
+        "Why do I get an error when I mix columns and COUNT without GROUP BY?",
+        "How does AVG handle NULL values?"
+      ],
+      "recap": [
+        "Aggregate functions calculate one value from many rows.",
+        "COUNT, SUM, AVG, MIN and MAX are the most common ones.",
+        "GROUP BY makes one group for each value.",
+        "WHERE filters rows before grouping and HAVING filters groups afterwards."
+      ],
+      "topics": [
+        "Aggregation and Grouping"
+      ],
+      "summary_de": "In dieser Lektion lernst du, mit COUNT, SUM, AVG, MIN und MAX Daten zusammenzufassen und mit GROUP BY zu gruppieren. Typische Stolperfalle: WHERE filtert einzelne Zeilen vor der Gruppierung, HAVING dagegen die fertigen Gruppen.",
+      "track_tasks": {
+        "FISI": "Explain how to count the open tickets for each support team.",
+        "FIAE": "Describe how a developer can find the average order value for each customer."
+      },
+      "related": [
+        {
+          "topic": "Aggregation and Grouping",
+          "keywords": "https://docs.google.com/document/d/1nlpaFClvqFRrLZ8JMn-nXYXIjR740oH63US_yJmJn1A/edit",
+          "minilesson": "https://docs.google.com/document/d/1f7qVMsoV2o6mR1EgD1RnREAGeboVjAuk66hwMagZH_A/edit",
+          "questions": "https://docs.google.com/document/d/1YLiTIv04eZbhRhA51Y4KBJHOLzS0CNHht0sAQ81SnB8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bd48bb6d6ca5fe39c23a"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "INSERT, UPDATE and DELETE",
+      "title_de": "INSERT, UPDATE und DELETE",
+      "minutes": 13,
+      "objectives": [
+        "Students can add new rows with INSERT INTO and VALUES.",
+        "Students can change and remove rows safely with UPDATE and DELETE.",
+        "Students can explain why the WHERE clause and transactions protect data."
+      ],
+      "explanation": [
+        "SELECT only reads data. To change data, SQL has three statements: INSERT, UPDATE and DELETE. Together with SELECT they are the four basic operations on data. These statements change the real data, so you must be careful.",
+        "INSERT adds a new row: `INSERT INTO customers (name, city) VALUES ('Anna Berger', 'Linz');`. First you name the table and the columns. Then you give the values in the same order. Columns that you leave out get NULL or a default value.",
+        "UPDATE changes existing rows: `UPDATE customers SET city = 'Graz' WHERE customer_id = 7;`. DELETE removes rows: `DELETE FROM customers WHERE customer_id = 7;`. The WHERE clause is very important. Without it, the statement changes or deletes every row in the table.",
+        "Before a risky change, write a SELECT with the same WHERE clause and check which rows it finds. Many systems also let you use a transaction. A transaction groups several statements into one unit. `COMMIT` saves the changes. `ROLLBACK` cancels them. Always keep a current backup of the database.",
+        "Example: Lukas, a database administrator, must correct a wrong phone number for one customer. He tests the WHERE clause with a SELECT first. Then he runs the UPDATE inside a transaction and checks that exactly one row has changed before he saves it."
+      ],
+      "key_terms": [
+        {
+          "term": "INSERT INTO",
+          "de": "INSERT INTO (Datensatz einfügen)",
+          "definition": "A statement that adds a new row to a table.",
+          "example": "INSERT INTO adds the new employee to the table."
+        },
+        {
+          "term": "VALUES",
+          "de": "VALUES (Werteliste)",
+          "definition": "The part of an INSERT statement that lists the new data.",
+          "example": "The VALUES list must match the column list."
+        },
+        {
+          "term": "UPDATE",
+          "de": "UPDATE (Datensatz ändern)",
+          "definition": "A statement that changes data in existing rows.",
+          "example": "UPDATE corrected the wrong email address."
+        },
+        {
+          "term": "SET clause",
+          "de": "SET-Klausel",
+          "definition": "The part of an UPDATE that names the new values.",
+          "example": "The SET clause changes the city to Graz."
+        },
+        {
+          "term": "DELETE",
+          "de": "DELETE (Datensatz löschen)",
+          "definition": "A statement that removes rows from a table.",
+          "example": "DELETE removed the old test accounts."
+        },
+        {
+          "term": "transaction",
+          "de": "Transaktion",
+          "definition": "A group of statements that are saved or cancelled together.",
+          "example": "The bank transfer runs in one transaction."
+        },
+        {
+          "term": "COMMIT",
+          "de": "COMMIT (Änderungen bestätigen)",
+          "definition": "A command that saves the changes of a transaction for good.",
+          "example": "After COMMIT, other users can see the changes."
+        },
+        {
+          "term": "ROLLBACK",
+          "de": "ROLLBACK (Änderungen zurücknehmen)",
+          "definition": "A command that cancels the changes of a transaction.",
+          "example": "He used ROLLBACK because the wrong rows were changed."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "insert a new record",
+          "de": "einen neuen Datensatz einfügen"
+        },
+        {
+          "en": "list the column names",
+          "de": "die Spaltennamen auflisten"
+        },
+        {
+          "en": "update an existing row",
+          "de": "eine vorhandene Zeile aktualisieren"
+        },
+        {
+          "en": "change a phone number",
+          "de": "eine Telefonnummer ändern"
+        },
+        {
+          "en": "delete outdated test data",
+          "de": "veraltete Testdaten löschen"
+        },
+        {
+          "en": "add a WHERE clause",
+          "de": "eine WHERE-Klausel ergänzen"
+        },
+        {
+          "en": "start a new transaction",
+          "de": "eine neue Transaktion starten"
+        },
+        {
+          "en": "save the changes permanently",
+          "de": "die Änderungen dauerhaft speichern"
+        },
+        {
+          "en": "undo the last change",
+          "de": "die letzte Änderung rückgängig machen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Lukas, a database administrator, trains a new colleague, Julia, who must update customer data.",
+        "lines": [
+          {
+            "speaker": "Julia",
+            "en": "Lukas, one customer moved to Graz. How do I change the address?",
+            "de": "Lukas, ein Kunde ist nach Graz umgezogen. Wie ändere ich die Adresse?"
+          },
+          {
+            "speaker": "Lukas",
+            "en": "Use UPDATE customers SET city = 'Graz' WHERE customer_id = 7.",
+            "de": "Nehmen Sie UPDATE customers SET city = 'Graz' WHERE customer_id = 7."
+          },
+          {
+            "speaker": "Julia",
+            "en": "What happens if I forget the WHERE clause?",
+            "de": "Was passiert, wenn ich die WHERE-Klausel vergesse?"
+          },
+          {
+            "speaker": "Lukas",
+            "en": "Then every customer moves to Graz. That is a typical beginner mistake.",
+            "de": "Dann zieht jeder Kunde nach Graz. Das ist ein typischer Anfängerfehler."
+          },
+          {
+            "speaker": "Julia",
+            "en": "That sounds dangerous. How can I check first?",
+            "de": "Das klingt gefährlich. Wie kann ich vorher prüfen?"
+          },
+          {
+            "speaker": "Lukas",
+            "en": "Run a SELECT with the same WHERE clause. It must show exactly one row.",
+            "de": "Führen Sie ein SELECT mit derselben WHERE-Klausel aus. Es muss genau eine Zeile zeigen."
+          },
+          {
+            "speaker": "Julia",
+            "en": "And if something goes wrong after the update?",
+            "de": "Und wenn nach dem Update etwas schiefgeht?"
+          },
+          {
+            "speaker": "Lukas",
+            "en": "Work inside a transaction. If the result is wrong, use ROLLBACK. If it is correct, use COMMIT.",
+            "de": "Arbeiten Sie in einer Transaktion. Ist das Ergebnis falsch, nehmen Sie ROLLBACK. Ist es richtig, nehmen Sie COMMIT."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "I want to delete the rows, so I make a delete.",
+          "right": "I want to delete the rows, so I run a DELETE statement.",
+          "note_de": "Man „macht“ keine Abfrage. Auf Englisch führt man ein Statement aus: run or execute a statement."
+        },
+        {
+          "wrong": "I changed the data by accident. Please make it undone.",
+          "right": "I changed the data by accident. Please undo it.",
+          "note_de": "Rückgängig machen heißt \"undo\". \"Make undone\" ist keine natürliche Form."
+        },
+        {
+          "wrong": "The update has destroyed 500 lines.",
+          "right": "The update has changed 500 rows.",
+          "note_de": "\"Line\" ist hier falsch, bei Tabellen heißt es \"row\". \"Destroy\" ist zu stark; ein Update ändert Daten (\"change\" oder \"overwrite\")."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which statement adds a new row to a table?",
+              "options": {
+                "A": "ADD ROW TO customers",
+                "B": "UPDATE TABLE customers ADD",
+                "C": "CREATE VALUE IN customers",
+                "D": "INSERT INTO customers"
+              },
+              "answer": "D",
+              "why": "INSERT INTO adds new rows."
+            },
+            {
+              "q": "What happens if UPDATE has no WHERE clause?",
+              "options": {
+                "A": "The change affects every row.",
+                "B": "The database refuses the command.",
+                "C": "The change affects only the first row.",
+                "D": "Nothing happens to the data."
+              },
+              "answer": "A",
+              "why": "Without WHERE, UPDATE changes all rows of the table."
+            },
+            {
+              "q": "What does ROLLBACK do?",
+              "options": {
+                "A": "It deletes the whole table.",
+                "B": "It cancels the changes of the transaction.",
+                "C": "It copies the table to a backup.",
+                "D": "It saves the changes of the transaction."
+              },
+              "answer": "B",
+              "why": "ROLLBACK undoes the changes made in the transaction."
+            },
+            {
+              "q": "What should you do before running a risky DELETE?",
+              "options": {
+                "A": "Delete the backup of the database.",
+                "B": "Remove the WHERE clause completely.",
+                "C": "Ask all users to log in again.",
+                "D": "Run a SELECT with the same filter."
+              },
+              "answer": "D",
+              "why": "A SELECT shows which rows the DELETE would remove."
+            },
+            {
+              "q": "Which statement changes the city of an existing customer?",
+              "options": {
+                "A": "UPDATE customers SET city",
+                "B": "DELETE FROM customers SET city",
+                "C": "CHANGE customers city IS",
+                "D": "INSERT INTO customers ADD city"
+              },
+              "answer": "A",
+              "why": "UPDATE with SET changes existing values."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each statement or command with its purpose.",
+          "pairs": [
+            {
+              "left": "INSERT INTO",
+              "right": "adds a new row"
+            },
+            {
+              "left": "UPDATE",
+              "right": "changes existing data"
+            },
+            {
+              "left": "DELETE FROM",
+              "right": "removes rows from a table"
+            },
+            {
+              "left": "COMMIT",
+              "right": "saves the transaction permanently"
+            },
+            {
+              "left": "ROLLBACK",
+              "right": "cancels the transaction"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statements are true or false.",
+          "items": [
+            {
+              "text": "DELETE FROM customers; without WHERE removes all rows.",
+              "answer": true,
+              "why": "No filter means all rows are affected."
+            },
+            {
+              "text": "INSERT changes rows that already exist.",
+              "answer": false,
+              "why": "INSERT adds new rows; UPDATE changes existing rows."
+            },
+            {
+              "text": "A transaction can be cancelled with ROLLBACK.",
+              "answer": true,
+              "why": "ROLLBACK undoes the changes."
+            },
+            {
+              "text": "SELECT is one of the statements that changes data.",
+              "answer": false,
+              "why": "SELECT only reads data."
+            },
+            {
+              "text": "The VALUES list must match the column list.",
+              "answer": true,
+              "why": "Each value belongs to the column in the same position."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how UPDATE works. It changes data in rows that already exist."
+          },
+          {
+            "phrase": "In my opinion, ... is essential because ...",
+            "example": "In my opinion, a backup is essential because mistakes can happen to anyone."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that a transaction is safe, but the disadvantage is that it can block other users."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend checking the WHERE clause with a SELECT first."
+          }
+        ],
+        "questions": [
+          "Why do even experienced administrators make mistakes with UPDATE and DELETE?",
+          "What are the advantages and disadvantages of deleting old data for good?",
+          "Who should be allowed to change data in a company database, and why?",
+          "What should a team do after someone has deleted the wrong rows?"
+        ]
+      },
+      "ai_followups": [
+        "Can you show me a safe way to run an UPDATE on a production table?",
+        "What is the difference between DELETE and DROP TABLE?",
+        "How does a transaction work with two UPDATE statements?"
+      ],
+      "recap": [
+        "INSERT adds rows, UPDATE changes rows and DELETE removes rows.",
+        "The WHERE clause limits the change to the right rows.",
+        "A transaction groups statements together.",
+        "COMMIT saves the changes and ROLLBACK cancels them."
+      ],
+      "topics": [
+        "INSERT, UPDATE and DELETE"
+      ],
+      "summary_de": "In dieser Lektion lernst du, mit INSERT, UPDATE und DELETE Daten hinzuzufügen, zu ändern und zu löschen. Typische Stolperfalle: Ohne WHERE-Klausel betrifft ein UPDATE oder DELETE alle Zeilen der Tabelle.",
+      "track_tasks": {
+        "FISI": "Explain how to correct a wrong phone number for one customer without changing other rows.",
+        "FIAE": "Describe how a developer can add a new user to a database table."
+      },
+      "related": [
+        {
+          "topic": "INSERT, UPDATE and DELETE",
+          "keywords": "https://docs.google.com/document/d/16SgZe7b_qKzPhbc5qV5k8ysaIxc3GH1MBNwlIRyQJL0/edit",
+          "minilesson": "https://docs.google.com/document/d/1-w-r9beEP-8GjAARAV1E_G6H2tYBEsjpzHCnfzGfr60/edit",
+          "questions": "https://docs.google.com/document/d/1o6HO2k2X619LNV4btS2qHKno0VKPVTxOy3XfKW2yAsw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bd6fc01c3926ac6e92dc"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Creating Tables and Constraints",
+      "title_de": "Tabellen erstellen und Constraints",
+      "minutes": 13,
+      "objectives": [
+        "Students can create a table with CREATE TABLE and suitable data types.",
+        "Students can use constraints such as NOT NULL, UNIQUE, CHECK and DEFAULT.",
+        "Students can explain how a foreign key keeps data consistent."
+      ],
+      "explanation": [
+        "Before you can store data, you must create the table. The statement `CREATE TABLE` defines the table name, the columns and a data type for each column. A data type says what kind of value a column can hold. Common types are `INT` for whole numbers, `VARCHAR(100)` for text up to 100 characters, `DECIMAL(10,2)` for prices and `DATE` for dates.",
+        "Constraints are rules that the database checks for every new or changed row. `NOT NULL` means that a value is required. `UNIQUE` means that no value may appear twice, for example an email address. `DEFAULT` sets a value if nobody gives one. `CHECK (quantity > 0)` allows only values that meet a condition.",
+        "Example: `CREATE TABLE customers (customer_id INT PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(255) UNIQUE, created_on DATE DEFAULT CURRENT_DATE);`. The primary key is also a constraint. It is always unique and never NULL.",
+        "A foreign key constraint links two tables: `FOREIGN KEY (customer_id) REFERENCES customers(customer_id)`. The database then refuses an order for a customer that does not exist. This rule is called referential integrity. It also stops you from deleting a customer who still has orders, unless you define another rule.",
+        "Later, requirements change. `ALTER TABLE customers ADD phone VARCHAR(30);` adds a column. `DROP TABLE` removes a whole table with all its data, so use it with great care. Example: Hannah, a developer, creates the tables for a new web shop. She adds constraints so that bad data never enters the database."
+      ],
+      "key_terms": [
+        {
+          "term": "CREATE TABLE",
+          "de": "CREATE TABLE (Tabelle erstellen)",
+          "definition": "A statement that creates a new table with columns and data types.",
+          "example": "CREATE TABLE products defines the new table."
+        },
+        {
+          "term": "data type",
+          "de": "Datentyp",
+          "definition": "A rule that says what kind of value a column can store.",
+          "example": "The data type DATE is right for a birthday."
+        },
+        {
+          "term": "constraint",
+          "de": "Constraint (Integritätsbedingung)",
+          "definition": "A rule that the database checks whenever data is added or changed.",
+          "example": "A constraint stops empty names in the table."
+        },
+        {
+          "term": "NOT NULL",
+          "de": "NOT NULL (Pflichtfeld)",
+          "definition": "A constraint that does not allow a missing value in a column.",
+          "example": "The column name is NOT NULL, so it cannot stay empty."
+        },
+        {
+          "term": "UNIQUE",
+          "de": "UNIQUE (Eindeutigkeit)",
+          "definition": "A constraint that does not allow the same value twice in a column.",
+          "example": "UNIQUE on email prevents two accounts with one address."
+        },
+        {
+          "term": "CHECK",
+          "de": "CHECK (Prüfbedingung)",
+          "definition": "A constraint that allows only values that meet a condition.",
+          "example": "CHECK (age >= 18) rejects younger values."
+        },
+        {
+          "term": "default value",
+          "de": "Standardwert",
+          "definition": "A value that the database uses when no value is given.",
+          "example": "The default value of the status column is 'new'."
+        },
+        {
+          "term": "referential integrity",
+          "de": "referentielle Integrität",
+          "definition": "The rule that a foreign key must point to an existing row.",
+          "example": "Referential integrity prevents orders without a customer."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a new table",
+          "de": "eine neue Tabelle erstellen"
+        },
+        {
+          "en": "choose a suitable data type",
+          "de": "einen passenden Datentyp wählen"
+        },
+        {
+          "en": "define a primary key",
+          "de": "einen Primärschlüssel definieren"
+        },
+        {
+          "en": "make a column required",
+          "de": "eine Spalte zum Pflichtfeld machen"
+        },
+        {
+          "en": "reject duplicate email addresses",
+          "de": "doppelte E-Mail-Adressen ablehnen"
+        },
+        {
+          "en": "set a default value",
+          "de": "einen Standardwert festlegen"
+        },
+        {
+          "en": "add a foreign key constraint",
+          "de": "eine Fremdschlüsselbeziehung ergänzen"
+        },
+        {
+          "en": "add a column later",
+          "de": "später eine Spalte hinzufügen"
+        },
+        {
+          "en": "drop a table permanently",
+          "de": "eine Tabelle endgültig löschen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Hannah, a developer, and her team lead Oskar plan the tables for a new web shop.",
+        "lines": [
+          {
+            "speaker": "Hannah",
+            "en": "Oskar, I am creating the table for customers. Which data type should I use for the email?",
+            "de": "Oskar, ich erstelle die Tabelle für Kunden. Welchen Datentyp soll ich für die E-Mail nehmen?"
+          },
+          {
+            "speaker": "Oskar",
+            "en": "Use VARCHAR(255). And add UNIQUE, because one address must belong to one customer.",
+            "de": "Nehmen Sie VARCHAR(255). Und ergänzen Sie UNIQUE, denn eine Adresse darf nur zu einem Kunden gehören."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "Should the name be NOT NULL?",
+            "de": "Soll der Name NOT NULL sein?"
+          },
+          {
+            "speaker": "Oskar",
+            "en": "Yes. Without a name, the support team cannot find the customer.",
+            "de": "Ja. Ohne Namen kann das Support-Team den Kunden nicht finden."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "For the orders table I want a foreign key to customers.",
+            "de": "Für die Tabelle orders möchte ich einen Fremdschlüssel auf customers."
+          },
+          {
+            "speaker": "Oskar",
+            "en": "Good. Then the database refuses orders for customers that do not exist.",
+            "de": "Gut. Dann lehnt die Datenbank Bestellungen für nicht vorhandene Kunden ab."
+          },
+          {
+            "speaker": "Hannah",
+            "en": "What about a rule that the quantity must be positive?",
+            "de": "Und eine Regel, dass die Menge positiv sein muss?"
+          },
+          {
+            "speaker": "Oskar",
+            "en": "Add CHECK (quantity > 0). And never test DROP TABLE on the live database.",
+            "de": "Ergänzen Sie CHECK (quantity > 0). Und testen Sie DROP TABLE niemals in der Live-Datenbank."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The email column must not be empty, so I make it obligatory.",
+          "right": "The email column must not be empty, so I make it required.",
+          "note_de": "„obligatory“ ist ein falscher Freund von „obligatorisch“ und klingt im IT-Kontext ungewöhnlich. Üblich ist required oder mandatory."
+        },
+        {
+          "wrong": "I want to create a new column in the table with CREATE.",
+          "right": "I want to add a new column to the table.",
+          "note_de": "Mit „create“ erzeugt man Objekte wie Tabellen. Spalten „fügt man hinzu“: add a column to a table, nicht in a table."
+        },
+        {
+          "wrong": "The constraint controls that the value is positive.",
+          "right": "The constraint checks that the value is positive.",
+          "note_de": "\"Control\" ist ein falscher Freund von \"kontrollieren\". Im Sinne von \"prüfen\" sagt man \"check\"; \"control\" heißt eher \"steuern\"."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which data type is best for a whole number such as the quantity?",
+              "options": {
+                "A": "a date column with a time",
+                "B": "a column for whole numbers",
+                "C": "a column for long text only",
+                "D": "a text column with quotes"
+              },
+              "answer": "B",
+              "why": "INT stores whole numbers, so a number column fits."
+            },
+            {
+              "q": "What does a UNIQUE constraint on a column prevent?",
+              "options": {
+                "A": "deleting rows from the table",
+                "B": "empty values in that column",
+                "C": "the same value in two rows",
+                "D": "changes to the table name"
+              },
+              "answer": "C",
+              "why": "UNIQUE stops duplicate values."
+            },
+            {
+              "q": "What does NOT NULL mean for a column?",
+              "options": {
+                "A": "The value must be present.",
+                "B": "The value must be a number.",
+                "C": "The value must be unique.",
+                "D": "The value must be copied."
+              },
+              "answer": "A",
+              "why": "NOT NULL makes a value required."
+            },
+            {
+              "q": "What does referential integrity ensure?",
+              "options": {
+                "A": "All text is written in capital letters.",
+                "B": "A foreign key points to an existing row.",
+                "C": "Every column has the same data type.",
+                "D": "Every table has at least ten rows."
+              },
+              "answer": "B",
+              "why": "The database refuses foreign key values without a matching primary key."
+            },
+            {
+              "q": "Which statement adds a new column to an existing table?",
+              "options": {
+                "A": "UPDATE TABLE ... ADD ...",
+                "B": "CREATE COLUMN ... IN ...",
+                "C": "ALTER TABLE ... ADD ...",
+                "D": "CHANGE TABLE ... NEW ..."
+              },
+              "answer": "C",
+              "why": "ALTER TABLE changes the structure of a table."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with the words from the bank.",
+          "bank": [
+            "CREATE",
+            "data",
+            "constraint",
+            "default",
+            "integrity",
+            "backup",
+            "server"
+          ],
+          "items": [
+            {
+              "text": "The statement ___ TABLE creates a new table.",
+              "answer": "CREATE"
+            },
+            {
+              "text": "A ___ type says what kind of value a column holds.",
+              "answer": "data"
+            },
+            {
+              "text": "A ___ is a rule that the database checks for every row.",
+              "answer": "constraint"
+            },
+            {
+              "text": "A ___ value is used if nobody enters a value.",
+              "answer": "default"
+            },
+            {
+              "text": "A foreign key keeps the ___ of the data.",
+              "answer": "integrity"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "List the columns and decide on the data types.",
+            "Add the constraints, for example NOT NULL and UNIQUE.",
+            "Define the primary key.",
+            "Run the CREATE TABLE statement.",
+            "Test the table with a few INSERT statements."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how a constraint works. The database checks the rule for every new row."
+          },
+          {
+            "phrase": "In my opinion, ... is a good idea because ...",
+            "example": "In my opinion, NOT NULL is a good idea because required data is never missing."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that constraints protect the data, but the disadvantage is that they make imports stricter."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend choosing the data types carefully before the first insert."
+          }
+        ],
+        "questions": [
+          "Should the database or the application check the data, or both? Why?",
+          "What are the advantages and disadvantages of many constraints on a table?",
+          "Which columns of a customer table must always be required, and why?",
+          "How could a team change a table safely when the shop is already running?"
+        ]
+      },
+      "ai_followups": [
+        "Can you write a CREATE TABLE example for a products table with constraints?",
+        "What is the difference between UNIQUE and PRIMARY KEY?",
+        "What happens when I delete a customer who has orders?"
+      ],
+      "recap": [
+        "CREATE TABLE defines columns and data types.",
+        "Constraints are rules such as NOT NULL, UNIQUE, CHECK and DEFAULT.",
+        "A foreign key keeps related tables consistent.",
+        "ALTER TABLE changes a table and DROP TABLE deletes it."
+      ],
+      "topics": [
+        "Creating Tables and Constraints"
+      ],
+      "summary_de": "In dieser Lektion lernst du, mit CREATE TABLE Tabellen anzulegen und mit Constraints wie NOT NULL, UNIQUE und CHECK die Datenqualität zu schützen. Typische Stolperfalle: DROP TABLE löscht die gesamte Tabelle samt Daten, nicht nur den Inhalt.",
+      "track_tasks": {
+        "FISI": "Explain which constraints a customer table needs to prevent wrong data.",
+        "FIAE": "Describe how a developer defines a foreign key between orders and customers."
+      },
+      "related": [
+        {
+          "topic": "Creating Tables and Constraints",
+          "keywords": "https://docs.google.com/document/d/1Ij2bCjl7kEHZ6dlt6pL_A_V-Ys7AMMEORP0JGqjcNF0/edit",
+          "minilesson": "https://docs.google.com/document/d/1OB8UOiPCUscG7F33d2bvllI7fQ_vo78c3Xm_RsqW_jA/edit",
+          "questions": "https://docs.google.com/document/d/10ncmsSwbKDJUIple3_ejICqJg8ehphvl0IM9tVt4tmI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bd9562d62f85b829f165"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Normalization",
+      "title_de": "Normalisierung",
+      "minutes": 14,
+      "objectives": [
+        "Students can explain why redundancy in a database causes problems.",
+        "Students can describe the first, second and third normal form with an example.",
+        "Students can recommend a table design and report it clearly to a colleague."
+      ],
+      "explanation": [
+        "Imagine one big table with all orders. In every row, the customer name, address and phone number are repeated. This repetition is called redundancy. It wastes space and causes errors. If a customer moves, you must change many rows. If you forget one, the data is inconsistent. Such problems are called anomalies.",
+        "Normalization is a method to remove redundancy. You split a big table into smaller tables and connect them with keys. The result is a clean design. There are several normal forms. In practice, the first three are the most important.",
+        "First normal form (1NF): each field holds one single value, called an atomic value. A field such as 'laptop, mouse, monitor' breaks this rule. Also avoid repeating columns like product1 and product2. Instead, create one row for each product.",
+        "Second normal form (2NF): the table is in 1NF, and every non-key column depends on the whole primary key. This matters when the key has two columns, for example order_id and product_id. The product name depends only on product_id, so it belongs in a products table. Third normal form (3NF): the table is in 2NF, and no non-key column depends on another non-key column. For example, if the postal code determines the city, store the city in a separate table.",
+        "Sometimes designers accept some redundancy to make reports faster. This is called denormalization. Example: Mara, a database designer, reviews a spreadsheet of orders. She splits it into customers, orders, products and order items, and connects them with foreign keys. Now every fact is stored only once."
+      ],
+      "key_terms": [
+        {
+          "term": "normalization",
+          "de": "Normalisierung",
+          "definition": "The process of organizing tables to remove redundancy.",
+          "example": "Normalization splits one big table into smaller ones."
+        },
+        {
+          "term": "redundancy",
+          "de": "Redundanz",
+          "definition": "The same data stored more than once.",
+          "example": "Redundancy appears when the address is copied into every order."
+        },
+        {
+          "term": "anomaly",
+          "de": "Anomalie",
+          "definition": "An error that happens when you change, add or delete redundant data.",
+          "example": "An update anomaly happens if only one copy of the address changes."
+        },
+        {
+          "term": "atomic value",
+          "de": "atomarer Wert",
+          "definition": "A value that cannot be split into smaller useful parts.",
+          "example": "A phone number in its own field is an atomic value."
+        },
+        {
+          "term": "first normal form",
+          "de": "erste Normalform (1NF)",
+          "definition": "A table design with atomic values and no repeating columns.",
+          "example": "A table in first normal form has one value in each field."
+        },
+        {
+          "term": "second normal form",
+          "de": "zweite Normalform (2NF)",
+          "definition": "A design in 1NF where each non-key column depends on the whole key.",
+          "example": "Second normal form removes partial dependencies."
+        },
+        {
+          "term": "third normal form",
+          "de": "dritte Normalform (3NF)",
+          "definition": "A design in 2NF where non-key columns do not depend on each other.",
+          "example": "Third normal form moves the city into its own table."
+        },
+        {
+          "term": "denormalization",
+          "de": "Denormalisierung",
+          "definition": "Adding some redundancy on purpose to speed up queries.",
+          "example": "Denormalization can make a report run faster."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "remove redundant data",
+          "de": "redundante Daten entfernen"
+        },
+        {
+          "en": "split a large table",
+          "de": "eine große Tabelle aufteilen"
+        },
+        {
+          "en": "avoid update anomalies",
+          "de": "Änderungsanomalien vermeiden"
+        },
+        {
+          "en": "store each fact once",
+          "de": "jede Information nur einmal speichern"
+        },
+        {
+          "en": "reach third normal form",
+          "de": "die dritte Normalform erreichen"
+        },
+        {
+          "en": "put one value per field",
+          "de": "einen Wert pro Feld speichern"
+        },
+        {
+          "en": "create a separate table",
+          "de": "eine separate Tabelle anlegen"
+        },
+        {
+          "en": "connect tables with keys",
+          "de": "Tabellen über Schlüssel verbinden"
+        },
+        {
+          "en": "review the table design",
+          "de": "den Tabellenentwurf überprüfen"
+        }
+      ],
+      "dialogue": {
+        "setting": "Mara, a database designer, explains to the project manager Daniel why the order table needs a new design.",
+        "lines": [
+          {
+            "speaker": "Daniel",
+            "en": "Mara, why do we need a new design? The old order table works.",
+            "de": "Mara, warum brauchen wir einen neuen Entwurf? Die alte Bestelltabelle funktioniert."
+          },
+          {
+            "speaker": "Mara",
+            "en": "It works, but it repeats the customer address in every order row.",
+            "de": "Sie funktioniert, wiederholt aber die Kundenadresse in jeder Bestellzeile."
+          },
+          {
+            "speaker": "Daniel",
+            "en": "What is the problem with that?",
+            "de": "Was ist daran das Problem?"
+          },
+          {
+            "speaker": "Mara",
+            "en": "If a customer moves, we must change many rows. If we miss one, the data is inconsistent.",
+            "de": "Wenn ein Kunde umzieht, müssen wir viele Zeilen ändern. Übersehen wir eine, sind die Daten inkonsistent."
+          },
+          {
+            "speaker": "Daniel",
+            "en": "And how does normalization help?",
+            "de": "Und wie hilft die Normalisierung?"
+          },
+          {
+            "speaker": "Mara",
+            "en": "We split the table into customers, orders and products. Each fact is stored only once.",
+            "de": "Wir teilen die Tabelle in Kunden, Bestellungen und Produkte. Jede Information wird nur einmal gespeichert."
+          },
+          {
+            "speaker": "Daniel",
+            "en": "Will the reports become slower because of the joins?",
+            "de": "Werden die Berichte durch die Joins langsamer?"
+          },
+          {
+            "speaker": "Mara",
+            "en": "Only slightly. I recommend the new design. For very large reports we can still add a denormalized copy later.",
+            "de": "Nur geringfügig. Ich empfehle den neuen Entwurf. Für sehr große Berichte können wir später noch eine denormalisierte Kopie ergänzen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The normalization make the data more consistent.",
+          "right": "The normalization makes the data more consistent.",
+          "note_de": "Bei der dritten Person Singular braucht das Verb ein -s (\"makes\")."
+        },
+        {
+          "wrong": "We have the same data double in the table.",
+          "right": "We have the same data twice in the table.",
+          "note_de": "\"Double\" bedeutet \"doppelt so groß\". Für \"zweimal vorhanden\" sagt man \"twice\" oder \"duplicated\"."
+        },
+        {
+          "wrong": "I will make a recommendation for you the new design.",
+          "right": "I will recommend the new design to you.",
+          "note_de": "Das Verb \"recommend\" wird mit \"to\" und der Person verbunden; \"I recommend you ...\" mit zwei Objekten ist falsch."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is redundancy in a database?",
+              "options": {
+                "A": "a table without any primary key",
+                "B": "a very fast query on a big table",
+                "C": "a backup on a second server",
+                "D": "the same data stored many times"
+              },
+              "answer": "D",
+              "why": "Redundancy means repeated data, which can lead to errors."
+            },
+            {
+              "q": "Which design breaks the first normal form?",
+              "options": {
+                "A": "a table with a primary key",
+                "B": "a field with many phone numbers",
+                "C": "a foreign key to another table",
+                "D": "a separate column for each order"
+              },
+              "answer": "B",
+              "why": "1NF requires one atomic value in each field."
+            },
+            {
+              "q": "What does second normal form add to first normal form?",
+              "options": {
+                "A": "Every column must be unique.",
+                "B": "Each text field must be short.",
+                "C": "Non-key columns depend on the whole key.",
+                "D": "Each table needs a foreign key."
+              },
+              "answer": "C",
+              "why": "In 2NF, non-key columns must not depend on only part of a composite key."
+            },
+            {
+              "q": "What does third normal form remove?",
+              "options": {
+                "A": "keys that connect the tables",
+                "B": "tables that have no rows",
+                "C": "columns that contain text values",
+                "D": "links between non-key columns"
+              },
+              "answer": "D",
+              "why": "3NF stops non-key columns from depending on other non-key columns."
+            },
+            {
+              "q": "Why do some teams use denormalization?",
+              "options": {
+                "A": "to make some reports run faster",
+                "B": "to avoid writing any constraints",
+                "C": "to protect the data from users",
+                "D": "to delete old rows automatically"
+              },
+              "answer": "A",
+              "why": "Some redundancy can reduce the number of joins and speed up reports."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if the statements are true or false.",
+          "items": [
+            {
+              "text": "Normalization removes redundancy by splitting tables.",
+              "answer": true,
+              "why": "Smaller tables are connected by keys."
+            },
+            {
+              "text": "An update anomaly can happen when the same address is stored in many rows.",
+              "answer": true,
+              "why": "One row may be changed and the others forgotten."
+            },
+            {
+              "text": "A field with a list of products is an atomic value.",
+              "answer": false,
+              "why": "A list contains several values, so it is not atomic."
+            },
+            {
+              "text": "Third normal form allows non-key columns to depend on each other.",
+              "answer": false,
+              "why": "3NF removes such dependencies."
+            },
+            {
+              "text": "Denormalization is always better than normalization.",
+              "answer": false,
+              "why": "It is a trade-off and used only when speed is a problem."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps in the correct order.",
+          "steps_in_order": [
+            "Collect all the data in one table.",
+            "Make each field atomic (first normal form).",
+            "Remove partial dependencies (second normal form).",
+            "Remove dependencies between non-key columns (third normal form).",
+            "Connect the new tables with foreign keys."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Let me explain how it works.",
+            "example": "Let me explain how normalization works. We split data so that each fact is stored once."
+          },
+          {
+            "phrase": "In my opinion, ... is worth it because ...",
+            "example": "In my opinion, normalization is worth it because the data stays consistent."
+          },
+          {
+            "phrase": "The advantage is that ..., but the disadvantage is ...",
+            "example": "The advantage is that there is less redundancy, but the disadvantage is that queries need more joins."
+          },
+          {
+            "phrase": "I would recommend ...",
+            "example": "I would recommend the third normal form for most business databases."
+          }
+        ],
+        "questions": [
+          "Is a perfectly normalized database always the best solution? Why or why not?",
+          "What are the advantages and disadvantages of splitting one table into many?",
+          "How would someone explain redundancy to a manager without technical knowledge?",
+          "Which signs in a spreadsheet show that the data needs a better structure?"
+        ]
+      },
+      "ai_followups": [
+        "Can you walk me through 1NF, 2NF and 3NF with one example table?",
+        "What is a functional dependency in simple words?",
+        "When is denormalization a good idea?"
+      ],
+      "recap": [
+        "Redundancy causes anomalies and wastes space.",
+        "Normalization splits tables and connects them with keys.",
+        "1NF, 2NF and 3NF are the most important normal forms.",
+        "Denormalization is a trade-off for speed."
+      ],
+      "topics": [
+        "Normalization"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie die ersten drei Normalformen Redundanz und Anomalien vermeiden. Typische Stolperfalle: Die zweite Normalform betrifft nur Tabellen mit zusammengesetztem Schlüssel, die dritte betrifft Abhängigkeiten zwischen Nicht-Schlüsselspalten.",
+      "track_tasks": {
+        "FISI": "Report to your team lead which tables you would create from one large order table and why.",
+        "FIAE": "Recommend a table design for a developer who stores user addresses and explain the reason in two minutes."
+      },
+      "related": [
+        {
+          "topic": "Normalization",
+          "keywords": "https://docs.google.com/document/d/1fkty1935uqMEaD32cWR2fd4j2CuTCWtihRLRT1qsls4/edit",
+          "minilesson": "https://docs.google.com/document/d/1zLTDX1hSHmjZKmNybn7e1GqqHcj6ZUiSd8lwjORMl-I/edit",
+          "questions": "https://docs.google.com/document/d/1galyNFR0w1nTmAdRFGTVCLrU2UXm59SXRY4HjLgyUeU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07bdbcbb6d6ca5fe3a43fe"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which key links an order to a customer in another table?",
+      "options": {
+        "A": "a check rule for the whole order total",
+        "B": "a unique index on the order date",
+        "C": "a foreign key in the orders table",
+        "D": "a default value for the customer"
+      },
+      "answer": "C",
+      "why": "A foreign key points to the primary key of the other table."
+    },
+    {
+      "q": "Which query returns each city only once?",
+      "options": {
+        "A": "SELECT city FROM customers ORDER BY city;",
+        "B": "SELECT UNIQUE city FROM customers;",
+        "C": "SELECT city FROM customers LIMIT 1;",
+        "D": "SELECT DISTINCT city FROM customers;"
+      },
+      "answer": "D",
+      "why": "DISTINCT removes duplicate values from the result."
+    },
+    {
+      "q": "How do you correctly find rows with a missing phone number?",
+      "options": {
+        "A": "WHERE phone IS NULL",
+        "B": "WHERE phone = NULL",
+        "C": "WHERE phone = 0",
+        "D": "WHERE phone IS EMPTY"
+      },
+      "answer": "A",
+      "why": "NULL must be tested with IS NULL."
+    },
+    {
+      "q": "What does a LEFT JOIN do with customers who have no orders?",
+      "options": {
+        "A": "It shows an error message for each.",
+        "B": "It keeps them with NULL values.",
+        "C": "It copies them into the orders table.",
+        "D": "It removes them from the result."
+      },
+      "answer": "B",
+      "why": "A LEFT JOIN keeps all rows of the left table."
+    },
+    {
+      "q": "Which clause filters groups after the calculation?",
+      "options": {
+        "A": "the ORDER BY clause",
+        "B": "the DISTINCT keyword",
+        "C": "the WHERE clause",
+        "D": "the HAVING clause"
+      },
+      "answer": "D",
+      "why": "HAVING filters groups; WHERE filters rows before grouping."
+    },
+    {
+      "q": "What is the danger of DELETE FROM customers; without WHERE?",
+      "options": {
+        "A": "Every row in the table is removed.",
+        "B": "The database creates a second table.",
+        "C": "The statement is refused by every system.",
+        "D": "Only the first row is removed."
+      },
+      "answer": "A",
+      "why": "Without a filter, DELETE affects all rows."
+    },
+    {
+      "q": "Which command cancels the changes of an open transaction?",
+      "options": {
+        "A": "INSERT",
+        "B": "ROLLBACK",
+        "C": "COMMIT",
+        "D": "SAVEPOINT"
+      },
+      "answer": "B",
+      "why": "ROLLBACK undoes the changes; COMMIT saves them."
+    },
+    {
+      "q": "Which constraint makes a value in a column required?",
+      "options": {
+        "A": "a UNIQUE constraint on the column",
+        "B": "a CHECK constraint on the column",
+        "C": "a NOT NULL rule on the column",
+        "D": "a DEFAULT value for the column"
+      },
+      "answer": "C",
+      "why": "NOT NULL does not allow a missing value."
+    },
+    {
+      "q": "Why does a team normalize a database?",
+      "options": {
+        "A": "to reduce redundant data",
+        "B": "to remove all foreign keys",
+        "C": "to avoid using SQL in reports",
+        "D": "to make every table much larger"
+      },
+      "answer": "A",
+      "why": "Normalization stores each fact once and avoids update problems."
+    },
+    {
+      "q": "Which statement about COUNT(*) is correct?",
+      "options": {
+        "A": "It returns the largest value.",
+        "B": "It counts every row of the result.",
+        "C": "It ignores all rows with NULL.",
+        "D": "It adds up all the numbers of a column."
+      },
+      "answer": "B",
+      "why": "COUNT(*) counts all rows, including rows with NULL values."
+    }
+  ],
+  "final_task": {
+    "title": "Explain a database design to a colleague",
+    "situation": "A new colleague must store customers and orders for a small web shop. In two minutes, explain how to design the tables and how to get a report of the orders for each customer.",
+    "points": [
+      "Say which tables you need and name the primary keys.",
+      "Explain how a foreign key connects orders and customers.",
+      "Describe a SELECT query with a join and a WHERE clause.",
+      "Name two constraints that protect the data and say why.",
+      "Give one safety tip for UPDATE or DELETE."
+    ],
+    "starters": [
+      "First, I would create the tables ...",
+      "The tables are connected by ...",
+      "To get the report, you can write a query that ...",
+      "Before changing data, it is important to ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "relational database",
+      "de": "relationale Datenbank"
+    },
+    {
+      "term": "table",
+      "de": "Tabelle"
+    },
+    {
+      "term": "row (record)",
+      "de": "Zeile (Datensatz)"
+    },
+    {
+      "term": "column",
+      "de": "Spalte"
+    },
+    {
+      "term": "primary key",
+      "de": "Primärschlüssel"
+    },
+    {
+      "term": "foreign key",
+      "de": "Fremdschlüssel"
+    },
+    {
+      "term": "schema",
+      "de": "Schema"
+    },
+    {
+      "term": "query",
+      "de": "Abfrage"
+    },
+    {
+      "term": "result set",
+      "de": "Ergebnismenge"
+    },
+    {
+      "term": "alias",
+      "de": "Alias"
+    },
+    {
+      "term": "WHERE clause",
+      "de": "WHERE-Klausel"
+    },
+    {
+      "term": "NULL",
+      "de": "NULL (fehlender Wert)"
+    },
+    {
+      "term": "ORDER BY",
+      "de": "ORDER BY (Sortierung)"
+    },
+    {
+      "term": "join",
+      "de": "Join (Verknüpfung)"
+    },
+    {
+      "term": "INNER JOIN",
+      "de": "INNER JOIN"
+    },
+    {
+      "term": "LEFT JOIN",
+      "de": "LEFT JOIN"
+    },
+    {
+      "term": "aggregate function",
+      "de": "Aggregatfunktion"
+    },
+    {
+      "term": "GROUP BY",
+      "de": "GROUP BY (Gruppierung)"
+    },
+    {
+      "term": "HAVING",
+      "de": "HAVING (Gruppenfilter)"
+    },
+    {
+      "term": "INSERT INTO",
+      "de": "INSERT INTO (Datensatz einfügen)"
+    },
+    {
+      "term": "UPDATE",
+      "de": "UPDATE (Datensatz ändern)"
+    },
+    {
+      "term": "DELETE",
+      "de": "DELETE (Datensatz löschen)"
+    },
+    {
+      "term": "transaction",
+      "de": "Transaktion"
+    },
+    {
+      "term": "constraint",
+      "de": "Constraint (Integritätsbedingung)"
+    },
+    {
+      "term": "data type",
+      "de": "Datentyp"
+    },
+    {
+      "term": "referential integrity",
+      "de": "referentielle Integrität"
+    },
+    {
+      "term": "normalization",
+      "de": "Normalisierung"
+    },
+    {
+      "term": "redundancy",
+      "de": "Redundanz"
+    },
+    {
+      "term": "third normal form",
+      "de": "dritte Normalform (3NF)"
+    }
+  ],
+  "links": [
+    {
+      "title": "PostgreSQL Documentation",
+      "url": "https://www.postgresql.org/docs/",
+      "note": "Official documentation with a SQL tutorial and a full SQL reference."
+    },
+    {
+      "title": "MySQL Documentation",
+      "url": "https://dev.mysql.com/doc/",
+      "note": "Official MySQL manuals with examples for SELECT, JOIN and constraints."
+    },
+    {
+      "title": "Microsoft Learn: SQL",
+      "url": "https://learn.microsoft.com/en-us/sql/",
+      "note": "Free learning paths and reference for SQL Server and T-SQL."
+    }
+  ],
+  "next_topics": [
+    "Database indexes and query performance",
+    "Views and stored procedures",
+    "NoSQL databases compared with relational databases"
+  ]
+}

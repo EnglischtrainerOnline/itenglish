@@ -1,0 +1,3067 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "zq-az",
+  "topic": "Microsoft Azure Fundamentals",
+  "topic_de": "Microsoft Azure Grundlagen",
+  "lernfeld": "ZQ-AZ",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course introduces Microsoft Azure for beginners. You learn how identities, storage, virtual machines, networks, web apps, backups, access rights and costs work together in the cloud. Every lesson uses realistic workplace situations and builds the vocabulary you need to explain Azure in English.",
+    "goals": [
+      "Explain the basic services and terms of Microsoft Azure in simple English.",
+      "Describe how to organize, secure, back up and monitor cloud resources.",
+      "Report and recommend cost-saving measures to colleagues and managers."
+    ],
+    "minutes": 101
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Azure Identities and Governance",
+      "title_de": "Azure-Identitäten und Governance",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what Microsoft Azure is and why companies use cloud services.",
+        "Students can describe tenant, subscription and resource group and how they are connected.",
+        "Students can name three tools that help a company control its Azure environment."
+      ],
+      "explanation": [
+        "Microsoft Azure is a cloud platform. Companies rent servers, storage and other services over the internet and pay only for what they use. This is called cloud computing. A company does not have to buy and maintain its own hardware first.",
+        "Before anyone can use Azure, the company needs an identity system. Microsoft Entra ID (formerly Azure Active Directory) stores user accounts and groups. When an employee signs in, Entra ID checks the password and can also ask for multi-factor authentication. The company account in Entra ID is called a tenant.",
+        "Azure resources are organized in layers. A subscription is the billing and access container for resources. Inside a subscription, a resource group holds related resources, for example the virtual machine, the disk and the network of one project. Several subscriptions can be grouped in a management group.",
+        "Governance means rules that keep the environment safe, tidy and affordable. Azure Policy checks resources against rules, for example 'only create resources in West Europe'. A resource lock stops people from deleting or changing an important resource by accident.",
+        "Example: Lena is a system administrator at a small company. She creates one resource group for each project, adds the tag 'Department' to every resource and sets a delete lock on the production database. Now a colleague cannot remove it by mistake."
+      ],
+      "key_terms": [
+        {
+          "term": "Microsoft Azure",
+          "de": "Microsoft Azure (Cloud-Plattform von Microsoft)",
+          "definition": "Microsoft's cloud platform with services for computing, storage, networking and more.",
+          "example": "Our company runs its web shop on Microsoft Azure."
+        },
+        {
+          "term": "Microsoft Entra ID",
+          "de": "Microsoft Entra ID (Identitätsdienst)",
+          "definition": "The Azure service that manages user accounts, groups and sign-ins.",
+          "example": "The help desk resets passwords in Microsoft Entra ID."
+        },
+        {
+          "term": "tenant",
+          "de": "Mandant / Tenant",
+          "definition": "A dedicated Entra ID instance that represents one organization.",
+          "example": "Each company has its own tenant with its own users."
+        },
+        {
+          "term": "subscription",
+          "de": "Abonnement",
+          "definition": "A container for Azure resources that is linked to one bill.",
+          "example": "The test environment has its own subscription."
+        },
+        {
+          "term": "resource group",
+          "de": "Ressourcengruppe",
+          "definition": "A logical container that holds related Azure resources.",
+          "example": "We delete the whole resource group when the project ends."
+        },
+        {
+          "term": "management group",
+          "de": "Verwaltungsgruppe",
+          "definition": "A container above subscriptions that applies rules to many subscriptions at once.",
+          "example": "A management group applies the same rules to all subscriptions."
+        },
+        {
+          "term": "Azure Policy",
+          "de": "Azure Policy (Richtlinie)",
+          "definition": "A service that checks resources against company rules and shows which ones do not follow them.",
+          "example": "Azure Policy shows that three storage accounts are not encrypted correctly."
+        },
+        {
+          "term": "resource lock",
+          "de": "Ressourcensperre",
+          "definition": "A setting that prevents a resource from being deleted or changed.",
+          "example": "The administrator put a resource lock on the production database."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "sign in to the portal",
+          "de": "sich am Portal anmelden"
+        },
+        {
+          "en": "create a user account",
+          "de": "ein Benutzerkonto erstellen"
+        },
+        {
+          "en": "enable multi-factor authentication",
+          "de": "die Multi-Faktor-Authentifizierung aktivieren"
+        },
+        {
+          "en": "organize resources in groups",
+          "de": "Ressourcen in Gruppen organisieren"
+        },
+        {
+          "en": "apply a company policy",
+          "de": "eine Unternehmensrichtlinie anwenden"
+        },
+        {
+          "en": "add a delete lock",
+          "de": "eine Löschsperre hinzufügen"
+        },
+        {
+          "en": "assign tags to resources",
+          "de": "Ressourcen mit Tags versehen"
+        },
+        {
+          "en": "check policy compliance",
+          "de": "die Richtlinienkonformität prüfen"
+        },
+        {
+          "en": "manage cloud subscriptions",
+          "de": "Cloud-Abonnements verwalten"
+        },
+        {
+          "en": "pay as you go",
+          "de": "nach Verbrauch bezahlen"
+        }
+      ],
+      "dialogue": {
+        "setting": "A new employee asks the administrator how Azure is organized.",
+        "lines": [
+          {
+            "speaker": "Mia",
+            "en": "Where can I find our test servers in Azure?",
+            "de": "Wo finde ich unsere Testserver in Azure?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "They are in the resource group 'rg-test' inside the test subscription.",
+            "de": "Sie befinden sich in der Ressourcengruppe „rg-test“ im Test-Abonnement."
+          },
+          {
+            "speaker": "Mia",
+            "en": "Why do we use separate subscriptions?",
+            "de": "Warum verwenden wir getrennte Abonnements?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "So we can see the costs and set the access rights for each environment separately.",
+            "de": "Damit wir die Kosten sehen und die Zugriffsrechte für jede Umgebung getrennt festlegen können."
+          },
+          {
+            "speaker": "Mia",
+            "en": "Can I delete the old database there?",
+            "de": "Kann ich dort die alte Datenbank löschen?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "No, it has a delete lock. Please ask me first.",
+            "de": "Nein, sie hat eine Löschsperre. Bitte fragen Sie mich zuerst."
+          },
+          {
+            "speaker": "Mia",
+            "en": "I see. And who checks the rules for all resources?",
+            "de": "Verstehe. Und wer prüft die Regeln für alle Ressourcen?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Azure Policy does that automatically and shows us any problems.",
+            "de": "Das macht Azure Policy automatisch und zeigt uns eventuelle Probleme an."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We have a lot of subscribtions in Azure.",
+          "right": "We have a lot of subscriptions in Azure.",
+          "note_de": "Das englische Wort „subscription“ wird mit „-ption“ geschrieben, nicht „subscribtion“."
+        },
+        {
+          "wrong": "The administrator controls the policy compliance with a script.",
+          "right": "The administrator checks the policy compliance with a script.",
+          "note_de": "„control“ bedeutet meist „steuern“; „kontrollieren/prüfen“ heißt „check“."
+        },
+        {
+          "wrong": "Azure is a firm of Microsoft.",
+          "right": "Azure is a cloud platform of Microsoft.",
+          "note_de": "„Firma“ heißt „company“; „firm“ klingt nach Kanzlei. Azure ist ein Dienst, keine Firma."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is Microsoft Entra ID used for?",
+              "options": {
+                "A": "Managing user accounts",
+                "B": "Storing large files in the cloud",
+                "C": "Monitoring the network traffic",
+                "D": "Calculating the monthly costs"
+              },
+              "answer": "A",
+              "why": "Entra ID is the identity service of Azure."
+            },
+            {
+              "q": "What does a resource group contain?",
+              "options": {
+                "A": "Only the users of one team",
+                "B": "The invoices of all customers",
+                "C": "Resources that belong together",
+                "D": "The passwords and keys of a tenant"
+              },
+              "answer": "C",
+              "why": "A resource group is a logical container for related resources."
+            },
+            {
+              "q": "Which tool stops accidental deletion of a database?",
+              "options": {
+                "A": "A tag with the project name",
+                "B": "A new subscription for it",
+                "C": "A user group in Entra ID",
+                "D": "A resource lock"
+              },
+              "answer": "D",
+              "why": "A delete lock prevents deletion until it is removed."
+            },
+            {
+              "q": "What does Azure Policy do?",
+              "options": {
+                "A": "It creates the daily backups",
+                "B": "It checks resources against rules",
+                "C": "It sends invoices to customers",
+                "D": "It installs updates on laptops and servers"
+              },
+              "answer": "B",
+              "why": "Policy evaluates resources and shows non-compliant ones."
+            },
+            {
+              "q": "What is a tenant?",
+              "options": {
+                "A": "The Entra ID instance of one organization",
+                "B": "A server in a Microsoft data center",
+                "C": "A type of virtual hard disk",
+                "D": "The monthly Azure bill"
+              },
+              "answer": "A",
+              "why": "A tenant represents one organization in Entra ID."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "subscription",
+            "tenant",
+            "policy",
+            "lock",
+            "management group",
+            "tag",
+            "portal"
+          ],
+          "items": [
+            {
+              "text": "A company account in Entra ID is called a ___.",
+              "answer": "tenant"
+            },
+            {
+              "text": "Each ___ is linked to one bill.",
+              "answer": "subscription"
+            },
+            {
+              "text": "A ___ can group several subscriptions.",
+              "answer": "management group"
+            },
+            {
+              "text": "A delete ___ protects a resource from accidents.",
+              "answer": "lock"
+            },
+            {
+              "text": "Azure ___ checks if resources follow company rules.",
+              "answer": "policy"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "A subscription can contain several resource groups.",
+              "answer": true,
+              "why": "One subscription holds many resource groups."
+            },
+            {
+              "text": "Cloud customers must buy their own servers first.",
+              "answer": false,
+              "why": "The provider owns the hardware; customers rent services."
+            },
+            {
+              "text": "Entra ID can ask for multi-factor authentication.",
+              "answer": true,
+              "why": "MFA is a normal Entra ID feature."
+            },
+            {
+              "text": "A resource lock is a kind of invoice.",
+              "answer": false,
+              "why": "A lock protects resources; it has nothing to do with billing."
+            },
+            {
+              "text": "Azure Policy works only for virtual machines.",
+              "answer": false,
+              "why": "Policy can check many resource types."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Azure is a cloud platform that ...",
+            "example": "Azure is a cloud platform that gives companies servers without buying hardware."
+          },
+          {
+            "phrase": "In my opinion, governance is important because ...",
+            "example": "In my opinion, governance is important because it prevents chaos in large environments."
+          },
+          {
+            "phrase": "The advantage of a resource lock is that ...",
+            "example": "The advantage of a resource lock is that nobody deletes the database by accident."
+          },
+          {
+            "phrase": "I would recommend using ...",
+            "example": "I would recommend using separate subscriptions for test and production."
+          }
+        ],
+        "questions": [
+          "Why do many companies move from their own servers to the cloud?",
+          "What are the advantages and disadvantages of paying only for what a company uses?",
+          "How should a small company organize its resource groups?",
+          "Which rules would a company want to enforce with Azure Policy, and why?"
+        ]
+      },
+      "ai_followups": [
+        "Explain the difference between a tenant and a subscription with a simple example.",
+        "Give me five examples of Azure Policy rules for a small company.",
+        "What happens if two projects share one resource group?"
+      ],
+      "recap": [
+        "Azure is Microsoft's cloud platform with pay-as-you-go pricing.",
+        "Microsoft Entra ID manages identities; the organization is a tenant.",
+        "Resources live in resource groups inside subscriptions.",
+        "Azure Policy and locks help to keep an environment under control."
+      ],
+      "topics": [
+        "Azure Identities and Governance"
+      ],
+      "summary_de": "In dieser Lektion lernst du, was Azure ist und wie Identitäten, Abonnements und Ressourcengruppen zusammenhängen. Außerdem siehst du, wie Azure Policy und Sperren die Umgebung schützen. Ein typischer Stolperstein ist die Verwechslung von Tenant und Subscription.",
+      "track_tasks": {
+        "FISI": "Explain to a new colleague how you would organize subscriptions and resource groups for a test and a production environment.",
+        "FIAE": "Describe how a developer team could use one resource group per application and tags to find its resources."
+      },
+      "related": [
+        {
+          "topic": "Azure Identities and Governance",
+          "keywords": "https://docs.google.com/document/d/1sJKg97_PnLDAXsqV40xjf1sbGa12yakTN2gT4Jn2Zmw/edit",
+          "minilesson": "https://docs.google.com/document/d/1agm1-t957uS5EU_OfCg-MrXfUZvrMkOxXTtwMNYjfxM/edit",
+          "questions": "https://docs.google.com/document/d/1ZzXJ3xbqufBGYcFEarJN8qAp56cbClx3OCM441pkKnw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c86abb6d6ca5fe467226"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Azure Storage",
+      "title_de": "Azure-Speicher",
+      "minutes": 12,
+      "objectives": [
+        "Students can name the main storage services of an Azure storage account.",
+        "Students can explain the difference between redundancy options such as LRS and GRS.",
+        "Students can choose a suitable access tier and a safe way to share files."
+      ],
+      "explanation": [
+        "Azure Storage keeps data in the cloud. Everything starts with a storage account. The account has a unique name and gives you access to several services: blob storage for files and images, Azure Files for shared folders, queues for messages and tables for simple data.",
+        "Blob storage is the most common service. A blob is a file, for example a photo, a PDF or a backup. Blobs are stored in blob containers, which work like folders. Azure Files offers a network share that people can open like a normal drive on their computer.",
+        "Data must survive hardware failures, so Azure keeps several copies. With locally redundant storage (LRS), three copies stay in one data center. With geo-redundant storage (GRS), the data is also copied to a second region far away. GRS costs more, but it protects against a disaster in the first region.",
+        "Access tiers control the price. The hot tier is for data that people use every day. The cool and cold tiers are cheaper for data that is rarely used. The archive tier is the cheapest, but it takes hours to get the data back. Azure also encrypts all data at rest automatically.",
+        "Example: Tom, a help desk agent, must send a large installation file to a customer. The administrator does not share the account key. Instead, she creates a shared access signature that works for only 24 hours and allows read access only."
+      ],
+      "key_terms": [
+        {
+          "term": "storage account",
+          "de": "Speicherkonto",
+          "definition": "The Azure resource that gives access to all storage services and has a globally unique name.",
+          "example": "We created a storage account for the company backups."
+        },
+        {
+          "term": "blob",
+          "de": "Blob (Binärdatei im Objektspeicher)",
+          "definition": "An object such as a file or an image that is stored in Azure Blob Storage.",
+          "example": "The web shop saves product photos as blobs."
+        },
+        {
+          "term": "blob container",
+          "de": "Blob-Container",
+          "definition": "A folder-like unit inside a storage account that holds blobs.",
+          "example": "Every customer has a separate blob container."
+        },
+        {
+          "term": "Azure Files",
+          "de": "Azure Files (Dateifreigabe)",
+          "definition": "A service that offers file shares in the cloud for many users and servers.",
+          "example": "The sales team opens the Azure Files share as drive Z."
+        },
+        {
+          "term": "locally redundant storage",
+          "de": "lokal redundanter Speicher (LRS)",
+          "definition": "An option that keeps three copies of the data in one data center.",
+          "example": "Locally redundant storage is cheap, but it does not survive a data center disaster."
+        },
+        {
+          "term": "geo-redundant storage",
+          "de": "georedundanter Speicher (GRS)",
+          "definition": "An option that also copies the data to a second region.",
+          "example": "We chose geo-redundant storage for our customer data."
+        },
+        {
+          "term": "access tier",
+          "de": "Zugriffsebene",
+          "definition": "A setting such as hot, cool, cold or archive that sets the price and speed of data access.",
+          "example": "Old invoices are moved to a cheaper access tier."
+        },
+        {
+          "term": "shared access signature",
+          "de": "Shared Access Signature (SAS, signierte Zugriffs-URL)",
+          "definition": "A special link that gives limited access to storage for a limited time.",
+          "example": "The customer received a shared access signature that expires tomorrow."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a storage account",
+          "de": "ein Speicherkonto erstellen"
+        },
+        {
+          "en": "upload files to a container",
+          "de": "Dateien in einen Container hochladen"
+        },
+        {
+          "en": "choose a redundancy option",
+          "de": "eine Redundanzoption auswählen"
+        },
+        {
+          "en": "move data to cheaper storage",
+          "de": "Daten in günstigeren Speicher verschieben"
+        },
+        {
+          "en": "restore an archived file",
+          "de": "eine archivierte Datei wiederherstellen"
+        },
+        {
+          "en": "generate a time-limited link",
+          "de": "einen zeitlich begrenzten Link erzeugen"
+        },
+        {
+          "en": "mount a network file share",
+          "de": "eine Netzwerkfreigabe einbinden"
+        },
+        {
+          "en": "encrypt data at rest",
+          "de": "ruhende Daten verschlüsseln"
+        },
+        {
+          "en": "grant read-only access",
+          "de": "Lesezugriff gewähren"
+        },
+        {
+          "en": "replicate data to another region",
+          "de": "Daten in eine andere Region replizieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "A help desk agent asks the administrator about a file transfer.",
+        "lines": [
+          {
+            "speaker": "Tom",
+            "en": "A customer needs our 2 GB installer. How can I send it safely?",
+            "de": "Ein Kunde braucht unser 2-GB-Installationsprogramm. Wie kann ich es sicher senden?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Upload it to a blob container and create a shared access signature.",
+            "de": "Laden Sie es in einen Blob-Container hoch und erstellen Sie eine Shared Access Signature."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Can the customer change the file with that link?",
+            "de": "Kann der Kunde die Datei mit diesem Link ändern?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "No. We set read-only access and an expiry time of 24 hours.",
+            "de": "Nein. Wir legen Lesezugriff und eine Ablaufzeit von 24 Stunden fest."
+          },
+          {
+            "speaker": "Tom",
+            "en": "What happens to the file after that?",
+            "de": "Was passiert danach mit der Datei?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "It stays in the container. Later we move it to the cool tier to save money.",
+            "de": "Sie bleibt im Container. Später verschieben wir sie in die kühle Ebene, um Geld zu sparen."
+          },
+          {
+            "speaker": "Tom",
+            "en": "Is the data protected if a data center fails?",
+            "de": "Sind die Daten geschützt, wenn ein Rechenzentrum ausfällt?"
+          },
+          {
+            "speaker": "Anna",
+            "en": "Yes, because we use geo-redundant storage.",
+            "de": "Ja, denn wir verwenden georedundanten Speicher."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The data is saved in the cloud since two years.",
+          "right": "The data has been saved in the cloud for two years.",
+          "note_de": "Mit „for“ + Zeitraum und dem Present Perfect, nicht „since“ + Zeitraum."
+        },
+        {
+          "wrong": "We need a storage for the backups.",
+          "right": "We need storage for the backups.",
+          "note_de": "„storage“ ist nicht zählbar; kein „a“ und keine Mehrzahl „storages“."
+        },
+        {
+          "wrong": "The file becomes archived after one year.",
+          "right": "The file gets archived after one year.",
+          "note_de": "„become“ bedeutet „werden“ im Sinne von Zustand; für Vorgänge nutzt man „get“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is the first thing you create to use Azure Storage?",
+              "options": {
+                "A": "A virtual network",
+                "B": "A storage account",
+                "C": "A policy definition",
+                "D": "A backup vault"
+              },
+              "answer": "B",
+              "why": "The storage account is the starting point for all storage services."
+            },
+            {
+              "q": "Which service is meant for shared folders in the cloud?",
+              "options": {
+                "A": "Azure Files shares",
+                "B": "Azure Blob storage",
+                "C": "Azure Queue storage",
+                "D": "Azure Table storage"
+              },
+              "answer": "A",
+              "why": "Azure Files provides file shares."
+            },
+            {
+              "q": "What does GRS add compared with LRS?",
+              "options": {
+                "A": "A faster internet connection",
+                "B": "A free monthly backup",
+                "C": "A copy in a second region",
+                "D": "A larger maximum file size"
+              },
+              "answer": "C",
+              "why": "GRS replicates the data to another region."
+            },
+            {
+              "q": "Which access tier is the cheapest for rarely used data?",
+              "options": {
+                "A": "The archive tier",
+                "B": "The standard hot tier",
+                "C": "The premium tier",
+                "D": "The local tier"
+              },
+              "answer": "A",
+              "why": "Archive is the cheapest but slow to restore."
+            },
+            {
+              "q": "Why is a shared access signature useful?",
+              "options": {
+                "A": "It makes the storage account faster",
+                "B": "It gives limited access without the account key",
+                "C": "It deletes old files by itself",
+                "D": "It moves the data to another region"
+              },
+              "answer": "B",
+              "why": "A SAS limits permission and time."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match the term with its meaning.",
+          "pairs": [
+            {
+              "left": "blob",
+              "right": "a file or object in blob storage"
+            },
+            {
+              "left": "blob container",
+              "right": "a folder-like unit for blobs"
+            },
+            {
+              "left": "access tier",
+              "right": "a setting that controls price and speed"
+            },
+            {
+              "left": "LRS",
+              "right": "three copies in one data center"
+            },
+            {
+              "left": "SAS",
+              "right": "a limited, time-based access link"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "A storage account name must be unique worldwide.",
+              "answer": true,
+              "why": "The name becomes part of the public address."
+            },
+            {
+              "text": "Azure encrypts data at rest automatically.",
+              "answer": true,
+              "why": "Encryption at rest is on by default."
+            },
+            {
+              "text": "The archive tier delivers data in milliseconds.",
+              "answer": false,
+              "why": "Archive data must be restored first, which can take hours."
+            },
+            {
+              "text": "A blob container holds virtual machines.",
+              "answer": false,
+              "why": "It holds blobs, such as files and images."
+            },
+            {
+              "text": "A shared access signature can expire.",
+              "answer": true,
+              "why": "A start and end time can be set."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A storage account is used to ...",
+            "example": "A storage account is used to keep files, shares and messages in the cloud."
+          },
+          {
+            "phrase": "I think geo-redundant storage is worth it because ...",
+            "example": "I think geo-redundant storage is worth it because a disaster can destroy one data center."
+          },
+          {
+            "phrase": "One disadvantage of the archive tier is that ...",
+            "example": "One disadvantage of the archive tier is that restoring data takes hours."
+          },
+          {
+            "phrase": "I suggest using a shared access signature ...",
+            "example": "I suggest using a shared access signature so that the customer gets only temporary access."
+          }
+        ],
+        "questions": [
+          "When is cheap storage more important than fast access?",
+          "What are the advantages and disadvantages of keeping company files in the cloud?",
+          "How would someone explain the difference between a blob and a file share to a beginner?",
+          "What would a company lose if it never moved old data to a cheaper tier?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between ZRS and GRS in simple words?",
+        "How does a shared access signature work step by step?",
+        "When should a company use Azure Files instead of Blob Storage?"
+      ],
+      "recap": [
+        "A storage account gives access to blobs, files, queues and tables.",
+        "Redundancy options such as LRS and GRS protect data against failures.",
+        "Access tiers save money for data that is rarely used.",
+        "A shared access signature shares files safely for a limited time."
+      ],
+      "topics": [
+        "Azure Storage"
+      ],
+      "summary_de": "In dieser Lektion lernst du das Speicherkonto und seine Dienste wie Blob Storage und Azure Files kennen. Du vergleichst Redundanzoptionen und Zugriffsebenen und lernst, Dateien sicher zu teilen. Ein typischer Stolperstein ist die Verwechslung von Blob-Container und Dateifreigabe.",
+      "track_tasks": {
+        "FISI": "Explain to a manager why the company should use geo-redundant storage for its backups.",
+        "FIAE": "Describe how an application can save user photos as blobs in a blob container."
+      },
+      "related": [
+        {
+          "topic": "Azure Storage",
+          "keywords": "https://docs.google.com/document/d/1Lq-f_bEN0VspCfs1GXGkT73lbVVUMMtC9YoxfPuaYz0/edit",
+          "minilesson": "https://docs.google.com/document/d/1-_7X5riYOV0pAQvb0hkNmBD9hY9nCbaYwaArgCq3L60/edit",
+          "questions": "https://docs.google.com/document/d/1PEu2esS5zmw6lPPridH9XESzGYEeh0q6Wll3UwJ910Q/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c8911d4128231ca59053"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Virtual Machines",
+      "title_de": "Virtuelle Maschinen",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what a virtual machine is and when a company uses one.",
+        "Students can describe VM size, image, managed disk and availability zone.",
+        "Students can name the steps to create and stop a virtual machine without extra costs."
+      ],
+      "explanation": [
+        "A virtual machine (VM) is a computer that runs as software on a powerful physical server in a Microsoft data center. It has a processor, memory, a disk and a network connection, just like a real computer. Companies use VMs when they need full control of the operating system, for example for old applications.",
+        "When you create a VM, you make four main choices. First, you pick a region, which is the geographic area where the VM runs. Then you choose an image, which is the template with the operating system, such as Windows Server or Ubuntu. Next, you select a VM size that sets the number of CPUs and the amount of RAM. Finally, you attach a managed disk for the system and data.",
+        "To connect, administrators use Remote Desktop for Windows or SSH for Linux. A safer option is Azure Bastion. It opens the connection in the browser, so the VM does not need a public IP address.",
+        "Availability matters. An availability zone is a separate data center inside one region. If you place VMs in two zones, the application keeps running when one zone fails. A scale set creates and removes identical VMs automatically when the load changes.",
+        "Cost tip: a stopped VM inside the operating system still costs money. You must deallocate it in Azure. Then the compute charge stops, but the disks still cost a little. Example: Jonas, a technician, deallocates the test VMs every evening and saves about half of the monthly cost."
+      ],
+      "key_terms": [
+        {
+          "term": "virtual machine",
+          "de": "virtuelle Maschine (VM)",
+          "definition": "A computer that runs as software on a physical server.",
+          "example": "We run the old accounting program on a virtual machine."
+        },
+        {
+          "term": "region",
+          "de": "Region",
+          "definition": "A geographic area with Azure data centers where resources are created.",
+          "example": "Please create the VM in the region West Europe."
+        },
+        {
+          "term": "image",
+          "de": "Image (Betriebssystemabbild)",
+          "definition": "A template that contains the operating system and sometimes extra software.",
+          "example": "Choose the Ubuntu image for the new web server."
+        },
+        {
+          "term": "VM size",
+          "de": "VM-Größe",
+          "definition": "A setting that defines the CPU, memory and speed of a virtual machine.",
+          "example": "A bigger VM size costs more per hour."
+        },
+        {
+          "term": "managed disk",
+          "de": "verwalteter Datenträger",
+          "definition": "A virtual hard disk that Azure stores and manages for a VM.",
+          "example": "The data is stored on a managed disk."
+        },
+        {
+          "term": "availability zone",
+          "de": "Verfügbarkeitszone",
+          "definition": "A separate data center with its own power and cooling inside a region.",
+          "example": "We spread the two VMs over two availability zones."
+        },
+        {
+          "term": "scale set",
+          "de": "Skalierungsgruppe (VM-Skalierungsgruppe)",
+          "definition": "A group of identical VMs that grows or shrinks automatically.",
+          "example": "The scale set adds servers during the sale."
+        },
+        {
+          "term": "Azure Bastion",
+          "de": "Azure Bastion (sicherer Remotezugriff über den Browser)",
+          "definition": "A service that connects you to a VM through the browser without a public IP address.",
+          "example": "We use Azure Bastion instead of opening port 3389."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a virtual machine",
+          "de": "eine virtuelle Maschine erstellen"
+        },
+        {
+          "en": "select the VM size",
+          "de": "die VM-Größe auswählen"
+        },
+        {
+          "en": "deploy a server image",
+          "de": "ein Server-Image bereitstellen"
+        },
+        {
+          "en": "attach a data disk",
+          "de": "einen Datenträger anfügen"
+        },
+        {
+          "en": "connect via remote desktop",
+          "de": "per Remotedesktop verbinden"
+        },
+        {
+          "en": "resize an existing server",
+          "de": "einen bestehenden Server skalieren"
+        },
+        {
+          "en": "deallocate unused virtual machines",
+          "de": "nicht genutzte VMs freigeben"
+        },
+        {
+          "en": "spread servers across zones",
+          "de": "Server auf Zonen verteilen"
+        },
+        {
+          "en": "start and stop a server",
+          "de": "einen Server starten und stoppen"
+        },
+        {
+          "en": "monitor CPU and memory usage",
+          "de": "CPU- und Speicherauslastung überwachen"
+        }
+      ],
+      "dialogue": {
+        "setting": "An administrator and a trainee prepare a new test server.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "We need a Windows test server by tomorrow. What do I choose first?",
+            "de": "Wir brauchen bis morgen einen Windows-Testserver. Was wähle ich zuerst?"
+          },
+          {
+            "speaker": "Eva",
+            "en": "Pick the region West Europe and then the Windows Server image.",
+            "de": "Wählen Sie die Region „West Europe“ und dann das Windows-Server-Image."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Which VM size is right for a small test?",
+            "de": "Welche VM-Größe passt für einen kleinen Test?"
+          },
+          {
+            "speaker": "Eva",
+            "en": "Start with two CPUs and 8 GB of RAM. You can resize it later.",
+            "de": "Beginnen Sie mit zwei CPUs und 8 GB RAM. Sie können sie später ändern."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "How do I connect? I do not want a public IP address.",
+            "de": "Wie verbinde ich mich? Ich möchte keine öffentliche IP-Adresse."
+          },
+          {
+            "speaker": "Eva",
+            "en": "Use Azure Bastion. It works in your browser.",
+            "de": "Verwenden Sie Azure Bastion. Das funktioniert in Ihrem Browser."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "And when I finish the test?",
+            "de": "Und wenn ich den Test beendet habe?"
+          },
+          {
+            "speaker": "Eva",
+            "en": "Deallocate the VM so that we do not pay for the compute time.",
+            "de": "Geben Sie die VM frei, damit wir die Rechenzeit nicht bezahlen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The server is running since Monday.",
+          "right": "The server has been running since Monday.",
+          "note_de": "Für einen Zeitraum bis jetzt braucht man das Present Perfect, nicht das Present Simple."
+        },
+        {
+          "wrong": "We shut down the VM, so it costs nothing.",
+          "right": "We deallocated the VM, so the compute costs stop.",
+          "note_de": "Herunterfahren im Betriebssystem reicht nicht; erst „deallocate“ beendet die Rechenkosten."
+        },
+        {
+          "wrong": "I want to make a new virtual machine.",
+          "right": "I want to create a new virtual machine.",
+          "note_de": "In der IT sagt man „create“ oder „deploy“, nicht „make“ (Kollokation)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does the VM size define?",
+              "options": {
+                "A": "The country of the data center",
+                "B": "The operating system version and edition",
+                "C": "The number of CPUs and memory",
+                "D": "The price of the subscription plan"
+              },
+              "answer": "C",
+              "why": "The size sets CPU and RAM."
+            },
+            {
+              "q": "What is an image used for?",
+              "options": {
+                "A": "To start a VM with a ready operating system",
+                "B": "To store the daily backup of a database",
+                "C": "To connect two virtual networks",
+                "D": "To list all users of a tenant"
+              },
+              "answer": "A",
+              "why": "An image is a template for the VM."
+            },
+            {
+              "q": "Why is Azure Bastion safer than a public IP address?",
+              "options": {
+                "A": "The VM runs faster than before",
+                "B": "The VM needs less memory",
+                "C": "The VM is not directly open to the internet",
+                "D": "The VM costs nothing at night"
+              },
+              "answer": "C",
+              "why": "Bastion avoids exposing RDP or SSH ports to the internet."
+            },
+            {
+              "q": "What does an availability zone protect against?",
+              "options": {
+                "A": "A forgotten password",
+                "B": "A wrong invoice",
+                "C": "A slow internet connection at home",
+                "D": "The failure of one data center"
+              },
+              "answer": "D",
+              "why": "Zones are separate data centers inside a region."
+            },
+            {
+              "q": "What should you do to stop the compute charges?",
+              "options": {
+                "A": "Deallocate the VM in Azure",
+                "B": "Close the remote desktop window",
+                "C": "Delete the user account",
+                "D": "Change the tag of the VM"
+              },
+              "answer": "A",
+              "why": "Only a deallocated VM stops compute billing."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "scale set",
+            "managed disk",
+            "region",
+            "image",
+            "Bastion",
+            "zone",
+            "size"
+          ],
+          "items": [
+            {
+              "text": "We choose the Ubuntu ___ for the new server.",
+              "answer": "image"
+            },
+            {
+              "text": "The VM stores its data on a ___.",
+              "answer": "managed disk"
+            },
+            {
+              "text": "A ___ adds identical VMs automatically.",
+              "answer": "scale set"
+            },
+            {
+              "text": "Azure ___ lets us connect through the browser.",
+              "answer": "Bastion"
+            },
+            {
+              "text": "West Europe is a ___ with several data centers.",
+              "answer": "region"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for creating a VM in the correct order.",
+          "steps_in_order": [
+            "Choose the region and the image.",
+            "Select the VM size.",
+            "Configure the disk and the network.",
+            "Review the settings and create the VM.",
+            "Connect to the VM and test it."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A virtual machine is a computer that ...",
+            "example": "A virtual machine is a computer that runs as software on a physical server."
+          },
+          {
+            "phrase": "In my view, Azure Bastion is better because ...",
+            "example": "In my view, Azure Bastion is better because the VM has no public IP address."
+          },
+          {
+            "phrase": "The advantage of a scale set is that ...",
+            "example": "The advantage of a scale set is that it adds servers when many users arrive."
+          },
+          {
+            "phrase": "I would suggest deallocating the VM ...",
+            "example": "I would suggest deallocating the VM every evening to save money."
+          }
+        ],
+        "questions": [
+          "When would a company prefer a virtual machine to a ready-made web service?",
+          "What are the advantages and disadvantages of a very large VM size?",
+          "How can a team keep the costs of test servers low?",
+          "Why is it a good idea to use more than one availability zone?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between stopping and deallocating a VM?",
+        "How do I choose the right VM size for a small web server?",
+        "Explain availability zones and availability sets in simple words."
+      ],
+      "recap": [
+        "A virtual machine is a cloud computer with its own operating system.",
+        "Region, image, VM size and managed disk are the main choices.",
+        "Zones and scale sets improve availability.",
+        "Deallocating a VM stops the compute costs."
+      ],
+      "topics": [
+        "Virtual Machines"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie virtuelle Maschinen in Azure aufgebaut sind und wie man sie anlegt, absichert und kostengünstig betreibt. Dazu gehören Region, Image, Größe, Datenträger und Verfügbarkeitszonen. Ein typischer Stolperstein ist, dass eine nur heruntergefahrene VM weiter Rechenkosten verursacht.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how to create a Windows test server and connect to it with Azure Bastion.",
+        "FIAE": "Describe why a developer might use a scale set for a web application with changing traffic."
+      },
+      "related": [
+        {
+          "topic": "Virtual Machines",
+          "keywords": "https://docs.google.com/document/d/13rpDBQ5r3678x1LWaR5uT2MwiO_3ipgJPZRGagq4JOo/edit",
+          "minilesson": "https://docs.google.com/document/d/1pvyJLpV4y8fcHl30WBQThEUSPvcZB0ZModOtPRCDaAg/edit",
+          "questions": "https://docs.google.com/document/d/1AV0HBCbVeN_CvA4RJy-USzYYz3hQ34JnCS91uRjQ8eM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c8b81d4128231ca5c6ff"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Virtual Networking",
+      "title_de": "Virtuelle Netzwerke",
+      "minutes": 13,
+      "objectives": [
+        "Students can describe a virtual network, a subnet and IP addresses in Azure.",
+        "Students can explain how network security groups allow or block traffic.",
+        "Students can compare VNet peering, a VPN gateway and a load balancer."
+      ],
+      "explanation": [
+        "A virtual network (VNet) is your own private network in Azure. Virtual machines and other resources in the VNet can talk to each other. You choose an address range, for example 10.0.0.0/16, and divide it into smaller parts called subnets. A typical design has one subnet for web servers and one for databases.",
+        "Every VM gets a private IP address from its subnet. This address works only inside the network. A public IP address can be added if a resource must be reachable from the internet. Azure DNS translates names such as shop.example.com into IP addresses.",
+        "A network security group (NSG) works like a simple firewall. It contains rules with a priority number, a port, a direction and an action: allow or deny. Azure checks the rule with the lowest number first. For example, one rule allows web traffic on port 443, and everything else from the internet stays blocked.",
+        "Networks can be connected. VNet peering links two VNets in Azure, so VMs can communicate with private addresses. A VPN gateway creates an encrypted tunnel between Azure and the office network. A load balancer spreads incoming requests over several servers, so no single server is overloaded.",
+        "Example: Sara, a network administrator, creates a subnet for the database and a rule that allows traffic only from the web subnet. When a developer cannot reach the database, she checks the NSG rules first."
+      ],
+      "key_terms": [
+        {
+          "term": "virtual network",
+          "de": "virtuelles Netzwerk (VNet)",
+          "definition": "A private network in Azure that connects your cloud resources.",
+          "example": "All servers of the project are in one virtual network."
+        },
+        {
+          "term": "subnet",
+          "de": "Subnetz",
+          "definition": "A smaller part of a virtual network with its own address range.",
+          "example": "The database sits in a separate subnet."
+        },
+        {
+          "term": "private IP address",
+          "de": "private IP-Adresse",
+          "definition": "An address that works only inside a network.",
+          "example": "The server has the private IP address 10.0.1.4."
+        },
+        {
+          "term": "public IP address",
+          "de": "öffentliche IP-Adresse",
+          "definition": "An address that can be reached from the internet.",
+          "example": "Only the load balancer has a public IP address."
+        },
+        {
+          "term": "network security group",
+          "de": "Netzwerksicherheitsgruppe (NSG)",
+          "definition": "A set of rules that allow or deny network traffic to resources.",
+          "example": "The network security group blocks all other traffic."
+        },
+        {
+          "term": "VNet peering",
+          "de": "VNet-Peering",
+          "definition": "A connection that links two virtual networks so they can exchange traffic.",
+          "example": "We use VNet peering between the test and the production network."
+        },
+        {
+          "term": "VPN gateway",
+          "de": "VPN-Gateway",
+          "definition": "An Azure resource that creates an encrypted tunnel to another network.",
+          "example": "The VPN gateway connects the office with Azure."
+        },
+        {
+          "term": "load balancer",
+          "de": "Lastverteiler (Load Balancer)",
+          "definition": "A service that spreads incoming traffic over several servers.",
+          "example": "The load balancer sends each request to a free server."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "create a virtual network",
+          "de": "ein virtuelles Netzwerk erstellen"
+        },
+        {
+          "en": "divide a network into subnets",
+          "de": "ein Netzwerk in Subnetze aufteilen"
+        },
+        {
+          "en": "assign a private address",
+          "de": "eine private Adresse zuweisen"
+        },
+        {
+          "en": "add an inbound rule",
+          "de": "eine eingehende Regel hinzufügen"
+        },
+        {
+          "en": "allow traffic on port 443",
+          "de": "Datenverkehr auf Port 443 zulassen"
+        },
+        {
+          "en": "block unwanted network traffic",
+          "de": "unerwünschten Netzwerkverkehr blockieren"
+        },
+        {
+          "en": "connect two virtual networks",
+          "de": "zwei virtuelle Netzwerke verbinden"
+        },
+        {
+          "en": "set up a VPN tunnel",
+          "de": "einen VPN-Tunnel einrichten"
+        },
+        {
+          "en": "distribute requests across servers",
+          "de": "Anfragen auf Server verteilen"
+        },
+        {
+          "en": "resolve a host name",
+          "de": "einen Hostnamen auflösen"
+        }
+      ],
+      "dialogue": {
+        "setting": "A developer cannot reach the database from the web server.",
+        "lines": [
+          {
+            "speaker": "Ben",
+            "en": "The web app cannot connect to the database. Can you help?",
+            "de": "Die Web-App kann sich nicht mit der Datenbank verbinden. Können Sie helfen?"
+          },
+          {
+            "speaker": "Sara",
+            "en": "Let me check. Are both servers in the same virtual network?",
+            "de": "Ich prüfe das. Befinden sich beide Server im selben virtuellen Netzwerk?"
+          },
+          {
+            "speaker": "Ben",
+            "en": "Yes, but in different subnets.",
+            "de": "Ja, aber in unterschiedlichen Subnetzen."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Then the network security group may block the traffic. I will look at the inbound rules.",
+            "de": "Dann blockiert vielleicht die Netzwerksicherheitsgruppe den Verkehr. Ich sehe mir die eingehenden Regeln an."
+          },
+          {
+            "speaker": "Ben",
+            "en": "The database uses port 1433.",
+            "de": "Die Datenbank verwendet Port 1433."
+          },
+          {
+            "speaker": "Sara",
+            "en": "I see. There is no rule that allows this port. I will add one for the web subnet only.",
+            "de": "Ich verstehe. Es gibt keine Regel, die diesen Port zulässt. Ich füge eine nur für das Web-Subnetz hinzu."
+          },
+          {
+            "speaker": "Ben",
+            "en": "Why not allow it for the whole internet?",
+            "de": "Warum nicht für das gesamte Internet?"
+          },
+          {
+            "speaker": "Sara",
+            "en": "That would be a security risk. We allow only what is necessary.",
+            "de": "Das wäre ein Sicherheitsrisiko. Wir erlauben nur das, was nötig ist."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The server is in the same net.",
+          "right": "The server is in the same network.",
+          "note_de": "„net“ ist umgangssprachlich; im Fachtext verwendet man „network“."
+        },
+        {
+          "wrong": "The firewall lets the traffic to pass.",
+          "right": "The firewall lets the traffic pass.",
+          "note_de": "Nach „let“ steht der Infinitiv ohne „to“."
+        },
+        {
+          "wrong": "We have to open the port for the internet.",
+          "right": "We have to open the port to the internet.",
+          "note_de": "Der Zugriff auf das Internet wird mit „to“ ausgedrückt, nicht „for“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a subnet?",
+              "options": {
+                "A": "A type of virtual machine",
+                "B": "Part of a virtual network",
+                "C": "A backup of the whole network",
+                "D": "A user group in the tenant"
+              },
+              "answer": "B",
+              "why": "A subnet divides the address range of a VNet."
+            },
+            {
+              "q": "What does a network security group do?",
+              "options": {
+                "A": "It stores files in the cloud",
+                "B": "It allows or denies traffic",
+                "C": "It creates user accounts",
+                "D": "It sends the monthly invoices"
+              },
+              "answer": "B",
+              "why": "NSG rules filter traffic."
+            },
+            {
+              "q": "Which rule does Azure check first in an NSG?",
+              "options": {
+                "A": "The rule that was created last",
+                "B": "The rule with the longest name",
+                "C": "The rule with the highest port",
+                "D": "The rule with lowest number"
+              },
+              "answer": "D",
+              "why": "A lower number means a higher priority."
+            },
+            {
+              "q": "What is VNet peering used for?",
+              "options": {
+                "A": "To connect two virtual networks in Azure",
+                "B": "To encrypt the hard disk",
+                "C": "To translate names into addresses",
+                "D": "To monitor the CPU usage"
+              },
+              "answer": "A",
+              "why": "Peering links VNets so resources can talk privately."
+            },
+            {
+              "q": "What does a load balancer do?",
+              "options": {
+                "A": "It spreads requests over several servers",
+                "B": "It deletes unused resources",
+                "C": "It creates the daily backup",
+                "D": "It checks the company policy"
+              },
+              "answer": "A",
+              "why": "It distributes traffic to avoid overload."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "private",
+            "public",
+            "gateway",
+            "subnet",
+            "peering",
+            "priority",
+            "DNS"
+          ],
+          "items": [
+            {
+              "text": "The database server has only a ___ IP address.",
+              "answer": "private"
+            },
+            {
+              "text": "A VPN ___ builds an encrypted tunnel to the office.",
+              "answer": "gateway"
+            },
+            {
+              "text": "Azure ___ translates names into IP addresses.",
+              "answer": "DNS"
+            },
+            {
+              "text": "Each NSG rule has a ___ number.",
+              "answer": "priority"
+            },
+            {
+              "text": "We put all web servers in one ___.",
+              "answer": "subnet"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "A private IP address can be reached directly from the internet.",
+              "answer": false,
+              "why": "Private addresses work only inside the network."
+            },
+            {
+              "text": "A VNet can have several subnets.",
+              "answer": true,
+              "why": "A VNet is usually divided into subnets."
+            },
+            {
+              "text": "A VPN gateway creates an encrypted connection.",
+              "answer": true,
+              "why": "The tunnel protects the data on the way."
+            },
+            {
+              "text": "An NSG can only allow traffic, never block it.",
+              "answer": false,
+              "why": "Rules can allow or deny."
+            },
+            {
+              "text": "A load balancer sends all requests to one server.",
+              "answer": false,
+              "why": "It spreads requests over several servers."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A virtual network is a private network that ...",
+            "example": "A virtual network is a private network that connects the cloud resources of a project."
+          },
+          {
+            "phrase": "I think separate subnets are a good idea because ...",
+            "example": "I think separate subnets are a good idea because they keep the database apart from the web servers."
+          },
+          {
+            "phrase": "The disadvantage of a public IP address is that ...",
+            "example": "The disadvantage of a public IP address is that attackers can find the server more easily."
+          },
+          {
+            "phrase": "I recommend allowing only the ports that ...",
+            "example": "I recommend allowing only the ports that the application really needs."
+          }
+        ],
+        "questions": [
+          "Why should databases not have a public IP address?",
+          "What are the advantages and disadvantages of a VPN compared with a direct internet connection?",
+          "How would someone find out why a server is not reachable?",
+          "When is a load balancer more important than a bigger server?"
+        ]
+      },
+      "ai_followups": [
+        "Explain CIDR notation like 10.0.0.0/16 for a beginner.",
+        "What are the default NSG rules in Azure?",
+        "What is the difference between VNet peering and a VPN gateway?"
+      ],
+      "recap": [
+        "A virtual network with subnets is the base of every Azure network.",
+        "Private and public IP addresses control who can reach a resource.",
+        "Network security groups filter traffic with prioritized rules.",
+        "Peering, VPN gateways and load balancers connect and distribute traffic."
+      ],
+      "topics": [
+        "Virtual Networking"
+      ],
+      "summary_de": "In dieser Lektion lernst du virtuelle Netzwerke, Subnetze, IP-Adressen und Netzwerksicherheitsgruppen kennen. Außerdem vergleichst du Peering, VPN-Gateway und Load Balancer. Ein typischer Stolperstein ist, dass die Regel mit der niedrigsten Prioritätsnummer zuerst gilt.",
+      "track_tasks": {
+        "FISI": "Explain how you would connect a company office with Azure and protect the servers with network rules.",
+        "FIAE": "Describe to a colleague why the database subnet should accept traffic only from the application subnet."
+      },
+      "related": [
+        {
+          "topic": "Virtual Networking",
+          "keywords": "https://docs.google.com/document/d/18-Jodkewiux-rxIrfOpon3fRhvAUG4xtcfWtsOrrZdQ/edit",
+          "minilesson": "https://docs.google.com/document/d/1fjS5OmedHbFbgOu8vPSw0vvW6vxbfMu9sKB4LPu1Ves/edit",
+          "questions": "https://docs.google.com/document/d/1lA3O-c_n-IvlBUsJv3ripi01rM_HhA32CDSuuGWEJEM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c8dfbb6d6ca5fe4705b5"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "App Services and Containers",
+      "title_de": "App Services und Container",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain what Azure App Service offers and when to use it.",
+        "Students can describe containers and name three Azure container services.",
+        "Students can compare a virtual machine, a web app and a container for a given task."
+      ],
+      "explanation": [
+        "Not every application needs its own virtual machine. Azure App Service is a platform service for web applications and APIs. The developer uploads the code, and Azure takes care of the server, the operating system and the updates. This model is called platform as a service (PaaS). It saves time because nobody has to patch servers.",
+        "A web app in App Service can run code in languages such as .NET, Java, Python or Node.js. Deployment slots are a useful feature. You deploy a new version to a staging slot, test it, and then swap it with the live slot. If there is a problem, you swap back.",
+        "A container packages an application with everything it needs, such as libraries and settings. Containers start in seconds and run the same on a laptop and in the cloud. A container image is the template; a running container is created from it. Azure Container Registry stores private images.",
+        "Azure offers different ways to run containers. Azure Container Instances starts a single container quickly without managing servers. Azure Kubernetes Service (AKS) manages many containers, restarts failed ones and scales them. Azure Functions is another option: small pieces of code that run only when an event happens, and you pay only while they run.",
+        "Example: Marta, a developer, builds an online booking tool. She uses App Service for the website, a container image for a report generator and enables autoscaling so that the site gets more instances during busy hours."
+      ],
+      "key_terms": [
+        {
+          "term": "App Service",
+          "de": "App Service (Plattform für Web-Apps)",
+          "definition": "An Azure service that hosts web apps and APIs without server management.",
+          "example": "We moved the company website to App Service."
+        },
+        {
+          "term": "platform as a service",
+          "de": "Platform as a Service (PaaS)",
+          "definition": "A cloud model in which the provider manages servers and the operating system.",
+          "example": "With platform as a service, the developer focuses only on the code."
+        },
+        {
+          "term": "deployment slot",
+          "de": "Bereitstellungsslot",
+          "definition": "A separate live copy of a web app that is used to test a new version before it goes live.",
+          "example": "We tested the update in the staging deployment slot."
+        },
+        {
+          "term": "autoscaling",
+          "de": "automatische Skalierung",
+          "definition": "A feature that adds or removes instances depending on the load.",
+          "example": "Autoscaling keeps the app fast during the sale."
+        },
+        {
+          "term": "container",
+          "de": "Container",
+          "definition": "A lightweight package that contains an application and everything it needs to run.",
+          "example": "The container starts in a few seconds."
+        },
+        {
+          "term": "container image",
+          "de": "Container-Image",
+          "definition": "A read-only template that is used to start containers.",
+          "example": "The team builds a new container image after each change."
+        },
+        {
+          "term": "Azure Kubernetes Service",
+          "de": "Azure Kubernetes Service (AKS)",
+          "definition": "A managed service that runs and scales many containers.",
+          "example": "Azure Kubernetes Service restarts a container when it crashes."
+        },
+        {
+          "term": "Azure Functions",
+          "de": "Azure Functions (serverlose Funktionen)",
+          "definition": "A service that runs small pieces of code when an event happens.",
+          "example": "Azure Functions sends an e-mail whenever a file arrives."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "deploy a web application",
+          "de": "eine Webanwendung bereitstellen"
+        },
+        {
+          "en": "swap the staging slot",
+          "de": "den Staging-Slot austauschen"
+        },
+        {
+          "en": "scale out during peak hours",
+          "de": "zu Spitzenzeiten horizontal skalieren"
+        },
+        {
+          "en": "build a container image",
+          "de": "ein Container-Image erstellen"
+        },
+        {
+          "en": "store private container images",
+          "de": "private Container-Images speichern"
+        },
+        {
+          "en": "run a container instance",
+          "de": "eine Container-Instanz ausführen"
+        },
+        {
+          "en": "restart a failed container",
+          "de": "einen fehlgeschlagenen Container neu starten"
+        },
+        {
+          "en": "trigger a function automatically",
+          "de": "eine Funktion automatisch auslösen"
+        },
+        {
+          "en": "view the application logs",
+          "de": "die Anwendungsprotokolle anzeigen"
+        },
+        {
+          "en": "update the app settings",
+          "de": "die App-Einstellungen aktualisieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "A developer and an administrator discuss where to run a new application.",
+        "lines": [
+          {
+            "speaker": "Marta",
+            "en": "I finished the booking tool. Should I run it on a virtual machine?",
+            "de": "Ich habe das Buchungstool fertiggestellt. Soll ich es auf einer virtuellen Maschine betreiben?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "For a normal web app, App Service is easier. We do not have to patch any servers.",
+            "de": "Für eine normale Web-App ist App Service einfacher. Wir müssen keine Server patchen."
+          },
+          {
+            "speaker": "Marta",
+            "en": "How can I test the new version before customers see it?",
+            "de": "Wie kann ich die neue Version testen, bevor Kunden sie sehen?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "Deploy it to the staging slot. When the tests are fine, swap the slots.",
+            "de": "Stellen Sie sie im Staging-Slot bereit. Wenn die Tests in Ordnung sind, tauschen Sie die Slots."
+          },
+          {
+            "speaker": "Marta",
+            "en": "The report generator is a container. Where can it run?",
+            "de": "Der Berichtsgenerator ist ein Container. Wo kann er laufen?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "Use Azure Container Instances. It is quick and needs no server management.",
+            "de": "Verwenden Sie Azure Container Instances. Das ist schnell und braucht keine Serververwaltung."
+          },
+          {
+            "speaker": "Marta",
+            "en": "And if we get many more users?",
+            "de": "Und wenn wir viel mehr Nutzer bekommen?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "Then we turn on autoscaling, and Azure adds more instances automatically.",
+            "de": "Dann aktivieren wir die automatische Skalierung, und Azure fügt automatisch weitere Instanzen hinzu."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We deploy the application on the server since yesterday.",
+          "right": "We deployed the application to the server yesterday.",
+          "note_de": "Bei „deploy“ steht meist „to“; für einen abgeschlossenen Zeitpunkt nutzt man Past Simple mit „yesterday“."
+        },
+        {
+          "wrong": "A container is the same like a virtual machine.",
+          "right": "A container is not the same as a virtual machine.",
+          "note_de": "„the same as“, nicht „like“; außerdem sind Container leichter, weil sie kein eigenes Betriebssystem mitbringen."
+        },
+        {
+          "wrong": "The app is running on a Cloud.",
+          "right": "The app is running in the cloud.",
+          "note_de": "„cloud“ schreibt man klein, und man sagt „in the cloud“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does Azure take care of in App Service?",
+              "options": {
+                "A": "The source code of the app",
+                "B": "The user training courses",
+                "C": "The server and the operating system",
+                "D": "The company office network and phones"
+              },
+              "answer": "C",
+              "why": "App Service is PaaS: the platform is managed by Azure."
+            },
+            {
+              "q": "What is a deployment slot used for?",
+              "options": {
+                "A": "Storing backups of a database",
+                "B": "Testing a new version before it goes live",
+                "C": "Creating user accounts",
+                "D": "Measuring the network speed"
+              },
+              "answer": "B",
+              "why": "Slots allow safe testing and swapping."
+            },
+            {
+              "q": "What is a container image?",
+              "options": {
+                "A": "A template for starting containers",
+                "B": "A photo of a server room",
+                "C": "A bill for cloud services",
+                "D": "A list of all users"
+              },
+              "answer": "A",
+              "why": "A container is created from an image."
+            },
+            {
+              "q": "Which service manages and scales many containers?",
+              "options": {
+                "A": "Azure Container Registry",
+                "B": "Azure Traffic Manager",
+                "C": "Azure Kubernetes Service",
+                "D": "Azure Application Gateway"
+              },
+              "answer": "C",
+              "why": "AKS is the managed container orchestrator."
+            },
+            {
+              "q": "When does Azure Functions run code?",
+              "options": {
+                "A": "Only once a year",
+                "B": "When an event happens",
+                "C": "Only on virtual machines",
+                "D": "After a manual restart of Azure"
+              },
+              "answer": "B",
+              "why": "Functions are event-driven."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match the term with its meaning.",
+          "pairs": [
+            {
+              "left": "autoscaling",
+              "right": "adds or removes instances automatically"
+            },
+            {
+              "left": "container registry",
+              "right": "a place that stores private images"
+            },
+            {
+              "left": "PaaS",
+              "right": "the provider manages servers and updates"
+            },
+            {
+              "left": "staging slot",
+              "right": "a test copy of a web app"
+            },
+            {
+              "left": "Azure Container Instances",
+              "right": "a quick way to run one container"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "With App Service, the developer must patch the operating system.",
+              "answer": false,
+              "why": "Azure manages the operating system."
+            },
+            {
+              "text": "Containers usually start faster than virtual machines.",
+              "answer": true,
+              "why": "Containers share the host system and start in seconds."
+            },
+            {
+              "text": "A deployment slot can be swapped with the live slot.",
+              "answer": true,
+              "why": "Swapping brings the tested version live."
+            },
+            {
+              "text": "Azure Container Registry stores private container images.",
+              "answer": true,
+              "why": "That is the purpose of the registry."
+            },
+            {
+              "text": "Azure Functions is billed even when no code is running.",
+              "answer": false,
+              "why": "In the consumption model you pay only while functions run."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "App Service is a service that ...",
+            "example": "App Service is a service that hosts web apps without server management."
+          },
+          {
+            "phrase": "In my opinion, containers are useful because ...",
+            "example": "In my opinion, containers are useful because the app runs the same everywhere."
+          },
+          {
+            "phrase": "One advantage of deployment slots is that ...",
+            "example": "One advantage of deployment slots is that a team can test before customers see changes."
+          },
+          {
+            "phrase": "For this project, I would recommend ...",
+            "example": "For this project, I would recommend App Service because the team is small."
+          }
+        ],
+        "questions": [
+          "Why do many developers prefer PaaS to managing their own servers?",
+          "What are the advantages and disadvantages of containers compared with virtual machines?",
+          "When would a company choose Kubernetes instead of a simple web app?",
+          "How can a team update a website without customers noticing?"
+        ]
+      },
+      "ai_followups": [
+        "Explain the difference between scale up and scale out with an example.",
+        "What is the difference between a container and a virtual machine?",
+        "When is Azure Functions better than App Service?"
+      ],
+      "recap": [
+        "App Service hosts web apps and APIs as a managed platform.",
+        "Deployment slots and autoscaling make updates and traffic peaks easier.",
+        "Containers package an application with everything it needs.",
+        "ACI, AKS and Azure Functions are three ways to run code without managing VMs."
+      ],
+      "topics": [
+        "App Services and Containers"
+      ],
+      "summary_de": "In dieser Lektion lernst du App Service, Bereitstellungsslots und automatische Skalierung kennen. Außerdem verstehst du Container, Images und die Dienste ACI, AKS und Azure Functions. Ein typischer Stolperstein ist die Verwechslung von Container und virtueller Maschine.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why a web app in App Service needs less maintenance than a virtual machine.",
+        "FIAE": "Describe how a developer tests a new version of a web app with a deployment slot and a container image."
+      },
+      "related": [
+        {
+          "topic": "App Services and Containers",
+          "keywords": "https://docs.google.com/document/d/1m9XSYyisG6kOFUUr-z5IOOs9yg6qq57PA5A1Cpx6mnk/edit",
+          "minilesson": "https://docs.google.com/document/d/1WhLzcdfyDzUClOLGZLqIZZoxDNoqbtrD1GmeJ-dZZ30/edit",
+          "questions": "https://docs.google.com/document/d/1xxSz2pIcUnv-O6lZaELPDXjN2gOoqoS0dG4HYovQ0M8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c90662d62f85b8380134"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Backup and Monitoring in Azure",
+      "title_de": "Backup und Überwachung in Azure",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain how Azure Backup protects virtual machines and files.",
+        "Students can describe metrics, logs and alerts in Azure Monitor.",
+        "Students can plan a simple backup and alert setup for a small company."
+      ],
+      "explanation": [
+        "Even in the cloud, data can be lost. A user can delete a file, a program can damage a database, or ransomware can encrypt a server. Azure Backup creates copies of VMs, databases and file shares, so that the company can restore them later. Redundancy is not a backup: if someone deletes a file, all copies are deleted too.",
+        "Backups are stored in a Recovery Services vault. A backup policy defines how often a backup runs and how long it is kept. This time is called the retention period. Each backup creates a recovery point. To restore, the administrator picks a recovery point and restores the whole VM or single files.",
+        "Monitoring means watching the health and performance of resources. Azure Monitor collects two main kinds of data. Metrics are numbers over time, such as CPU usage in percent. Logs are detailed text records of events, for example failed sign-ins. Logs are stored in a Log Analytics workspace, and administrators can search them with queries.",
+        "An alert rule watches a metric or a log query. When the condition is true, for example CPU above 90 percent for ten minutes, the alert starts. An action group decides what happens next: send an e-mail, an SMS or a message to a ticket system. Azure Service Health tells you about problems at Microsoft itself.",
+        "Example: Karim, a system administrator, backs up the file server every night and keeps the backups for 30 days. He also creates an alert that warns the team when the disk is 85 percent full."
+      ],
+      "key_terms": [
+        {
+          "term": "Azure Backup",
+          "de": "Azure Backup (Sicherungsdienst)",
+          "definition": "An Azure service that creates and stores copies of data and servers.",
+          "example": "Azure Backup saves the file server every night."
+        },
+        {
+          "term": "Recovery Services vault",
+          "de": "Recovery-Services-Tresor",
+          "definition": "A storage container in Azure that holds backup data.",
+          "example": "All backups of the project are in one Recovery Services vault."
+        },
+        {
+          "term": "backup policy",
+          "de": "Sicherungsrichtlinie",
+          "definition": "A set of rules that defines when backups run and how long they are kept.",
+          "example": "The backup policy runs a backup at 2 a.m."
+        },
+        {
+          "term": "retention period",
+          "de": "Aufbewahrungsdauer",
+          "definition": "The time for which a backup is kept before it is deleted.",
+          "example": "Our retention period for backups is 30 days."
+        },
+        {
+          "term": "recovery point",
+          "de": "Wiederherstellungspunkt",
+          "definition": "A saved state of the data at a specific time that can be restored.",
+          "example": "We restored the VM from yesterday's recovery point."
+        },
+        {
+          "term": "Azure Monitor",
+          "de": "Azure Monitor (Überwachungsdienst)",
+          "definition": "The Azure service that collects and analyzes data about resources.",
+          "example": "Azure Monitor shows the CPU usage of all servers."
+        },
+        {
+          "term": "metric",
+          "de": "Metrik (Messwert)",
+          "definition": "A number that shows the state of a resource over time.",
+          "example": "The CPU metric rose to 95 percent."
+        },
+        {
+          "term": "alert rule",
+          "de": "Warnregel",
+          "definition": "A rule that sends a notification when a condition is true.",
+          "example": "The alert rule warns us when the disk is almost full."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "configure a daily backup",
+          "de": "eine tägliche Sicherung konfigurieren"
+        },
+        {
+          "en": "restore a deleted file",
+          "de": "eine gelöschte Datei wiederherstellen"
+        },
+        {
+          "en": "keep backups for 30 days",
+          "de": "Sicherungen 30 Tage aufbewahren"
+        },
+        {
+          "en": "test the restore process",
+          "de": "den Wiederherstellungsprozess testen"
+        },
+        {
+          "en": "check the backup status",
+          "de": "den Sicherungsstatus prüfen"
+        },
+        {
+          "en": "collect performance data",
+          "de": "Leistungsdaten sammeln"
+        },
+        {
+          "en": "search the log files",
+          "de": "die Protokolldateien durchsuchen"
+        },
+        {
+          "en": "create an alert rule",
+          "de": "eine Warnregel erstellen"
+        },
+        {
+          "en": "send an e-mail notification",
+          "de": "eine E-Mail-Benachrichtigung senden"
+        },
+        {
+          "en": "respond to a warning",
+          "de": "auf eine Warnung reagieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "An administrator explains the new backup and alert setup to a colleague.",
+        "lines": [
+          {
+            "speaker": "Karim",
+            "en": "I set up Azure Backup for the file server yesterday.",
+            "de": "Ich habe gestern Azure Backup für den Dateiserver eingerichtet."
+          },
+          {
+            "speaker": "Nina",
+            "en": "How often does the backup run?",
+            "de": "Wie oft läuft die Sicherung?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "Every night at 2 a.m. We keep the recovery points for 30 days.",
+            "de": "Jede Nacht um 2 Uhr. Wir bewahren die Wiederherstellungspunkte 30 Tage auf."
+          },
+          {
+            "speaker": "Nina",
+            "en": "What if a user deletes an important file?",
+            "de": "Was, wenn ein Benutzer eine wichtige Datei löscht?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "I choose a recovery point and restore only that file.",
+            "de": "Ich wähle einen Wiederherstellungspunkt und stelle nur diese Datei wieder her."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Do we also get a warning if something goes wrong?",
+            "de": "Bekommen wir auch eine Warnung, wenn etwas schiefgeht?"
+          },
+          {
+            "speaker": "Karim",
+            "en": "Yes. An alert rule sends an e-mail through the action group when a backup fails.",
+            "de": "Ja. Eine Warnregel sendet über die Aktionsgruppe eine E-Mail, wenn eine Sicherung fehlschlägt."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Good. Let us test a restore next week, too.",
+            "de": "Gut. Lassen Sie uns nächste Woche auch eine Wiederherstellung testen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We make a backup every day of the server.",
+          "right": "We back up the server every day.",
+          "note_de": "Das Verb heißt „back up“ (zwei Wörter); das Nomen „backup“ schreibt man zusammen."
+        },
+        {
+          "wrong": "The backup was failed last night.",
+          "right": "The backup failed last night.",
+          "note_de": "„fail“ ist ein Verb ohne Passiv: „The backup failed.“"
+        },
+        {
+          "wrong": "The monitoring shows us the actual CPU usage.",
+          "right": "The monitoring shows us the current CPU usage.",
+          "note_de": "„actual“ heißt „tatsächlich“; „aktuell“ heißt „current“ (falscher Freund)."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Why is redundancy not the same as a backup?",
+              "options": {
+                "A": "Redundant data is always encrypted",
+                "B": "Backups use a faster network",
+                "C": "A deleted file is deleted in every copy",
+                "D": "A backup is stored only on tape"
+              },
+              "answer": "C",
+              "why": "Redundancy copies changes, including deletions; a backup keeps older versions."
+            },
+            {
+              "q": "Where does Azure Backup store the backup data?",
+              "options": {
+                "A": "In a network security group",
+                "B": "In a deployment slot of an app",
+                "C": "In a Recovery Services vault",
+                "D": "In an Entra ID group of users"
+              },
+              "answer": "C",
+              "why": "The vault holds backup data."
+            },
+            {
+              "q": "What does a backup policy define?",
+              "options": {
+                "A": "How often backups run and how long they stay",
+                "B": "Which users may sign in",
+                "C": "How much a VM costs per hour",
+                "D": "Which port a server uses"
+              },
+              "answer": "A",
+              "why": "Schedule and retention are set in the policy."
+            },
+            {
+              "q": "What is a metric?",
+              "options": {
+                "A": "A detailed text record of one event",
+                "B": "A measured value over time",
+                "C": "A saved copy of a whole server",
+                "D": "A rule for user access rights"
+              },
+              "answer": "B",
+              "why": "Metrics are numeric measurements, for example CPU in percent."
+            },
+            {
+              "q": "What does an action group do?",
+              "options": {
+                "A": "It restores the files from the backup",
+                "B": "It encrypts the disks",
+                "C": "It decides who is notified and how",
+                "D": "It creates new subscriptions"
+              },
+              "answer": "C",
+              "why": "The action group defines e-mail, SMS or other reactions."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "retention",
+            "recovery point",
+            "vault",
+            "alert",
+            "logs",
+            "metric",
+            "policy"
+          ],
+          "items": [
+            {
+              "text": "Backups are stored in a Recovery Services ___.",
+              "answer": "vault"
+            },
+            {
+              "text": "The ___ period says how long a backup is kept.",
+              "answer": "retention"
+            },
+            {
+              "text": "To restore a VM, choose a ___ first.",
+              "answer": "recovery point"
+            },
+            {
+              "text": "CPU usage in percent is a ___.",
+              "answer": "metric"
+            },
+            {
+              "text": "An ___ rule warns us when the disk is nearly full.",
+              "answer": "alert"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "You should test the restore process regularly.",
+              "answer": true,
+              "why": "A backup is useful only if the restore really works."
+            },
+            {
+              "text": "Azure Monitor collects only metrics, never logs.",
+              "answer": false,
+              "why": "It collects both metrics and logs."
+            },
+            {
+              "text": "A Log Analytics workspace stores log data.",
+              "answer": true,
+              "why": "Logs are collected there and can be searched."
+            },
+            {
+              "text": "An alert can send an e-mail or an SMS.",
+              "answer": true,
+              "why": "The action group defines the notification."
+            },
+            {
+              "text": "Azure Service Health shows the free space on a local disk.",
+              "answer": false,
+              "why": "It reports problems at Microsoft, not local disk space."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A backup is a copy of data that ...",
+            "example": "A backup is a copy of data that helps us restore it after a mistake or an attack."
+          },
+          {
+            "phrase": "I think regular restore tests are important because ...",
+            "example": "I think regular restore tests are important because a broken backup is useless."
+          },
+          {
+            "phrase": "The disadvantage of too many alerts is that ...",
+            "example": "The disadvantage of too many alerts is that people stop reading them."
+          },
+          {
+            "phrase": "I would recommend keeping backups for ...",
+            "example": "I would recommend keeping backups for at least 30 days."
+          }
+        ],
+        "questions": [
+          "Why is a backup in the same account as the data sometimes risky?",
+          "What are the advantages and disadvantages of a long retention period?",
+          "How would someone decide which alerts are really important?",
+          "What should a team do first when an alert says that a server is down?"
+        ]
+      },
+      "ai_followups": [
+        "Explain the difference between a backup and a snapshot.",
+        "What is KQL, and how is it used in a Log Analytics workspace?",
+        "How often should a small company test its restore process?"
+      ],
+      "recap": [
+        "Azure Backup protects VMs, files and databases with recovery points.",
+        "Policies define the schedule and the retention period.",
+        "Azure Monitor collects metrics and logs.",
+        "Alert rules and action groups notify the right people."
+      ],
+      "topics": [
+        "Backup and Monitoring in Azure"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie Azure Backup Daten über Tresore, Richtlinien und Wiederherstellungspunkte schützt. Außerdem siehst du, wie Azure Monitor Metriken und Protokolle sammelt und Warnungen auslöst. Ein typischer Stolperstein ist die Annahme, dass Redundanz eine Datensicherung ersetzt.",
+      "track_tasks": {
+        "FISI": "Explain to a colleague how you would back up a file server and test the restore.",
+        "FIAE": "Describe which log messages and metrics a developer would watch to find errors in a web application."
+      },
+      "related": [
+        {
+          "topic": "Backup and Monitoring in Azure",
+          "keywords": "https://docs.google.com/document/d/1StcGJzsRSJ3GmEelwmr9gWaCFiDpGBBHlviwzCYaNGg/edit",
+          "minilesson": "https://docs.google.com/document/d/1PtVBIRunOj42fEt8YMDevEPTIb1m44pAZ5lB7gQXoY8/edit",
+          "questions": "https://docs.google.com/document/d/1_UK3ZoFsp9kGjA5MrrRIAIDVgdGB8YQcyrlTMP1hX5w/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c92c62d62f85b8382c1f"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Azure Role-Based Access Control",
+      "title_de": "Rollenbasierte Zugriffssteuerung in Azure",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain how Azure role-based access control (RBAC) works.",
+        "Students can describe the roles Owner, Contributor and Reader and the idea of scope.",
+        "Students can decide which role a person needs, using the principle of least privilege."
+      ],
+      "explanation": [
+        "Azure role-based access control (RBAC) decides who can do what with which resource. Entra ID answers the question 'Who are you?'. RBAC answers the question 'What are you allowed to do?'. Without the right role, a user can sign in but cannot change anything.",
+        "Every permission is given by a role assignment. A role assignment has three parts: a security principal, a role definition and a scope. The security principal is a user, a group or an application. The role definition is a list of allowed actions. The scope is the place where the role applies: a management group, a subscription, a resource group or a single resource.",
+        "Permissions are inherited. If you give someone a role on a subscription, the role also applies to every resource group and resource below it. Azure has many built-in roles. The three basic roles are Owner (full access and can assign roles), Contributor (can create and change resources but cannot assign roles) and Reader (can only view). If no built-in role fits, you can create a custom role.",
+        "The most important rule is least privilege: give people only the permissions they need for their work, and only at the smallest useful scope. Assign roles to groups instead of single users, so that changes are easy. Applications should use a managed identity. This is an identity that Azure manages itself, so no password is stored in the code.",
+        "Example: Hannah joins the help desk. Her manager gives her the Reader role on the production resource group and the Contributor role on the test resource group. She can look at production but change only the test servers."
+      ],
+      "key_terms": [
+        {
+          "term": "role-based access control",
+          "de": "rollenbasierte Zugriffssteuerung (RBAC)",
+          "definition": "A system that gives people permissions through roles.",
+          "example": "Role-based access control keeps our permissions organized."
+        },
+        {
+          "term": "role assignment",
+          "de": "Rollenzuweisung",
+          "definition": "The link between a person, a role and a scope that grants access.",
+          "example": "The administrator created a role assignment for the new team."
+        },
+        {
+          "term": "role definition",
+          "de": "Rollendefinition",
+          "definition": "A list of actions that a role allows or forbids.",
+          "example": "The role definition of Reader allows only viewing."
+        },
+        {
+          "term": "scope",
+          "de": "Gültigkeitsbereich (Scope)",
+          "definition": "The level at which a role or policy applies, such as a subscription or resource group.",
+          "example": "We set the scope to one resource group."
+        },
+        {
+          "term": "security principal",
+          "de": "Sicherheitsprinzipal",
+          "definition": "A user, group or application that can receive a role.",
+          "example": "A security principal can be a user or an app."
+        },
+        {
+          "term": "Owner role",
+          "de": "Rolle „Besitzer“ (Owner)",
+          "definition": "A built-in role with full access, including the right to assign roles.",
+          "example": "Only two people have the Owner role."
+        },
+        {
+          "term": "Contributor role",
+          "de": "Rolle „Mitwirkender“ (Contributor)",
+          "definition": "A built-in role that can manage resources but cannot grant access.",
+          "example": "The developers have the Contributor role on the test group."
+        },
+        {
+          "term": "least privilege",
+          "de": "Prinzip der geringsten Rechte",
+          "definition": "A rule that gives users only the permissions they need.",
+          "example": "Least privilege reduces the damage of a stolen account."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "assign a built-in role",
+          "de": "eine integrierte Rolle zuweisen"
+        },
+        {
+          "en": "remove access from a user",
+          "de": "einem Benutzer den Zugriff entziehen"
+        },
+        {
+          "en": "grant permissions at group level",
+          "de": "Berechtigungen auf Gruppenebene vergeben"
+        },
+        {
+          "en": "create a custom role",
+          "de": "eine benutzerdefinierte Rolle erstellen"
+        },
+        {
+          "en": "review who has access",
+          "de": "prüfen, wer Zugriff hat"
+        },
+        {
+          "en": "limit access to resources",
+          "de": "den Zugriff auf Ressourcen beschränken"
+        },
+        {
+          "en": "inherit permissions from above",
+          "de": "Berechtigungen von oben erben"
+        },
+        {
+          "en": "use a managed identity",
+          "de": "eine verwaltete Identität verwenden"
+        },
+        {
+          "en": "request additional permissions",
+          "de": "zusätzliche Berechtigungen anfordern"
+        },
+        {
+          "en": "avoid shared admin accounts",
+          "de": "gemeinsame Admin-Konten vermeiden"
+        }
+      ],
+      "dialogue": {
+        "setting": "A manager asks the administrator to give a new colleague access.",
+        "lines": [
+          {
+            "speaker": "Mr. Weber",
+            "en": "Hannah joins the help desk today. She needs access to Azure.",
+            "de": "Hannah beginnt heute am Help Desk. Sie braucht Zugriff auf Azure."
+          },
+          {
+            "speaker": "Olga",
+            "en": "What should she be able to do?",
+            "de": "Was soll sie tun können?"
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "She should check servers and reset test VMs, but not change production.",
+            "de": "Sie soll Server prüfen und Test-VMs zurücksetzen, aber Produktion nicht ändern."
+          },
+          {
+            "speaker": "Olga",
+            "en": "Then I give her the Reader role on production and Contributor on the test group.",
+            "de": "Dann gebe ich ihr die Rolle „Reader“ für die Produktion und „Contributor“ für die Testgruppe."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Can she give access to other people?",
+            "de": "Kann sie anderen Personen Zugriff geben?"
+          },
+          {
+            "speaker": "Olga",
+            "en": "No. Only the Owner role can do that, and she does not need it.",
+            "de": "Nein. Das kann nur die Rolle „Owner“, und die braucht sie nicht."
+          },
+          {
+            "speaker": "Mr. Weber",
+            "en": "Good. Please use her help desk group, not her personal account.",
+            "de": "Gut. Bitte verwenden Sie ihre Help-Desk-Gruppe, nicht ihr persönliches Konto."
+          },
+          {
+            "speaker": "Olga",
+            "en": "Of course. That follows the principle of least privilege.",
+            "de": "Natürlich. Das entspricht dem Prinzip der geringsten Rechte."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The user has no authorization for the resource.",
+          "right": "The user has no permission for the resource.",
+          "note_de": "Im Alltag sagt man „permission“ oder „access“; „authorization“ ist der Vorgang der Prüfung (Autorisierung)."
+        },
+        {
+          "wrong": "Authentication decides what a user may do.",
+          "right": "Authorization decides what a user may do.",
+          "note_de": "Authentifizierung = Identität prüfen; Autorisierung = Rechte prüfen. Diese Begriffe werden oft verwechselt."
+        },
+        {
+          "wrong": "We gave him the rights of an admin.",
+          "right": "We gave him administrator permissions.",
+          "note_de": "„rights“ ist im Englischen eher „Rechte“ im juristischen Sinn; für IT-Berechtigungen sagt man „permissions“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What question does RBAC answer?",
+              "options": {
+                "A": "Who owns the data center?",
+                "B": "How fast is the network?",
+                "C": "What is a user allowed to do?",
+                "D": "Where is the data stored in Azure?"
+              },
+              "answer": "C",
+              "why": "RBAC controls permissions; Entra ID handles identity."
+            },
+            {
+              "q": "Which three parts form a role assignment?",
+              "options": {
+                "A": "Tenant, policy and resource lock",
+                "B": "Principal, role and scope",
+                "C": "Image, size and managed disk",
+                "D": "Metric, log and alert rule"
+              },
+              "answer": "B",
+              "why": "These three elements define who gets which role where."
+            },
+            {
+              "q": "Which role can view resources but not change them?",
+              "options": {
+                "A": "Owner",
+                "B": "Contributor",
+                "C": "Administrator",
+                "D": "Reader"
+              },
+              "answer": "D",
+              "why": "Reader has read-only access."
+            },
+            {
+              "q": "What happens when a role is assigned on a subscription?",
+              "options": {
+                "A": "It applies only to the subscription page",
+                "B": "It is deleted after a day",
+                "C": "It affects other tenants",
+                "D": "It is inherited by resources below it"
+              },
+              "answer": "D",
+              "why": "Permissions are inherited down the scope hierarchy."
+            },
+            {
+              "q": "What does least privilege mean?",
+              "options": {
+                "A": "Permissions for all employees",
+                "B": "A password that is rarely changed",
+                "C": "Full permissions for every person",
+                "D": "Only the permissions needed"
+              },
+              "answer": "D",
+              "why": "Give the minimum permissions for the task."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "scope",
+            "Owner",
+            "Contributor",
+            "managed identity",
+            "group",
+            "custom",
+            "Reader"
+          ],
+          "items": [
+            {
+              "text": "The ___ role can also assign roles to others.",
+              "answer": "Owner"
+            },
+            {
+              "text": "A ___ cannot change anything; it can only view.",
+              "answer": "Reader"
+            },
+            {
+              "text": "The ___ of a role can be a resource group.",
+              "answer": "scope"
+            },
+            {
+              "text": "It is better to assign roles to a ___ than to single users.",
+              "answer": "group"
+            },
+            {
+              "text": "An app can use a ___ instead of a stored password.",
+              "answer": "managed identity"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for giving a colleague access in the correct order.",
+          "steps_in_order": [
+            "Find out which tasks the colleague must do.",
+            "Choose the smallest suitable role.",
+            "Select the scope, for example a resource group.",
+            "Create the role assignment for the user or group.",
+            "Check that the colleague can work with the new access."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Role-based access control means that ...",
+            "example": "Role-based access control means that people receive permissions through roles."
+          },
+          {
+            "phrase": "In my opinion, least privilege is important because ...",
+            "example": "In my opinion, least privilege is important because a stolen account can do less damage."
+          },
+          {
+            "phrase": "The disadvantage of the Owner role is that ...",
+            "example": "The disadvantage of the Owner role is that it gives too much power."
+          },
+          {
+            "phrase": "I would suggest assigning roles to groups ...",
+            "example": "I would suggest assigning roles to groups so that changes are easier."
+          }
+        ],
+        "questions": [
+          "Why do many companies avoid giving everyone administrator permissions?",
+          "What are the advantages and disadvantages of custom roles?",
+          "How should a company handle access when an employee changes departments?",
+          "Is it better to give more permissions quickly or fewer permissions carefully?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between authentication and authorization with an example?",
+        "How do I check who has the Owner role in my subscription?",
+        "What is the difference between Entra roles and Azure roles?"
+      ],
+      "recap": [
+        "RBAC controls what users, groups and apps may do.",
+        "A role assignment combines a principal, a role definition and a scope.",
+        "Owner, Contributor and Reader are the basic built-in roles.",
+        "Least privilege and groups keep access safe and manageable."
+      ],
+      "topics": [
+        "Azure Role-Based Access Control"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie Rollenzuweisungen aus Prinzipal, Rolle und Scope bestehen und wie Rechte vererbt werden. Du vergleichst Owner, Contributor und Reader und wendest das Prinzip der geringsten Rechte an. Ein typischer Stolperstein ist die Verwechslung von Authentifizierung und Autorisierung.",
+      "track_tasks": {
+        "FISI": "Explain to a manager which Azure roles a new help desk agent needs and why.",
+        "FIAE": "Describe how a developer can use a managed identity so that an application needs no stored password."
+      },
+      "related": [
+        {
+          "topic": "Azure Role-Based Access Control",
+          "keywords": "https://docs.google.com/document/d/17bBPen_Drf7Fd9p9Vh437Tl0X0s1qXi2zm3LOPKRzKY/edit",
+          "minilesson": "https://docs.google.com/document/d/1a_3wv7PgbzdbGQ6QRSIka_ZKxzDhHaf0_Y4YZaCdSJ8/edit",
+          "questions": "https://docs.google.com/document/d/1qsetfIqvxIBwFAFTmaYIndkdwjBdUHQ5xywhXE2HGkI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c9531d4128231ca6e5e6"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Cost Management",
+      "title_de": "Kostenmanagement",
+      "minutes": 12,
+      "objectives": [
+        "Students can explain the main factors that influence Azure costs.",
+        "Students can use tags, budgets and cost analysis to control spending.",
+        "Students can recommend and report cost-saving measures to a manager."
+      ],
+      "explanation": [
+        "In the cloud, costs can grow quickly if nobody watches them. The standard model is pay-as-you-go: you pay for what you use, for example per hour for a VM or per gigabyte for storage. The price depends on the resource type, the size, the region and the time of use. Network traffic leaving Azure can also cost money.",
+        "Before you create resources, you can estimate the price with the Azure Pricing Calculator. After that, Microsoft Cost Management shows the real spending. Cost analysis lets you filter and group the costs, for example by resource group or by tag. A tag is a label such as 'Department = Sales' that you add to a resource, so you can see who causes which costs.",
+        "A budget sets a monthly limit, for example 500 euros. Azure sends an alert when the spending reaches a percentage of the budget, such as 80 percent. A budget warns you, but it does not stop the resources by default.",
+        "There are many ways to save money. Delete unused resources and deallocate test VMs at night. Choose a smaller VM size when the CPU is almost idle. Buy a reservation for a one-year or three-year term if a server runs all the time; this gives a lower price. With Azure Hybrid Benefit, a company can use its existing Windows Server licenses in Azure. Azure Advisor gives recommendations based on real usage.",
+        "Example: Leon, a system administrator, finds three unused disks and a test VM that runs all night. He deletes the disks, schedules a shutdown and reports a saving of about 20 percent to his manager."
+      ],
+      "key_terms": [
+        {
+          "term": "pay-as-you-go",
+          "de": "nutzungsbasierte Abrechnung (Pay-as-you-go)",
+          "definition": "A pricing model in which you pay only for the resources you use.",
+          "example": "Pay-as-you-go is flexible, but the bill can change every month."
+        },
+        {
+          "term": "Azure Pricing Calculator",
+          "de": "Azure-Preisrechner",
+          "definition": "A free web tool that estimates the monthly price of planned resources.",
+          "example": "I used the Azure Pricing Calculator to plan the project."
+        },
+        {
+          "term": "Microsoft Cost Management",
+          "de": "Microsoft Cost Management (Kostenverwaltung)",
+          "definition": "A group of tools in Azure that show, analyze and control spending.",
+          "example": "Microsoft Cost Management shows which team spends the most."
+        },
+        {
+          "term": "cost analysis",
+          "de": "Kostenanalyse",
+          "definition": "A tool that shows past costs, grouped and filtered by different values.",
+          "example": "The cost analysis shows a rise in storage costs."
+        },
+        {
+          "term": "tag",
+          "de": "Tag (Kennzeichnung)",
+          "definition": "A label with a name and a value that you add to a resource.",
+          "example": "Every resource has the tag 'Project'."
+        },
+        {
+          "term": "budget",
+          "de": "Budget",
+          "definition": "A spending limit that triggers alerts when it is nearly reached.",
+          "example": "The budget sends an e-mail at 80 percent."
+        },
+        {
+          "term": "reservation",
+          "de": "Reservierung",
+          "definition": "A discount for promising to use a resource for one or three years.",
+          "example": "We bought a reservation for the database server."
+        },
+        {
+          "term": "Azure Hybrid Benefit",
+          "de": "Azure Hybrid Benefit (Lizenzvorteil)",
+          "definition": "An offer that lets companies use existing Windows Server or SQL licenses in Azure at a lower price.",
+          "example": "Azure Hybrid Benefit reduces the price of our Windows VMs."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "estimate monthly cloud costs",
+          "de": "monatliche Cloud-Kosten schätzen"
+        },
+        {
+          "en": "set a monthly budget",
+          "de": "ein monatliches Budget festlegen"
+        },
+        {
+          "en": "receive a spending alert",
+          "de": "eine Kostenwarnung erhalten"
+        },
+        {
+          "en": "analyze costs by tag",
+          "de": "Kosten nach Tag analysieren"
+        },
+        {
+          "en": "reduce unnecessary cloud spending",
+          "de": "unnötige Cloud-Ausgaben senken"
+        },
+        {
+          "en": "delete unused resources",
+          "de": "nicht genutzte Ressourcen löschen"
+        },
+        {
+          "en": "buy a one-year reservation",
+          "de": "eine Ein-Jahres-Reservierung kaufen"
+        },
+        {
+          "en": "schedule an automatic shutdown",
+          "de": "ein automatisches Herunterfahren planen"
+        },
+        {
+          "en": "follow cost-saving recommendations",
+          "de": "Empfehlungen zur Kostensenkung befolgen"
+        },
+        {
+          "en": "report savings to management",
+          "de": "der Geschäftsführung Einsparungen melden"
+        }
+      ],
+      "dialogue": {
+        "setting": "An administrator reports to the department manager about rising costs.",
+        "lines": [
+          {
+            "speaker": "Ms. Berg",
+            "en": "Our Azure bill is 30 percent higher this month. Why?",
+            "de": "Unsere Azure-Rechnung ist diesen Monat 30 Prozent höher. Warum?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "I checked the cost analysis. Three test VMs ran all night and on the weekend.",
+            "de": "Ich habe die Kostenanalyse geprüft. Drei Test-VMs liefen die ganze Nacht und am Wochenende."
+          },
+          {
+            "speaker": "Ms. Berg",
+            "en": "Can we avoid that?",
+            "de": "Können wir das vermeiden?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "Yes. I will schedule an automatic shutdown at 7 p.m. and delete two unused disks.",
+            "de": "Ja. Ich plane ein automatisches Herunterfahren um 19 Uhr und lösche zwei ungenutzte Datenträger."
+          },
+          {
+            "speaker": "Ms. Berg",
+            "en": "What about the production servers? They run all the time.",
+            "de": "Was ist mit den Produktionsservern? Sie laufen ständig."
+          },
+          {
+            "speaker": "Leon",
+            "en": "For them, I recommend a one-year reservation. That saves money compared with pay-as-you-go.",
+            "de": "Dafür empfehle ich eine Ein-Jahres-Reservierung. Das spart Geld im Vergleich zu Pay-as-you-go."
+          },
+          {
+            "speaker": "Ms. Berg",
+            "en": "Please also set a budget so that we get a warning in time.",
+            "de": "Bitte richten Sie auch ein Budget ein, damit wir rechtzeitig gewarnt werden."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Of course. I will set it to 500 euros with an alert at 80 percent.",
+            "de": "Selbstverständlich. Ich setze es auf 500 Euro mit einer Warnung bei 80 Prozent."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The costs are rising since January.",
+          "right": "The costs have been rising since January.",
+          "note_de": "Für einen Zeitraum bis jetzt braucht man das Present Perfect Progressive."
+        },
+        {
+          "wrong": "We must save costs in the cloud.",
+          "right": "We must save money or reduce costs in the cloud.",
+          "note_de": "Man „spart Geld“ (save money) oder „senkt Kosten“ (reduce costs); „save costs“ ist falsch."
+        },
+        {
+          "wrong": "The budget stops the VM automatically.",
+          "right": "The budget sends an alert, but it does not stop the VM automatically.",
+          "note_de": "Ein Budget warnt nur; es beendet keine Ressourcen von selbst."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What does pay-as-you-go mean?",
+              "options": {
+                "A": "You pay once for ten years",
+                "B": "You pay nothing for small projects",
+                "C": "You pay a fixed price for all services",
+                "D": "You pay only for what you use"
+              },
+              "answer": "D",
+              "why": "The cost follows the actual usage."
+            },
+            {
+              "q": "Which tool estimates costs before resources are created?",
+              "options": {
+                "A": "The Azure Backup service",
+                "B": "The Azure Bastion service",
+                "C": "The Azure Pricing Calculator",
+                "D": "The Azure DNS service for names"
+              },
+              "answer": "C",
+              "why": "The calculator helps to plan the monthly price."
+            },
+            {
+              "q": "Why do companies add tags to resources?",
+              "options": {
+                "A": "To make virtual machines run faster",
+                "B": "To see which team spends what",
+                "C": "To encrypt all stored data at rest",
+                "D": "To connect two networks securely"
+              },
+              "answer": "B",
+              "why": "Cost analysis can group costs by tag."
+            },
+            {
+              "q": "What does a budget do by default?",
+              "options": {
+                "A": "It deletes the most expensive VM",
+                "B": "It sends an alert when spending is high",
+                "C": "It blocks all new users",
+                "D": "It moves data to the archive tier"
+              },
+              "answer": "B",
+              "why": "A budget warns but does not stop resources."
+            },
+            {
+              "q": "When is a reservation a good idea?",
+              "options": {
+                "A": "When a server runs all the time",
+                "B": "When a VM is needed for one hour",
+                "C": "When a test is finished",
+                "D": "When a resource group is empty"
+              },
+              "answer": "A",
+              "why": "Reservations give a discount for steady, long-term use."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match the term with its meaning.",
+          "pairs": [
+            {
+              "left": "cost analysis",
+              "right": "a view of past spending, filtered and grouped"
+            },
+            {
+              "left": "tag",
+              "right": "a label that helps to assign costs"
+            },
+            {
+              "left": "budget",
+              "right": "a spending limit with alerts"
+            },
+            {
+              "left": "Azure Hybrid Benefit",
+              "right": "a discount for existing licenses"
+            },
+            {
+              "left": "Azure Advisor",
+              "right": "recommendations based on real usage"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide: true or false?",
+          "items": [
+            {
+              "text": "A deallocated test VM still causes compute costs.",
+              "answer": false,
+              "why": "Compute charges stop; only storage such as disks continues to cost."
+            },
+            {
+              "text": "A smaller VM size can reduce the monthly price.",
+              "answer": true,
+              "why": "Smaller sizes cost less per hour."
+            },
+            {
+              "text": "Tags can help to find out who spends the money.",
+              "answer": true,
+              "why": "Costs can be grouped by tag."
+            },
+            {
+              "text": "A reservation is always cheaper for a VM that runs only one day.",
+              "answer": false,
+              "why": "Reservations are for long-term, steady use."
+            },
+            {
+              "text": "Azure Hybrid Benefit uses existing licenses.",
+              "answer": true,
+              "why": "That is the purpose of the offer."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Pay-as-you-go means that ...",
+            "example": "Pay-as-you-go means that a company pays only for the resources it really uses."
+          },
+          {
+            "phrase": "I think cost control is important because ...",
+            "example": "I think cost control is important because cloud bills can grow without anyone noticing."
+          },
+          {
+            "phrase": "The advantage of a reservation is that ...",
+            "example": "The advantage of a reservation is that a server running all year costs less."
+          },
+          {
+            "phrase": "I would recommend setting a budget ...",
+            "example": "I would recommend setting a budget so that the team gets an alert in time."
+          }
+        ],
+        "questions": [
+          "Why can cloud costs be higher than expected for beginners?",
+          "What are the advantages and disadvantages of a three-year reservation?",
+          "How could a team encourage people to switch off test servers?",
+          "What should a short cost report to management include?"
+        ]
+      },
+      "ai_followups": [
+        "How do I read a cost analysis chart in Azure?",
+        "What is the difference between a reservation and a savings plan?",
+        "Give me five simple ways to reduce Azure costs for a small company."
+      ],
+      "recap": [
+        "Pay-as-you-go costs depend on size, region, usage time and traffic.",
+        "The Pricing Calculator estimates costs; Cost Management shows real spending.",
+        "Tags, budgets and alerts make spending visible.",
+        "Deleting waste, right-sizing and reservations reduce the bill."
+      ],
+      "topics": [
+        "Cost Management"
+      ],
+      "summary_de": "In dieser Lektion lernst du, welche Faktoren die Azure-Kosten bestimmen und wie Preisrechner, Kostenanalyse, Tags und Budgets helfen. Zum Abschluss übst du, Einsparungen zu empfehlen und der Leitung zu berichten. Ein typischer Stolperstein ist die Annahme, dass ein Budget Ressourcen automatisch stoppt.",
+      "track_tasks": {
+        "FISI": "Report to your manager which unused servers and disks you found and how much money the company can save.",
+        "FIAE": "Explain to a project team why every resource of the application needs tags for cost reporting."
+      },
+      "related": [
+        {
+          "topic": "Cost Management",
+          "keywords": "https://docs.google.com/document/d/1p3AH_Ac2l08-mPP8Q13hmlsgaYi0j04XUu-CA_BJy8o/edit",
+          "minilesson": "https://docs.google.com/document/d/1582-1QE7BVeE8z_2bAXtaXP9meFxV-v6N4lu_sRDIRU/edit",
+          "questions": "https://docs.google.com/document/d/1rK3KbDk-Ilc9LWJFRpSlkQvzLVKmsPhUDr2ifViGlzo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b07c97a1d4128231ca72fa1"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "Which Azure service stores user accounts and handles sign-ins?",
+      "options": {
+        "A": "Azure Backup service",
+        "B": "Azure Monitor service",
+        "C": "Azure Resource Manager",
+        "D": "Microsoft Entra ID"
+      },
+      "answer": "D",
+      "why": "Entra ID is the identity service."
+    },
+    {
+      "q": "Which storage option copies data to a second region?",
+      "options": {
+        "A": "Locally redundant storage",
+        "B": "The archive tier",
+        "C": "Geo-redundant storage",
+        "D": "A blob container"
+      },
+      "answer": "C",
+      "why": "GRS replicates to a second region."
+    },
+    {
+      "q": "What should an administrator do to stop VM compute charges?",
+      "options": {
+        "A": "Close the remote session",
+        "B": "Add a tag to the VM",
+        "C": "Change the subnet of the machine",
+        "D": "Deallocate the virtual machine"
+      },
+      "answer": "D",
+      "why": "Only deallocation ends compute billing."
+    },
+    {
+      "q": "What does a network security group do?",
+      "options": {
+        "A": "Stores backup copies of data",
+        "B": "Allows or denies traffic",
+        "C": "Starts new container instances",
+        "D": "Estimates monthly cloud prices"
+      },
+      "answer": "B",
+      "why": "NSG rules filter traffic by priority."
+    },
+    {
+      "q": "What is a deployment slot good for?",
+      "options": {
+        "A": "Creating user groups",
+        "B": "Copying data between regions",
+        "C": "Locking a resource group",
+        "D": "Testing a web app version before going live"
+      },
+      "answer": "D",
+      "why": "Slots allow safe swaps."
+    },
+    {
+      "q": "What does the retention period of a backup define?",
+      "options": {
+        "A": "Which user may sign in to it",
+        "B": "Which region the vault uses",
+        "C": "How fast a VM starts up",
+        "D": "How long a backup is kept"
+      },
+      "answer": "D",
+      "why": "Retention sets the storage time of recovery points."
+    },
+    {
+      "q": "What is a metric in Azure Monitor?",
+      "options": {
+        "A": "A measured value over time",
+        "B": "A saved copy of a whole server",
+        "C": "A list of user roles and groups",
+        "D": "A rule for naming all resources"
+      },
+      "answer": "A",
+      "why": "Metrics are numeric measurements."
+    },
+    {
+      "q": "Which role can only view resources?",
+      "options": {
+        "A": "Reader",
+        "B": "Owner",
+        "C": "Contributor",
+        "D": "Administrator"
+      },
+      "answer": "A",
+      "why": "Reader is read-only."
+    },
+    {
+      "q": "What does a budget do by default?",
+      "options": {
+        "A": "Deletes unused resources automatically",
+        "B": "Sends an alert when spending is high",
+        "C": "Deallocates all virtual machines",
+        "D": "Blocks all new deployments"
+      },
+      "answer": "B",
+      "why": "Budgets warn but do not stop resources."
+    },
+    {
+      "q": "Why are tags useful for cost management?",
+      "options": {
+        "A": "They make the network faster",
+        "B": "They encrypt the data at rest",
+        "C": "They create the daily backups of VMs and files",
+        "D": "They show which team causes costs"
+      },
+      "answer": "D",
+      "why": "Cost analysis can be grouped by tag."
+    }
+  ],
+  "final_task": {
+    "title": "Explain your Azure setup to a new colleague",
+    "situation": "You are a system administrator. A new colleague will work with your small company's Azure environment. Give a short explanation of how it is organized, secured and kept affordable.",
+    "points": [
+      "Say how resources are organized in subscriptions and resource groups, and who gets access through roles.",
+      "Describe how data is stored and backed up, and name one storage option.",
+      "Explain how servers or web apps run and how the network is protected.",
+      "Say how the team monitors the environment and receives alerts.",
+      "Recommend two ways to control and reduce the costs."
+    ],
+    "starters": [
+      "First of all, our Azure environment is organized ...",
+      "To protect our data, we use ...",
+      "To keep an eye on the systems, we ...",
+      "I would recommend that we ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "Microsoft Azure",
+      "de": "Microsoft Azure (Cloud-Plattform)"
+    },
+    {
+      "term": "Microsoft Entra ID",
+      "de": "Microsoft Entra ID (Identitätsdienst)"
+    },
+    {
+      "term": "tenant",
+      "de": "Mandant"
+    },
+    {
+      "term": "subscription",
+      "de": "Abonnement"
+    },
+    {
+      "term": "resource group",
+      "de": "Ressourcengruppe"
+    },
+    {
+      "term": "Azure Policy",
+      "de": "Azure Policy (Richtlinie)"
+    },
+    {
+      "term": "resource lock",
+      "de": "Ressourcensperre"
+    },
+    {
+      "term": "storage account",
+      "de": "Speicherkonto"
+    },
+    {
+      "term": "blob",
+      "de": "Blob (Objekt im Objektspeicher)"
+    },
+    {
+      "term": "access tier",
+      "de": "Zugriffsebene"
+    },
+    {
+      "term": "shared access signature",
+      "de": "Shared Access Signature (signierte Zugriffs-URL)"
+    },
+    {
+      "term": "virtual machine",
+      "de": "virtuelle Maschine"
+    },
+    {
+      "term": "managed disk",
+      "de": "verwalteter Datenträger"
+    },
+    {
+      "term": "availability zone",
+      "de": "Verfügbarkeitszone"
+    },
+    {
+      "term": "virtual network",
+      "de": "virtuelles Netzwerk"
+    },
+    {
+      "term": "subnet",
+      "de": "Subnetz"
+    },
+    {
+      "term": "network security group",
+      "de": "Netzwerksicherheitsgruppe"
+    },
+    {
+      "term": "load balancer",
+      "de": "Lastverteiler"
+    },
+    {
+      "term": "App Service",
+      "de": "App Service (Plattform für Web-Apps)"
+    },
+    {
+      "term": "container",
+      "de": "Container"
+    },
+    {
+      "term": "deployment slot",
+      "de": "Bereitstellungsslot"
+    },
+    {
+      "term": "Azure Backup",
+      "de": "Azure Backup (Sicherungsdienst)"
+    },
+    {
+      "term": "retention period",
+      "de": "Aufbewahrungsdauer"
+    },
+    {
+      "term": "Azure Monitor",
+      "de": "Azure Monitor (Überwachungsdienst)"
+    },
+    {
+      "term": "alert rule",
+      "de": "Warnregel"
+    },
+    {
+      "term": "role assignment",
+      "de": "Rollenzuweisung"
+    },
+    {
+      "term": "least privilege",
+      "de": "Prinzip der geringsten Rechte"
+    },
+    {
+      "term": "pay-as-you-go",
+      "de": "nutzungsbasierte Abrechnung"
+    },
+    {
+      "term": "budget",
+      "de": "Budget"
+    },
+    {
+      "term": "reservation",
+      "de": "Reservierung"
+    }
+  ],
+  "links": [
+    {
+      "title": "Microsoft Learn: Azure training",
+      "url": "https://learn.microsoft.com/en-us/training/azure/",
+      "note": "Free learning paths for Azure Fundamentals (AZ-900)."
+    },
+    {
+      "title": "Azure Pricing Calculator",
+      "url": "https://azure.microsoft.com/en-us/pricing/calculator/",
+      "note": "Free tool to estimate the monthly price of Azure services."
+    },
+    {
+      "title": "Microsoft Azure documentation",
+      "url": "https://learn.microsoft.com/en-us/azure/",
+      "note": "Official documentation for all Azure services."
+    }
+  ],
+  "next_topics": [
+    "Azure Security and Microsoft Defender for Cloud",
+    "Infrastructure as Code with Bicep",
+    "Azure DevOps and CI/CD pipelines"
+  ]
+}

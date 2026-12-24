@@ -1,0 +1,3834 @@
+{
+  "format": "itenglish-course-v2",
+  "id": "lf3",
+  "topic": "Planning and Building Networks",
+  "topic_de": "Netzwerke planen und aufbauen",
+  "lernfeld": "LF3",
+  "level": "A2-B1",
+  "license": "CC BY-NC 4.0",
+  "author": "Englischtrainer Online",
+  "intro": {
+    "summary": "This course follows the Lernfeld 3 topics from network requirements and network types to addressing, testing and Wi-Fi security. Learners build the English they need to plan, set up, test and explain a small office network. Each lesson combines technical basics, workplace dialogues and speaking practice.",
+    "goals": [
+      "Describe network types, topologies, devices and cabling in clear English.",
+      "Explain the OSI and TCP/IP models, MAC addresses, TCP, UDP and ports.",
+      "Work with IPv4, IPv6, subnets, DNS, DHCP and NAT and name the basic client settings.",
+      "Test a connection, document a network and explain faults and security rules to colleagues and customers."
+    ],
+    "minutes": 127
+  },
+  "lessons": [
+    {
+      "id": "L1",
+      "title": "Network Requirements, Network Types and Client-Server Communication",
+      "title_de": "Netzwerkanforderungen, Netzwerktypen und Client-Server-Kommunikation",
+      "minutes": 12,
+      "objectives": [
+        "Students can name basic requirements and performance criteria for a small office network.",
+        "Students can describe LAN, WLAN, WAN and other network types by size and use.",
+        "Students can explain how a client and a server communicate."
+      ],
+      "explanation": [
+        "A network connects computers, printers, phones and other devices so that they can share data and resources. Before anyone builds a network, the team must ask one question: What does the customer need? The answers are the network requirements.",
+        "Requirements are checked with performance criteria. Important criteria are speed (how much data moves per second), availability (how often the network works), reliability, security, scalability (can the network grow?) and cost. Example: A dental practice has 12 employees, 3 printers and a patient database. The technician Jonas writes: The database must work during opening hours, and the network must grow to 20 users.",
+        "Networks are also grouped by size. A PAN (personal area network) connects devices around one person, for example a phone and a headset. A LAN covers one building or room. A WLAN is a LAN that uses radio waves instead of cables. A MAN (metropolitan area network) covers a city. A WAN connects sites that are far apart, and the internet is the largest WAN.",
+        "Most company networks use client-server communication. A client, for example a laptop, sends a request. A server, a computer that offers a service, sends back a response. When someone opens a web page, the browser asks a web server, and the server returns the page. In a small peer-to-peer network, computers share files directly without a central server, but this is harder to manage."
+      ],
+      "key_terms": [
+        {
+          "term": "requirement",
+          "de": "Anforderung",
+          "definition": "Something that the network must be able to do.",
+          "example": "One requirement is that all 12 employees can print."
+        },
+        {
+          "term": "availability",
+          "de": "Verfügbarkeit",
+          "definition": "The share of time in which a system works and can be used.",
+          "example": "The practice needs high availability during opening hours."
+        },
+        {
+          "term": "scalability",
+          "de": "Skalierbarkeit",
+          "definition": "The ability of a network to grow when more users or devices are added.",
+          "example": "Good scalability means we can add 10 users later without a new network."
+        },
+        {
+          "term": "LAN",
+          "de": "lokales Netzwerk (LAN)",
+          "definition": "A network that connects devices in one building or a small area.",
+          "example": "All computers in the office belong to one LAN."
+        },
+        {
+          "term": "WLAN",
+          "de": "WLAN (drahtloses lokales Netzwerk)",
+          "definition": "A LAN that connects devices with radio waves instead of cables.",
+          "example": "Visitors can use the WLAN in the waiting room."
+        },
+        {
+          "term": "WAN",
+          "de": "Weitverkehrsnetz (WAN)",
+          "definition": "A network that connects sites over long distances, for example two cities.",
+          "example": "The company links its two offices through a WAN."
+        },
+        {
+          "term": "client",
+          "de": "Client",
+          "definition": "A device or program that asks a server for a service.",
+          "example": "The laptop is a client that requests a file."
+        },
+        {
+          "term": "server",
+          "de": "Server",
+          "definition": "A computer or program that provides data or services to clients.",
+          "example": "The file server stores all customer documents."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "define network requirements",
+          "de": "Netzwerkanforderungen festlegen"
+        },
+        {
+          "en": "meet performance criteria",
+          "de": "Leistungskriterien erfüllen"
+        },
+        {
+          "en": "plan for future growth",
+          "de": "für künftiges Wachstum planen"
+        },
+        {
+          "en": "ensure high availability",
+          "de": "hohe Verfügbarkeit sicherstellen"
+        },
+        {
+          "en": "connect to the WLAN",
+          "de": "sich mit dem WLAN verbinden"
+        },
+        {
+          "en": "set up a LAN",
+          "de": "ein LAN einrichten"
+        },
+        {
+          "en": "link two sites via WAN",
+          "de": "zwei Standorte per WAN verbinden"
+        },
+        {
+          "en": "send a request",
+          "de": "eine Anfrage senden"
+        },
+        {
+          "en": "respond to a client request",
+          "de": "eine Client-Anfrage beantworten"
+        },
+        {
+          "en": "run a file server",
+          "de": "einen Dateiserver betreiben"
+        }
+      ],
+      "dialogue": {
+        "setting": "In a dental practice. Jonas, an IT technician, talks to the owner, Dr. Weber, about a new network.",
+        "lines": [
+          {
+            "speaker": "Jonas",
+            "en": "Good morning, Dr. Weber. Before I plan the network, I need to know your requirements.",
+            "de": "Guten Morgen, Frau Dr. Weber. Bevor ich das Netzwerk plane, muss ich Ihre Anforderungen kennen."
+          },
+          {
+            "speaker": "Dr. Weber",
+            "en": "We have twelve employees. All of them need the patient database during opening hours.",
+            "de": "Wir haben zwölf Mitarbeitende. Alle brauchen während der Öffnungszeiten die Patientendatenbank."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Then availability is very important. Do you plan to hire more staff?",
+            "de": "Dann ist die Verfügbarkeit sehr wichtig. Planen Sie, mehr Personal einzustellen?"
+          },
+          {
+            "speaker": "Dr. Weber",
+            "en": "Yes, maybe eight more people next year.",
+            "de": "Ja, vielleicht im nächsten Jahr acht weitere Personen."
+          },
+          {
+            "speaker": "Jonas",
+            "en": "Then the network needs good scalability. I suggest a wired LAN for the computers and a WLAN for visitors.",
+            "de": "Dann braucht das Netzwerk eine gute Skalierbarkeit. Ich schlage ein kabelgebundenes LAN für die Computer und ein WLAN für Besucher vor."
+          },
+          {
+            "speaker": "Dr. Weber",
+            "en": "And what about our second practice in another city?",
+            "de": "Und wie sieht es mit unserer zweiten Praxis in einer anderen Stadt aus?"
+          },
+          {
+            "speaker": "Jonas",
+            "en": "We can connect both sites through a WAN. Then the clients in both practices can reach the same server.",
+            "de": "Wir können beide Standorte über ein WAN verbinden. Dann erreichen die Clients in beiden Praxen denselben Server."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The customer has high claims for the network.",
+          "right": "The customer has high requirements for the network.",
+          "note_de": "Falscher Freund: „claim“ heißt Behauptung oder Anspruch auf Geld. „Anforderungen“ sind „requirements“."
+        },
+        {
+          "wrong": "The client becomes an answer from the server.",
+          "right": "The client gets a response from the server.",
+          "note_de": "„become“ bedeutet „werden“, nicht „bekommen“. Für „bekommen“ nimmt man „get“ oder „receive“."
+        },
+        {
+          "wrong": "Please go in the WLAN.",
+          "right": "Please connect to the WLAN.",
+          "note_de": "Man „geht“ nicht in ein WLAN. Man verbindet sich damit: „connect to“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "What is a requirement in network planning?",
+              "options": {
+                "A": "A thick cable that links two switches in a rack",
+                "B": "Something that the network must be able to do",
+                "C": "A program that blocks all known viruses on a PC",
+                "D": "The final price of the whole network project"
+              },
+              "answer": "B",
+              "why": "A requirement describes what the customer needs from the network."
+            },
+            {
+              "q": "Which network type connects two offices in different cities?",
+              "options": {
+                "A": "A LAN with a short cable in one room",
+                "B": "A PAN for one person and a phone",
+                "C": "A WLAN inside one small room",
+                "D": "A WAN over a long distance"
+              },
+              "answer": "D",
+              "why": "A WAN connects sites that are far apart."
+            },
+            {
+              "q": "The practice needs the database during opening hours. Which criterion is this?",
+              "options": {
+                "A": "The availability of the service",
+                "B": "The scalability of the network",
+                "C": "The purchase cost of the hardware",
+                "D": "The size of the building"
+              },
+              "answer": "A",
+              "why": "Availability means that the service works when people need it."
+            },
+            {
+              "q": "What does a server do in client-server communication?",
+              "options": {
+                "A": "It asks other devices for data",
+                "B": "It prints pages for a client",
+                "C": "It provides data or a service",
+                "D": "It joins a phone and a headset"
+              },
+              "answer": "C",
+              "why": "A server answers requests from clients."
+            },
+            {
+              "q": "A firm plans to hire 10 more people next year. Which criterion matters most?",
+              "options": {
+                "A": "Scalability, because the network must grow",
+                "B": "Availability, because it is a new firm",
+                "C": "Security, because the new staff need passwords",
+                "D": "Cost, because the office is small"
+              },
+              "answer": "A",
+              "why": "Scalability means the network can grow with the firm."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "client",
+            "server",
+            "WAN",
+            "LAN",
+            "WLAN",
+            "requirement",
+            "availability"
+          ],
+          "items": [
+            {
+              "text": "A laptop that asks for a web page is a ___.",
+              "answer": "client"
+            },
+            {
+              "text": "The ___ sends the web page back to the browser.",
+              "answer": "server"
+            },
+            {
+              "text": "Visitors connect their phones to the ___ without a cable.",
+              "answer": "WLAN"
+            },
+            {
+              "text": "A ___ links the offices in Vienna and Linz.",
+              "answer": "WAN"
+            },
+            {
+              "text": "Each ___ must be written down before the network is built.",
+              "answer": "requirement"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A LAN usually covers one building or a small area.",
+              "answer": true,
+              "why": "A LAN is a local network, for example in one office."
+            },
+            {
+              "text": "The internet is the smallest type of network.",
+              "answer": false,
+              "why": "The internet is the largest WAN."
+            },
+            {
+              "text": "A client sends a request and a server sends a response.",
+              "answer": true,
+              "why": "This is the basic idea of client-server communication."
+            },
+            {
+              "text": "Scalability means how fast a single file is copied.",
+              "answer": false,
+              "why": "Scalability means that a network can grow."
+            },
+            {
+              "text": "A WLAN needs a network cable for every device.",
+              "answer": false,
+              "why": "A WLAN uses radio waves instead of cables."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "In simple words, a LAN is ...",
+            "example": "In simple words, a LAN is a network inside one building."
+          },
+          {
+            "phrase": "In my opinion, availability is ...",
+            "example": "In my opinion, availability is the most important criterion for a hospital network."
+          },
+          {
+            "phrase": "One advantage is that ... / One disadvantage is that ...",
+            "example": "One advantage of a server is that all files are in one place. One disadvantage is that it is a single point of failure."
+          },
+          {
+            "phrase": "I recommend that ...",
+            "example": "I recommend that the company plans for 20 percent more users."
+          }
+        ],
+        "questions": [
+          "Why can a small company still need a WAN?",
+          "Is a client-server network always better than a peer-to-peer network for a small team?",
+          "Which is more important for a hospital: high availability or low cost?",
+          "What could go wrong if someone forgets to ask about future growth?"
+        ]
+      },
+      "ai_followups": [
+        "What are typical performance criteria for an office network?",
+        "What is the difference between a LAN and a WLAN?",
+        "Can a computer be a client and a server at the same time?"
+      ],
+      "recap": [
+        "Before a network is built, the team collects requirements.",
+        "Performance criteria show how well the network must work.",
+        "LAN, WLAN and WAN differ in size and technology.",
+        "A client asks and a server answers."
+      ],
+      "topics": [
+        "Network Requirements and Performance Criteria",
+        "LAN, WLAN, WAN, and Related Network Types",
+        "Client-Server Communication"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie Netzwerkanforderungen und Leistungskriterien gesammelt werden und wie sich LAN, WLAN und WAN unterscheiden. Außerdem wird die Rollenverteilung zwischen Client und Server erklärt. Eine typische Stolperfalle ist „become“ statt „get“ für „bekommen“.",
+      "track_tasks": {
+        "FISI": "Explain to a customer why a small office needs high availability and room to grow.",
+        "FIAE": "Describe how a browser as a client sends a request to a web server and receives a response."
+      },
+      "related": [
+        {
+          "topic": "Network Requirements and Performance Criteria",
+          "keywords": "https://docs.google.com/document/d/17reb84gIIYdkNF1LGvIVfBqWrwx5PxCRPNW2uEXs960/edit",
+          "minilesson": "https://docs.google.com/document/d/1hslE_24K6_FxpfYYKmkZ4UnE50H_Fn3I86D7BmeQpmc/edit",
+          "questions": "https://docs.google.com/document/d/1lBetjo5NqHbs9OPc2P1vLmDdohP3-pN35w_xgB4k7TI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06a227f140e270af95cde9"
+        },
+        {
+          "topic": "LAN, WLAN, WAN, and Related Network Types",
+          "keywords": "https://docs.google.com/document/d/1O-nwdxszKCt87DsTmWyIER4qys2j1Md8fzy0LRSNOqU/edit",
+          "minilesson": "https://docs.google.com/document/d/1WFTIfa0R0qJ6oUIkB75GxsGPK0Z4qlyo2rvKdR2eb3M/edit",
+          "questions": "https://docs.google.com/document/d/19jcvskx_w_fAPLgHeGeOEDlYDt1PpF12tFLl7PB39Ag/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e35dbb6d6ca5fe433d28"
+        },
+        {
+          "topic": "Client-Server Communication",
+          "keywords": "https://docs.google.com/document/d/1a3vaX8fT093qxBNyOUZPgmG8xMsuhYmIa5AE5yS_jYI/edit",
+          "minilesson": "https://docs.google.com/document/d/1mNrvdxPPbDTCnHqhBSWnSGLY3pdIxuohwaEWSULgrGk/edit",
+          "questions": "https://docs.google.com/document/d/1SESyEokIWfD5L5P21JjNKhzTLfpR9eJvfY6h0kHcna4/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e384bb6d6ca5fe4361b0"
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Topologies, Diagrams and Network Devices",
+      "title_de": "Topologien, Netzwerkpläne und Netzwerkgeräte",
+      "minutes": 12,
+      "objectives": [
+        "Students can describe common network topologies and draw a simple network diagram.",
+        "Students can explain the difference between a physical and a logical network design.",
+        "Students can name the job of a network card, a switch, a router, a gateway and an access point."
+      ],
+      "explanation": [
+        "A topology describes how the devices of a network are arranged and connected. In a star topology, every device connects to one central switch. This is the most common design in offices, because a broken cable affects only one device. In a bus topology, all devices share one cable. In a mesh topology, devices have many links to each other. This is very reliable, but it is also expensive.",
+        "A network diagram is a drawing of the network. It uses symbols for devices and lines for connections. A physical diagram shows the real devices, rooms and cables. A logical diagram shows how data moves, for example which devices belong to which subnet or VLAN. A VLAN is a virtual LAN: one switch can be split into separate logical networks. Two computers can stand side by side (physical) and still sit in different logical networks.",
+        "Now to the devices. A network interface card (NIC) connects a computer or printer to the network. A switch connects devices inside one LAN and sends data only to the correct port. A router connects different networks, for example the office LAN and the internet. A gateway is the point that leads from one network to another network. In small offices, the router is usually the gateway. An access point connects wireless devices to the wired LAN.",
+        "Example: Mira, a technician, draws a diagram for a small office. Twenty PCs connect to two switches, the switches connect to one router, and an access point on the ceiling serves the meeting room. She also marks that the guest WLAN is a separate logical network."
+      ],
+      "key_terms": [
+        {
+          "term": "topology",
+          "de": "Topologie",
+          "definition": "The way in which the devices of a network are arranged and connected.",
+          "example": "The office uses a star topology."
+        },
+        {
+          "term": "network diagram",
+          "de": "Netzwerkplan",
+          "definition": "A drawing that shows the devices and connections of a network.",
+          "example": "Mira updates the network diagram after every change."
+        },
+        {
+          "term": "logical network",
+          "de": "logisches Netzwerk",
+          "definition": "A network that is defined by addresses and rules, not by cables or rooms.",
+          "example": "The guest WLAN is a separate logical network."
+        },
+        {
+          "term": "network interface card",
+          "de": "Netzwerkkarte (NIC)",
+          "definition": "The hardware part that connects a device to a network.",
+          "example": "The server has two network interface cards."
+        },
+        {
+          "term": "switch",
+          "de": "Switch",
+          "definition": "A device that connects devices in a LAN and forwards data to the correct port.",
+          "example": "Twenty computers connect to one switch."
+        },
+        {
+          "term": "router",
+          "de": "Router",
+          "definition": "A device that connects different networks and forwards data between them.",
+          "example": "The router connects the office to the internet."
+        },
+        {
+          "term": "gateway",
+          "de": "Gateway (Netzübergang)",
+          "definition": "A device or point that leads from one network to another network.",
+          "example": "The clients send data for other networks to the gateway."
+        },
+        {
+          "term": "access point",
+          "de": "Access Point (WLAN-Zugangspunkt)",
+          "definition": "A device that connects wireless devices to a wired network.",
+          "example": "An access point on the ceiling covers the meeting room."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "draw a network diagram",
+          "de": "einen Netzwerkplan zeichnen"
+        },
+        {
+          "en": "wire a star topology",
+          "de": "eine Sterntopologie verkabeln"
+        },
+        {
+          "en": "plan the logical structure",
+          "de": "die logische Struktur planen"
+        },
+        {
+          "en": "install a network card",
+          "de": "eine Netzwerkkarte einbauen"
+        },
+        {
+          "en": "connect devices to a switch",
+          "de": "Geräte mit einem Switch verbinden"
+        },
+        {
+          "en": "configure a router",
+          "de": "einen Router konfigurieren"
+        },
+        {
+          "en": "set the default gateway",
+          "de": "das Standardgateway festlegen"
+        },
+        {
+          "en": "mount an access point",
+          "de": "einen Access Point montieren"
+        },
+        {
+          "en": "replace a faulty switch",
+          "de": "einen defekten Switch austauschen"
+        },
+        {
+          "en": "add a redundant link",
+          "de": "eine redundante Verbindung ergänzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "In a small office. Mira, a technician, shows the apprentice Tom how to read a network diagram.",
+        "lines": [
+          {
+            "speaker": "Mira",
+            "en": "Look at this network diagram. What do you see?",
+            "de": "Schauen Sie sich diesen Netzwerkplan an. Was sehen Sie?"
+          },
+          {
+            "speaker": "Tom",
+            "en": "I see one switch in the middle. All the computers connect to it.",
+            "de": "Ich sehe einen Switch in der Mitte. Alle Computer sind damit verbunden."
+          },
+          {
+            "speaker": "Mira",
+            "en": "Right, that is a star topology. And this line leads to the router.",
+            "de": "Richtig, das ist eine Sterntopologie. Und diese Linie führt zum Router."
+          },
+          {
+            "speaker": "Tom",
+            "en": "What does the router do?",
+            "de": "Was macht der Router?"
+          },
+          {
+            "speaker": "Mira",
+            "en": "It connects our LAN to the internet. For the clients, it is also the gateway to other networks.",
+            "de": "Er verbindet unser LAN mit dem Internet. Für die Clients ist er außerdem das Gateway in andere Netzwerke."
+          },
+          {
+            "speaker": "Tom",
+            "en": "And the access point on the ceiling?",
+            "de": "Und der Access Point an der Decke?"
+          },
+          {
+            "speaker": "Mira",
+            "en": "It gives laptops wireless access to the wired network. Please remember: this diagram is physical. The logical diagram shows the guest WLAN as a separate network.",
+            "de": "Er gibt Laptops drahtlosen Zugang zum kabelgebundenen Netzwerk. Bitte denken Sie daran: Dieser Plan ist physisch. Der logische Plan zeigt das Gäste-WLAN als eigenes Netzwerk."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "How many ports has the switch?",
+          "right": "How many ports does the switch have?",
+          "note_de": "Im Englischen braucht die Frage „do/does“: „Wie viele Ports hat der Switch?“ heißt „does ... have“."
+        },
+        {
+          "wrong": "The diagram contains important informations.",
+          "right": "The diagram contains important information.",
+          "note_de": "„information“ ist nicht zählbar und hat keinen Plural, anders als „Informationen“ im Deutschen."
+        },
+        {
+          "wrong": "The technician installed the switch by the customer.",
+          "right": "The technician installed the switch at the customer's site.",
+          "note_de": "„bei dem Kunden“ heißt „at the customer's site“. „by“ bedeutet „neben“ oder „von“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "In a star topology, how are the devices connected?",
+              "options": {
+                "A": "All devices share one single long cable",
+                "B": "Each device connects only to its neighbors",
+                "C": "Every device connects to one central switch",
+                "D": "Each device connects directly to the internet"
+              },
+              "answer": "C",
+              "why": "A star topology has one central device."
+            },
+            {
+              "q": "Which device connects the office LAN to the internet?",
+              "options": {
+                "A": "A router with a WAN port",
+                "B": "A switch with many ports",
+                "C": "An access point on the ceiling",
+                "D": "A patch panel in the rack"
+              },
+              "answer": "A",
+              "why": "A router connects different networks."
+            },
+            {
+              "q": "What does a logical network diagram show?",
+              "options": {
+                "A": "Where the cables run inside the walls",
+                "B": "In which rooms the computers stand",
+                "C": "Which brand of switch was bought",
+                "D": "How data moves between addresses and networks"
+              },
+              "answer": "D",
+              "why": "Logical diagrams show addresses, subnets and data flow."
+            },
+            {
+              "q": "A laptop has no cable. Which device gives it access to the LAN?",
+              "options": {
+                "A": "A patch panel in the rack",
+                "B": "An access point",
+                "C": "A UPS in the server room",
+                "D": "A KVM switch on the desk"
+              },
+              "answer": "B",
+              "why": "An access point connects wireless devices to the wired network."
+            },
+            {
+              "q": "What is the main job of a network interface card?",
+              "options": {
+                "A": "It stores all files for the clients",
+                "B": "It translates domain names to addresses",
+                "C": "It blocks unwanted e-mails",
+                "D": "It connects a device to the network"
+              },
+              "answer": "D",
+              "why": "The NIC is the network connection of a device."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each device with its job.",
+          "pairs": [
+            {
+              "left": "switch",
+              "right": "connects devices inside one LAN"
+            },
+            {
+              "left": "router",
+              "right": "connects different networks"
+            },
+            {
+              "left": "gateway",
+              "right": "leads from one network to another"
+            },
+            {
+              "left": "access point",
+              "right": "gives wireless devices access to the LAN"
+            },
+            {
+              "left": "network interface card",
+              "right": "connects a PC to the network"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A star topology uses one central device.",
+              "answer": true,
+              "why": "All devices connect to the central switch."
+            },
+            {
+              "text": "A physical diagram shows IP addresses and VLANs.",
+              "answer": false,
+              "why": "A logical diagram shows addresses and VLANs."
+            },
+            {
+              "text": "Two PCs in the same room can be in different logical networks.",
+              "answer": true,
+              "why": "Logical networks do not depend on the room."
+            },
+            {
+              "text": "A switch connects the LAN to the internet.",
+              "answer": false,
+              "why": "A router connects the LAN to other networks."
+            },
+            {
+              "text": "A mesh topology has many links between devices.",
+              "answer": true,
+              "why": "This makes the network reliable but expensive."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A switch is a device that ...",
+            "example": "A switch is a device that connects computers in the same LAN."
+          },
+          {
+            "phrase": "I think a star topology is better because ...",
+            "example": "I think a star topology is better because one broken cable affects only one computer."
+          },
+          {
+            "phrase": "The advantage of ... is that ... The disadvantage is that ...",
+            "example": "The advantage of a mesh topology is that it is reliable. The disadvantage is that it costs a lot."
+          },
+          {
+            "phrase": "I suggest that we ...",
+            "example": "I suggest that we draw a logical diagram for the guest WLAN."
+          }
+        ],
+        "questions": [
+          "Why do many offices choose a star topology instead of a bus topology?",
+          "Is it better to buy one device that does everything or separate devices for each job?",
+          "How can a clear network diagram help a new colleague?",
+          "What could happen if nobody updates the network diagram after a change?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between a hub and a switch?",
+        "How do VLANs create logical networks on one switch?",
+        "What happens when the central switch in a star topology fails?"
+      ],
+      "recap": [
+        "A topology shows how devices are connected.",
+        "A physical diagram shows real devices and cables, a logical diagram shows data flow.",
+        "Switches connect devices in a LAN, routers connect networks.",
+        "An access point adds wireless access to a wired network."
+      ],
+      "topics": [
+        "Network Topologies and Diagrams",
+        "Physical Versus Logical Network Architecture",
+        "Network Interfaces, Switches, Routers, Gateways, and Access Points"
+      ],
+      "summary_de": "In dieser Lektion lernst du gängige Topologien, den Unterschied zwischen physischem und logischem Netzwerkplan sowie die Aufgaben von Netzwerkkarte, Switch, Router, Gateway und Access Point. Eine typische Stolperfalle ist, Switch und Router zu verwechseln: Der Switch verbindet Geräte im selben LAN, der Router verbindet verschiedene Netzwerke.",
+      "track_tasks": {
+        "FISI": "Explain to a new colleague what a switch, a router and an access point do in the office network.",
+        "FIAE": "Describe how a web application server, a switch and a router work together when a user opens the application."
+      },
+      "related": [
+        {
+          "topic": "Network Topologies and Diagrams",
+          "keywords": "https://docs.google.com/document/d/1rGuAGxPq4wANtE9yaINgBCLVoLjMSfid_CDk3a9Da4A/edit",
+          "minilesson": "https://docs.google.com/document/d/1_lqJedgLykA3iHKiuK8iw0keg4kVeBT0D_0UParbvgY/edit",
+          "questions": "https://docs.google.com/document/d/1ylx_9XRRl1biDJwUWyS0Y9zqDbXZzkOu4Aizz2XLAmA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e3aac01c3926ac775103"
+        },
+        {
+          "topic": "Physical Versus Logical Network Architecture",
+          "keywords": "https://docs.google.com/document/d/1gziNaobeo6mtREs7obm04T0Yx6V1CedwE4O4dUW69TA/edit",
+          "minilesson": "https://docs.google.com/document/d/1ylE9GC4zEuJsPW_Ti7RZpAsYDO0BcufJqGMj-Wl9KZY/edit",
+          "questions": "https://docs.google.com/document/d/1xzwVnX-btUX7_DGWKMboUrkFUsJwGAJuvK-2HEE5oYk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e3d0bb6d6ca5fe43bd2d"
+        },
+        {
+          "topic": "Network Interfaces, Switches, Routers, Gateways, and Access Points",
+          "keywords": "https://docs.google.com/document/d/1PBZBrC33uzSakYZBeRvpLlShzfUMqoYCW6SSHvbIiS8/edit",
+          "minilesson": "https://docs.google.com/document/d/1zyY531Ur1Z9Gl1zqJQ3FgLyMtM6By8go1aKPqq_BMws/edit",
+          "questions": "https://docs.google.com/document/d/1TFVSw2DC1qLS0NE551FXujkCxOT76QoO9lfArEX3pfo/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e3fc1d4128231c9fe78b"
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Ethernet, Cabling, Wi-Fi and Bluetooth",
+      "title_de": "Ethernet, Verkabelung, WLAN und Bluetooth",
+      "minutes": 12,
+      "objectives": [
+        "Students can name common Ethernet cables and connectors and say where they are used.",
+        "Students can compare wired and wireless client connections.",
+        "Students can explain the main differences between Wi-Fi and Bluetooth."
+      ],
+      "explanation": [
+        "Ethernet is the standard technology for wired LANs. In most offices, Ethernet runs over twisted pair cables made of copper. The cable category, for example Cat 5e, Cat 6 or Cat 6a, shows how fast and how well a cable can carry data. A twisted pair cable segment may be up to 100 meters long. The plug at the end is an RJ45 connector. A patch cable is a short cable between a device and a wall socket or a patch panel. For long distances or very high speeds, for example between two buildings, a fiber-optic cable sends data as light.",
+        "A client can connect by cable or wirelessly. A wired connection is stable, fast and has low delay, so it is best for desktop PCs, servers and IP phones. A wireless connection is flexible and ideal for laptops, phones and visitors. However, walls, distance and other devices can weaken the signal. A good rule is: use cables for devices that do not move, and Wi-Fi for devices that do.",
+        "Wi-Fi is the common name for wireless LANs that follow the IEEE 802.11 standards. A client connects to an access point by radio waves. Wi-Fi mainly uses two frequency bands. The 2.4 GHz band has a longer range but is slower and often crowded. The 5 GHz band is usually faster but has a shorter range. Newer standards can also use the 6 GHz band. Signal strength drops with distance and with walls.",
+        "Bluetooth is designed for very short distances, often up to about 10 meters, and for low power use. It connects headsets, mice, keyboards and speakers to a phone or a PC. Two Bluetooth devices must be paired once. Example: Emre, a technician, plans an open-plan office. Desktop PCs get Cat 6 patch cables, laptops use the 5 GHz Wi-Fi in meeting rooms, and employees use Bluetooth headsets at their desks."
+      ],
+      "key_terms": [
+        {
+          "term": "Ethernet",
+          "de": "Ethernet",
+          "definition": "The standard technology for wired local networks.",
+          "example": "Every desktop PC connects by Ethernet."
+        },
+        {
+          "term": "twisted pair cable",
+          "de": "Twisted-Pair-Kabel",
+          "definition": "A copper cable with pairs of wires that are twisted together.",
+          "example": "The office uses Cat 6 twisted pair cable."
+        },
+        {
+          "term": "RJ45 connector",
+          "de": "RJ45-Stecker",
+          "definition": "The plug at the end of an Ethernet cable.",
+          "example": "He crimps an RJ45 connector onto the cable."
+        },
+        {
+          "term": "fiber-optic cable",
+          "de": "Glasfaserkabel (Lichtwellenleiter)",
+          "definition": "A cable that sends data as light through thin glass fibers.",
+          "example": "A fiber-optic cable links the two buildings."
+        },
+        {
+          "term": "patch cable",
+          "de": "Patchkabel",
+          "definition": "A short cable between a device and a wall socket or patch panel.",
+          "example": "Use a 2-meter patch cable for the PC."
+        },
+        {
+          "term": "Wi-Fi",
+          "de": "WLAN (Wi-Fi)",
+          "definition": "A technology for wireless networks that uses radio waves.",
+          "example": "The laptop connects to the Wi-Fi in the meeting room."
+        },
+        {
+          "term": "signal strength",
+          "de": "Signalstärke",
+          "definition": "A measure of how strong the radio signal of a wireless device is.",
+          "example": "The signal strength is weak behind the thick wall."
+        },
+        {
+          "term": "Bluetooth",
+          "de": "Bluetooth",
+          "definition": "A wireless technology for short distances and low power use.",
+          "example": "The headset connects to the phone by Bluetooth."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "crimp an RJ45 connector",
+          "de": "einen RJ45-Stecker crimpen"
+        },
+        {
+          "en": "lay a network cable",
+          "de": "ein Netzwerkkabel verlegen"
+        },
+        {
+          "en": "test a cable run",
+          "de": "eine Kabelstrecke prüfen"
+        },
+        {
+          "en": "plug in a patch cable",
+          "de": "ein Patchkabel einstecken"
+        },
+        {
+          "en": "keep cables under 100 meters",
+          "de": "das Kabel kürzer als 100 Meter halten"
+        },
+        {
+          "en": "use a wired connection",
+          "de": "eine kabelgebundene Verbindung nutzen"
+        },
+        {
+          "en": "use the 5 GHz band",
+          "de": "das 5-GHz-Band verwenden"
+        },
+        {
+          "en": "improve the signal strength",
+          "de": "die Signalstärke verbessern"
+        },
+        {
+          "en": "pair a Bluetooth device",
+          "de": "ein Bluetooth-Gerät koppeln"
+        },
+        {
+          "en": "reduce wireless interference",
+          "de": "drahtlose Störungen verringern"
+        }
+      ],
+      "dialogue": {
+        "setting": "In an open-plan office. Lena, an accountant, reports slow internet on her laptop. Emre, a technician, helps her.",
+        "lines": [
+          {
+            "speaker": "Lena",
+            "en": "My video calls are very slow when I use the Wi-Fi.",
+            "de": "Meine Videoanrufe sind sehr langsam, wenn ich das WLAN benutze."
+          },
+          {
+            "speaker": "Emre",
+            "en": "Where do you usually sit?",
+            "de": "Wo sitzen Sie normalerweise?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Near the kitchen. The signal strength is low there.",
+            "de": "In der Nähe der Küche. Dort ist die Signalstärke niedrig."
+          },
+          {
+            "speaker": "Emre",
+            "en": "Walls and microwave ovens can disturb the signal. Is there a network socket at your desk?",
+            "de": "Wände und Mikrowellengeräte können das Signal stören. Gibt es an Ihrem Schreibtisch eine Netzwerkdose?"
+          },
+          {
+            "speaker": "Lena",
+            "en": "Yes, but I don't have a cable.",
+            "de": "Ja, aber ich habe kein Kabel."
+          },
+          {
+            "speaker": "Emre",
+            "en": "I can bring a patch cable with an RJ45 connector. A wired connection is more stable for video calls.",
+            "de": "Ich kann ein Patchkabel mit RJ45-Stecker mitbringen. Eine kabelgebundene Verbindung ist für Videoanrufe stabiler."
+          },
+          {
+            "speaker": "Lena",
+            "en": "Great. And can I keep my Bluetooth headset?",
+            "de": "Prima. Und kann ich mein Bluetooth-Headset behalten?"
+          },
+          {
+            "speaker": "Emre",
+            "en": "Of course. Bluetooth works over a short distance, so it is fine at your desk.",
+            "de": "Natürlich. Bluetooth funktioniert über kurze Entfernungen, deshalb ist es an Ihrem Platz in Ordnung."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "My handy is connected by Bluetooth.",
+          "right": "My phone is connected by Bluetooth.",
+          "note_de": "Falscher Freund: „Handy“ ist kein englisches Wort. Im amerikanischen Englisch sagt man „cell phone“ oder „phone“."
+        },
+        {
+          "wrong": "The Wi-Fi is very slowly today.",
+          "right": "The Wi-Fi is very slow today.",
+          "note_de": "Nach „is“ steht ein Adjektiv: „slow“. Das Adverb „slowly“ passt nur zu Verben."
+        },
+        {
+          "wrong": "The cable has 50 meters.",
+          "right": "The cable is 50 meters long.",
+          "note_de": "„Das Kabel hat 50 Meter“ lässt sich nicht wörtlich übersetzen. Man sagt „is ... long“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which connector is used at the end of an Ethernet twisted pair cable?",
+              "options": {
+                "A": "A USB-A type connector",
+                "B": "An HDMI video connector",
+                "C": "A VGA connector",
+                "D": "An RJ45 connector"
+              },
+              "answer": "D",
+              "why": "RJ45 is the standard Ethernet plug."
+            },
+            {
+              "q": "Which cable is best for a long link between two buildings?",
+              "options": {
+                "A": "A flat 2-meter patch cable",
+                "B": "A fiber-optic cable",
+                "C": "A thin telephone cable",
+                "D": "A USB extension cable"
+              },
+              "answer": "B",
+              "why": "Fiber-optic cables carry data as light over long distances."
+            },
+            {
+              "q": "A laptop is used in many rooms. Which connection is more practical?",
+              "options": {
+                "A": "A cable to every wall socket",
+                "B": "A fiber link to the switch",
+                "C": "A wireless connection to an access point",
+                "D": "A patch cable to the router"
+              },
+              "answer": "C",
+              "why": "Wi-Fi is flexible for devices that move."
+            },
+            {
+              "q": "Which statement about Bluetooth is correct?",
+              "options": {
+                "A": "It works over short distances",
+                "B": "It is the best choice for server rooms",
+                "C": "It is faster than every wired connection",
+                "D": "It needs a fiber-optic cable to work"
+              },
+              "answer": "A",
+              "why": "Bluetooth is made for short distances and low power use."
+            },
+            {
+              "q": "What is an advantage of the 5 GHz band compared with 2.4 GHz?",
+              "options": {
+                "A": "It reaches farther through thick walls",
+                "B": "It works only with wired devices",
+                "C": "It is usually faster but has a shorter range",
+                "D": "It is used only by Bluetooth devices"
+              },
+              "answer": "C",
+              "why": "5 GHz is usually faster, but its range is shorter."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "patch cable",
+            "RJ45",
+            "fiber-optic",
+            "signal strength",
+            "Bluetooth",
+            "Ethernet",
+            "twisted pair"
+          ],
+          "items": [
+            {
+              "text": "A ___ connects the PC to the wall socket.",
+              "answer": "patch cable"
+            },
+            {
+              "text": "The cable ends in an ___ connector.",
+              "answer": "RJ45"
+            },
+            {
+              "text": "A ___ cable uses light and is good for long distances.",
+              "answer": "fiber-optic"
+            },
+            {
+              "text": "The ___ is low behind the thick wall, so the Wi-Fi is slow.",
+              "answer": "signal strength"
+            },
+            {
+              "text": "The headset connects to the phone by ___.",
+              "answer": "Bluetooth"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for connecting a desktop PC to the wired LAN in the correct order.",
+          "steps_in_order": [
+            "Plug one end of the patch cable into the network card.",
+            "Plug the other end into the wall socket.",
+            "Check that the link light on the port is on.",
+            "Open the network settings and check the connection status.",
+            "Test the connection by opening a web page."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Wi-Fi is a technology that ...",
+            "example": "Wi-Fi is a technology that connects devices to a network by radio waves."
+          },
+          {
+            "phrase": "In my view, a cable is better for ... because ...",
+            "example": "In my view, a cable is better for a server because it is stable."
+          },
+          {
+            "phrase": "A wireless connection is ..., but ...",
+            "example": "A wireless connection is flexible, but walls can weaken the signal."
+          },
+          {
+            "phrase": "I would recommend ... for ...",
+            "example": "I would recommend a wired connection for video calls."
+          }
+        ],
+        "questions": [
+          "Should every desk in a modern office have a network socket, or is Wi-Fi enough?",
+          "What are the advantages and disadvantages of Bluetooth keyboards in a company?",
+          "Why might a company choose fiber-optic cable even if it costs more?",
+          "What is the best way to give visitors internet access in an office?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between Cat 5e, Cat 6 and Cat 6a cables?",
+        "Why does the 2.4 GHz band often have more interference?",
+        "How does Bluetooth pairing work?"
+      ],
+      "recap": [
+        "Ethernet cables with RJ45 connectors are the standard in office LANs.",
+        "Fiber-optic cables are used for long distances and high speeds.",
+        "Wired connections are stable, wireless connections are flexible.",
+        "Wi-Fi covers rooms, Bluetooth covers a desk."
+      ],
+      "topics": [
+        "Ethernet, Cabling, and Connectors",
+        "Wired and Wireless Client Connections",
+        "Wi-Fi and Bluetooth"
+      ],
+      "summary_de": "In dieser Lektion lernst du Ethernet-Kabel, Stecker und Kabelarten kennen und vergleichst kabelgebundene und drahtlose Verbindungen. Außerdem unterscheidest du WLAN und Bluetooth. Eine typische Stolperfalle ist das Wort „Handy“, das im Englischen „cell phone“ oder „phone“ heißt.",
+      "track_tasks": {
+        "FISI": "Recommend to a colleague whether a desktop PC or a laptop should use a cable or Wi-Fi, and give two reasons.",
+        "FIAE": "Explain to a user why a video call in a web application can lag on a weak Wi-Fi signal."
+      },
+      "related": [
+        {
+          "topic": "Ethernet, Cabling, and Connectors",
+          "keywords": "https://docs.google.com/document/d/1VCCQAhu-wkYAIvPO-2jlwNXDaXoi6cVXrsuSSsDd5dY/edit",
+          "minilesson": "https://docs.google.com/document/d/1xYwfVf5p2OZRNWPB44OWN6LpJsgVCyVpHWWLGaUN2Rg/edit",
+          "questions": "https://docs.google.com/document/d/1mv9WPyNJFEvz4yfwPvAhLLc3ZKrv8N4cL3W_qd87EJQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e422e34b60a5f86c522b"
+        },
+        {
+          "topic": "Wired and Wireless Client Connections",
+          "keywords": "https://docs.google.com/document/d/1bgx5JUahaU1WY7WpYxXTJVaQF6_EjbkptYZSkLGRtIE/edit",
+          "minilesson": "https://docs.google.com/document/d/1gp-l58IVyhgpqVuAG_snzba5DbQW0nq26yETadD_HNQ/edit",
+          "questions": "https://docs.google.com/document/d/1Vc28z-Smxi5N9GrPudhPYFbf_tvTLSvK-zNpVixQPaI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e449bb6d6ca5fe444198"
+        },
+        {
+          "topic": "Wi-Fi and Bluetooth",
+          "keywords": "https://docs.google.com/document/d/1KC4sEjk3XuLT20F0D8QjRQA76nVKbZPYGXrteyaCNsg/edit",
+          "minilesson": "https://docs.google.com/document/d/1u6v27cG2TNpCq5ur6N9O0JYq10LUE9JpIvESb7PKAL4/edit",
+          "questions": "https://docs.google.com/document/d/1gqUvZSs7Br6a8cYkhGHoLqhz3B4fM-9thvAhSQPHfgc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e46f824b260a48158722"
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Network Models, MAC Addresses, TCP, UDP and Ports",
+      "title_de": "Netzwerkmodelle, MAC-Adressen, TCP, UDP und Ports",
+      "minutes": 12,
+      "objectives": [
+        "Students can describe the OSI model and the TCP/IP model and use them to talk about problems.",
+        "Students can explain how data is sent inside a LAN with packets, frames and MAC addresses.",
+        "Students can compare TCP and UDP and name common ports and protocols."
+      ],
+      "explanation": [
+        "Network models divide communication into layers. Each layer has one job. The OSI model has seven layers, from bottom to top: Physical, Data Link, Network, Transport, Session, Presentation and Application. The TCP/IP model is simpler and has four layers: Link, Internet, Transport and Application. The internet really uses TCP/IP. The OSI model is mostly used for learning and for talking about faults. For example, a layer 1 problem is a problem with cables or signals.",
+        "When a device sends data, each layer adds its own information. This is called encapsulation. The data is cut into small pieces. At the network layer, a piece is called a packet. At the data link layer, it is called a frame. Inside a LAN, devices find each other with MAC addresses. A MAC address is a hardware address of 48 bits. It is written as six pairs of numbers and the letters A to F, for example 00:1A:2B:3C:4D:5E. A switch learns which MAC address sits behind which port.",
+        "A protocol is a set of rules for communication. Two important transport protocols are TCP and UDP. TCP builds a connection, checks that all data arrives and puts it in the right order. It is reliable but a little slower. Web pages, e-mail and file transfers use TCP. UDP sends data without checking. It is fast and light, so it fits video calls, streaming and DNS queries.",
+        "Ports tell the computer which program should receive the data. A port is a number from 0 to 65535. Well-known examples are 80 for HTTP, 443 for HTTPS, 22 for SSH and 53 for DNS. Example: A customer cannot open a web portal. The help desk agent asks the administrator to check whether the firewall blocks port 443. This is a question about the transport layer."
+      ],
+      "key_terms": [
+        {
+          "term": "OSI model",
+          "de": "OSI-Modell",
+          "definition": "A model with seven layers that describes how network communication works.",
+          "example": "The trainer explains the OSI model with a diagram."
+        },
+        {
+          "term": "layer",
+          "de": "Schicht",
+          "definition": "One level of a network model that has one specific job.",
+          "example": "A broken cable is a problem on the physical layer."
+        },
+        {
+          "term": "MAC address",
+          "de": "MAC-Adresse",
+          "definition": "A unique hardware address of a network card, used inside a LAN.",
+          "example": "The switch stores the MAC address of each device."
+        },
+        {
+          "term": "packet",
+          "de": "Paket (Datenpaket)",
+          "definition": "A small piece of data that is sent through a network.",
+          "example": "A large file is split into many packets."
+        },
+        {
+          "term": "protocol",
+          "de": "Protokoll",
+          "definition": "A set of rules that devices follow to communicate.",
+          "example": "HTTP is the protocol for web pages."
+        },
+        {
+          "term": "port",
+          "de": "Port",
+          "definition": "A number that shows which program on a device should receive the data.",
+          "example": "Web servers usually listen on port 443."
+        },
+        {
+          "term": "TCP",
+          "de": "TCP (verbindungsorientiertes Transportprotokoll)",
+          "definition": "A reliable protocol that checks that all data arrives in the right order.",
+          "example": "E-mail uses TCP because no data may get lost."
+        },
+        {
+          "term": "UDP",
+          "de": "UDP (verbindungsloses Transportprotokoll)",
+          "definition": "A fast protocol that sends data without checking that it arrives.",
+          "example": "Video calls often use UDP because speed is important."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "explain the OSI model",
+          "de": "das OSI-Modell erklären"
+        },
+        {
+          "en": "identify the faulty layer",
+          "de": "die fehlerhafte Schicht eingrenzen"
+        },
+        {
+          "en": "look up a MAC address",
+          "de": "eine MAC-Adresse nachschlagen"
+        },
+        {
+          "en": "filter by MAC address",
+          "de": "nach MAC-Adresse filtern"
+        },
+        {
+          "en": "split data into packets",
+          "de": "Daten in Pakete aufteilen"
+        },
+        {
+          "en": "follow a communication protocol",
+          "de": "einem Kommunikationsprotokoll folgen"
+        },
+        {
+          "en": "open a firewall port",
+          "de": "einen Firewall-Port öffnen"
+        },
+        {
+          "en": "block an unused port",
+          "de": "einen ungenutzten Port sperren"
+        },
+        {
+          "en": "choose TCP or UDP",
+          "de": "TCP oder UDP wählen"
+        },
+        {
+          "en": "listen on port 443",
+          "de": "auf Port 443 auf Verbindungen warten"
+        }
+      ],
+      "dialogue": {
+        "setting": "At the help desk. Sara, a help desk agent, asks the network administrator Paul for help with a customer problem.",
+        "lines": [
+          {
+            "speaker": "Sara",
+            "en": "A customer cannot open our web portal, but other websites work. Where should I start?",
+            "de": "Ein Kunde kann unser Webportal nicht öffnen, andere Webseiten funktionieren aber. Wo soll ich anfangen?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "Think in layers. Is the cable plugged in and is the link light on? That is layer 1, the physical layer.",
+            "de": "Denken Sie in Schichten. Steckt das Kabel und leuchtet die Link-LED? Das ist Schicht 1, die Bitübertragungsschicht."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Yes, the link light is on. Other websites work, so the connection itself is fine.",
+            "de": "Ja, die Link-LED leuchtet. Andere Webseiten funktionieren, also ist die Verbindung selbst in Ordnung."
+          },
+          {
+            "speaker": "Paul",
+            "en": "Then I would check the port. The portal runs on port 443 with TCP. Maybe the firewall blocks it.",
+            "de": "Dann würde ich den Port prüfen. Das Portal läuft über TCP auf Port 443. Vielleicht blockiert die Firewall ihn."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Why TCP and not UDP?",
+            "de": "Warum TCP und nicht UDP?"
+          },
+          {
+            "speaker": "Paul",
+            "en": "Web pages need reliable delivery. UDP does not check if the data arrives. We use it for video calls, for example.",
+            "de": "Webseiten brauchen eine zuverlässige Zustellung. UDP prüft nicht, ob die Daten ankommen. Wir nutzen es zum Beispiel für Videoanrufe."
+          },
+          {
+            "speaker": "Sara",
+            "en": "Thanks. I will ask the firewall team to check port 443.",
+            "de": "Danke. Ich bitte das Firewall-Team, Port 443 zu prüfen."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The problem is on the layer 1.",
+          "right": "The problem is on layer 1.",
+          "note_de": "Vor einer Zahl steht kein Artikel: „auf der Schicht 1“ heißt „on layer 1“."
+        },
+        {
+          "wrong": "The data packages get lost.",
+          "right": "The data packets get lost.",
+          "note_de": "Falscher Freund: „package“ ist ein Paket der Post oder ein Softwarepaket. Datenpakete heißen „packets“."
+        },
+        {
+          "wrong": "The firewall locks the port.",
+          "right": "The firewall blocks the port.",
+          "note_de": "„lock“ heißt „abschließen“. Für „sperren“ oder „blockieren“ sagt man „block“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "How many layers does the OSI model have?",
+              "options": {
+                "A": "It has seven layers",
+                "B": "It has only four layers in total",
+                "C": "It has five layers",
+                "D": "It has nine layers"
+              },
+              "answer": "A",
+              "why": "The OSI model has seven layers."
+            },
+            {
+              "q": "Which protocol do video calls often use, and why?",
+              "options": {
+                "A": "TCP, because it is always much faster than UDP is",
+                "B": "DNS, because it builds the video picture",
+                "C": "UDP, because speed matters more than checking",
+                "D": "HTTP, because it is a web address"
+              },
+              "answer": "C",
+              "why": "UDP is fast and does not wait for every packet."
+            },
+            {
+              "q": "What does a switch use to send a frame to the correct port?",
+              "options": {
+                "A": "The name of the user account",
+                "B": "The MAC address of the target",
+                "C": "The color of the network cable",
+                "D": "The size of the data packet"
+              },
+              "answer": "B",
+              "why": "Switches forward frames by MAC address."
+            },
+            {
+              "q": "What is the job of a port number?",
+              "options": {
+                "A": "It shows how fast a cable is",
+                "B": "It gives each device a unique name",
+                "C": "It encrypts all data on the cable",
+                "D": "It names the target program"
+              },
+              "answer": "D",
+              "why": "Port numbers point to programs or services."
+            },
+            {
+              "q": "A technician says: This is a layer 1 problem. What does this mean?",
+              "options": {
+                "A": "The problem is with a web application",
+                "B": "The problem is with cables or signals",
+                "C": "The problem is with a wrong port number",
+                "D": "The problem is with an e-mail program"
+              },
+              "answer": "B",
+              "why": "Layer 1 is the physical layer."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "layer",
+            "MAC address",
+            "packet",
+            "protocol",
+            "TCP",
+            "UDP",
+            "port"
+          ],
+          "items": [
+            {
+              "text": "Each ___ of the OSI model has one job.",
+              "answer": "layer"
+            },
+            {
+              "text": "A switch learns the ___ of every device on its ports.",
+              "answer": "MAC address"
+            },
+            {
+              "text": "A big file is sent in pieces. Each piece is called a ___.",
+              "answer": "packet"
+            },
+            {
+              "text": "HTTP is a ___ that browsers and web servers use.",
+              "answer": "protocol"
+            },
+            {
+              "text": "___ checks that all data arrives, so it is reliable.",
+              "answer": "TCP"
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each port with its common use.",
+          "pairs": [
+            {
+              "left": "port 443",
+              "right": "HTTPS (secure web pages)"
+            },
+            {
+              "left": "port 80",
+              "right": "HTTP (web pages without encryption)"
+            },
+            {
+              "left": "port 22",
+              "right": "SSH (secure remote access)"
+            },
+            {
+              "left": "port 53",
+              "right": "DNS (name resolution)"
+            },
+            {
+              "left": "port 25",
+              "right": "SMTP (sending e-mail)"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "A protocol is a set of rules that ...",
+            "example": "A protocol is a set of rules that devices use to communicate."
+          },
+          {
+            "phrase": "In my opinion, thinking in layers helps because ...",
+            "example": "In my opinion, thinking in layers helps because we can find faults step by step."
+          },
+          {
+            "phrase": "The advantage of TCP is ..., but the disadvantage is ...",
+            "example": "The advantage of TCP is that it is reliable, but the disadvantage is that it is slower."
+          },
+          {
+            "phrase": "For this task, I recommend ...",
+            "example": "For this task, I recommend UDP because the call must stay fast."
+          }
+        ],
+        "questions": [
+          "Why is it useful to talk about network problems in layers?",
+          "Which is worse for a company: a lost packet in a file transfer or a lost packet in a video call?",
+          "Should a company open many ports for convenience, or keep only a few open?",
+          "How would someone explain the difference between TCP and UDP to a beginner?"
+        ]
+      },
+      "ai_followups": [
+        "What are the seven OSI layers in the correct order?",
+        "How does a switch build its MAC address table?",
+        "Which ports should a small office firewall keep open?"
+      ],
+      "recap": [
+        "Network models divide communication into layers.",
+        "Packets and frames carry data, and MAC addresses identify devices in a LAN.",
+        "TCP is reliable, UDP is fast.",
+        "Ports show which program receives the data."
+      ],
+      "topics": [
+        "The OSI and TCP/IP Models",
+        "Data Transmission and MAC Addressing",
+        "TCP, UDP, Ports, and Protocols"
+      ],
+      "summary_de": "In dieser Lektion lernst du das OSI- und das TCP/IP-Modell, die Bedeutung von Paketen, Frames und MAC-Adressen sowie den Unterschied zwischen TCP und UDP. Eine typische Stolperfalle ist „package“ statt „packet“: Datenpakete heißen im Englischen „packets“.",
+      "track_tasks": {
+        "FISI": "Explain to a help desk colleague what a layer 1 problem is and how to check it.",
+        "FIAE": "Explain why a chat application might use TCP for messages and UDP for a live video stream."
+      },
+      "related": [
+        {
+          "topic": "The OSI and TCP/IP Models",
+          "keywords": "https://docs.google.com/document/d/1YrOO4TDdBIOxMh5umCCNfx4wwOQMXNmgsoc6gpGKsY8/edit",
+          "minilesson": "https://docs.google.com/document/d/1IAbD6g4iheYGcRbNPUXD_3yuNtejzJjBehA9sLAzbDw/edit",
+          "questions": "https://docs.google.com/document/d/14G6RuYLKgwBYzJSTZFoLmPUbxv3NVqO4YIZQxdMwyYM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e499987d6c3129d757a0"
+        },
+        {
+          "topic": "Data Transmission and MAC Addressing",
+          "keywords": "https://docs.google.com/document/d/1HP17oZpb77aI3oYz7kXVPNJFngtT7LD9TRHHeiga2u4/edit",
+          "minilesson": "https://docs.google.com/document/d/1sIDxafLbxavvT01OE0WunZmiWBlPSuvJwXN01h1XgGg/edit",
+          "questions": "https://docs.google.com/document/d/1naLuWKVwNmfrKl4iSGBB2lzSvmJxE94X65ZjfkpLwOk/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e4c1050f1aadd8bcd3da"
+        },
+        {
+          "topic": "TCP, UDP, Ports, and Protocols",
+          "keywords": "https://docs.google.com/document/d/1DVcaFKU9K3wMc0R3ovZr4LLCwmfE3gdt_An9Z2v25Eo/edit",
+          "minilesson": "https://docs.google.com/document/d/1aY5KJmFzY2JvpmMAtzZNAVrPucKJaJgbYAJcee5S27M/edit",
+          "questions": "https://docs.google.com/document/d/1yCbqAvEDQv_d05PpTA8ngppITvKmJfwFltpIrCdARAM/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e4ea78d1e7c533f5653d"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "IPv4 Addressing, Subnet Masks and Basic Subnetting",
+      "title_de": "IPv4-Adressierung, Subnetzmasken und einfaches Subnetting",
+      "minutes": 14,
+      "objectives": [
+        "Students can read an IPv4 address with a subnet mask or CIDR prefix.",
+        "Students can find the network address, the broadcast address and the usable host addresses of a subnet.",
+        "Students can divide a /24 network into equal subnets and list the four basic client settings."
+      ],
+      "explanation": [
+        "An IPv4 address identifies a device in a network. It has 32 bits and is written as four numbers from 0 to 255, separated by dots, for example 192.168.1.10. Each number is an octet. An address has two parts: the network part and the host part. The subnet mask shows where the network part ends. The mask 255.255.255.0 means that the first three octets belong to the network. CIDR notation writes this shorter with a slash: 192.168.1.10/24 means that 24 bits are the network part.",
+        "Every subnet has two special addresses. The network address has all host bits set to 0, for example 192.168.1.0. It names the subnet itself. The broadcast address has all host bits set to 1, for example 192.168.1.255. Data sent to it reaches all devices in the subnet. The addresses in between, from 192.168.1.1 to 192.168.1.254, are usable host addresses. So a /24 subnet has 254 usable host addresses.",
+        "Subnetting means dividing a large network into smaller subnets. Companies do this to separate departments, to reduce traffic and to improve security. If a /24 network borrows two more bits, it becomes four /26 subnets. The number of usable hosts is 2 to the power of h, minus 2, where h is the number of host bits. With six host bits, this is 64 minus 2, so 62 usable hosts. Private networks use special ranges that are not routed on the internet: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.",
+        "A client needs four settings: an IP address, a subnet mask, a default gateway and a DNS server. Example: Ayşe, a technician, sets up a PC in the sales department with the address 192.168.10.20, the mask 255.255.255.0 and the gateway 192.168.10.1. The PC talks directly to all devices in 192.168.10.0/24. For all other networks, it sends the data to the gateway."
+      ],
+      "key_terms": [
+        {
+          "term": "IPv4 address",
+          "de": "IPv4-Adresse",
+          "definition": "A 32-bit number that identifies a device in a network and is written with four octets.",
+          "example": "The printer has the IPv4 address 192.168.1.50."
+        },
+        {
+          "term": "octet",
+          "de": "Oktett",
+          "definition": "One of the four numbers (8 bits, from 0 to 255) in an IPv4 address.",
+          "example": "In 192.168.1.10, the third octet is 1."
+        },
+        {
+          "term": "subnet mask",
+          "de": "Subnetzmaske",
+          "definition": "A number that shows which part of an IP address is the network part.",
+          "example": "The subnet mask 255.255.255.0 means /24."
+        },
+        {
+          "term": "CIDR notation",
+          "de": "CIDR-Notation",
+          "definition": "A short way to write the network part of an address with a slash and a number.",
+          "example": "The private network 10.0.0.0/8 is written in CIDR notation."
+        },
+        {
+          "term": "network address",
+          "de": "Netzwerkadresse",
+          "definition": "The first address of a subnet, which names the subnet itself.",
+          "example": "The network address of 192.168.1.0/24 is 192.168.1.0."
+        },
+        {
+          "term": "broadcast address",
+          "de": "Broadcast-Adresse",
+          "definition": "The last address of a subnet, used to reach all devices in it.",
+          "example": "192.168.1.255 is the broadcast address of this subnet."
+        },
+        {
+          "term": "usable host address",
+          "de": "nutzbare Host-Adresse",
+          "definition": "An address between the network and the broadcast address that a device can use.",
+          "example": "A /24 subnet has 254 usable host addresses."
+        },
+        {
+          "term": "subnet",
+          "de": "Subnetz",
+          "definition": "A smaller part of a larger network.",
+          "example": "Each department gets its own subnet."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "assign an IP address",
+          "de": "eine IP-Adresse zuweisen"
+        },
+        {
+          "en": "enter the subnet mask",
+          "de": "die Subnetzmaske eingeben"
+        },
+        {
+          "en": "use CIDR notation",
+          "de": "die CIDR-Notation verwenden"
+        },
+        {
+          "en": "calculate the network address",
+          "de": "die Netzwerkadresse berechnen"
+        },
+        {
+          "en": "find the broadcast address",
+          "de": "die Broadcast-Adresse bestimmen"
+        },
+        {
+          "en": "count usable host addresses",
+          "de": "nutzbare Host-Adressen zählen"
+        },
+        {
+          "en": "divide a network into subnets",
+          "de": "ein Netzwerk in Subnetze aufteilen"
+        },
+        {
+          "en": "enter the gateway address",
+          "de": "die Gateway-Adresse eintragen"
+        },
+        {
+          "en": "avoid duplicate IP addresses",
+          "de": "doppelte IP-Adressen vermeiden"
+        },
+        {
+          "en": "use a private address range",
+          "de": "einen privaten Adressbereich nutzen"
+        }
+      ],
+      "dialogue": {
+        "setting": "In the IT room. Ayşe, a technician, helps the apprentice Marco plan subnets for a company with four departments.",
+        "lines": [
+          {
+            "speaker": "Marco",
+            "en": "The company has the network 192.168.10.0/24. The boss wants four departments in separate subnets.",
+            "de": "Die Firma hat das Netzwerk 192.168.10.0/24. Die Chefin möchte vier Abteilungen in getrennten Subnetzen."
+          },
+          {
+            "speaker": "Ayşe",
+            "en": "Then we need two more network bits. What is the new prefix?",
+            "de": "Dann brauchen wir zwei zusätzliche Netzwerkbits. Wie lautet das neue Präfix?"
+          },
+          {
+            "speaker": "Marco",
+            "en": "24 plus 2 is 26. So it is /26, and the subnet mask is 255.255.255.192.",
+            "de": "24 plus 2 ergibt 26. Also /26, und die Subnetzmaske ist 255.255.255.192."
+          },
+          {
+            "speaker": "Ayşe",
+            "en": "Correct. How many usable host addresses does each subnet have?",
+            "de": "Richtig. Wie viele nutzbare Host-Adressen hat jedes Subnetz?"
+          },
+          {
+            "speaker": "Marco",
+            "en": "There are six host bits, so 64 addresses minus 2. That makes 62.",
+            "de": "Es gibt sechs Host-Bits, also 64 Adressen minus 2. Das ergibt 62."
+          },
+          {
+            "speaker": "Ayşe",
+            "en": "Good. What are the network address and the broadcast address of the first subnet?",
+            "de": "Gut. Wie lauten Netzwerk- und Broadcast-Adresse des ersten Subnetzes?"
+          },
+          {
+            "speaker": "Marco",
+            "en": "The network address is 192.168.10.0 and the broadcast address is 192.168.10.63.",
+            "de": "Die Netzwerkadresse ist 192.168.10.0 und die Broadcast-Adresse 192.168.10.63."
+          },
+          {
+            "speaker": "Ayşe",
+            "en": "Exactly. The second subnet starts at 192.168.10.64.",
+            "de": "Genau. Das zweite Subnetz beginnt bei 192.168.10.64."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The address is 192 point 168 point 1 point 10.",
+          "right": "The address is 192 dot 168 dot 1 dot 10.",
+          "note_de": "Im Englischen sagt man „dot“ für den Punkt in einer IP-Adresse, nicht „point“."
+        },
+        {
+          "wrong": "Please enter the subnetmask.",
+          "right": "Please enter the subnet mask.",
+          "note_de": "Im Englischen schreibt man zusammengesetzte Fachbegriffe oft getrennt: „subnet mask“, nicht „subnetmask“."
+        },
+        {
+          "wrong": "How much usable addresses are there?",
+          "right": "How many usable addresses are there?",
+          "note_de": "Zählbare Dinge brauchen „many“, nicht „much“. Adressen kann man zählen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "How is an IPv4 address built?",
+              "options": {
+                "A": "Two octets of 16 bits each",
+                "B": "Four octets of 8 bits each",
+                "C": "Six octets of 8 bits each",
+                "D": "Eight octets of 4 bits each"
+              },
+              "answer": "B",
+              "why": "An IPv4 address has 32 bits in four octets."
+            },
+            {
+              "q": "What does /24 mean in 192.168.1.10/24?",
+              "options": {
+                "A": "The device has 24 usable host addresses",
+                "B": "The address is valid for 24 hours",
+                "C": "The subnet has exactly 24 devices",
+                "D": "The first 24 bits are the network part"
+              },
+              "answer": "D",
+              "why": "The prefix length shows the size of the network part."
+            },
+            {
+              "q": "What is the broadcast address of 192.168.1.0/24?",
+              "options": {
+                "A": "192.168.1.255",
+                "B": "192.168.1.254",
+                "C": "192.168.1.1",
+                "D": "192.168.1.0"
+              },
+              "answer": "A",
+              "why": "The broadcast address has all host bits set to 1."
+            },
+            {
+              "q": "How many usable host addresses does a /26 subnet have?",
+              "options": {
+                "A": "Sixty-four usable addresses",
+                "B": "Thirty usable addresses",
+                "C": "Sixty-two usable addresses",
+                "D": "One hundred twenty-six usable addresses"
+              },
+              "answer": "C",
+              "why": "Six host bits give 64 addresses, minus 2 for network and broadcast."
+            },
+            {
+              "q": "Which settings does a client need for normal network access?",
+              "options": {
+                "A": "Cable category, port number and frame size",
+                "B": "Switch model, rack number and cable color",
+                "C": "Hostname, printer name and monitor size",
+                "D": "IP address, subnet mask, gateway and DNS server"
+              },
+              "answer": "D",
+              "why": "These four settings are the basic client IP configuration."
+            }
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "octet",
+            "subnet mask",
+            "network address",
+            "broadcast address",
+            "CIDR notation",
+            "subnet",
+            "gateway"
+          ],
+          "items": [
+            {
+              "text": "In 192.168.1.10, the number 10 is the last ___.",
+              "answer": "octet"
+            },
+            {
+              "text": "The ___ 255.255.255.0 shows the network part of an address.",
+              "answer": "subnet mask"
+            },
+            {
+              "text": "The first address of a subnet is the ___.",
+              "answer": "network address"
+            },
+            {
+              "text": "The ___ reaches all devices in the subnet at once.",
+              "answer": "broadcast address"
+            },
+            {
+              "text": "The short form /24 is written in ___.",
+              "answer": "CIDR notation"
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps for analyzing a subnet in the correct order.",
+          "steps_in_order": [
+            "Write down the address and the prefix, for example 192.168.10.0/26.",
+            "Find the number of host bits: 32 minus the prefix.",
+            "Calculate the usable hosts with 2 to the power of h, minus 2.",
+            "Find the network address: all host bits are 0.",
+            "Find the broadcast address: all host bits are 1."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "An IP address is a number that ...",
+            "example": "An IP address is a number that identifies a device in a network."
+          },
+          {
+            "phrase": "I think subnetting is useful because ...",
+            "example": "I think subnetting is useful because each department gets its own network."
+          },
+          {
+            "phrase": "The advantage of small subnets is ..., but ...",
+            "example": "The advantage of small subnets is better security, but they need more planning."
+          },
+          {
+            "phrase": "I recommend using a /24 subnet for ...",
+            "example": "I recommend using a /24 subnet for a small office with fewer than 200 devices."
+          }
+        ],
+        "questions": [
+          "Why do companies divide their network into several subnets?",
+          "Is it better to use one very large subnet or many small ones for a small firm?",
+          "What problems can happen when two devices have the same IP address?",
+          "How can someone explain a subnet mask to a beginner without technical words?"
+        ]
+      },
+      "ai_followups": [
+        "How do I convert 255.255.255.192 into CIDR notation?",
+        "What are private IP address ranges and why do they exist?",
+        "How many subnets can I create from a /24 network?"
+      ],
+      "recap": [
+        "An IPv4 address has four octets and a subnet mask or CIDR prefix.",
+        "Each subnet has a network address, usable host addresses and a broadcast address.",
+        "Subnetting divides a network into smaller parts.",
+        "A client needs an IP address, a mask, a gateway and a DNS server."
+      ],
+      "topics": [
+        "IPv4 Addresses, Subnet Masks, and CIDR",
+        "Network, Host, and Broadcast Addresses",
+        "Basic Subnetting and Client IP Configuration"
+      ],
+      "summary_de": "In dieser Lektion lernst du den Aufbau von IPv4-Adressen, Subnetzmasken und die CIDR-Notation. Du berechnest Netzwerk-, Host- und Broadcast-Adressen und teilst ein /24-Netz in kleinere Subnetze auf. Eine typische Stolperfalle ist das Vergessen der zwei Sonderadressen: Bei der Anzahl nutzbarer Hosts werden immer 2 abgezogen.",
+      "track_tasks": {
+        "FISI": "Explain to a new colleague how to find the network and broadcast address of 192.168.20.0/24.",
+        "FIAE": "Describe why a developer should use a private address range for a test server instead of a public address."
+      },
+      "related": [
+        {
+          "topic": "IPv4 Addresses, Subnet Masks, and CIDR",
+          "keywords": "https://docs.google.com/document/d/1s4Fy9b6qQbNDXcbBHLziyNBGtu7qNGLmcS2GlRah9W0/edit",
+          "minilesson": "https://docs.google.com/document/d/1ZPvfdQH8WYfJh1lWHg45QTFUTSP6nQ9nPWENuiRIWRI/edit",
+          "questions": "https://docs.google.com/document/d/14o0fIAa740orr5_Kt6_Glfo21i5BNreKeE2B5IDfgrw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e510987d6c3129d7f2e3"
+        },
+        {
+          "topic": "Network, Host, and Broadcast Addresses",
+          "keywords": "https://docs.google.com/document/d/1FE97qHg5cDb9QptAmzWtaQBg-FZEGzOrlD9kUAoJF7A/edit",
+          "minilesson": "https://docs.google.com/document/d/1IDgLxVNNXOMMqLwiwZGEavmnrLJ6BWxognDbf5jnWfI/edit",
+          "questions": "https://docs.google.com/document/d/1qEJfaC0piG3P5XfWpVsAvZriMdNKrVt6INMlsGrgZdA/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e5371d4128231ca18a3d"
+        },
+        {
+          "topic": "Basic Subnetting and Client IP Configuration",
+          "keywords": "https://docs.google.com/document/d/1pBs5Y2H0Ije-08U1u08zPgHTKytNAYvGpMIFrjPq_Og/edit",
+          "minilesson": "https://docs.google.com/document/d/1DswpnSKL0EwNZVGXNtB5aV5nt1i32zoWDHiIATC4BAQ/edit",
+          "questions": "https://docs.google.com/document/d/1UHHRQpYYNQhwF21UyacJOh4w1sBVy4wwYtT0xM81vlY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e55dc01c3926ac798302"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "IPv6, DNS, DHCP, NAT and Address Assignment",
+      "title_de": "IPv6, DNS, DHCP, NAT und Adressvergabe",
+      "minutes": 13,
+      "objectives": [
+        "Students can read and shorten a simple IPv6 address and name its basic address types.",
+        "Students can explain what DNS, DHCP, a gateway and NAT do in a network.",
+        "Students can choose between static, DHCP and APIPA addresses and explain an APIPA problem."
+      ],
+      "explanation": [
+        "IPv4 has about 4.3 billion addresses, and they are almost used up. IPv6 solves this problem. An IPv6 address has 128 bits. It is written as eight groups of four hexadecimal digits, separated by colons. To make it shorter, leave out leading zeros and replace one run of zero groups with a double colon. So 2001:0db8:0000:0000:0000:0000:0000:0001 becomes 2001:db8::1. The double colon may be used only once. IPv6 has no broadcast. Its main address types are unicast (one device), multicast (a group of devices) and anycast (the nearest device of a group). A link-local address starts with fe80 and works only in the local network. A global unicast address works on the internet.",
+        "Three services make networks easy to use. DNS, the Domain Name System, translates names like www.example.com into IP addresses. DHCP, the Dynamic Host Configuration Protocol, gives clients their IP address, subnet mask, gateway and DNS server automatically. NAT, Network Address Translation, lets many devices with private addresses share one public address. The router changes the addresses on the way out. The default gateway is the way out of the local network.",
+        "There are three ways to get an IPv4 address. A static address is set by hand. It is used for servers, printers and routers, which must always have the same address. A dynamic address comes from a DHCP server for a limited time, called a lease. It is used for normal clients. If a Windows client finds no DHCP server, it gives itself an address from 169.254.0.0/16. This is APIPA, Automatic Private IP Addressing. It works only in the local network, so an address that starts with 169.254 is a warning sign for a DHCP problem.",
+        "Example: Nina, a help desk agent, gets a call. A new laptop opens no website. She asks the user to run `ipconfig`, a Windows command that shows the IP settings. The laptop has the address 169.254.12.7. Nina concludes that no DHCP server answered, and she asks the administrator to check the DHCP service."
+      ],
+      "key_terms": [
+        {
+          "term": "IPv6 address",
+          "de": "IPv6-Adresse",
+          "definition": "A 128-bit address that is written as eight groups of hexadecimal digits.",
+          "example": "The server has the IPv6 address 2001:db8::1."
+        },
+        {
+          "term": "link-local address",
+          "de": "Link-Local-Adresse",
+          "definition": "An IPv6 address that starts with fe80 and works only in the local network.",
+          "example": "Every IPv6 device has a link-local address."
+        },
+        {
+          "term": "DNS",
+          "de": "DNS (Domain-Namen-System)",
+          "definition": "A service that translates names into IP addresses.",
+          "example": "DNS translates www.example.com into an IP address."
+        },
+        {
+          "term": "DHCP",
+          "de": "DHCP (automatische Adressvergabe)",
+          "definition": "A service that gives clients their network settings automatically.",
+          "example": "The router works as the DHCP server in the small office."
+        },
+        {
+          "term": "NAT",
+          "de": "NAT (Netzwerkadressübersetzung)",
+          "definition": "A method that changes private addresses into a public address at the router.",
+          "example": "NAT lets 30 PCs share one public IP address."
+        },
+        {
+          "term": "static IP address",
+          "de": "statische IP-Adresse",
+          "definition": "An address that is set by hand and does not change.",
+          "example": "The file server has a static IP address."
+        },
+        {
+          "term": "APIPA",
+          "de": "APIPA (automatische private IP-Adressierung)",
+          "definition": "A Windows function that gives a client an address starting with 169.254 when no DHCP server answers.",
+          "example": "An APIPA address often means that DHCP does not work."
+        },
+        {
+          "term": "lease",
+          "de": "Lease (Zuteilungsdauer)",
+          "definition": "The time for which a DHCP server gives an address to a client.",
+          "example": "The lease for the laptop is eight hours."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "shorten an IPv6 address",
+          "de": "eine IPv6-Adresse abkürzen"
+        },
+        {
+          "en": "resolve a domain name",
+          "de": "einen Domainnamen auflösen"
+        },
+        {
+          "en": "flush the DNS cache",
+          "de": "den DNS-Cache leeren"
+        },
+        {
+          "en": "configure a DHCP server",
+          "de": "einen DHCP-Server konfigurieren"
+        },
+        {
+          "en": "renew the IP lease",
+          "de": "die IP-Zuteilung erneuern"
+        },
+        {
+          "en": "reserve a fixed address",
+          "de": "eine feste Adresse reservieren"
+        },
+        {
+          "en": "set a static IP address",
+          "de": "eine statische IP-Adresse festlegen"
+        },
+        {
+          "en": "enable NAT on the router",
+          "de": "NAT auf dem Router aktivieren"
+        },
+        {
+          "en": "translate private to public addresses",
+          "de": "private in öffentliche Adressen übersetzen"
+        },
+        {
+          "en": "detect an APIPA address",
+          "de": "eine APIPA-Adresse erkennen"
+        }
+      ],
+      "dialogue": {
+        "setting": "On the phone. Nina, a help desk agent, helps Mr. Brandt, a customer with a new laptop.",
+        "lines": [
+          {
+            "speaker": "Nina",
+            "en": "Hello, Mr. Brandt. What is the problem?",
+            "de": "Guten Tag, Herr Brandt. Wo liegt das Problem?"
+          },
+          {
+            "speaker": "Brandt",
+            "en": "My new laptop is connected to the network, but no website opens.",
+            "de": "Mein neuer Laptop ist mit dem Netzwerk verbunden, aber keine Webseite öffnet sich."
+          },
+          {
+            "speaker": "Nina",
+            "en": "Please open the command prompt and type `ipconfig`. What IP address do you see?",
+            "de": "Bitte öffnen Sie die Eingabeaufforderung und geben Sie `ipconfig` ein. Welche IP-Adresse sehen Sie?"
+          },
+          {
+            "speaker": "Brandt",
+            "en": "It says 169.254.12.7.",
+            "de": "Dort steht 169.254.12.7."
+          },
+          {
+            "speaker": "Nina",
+            "en": "That is an APIPA address. The laptop did not get an address from the DHCP server.",
+            "de": "Das ist eine APIPA-Adresse. Der Laptop hat keine Adresse vom DHCP-Server bekommen."
+          },
+          {
+            "speaker": "Brandt",
+            "en": "Is that bad?",
+            "de": "Ist das schlimm?"
+          },
+          {
+            "speaker": "Nina",
+            "en": "It is easy to fix. Please type `ipconfig /renew` to ask for a new lease. If that does not work, I will check the DHCP server.",
+            "de": "Das lässt sich leicht beheben. Bitte geben Sie `ipconfig /renew` ein, um eine neue Zuteilung anzufordern. Wenn das nicht klappt, prüfe ich den DHCP-Server."
+          },
+          {
+            "speaker": "Brandt",
+            "en": "Now it shows 192.168.1.45, and the websites open. Thank you!",
+            "de": "Jetzt steht dort 192.168.1.45, und die Webseiten öffnen sich. Vielen Dank!"
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The laptop gets automatically an address.",
+          "right": "The laptop automatically gets an address.",
+          "note_de": "Im Englischen steht das Adverb meist vor dem Verb, nicht nach ihm wie im Deutschen („bekommt automatisch“)."
+        },
+        {
+          "wrong": "The server has a fix IP address.",
+          "right": "The server has a fixed IP address.",
+          "note_de": "„fix“ ist im Englischen kein Adjektiv für „fest“. Man sagt „fixed“ oder „static“."
+        },
+        {
+          "wrong": "Use a double point to shorten the address.",
+          "right": "Use a double colon to shorten the address.",
+          "note_de": "Das Satzzeichen „:“ heißt „colon“. „point“ und „dot“ bezeichnen den Punkt."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which address is a correct short form of 2001:0db8:0000:0000:0000:0000:0000:0001?",
+              "options": {
+                "A": "2001::db8::1",
+                "B": "2001:db8:1",
+                "C": "2001:db8::1",
+                "D": "2001:db8:::1"
+              },
+              "answer": "C",
+              "why": "Leading zeros are dropped and one run of zeros becomes a double colon."
+            },
+            {
+              "q": "What does DNS do?",
+              "options": {
+                "A": "It translates names into IP addresses",
+                "B": "It gives clients an address automatically",
+                "C": "It changes private to public addresses",
+                "D": "It encrypts all web traffic"
+              },
+              "answer": "A",
+              "why": "DNS resolves names such as www.example.com to IP addresses."
+            },
+            {
+              "q": "A laptop shows the address 169.254.12.7. What is the most likely reason?",
+              "options": {
+                "A": "The laptop has a static address",
+                "B": "The subnet mask is too long",
+                "C": "The laptop uses a public IPv6 address",
+                "D": "No DHCP server answered the laptop"
+              },
+              "answer": "D",
+              "why": "169.254.x.x is an APIPA address, which Windows uses when DHCP fails."
+            },
+            {
+              "q": "What does NAT do at a router?",
+              "options": {
+                "A": "It splits every large file into many small packets",
+                "B": "It lets many devices share one public address",
+                "C": "It blocks all e-mails with viruses",
+                "D": "It gives each device a MAC address"
+              },
+              "answer": "B",
+              "why": "NAT translates private addresses into a public address."
+            },
+            {
+              "q": "Which devices should usually have a static IP address?",
+              "options": {
+                "A": "Servers and printers",
+                "B": "Visitors' phones in the guest WLAN",
+                "C": "Laptops that move between offices",
+                "D": "Tablets that are used for one day"
+              },
+              "answer": "A",
+              "why": "Devices that offer services need an address that does not change."
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "An IPv6 address has 128 bits.",
+              "answer": true,
+              "why": "IPv4 has 32 bits, IPv6 has 128 bits."
+            },
+            {
+              "text": "The double colon can be used many times in one IPv6 address.",
+              "answer": false,
+              "why": "It may be used only once, otherwise the address is not clear."
+            },
+            {
+              "text": "DHCP can give a client its IP address, gateway and DNS server.",
+              "answer": true,
+              "why": "DHCP sends all basic network settings automatically."
+            },
+            {
+              "text": "NAT changes a MAC address into an IP address.",
+              "answer": false,
+              "why": "NAT changes private IP addresses into a public IP address."
+            },
+            {
+              "text": "An APIPA address always starts with 192.168.",
+              "answer": false,
+              "why": "An APIPA address starts with 169.254."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of getting an address from a DHCP server in the correct order.",
+          "steps_in_order": [
+            "The client sends a broadcast message to find a DHCP server.",
+            "The DHCP server offers an IP address.",
+            "The client asks to use the offered address.",
+            "The server confirms and sends the lease and the other settings.",
+            "The client uses the address until the lease ends."
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "DNS is a service that ...",
+            "example": "DNS is a service that translates names into IP addresses."
+          },
+          {
+            "phrase": "In my opinion, DHCP is better than static addresses for ... because ...",
+            "example": "In my opinion, DHCP is better than static addresses for laptops because nobody must enter settings."
+          },
+          {
+            "phrase": "The advantage of IPv6 is ..., but a disadvantage is that ...",
+            "example": "The advantage of IPv6 is that there are enough addresses, but a disadvantage is that the addresses are long."
+          },
+          {
+            "phrase": "I recommend a static address for ...",
+            "example": "I recommend a static address for the print server."
+          }
+        ],
+        "questions": [
+          "Why is it important for a company to move to IPv6 in the long run?",
+          "Should a small office use DHCP for all devices, or are some static addresses necessary?",
+          "What are the pros and cons of NAT for a home network?",
+          "What is a simple way to explain DNS to a customer who has no IT knowledge?"
+        ]
+      },
+      "ai_followups": [
+        "How does a DHCP reservation work?",
+        "Why do some websites open by IP address but not by name?",
+        "Is NAT a kind of firewall?"
+      ],
+      "recap": [
+        "IPv6 has 128-bit addresses and can be shortened with a double colon.",
+        "DNS translates names, DHCP assigns settings and NAT shares one public address.",
+        "Servers and printers get static addresses, clients usually get DHCP addresses.",
+        "An address starting with 169.254 points to a DHCP problem."
+      ],
+      "topics": [
+        "IPv6 Notation and Basic Address Types",
+        "DNS, DHCP, Gateways, and NAT",
+        "IPv4 Address Assignment: Static, DHCP, and APIPA"
+      ],
+      "summary_de": "In dieser Lektion lernst du, wie IPv6-Adressen aufgebaut sind und abgekürzt werden. Außerdem verstehst du die Aufgaben von DNS, DHCP und NAT und wann statische, dynamische oder APIPA-Adressen vorkommen. Eine typische Stolperfalle ist die Verwechslung von „colon“ (Doppelpunkt) und „dot“ (Punkt).",
+      "track_tasks": {
+        "FISI": "Explain to a user why a laptop with an address starting with 169.254 cannot open websites.",
+        "FIAE": "Describe why an application should use a DNS name instead of a fixed IP address."
+      },
+      "related": [
+        {
+          "topic": "IPv6 Notation and Basic Address Types",
+          "keywords": "https://docs.google.com/document/d/1X1ZpjpmUmpUAonCwqWHhwdtJ8qRWFtdRP7Av6wHHoW4/edit",
+          "minilesson": "https://docs.google.com/document/d/1Si9fPva9C1dg-ympdBwpAncGKVDFTWRnq_QhbNQkfDI/edit",
+          "questions": "https://docs.google.com/document/d/13Pg6WfjllCOynp_9ddn-GB2Og_WNLBkb48_CFuop7L8/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e5860314b50e35352461"
+        },
+        {
+          "topic": "DNS, DHCP, Gateways, and NAT",
+          "keywords": "https://docs.google.com/document/d/1e6GJjlUeXvcDtYuzk4Y9VpY_nWKTgDvVaJlZoJ4gEYU/edit",
+          "minilesson": "https://docs.google.com/document/d/1l7UczHRWcLEsIlJDcjRqbqNdOuMxZjcbEvss5pG7dsA/edit",
+          "questions": "https://docs.google.com/document/d/1s9v5CuufEAuZpM4wbAdvX0TDr-t8aQC2vpX90ChGSpE/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e5b0e34b60a5f86e4ad5"
+        },
+        {
+          "topic": "IPv4 Address Assignment: Static, DHCP, and APIPA",
+          "keywords": "https://docs.google.com/document/d/1m6JH2NrYbts3ptfa1SYtjoYclcAbWW2ChViNbM03wHY/edit",
+          "minilesson": "https://docs.google.com/document/d/1wfpImLB6JPJeQGFO5zCwu5tj8SSScJW4sJdP7NN6y6A/edit",
+          "questions": "https://docs.google.com/document/d/1w7dYus-RtHPodHWboI1tlyPgswbOc9W8aj2HokrEPOw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e5d7050f1aadd8be2727"
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Network Performance, Component Selection and Security Policies",
+      "title_de": "Netzwerkleistung, Komponentenauswahl und Sicherheitsrichtlinien",
+      "minutes": 13,
+      "objectives": [
+        "Students can explain bandwidth, throughput, latency and packet loss and say which one matters for a task.",
+        "Students can compare network components and quotations by features and total cost of ownership.",
+        "Students can describe typical configuration standards and security rules for a company network."
+      ],
+      "explanation": [
+        "Four measurements describe how well a network works. Bandwidth is the maximum amount of data that a connection can carry per second. It is measured in Mbit/s or Gbit/s. Throughput is the amount of data that really arrives per second. It is usually lower than the bandwidth. Latency is the delay: the time that a packet needs to travel, measured in milliseconds (ms). Packet loss is the share of packets that do not arrive, measured in percent. Be careful with units: 8 bits are one byte, so 100 Mbit/s is about 12.5 MB/s at most.",
+        "Different tasks need different values. A video call needs low latency and almost no packet loss. A large backup needs high throughput, but a little delay does not matter. Weak Wi-Fi signals and overloaded switches are common reasons for packet loss and delay. A technician measures these values before and after a change to see if the network has improved.",
+        "When a company buys network components, the team starts with the requirements. For a switch, they compare the number of ports, the speed, managed or unmanaged, PoE (Power over Ethernet, which sends power through the cable to access points and phones), the warranty and the support. The purchase price is only a part of the costs. The total cost of ownership includes the purchase, installation, energy, maintenance, licenses and training over several years. A good team asks for quotations from at least two suppliers and compares them on the same specification.",
+        "Companies also need standards and policies. A configuration standard is an agreed way of setting up devices, for example a naming convention such as SW-FL2-01 and an IP address plan. A security policy is a set of written rules, for example: change default passwords, disable unused ports, update firmware regularly and separate the guest network. Example: Jana, an IT planner, compares two quotations for 24-port switches. The cheaper one has a short warranty and uses more power, so she recommends the other one."
+      ],
+      "key_terms": [
+        {
+          "term": "bandwidth",
+          "de": "Bandbreite",
+          "definition": "The maximum amount of data that a connection can carry per second.",
+          "example": "The link has a bandwidth of 1 Gbit/s."
+        },
+        {
+          "term": "throughput",
+          "de": "Durchsatz",
+          "definition": "The amount of data that really arrives per second.",
+          "example": "The throughput is only 600 Mbit/s during the backup."
+        },
+        {
+          "term": "latency",
+          "de": "Latenz (Verzögerung)",
+          "definition": "The time that data needs to travel from the sender to the receiver.",
+          "example": "High latency makes video calls difficult."
+        },
+        {
+          "term": "packet loss",
+          "de": "Paketverlust",
+          "definition": "The share of data packets that do not arrive.",
+          "example": "Two percent packet loss makes the call sound broken."
+        },
+        {
+          "term": "total cost of ownership",
+          "de": "Gesamtbetriebskosten (TCO)",
+          "definition": "All costs of a device over its whole life, not only the purchase price.",
+          "example": "The cheap switch has a high total cost of ownership because it uses much power."
+        },
+        {
+          "term": "quotation",
+          "de": "Angebot",
+          "definition": "A written offer from a supplier with prices and conditions.",
+          "example": "We compare three quotations for 24-port switches."
+        },
+        {
+          "term": "naming convention",
+          "de": "Namenskonvention",
+          "definition": "A fixed rule for how devices are named.",
+          "example": "Our naming convention for switches is SW, floor and number."
+        },
+        {
+          "term": "security policy",
+          "de": "Sicherheitsrichtlinie",
+          "definition": "A set of written rules for protecting systems and data.",
+          "example": "The security policy says that default passwords must be changed."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "measure the throughput",
+          "de": "den Durchsatz messen"
+        },
+        {
+          "en": "reduce network latency",
+          "de": "die Netzwerklatenz verringern"
+        },
+        {
+          "en": "cause packet loss",
+          "de": "Paketverluste verursachen"
+        },
+        {
+          "en": "compare two quotations",
+          "de": "zwei Angebote vergleichen"
+        },
+        {
+          "en": "calculate the total cost",
+          "de": "die Gesamtkosten berechnen"
+        },
+        {
+          "en": "select a managed switch",
+          "de": "einen Managed Switch auswählen"
+        },
+        {
+          "en": "follow the naming convention",
+          "de": "die Namenskonvention einhalten"
+        },
+        {
+          "en": "enforce a security policy",
+          "de": "eine Sicherheitsrichtlinie durchsetzen"
+        },
+        {
+          "en": "change the default password",
+          "de": "das Standardpasswort ändern"
+        },
+        {
+          "en": "disable unused switch ports",
+          "de": "ungenutzte Switch-Ports deaktivieren"
+        }
+      ],
+      "dialogue": {
+        "setting": "In a meeting. Jana, an IT planner, presents two switch quotations to the manager, Mr. Roth.",
+        "lines": [
+          {
+            "speaker": "Jana",
+            "en": "I compared two quotations for the 24-port switches. Supplier A is cheaper.",
+            "de": "Ich habe zwei Angebote für die 24-Port-Switches verglichen. Anbieter A ist günstiger."
+          },
+          {
+            "speaker": "Roth",
+            "en": "Then why do you recommend Supplier B?",
+            "de": "Warum empfehlen Sie dann Anbieter B?"
+          },
+          {
+            "speaker": "Jana",
+            "en": "Supplier B offers a five-year warranty, and the switch uses less power. The total cost of ownership is lower.",
+            "de": "Anbieter B bietet fünf Jahre Garantie, und der Switch verbraucht weniger Strom. Die Gesamtbetriebskosten sind niedriger."
+          },
+          {
+            "speaker": "Roth",
+            "en": "Will the network be fast enough for our video calls?",
+            "de": "Ist das Netzwerk schnell genug für unsere Videoanrufe?"
+          },
+          {
+            "speaker": "Jana",
+            "en": "The bandwidth is 1 Gbit/s per port. The latency in a LAN is very low, so the calls should be fine.",
+            "de": "Die Bandbreite beträgt 1 Gbit/s pro Port. Die Latenz in einem LAN ist sehr niedrig, die Anrufe sollten also kein Problem sein."
+          },
+          {
+            "speaker": "Roth",
+            "en": "And what about security?",
+            "de": "Und wie sieht es mit der Sicherheit aus?"
+          },
+          {
+            "speaker": "Jana",
+            "en": "We follow our security policy. We change all default passwords and disable unused ports.",
+            "de": "Wir halten uns an unsere Sicherheitsrichtlinie. Wir ändern alle Standardpasswörter und deaktivieren ungenutzte Ports."
+          },
+          {
+            "speaker": "Roth",
+            "en": "Good. Please send me the final cost calculation.",
+            "de": "Gut. Bitte schicken Sie mir die endgültige Kostenberechnung."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "We need the actual prices of both suppliers.",
+          "right": "We need the current prices of both suppliers.",
+          "note_de": "Falscher Freund: „actual“ heißt „tatsächlich“. „aktuell“ heißt „current“."
+        },
+        {
+          "wrong": "We have used this switch since two years.",
+          "right": "We have used this switch for two years.",
+          "note_de": "Für eine Zeitdauer steht „for“. „since“ nennt nur den Startpunkt, zum Beispiel „since 2024“."
+        },
+        {
+          "wrong": "Please change the standard password.",
+          "right": "Please change the default password.",
+          "note_de": "„standard“ heißt „Norm“ oder „üblich“. Das voreingestellte Passwort ist das „default password“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "A link has 1 Gbit/s, but a file copies at 600 Mbit/s. What is the 600 Mbit/s?",
+              "options": {
+                "A": "The latency of the link",
+                "B": "The bandwidth of the link",
+                "C": "The packet loss of the link",
+                "D": "The throughput of the link"
+              },
+              "answer": "D",
+              "why": "Throughput is the data rate that really arrives."
+            },
+            {
+              "q": "Which problem is most serious for a live video call?",
+              "options": {
+                "A": "Too few ports on the switch",
+                "B": "High latency and strong packet loss",
+                "C": "A very long name for a shared network file",
+                "D": "A high price for the cable"
+              },
+              "answer": "B",
+              "why": "Calls need a fast and stable connection."
+            },
+            {
+              "q": "Why is the cheapest quotation not always the best?",
+              "options": {
+                "A": "Cheap devices never work in a LAN",
+                "B": "Quotations only list the color of devices",
+                "C": "Running costs can make it more expensive later",
+                "D": "Suppliers cannot give a warranty"
+              },
+              "answer": "C",
+              "why": "Total cost of ownership includes energy, support and maintenance."
+            },
+            {
+              "q": "What belongs to the total cost of ownership?",
+              "options": {
+                "A": "Purchase and running costs",
+                "B": "Only the price on the quotation",
+                "C": "Only the cost of the cables",
+                "D": "Only the salary of the technician"
+              },
+              "answer": "A",
+              "why": "The total cost covers the whole life of a device."
+            },
+            {
+              "q": "Which rule belongs in a network security policy?",
+              "options": {
+                "A": "Use the same simple password on every switch",
+                "B": "Change all default passwords before use",
+                "C": "Leave unused ports open for guests",
+                "D": "Never update the firmware of a router"
+              },
+              "answer": "B",
+              "why": "Default passwords are well known and must be changed."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "bandwidth",
+              "right": "the maximum data per second that a link can carry"
+            },
+            {
+              "left": "throughput",
+              "right": "the data per second that really arrives"
+            },
+            {
+              "left": "latency",
+              "right": "the delay between sending and receiving"
+            },
+            {
+              "left": "packet loss",
+              "right": "the percentage of packets that never arrive"
+            },
+            {
+              "left": "total cost of ownership",
+              "right": "all costs of a device over its whole life"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "Throughput is usually higher than bandwidth.",
+              "answer": false,
+              "why": "Throughput is the real data rate and is usually lower than the maximum."
+            },
+            {
+              "text": "100 Mbit/s is the same as 100 MB/s.",
+              "answer": false,
+              "why": "One byte has 8 bits, so 100 Mbit/s is about 12.5 MB/s."
+            },
+            {
+              "text": "Video calls need low latency.",
+              "answer": true,
+              "why": "High delay makes talking difficult."
+            },
+            {
+              "text": "The cheapest quotation always has the lowest total cost of ownership.",
+              "answer": false,
+              "why": "Energy, support and warranty can make a cheap device expensive."
+            },
+            {
+              "text": "A security policy can say that unused ports must be disabled.",
+              "answer": true,
+              "why": "Disabling unused ports reduces the risk of unauthorized access."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Latency is the time that ...",
+            "example": "Latency is the time that a packet needs to reach its target."
+          },
+          {
+            "phrase": "In my opinion, ... is more important than ... because ...",
+            "example": "In my opinion, reliability is more important than price because downtime costs a lot."
+          },
+          {
+            "phrase": "The advantage of a managed switch is ..., but the disadvantage is ...",
+            "example": "The advantage of a managed switch is better control, but the disadvantage is the higher price."
+          },
+          {
+            "phrase": "I recommend choosing ... because ...",
+            "example": "I recommend choosing the second quotation because the total cost is lower."
+          }
+        ],
+        "questions": [
+          "Is a fast network always a good network, or are other criteria just as important?",
+          "When should a company pay more for network hardware?",
+          "What are the advantages and disadvantages of strict security policies for employees?",
+          "Which problem would annoy people more in daily work: high latency or low bandwidth?"
+        ]
+      },
+      "ai_followups": [
+        "How can I measure bandwidth and latency in a small network?",
+        "What is the difference between a managed and an unmanaged switch?",
+        "What should an IP address plan contain?"
+      ],
+      "recap": [
+        "Bandwidth is the maximum, throughput is the real data rate.",
+        "Latency and packet loss are important for calls.",
+        "The total cost of ownership is more than the purchase price.",
+        "Standards and security policies make networks consistent and safer."
+      ],
+      "topics": [
+        "Bandwidth, Throughput, Latency, and Packet Loss",
+        "Network Component Selection and Cost Evaluation",
+        "Network Configuration Standards and Security Policies"
+      ],
+      "summary_de": "In dieser Lektion lernst du Bandbreite, Durchsatz, Latenz und Paketverlust zu unterscheiden. Außerdem vergleichst du Netzwerkkomponenten und Angebote anhand der Gesamtbetriebskosten und lernst Konfigurationsstandards und Sicherheitsrichtlinien kennen. Eine typische Stolperfalle ist die Verwechslung von Bit und Byte bei Geschwindigkeitsangaben.",
+      "track_tasks": {
+        "FISI": "Explain to a manager why bandwidth alone does not describe the quality of a network.",
+        "FIAE": "Explain why an online game or a video chat application needs low latency more than high bandwidth."
+      },
+      "related": [
+        {
+          "topic": "Bandwidth, Throughput, Latency, and Packet Loss",
+          "keywords": "https://docs.google.com/document/d/1iEhiQ0qlbcIaE1hOnY6pIzDCKuS8XzkPVk6MsgQgNo8/edit",
+          "minilesson": "https://docs.google.com/document/d/19A_h6fQGXZmDH6PFo_PcFNGoQSuYx12lehoAM045CrE/edit",
+          "questions": "https://docs.google.com/document/d/16aDIVrOvNcLnSQ1YGJ5sJNrdTyFZl44JpqN2bKTsiGw/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e5fe050f1aadd8be58d6"
+        },
+        {
+          "topic": "Network Component Selection and Cost Evaluation",
+          "keywords": "https://docs.google.com/document/d/1wbVPDoRcAKQmXEsilLL05vwHAAfBWH82kSB0ym6QXko/edit",
+          "minilesson": "https://docs.google.com/document/d/1crTYFqF4pU5NOk9Dl8oHF0ZvP1LlDYrZe-hbQey73Xw/edit",
+          "questions": "https://docs.google.com/document/d/1F7sLdgBPQ6LcsszP2n-PNYP9fWAhT5PCbMzUoGdVVis/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e62923a22eb4eea83c3d"
+        },
+        {
+          "topic": "Network Configuration Standards and Security Policies",
+          "keywords": "https://docs.google.com/document/d/1mP4KelXRdt3Dd3oqTOIBuqF3A70BnM8mX-EEQ0muU4A/edit",
+          "minilesson": "https://docs.google.com/document/d/1KZ3vPJLXLK5X4oTRnSQkNaN4JqKnPkdtmoXkMY6_XVw/edit",
+          "questions": "https://docs.google.com/document/d/1WEMbX9hYHRxxShDlLE4_quyZXOX8hrdesvaspb0QtyQ/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e6507e2a8b81abcc216e"
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "title": "Interface Configuration, Connectivity Tests and Test Reports",
+      "title_de": "Schnittstellenkonfiguration, Verbindungstests und Testberichte",
+      "minutes": 13,
+      "objectives": [
+        "Students can configure a network interface with automatic or manual IP settings.",
+        "Students can test connectivity step by step and name the likely fault area.",
+        "Students can describe a test procedure and write the main points of a test report."
+      ],
+      "explanation": [
+        "A network interface is the connection of a device to a network, for example an Ethernet card or a Wi-Fi adapter. To configure it, a technician first enables the adapter. Then the IP settings are set: automatically by DHCP, or manually with an IP address, a subnet mask, a default gateway and a DNS server. On Windows, `ipconfig /all` shows all settings of all adapters. On Linux, `ip addr` shows the addresses.",
+        "Connectivity means that devices can reach each other through the network. Faults are easiest to find step by step. A common method is the bottom-up approach: start at the physical layer and move upward. First check the cable and the link light, then the IP configuration, then the gateway, then the internet, and last the names.",
+        "The command `ping` sends a small test message and waits for a reply. The test order is: `ping 127.0.0.1` tests the network software of the computer itself. Pinging the own IP address tests the adapter settings. Pinging the gateway tests the local network. `ping 8.8.8.8` tests the way to the internet without using names. `ping www.example.com` tests name resolution. If the address works but the name does not, DNS is the likely problem. A missing reply does not always mean that a device is down, because a firewall can block ping.",
+        "In projects, tests follow a test procedure: a list of steps, and an expected result for each step. After the test, the technician writes a test report. It contains the date, the tester, the device, the steps, the expected and the actual results, a status (passed or failed) and comments. Example: Tariq tests a new office network. Twelve steps pass. One step fails because the DNS server address is wrong. He fixes it, repeats the step and records both results."
+      ],
+      "key_terms": [
+        {
+          "term": "network adapter",
+          "de": "Netzwerkadapter",
+          "definition": "The hardware or virtual device that connects a computer to a network.",
+          "example": "The laptop has a wired and a wireless network adapter."
+        },
+        {
+          "term": "link light",
+          "de": "Link-LED",
+          "definition": "A small light on a port that shows that a cable connection exists.",
+          "example": "The link light is off, so the cable may be broken."
+        },
+        {
+          "term": "connectivity",
+          "de": "Erreichbarkeit (Konnektivität)",
+          "definition": "The ability of devices to reach each other through a network.",
+          "example": "We test the connectivity between the PC and the server."
+        },
+        {
+          "term": "loopback address",
+          "de": "Loopback-Adresse",
+          "definition": "The address 127.0.0.1, which a computer uses to talk to itself.",
+          "example": "A ping to the loopback address tests the local network software."
+        },
+        {
+          "term": "bottom-up approach",
+          "de": "Bottom-up-Vorgehen",
+          "definition": "A way of troubleshooting that starts at the physical layer and moves upward.",
+          "example": "With a bottom-up approach, we check the cable first."
+        },
+        {
+          "term": "test procedure",
+          "de": "Testablauf",
+          "definition": "A list of test steps in a fixed order.",
+          "example": "The test procedure has twelve steps."
+        },
+        {
+          "term": "expected result",
+          "de": "Sollergebnis",
+          "definition": "The result that a test should show when everything works.",
+          "example": "The expected result is a reply from the gateway."
+        },
+        {
+          "term": "test report",
+          "de": "Testbericht",
+          "definition": "A document that records what was tested and what the results were.",
+          "example": "Tariq writes a test report for the customer."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "enable the network adapter",
+          "de": "den Netzwerkadapter aktivieren"
+        },
+        {
+          "en": "enter the DNS server address",
+          "de": "die DNS-Serveradresse eingeben"
+        },
+        {
+          "en": "switch to automatic configuration",
+          "de": "auf automatische Konfiguration umstellen"
+        },
+        {
+          "en": "display the IP configuration",
+          "de": "die IP-Konfiguration anzeigen"
+        },
+        {
+          "en": "check the link light",
+          "de": "die Link-LED prüfen"
+        },
+        {
+          "en": "ping the default gateway",
+          "de": "das Standardgateway anpingen"
+        },
+        {
+          "en": "test basic connectivity",
+          "de": "die grundlegende Erreichbarkeit testen"
+        },
+        {
+          "en": "isolate the fault",
+          "de": "den Fehler eingrenzen"
+        },
+        {
+          "en": "document the test results",
+          "de": "die Testergebnisse dokumentieren"
+        },
+        {
+          "en": "sign the test report",
+          "de": "den Testbericht unterschreiben"
+        }
+      ],
+      "dialogue": {
+        "setting": "In a new office. Tariq, a technician, tests the network and talks to the office manager, Ms. Keller.",
+        "lines": [
+          {
+            "speaker": "Keller",
+            "en": "The new PC in room 5 has no internet.",
+            "de": "Der neue PC in Raum 5 hat kein Internet."
+          },
+          {
+            "speaker": "Tariq",
+            "en": "We will test step by step. First, is the link light on at the port?",
+            "de": "Wir prüfen das Schritt für Schritt. Leuchtet zuerst die Link-LED am Port?"
+          },
+          {
+            "speaker": "Keller",
+            "en": "Yes, it is green.",
+            "de": "Ja, sie leuchtet grün."
+          },
+          {
+            "speaker": "Tariq",
+            "en": "Good. The IP configuration from `ipconfig` is correct, and `ping` to the gateway works. But I cannot ping www.example.com.",
+            "de": "Gut. Die IP-Konfiguration von `ipconfig` ist korrekt, und `ping` zum Gateway funktioniert. Aber ich kann www.example.com nicht anpingen."
+          },
+          {
+            "speaker": "Keller",
+            "en": "What does that mean?",
+            "de": "Was bedeutet das?"
+          },
+          {
+            "speaker": "Tariq",
+            "en": "The local network works. Maybe the DNS server address is wrong. I will check it and then write a test report.",
+            "de": "Das lokale Netzwerk funktioniert. Vielleicht ist die DNS-Serveradresse falsch. Ich prüfe sie und schreibe dann einen Testbericht."
+          },
+          {
+            "speaker": "Keller",
+            "en": "Please send me the report when you are finished.",
+            "de": "Bitte schicken Sie mir den Bericht, wenn Sie fertig sind."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The internet is not going.",
+          "right": "The internet is not working.",
+          "note_de": "„Das Internet geht nicht“ heißt „is not working“. „go“ bedeutet nur „gehen“ im Sinne von Fortbewegung."
+        },
+        {
+          "wrong": "I control the cable.",
+          "right": "I check the cable.",
+          "note_de": "Falscher Freund: „control“ heißt „steuern“ oder „kontrollieren“ im Sinne von Macht. „Prüfen“ heißt „check“."
+        },
+        {
+          "wrong": "The test is failed.",
+          "right": "The test failed.",
+          "note_de": "Im Englischen sagt man „failed“ als Verb: „The test failed“ oder „has failed“, nicht „is failed“."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "A PC has no connection and the link light is off. What should the technician check first?",
+              "options": {
+                "A": "The cable and the port",
+                "B": "The DNS server of the provider",
+                "C": "The password of the website",
+                "D": "The list of installed programs"
+              },
+              "answer": "A",
+              "why": "A bottom-up approach starts with the cable and the port."
+            },
+            {
+              "q": "What does a ping to 127.0.0.1 test?",
+              "options": {
+                "A": "The connection to the internet service provider",
+                "B": "The speed of the wireless network",
+                "C": "The cable between two switches",
+                "D": "The network software of the computer itself"
+              },
+              "answer": "D",
+              "why": "127.0.0.1 is the loopback address of the local computer."
+            },
+            {
+              "q": "Ping to the gateway works, but ping to a domain name fails, and ping to an internet IP address works. What is likely wrong?",
+              "options": {
+                "A": "The cable to the wall socket",
+                "B": "The name resolution with DNS",
+                "C": "The IP address of the gateway",
+                "D": "The MAC address of the switch"
+              },
+              "answer": "B",
+              "why": "If addresses work but names do not, DNS is the likely problem."
+            },
+            {
+              "q": "What belongs in a test report?",
+              "options": {
+                "A": "Only the name and address of the customer",
+                "B": "Only a photo of the router in the rack",
+                "C": "Steps, expected and actual results",
+                "D": "Only the price of all the network cables"
+              },
+              "answer": "C",
+              "why": "A report records what was tested and what happened."
+            },
+            {
+              "q": "Which command shows the IP settings of a Windows PC?",
+              "options": {
+                "A": "ping",
+                "B": "tracert",
+                "C": "ipconfig",
+                "D": "cls"
+              },
+              "answer": "C",
+              "why": "ipconfig displays the IP configuration of the adapters."
+            }
+          ]
+        },
+        {
+          "type": "sequence",
+          "instruction": "Put the steps of a bottom-up connectivity test in the correct order.",
+          "steps_in_order": [
+            "Check the cable and the link light.",
+            "Display the IP configuration with ipconfig.",
+            "Ping the default gateway.",
+            "Ping an address on the internet, for example 8.8.8.8.",
+            "Ping a domain name to test DNS."
+          ]
+        },
+        {
+          "type": "gapfill",
+          "instruction": "Complete the sentences with words from the bank.",
+          "bank": [
+            "link light",
+            "connectivity",
+            "loopback address",
+            "expected result",
+            "test report",
+            "network adapter",
+            "bottom-up approach"
+          ],
+          "items": [
+            {
+              "text": "The small ___ at the switch port is off, so the cable may be broken.",
+              "answer": "link light"
+            },
+            {
+              "text": "Before the final test, the team checks the ___ between all offices.",
+              "answer": "connectivity"
+            },
+            {
+              "text": "The ___ 127.0.0.1 is used by a computer to talk to itself.",
+              "answer": "loopback address"
+            },
+            {
+              "text": "For each test step, the plan names the ___.",
+              "answer": "expected result"
+            },
+            {
+              "text": "After the test, the technician writes a ___ for the customer.",
+              "answer": "test report"
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "To test connectivity, we first ...",
+            "example": "To test connectivity, we first check the cable and the link light."
+          },
+          {
+            "phrase": "In my experience, most network problems are caused by ...",
+            "example": "In my experience, most network problems are caused by cables and wrong settings."
+          },
+          {
+            "phrase": "The advantage of a bottom-up approach is ..., but ...",
+            "example": "The advantage of a bottom-up approach is that nothing is forgotten, but it can take more time."
+          },
+          {
+            "phrase": "I recommend that we test ... before ...",
+            "example": "I recommend that we test the cable before we change any settings."
+          }
+        ],
+        "questions": [
+          "Why is it better to troubleshoot step by step than to change many settings at once?",
+          "Which faults are the most common in a new office network?",
+          "Why should every test be documented, even when it passes?",
+          "How can a technician explain a failed test to a customer without technical words?"
+        ]
+      },
+      "ai_followups": [
+        "What does a ping reply time tell me about the network?",
+        "How do I set a static IP address in Windows?",
+        "What is the difference between ipconfig and ip addr?"
+      ],
+      "recap": [
+        "Network interfaces get their settings by DHCP or by hand.",
+        "A bottom-up test starts with the cable and ends with name resolution.",
+        "Ping tests show where the fault is.",
+        "A test report records steps, expected results and actual results."
+      ],
+      "topics": [
+        "Network Interface Configuration",
+        "Connectivity Testing and Basic Fault Diagnosis",
+        "Network Testing Procedures and Test Reports"
+      ],
+      "summary_de": "In dieser Lektion lernst du, eine Netzwerkschnittstelle zu konfigurieren und die Verbindung Schritt für Schritt zu testen. Außerdem erfahrst du, wie Testabläufe und Testberichte aufgebaut sind. Eine typische Stolperfalle ist „control“ statt „check“ für „prüfen“.",
+      "track_tasks": {
+        "FISI": "Explain how to test the connection of a PC step by step, from the cable to the internet.",
+        "FIAE": "Describe how a developer can check whether a server is reachable before testing an application."
+      },
+      "related": [
+        {
+          "topic": "Network Interface Configuration",
+          "keywords": "https://docs.google.com/document/d/1fJ1xhgRufYSbT2ok1HLgwnpVYlOymRlCpe7itMJjP_c/edit",
+          "minilesson": "https://docs.google.com/document/d/16S0_beD43kbtX6kF630rfTReWFyYY7FHcgLB1bWJ1SU/edit",
+          "questions": "https://docs.google.com/document/d/1thAybxPz8QBzsAtT0X66MFiXhdOfbWjHcMVEw9I3cxU/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e67562d62f85b835d1a0"
+        },
+        {
+          "topic": "Connectivity Testing and Basic Fault Diagnosis",
+          "keywords": "https://docs.google.com/document/d/1v9rjtBk4tqMdCGfabMpmEqrzkuEd5cnXFrw_coI5XnY/edit",
+          "minilesson": "https://docs.google.com/document/d/1BD7RuT_QhsKgpSin-DU3obhWO8hq3ZJV-eFyi8jYyVo/edit",
+          "questions": "https://docs.google.com/document/d/1y3kmNZ4dKCHHwQAY4rXjsxLl3BUhYzpq_rCLGfZtIJY/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e69c824b260a4817eb80"
+        },
+        {
+          "topic": "Network Testing Procedures and Test Reports",
+          "keywords": "https://docs.google.com/document/d/1VSWsnKcypHVcBozIl0n3-xogY8MMM3nZ6GOG1hsx14g/edit",
+          "minilesson": "https://docs.google.com/document/d/1xNjtFYKDmplwwOsNvY9ebYs4TEc5CYRcnGuD4j4Llrc/edit",
+          "questions": "https://docs.google.com/document/d/1mo7-r4ICOFVVsJNmw7OkXMVF-ztHVUgRanHTCkZZuWc/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e6c3cb2fbb810e2a48f5"
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "title": "Network Documentation and Explaining Configurations and Faults",
+      "title_de": "Netzwerkdokumentation und Erklären von Konfigurationen und Fehlern",
+      "minutes": 12,
+      "objectives": [
+        "Students can list the main parts of client network documentation.",
+        "Students can explain a network fault with symptom, cause, solution and next step.",
+        "Students can write short and clear ticket notes and customer messages in English."
+      ],
+      "explanation": [
+        "Network documentation records how a network is built and set up. A client network document usually contains a network diagram, an IP address plan, an inventory list and a patch panel list. The IP address plan shows which device uses which address. The inventory list names the devices, their locations and their MAC addresses. The patch panel list shows which wall socket connects to which switch port. The document also records the main settings, for example the DHCP range, the gateway and the DNS server. Passwords do not belong in this document. A password manager is the safer place.",
+        "Good documentation is clear, current and easy to find. Every cable and every port has a label. A change log records who changed what and when. Old documentation is dangerous, because people trust it and make wrong decisions. So the team updates it after every change. Example: Leon, a technician, moves a printer to room 8. He updates the IP address plan, the patch panel list and the change log.",
+        "Technicians must also explain configurations and faults to colleagues and customers. A simple structure helps: situation, symptom, cause, solution and next step. A symptom is what the user notices, for example no internet. The root cause is the real reason, for example a wrong DNS server address. A workaround is a temporary way to continue working until the real fix is done. With customers, use short sentences and everyday words, and explain a technical term with a simple comparison.",
+        "In a help desk system, technicians write ticket notes. A good note is short and exact: what was reported, what was checked, what was changed and what the result is. If a technician cannot solve the problem, the ticket is escalated to a specialist. After the repair, the technician asks the user to confirm that everything works. Useful sentences are: The symptom was ... The cause was ... I changed ... Now it works."
+      ],
+      "key_terms": [
+        {
+          "term": "IP address plan",
+          "de": "IP-Adressplan",
+          "definition": "A table that shows which device or subnet uses which IP address.",
+          "example": "The IP address plan shows that printers use the addresses 192.168.1.50 to 192.168.1.59."
+        },
+        {
+          "term": "patch panel",
+          "de": "Patchfeld",
+          "definition": "A panel in a rack where the cables from the wall sockets end.",
+          "example": "Each port on the patch panel has a label."
+        },
+        {
+          "term": "inventory list",
+          "de": "Inventarliste",
+          "definition": "A list of all devices with their names, locations and serial numbers.",
+          "example": "The inventory list shows where every switch is installed."
+        },
+        {
+          "term": "change log",
+          "de": "Änderungsprotokoll",
+          "definition": "A record of who changed what and when.",
+          "example": "Leon adds the new printer to the change log."
+        },
+        {
+          "term": "ticket",
+          "de": "Ticket",
+          "definition": "A record of a problem or request in a help desk system.",
+          "example": "The user opens a ticket because the Wi-Fi is slow."
+        },
+        {
+          "term": "symptom",
+          "de": "Symptom (Fehlerbild)",
+          "definition": "What the user sees or notices when something does not work.",
+          "example": "The symptom is that no website opens."
+        },
+        {
+          "term": "root cause",
+          "de": "Grundursache",
+          "definition": "The real reason for a problem.",
+          "example": "The root cause was a loose cable at the patch panel."
+        },
+        {
+          "term": "workaround",
+          "de": "Übergangslösung",
+          "definition": "A temporary way to avoid a problem until it is fixed.",
+          "example": "As a workaround, the user connects by cable."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "update the documentation",
+          "de": "die Dokumentation aktualisieren"
+        },
+        {
+          "en": "label every network cable",
+          "de": "jedes Netzwerkkabel beschriften"
+        },
+        {
+          "en": "keep the inventory current",
+          "de": "das Inventar aktuell halten"
+        },
+        {
+          "en": "record a configuration change",
+          "de": "eine Konfigurationsänderung festhalten"
+        },
+        {
+          "en": "write a clear ticket note",
+          "de": "einen klaren Ticket-Vermerk schreiben"
+        },
+        {
+          "en": "describe the symptoms",
+          "de": "die Symptome beschreiben"
+        },
+        {
+          "en": "find the root cause",
+          "de": "die Grundursache finden"
+        },
+        {
+          "en": "offer a temporary workaround",
+          "de": "eine Übergangslösung anbieten"
+        },
+        {
+          "en": "escalate the ticket",
+          "de": "das Ticket eskalieren"
+        },
+        {
+          "en": "confirm the problem is solved",
+          "de": "bestätigen, dass das Problem gelöst ist"
+        }
+      ],
+      "dialogue": {
+        "setting": "On site. Leon, a technician, explains a network fault to Ms. Albrecht, the owner of a small law firm.",
+        "lines": [
+          {
+            "speaker": "Albrecht",
+            "en": "Why was the internet down this morning?",
+            "de": "Warum war das Internet heute Morgen ausgefallen?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "The symptom was that no website opened. The root cause was a loose cable at the patch panel.",
+            "de": "Das Symptom war, dass keine Webseite geöffnet wurde. Die Grundursache war ein loses Kabel am Patchfeld."
+          },
+          {
+            "speaker": "Albrecht",
+            "en": "Is it fixed now?",
+            "de": "Ist es jetzt behoben?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "Yes. I plugged in the cable and tested the connection. Everything works.",
+            "de": "Ja. Ich habe das Kabel eingesteckt und die Verbindung getestet. Alles funktioniert."
+          },
+          {
+            "speaker": "Albrecht",
+            "en": "How can we avoid this in the future?",
+            "de": "Wie können wir das künftig vermeiden?"
+          },
+          {
+            "speaker": "Leon",
+            "en": "I recommend a label on each cable and a tidy rack. I will also update the documentation.",
+            "de": "Ich empfehle ein Etikett an jedem Kabel und einen aufgeräumten Schrank. Außerdem aktualisiere ich die Dokumentation."
+          },
+          {
+            "speaker": "Albrecht",
+            "en": "Thank you. Please send me a short summary.",
+            "de": "Danke. Bitte schicken Sie mir eine kurze Zusammenfassung."
+          },
+          {
+            "speaker": "Leon",
+            "en": "Of course. I will send it to you today and add the change to the change log.",
+            "de": "Natürlich. Ich schicke sie Ihnen heute und trage die Änderung in das Änderungsprotokoll ein."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The problem is solved since yesterday.",
+          "right": "The problem has been solved since yesterday.",
+          "note_de": "Mit „since“ steht im Englischen die Zeitform „present perfect“, nicht das Präsens wie im Deutschen."
+        },
+        {
+          "wrong": "I want to explain you the fault.",
+          "right": "I want to explain the fault to you.",
+          "note_de": "Nach „explain“ steht zuerst die Sache und dann „to“ mit der Person. „explain you“ gibt es nicht."
+        },
+        {
+          "wrong": "The symptom is the same like yesterday.",
+          "right": "The symptom is the same as yesterday.",
+          "note_de": "Nach „the same“ steht „as“, nicht „like“. „wie“ wird hier mit „as“ übersetzt."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which information belongs in the documentation of a client network?",
+              "options": {
+                "A": "The private e-mail of each employee",
+                "B": "IP address plan, device names and port labels",
+                "C": "The salary list of the IT team",
+                "D": "The color of every office chair"
+              },
+              "answer": "B",
+              "why": "Network documentation records devices, addresses and connections."
+            },
+            {
+              "q": "Why should passwords not be written in the network documentation?",
+              "options": {
+                "A": "Passwords may not be long",
+                "B": "Switches cannot store passwords",
+                "C": "Many people can read documents",
+                "D": "Documents are always too small"
+              },
+              "answer": "C",
+              "why": "A password manager is safer than a shared document."
+            },
+            {
+              "q": "What is a root cause?",
+              "options": {
+                "A": "The real reason for a problem",
+                "B": "The first thing a user notices",
+                "C": "A temporary way to avoid a problem",
+                "D": "A record of all changes"
+              },
+              "answer": "A",
+              "why": "The root cause is the reason behind the symptom."
+            },
+            {
+              "q": "A technician must explain a fault to a customer. What is the best way?",
+              "options": {
+                "A": "Use as many technical terms as possible",
+                "B": "Send only a list of IP addresses",
+                "C": "Say that the problem is too difficult",
+                "D": "Use short sentences and everyday words"
+              },
+              "answer": "D",
+              "why": "Customers need a simple and clear explanation."
+            },
+            {
+              "q": "What is the purpose of a change log?",
+              "options": {
+                "A": "It shows who changed what and when",
+                "B": "It measures the speed of a link",
+                "C": "It lists the free ports of a router",
+                "D": "It stores a backup of a server"
+              },
+              "answer": "A",
+              "why": "A change log keeps a history of changes."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "symptom",
+              "right": "what the user notices"
+            },
+            {
+              "left": "root cause",
+              "right": "the real reason for the fault"
+            },
+            {
+              "left": "workaround",
+              "right": "a temporary solution"
+            },
+            {
+              "left": "change log",
+              "right": "a record of who changed what"
+            },
+            {
+              "left": "patch panel",
+              "right": "the place where wall socket cables end"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "A patch panel list shows which wall socket uses which switch port.",
+              "answer": true,
+              "why": "It connects cable numbers with switch ports."
+            },
+            {
+              "text": "Documentation does not need updating after small changes.",
+              "answer": false,
+              "why": "Even small changes can make old documentation wrong."
+            },
+            {
+              "text": "A workaround is the permanent final solution.",
+              "answer": false,
+              "why": "A workaround is only temporary."
+            },
+            {
+              "text": "A symptom is what the user notices.",
+              "answer": true,
+              "why": "For example: no internet or a slow connection."
+            },
+            {
+              "text": "A ticket note should be short and exact.",
+              "answer": true,
+              "why": "Colleagues need clear facts to continue the work."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "The symptom was ..., and the cause was ...",
+            "example": "The symptom was no internet, and the cause was a loose cable."
+          },
+          {
+            "phrase": "In my opinion, documentation is as important as ...",
+            "example": "In my opinion, documentation is as important as the configuration itself."
+          },
+          {
+            "phrase": "The advantage of detailed documentation is ..., but ...",
+            "example": "The advantage of detailed documentation is faster troubleshooting, but it takes time to keep it current."
+          },
+          {
+            "phrase": "I suggest that we label ...",
+            "example": "I suggest that we label every cable at both ends."
+          }
+        ],
+        "questions": [
+          "Why do many companies have outdated network documentation?",
+          "What would be the best way to keep documentation current in a busy IT team?",
+          "How can a technician stay calm and clear when a customer is angry about a network failure?",
+          "When should a technician say that a problem needs a specialist?"
+        ]
+      },
+      "ai_followups": [
+        "What should a good IP address plan look like?",
+        "How can a DNS problem be explained to a customer without technical words?",
+        "What is the difference between a workaround and a solution?"
+      ],
+      "recap": [
+        "Client network documentation contains diagrams, plans, lists and a change log.",
+        "Documentation must be updated after every change.",
+        "A fault explanation names symptom, cause, solution and next step.",
+        "Customers need short sentences and everyday words."
+      ],
+      "topics": [
+        "Client Network Documentation",
+        "Explaining Network Configuration and Faults"
+      ],
+      "summary_de": "In dieser Lektion lernst du, was in eine Netzwerkdokumentation gehört und wie man sie aktuell hält. Außerdem übst du, Konfigurationen und Fehler mit Symptom, Ursache und Lösung verständlich zu erklären. Eine typische Stolperfalle ist die Konstruktion „explain you“: Im Englischen heißt es „explain it to you“.",
+      "track_tasks": {
+        "FISI": "Write a short ticket note that names the symptom, the cause and the solution of a network fault.",
+        "FIAE": "Explain to a customer why a web application was unavailable and what the team changed to fix it."
+      },
+      "related": [
+        {
+          "topic": "Client Network Documentation",
+          "keywords": "https://docs.google.com/document/d/1T0rVnIGdpZlYUXR4UHO4UEn5xHgSxD35CvmVVNgVLAk/edit",
+          "minilesson": "https://docs.google.com/document/d/1GxPhd1LGASf3ZatfMiThK088nETHwfrerPr-Hi2sPfI/edit",
+          "questions": "https://docs.google.com/document/d/1ljeaunq71Jqmvq8obDCOxwSnhoO3ZlcttI_PRO4D4cI/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e6e9bb6d6ca5fe4751cd"
+        },
+        {
+          "topic": "Explaining Network Configuration and Faults",
+          "keywords": "https://docs.google.com/document/d/1Wu8Q0LWvjbSdOCPBdhy5IOfzgqlaNyUeM7A02Hl32AI/edit",
+          "minilesson": "https://docs.google.com/document/d/1FiCXVTGG5Fa62vYPR2GxejRpixqPXBvnLOEY8r-5ODU/edit",
+          "questions": "https://docs.google.com/document/d/1cO8_5_41UDGvCvRSBAwH2ZRflfvKuK1BaTIejg_P8Co/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e70f62d62f85b836856a"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "Wi-Fi Security and Troubleshooting with Ping, Traceroute and NSLookup",
+      "title_de": "WLAN-Sicherheit und Fehlersuche mit Ping, Traceroute und NSLookup",
+      "minutes": 14,
+      "objectives": [
+        "Students can compare WPA2, WPA3 and enterprise authentication and recommend a secure Wi-Fi setup.",
+        "Students can use and explain ping, traceroute and nslookup to find the area of a network fault.",
+        "Students can give a short spoken or written report about a Wi-Fi or connectivity problem."
+      ],
+      "explanation": [
+        "Radio waves go through walls, so people outside the building can try to listen or connect. Encryption protects the data. Today, WPA2 and WPA3 are the standard choices. Old methods such as WEP are not secure any more. WPA3 is newer than WPA2 and protects better against password guessing. Use WPA3 where all devices support it. Otherwise use WPA2 with AES. Turn off WPS, a quick-connect function, if it is not needed.",
+        "In personal mode, all users share one pre-shared key, a single password. This is simple and fine for homes and small offices. The weakness is that everybody knows the password, and it should be changed for all devices when someone leaves. In enterprise mode, each user logs in with an own account or certificate. A RADIUS server checks the login (this method is called 802.1X). It is safer and easier to manage in larger companies. More rules: use a long passphrase, change the default admin password of the access point, update the firmware and keep guests in a separate guest network. Hiding the SSID is not real security.",
+        "Three commands help to find faults. `ping www.example.com` sends test messages and shows the round-trip time and the lost packets. `tracert www.example.com` on Windows, or `traceroute www.example.com` on Linux and macOS, shows every hop on the path. A line with stars means that no reply came from that hop. `nslookup www.example.com` asks a DNS server for the DNS record and shows the IP address. A typical result: ping to an IP address works, but nslookup for the name fails. Then DNS is the likely cause.",
+        "Example: Yasmin, a system administrator, gets a ticket. Wi-Fi users cannot open the intranet. A ping to the server's IP address works. `nslookup intranet.example.com` shows an error, so the DNS server does not answer. Yasmin writes a short report for her manager: the symptom, the tests, the cause and the action. A good report is clear and takes less than two minutes to read or say."
+      ],
+      "key_terms": [
+        {
+          "term": "WPA2",
+          "de": "WPA2 (WLAN-Verschlüsselungsstandard)",
+          "definition": "A common Wi-Fi security standard that encrypts data with AES.",
+          "example": "The office WLAN uses WPA2 with a long password."
+        },
+        {
+          "term": "WPA3",
+          "de": "WPA3 (neuerer WLAN-Sicherheitsstandard)",
+          "definition": "A newer Wi-Fi security standard that better protects against password guessing.",
+          "example": "New access points support WPA3."
+        },
+        {
+          "term": "pre-shared key",
+          "de": "Pre-Shared Key (gemeinsamer WLAN-Schlüssel)",
+          "definition": "One password that all users of a Wi-Fi network share.",
+          "example": "The small office uses a pre-shared key."
+        },
+        {
+          "term": "enterprise authentication",
+          "de": "Enterprise-Authentifizierung",
+          "definition": "A login method where each user has an own account and a server checks it.",
+          "example": "With enterprise authentication, a leaving employee loses access at once."
+        },
+        {
+          "term": "SSID",
+          "de": "SSID (Netzwerkname)",
+          "definition": "The name of a Wi-Fi network that users see.",
+          "example": "The SSID of the guest network is Guest-WiFi."
+        },
+        {
+          "term": "hop",
+          "de": "Hop (Zwischenstation)",
+          "definition": "One router on the way of a packet to its destination.",
+          "example": "The traceroute shows eight hops to the web server."
+        },
+        {
+          "term": "round-trip time",
+          "de": "Umlaufzeit (Round-Trip-Time)",
+          "definition": "The time that a packet needs to go to a target and come back.",
+          "example": "The round-trip time is 12 milliseconds."
+        },
+        {
+          "term": "DNS record",
+          "de": "DNS-Eintrag",
+          "definition": "An entry on a DNS server that links a name with an address or other data.",
+          "example": "NSLookup shows the DNS record of the website."
+        }
+      ],
+      "collocations": [
+        {
+          "en": "use WPA3 encryption",
+          "de": "WPA3-Verschlüsselung verwenden"
+        },
+        {
+          "en": "choose a strong passphrase",
+          "de": "eine starke Passphrase wählen"
+        },
+        {
+          "en": "change the Wi-Fi password",
+          "de": "das WLAN-Passwort ändern"
+        },
+        {
+          "en": "set up a guest network",
+          "de": "ein Gästenetz einrichten"
+        },
+        {
+          "en": "authenticate users individually",
+          "de": "Benutzer einzeln authentifizieren"
+        },
+        {
+          "en": "trace the network path",
+          "de": "den Netzwerkpfad verfolgen"
+        },
+        {
+          "en": "read the ping output",
+          "de": "die Ping-Ausgabe lesen"
+        },
+        {
+          "en": "query a DNS server",
+          "de": "einen DNS-Server abfragen"
+        },
+        {
+          "en": "find the slow hop",
+          "de": "den langsamen Hop finden"
+        },
+        {
+          "en": "send four test packets",
+          "de": "vier Testpakete senden"
+        }
+      ],
+      "dialogue": {
+        "setting": "In the IT office. Yasmin, a system administrator, and Ben, a help desk agent, solve a Wi-Fi problem and talk about security.",
+        "lines": [
+          {
+            "speaker": "Ben",
+            "en": "Several users cannot open the intranet over Wi-Fi.",
+            "de": "Mehrere Benutzer können das Intranet über WLAN nicht öffnen."
+          },
+          {
+            "speaker": "Yasmin",
+            "en": "I will test it. `ping` to the IP address of the server works, so the server is online.",
+            "de": "Ich teste das. `ping` auf die IP-Adresse des Servers funktioniert, der Server ist also online."
+          },
+          {
+            "speaker": "Ben",
+            "en": "What does `nslookup intranet.example.com` show?",
+            "de": "Was zeigt `nslookup intranet.example.com` an?"
+          },
+          {
+            "speaker": "Yasmin",
+            "en": "It shows an error. The DNS server does not answer, so that is the root cause.",
+            "de": "Es zeigt einen Fehler. Der DNS-Server antwortet nicht, das ist also die Grundursache."
+          },
+          {
+            "speaker": "Ben",
+            "en": "Also, a guest asked for the office Wi-Fi password.",
+            "de": "Außerdem hat ein Gast nach dem WLAN-Passwort des Büros gefragt."
+          },
+          {
+            "speaker": "Yasmin",
+            "en": "We never give it out. Guests use the guest network. For employees, I recommend enterprise authentication with WPA3.",
+            "de": "Das geben wir nie heraus. Gäste nutzen das Gästenetz. Für Mitarbeitende empfehle ich Enterprise-Authentifizierung mit WPA3."
+          },
+          {
+            "speaker": "Ben",
+            "en": "Why not keep one shared password?",
+            "de": "Warum behalten wir nicht ein gemeinsames Passwort?"
+          },
+          {
+            "speaker": "Yasmin",
+            "en": "When someone leaves, we must change a shared password for everybody. With enterprise authentication, we only disable one account.",
+            "de": "Wenn jemand das Unternehmen verlässt, müssen wir ein gemeinsames Passwort für alle ändern. Bei Enterprise-Authentifizierung sperren wir nur ein Konto."
+          }
+        ]
+      },
+      "common_mistakes": [
+        {
+          "wrong": "The password has twelve signs.",
+          "right": "The password has twelve characters.",
+          "note_de": "„Zeichen“ heißt bei Passwörtern „characters“. „signs“ sind Schilder oder Anzeichen."
+        },
+        {
+          "wrong": "I made a ping to the server.",
+          "right": "I pinged the server.",
+          "note_de": "„einen Ping machen“ sagt man im Englischen nicht. „ping“ ist ein Verb: „I pinged the server“."
+        },
+        {
+          "wrong": "The server is not answering. He is down.",
+          "right": "The server is not answering. It is down.",
+          "note_de": "Im Englischen sind Geräte sächlich: „it“. „er“ für „der Server“ ist falsch."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mc",
+          "instruction": "Choose the correct answer.",
+          "items": [
+            {
+              "q": "Which of these Wi-Fi security standards is the newest?",
+              "options": {
+                "A": "WEP",
+                "B": "WPA2",
+                "C": "WPA3",
+                "D": "Open"
+              },
+              "answer": "C",
+              "why": "WPA3 is newer than WPA2, and WEP is outdated."
+            },
+            {
+              "q": "What is an advantage of enterprise authentication?",
+              "options": {
+                "A": "Every user has an own login",
+                "B": "All users share one easy password",
+                "C": "No server is needed for the login",
+                "D": "It works without any encryption"
+              },
+              "answer": "A",
+              "why": "A single account can be blocked without changing a shared password."
+            },
+            {
+              "q": "What does traceroute show?",
+              "options": {
+                "A": "The password of the wireless access point",
+                "B": "The free space on a hard disk",
+                "C": "The size of the screen",
+                "D": "The routers on the path to a target"
+              },
+              "answer": "D",
+              "why": "Traceroute lists the hops between source and target."
+            },
+            {
+              "q": "Ping to an IP address works, but nslookup for the name fails. What is likely wrong?",
+              "options": {
+                "A": "The cable from the PC to the wall socket",
+                "B": "The DNS server or the DNS settings",
+                "C": "The WPA2 password of the Wi-Fi",
+                "D": "The MAC address of the client"
+              },
+              "answer": "B",
+              "why": "IP connectivity works, so name resolution is the problem."
+            },
+            {
+              "q": "Why is hiding the SSID not real security?",
+              "options": {
+                "A": "Hiding the name also turns off all encryption",
+                "B": "Hidden names make the signal weaker",
+                "C": "Only guests can see hidden names",
+                "D": "Tools can still find the network name"
+              },
+              "answer": "D",
+              "why": "A hidden SSID can be found with simple tools."
+            }
+          ]
+        },
+        {
+          "type": "matching",
+          "instruction": "Match each term with its meaning.",
+          "pairs": [
+            {
+              "left": "ping",
+              "right": "tests if a target answers and measures the round-trip time"
+            },
+            {
+              "left": "tracert",
+              "right": "shows the routers on the path to a target"
+            },
+            {
+              "left": "nslookup",
+              "right": "asks a DNS server for an address"
+            },
+            {
+              "left": "WPA3",
+              "right": "a newer Wi-Fi security standard"
+            },
+            {
+              "left": "RADIUS server",
+              "right": "checks user accounts for enterprise Wi-Fi"
+            }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "instruction": "Decide if each statement is true or false.",
+          "items": [
+            {
+              "text": "WEP is a secure choice for new networks.",
+              "answer": false,
+              "why": "WEP is outdated and can be broken quickly."
+            },
+            {
+              "text": "A pre-shared key is one password that all users know.",
+              "answer": true,
+              "why": "This is the personal mode of WPA2 and WPA3."
+            },
+            {
+              "text": "A hop is one router on the path of a packet.",
+              "answer": true,
+              "why": "Traceroute lists every hop."
+            },
+            {
+              "text": "If a ping gets no reply, the device is always switched off.",
+              "answer": false,
+              "why": "A firewall can also block ping."
+            },
+            {
+              "text": "Guests should use a separate guest network.",
+              "answer": true,
+              "why": "A guest network keeps visitors away from internal devices."
+            }
+          ]
+        }
+      ],
+      "speaking": {
+        "phrases": [
+          {
+            "phrase": "Enterprise authentication is a method where ...",
+            "example": "Enterprise authentication is a method where each user logs in with an own account."
+          },
+          {
+            "phrase": "In my opinion, WPA3 is worth the upgrade because ...",
+            "example": "In my opinion, WPA3 is worth the upgrade because it protects better against password guessing."
+          },
+          {
+            "phrase": "A shared password is ..., but ...",
+            "example": "A shared password is simple, but it is hard to keep secret."
+          },
+          {
+            "phrase": "To sum up, I recommend that we ...",
+            "example": "To sum up, I recommend that we use WPA3 and a separate guest network."
+          }
+        ],
+        "questions": [
+          "Is a shared Wi-Fi password acceptable for a small company, or is it too risky?",
+          "How should a company handle visitors who ask for the Wi-Fi password?",
+          "Which tool is the most useful for a beginner: ping, traceroute or nslookup, and why?",
+          "How could a technician report a Wi-Fi problem to a manager in two minutes?"
+        ]
+      },
+      "ai_followups": [
+        "What is the difference between WPA3-Personal and WPA3-Enterprise?",
+        "How do I read the stars in a traceroute result?",
+        "What does nslookup show when a DNS record does not exist?"
+      ],
+      "recap": [
+        "WPA2 and WPA3 encrypt Wi-Fi traffic, and WPA3 is newer.",
+        "Enterprise authentication gives each user an own login.",
+        "Ping, traceroute and nslookup show where a fault is.",
+        "A short report names symptom, tests, cause and action."
+      ],
+      "topics": [
+        "Wi-Fi Security: WPA2, WPA3, and Enterprise Authentication",
+        "Network Troubleshooting With Ping, Traceroute, and NSLookup"
+      ],
+      "summary_de": "In dieser Lektion vergleichst du WPA2, WPA3 und Enterprise-Authentifizierung und lernst, mit ping, tracert/traceroute und nslookup Fehler einzugrenzen. Zum Schluss fasst du einen Fall in einem kurzen Bericht zusammen. Eine typische Stolperfalle ist, dass ein ausbleibender Ping nicht beweist, dass ein Gerät ausgeschaltet ist.",
+      "track_tasks": {
+        "FISI": "Report to your manager in one minute: the Wi-Fi was slow, the tests showed a high round-trip time at one hop, and your recommendation.",
+        "FIAE": "Report to your team lead in one minute: a web application is unreachable by name, the nslookup test failed, and your recommendation."
+      },
+      "related": [
+        {
+          "topic": "Wi-Fi Security: WPA2, WPA3, and Enterprise Authentication",
+          "keywords": "https://docs.google.com/document/d/1O5nYYA5M_0lr4EsVBclWcd6fGQtnK7yMTDg3YU2rccc/edit",
+          "minilesson": "https://docs.google.com/document/d/15dOpcTd6D3NczA7NfNJrIofjHVZTXgYAgXkCxarCa0g/edit",
+          "questions": "https://docs.google.com/document/d/1ovXQA7XBL1wDRXUL22f69w0q22vTZD6Y8IG0YFUE-g0/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e8cd78d1e7c533f9c807"
+        },
+        {
+          "topic": "Network Troubleshooting With Ping, Traceroute, and NSLookup",
+          "keywords": "https://docs.google.com/document/d/1uEDT8G9DCavwxubQaa3xJZy_fn6ItXA1dCcM95lLW1k/edit",
+          "minilesson": "https://docs.google.com/document/d/1-6sbXgi2T_vAoECj7NrOBbrhG16dI-Ca_AIukiewtgg/edit",
+          "questions": "https://docs.google.com/document/d/10IQM2lS9GGrWNqXoK0QXrkLDFlPVaIeKMDNkJmEx51w/edit",
+          "gimkit": "https://www.gimkit.com/view/6b06e8f41d4128231ca5a7de"
+        }
+      ]
+    }
+  ],
+  "final_quiz": [
+    {
+      "q": "An office needs wireless access for visitors that is separate from the internal LAN. What is a sensible design?",
+      "options": {
+        "A": "A guest WLAN in a separate logical network",
+        "B": "One single shared network for guests and servers",
+        "C": "A network cable at every visitor seat",
+        "D": "A public IP address on every PC"
+      },
+      "answer": "A",
+      "why": "A separate logical network keeps visitors away from internal devices."
+    },
+    {
+      "q": "Two buildings are 300 meters apart and need a fast cable link. Which cable fits best?",
+      "options": {
+        "A": "A Cat 6 twisted pair cable",
+        "B": "A 5-meter patch cable",
+        "C": "A Bluetooth connection",
+        "D": "A fiber-optic cable"
+      },
+      "answer": "D",
+      "why": "Twisted pair segments are limited to 100 meters, fiber-optic cables carry data much farther."
+    },
+    {
+      "q": "The firewall blocks port 443 on a web server. What will the users notice?",
+      "options": {
+        "A": "All network cables stop working",
+        "B": "The MAC address of the server changes",
+        "C": "Secure web pages cannot be loaded",
+        "D": "Only the e-mail program stops working"
+      },
+      "answer": "C",
+      "why": "HTTPS normally uses port 443."
+    },
+    {
+      "q": "How many usable host addresses does a /24 subnet have?",
+      "options": {
+        "A": "Two hundred fifty-six",
+        "B": "Two hundred fifty-four",
+        "C": "Two hundred fifty-five",
+        "D": "One hundred twenty-eight"
+      },
+      "answer": "B",
+      "why": "A /24 has 256 addresses, minus the network and the broadcast address."
+    },
+    {
+      "q": "Which service gives a client an IP address for a limited lease time?",
+      "options": {
+        "A": "The DNS service",
+        "B": "The DHCP service",
+        "C": "The NAT service",
+        "D": "The ping service"
+      },
+      "answer": "B",
+      "why": "DHCP assigns addresses with a lease."
+    },
+    {
+      "q": "A video call is choppy, but the throughput of the link is fine. Which values should be checked next?",
+      "options": {
+        "A": "The number of switch ports",
+        "B": "The color of the cable",
+        "C": "Latency and packet loss",
+        "D": "The size of the rack"
+      },
+      "answer": "C",
+      "why": "Calls depend on low delay and few lost packets."
+    },
+    {
+      "q": "Which test step comes first in a bottom-up approach?",
+      "options": {
+        "A": "Check the cable",
+        "B": "Ping a domain name",
+        "C": "Query the DNS record",
+        "D": "Change the lease time"
+      },
+      "answer": "A",
+      "why": "Bottom-up starts at the physical layer."
+    },
+    {
+      "q": "What should a good ticket note contain?",
+      "options": {
+        "A": "Only the name of the user",
+        "B": "Only the opinion of the technician",
+        "C": "A list of all passwords",
+        "D": "Steps taken and result"
+      },
+      "answer": "D",
+      "why": "Colleagues need clear facts to continue the work."
+    },
+    {
+      "q": "Which Wi-Fi setup is best for a company with 200 employees?",
+      "options": {
+        "A": "An open network with a hidden SSID",
+        "B": "WEP with a very long password",
+        "C": "WPA3 enterprise with a separate guest network",
+        "D": "One shared password for all staff"
+      },
+      "answer": "C",
+      "why": "Individual logins and a guest network are safer and easier to manage."
+    },
+    {
+      "q": "Which sentence compares a switch and a router correctly?",
+      "options": {
+        "A": "A switch connects networks, a router connects devices in a LAN",
+        "B": "A switch connects devices in a LAN, a router connects networks",
+        "C": "A switch gives names to IP addresses, a router makes all the cables",
+        "D": "A switch is always wireless, a router is always wired"
+      },
+      "answer": "B",
+      "why": "Switches work inside a LAN, routers link different networks."
+    }
+  ],
+  "final_task": {
+    "title": "Explain the New Office Network to a Customer",
+    "situation": "You have just built a network for a small accounting office with 15 employees. Explain the network, its main settings and a typical fault to the owner, who has no IT knowledge. Speak for about two minutes.",
+    "points": [
+      "Describe the design: a wired LAN with a switch, a router, an access point and a separate guest network.",
+      "Explain the addressing: DHCP for the clients, static addresses for the server and the printer.",
+      "Name the performance criteria that matter, for example availability and latency, and say why.",
+      "Describe the security rules: WPA3 or WPA2, a strong passphrase or individual logins, and changed default passwords.",
+      "Explain how a fault is found with a few simple tests and where it is documented."
+    ],
+    "starters": [
+      "First, I would like to explain how the network is built.",
+      "The main advantage of this design is that ...",
+      "If there is a problem, we first check ...",
+      "To sum up, I recommend that ..."
+    ]
+  },
+  "glossary": [
+    {
+      "term": "requirement",
+      "de": "Anforderung"
+    },
+    {
+      "term": "availability",
+      "de": "Verfügbarkeit"
+    },
+    {
+      "term": "scalability",
+      "de": "Skalierbarkeit"
+    },
+    {
+      "term": "LAN",
+      "de": "lokales Netzwerk"
+    },
+    {
+      "term": "WLAN",
+      "de": "drahtloses lokales Netzwerk"
+    },
+    {
+      "term": "WAN",
+      "de": "Weitverkehrsnetz"
+    },
+    {
+      "term": "client",
+      "de": "Client"
+    },
+    {
+      "term": "server",
+      "de": "Server"
+    },
+    {
+      "term": "topology",
+      "de": "Topologie"
+    },
+    {
+      "term": "network diagram",
+      "de": "Netzwerkplan"
+    },
+    {
+      "term": "switch",
+      "de": "Switch"
+    },
+    {
+      "term": "router",
+      "de": "Router"
+    },
+    {
+      "term": "gateway",
+      "de": "Gateway (Netzübergang)"
+    },
+    {
+      "term": "access point",
+      "de": "Access Point (WLAN-Zugangspunkt)"
+    },
+    {
+      "term": "twisted pair cable",
+      "de": "Twisted-Pair-Kabel"
+    },
+    {
+      "term": "fiber-optic cable",
+      "de": "Glasfaserkabel"
+    },
+    {
+      "term": "Bluetooth",
+      "de": "Bluetooth"
+    },
+    {
+      "term": "OSI model",
+      "de": "OSI-Modell"
+    },
+    {
+      "term": "MAC address",
+      "de": "MAC-Adresse"
+    },
+    {
+      "term": "TCP",
+      "de": "TCP (verbindungsorientiertes Transportprotokoll)"
+    },
+    {
+      "term": "UDP",
+      "de": "UDP (verbindungsloses Transportprotokoll)"
+    },
+    {
+      "term": "port",
+      "de": "Port"
+    },
+    {
+      "term": "subnet mask",
+      "de": "Subnetzmaske"
+    },
+    {
+      "term": "broadcast address",
+      "de": "Broadcast-Adresse"
+    },
+    {
+      "term": "IPv6 address",
+      "de": "IPv6-Adresse"
+    },
+    {
+      "term": "DNS",
+      "de": "DNS (Domain-Namen-System)"
+    },
+    {
+      "term": "DHCP",
+      "de": "DHCP (automatische Adressvergabe)"
+    },
+    {
+      "term": "NAT",
+      "de": "NAT (Netzwerkadressübersetzung)"
+    },
+    {
+      "term": "bandwidth",
+      "de": "Bandbreite"
+    },
+    {
+      "term": "latency",
+      "de": "Latenz (Verzögerung)"
+    }
+  ],
+  "links": [
+    {
+      "title": "Cisco Networking Academy",
+      "url": "https://www.netacad.com",
+      "note": "Free networking basics courses; look for the course Networking Basics."
+    },
+    {
+      "title": "BSI - Federal Office for Information Security",
+      "url": "https://www.bsi.bund.de",
+      "note": "Official German recommendations on secure networks and WLAN; search for WLAN Sicherheit."
+    },
+    {
+      "title": "Microsoft Learn",
+      "url": "https://learn.microsoft.com",
+      "note": "Free documentation and training; search for TCP/IP networking basics."
+    }
+  ],
+  "next_topics": [
+    "VLANs and network segmentation",
+    "Firewalls and basic network security",
+    "Routing basics and static routes"
+  ]
+}
