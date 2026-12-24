@@ -874,9 +874,9 @@ window.GWDice=(function(){
 })();</script>
 <a class="skip-link" href="#" id="skipLink">Zum Inhalt springen</a>
 <nav class="site" aria-label="Hauptnavigation"><div class="wrap">
-  <a class="brand" href="../" target="_top" title="Zur Titelseite">IT English <span>Learning Gateway</span></a>
+  <a class="brand" href="https://englischtraineronline.github.io/itenglish/" target="_top" title="Zur Titelseite">IT English <span>Learning Gateway</span></a>
   <ul>
-    <li><a class="nl" href="../" target="_top" title="Zur Titelseite">Startseite</a></li>
+    <li><a class="nl" href="https://englischtraineronline.github.io/itenglish/" target="_top" title="Zur Titelseite">Startseite</a></li>
     <li class="nlgrp"><div class="nlwrap"><a class="nl" data-r="course" href="#course" title="Für Teilnehmende des laufenden Kurses">Kursinfos</a><button type="button" class="nl-caret" aria-expanded="false" aria-controls="subKurs" aria-label="Untermenü von Kursinfos öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
     <li><div class="nlwrap" data-routes="lerntools,mindmap,tests,arbeitsblatt,email,praesentieren,pruefung,recherche"><a class="nl" data-r="lerntools" href="#lerntools">Lerntools</a><button type="button" class="nl-caret" aria-expanded="false" aria-controls="subTools" aria-label="Untermenü von Lerntools öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
     <li><div class="nlwrap" data-routes="prompts,computergeschichte,gaming,tutorials"><a class="nl" data-r="prompts" href="#prompts">Prompts</a><button type="button" class="nl-caret" aria-expanded="false" aria-controls="subKI" aria-label="Untermenü von Prompts öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
@@ -1209,7 +1209,7 @@ window.GWDice=(function(){
       var t=l[1], a=mk("a","btn",l[0]);
       if(t.indexOf("duck:")===0){ a.href="https://duck.ai/?q="+encodeURIComponent(t.slice(5)); a.target="_blank"; a.rel="noopener noreferrer"; a.classList.add("key"); a.textContent=l[0]+" ↗"; a.title="Öffnet Duck.ai mit einem fertigen Prompt in einem neuen Tab"; }
       else if(t.charAt(0)==="#"){ a.href=t; a.classList.add("key"); }
-      else if(/^(\.\.\/|https:\/\/claude\.ai\/artifact\/)/.test(t)){ a.href=t; a.target="_top"; a.classList.add("key"); }
+      else if(/^(\.\.\/|https:\/\/englischtraineronline\.github\.io\/|https:\/\/claude\.ai\/artifact\/)/.test(t)){ a.href=t; a.target="_top"; a.classList.add("key"); }
       else { a.href=t; a.target="_blank"; a.rel="noopener noreferrer"; a.textContent=l[0]+" ↗"; }
       return a;
     }
@@ -3326,7 +3326,7 @@ function jump(n){
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
   var norm=function(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");};
   var TOP='<button type="button" class="totop" data-top="1">↑ Nach oben</button>';
-  function row(r){ var gw=/^(\.\.\/|https:\/\/claude\.ai\/artifact\/)/.test(r[1]); /* own Gateway pages stay in the same tab */ return '<a class="lrow" href="'+esc(r[1])+'" '+(gw?'target="_top"':'target="_blank" rel="noopener"')+'><span class="lt">'+esc(r[0])+(r[3]==="local"?'<span class="ltbadge">nur hier</span>':'')+'</span>'+(r[2]?'<span class="ls">'+esc(r[2])+'</span>':'')+'<span class="go" aria-hidden="true">'+(gw?'→':'↗')+'</span></a>'; }
+  function row(r){ var gw=/^(\.\.\/|https:\/\/englischtraineronline\.github\.io\/|https:\/\/claude\.ai\/artifact\/)/.test(r[1]); /* own Gateway pages stay in the same tab */ return '<a class="lrow" href="'+esc(r[1])+'" '+(gw?'target="_top"':'target="_blank" rel="noopener"')+'><span class="lt">'+esc(r[0])+(r[3]==="local"?'<span class="ltbadge">nur hier</span>':'')+'</span>'+(r[2]?'<span class="ls">'+esc(r[2])+'</span>':'')+'<span class="go" aria-hidden="true">'+(gw?'→':'↗')+'</span></a>'; }
   function toolsView(){
     var q=norm(st.q.trim()), h='';
     if(q){
