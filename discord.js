@@ -10,8 +10,8 @@ var D=document,R=D.documentElement,C=window.GWDC||{},ch=C.ch||{};
 var me=D.currentScript,base=me?me.src.replace(/discord\.js.*$/,""):"",part=(me&&me.getAttribute("data-part"))||"main";
 var inv=/^https:\/\/(discord\.gg|discord\.com\/invite)\/[\w-]+$/.test(C.invite||"")?C.invite:"",gid=/^\d{15,22}$/.test(C.guild||"")?C.guild:"";
 var prev=false; try{ if(/^#discord\?vorschau/.test(location.hash)) sessionStorage.setItem("dcPrev","1"); prev=!inv&&sessionStorage.getItem("dcPrev")==="1"; }catch(e){}
-var on=!!inv||prev;
-if(on) R.classList.add("dc-on");
+var on=!!inv||prev,sn=C.name||"Discord",chans=prev||(!!gid&&Object.keys(ch).length>0),wid=!!gid&&!!C.widget;
+if(on) R.classList.add("dc-on"); if(wid) R.classList.add("dc-wid");
 
 /* Kanäle: Schlüssel → Name auf dem Server. Muss zu tools/discord/bot.py passen. v = Sprachkanal */
 var CH={
@@ -53,14 +53,14 @@ var MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 function url(k){ return gid&&/^\d{15,22}$/.test(ch[k]||"")?"https://discord.com/channels/"+gid+"/"+ch[k]:""; }
 function label(k){ var c=CH[k]; return (c.v?"":"#")+c.n; }
 /* Link zu einem Kanal; ohne Kanal-ID der Einladungslink; in der Vorschau nur Text */
-function link(k,cls){ var u=url(k)||inv,c=CH[k],t='<span class="dc-ci" aria-hidden="true">'+(c.v?MIC:"#")+'</span>'+esc(c.n); return u?'<a class="'+(cls||"dc-ch")+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(c.v?"Sprachkanal ":"Textkanal ")+esc(c.n)+' auf Discord öffnen">'+t+'</a>':'<span class="'+(cls||"dc-ch")+' dc-no" title="Der Link kommt, sobald der Server verbunden ist">'+t+'</span>'; }
+function link(k,cls){ if(!chans) return ""; var u=url(k)||inv,c=CH[k],t='<span class="dc-ci" aria-hidden="true">'+(c.v?MIC:"#")+'</span>'+esc(c.n); return u?'<a class="'+(cls||"dc-ch")+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(c.v?"Sprachkanal ":"Textkanal ")+esc(c.n)+' auf Discord öffnen">'+t+'</a>':'<span class="'+(cls||"dc-ch")+' dc-no" title="Der Link kommt, sobald der Server verbunden ist">'+t+'</span>'; }
 function join(t,cls){ return inv?'<a class="'+(cls||"dc-b go")+'" href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">'+esc(t||"Server beitreten")+' ↗</a>':'<span class="'+(cls||"dc-b go")+' dc-no" title="Der Einladungslink fehlt noch">'+esc(t||"Server beitreten")+'</span>'; }
 function copy(t,b){ function ok(y){ if(!b) return; var o=b.getAttribute("data-o")||b.textContent; b.setAttribute("data-o",o); b.textContent=y?"Kopiert ✓":"Bitte selbst markieren und kopieren"; clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent=o; },2200); }
   function old(){ var a=D.createElement("textarea"),r=false; a.value=t; a.style.cssText="position:fixed;opacity:0"; (dlg&&dlg.open?dlg:D.body).appendChild(a); a.select(); try{ r=D.execCommand("copy"); }catch(e){} a.remove(); ok(r); }
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ ok(true); },old); else old(); }
 
 var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
-'html:not(.dc-on) .dc-only{display:none!important}'+
+'html:not(.dc-on) .dc-only,html:not(.dc-wid) .dc-widg{display:none!important}'+
 '.dc-v{--dca:var(--th-a,var(--accent,var(--cyan,#00B2CA)));--dci:var(--accent-ink,#031E24);--dcs:var(--surface,#111923);--dc2:var(--surface2,#17232F);--dcl:var(--line,#243443);--dct:var(--text,#E8F0F5);--dcm:var(--muted,#93A8B8);font-family:Outfit,system-ui,sans-serif}'+
 '.dc-chip{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0 8px;padding:6px 14px;min-height:36px;box-sizing:border-box;border:1px solid var(--dca);border-radius:999px;background:var(--dcs);color:var(--dca);font:600 13.5px/1.4 Outfit,system-ui,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;vertical-align:top}'+
 '.dc-chip:hover{background:var(--dca);color:var(--dci)}.dc-chip svg{width:18px;height:18px}'+
@@ -92,8 +92,8 @@ function open(o){
     dlg.addEventListener("keydown",function(e){ e.stopPropagation(); }); }
   dlg.innerHTML='<button type="button" class="dc-x" aria-label="Schließen">×</button><h2 id="dcT">'+esc(o.title||"Auf Discord besprechen")+'</h2><p>'+(o.sub||"Schreib den anderen zu dieser Seite oder trefft euch zum Sprechen. Die Nachricht ist schon vorbereitet.")+'</p>'+
    '<h3>1. Nachricht anpassen und kopieren</h3><textarea class="dc-ta" lang="en" spellcheck="false" aria-label="Nachricht für Discord">'+esc(t)+'</textarea><div class="dc-row"><button type="button" class="dc-b go" data-dc="copy">Nachricht kopieren</button></div>'+
-   '<h3>2. Kanal öffnen und einfügen</h3><div class="dc-row" style="margin-top:0">'+link(k)+link(v)+'</div>'+
-   '<p class="dc-s">'+(prev?"<b>Vorschau:</b> Die Kanal-Links funktionieren, sobald der Server verbunden ist. ":"")+'Noch nicht dabei? '+(inv?'<a href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">Server beitreten ↗</a> · ':"")+'<a href="'+base+'gateway/#discord" target="_top">So funktioniert Discord im Gateway</a></p>';
+   '<h3>2. '+(chans?"Kanal":"Server")+' öffnen und einfügen</h3><div class="dc-row" style="margin-top:0">'+(chans?link(k)+link(v):join("Server "+sn+" öffnen","dc-b"))+'</div>'+(chans?"":'<p style="margin:10px 0 0">Füge die Nachricht in einen passenden Kanal ein. Zum Sprechen trefft ihr euch in einem Sprachkanal.</p>')+''+
+   '<p class="dc-s">'+(prev?"<b>Vorschau:</b> Die Kanal-Links funktionieren, sobald der Server verbunden ist. ":"")+'Noch nicht dabei? '+(inv&&chans?'<a href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">Server beitreten ↗</a> · ':"")+'<a href="'+base+'gateway/#discord" target="_top">So funktioniert Discord im Gateway</a></p>';
   var a=dlg.querySelector(".dc-s a[target=_top]"); a.addEventListener("click",function(){ dlg.close(); });
   if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
 }
@@ -111,7 +111,7 @@ function start(){
   if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord)$/.test(id)) u.insertAdjacentElement("afterend",chip()); });
   else if(!/^(start|hoops|maze)$/.test(part)){ var u=D.querySelector(".gw-upd,.upd"); if(u) { var k=chip(); if(part==="arcade") k.style.margin="0"; u.insertAdjacentElement("afterend",k); } }
 }
-window.GWDiscord={on:on,preview:prev,invite:inv,guild:gid,daily:!!C.daily,CH:CH,ICON:ICON,MIC:MIC,open:open,copy:copy,link:link,join:join,label:label,esc:esc,end:function(){ try{ sessionStorage.removeItem("dcPrev"); }catch(e){} location.hash="discord"; location.reload(); }};
+window.GWDiscord={on:on,name:sn,chans:chans,widget:wid,preview:prev,invite:inv,guild:gid,daily:!!C.daily,CH:CH,ICON:ICON,MIC:MIC,open:open,copy:copy,link:link,join:join,label:label,esc:esc,end:function(){ try{ sessionStorage.removeItem("dcPrev"); }catch(e){} location.hash="discord"; location.reload(); }};
 /* das Menü muss vor den Menü-Skripten am Seitenende stehen, daher so früh wie möglich */
 if(D.readyState==="loading"){ if(on){ var mo=new MutationObserver(function(){ if(D.querySelector(".gameTab")||D.getElementById("subTools")&&D.querySelector("main")){ menu(); } }); mo.observe(R,{childList:true,subtree:true}); D.addEventListener("DOMContentLoaded",function(){ mo.disconnect(); start(); }); } }
 else start();
