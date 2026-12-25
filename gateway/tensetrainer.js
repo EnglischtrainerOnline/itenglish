@@ -608,12 +608,11 @@ function build(){
   +  '</div>'
   +  '<p class="tn-info" id="tnInfo"></p>'
   +'</div></div>'
-  +'<div class="tn-card" style="margin-top:16px"><h3 class="tn-h3" style="margin-top:0">Dein Fortschritt</h3><div id="tnProgBox"></div><div data-gwp="tn"></div>'
-  +  '<h3 class="tn-h3">Deine Zeitformen (antippen zum Üben)</h3><div class="tn-grid" id="tnGrid"></div></div>'
+  +'<div class="tn-card" style="margin-top:16px"><h3 class="tn-h3" style="margin-top:0">Deine Zeitformen (antippen zum Üben)</h3><div class="tn-grid" id="tnGrid"></div></div>'
   +'<div class="tn-card" style="margin-top:16px"><details class="tn-more" id="tnSheetBox"><summary>Spickzettel: So wird die gewählte Zeitform gebildet</summary><div id="tnSheet"></div></details></div>';
   el.arena=root.querySelector("#tnArena"); el.stage=root.querySelector("#tnStage"); FX.c=root.querySelector(".tn-fx");
   el.tense=root.querySelector("#tnTense"); el.lf=root.querySelector("#tnLf"); el.info=root.querySelector("#tnInfo");
-  el.grid=root.querySelector("#tnGrid"); el.progBox=root.querySelector("#tnProgBox"); el.sheet=root.querySelector("#tnSheet");
+  el.grid=root.querySelector("#tnGrid"); el.sheet=root.querySelector("#tnSheet");
   el.tense.value=S.tense; if(el.tense.value!==S.tense){ S.tense="a_ps"; el.tense.value=S.tense; }
   el.lf.value=S.lf; if(el.lf.value!==S.lf){ S.lf="all"; el.lf.value="all"; }
   el.tenseFs=root.querySelector("#tnTenseFs"); el.lfFs=root.querySelector("#tnLfFs"); el.fsNote=root.querySelector("#tnFsNote");
@@ -824,7 +823,6 @@ function stars(rec){
   return rec.n>=20&&a>=.9?3:rec.n>=10&&a>=.8?2:rec.n>=5&&a>=.6?1:0;
 }
 function paintProgress(){
-  el.progBox.innerHTML=xpHtml()+'<p class="tn-psub">Gespielte Runden: <b>'+P.rounds+'</b> · Rekord: <b>'+nf(P.best)+'</b> Punkte.</p>';
   el.grid.innerHTML=TENSES.map(function(t){
     var r=P.t[t.id], s=stars(r), pct=r&&r.n?Math.round(r.ok/r.n*100):0;
     return '<div class="tn-tc"><button type="button" class="tn-tcard" data-t="'+t.id+'" aria-pressed="'+(S.tense===t.id?"true":"false")+'"><span class="tn-st" aria-label="'+s+' von 3 Sternen">'+"★★★".slice(0,s)+"<u>"+"★★★".slice(s)+"</u></span>"+esc(t.n)+'<small>'+(t.v==="p"?"Passiv":"Aktiv")+' · '+(r&&r.n?r.ok+" von "+r.n+" richtig ("+pct+" %)":"noch nicht geübt")+'</small><span class="tn-mb"><i style="width:'+pct+'%"></i></span></button>'+exLink(t.id,"tn-ex")+'</div>';
