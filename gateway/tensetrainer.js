@@ -608,7 +608,8 @@ function build(){
   +  '</div>'
   +  '<p class="tn-info" id="tnInfo"></p>'
   +'</div></div>'
-  +'<div class="tn-card" style="margin-top:16px"><h3 class="tn-h3" style="margin-top:0">Deine Zeitformen (antippen zum Üben)</h3><div class="tn-grid" id="tnGrid"></div></div>'
+  +'<div class="tn-card" style="margin-top:16px"><h3 class="tn-h3" style="margin-top:0">Deine Zeitformen (antippen zum Üben)</h3><div class="tn-grid" id="tnGrid"></div>'
+  +  '<details class="tn-more" id="tnSave" style="margin-top:14px"><summary>Fortschritt sichern, auf ein anderes Gerät übertragen oder löschen</summary><div data-gwp="tn"></div></details></div>'
   +'<div class="tn-card" style="margin-top:16px"><details class="tn-more" id="tnSheetBox"><summary>Spickzettel: So wird die gewählte Zeitform gebildet</summary><div id="tnSheet"></div></details></div>';
   el.arena=root.querySelector("#tnArena"); el.stage=root.querySelector("#tnStage"); FX.c=root.querySelector(".tn-fx");
   el.tense=root.querySelector("#tnTense"); el.lf=root.querySelector("#tnLf"); el.info=root.querySelector("#tnInfo");
