@@ -201,17 +201,7 @@ details.mini{margin-top:10px;font-size:14px;color:var(--muted)}details.mini summ
   <a class="brand" href="https://englischtraineronline.github.io/itenglish/" target="_top" aria-label="IT English Learning Gateway, Startseite">IT English <span>Learning Gateway</span></a>
   <ul>
     <li><a class="nl" href="https://englischtraineronline.github.io/itenglish/" target="_top">Startseite</a></li>
-    <li class="kurs"><details><summary>Kursinfos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="menu">
-      <a class="ov" href="../gateway/#course" target="_top">Kursinfos: Übersicht</a>
-      <a href="../gateway/#durchsagen" target="_top">Durchsagen</a>
-      <a href="../gateway/#willkommen" target="_top">Willkommen</a>
-      <a href="../gateway/#aufgaben" target="_top">Gruppenaufgaben</a>
-      <a href="../gateway/#selbstlernen" target="_top">Selbstlernaufgaben</a>
-      <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
-      <a href="../gateway/#praesentationen" target="_top">Folien</a>
-      <a href="../gateway/#notes" target="_top">Notizen</a>
-      <a href="../gateway/#zusammenfassungen" target="_top">Zusammenfassungen</a>
-    </div></details></li>
+    <li class="kurs"><div class="nlwrap"><a class="nl" href="../gateway/#course" target="_top" title="Für Teilnehmende des laufenden Kurses">Kursinfos</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subKurs" aria-label="Untermenü von Kursinfos öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
     <li><div class="nlwrap on"><a class="nl" href="../gateway/#lerntools" target="_top">Lerntools</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subTools" aria-label="Untermenü von Lerntools öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
     <li><div class="nlwrap"><a class="nl" href="../gateway/#prompts" target="_top">Prompts</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subKI" aria-label="Untermenü von Prompts öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
     <li><div class="nlwrap"><a class="nl" href="../gateway/#sprache" target="_top">Sprache</a><button type="button" class="nl-caret" aria-expanded="false" aria-haspopup="true" aria-controls="subSprache" aria-label="Untermenü von Sprache öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></li>
@@ -252,7 +242,18 @@ details.mini{margin-top:10px;font-size:14px;color:var(--muted)}details.mini summ
     <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
     <a class="sl" role="menuitem" href="../gateway/#trainerprompts" target="_top">Trainer-Prompts</a>
   </div>
-<div class="submenu" id="subTools" data-grouped="1" role="menu" aria-label="Lerntools" hidden>
+<div class="submenu" id="subKurs" data-grouped="1" role="menu" aria-label="Kursinfos" hidden>
+    <a class="sl" role="menuitem" href="../gateway/#durchsagen" target="_top">Durchsagen</a>
+    <a class="sl" role="menuitem" href="../gateway/#willkommen" target="_top">Willkommen</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="../gateway/#aufgaben" target="_top">Gruppenaufgaben</a>
+    <a class="sl" role="menuitem" href="../gateway/#selbstlernen" target="_top">Selbstlernaufgaben</a>
+    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>
+    <a class="sl" role="menuitem" href="../gateway/#folien" target="_top">Folien</a>
+    <a class="sl" role="menuitem" href="../gateway/#notes" target="_top">Notizen</a>
+    <a class="sl" role="menuitem" href="../gateway/#zusammenfassungen" target="_top">Zusammenfassungen</a>
+  </div>
+  <div class="submenu" id="subTools" data-grouped="1" role="menu" aria-label="Lerntools" hidden>
     <a class="sl" role="menuitem" href="../gateway/#email" target="_top">E-Mail-Trainer</a>
     <a class="sl" role="menuitem" href="../live-captioner/" target="_top">Live-Captioner</a>
     <a class="sl" role="menuitem" href="../gateway/#praesentieren" target="_top">Präsentieren</a>
@@ -1126,7 +1127,7 @@ window.__roadmap={parse:parse,layout:layout,S:S};
 </script>
 <script>
 /* Lerntools-Menü: identisch zum Themenpool */
-["subTools","subEdu","subSprache","subKI"].forEach(function(sid){
+["subKurs","subTools","subEdu","subSprache","subKI"].forEach(function(sid){
   var m=document.getElementById(sid), c=document.querySelector('.gnav [aria-controls="'+sid+'"]'), g=c&&(c.closest(".nlwrap")||c), host=m&&m.parentNode; if(!g||!c||!m) return;
   var t=null;
   function place(){ var r=g.getBoundingClientRect(), h=host.getBoundingClientRect(), w=m.offsetWidth||230, W=document.documentElement.clientWidth; var left=Math.max(8,Math.min(r.left,W-w-8)); m.style.top=(r.bottom-h.top+6)+"px"; m.style.left=(left-h.left)+"px"; }

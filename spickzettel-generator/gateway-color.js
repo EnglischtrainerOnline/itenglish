@@ -67,6 +67,11 @@ document.addEventListener("keydown",function(e){ if(e.key==="Enter") link(e); },
 var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=
 'html.gwc-w body{opacity:0!important}'+
 '@media(max-width:720px){nav .gameTab.gwcTab{right:calc(max(16px,env(safe-area-inset-right)) + 54px)!important}nav.gnav .brand,nav.site .brand{padding-right:118px!important}}@media(max-width:420px){nav.gnav .brand,nav.site .brand{font-size:15px!important}}'+
+/* Menue in allen Teilen gleich: Hoehe, Kursinfos-Knopf, am Handy umbrechen, Reiter verdecken das Menue nicht */
+'nav.gnav .in{padding-top:0!important;padding-bottom:0!important;min-height:68px}nav.gnav .gameTab{margin-top:0!important}nav.gnav li.kurs .nlwrap{background:#2f353d}nav.gnav li.kurs .nlwrap:hover{background:#3d444e}nav.gnav li.kurs .nlwrap :is(a.nl,.nl-caret){color:var(--lt-text)}'+
+'@media(min-width:721px) and (max-width:1190px){nav.gnav .in{gap:4px 12px}nav.gnav ul>li>.nl{padding:0 10px!important}nav.gnav .nlwrap a.nl{padding:0 0 0 10px!important}nav.gnav .nl-caret{width:24px!important;padding:0 6px 0 0!important}}'+
+'@media(min-width:721px) and (max-width:899px){nav.gnav .gameTab{height:42px!important;border-radius:0 0 18px 18px!important}nav.gnav .gameTab svg{margin-top:0!important}}'+
+'@media(max-width:720px){nav.gnav .in{padding-top:4px!important;padding-bottom:6px!important;min-height:56px}nav.gnav ul{flex-wrap:wrap!important;overflow:visible!important;border-radius:16px!important}nav.gnav ul>li>.nl{border-radius:0!important}:is(nav.site,nav.gnav) .gameTab{height:42px!important;border-radius:0 0 18px 18px!important}:is(nav.site,nav.gnav) .gameTab svg{margin-top:0!important}}'+
 /* mittlere Breiten: beide Reiter oben rechts festhalten, damit sie nicht allein in die nächste Zeile rutschen */
 '@media(min-width:721px) and (max-width:1190px){nav.gnav .gameTab{position:absolute;right:78px;top:0;margin:0}nav.gnav .gameTab.gwcTab{right:24px}}@media(min-width:900px) and (max-width:1190px){nav.gnav .in{padding-right:140px}}'+
 '@media(min-width:721px) and (max-width:1130px){nav.site ul a.nl{padding:0 10px!important}nav.site .nlwrap a.nl{padding:0 0 0 10px!important}nav.site .nl-caret{width:24px!important;padding:0 6px 0 0!important}}'+

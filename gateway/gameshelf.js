@@ -233,7 +233,7 @@ var CSS=''+
 '.gs-page>header{padding:24px 0 16px;border-bottom:0;background:none}'+
 '.gs-page .wrap{max-width:1500px;padding:0 16px}'+
 '.gs-page>header .top{align-items:flex-end;gap:12px 24px}.gs-page>header .top>div:first-child{flex:1 1 340px}'+
-'.gs-page>header h1{font:700 clamp(34px,5vw,52px)/1.1 Outfit,var(--display)}.gs-page>header h1 span{color:var(--text)}'+
+'.gs-page>header h1{font:700 clamp(28px,5vw,44px)/1.1 Outfit,var(--display)}.gs-page>header h1 span{color:var(--text)}'+
 '.gs-page>header .sub{margin:4px 0 0;color:var(--gs-soft);max-width:60ch}'+
 '.gs-page>main{padding-top:16px}'+
 '.gs-btn{min-height:44px;border:1px solid var(--gs-line);background:var(--gs-panel);color:var(--text);border-radius:10px;padding:6px 14px;font:600 16px var(--body);cursor:pointer}'+
