@@ -8,7 +8,8 @@ from urllib.parse import urlparse, urljoin, quote, parse_qs
 from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 UA = "Mozilla/5.0 (compatible; IT-English-Gateway-LinkCheck; +https://englischtraineronline.github.io/itenglish/)"
-SKIP = re.compile(r"englischtraineronline\.github\.io|claude\.ai|w3\.org|schemas\.|schema\.org|example\.|localhost|127\.0\.0\.1|duckduckgo\.com|duck\.ai|/search\?|results\?|/oembed|chatgpt\.com|gemini\.google|copilot\.microsoft|cdn\.jsdelivr|cdnjs|discord|secondlife|\.(?:woff2?|ttf)$")
+SKIP = re.compile(r"englischtraineronline\.github\.io|claude\.ai|w3\.org|schemas\.|schema\.org|example\.|localhost|127\.0\.0\.1|duckduckgo\.com|duck\.ai|/search\?|results\?|/oembed|chatgpt\.com|gemini\.google|copilot\.microsoft|cdn\.jsdelivr|cdnjs|discord|secondlife|\.(?:woff2?|ttf)$"
+    r"|/d/$|/d/e/$|=$|\}|\.local\b|\.example/|jspdf|phpied|drive\.google\.com/?$|/presentation/?$|/document/create|onedrive\.live\.com|klassenbuch\.gfn\.de")  # Zeile 2: Bruchstücke aus Skripten, Beispieladressen, Seiten nur mit Anmeldung
 found = collections.OrderedDict()
 def add(u, where):
     u = html.unescape(u).rstrip(".,;:)*").split("#")[0]
@@ -67,6 +68,8 @@ if again:
 n = collections.Counter(R.values())
 if L and n["?"] == len(L): print("No website could be reached. This looks like a network problem, not like dead links."); sys.exit(0)
 print(f"{len(L)} links to other websites checked in {(time.time()-t0)/60:.0f} minutes: {n['']} fine, {n['dead']} dead, {n['private']} not public, {n['?']} could not be checked (the website blocks automatic requests or was too slow).")
+hosts = collections.Counter(urlparse(u).netloc for u in L if R[u] == "?").most_common(6)
+if hosts: print("Could not be checked, mostly: "+", ".join(f"{h} ({c})" for h, c in hosts)+".")
 for k, title in (("private","Not public (students see a sign-in page or a private video)"),("dead","Dead")):
     l = [u for u in L if R[u] == k]
     if l:
