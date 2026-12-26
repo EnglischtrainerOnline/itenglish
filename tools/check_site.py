@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Prüft die ganze Website. Läuft auf GitHub nach jeder Änderung (.github/workflows/check-site.yml) und von Hand:
+  python3 tools/check_site.py            schnelle Prüfung der Dateien
+  python3 tools/check_site.py --browser  zusätzlich jede Seite im Browser öffnen (braucht playwright)
+Meldungen auf Englisch, Ende mit 1, wenn etwas nicht stimmt."""
+import re, sys, json, subprocess, pathlib, hashlib, html, threading, http.server, os, collections
+from urllib.parse import unquote
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://englischtraineronline.github.io/itenglish/"
+BAD = []
+def bad(area, msg):
+    if (area, msg) not in BAD: BAD.append((area, msg))
+rd = lambda p: (ROOT/p).read_text(encoding="utf-8")
+PARTS = ["", "gateway/", "kurse/", "live-captioner/", "roadmap-generator/", "spickzettel-generator/", "tech-arcade/", "tech-news/", "tech-term-hoops/", "tech-term-maze/"]
+files = [f for f in ROOT.rglob("*") if f.is_file() and ".git" not in f.parts and "node_modules" not in f.parts]
+main = rd("gateway/index.html")
+
+# 1 Daten und Skripte lesbar
+for f in files:
+    if f.suffix == ".json":
+        try: json.loads(f.read_text(encoding="utf-8"))
+        except Exception as x: bad("Broken data file", f"{f.relative_to(ROOT)}: {x}")
+    if f.suffix == ".js":
+        r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+        if r.returncode: bad("Broken script", f"{f.relative_to(ROOT)}: "+next((l for l in r.stderr.splitlines() if "Error" in l), "syntax error"))
+
+# 2 Gemeinsame Dateien müssen in allen Teilen gleich sein
+for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js"]:
+    h = collections.defaultdict(list)
+    for p in PARTS:
+        f = ROOT/p/n
+        if f.exists(): h[hashlib.md5(f.read_bytes()).hexdigest()].append(p or "Startseite")
+    if len(h) > 1:
+        few = min(h.values(), key=len); bad("Copies differ", f"{n}: different in {', '.join(few)}")
+a, b = ROOT/"gateway/progress.js", ROOT/"kurse/progress.js"
+if b.exists() and a.read_bytes() != b.read_bytes(): bad("Copies differ", "progress.js in gateway/ and kurse/")
+
+# 3 Menü in allen Teilen gleich
+def menu(p):
+    m = re.search(r'<nav class="(?:gnav|site)".*?</nav>', rd(p+"index.html"), re.S)
+    if not m: return None
+    out = []
+    for u, t in re.findall(r'<a [^>]*?href="([^"]*)"[^>]*>(.*?)</a>', m.group(0), re.S):
+        u = html.unescape(u).replace(SITE, ""); u = re.sub(r"^\.\./", "", u); u = "gateway/"+u if u.startswith("#") else u
+        if p == "" and u in ("", "#"): u = ""
+        out.append((re.sub(r"<[^>]+>|\s+", " ", t).strip(), u or "Startseite"))
+    return out
+ref = menu("gateway/")
+for p in PARTS:
+    m = menu(p)
+    if m is None: bad("Menu", f"{p or 'Startseite'}: no menu found"); continue
+    d = [x for x in ref if x not in m]+[x for x in m if x not in ref]
+    if d: bad("Menu", f"{p or 'Startseite'}: differs from the main Gateway: "+", ".join(f"{t} ({u})" for t, u in d[:4]))
+
+# 4 Links innerhalb der Website
+PG = set(json.loads("["+re.search(r"var PAGES=\[(.*?)\]", main).group(1)+"]"))
+ROUTE = PG | set(re.findall(r'h==="([a-z-]+)"', re.search(r"function routeOf.*", main).group(0))) | {x.lower() for x in json.loads(re.search(r"^const LFS = (\[.*?\]);", main, re.M).group(1))} | {"prompts", "trainerprompts", "home", "lernfelder"}
+IDS = set(re.findall(r'\bid="([^"$+]+)"', main))
+def link(src, base, u):
+    u = html.unescape(u)
+    if u.startswith(SITE): u, base = u[len(SITE):], ROOT
+    if re.match(r"[a-z][a-z0-9+.-]*:|//|\$|'|\{", u, re.I) or not u or any(c in u for c in "+${}<>'\\"): return
+    path, _, frag = u.partition("#"); path = unquote(path.split("?")[0])
+    t = (base/path).resolve() if path else None
+    if path.startswith("/"): return
+    if t is not None and t.is_dir(): t = t/"index.html"
+    if t is not None and not t.exists(): bad("Dead link", f"{src}: {u}"); return
+    if frag and (t == ROOT/"gateway/index.html" or (t is None and src == "gateway/index.html")):
+        f = frag.split("?")[0]
+        if f not in ROUTE and f not in IDS and not re.match(r"(ab|tg|qs|folien)-", f): bad("Dead link", f"{src}: #{f} does not exist in the Gateway")
+for f in files:
+    if f.suffix != ".html" or f.name == "404.html": continue
+    s = f.read_text(encoding="utf-8"); n = str(f.relative_to(ROOT)); m = re.search(r'<base href="([^"]*)"', s)
+    base = (f.parent/m.group(1)).resolve() if m else f.parent
+    s2 = re.sub(r"<script(?![^>]*\bsrc=)[^>]*>.*?</script>", "", s, flags=re.S)
+    for u in re.findall(r'<(?:a|link|script|img|source|image)\b[^>]*?\s(?:href|src)="([^"]*)"', s2): link(n, base, u)
+
+# 5 Angaben für Suchmaschinen und Linkvorschau
+for p in PARTS:
+    s = rd(p+"index.html"); n = p or "Startseite"
+    for k, r in {"description": 'name="description"', "preview image": 'property="og:image"', "canonical address": 'rel="canonical"'}.items():
+        if r not in s: bad("Link preview", f"{n}: {k} is missing")
+    m = re.search(r'og:image" content="([^"]*)"', s)
+    if m and not (ROOT/m.group(1).replace(SITE, "")).exists(): bad("Link preview", f"{n}: image is missing: {m.group(1)}")
+
+# 6 lazy.js: Jede Seite bekommt alle Werkzeuge, die ihre Werkzeuge benutzen
+z = rd("gateway/lazy.js")
+order = json.loads(re.search(r"ORDER=(\[.*?\])", z).group(1))
+r = subprocess.run(["node", "-e", "global.window=global;global.document={addEventListener(){}};global.addEventListener=()=>{};global.location={hash:''};"
+    "require(process.argv[1]);console.log(JSON.stringify(Object.fromEntries(Object.keys(GWLazy.PAGES).map(p=>[p,GWLazy.files(p)]))))", str(ROOT/"gateway/lazy.js")], capture_output=True, text=True)
+if r.returncode: bad("lazy.js", r.stderr.strip().splitlines()[-1] if r.stderr else "does not start")
+else:
+    pages, code, owner = json.loads(r.stdout), {}, {}
+    for f in order:
+        if not (ROOT/"gateway"/f).exists(): bad("lazy.js", f"{f} is missing"); continue
+        code[f] = re.sub(r"/\*.*?\*/", "", rd("gateway/"+f), flags=re.S)
+    for f, c in code.items():
+        for g in re.findall(r"window\.([A-Z]\w+)\s*=(?!=)", c)+re.findall(r"\broot\.([A-Z]\w+)\s*=\s*out", c): owner.setdefault(g, f)
+    # Diese Verbindungen werden nur auf den genannten Seiten gebraucht
+    ONLY = {("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
+    for p, fs in pages.items():
+        if p not in PG: bad("lazy.js", f"page {p} does not exist")
+        for f in fs:
+            for g, o in owner.items():
+                if o != f and o not in fs and re.search(r"\b%s\b" % g, code.get(f, "")) and p in ONLY.get((f, g), [p]): bad("lazy.js", f"page {p}: {f} uses {g} from {o}, which is not loaded there")
+    used = {f for fs in pages.values() for f in fs}
+    for f in order:
+        if f not in used: bad("lazy.js", f"{f} belongs to no page")
+        if re.search(r'<script src="%s' % re.escape(f), main): bad("lazy.js", f"{f} is also loaded directly in index.html")
+
+# 7 Themenseiten aktuell?
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_topics.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Topic pages out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_topics.py")
+
+# 8 Browser
+def browser():
+    from playwright.sync_api import sync_playwright
+    class H(http.server.SimpleHTTPRequestHandler):
+        def translate_path(s, p):
+            p = unquote(p.split("?")[0].split("#")[0]); q = ROOT/p[len("/itenglish/"):] if p.startswith("/itenglish/") else ROOT/"_nichts_"
+            return str(q/"index.html" if q.is_dir() else q)
+        def log_message(s, *a): pass
+        def handle_one_request(s):
+            try: super().handle_one_request()
+            except (BrokenPipeError, ConnectionResetError): s.close_connection = True
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    B = f"http://127.0.0.1:{srv.server_address[1]}/itenglish/"
+    th = sorted(str(f.parent.relative_to(ROOT))+"/" for f in (ROOT/"thema").rglob("index.html"))
+    direct = PARTS+th[:2]+th[100::250]; routes = sorted(PG-{"pool", "show"})+["qs-buzz", "break-time", "trainerprompts"]
+    with sync_playwright() as p:
+        b = p.chromium.launch(); count = 0
+        for w in (1280, 390):
+            for start in direct+["ROUTEN"]:
+                c = b.new_context(viewport={"width": w, "height": 850}); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
+                pg = c.new_page(); at = [start]
+                pg.on("pageerror", lambda e: bad("Script error", f"{at[0] or 'Startseite'}: {str(e)[:160]}"))
+                pg.on("response", lambda r: bad("File missing", f"{at[0] or 'Startseite'}: {r.url.replace(B,'')}") if r.status >= 400 else None)
+                def look():
+                    wide = pg.evaluate("document.documentElement.scrollWidth-innerWidth")
+                    if wide > 2: bad("Page too wide", f"{at[0] or 'Startseite'}: {wide} pixels at width {w}")
+                if start != "ROUTEN": pg.goto(B+start); pg.wait_for_timeout(700); look(); count += 1
+                else:
+                    pg.goto(B+"gateway/"); pg.wait_for_timeout(700)
+                    for r in routes:
+                        at[0] = "gateway/#"+r; pg.evaluate("h=>{location.hash=h}", r); pg.wait_for_timeout(700); look(); count += 1
+                        v = pg.evaluate("(()=>{const l=[...document.querySelectorAll('section.page')].filter(e=>!e.hidden);return l.length===1?l[0].innerText.trim().length:-1})()")
+                        if v < 150: bad("Empty page", at[0])
+                c.close()
+        b.close()
+    print(f"{count} page views checked in the browser (width 1280 and 390)")
+if "--browser" in sys.argv: browser()
+
+if BAD:
+    print(f"\n{len(BAD)} problem(s) found:\n")
+    for a, m in BAD: print(f"- **{a}**: {m}")
+    sys.exit(1)
+print("Everything is fine.")

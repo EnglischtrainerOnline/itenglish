@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Baut aus den Themenpool-Daten eine eigene Seite pro Thema, eine Übersicht pro Lernfeld, thema/index.html und sitemap.xml.
+
+Aufruf:  python3 tools/build_topics.py          schreibt die Seiten
+         python3 tools/build_topics.py --check  schreibt nichts, meldet nur, ob etwas veraltet ist (für tools/check_site.py)
+
+Quellen (nie die fertigen Seiten in thema/ von Hand ändern):
+  gateway/topics.json, gateway/q-*.json, gateway/lexicon.json, Titel der Lernfelder aus gateway/index.html, Menü aus kurse/index.html
+Das Datum "Zuletzt aktualisiert" einer Seite ändert sich nur, wenn sich ihr Inhalt ändert.
+Umzug auf eine eigene Adresse: SITE unten ändern und neu bauen."""
+import json, re, sys, math, html, datetime, pathlib, collections, unicodedata
+from urllib.parse import quote_plus
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://englischtraineronline.github.io/itenglish/"
+CHECK = "--check" in sys.argv
+TODAY = datetime.date.today()
+MON = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
+NQ, NT = 5, 12                       # Übungsfragen und Fachbegriffe pro Seite
+e = lambda s: html.escape(str(s), quote=True)
+read = lambda p: (ROOT/p).read_text(encoding="utf-8")
+load = lambda p: json.loads(read(p))
+
+main = read("gateway/index.html")
+def const(n):
+    m = re.search(r"^const %s = ([\[{].*?[\]}]);" % n, main, re.M); return json.JSONDecoder().raw_decode(m.group(1))[0]
+META, LFS, GRP, DE, ALIAS, FEAT = const("META")["titles"], const("LFS"), const("GRP"), const("DE"), const("ALIAS"), const("LFFEATS")
+TOPICS = load("gateway/topics.json")
+SUB = {"core": "Kernthema", "extra": "Zusatzthema", "history": "Computergeschichte"}
+SUBS = {"core": "Kernthemen", "extra": "Verwandte Zusatzthemen", "history": "Computergeschichte"}
+SHELF = [("BASIS","Basismodule"),("ALL","Lernfelder"),("FIAE","3. Jahr: Anwendungsentwicklung"),("FISI","3. Jahr: Systemintegration"),("ITSM","IT-Systemmanagement"),("BUERO","Büromanagement"),("ZQ","Zusatzqualifikationen")]
+def path(lf): return GRP.get(lf) or ("FIAE" if lf in("LF10a","LF11a","LF12a") else "FISI" if lf in("LF10b","LF11b","LF12b") else "ALL")
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s.replace("&"," and ").replace("C#","c sharp").replace("C++","c plus plus").replace("ß","ss")).encode("ascii","ignore").decode().lower()
+    s = re.sub(r"[^a-z0-9]+","-",s).strip("-")
+    if len(s) > 70: s = s[:71].rsplit("-",1)[0]
+    return s
+USED = set()
+for t in TOPICS:
+    b = s = f"thema/{t['lf'].lower()}/{slug(t['t'])}/"; i = 2
+    while s in USED: s = b[:-1]+f"-{i}/"; i += 1
+    USED.add(s); t["url"] = s
+BY = collections.OrderedDict((lf, [t for t in TOPICS if t["lf"] == lf]) for lf in LFS if lf not in ALIAS)
+BY = collections.OrderedDict((k, v) for k, v in BY.items() if v)
+assert sum(map(len, BY.values())) == len(TOPICS), "Thema mit unbekanntem Lernfeld"
+
+# ---------- Fragen ----------
+Q = {}
+for lf in BY:
+    p = ROOT/f"gateway/q-{lf}.json"
+    if p.exists():
+        for x in json.loads(p.read_text(encoding="utf-8"))["topics"]: Q[(lf, x["s"], x["n"])] = x["q"]
+def questions(t): return Q.get((t["lf"], t["s"], t["n"]), [])
+
+# ---------- Fachbegriffe: Einträge aus dem Vokabeltrainer, die in den Fragen dieses Themas vorkommen ----------
+# Alltagswörter heißen im Satz oft etwas anderes als im Lexikon (current = Strom, mean = Mittelwert, which = Linux-Befehl).
+# Einzeln stehend werden sie deshalb nicht übernommen; Wortgruppen wie "power supply" schon. Liste einmal aus Worthäufigkeiten erzeugt.
+SKIP = set(read("tools/everyday_words.txt").split())
+CMD = re.compile(r"command|befehl|keyword|sql|bash|powershell|cmdlet|cli\b", re.I)
+LEX = {x["id"]: [tuple(p[:2]) for c in x["cats"] for p in c["t"] if " " in p[0] or (p[0].lower() not in SKIP and not CMD.search(c["c"]))] for x in load("gateway/lexicon.json")["lfs"]}
+def pool(lf): return LEX.get(lf) or LEX.get(lf.split("-")[0]) or sum(LEX.values(), [])
+def words(x): return re.findall(r"[a-z0-9+#/.&'-]*[a-z0-9+#]", x.lower())
+def grams(t):
+    """Häufigkeit aller Wortfolgen (1 bis 5 Wörter) in Titel (zählt dreifach), Fragen, richtigen Antworten und Erklärungen"""
+    c = collections.Counter()
+    for part in [t["t"]]*3+[x for q in questions(t) for x in (q["q"], q["o"][q["a"]], q.get("e",""))]:
+        w = words(part)
+        for x in re.findall(r"[A-Z0-9][A-Z0-9/.-]+", part): c["^"+x] += 1
+        for n in range(1, 6):
+            for i in range(len(w)-n+1): c[" ".join(w[i:i+n])] += 1
+    return c
+GR = {id(t): grams(t) for t in TOPICS}
+def hits(term, g):
+    k = " ".join(words(term)); n = g[k]+g[k+"s"]+g[k+"es"] if k else 0
+    if term.isupper(): n = min(n, g["^"+term])          # Abkürzungen nur in Großbuchstaben: "SET" ist nicht "set"
+    return n if " " in term or n > 1 else 0               # ein einzelnes Wort muss mehrfach vorkommen
+TERMS = {}
+for lf, ts in BY.items():
+    P = [p for p in dict.fromkeys(pool(lf)) if len(p[0]) > 2 and p[0].lower() != p[1].lower()]
+    H = {id(t): {p: n for p in P if (n := hits(p[0], GR[id(t)]))} for t in ts}
+    df = collections.Counter(p for h in H.values() for p in h)
+    for t in ts:
+        seen, out = set(), []
+        for p, n in sorted(H[id(t)].items(), key=lambda x: (-x[1]*math.log(1+len(ts)/df[x[0]])*(1.3 if " " in x[0][0] else 1), x[0][0])):
+            key = re.sub(r"(es|s)$","",p[0].lower())
+            if key in seen: continue
+            seen.add(key); out.append(p)
+        TERMS[id(t)] = out[:NT] if len(out) >= 4 else []
+
+# ---------- Seitenbau ----------
+YT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg>'
+GK = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 14l2 2 4-4"/></svg>'
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0F14'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%2300B2CA'%3EIT%3C/text%3E%3C/svg%3E"
+def youtube(s): return "https://www.youtube.com/results?hl=en&gl=US&search_query="+quote_plus(re.sub(r"\s+"," ",s).strip()+(" explained" if re.search(r"\bIT\b",s) else " IT explained"))
+
+def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
+    up = "../"*url.count("/")
+    cr = '<span aria-hidden="true">›</span>'.join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in crumbs)
+    ldj = json.dumps(ld, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
+    return f'''<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="{up}">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{SITE}{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="IT English Learning Gateway">
+<meta property="og:title" content="{e(title.split(" | ")[0])}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{SITE}{url}">
+<meta property="og:image" content="{SITE}vorschau/{img}.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{ICON}">
+<link rel="stylesheet" href="thema/thema.css">
+<script src="discord-config.js"></script><script src="discord.js" data-part="thema"></script><script src="gateway-color.js"></script><script src="gwlook.js" data-part="gen"></script>
+<script type="application/ld+json">{ldj}</script>
+</head>
+<body>
+<a class="skip" href="{url}#inhalt">Zum Inhalt</a>
+<nav class="gnav" id="gwNav" aria-label="Hauptnavigation"><div class="in"><a class="brand" href="{SITE}">IT English <span>Learning Gateway</span></a> <a href="gateway/#pool">Themenpool</a></div></nav>
+<script src="thema/menu.js"></script>
+<header class="page" data-tv="{e(kick.split(" ")[0])}"><div class="w">
+<nav class="crumbs" aria-label="Seitenweg">{cr}</nav>
+<p class="kick">{e(kick)}</p>
+<h1 lang="{h1lang}">{e(h1)}</h1>
+<p class="sub">{sub}</p>
+<p class="gw-upd">Zuletzt aktualisiert: <b><time datetime="@@ISO@@">@@DATE@@</time></b></p>
+</div></header>
+<main class="w" id="inhalt" tabindex="-1">
+{body}
+</main>
+<footer><div class="w"><a href="gateway/#pool">Themenpool</a><a href="thema/">Alle Themen nach Lernfeld</a><a href="gateway/#impressum">Impressum</a><a href="gateway/#datenschutz">Datenschutz</a></div></footer>
+<script src="thema/thema.js"></script>
+<script src="lesson-themes.js"></script>
+<script src="lesson-timer.js"></script>
+</body>
+</html>
+'''
+def crumbs_ld(l): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u if u.startswith("http") else SITE+u} for i,(n,u) in enumerate(l)]}
+def lfname(lf): return DE.get(lf) or META[lf]
+PAGES = collections.OrderedDict()
+
+def topic(t, prev, nxt):
+    lf, qs, tm = t["lf"], questions(t)[:NQ], TERMS[id(t)]
+    ext = lambda u, l, tip: f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener" title="{tip}">{l} <span aria-hidden="true">↗</span></a>' if u else ""
+    mat = ext(t.get("k"),"Keywords","100 Fachbegriffe")+ext(t.get("m"),"Mini-Lesson","Prompt zum Kopieren")+ext(t.get("q"),"Questions","100 Gesprächsfragen")+ext(t.get("r"),"Roadmap","Lernpfad (PDF)")
+    mat += f'<a class="ico yt" href="{e(youtube(t["t"]))}" target="_blank" rel="noopener" title="YouTube-Videos zum Thema (englisch)" aria-label="YouTube-Videos zum Thema suchen">{YT}</a>'
+    if t.get("g"): mat += f'<a class="ico gk" href="{e(t["g"])}" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz zum Thema">{GK}</a>'
+    b = f'<section><h2 class="sec">Lernmaterial zu diesem Thema</h2><div class="mat">{mat}</div></section>\n'
+    if tm:
+        b += '<section><h2 class="sec">Wichtige Fachbegriffe</h2><dl class="voc">'+"".join(f'<div><dt lang="en">{e(a)}</dt><dd>{e(d)}</dd></div>' for a, d in tm)+'</dl></section>\n'
+    if qs:
+        b += f'<section><h2 class="sec">Teste dein Wissen</h2><p class="hint">{len(qs)} von {len(questions(t))} Fragen zu diesem Thema. Überlege zuerst und öffne dann die Lösung. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><ol class="qs">'
+        for q in qs:
+            b += f'<li><p class="q" lang="en">{e(q["q"]).replace(chr(10),"<br>")}</p><ul class="op" lang="en">'+"".join(f'<li><b>{"ABCDEF"[i]}</b> {e(o)}</li>' for i, o in enumerate(q["o"]))+f'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>{"ABCDEF"[q["a"]]}</b> {e(q["o"][q["a"]])}'+(f'<br><span>{e(q["e"])}</span>' if q.get("e") else "")+'</p></details></li>'
+        b += '</ol></section>\n'
+    b += f'<section><h2 class="sec">Weiter üben im Gateway</h2><div class="mat"><a class="btn key" href="gateway/#{lf.lower()}">{lf} im Themenpool öffnen</a><a class="btn" href="gateway/#tests">Test-Generator</a><a class="btn" href="gateway/#arbeitsblatt">Arbeitsblatt-Generator</a><a class="btn" href="gateway/#lexicon">Vokabeltrainer</a><a class="btn" href="gateway/#tipptrainer">Tipptrainer</a></div></section>\n'
+    b += '<nav class="pn" aria-label="Weitere Themen dieses Lernfelds">'+(f'<a href="{prev["url"]}" rel="prev"><small>← Vorheriges Thema</small><span lang="en">{e(prev["t"])}</span></a>' if prev else "<i></i>")+(f'<a href="{nxt["url"]}" rel="next"><small>Nächstes Thema →</small><span lang="en">{e(nxt["t"])}</span></a>' if nxt else "")+'</nav>'
+    cr = [("Themenpool","gateway/#pool"),(f"{lf}: {META[lf]}",f"thema/{lf.lower()}/")]
+    parts = ([f"{len(tm)} Fachbegriffe Englisch–Deutsch"] if tm else [])+([f"{len(qs)} Übungsfragen mit Lösung"] if qs else [])+["Gesprächsfragen und Lernmaterial"]
+    desc = f"IT-Englisch zum Thema „{t['t']}“ ({lf}): "+", ".join(parts)+"."
+    ld = {"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":t["t"],"url":SITE+t["url"],"inLanguage":["en","de"],"learningResourceType":"Topic guide","teaches":t["t"],"educationalAlignment":{"@type":"AlignmentObject","alignmentType":"educationalSubject","targetName":f"{lf}: {lfname(lf)}"},"isAccessibleForFree":True,"license":"https://creativecommons.org/licenses/by-nc/4.0/","provider":{"@type":"Organization","name":"Englischtrainer Online","url":"https://www.englischtraineronline.com"}},crumbs_ld(cr+[(t["t"],t["url"])])]}
+    PAGES[t["url"]+"index.html"] = page(t["url"], f"{t['t']} ({lf}) | IT English Learning Gateway", desc, lf.lower(), f"{lf} · {SUB[t['s']]} {t['n']}", t["t"], e(lfname(lf)), cr, b, ld)
+
+for lf, ts in BY.items():
+    for i, t in enumerate(ts): topic(t, ts[i-1] if i else None, ts[i+1] if i+1 < len(ts) else None)
+    b = ""
+    if lf in FEAT:
+        f = FEAT[lf]["de"]; b += f'<section><h2 class="sec">Darum geht es</h2><p>{e(f["a"])}</p><ul>'+"".join(f"<li>{e(x)}</li>" for x in f["l"])+f'</ul><p class="hint">{e(f["s"])}</p></section>\n'
+    for s in SUBS:
+        it = [t for t in ts if t["s"] == s]
+        if it: b += f'<section><h2 class="sec">{SUBS[s]}</h2><ol class="tl" lang="en">'+"".join(f'<li value="{t["n"]}"><a href="{t["url"]}">{e(t["t"])}</a></li>' for t in it)+'</ol></section>\n'
+    b += f'<div class="mat"><a class="btn key" href="gateway/#{lf.lower()}">{lf} im Themenpool öffnen</a></div>'
+    u = f"thema/{lf.lower()}/"; cr = [("Themenpool","gateway/#pool"),("Alle Lernfelder","thema/")]
+    PAGES[u+"index.html"] = page(u, f"{lf}: {META[lf]} | IT English Learning Gateway", f"{lf} „{lfname(lf)}“ auf Englisch: {len(ts)} Themen mit Fachbegriffen, Übungsfragen und Lernmaterial.", lf.lower(), f"{lf} · {len(ts)} Themen", META[lf], e(lfname(lf)) if lfname(lf) != META[lf] else "IT-Englisch-Themen mit Übungen", cr, b, {"@context":"https://schema.org",**crumbs_ld(cr+[(lf,u)])})
+b = ""
+for k, n in SHELF:
+    l = [lf for lf in BY if path(lf) == k]
+    if l: b += f'<section><h2 class="sec">{n}</h2><ul class="lfl">'+"".join(f'<li><a href="thema/{lf.lower()}/"><b>{lf}</b> <span lang="en">{e(META[lf])}</span><small>{e(DE[lf])+" · " if DE.get(lf) else ""}{len(BY[lf])} Themen</small></a></li>' for lf in l)+'</ul></section>\n'
+PAGES["thema/index.html"] = page("thema/","Alle IT-Englisch-Themen nach Lernfeld | IT English Learning Gateway",f"{len(TOPICS)} IT-Englisch-Themen für Fachinformatiker/innen und Kaufleute, sortiert nach Lernfeld, mit Fachbegriffen und Übungsfragen.","start",f"THEMEN · {len(TOPICS)} Themen","Alle Themen nach Lernfeld",f"{len(BY)} Lernfelder und Module",[("Themenpool","gateway/#pool")],b,{"@context":"https://schema.org",**crumbs_ld([("Alle Themen","thema/")])},"de")
+
+# ---------- Menü und Menü-CSS aus kurse/index.html (dort ändern, dann neu bauen) ----------
+k = read("kurse/index.html")
+nav = re.search(r'<nav class="gnav".*?</nav>', k, re.S).group(0).replace('href="../','href="').replace('nlwrap on"','nlwrap"').replace(' aria-current="page"','')
+nav = nav.replace('href="gateway/#pool" target="_top"','href="gateway/#pool" target="_top" aria-current="page"',1)
+js = [x for x in re.findall(r"<script>(.*?)</script>", k[k.index("<!-- GATEWAY-MENU-JS -->"):], re.S)]
+js = [x for x in js if "submenu" in x or ".gnav details" in x or "TITLE-RELOAD:BEGIN" in x]
+assert len(js) == 3, len(js)
+OUT = {"thema/menu.js": "/* Automatisch gebaut von tools/build_topics.py aus kurse/index.html. Nicht von Hand ändern. */\ndocument.getElementById(\"gwNav\").outerHTML="+json.dumps(nav, ensure_ascii=False).replace("</","<\\/")+";\n"+"\n".join(js)+"\n"}
+css = re.search(r"/\* GATEWAY-MENU-CSS.*?/\* /GATEWAY-MENU-CSS \*/", k, re.S).group(0)
+OUT["thema/thema.css"] = "/* Automatisch gebaut von tools/build_topics.py: Aussehen aus tools/thema.css, Menü aus kurse/index.html */\n"+read("tools/thema.css")+css+"\n"
+
+# ---------- schreiben, Datum nur bei Änderung ----------
+norm = lambda s: re.sub(r'<time datetime="[^"]*">[^<]*</time>', "<time>", s)
+stale, dates = [], {}
+for p, s in PAGES.items():
+    f = ROOT/p; old = f.read_text(encoding="utf-8") if f.exists() else ""
+    d = TODAY; m = re.search(r'<time datetime="(\d{4}-\d\d-\d\d)"', old)
+    if m and norm(old) == norm(s): d = datetime.date.fromisoformat(m.group(1))
+    s = s.replace("@@ISO@@", d.isoformat()).replace("@@DATE@@", f"{d.day}. {MON[d.month-1]} {d.year}"); dates[p] = d; OUT[p] = s
+PARTS = ["","gateway/","kurse/","live-captioner/","roadmap-generator/","spickzettel-generator/","tech-arcade/","tech-news/","tech-term-hoops/","tech-term-maze/"]
+def partdate(p):
+    m = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)"', read(p+"index.html")); return max(m) if m else None
+OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items())+"</urlset>\n"
+for p, s in OUT.items():
+    f = ROOT/p
+    if not f.exists() or f.read_text(encoding="utf-8") != s:
+        stale.append(p)
+        if not CHECK: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(s, encoding="utf-8")
+gone = [str(f.relative_to(ROOT)) for f in (ROOT/"thema").rglob("index.html") if str(f.relative_to(ROOT)) not in OUT]
+if not CHECK:
+    for g in gone: (ROOT/g).unlink()
+print(f"{len(PAGES)} Seiten, {len(stale)} {'veraltet' if CHECK else 'geschrieben'}, {len(gone)} überzählig; mit Fachbegriffen: {sum(1 for x in TERMS.values() if x)}, mit Fragen: {sum(1 for t in TOPICS if questions(t))} von {len(TOPICS)}")
+if CHECK and (stale or gone):
+    print("Bitte 'python3 tools/build_topics.py' ausführen:", *(stale+gone)[:8], sep="\n  "); sys.exit(1)

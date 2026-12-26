@@ -27,12 +27,15 @@ var APPS={
     {id:"gx",name:"Lückentext-Übung",keys:[["gxProg1","max"],["gxSet1","set"]]},
     {id:"pq",name:"Phrasal Verbs: Gap Game",keys:[["pqProg1","max"],["pqSet1","set"]]},
     {id:"lq",name:"Verbindungswörter: Gap Game",keys:[["lqProg1","max"],["lqSet1","set"]]},
+    {id:"sc",name:"Sentence Circuit",keys:[["scProg1","max"],["scSet1","set"],["scOwn1","union",false,"keep"]]},
     {id:"tn",name:"Tense Trainer",keys:[["tnProg1","max"],["tnSet1","set"]]},
     {id:"tt",name:"Tipptrainer",keys:[["ttProg1","tt"],["ttBest1","max"],["ttSet1","set"]]},
     {id:"fh",name:"Häufige Fehler: Quiz",keys:[["fhProg1","max"]]},
     {id:"tb",name:"Test-Generator (Online üben)",keys:[["tbProg1","max"],["tbRun1","newer"],["tbSet1","set"]]},
+    {id:"ws",name:"Arbeitsblatt-Generator (LIVE)",keys:[["wsProg1","max"],["wsSet1","set"]]},
     {id:"ts",name:"Einstufungstest",keys:[["tsRun1","newer"],["tsRes1","newer"]]},
     {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxSet1","set"]]},
+    {id:"qs",name:"Quiz Zone (Spielshows)",keys:[["qsRec1","max"],["qsSet1","set"]]},
     {id:"gz",name:"Tech Arcade (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
     {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]}
   ]},
@@ -88,8 +91,11 @@ function mergeTT(cur,inc){
   var m={}, h={}, ok=function(k){ return /^[0-9a-z]{1,8}$/.test(k); };
   [cur.m,inc.m].forEach(function(o){ if(isObj(o)) Object.keys(o).forEach(function(k){ if(ok(k)&&o[k]) m[k]=1; }); });
   [cur.h,inc.h].forEach(function(o){ if(isObj(o)) Object.keys(o).forEach(function(k){ if(ok(k)&&o[k]&&!m[k]) h[k]=1; }); });
+  var gm={}, gh={};
+  [cur.gm,inc.gm].forEach(function(o){ if(isObj(o)) Object.keys(o).forEach(function(k){ if(ok(k)&&o[k]) gm[k]=1; }); });
+  [cur.gh,inc.gh].forEach(function(o){ if(isObj(o)) Object.keys(o).forEach(function(k){ if(ok(k)&&o[k]&&!gm[k]) gh[k]=1; }); });
   var cn=cur.n||{}, n2=inc.n||{};
-  return {v:1,m:m,h:h,n:{rounds:Math.max(cn.rounds|0,n2.rounds|0),words:Math.max(cn.words|0,n2.words|0)},round:inc.round||cur.round||null};
+  return {v:1,m:m,h:h,gm:gm,gh:gh,n:{rounds:Math.max(cn.rounds|0,n2.rounds|0),words:Math.max(cn.words|0,n2.words|0),gaps:Math.max(cn.gaps|0,n2.gaps|0)},round:inc.round||cur.round||null};
 }
 function mergeKey(how,cur,inc){
   if(inc===undefined||inc===null) return cur;

@@ -905,11 +905,16 @@ var CSS=".ws-note{margin:0 0 14px;padding:10px 14px;border:1px solid #FFB86B;bor
 try{ var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st); }catch(e){}
 
 function fj(u){ return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }); }
+/* Wortschatz erst laden, wenn die Seite geöffnet ist: Test-Generator und Einstufungstest nutzen aus dieser Datei nur das Speichern */
+var asked=false;
+function first(){ var p=location.hash.slice(1).split("?")[0]; if(asked||(p!=="arbeitsblatt"&&p.indexOf("ab-")!==0)) return; asked=true;
 Promise.all([fj("vocab.json"),fj("vocab-topics.json"),fj("lexicon.json").catch(function(){ return null; })]).then(function(d){
   ESS=d[0]; TOP=d[1];
   if(d[2]&&d[2].lfs){ d[2].lfs.forEach(function(lf){ var nm=String(lf.name||"").replace(/^(FIAE|FISI):\s*/,"$1 · "); (lf.cats||[]).forEach(function(c,ci){ if(c.t&&c.t.length) TOP.areas.push({id:"lx-"+lf.id+"-"+ci,name:c.c,g:"Lexikon · "+lf.id+" · "+nm,items:c.t,lf:lf.id}); }); }); }
   function boot(){ GAC=null; render(false); applyHash(); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
 }).catch(function(){ app.innerHTML='<p class="hint">Der Arbeitsblatt-Generator konnte nicht geladen werden. Bitte lade die Seite neu.</p>'; });
+}
+window.addEventListener("hashchange",first); first();
 window.GWWorksheet={tenseItems:tenseItems,gapOf:gapOf,needGR:needGR,save:saveBlocks,saveFile:saveFile,blocksDOCX:blocksDOCX,loadPDF:loadPDF,code:cfgCode,link:cfgLink,read:readCode,blocksPDF:blocksPDF,sheetBlocks:sheetBlocks,proofBlocks:proofBlocks,state:function(){ return {S:S,DOC:DOC,LV:LV,DL:DL}; }};
 })();

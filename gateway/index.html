@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IT English Learning Gateway</title>
+<link rel="canonical" href="https://englischtraineronline.github.io/itenglish/gateway/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="IT English Learning Gateway">
+<meta property="og:title" content="IT English Learning Gateway">
+<meta property="og:description" content="Lernportal für Fachinformatiker/innen: IT-Englisch nach Lernfeldern mit Keywords, Mini-Lektionen, Gesprächsfragen, Lernpfaden, Grammatik, Aufgaben und Lerntools.">
+<meta property="og:url" content="https://englischtraineronline.github.io/itenglish/gateway/">
+<meta property="og:image" content="https://englischtraineronline.github.io/itenglish/vorschau/gateway.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Deutschsprachiges Lernportal für IT-Englisch (Fachinformatiker/innen) mit Themenpool, Vokabeltrainer, Tipptrainer mit Bildschirmtastatur, Tense Trainer (Zeitformen-Spiel), Sentence Circuit (Satzbau-Spiel mit Wörtern zum Ziehen), Phrasal-Verb-Gap-Game (Lückensätze mit Multiple Choice), Grammatik, Tests und Lerntools wie Recherche, E-Mail-Trainer, Tutorial-Prompts, Gaming-Prompts und Computergeschichte-Prompts sowie einer Cinema-Seite mit Tech-Dokus und Netflix-Tipps im Kino-Look und einer Chill Zone mit Musik-Bildschirmschoner im Look einer futuristischen Neon-Jukebox und Party-Modus mit drehender Schallplatte. Dunkles Design mit Cyan-Akzenten. Auch bekannt als IT English Learning Gateway oder Englischtrainer Online. Mit Durchsagen-Postern (Good Morning, Break Time, Lunch Time, Quiz Time, Test Time) für den Unterricht.">
 <meta name="description" content="Lernportal für Fachinformatiker/innen: IT-Englisch nach Lernfeldern mit Keywords, Mini-Lektionen, Gesprächsfragen, Lernpfaden, Grammatik, Aufgaben und Lerntools.">
 <meta name="theme-color" content="#0A0F14">
 <meta name="color-scheme" content="dark">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:site_name" content="Englischtrainer Online">
-<link rel="canonical" href="https://englischtraineronline.github.io/itenglish/gateway/">
-<meta property="og:url" content="https://englischtraineronline.github.io/itenglish/gateway/">
-<meta property="og:title" content="IT English Learning Gateway">
-<meta property="og:description" content="IT-Englisch für Fachinformatiker/innen: Themenpool nach Lernfeldern, Grammatik, Aufgaben und Lerntools.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230A0F14'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' text-anchor='middle' fill='%2300B2CA'%3EIT%3C/text%3E%3C/svg%3E">
 <style>
@@ -776,7 +780,7 @@ nav.site li.nlgrp .nlwrap.on a.nl,nav.site li.nlgrp .nlwrap.on .nl-caret{color:v
 @media (prefers-reduced-motion:no-preference){.ftip .fdice svg{animation:fdiceRoll .45s ease-out}}
 @media (max-width:520px){.ftip .fdice span{display:none}.ftip .fdice{padding:5px 8px}}
 </style>
-<script src="gamescenes.js"></script>
+<script src="lazy.js"></script>
 <script src="sofa.js"></script>
 <script src="progress.js"></script>
 <style>/* CYBER-LIBRARY:BEGIN (Themenpool only, see cyberlib.js) */
@@ -2992,6 +2996,7 @@ button.ed-go{background:transparent;cursor:pointer}
 <main class="wrap">
   <div id="poolFeat"></div>
   <div id="app"></div>
+  <p class="hint" style="margin:22px 0 0">Zum Teilen und Verlinken hat jedes Thema auch eine eigene Seite: <a href="../thema/">Alle Themen nach Lernfeld</a></p>
   <footer>
     <span id="foot"></span>
   </footer>
@@ -3104,6 +3109,7 @@ button.ed-go{background:transparent;cursor:pointer}
     [0,300,900,1800,3200].forEach(function(ms){ gpT.push(setTimeout(go,ms)); });
     gpT.push(setTimeout(stop,3400));
   }
+  window.GWPages={show:apply}; /* für lazy.js */
   window.addEventListener("hashchange",apply);
   apply();
 })();
@@ -4478,14 +4484,17 @@ if(host){ host.innerHTML = plRender(); host.addEventListener("click", e=>{ const
   window.addEventListener("hashchange",applyHash);
   window.addEventListener("hashchange",function(){ setTimeout(function(){ if(FS&&!app.getClientRects().length){ FS=false; render(false); } },0); }); /* leaving the page ends full screen, so other pages can scroll */
 
+  /* Fragenliste erst laden, wenn die Seite geöffnet wird; dann sind auch die Werkzeuge aus lazy.js da */
+  var asked=false;
+  function first(){ var p=location.hash.slice(1).split("?")[0]; if(asked||(p!=="tests"&&p.indexOf("tg-")!==0)) return; asked=true;
   fetch("qindex.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(function(d){
     IDX=d; loadSaved(); render(false); applyHash();
   }).catch(function(){ app.innerHTML='<p class="hint">Der Test-Generator konnte nicht geladen werden. Bitte lade die Seite neu.</p>'; });
+  }
+  window.addEventListener("hashchange",first);
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",first); else first();
 })();
 </script>
-<script src="press.js"></script>
-<script src="worksheet.js"></script>
-<script src="infoblock.js"></script>
 <script>
 /* Häufige Fehler page: one randomly highlighted mistake per page load (IT context), with the correct form and why it matters */
 (function(){
@@ -4512,40 +4521,11 @@ if(host){ host.innerHTML = plRender(); host.addEventListener("click", e=>{ const
   });
 })();
 </script>
-<script src="extras.js"></script>
-<script src="source-upload.js"></script>
-<script src="textgen.js"></script>
-<script src="mindmap.js"></script>
-<script src="itee-topics.js" defer></script>
-<script src="podium.js"></script>
-<script src="minipraes.js"></script>
-<script src="gamezone.js"></script>
-<script src="gameshelf.js"></script>
-<script src="quizshows.js"></script>
-<script src="tipparena.js"></script>
-<script src="tipptrainer.js"></script>
-<script src="tensetrainer.js?v=20261225b"></script>
-<script src="sentencecircuit.js"></script>
-<script src="phrasalquiz.js"></script>
-<script src="rquiz.js"></script>
-<script src="linkingquiz.js"></script>
-<script src="spotquiz.js"></script>
-<script src="vocabquiz.js"></script>
-<script src="histquiz.js"></script>
-<script src="examroom.js"></script>
-<script src="prexam.js"></script>
+<script>GWLazy.write(1);/* Werkzeuge der geöffneten Seite, Liste in lazy.js */</script>
 <script src="gameclose.js"></script>
-<script src="motive.js"></script>
-<script src="nachtfahrt.js"></script>
-<script src="screensaver.js"></script>
-<script src="psfx.js"></script>
-<script src="vocabviz.js"></script>
+<script>GWLazy.write(2);</script>
 <script src="lesson-themes.js"></script>
-<script src="party-words.js"></script>
-<script src="party.js"></script>
-<script src="announce.js"></script>
-<script src="virtualworld.js"></script>
-<script src="discordpage.js"></script>
+<script>GWLazy.write(3);</script>
 <script src="lesson-timer.js"></script>
 <script>/* SCROLL-GUARD: a full-screen view switches page scrolling off. If scrolling is still off while no full-screen view is visible, switch it on again. */
 (function(){

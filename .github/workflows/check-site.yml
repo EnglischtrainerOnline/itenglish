@@ -1,0 +1,35 @@
+name: "Website check"
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: check-site-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright && playwright install --with-deps chromium
+      - name: Check files, menus, links and every page in the browser
+        id: check
+        run: |
+          set +e
+          python3 tools/check_site.py --browser > report.md; code=$?
+          cat report.md; cat report.md >> "$GITHUB_STEP_SUMMARY"
+          [ -s report.md ] || echo "The check itself stopped with an error." > report.md
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Report
+        if: github.event_name != 'pull_request'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          tools/report.sh "Website check: problems found" "${{ steps.check.outputs.code }}" report.md
+      - run: exit ${{ steps.check.outputs.code }}
