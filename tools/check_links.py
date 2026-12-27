@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Prüft alle Links zu anderen Websites (Google Docs/Drive, YouTube, Gimkit, Lerntools ...). Läuft wöchentlich auf GitHub.
+Drive-Dateien: zuerst über das Vorschaubild (Drive selbst sperrt nach etwa 400 Anfragen), erst bei Misserfolg über die Drive-Seite.
 Google: Leitet ein Dokument zur Anmeldung um, ist es nicht öffentlich. YouTube-Videos: über die oEmbed-Auskunft.
 Gemeldet wird nur, was zweimal eindeutig fehlschlägt. Antworten wie 403 oder 429 heißen "nicht prüfbar", nicht "tot".
 Aufruf: python3 tools/check_links.py [--list]   Ende mit 1, wenn tote oder nicht öffentliche Links gefunden wurden."""
@@ -28,7 +29,7 @@ if "--list" in sys.argv: print(len(found)); print(collections.Counter(urlparse(u
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(s, *a, **k): return None
 OPEN = urllib.request.build_opener(NoRedirect)
-GAP = collections.defaultdict(lambda: .25, {"docs.google.com": .18, "drive.google.com": .18}); NEXT, LOCK = collections.defaultdict(float), threading.Lock()
+GAP = collections.defaultdict(lambda: .25, {"docs.google.com": .18, "drive.google.com": 1, "lh3.googleusercontent.com": .15}); NEXT, LOCK = collections.defaultdict(float), threading.Lock()
 def fetch(u):
     h = urlparse(u).netloc
     with LOCK: w = max(0, NEXT[h]-time.time()); NEXT[h] = max(NEXT[h], time.time())+GAP[h]
@@ -45,6 +46,8 @@ def test(u):
         if y:
             c, _, _ = fetch("https://www.youtube.com/oembed?format=json&url="+quote("https://www.youtube.com/watch?v="+y, safe=""))
             return "" if c in (200, 401) else "dead" if c in (400, 404) else "private" if c == 403 else "?"
+        m = re.match(r"https://drive\.google\.com/file/d/([\w-]{20,})", u)
+        if m and fetch(f"https://lh3.googleusercontent.com/d/{m.group(1)}=w100")[0] == 200: return ""   # Vorschaubild: gibt es nur bei öffentlichen Dateien und wird nicht gedrosselt
         v = u
         for _ in range(6):
             c, to, _ = fetch(v)
