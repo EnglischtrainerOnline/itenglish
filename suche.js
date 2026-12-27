@@ -118,4 +118,6 @@ D.addEventListener("keydown",function(e){ if((e.ctrlKey||e.metaKey)&&!e.altKey&&
 function later(){ setTimeout(init,0); }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",later); else later();
 window.GWSuche={open:open};
+/* Voice editor of the owner (editor.js): only where he set it up, or with ?trainer in the address. Students never load it. */
+try{ if(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault")){ var ed=D.createElement("script"); ed.src=BASE+"editor.js"; D.head.appendChild(ed); } }catch(e){}
 })();
