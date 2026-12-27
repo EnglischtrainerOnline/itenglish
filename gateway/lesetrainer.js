@@ -100,7 +100,10 @@ function phrase(s){ var a=low(s).split(" "); if(a.length>3) return Promise.resol
 var TR=null,TRstate="",OPT={sourceLanguage:"en",targetLanguage:"de"};
 function native(start){ if(TR) return TR; if(!TRcan()) return null;
   if(!start&&TRstate!=="available") return null;
-  TR=Promise.race([window.Translator.create(OPT),new Promise(function(a,no){ setTimeout(function(){ no(new Error("slow")); },90000); })]); TR.catch(function(){ TR=null; TRstate="unavailable"; }); return TR; }
+  TR=new Promise(function(ok,no){ var t=0,o=Object.assign({},OPT);           /* 15 s ohne Fortschritt beim Sprachpaket: aufgeben, dann hilft MyMemory */
+    function wait(){ clearTimeout(t); t=setTimeout(function(){ no(new Error("slow")); },15000); }
+    o.monitor=function(m){ m.addEventListener("downloadprogress",function(e){ wait(); var b=card.querySelector("[data-a=sent]:disabled"); if(b&&e.loaded<1) b.textContent="Sprachpaket: "+Math.round(e.loaded*100)+" %"; }); };
+    wait(); window.Translator.create(o).then(function(x){ clearTimeout(t); ok(x); },no); }); TR.catch(function(){ TR=null; TRstate="unavailable"; }); return TR; }
 if("Translator" in window) try{ window.Translator.availability(OPT).then(function(a){ TRstate=a; },function(){}); }catch(e){}
 function mymem(s){ var q=s,enc=window.TextEncoder?new TextEncoder():null; if(enc) while(enc.encode(q).length>490) q=q.replace(/\s*\S+$/,"");
   return fetch("https://api.mymemory.translated.net/get?langpair=en|de&q="+encodeURIComponent(q),{credentials:"omit",referrerPolicy:"no-referrer"}).then(function(r){ return r.json(); }).then(function(j){ var t=j&&j.responseData&&j.responseData.translatedText; if(!t||+j.responseStatus!==200||/^MYMEMORY WARNING/i.test(t)) throw new Error("quota"); var d=document.createElement("textarea"); d.innerHTML=t; return d.value.trim()+(q!==s?" …":""); }); }
