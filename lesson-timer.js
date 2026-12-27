@@ -11,6 +11,7 @@
 (function(){
 "use strict";
 if(window.LessonTimer) return;
+var DIR=((document.currentScript&&document.currentScript.src)||"").replace(/[^\/]*$/,"");   /* folder of this file: fonts and lesson-themes.js lie next to it */
 var R=document.documentElement, KEY="ltRun1", VIS="ltPin1", MAX=359999000;
 /* S.end = clock time of the end while running; S.left = ms left while paused; S.set = length that Reset returns to */
 var S={set:6e5,left:6e5,end:0}, shown=false, peek=false, ended=false;   /* shown = locked, peek = visible for the mouse only */
@@ -26,7 +27,7 @@ var cs=getComputedStyle(R), acc=(cs.getPropertyValue("--accent")||cs.getProperty
 if(!acc){ var ic=document.querySelector('link[rel~=icon]'), m=ic&&decodeURIComponent(ic.getAttribute("href")||"").match(/#[0-9a-f]{6}/gi); acc=m?m[m.length-1]:"#00B2CA"; }
 
 var css=document.createElement("style"); css.dataset.nt="1"; css.textContent=
-'@font-face{font-family:"Lesson Timer";font-weight:400 600;font-display:swap;src:url(lesson-timer-600.woff2) format("woff2")}@font-face{font-family:"Lesson Timer";font-weight:700;font-display:swap;src:url(lesson-timer-700.woff2) format("woff2")}'+
+'@font-face{font-family:"Lesson Timer";font-weight:400 600;font-display:swap;src:url('+DIR+'lesson-timer-600.woff2) format("woff2")}@font-face{font-family:"Lesson Timer";font-weight:700;font-display:swap;src:url('+DIR+'lesson-timer-700.woff2) format("woff2")}'+
 '.lt{--la:'+acc+';--ltf:"Lesson Timer",Outfit,system-ui,sans-serif;font-family:var(--ltf);font-style:normal;letter-spacing:normal;text-transform:none;line-height:1.4;color:#fff;color-scheme:dark;box-sizing:border-box}.lt *{box-sizing:border-box;letter-spacing:normal;text-transform:none}.lt[hidden]{display:none!important}'+
 '.lt-tab{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:45;width:52px;height:52px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid var(--la);background:#111923;color:var(--la);cursor:pointer;box-shadow:0 6px 24px #0008}.lt-tab:hover{background:#1d2b38}.lt-tab svg{width:26px;height:26px}'+
 '.lt-bar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:99995;width:100%;max-width:none;height:auto;margin:0;border:0;border-top:2px solid var(--la);background:color-mix(in srgb,var(--la) 16%,#0A0F14);padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;overflow:hidden}'+
@@ -135,6 +136,6 @@ document.body.appendChild(zone); document.body.appendChild(tab); document.body.a
 if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
 window.LessonTimer={ size:size, shown:function(){ return shown; }, show:show, set:set, state:function(){ return {running:!!S.end&&S.end>Date.now(),end:S.end,left:left(),set:S.set}; } };
 draw(); layer(); fire("lt:show"); fire("lt:ready");
-if(!window.GWThemes&&!document.querySelector('script[src*="lesson-themes"]')){ var ls=document.createElement("script"); ls.src="lesson-themes.js"; document.body.appendChild(ls); }
+if(!window.GWThemes&&!document.querySelector('script[src*="lesson-themes"]')){ var ls=document.createElement("script"); ls.src=DIR+"lesson-themes.js"; document.body.appendChild(ls); }
 setInterval(function(){ if(shown||peek) draw(); },200);
 })();

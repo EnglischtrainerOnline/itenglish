@@ -14,7 +14,8 @@ Write `.voice-edit-summary.md` in the root of the repository: 1 to 3 plain Engli
 - `gateway/lazy.js` decides which page loads which script. A new tool script goes into `ORDER` and `PAGES` there, never as a `<script>` line in `gateway/index.html`.
 - `thema/` is generated. Never edit it by hand: change the source (`gateway/topics.json`, question files, `lexicon.json`) and run `python3 tools/build_topics.py`, then `python3 tools/build_search.py`. A page there also needs this when its source changes.
 - After changing any visible content run `python3 tools/build_search.py`.
-- `gateway-color.js`, `gwlook.js`, `lesson-themes.js`, `lesson-timer.js` exist as identical copies in several folders: change every copy the same way.
+- `gateway-color.js`, `gwlook.js`, `lesson-themes.js`, `lesson-timer.js` and the fonts exist once, in the root, for all parts. Never copy them into a part.
+- The lists and scripts of some pages are not in `gateway/index.html` but in `gateway/p-NAME.js`: `p-aufgaben`, `p-selbstlernen`, `p-edutainment` (Cinema), `p-grammar`, `p-lerntools` (also Lerntipps), `p-prompts`, `p-tests`, `p-fehler`. Do not move them back, and put large new lists into such a file.
 
 ## House rules
 - Students read German: page texts are German, simple and friendly ("du"). Learning content is American English, level A2 to B1 unless the page says otherwise. Check spelling and grammar in both languages.

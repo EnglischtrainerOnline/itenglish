@@ -75,5 +75,5 @@ function start(){
   if(window.ResizeObserver){ var w=0; new ResizeObserver(function(){ if(app.clientWidth!==w){ w=app.clientWidth; fill(); } }).observe(app); } else window.addEventListener("resize",fill);
   fill();
 }
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+if(document.readyState==="loading"&&!document.getElementById("app")) document.addEventListener("DOMContentLoaded",start); else start();
 })();

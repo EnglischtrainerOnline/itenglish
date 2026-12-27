@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><script src="../discord-config.js"></script><script src="../discord.js" data-part="arcade"></script><script src="../suche.js"></script><script src="gateway-color.js" data-canvas></script><script src="gwlook.js" data-part="arcade"></script>
+<html lang="de"><head><meta charset="utf-8">
+<script src="../discord-config.js"></script><script src="../discord.js" data-part="arcade"></script><script src="../suche.js"></script><script src="../gateway-color.js" data-canvas></script><script src="../gwlook.js" data-part="arcade"></script>
 <title>Tech Arcade | IT English Learning Gateway</title>
 <meta name="description" content="Spielhalle mit IT-Vokabeln: Wähle ein Spiel und lerne englische Fachbegriffe aus allen Lernfeldern.">
 <link rel="canonical" href="https://englischtraineronline.github.io/itenglish/tech-arcade/">
@@ -16,10 +17,10 @@
 <meta name="claude:search" content="Tech Arcade is a game hall with 54 very different mini games for learning IT English vocabulary from every Lernfeld (LF1 to LF12b, Büromanagement, Zusatzqualifikationen): one-on-one fighting game, a dot-eating maze chase where a robot vacuum clears the cache, chess against a virus where every move needs an IT answer, cowboys defending the Earth against asteroids, penalty shootout, snake, minigolf, moon landing, claw machine, laser mirrors, crossword, connect four, typing race and more. Students pick a Lernfeld, a topic and a game. Dark page with cyan accents and illustrated game tiles. Also known as: Spielhalle, Vokabelspiele, Lernspiele, IT English games.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style id="gwFonts">
-@font-face{font-family:'Outfit';font-style:normal;font-weight:300 500;font-display:swap;src:url(fonts/outfit-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Outfit';font-style:normal;font-weight:700 800;font-display:swap;src:url(fonts/outfit-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:300 500;font-display:swap;src:url(../fonts/outfit-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/outfit-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:700 800;font-display:swap;src:url(../fonts/outfit-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
 :where(button,input,select,textarea){font-family:inherit}:where(code,kbd,samp,pre){font-family:'IBM Plex Mono',ui-monospace,monospace}
 </style>
 <style>
@@ -214,7 +215,7 @@ button,select,textarea,input{font:inherit;color:inherit}
 </div>
 <main id="lobby">
  <div class="top"><div><h1>Tech Arcade</h1><p>54 Spiele, ein Wortschatz: Wähle oben dein Lernfeld und unten dein Spiel. Jedes Spiel funktioniert mit jedem Thema.</p><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:14px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}.top p.gw-upd{margin:12px 0 0;color:#92a8b8;max-width:100%}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-24">24. Dezember 2026</time></b></p></div><button class="go" id="bRnd">Überrasch mich</button></div>
- <div class="fil" id="cats"></div>
+ <div class="fil" id="cats"></div><style>#cats:empty{min-height:44px}#grid:empty{min-height:100vh}@media(max-width:720px){#cats:empty{min-height:200px}}</style>
  <ul id="grid"></ul>
  <p id="none" hidden>Kein Spiel gefunden.</p>
  <section id="more"><h2>Mehr Spiele und Quizze</h2><ul>
@@ -299,7 +300,7 @@ button,select,textarea,input{font:inherit;color:inherit}
  <div id="pad"></div>
 </section>
 </div>
-<script src="lesson-themes.js"></script>
+<script src="../lesson-themes.js"></script>
 <script src="core.js"></script>
 <script src="g-fight.js"></script>
 <script src="g-cowboy.js"></script>

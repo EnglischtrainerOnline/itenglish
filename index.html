@@ -2,6 +2,7 @@
 <html lang="de">
 <head><script>/* TITLE-RELOAD:EARLY */try{ if(sessionStorage.getItem("gwRst")){ sessionStorage.removeItem("gwRst"); var ks=[],i,k; for(i=0;i<localStorage.length;i++){ k=localStorage.key(i); if(/^[a-z]{2}Set\d+$/.test(k)) ks.push(k); } ks.forEach(function(x){ localStorage.removeItem(x); }); } }catch(e){}</script><script src="discord-config.js"></script><script src="discord.js" data-part="start"></script><script src="suche.js"></script><script src="gateway-color.js"></script><script src="gwlook.js" data-part="start"></script>
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IT English Learning Gateway | Startseite</title>
 <link rel="canonical" href="https://englischtraineronline.github.io/itenglish/">
@@ -575,7 +576,7 @@ l[(i+(down?1:l.length-1))%l.length].focus();
     </div>
 
     <figure class="pic">
-      <img id="coverPic" src="cover-dc.webp" width="1254" height="1254" alt="Drei Figuren mit Kapuzen gehen durch einen Gang voller Server auf ein helles Tor zu">
+      <img id="coverPic" fetchpriority="high" width="1254" height="1254" alt="Drei Figuren mit Kapuzen gehen durch einen Gang voller Server auf ein helles Tor zu">
       <!-- COVER-SWITCHER: arrows and dice are shown; the hidden buttons are the picture list; to add a picture, add a button with data-id, data-src, data-name and data-alt (bright pictures also data-pre). Any picture is recoloured to the page's colour scheme automatically -->
       <div class="pic-sw" id="coverSw" role="group" aria-label="Titelbild wechseln">
         <div class="nav">
@@ -600,12 +601,16 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       (function(){
         var pic=document.getElementById('coverPic'), sw=document.getElementById('coverSw'), KEY='cvLast'; /* last picture shown; not named xxSet1, so a click on the page title keeps it and also moves on */
         var th=[].slice.call(sw.querySelectorAll('.th')), cur=0;
+        /* small copy (cover-NAME-800.webp) where 800 pixels are enough: phones and ordinary screens. If a new picture has no small copy, the full one is used. */
+        var small=(pic.getBoundingClientRect().width||600)*Math.min(2,window.devicePixelRatio||1)<=860, full={};
+        function file(b){ var f=b.dataset.src; return small&&!full[f]?f.replace(/\.webp$/,'-800.webp'):f; }
+        pic.addEventListener('error',function(){ var f=th[cur].dataset.src; if(!full[f]){ full[f]=1; pic.src=f; } });
         function show(i,now){
           cur=(i+th.length)%th.length;
           var b=th[cur];
-          if(pic.getAttribute('src')!==b.dataset.src){
-            var im=new Image(), put=function(){ if(th[cur]===b){ pic.src=b.dataset.src; pic.alt=b.dataset.alt; pic.style.setProperty('--pre',b.dataset.pre||'brightness(1)'); } };
-            if(now) put(); else { im.onload=im.onerror=put; im.src=b.dataset.src; }
+          if(pic.getAttribute('src')!==file(b)){
+            var im=new Image(), put=function(){ if(th[cur]===b){ pic.src=file(b); pic.alt=b.dataset.alt; pic.style.setProperty('--pre',b.dataset.pre||'brightness(1)'); } };
+            if(now) put(); else { im.onload=put; im.onerror=function(){ full[b.dataset.src]=1; put(); }; im.src=file(b); }
           }
           document.getElementById('coverName').textContent=b.dataset.name;
           document.getElementById('coverNo').textContent=(cur+1)+' / '+th.length;

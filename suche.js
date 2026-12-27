@@ -118,6 +118,24 @@ D.addEventListener("keydown",function(e){ if((e.ctrlKey||e.metaKey)&&!e.altKey&&
 function later(){ setTimeout(init,0); }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",later); else later();
 window.GWSuche={open:open};
+/* Schneller laden: sw.js behält geladene Dateien auf dem Gerät (Erklärung dort). OFF=true schaltet es auf allen Geräten wieder ab.
+   NEXT = was als Nächstes gebraucht wird. Es wird erst geladen, wenn die offene Seite fertig ist, und nicht im Datensparmodus oder bei langsamer Verbindung. */
+var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
+var SW=navigator.serviceWorker, NET=navigator.connection||{}, SLOW=!!NET.saveData||/2g|3g/.test(NET.effectiveType||"");
+function warm(list){ if(SW&&!OFF&&list.length) SW.ready.then(function(r){ if(r.active) r.active.postMessage({warm:list}); }); }
+function speed(){
+  if(!SW||!/^https?:$/.test(location.protocol)) return;
+  if(OFF){ SW.getRegistration(BASE).then(function(r){ if(r&&r.active&&r.scope===BASE) r.active.postMessage({off:true}); }); return; }
+  SW.register(BASE+"sw.js",{scope:BASE}).then(function(){
+    var own=[location.href.split(/[?#]/)[0]].concat(performance.getEntriesByType("resource").map(function(e){ return e.name; })).filter(function(u){ return u.indexOf(BASE)===0&&!/\/sw\.js|voice-edit\.json/.test(u); });
+    warm(own.concat(SLOW?[]:NEXT.map(function(u){ return BASE+u; }),!SLOW&&window.GWLazy&&GWLazy.next?GWLazy.next():[]));
+  }).catch(function(){});
+  /* Maus auf einem Link zu einem anderen Teil des Gateways: die Seite schon holen */
+  var t=0, seen={};
+  D.addEventListener("pointerover",function(e){ clearTimeout(t); if(e.pointerType!=="mouse"||SLOW) return; var a=e.target&&e.target.closest&&e.target.closest("a[href]"); if(!a||a.href.indexOf(BASE)!==0) return; var u=a.href.split(/[?#]/)[0]; if(u===location.href.split(/[?#]/)[0]||!/\/$/.test(u)||seen[u]) return; t=setTimeout(function(){ seen[u]=1; warm([u]); },90); },{passive:true});
+}
+function quiet(f){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(f,{timeout:4000}); else f(); },1500); }
+if(D.readyState==="complete") quiet(speed); else window.addEventListener("load",function(){ quiet(speed); });
 /* Voice editor of the owner (editor.js): only where he set it up, or with ?trainer in the address. Students never load it. */
 try{ if(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault")){ var ed=D.createElement("script"); ed.src=BASE+"editor.js"; D.head.appendChild(ed); } }catch(e){}
 })();

@@ -24,14 +24,15 @@ for f in files:
         r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
         if r.returncode: bad("Broken script", f"{f.relative_to(ROOT)}: "+next((l for l in r.stderr.splitlines() if "Error" in l), "syntax error"))
 
-# 2 Gemeinsame Dateien müssen in allen Teilen gleich sein
-for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js"]:
-    h = collections.defaultdict(list)
-    for p in PARTS:
-        f = ROOT/p/n
-        if f.exists(): h[hashlib.md5(f.read_bytes()).hexdigest()].append(p or "Startseite")
-    if len(h) > 1:
-        few = min(h.values(), key=len); bad("Copies differ", f"{n}: different in {', '.join(few)}")
+# 2 Gemeinsame Dateien gibt es nur einmal, im Hauptordner (sonst lädt der Browser sie in jedem Teil neu)
+for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"]:
+    if not (ROOT/n).exists(): bad("Shared file missing", n)
+    for p in PARTS[1:]:
+        if (ROOT/p/n).exists(): bad("Shared file copied", f"{p}{n}: keep only the one in the main folder and link to ../{n}")
+for f in ["sw.js"]+json.loads("["+re.search(r"NEXT=\[(.*?)\]", rd("suche.js")).group(1)+"]"):
+    if not (ROOT/f).exists(): bad("Faster loading", f"suche.js names {f}, which does not exist")
+# gateway/index.html soll klein bleiben (Listen und Werkzeuge gehören in p-….js oder eigene Dateien)
+if len(main.encode()) > 620000: bad("Page too heavy", f"gateway/index.html has {len(main.encode())//1000} KB (limit 620): move page scripts to a file in lazy.js")
 a, b = ROOT/"gateway/progress.js", ROOT/"kurse/progress.js"
 if b.exists() and a.read_bytes() != b.read_bytes(): bad("Copies differ", "progress.js in gateway/ and kurse/")
 
@@ -97,7 +98,7 @@ else:
     for f, c in code.items():
         for g in re.findall(r"window\.([A-Z]\w+)\s*=(?!=)", c)+re.findall(r"\broot\.([A-Z]\w+)\s*=\s*out", c): owner.setdefault(g, f)
     # Diese Verbindungen werden nur auf den genannten Seiten gebraucht
-    ONLY = {("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
+    ONLY = {("p-aufgaben.js","GWWorksheet"): [], ("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
     for p, fs in pages.items():
         if p not in PG: bad("lazy.js", f"page {p} does not exist")
         for f in fs:
@@ -136,7 +137,7 @@ def browser():
         b = p.chromium.launch(); count = 0
         for w in (1280, 390):
             for start in direct+["ROUTEN"]:
-                c = b.new_context(viewport={"width": w, "height": 850}); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
+                c = b.new_context(viewport={"width": w, "height": 850}, service_workers="block"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
                 pg = c.new_page(); at = [start]
                 pg.on("pageerror", lambda e: bad("Script error", f"{at[0] or 'Startseite'}: {str(e)[:160]}"))
                 pg.on("response", lambda r: bad("File missing", f"{at[0] or 'Startseite'}: {r.url.replace(B,'')}") if r.status >= 400 else None)

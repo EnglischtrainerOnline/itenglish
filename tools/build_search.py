@@ -81,7 +81,7 @@ for f in (ROOT/"thema").glob("*/*/index.html"):
 for f in sorted((ROOT/"thema").glob("*/index.html")):
     m = re.search(r"<title>([^:<|]+): ([^|<]+?) \|", f.read_text(encoding="utf-8")); add("s", html.unescape(m[1]+": "+m[2]), "Alle Themen dieses Bereichs", f"thema/{f.parent.name}/", "lernfeld themen")
 for t in load("gateway/topics.json"): add("t", t["t"], f"{t['lf']} · {M[t['lf']]}", URL[(t["lf"], t["s"], t["n"])], f"{t['lf']}|{t['s']}|{t['n']}", quiz=(t.get("g") or "").replace("https://www.gimkit.com/view/", ""))
-U = json.JSONDecoder().raw_decode(re.search(r"^\s*var U=(\[.*)$", main, re.M).group(1))[0]
+U = json.JSONDecoder().raw_decode(re.search(r"^\s*var U=(\[.*)$", read("gateway/p-grammar.js"), re.M).group(1))[0]
 for u in U: add("r", u[1], f"Grammatik, Unit {u[0]}", "gateway/#grammar", "grammar grammatik", "gq", u[1])
 for p in load("gateway/phrasal.json"): add("p", p[0], p[1], "gateway/#phrasal", "phrasal verb", "pvQ", p[0])
 for s in load("gateway/phrases.json"):

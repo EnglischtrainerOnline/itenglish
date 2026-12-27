@@ -7,22 +7,24 @@
    Nutzt ein Werkzeug ein anderes (z. B. window.GWTense), gehören beide zur Seite. tools/check_site.py prüft das mit. */
 (function(){
 "use strict";
-var ORDER=["gamescenes.js","press.js","worksheet.js","infoblock.js","extras.js","source-upload.js","textgen.js","mindmap.js","itee-topics.js","podium.js","minipraes.js","gamezone.js","gameshelf.js","quizshows.js","tipparena.js","tipptrainer.js","tensetrainer.js","sentencecircuit.js","phrasalquiz.js","rquiz.js","linkingquiz.js","spotquiz.js","vocabquiz.js","histquiz.js","examroom.js","prexam.js","motive.js","nachtfahrt.js","screensaver.js","psfx.js","vocabviz.js","party-words.js","party.js","announce.js","virtualworld.js","discordpage.js"];
+var ORDER=["p-grammar.js","gamescenes.js","press.js","worksheet.js","infoblock.js","extras.js","source-upload.js","textgen.js","mindmap.js","itee-topics.js","podium.js","minipraes.js","gamezone.js","gameshelf.js","quizshows.js","tipparena.js","tipptrainer.js","tensetrainer.js","sentencecircuit.js","phrasalquiz.js","rquiz.js","linkingquiz.js","spotquiz.js","vocabquiz.js","histquiz.js","examroom.js","prexam.js","p-aufgaben.js","p-selbstlernen.js","p-edutainment.js","p-lerntools.js","p-prompts.js","p-tests.js","p-fehler.js","motive.js","nachtfahrt.js","screensaver.js","psfx.js","vocabviz.js","party-words.js","party.js","announce.js","virtualworld.js","discordpage.js"];
 var VER={"tensetrainer.js":"?v=20261225b"};
-var SHEET="press worksheet infoblock source-upload textgen tensetrainer", SCREEN="motive nachtfahrt screensaver", PARTY=SCREEN+" psfx party-words party";
+var SHEET="p-grammar press worksheet infoblock source-upload textgen tensetrainer", SCREEN="p-grammar motive nachtfahrt screensaver", PARTY=SCREEN+" psfx party-words party";
 var PAGES={
-  arbeitsblatt:SHEET, tests:SHEET+" gamescenes", einstufung:SHEET+" gamescenes extras",
+  arbeitsblatt:SHEET, tests:SHEET+" gamescenes p-tests", einstufung:SHEET+" gamescenes extras",
   praesentationen:"itee-topics", praesentieren:"extras source-upload podium minipraes", mindmap:"source-upload mindmap",
-  gamezone:"gameshelf", quizzone:"gameshelf", show:"quizshows", jeopardy:"gamescenes gamezone",
-  tipptrainer:"tensetrainer tipparena tipptrainer", tensetrainer:"gamescenes tensetrainer", satzbau:"sentencecircuit",
-  phrasal:"gamescenes extras phrasalquiz", linking:"gamescenes extras linkingquiz", fehler:"gamescenes extras spotquiz",
+  gamezone:"gameshelf", quizzone:"gameshelf", show:"quizshows", jeopardy:"p-grammar gamescenes gamezone",
+  tipptrainer:"p-grammar tensetrainer tipparena tipptrainer", tensetrainer:"gamescenes tensetrainer", satzbau:"sentencecircuit",
+  phrasal:"gamescenes extras phrasalquiz", linking:"gamescenes extras linkingquiz", fehler:"gamescenes extras spotquiz p-fehler",
   lexicon:"gamescenes infoblock extras vocabquiz", recherche:"gamescenes infoblock extras rquiz", computergeschichte:"gamescenes extras histquiz",
   pruefung:"infoblock examroom prexam",
   email:"extras", lernpfad:"extras", tutorials:"extras", gaming:"extras", techclouds:"extras", phrasen:"extras", notes:"extras",
   chillzone:PARTY, vocabviz:SCREEN+" vocabviz", durchsagen:PARTY+" announce",
-  "virtual-world":"virtualworld", discord:"discordpage"
+  "virtual-world":"virtualworld", discord:"discordpage",
+  /* p-… = Liste oder Werkzeug einer einzelnen Seite, früher in index.html */
+  grammar:"p-grammar", aufgaben:"p-aufgaben", selbstlernen:"p-selbstlernen", edutainment:"p-edutainment", lerntools:"p-lerntools", lerntipps:"p-lerntools", prompts:"p-prompts"
 };
-var ALIAS={vokabeln:"lexicon",folien:"praesentationen",kursfolien:"praesentationen",virtlantis:"virtual-world",slurl:"virtual-world"};
+var ALIAS={vokabeln:"lexicon",folien:"praesentationen",kursfolien:"praesentationen",trainerprompts:"prompts",virtlantis:"virtual-world",slurl:"virtual-world"};
 ["break-time","break-party","quiz-time","quiz-poster","lunch-time","presentation-time","self-study-time","test-time","good-morning","good-evening"].forEach(function(h){ ALIAS[h]="durchsagen"; });
 function page(){
   var h=location.hash.slice(1).split("?")[0];
@@ -52,10 +54,20 @@ function tell(t,again){
 }
 var pass=false;
 function fire(raw){ var e; try{ e=new HashChangeEvent("hashchange",{oldURL:location.href,newURL:location.href}); }catch(x){ e=new Event("hashchange"); } pass=!!raw; try{ window.dispatchEvent(e); }finally{ pass=false; } }
+/* when(f): Promise, erfüllt, sobald eine Seite offen ist, bei der f() wahr ist (z. B. topics.json erst für den Themenpool laden).
+   data-href: große Bilder in versteckten Seiten bekommen ihre Adresse erst, wenn die Seite geöffnet wird. */
+var WAIT=[];
+function opened(p){
+  WAIT=WAIT.filter(function(w){ if(!w.f()) return true; w.ok(); });
+  var s=document.getElementById("page-"+p); if(s) [].forEach.call(s.querySelectorAll("[data-href]"),function(e){ e.setAttribute("href",e.getAttribute("data-href")); e.removeAttribute("data-href"); });
+}
+document.addEventListener("DOMContentLoaded",function(){ opened(page()); });
+/* Direkter Aufruf: die Dateien der Seite sofort anfordern, nicht erst am Ende von index.html */
+files(page()).forEach(function(f){ var l=document.createElement("link"); l.rel="preload"; l.as="script"; l.fetchPriority="low"; l.href=src(f); document.head.appendChild(l); });
 /* Muss als erster hashchange-Empfänger angemeldet sein: diese Datei steht deshalb im Kopf von index.html. */
 window.addEventListener("hashchange",function(e){
   if(pass) return;
-  var p=page(), miss=files(p).filter(function(f){ return DONE[f]!==true; }); if(!miss.length){ tell(""); return; }
+  var p=page(); opened(p); var miss=files(p).filter(function(f){ return DONE[f]!==true; }); if(!miss.length){ tell(""); return; }
   e.stopImmediatePropagation();
   if(window.GWPages) window.GWPages.show();    /* Seite sofort zeigen, Menü und Titel stimmen schon */
   tell("Wird geladen …");
@@ -73,6 +85,9 @@ window.GWLazy={
   /* an den drei alten Stellen in index.html (1 vor gameclose.js, 2 davor und 3 nach lesson-themes.js):
      lädt beim ersten Aufruf genau die Dateien der geöffneten Seite */
   write:function(n){ var a=ORDER.indexOf("motive.js"), z=ORDER.indexOf("party-words.js"), l=files(page()).filter(function(f){ var i=ORDER.indexOf(f); return n===(i<a?1:i<z?2:3); }); l.forEach(function(f){ DONE[f]=true; }); document.write(l.map(function(f){ return '<script src="'+src(f)+'"><\/script>'; }).join("")); },
+  when:function(f){ return new Promise(function(ok){ if(f()) ok(); else WAIT.push({f:f,ok:ok}); }); },
+  /* für suche.js: die kleinen Seiten-Skripte im Hintergrund holen, dann öffnen sich diese Seiten sofort */
+  next:function(){ return ORDER.filter(function(f){ return f.indexOf("p-")===0; }).map(function(f){ return new URL(src(f),document.baseURI).href; }); },
   files:files, ORDER:ORDER, PAGES:PAGES, need:function(p){ return Promise.all(files(p).map(get)); }
 };
 })();

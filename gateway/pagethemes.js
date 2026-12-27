@@ -197,5 +197,5 @@ if(mq.addEventListener) mq.addEventListener('change',frame);
 function look(){ for(var k in P){ var e=document.getElementById("page-"+k); if(e&&!e.hidden) draw(e); } frame(); }
 function start(){ look(); var mo=new MutationObserver(look); for(var k in P){ var e=document.getElementById("page-"+k); if(e) mo.observe(e,{attributes:true,attributeFilter:["hidden"]}); } }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
-window.GWPageThemes={pages:Object.keys(P),draw:draw};
+window.GWPageThemes={pages:Object.keys(P),draw:draw,look:look};   /* look: index.html ruft es auf, sobald die Seite feststeht; dann springt nichts mehr */
 })();
