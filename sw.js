@@ -1,12 +1,12 @@
 /* Schneller laden (27.12.2026): Der Browser behält schon geladene Dateien des Gateways und fragt nicht bei jedem Besuch neu nach.
    Angemeldet von suche.js, gilt nur für …/itenglish/.
-   So bleibt alles aktuell: Seiten (HTML) kommen immer vom Server. GitHub Pages gibt allen Dateien einer Veröffentlichung dieselbe Zeit
-   (Last-Modified). Ist die Seite neuer als eine gespeicherte Datei, wird diese Datei neu geholt. Zusätzlich wird jede gespeicherte Datei
+   So bleibt alles aktuell: Seiten (HTML) kommen immer vom Server. GitHub Pages gibt allen Dateien einer Veröffentlichung fast dieselbe Zeit
+   (Last-Modified, live gemessen: wenige Sekunden Abstand; SPAN lässt 25 Sekunden zu, zwei Veröffentlichungen liegen immer weiter auseinander). Ist die Seite neuer als eine gespeicherte Datei, wird diese Datei neu geholt. Zusätzlich wird jede gespeicherte Datei
    im Hintergrund geprüft, wenn sie älter als zehn Minuten ist.
    Ohne Verbindung: Es kommt die letzte gespeicherte Fassung.
    Ausschalten: in suche.js OFF=true setzen. Dann meldet sich diese Datei auf allen Geräten ab und löscht ihren Speicher. */
 "use strict";
-const NAME="itgw-1", ROOT=self.registration.scope, MARK=ROOT+"__stand", OLD=6e5;
+const NAME="itgw-1", ROOT=self.registration.scope, MARK=ROOT+"__stand", OLD=6e5, SPAN=25e3;
 let stand=0, loaded=null;
 const time=(r,h)=>Date.parse(r&&r.headers.get(h)||"")||0;
 const box=()=>caches.open(NAME);
@@ -36,7 +36,7 @@ async function page(e){
 async function file(e){
   const q=e.request, key=clean(q.url); let c=null, hit=null;
   try{ c=await box(); await recall(); if(q.cache!=="reload") hit=await c.match(key); }catch(x){}
-  if(hit&&stand&&time(hit,"last-modified")>=stand){
+  if(hit&&stand&&time(hit,"last-modified")>=stand-SPAN){
     if(Date.now()-time(hit,"date")>OLD) e.waitUntil(fetch(key,{cache:"no-cache"}).then(r=>keep(key,r)).catch(()=>{}));
     return hit;
   }
@@ -60,7 +60,7 @@ self.addEventListener("message",e=>{
   if(Array.isArray(d.warm)) e.waitUntil((async()=>{
     await recall(); const c=await box(), todo=[...new Set(d.warm.map(clean))].filter(u=>u.startsWith(ROOT));
     const work=async()=>{ for(let u;u=todo.shift();) try{
-      const old=await c.match(u); if(old&&stand&&time(old,"last-modified")>=stand) continue;
+      const old=await c.match(u); if(old&&stand&&time(old,"last-modified")>=stand-SPAN) continue;
       const r=await fetch(u,{priority:"low"}); if((r.headers.get("content-type")||"").startsWith("text/html")) await newer(time(r,"last-modified"));
       await keep(u,r);
     }catch(x){} };
