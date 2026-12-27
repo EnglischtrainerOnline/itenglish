@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "sets": [
   {
    "id": "AP1-SIM",
@@ -163,37 +163,40 @@
      "e": "Manufacturers use decimal units (1 TB = 10^12 bytes). Many systems show binary units, so the number looks smaller."
     },
     {
-     "q": "Situation: A file server has four 4 TB drives in RAID 5.\nHow much usable capacity is available?",
+     "q": "Situation: An employee works from home on her private PC. Company data must not be stored on this PC.\nWhich solution fits best?",
      "o": [
-      "4 TB",
-      "16 TB",
-      "12 TB",
-      "8 TB"
-     ],
-     "a": 2,
-     "e": "RAID 5 uses the capacity of one drive for parity: (4 − 1) × 4 TB = 12 TB."
-    },
-    {
-     "q": "Situation: A small office wants protection against the failure of one drive and has exactly two identical drives.\nWhich RAID level fits?",
-     "o": [
-      "RAID 6",
-      "RAID 0",
-      "RAID 5",
-      "RAID 1"
-     ],
-     "a": 3,
-     "e": "RAID 1 mirrors the data on two drives. RAID 0 has no redundancy, RAID 5 needs at least three drives."
-    },
-    {
-     "q": "Situation: A manager says: \"We have RAID 1, so we do not need backups.\"\nWhich answer is correct?",
-     "o": [
-      "RAID 1 copies all data to a drive in another building",
-      "RAID does not protect against deleted or encrypted files",
-      "RAID replaces backups for small companies",
-      "RAID 1 keeps older versions of all files for 30 days"
+      "A local copy of all files on the private PC",
+      "A virtual desktop that runs on a server",
+      "A second monitor with a docking station",
+      "An external drive with the customer data"
      ],
      "a": 1,
-     "e": "RAID only covers drive failure. Deleted files, ransomware, theft or fire affect both mirrored drives."
+     "e": "With a virtual desktop, programs and data stay on the server. The private PC only shows the picture and sends the input.",
+     "rev": 4
+    },
+    {
+     "q": "Situation: A new employee is blind and works with a screen reader.\nWhat does the company website need so that he can understand the pictures?",
+     "o": [
+      "Pictures with a higher resolution",
+      "Brighter colors for all pictures",
+      "Short text descriptions (alt text)",
+      "A slideshow that starts by itself"
+     ],
+     "a": 2,
+     "e": "A screen reader reads the alternative text of a picture aloud. Without this text, a blind person does not know what the picture shows.",
+     "rev": 4
+    },
+    {
+     "q": "Situation: The support team uses an AI chatbot to write answers for customers.\nWhich rule is most important before an answer is sent?",
+     "o": [
+      "A person checks if the answer is correct",
+      "The answer is as long as possible",
+      "The customer's password is added to the prompt",
+      "The answer is translated into two languages"
+     ],
+     "a": 0,
+     "e": "AI tools can give wrong answers that sound right. A person must check the facts. Passwords and personal data do not belong in the prompt.",
+     "rev": 4
     },
     {
      "q": "Situation: A test PC shows this configuration:\nIPv4 address: 169.254.203.44\nSubnet mask: 255.255.0.0\nDefault gateway: (empty)\nWhat is the most likely cause?",
@@ -438,15 +441,16 @@
      "e": "1 + 2 + 3 + 4 = 10."
     },
     {
-     "q": "Situation: A table \"devices\" has the columns id, type and room.\nWhich SQL statement lists all devices in room 0.14?",
+     "q": "Situation: You draw a UML activity diagram for the process \"set up a new PC\".\nWhich symbol shows a decision, for example \"Are all updates installed?\"",
      "o": [
-      "SELECT * FROM devices WHERE room = '0.14';",
-      "GET devices WHERE room IS '0.14';",
-      "SELECT * FROM room WHERE devices = '0.14';",
-      "SELECT room FROM devices = '0.14';"
+      "A filled black circle",
+      "A rectangle with round corners",
+      "A thick black bar",
+      "A diamond"
      ],
-     "a": 0,
-     "e": "SELECT chooses columns, FROM names the table and WHERE filters the rows."
+     "a": 3,
+     "e": "A diamond shows a decision with two or more ways. A filled circle is the start, a rounded rectangle is an action and a thick bar splits or joins parallel actions.",
+     "rev": 4
     },
     {
      "q": "Situation: A screen workplace is set up. The user often has neck pain.\nWhich setting follows ergonomic recommendations?",

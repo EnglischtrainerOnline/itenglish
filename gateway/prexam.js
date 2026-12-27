@@ -2,6 +2,7 @@
 "use strict";
 /* Prüfungstrainer (Seite #pruefung, Wurzel #xExam, Klassen "px-").
    Fragen: dieselben Dateien wie der Test-Generator (qindex.json + q-<Lernfeld>.json, je Thema bis zu 50 Fragen {q,o,a,e}).
+   Wird eine Zusatzfrage an ihrer Stelle ersetzt: version der Datei erhöhen und bei der Frage "rev":<version> eintragen, dann vergisst der Trainer alte Ergebnisse dazu einmal (P.xv, xv in pxRun1).
    Zusätzliche Prüfungsfragen: exam-pool.json, Form {"version":1,"sets":[{"id":"ap1-2025","name":"…","profiles":["ap1"],"q":[{"q":"…","o":["…","…","…","…"],"a":0,"e":"…"}]}]}.
    Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden.
    Drei Wege: Prüfungssimulation (Zeitlimit, Auswertung mit IHK-Notenschlüssel; S.strict=1: Rückmeldung erst am Ende), Training (sofortige Rückmeldung), Fehlertraining.
@@ -22,7 +23,7 @@ var MAX_EXAM=12, MAX_TRAIN=6, MAX_WEAK=10;   /* so viele Lernfeld-Dateien werden
 var S={v:2,prof:"all",own:[],scope:"core",len:40,strict:0,tn:10,lf:"",top:""};
 var P={v:1,q:{},d:{},ex:[],fl:[],n:0};
 var GAPS=[0,1,3,7,21], DUE_N=20;         /* Abstand in Tagen je Stufe 1 bis 4 (Stufe 5 = fertig); Fragen pro Wiederholungsrunde */
-var IDX=null, LFS=[], LF={}, CACHE={}, PEND={}, EXTRA=[];
+var IDX=null, LFS=[], LF={}, CACHE={}, PEND={}, EXTRA=[], XV=0;
 var root=null, built=false, loading=false, el={}, R=null, LAST=null, isFull=false, tmr=0, sofa=null, SQ=null, busy=false, CX=null;
 var LETTERS=["A","B","C","D"];
 
@@ -414,7 +415,7 @@ function startExam(){
 }
 function saveRun(){
   if(!R||R.mode!=="exam") return;
-  save(RUN_KEY,{v:1,ts:Date.now(),ver:String(IDX.version||""),name:R.name,lfs:R.lfs,it:R.items.map(function(it){ return [it.ref.lf,it.ref.ti,it.ref.qi,it.perm.join("")]; }),ans:R.ans,flag:R.flag,i:R.i,left:R.left,total:R.total,strict:R.strict?1:0});
+  save(RUN_KEY,{v:1,ts:Date.now(),ver:String(IDX.version||""),xv:XV,name:R.name,lfs:R.lfs,it:R.items.map(function(it){ return [it.ref.lf,it.ref.ti,it.ref.qi,it.perm.join("")]; }),ans:R.ans,flag:R.flag,i:R.i,left:R.left,total:R.total,strict:R.strict?1:0});
 }
 function resumeExam(){
   var r=runInfo(); if(!r||busy){ if(!r) paintStart(); return; }
@@ -425,7 +426,7 @@ function resumeExam(){
     busy=false; if(!onPage()) return;
     var items=r.it.map(function(x){ var rf=ref(x[0],x[1],x[2]); return rf?item(rf,String(x[3]).split("").map(Number)):null; });
     if(items.some(function(x){ return !x||x.perm.slice().sort().join("")!=="0123"; })){ drop(RUN_KEY); paintStart(); return; }
-    R={mode:"exam",name:r.name,strict:r.strict?1:0,lfs:r.lfs||lfs,items:items,ans:items.map(function(_,i){ var a=r.ans&&r.ans[i]; return (a>=0&&a<4)?a:-1; }),flag:items.map(function(_,i){ return r.flag&&r.flag[i]?1:0; }),i:Math.min(items.length-1,Math.max(0,r.i|0)),total:+r.total||items.length*90,left:Math.max(1,+r.left||1),confirm:false};
+    R={mode:"exam",name:r.name,strict:r.strict?1:0,lfs:r.lfs||lfs,items:items,ans:items.map(function(_,i){ var a=r.ans&&r.ans[i]; if(+items[i].ref.q.rev>(+r.xv||0)) return -1; return (a>=0&&a<4)?a:-1; }),flag:items.map(function(_,i){ return r.flag&&r.flag[i]?1:0; }),i:Math.min(items.length-1,Math.max(0,r.i|0)),total:+r.total||items.length*90,left:Math.max(1,+r.left||1),confirm:false};
     paintExam(); startClock(); toTop();
   },failView);
 }
@@ -740,12 +741,13 @@ function init(){
   root.innerHTML='<div class="px-card" style="margin-top:0"><p class="px-info">Der Prüfungstrainer wird geladen …</p></div>';
   Promise.all([getJson("qindex.json"),getJson("exam-pool.json").catch(function(){ return null; })]).then(function(res){
     IDX=res[0]; LFS=IDX.lfs.slice(); LFS.forEach(function(l){ LF[l.id]=l; });
-    var pool=res[1];
+    var pool=res[1], REV=[]; XV=pool&&+pool.version||0;
     if(pool&&Array.isArray(pool.sets)) pool.sets.forEach(function(x){
       if(!x||!x.id||!Array.isArray(x.q)) return;
       var qs=x.q.filter(function(q){ return q&&typeof q.q==="string"&&Array.isArray(q.o)&&q.o.length===4&&q.a>=0&&q.a<4; }); if(!qs.length) return;
       var id="X-"+String(x.id), name=String(x.name||x.id), l={id:id,name:name,extra:true,topics:[{s:"core",n:1,t:name,all:qs.length}]};
       if(LF[id]) return; LFS.push(l); LF[id]=l; CACHE[id]={lf:id,topics:[{s:"core",n:1,t:name,q:qs}]};
+      qs.forEach(function(q,k){ if(+q.rev>0) REV.push([tkey(id,l.topics[0]),k,+q.rev]); });
       EXTRA.push({id:id,profiles:Array.isArray(x.profiles)?x.profiles:[]});
     });
     var s=load(SET_KEY);
@@ -768,6 +770,7 @@ function init(){
       if(Array.isArray(p.ex)) P.ex=p.ex.filter(function(e){ return Array.isArray(e)&&e.length>=4&&+e[2]>0; }).slice(-30);
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
+    var xv=p&&+p.xv||0; REV.forEach(function(x){ if(x[2]<=xv) return; [P.q,P.d].forEach(function(o){ if(o[x[0]]){ delete o[x[0]][x[1]]; if(!Object.keys(o[x[0]]).length) delete o[x[0]]; } }); }); P.xv=XV;
     built=true; loading=false; build();
   }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Der Prüfungstrainer konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
