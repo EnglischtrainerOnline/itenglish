@@ -136,6 +136,13 @@ function speed(){
 }
 function quiet(f){ setTimeout(function(){ if(window.requestIdleCallback) requestIdleCallback(f,{timeout:4000}); else f(); },1500); }
 if(D.readyState==="complete") quiet(speed); else window.addEventListener("load",function(){ quiet(speed); });
+/* Ein gemeinsamer Duck.ai-Tab (27.12.2026): Jeder Klick auf einen Duck.ai-Link, auf jeder Seite, öffnet denselben zweiten Tab. Nur hier geregelt, die Links selbst bleiben, wie sie sind.
+   Geht nur ohne "noopener" (sonst findet der Browser den Tab nicht wieder); referrerpolicy hält die Herkunft trotzdem geheim. Strg-/Mittelklick öffnet weiter einen eigenen Tab. */
+window.addEventListener("click",function(e){
+  var a=e.target&&e.target.closest&&e.target.closest("a"), u=a&&(a.getAttribute("href")||a.getAttribute("xlink:href"));
+  if(!u||!/^https:\/\/(www\.)?duck\.ai(?![^\/?#])/i.test(u)) return;
+  a.setAttribute("target","gw-duckai"); a.setAttribute("rel","opener"); a.setAttribute("referrerpolicy","no-referrer");
+},true);
 /* Voice editor of the owner (editor.js): only where he set it up, or with ?trainer in the address. Students never load it. */
 try{ if(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault")){ var ed=D.createElement("script"); ed.src=BASE+"editor.js"; D.head.appendChild(ed); } }catch(e){}
 })();
