@@ -21,7 +21,7 @@ Lernhilfen|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps
 Lerntipps|gateway/#lerntipps|Tipps und Strategien zum Englischlernen|tips learning strategies
 Einstufungstest|gateway/#einstufung|100 Fragen, A1 bis C2|level test placement niveau cefr assessment
 Lernpfad|gateway/#lernpfad|Checkliste von A1 bis C2|learning path checklist
-Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung fallprüfung fallprüfungen zahnarztpraxis reisebüro möbelhersteller fisi raid subnetz firewall fahrradverleih fiae sql pseudocode offene aufgaben wiederholen wiederholung heute fällig
+Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung fallprüfung fallprüfungen wiso wirtschaft sozialkunde arbeitsrecht kündigung betriebsrat tarifvertrag sozialversicherung zahnarztpraxis reisebüro möbelhersteller fisi raid subnetz firewall fahrradverleih fiae sql pseudocode offene aufgaben wiederholen wiederholung heute fällig
 Tests|gateway/#tests|Tests und Quiz zu deinen Themen, online oder zum Drucken|test quiz generator fragen multiple choice test-generator
 Arbeitsblätter|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammatik|worksheet übungsblatt word pdf arbeitsblatt-generator
 Mindmaps|gateway/#mindmap|Interaktive Mindmap zu deinem Thema|mind map markmap mindmap-generator
