@@ -2,8 +2,9 @@
 """Baut suche.json für die Gateway-Suche (suche.js) aus den vorhandenen Daten.
 Aufruf: python3 tools/build_search.py   |   --check meldet nur, ob die Datei veraltet ist (tools/check_site.py)
 Neue Gateway-Seite: eine Zeile in PAGES (Titel | Adresse | Beschreibung | weitere Suchwörter).
+Themen A–Z (Auswahl unter dem leeren Suchfeld): tools/search_topics.txt; --topics zeigt Themen, die dort kein Begriff abdeckt.
 Fachbegriffe und Themen-Stichwörter lädt suche.js direkt aus gateway/lexicon.json und gateway/kw.json."""
-import html, json, re, sys, glob, pathlib, runpy, io, contextlib
+import html, json, re, sys, glob, pathlib, runpy, io, contextlib, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 read = lambda p: (ROOT/p).read_text(encoding="utf-8"); load = lambda p: json.loads(read(p))
 PAGES = """Startseite||Einstieg in das Gateway|home cover
@@ -101,7 +102,19 @@ for c in load("gateway/lerntools.json")["tools"]:
     for l in c["links"]: add("w", l[0], c["name"], l[1], l[2] if len(l) > 2 else "")
 bad = [x for x in I if len(x[1]) > 220 or "\n" in x[1]]
 assert not bad, bad[:2]
-new = '{"i":[\n'+",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in I)+"\n]}\n"
+# Themen A–Z: jeder Begriff muss am Anfang eines Wortes in einem Thementitel stehen, damit die Auswahl sicher Themen findet
+def norm(s): return re.sub(r"[^a-z0-9+#]+", " ", "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not "\u0300" <= c <= "\u036f").replace("ß", "ss")).strip()
+def hits(w, t): return all(" "+x in t for x in norm(w).split())
+AZ = [w.strip() for l in read("tools/search_topics.txt").splitlines() if not l.startswith("#") for w in l.split(",") if w.strip()]
+TN = [(x, " "+norm(x[1])+" ") for x in I if x[0] == "t"]
+dup = sorted({w for w in AZ if AZ.count(w) > 1}); none = [w for w in AZ if not any(hits(w, t) for _, t in TN)]
+assert not dup and not none, f"search_topics.txt: doppelt {dup}, ohne Treffer im Themenpool {none}"
+AZ.sort(key=lambda w: (norm(w), w))
+if "--topics" in sys.argv:
+    for x, t in TN:
+        if not any(hits(w, t) for w in AZ): print(x[4], x[1])
+    print(len(AZ), "Begriffe"); sys.exit()
+new = '{"a":'+json.dumps(AZ, ensure_ascii=False, separators=(",", ":"))+',\n"i":[\n'+",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in I)+"\n]}\n"
 f = ROOT/"suche.json"; old = f.read_text(encoding="utf-8") if f.exists() else ""
 import collections; print(len(I), "Einträge", dict(collections.Counter(x[0] for x in I)), "veraltet" if old != new else "aktuell")
 if "--check" in sys.argv:
