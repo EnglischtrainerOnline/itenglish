@@ -3,7 +3,7 @@
 /* Fallprüfung: zusammenhängender Fall mit vier Aufgaben, 90 Minuten, 100 Punkten (Teil des Prüfungstrainers, Seite #pruefung).
    prexam.js ruft window.GWCase.create(api) auf und zeigt html() auf der Startseite; ohne diese Datei läuft der Trainer wie bisher.
    Fälle: faelle/index.json (Liste) und faelle/<id>.json. Texte sind Paare [Englisch, Deutsch]. Neuer Fall: Datei anlegen, in die Liste eintragen.
-   Aufgabenarten: text (offen; rub = Kriterien mit Punkten), num (f = Felder; a = richtige Werte, tol = Toleranz, txt = Texteingabe), sel (o = Auswahl, f[].a = Index).
+   Aufgabenarten: text (offen; rub = Kriterien mit Punkten), num (f = Felder; a = richtige Werte, tol = Toleranz, txt = Texteingabe), sel (o = Auswahl, f[].a = Index). text mit code:1 = Antwort ist Code oder SQL (Codeschrift, keine Sprachprüfung).
    Ablauf: work (bearbeiten) -> mark (mit Musterlösung selbst bewerten; num und sel sind vorbewertet) -> done (Ergebnis).
    Einzeln üben (R.pr=1): dieselben Aufgaben ohne Uhr, mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
    Mehrere Fälle: Auswahl auf der Startseite (cur), sobald die Liste mehr als einen Fall hat.
@@ -30,6 +30,7 @@ var CSS=""
 +X+".fp-pre{margin:0 0 12px;padding:12px 14px;background:#22241F;color:#F2F3EE;border-radius:4px;font:400 14px/1.5 var(--mono);overflow-x:auto;white-space:pre}"
 +X+".fp-list{margin:0 0 12px;padding:10px 14px 10px 32px;background:#FFF6CF;border-radius:2px;font-size:16px;box-shadow:0 2px 5px rgba(0,0,0,.18)}"
 +X+"textarea.fp-in{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #85877D;border-radius:3px;background:#fff;color:#1F3A93;font:400 17px/1.55 var(--body);resize:vertical}"
++X+"textarea.fp-in.fp-code,"+X+".fp-ans.fp-code,"+X+".fp-sol .fp-code{font:400 15px/1.55 var(--mono)}"
 +X+".fp-in:focus{outline:2px solid var(--accent);outline-offset:1px}"
 +X+".fp-f{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:6px 16px;align-items:center;padding:7px 0;font-size:16px}"
 +X+".fp-f span.fp-u{display:flex;align-items:center;gap:8px}"
@@ -44,7 +45,7 @@ var CSS=""
 +X+".fp-msg{margin:12px 0 0;font-size:15.5px;color:#B3261E}"+X+".fp-msg:empty{display:none}"
 +X+".fp-terms{columns:2;column-gap:32px;margin:0;padding:0;list-style:none;font-size:16px}"+X+".fp-terms li{break-inside:avoid;padding:4px 0}"
 +X+".fp-solo{border-top:1px solid #A9ABA1;margin-top:6px;padding-top:14px}"+X+".fp-solo h3{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-solo .fp-tabs{margin:12px 0 0}"+X+".fp-solo .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-solo .fp-tab span{font:500 14.5px/1.35 var(--body)}"+X+".fp-solo .fp-tab small{margin-top:auto}"
-+X+".fp-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:0 0 14px;padding:0;border:0}"+X+".fp-cases legend{padding:0;margin:0 0 8px;font:600 17px var(--display);color:var(--text)}"+X+".fp-cases .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-cases .fp-tab span{font:500 15.5px/1.35 var(--body)}"+X+".fp-cases .fp-tab small{margin-top:auto}"+X+".fp-tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"+X+".fp-tab[aria-pressed=true] small{color:#fff}"
++X+".fp-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;margin:0 0 14px;padding:0;border:0}"+X+".fp-cases legend{padding:0;margin:0 0 8px;font:600 17px var(--display);color:var(--text)}"+X+".fp-cases .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-cases .fp-tab span{font:500 15.5px/1.35 var(--body)}"+X+".fp-cases .fp-tab small{margin-top:auto}"+X+".fp-tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"+X+".fp-tab[aria-pressed=true] small{color:#fff}"
 +X+".fp-tip{margin-top:10px}"+X+".fp-tip p{margin:0 0 8px;padding:9px 14px;background:#FFF6CF;border-radius:2px;font-size:16px}"
 +X+".fp-duck{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}"+X+".fp-duck small{font-size:14px;color:var(--muted)}"
 +"@media (max-width:640px){"+X+".fp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}"+X+".fp-body{margin-left:0}"+X+".fp-q{grid-template-columns:28px minmax(0,1fr)}"+X+".fp-q>i{grid-column:2}"+X+".fp-f,"+X+".fp-c{grid-template-columns:1fr}"+X+".fp-terms{columns:1}}";
@@ -83,7 +84,7 @@ function create(api){
   /* ---------- Antworten prüfen ---------- */
   /* 1.234,50 und 1,234.50 sind beide richtig; bei „1.234“ gelten beide Lesarten */
   function numbers(s){
-    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|hours?|Stunden?|Watt|W|VA|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
+    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|hours?|Stunden?|weeks?|Wochen?|sprints?|Watt|W|VA|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
     if(!/^[-+]?\d[\d.,]*$/.test(s)) return [];
     var d=s.lastIndexOf("."), c=s.lastIndexOf(","), out=[];
     if(d>=0&&c>=0){ var dec=d>c?".":",", th=d>c?",":"."; if(s.split(dec).length>2) return []; out.push(parseFloat(s.split(th).join("").replace(dec,"."))); }
@@ -180,7 +181,7 @@ function create(api){
   function wcText(i,s){ var n=(String(s||"").match(/\S+/g)||[]).length; return n+(n===1?" Wort":" Wörter")+" (Ziel: "+i.wc[0]+" bis "+i.wc[1]+")"; }
   function inputs(i){
     var a=R.a[i.id];
-    if(i.type==="text") return '<textarea class="fp-in" data-in="'+i.id+'" rows="'+(i.rows||4)+'" lang="en" spellcheck="false" aria-label="Antwort '+i.id+'">'+esc(a||"")+'</textarea>'+(i.wc?'<p class="fp-wc" data-wc="'+i.id+'">'+wcText(i,a)+'</p>':'');
+    if(i.type==="text") return '<textarea class="fp-in'+(i.code?" fp-code":"")+'" data-in="'+i.id+'" rows="'+(i.rows||4)+'" lang="en" spellcheck="false" aria-label="Antwort '+i.id+'">'+esc(a||"")+'</textarea>'+(i.wc?'<p class="fp-wc" data-wc="'+i.id+'">'+wcText(i,a)+'</p>':'');
     return i.f.map(function(f,k){ var v=a&&a[k]!=null?String(a[k]):"", c;
       if(i.type==="sel") c='<select class="fp-in" data-in="'+i.id+'" data-k="'+k+'"><option value="">Bitte wählen</option>'+i.o.map(function(o,j){ return '<option value="'+j+'"'+(v===String(j)?" selected":"")+'>'+esc(optText(o))+'</option>'; }).join("")+'</select>';
       else c='<input class="fp-in" data-in="'+i.id+'" data-k="'+k+'" inputmode="'+(f.txt?"text":"decimal")+'" autocomplete="off" value="'+esc(v)+'">'+(f.u?'<span>'+esc(optText(f.u))+'</span>':'');
@@ -199,8 +200,8 @@ function create(api){
   function wanted(i,k){ var f=i.f[k]; return i.type==="sel"?optText(i.o[f.a]):f.txt?f.a[0]:thou(f.a[0])+(f.u?" "+optText(f.u):""); }
   function review(i){
     var lock=R.ph==="done", h="";
-    if(i.type==="text") h+=filled(i)?'<div class="fp-ans">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>'; if(i.type==="text"&&filled(i)) h+=duck(i);
-    h+='<div class="fp-sol"><b>'+(i.type==="text"?"Musterlösung":"Lösungsweg")+'</b><div>'+both(i.sol)+'</div></div>';
+    if(i.type==="text") h+=filled(i)?'<div class="fp-ans'+(i.code?" fp-code":"")+'">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>'; if(i.type==="text"&&filled(i)&&!i.code) h+=duck(i);
+    h+='<div class="fp-sol"><b>'+(i.type==="text"?"Musterlösung":"Lösungsweg")+'</b><div'+(i.code?' class="fp-code"':"")+'>'+both(i.sol)+'</div></div>';
     crits(i).forEach(function(c,k){ var m=R.m[i.id][k], steps=c.s||(c.p>=1?[0,c.p/2,c.p]:[0,c.p]), g=i.type==="text"?"":given(i,k);
       h+='<div class="fp-c'+(m==null&&msg?" fp-miss":"")+'"><div>'+both(c.t||c.l)+(i.type==="text"?"":'<small>Deine Antwort: <b>'+esc(g||"keine")+'</b> · Richtig: <b>'+esc(wanted(i,k))+'</b></small>')+'</div>'
        +(lock?'<b>'+pt(m||0)+' von '+c.p+'</b>':'<div class="fp-pts" role="group" aria-label="Punkte">'+steps.map(function(s){ return '<button type="button" data-mk="'+i.id+'" data-k="'+k+'" data-p="'+s+'" aria-pressed="'+(m===s?"true":"false")+'">'+pt(s)+'</button>'; }).join("")+'</div>')+'</div>'; });
