@@ -31,7 +31,7 @@ E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email
 Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
 Tech News|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette
 Live-Captioner|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions
-Text-Vorleser|gateway/#vorleser|Texte einfügen, hochladen oder verlinken und anhören|vorlesen vorleser hören hörtraining hörverstehen listening read aloud text to speech tts audio aussprache
+Text-Vorleser|gateway/#vorleser|Texte einfügen, hochladen oder verlinken und anhören|vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache
 Kurse|kurse/|Fertige Kurse zum Durcharbeiten|courses lektionen
 Grammatik|gateway/#grammar|Alle Grammatikthemen mit Übungen und Videos|grammar
 Tense Trainer|gateway/#tensetrainer|Spiel zu allen Zeitformen und zum Passiv|tenses zeiten zeitformen passive passiv

@@ -3,6 +3,7 @@
    Links: Wikipedia über die eigene Schnittstelle, Google Docs als Textexport, alle anderen Seiten über Jina Reader (r.jina.ai). Nichts wird vor dem Klick gesendet.
    Stimme: speechSynthesis des Browsers, Satz für Satz (lange Sätze in Stücken, sonst bricht Chrome nach etwa 15 s ab).
    Pause = abbrechen und den Satz später neu beginnen, weil pause() auf Android nicht funktioniert.
+   Sprache: jeder Satz ist Englisch oder Deutsch (langOf, clear), oder der Nutzer legt eine Sprache fest (set.l). Je Sprache eine eigene Stimme (set.v, set.vd), nach Varianten gruppiert (VAR).
    Einstellungen in vlSet1, die letzten Texte mit Lesestelle in vlTexts1 (nur im Browser). */
 (function(){
 "use strict";
@@ -18,12 +19,13 @@ var I={play:svg("M7 4.5v15l12-7.5z",1),pause:svg("M7 5h3v14H7zM14 5h3v14h-3z",1)
 var DEMO=[
 ["A2 · A call to the help desk","A2","Lena works at the IT help desk of a small company. It is Monday morning, and the phone is ringing.\n\nThe caller is Mr. Braun from the sales team. He cannot print his documents. The printer is on, but nothing happens.\n\nLena asks a few simple questions. Is there paper in the printer? Is the network cable connected? Mr. Braun looks behind the printer. The cable is on the floor!\n\nHe plugs it in again and waits for one minute. Then the printer starts to work. Mr. Braun is happy and says thank you.\n\nLena writes a short note in the ticket system. Then she closes the ticket and gets a cup of coffee."],
 ["B1 · Why backups matter","B1","Every company depends on its data. Customer records, invoices and project files are stored on servers, and people need them every day. But what happens if a hard drive fails or if malware encrypts the files?\n\nA good backup strategy answers this question. Many administrators follow the 3-2-1 rule. They keep three copies of their data on two different types of storage, and one of the copies is kept in another place. If there is a fire in the office, the data is still safe.\n\nHowever, making backups is only half of the job. A backup is only useful if it can be restored. That is why professionals test their backups regularly. They restore a few files, check them carefully and write down how long it took.\n\nIt may sound boring, but on a bad day, a tested backup can save a whole company."],
-["B2 · Trust nobody, check everything","B2","For many years, company networks were protected like castles. A strong firewall kept attackers outside, and everyone inside the walls was trusted. This model worked reasonably well as long as people used company computers in company buildings.\n\nToday, the situation is different. Employees work from home, applications run in the cloud, and data is accessed from laptops, tablets and phones. As a result, there is no longer a clear border between inside and outside.\n\nThis is where the zero trust approach comes in. Its basic idea is simple: no user and no device is trusted automatically, no matter where the request comes from. Every access has to be verified, and users only receive the permissions they actually need for their work.\n\nIntroducing zero trust is not a matter of buying a single product. It requires careful planning, strong authentication and, above all, a good overview of all systems. Although this takes time, it limits the damage considerably if an attacker manages to steal a password."]
+["B2 · Trust nobody, check everything","B2","For many years, company networks were protected like castles. A strong firewall kept attackers outside, and everyone inside the walls was trusted. This model worked reasonably well as long as people used company computers in company buildings.\n\nToday, the situation is different. Employees work from home, applications run in the cloud, and data is accessed from laptops, tablets and phones. As a result, there is no longer a clear border between inside and outside.\n\nThis is where the zero trust approach comes in. Its basic idea is simple: no user and no device is trusted automatically, no matter where the request comes from. Every access has to be verified, and users only receive the permissions they actually need for their work.\n\nIntroducing zero trust is not a matter of buying a single product. It requires careful planning, strong authentication and, above all, a good overview of all systems. Although this takes time, it limits the damage considerably if an attacker manages to steal a password."],
+["Deutsch · Warum Updates wichtig sind","","Fast jedes Programm bekommt regelmäßig Updates. Viele Menschen klicken die Meldung einfach weg, weil sie gerade keine Zeit haben. Das kann gefährlich sein.\n\nEin Update bringt nicht nur neue Funktionen. Oft schließt es eine Sicherheitslücke, die Angreifer schon kennen. Wer zu lange wartet, macht es ihnen leicht.\n\nIn Unternehmen kümmert sich meistens die IT-Abteilung darum. Sie testet ein Update zuerst auf wenigen Rechnern und verteilt es danach an alle. So fällt ein Fehler auf, bevor er die ganze Firma betrifft."]
 ];
 
 /* ---------- Einstellungen und gespeicherte Texte ---------- */
-var set={m:"lesen",r:1,w:1,f:22,v:"",vd:""};
-try{ var q=JSON.parse(localStorage.getItem(KS)||"{}"); if(/^(lesen|hoeren|sprechen)$/.test(q.m)) set.m=q.m; if(q.r>=.5&&q.r<=1.5) set.r=+q.r; if(q.w>=1&&q.w<=3) set.w=Math.round(q.w); if(q.f>=16&&q.f<=44) set.f=+q.f; if(typeof q.v==="string") set.v=q.v; if(typeof q.vd==="string") set.vd=q.vd; }catch(e){}
+var set={m:"lesen",r:1,w:1,f:22,l:"auto",v:"",vd:""};
+try{ var q=JSON.parse(localStorage.getItem(KS)||"{}"); if(/^(lesen|hoeren|sprechen)$/.test(q.m)) set.m=q.m; if(q.r>=.5&&q.r<=1.5) set.r=+q.r; if(q.w>=1&&q.w<=3) set.w=Math.round(q.w); if(q.f>=16&&q.f<=44) set.f=+q.f; if(/^(en|de)$/.test(q.l)) set.l=q.l; if(typeof q.v==="string") set.v=q.v; if(typeof q.vd==="string") set.vd=q.vd; }catch(e){}
 function save(){ try{ localStorage.setItem(KS,JSON.stringify(set)); }catch(e){} }
 var texts=[]; try{ texts=(JSON.parse(localStorage.getItem(KT)||"[]")||[]).filter(function(t){ return t&&typeof t.x==="string"&&t.x; }); }catch(e){ texts=[]; }
 function store(){ for(;;){ try{ localStorage.setItem(KT,JSON.stringify(texts)); return; }catch(e){ if(texts.length<2) return; texts.pop(); } } }
@@ -43,17 +45,22 @@ function paras(s){
     var low=/^[a-zäöüß,;)]/.test(l),join=cur&&!BUL.test(raw)&&!END.test(cur)&&(low||(!gap&&len>45)); if(!join&&cur&&!gap&&len>60&&END.test(cur)&&!BUL.test(raw)&&l.length>25) join=true;
     if(join) cur+=" "+l; else { if(cur) out.push(cur); cur=l; } len=l.length; gap=false; });
   if(cur) out.push(cur); return out; }
-var ABB=/(?:^|[\s("„])(?:Mr|Mrs|Ms|Dr|Prof|Inc|Ltd|Co|Corp|vs|etc|approx|No|Nr|Fig|Abb|St|Jr|Sr|e\.g|i\.e|z\.\s?B|d\.\s?h|u\.\s?a|bzw|ca|ggf|usw|inkl|[A-Z])\.$/;
+var ABB=/(?:^|[\s("„])(?:Mr|Mrs|Ms|Dr|Prof|Inc|Ltd|Co|Corp|vs|etc|approx|No|Nr|Fig|Abb|St|Jr|Sr|e\.g|i\.e|z\.\s?B|d\.\s?h|u\.\s?a|bzw|ca|ggf|usw|inkl|exkl|bzgl|evtl|max|min|Tel|Std|Str|Mio|Mrd|z\.B|d\.h|u\.a|[zduios]|[A-Z])\.$/;
 function sents(p,lang){ var a=[];
   if(window.Intl&&Intl.Segmenter){ var it=new Intl.Segmenter(lang,{granularity:"sentence"}).segment(p)[Symbol.iterator](),n; while(!(n=it.next()).done) a.push(n.value.segment); }
   else a=p.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*\s*|$)|[.!?…]+\s*/g)||[p];
-  var out=[]; a.forEach(function(x){ var l=out.length-1; if(l>=0&&(ABB.test(out[l].trim())||/^\s*\d{1,3}[.)]\s*$/.test(out[l])||!/[\wÀ-ž]/.test(x))) out[l]+=x; else out.push(x); });
+  var out=[]; a.forEach(function(x){ var l=out.length-1; if(l>=0&&(ABB.test(out[l].trim())||/^\s*\d{1,3}[.)]\s*$/.test(out[l])||(lang==="de"&&/(?:^|\s)\d{1,2}\.\s*$/.test(out[l]))||!/[\wÀ-ž]/.test(x))) out[l]+=x; else out.push(x); });
   return out.filter(function(x){ return x.trim(); }); }
 /* Für die Stimme: gleiche Länge wie der sichtbare Text, damit die Wortmarkierung stimmt */
 function voiceText(s){ return s.replace(/(?:https?:\/\/|www\.)[^\s)\]]+/g,function(u){ var e=/[.,;:!?]$/.test(u)?u.slice(-1):""; return ("link"+e+Array(u.length).join(" ")).slice(0,u.length); }).replace(/[•·●▪*_#|<>=~^]/g," "); }
 function chunks(s){ var out=[],i=0,L=210; while(s.length-i>L){ var c=s.slice(i,i+L),k=Math.max(c.lastIndexOf(", "),c.lastIndexOf("; "),c.lastIndexOf(": "),c.lastIndexOf(" – ")); if(k<70) k=c.lastIndexOf(" "); if(k<20) k=L-1; out.push([i,s.slice(i,i+k+1)]); i+=k+1; } if(s.slice(i).trim()) out.push([i,s.slice(i)]); return out; }
-function langOf(s){ s=" "+s.slice(0,6000).toLowerCase().replace(/[^a-zäöüß]+/g," ")+" "; function c(w){ return w.split(" ").reduce(function(n,x){ return n+s.split(" "+x+" ").length-1; },0); }
-  return c("der die das und ist nicht ein eine mit für auf den von werden wird sind")>c("the and is of to in that for are with it this was be on")?"de":"en"; }
+/* Punkte für Deutsch minus Punkte für Englisch. Wörter, die es in beiden Sprachen gibt (die, was, in, so, will), zählen nicht. */
+var WD=" der das den dem des und ist nicht ein eine einen einem einer mit für auf von vom zum zur im wird werden wurde sind sich auch oder aber wenn dass wie bei nach aus über ich du er sie wir ihr es kann muss haben haben habe wer wo warum noch nur sehr mehr als durch kein keine diese dieser dieses bitte danke guten tag heute ",
+ WE=" the and is are of to that for with it this these those be been have has had on at from by not or but if when which who what why how you your he she we they his her their there can could should would do does did a an as its please thank thanks hello today my i ";
+function score(s){ var n=0; s.toLowerCase().replace(/[a-zäöüß]+/g,function(w){ if(WD.indexOf(" "+w+" ")>=0||/[äöüß]/.test(w)) n++; else if(WE.indexOf(" "+w+" ")>=0) n--; }); return n; }
+function langOf(s){ return score(s.slice(0,6000))>0?"de":"en"; }
+/* Sprache eines Satzes oder Absatzes; ist sie nicht eindeutig, gilt die Sprache der Umgebung */
+function clear(s,near){ var n=score(s); return n>1||(n===1&&words(s)<8)?"de":n<-1||(n===-1&&words(s)<8)?"en":near; }
 function words(s){ return (s.match(/[\wÀ-ž'’-]+/g)||[]).length; }
 
 /* ---------- Oberfläche ---------- */
@@ -82,22 +89,22 @@ var st=document.createElement("style"); st.textContent=
 document.head.appendChild(st);
 
 root.innerHTML=
-'<div class="vl-c vl-src"><h2>Welchen Text möchtest du hören?</h2><p class="vl-mut">Am besten einen englischen Text. Deutsche Texte gehen auch.</p>'+
+'<div class="vl-c vl-src"><h2>Welchen Text möchtest du hören?</h2><p class="vl-mut">Englisch oder Deutsch, auch gemischt. Der Vorleser erkennt die Sprache.</p>'+
 '<div class="vl-tabs" role="tablist" aria-label="Quelle des Texts">'+[["paste","Einfügen"],["file","Hochladen"],["link","Link"]].map(function(t,i){ return '<button type="button" role="tab" id="vlT-'+t[0]+'" aria-controls="vlP-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+!i+'" tabindex="'+(i?-1:0)+'">'+t[1]+'</button>'; }).join("")+'</div>'+
 '<div class="vl-pane" role="tabpanel" id="vlP-paste" aria-labelledby="vlT-paste"><textarea class="vl-in" id="vlText" aria-label="Text zum Vorlesen" placeholder="Kopiere einen Text und füge ihn hier ein …" spellcheck="false"></textarea><div class="vl-row"><button type="button" class="vl-b vl-go" data-a="use">'+I.play+'Text vorlesen</button><button type="button" class="vl-b" data-a="clear">Feld leeren</button></div></div>'+
 '<div class="vl-pane" role="tabpanel" id="vlP-file" aria-labelledby="vlT-file" hidden><div class="vl-drop"><button type="button" class="vl-b vl-go" data-a="pick">Datei wählen</button><p class="vl-mut">oder hierher ziehen: PDF, Word (.docx) oder Textdatei (.txt, .md)</p></div><input type="file" id="vlFile" accept=".pdf,.docx,.txt,.md" aria-label="Datei wählen" hidden><p class="vl-mut">Die Datei wird nur in deinem Browser gelesen und nicht hochgeladen.</p></div>'+
 '<form class="vl-pane" role="tabpanel" id="vlP-link" aria-labelledby="vlT-link" hidden novalidate><div class="vl-lk"><input class="vl-in" id="vlUrl" type="url" inputmode="url" autocomplete="off" aria-label="Link zum Text" placeholder="https://…"><button type="submit" class="vl-b vl-go">Text holen</button></div><p class="vl-mut">Für öffentliche Webseiten, Wikipedia-Artikel, freigegebene Google Docs und PDF-Links. Webseiten holt der Dienst Jina Reader. Er bekommt dafür den Link, also bitte keine privaten Links verwenden.</p></form>'+
 '<p class="vl-msg" id="vlMsg" role="status"></p>'+
 '<div class="vl-sub" id="vlLast"></div>'+
-'<div class="vl-sub"><h3>Beispieltexte</h3><ul class="vl-list">'+DEMO.map(function(d,i){ return '<li><button type="button" class="vl-b" data-demo="'+i+'"><b lang="en">'+esc(d[0])+'</b><small>ca. '+Math.max(1,Math.round(words(d[2])/150))+' Min.</small></button></li>'; }).join("")+'</ul></div></div>'+
+'<div class="vl-sub"><h3>Beispieltexte</h3><ul class="vl-list">'+DEMO.map(function(d,i){ return '<li><button type="button" class="vl-b" data-demo="'+i+'"><b lang="'+(d[1]?"en":"de")+'">'+esc(d[0])+'</b><small>ca. '+Math.max(1,Math.round(words(d[2])/150))+' Min.</small></button></li>'; }).join("")+'</ul></div></div>'+
 '<div class="vl-c vl-rd" hidden><div class="vl-hd"><div><h2 id="vlTitle" tabindex="-1"></h2><p class="vl-mut" id="vlMeta"></p></div><div class="vl-row"><button type="button" class="vl-b vl-ed" data-a="edit">Bearbeiten</button><button type="button" class="vl-b vl-ed" data-a="new">Anderer Text</button><button type="button" class="vl-b" data-a="full" id="vlFull"></button></div></div>'+
 '<div class="vl-seg" role="group" aria-label="Übungsart"><button type="button" data-m="hoeren">Nur hören</button><button type="button" data-m="lesen">Mitlesen</button><button type="button" data-m="sprechen">Nachsprechen</button></div>'+
 '<div class="vl-tx" id="vlTx" tabindex="0" role="region" aria-label="Text"></div>'+
 '<div class="vl-ctl"><input type="range" class="vl-pg" id="vlPg" min="0" value="0" step="1" aria-label="Stelle im Text"><div class="vl-inf"><span id="vlPos"></span><span id="vlLeft"></span></div>'+
 '<div class="vl-tr"><button type="button" class="vl-b vl-i" data-a="prev" aria-label="Voriger Satz" title="Voriger Satz (Pfeil links)">'+I.prev+'</button><button type="button" class="vl-b vl-i" data-a="again" aria-label="Satz noch einmal hören" title="Satz noch einmal hören (R)">'+I.again+'</button><button type="button" class="vl-b vl-go" data-a="toggle" id="vlPlay"></button><button type="button" class="vl-b vl-i" data-a="next" aria-label="Nächster Satz" title="Nächster Satz (Pfeil rechts)">'+I.next+'</button><button type="button" class="vl-b" data-a="show" id="vlShow">Satz zeigen</button></div></div>'+
-'<div class="vl-op"><label class="vl-f vl-vo"><span>Stimme</span><select id="vlVoice"></select></label><label class="vl-f"><span>Tempo: <output id="vlRo"></output></span><input type="range" id="vlRate" min="0.5" max="1.5" step="0.05"></label><label class="vl-f"><span>Jeden Satz</span><select id="vlRep"><option value="1">1-mal vorlesen</option><option value="2">2-mal vorlesen</option><option value="3">3-mal vorlesen</option></select></label><div class="vl-f" role="group" aria-label="Schriftgröße"><span>Schriftgröße</span><div class="vl-st"><button type="button" class="vl-b" data-a="fless" aria-label="Schrift kleiner">A−</button><button type="button" class="vl-b" data-a="fmore" aria-label="Schrift größer">A+</button></div></div></div>'+
+'<div class="vl-op"><label class="vl-f"><span>Sprache</span><select id="vlLang"><option value="auto">Automatisch erkennen</option><option value="en">Alles auf Englisch</option><option value="de">Alles auf Deutsch</option></select></label><label class="vl-f vl-vo"><span>Englische Stimme</span><select id="vlVen" data-v="en"></select></label><label class="vl-f vl-vo"><span>Deutsche Stimme</span><select id="vlVde" data-v="de"></select></label><label class="vl-f"><span>Tempo: <output id="vlRo"></output></span><input type="range" id="vlRate" min="0.5" max="1.5" step="0.05"></label><label class="vl-f"><span>Jeden Satz</span><select id="vlRep"><option value="1">1-mal vorlesen</option><option value="2">2-mal vorlesen</option><option value="3">3-mal vorlesen</option></select></label><div class="vl-f" role="group" aria-label="Schriftgröße"><span>Schriftgröße</span><div class="vl-st"><button type="button" class="vl-b" data-a="fless" aria-label="Schrift kleiner">A−</button><button type="button" class="vl-b" data-a="fmore" aria-label="Schrift größer">A+</button></div></div></div>'+
 '<p class="vl-mut vl-note" id="vlNote"></p></div>';
-var src=$(".vl-src"),rd=$(".vl-rd"),ta=$("#vlText"),fi=$("#vlFile"),url=$("#vlUrl"),msg=$("#vlMsg"),tx=$("#vlTx"),pg=$("#vlPg"),vs=$("#vlVoice"),drop=$(".vl-drop"),pos=$("#vlPos"),left=$("#vlLeft");
+var src=$(".vl-src"),rd=$(".vl-rd"),ta=$("#vlText"),fi=$("#vlFile"),url=$("#vlUrl"),msg=$("#vlMsg"),tx=$("#vlTx"),pg=$("#vlPg"),drop=$(".vl-drop"),pos=$("#vlPos"),left=$("#vlLeft");
 function say(t,err){ msg.textContent=t||""; msg.classList.toggle("err",!!err); }
 
 /* ---------- Quellen ---------- */
@@ -112,7 +119,7 @@ function open(x,title,at,old){
   doc.l=langOf(x); Object.defineProperty(doc,"l",{enumerable:false}); editing=null; build(); say("");
   src.hidden=true; rd.hidden=false; $("#vlTitle").textContent=doc.t; $("#vlTitle").lang=doc.l; var n=words(x);
   $("#vlMeta").textContent=n.toLocaleString("de-DE")+(n===1?" Wort":" Wörter")+(cut?" · Der Text war sehr lang. Er wurde nach etwa 200.000 Zeichen gekürzt.":""); fillVoices(); draw(); try{ $("#vlTitle").focus({preventScroll:true}); }catch(e){} root.scrollIntoView({block:"start"}); return true; }
-function build(){ S=[]; var h=""; paras(doc.x).forEach(function(p){ h+="<p>"; sents(p,doc.l).forEach(function(s){ h+='<span class="vl-s" data-i="'+S.length+'">'+esc(s)+"</span>"; S.push({s:s,w:words(s)}); }); h+="</p>"; }); tx.innerHTML=h; tx.lang=doc.l; tx.scrollTop=0; var nodes=tx.querySelectorAll(".vl-s"); S.forEach(function(o,i){ o.e=nodes[i]; }); if(doc.i>=S.length) doc.i=0; pg.max=Math.max(0,S.length-1); }
+function build(){ S=[]; var h=""; paras(doc.x).forEach(function(p){ var pl=clear(p,doc.l); h+="<p>"; sents(p,pl).forEach(function(s){ var l=clear(s,pl); h+='<span class="vl-s" lang="'+l+'" data-i="'+S.length+'">'+esc(s)+"</span>"; S.push({s:s,w:words(s),l:l}); }); h+="</p>"; }); tx.innerHTML=h; tx.lang=doc.l; tx.scrollTop=0; var nodes=tx.querySelectorAll(".vl-s"); S.forEach(function(o,i){ o.e=nodes[i]; }); if(doc.i>=S.length) doc.i=0; pg.max=Math.max(0,S.length-1); }
 function back(){ stop(); full(false); rd.hidden=true; src.hidden=false; last(); say(""); root.scrollIntoView({block:"start"}); }
 function last(){ $("#vlLast").innerHTML=texts.length?'<h3>Zuletzt gehört</h3><ul class="vl-list">'+texts.map(function(t,i){ return '<li><button type="button" class="vl-b" data-last="'+i+'"><b>'+esc(t.t)+'</b><small>'+(t.i?"weiter ab Satz "+(t.i+1):"von Anfang an")+'</small></button><button type="button" class="vl-b" data-del="'+i+'" aria-label="Aus der Liste löschen: '+esc(t.t)+'" title="Aus der Liste löschen">'+I.x+'</button></li>'; }).join("")+'</ul>':""; $("#vlLast").hidden=!texts.length; }
 
@@ -144,13 +151,25 @@ function link(){ var v=url.value.trim(),u; if(v&&!/^[a-z][a-z0-9+.-]*:/i.test(v)
 
 /* ---------- Stimmen ---------- */
 var V=[],bad={};
-function region(l){ l=l.replace("_","-"); var m={"en-US":"Englisch (USA)","en-GB":"Englisch (Großbritannien)","en-AU":"Englisch (Australien)","en-CA":"Englisch (Kanada)","en-IE":"Englisch (Irland)","en-IN":"Englisch (Indien)","en-NZ":"Englisch (Neuseeland)","en-ZA":"Englisch (Südafrika)","de-DE":"Deutsch","de-AT":"Deutsch (Österreich)","de-CH":"Deutsch (Schweiz)"}; return m[l]||(/^de/i.test(l)?"Deutsch":"Englisch (weitere)"); }
-function rank(v){ var l=v.lang.replace("_","-"); return (/^(en-US|de-DE)$/i.test(l)?0:/^en-GB$/i.test(l)?10:20)+(/natural|premium|enhanced/i.test(v.name)?0:/google/i.test(v.name)?1:/samantha|aria|jenny|guy|daniel|anna/i.test(v.name)?2:/eloquence|compact|espeak/i.test(v.name)?6:4); }
-function list(){ var l=doc?doc.l:"en"; return V.filter(function(v){ return v.lang.slice(0,2).toLowerCase()===l; }).sort(function(a,b){ return rank(a)-rank(b); }); }
-function chosen(){ var a=list(),k=doc&&doc.l==="de"?set.vd:set.v; return a.filter(function(v){ return v.voiceURI===k&&!bad[k]; })[0]||a.filter(function(v){ return !bad[v.voiceURI]; })[0]||null; }
-function fillVoices(){ if(!TTS){ note(); return; } try{ V=SS.getVoices()||[]; }catch(e){ V=[]; } if(!doc) return; var g={},o=[]; list().forEach(function(v){ var r=region(v.lang); if(!g[r]){ g[r]=""; o.push(r); } g[r]+='<option value="'+esc(v.voiceURI)+'">'+esc(v.name.replace(/^Microsoft\s+/,"").replace(/\s+-\s+.*$/,""))+(v.localService?"":" (online)")+"</option>"; });
-  vs.innerHTML=o.length?o.map(function(r){ return '<optgroup label="'+r+'">'+g[r]+"</optgroup>"; }).join(""):'<option value="">Standardstimme</option>'; var c=chosen(); if(c) vs.value=c.voiceURI; note(); }
-function note(t){ var c=TTS&&chosen(),l=doc&&doc.l==="de"?"deutsche":"englische"; $("#vlNote").textContent=t||(!TTS?"Dieser Browser kann nicht vorlesen. Öffne die Seite in Chrome, Edge, Firefox oder Safari.":!c?"Auf diesem Gerät wurde keine "+l+" Stimme gefunden. Am einfachsten geht es mit Chrome oder Edge.":c.localService?"Die Stimme kommt von deinem Gerät. Welche Stimmen es gibt, hängt vom Gerät und vom Browser ab.":"„Online“ heißt: Der Browser sendet den Text zum Vorlesen an den Anbieter der Stimme, zum Beispiel Google oder Microsoft. Für vertrauliche Texte wähle eine Stimme ohne „online“."); }
+/* Varianten: [Name, Sprachcodes]. Die ersten stehen immer in der Liste, auch wenn der Browser dafür keine Stimme hat. */
+var VAR={en:[["USA",/^en-US/i,1],["Großbritannien",/^en-GB/i,1],["Australien",/^en-AU/i],["Kanada",/^en-CA/i],["Irland",/^en-IE/i],["Indien",/^en-IN/i],["Weitere",/^en/i]],
+ de:[["Deutschland",/^de(-DE|$)/i,1],["Österreich",/^de-AT/i,1],["Schweiz (Hochdeutsch)",/^de-CH/i,1],["Weitere",/^de/i]]};
+function code(v){ return v.lang.replace("_","-"); }
+function part(v,l){ for(var i=0;i<VAR[l].length;i++) if(VAR[l][i][1].test(code(v))) return i; return 99; }
+function rank(v,l){ return part(v,l)*10+(/natural|premium|enhanced/i.test(v.name)?0:/google/i.test(v.name)?1:/samantha|aria|jenny|guy|daniel|anna|katja|petra/i.test(v.name)?2:/eloquence|compact|espeak/i.test(v.name)?6:4); }
+function list(l){ return V.filter(function(v){ return v.lang.slice(0,2).toLowerCase()===l; }).sort(function(a,b){ return rank(a,l)-rank(b,l); }); }
+function chosen(l){ var a=list(l),k=l==="de"?set.vd:set.v; return a.filter(function(v){ return v.voiceURI===k&&!bad[k]; })[0]||a.filter(function(v){ return !bad[v.voiceURI]; })[0]||null; }
+/* Sprache eines Satzes und alle Sprachen, die gerade gebraucht werden */
+function lang(i){ return set.l==="auto"?S[i].l:set.l; }
+function used(){ if(set.l!=="auto") return [set.l]; return ["en","de"].filter(function(l){ return S.some(function(o){ return o.l===l; }); }); }
+function fillVoices(){ if(!TTS){ note(); return; } try{ V=SS.getVoices()||[]; }catch(e){ V=[]; } if(!doc) return; var u=used(); $("#vlLang").value=set.l;
+  ["en","de"].forEach(function(l){ var s=$(l==="de"?"#vlVde":"#vlVen"),a=list(l); s.parentNode.hidden=u.indexOf(l)<0;
+    s.innerHTML=(a.length?"":'<option value="">Standardstimme des Browsers</option>')+VAR[l].map(function(r,i){ var o=a.filter(function(v){ return part(v,l)===i; }); if(!o.length&&!r[2]) return "";
+      return '<optgroup label="'+r[0]+'">'+(o.length?o.map(function(v){ return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name.replace(/^Microsoft\s+/,"").replace(/\s+-\s+.*$/,"").replace(/\s+Online\s*\(Natural\)/i,""))+" · "+r[0].replace(/ \(.*/,"")+(v.localService?"":" (online)")+"</option>"; }).join(""):'<option disabled>In diesem Browser nicht vorhanden</option>')+"</optgroup>"; }).join("");
+    var c=chosen(l); s.value=c?c.voiceURI:""; }); note(); }
+function note(t){ var u=doc?used():["en"],no=u.filter(function(l){ return !TTS||!chosen(l); }),on=u.some(function(l){ var c=TTS&&chosen(l); return c&&!c.localService; }),few=TTS&&u.indexOf("de")>=0&&!V.some(function(v){ return /^de-(AT|CH)/i.test(code(v)); });
+  $("#vlNote").textContent=t||(!TTS?"Dieser Browser kann nicht vorlesen. Öffne die Seite in Chrome, Edge, Firefox oder Safari.":no.length?"Auf diesem Gerät wurde keine "+no.map(function(l){ return l==="de"?"deutsche":"englische"; }).join(" und keine ")+" Stimme gefunden. Am einfachsten geht es mit Chrome oder Edge.":
+    (few?"Stimmen aus Österreich und der Schweiz bringt zum Beispiel der Browser Microsoft Edge mit. ":"")+(on?"„Online“ heißt: Der Browser sendet den Text zum Vorlesen an den Anbieter der Stimme, zum Beispiel Google oder Microsoft. Für vertrauliche Texte wähle eine Stimme ohne „online“.":"Die Stimmen kommen von deinem Gerät. Welche es gibt, hängt vom Gerät und vom Browser ab.")); }
 if(TTS&&SS.addEventListener) SS.addEventListener("voiceschanged",fillVoices);
 
 /* ---------- Vorlesen ---------- */
@@ -162,13 +181,13 @@ function go(i){ if(!doc||!TTS) return; doc.i=Math.max(0,Math.min(S.length-1,i));
 /* nach cancel() braucht Chrome einen Moment, sonst geht die nächste Ausgabe verloren; ohne cancel() sofort, weil iOS einen direkten Klick verlangt */
 function run(){ var c=quiet(),my=tok; draw(true); if(c) wait=setTimeout(function(){ if(my===tok) one(my); },90); else one(my); }
 function one(my){ var s=voiceText(S[doc.i].s),cs=chunks(s),k=0,t0=Date.now(); if(!/[\wÀ-ž]/.test(s)) return fin(my,0);
-  (function part(){ if(my!==tok) return; if(k>=cs.length) return fin(my,Date.now()-t0); var off=cs[k][0],t=cs[k][1],u=new SpeechSynthesisUtterance(t),v=chosen(),done=false; k++;
-    u.lang=v?v.lang.replace("_","-"):doc.l==="de"?"de-DE":"en-US"; if(v) u.voice=v; u.rate=set.r;
+  (function part(){ if(my!==tok) return; if(k>=cs.length) return fin(my,Date.now()-t0); var off=cs[k][0],t=cs[k][1],u=new SpeechSynthesisUtterance(t),sl=lang(doc.i),v=chosen(sl),done=false; k++;
+    u.lang=v?v.lang.replace("_","-"):sl==="de"?"de-DE":"en-US"; if(v) u.voice=v; u.rate=set.r;
     function end(){ if(done||my!==tok) return; done=true; clearTimeout(guard); part(); }
     u.onboundary=function(e){ if(my!==tok||(e.name&&e.name!=="word")) return; var m=/^[\wÀ-ž'’.-]*[\wÀ-ž]/.exec(t.slice(e.charIndex)),n=e.charLength||(m?m[0].length:0); if(n) mark(off+e.charIndex,off+e.charIndex+n); };
     u.onend=end;
     u.onerror=function(e){ if(done||my!==tok) return; done=true; clearTimeout(guard); if(e.error==="interrupted"||e.error==="canceled"||e.error==="not-allowed"){ stop(); return; }
-      if(v&&!bad[v.voiceURI]){ bad[v.voiceURI]=1; if(chosen()){ fillVoices(); run(); return; } } bad={}; stop(); note("Die Stimme hat nicht geantwortet. Wähle eine andere Stimme oder prüfe deine Internetverbindung."); };
+      if(v&&!bad[v.voiceURI]){ bad[v.voiceURI]=1; if(chosen(sl)){ fillVoices(); run(); return; } } bad={}; stop(); note("Die Stimme hat nicht geantwortet. Wähle eine andere Stimme oder prüfe deine Internetverbindung."); };
     one.u=u;                                             /* Verweis halten, sonst verliert Chrome onend */
     guard=setTimeout(function(){ if(!done&&my===tok){ try{ SS.cancel(); }catch(e){} setTimeout(end,120); } },6000+t.length*170/set.r);
     try{ if(SS.paused) SS.resume(); SS.speak(u); }catch(e){ end(); } })(); }
@@ -219,7 +238,8 @@ fi.addEventListener("change",function(){ file(fi.files[0]); });
 ["dragleave","drop"].forEach(function(n){ drop.addEventListener(n,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
 drop.addEventListener("drop",function(e){ file(e.dataTransfer&&e.dataTransfer.files[0]); });
 pg.addEventListener("input",function(){ var i=+pg.value; if(on) stop(); shown=-1; doc.i=i; draw(true); }); pg.addEventListener("change",function(){ store(); });
-vs.addEventListener("change",function(){ set[doc.l==="de"?"vd":"v"]=vs.value; bad={}; save(); note(); restart(); });
+$("#vlLang").addEventListener("change",function(){ set.l=this.value; save(); fillVoices(); restart(); });
+["#vlVen","#vlVde"].forEach(function(q){ $(q).addEventListener("change",function(){ set[this.dataset.v==="de"?"vd":"v"]=this.value; bad={}; save(); note(); restart(); }); });
 $("#vlRate").addEventListener("input",function(){ set.r=+this.value; $("#vlRo").textContent=set.r.toLocaleString("de-DE",{minimumFractionDigits:2})+"×"; }); $("#vlRate").addEventListener("change",function(){ save(); restart(); });
 $("#vlRep").addEventListener("change",function(){ set.w=+this.value; save(); restart(); });
 function here(){ return root.offsetParent!==null||isFull; }
