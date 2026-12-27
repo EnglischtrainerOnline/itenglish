@@ -106,6 +106,12 @@ durchsagen:{w:"#FF9F43",f:"Outfit",bg:"repeating-radial-gradient(circle at 100% 
 tensetrainer:{w:"#D8A657",f:"Outfit",bg:"radial-gradient(circle,transparent 20px,var(--k) 20.5px 22px,transparent 22.5px) 0 0/92px 92px,radial-gradient(circle,var(--k) 5px,transparent 5.5px) 0 0/92px 92px",
  css:"$ .tn-card{border:1px solid var(--w2);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.25),inset 0 0 0 5px var(--w2)}$ .tn-h3{color:var(--wl)}",
  sc:function(){ return R(0,0,800,300,"w0")+glow(530,130,250,"w",.6)+gear(330,76,66,14,"w2")+gear(428,134,46,10,"w3","w1")+gear(318,196,52,12,"a3")+gear(712,86,76,16,"w2")+gear(752,214,50,12,"w3","w1")+gear(640,204,34,9,"a4")+C(544,124,102,"w1")+clock(544,124,96)+R(270,244,520,8,"w2",4)+S("M790 236l16 12-16 12z","w2")+[[330,"PAST"],[544,"PRESENT"],[738,"FUTURE"]].map(function(q,i){ return C(q[0],248,i===1?11:8,i===1?"a5":"w3")+R(q[0]-52,264,104,24,"dk",5,.75)+T(q[0],282,q[1],16,"lt","middle","mo"); }).join(""); }},
+lesetrainer:{w:"#7FD1A6",f:"Outfit",bg:"repeating-linear-gradient(0deg,transparent 0 33px,var(--k) 33px 34px)",
+ css:"$ .lr-c{border-color:var(--w2)}$ .lr-c h2{color:var(--wl)}",
+ sc:function(){ function ln(y,w,h){ return R(300,y,w,7,"sd",3,.4)+(h?R(300+h[0],y-7,h[1],20,"w3",4,.85):""); }
+  return R(0,0,800,300,"w0")+glow(520,150,280,"w",.6)+R(270,34,300,246,"pp",8)+R(270,34,300,30,"w2",8)+C(290,49,5,"dk")+C(308,49,5,"dk")+C(326,49,5,"dk")+ln(92,236)+ln(118,210,[70,72])+ln(144,240)+ln(170,190,[110,64])+ln(196,232)+ln(222,150)+ln(248,214,[20,58])
+  +R(604,62,176,48,"a3",10)+S("M604 92l-34 22 38-8z","a3")+T(692,94,"network",20,"lt","middle","mo")+R(604,136,176,48,"w2",10)+T(692,168,"= Netzwerk",20,"dk","middle","mo")+R(604,210,176,48,"a3",10)+T(692,242,"5 / 12",22,"lt","middle","mo")
+  +S("M446 196l0 58 15-13 10 23 12-5-10-23 20-2z","dk")+S("M449 203l0 44 12-10 10 22 6-3-10-22 16-2z","lt"); }},
 vorleser:{w:"#F4C95D",f:"Outfit",bg:"repeating-radial-gradient(circle at 100% 0,transparent 0 58px,var(--k) 58px 60px)",
  css:"$ .vl-c{border-color:var(--w2)}$ .vl-c h2{color:var(--wl)}",
  sc:function(){ function page(d){ return S("M0 0Q"+(d*50)+"-34 "+(d*150)+"-20V112Q"+(d*50)+" 98 0 132Z","pp")+many(6,function(i){ return L("M"+(d*18)+" "+(6+i*17)+"Q"+(d*62)+" "+(-14+i*17)+" "+(d*(i%3===2?96:132))+" "+(-6+i*17),i===2&&d>0?"sW":"sd",i===2&&d>0?7:3.5,i===2&&d>0?1:.45); }); }

@@ -98,7 +98,7 @@ else:
     for f, c in code.items():
         for g in re.findall(r"window\.([A-Z]\w+)\s*=(?!=)", c)+re.findall(r"\broot\.([A-Z]\w+)\s*=\s*out", c): owner.setdefault(g, f)
     # Diese Verbindungen werden nur auf den genannten Seiten gebraucht
-    ONLY = {("p-aufgaben.js","GWWorksheet"): [], ("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
+    ONLY = {("p-aufgaben.js","GWWorksheet"): [], ("lesetrainer.js","GWWorksheet"): [], ("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
     for p, fs in pages.items():
         if p not in PG: bad("lazy.js", f"page {p} does not exist")
         for f in fs:
