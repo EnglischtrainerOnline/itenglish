@@ -5,8 +5,9 @@
    Fälle: faelle/index.json (Liste) und faelle/<id>.json. Texte sind Paare [Englisch, Deutsch]. Neuer Fall: Datei anlegen, in die Liste eintragen.
    Aufgabenarten: text (offen; rub = Kriterien mit Punkten), num (f = Felder; a = richtige Werte, tol = Toleranz, txt = Texteingabe), sel (o = Auswahl, f[].a = Index).
    Ablauf: work (bearbeiten) -> mark (mit Musterlösung selbst bewerten; num und sel sind vorbewertet) -> done (Ergebnis).
-   Speicher: pxCase1 = ein Fall mit Antworten, Punkten und Restzeit. */
-var KEY="pxCase1", X="#xExam ";
+   Einzeln üben (R.pr=1): dieselben Aufgaben ohne Uhr, mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
+   Speicher: pxCase1 = ein Fall mit Antworten, Punkten und Restzeit, pxCase2 = einzeln geübte Aufgaben. */
+var KEY="pxCase1", KEY2="pxCase2", X="#xExam ";
 var CSS=""
 +X+".px-case{grid-column:1/-1}"+X+".px-case .px-btn{width:auto}"+X+".px-case .fp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}"
 +X+".fp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}"
@@ -38,6 +39,9 @@ var CSS=""
 +X+".fp-pts button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"
 +X+".fp-msg{margin:12px 0 0;font-size:15.5px;color:#B3261E}"+X+".fp-msg:empty{display:none}"
 +X+".fp-terms{columns:2;column-gap:32px;margin:0;padding:0;list-style:none;font-size:16px}"+X+".fp-terms li{break-inside:avoid;padding:4px 0}"
++X+".fp-solo{border-top:1px solid #A9ABA1;margin-top:6px;padding-top:14px}"+X+".fp-solo h3{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-solo .fp-tabs{margin:12px 0 0}"+X+".fp-solo .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-solo .fp-tab span{font:500 14.5px/1.35 var(--body)}"+X+".fp-solo .fp-tab small{margin-top:auto}"
++X+".fp-tip{margin-top:10px}"+X+".fp-tip p{margin:0 0 8px;padding:9px 14px;background:#FFF6CF;border-radius:2px;font-size:16px}"
++X+".fp-duck{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}"+X+".fp-duck small{font-size:14px;color:var(--muted)}"
 +"@media (max-width:640px){"+X+".fp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}"+X+".fp-body{margin-left:0}"+X+".fp-q{grid-template-columns:28px minmax(0,1fr)}"+X+".fp-q>i{grid-column:2}"+X+".fp-f,"+X+".fp-c{grid-template-columns:1fr}"+X+".fp-terms{columns:1}}";
 
 function create(api){
@@ -46,8 +50,8 @@ function create(api){
   if(!document.getElementById("fpCss")){ var st=document.createElement("style"); st.id="fpCss"; st.textContent=CSS; document.head.appendChild(st); }
 
   /* ---------- Speicher ---------- */
-  function read(){ try{ var r=JSON.parse(localStorage.getItem(KEY)||"null"); return r&&r.v===1&&r.a&&typeof r.a==="object"&&r.m&&typeof r.m==="object"&&/^(work|mark|done)$/.test(r.ph)&&LIST.some(function(c){ return c.id===r.id; })?r:null; }catch(e){ return null; } }
-  function save(){ clearTimeout(saveT); saveT=0; if(!R) return; R.ts=Date.now(); try{ localStorage.setItem(KEY,JSON.stringify(R)); }catch(e){} }
+  function read(k){ try{ var r=JSON.parse(localStorage.getItem(k||KEY)||"null"); return r&&r.v===1&&r.a&&typeof r.a==="object"&&r.m&&typeof r.m==="object"&&/^(work|mark|done)$/.test(r.ph)&&LIST.some(function(c){ return c.id===r.id; })?r:null; }catch(e){ return null; } }
+  function save(){ clearTimeout(saveT); saveT=0; if(!R) return; R.ts=Date.now(); try{ localStorage.setItem(R.pr?KEY2:KEY,JSON.stringify(R)); }catch(e){} }
   function soon(){ if(!saveT) saveT=setTimeout(save,700); }
   function drop(){ try{ localStorage.removeItem(KEY); }catch(e){} }
 
@@ -79,7 +83,10 @@ function create(api){
     return numbers(v).some(function(n){ return f.a.some(function(a){ return Math.abs(n-a)<=(f.tol||0)+1e-9; }); });
   }
   function filled(i){ var a=R.a[i.id]; return i.type==="text"?!!String(a||"").trim():(Array.isArray(a)&&a.some(function(x){ return String(x==null?"":x).trim()!==""; })); }
-  function preMark(){ items().forEach(function(o){ var i=o.i, a=R.a[i.id];
+  function phase(k){ return R.pr?R.tp[k]:R.ph; }
+  function setPh(p){ R.ph=p; if(R.pr) R.tp[R.t]=p; }
+  function go(k){ R.t=k; if(R.pr) R.ph=R.tp[k]; ask=false; msg=""; }
+  function preMark(){ items().forEach(function(o){ if(R.pr&&o.k!==R.t) return; var i=o.i, a=R.a[i.id];
     R.m[i.id]=crits(i).map(function(f,k){ if(i.type==="text") return filled(i)?null:0; return right(i,f,a&&a[k])?f.p:0; }); }); }
   function sum(i){ return (R.m[i.id]||[]).reduce(function(s,x){ return s+(+x||0); },0); }
   function taskSum(k){ return C.tasks[k].items.reduce(function(s,i){ return s+sum(i); },0); }
@@ -95,7 +102,13 @@ function create(api){
     else if(r&&r.ph==="mark") h+=btn("fpResume","Bewertung fortsetzen",1);
     else h+=btn("fpStart",r?"Fall neu starten":"Fallprüfung starten",1)+(r?btn("fpResume","Letztes Ergebnis ansehen"):"");
     if(r&&r.ph!=="done") h+=btn("fpDrop",dropAsk?"Wirklich alle Antworten löschen?":"Verwerfen");
-    return h+'</div></div>';
+    h+='</div>';
+    if(Array.isArray(c.tasks)){ var q=read(KEY2); if(q&&(!q.pr||q.id!==c.id||!Array.isArray(q.tp))) q=null;
+      h+='<div class="fp-solo"><h3>Einzeln üben, ohne Zeitlimit</h3><p>Nimm dir eine Aufgabe vor, etwa 25 Minuten. Du bekommst Tipps, wenn du nicht weiterkommst, und siehst die Lösung direkt danach.</p><div class="fp-tabs">'+c.tasks.map(function(t,k){ var pre=String(k+1), s="Noch nicht geübt", n=0;
+        if(q){ if(q.tp[k]==="done"){ Object.keys(q.m).forEach(function(x){ if(x.charAt(0)===pre&&Array.isArray(q.m[x])) q.m[x].forEach(function(y){ n+=+y||0; }); }); s=pt(n)+" von 25 Punkten"; }
+          else if(q.tp[k]==="mark") s="Bewertung offen"; else if(Object.keys(q.a).some(function(x){ return x.charAt(0)===pre; })) s="Angefangen"; }
+        return '<button type="button" class="fp-tab" data-fpp="'+k+'">Aufgabe '+pre+'<span lang="en">'+esc(t[0])+'</span><small>'+s+'</small></button>'; }).join("")+'</div></div>'; }
+    return h+'</div>';
   }
   function btn(a,t,go,dis){ return '<button type="button" class="px-btn'+(go?" px-go":"")+'" data-fp="'+a+'"'+(dis?" disabled":"")+'>'+esc(t)+'</button>'; }
 
@@ -106,6 +119,13 @@ function create(api){
   }
   function start(){ var id=LIST[0].id; open(id,function(){ R={v:1,id:id,ph:"work",t:0,de:0,left:C.min*60,total:C.min*60,a:{},m:{},ts:0}; save(); paint(); clock(); api.toTop(); }); }
   function resume(){ var r=read(); if(!r){ api.home(); return; } open(r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); R.left=Math.max(1,+R.left||1); paint(); if(R.ph==="work") clock(); api.toTop(); }); }
+  /* einzelne Aufgabe ohne Zeitlimit */
+  function practice(k){ var id=LIST[0].id; open(id,function(){ var r=read(KEY2);
+    R=r&&r.id===id&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,pr:1,ph:"work",tp:[],t:0,de:0,left:0,total:0,a:{},m:{},h:{},ts:0};
+    if(!R.h||typeof R.h!=="object") R.h={};
+    C.tasks.forEach(function(t,j){ if(!/^(work|mark|done)$/.test(R.tp[j])||(R.tp[j]!=="work"&&t.items.some(function(i){ return !Array.isArray(R.m[i.id])||R.m[i.id].length!==crits(i).length; }))) R.tp[j]="work"; });
+    go(k); save(); paint(); api.toTop(); }); }
+  function again(){ C.tasks[R.t].items.forEach(function(i){ delete R.a[i.id]; delete R.m[i.id]; delete R.h[i.id]; }); setPh("work"); save(); paint(); api.toTop(); }
   function clock(){ clearInterval(tmr); tmr=setInterval(function(){
     if(!R||R.ph!=="work") return stop(); R.left--;
     var c=stage.querySelector("#pxClock"); if(c){ c.textContent=api.mmss(R.left); c.classList.toggle("px-low",R.left<=300); }
@@ -113,7 +133,7 @@ function create(api){
   },1000); }
   function stop(){ clearInterval(tmr); tmr=0; }
   function leave(){ if(!R) return; stop(); save(); R=null; C=null; }
-  function handIn(late){ stop(); R.ph="mark"; R.late=late?1:0; R.t=0; ask=false; preMark(); save(); paint(); api.toTop(); }
+  function handIn(late){ stop(); setPh("mark"); R.late=late?1:0; if(!R.pr) R.t=0; ask=false; preMark(); save(); paint(); api.toTop(); }
 
   /* ---------- Zeichnen ---------- */
   function material(m){
@@ -124,11 +144,12 @@ function create(api){
   }
   function head(tag,right){
     return '<div class="px-top"><span class="px-badge px-tag">'+tag+'</span>'+(right||"")+'<div class="px-tools"><button type="button" class="px-btn" data-fp="fpDe" aria-pressed="'+(R.de?"true":"false")+'">'+(R.de?"Deutsch ausblenden":"Deutsch einblenden")+'</button>'+api.fullBtn()
-      +(R.ph==="work"?'<button type="button" class="px-btn px-warn" data-fp="fpAsk">Prüfung abgeben</button>':"")+'</div></div>';
+      +(R.ph==="work"&&!R.pr?'<button type="button" class="px-btn px-warn" data-fp="fpAsk">Prüfung abgeben</button>':"")+'</div></div>';
   }
   function tabInfo(k){ var t=C.tasks[k], p=t.items.reduce(function(s,i){ return s+i.p; },0);
-    if(R.ph==="work") return t.items.filter(filled).length+" von "+t.items.length+" bearbeitet";
-    if(R.ph==="mark"){ var o=openMarks(k); return o?o+" noch offen":pt(taskSum(k))+" von "+p+" Punkten"; }
+    var f=phase(k);
+    if(f==="work") return t.items.filter(filled).length+" von "+t.items.length+" bearbeitet";
+    if(f==="mark"){ var o=openMarks(k); return o?o+" noch offen":pt(taskSum(k))+" von "+p+" Punkten"; }
     return pt(taskSum(k))+" von "+p+" Punkten"; }
   function tabs(){ return '<nav class="fp-tabs" aria-label="Aufgaben">'+C.tasks.map(function(_,k){ return '<button type="button" class="fp-tab" data-fpt="'+k+'" aria-current="'+(k===R.t?"true":"false")+'">Aufgabe '+(k+1)+'<small>'+tabInfo(k)+'</small></button>'; }).join("")+'</nav>'; }
   function prompt(i){ return '<div class="fp-q"><b>'+esc(i.id.slice(1))+')</b><div>'+both(i.q)+'</div><i>'+pts(i.p)+'</i></div>'; }
@@ -141,11 +162,20 @@ function create(api){
       else c='<input class="fp-in" data-in="'+i.id+'" data-k="'+k+'" inputmode="'+(f.txt?"text":"decimal")+'" autocomplete="off" value="'+esc(v)+'">'+(f.u?'<span>'+esc(f.u)+'</span>':'');
       return '<label class="fp-f"><span>'+both(f.l)+'</span><span class="fp-u">'+c+'</span></label>'; }).join("");
   }
+  function tips(i){
+    if(!R.pr||!Array.isArray(i.tip)||!i.tip.length) return ""; var n=Math.min(i.tip.length,R.h[i.id]|0);
+    return '<div class="fp-tip" data-tips="'+i.id+'">'+i.tip.slice(0,n).map(function(t,k){ return '<p><b>Tipp '+(k+1)+':</b> '+both(t)+'</p>'; }).join("")+(n<i.tip.length?'<button type="button" class="px-btn" data-tip="'+i.id+'">'+(n?"Noch ein Tipp":"Tipp anzeigen")+'</button>':'')+'</div>';
+  }
+  /* Sprachprüfung bei Duck.ai: der Text wird erst beim Klick übergeben */
+  function duck(i){
+    var p='Du bist Englischlehrer für Auszubildende in IT-Berufen. Ich lerne Englisch auf dem Niveau A2–B1. Prüfe nur die Sprache meines Textes, nicht den fachlichen Inhalt.\n\nAufgabe: '+i.q[0]+'\n\nMein Text:\n"""\n'+String(R.a[i.id]).trim().slice(0,2500)+'\n"""\n\n1. Zeig mir den korrigierten Text auf Englisch. Ändere nur, was falsch oder unnatürlich ist, und schreibe nicht schwieriger als A2–B1.\n2. Erkläre meine wichtigsten Fehler kurz auf Deutsch (höchstens fünf): falsch, richtig, warum.\n3. Nenne zwei nützliche englische Ausdrücke für diese Aufgabe mit deutscher Übersetzung.\n4. Sag mir auf Deutsch, was sprachlich schon gut ist.';
+    return '<p class="fp-duck"><a class="px-btn" target="_blank" rel="noopener noreferrer" href="https://duck.ai/?q='+esc(encodeURIComponent(p))+'">Englisch bei Duck.ai prüfen ↗</a><small>Dein Text wird dabei an Duck.ai übergeben. Die KI kann sich irren.</small></p>';
+  }
   function given(i,k){ var a=R.a[i.id], v=a&&a[k]!=null?String(a[k]).trim():""; if(v==="") return ""; return i.type==="sel"?optText(i.o[+v]):v+(i.f[k].u?" "+i.f[k].u:""); }
   function wanted(i,k){ var f=i.f[k]; return i.type==="sel"?optText(i.o[f.a]):f.txt?f.a[0]:thou(f.a[0])+(f.u?" "+f.u:""); }
   function review(i){
     var lock=R.ph==="done", h="";
-    if(i.type==="text") h+=filled(i)?'<div class="fp-ans">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>';
+    if(i.type==="text") h+=filled(i)?'<div class="fp-ans">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>'; if(i.type==="text"&&filled(i)) h+=duck(i);
     h+='<div class="fp-sol"><b>'+(i.type==="text"?"Musterlösung":"Lösungsweg")+'</b><div>'+both(i.sol)+'</div></div>';
     crits(i).forEach(function(c,k){ var m=R.m[i.id][k], steps=c.s||(c.p>=1?[0,c.p/2,c.p]:[0,c.p]), g=i.type==="text"?"":given(i,k);
       h+='<div class="fp-c'+(m==null&&msg?" fp-miss":"")+'"><div>'+both(c.t||c.l)+(i.type==="text"?"":'<small>Deine Antwort: <b>'+esc(g||"keine")+'</b> · Richtig: <b>'+esc(wanted(i,k))+'</b></small>')+'</div>'
@@ -155,21 +185,28 @@ function create(api){
   function paint(){
     var T=C.tasks[R.t], n=C.tasks.length, h, last=R.t===n-1;
     if(R.ph==="work"){
-      h=head("Fallprüfung · "+esc(C.profile),'<span class="px-clock'+(R.left<=300?" px-low":"")+'" id="pxClock" title="Verbleibende Zeit">'+api.mmss(R.left)+'</span>')+tabs()
-       +'<details class="fp-intro"'+(R.t===0?" open":"")+'><summary>Ausgangssituation</summary><p><b>'+both(C.name)+'</b></p>'+C.intro.map(function(p){ return '<p>'+both(p)+'</p>'; }).join("")+'<p>Antworte auf Englisch. Kurze, einfache Sätze reichen. Dezimalzahlen gehen mit Punkt oder Komma, ein Taschenrechner ist erlaubt.</p></details>';
+      h=head((R.pr?"Einzeln üben · ":"Fallprüfung · ")+esc(C.profile),R.pr?'<span class="px-badge">Ohne Zeitlimit</span>':'<span class="px-clock'+(R.left<=300?" px-low":"")+'" id="pxClock" title="Verbleibende Zeit">'+api.mmss(R.left)+'</span>')+tabs()
+       +'<details class="fp-intro"'+(R.t===0||R.pr?" open":"")+'><summary>Ausgangssituation</summary><p><b>'+both(C.name)+'</b></p>'+C.intro.map(function(p){ return '<p>'+both(p)+'</p>'; }).join("")+'<p>Antworte auf Englisch. Kurze, einfache Sätze reichen. Dezimalzahlen gehen mit Punkt oder Komma, ein Taschenrechner ist erlaubt.</p></details>';
     } else if(R.ph==="mark"){
-      h=head("Bewertung · "+esc(C.profile),R.late?'<span class="px-badge" style="color:var(--px-bad)">Zeit abgelaufen</span>':"")+tabs()
+      h=head((R.pr?"Einzeln üben · ":"")+"Bewertung · "+esc(C.profile),R.late?'<span class="px-badge" style="color:var(--px-bad)">Zeit abgelaufen</span>':"")+tabs()
        +'<div class="fp-intro"><p><b>Jetzt bewertest du deine Antworten.</b> Vergleiche sie mit der Musterlösung und gib für jeden Punkt des Punkteplans Punkte. Andere richtige Antworten zählen genauso. Es geht um den Inhalt, kleine Sprachfehler kosten keine Punkte.</p><p>Rechen- und Auswahlaufgaben sind schon bewertet. War dein Rechenweg richtig und nur das Ergebnis falsch, kannst du dir die halbe Punktzahl geben.</p></div>';
-    } else h=result()+tabs();
+    } else h=R.pr?soloResult():result()+tabs();
     h+='<h2 class="fp-h">Aufgabe '+(R.t+1)+': '+both(T.t)+'</h2>';
-    T.items.forEach(function(i){ h+='<section class="fp-item">'+prompt(i)+'<div class="fp-body">'+(i.mat||[]).map(material).join("")+(R.ph==="work"?inputs(i):review(i))+'</div></section>'; });
-    h+='<div class="px-nav">'+(R.t?btn("fpPrev","← Aufgabe "+R.t):"")+'<span class="px-sp"></span>'
+    T.items.forEach(function(i){ h+='<section class="fp-item">'+prompt(i)+'<div class="fp-body">'+(i.mat||[]).map(material).join("")+(R.ph==="work"?inputs(i)+tips(i):review(i))+'</div></section>'; });
+    if(R.pr) h+='<div class="px-nav">'+btn("fpHome","Zur Übersicht")+'<span class="px-sp"></span>'+(R.ph==="work"?btn("fpAsk","Fertig: Lösung ansehen",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):last?"":btn("fpNext","Aufgabe "+(R.t+2)+" →",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>';
+    else h+='<div class="px-nav">'+(R.t?btn("fpPrev","← Aufgabe "+R.t):"")+'<span class="px-sp"></span>'
      +(!last?btn("fpNext","Aufgabe "+(R.t+2)+" →",1):R.ph==="work"?btn("fpAsk","Prüfung abgeben",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):btn("fpHome","Zur Übersicht",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>';
-    if(R.ph==="work"&&ask){ var o=items().filter(function(x){ return !filled(x.i); }).length;
-      h+='<div class="px-confirm" role="alertdialog" aria-label="Prüfung abgeben"><p><b>Prüfung wirklich abgeben?</b> '+(o?o+(o===1?" Teilaufgabe ist":" Teilaufgaben sind")+' noch leer. ':'Alle Teilaufgaben sind bearbeitet. ')+'Danach siehst du die Lösungen und kannst deine Antworten nicht mehr ändern.</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+btn("fpYes","Ja, abgeben",1)+btn("fpNo","Weiter bearbeiten")+'</div></div>'; }
-    if(R.ph==="work") h+='<p class="px-keys">Deine Antworten werden laufend in diesem Browser gespeichert. Wenn du die Seite verlässt, hält die Uhr an.</p>';
+    if(R.ph==="work"&&ask){ var o=items().filter(function(x){ return (!R.pr||x.k===R.t)&&!filled(x.i); }).length;
+      h+='<div class="px-confirm" role="alertdialog" aria-label="Abgeben"><p><b>'+(R.pr?"Lösung ansehen?":"Prüfung wirklich abgeben?")+'</b> '+(o?o+(o===1?" Teilaufgabe ist":" Teilaufgaben sind")+' noch leer. ':'Alle Teilaufgaben sind bearbeitet. ')+'Danach siehst du die Lösungen und kannst deine Antworten nicht mehr ändern.</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+btn("fpYes",R.pr?"Ja, Lösung ansehen":"Ja, abgeben",1)+btn("fpNo","Weiter bearbeiten")+'</div></div>'; }
+    if(R.ph==="work") h+='<p class="px-keys">Deine Antworten werden laufend in diesem Browser gespeichert.'+(R.pr?' Du kannst jederzeit aufhören und später weitermachen.':' Wenn du die Seite verlässt, hält die Uhr an.')+'</p>';
     stage.innerHTML=h;
-    api.room(R.ph==="done"?"result":R.ph==="mark"?"done":"exam",R.ph==="work"?{name:"Fallprüfung "+C.profile,left:R.left,done:items().filter(function(x){ return filled(x.i); }).length,n:items().length}:{name:"Fallprüfung "+C.profile,title:"Fallprüfung "+C.profile,pct:Math.round(total()),ok:pt(total()),n:100});
+    if(R.pr) api.room("train",{title:"Einzeln üben",topic:"Fallprüfung "+C.profile+" · Aufgabe "+(R.t+1),i:R.t,n:n});
+    else api.room(R.ph==="done"?"result":R.ph==="mark"?"done":"exam",R.ph==="work"?{name:"Fallprüfung "+C.profile,left:R.left,done:items().filter(function(x){ return filled(x.i); }).length,n:items().length}:{name:"Fallprüfung "+C.profile,title:"Fallprüfung "+C.profile,pct:Math.round(total()),ok:pt(total()),n:100});
+  }
+  function soloResult(){
+    var T=C.tasks[R.t], m=T.items.reduce(function(s,i){ return s+i.p; },0), p=taskSum(R.t), q=p/m;
+    return head("Einzeln üben · "+esc(C.profile))+tabs()+'<div class="px-score'+(q>=0.5?"":" px-fail")+'" style="max-width:420px;margin:0 auto 16px"><span class="px-pct">'+pt(p)+' / '+m+'</span><small>Punkten (selbst bewertet)</small><span class="px-gr">'+(q>=0.92?"Hervorragend!":q>=0.67?"Stark!":q>=0.5?"Gut gemacht!":"Dranbleiben, das wird.")+'</span></div>'
+     +'<div class="px-nav" style="justify-content:center;margin-bottom:18px">'+btn("fpAgain","Aufgabe neu starten")+btn("fpBack","Bewertung ändern")+'</div>';
   }
   function result(){
     var p=Math.round(total()), g=api.grade(p), pass=p>=50;
@@ -181,8 +218,8 @@ function create(api){
      +'<h3 class="px-h3">Fachenglisch aus diesem Fall</h3><ul class="fp-terms">'+C.terms.map(function(x){ return '<li><b lang="en">'+esc(x[0])+'</b> = '+esc(x[1])+'</li>'; }).join("")+'</ul><h3 class="px-h3">Alle Aufgaben mit Lösung</h3>';
   }
   function finish(){
-    for(var k=0;k<C.tasks.length;k++) if(openMarks(k)){ R.t=k; msg="Hier fehlen noch Punkte. Bewerte bitte alle markierten Zeilen."; paint(); var m=stage.querySelector(".fp-miss"); if(m) m.scrollIntoView({block:"center"}); return; }
-    msg=""; R.ph="done"; R.t=0; if(!R.at) R.at=Date.now();
+    for(var k=0;k<C.tasks.length;k++) if((!R.pr||k===R.t)&&openMarks(k)){ R.t=k; msg="Hier fehlen noch Punkte. Bewerte bitte alle markierten Zeilen."; paint(); var m=stage.querySelector(".fp-miss"); if(m) m.scrollIntoView({block:"center"}); return; }
+    msg=""; setPh("done"); if(R.pr){ save(); paint(); api.toTop(); return; } R.t=0; if(!R.at) R.at=Date.now();
     api.result(R.at,"Fallprüfung "+C.profile,100,Math.round(total()),R.total-R.left); save(); paint(); api.toTop();
   }
   function plain(){
@@ -195,22 +232,27 @@ function create(api){
   /* ---------- Bedienung: true = erledigt ---------- */
   function click(e){
     var t=e.target, b=t.closest("[data-fpt]");
-    if(b&&R){ R.t=+b.getAttribute("data-fpt"); ask=false; save(); paint(); api.toTop(); return true; }
+    if(b&&R){ go(+b.getAttribute("data-fpt")); save(); paint(); api.toTop(); return true; }
+    b=t.closest("[data-fpp]"); if(b){ practice(+b.getAttribute("data-fpp")); return true; }
+    b=t.closest("[data-tip]");
+    if(b&&R){ var ti=b.getAttribute("data-tip"); R.h[ti]=(R.h[ti]|0)+1; save(); items().forEach(function(o){ if(o.i.id===ti) stage.querySelector('[data-tips="'+ti+'"]').outerHTML=tips(o.i); });
+      var nb=stage.querySelector('[data-tip="'+ti+'"]'); if(nb) nb.focus({preventScroll:true}); return true; }
     b=t.closest("[data-mk]");
     if(b&&R&&R.ph==="mark"){ var id=b.getAttribute("data-mk"), k=+b.getAttribute("data-k"); R.m[id][k]=+b.getAttribute("data-p"); save();
-      b.parentNode.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); }); b.closest(".fp-c").classList.remove("fp-miss");
+      b.parentNode.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed",x===b?"true":"false"); }); b.closest(".fp-c").classList.remove("fp-miss"); if(msg&&!openMarks(R.t)){ msg=""; stage.querySelector(".fp-msg").textContent=""; }
       stage.querySelectorAll(".fp-tab small").forEach(function(s,j){ s.textContent=tabInfo(j); }); return true; }
     b=t.closest("[data-fp]"); if(!b||b.disabled) return false; var a=b.getAttribute("data-fp");
     if(a==="fpStart") start(); else if(a==="fpResume") resume();
     else if(a==="fpDrop"){ if(dropAsk){ dropAsk=false; drop(); api.home(); } else { dropAsk=true; b.textContent="Wirklich alle Antworten löschen?"; setTimeout(function(){ dropAsk=false; if(b.isConnected) b.textContent="Verwerfen"; },5000); } }
     else if(!R) return true;
     else if(a==="fpDe"){ R.de=R.de?0:1; save(); paint(); }
-    else if(a==="fpPrev"||a==="fpNext"){ R.t+=a==="fpNext"?1:-1; ask=false; save(); paint(); api.toTop(); }
+    else if(a==="fpPrev"||a==="fpNext"){ go(R.t+(a==="fpNext"?1:-1)); save(); paint(); api.toTop(); }
     else if(a==="fpAsk"){ ask=true; paint(); var c=stage.querySelector(".px-confirm"); if(c){ c.scrollIntoView({block:"center"}); c.querySelector("button").focus({preventScroll:true}); } }
     else if(a==="fpNo"){ ask=false; paint(); }
     else if(a==="fpYes") handIn(false);
     else if(a==="fpDone") finish();
-    else if(a==="fpBack"){ R.ph="mark"; R.t=0; save(); paint(); api.toTop(); }
+    else if(a==="fpAgain") again();
+    else if(a==="fpBack"){ setPh("mark"); if(!R.pr) R.t=0; save(); paint(); api.toTop(); }
     else if(a==="fpHome"){ leave(); api.home(); }
     else if(a==="fpCopy"){ try{ navigator.clipboard.writeText(plain()).then(function(){ b.textContent="Kopiert"; },function(){ b.textContent="Kopieren nicht möglich"; }); }catch(x){ b.textContent="Kopieren nicht möglich"; } }
     return true;
