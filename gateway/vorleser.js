@@ -151,13 +151,13 @@ function link(){ var v=url.value.trim(),u; if(v&&!/^[a-z][a-z0-9+.-]*:/i.test(v)
 
 /* ---------- Stimmen ---------- */
 var V=[],bad={};
-/* Varianten: [Name, Sprachcodes]. Die ersten stehen immer in der Liste, auch wenn der Browser dafür keine Stimme hat. */
+/* Varianten: [Name, Sprachcodes]. Schweizer Stimmen (de-CH) sind auf Wunsch des Trainers ausgeblendet (list). Die ersten stehen immer in der Liste, auch wenn der Browser dafür keine Stimme hat. */
 var VAR={en:[["USA",/^en-US/i,1],["Großbritannien",/^en-GB/i,1],["Australien",/^en-AU/i],["Kanada",/^en-CA/i],["Irland",/^en-IE/i],["Indien",/^en-IN/i],["Weitere",/^en/i]],
- de:[["Deutschland",/^de(-DE|$)/i,1],["Österreich",/^de-AT/i,1],["Schweiz (Hochdeutsch)",/^de-CH/i,1],["Weitere",/^de/i]]};
+ de:[["Deutschland",/^de(-DE|$)/i,1],["Österreich",/^de-AT/i,1],["Weitere",/^de/i]]};
 function code(v){ return v.lang.replace("_","-"); }
 function part(v,l){ for(var i=0;i<VAR[l].length;i++) if(VAR[l][i][1].test(code(v))) return i; return 99; }
 function rank(v,l){ return part(v,l)*10+(/natural|premium|enhanced/i.test(v.name)?0:/google/i.test(v.name)?1:/samantha|aria|jenny|guy|daniel|anna|katja|petra/i.test(v.name)?2:/eloquence|compact|espeak/i.test(v.name)?6:4); }
-function list(l){ return V.filter(function(v){ return v.lang.slice(0,2).toLowerCase()===l; }).sort(function(a,b){ return rank(a,l)-rank(b,l); }); }
+function list(l){ return V.filter(function(v){ return v.lang.slice(0,2).toLowerCase()===l&&!/^de-CH/i.test(code(v)); }).sort(function(a,b){ return rank(a,l)-rank(b,l); }); }
 function chosen(l){ var a=list(l),k=l==="de"?set.vd:set.v; return a.filter(function(v){ return v.voiceURI===k&&!bad[k]; })[0]||a.filter(function(v){ return !bad[v.voiceURI]; })[0]||null; }
 /* Sprache eines Satzes und alle Sprachen, die gerade gebraucht werden */
 function lang(i){ return set.l==="auto"?S[i].l:set.l; }
@@ -165,11 +165,11 @@ function used(){ if(set.l!=="auto") return [set.l]; return ["en","de"].filter(fu
 function fillVoices(){ if(!TTS){ note(); return; } try{ V=SS.getVoices()||[]; }catch(e){ V=[]; } if(!doc) return; var u=used(); $("#vlLang").value=set.l;
   ["en","de"].forEach(function(l){ var s=$(l==="de"?"#vlVde":"#vlVen"),a=list(l); s.parentNode.hidden=u.indexOf(l)<0;
     s.innerHTML=(a.length?"":'<option value="">Standardstimme des Browsers</option>')+VAR[l].map(function(r,i){ var o=a.filter(function(v){ return part(v,l)===i; }); if(!o.length&&!r[2]) return "";
-      return '<optgroup label="'+r[0]+'">'+(o.length?o.map(function(v){ return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name.replace(/^Microsoft\s+/,"").replace(/\s+-\s+.*$/,"").replace(/\s+Online\s*\(Natural\)/i,""))+" · "+r[0].replace(/ \(.*/,"")+(v.localService?"":" (online)")+"</option>"; }).join(""):'<option disabled>In diesem Browser nicht vorhanden</option>')+"</optgroup>"; }).join("");
+      return '<optgroup label="'+r[0]+'">'+(o.length?o.map(function(v){ return '<option value="'+esc(v.voiceURI)+'">'+esc(v.name.replace(/^Microsoft\s+/,"").replace(/\s+-\s+.*$/,"").replace(/\s+Online\s*\(Natural\)/i,""))+" · "+r[0]+(v.localService?"":" (online)")+"</option>"; }).join(""):'<option disabled>In diesem Browser nicht vorhanden</option>')+"</optgroup>"; }).join("");
     var c=chosen(l); s.value=c?c.voiceURI:""; }); note(); }
-function note(t){ var u=doc?used():["en"],no=u.filter(function(l){ return !TTS||!chosen(l); }),on=u.some(function(l){ var c=TTS&&chosen(l); return c&&!c.localService; }),few=TTS&&u.indexOf("de")>=0&&!V.some(function(v){ return /^de-(AT|CH)/i.test(code(v)); });
+function note(t){ var u=doc?used():["en"],no=u.filter(function(l){ return !TTS||!chosen(l); }),on=u.some(function(l){ var c=TTS&&chosen(l); return c&&!c.localService; }),few=TTS&&u.indexOf("de")>=0&&!V.some(function(v){ return /^de-AT/i.test(code(v)); });
   $("#vlNote").textContent=t||(!TTS?"Dieser Browser kann nicht vorlesen. Öffne die Seite in Chrome, Edge, Firefox oder Safari.":no.length?"Auf diesem Gerät wurde keine "+no.map(function(l){ return l==="de"?"deutsche":"englische"; }).join(" und keine ")+" Stimme gefunden. Am einfachsten geht es mit Chrome oder Edge.":
-    (few?"Stimmen aus Österreich und der Schweiz bringt zum Beispiel der Browser Microsoft Edge mit. ":"")+(on?"„Online“ heißt: Der Browser sendet den Text zum Vorlesen an den Anbieter der Stimme, zum Beispiel Google oder Microsoft. Für vertrauliche Texte wähle eine Stimme ohne „online“.":"Die Stimmen kommen von deinem Gerät. Welche es gibt, hängt vom Gerät und vom Browser ab.")); }
+    (few?"Stimmen aus Österreich bringt zum Beispiel der Browser Microsoft Edge mit. ":"")+(on?"„Online“ heißt: Der Browser sendet den Text zum Vorlesen an den Anbieter der Stimme, zum Beispiel Google oder Microsoft. Für vertrauliche Texte wähle eine Stimme ohne „online“.":"Die Stimmen kommen von deinem Gerät. Welche es gibt, hängt vom Gerät und vom Browser ab.")); }
 if(TTS&&SS.addEventListener) SS.addEventListener("voiceschanged",fillVoices);
 
 /* ---------- Vorlesen ---------- */
