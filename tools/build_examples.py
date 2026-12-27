@@ -74,6 +74,7 @@ def level(en, lo=9, hi=20):
     if not lo <= n <= hi or not (FEAT.search(en) or n > 10) or not re.search(r'[.!?]["”]?$', en): return None
     p = abs(n - 13) * .35
     if re.match(r"(examples?|for example|an example|other|another|with|use|you|secure|most|some|common|typical|if (?:it|they)|when (?:it|they)|to do)\b", en, re.I): p += 2   # hängt oft am Satz davor
+    if re.search(r"\b(it|them|this|these|they|its|their)\b", en, re.I): p += 1.2      # Bezug vielleicht unklar
     return p
 
 def main(src):
