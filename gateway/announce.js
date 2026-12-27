@@ -20,8 +20,8 @@ var POSTERS=[
     lines:["Focus mode: on.","Downloading knowledge …","Notifications off. Brain on.","One topic at a time.","Stuck? Ask your trainer.","Small steps. Big progress."], back:AGAIN },
   { id:"break-time", name:"Break Time", title:["BREAK","TIME"], em:3.35, art:mug, lvl:glass(432,232), mins:15, set:[5,10,15,20,30,45], ask:"Wie lange ist Pause?", at:"oder zurück um", pre:"Back at",
     lines:["Recharging …","Refilling the coffee buffer …","Closing unused brain tabs …","Installing fresh energy …","Stand up. Stretch. Drink something.","Keyboard idle. Humans offline."], back:AGAIN },
-  { id:"lunch-time", name:"Lunch Time", title:["LUNCH","TIME!"], em:3.45, art:burger, lvl:burgerLvl, mins:60, set:[20,30,45,60,90], ask:"Wie lange ist Mittagspause?", at:"oder zurück um", pre:"Back at",
-    lines:["Preparing a full-stack lunch …","Hunger level: critical. Fixing it …","Adding one more layer …","Please do not feed the keyboard.","Save your work. Grab your food.","Enjoy your meal!"], back:AGAIN },
+  { id:"lunch-time", name:"Lunch Time", title:["LUNCH","TIME!"], em:3.45, art:pizza, lvl:pizzaLvl, mins:60, set:[20,30,45,60,90], ask:"Wie lange ist Mittagspause?", at:"oder zurück um", pre:"Back at",
+    lines:["Preparing a full-stack lunch …","Hunger level: critical. Fixing it …","Adding one more topping …","Please do not feed the keyboard.","Save your work. Grab your food.","Enjoy your meal!"], back:AGAIN },
   { id:"test-time", name:"Test Time", title:["TEST","TIME!"], em:2.75, art:board, lvl:function(p,s){ on(s,"an-tick",p); }, mins:45, set:[10,15,20,30,45,60,90], ask:"Wie lange dauert der Test?", at:"oder Ende um", pre:"Ends at",
     lines:["Test mode: on.","Read every question twice.","Start with the easy questions.","Check your answers at the end.","Stay calm. You can do this.","Good luck, everyone!"],
     back:{ title:["TIME’S","UP!"], em:3.25, line:"Please hand in your test now." } },
@@ -102,23 +102,20 @@ function buzzer(){
   return chip("QUIZ CORE",["?","1","!","0"],'<path d="M192 392 V318 A98 98 0 0 1 388 318 V392 Z"/>',q+SHADOW+'<g class="an-mug"><path d="M182 398 V318 A108 108 0 0 1 398 318 V398 Z" fill="#13232F" stroke="var(--x3)" stroke-width="5"/>'+liquid(205,375)+
   '<path d="M206 330 A86 86 0 0 1 246 243" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".28"/>'+faces(290,322,"up")+'</g><rect x="156" y="398" width="268" height="60" rx="18" fill="#13232F" stroke="var(--x3)" stroke-width="5"/>'+l);
 }
-/* lunch: a full-stack burger; one layer after the other is added */
-var LAY=[20,30,14,20,30];
-function burger(){
-  var w=function(y,h,c,x,x2){ return '<rect x="'+x+'" y="'+y+'" width="'+(x2-x)+'" height="'+h+'" rx="'+h/2+'" style="fill:'+c+'"/>'; };
-  var shape=[function(y){ return '<path d="M158 '+(y+4)+' q13 -12 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0 v8 q-13 14 -26 2 t-26 2 t-26 -2 t-26 2 t-26 -2 t-26 2 t-26 -2 t-26 2 t-26 -2 t-26 0 Z" style="fill:var(--x4)"/>'; },
-    function(y){ return w(y,30,"#8A4B32",164,416)+'<path d="M190 '+(y+9)+' h70 M300 '+(y+9)+' h30" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".18"/>'; },
-    function(y){ return '<path d="M160 '+y+' h260 v8 l-34 4 -26 22 -28 -22 H236 l-22 16 -22 -16 h-32 Z" style="fill:var(--x5)"/>'; },
-    function(y){ return w(y+1,18,"#FF7A66",170,284)+w(y+1,18,"#FF7A66",296,410); },
-    function(y){ return w(y,30,"#8A4B32",164,416); }];
-  var y=416,s="",i,g=[]; for(i=0;i<5;i++){ y-=LAY[i]; g.push('<g class="an-lay">'+shape[i](y)+'</g>'); } s=g[1]+g[0]+g[4]+g[3]+g[2];
-  var bun="color-mix(in srgb,var(--x5) 62%,#c06a2a)";
-  return chip("FULL STACK",["1","0"],FRAME,'<g class="an-steam" fill="none" stroke-linecap="round"><path d="M235 178 C205 140 265 112 235 70 S255 6 232 -34"/><path d="M285 170 C315 128 255 98 287 52 S262 -20 290 -66"/><path d="M335 178 C305 140 365 112 335 70 S355 6 332 -34"/></g>'+SHADOW+
-  '<g class="an-mug"><path d="M162 416 H418 V426 Q418 456 386 456 H194 Q162 456 162 426 Z" style="fill:'+bun+'"/>'+s+
-  '<g class="an-bun"><path d="M160 414 Q152 312 290 312 T420 414 Q420 418 412 418 H168 Q160 418 160 414 Z" style="fill:'+bun+'"/><path d="M182 366 Q198 334 246 326" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/>'+
-  '<g fill="#fff" opacity=".8"><ellipse cx="270" cy="330" rx="7" ry="4"/><ellipse cx="310" cy="326" rx="7" ry="4" transform="rotate(20 310 326)"/><ellipse cx="350" cy="338" rx="7" ry="4" transform="rotate(30 350 338)"/><ellipse cx="380" cy="358" rx="7" ry="4" transform="rotate(50 380 358)"/></g>'+faces(290,366,"calm")+'</g></g>');
+/* lunch: a slice of pizza; one topping after the other lands on it */
+function pizza(){
+  var pep=function(x,y,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#D8452E" stroke="#A92F1E" stroke-width="4"/><g fill="#F58A6E"><circle cx="'+(x-r*.35)+'" cy="'+(y-r*.3)+'" r="3"/><circle cx="'+(x+r*.35)+'" cy="'+(y+r*.05)+'" r="2.5"/><circle cx="'+(x-r*.1)+'" cy="'+(y+r*.45)+'" r="2.5"/></g>'; },
+    leaf=function(x,y,a){ return '<g transform="translate('+x+' '+y+') rotate('+a+')"><path d="M-23 0 Q-6 -17 23 0 Q-6 17 -23 0 Z" fill="#2F9E55" stroke="#1C6B38" stroke-width="3" stroke-linejoin="round"/><path d="M-15 0 H13" stroke="#BDF0C8" stroke-width="2.5" stroke-linecap="round"/></g>'; },
+    olive=function(x,y){ return '<circle cx="'+x+'" cy="'+y+'" r="8" fill="none" stroke="#26333B" stroke-width="7"/>'; };
+  var cheese="color-mix(in srgb,var(--x5) 78%,#ffb52e)", crust="color-mix(in srgb,var(--x5) 38%,#b9622a)", edge="#8A4520";
+  var top=[pep(205,267,18)+pep(290,378,20),leaf(290,250,-8),pep(375,267,18),olive(240,338)+olive(340,338),leaf(290,418,78)].map(function(t){ return '<g class="an-lay">'+t+'</g>'; }).join("");
+  return chip("SLICE CORE",["1","0"],FRAME,'<g class="an-steam" fill="none" stroke-linecap="round"><path d="M235 178 C205 140 265 112 235 70 S255 6 232 -34"/><path d="M285 170 C315 128 255 98 287 52 S262 -20 290 -66"/><path d="M335 178 C305 140 365 112 335 70 S355 6 332 -34"/></g><ellipse cx="290" cy="462" rx="74" ry="8" fill="#05090D" opacity=".7"/>'+
+  '<g class="an-mug"><path d="M150 240 Q290 196 430 240 L304 450 Q290 470 276 450 Z" style="fill:'+crust+'" stroke="'+edge+'" stroke-width="5" stroke-linejoin="round"/>'+
+  '<path d="M164 240 Q290 200 416 240 L386 290 V326 a9 9 0 0 1 -18 0 V318 L352 346 V384 a8 8 0 0 1 -16 0 V374 L299 438 Q290 450 281 438 L228 348 V370 a8 8 0 0 1 -16 0 V322 Z" style="fill:'+cheese+'"/>'+
+  '<g fill="none" stroke-linecap="round"><path d="M154 230 Q290 184 426 230" stroke="'+edge+'" stroke-width="50"/><path d="M154 230 Q290 184 426 230" stroke-width="40" style="stroke:'+crust+'"/><path d="M160 219 Q222 199 276 197" stroke="#fff" stroke-width="8" opacity=".35"/></g>'+
+  top+'<g class="an-dk">'+faces(290,296,"calm").replace('stroke="#fff"','stroke="#0A2630"')+'</g></g>');
 }
-function burgerLvl(p,s){ var l=on(s,"an-lay",0),h=0,i,n=Math.min(5,Math.floor(p*5+.4)); [1,0,4,3,2].forEach(function(k,j){ l[j].classList.toggle("on",k<n); }); for(i=0;i<n;i++) h+=LAY[i]; s.querySelector(".an-bun").style.transform="translateY("+(-(h||8))+"px)"; }
+function pizzaLvl(p,s){ var l=s.querySelectorAll(".an-lay"),n=Math.min(5,Math.floor(p*5+.4)),i; for(i=0;i<l.length;i++) l[i].classList.toggle("on",i<n); }
 /* presentation: a screen with a growing chart, a microphone and speech bubbles */
 function screen(){
   var b=[34,56,48,84].map(function(h,i){ return '<rect class="an-bar" data-h="1" x="'+(318+i*23)+'" y="'+(344-h)+'" width="16" height="'+h+'" rx="4" style="fill:var(--x'+[2,1,4,5][i]+')"/>'; }).join("");
@@ -210,7 +207,7 @@ var css=document.createElement("style"); css.textContent=
 '.an-eyes{transform-box:fill-box;transform-origin:center;animation:anEy 5.2s linear infinite}@keyframes anEy{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}'+
 '.an-lamp{animation:anLa 2.8s linear infinite}@keyframes anLa{0%,24%{opacity:1}30%,95%{opacity:.38}}'+
 '.an-lay,.an-tick,.an-win{opacity:0;transition:opacity .6s,transform .6s cubic-bezier(.3,1.5,.6,1)}.an-lay{transform:translateY(-46px)}.an-tick{transform-box:fill-box;transform-origin:center;transform:scale(.3)}.an-lay.on,.an-tick.on{opacity:1;transform:none}.an-win{opacity:.13;fill:var(--x5)}.an-win.on{opacity:.95}'+
-'.an-bun{transition:transform .8s cubic-bezier(.3,1.4,.6,1)}.an-bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s ease}'+
+'.an-bar{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.2s ease}'+
 '.an-snd path{animation:anSn 1.8s ease-out infinite}.an-snd path+path{animation-delay:.3s}@keyframes anSn{0%,100%{opacity:.15}35%{opacity:1}}'+
 '.an-ray path{animation:anRa 2.6s ease-in-out infinite}@keyframes anRa{50%{opacity:.25}}'+
 '.an-pen{animation:anPe 1.5s ease-in-out infinite}@keyframes anPe{25%{transform:translate(-7px,-5px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,-7px)}}'+
