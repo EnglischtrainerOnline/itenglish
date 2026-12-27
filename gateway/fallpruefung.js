@@ -8,7 +8,9 @@
    Einzeln üben (R.pr=1): dieselben Aufgaben ohne Uhr, mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
    Mehrere Fälle: Auswahl auf der Startseite (cur), sobald die Liste mehr als einen Fall hat.
    Speicher: pxCase1 = Prüfung mit Antworten, Punkten und Restzeit, pxCase2 = einzeln geübte Aufgaben. Oben steht der zuletzt benutzte Fall,
-   die anderen Fälle liegen im Feld o = {Fall-ID: Stand}. So bleibt jeder Fall erhalten, und progress.js braucht keine neuen Schlüssel. */
+   die anderen Fälle liegen im Feld o = {Fall-ID: Stand}. So bleibt jeder Fall erhalten, und progress.js braucht keine neuen Schlüssel.
+   Fragen später ändern: neue Datei anlegen, in index.json als file eintragen, geänderte Aufgaben mit rev kennzeichnen. Begonnene und fertige Prüfungen
+   behalten ihre alte Datei (R.f, ohne R.f = <id>.json), beim einzelnen Üben werden nur die Antworten zu den Aufgaben mit rev gelöscht. */
 var KEY="pxCase1", KEY2="pxCase2", X="#xExam ";
 var CSS=""
 +X+".px-case{grid-column:1/-1}"+X+".px-case .px-btn{width:auto}"+X+".px-case .fp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}"
@@ -81,7 +83,7 @@ function create(api){
   /* ---------- Antworten prüfen ---------- */
   /* 1.234,50 und 1,234.50 sind beide richtig; bei „1.234“ gelten beide Lesarten */
   function numbers(s){
-    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
+    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
     if(!/^[-+]?\d[\d.,]*$/.test(s)) return [];
     var d=s.lastIndexOf("."), c=s.lastIndexOf(","), out=[];
     if(d>=0&&c>=0){ var dec=d>c?".":",", th=d>c?",":"."; if(s.split(dec).length>2) return []; out.push(parseFloat(s.split(th).join("").replace(dec,"."))); }
@@ -132,17 +134,19 @@ function create(api){
   }
   function btn(a,t,go,dis){ return '<button type="button" class="px-btn'+(go?" px-go":"")+'" data-fp="'+a+'"'+(dis?" disabled":"")+'>'+esc(t)+'</button>'; }
 
+  function fileOf(id){ return info(id).file||id; }
   function open(id,fn){
     if(busy) return; busy=true; api.loading("Der Fall wird geladen …");
     (DATA[id]?Promise.resolve(DATA[id]):fetch("faelle/"+encodeURIComponent(id)+".json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(id); return r.json(); }))
       .then(function(d){ busy=false; DATA[id]=d; if(!api.onPage()) return; C=d; ask=false; msg=""; fn(); },function(){ busy=false; api.fail(); });
   }
-  function start(){ var id=cur; open(id,function(){ R={v:1,id:id,ph:"work",t:0,de:0,left:C.min*60,total:C.min*60,a:{},m:{},ts:0}; save(); paint(); clock(); api.toTop(); }); }
-  function resume(){ var r=read(KEY,cur); if(!r){ api.home(); return; } open(r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); R.left=Math.max(1,+R.left||1); paint(); if(R.ph==="work") clock(); api.toTop(); }); }
+  function start(){ var id=cur, f=fileOf(id); open(f,function(){ R={v:1,id:id,f:f,ph:"work",t:0,de:0,left:C.min*60,total:C.min*60,a:{},m:{},ts:0}; save(); paint(); clock(); api.toTop(); }); }
+  function resume(){ var r=read(KEY,cur); if(!r){ api.home(); return; } open(r.f||r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); R.left=Math.max(1,+R.left||1); paint(); if(R.ph==="work") clock(); api.toTop(); }); }
   /* einzelne Aufgabe ohne Zeitlimit */
-  function practice(k){ var id=cur; open(id,function(){ var r=read(KEY2,id);
-    R=r&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,pr:1,ph:"work",tp:[],t:0,de:0,left:0,total:0,a:{},m:{},h:{},ts:0};
+  function practice(k){ var id=cur, f=fileOf(id); open(f,function(){ var r=read(KEY2,id);
+    R=r&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,f:f,pr:1,ph:"work",tp:[],t:0,de:0,left:0,total:0,a:{},m:{},h:{},ts:0};
     if(!R.h||typeof R.h!=="object") R.h={};
+    if((R.f||id)!==f){ items().forEach(function(o){ if(o.i.rev){ delete R.a[o.i.id]; delete R.m[o.i.id]; delete R.h[o.i.id]; } }); R.f=f; }
     C.tasks.forEach(function(t,j){ if(!/^(work|mark|done)$/.test(R.tp[j])||(R.tp[j]!=="work"&&t.items.some(function(i){ return !Array.isArray(R.m[i.id])||R.m[i.id].length!==crits(i).length; }))) R.tp[j]="work"; });
     go(k); save(); paint(); api.toTop(); }); }
   function again(){ C.tasks[R.t].items.forEach(function(i){ delete R.a[i.id]; delete R.m[i.id]; delete R.h[i.id]; }); setPh("work"); save(); paint(); api.toTop(); }
