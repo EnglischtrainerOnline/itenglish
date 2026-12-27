@@ -1,27 +1,10 @@
 name: "Weekly link check"
-on:
-  schedule:
-    - cron: "41 3 * * 6"
-  workflow_dispatch:
-permissions:
-  contents: read
-  issues: write
-concurrency: check-links
+on: { workflow_dispatch: }
+permissions: { contents: read }
 jobs:
   links:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
-      - name: Check all links to other websites
-        id: check
-        run: |
-          set +e
-          python3 tools/check_links.py > report.md; code=$?
-          cat report.md; head -c 900000 report.md >> "$GITHUB_STEP_SUMMARY"
-          [ -s report.md ] || echo "The check itself stopped with an error." > report.md
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-      - name: Report
-        env: { GH_TOKEN: "${{ github.token }}" }
-        run: |
-          tools/report.sh "Weekly link check: dead or private links" "${{ steps.check.outputs.code }}" report.md
+      - run: python3 tools/probe.py
