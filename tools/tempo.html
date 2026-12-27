@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Speed check</title>
+<style>body{margin:0;padding:24px;background:#0A0F14;color:#E8F0F5;font:16px/1.5 system-ui,sans-serif}h1{font-size:24px}table{border-collapse:collapse}td,th{padding:6px 14px 6px 0;text-align:left;border-bottom:1px solid #243443}</style></head>
+<body><h1>Speed check</h1><p id="s">Checking …</p><table id="t"></table>
+<script>
+/* Shows whether sw.js works on this device: every file should have the same release time and be marked "stored". Not linked anywhere. */
+(async function(){
+  var R=new URL("../",location.href).href, F=["","gateway/","gwlook.js","suche.js","lesson-themes.js","gateway/lazy.js","gateway/topics.json","fonts/outfit-latin-500-normal.woff2"], T=document.getElementById("t"), S=document.getElementById("s");
+  try{
+    var reg=await navigator.serviceWorker.getRegistration(R), c=await caches.open("itgw-1"), keys=await c.keys(), times={}, rows="<tr><th>File</th><th>Release time</th><th>Stored</th><th>Milliseconds</th></tr>";
+    for(var f of F){ var net=await fetch(R+f,{cache:"no-store"}), old=await c.match(R+f), a=performance.now(), r=await fetch(R+f); await r.arrayBuffer(); var ms=Math.round(performance.now()-a), l=net.headers.get("last-modified"); times[l]=1;
+      rows+="<tr><td>"+(f||"Startseite")+"</td><td>"+l+"</td><td>"+(old?(old.headers.get("last-modified")===l?"stored":"stored, older release"):"no")+"</td><td>"+ms+"</td></tr>"; }
+    T.innerHTML=rows; S.textContent="Storage "+(reg&&reg.active?"on":"off (open the Startseite first)")+", "+keys.length+" files stored. "+(Object.keys(times).length===1?"All files have the same release time: good.":"The release times differ.");
+  }catch(e){ S.textContent="Not possible here: "+e.message; }
+})();
+</script></body></html>
