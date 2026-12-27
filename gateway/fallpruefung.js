@@ -83,7 +83,7 @@ function create(api){
   /* ---------- Antworten prüfen ---------- */
   /* 1.234,50 und 1,234.50 sind beide richtig; bei „1.234“ gelten beide Lesarten */
   function numbers(s){
-    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
+    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|hours?|Stunden?|Watt|W|VA|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
     if(!/^[-+]?\d[\d.,]*$/.test(s)) return [];
     var d=s.lastIndexOf("."), c=s.lastIndexOf(","), out=[];
     if(d>=0&&c>=0){ var dec=d>c?".":",", th=d>c?",":"."; if(s.split(dec).length>2) return []; out.push(parseFloat(s.split(th).join("").replace(dec,"."))); }
@@ -94,7 +94,7 @@ function create(api){
   function right(i,f,v){
     if(v==null||v==="") return false;
     if(i.type==="sel") return +v===f.a;
-    if(f.txt){ var s=String(v).toLowerCase().replace(/\s+/g,""); return f.a.some(function(a){ return a.toLowerCase()===s; }); }
+    if(f.txt){ var s=String(v).toLowerCase().replace(/\s+/g,""); return f.a.some(function(a){ return a.toLowerCase().replace(/\s+/g,"")===s; }); }
     return numbers(v).some(function(n){ return f.a.some(function(a){ return Math.abs(n-a)<=(f.tol||0)+1e-9; }); });
   }
   function filled(i){ var a=R.a[i.id]; return i.type==="text"?!!String(a||"").trim():(Array.isArray(a)&&a.some(function(x){ return String(x==null?"":x).trim()!==""; })); }
