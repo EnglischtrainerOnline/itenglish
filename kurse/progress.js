@@ -35,7 +35,7 @@ var APPS={
     {id:"tb",name:"Test-Generator (Online üben)",keys:[["tbProg1","max"],["tbRun1","newer"],["tbSet1","set"]]},
     {id:"ws",name:"Arbeitsblatt-Generator (LIVE)",keys:[["wsProg1","max"],["wsSet1","set"]]},
     {id:"ts",name:"Einstufungstest",keys:[["tsRun1","newer"],["tsRes1","newer"]]},
-    {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxSet1","set"]]},
+    {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxCase1","newer"],["pxSet1","set"]]},
     {id:"qs",name:"Quiz Zone (Spielshows)",keys:[["qsRec1","max"],["qsSet1","set"]]},
     {id:"gz",name:"Tech Arcade (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
     {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]}

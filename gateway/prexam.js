@@ -3,7 +3,8 @@
 /* Prüfungstrainer (Seite #pruefung, Wurzel #xExam, Klassen "px-").
    Fragen: dieselben Dateien wie der Test-Generator (qindex.json + q-<Lernfeld>.json, je Thema bis zu 50 Fragen {q,o,a,e}).
    Zusätzliche Prüfungsfragen: exam-pool.json, Form {"version":1,"sets":[{"id":"ap1-2025","name":"…","profiles":["ap1"],"q":[{"q":"…","o":["…","…","…","…"],"a":0,"e":"…"}]}]}.
-   Drei Wege: Prüfungssimulation (Zeitlimit, Auswertung mit IHK-Notenschlüssel), Training (sofortige Rückmeldung), Fehlertraining.
+   Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden.
+   Drei Wege: Prüfungssimulation (Zeitlimit, Auswertung mit IHK-Notenschlüssel; S.strict=1: Rückmeldung erst am Ende), Training (sofortige Rückmeldung), Fehlertraining.
    Speicher: pxProg1 (Stand je Frage [richtig, falsch], letzte Prüfungen, gemeldete Fragen), pxRun1 (offene Prüfung), pxSet1 (Auswahl). */
 var ROOT_ID="xExam", ROUTE="pruefung", SET_KEY="pxSet1", PROG_KEY="pxProg1", RUN_KEY="pxRun1";
 var PROFILES=[
@@ -18,10 +19,10 @@ var PROFILES=[
 var LENS=[[20,30],[40,60],[60,90]];           /* Fragen, Minuten */
 var GRADES=[[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
 var MAX_EXAM=12, MAX_TRAIN=6, MAX_WEAK=10;   /* so viele Lernfeld-Dateien werden pro Runde höchstens geladen */
-var S={v:2,prof:"all",own:[],scope:"core",len:40,tn:10,lf:"",top:""};
+var S={v:2,prof:"all",own:[],scope:"core",len:40,strict:0,tn:10,lf:"",top:""};
 var P={v:1,q:{},ex:[],fl:[],n:0};
 var IDX=null, LFS=[], LF={}, CACHE={}, PEND={}, EXTRA=[];
-var root=null, built=false, loading=false, el={}, R=null, LAST=null, isFull=false, tmr=0, sofa=null, SQ=null, busy=false;
+var root=null, built=false, loading=false, el={}, R=null, LAST=null, isFull=false, tmr=0, sofa=null, SQ=null, busy=false, CX=null;
 var LETTERS=["A","B","C","D"];
 
 /* Prüfungsraum (examroom.js): Wand, Uhr, Whiteboard, Papier. Fehlt die Datei, läuft der Trainer ohne. */
@@ -311,8 +312,9 @@ function paintStart(){
   if(S.prof==="own") h+=ownHtml();
   h+='<p class="px-info" style="margin-top:10px">'+(none?'<b>Bitte wähle mindestens ein Lernfeld.</b>':'<b>'+profLfs().length+'</b> '+(profLfs().length===1?'Lernfeld':'Lernfelder')+' mit <b>'+nf(profLfs().reduce(function(n,id){ return n+lfStats(id).tot; },0))+'</b> Fragen. Die Fragen sind auf Englisch (A2–B1). Reine Übersetzungsfragen kommen nur im Training vor, nicht in der Prüfungssimulation.'+(profLfs().length>MAX_EXAM?' Bei so vielen Lernfeldern zieht jede Prüfung ihre Fragen aus '+MAX_EXAM+' zufällig gewählten Lernfeldern, jede Trainingsrunde aus '+MAX_TRAIN+'; über mehrere Runden kommen alle dran.':''))+'</p>';
   h+='<div class="px-modes">'
-   +'<div class="px-mode px-first"><h2>Prüfungssimulation</h2><p>Wie in einer Prüfung: Zeitlimit, keine Hilfe, Fragen zum Markieren. Am Ende bekommst du Punkte, eine Note nach dem IHK-Schlüssel und siehst, welche Lernfelder noch Arbeit brauchen.</p>'
+   +'<div class="px-mode px-first"><h2>Prüfungssimulation</h2><p>Fragen aus vielen Themen mit Zeitlimit. Am Ende bekommst du Punkte, eine Note nach dem IHK-Schlüssel und siehst, welche Lernfelder noch Arbeit brauchen.</p>'
    +  '<div class="px-f"><span class="px-lab">Umfang</span>'+seg("len",LENS.map(function(l){ return [l[0],l[0]+" Fragen · "+l[1]+" Min."]; }))+'</div>'
+   +  '<div class="px-f"><span class="px-lab">Richtig oder falsch anzeigen</span>'+seg("strict",[["0","Sofort"],["1","Erst am Ende (streng)"]])+'</div>'
    +  '<button type="button" class="px-btn px-go" data-act="exam"'+(none?" disabled":"")+'>Prüfung starten</button></div>'
    +'<div class="px-mode"><h2>Training</h2><p>Nach jeder Antwort siehst du die Lösung mit Erklärung. Neue Fragen und deine Fehler kommen zuerst.</p>'
    +  '<div class="px-f"><label class="px-lab" for="pxLf">Lernfeld</label><select class="px-sel" id="pxLf">'+lfOptions()+'</select></div>'
@@ -323,7 +325,7 @@ function paintStart(){
    +  '<button type="button" class="px-btn px-go" data-act="weak"'+(weak&&!none?"":" disabled")+'>Meine Fehler üben</button>'
    +  '<button type="button" class="px-btn" data-act="sofa"'+(none?" disabled":"")+' title="'+esc(window.GWSofa?window.GWSofa.tip:"")+'">🛋 Sofa-Modus</button>'
    +  '<button type="button" class="px-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"⛶ Vollbild")+'</button></div>'
-   +'</div>';
+   +(CX?CX.html():'')+'</div>';
   el.stage.innerHTML=h;
   el.lfFs.innerHTML=lfOptions(); el.topFs.innerHTML=topOptions(); el.topFs.disabled=!S.lf;
   paintIbox(); paintReady();
@@ -366,13 +368,13 @@ function startExam(){
     var ln=LENS.filter(function(l){ return l[0]===S.len; })[0]||LENS[1], items=buildExam(lfs,ln[0]);
     if(!items.length){ failView(); return; }
     var p=prof(S.prof);
-    R={mode:"exam",name:p.short+(S.scope==="all"?" (alle Themen)":""),lfs:lfs,items:items,ans:items.map(function(){ return -1; }),flag:items.map(function(){ return 0; }),i:0,total:Math.round(ln[1]*60*items.length/ln[0]),left:0,confirm:false};
+    R={mode:"exam",name:p.short+(S.scope==="all"?" (alle Themen)":"")+(S.strict?" · streng":""),strict:S.strict?1:0,lfs:lfs,items:items,ans:items.map(function(){ return -1; }),flag:items.map(function(){ return 0; }),i:0,total:Math.round(ln[1]*60*items.length/ln[0]),left:0,confirm:false};
     R.left=R.total; saveRun(); paintExam(); startClock(); toTop();
   },failView);
 }
 function saveRun(){
   if(!R||R.mode!=="exam") return;
-  save(RUN_KEY,{v:1,ts:Date.now(),ver:String(IDX.version||""),name:R.name,lfs:R.lfs,it:R.items.map(function(it){ return [it.ref.lf,it.ref.ti,it.ref.qi,it.perm.join("")]; }),ans:R.ans,flag:R.flag,i:R.i,left:R.left,total:R.total});
+  save(RUN_KEY,{v:1,ts:Date.now(),ver:String(IDX.version||""),name:R.name,lfs:R.lfs,it:R.items.map(function(it){ return [it.ref.lf,it.ref.ti,it.ref.qi,it.perm.join("")]; }),ans:R.ans,flag:R.flag,i:R.i,left:R.left,total:R.total,strict:R.strict?1:0});
 }
 function resumeExam(){
   var r=runInfo(); if(!r||busy){ if(!r) paintStart(); return; }
@@ -383,7 +385,7 @@ function resumeExam(){
     busy=false; if(!onPage()) return;
     var items=r.it.map(function(x){ var rf=ref(x[0],x[1],x[2]); return rf?item(rf,String(x[3]).split("").map(Number)):null; });
     if(items.some(function(x){ return !x||x.perm.slice().sort().join("")!=="0123"; })){ drop(RUN_KEY); paintStart(); return; }
-    R={mode:"exam",name:r.name,lfs:r.lfs||lfs,items:items,ans:items.map(function(_,i){ var a=r.ans&&r.ans[i]; return (a>=0&&a<4)?a:-1; }),flag:items.map(function(_,i){ return r.flag&&r.flag[i]?1:0; }),i:Math.min(items.length-1,Math.max(0,r.i|0)),total:+r.total||items.length*90,left:Math.max(1,+r.left||1),confirm:false};
+    R={mode:"exam",name:r.name,strict:r.strict?1:0,lfs:r.lfs||lfs,items:items,ans:items.map(function(_,i){ var a=r.ans&&r.ans[i]; return (a>=0&&a<4)?a:-1; }),flag:items.map(function(_,i){ return r.flag&&r.flag[i]?1:0; }),i:Math.min(items.length-1,Math.max(0,r.i|0)),total:+r.total||items.length*90,left:Math.max(1,+r.left||1),confirm:false};
     paintExam(); startClock(); toTop();
   },failView);
 }
@@ -403,14 +405,14 @@ function paintExam(keep){
   var h='<div class="px-top"><span class="px-badge px-tag">Prüfung · '+esc(R.name)+'</span><span class="px-badge">Frage '+(R.i+1)+' von '+n+'</span><span class="px-clock'+(R.left<=300?" px-low":"")+'" id="pxClock" title="Verbleibende Zeit">'+mmss(R.left)+'</span>'
    +'<div class="px-tools">'+fullBtn()+'<button type="button" class="px-btn px-warn" data-act="submit">Prüfung abgeben</button></div></div>'
    +'<div class="px-bar" aria-hidden="true"><i style="width:'+(done/n*100)+'%"></i></div>'
-   +'<div class="px-q"><p class="px-qt">'+esc(it.ref.q.q)+'</p>'+optsHtml(it,R.ans[R.i],false,true)+'</div>'
+   +'<div class="px-q"><p class="px-qt">'+esc(it.ref.q.q)+'</p>'+optsHtml(it,R.ans[R.i],false,!R.strict)+'</div>'
    +'<div class="px-nav"><button type="button" class="px-btn" data-act="prev"'+(R.i?"":" disabled")+'>← Zurück</button>'
    +'<button type="button" class="px-btn" data-act="flag" aria-pressed="'+(R.flag[R.i]?"true":"false")+'">'+(R.flag[R.i]?"★ Markiert":"☆ Markieren")+'</button><span class="px-sp"></span>'
    +(R.i<n-1?'<button type="button" class="px-btn px-go" data-act="next">Weiter →</button>':'<button type="button" class="px-btn px-go" data-act="submit">Prüfung abgeben</button>')+'</div>';
   if(R.confirm){ var open=n-done, fl=R.flag.filter(Boolean).length;
     h+='<div class="px-confirm" role="alertdialog" aria-label="Prüfung abgeben"><p><b>Prüfung wirklich abgeben?</b> '+(open?open+(open===1?" Frage ist":" Fragen sind")+' noch nicht beantwortet und '+(open===1?"zählt":"zählen")+' als falsch. ':'Alle Fragen sind beantwortet. ')+(fl?fl+' markiert. ':'')+'Danach kannst du nichts mehr ändern.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="px-btn px-go" data-act="submitYes">Ja, abgeben</button><button type="button" class="px-btn" data-act="submitNo">Weiter bearbeiten</button></div></div>'; }
-  h+='<div class="px-grid" aria-label="Fragenübersicht">'+R.items.map(function(_,k){ var an=R.ans[k]>=0, gd=an&&R.ans[k]===R.items[k].ref.q.a, col=an; return '<button type="button" class="px-n'+(an?" px-done":"")+(col?(gd?" px-gok":" px-gno"):"")+(k===R.i?" px-cur":"")+(R.flag[k]?" px-flag":"")+'" data-go="'+k+'" aria-label="Frage '+(k+1)+(col?(gd?", richtig":", falsch"):an?", beantwortet":", offen")+(R.flag[k]?", markiert":"")+'">'+(k+1)+'</button>'; }).join("")+'</div>'
-   +'<p class="px-keys">Grün = richtig beantwortet, Rot = falsch beantwortet.</p>'
+  h+='<div class="px-grid" aria-label="Fragenübersicht">'+R.items.map(function(_,k){ var an=R.ans[k]>=0, gd=an&&R.ans[k]===R.items[k].ref.q.a, col=an&&!R.strict; return '<button type="button" class="px-n'+(an?" px-done":"")+(col?(gd?" px-gok":" px-gno"):"")+(k===R.i?" px-cur":"")+(R.flag[k]?" px-flag":"")+'" data-go="'+k+'" aria-label="Frage '+(k+1)+(col?(gd?", richtig":", falsch"):an?", beantwortet":", offen")+(R.flag[k]?", markiert":"")+'">'+(k+1)+'</button>'; }).join("")+'</div>'
+   +'<p class="px-keys">'+(R.strict?'Strenge Prüfung: Ob deine Antworten richtig sind, siehst du erst nach der Abgabe.':'Grün = richtig beantwortet, Rot = falsch beantwortet.')+'</p>'
    +'<p class="px-keys">Tasten: <kbd>A</kbd> bis <kbd>D</kbd> antworten, <kbd>←</kbd> <kbd>→</kbd> blättern, <kbd>M</kbd> markieren. Du kannst jede Antwort bis zur Abgabe ändern. Wenn du die Seite verlässt, bleibt die Prüfung gespeichert und die Uhr hält an.</p>';
   el.stage.innerHTML=h; paintIbox(); room("exam",{name:R.name,left:R.left,done:done,n:n});
   if(HOLD){ if(keep) holdNote(); else startClock(); }
@@ -539,8 +541,9 @@ function paintIbox(){
   if(!el.ibox) return;
   if(!isFull){ hint(""); }
   else if(sofa&&sofa.on()){ if(!SQ||!SQ.shown) hint("<b>Info-Box:</b> Mit der Auflösung erscheint hier die Erklärung zum Fachbegriff, auf Englisch und Deutsch."); }
-  else if(R&&R.mode==="exam"){ if(R.ans[R.i]>=0) showInfo(el.ibox,R.items[R.i].ref); else hint("<b>Info-Box:</b> Nach deiner Antwort erscheint hier die Erklärung zum Fachbegriff, auf Englisch und Deutsch."); }
+  else if(R&&R.mode==="exam"){ if(R.strict) hint("<b>Strenge Prüfung:</b> Erklärungen und Lösungen bekommst du nach der Abgabe."); else if(R.ans[R.i]>=0) showInfo(el.ibox,R.items[R.i].ref); else hint("<b>Info-Box:</b> Nach deiner Antwort erscheint hier die Erklärung zum Fachbegriff, auf Englisch und Deutsch."); }
   else if(R&&R.mode==="train"){ if(R.answered) showInfo(el.ibox,R.items[R.i].ref); else hint("<b>Info-Box:</b> Nach deiner Antwort erscheint hier die Erklärung zum Fachbegriff, auf Englisch und Deutsch."); }
+  else if(CX&&CX.on()) hint("");
   else if(LAST&&el.stage.querySelector(".px-res")){ if(LAST.sel!=null&&LAST.items[LAST.sel]) showInfo(el.ibox,LAST.items[LAST.sel].ref); else hint("<b>Info-Box:</b> Öffne unten eine Frage, dann erscheint hier die Erklärung dazu."); }
   else hint("");
   if(R&&R.mode==="train"&&R.answered){ var inl=el.stage.querySelector("#pxInfo"); if(inl){ if(isFull){ inl._k=(inl._k||0)+1; inl.innerHTML=""; } else showInfo(inl,R.items[R.i].ref); } }
@@ -581,6 +584,7 @@ function selChanged(){
 function onClick(e){
   var t=e.target;
   if(t.closest("[data-full]")){ setFull(!isFull); return; }
+  if(CX&&CX.click(e)) return;
   var sg=t.closest(".px-seg"), b;
   if(sg&&(b=t.closest("button"))){
     if(sg.hasAttribute("data-rev")){ if(LAST){ LAST.only=b.getAttribute("data-v")==="1"; paintResult(); } return; }
@@ -604,7 +608,7 @@ function onClick(e){
   else if(a==="weak") startTraining("weak");
   else if(a==="trainWrong"&&LAST) startTraining("refs",LAST.wrong);
   else if(a==="sofa") sofaStart();
-  else if(a==="home"){ if(R&&R.mode==="exam") saveRun(); LAST=null; paintStart(); toTop(); }
+  else if(a==="home"){ if(CX) CX.leave(); if(R&&R.mode==="exam") saveRun(); LAST=null; paintStart(); toTop(); }
   else if(a==="ownclear"){ S.own=[]; selChanged(); }
   else if(R&&R.mode==="exam"){
     if(a==="prev"&&R.i>0){ R.i--; R.confirm=false; paintExam(); }
@@ -626,7 +630,7 @@ function onReadyClick(e){
   if(a==="clearflags"){ P.fl=[]; saveProg(); paintReady(); }
 }
 function onChange(e){
-  var t=e.target;
+  var t=e.target; if(CX&&CX.input(e)) return;
   if(t.id==="pxProf"){ S.prof=t.value; S.lf=""; S.top=""; selChanged(); }
   else if(t.id==="pxLf"||t.id==="pxLfFs"){ S.lf=t.value; S.top=""; selChanged(); }
   else if(t.id==="pxTop"||t.id==="pxTopFs"){ S.top=t.value; selChanged(); }
@@ -664,18 +668,26 @@ function build(){
   +'<div class="px-notes ws-notes"><h2 class="sec">Gut zu wissen</h2>'
   +'<p class="disc"><b>Info:</b> Alle Fragen sind originale Übungsfragen im IHK-Stil auf Englisch (Niveau A2–B1), keine offiziellen IHK-Prüfungsfragen. Die echten schriftlichen IHK-Prüfungen sind auf Deutsch und bestehen überwiegend aus offenen Aufgaben. Der Prüfungstrainer festigt dein Fachwissen, dein Fachenglisch und deine Routine unter Zeitdruck.</p>'
   +'<ul><li><b>Note:</b> Die Auswertung nutzt den IHK-Notenschlüssel mit 100 Punkten: ab 92 sehr gut, ab 81 gut, ab 67 befriedigend, ab 50 ausreichend, ab 30 mangelhaft, darunter ungenügend. Bestanden ist ab 50 Punkten.</li>'
+  +'<li><b>Fallprüfung:</b> Ein zusammenhängender Fall mit offenen Aufgaben, 90 Minuten und 100 Punkten. Texte bewertest du selbst mit Musterlösung und Punkteplan, Rechen- und Auswahlaufgaben prüft der Trainer. Die Note ist deshalb ein Richtwert.</li>'
   +'<li><b>Zeit:</b> Pro Frage stehen 90 Sekunden zur Verfügung. Die lange Variante dauert 90 Minuten, so lange wie eine schriftliche IHK-Prüfung in den IT-Berufen.</li>'
   +'<li><b>Sicher oder offen:</b> Eine Frage gilt als sicher, wenn du sie öfter richtig als falsch beantwortet hast. Nach einem Fehler brauchst du also zwei richtige Antworten.</li>'
   +'<li><b>Alle Lernfelder:</b> Jede Übungsart gibt es für alle Lernfelder im Themenpool: gemeinsam (Auswahl „Alle Lernfelder im Themenpool“), als Prüfungsprofil oder einzeln.</li>'
   +'<li><b>Mehr üben:</b> Einzelne Themen als Test oder Arbeitsblatt findest du im <a href="#tests">Test-Generator</a>, Fachbegriffe im <a href="#lexicon">Vokabeltrainer</a>.</li></ul>'
-  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-24">24. Dezember 2026</time></b></p></div>';
+  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p></div>';
   el.arena=root.querySelector("#pxArena"); el.stage=root.querySelector("#pxStage"); el.ready=root.querySelector("#pxReady"); el.lfFs=root.querySelector("#pxLfFs"); el.ibox=root.querySelector("#pxIbox"); el.topFs=root.querySelector("#pxTopFs");
   el.arena.addEventListener("click",onClick); el.stage.addEventListener("toggle",onToggle,true); el.arena.addEventListener("change",onChange); el.ready.addEventListener("click",onReadyClick);
   if(window.GWExamRoom) try{ window.GWExamRoom.build(el.arena,el.stage); }catch(e){}
   document.addEventListener("keydown",onKey);
+  if(window.GWCase) try{
+    CX=window.GWCase.create({stage:el.stage,esc:esc,mmss:mmss,grade:grade,room:room,fullBtn:fullBtn,toTop:toTop,onPage:onPage,loading:loadingView,fail:failView,home:function(){ LAST=null; paintStart(); toTop(); },
+      /* gleiche Zeit = dieselbe Prüfung, neu bewertet: Eintrag ersetzen */
+      result:function(ts,name,n,ok,used){ P.ex=P.ex.filter(function(x){ return x[0]!==ts; }); P.ex.push([ts,name,n,ok,used]); P.ex.sort(function(x,y){ return x[0]-y[0]; }); if(P.ex.length>30) P.ex=P.ex.slice(-30); saveProg(); paintReady(); }});
+    el.arena.addEventListener("input",function(e){ CX.input(e); });
+    CX.ready.then(function(){ if(!R&&!CX.on()&&!(sofa&&sofa.on())&&el.stage.querySelector("#pxProf")) paintStart(); });
+  }catch(e){ CX=null; }
   document.addEventListener("fullscreenchange",function(){ if(isFull&&!document.fullscreenElement) setFull(false); });
-  window.addEventListener("hashchange",function(){ if(!onPage()){ if(isFull) setFull(false); if(R&&R.mode==="exam"){ saveRun(); stopClock(); R=null; } else if(R){ R=null; } LAST=null; if(built&&!(sofa&&sofa.on())) paintStart(); } });
-  window.addEventListener("pagehide",function(){ if(R&&R.mode==="exam") saveRun(); });
+  window.addEventListener("hashchange",function(){ if(!onPage()){ if(CX) CX.leave(); if(isFull) setFull(false); if(R&&R.mode==="exam"){ saveRun(); stopClock(); R=null; } else if(R){ R=null; } LAST=null; if(built&&!(sofa&&sofa.on())) paintStart(); } });
+  window.addEventListener("pagehide",function(){ if(CX) CX.save(); if(R&&R.mode==="exam") saveRun(); });
   paintStart();
 }
 function init(){
@@ -695,7 +707,7 @@ function init(){
     });
     var s=load(SET_KEY);
     if(s&&typeof s==="object"){ /* Auswahl vor Stand 2 (ohne „Alle Lernfelder“ als Standard) einmalig zurücksetzen */
-      (s.v===2?["prof","scope","len","tn","lf","top"]:["scope","len","tn"]).forEach(function(k){ if(s[k]!=null) S[k]=s[k]; }); if(Array.isArray(s.own)) S.own=s.own.filter(function(id){ return !!LF[id]; }); }
+      (s.v===2?["prof","scope","len","strict","tn","lf","top"]:["scope","len","tn"]).forEach(function(k){ if(s[k]!=null) S[k]=s[k]; }); if(Array.isArray(s.own)) S.own=s.own.filter(function(id){ return !!LF[id]; }); }
     if(!PROFILES.some(function(p){ return p.id===S.prof; })&&!(/^lf:/.test(String(S.prof))&&LF[String(S.prof).slice(3)])) S.prof="all";
     if(S.scope!=="all") S.scope="core";
     if(!LENS.some(function(l){ return l[0]===S.len; })) S.len=40;
