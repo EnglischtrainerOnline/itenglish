@@ -28,6 +28,7 @@ Mindmap-Generator|gateway/#mindmap|Interaktive Mindmap zu deinem Thema|mind map 
 Roadmap-Generator|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learning path lernpfad
 Spickzettel-Generator|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
+Dialogtrainer|gateway/#dialoge|Support-Anrufe, Kundengespräche und Störungsmeldungen mit verzweigten Dialogen|dialog dialogue conversation gespräch telefonat telephone call helpdesk service desk support meeting kunde client customer incident report rollenspiel role play sprechen speaking höflich polite
 E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter
 Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
 Tech News|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette

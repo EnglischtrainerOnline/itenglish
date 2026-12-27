@@ -118,6 +118,13 @@ if r.returncode: bad("Search index out of date", "run python3 tools/build_search
 for p in PARTS:
     if "suche.js" not in rd(p+"index.html"): bad("Search", f"{p or 'Startseite'}: suche.js is not loaded")
 
+# Dialogtrainer: dialoge.json passt zu den ink-Dateien
+d, h = json.loads(rd("gateway/dialoge.json")), hashlib.sha1()
+names = [x["id"] for x in d["list"]]
+for n in names:
+    if (ROOT/f"gateway/dialoge/{n}.ink").exists(): h.update((n+"\n"+rd(f"gateway/dialoge/{n}.ink").replace("\r", "")).encode())
+if h.hexdigest() != d["src"] or set(names) != {f.stem for f in (ROOT/"gateway/dialoge").glob("*.ink")}: bad("Dialogues out of date", "run node tools/build_dialogs.mjs (see the top of that file)")
+
 # 8 Browser
 def browser():
     from playwright.sync_api import sync_playwright

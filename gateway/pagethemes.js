@@ -106,6 +106,12 @@ durchsagen:{w:"#FF9F43",f:"Outfit",bg:"repeating-radial-gradient(circle at 100% 
 tensetrainer:{w:"#D8A657",f:"Outfit",bg:"radial-gradient(circle,transparent 20px,var(--k) 20.5px 22px,transparent 22.5px) 0 0/92px 92px,radial-gradient(circle,var(--k) 5px,transparent 5.5px) 0 0/92px 92px",
  css:"$ .tn-card{border:1px solid var(--w2);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(0,0,0,.25),inset 0 0 0 5px var(--w2)}$ .tn-h3{color:var(--wl)}",
  sc:function(){ return R(0,0,800,300,"w0")+glow(530,130,250,"w",.6)+gear(330,76,66,14,"w2")+gear(428,134,46,10,"w3","w1")+gear(318,196,52,12,"a3")+gear(712,86,76,16,"w2")+gear(752,214,50,12,"w3","w1")+gear(640,204,34,9,"a4")+C(544,124,102,"w1")+clock(544,124,96)+R(270,244,520,8,"w2",4)+S("M790 236l16 12-16 12z","w2")+[[330,"PAST"],[544,"PRESENT"],[738,"FUTURE"]].map(function(q,i){ return C(q[0],248,i===1?11:8,i===1?"a5":"w3")+R(q[0]-52,264,104,24,"dk",5,.75)+T(q[0],282,q[1],16,"lt","middle","mo"); }).join(""); }},
+dialoge:{w:"#9DB2FF",f:"Outfit",bg:"radial-gradient(circle,var(--k) 0 3px,transparent 3.5px) 0 0/44px 44px",
+ css:"$ .dl-cat h2{color:var(--wl)}$ .dl-t,$ .dl-c{border-color:var(--w2)}",
+ sc:function(){ function bub(x,y,w,h,c,d){ return R(x,y,w,h,c,16)+S("M"+(x+(d>0?22:w-22))+" "+(y+h-4)+"l"+(d>0?-10:10)+" 24 "+(d>0?30:-30)+"-22z",c); } function ln(x,y,w){ return R(x,y,w,7,"dk",3,.45); }
+  return R(0,0,800,300,"w0")+glow(500,150,270,"w",.6)+bub(262,96,190,84,"w3",1)+ln(282,118,150)+ln(282,137,120)+ln(282,156,136)
+  +[[64,"gr","M668 64l8 8 15-17"],[150,"am","M680 138v14M680 160v.5"],[236,"ro","M672 228l16 16M688 228l-16 16"]].map(function(q){ return L("M456 138C500 138 496 "+q[0]+" 536 "+q[0],"sW",4,.85)+R(536,q[0]-29,176,58,"a2",16)+R(552,q[0]-12,92,7,"lt",3,.8)+R(552,q[0]+5,68,7,"lt",3,.5)+C(680,q[0],18,q[1])+L(q[2],"sK",4.5); }).join("")
+  +G("translate(312 236) scale(.72)",L("M-44 34V4a44 44 0 0 1 88 0V34","sW",9)+R(-58,14,24,48,"a4",10)+R(34,14,24,48,"a4",10)+L("M46 62q0 24-34 24","sW",6)+C(6,86,8,"w3")); }},
 lesetrainer:{w:"#7FD1A6",f:"Outfit",bg:"repeating-linear-gradient(0deg,transparent 0 33px,var(--k) 33px 34px)",
  css:"$ .lr-c{border-color:var(--w2)}$ .lr-c h2{color:var(--wl)}",
  sc:function(){ function ln(y,w,h){ return R(300,y,w,7,"sd",3,.4)+(h?R(300+h[0],y-7,h[1],20,"w3",4,.85):""); }
