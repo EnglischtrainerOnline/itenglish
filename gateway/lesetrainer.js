@@ -258,12 +258,14 @@ function range(){ var s=window.getSelection(); if(!s||s.isCollapsed||!s.rangeCou
   return a<0?null:[a,z]; }
 function take(r){ window.getSelection().removeAllRanges(); if(r[1]-r[0]+1>PHR){ show(null); note("Ein Ausdruck darf höchstens 12 Wörter haben. Markiere eine kürzere Stelle."); return; } cur=r[1]; pick(r[0],r[1],r[0]!==r[1]); reveal(); }
 var touch=false;
+/* Klick knapp neben ein Wort (große Zeilenabstände): das nächste Wort darüber oder darunter nehmen */
+function near(e){ if(!tx.contains(e.target)) return null; for(var i=4;i<=16;i+=4) for(var s=-1;s<=1;s+=2){ var q=document.elementFromPoint(e.clientX,e.clientY+s*i); q=q&&q.closest(".lr-w"); if(q&&tx.contains(q)) return q; } return null; }
 tx.addEventListener("pointerdown",function(e){ touch=e.pointerType!=="mouse"; });
 tx.addEventListener("pointerover",function(e){ var w=e.target.closest(".lr-w"); if(w&&e.pointerType==="mouse"){ var k=low(w.textContent); wb(k).catch(function(){}); } });
 tx.addEventListener("mouseup",function(e){ if(touch||e.button) return; setTimeout(function(){ var r=range(); if(r&&r[0]!==r[1]){ tx.dataset.sel="1"; take(r); setTimeout(function(){ delete tx.dataset.sel; },50); } },0); });
 document.addEventListener("selectionchange",function(){ if(!touch||rd.hidden) return; clearTimeout(online); online=setTimeout(function(){ var r=range(),b=$("#lrMark"); if(b) b.remove(); if(r&&r[0]!==r[1]){ b=document.createElement("button"); b.type="button"; b.id="lrMark"; b.className="lr-b lr-go"; b.lang="de"; b.textContent="Markierung übersetzen"; b._r=r; tx.appendChild(b); } },250); });
 root.addEventListener("click",function(e){ var b=e.target.closest("button"),w,i;
-  if(!b){ w=e.target.closest(".lr-w"); if(!w){ var m=e.target.closest(".lr-m"); if(m) show(by(m.dataset.n)); return; } if(tx.dataset.sel||(window.getSelection()&&!window.getSelection().isCollapsed)) return; cur=+w.dataset.i; cursor(false); pick(cur,cur); reveal(); return; }
+  if(!b){ w=e.target.closest(".lr-w")||(e.target.closest(".lr-m")?null:near(e)); if(!w){ var m=e.target.closest(".lr-m"); if(m) show(by(m.dataset.n)); return; } if(tx.dataset.sel||(window.getSelection()&&!window.getSelection().isCollapsed)) return; cur=+w.dataset.i; cursor(false); pick(cur,cur); reveal(); return; }
   var D=b.dataset; if(b.id==="lrMark"){ var r=b._r; b.remove(); take(r); return; }
   if(D.a!=="wipe"&&wiping){ wiping=false; lists(); }
   if(D.tab) return tab(D.tab); if(D.demo) return void open(DEMO[+D.demo][1],DEMO[+D.demo][0].replace(/^.* · /,"")); if(D.last){ var t=texts[+D.last]; return void open(t.x,t.t,t); } if(D.del){ texts.splice(+D.del,1); saveT(); return last(); }
