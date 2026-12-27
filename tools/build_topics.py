@@ -149,7 +149,7 @@ PAGES = collections.OrderedDict()
 def topic(t, prev, nxt):
     lf, qs, tm = t["lf"], questions(t)[:NQ], TERMS[id(t)]
     ext = lambda u, l, tip: f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener" title="{tip}">{l} <span aria-hidden="true">↗</span></a>' if u else ""
-    mat = ext(t.get("k"),"Keywords","100 Fachbegriffe")+ext(t.get("m"),"Mini-Lesson","Prompt zum Kopieren")+ext(t.get("q"),"Questions","100 Gesprächsfragen")+ext(t.get("r"),"Roadmap","Lernpfad (PDF)")
+    mat = ext(t.get("k"),"Begriffe","100 Fachbegriffe")+ext(t.get("m"),"Lektion","Prompt zum Kopieren")+ext(t.get("q"),"Fragen","100 Gesprächsfragen")+ext(t.get("r"),"Lernplan","Lernpfad (PDF)")
     mat += f'<a class="ico yt" href="{e(youtube(t["t"]))}" target="_blank" rel="noopener" title="YouTube-Videos zum Thema (englisch)" aria-label="YouTube-Videos zum Thema suchen">{YT}</a>'
     if t.get("g"): mat += f'<a class="ico gk" href="{e(t["g"])}" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz zum Thema">{GK}</a>'
     b = f'<section><h2 class="sec">Lernmaterial zu diesem Thema</h2><div class="mat">{mat}</div></section>\n'

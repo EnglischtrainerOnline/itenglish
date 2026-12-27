@@ -175,7 +175,7 @@ function css(){if($("qsCss"))return;var s=document.createElement("style");s.id="
 function hero(noFull,play){
   var s=set(),d=cur;
   return '<div class="qs-hero"><h2 class="qs-logo">'+esc(d.logo[0])+' <em>'+esc(d.logo[1])+'</em></h2>'+
-    '<button type="button" class="qs-btn" id="qsSnd" aria-pressed="'+!!s.snd+'">Sound: '+(s.snd?"an":"aus")+'</button>'+
+    '<button type="button" class="qs-btn" id="qsSnd" aria-pressed="'+!!s.snd+'">Ton: '+(s.snd?"an":"aus")+'</button>'+
     (noFull?'':'<button type="button" class="qs-btn" id="qsFull" aria-pressed="false">Vollbild</button>')+
     '<button type="button" class="qs-btn qs-x" id="qsX" title="'+(play?"Show beenden":"Zurück zu den Quizshows")+'" aria-label="'+(play?"Show beenden":"Zurück zu den Quizshows")+'"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l13 13M16.5 3.5l-13 13"/></svg></button></div>';
 }
@@ -318,7 +318,7 @@ function wire(){
   document.addEventListener("click",function(e){
     if(!root||!cur||!e.target.closest)return;
     var t=e.target.closest("#qsApp button");if(!t)return;
-    if(t.id==="qsSnd"){var on=!set().snd;setv("snd",on);t.setAttribute("aria-pressed",on);t.textContent="Sound: "+(on?"an":"aus");if(on)sfx("joker");}
+    if(t.id==="qsSnd"){var on=!set().snd;setv("snd",on);t.setAttribute("aria-pressed",on);t.textContent="Ton: "+(on?"an":"aus");if(on)sfx("joker");}
     else if(t.id==="qsFull")full(!isFull());
     else if(t.id==="qsX"){if(isFull())full(false);if($("qsStart"))location.hash="quizzone";else{setup();try{root.scrollIntoView({block:"start"});}catch(x){}}}
     else if(t.id==="qsStart")begin();

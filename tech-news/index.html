@@ -298,14 +298,14 @@ ol.steps li{margin:0 0 8px;padding-left:4px}
         <h3>Not sure where to start?</h3>
         <p class="pn" id="pickName">…</p>
         <p class="pd" id="pickDesc"></p>
-        <div class="row"><a class="btn" id="pickGo" href="#" target="_blank" rel="noopener noreferrer">Read it ↗</a><button class="btn alt" id="pickNext" type="button">Another one</button></div>
+        <div class="row"><a class="btn" id="pickGo" href="#" target="_blank" rel="noopener noreferrer">Lesen ↗</a><button class="btn alt" id="pickNext" type="button">Neuer Vorschlag</button></div>
       </div>
     </aside>
   </div>
 
   <div class="find" role="search">
-    <label for="q">Find a source</label>
-    <input id="q" type="search" placeholder="e.g. security, Linux, databases, GDPR, Scrum …" autocomplete="off">
+    <label for="q">Quelle suchen</label>
+    <input id="q" type="search" placeholder="z. B. security, Linux, databases, GDPR, Scrum …" autocomplete="off">
     <span id="found" class="cnt" style="font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase" role="status"></span>
   </div>
 
@@ -315,14 +315,14 @@ ol.steps li{margin:0 0 8px;padding-left:4px}
     <p class="intro">Choose a Lernfeld and a topic. The button opens a DuckDuckGo search in a new tab. Use it when none of the sources above covers your topic.</p>
     <div class="fgrid">
       <div><label for="lfSel">1. Lernfeld</label><select id="lfSel"></select></div>
-      <div><label for="tpSel">2. Topic</label><select id="tpSel"></select></div>
-      <div><label for="mdSel">3. Search for</label><select id="mdSel">
-        <option value="news">News</option>
-        <option value="month">News from the past month</option>
-        <option value="guide">Articles and guides</option>
+      <div><label for="tpSel">2. Thema</label><select id="tpSel"></select></div>
+      <div><label for="mdSel">3. Suchen nach</label><select id="mdSel">
+        <option value="news">Nachrichten</option>
+        <option value="month">Nachrichten des letzten Monats</option>
+        <option value="guide">Artikel und Anleitungen</option>
       </select></div>
     </div>
-    <div class="row" style="margin-top:12px"><a class="btn" id="fgo" href="#" target="_blank" rel="noopener noreferrer">Search on DuckDuckGo ↗</a><button class="btn alt" id="frand" type="button">Random topic</button></div>
+    <div class="row" style="margin-top:12px"><a class="btn" id="fgo" href="#" target="_blank" rel="noopener noreferrer">Bei DuckDuckGo suchen ↗</a><button class="btn alt" id="frand" type="button">Zufallsthema</button></div>
     <p class="fq" id="fq" aria-live="polite"></p>
   </section>
 
@@ -367,7 +367,7 @@ ol.steps li{margin:0 0 8px;padding-left:4px}
 
   <div class="note">
     <p><b>The full list as a Google Doc.</b> All the sites at a glance, to save, print or share (view only).</p>
-    <a class="btn" href="https://docs.google.com/document/d/1_xxyTiTI93Gy2EXId2ATy_-TwMRVpUDzEvfkBww8EZs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open the Google Doc ↗</a>
+    <a class="btn" href="https://docs.google.com/document/d/1_xxyTiTI93Gy2EXId2ATy_-TwMRVpUDzEvfkBww8EZs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google-Dokument öffnen ↗</a>
   </div>
   <p class="ed" lang="de">Hinweis der Redaktion: Die Quellenliste wurde am 17. Dezember 2026 aktualisiert. Sie konzentriert sich jetzt auf Seiten, die IT-Fachkräfte für ihre Arbeit lesen, sowie auf Seiten zu Lernfeld-Themen wie Hardware, Datenbanken, Projekte und Datenschutz. Die Niveau-Markierungen (Easier, Medium, Advanced) sind die Einschätzung des Trainers. Einige Seiten, zum Beispiel LWN.net, IEEE Spectrum, IAPP und Real Python, beschränken manche Artikel auf Mitglieder oder kostenlose Konten: Wählen Sie einen anderen Artikel, wenn Sie eine Anmeldeaufforderung sehen. Computer Business Review erscheint jetzt als Tech Monitor. Nachrichtenseiten ändern sich oft, bitte melden Sie defekte Links per E-Mail.</p>
 </div>
@@ -508,7 +508,7 @@ function render(){
     if(!list.length)return;n+=list.length;
     html+='<section class="sec" id="'+sc[0]+'" aria-labelledby="h-'+sc[0]+'"><h2 id="h-'+sc[0]+'"><span>'+esc(sc[1])+' <small>'+esc(sc[2])+'</small></span><span class="cnt">'+list.length+' sources</span></h2><p class="intro">'+esc(sc[3])+'</p><div class="cols">';
     list.forEach(function(s){
-      html+='<article class="item"><h3><a href="'+s[2]+'" target="_blank" rel="noopener noreferrer">'+esc(s[1])+'</a></h3><p>'+esc(s[3])+'</p><span class="lvl">'+esc(s[4])+'</span><span class="dom">'+esc(dom(s[2]))+'</span> · <a class="go" href="'+s[2]+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc(s[1])+' in a new tab">Read ↗</a></article>';
+      html+='<article class="item"><h3><a href="'+s[2]+'" target="_blank" rel="noopener noreferrer">'+esc(s[1])+'</a></h3><p>'+esc(s[3])+'</p><span class="lvl">'+esc(s[4])+'</span><span class="dom">'+esc(dom(s[2]))+'</span> · <a class="go" href="'+s[2]+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(s[1])+' in neuem Tab öffnen">Lesen ↗</a></article>';
     });
     html+='</div></section>';
   });
@@ -534,7 +534,7 @@ function upd(){
   if(md.value==='guide'){q+=' guide OR tutorial OR explained';u+=encodeURIComponent(q)+'&ia=web';}
   else if(md.value==='month'){u+=encodeURIComponent(q)+'&iar=news&ia=news&df=m';}
   else{u+=encodeURIComponent(q)+'&iar=news&ia=news';}
-  go.href=u;go.setAttribute('aria-label','Search DuckDuckGo for '+t+' (opens in a new tab)');fq.textContent='Search: '+q;
+  go.href=u;go.setAttribute('aria-label','Bei DuckDuckGo suchen: '+t+' (neuer Tab)');fq.textContent='Suche: '+q;
 }
 lf.addEventListener('change',fillTopics);tp.addEventListener('change',upd);md.addEventListener('change',upd);
 document.getElementById('frand').addEventListener('click',function(){

@@ -630,7 +630,7 @@ function tone(f,t0,dur,type,vol){
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+dur+0.03);
   }catch(e){}
 }
-function soundBtn(){ if(!el.sound) return; el.sound.setAttribute("aria-pressed",String(!!S.sound)); el.sound.textContent=S.sound?"🔊 Sound an":"🔇 Sound aus"; }
+function soundBtn(){ if(!el.sound) return; el.sound.setAttribute("aria-pressed",String(!!S.sound)); el.sound.textContent=S.sound?"🔊 Ton an":"🔇 Ton aus"; }
 function setFull(on){
   isFull=!!on; el.arena.classList.toggle("tt-full",isFull);
   el.full.textContent=isFull?"Vollbild beenden":"⛶ Vollbild"; el.full.setAttribute("aria-pressed",String(isFull));
@@ -1060,7 +1060,7 @@ function build(){
   +'<div class="tt-arena" id="ttArena"><canvas class="tt-fx" id="ttFx" aria-hidden="true"></canvas>'
   +'<div class="tt-stage" id="ttStage" style="margin-top:0">'
   +'<div class="tt-kind" role="group" aria-label="Was möchtest du üben?">'+seg("kind",[["lex","⌨ Fachbegriffe tippen"],["gram","✍ Grammatik-Lücken"]],S.kind)+'</div>'
-  +'<div class="tt-top"><span class="tt-prog" id="ttProg"></span><div class="tt-bar" aria-hidden="true"><i id="ttBar"></i></div><button type="button" class="tt-btn" data-act="sound" id="ttSound" aria-pressed="false">🔇 Sound aus</button><button type="button" class="tt-btn" data-act="full" id="ttFull" aria-pressed="false">⛶ Vollbild</button><button type="button" class="tt-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"").replace("Fragen","Begriffe")+'">🛋 Sofa-Modus</button><button type="button" class="tt-btn" data-act="new">Neue Runde</button></div>'
+  +'<div class="tt-top"><span class="tt-prog" id="ttProg"></span><div class="tt-bar" aria-hidden="true"><i id="ttBar"></i></div><button type="button" class="tt-btn" data-act="sound" id="ttSound" aria-pressed="false">🔇 Ton aus</button><button type="button" class="tt-btn" data-act="full" id="ttFull" aria-pressed="false">⛶ Vollbild</button><button type="button" class="tt-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"").replace("Fragen","Begriffe")+'">🛋 Sofa-Modus</button><button type="button" class="tt-btn" data-act="new">Neue Runde</button></div>'
   +'<div class="tt-wordbox" id="ttBox">'
   +'<input class="tt-inp" id="ttInp" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="ttHelp">'
   +'<div class="tt-word" id="ttWord" aria-hidden="true"></div>'

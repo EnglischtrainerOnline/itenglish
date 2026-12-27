@@ -716,7 +716,7 @@ function lessonPresets(L){
 
 /* ---------- Lesson views ---------- */
 function relCard(L,keysWanted,title){
-  var names={keywords:'Keywords',minilesson:'Mini-Lesson',questions:'Übungsfragen',gimkit:'Gimkit-Quiz'};
+  var names={keywords:'Begriffe',minilesson:'Lektion',questions:'Übungsfragen',gimkit:'Gimkit-Quiz'};
   var rows=(L.related||[]).map(function(e){return {e:e,ks:keysWanted.filter(function(k){return e[k];})};}).filter(function(r){return r.ks.length;});
   if(!rows.length)return null;
   var multi=rows.length>1;

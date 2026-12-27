@@ -4,7 +4,7 @@
    Fragen kommen aus research-quiz.json: {t:[{t:Thema,c:Bereich}],q:[[Themenindex,Frage,richtig,falsch1,falsch2,falsch3,Erklärung]]}.
    Info-Block (infoblock.js, wie in den anderen Trainern): nur im Vollbild, nach jeder Antwort und in der Auflösung des Sofa-Modus (#rqGwi).
    Passt ein Vokabeltrainer-Begriff sicher zur Frage, zeigt die Box diesen Begriff; sonst das Recherche-Thema mit der Erklärung aus research-info.json.
-   Links zu Mini-Lesson, Deep Research und Facts & Statistics kommen aus research-topics.json. Die Antworten werden zur Laufzeit gemischt. */
+   Links zu Lektion, Deep Research und Facts & Statistics kommen aus research-topics.json. Die Antworten werden zur Laufzeit gemischt. */
 var ROOT_ID="xRQuiz", ROUTE="recherche", SET_KEY="rqSet1", PROG_KEY="rqProg1";
 var LEVELS=[[0,"Trainee"],[600,"Junior Analyst"],[1800,"Analyst"],[3600,"Senior Analyst"],[6000,"Tech Scout"],[9000,"Research Lead"],[13000,"Research Master"]];
 var S={cat:"all",count:10,timer:0,sound:false};
@@ -299,11 +299,11 @@ function paintStart(){
   looseInfo();
   var n=selN(S.cat), cnt=Math.min(S.count,n);
   el.stage.innerHTML='<div class="rq-start"><h2>Recherche-<span>Quiz</span></h2>'
-  +'<p>Teste dein Wissen zu den <b>IT-Recherche-Themen</b> dieser Seite: vier Antworten, eine ist richtig. Sammle Punkte, baue eine Serie auf und steige im Level auf. Nach jeder Antwort bekommst du eine <b>kurze Erklärung</b> und Links zur passenden Mini-Lesson. Im <b>Vollbild</b> siehst du darunter zusätzlich eine Info-Box mit Erklärung auf Englisch und Deutsch, YouTube-Link und „Mehr Infos“. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Fragen von selbst.</p>'
+  +'<p>Teste dein Wissen zu den <b>IT-Recherche-Themen</b> dieser Seite: vier Antworten, eine ist richtig. Sammle Punkte, baue eine Serie auf und steige im Level auf. Nach jeder Antwort bekommst du eine <b>kurze Erklärung</b> und Links zur passenden Lektion. Im <b>Vollbild</b> siehst du darunter zusätzlich eine Info-Box mit Erklärung auf Englisch und Deutsch, YouTube-Link und „Mehr Infos“. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Fragen von selbst.</p>'
   +'<div class="rq-demo" aria-hidden="true"><div class="rq-qt">What does a firewall do?</div><div class="rq-opts">'
   +['It filters network traffic based on rules','It speeds up the hard disk','It cools the processor','It prints network plans'].map(function(t,i){ return '<span class="rq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Fragen im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="rq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="rq-btn rq-go" data-act="start">Runde starten</button><button type="button" class="rq-btn" data-act="sofa" title="Die Fragen laufen von selbst, alle 40 Sekunden eine neue">🛋 Sofa-Modus</button><button type="button" class="rq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="rq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="rq-btn rq-go" data-act="start">Runde starten</button><button type="button" class="rq-btn" data-act="sofa" title="Die Fragen laufen von selbst, alle 40 Sekunden eine neue">🛋 Sofa-Modus</button><button type="button" class="rq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="rq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks){
   sofaStop();
@@ -321,7 +321,7 @@ function paintTask(){
   var q=R.tasks[R.i], it=q.item; R.state="ask"; R.hints=0; R.fifty=false; R.picked=null; R.t0=Date.now(); looseInfo();
   var h='<div class="rq-top"><span class="rq-badge">Frage '+(R.i+1)+' / '+R.tasks.length+'</span><span class="rq-badge rq-lf">'+esc(it.topic)+'</span>'
   +'<div class="rq-bar"><i style="width:'+(R.i/R.tasks.length*100)+'%"></i></div>'
-  +'<div class="rq-tools"><button type="button" class="rq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button><button type="button" class="rq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="rq-btn" data-act="quit">Runde beenden</button></div></div>'
+  +'<div class="rq-tools"><button type="button" class="rq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button><button type="button" class="rq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="rq-btn" data-act="quit">Runde beenden</button></div></div>'
   +statHtml()
   +'<p class="rq-task">Wähle die <b>richtige Antwort</b>.</p>'
   +(S.timer?'<div class="rq-tbar" aria-hidden="true"><i id="rqTb"></i></div>':'')
@@ -403,7 +403,7 @@ function finish(){
   P.xp+=R.score; P.rounds++; if(isBest) P.best=R.score; saveProg();
   var after=level(P.xp), up=after.i>before.i;
   var head=acc===1?"Perfect round!":acc>=.8?"Great work!":acc>=.5?"Good progress!":"Keep going!";
-  var msg=acc===1?"Alles richtig. Probiere jetzt ein anderes Thema oder die Mischung aus allen Bereichen.":acc>=.8?"Fast alles richtig. Schau dir unten die Fragen an, die noch nicht gepasst haben.":acc>=.5?"Die Hälfte sitzt schon. Wiederhole die Fehler gleich noch einmal, dann bleibt das Wissen im Kopf.":"Dieses Thema braucht noch etwas Übung. Lies die Mini-Lesson dazu und versuche es noch einmal.";
+  var msg=acc===1?"Alles richtig. Probiere jetzt ein anderes Thema oder die Mischung aus allen Bereichen.":acc>=.8?"Fast alles richtig. Schau dir unten die Fragen an, die noch nicht gepasst haben.":acc>=.5?"Die Hälfte sitzt schon. Wiederhole die Fehler gleich noch einmal, dann bleibt das Wissen im Kopf.":"Dieses Thema braucht noch etwas Übung. Lies die Lektion dazu und versuche es noch einmal.";
   var h='<div class="rq-res"><h2>'+esc(head)+' <span>'+nf(R.score)+' Punkte</span></h2><p class="rq-msg">'+esc(msg)+(isBest?" <b>Neuer persönlicher Rekord!</b>":"")+(up?" <b>Level-Aufstieg: "+esc(after.name)+"!</b>":"")+'</p>'
   +'<div class="rq-big"><div class="rq-stat"><b>'+R.ok+' / '+n+'</b><span>Richtig</span></div><div class="rq-stat"><b>'+Math.round(acc*100)+' %</b><span>Genauigkeit</span></div><div class="rq-stat"><b>'+R.best+'</b><span>Längste Serie</span></div><div class="rq-stat"><b>'+nf(P.best)+'</b><span>Rekord</span></div></div>'
   +'<div class="rq-xp">'+xpHtml()+'</div>';
@@ -454,7 +454,7 @@ function onArenaClick(e){
   else if(a==="hintFifty") hintFifty();
   else if(a==="next") next();
   else if(a==="quit"){ stopTimer(); if(R&&R.i>0&&!R.done){ R.tasks=R.tasks.slice(0,R.state==="fb"?R.i+1:R.i); if(R.state!=="fb"&&R.i===0){ R=null; paintStart(); return; } finish(); } else { R=null; paintStart(); } }
-  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Sound: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
+  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Ton: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
   else if(a==="menu"){ if(isFull) setFull(false); var c=root.querySelector("#rqSetCard"); c.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"}); try{ el.cat.focus({preventScroll:true}); }catch(x){} }
   else if(a==="sofa") sofaStart();
   else if(a==="sofaoff") sofaOff();
@@ -537,7 +537,7 @@ function init(){
     topics=d.t; items=[]; cats=[]; catN={}; topN={};
     topics.forEach(function(t){ if(catN[t.c]==null){ catN[t.c]=0; cats.push(t.c); } topN[t.t]=0; });
     d.q.forEach(function(r,n){ var t=topics[r[0]]; if(!t) return; items.push({id:r[0]+"-"+n,topic:t.t,cat:t.c,q:r[1],opts:[r[2],r[3],r[4],r[5]],ex:r[6]||""}); topN[t.t]++; catN[t.c]++; });
-    var want=[["Mini-Lesson","Mini-Lesson"],["Deep Research","Deep Research"],["Facts & Statistics","Facts & Statistics"]];
+    var want=[["Mini-Lesson","Lektion"],["Deep Research","Bericht"],["Facts & Statistics","Fakten"]];
     rows.forEach(function(r){ var name=r[0]; if(links[name]||!r[2]) return;
       var out=[]; want.forEach(function(w){ var f=r[2].filter(function(x){ return x[0]&&x[0].indexOf(w[0])>-1&&/^https?:/.test(x[1]); })[0]; if(f) out.push([w[1],f[1]]); });
       if(out.length) links[name]=out; });

@@ -265,7 +265,7 @@ function paintStart(){
   +'<div class="sq-demo" aria-hidden="true"><div class="sq-opts">'
   +['I work in IT support since three years.','I have worked in IT support for three years.','I am working in IT support for three years ago.','I have worked in IT support since three years.'].map(function(t,i){ return '<span class="sq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Sätze im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="sq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button><button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button><button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks){
   sofaStop();
@@ -283,7 +283,7 @@ function paintTask(){
   var q=R.tasks[R.i], it=q.item; R.state="ask"; R.hints=0; R.fifty=false; R.picked=null; R.t0=Date.now();
   var h='<div class="sq-top"><span class="sq-badge">Frage '+(R.i+1)+' / '+R.tasks.length+'</span><span class="sq-badge sq-lf">'+esc(it.topic)+'</span>'
   +'<div class="sq-bar"><i style="width:'+(R.i/R.tasks.length*100)+'%"></i></div>'
-  +'<div class="sq-tools"><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="quit">Runde beenden</button></div></div>'
+  +'<div class="sq-tools"><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="quit">Runde beenden</button></div></div>'
   +statHtml()
   +'<p class="sq-task">Welcher Satz ist <b>richtig formuliert</b>?</p>'
   +(S.timer?'<div class="sq-tbar" aria-hidden="true"><i id="sqTb"></i></div>':'')
@@ -414,7 +414,7 @@ function onArenaClick(e){
   else if(a==="hintFifty") hintFifty();
   else if(a==="next") next();
   else if(a==="quit"){ stopTimer(); if(R&&R.i>0&&!R.done){ R.tasks=R.tasks.slice(0,R.state==="fb"?R.i+1:R.i); if(R.state!=="fb"&&R.i===0){ R=null; paintStart(); return; } finish(); } else { R=null; paintStart(); } }
-  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Sound: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
+  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Ton: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
   else if(a==="menu"){ if(isFull) setFull(false); var c=root.querySelector("#sqSetCard"); c.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"}); try{ el.cat.focus({preventScroll:true}); }catch(x){} }
   else if(a==="sofa") sofaStart();
   else if(a==="sofaoff") sofaOff();
@@ -495,7 +495,7 @@ function init(){
     topics=d.t; items=[]; cats=[]; catN={}; topN={};
     topics.forEach(function(t){ if(catN[t.c]==null){ catN[t.c]=0; cats.push(t.c); } topN[t.t]=0; });
     d.q.forEach(function(r,n){ var t=topics[r[0]]; if(!t) return; items.push({id:r[0]+"-"+n,topic:t.t,cat:t.c,q:r[1],opts:[r[1],r[2],r[3],r[4]],ex:r[5]||""}); topN[t.t]++; catN[t.c]++; });
-    var want=[["Mini-Lesson","Mini-Lesson"],["Deep Research","Deep Research"],["Facts & Statistics","Facts & Statistics"]];
+    var want=[["Mini-Lesson","Lektion"],["Deep Research","Bericht"],["Facts & Statistics","Fakten"]];
     rows.forEach(function(r){ var name=r[0]; if(links[name]||!r[2]) return;
       var out=[]; want.forEach(function(w){ var f=r[2].filter(function(x){ return x[0]&&x[0].indexOf(w[0])>-1&&/^https?:/.test(x[1]); })[0]; if(f) out.push([w[1],f[1]]); });
       if(out.length) links[name]=out; });

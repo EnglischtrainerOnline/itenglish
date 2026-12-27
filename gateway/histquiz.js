@@ -263,7 +263,7 @@ function paintStart(){
   +'<div class="hq-demo" aria-hidden="true"><div class="hq-qt">What did ENIAC use as its switching elements?</div><div class="hq-opts">'
   +['Vacuum tubes','Transistors','Integrated circuits','Wooden gears'].map(function(t,i){ return '<span class="hq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Fragen im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="hq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="hq-btn hq-go" data-act="start">Runde starten</button><button type="button" class="hq-btn" data-act="sofa" title="Die Fragen laufen von selbst, alle 40 Sekunden eine neue">🛋 Sofa-Modus</button><button type="button" class="hq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="hq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="hq-btn hq-go" data-act="start">Runde starten</button><button type="button" class="hq-btn" data-act="sofa" title="Die Fragen laufen von selbst, alle 40 Sekunden eine neue">🛋 Sofa-Modus</button><button type="button" class="hq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="hq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks){
   sofaStop();
@@ -281,7 +281,7 @@ function paintTask(){
   var q=R.tasks[R.i], it=q.item; R.state="ask"; R.hints=0; R.fifty=false; R.picked=null; R.t0=Date.now();
   var h='<div class="hq-top"><span class="hq-badge">Frage '+(R.i+1)+' / '+R.tasks.length+'</span><span class="hq-badge hq-lf">'+esc(it.topic)+'</span>'
   +'<div class="hq-bar"><i style="width:'+(R.i/R.tasks.length*100)+'%"></i></div>'
-  +'<div class="hq-tools"><button type="button" class="hq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button><button type="button" class="hq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="hq-btn" data-act="quit">Runde beenden</button></div></div>'
+  +'<div class="hq-tools"><button type="button" class="hq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button><button type="button" class="hq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="hq-btn" data-act="quit">Runde beenden</button></div></div>'
   +statHtml()
   +'<p class="hq-task">Wähle die <b>richtige Antwort</b>.</p>'
   +(S.timer?'<div class="hq-tbar" aria-hidden="true"><i id="hqTb"></i></div>':'')
@@ -413,7 +413,7 @@ function onArenaClick(e){
   else if(a==="hintFifty") hintFifty();
   else if(a==="next") next();
   else if(a==="quit"){ stopTimer(); if(R&&R.i>0&&!R.done){ R.tasks=R.tasks.slice(0,R.state==="fb"?R.i+1:R.i); if(R.state!=="fb"&&R.i===0){ R=null; paintStart(); return; } finish(); } else { R=null; paintStart(); } }
-  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Sound: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
+  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Ton: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
   else if(a==="menu"){ if(isFull) setFull(false); var c=root.querySelector("#hqSetCard"); c.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"}); try{ el.cat.focus({preventScroll:true}); }catch(x){} }
   else if(a==="sofa") sofaStart();
   else if(a==="sofaoff") sofaOff();

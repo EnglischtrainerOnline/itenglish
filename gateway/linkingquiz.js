@@ -335,7 +335,7 @@ function paintStart(){
   +'<div class="lq-demo" aria-hidden="true"><div class="lq-sent">The laptop is fast, <span class="lq-gap">____</span> the battery is weak.</div><div class="lq-opts">'
   +['but','so','because','also'].map(function(t,i){ return '<span class="lq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.lf))+'</b> · '+n+' Sätze · '+cnt+' Fragen'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="lq-link" data-act="menu">Lernfeld oder Niveau ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="lq-btn lq-go" data-act="start">Runde starten</button><button type="button" class="lq-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="lq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="lq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="lq-btn lq-go" data-act="start">Runde starten</button><button type="button" class="lq-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="lq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="lq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks){
   if(SOFA) SOFA.stop();
@@ -356,7 +356,7 @@ function paintTask(){
   var q=R.tasks[R.i], x=q.item.x; R.state="ask"; R.hints=0; R.tr=false; R.fifty=false; R.picked=null; R.t0=Date.now();
   var h='<div class="lq-top"><span class="lq-badge">Satz '+(R.i+1)+' / '+R.tasks.length+'</span><span class="lq-badge lq-lf">'+esc(q.item.lf==='ALLG'?'Allgemein':q.item.lf)+' · '+esc(q.item.g)+' · '+esc(x[3])+'</span>'
   +'<div class="lq-bar"><i style="width:'+(R.i/R.tasks.length*100)+'%"></i></div>'
-  +'<div class="lq-tools"><button type="button" class="lq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button><button type="button" class="lq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="lq-btn" data-act="quit">Runde beenden</button></div></div>'
+  +'<div class="lq-tools"><button type="button" class="lq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button><button type="button" class="lq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="lq-btn" data-act="quit">Runde beenden</button></div></div>'
   +statHtml()
   +'<p class="lq-task">Welches Verbindungswort passt in die Lücke'+(q.disc?' (die Lücken gehören zusammen)':'')+'?</p>'
   +(S.timer?'<div class="lq-tbar" aria-hidden="true"><i id="lqTb"></i></div>':'')
@@ -485,7 +485,7 @@ function onArenaClick(e){
   else if(a==="hintFifty") hintFifty();
   else if(a==="next") next();
   else if(a==="quit"){ stopTimer(); if(R&&R.i>0&&!R.done){ R.tasks=R.tasks.slice(0,R.state==="fb"?R.i+1:R.i); if(R.state!=="fb"&&R.i===0){ R=null; paintStart(); return; } finish(); } else { R=null; paintStart(); } }
-  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Sound: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
+  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll('[data-act="sound"]').forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Ton: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
   else if(a==="menu"){ if(isFull) setFull(false); var c=root.querySelector("#lqSetCard"); c.scrollIntoView({block:"start",behavior:reduced()?"auto":"smooth"}); try{ el.lf.focus({preventScroll:true}); }catch(x){} }
   else if(a==="fullon") setFull(true);
   else if(a==="fulloff") setFull(false);

@@ -18,7 +18,7 @@ def add(u, where):
     found.setdefault(u, []); 
     if where not in found[u]: found[u].append(where)
 for t in json.loads((ROOT/"gateway/topics.json").read_text(encoding="utf-8")):
-    for k, n in (("k","Keywords"),("m","Mini-Lesson"),("q","Questions"),("r","Roadmap"),("g","Gimkit")):
+    for k, n in (("k","Begriffe"),("m","Lektion"),("q","Fragen"),("r","Lernplan"),("g","Gimkit")):
         if t.get(k): add(t[k], f"Themenpool {t['lf']}, {t['s']} {t['n']} {t['t']}: {n}")
 for f in sorted(ROOT.rglob("*")):
     r = f.relative_to(ROOT)

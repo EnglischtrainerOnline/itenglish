@@ -666,7 +666,7 @@ function paintStart(){
   +'<p>Du siehst drei zusammengehörige Sätze: <b>Frage</b>, <b>positiver Satz</b> und <b>negativer Satz</b>. Einer fehlt. Ergänze ihn in der richtigen Zeitform, sammle Punkte und baue eine Serie auf. Wenn du nicht weiterkommst, helfen dir <b>drei Tipps</b>, oder du lässt dir die <b>Lösung zeigen</b>. Keine Lust zu tippen? Im <b>Sofa-Modus</b> laufen die Sätze von selbst. Unsicher bei der Zeitform? Lies vor dem Start die <b>Erklärung</b> (Englisch und Deutsch, mit Beispielen aus dem IT-Alltag).</p>'
   +'<div class="tn-demo" aria-label="Beispiel">'+demoLines(demo,"neg")+'</div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(name)+'</b> · '+(S.lf==="all"?"alle Lernfelder":esc(S.lf))+' · '+S.count+' Sätze<br><button type="button" class="tn-link" data-act="menu">Zeitform oder Lernfeld ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="tn-btn tn-go" data-act="start">Runde starten</button>'+(TBY[S.tense]?exLink(S.tense,"tn-btn tn-exb tn-exs","📖 Erklärung lesen"):'')+'<button type="button" class="tn-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button></div>'
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="tn-btn tn-go" data-act="start">Runde starten</button>'+(TBY[S.tense]?exLink(S.tense,"tn-btn tn-exb tn-exs","📖 Erklärung lesen"):'')+'<button type="button" class="tn-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div>'
   +(TBY[S.tense]?'':'<details class="tn-exmix"><summary>📖 Vor dem Start: Erklärung zu einer Zeitform lesen</summary><div>'+tensePool().map(function(id){ return exLink(id,"tn-btn",esc(tenseLabel(id))); }).join("")+'</div></details>')+'</div>';
 }
 function startRound(tasks){
@@ -683,7 +683,7 @@ function paintTask(){
   var t=R.tasks[R.i], tn=TBY[t.tid]; R.state="ask"; R.hints=0; R.tries=0; R.counted=false; R.built=[];
   var h='<div class="tn-top"><span class="tn-badge">'+esc(tn.n)+'</span><span class="tn-badge">'+(tn.v==="p"?"Passiv":"Aktiv")+'</span><span class="tn-badge tn-lf">'+esc(t.lf)+'</span>'
   +'<span class="tn-prog">Satz '+(R.i+1)+' / '+R.tasks.length+'</span><div class="tn-bar"><i style="width:'+(R.i/R.tasks.length*100)+'%"></i></div>'
-  +'<div class="tn-tools"><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Sound: '+(S.sound?"an":"aus")+'</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="quit">Runde beenden</button></div></div>'
+  +'<div class="tn-tools"><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="quit">Runde beenden</button></div></div>'
   +statHtml()
   +'<p class="tn-task">Ergänze den fehlenden Satz ('+FORM_DE[t.form]+') im <b>'+esc(tn.n)+'</b>'+(tn.v==="p"?" <b>Passiv</b>":"")+'.</p><div class="tn-lines">';
   FORMS.forEach(function(f){
@@ -863,7 +863,7 @@ function onArenaClick(e){
   else if(a==="fulloff") setFull(false);
   else if(a==="fullon"){ setFull(true); var fi=el.stage.querySelector("#tnInp"); if(fi) try{ fi.focus({preventScroll:true}); }catch(x){} }
   else if(a==="quit"){ if(!R||R.done){ R=null; paintStart(); } else if(R.i>0||R.state==="fb"||R.tries){ R.tasks=R.tasks.slice(0,R.i+(R.state==="fb"||R.tries?1:0)); finish(); } else { R=null; paintStart(); } }
-  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll("[data-act=sound]").forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Sound: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
+  else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll("[data-act=sound]").forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Ton: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
 }
 function onKey(e){
   if(location.hash.slice(1).split("?")[0]!==ROUTE) return;
