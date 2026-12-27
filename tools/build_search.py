@@ -23,7 +23,7 @@ Lernpfad|gateway/#lernpfad|Checkliste von A1 bis C2|learning path checklist
 Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung
 Test-Generator|gateway/#tests|Tests und Quiz zu deinen Themen, online oder zum Drucken|test quiz generator fragen multiple choice
 Arbeitsblatt-Generator|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammatik|worksheet übungsblatt word pdf
-Mindmap-Generator|gateway/#mindmap|Prompt für eine Mindmap zu deinem Thema|mind map
+Mindmap-Generator|gateway/#mindmap|Interaktive Mindmap zu deinem Thema|mind map markmap
 Roadmap-Generator|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learning path lernpfad
 Spickzettel-Generator|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
