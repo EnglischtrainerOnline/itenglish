@@ -4,17 +4,21 @@
 Aufruf:  python3 tools/build_dialog_topics.py            schreibt gateway/dialogthemen/*.json
          python3 tools/build_dialog_topics.py --check    schreibt nichts, meldet nur, ob etwas veraltet ist (für tools/check_site.py)
          python3 tools/build_dialog_topics.py --stats    zeigt zusätzlich Themen mit wenig Material
+         python3 tools/build_dialog_topics.py --related "Titel" …   zeigt nur, welches Gespräch zu einem neuen Thema passen würde
 
 Quellen: topics.json, q-*.json, lexicon.json, lexplus-*.json, research-quiz.json, research-info.json. Nichts in gateway/dialogthemen/ von Hand ändern.
 Die Rahmensätze (Begrüßung, Reaktionen, Rückmeldungen, Rollen) stehen in gateway/dialogthemen.js.
 
-index.json    {l:[[Kennung, deutscher Name, Gruppe, [[s,n,Titel], …]], …], r:[[Titel, Bereich, Kurzname], …]}
+index.json    {l:[[Kennung, deutscher Name, Gruppe, [[s,n,Titel], …]], …], r:[[Titel, Bereich, Kurzname], …], near:{Kurzname: Kennung}}
+              near = Recherche-Themen aus research-topics.json ohne eigene Quizfragen: Dialog-Knopf öffnet dieses verwandte Gespräch
 <LF>.json     {w:[[Begriff, Deutsch, Erklärung englisch ("It is …"), Erklärung deutsch, [falsche Begriffe]], …], t:{"core-1":{w:[Nummern in w], q:[[Frage, richtig, [falsch …], Hinweis], …]}}}
 research.json ebenso, t nach Kurzname, dazu i:[Erklärung englisch, deutsch]; Hinweise dort auf Deutsch"""
 import json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 G, OUT = ROOT/"gateway", ROOT/"gateway/dialogthemen"
 CHECK, STATS = "--check" in sys.argv, "--stats" in sys.argv
+# Verwandtes Gespräch von Hand festlegen, wenn die automatische Wahl nicht passt: {"smart-contracts": "r-blockchain-technology"}
+RELATED = {}
 NW, NQ = 8, 12                       # Begriffe und Fragen pro Thema
 # Themen, Fragen und die Zuordnung Begriff -> Thema kommen aus build_topics.py (der Teil vor dem Seitenbau, er schreibt nichts)
 src = (ROOT/"tools/build_topics.py").read_text(encoding="utf-8").split("# ---------- Seitenbau")[0]
@@ -119,7 +123,36 @@ for i, t in enumerate(rq["t"]):
     k = slug(t["t"]); rows.append((k, distinct(es)[:NW], qs, {"i": info[t["t"]][:2]})); index["r"].append([t["t"], t["c"], k])
     if len(qs) < 4: thin.append(("research", t["t"], len(es), len(qs)))
 assert len({r[0] for r in rows}) == len(rows), "zwei Recherche-Themen mit demselben Kurznamen"
-pack("research", rows); FILES["index"] = index
+pack("research", rows)
+
+# ---------- Verwandtes Gespräch für Recherche-Themen, die noch keine Quizfragen haben ----------
+def toks(s): return [w if len(w) < 4 else re.sub(r"(?<=[^s])s$", "", re.sub(r"ies$", "y", w)) for w in re.findall(r"[a-z0-9]+", re.sub(r"\bIT\b", "infotech", s).lower()) if w not in STOP and w != "vs"]
+def feats(s): w = toks(s); return w+[a+" "+b for a, b in zip(w, w[1:])]
+_DOC = []
+def docs():
+    if not _DOC:
+        for t in B["TOPICS"]: _DOC.append((f"{t['lf']}-{t['s']}-{t['n']}", t["t"], " . ".join(q["q"]+" "+q["o"][q["a"]] for q in B["questions"](t)), 1.0 if t["s"] == "core" else .9))
+        for i, t in enumerate(rq["t"]): _DOC.append(("r-"+slug(t["t"]), t["t"], " . ".join([info[t["t"]][0]]+[r[1]+" "+r[2] for r in rq["q"] if r[0] == i]), 1.2))
+        for k, (i, t, x, b) in enumerate(_DOC): _DOC[k] = (i, set(feats(t)), B["collections"].Counter(feats(x)), b)
+    return _DOC
+def related(title):
+    """Kennung des Gesprächs, dessen Titel und Fragen am besten zum Titel passen; Wortpaare und seltene Wörter zählen mehr. None, wenn nichts passt."""
+    D, q, m = docs(), dict.fromkeys(feats(title)), B["math"]; best = (0, None)
+    idf = {f: m.log(len(D)/(1+n)) if (n := sum(f in d[1] or d[2][f] > 0 for d in D)) else 0 for f in q}
+    one = [f for f in q if " " not in f]; need = sum(idf[f] or m.log(len(D)) for f in one)*.4      # ein gemeinsames Allerweltswort genügt nicht
+    for i, t, x, b in D:
+        s = sum(v*(2 if " " in f else 1)*((2 if f in t else 0)+min(1.5, x[f]/4+.25 if x[f] else 0)) for f, v in idf.items())*b
+        if s > best[0] and sum(idf[f] for f in one if f in t or x[f]) >= need: best = (s, i)
+    return best[1]
+have, near = {r[0] for r in rows}, {}
+for t in load("gateway/research-topics.json"):
+    k = slug(t[0])
+    if k not in have and k not in near and (x := RELATED.get(k) or related(t[0])): near[k] = x; print(f"kein eigenes Gespräch: {t[0]} -> {x}")
+index["near"] = near
+if "--related" in sys.argv:                            # ausprobieren: --related "Smart Contracts" "Passkeys"
+    for t in sys.argv[sys.argv.index("--related")+1:]: print(t, "->", related(t))
+    sys.exit()
+FILES["index"] = index
 
 old, stale = {f.stem for f in OUT.glob("*.json")}, []
 for n, d in FILES.items():
