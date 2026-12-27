@@ -1,0 +1,121 @@
+/* Suche über das ganze Gateway: Lupe im Menü oder Strg+K. Eine Datei für alle Teile (wie discord.js).
+   Daten: suche.json (gebaut von tools/build_search.py), dazu gateway/lexicon.json und gateway/kw.json. Geladen wird erst beim Öffnen der Suche.
+   Ein Treffer öffnet die passende Seite im selben Tab und trägt den Begriff dort in das Suchfeld der Seite ein (Felder 5 und 6 eines Eintrags).
+   Neue Gruppe: eine Zeile in GR. Es wird nichts gespeichert oder übertragen, was jemand eingibt. */
+(function(){
+"use strict";
+if(window.GWSuche) return;
+var D=document, BASE=D.currentScript.src.replace(/suche\.js.*$/,""), KEY="gwSuche";
+var GR=[["s","Seiten & Werkzeuge",5],["t","Themen",6],["v","Fachbegriffe",8],["r","Grammatik",5],["g","Spiele & Quiz",5],["p","Phrasen & Phrasal Verbs",5],["f","Häufige Fehler",4],["e","E-Mails",4],["k","KI-Prompts & Recherche",5],["w","Links zu anderen Websites",5]];
+var TIPS=["Firewall","Subnetting","SQL","Backup","Present Perfect","Bewerbung","Prüfung","since"];
+var L=[], KW=null, WORDS=null, st={}, dlg,inp,out,bar,tab, only="", more={}, tm=0;
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9+#]+/g," ").trim(); }
+function entry(x){ return {g:x[0],t:x[1],d:x[2]||"",u:x[3],b:x[5]||"",f:x[6]||"",q:x[7]||"",k:x[0]==="t"?x[4]:"",n:" "+norm(x[1])+" ",m:" "+norm((x[2]||"")+" "+(x[0]==="t"?"":x[4]||""))+" "}; }
+function get(u){ return fetch(BASE+u).then(function(r){ if(!r.ok) throw new Error(u); return r.json(); }); }
+function load(){
+  if(st.a) return;
+  st.a=1; st.err=0;
+  get("suche.json").then(function(d){ L=d.i.map(entry).concat(L); st.a=2; run(); },function(){ st.a=0; st.err=1; run(); });
+  if(!st.b){ st.b=1; get("gateway/lexicon.json").then(function(d){ var s={},o=[]; d.lfs.forEach(function(l){ l.cats.forEach(function(c){ c.t.forEach(function(t){ var k=t[0]+"|"+t[1]; if(s[k]){ if(s[k].lf.indexOf(l.id)<0) s[k].lf.push(l.id); return; } var e=entry(["v",t[0],t[1],"gateway/#lexicon?tab=liste","","lxQ",t[0]]); e.lf=[l.id]; e.m+=norm(c.c)+" "; s[k]=e; o.push(e); }); }); }); L=L.concat(o); st.b=2; run(); },function(){ st.b=0; }); }
+  if(!KW) get("gateway/kw.json").then(function(d){ KW=d; run(); },function(){});
+}
+function score(e,q,T){
+  var s=0,i,t,p; for(i=0;i<T.length;i++){ t=T[i]; if(e.n.indexOf(" "+t+" ")>-1) s+=14; else if(e.n.indexOf(" "+t)>-1) s+=10; else if(t.length>2&&e.n.indexOf(t)>-1) s+=5; else if(e.m.indexOf(" "+t)>-1) s+=e.g==="v"?7:3; else if(t.length>3&&e.m.indexOf(t)>-1) s+=2; else { p=KW&&e.k&&KW[e.k]; if(!p||t.length<3||!p.some(function(w){ return w.indexOf(t)===0; })) return 0; s+=1; e.c=1; } }
+  if(e.n===" "+q+" ") s+=100; else if(e.n.indexOf(" "+q+" ")===0) s+=40; else if(e.n.indexOf(" "+q)>-1) s+=20; else if(e.m.indexOf(" "+q+" ")>-1) s+=8;
+  return s-Math.min(4,e.n.length/30);
+}
+var STOP=" how to the a an is are was were what who why when where do does i my me of in on for and or with wie was ist sind man ich ein eine einen der die das den dem im in auf mit und oder zu zum zur von fur auf englisch heisst schreibe schreibt bedeutet ";
+function find(q,T){ var r={}; L.forEach(function(e){ e.c=0; var s=score(e,q,T); if(s>0){ e.s=s; (r[e.g]=r[e.g]||[]).push(e); } }); Object.keys(r).forEach(function(g){ r[g].sort(function(a,b){ return b.s-a.s||a.t.length-b.t.length; }); }); return r; }
+function dist(a,b,m){ if(Math.abs(a.length-b.length)>m) return 9; var p=[],c,i,j,x,pp; for(j=0;j<=b.length;j++) p[j]=j; for(i=1;i<=a.length;i++){ c=[i]; x=i; for(j=1;j<=b.length;j++){ c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); if(pp&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) c[j]=Math.min(c[j],pp[j-2]+1); if(c[j]<x) x=c[j]; } if(x>m) return 9; pp=p; p=c; } return p[b.length]; }
+/* Tippfehler: ähnlichstes Wort aus Titeln und Fachbegriffen */
+function guess(T){
+  if(!WORDS||WORDS.n!==L.length){ var w={}; L.forEach(function(e){ if(e.g!=="w") (e.n+(e.g==="v"?e.m:"")).split(" ").forEach(function(x){ if(x.length>3) w[x]=(w[x]||0)+1; }); }); WORDS={n:L.length,w:w}; }
+  var hit=false, r=T.map(function(t){ if(t.length<4||WORDS.w[t]) return t; var best=t,bd=t.length<7?1:2,bn=0; Object.keys(WORDS.w).forEach(function(x){ var d=dist(t,x,bd); if(d<bd||(d===bd&&WORDS.w[x]>bn)){ bd=d; bn=WORDS.w[x]; best=x; } }); if(best!==t) hit=true; return best; });
+  return hit?r.join(" "):"";
+}
+function mark(t,T){ var s=String(t), low=s.toLowerCase(), o="", i=0, a=[]; T.forEach(function(q){ var p=low.indexOf(q); if(q.length>1&&p>-1) a.push([p,p+q.length]); }); a.sort(function(x,y){ return x[0]-y[0]; }).forEach(function(r){ if(r[0]<i) return; o+=esc(s.slice(i,r[0]))+"<mark>"+esc(s.slice(r[0],r[1]))+"</mark>"; i=r[1]; }); return o+esc(s.slice(i)); }
+function href(u){ return /^https?:/.test(u)?u:BASE+u; }
+var GK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 14l2 2 4-4"/></svg>';
+function row(e,T){
+  var x=/^https?:/.test(e.u), d=e.d+(e.lf?" · "+e.lf.join(", "):"")+(e.c?" · Begriff kommt in den Übungsfragen vor":"");
+  return '<li><a class="gwsR" href="'+esc(href(e.u))+'"'+(x?' target="_blank" rel="noopener"':'')+(e.b?' data-b="'+esc(e.b)+'" data-f="'+esc(e.f)+'"':'')+'><b>'+mark(e.t,T)+(x?' <i aria-hidden="true">↗</i>':'')+'</b>'+(d?'<span>'+mark(d,T)+'</span>':'')+'</a>'+(e.q?'<a class="gwsQ" href="https://www.gimkit.com/view/'+esc(e.q)+'" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz: '+esc(e.t)+'">'+GK+'</a>':'')+'</li>';
+}
+function duck(q){ return '<a class="gwsB" href="https://duck.ai/?q='+encodeURIComponent('Erkläre den Begriff "'+q+'" kurz und verständlich auf dem Sprachniveau A2–B1. Gib die Erklärung zuerst auf Englisch (English) und danach auf Deutsch.')+'" target="_blank" rel="noopener">Duck.ai fragen ↗</a>'; }
+function run(){
+  if(!dlg||!dlg.open) return;
+  var raw=inp.value.trim(), q=norm(raw), T=q.split(" ").filter(Boolean), r, n=0, h="", fix="";
+  bar.innerHTML="";
+  if(!q){ out.innerHTML='<p class="gwsH">Suche in Themen, Fachbegriffen, Grammatik, Spielen, Prompts und Links. Englisch oder Deutsch.</p><div class="gwsC">'+TIPS.map(function(t){ return '<button type="button" data-t="'+esc(t)+'">'+esc(t)+'</button>'; }).join("")+'</div>'; return; }
+  if(st.err&&st.a!==2){ out.innerHTML='<p class="gwsH">Die Suche konnte nicht geladen werden. Prüfe deine Internetverbindung.</p><div class="gwsC"><button type="button" data-again>Nochmal versuchen</button></div>'; return; }
+  if(st.a!==2||st.b===1){ if(st.a!==2){ out.innerHTML='<p class="gwsH">Suche wird geladen …</p>'; return; } }
+  r=find(q,T);
+  if(!Object.keys(r).length&&T.length>1){ var U=T.filter(function(t){ return STOP.indexOf(" "+t+" ")<0; }); if(U.length&&U.length<T.length){ var z0=find(U.join(" "),U); if(Object.keys(z0).length){ T=U; r=z0; } } }
+  if(!Object.keys(r).length&&st.b!==1){ fix=guess(T); if(fix){ T=fix.split(" "); r=find(fix,T); } }
+  if(!Object.keys(r).length&&T.length>1){ var K=T.filter(function(t){ return t.length>3; }); K.forEach(function(t){ var z=find(t,[t]); Object.keys(z).forEach(function(g){ r[g]=(r[g]||[]).concat(z[g].filter(function(e){ return (r[g]||[]).indexOf(e)<0; }).slice(0,20)); }); }); T=K; if(Object.keys(r).length) h+='<p class="gwsH">Kein Treffer für alle Wörter zusammen. Das passt zu einzelnen Wörtern:</p>'; }
+  var G=GR.filter(function(g){ return r[g[0]]; }); G.forEach(function(g){ n+=r[g[0]].length; });
+  if(!n){ out.innerHTML='<p class="gwsH">Nichts gefunden für „'+esc(raw)+'“. Versuche ein anderes Wort oder den englischen Fachbegriff.</p><div class="gwsC">'+duck(raw)+'</div>'; return; }
+  if(fix) h='<p class="gwsH">Meintest du <b>'+esc(fix)+'</b>?</p>';
+  if(only&&!r[only]) only="";
+  if(G.length>1) bar.innerHTML='<button type="button" data-g="" aria-pressed="'+!only+'">Alles <small>'+n+'</small></button>'+G.map(function(g){ return '<button type="button" data-g="'+g[0]+'" aria-pressed="'+(only===g[0])+'">'+esc(g[1])+' <small>'+r[g[0]].length+'</small></button>'; }).join("");
+  /* genaue Titeltreffer nach oben: Gruppe mit dem besten Treffer zuerst, sonst feste Reihenfolge */
+  G.sort(function(a,b){ var x=r[a[0]][0].s>=100?0:1,y=r[b[0]][0].s>=100?0:1; return x-y||GR.indexOf(a)-GR.indexOf(b); });
+  G.forEach(function(g){ if(only&&only!==g[0]) return; var a=r[g[0]], m=more[g[0]]||(only?30:g[2]); h+='<section><h3>'+esc(g[1])+'</h3><ul>'+a.slice(0,m).map(function(e){ return row(e,T); }).join("")+'</ul>'+(a.length>m?'<button type="button" class="gwsM" data-m="'+g[0]+'">'+Math.min(30,a.length-m)+' weitere zeigen (von '+a.length+')</button>':'')+'</section>'; });
+  out.innerHTML=h+'<div class="gwsC">'+duck(raw)+'</div>';
+}
+function build(){
+  dlg=D.createElement("dialog"); dlg.className="gwsD"; dlg.lang="de"; dlg.setAttribute("aria-label","Im Gateway suchen");
+  dlg.innerHTML='<div class="gwsT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg><input type="search" placeholder="Im Gateway suchen, z. B. firewall" aria-label="Im Gateway suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" class="gwsX" aria-label="Suche schließen">×</button></div><div class="gwsG" role="group" aria-label="Treffer eingrenzen"></div><div class="gwsO" aria-live="polite"></div>';
+  D.body.appendChild(dlg); inp=dlg.querySelector("input"); out=dlg.querySelector(".gwsO"); bar=dlg.querySelector(".gwsG");
+  inp.addEventListener("input",function(){ only=""; more={}; clearTimeout(tm); tm=setTimeout(function(){ run(); out.scrollTop=0; },90); });
+  ["keydown","keyup","keypress"].forEach(function(n){ dlg.addEventListener(n,function(e){ e.stopPropagation(); if(n!=="keydown") return;
+    var A=[].slice.call(out.querySelectorAll(".gwsR")), i=A.indexOf(D.activeElement);
+    if(e.key==="Enter"&&e.target===inp){ e.preventDefault(); clearTimeout(tm); run(); A=out.querySelectorAll(".gwsR"); if(A[0]) A[0].click(); }
+    else if(e.key==="ArrowDown"&&A.length){ e.preventDefault(); A[Math.min(A.length-1,i+1)].focus(); }
+    else if(e.key==="ArrowUp"&&i>-1){ e.preventDefault(); if(i) A[i-1].focus(); else inp.focus(); }
+    else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); inp.select(); } }); });
+  dlg.addEventListener("click",function(e){
+    if(e.target===dlg||e.target.closest(".gwsX")){ dlg.close(); return; }
+    var b=e.target.closest("button"), a=e.target.closest("a.gwsR");
+    if(b){ if(b.dataset.t){ inp.value=b.dataset.t; run(); inp.focus(); } else if(b.dataset.g!=null){ only=b.dataset.g; more={}; run(); out.scrollTop=0; var p=bar.querySelector('[data-g="'+only+'"]'); if(p) p.focus(); } else if(b.dataset.m){ var g=b.dataset.m, k=out.querySelectorAll(".gwsR").length; more[g]=(more[g]||(only?30:GR.filter(function(x){ return x[0]===g; })[0][2]))+30; run(); } else if("again" in b.dataset){ load(); run(); } return; }
+    if(!a||a.target==="_blank") return;
+    try{ if(a.dataset.b) sessionStorage.setItem(KEY,JSON.stringify({b:a.dataset.b,f:a.dataset.f,x:Date.now()})); else sessionStorage.removeItem(KEY); }catch(x){}
+    if(e.ctrlKey||e.metaKey||e.shiftKey) return;
+    dlg.close(); if(a.href.split("#")[0]===location.href.split("#")[0].split("?")[0]) setTimeout(fill,60);
+  });
+  dlg.addEventListener("close",function(){ if(tab) tab.setAttribute("aria-expanded","false"); });
+}
+function open(q){ if(!dlg) build(); if(!dlg.showModal) return; load(); if(!dlg.open) dlg.showModal(); if(tab) tab.setAttribute("aria-expanded","true"); if(typeof q==="string") inp.value=q; inp.focus(); inp.select(); run(); }
+/* auf der Zielseite: Begriff in das Suchfeld der Seite eintragen, sobald es da ist */
+function fill(){
+  var j; try{ j=JSON.parse(sessionStorage.getItem(KEY)||"null"); sessionStorage.removeItem(KEY); }catch(e){} if(!j||Date.now()-j.x>20000) return;
+  var n=0, iv=setInterval(function(){ var e=D.getElementById(j.b); if(++n>100){ clearInterval(iv); return; } if(!e||!e.offsetParent) return; clearInterval(iv);
+    e.value=j.f; e.dispatchEvent(new Event("input",{bubbles:true})); setTimeout(function(){ var y=e.getBoundingClientRect().top+window.pageYOffset-110; window.scrollTo(0,Math.max(0,y)); },80); },100);
+}
+var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
+"nav .gwsTab{order:9}@media(max-width:720px){:is(nav.site,nav.gnav) .gameTab.gwsTab{right:max(16px,env(safe-area-inset-right))!important}:is(nav.site,nav.gnav) .gameTab.gwcTab{right:calc(max(16px,env(safe-area-inset-right)) + 52px)!important}:is(nav.site,nav.gnav) .gameTab:not(.gwcTab):not(.gwsTab){right:calc(max(16px,env(safe-area-inset-right)) + 104px)!important}nav.gnav .brand,nav.site .brand{padding-right:164px!important}}@media(max-width:385px){nav.gnav .brand,nav.site .brand{white-space:normal!important;line-height:1.2!important}nav.gnav .brand span,nav.site .brand span{display:block}}"+
+"@media(min-width:721px) and (max-width:1190px){:is(nav.site,nav.gnav) :is(.in,.wrap){position:relative;gap:4px 12px!important}:is(nav.site,nav.gnav) .gameTab.gameTab{position:absolute;top:0;margin:0}:is(nav.site,nav.gnav) .gameTab.gameTab.gwsTab{right:24px}:is(nav.site,nav.gnav) .gameTab.gameTab.gwcTab{right:76px}:is(nav.site,nav.gnav) .gameTab.gameTab:not(.gwcTab):not(.gwsTab){right:128px}}"+
+/* 721-1040: Menue in der zweiten Zeile, darueber: alles in einer Zeile, Platz fuer drei Reiter */
+"@media(min-width:721px) and (max-width:1040px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:wrap!important;padding-top:4px!important;padding-bottom:4px!important;padding-right:24px!important}:is(nav.site,nav.gnav) .brand{flex:1 0 100%;min-height:40px;display:flex;align-items:center;gap:.28em}:is(nav.site,nav.gnav) ul{margin-left:0!important}:is(nav.site,nav.gnav) .gameTab.gameTab{height:42px!important;border-radius:0 0 18px 18px!important}:is(nav.site,nav.gnav) .gameTab.gameTab svg{margin-top:0!important}}"+
+"@media(min-width:1041px) and (max-width:1190px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:nowrap!important;padding-right:190px!important;min-height:69px!important}}"+
+"@media(min-width:1191px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:nowrap!important}:is(nav.site,nav.gnav) .gameTab.gameTab{margin-left:-10px}:is(nav.site,nav.gnav) ul a.nl{padding-left:15px!important}:is(nav.site,nav.gnav) ul>li>a.nl{padding-right:15px!important}}"+
+".gwsD{--a:var(--gwa,#00B2CA);position:fixed;inset:0;width:min(760px,100vw);max-width:100vw;height:min(82vh,860px);max-height:100dvh;margin:7vh auto auto;padding:0;border:1px solid var(--a);border-radius:18px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:400 16px/1.45 Outfit,system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.gwsD[open]{display:flex;flex-direction:column}.gwsD::backdrop{background:rgba(3,7,11,.72)}.gwsD *{box-sizing:border-box}"+
+".gwsT{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-bottom:1px solid #243443;flex:none}.gwsT svg{width:24px;height:24px;flex:none;color:var(--a)}.gwsD input{flex:1;min-width:0;height:48px;margin:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 20px/1.2 Outfit,system-ui,sans-serif;box-shadow:none;-webkit-appearance:none;appearance:none}.gwsD input::placeholder{color:#8298a8}.gwsD input::-webkit-search-cancel-button{display:none}"+
+".gwsD button{margin:0;font-family:inherit;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none}.gwsX{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#b9c9d4;font-size:30px;line-height:1}.gwsX:hover{background:#17232F;color:#fff}"+
+".gwsG{display:flex;gap:8px;flex:none;overflow-x:auto;padding:10px 18px;scrollbar-width:thin}.gwsG:empty{display:none}.gwsG button,.gwsC button,.gwsB,.gwsM{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #33485a;border-radius:999px;background:#111923;color:#E8F0F5;font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none}.gwsD :is(.gwsG button,.gwsC button,.gwsB,.gwsM):hover{border-color:var(--a)}.gwsG small{font-size:13px;color:#93A8B8}.gwsG [aria-pressed=true]{background:var(--a);border-color:var(--a);color:#031E24;font-weight:600}.gwsG [aria-pressed=true] small{color:inherit}"+
+".gwsO{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 22px}.gwsO section{margin:14px 0 0}.gwsD h3{margin:0 0 4px;padding:0;border:0;background:none;font:600 16px/1.4 Outfit,system-ui,sans-serif;color:var(--a);letter-spacing:normal;text-transform:none}.gwsO ul{margin:0;padding:0;list-style:none}.gwsO li{display:flex;align-items:center;gap:8px;margin:0;border-top:1px solid #1b2936}"+
+".gwsR{flex:1;min-width:0;display:block;margin:0 -10px;padding:9px 10px;border-radius:10px;color:#E8F0F5;text-decoration:none}.gwsR:hover,.gwsR:focus{background:#17232F}.gwsR b{display:block;font-weight:600;font-size:17px;overflow-wrap:anywhere}.gwsR b i{font-style:normal;color:#93A8B8;font-weight:400}.gwsR span{display:block;font-size:15px;color:#a5b7c4;overflow-wrap:anywhere}.gwsD mark{background:none;color:var(--a)}.gwsQ{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--a)}.gwsQ:hover{background:#17232F}.gwsQ svg{width:24px;height:24px}"+
+".gwsM{margin:8px 0 0!important}.gwsH{margin:16px 0 12px;color:#b9c9d4;font-size:16px}.gwsH b{color:#fff}.gwsC{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.gwsD :focus-visible{outline:2px solid #fff;outline-offset:-2px}.gwsD input:focus-visible{outline:0}@media(max-width:720px){.gwsD{height:100dvh;margin:0;border:0;border-radius:0}.gwsT{padding-left:14px}.gwsO,.gwsG{padding-left:16px;padding-right:16px}}@media print{.gwsD,.gwsTab{display:none!important}}";
+D.head.appendChild(css);
+function init(){
+  var g=D.querySelector("nav.site .in,nav.gnav .in")||D.querySelector("nav .gameTab"); g=D.querySelector("nav .gameTab"); if(!g||D.querySelector(".gwsTab")) return;
+  var c=D.querySelector("nav .gwcTab")||g; tab=D.createElement("button"); tab.type="button"; tab.className="gameTab gwsTab"; tab.title="Suche (Strg+K)"; tab.setAttribute("aria-label","Im Gateway suchen"); tab.setAttribute("aria-haspopup","dialog"); tab.setAttribute("aria-expanded","false");
+  tab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
+  c.parentNode.insertBefore(tab,c.nextSibling); tab.addEventListener("click",function(){ open(); });
+  fill();
+}
+D.addEventListener("keydown",function(e){ if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&String(e.key).toLowerCase()==="k"&&!D.fullscreenElement){ e.preventDefault(); open(); } });
+function later(){ setTimeout(init,0); }
+if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",later); else later();
+window.GWSuche={open:open};
+})();

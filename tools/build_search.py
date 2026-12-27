@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Baut suche.json für die Gateway-Suche (suche.js) aus den vorhandenen Daten.
+Aufruf: python3 tools/build_search.py   |   --check meldet nur, ob die Datei veraltet ist (tools/check_site.py)
+Neue Gateway-Seite: eine Zeile in PAGES (Titel | Adresse | Beschreibung | weitere Suchwörter).
+Fachbegriffe und Themen-Stichwörter lädt suche.js direkt aus gateway/lexicon.json und gateway/kw.json."""
+import html, json, re, sys, glob, pathlib, runpy, io, contextlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+read = lambda p: (ROOT/p).read_text(encoding="utf-8"); load = lambda p: json.loads(read(p))
+PAGES = """Startseite||Einstieg in das Gateway|home cover
+Themenpool|gateway/#pool|Alle Lernfeld-Themen mit Material|lernfelder topics lernfeld topic pool
+Kursinfos|gateway/#course|Infos zum laufenden Kurs|course
+Willkommen|gateway/#willkommen|Ablauf, Pausenzeiten, Kontakt und Feedback|pausen pausenzeiten kontakt feedback trainer brb
+Gruppenaufgaben|gateway/#aufgaben|Aufgaben für Gruppen, zum Abhaken|group tasks aufgaben
+Selbstlernaufgaben|gateway/#selbstlernen|Aufgaben für 15 bis 30 Minuten allein|self study selbststudium
+Notizen|gateway/#notes|Unterrichtsnotizen und Kollokationen|lesson notes unterrichtsnotizen karteikarten quizlet
+Zusammenfassungen|gateway/#zusammenfassungen|Zusammenfassungen des Unterrichts|lesson summaries
+Folien|gateway/#folien|Präsentationen zu jedem Lernfeld|slides powerpoint presentation pdf präsentationen
+Durchsagen|gateway/#durchsagen|Poster für den Unterricht, z. B. Break Time|poster announcements break lunch pause
+Lerntools|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps links
+Lerntipps|gateway/#lerntipps|Tipps und Strategien zum Englischlernen|tips learning strategies
+Einstufungstest|gateway/#einstufung|100 Fragen, A1 bis C2|level test placement niveau cefr assessment
+Lernpfad|gateway/#lernpfad|Checkliste von A1 bis C2|learning path checklist
+Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung
+Test-Generator|gateway/#tests|Tests und Quiz zu deinen Themen, online oder zum Drucken|test quiz generator fragen multiple choice
+Arbeitsblatt-Generator|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammatik|worksheet übungsblatt word pdf
+Mindmap-Generator|gateway/#mindmap|Prompt für eine Mindmap zu deinem Thema|mind map
+Roadmap-Generator|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learning path lernpfad
+Spickzettel-Generator|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung
+Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
+E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter
+Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
+Tech News|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette
+Live-Captioner|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions
+Kurse|kurse/|Fertige Kurse zum Durcharbeiten|courses lektionen
+Grammatik|gateway/#grammar|Alle Grammatikthemen mit Übungen und Videos|grammar
+Tense Trainer|gateway/#tensetrainer|Spiel zu allen Zeitformen und zum Passiv|tenses zeiten zeitformen passive passiv
+Häufige Fehler|gateway/#fehler|Typische Fehler deutscher Sprecher, mit Quiz|common mistakes errors false friends falsche freunde
+Phrasal Verbs|gateway/#phrasal|IT Phrasal Verbs mit Karteikarten und Spiel|
+Phrase Bank|gateway/#phrasen|Fertige Sätze für Telefon, Meetings und Support|phrases redewendungen redemittel telefon meeting
+Verbindungswörter|gateway/#linking|Linking Words mit Lückentext|linking words connectors konnektoren
+Sentence Circuit|gateway/#satzbau|Satzbau-Spiel|word order satzbau sentence building wortstellung
+Vokabeltrainer|gateway/#lexicon|Fachbegriffe mit Quiz und Lückentext|vocabulary vokabeln wortschatz lexikon lexicon glossary fachbegriffe
+Vocab Visualizer|gateway/#vocabviz|Fachbegriffe hören und nachsprechen|pronunciation aussprache hören listening
+Tech Term Clouds|gateway/#techclouds|Zufallsbegriffe aus allen Lernfeldern|word cloud wortwolke
+Tipptrainer|gateway/#tipptrainer|Fachbegriffe tippen, mit Erklärungen|typing tippen rechtschreibung spelling tastatur
+Prompts|gateway/#prompts|Fertige KI-Prompts für jedes Thema|ki ai chatgpt claude gemini duck.ai
+Trainer-Prompts|gateway/#trainerprompts|Prompts des Trainers|ki ai
+Tutorial-Prompts|gateway/#tutorials|KI-Prompts zu IT-Themen|ki ai tutorials w3schools
+Gaming-Prompts|gateway/#gaming|KI-Prompts zu Spielen|games ki ai
+Computergeschichte-Prompts|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte
+Quiz Zone|gateway/#quizzone|Alle Quizspiele|quiz game show
+Tech Arcade|tech-arcade/|Lernspiele mit IT-Vokabeln|games spiele game zone
+Tech Term Maze|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth
+Tech Term Hoops|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball
+Chill Zone|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner
+Cinema|gateway/#edutainment|Tech-Dokus und Netflix-Tipps|film movie documentary doku edutainment
+Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
+Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
+Impressum|gateway/#impressum|Angaben zum Betreiber|
+Datenschutz|gateway/#datenschutz|Datenschutzerklärung|privacy dsgvo"""
+main = read("gateway/index.html")
+def const(n): return json.JSONDecoder().raw_decode(re.search(r"^const %s = (.*)$" % n, main, re.M).group(1))[0]
+M = const("META")["titles"]; I = []
+# Eintrag: [Gruppe, Titel, Zusatz, Adresse, weitere Suchwörter, Suchfeld der Zielseite, Text für das Suchfeld, Gimkit-Quiz]
+def add(g, t, sub, url, kw="", box="", fill="", quiz=""):
+    x = [g, t, sub, url, kw, box, fill, quiz]
+    while x and x[-1] == "": x.pop()
+    I.append(x)
+for l in PAGES.splitlines(): t, u, d, k = l.split("|"); add("s", t, d, u, k)
+for s, t, h, d in re.findall(r'^\s*\{(?:s:"\w+",)?q:"([\w-]+)",t:"([^"]+)",h:"(#qs-\w+|#jeopardy)"(?:,go:"\w+")?,d:"([^"]+)"', read("gateway/gameshelf.js"), re.M): add("g", t.replace("\\u00AD",""), d, "gateway/"+h, "quiz")
+for f in sorted(glob.glob(str(ROOT/"tech-arcade/g-*.js"))):
+    for i, n, _, d in re.findall(r"""\{id:'([\w-]+)',[^{}\n]{0,60}?\bn:['"]([^'"\n]{2,40})['"],cat:'[^\n]{0,1500}?\bd:(['"])([^\n]{5,160}?)\3""", open(f, encoding="utf-8").read()): add("g", n, d, "tech-arcade/#"+i, "spiel game")
+sys.argv, keep = [sys.argv[0], "--check"], sys.argv
+with contextlib.redirect_stdout(io.StringIO()):
+    try: runpy.run_path(str(ROOT/"tools/build_topics.py"), run_name="suche")
+    except SystemExit: pass
+sys.argv = keep
+URL = {}
+for f in (ROOT/"thema").glob("*/*/index.html"):
+    s = f.read_text(encoding="utf-8"); m = re.search(r'<p class="kick">(\S+) · (\w+) (\d+)</p>', s); URL[(m[1], {"Kernthema":"core","Zusatzthema":"extra","Computergeschichte":"history"}[m[2]], int(m[3]))] = str(f.parent.relative_to(ROOT))+"/"
+for f in sorted((ROOT/"thema").glob("*/index.html")):
+    m = re.search(r"<title>([^:<|]+): ([^|<]+?) \|", f.read_text(encoding="utf-8")); add("s", html.unescape(m[1]+": "+m[2]), "Alle Themen dieses Bereichs", f"thema/{f.parent.name}/", "lernfeld themen")
+for t in load("gateway/topics.json"): add("t", t["t"], f"{t['lf']} · {M[t['lf']]}", URL[(t["lf"], t["s"], t["n"])], f"{t['lf']}|{t['s']}|{t['n']}", quiz=(t.get("g") or "").replace("https://www.gimkit.com/view/", ""))
+U = json.JSONDecoder().raw_decode(re.search(r"^\s*var U=(\[.*)$", main, re.M).group(1))[0]
+for u in U: add("r", u[1], f"Grammatik, Unit {u[0]}", "gateway/#grammar", "grammar grammatik", "gq", u[1])
+for p in load("gateway/phrasal.json"): add("p", p[0], p[1], "gateway/#phrasal", "phrasal verb", "pvQ", p[0])
+for s in load("gateway/phrases.json"):
+    for g in s["g"]:
+        for p in g["p"]: add("p", p[0], p[1], "gateway/#phrasen", s["t"]+" "+s["e"], "pbQ", p[0])
+for c in load("gateway/linking.json"):
+    for i in c["i"]: add("p", i[0], i[1], "gateway/#linking", "linking word verbindungswort", "lwQ", i[0])
+for s in load("gateway/fehler.json")["sections"]:
+    for i in s["items"]: add("f", i["head"], re.sub(r"<[^>]+>","",i.get("why",""))[:110], "gateway/#fehler", "fehler mistake", "fhQ", i["head"])
+for m in load("gateway/email-models.json"): add("e", m["t"], m["td"] + " · " + m["c"] + " · " + m["l"], "gateway/#email", "email e-mail brief letter " + m["s"], "emQ", m["t"])
+for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Tutorial-Prompt"),("computer-history-prompts","chQ","computergeschichte","Computergeschichte"),("gaming-prompts","gmQ","gaming","Gaming-Prompt")):
+    for p in load(f"gateway/{f}.json"): add("k", p["t"], f"{n} · {p['c']}", "gateway/#"+h, "prompt", b, p["t"])
+for r in load("gateway/research-topics.json"): add("k", r[0], "Recherche-Thema", "gateway/#recherche", "research", "rtQ", r[0])
+for c in load("gateway/lerntools.json")["tools"]:
+    for l in c["links"]: add("w", l[0], c["name"], l[1], l[2] if len(l) > 2 else "")
+bad = [x for x in I if len(x[1]) > 220 or "\n" in x[1]]
+assert not bad, bad[:2]
+new = '{"i":[\n'+",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in I)+"\n]}\n"
+f = ROOT/"suche.json"; old = f.read_text(encoding="utf-8") if f.exists() else ""
+import collections; print(len(I), "Einträge", dict(collections.Counter(x[0] for x in I)), "veraltet" if old != new else "aktuell")
+if "--check" in sys.argv:
+    if old != new: print("Bitte 'python3 tools/build_search.py' ausführen"); sys.exit(1)
+elif old != new: f.write_text(new, encoding="utf-8")

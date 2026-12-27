@@ -112,6 +112,11 @@ else:
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_topics.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Topic pages out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_topics.py")
 
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_search.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Search index out of date", "run python3 tools/build_search.py")
+for p in PARTS:
+    if "suche.js" not in rd(p+"index.html"): bad("Search", f"{p or 'Startseite'}: suche.js is not loaded")
+
 # 8 Browser
 def browser():
     from playwright.sync_api import sync_playwright

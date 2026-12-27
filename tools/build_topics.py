@@ -118,7 +118,7 @@ def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{ICON}">
 <link rel="stylesheet" href="thema/thema.css">
-<script src="discord-config.js"></script><script src="discord.js" data-part="thema"></script><script src="gateway-color.js"></script><script src="gwlook.js" data-part="gen"></script>
+<script src="discord-config.js"></script><script src="discord.js" data-part="thema"></script><script src="suche.js"></script><script src="gateway-color.js"></script><script src="gwlook.js" data-part="gen"></script>
 <script type="application/ld+json">{ldj}</script>
 </head>
 <body>
