@@ -1,4 +1,4 @@
-/* Tech Term Fighter: sculpts the fighters. Runs in a Web Worker (also in Node for tests).
+/* IT-Duell: sculpts the fighters. Runs in a Web Worker (also in Node for tests).
    A fighter is a list of layers (skin, shirt, trousers, hair ...). Each layer is a solid described by simple
    shapes that melt into each other (E ellipsoid, K cone, X box, T ring) and is turned into a smooth mesh.
    Axes: +x forward, +y up, +z the right-hand side of the body. Metres. Arms hang at 45 degrees while sculpting.

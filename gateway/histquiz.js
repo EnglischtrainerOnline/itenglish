@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* History Quiz (Kopie von rquiz.js): Multiple-Choice-Spiel oben auf der Seite #computergeschichte (Wurzel #xHQuiz, Klassen "hq-").
+/* Geschichtsquiz (Kopie von rquiz.js): Multiple-Choice-Spiel oben auf der Seite #computergeschichte (Wurzel #xHQuiz, Klassen "hq-").
    Fragen kommen aus history-quiz.json: {t:[{t:Thema,c:Bereich}],q:[[Themenindex,Frage,richtig,falsch1,falsch2,falsch3,Erklärung]]}.
    Der Link „Prompt zum Thema“ kommt aus computer-history-prompts.json (Feld d = Google-Doc-ID). Die Antworten werden zur Laufzeit gemischt. */
 var ROOT_ID="xHQuiz", ROUTE="computergeschichte", SET_KEY="hqSet1", PROG_KEY="hqProg1";
@@ -258,7 +258,7 @@ function SC(e,d){ if(window.GWScene) window.GWScene.on("hq",e,d); }
 function paintStart(){
   SC("idle",el.stage);
   var n=selN(S.cat), cnt=Math.min(S.count,n);
-  el.stage.innerHTML='<div class="hq-start"><h2>History <span>Quiz</span></h2>'
+  el.stage.innerHTML='<div class="hq-start"><h2>Geschichts<span>quiz</span></h2>'
   +'<p>Teste dein Wissen zur <b>Geschichte der Informatik</b>: Pioniere, frühe Rechner, Heimcomputer, Programmiersprachen, Netze, Spiele und Hacker-Kultur. Vier Antworten, eine ist richtig. Sammle Punkte, baue eine Serie auf und steige im Level auf. Nach jeder Antwort bekommst du eine <b>kurze Erklärung</b> und den Link zum passenden Prompt. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Fragen von selbst.</p>'
   +'<div class="hq-demo" aria-hidden="true"><div class="hq-qt">What did ENIAC use as its switching elements?</div><div class="hq-opts">'
   +['Vacuum tubes','Transistors','Integrated circuits','Wooden gears'].map(function(t,i){ return '<span class="hq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
@@ -488,7 +488,7 @@ function init(){
   root=document.getElementById(ROOT_ID);
   if(!root||built||loading) return;
   loading=true;
-  root.innerHTML='<div class="hq-card" style="margin-top:0"><p class="hq-info">Das History Quiz wird geladen …</p></div>';
+  root.innerHTML='<div class="hq-card" style="margin-top:0"><p class="hq-info">Das Geschichtsquiz wird geladen …</p></div>';
   Promise.all([getJson("history-quiz.json"),getJson("computer-history-prompts.json").catch(function(){ return []; })]).then(function(res){
     var d=res[0], rows=res[1]||[];
     topics=d.t; items=[]; cats=[]; catN={}; topN={};
@@ -508,7 +508,7 @@ function init(){
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
     built=true; loading=false; build();
-  }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das History Quiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
+  }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Geschichtsquiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
 function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
 window.addEventListener("hashchange",checkRoute);

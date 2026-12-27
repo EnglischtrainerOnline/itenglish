@@ -1,4 +1,4 @@
-/* Tech Term Cards: connection between the players' browsers.
+/* IT-Karten: connection between the players' browsers.
    There is no own server. The computer that opened the table deals; all messages travel over public relay servers (MQTT over WebSocket)
    and, if these are blocked, over a direct browser connection (WebRTC, PeerJS). The relays see only encrypted data:
    1. room key from the table code: only for the greeting   2. ECDH key per player: everything else, so classmates who know the code cannot read another player's cards either.

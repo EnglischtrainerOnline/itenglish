@@ -1,4 +1,4 @@
-/* Wörter zum Lernen in allen drei Partys (Chill Zone, Break Time, Quiz Time): Lernfeld-Vokabeln, Grammatik-Beispiele, Phrasen und eigene Wörter
+/* Wörter zum Lernen in allen drei Partys (Musikecke, Break Time, Quiz Time): Lernfeld-Vokabeln, Grammatik-Beispiele, Phrasen und eigene Wörter
    erscheinen um das Logo herum. Wird von party.js geladen und gezeichnet (window.CZWords); die Auswahl gilt für alle drei.
    Daten: lexicon.json, grammar-words.json, phrases.json. Die Auswahllisten für Lernfeld und Grammatik kommen aus dem Bildschirmschoner
    (#psWort, #psGram), neue Lernfelder und Themen erscheinen also von selbst. Eigene Wörter: dieselbe Liste wie dort (psWords1). */

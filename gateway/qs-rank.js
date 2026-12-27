@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 21 bis 26: Schätzen und Ordnen. Inhalte: qs-data.js, Baukasten: qs-kit.js */
+/* Quizshows, Shows 21 bis 26: Schätzen und Ordnen. Inhalte: qs-data.js, Baukasten: qs-kit.js */
 (function(){
 "use strict";
 var K=window.GWKit,D=window.GWData,esc=K.esc,num=K.num;
@@ -11,7 +11,7 @@ K.css('.ko-b{display:grid;gap:6px;padding:12px}.ko-b div{display:flex;align-item
 '.ko-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 12px}.ko-g label{font:600 15px var(--body);color:var(--c)}.ko-g input{display:block;width:100%;min-height:50px;margin-top:4px;padding:6px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--text);font:600 20px var(--display)}');
 
 /* 21 Top 5 Tickets */
-K.def({id:"top5",title:"Top 5 Tickets",logo:["Top 5","Tickets"],color:"#F5B84B",src:"own",
+K.def({id:"top5",title:"Top-5-Tickets",logo:["Top-5-","Tickets"],color:"#F5B84B",src:"own",
   tag:"Fünf Antworten sind auf der Tafel versteckt. Welche fallen dir ein?",
   rules:["Zu jeder Frage gibt es <b>fünf versteckte Antworten</b>. Tippe auf Englisch, was dir einfällt.","Die Antwort ganz oben bringt <b>100 Punkte</b>, die letzte 20.","Nach <b>drei Fehlversuchen</b> wird die Tafel aufgedeckt.","Die Reihenfolge ist eine Auswahl der Redaktion, keine echte Umfrage. Andere gute Antworten könnt ihr im Kurs besprechen."],
   o:[K.players(1,4,false),K.sel("r","Tafeln",[[3,"3"],[4,"4"],[6,"6"]],4)],unit:function(n){return n+" Antworten gefunden";},
@@ -35,7 +35,7 @@ K.def({id:"top5",title:"Top 5 Tickets",logo:["Top 5","Tickets"],color:"#F5B84B",
   }});
 
 /* 22 Rank the Stack */
-K.def({id:"rank",title:"Rank the Stack",logo:["Rank","the Stack"],color:"#5FD4E4",src:"own",mc:K.MC.rank,
+K.def({id:"rank",title:"Rangfolge",logo:["Rang","folge"],color:"#5FD4E4",src:"own",mc:K.MC.rank,
   tag:"Bringe vier Begriffe in die richtige Reihenfolge.",
   rules:["Tippe die vier Begriffe <b>in der richtigen Reihenfolge</b> an.","Mit einem Klick auf einen Platz nimmst du den Begriff wieder heraus.","Alle vier richtig bringen <b>200 Punkte</b>, sonst gibt es 25 pro richtigem Platz.","Im Kurs: Erklärt die Reihenfolge auf Englisch, bevor ihr prüft."],
   o:[K.players(1,4,false),K.sel("r","Aufgaben pro Team",[[4,"4"],[6,"6"],[8,"8"]],6)],
@@ -54,7 +54,7 @@ K.def({id:"rank",title:"Rank the Stack",logo:["Rank","the Stack"],color:"#5FD4E4
   }});
 
 /* 23 Higher or Lower */
-K.def({id:"hilo",title:"Higher or Lower",logo:["Higher","or Lower"],color:"#B48CFF",src:"own",mc:K.MC.hilo,
+K.def({id:"hilo",title:"Höher oder tiefer",logo:["Höher","oder tiefer"],color:"#B48CFF",src:"own",mc:K.MC.hilo,
   tag:"Ist der nächste Wert höher oder niedriger? Halte die Kette am Leben.",
   rules:["Links siehst du einen Wert, zum Beispiel eine Portnummer oder ein Jahr.","Ist der Wert rechts <b>higher</b> oder <b>lower</b>?","Jede richtige Antwort in Folge bringt mehr Punkte. Du hast <b>drei Leben</b>.","Fünf Stapel: Ports, Jahre, Datenraten, Bitlängen und Zahlensysteme."],
   o:[K.sel("d","Stapel",[[-1,"Zufällig"]].concat(D.hilo.map(function(h,i){return [i,h.t];})),-1)],unit:function(n){return "längste Kette: "+n;},
@@ -73,7 +73,7 @@ K.def({id:"hilo",title:"Higher or Lower",logo:["Higher","or Lower"],color:"#B48C
   }});
 
 /* 24 Closest Byte */
-K.def({id:"closest",title:"Closest Byte",logo:["Closest","Byte"],color:"#3DDC97",src:"own",mc:K.MC.est,
+K.def({id:"closest",title:"Gut geschätzt",logo:["Gut","geschätzt"],color:"#3DDC97",src:"own",mc:K.MC.est,
   tag:"Schätze eine Zahl. Wer am nächsten liegt, bekommt die Punkte.",
   rules:["Alle Teams tippen eine <b>Zahl</b> ein. Rechnen ist erlaubt!","Das Team, das am nächsten liegt, bekommt <b>100 Punkte</b>. Genau getroffen bringt 200.","Allein bekommst du mehr Punkte, je näher du liegst."],
   o:[K.players(1,4,false),K.sel("r","Fragen",[[6,"6"],[8,"8"],[12,"12"]],8),K.sel("sec","Zeit pro Frage",[[0,"Ohne Zeitlimit"],[30,"30 Sekunden"],[60,"60 Sekunden"]],0)],unit:function(n){return n+" genau getroffen";},
@@ -100,7 +100,7 @@ K.def({id:"closest",title:"Closest Byte",logo:["Closest","Byte"],color:"#3DDC97"
   }});
 
 /* 25 Timeline Showdown */
-K.def({id:"timeline",title:"Timeline Showdown",logo:["Timeline","Showdown"],color:"#E3A72E",src:"own",mc:K.MC.time,
+K.def({id:"timeline",title:"Zeitleiste",logo:["Zeit","leiste"],color:"#E3A72E",src:"own",mc:K.MC.time,
   tag:"Setze jede Erfindung an die richtige Stelle der wachsenden Zeitleiste.",
   rules:["Du bekommst ein Ereignis ohne Jahreszahl.","Klicke auf die <b>Lücke</b>, in die es gehört: davor, dazwischen oder danach.","Richtig bringt Punkte, und zwar mehr, je länger die Zeitleiste ist.","Bei einem Fehler verlierst du eines von <b>drei Leben</b>. Ziel sind zehn Ereignisse."],
   o:[K.players(1,4,false)],unit:function(n){return n+" richtig eingeordnet";},
@@ -122,7 +122,7 @@ K.def({id:"timeline",title:"Timeline Showdown",logo:["Timeline","Showdown"],colo
 /* 26 Price Check IT: zufällig erzeugte Angebote mit Beispielpreisen */
 var ITEMS=[["laptop",699,1290,10],["monitor",149,349,10],["docking station",89,199,10],["keyboard",19,79,5],["mouse",12,49,1],["headset",39,129,5],["webcam",35,99,5],["USB stick",6,18,1],["network cable",3,12,1],["24-port switch",129,389,10],["external SSD",79,189,5],["office chair",159,420,10]],
     LIC=[["office software license",6,22],["antivirus license",2,6],["cloud storage plan",4,12],["ticket system seat",15,49],["password manager seat",3,8]];
-K.def({id:"price",title:"Price Check IT",logo:["Price Check","IT"],color:"#5CF29A",src:"own",
+K.def({id:"price",title:"IT-Preisfrage",logo:["IT-","Preisfrage"],color:"#5CF29A",src:"own",
   tag:"Schätze den Gesamtpreis eines Angebots, ohne darüber zu liegen.",
   rules:["Du siehst ein Angebot mit Mengen, Einzelpreisen, Rabatt und Mehrwertsteuer.","Schätze den <b>Gesamtpreis</b> im Kopf. Die Zeit ist knapp!","Wer <b>über</b> dem richtigen Preis liegt, bekommt keine Punkte.","Je näher du von unten herankommst, desto besser. Die Preise sind Beispielpreise für die Übung."],
   o:[K.players(1,4,false),K.sel("lv","Schwierigkeit",[[1,"Einfach: nur Mengen"],[2,"Mittel: mit Rabatt"],[3,"Schwer: Rabatt, 19 % MwSt. und Lizenzen pro Jahr"]],2),K.sel("sec","Zeit",[[0,"Ohne Zeitlimit"],[30,"30 Sekunden"],[45,"45 Sekunden"],[60,"60 Sekunden"]],45)],

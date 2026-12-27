@@ -1,4 +1,4 @@
-/* Tech Term Cards: rules of both card games. Runs only on the computer that opened the table.
+/* IT-Karten: rules of both card games. Runs only on the computer that opened the table.
    view(pid) is the only way out: it holds the hand of that one player and only the NUMBER of cards of all others.
    No network, no page access; also runs in Node for tests. */
 (function(root){
@@ -7,7 +7,7 @@ const C=root.crypto||require('crypto').webcrypto;
 const ri=n=>{const b=new Uint32Array(1);C.getRandomValues(b);return b[0]%n};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const uid=()=>{const b=new Uint8Array(8);C.getRandomValues(b);return[...b].map(x=>x.toString(16).padStart(2,'0')).join('')};
-/* wrong answers must not be close to the right one (same method as in Tech Term Hoops) */
+/* wrong answers must not be close to the right one (same method as in IT-Basketball) */
 const stems=x=>(x.toLowerCase().match(/[a-zäöüß]{4,}/g)||[]).map(w=>w.slice(0,5));
 const share=(a,b)=>{const s=stems(b);return stems(a).some(x=>s.includes(x))};
 const cnt=x=>Math.min(3,x.split(/\s+/).length);

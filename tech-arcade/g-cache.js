@@ -1,4 +1,4 @@
-/* Cache Cleaner: Bit rides a robot vacuum through a maze and clears the cache (dot-eating arcade game).
+/* Cache-Putzer: Bit rides a robot vacuum through a maze and clears the cache (dot-eating arcade game).
    The four answers wait in docks in the corners. Right answer = turbo: the malware runs away and can be vacuumed up.
    Three levels; each needs all data dust AND four right answers. Every maze is generated new. All drawing is code.
    Grid values: 0 wall, 1 corridor, 2 dock (safe for Bit), 3 quarantine, 4 quarantine door. */
@@ -37,7 +37,7 @@ function dmap(m,x,y,bad){const d=Array(m.cols*m.rows).fill(1e9),q=[[x,y]];d[y*m.
 const down=(m,d,x,y)=>{let b=null,v=d[y*m.cols+x];for(const[p,r]of DIRS){const u=mod(x+p,m.cols),w=y+r;if(w<0||w>=m.rows)continue;const e=d[w*m.cols+u];if(e<v){v=e;b=[p,r]}}return b};
 
 /* ---------- the game ---------- */
-const D={id:'cache',n:'Cache Cleaner',cat:'Action',clear:true,manual:true,free:true,hold:true,after(){},pre:150,pad:['left','up','down','right'],
+const D={id:'cache',n:'Cache-Putzer',cat:'Action',clear:true,manual:true,free:true,hold:true,after(){},pre:150,pad:['left','up','down','right'],
  d:'Sauge das Labyrinth leer, hol dir die richtige Antwort und jage die Malware.',
  h:'Steuere Bit mit den Pfeiltasten oder WASD, mit einem Klick auf das Ziel oder durch Wischen. Sauge alle Daten auf und fahre in das Dock mit der richtigen Antwort. Danach flieht die Malware und du kannst sie aufsaugen. Tasten 1 bis 4: Bit fährt selbst zu Dock A bis D.',
  init(g){g.s={lv:0,m:null,ph:'go',pt:0,fx:[],fl:[],ban:null,bub:null,bt:4,mob:[],lt:0};g.lives=4},

@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 40 bis 44: Bluff und Wahrheit. Inhalte: qs-data.js, Begriffe: lexplus-*.json */
+/* Quizshows, Shows 40 bis 44: Bluff und Wahrheit. Inhalte: qs-data.js, Begriffe: lexplus-*.json */
 (function(){
 "use strict";
 var K=window.GWKit,D=window.GWData,esc=K.esc,num=K.num;
@@ -11,21 +11,21 @@ K.css('.kf-n{padding:22px 16px;text-align:center;font:700 clamp(26px,4.4vw,46px)
 function bluffs(items){return items.map(function(w){var f=function(x){return K.mask(K.sent(x.en)[0],x.t).replace(/_____/g,"…");},s=f(w),o;if(s.indexOf("…")<0||/stands for|short for/.test(s))return null;
   o=K.shuffle(items.filter(function(x){return x!==w&&x.c===w.c&&f(x).indexOf("…")>-1;})).slice(0,2);if(o.length<2)o=K.shuffle(items.filter(function(x){return x!==w&&f(x).indexOf("…")>-1;})).slice(0,2);
   return o.length<2?null:K.mk('What does "'+w.t+'" mean?',s,o.map(f),w.t+" = "+w.d+". The other definitions belong to: "+o.map(function(x){return x.t;}).join(" and ")+".",{lf:w.lf,topic:w.c,tag:w.lf+" · "+w.c,task:"Welche Erklärung ist echt?",cls:"one",w:w});}).filter(Boolean);}
-K.def({id:"bluff",title:"Bluff the Admin",logo:["Bluff","the Admin"],color:"#5CF29A",src:"words",need:12,mc:bluffs,bot:true,
+K.def({id:"bluff",title:"Admin-Bluff",logo:["Admin-","Bluff"],color:"#5CF29A",src:"words",need:12,mc:bluffs,bot:true,
   tag:"Drei Erklärungen, nur eine ist echt. Lässt du dich bluffen?",
   rules:["Der Admin nennt einen Fachbegriff und liest <b>drei Erklärungen</b> vor.","Nur eine gehört zu dem Begriff. Die anderen beiden gehören zu anderen Wörtern.","Wähle die echte Erklärung.","Im Kurs: Drei Personen lesen je eine Erklärung überzeugend vor, die Gruppe stimmt ab."],
   o:[K.players(1,4,true),K.sel("r","Begriffe pro Team",[[5,"5"],[8,"8"],[10,"10"]],8),K.secs(0,[0,20,30,45])],
   start:function(G){K.round(G,{items:bluffs(G.items),n:G.opt.r,sec:G.opt.sec,noDuck:true,skin:function(x){return '<div class="k-scene kf-n">'+esc(x.w.t)+'<small>🕵️ Welche Erklärung ist kein Bluff?</small></div>';},qh:function(){return "Which definition is true?";},msg:function(r){return K.duckTerm(r.x.w.t);}});}});
 
 /* 41 Two Truths and a Bug */
-K.def({id:"twotruths",title:"Two Truths and a Bug",logo:["Two Truths","and a Bug"],color:"#FF8A5B",src:"own",mc:K.MC.two,bot:true,
+K.def({id:"twotruths",title:"Zwei wahr, eins falsch",logo:["Zwei wahr,","eins falsch"],color:"#FF8A5B",src:"own",mc:K.MC.two,bot:true,
   tag:"Zwei Aussagen stimmen, eine enthält einen Fehler. Finde den Bug.",
   rules:["Lies drei Aussagen zu einem IT-Thema.","Zwei sind wahr. Klicke auf die <b>falsche</b>.","Danach siehst du, warum sie nicht stimmt.","Im Kurs: Schreibt selbst zwei Wahrheiten und einen Bug über euren Beruf."],
   o:[K.players(1,4,true),K.sel("r","Aufgaben pro Team",[[5,"5"],[7,"7"],[10,"10"]],7),K.secs(0,[0,15,20,30])],
   start:function(G){K.round(G,{items:K.MC.two(),n:G.opt.r,sec:G.opt.sec,noDuck:true,skin:function(){return '<div class="k-scene kf-n" style="padding:12px">✅ ✅ 🐛</div>';},qh:function(){return "Which statement is false?";},msg:function(r){return r.ok?"Bug gefunden!":"";}});}});
 
 /* 42 Phish or Real? */
-K.def({id:"phish",title:"Phish or Real?",logo:["Phish","or Real?"],color:"#4FA3FF",src:"own",mc:K.MC.phish,
+K.def({id:"phish",title:"Echt oder Phishing?",logo:["Echt","oder Phishing?"],color:"#4FA3FF",src:"own",mc:K.MC.phish,
   tag:"Ist diese E-Mail echt oder Phishing? Und woran erkennst du das?",
   rules:["Lies Absender, Betreff und Text genau.","Schritt 1: <b>Phishing</b> oder <b>Real</b>? Das bringt 100 Punkte.","Schritt 2: Welcher <b>Hinweis</b> verrät es? Das bringt noch einmal 100 Punkte.","Alle Firmen und Adressen sind erfunden."],
   o:[K.players(1,4,false),K.sel("r","E-Mails pro Team",[[4,"4"],[6,"6"],[8,"8"]],6)],unit:function(n){return n+" E-Mails richtig erkannt";},
@@ -44,14 +44,14 @@ K.def({id:"phish",title:"Phish or Real?",logo:["Phish","or Real?"],color:"#4FA3F
   }});
 
 /* 43 Fact or Fake */
-K.def({id:"fact",title:"Fact or Fake",logo:["Fact","or Fake"],color:"#F25F8A",src:"own",mc:K.MC.fact,bot:true,
+K.def({id:"fact",title:"Fakt oder Mythos",logo:["Fakt","oder Mythos"],color:"#F25F8A",src:"own",mc:K.MC.fact,bot:true,
   tag:"Technik-Mythen auf dem Prüfstand: Stimmt das wirklich?",
   rules:["Lies die Aussage. Ist sie ein <b>Fact</b> oder ein <b>Fake</b>?","Nach der Antwort kommt eine kurze Erklärung.","Serien bringen Extrapunkte.","Im Kurs: Begründet eure Meinung zuerst auf Englisch, dann wird aufgelöst."],
   o:[K.players(1,4,true),K.sel("r","Aussagen pro Team",[[8,"8"],[10,"10"],[15,"15"]],10),K.secs(0,[0,10,15,20])],
   start:function(G){K.round(G,{items:K.MC.fact(),n:G.opt.r,sec:G.opt.sec,skin:function(x){return '<div class="k-scene kf-n" style="font-size:clamp(21px,3vw,34px)">'+esc(x.q)+'</div>';},qh:function(){return "Fact or fake?";},ready:function(){G.$("#kQ").className="kf-s";}});}});
 
 /* 44 Code Impostor */
-K.def({id:"code",title:"Code Impostor",logo:["Code","Impostor"],color:"#8FB3FF",src:"own",mc:K.MC.code,
+K.def({id:"code",title:"Falsche Zeile",logo:["Falsche","Zeile"],color:"#8FB3FF",src:"own",mc:K.MC.code,
   tag:"Eine Zeile gehört nicht in diesen Code. Entlarve sie.",
   rules:["Du siehst ein kurzes Stück Code oder eine Konfiguration und die Aufgabe dazu.","Klicke auf die <b>falsche Zeile</b>.","Beim ersten Versuch gibt es 150 Punkte, beim zweiten 50.","Dabei sind Python, SQL, HTML, CSS, JavaScript, Bash, Java und Netzwerkeinstellungen."],
   o:[K.players(1,4,false),K.sel("l","Bereich",[["*","Alles gemischt"],["p","Programmieren: Python, JavaScript, Java"],["d","SQL"],["w","Web: HTML, CSS, JSON"],["s","System: Bash, PowerShell, Netzwerk"]],"*"),K.sel("r","Aufgaben pro Team",[[4,"4"],[6,"6"],[8,"8"]],6)],

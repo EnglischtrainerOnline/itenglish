@@ -11,16 +11,16 @@ def const(n): return json.JSONDecoder().raw_decode(re.search(r"^const %s = (.*)$
 M, DE, LFS = const("META")["titles"], const("DE"), const("LFS")
 PARTS = {
  "start":("IT English","Learning Gateway","IT-Englisch für Fachinformatiker/innen"),
- "gateway":("IT English","Learning Gateway","Themenpool, Grammatik, Lerntools und Prüfungstraining"),
+ "gateway":("IT English","Learning Gateway","Themenpool, Grammatik, Lernhilfen und Prüfungstraining"),
  "kurse":("IT English","Kurse","Fertige Kurse mit Übungen zum Durcharbeiten"),
- "live-captioner":("IT English","Live-Captioner","Englisch sprechen und live mitlesen"),
- "roadmap-generator":("IT English","Roadmap-Generator","Interaktive Lernpfade zu jedem IT-Thema"),
- "spickzettel-generator":("IT English","Spickzettel-Generator","Lernzettel zu jedem IT-Thema"),
- "tech-arcade":("IT English","Tech Arcade","IT-Vokabeln spielend lernen"),
- "tech-news":("IT English","Tech News","Read real tech news in English"),
- "tech-term-hoops":("IT English","Tech Term Hoops","Basketball mit IT-Vokabeln"),
- "tech-term-cards":("IT English","Tech Term Cards","Kartenspiel für 2 bis 8 Personen"),
- "tech-term-maze":("IT English","Tech Term Maze","Labyrinth mit IT-Vokabeln"),
+ "live-captioner":("IT English","Live-Untertitel","Englisch sprechen und live mitlesen"),
+ "roadmap-generator":("IT English","Lernpläne","Interaktive Lernpfade zu jedem IT-Thema"),
+ "spickzettel-generator":("IT English","Spickzettel","Lernzettel zu jedem IT-Thema"),
+ "tech-arcade":("IT English","Spielhalle","IT-Vokabeln spielend lernen"),
+ "tech-news":("IT English","IT-Nachrichten","Read real tech news in English"),
+ "tech-term-hoops":("IT English","IT-Basketball","Basketball mit IT-Vokabeln"),
+ "tech-term-cards":("IT English","IT-Karten","Kartenspiel für 2 bis 8 Personen"),
+ "tech-term-maze":("IT English","IT-Labyrinth","Labyrinth mit IT-Vokabeln"),
 }
 for lf in LFS: PARTS[lf.lower()] = (lf, M[lf], DE.get(lf) or "IT English Learning Gateway")
 out = ROOT/"vorschau"; out.mkdir(exist_ok=True)

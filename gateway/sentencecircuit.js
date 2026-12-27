@@ -1,4 +1,4 @@
-/* Sentence Circuit (#satzbau): Wörter per Ziehen in die richtige Reihenfolge bringen.
+/* Satzbau (#satzbau): Wörter per Ziehen in die richtige Reihenfolge bringen.
    Jedes Wort ist ein Hardware-Bauteil, der Satz ist ein Stromkreis: Stimmt die Reihenfolge, wacht ein Gerät auf.
    Sätze: sentence-circuit.json, eine Zeile je Satz: [Regel, Lernfeld, "Rolle Text/Rolle Text/…", Deutsch, weitere richtige Reihenfolgen, Satzzeichen]
      Rollen: siehe ROLE. Weitere Reihenfolgen: Nummern der Bausteine, z. B. "51234", mehrere mit ; getrennt. Ein Komma im Satz steht als Komma zwischen den Nummern: "2,1,34".

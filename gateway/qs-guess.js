@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 34 bis 39: Beschreiben und Raten. Inhalte: qs-data.js, Zeichnungen und Geräusche stehen hier */
+/* Quizshows, Shows 34 bis 39: Beschreiben und Raten. Inhalte: qs-data.js, Zeichnungen und Geräusche stehen hier */
 (function(){
 "use strict";
 var K=window.GWKit,D=window.GWData,esc=K.esc,num=K.num;
@@ -12,7 +12,7 @@ K.css('.kg-c{max-width:460px;margin:0 auto 12px;border-radius:20px;overflow:hidd
 '.kg-w{display:flex;gap:6px;justify-content:center;align-items:center;height:110px}.kg-w i{width:9px;height:20px;border-radius:5px;background:var(--k)}.kg-w.on i{animation:kWv .5s infinite alternate}.kg-w.on i:nth-child(2n){animation-delay:.12s}.kg-w.on i:nth-child(3n){animation-delay:.27s}@keyframes kWv{to{height:86px}}');
 
 /* 34 Forbidden Words */
-K.def({id:"forbidden",title:"Forbidden Words",logo:["Forbidden","Words"],color:"#FF6FB5",src:"own",mc:K.MC.taboo,
+K.def({id:"forbidden",title:"Verbotene Wörter",logo:["Verbotene","Wörter"],color:"#FF6FB5",src:"own",mc:K.MC.taboo,
   tag:"Erkläre den IT-Begriff auf Englisch, aber fünf Wörter sind verboten.",
   rules:["Eine Person erklärt den Begriff auf Englisch. Das eigene Team rät.","Die fünf <b>verbotenen Wörter</b> und der Begriff selbst dürfen nicht vorkommen.","Erraten: +100 Punkte. Verbotenes Wort: −50. Weiter: 0 Punkte.","Allein? Dann <b>schreibst</b> du die Erklärung, und die Show prüft die verbotenen Wörter.","Online: Nur wer erklärt, darf die Karte sehen. Teile dafür deinen Bildschirm nicht."],
   o:[K.sel("n","Wer spielt?",[[1,"Allein: schriftlich"],[2,"2 Teams"],[3,"3 Teams"],[4,"4 Teams"]],1),K.sel("t","Zeit pro Zug (nur Teams)",[[60,"60 Sekunden"],[90,"90 Sekunden"],[120,"2 Minuten"]],90),K.sel("r","Züge pro Team oder Karten allein",[[2,"2"],[3,"3"],[5,"5"]],3)],
@@ -47,7 +47,7 @@ K.def({id:"forbidden",title:"Forbidden Words",logo:["Forbidden","Words"],color:"
   }});
 
 /* 35 Who Am I? */
-K.def({id:"whoami",title:"Who Am I? IT Edition",logo:["Who","am I?"],color:"#B48CFF",src:"words",need:12,mc:K.defMC,
+K.def({id:"whoami",title:"Wer bin ich?",logo:["Wer","bin ich?"],color:"#B48CFF",src:"words",need:12,mc:K.defMC,
   tag:"Fünf Hinweise von schwer bis leicht. Wie früh erkennst du den Begriff?",
   rules:["Gesucht ist ein IT-Begriff. Du bekommst bis zu <b>fünf Hinweise</b>, erst schwer, dann leicht.","Wähle aus sechs Begriffen. Nach dem ersten Hinweis gibt es <b>500 Punkte</b>, nach dem letzten 100.","Bei einer falschen Wahl fällt der Begriff weg, und der nächste Hinweis kommt.","Mit dem Knopf <b>Nächster Hinweis</b> kannst du auch freiwillig warten."],
   o:[K.players(1,4,false),K.sel("r","Begriffe pro Team",[[4,"4"],[6,"6"],[8,"8"]],6)],
@@ -102,7 +102,7 @@ function draw(c,k){
   if(!k)return Object.keys(S);S[k]();
 }
 var DEV=draw(document.createElement("canvas").getContext("2d"));
-K.def({id:"pixel",title:"Pixel Reveal",logo:["Pixel","Reveal"],color:"#46C8E0",src:"own",
+K.def({id:"pixel",title:"Pixelrätsel",logo:["Pixel","rätsel"],color:"#46C8E0",src:"own",
   tag:"Aus groben Pixeln wird langsam ein Gerät. Wer erkennt es zuerst?",
   rules:["Das Bild beginnt mit wenigen großen Pixeln und wird alle paar Sekunden schärfer.","Wähle den richtigen englischen Namen. Je früher, desto mehr Punkte (<b>1.000 bis 100</b>).","Eine falsche Antwort beendet das Bild ohne Punkte.","Teams sind abwechselnd dran."],
   o:[K.players(1,4,false),K.sel("sp","Tempo",[[3000,"langsam"],[2000,"normal"],[1200,"schnell"]],2000),K.sel("r","Bilder pro Team",[[5,"5"],[8,"8"]],5)],
@@ -125,7 +125,7 @@ K.def({id:"pixel",title:"Pixel Reveal",logo:["Pixel","Reveal"],color:"#46C8E0",s
   }});
 
 /* 37 20 Questions */
-K.def({id:"twenty",title:"20 Questions",logo:["20","Questions"],color:"#9BE15D",src:"own",
+K.def({id:"twenty",title:"20 Fragen",logo:["20","Fragen"],color:"#9BE15D",src:"own",
   tag:"Der Server denkt an etwas aus der IT. Finde es mit Ja- und Nein-Fragen.",
   rules:["Klicke auf englische <b>Ja/Nein-Fragen</b>. Der Server antwortet ehrlich.","Mit einem Klick auf einen Begriff streichst du ihn von deiner Liste. Das hilft beim Kombinieren.","Wenn du es weißt, wähle <b>Ich weiß es</b> und tippe den Begriff an.","Weniger Fragen bringen mehr Punkte. Ein falscher Tipp zählt wie drei Fragen."],
   o:[K.sel("r","Runden",[[1,"1"],[3,"3"],[5,"5"]],3)],unit:function(n){return n+" gefunden";},
@@ -145,7 +145,7 @@ K.def({id:"twenty",title:"20 Questions",logo:["20","Questions"],color:"#9BE15D",
   }});
 
 /* 38 Emoji Decoder */
-K.def({id:"emoji",title:"Emoji Decoder",logo:["Emoji","Decoder"],color:"#FFD45C",src:"own",mc:K.MC.emoji,bot:true,
+K.def({id:"emoji",title:"Emoji-Rätsel",logo:["Emoji-","Rätsel"],color:"#FFD45C",src:"own",mc:K.MC.emoji,bot:true,
   tag:"Welcher IT-Begriff versteckt sich hinter den Symbolen?",
   rules:["Zwei oder drei Emojis stehen für einen englischen IT-Begriff.","Wähle die richtige Lösung aus vier Antworten.","Serien bringen Extrapunkte.","Im Kurs: Erfindet eigene Emoji-Rätsel und postet sie in den Chat."],
   o:[K.players(1,4,true),K.sel("r","Rätsel pro Team",[[6,"6"],[8,"8"],[12,"12"]],8),K.secs(0)],
@@ -172,7 +172,7 @@ var SND=[
  {t:"dialing a phone number",w:["dial-up modem","busy tone on the phone","entering a PIN at a silent door"],e:"Every key has its own mix of two tones. This is called DTMF.",d:3,f:function(a,t,o){dtmf(a,t+.1,o,"04315086",.32);}},
  {t:"battery backup (UPS) alarm",w:["new message on a phone","ringing tone on the phone","barcode scanner"],e:"The UPS warns: The power is out, and the servers are running on battery.",d:4,f:function(a,t,o){for(var i=0;i<3;i++)[0,.18,.36,.54].forEach(function(z){osc(a,t+i*1.35+z,.11,2050,.13,o,"square");});}}
 ];
-K.def({id:"sound",title:"Sound Check",logo:["Sound","Check"],color:"#FF8A5B",src:"own",need:8,bot:false,
+K.def({id:"sound",title:"Geräusche raten",logo:["Geräusche","raten"],color:"#FF8A5B",src:"own",need:8,bot:false,
   tag:"Erkennst du Geräte und Signale am Geräusch?",
   rules:["Klicke auf <b>Abspielen</b> und hör genau hin.","Was ist das? Wähle die richtige englische Antwort.","Du kannst jedes Geräusch mehrmals hören. Beim ersten Mal gibt es die meisten Punkte.","Du brauchst Lautsprecher oder Kopfhörer. Die Geräusche sind künstlich erzeugt."],
   o:[K.players(1,4,false),K.sel("r","Geräusche pro Team",[[4,"4"],[6,"6"],[10,"10"]],6)],

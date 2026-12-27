@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Tense Trainer: Zeitformen-Spiel mit Lernfeld-Sätzen (Frage, positiver Satz, negativer Satz; einer fehlt).
+/* Zeitformen: Zeitformen-Spiel mit Lernfeld-Sätzen (Frage, positiver Satz, negativer Satz; einer fehlt).
    Baut sich in #xTense auf, sobald die Seite #tensetrainer geöffnet wird. Alle Klassen beginnen mit "tn-".
    Neue Sätze: einfach eine Zeile in BANK ergänzen: [Subjekt, s|p, Verb (Grundform), Objekt, s|p].
    Subjekt und Objekt klein beginnen (the admin, the firewall rules); s = Singular, p = Plural.
@@ -662,7 +662,7 @@ function paintStart(){
   SC("idle",el.stage);
   var tid=tensePool()[0], demo=mkTask(BANK.LF4[1],"LF4",tid,"neg",TIMES[TBY[tid].b][0]);
   var name=S.tense==="mix"?"alle Zeitformen":S.tense==="mixa"?"alle Aktiv-Zeitformen":S.tense==="mixp"?"alle Passiv-Zeitformen":tenseLabel(S.tense);
-  el.stage.innerHTML='<div class="tn-start"><h2>Tense <span>Trainer</span></h2>'
+  el.stage.innerHTML='<div class="tn-start"><h2>Zeit<span>formen</span></h2>'
   +'<p>Du siehst drei zusammengehörige Sätze: <b>Frage</b>, <b>positiver Satz</b> und <b>negativer Satz</b>. Einer fehlt. Ergänze ihn in der richtigen Zeitform, sammle Punkte und baue eine Serie auf. Wenn du nicht weiterkommst, helfen dir <b>drei Tipps</b>, oder du lässt dir die <b>Lösung zeigen</b>. Keine Lust zu tippen? Im <b>Sofa-Modus</b> laufen die Sätze von selbst. Unsicher bei der Zeitform? Lies vor dem Start die <b>Erklärung</b> (Englisch und Deutsch, mit Beispielen aus dem IT-Alltag).</p>'
   +'<div class="tn-demo" aria-label="Beispiel">'+demoLines(demo,"neg")+'</div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(name)+'</b> · '+(S.lf==="all"?"alle Lernfelder":esc(S.lf))+' · '+S.count+' Sätze<br><button type="button" class="tn-link" data-act="menu">Zeitform oder Lernfeld ändern ↓</button></p>'
@@ -916,7 +916,7 @@ function init(){
   var p=load(PROG_KEY); if(p&&typeof p==="object"&&p.v===1){ P.xp=+p.xp||0; P.best=+p.best||0; P.rounds=+p.rounds||0; if(p.t&&typeof p.t==="object") Object.keys(p.t).forEach(function(k){ if(TBY[k]&&p.t[k]) P.t[k]={ok:+p.t[k].ok||0,n:+p.t[k].n||0}; }); }
   build();
 }
-/* Für den Arbeitsblatt-Generator (worksheet.js): dieselben Zeitformen und derselbe Satzgenerator */
+/* Für den Arbeitsblätter (worksheet.js): dieselben Zeitformen und derselbe Satzgenerator */
 window.GWTense={T:TENSES,by:TBY,gen:gen,bank:BANK,lfs:LFS,times:TIMES,label:tenseLabel,ex:exUrl,info:INFO,formula:formula};
 function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
 window.addEventListener("hashchange",checkRoute);

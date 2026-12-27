@@ -1,4 +1,4 @@
-/* Texte holen und aufbereiten, gemeinsam für Text-Vorleser und Lesetrainer (window.GWText).
+/* Texte holen und aufbereiten, gemeinsam für Vorleser und Lesetrainer (window.GWText).
    file(File) und link(Adresse) liefern ein Promise {t: Titel, x: Text, bei link auch u: Adresse}; Fehler mit e.nice haben eine Meldung für die Nutzer.
    Links: Wikipedia über die eigene Schnittstelle, Google Docs als Textexport, alle anderen Seiten über Jina Reader (r.jina.ai). */
 (function(){

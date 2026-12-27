@@ -4,7 +4,7 @@
    Beides färbt Leiste und Seite (Abschnitt "Farben der ganzen Seite"), dazu Poster, Party-Szene, Logo und Party-Effekte; das Motiv läuft in der Leiste und im Hintergrund der Party.
    Neues Design: eine Zeile in SETS: "Name|5 Farben|Motiv", neues Farbschema: eine Zeile in CSETS: "Name|5 Farben".
    Farben: Leitfarbe, zweite, helle, vierte, Akzent. Motive: siehe M; zwei Motive mit + verbinden ("racks+rain"). Nichts blitzt; auf den Party-Bildern wird weich überblendet.
-   Bereiche mit eigener Auswahl: "pg" alle normalen Seiten, "bt" Break Time und Quiz Time, "cz" Party-Modus der Chill Zone; Wechsel mit GWThemes.scope().
+   Bereiche mit eigener Auswahl: "pg" alle normalen Seiten, "bt" Break Time und Quiz Time, "cz" Party-Modus der Musikecke; Wechsel mit GWThemes.scope().
    Muss im IT-Gateway vor party.js geladen werden. window.GWThemes; Ereignis gt:change. Gespeichert in gtSet1. */
 (function(){
 "use strict";

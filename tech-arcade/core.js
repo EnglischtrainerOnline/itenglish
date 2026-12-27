@@ -1,4 +1,4 @@
-/* Tech Arcade: shared engine. Every game registers itself with game({...}) in one of the g-*.js files.
+/* Spielhalle: shared engine. Every game registers itself with game({...}) in one of the g-*.js files.
    Canvas games: init, ask (new question), step(g,dt), draw(g,c), tap(g,x,y), up(g,x,y), press(g,key).
    They report back with g.answer(i), g.miss(text), g.hurt(text), g.soft(text), g.finish(won,text).
    Word games have dom:true and build their own HTML in start(g,el). */
@@ -15,7 +15,7 @@ let store={best:{},hit:{},own:'',set:'LF1',cat:'all',mode:'de',diff:1,snd:false}
 try{Object.assign(store,JSON.parse(localStorage.getItem('techArcade1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('techArcade1',JSON.stringify(store))}catch(e){}};
 
-/* ---------- words: same files and rules as the Tech Term Maze ---------- */
+/* ---------- words: same files and rules as the IT-Labyrinth ---------- */
 let BANK=[];const BYLF={},jobs={};
 const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()};
 const loadLf=id=>jobs[id]=jobs[id]||getJ('w/'+id+'.json').then(rows=>BYLF[id]=rows.map(([en,de,ci,def,clue,sen])=>({en,de,ci,def,clue,sen,s:id}))).catch(e=>{delete jobs[id];throw e});
@@ -147,7 +147,7 @@ async function open(id){
   const def=GAMES.find(d=>d.id===id);if(!def||def.href)return lobby();
   stop();ME.def=def;document.body.classList.add('playing');$('lobby').hidden=true;$('play').hidden=false;$('play').classList.toggle('dom',!!def.dom);$('gName').textContent=def.n;$('gHow').textContent=def.h;$('over').hidden=true;$('last').hidden=true;
   $('cv').hidden=!!def.dom;$('dom').hidden=!def.dom;$('dom').innerHTML='';$('ask').hidden=false;tell(null,'','Wörter werden geladen …');
-  document.title=def.n+' · Tech Arcade';ME.fresh=true;scrollTo(0,0);
+  document.title=def.n+' · Spielhalle';ME.fresh=true;scrollTo(0,0);
   try{await need()}catch(e){tell(null,'Keine Wörter','Die Wörter konnten nicht geladen werden. Bitte lade die Seite neu.');return}
   if(ME.def!==def)return;start();
 }

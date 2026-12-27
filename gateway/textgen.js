@@ -1,5 +1,5 @@
 /* TextGen: builds gap-fill items and multiple-choice questions from an uploaded text, fully in the browser.
-   Used by the Test-Generator and the Arbeitsblatt-Generator ("Mein Text").
+   Used by the Tests and the Arbeitsblätter ("Mein Text").
    API: TextGen.makeGaps(text, n, seed) -> [{sent, text(with @@), ans}]
         TextGen.makeMC(text, n, seed, label) -> [{q, o[4], a, e, topic, tx:true}] */
 (function (root) {

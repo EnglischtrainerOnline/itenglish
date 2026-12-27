@@ -21,7 +21,7 @@ L.push({box:"#pxArena",full:"px-full",off:".px-fsexit",at:".xr-none",on:function
 L.push({box:"#gx",full:"gx-full",off:".gx-fsexit",at:".gsc:not(.gsc-gone),#gxRun",on:function(b){ return vis(q(b,"#gxRun")); },end:function(b){ if(!sofaOff(b)) fire(b,"id","gxBack2"); }});
 L.push({box:"#xTest",full:"ts-full",off:".ts-fsexit",at:".tg,.xq",on:function(b){ return !!q(b,".tg,.xq")&&!q(b,".tg-in"); },end:function(b){ b.dispatchEvent(new CustomEvent("gw:close")); }});
 L.push({box:"#tbApp",full:"tb-full",off:".tb-fsexit",at:".gsc:not(.gsc-gone),.vt-top,.tb-end",on:function(b){ return !!q(b,".vt-opts,.tb-end"); },end:function(b){ fire(b,"data-act","setup"); }});
-/* Tipptrainer und Sentence Circuit sind immer spielbereit, deshalb nur im Vollbild */
+/* Tipptrainer und Satzbau sind immer spielbereit, deshalb nur im Vollbild */
 L.push({box:"#xTipp .tt-arena",full:"tt-full",off:"#ttFull",on:function(){ return false; }});
 L.push({box:"#xSatzbau",full:"full",off:"[data-a=full]",on:function(){ return false; },end:sofaOff});
 

@@ -1,4 +1,4 @@
-/* Tech Term Fighter: poses and movement of the 3D fighters.
+/* IT-Duell: poses and movement of the 3D fighters.
    A pose is a list of numbers (CH). Hands are measured from the base of the neck, feet from the middle of the body on the ground.
    Arms and legs find their own bend (two-bone IK), so new poses only need places for hands and feet.
    The fighter looks along +x; the camera stands at +z and sees chest and right arm. */

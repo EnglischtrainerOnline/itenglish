@@ -1,4 +1,4 @@
-/* Text-Vorleser (#page-vorleser, Container #vlApp): liest englische (und deutsche) Texte laut vor, zum Hörtraining.
+/* Vorleser (#page-vorleser, Container #vlApp): liest englische (und deutsche) Texte laut vor, zum Hörtraining.
    Quellen: eingefügter Text, Datei, Link (textsource.js, auch für den Lesetrainer). Nichts wird vor dem Klick gesendet.
    Stimme: speechSynthesis des Browsers, Satz für Satz (lange Sätze in Stücken, sonst bricht Chrome nach etwa 15 s ab).
    Pause = abbrechen und den Satz später neu beginnen, weil pause() auf Android nicht funktioniert.

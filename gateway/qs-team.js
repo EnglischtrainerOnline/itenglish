@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 14 bis 20: Team-Duelle. Baukasten: qs-kit.js */
+/* Quizshows, Shows 14 bis 20: Team-Duelle. Baukasten: qs-kit.js */
 (function(){
 "use strict";
 var K=window.GWKit,esc=K.esc,num=K.num;
@@ -11,7 +11,7 @@ K.css('.kt-net{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-it
 var RB=["#FF5E5E","#4FA3FF"];
 
 /* 14 Red Team vs Blue Team */
-K.def({id:"redblue",title:"Red Team vs Blue Team",logo:["Red Team","vs Blue Team"],color:"#FF5E5E",bot:true,teamCol:RB,teamNames:["Red Team","Blue Team"],
+K.def({id:"redblue",title:"Rot gegen Blau",logo:["Rot","gegen Blau"],color:"#FF5E5E",bot:true,teamCol:RB,teamNames:["Team Rot","Team Blau"],
   tag:"Zwei Netzwerke, zwei Teams: Greife an oder verteidige dein eigenes Netz.",
   rules:["Jedes Team hat ein Netzwerk mit <b>fünf Systemen</b>.","Nach einer richtigen Antwort wählst du: <b>Angriff</b> (ein gegnerisches System fällt aus), <b>Reparatur</b> oder <b>Firewall</b>.","Eine Firewall blockt genau einen Angriff.","Wer das gegnerische Netz komplett ausschaltet, gewinnt. Nach 24 Fragen zählt, wer mehr Systeme hat."],
   o:[K.players(1,2,true),K.secs(0)],
@@ -34,7 +34,7 @@ K.def({id:"redblue",title:"Red Team vs Blue Team",logo:["Red Team","vs Blue Team
   }});
 
 /* 15 Capture the Server */
-K.def({id:"hex",title:"Capture the Server",logo:["Capture","the Server"],color:"#B48CFF",bot:true,teamCol:["#F5B84B","#4FA3FF"],teamNames:["Team Gold","Team Blau"],
+K.def({id:"hex",title:"Erobere den Server",logo:["Erobere","den Server"],color:"#B48CFF",bot:true,teamCol:["#F5B84B","#4FA3FF"],teamNames:["Team Gold","Team Blau"],
   tag:"Erobere Feld für Feld und verbinde deine beiden Seiten des Netzes.",
   rules:["Gold verbindet <b>links und rechts</b>, Blau verbindet <b>oben und unten</b>.","Wähle ein freies Feld und beantworte die Frage. Richtig: Das Feld gehört dir.","Falsch: Das Feld bleibt frei, und das andere Team ist dran.","Wer zuerst eine durchgehende Verbindung hat, gewinnt."],
   o:[K.players(1,2,true),K.sel("s","Spielfeld",[[4,"4 x 4 (kurz)"],[5,"5 x 5"]],4),K.secs(0)],
@@ -67,7 +67,7 @@ K.def({id:"hex",title:"Capture the Server",logo:["Capture","the Server"],color:"
   }});
 
 /* 16 Tug of Wire */
-K.def({id:"tug",title:"Tug of Wire",logo:["Tug of","Wire"],color:"#3DDC97",bot:true,teamCol:["#F5B84B","#4FA3FF"],teamNames:["Team Links","Team Rechts"],
+K.def({id:"tug",title:"Kabelziehen",logo:["Kabel","ziehen"],color:"#3DDC97",bot:true,teamCol:["#F5B84B","#4FA3FF"],teamNames:["Team Links","Team Rechts"],
   tag:"Tauziehen mit dem Netzwerkkabel: Jede richtige Antwort zieht es auf deine Seite.",
   rules:["Die Teams antworten abwechselnd. Eine richtige Antwort zieht den Stecker <b>ein Feld</b> zu dir.","Wer in weniger als <b>10 Sekunden</b> richtig antwortet, zieht zwei Felder.","Wer den Stecker fünf Felder weit zieht, gewinnt. Nach 24 Fragen zählt die Position."],
   o:[K.players(1,2,true)],
@@ -85,7 +85,7 @@ K.def({id:"tug",title:"Tug of Wire",logo:["Tug of","Wire"],color:"#3DDC97",bot:t
   }});
 
 /* 17 One Against All */
-K.def({id:"oneall",title:"One Against All",logo:["One","Against All"],color:"#F5B84B",
+K.def({id:"oneall",title:"Allein gegen alle",logo:["Allein","gegen alle"],color:"#F5B84B",
   tag:"Eine Person spielt gegen die Mehrheit der ganzen Gruppe.",
   rules:["Zuerst antwortet die <b>Einzelperson</b> geheim. Alle anderen schauen kurz weg.","Dann stimmt die <b>Gruppe</b> ab, zum Beispiel mit A, B, C oder D im Chat. Trage die Stimmen ein.","Es zählt die Antwort mit den meisten Stimmen. Bei Gleichstand zählt die Gruppe als falsch.","Allein? Dann stimmen 20 simulierte Mitspieler ab."],
   o:[K.sel("m","Wer ist die Gruppe?",[["g","Mein Kurs stimmt ab"],["s","20 simulierte Mitspieler"]],"g"),K.sel("r","Fragen",[[6,"6"],[8,"8"],[10,"10"]],8)],
@@ -112,7 +112,7 @@ K.def({id:"oneall",title:"One Against All",logo:["One","Against All"],color:"#F5
   }});
 
 /* 18 Relay Race */
-K.def({id:"relay",title:"Relay Race",logo:["Relay","Race"],color:"#5FD4E4",bot:true,namesSep:";",namesLabel:"Teams und Mitglieder (Team: Name, Name; Team: Name, Name)",namesPh:"Rot: Ana, Ben; Blau: Cem, Dana",
+K.def({id:"relay",title:"Staffellauf",logo:["Staffel","lauf"],color:"#5FD4E4",bot:true,namesSep:";",namesLabel:"Teams und Mitglieder (Team: Name, Name; Team: Name, Name)",namesPh:"Rot: Ana, Ben; Blau: Cem, Dana",
   tag:"Staffellauf mit USB-Stick: Alle im Team sind der Reihe nach dran.",
   rules:["Im Team wird in <b>fester Reihenfolge</b> geantwortet. Der USB-Stick ist der Staffelstab.","Eine richtige Antwort bringt den Stick <b>ein Feld</b> weiter.","Danach ist die nächste Person im Team dran, egal ob die Antwort richtig war.","Wer zuerst acht Felder schafft, gewinnt. Alle Teams haben gleich viele Fragen."],
   o:[K.players(1,4,true,2),K.secs(0)],
@@ -129,7 +129,7 @@ K.def({id:"relay",title:"Relay Race",logo:["Relay","Race"],color:"#5FD4E4",bot:t
   }});
 
 /* 19 Weakest Node */
-K.def({id:"chain",title:"Weakest Node",logo:["Weakest","Node"],color:"#8FB3FF",need:20,namesPh:"Ana, Ben, Cem, Dana",
+K.def({id:"chain",title:"Schwächster Knoten",logo:["Schwächster","Knoten"],color:"#8FB3FF",need:20,namesPh:"Ana, Ben, Cem, Dana",
   tag:"Alle spielen zusammen: Eine lange Kette füllt die Bank, ein Fehler leert sie.",
   rules:["Die Gruppe spielt <b>gemeinsam</b> und reihum. Jede richtige Antwort verlängert die Kette.","Vor der nächsten Frage kann die Person <b>Bank!</b> sagen: Die Punkte sind sicher, und die Kette beginnt neu.","Ein Fehler zerstört die Kette und alles, was nicht in der Bank ist.","Drei Runden mit je 90 Sekunden. Am Schluss seht ihr, wer der stärkste Knoten war."],
   o:[K.sel("t","Dauer pro Runde",[[60,"60 Sekunden"],[90,"90 Sekunden"],[120,"2 Minuten"]],90)],namesLabel:"Mitspieler",unit:function(n){return n+" richtig";},
@@ -152,7 +152,7 @@ K.def({id:"chain",title:"Weakest Node",logo:["Weakest","Node"],color:"#8FB3FF",n
   }});
 
 /* 20 Penalty Shootout */
-K.def({id:"penalty",title:"Penalty Shootout",logo:["Penalty","Shootout"],color:"#9BE15D",bot:true,teamCol:["#F5B84B","#4FA3FF"],teamNames:["Team Gold","Team Blau"],need:24,
+K.def({id:"penalty",title:"Elfmeterschießen",logo:["Elfmeter","schießen"],color:"#9BE15D",bot:true,teamCol:["#F5B84B","#4FA3FF"],teamNames:["Team Gold","Team Blau"],need:24,
   tag:"Fünf Schüsse pro Team. Das andere Team sucht das Thema aus.",
   rules:["Jedes Team hat <b>fünf Schüsse</b>. Eine richtige Antwort ist ein Tor.","Das <b>gegnerische Team</b> wählt das Thema der Frage aus drei Vorschlägen.","Steht es danach unentschieden, geht es in die Verlängerung, bis ein Team vorne liegt."],
   o:[K.players(1,2,true),K.secs(20)],

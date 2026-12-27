@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Mindmap-Generator (27.12.2026): Thema -> Prompt -> Antwort der KI einfügen -> interaktive Mindmap als ganze Seite (Adresse #mindmap?karte).
+/* Mindmaps (27.12.2026): Thema -> Prompt -> Antwort der KI einfügen -> interaktive Mindmap als ganze Seite (Adresse #mindmap?karte).
    Anzeige: markmap.js (window.GWMarkmap). Die Antwort ist eine Gliederung, siehe FORMAT in buildPrompt; parse() versteht auch gewöhnliche Markdown-Listen.
    Ast anklicken = auf- und zuklappen, Begriff anklicken = Duck.ai. Die letzte Mindmap bleibt nur in diesem Tab (sessionStorage gwMind1). */
 

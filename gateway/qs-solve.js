@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 45 bis 50: Lösen und Sprechen. Inhalte: qs-data.js, Baukasten: qs-kit.js */
+/* Quizshows, Shows 45 bis 50: Lösen und Sprechen. Inhalte: qs-data.js, Baukasten: qs-kit.js */
 (function(){
 "use strict";
 var K=window.GWKit,D=window.GWData,esc=K.esc,num=K.num;
@@ -10,7 +10,7 @@ K.css('.ks-ch{display:flex;flex-direction:column;gap:9px;padding:14px;max-height
 '.ks-st button{font-size:30px;line-height:1;background:none;border:0;cursor:pointer;padding:6px;min-width:44px;min-height:44px;filter:grayscale(1);opacity:.45}.ks-st button.s{filter:none;opacity:1}');
 
 /* 45 Help Desk Live */
-K.def({id:"helpdesk",title:"Help Desk Live",logo:["Help Desk","Live"],color:"#3DDC97",src:"own",mc:K.MC.help,
+K.def({id:"helpdesk",title:"Support-Telefon",logo:["Support-","Telefon"],color:"#3DDC97",src:"own",mc:K.MC.help,
   tag:"Das Telefon klingelt. Finde Schritt für Schritt die beste Antwort.",
   rules:["Ein Anrufer hat ein Problem. Wähle aus <b>drei Antworten</b> die beste.","Freundliche und professionelle Antworten heben die <b>Stimmung</b>, unhöfliche senken sie.","Nach jeder Antwort siehst du, warum sie gut oder schlecht war.","Im Kurs: Lest das Gespräch danach zu zweit mit verteilten Rollen."],
   o:[K.sel("c","Anruf",[[-1,"Drei zufällige Anrufe"],[-2,"Alle acht Anrufe"]].concat(D.help.map(function(h,i){return [i,h.t];})),-1)],unit:function(n){return n+" beste Antworten";},
@@ -33,7 +33,7 @@ K.def({id:"helpdesk",title:"Help Desk Live",logo:["Help Desk","Live"],color:"#3D
   }});
 
 /* 46 Escape the Server Room: fünf Rätsel, jedes liefert eine Ziffer; die Ziffern öffnen in Farbreihenfolge die Tür */
-K.def({id:"escape",title:"Escape the Server Room",logo:["Escape","the Server Room"],color:"#FF5E5E",src:"own",
+K.def({id:"escape",title:"Flucht aus dem Serverraum",logo:["Flucht","aus dem Serverraum"],color:"#FF5E5E",src:"own",
   tag:"Die Tür ist zu, die Kühlung fällt aus. Löse fünf Rätsel und finde den Code.",
   rules:["Vier Rätsel verraten dir je eine <b>farbige Ziffer</b>. Das fünfte ist das Türschloss.","Falsche Antworten kosten <b>20 Sekunden</b>.","Ein Tipp kostet 30 Sekunden, macht das Rätsel aber leichter.","Jedes Spiel hat neue Zahlen und Wörter. Im Kurs: Löst es gemeinsam und sprecht dabei Englisch."],
   o:[K.sel("t","Zeit",[[300,"5 Minuten"],[480,"8 Minuten"],[720,"12 Minuten"]],480)],unit:function(n){return n+" von 5 Rätseln";},
@@ -68,7 +68,7 @@ K.def({id:"escape",title:"Escape the Server Room",logo:["Escape","the Server Roo
   }});
 
 /* 47 Odd One Out */
-K.def({id:"odd",title:"Odd One Out",logo:["Odd","One Out"],color:"#F5B84B",src:"own",mc:K.MC.odd,
+K.def({id:"odd",title:"Was passt nicht?",logo:["Was","passt nicht?"],color:"#F5B84B",src:"own",mc:K.MC.odd,
   tag:"Ein Wort passt nicht zu den anderen. Finde es und begründe es auf Englisch.",
   rules:["Schritt 1: Welches der vier Wörter passt nicht dazu? (<b>100 Punkte</b>)","Schritt 2: Wähle die richtige <b>Begründung</b> auf Englisch. (<b>50 Punkte</b>)","Schritt 3: Sage den Satz laut oder finde eine eigene Begründung.","Hast du eine andere gute Idee? Im Kurs zählt jede Begründung, die ihr erklären könnt."],
   o:[K.players(1,4,false),K.sel("r","Aufgaben pro Team",[[5,"5"],[8,"8"],[10,"10"]],8)],
@@ -90,7 +90,7 @@ K.def({id:"odd",title:"Odd One Out",logo:["Odd","One Out"],color:"#F5B84B",src:"
 
 /* 48 Connect Four Terms */
 var GC=["#F5D84B","#7BE3A9","#7CB8FF","#D3A4FF"];
-K.def({id:"connect",title:"Connect Four Terms",logo:["Connect","Four Terms"],color:"#7CB8FF",src:"own",
+K.def({id:"connect",title:"Vierergruppen",logo:["Vierer","gruppen"],color:"#7CB8FF",src:"own",
   tag:"16 Begriffe, vier versteckte Gruppen. Welche vier gehören zusammen?",
   rules:["Wähle <b>vier Begriffe</b>, die zusammengehören, und klicke auf Prüfen.","Stimmt die Gruppe, wird ihr Name aufgedeckt.","Du darfst höchstens <b>vier Fehler</b> machen. Bei drei richtigen Begriffen bekommst du einen Hinweis.","Im Kurs: Erklärt auf Englisch, was die vier Begriffe verbindet."],
   o:[K.sel("r","Tafeln",[[1,"1"],[2,"2"],[3,"3"]],2)],unit:function(n){return n+" Gruppen gefunden";},
@@ -110,7 +110,7 @@ K.def({id:"connect",title:"Connect Four Terms",logo:["Connect","Four Terms"],col
   }});
 
 /* 49 Pitch or Pass */
-K.def({id:"pitch",title:"Pitch or Pass",logo:["Pitch","or Pass"],color:"#FF6FB5",src:"own",
+K.def({id:"pitch",title:"Überzeug die Jury",logo:["Überzeug","die Jury"],color:"#FF6FB5",src:"own",
   tag:"30 Sekunden, ein Produkt, drei Redemittel: Überzeuge die Jury auf Englisch.",
   rules:["Du bekommst ein Produkt und <b>drei englische Redemittel</b>. Du hast 20 Sekunden zum Nachdenken.","Halte dann deinen <b>Pitch</b>. Klickt die Redemittel an, sobald sie vorkommen (je 50 Punkte).","Danach vergibt die Jury <b>ein bis fünf Sterne</b> (je 40 Punkte).","Einmal pro Spiel darfst du <b>Pass</b> sagen und ein anderes Produkt ziehen.","Allein: Sprich laut oder nimm dich mit dem Handy auf und bewerte dich selbst."],
   o:[K.players(1,4,false),K.sel("t","Redezeit",[[30,"30 Sekunden"],[45,"45 Sekunden"],[60,"60 Sekunden"]],30),K.sel("r","Pitches pro Team",[[1,"1"],[2,"2"],[3,"3"]],2)],
@@ -133,7 +133,7 @@ K.def({id:"pitch",title:"Pitch or Pass",logo:["Pitch","or Pass"],color:"#FF6FB5"
 
 /* 50 Grand Final Mix */
 var KIND=[["fact","Fact or Fake","🧐"],["emoji","Emoji Decoder","🧩"],["acro","Acronym Arena","🔤"],["colloc","Collocation Clash","🔗"],["ff","False Friend Alarm","🚨"],["odd","Odd One Out","🙃"],["two","Two Truths and a Bug","🐛"],["rank","Rank the Stack","📊"],["est","Closest Byte","🎯"],["time","Timeline Showdown","⏳"],["taboo","Forbidden Words","🤐"],["code","Code Impostor","👾"],["hilo","Higher or Lower","↕️"],["phish","Phish or Real?","🎣"],["help","Help Desk Live","📞"]];
-K.def({id:"final",title:"Grand Final Mix",logo:["Grand","Final Mix"],color:"#FFD45C",bot:true,
+K.def({id:"final",title:"Großes Finale",logo:["Großes","Finale"],color:"#FFD45C",bot:true,
   tag:"Das große Finale: zufällige Runden aus allen Shows. Wer holt den Pokal?",
   rules:["Jede Runde kommt aus einer <b>anderen Show</b>: Emojis, Mythen, Code, Phishing und mehr.","Dazwischen gibt es Fragen aus deinem gewählten <b>Lernfeld</b>.","Richtig bringt 100 Punkte, in weniger als acht Sekunden 150.","In der <b>letzten Runde</b> setzt jedes Team einen Teil seiner Punkte."],
   o:[K.players(1,4,true,2),K.sel("r","Runden",[[5,"5"],[8,"8"],[12,"12"]],8)],

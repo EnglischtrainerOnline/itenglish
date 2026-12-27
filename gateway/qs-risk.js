@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 2 bis 7: Punkte und Risiko. Baukasten: qs-kit.js */
+/* Quizshows, Shows 2 bis 7: Punkte und Risiko. Baukasten: qs-kit.js */
 (function(){
 "use strict";
 var K=window.GWKit,esc=K.esc,num=K.num;
@@ -16,7 +16,7 @@ function curve(n,crash){
     p.map(function(q,i){return '<path d="M'+q[0]+' 10V'+(H-16)+'" stroke="#13202B"/><text x="'+q[0]+'" y="'+(H-3)+'" font-size="13" text-anchor="middle" fill="#5D7687">'+(i?num(50*Math.pow(2,i)):"0")+'</text>';}).join("")+
     '<path d="'+d+'L'+e[0]+' '+(H-16)+'L40 '+(H-16)+'Z" fill="'+c+'" opacity=".18"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="'+e[0]+'" y="'+(e[1]+(crash?10:4))+'" font-size="'+(crash?38:32)+'" text-anchor="middle">'+(crash?"💥":"🚀")+'</text></svg></div>';
 }
-K.def({id:"cash",title:"Cash Out or Crash",logo:["Cash out","or crash"],color:"#FF8A5B",
+K.def({id:"cash",title:"Sichern oder Absturz",logo:["Sichern","oder Absturz"],color:"#FF8A5B",
   tag:"Jede richtige Antwort verdoppelt deinen Einsatz. Steig rechtzeitig aus, sonst ist alles weg.",
   rules:["Eine Runde beginnt mit <b>100 Punkten</b>. Jede richtige Antwort verdoppelt sie.","Nach jeder Antwort entscheidest du: <b>Punkte sichern</b> oder <b>weiter riskieren</b>.","Eine falsche Antwort lässt die Kurve abstürzen, und die Punkte der Runde sind weg.","Gespielt werden drei Runden. Die Fragen werden länger."],
   o:[K.secs(0)],unit:function(n){return n+" richtig";},
@@ -40,7 +40,7 @@ K.def({id:"cash",title:"Cash Out or Crash",logo:["Cash out","or crash"],color:"#
   }});
 
 /* 3 Root Access */
-K.def({id:"root",title:"Root Access",logo:["Root","Access"],color:"#5CF29A",
+K.def({id:"root",title:"Root-Zugriff",logo:["Root-","Zugriff"],color:"#5CF29A",
   tag:"Schalte fünf Berechtigungsstufen frei. Jeder Fehler wirft dich eine Stufe zurück.",
   rules:["Fünf Stufen: <b>Guest, User, Power User, Admin, Root</b>.","Zwei richtige Antworten schalten die nächste Stufe frei.","Eine falsche Antwort wirft dich <b>eine Stufe zurück</b>.","Du hast höchstens 25 Fragen. Je weniger du brauchst, desto mehr Punkte bekommst du."],
   o:[K.secs(0)],unit:function(n){return n>=5?"Root erreicht":"Stufe "+n+" von 5";},
@@ -58,7 +58,7 @@ K.def({id:"root",title:"Root Access",logo:["Root","Access"],color:"#5CF29A",
   }});
 
 /* 4 Bandwidth Bet */
-K.def({id:"bet",title:"Bandwidth Bet",logo:["Bandwidth","Bet"],color:"#5FD4E4",bot:true,
+K.def({id:"bet",title:"Bandbreitenwette",logo:["Bandbreiten","wette"],color:"#5FD4E4",bot:true,
   tag:"Erst wetten, dann die Antworten sehen: Wie sicher bist du dir?",
   rules:["Alle starten mit <b>1.000 Mbit</b>.","Zuerst siehst du nur die Frage. Setze einen Teil deiner Bandbreite.","Erst danach erscheinen die vier Antworten. Richtig: Du gewinnst den Einsatz. Falsch: Du verlierst ihn.","Wer nichts mehr hat, bekommt 100 Mbit Notfall-Bandbreite."],
   o:[K.players(1,4,true),K.sel("r","Fragen pro Team",[[4,"4"],[6,"6"],[8,"8"]],6)],
@@ -80,7 +80,7 @@ K.def({id:"bet",title:"Bandwidth Bet",logo:["Bandwidth","Bet"],color:"#5FD4E4",b
   }});
 
 /* 5 Data Vault */
-K.def({id:"vault",title:"Data Vault",logo:["Data","Vault"],color:"#F5B84B",need:8,
+K.def({id:"vault",title:"Datentresor",logo:["Daten","tresor"],color:"#F5B84B",need:8,
   tag:"Verteile deine 100 Credits auf vier Tresore. Nur was auf der richtigen Antwort liegt, bleibt dir.",
   rules:["Du startest mit <b>100 Credits</b>.","Verteile bei jeder Frage <b>alle</b> Credits auf die vier Antworten. Du darfst auch alles auf eine setzen.","Was auf falschen Antworten liegt, ist weg.","Acht Fragen. Wie viele Credits rettest du bis zum Schluss?"],
   o:[K.secs(0,[0,45,60,90])],unit:function(n){return "bis Frage "+n;},
@@ -109,7 +109,7 @@ K.def({id:"vault",title:"Data Vault",logo:["Data","Vault"],color:"#F5B84B",need:
   }});
 
 /* 6 Hot Swap */
-K.def({id:"swap",title:"Hot Swap",logo:["Hot","Swap"],color:"#FF6FB5",need:18,bot:true,
+K.def({id:"swap",title:"Fragentausch",logo:["Fragen","tausch"],color:"#FF6FB5",need:18,bot:true,
   tag:"Eine Frage pro Runde darfst du gegen eine unbekannte tauschen. Sie zählt doppelt.",
   rules:["Drei Runden mit je <b>drei Fragen</b> pro Team.","Gefällt dir eine Frage nicht? Tausche sie <b>einmal pro Runde</b> gegen eine unbekannte.","Die neue Frage zählt <b>200 statt 100 Punkte</b>, aber zurücktauschen geht nicht.","Tauschen geht nur, solange du noch nicht geantwortet hast."],
   o:[K.players(1,4,true),K.secs(0)],
@@ -120,7 +120,7 @@ K.def({id:"swap",title:"Hot Swap",logo:["Hot","Swap"],color:"#FF6FB5",need:18,bo
       var t=T[i%T.length],rd=Math.floor(i/T.length/3)+1,key=rd+"|"+t.i,can=!used[key]&&!sw,v=sw?200:100;
       G.html('<div class="k-top"><b>Runde '+rd+' von 3</b><span>Frage '+(Math.floor(i/T.length)%3+1)+' von 3</span></div>'+G.board(i%T.length)+G.who(t)+'<div id="kQ" class="'+(sw?"k-pop":"")+'"></div>');
       G.ask("#kQ",G.q(),{sec:G.opt.sec,bot:t.bot,next:function(){i++;ask();},label:i===tot-1?"Zum Ergebnis":"Weiter",onAns:function(r){if(r.ok)t.p+=v;var b=G.$(".k-team.on b")||G.$(".k-pts");if(b)b.textContent=num(t.p);},msg:function(r){return r.ok?"+"+v+" Punkte.":"";}});
-      if(!t.bot)G.A.row.innerHTML=sw?'<span class="k-pts">Tauschfrage: 200 Punkte</span>':K.btn("🔁 Hot Swap: unbekannte Frage für 200 Punkte","swap",key,"big",!can);
+      if(!t.bot)G.A.row.innerHTML=sw?'<span class="k-pts">Tauschfrage: 200 Punkte</span>':K.btn("🔁 Fragentausch: unbekannte Frage für 200 Punkte","swap",key,"big",!can);
       G.top();
     }
     G.acts.swap=function(k){if(G.A.done)return;used[k]=1;G.A.done=true;G.off(G.A.iv);G.sfx("joker");ask(true);};
@@ -128,7 +128,7 @@ K.def({id:"swap",title:"Hot Swap",logo:["Hot","Swap"],color:"#FF6FB5",need:18,bo
   }});
 
 /* 7 The Last Backup */
-K.def({id:"backup",title:"The Last Backup",logo:["The last","backup"],color:"#8FB3FF",need:20,
+K.def({id:"backup",title:"Letztes Backup",logo:["Letztes","Backup"],color:"#8FB3FF",need:20,
   tag:"Drei Leben, 20 Fragen und genau ein Backup. Wann setzt du es?",
   rules:["Du hast <b>drei Leben</b>. Jede falsche Antwort kostet eines.","Richtige Antworten in Folge bringen immer mehr Punkte.","<b>Ein einziges Backup:</b> Es speichert deine Leben und Punkte im Moment, in dem du es setzt.","Ohne Leben wird das Backup eingespielt. Gibt es keines, ist die Show zu Ende."],
   o:[K.secs(0)],unit:function(n){return "bis Frage "+n;},

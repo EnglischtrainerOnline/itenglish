@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 8 bis 13: Buzzer und Tempo. Baukasten: qs-kit.js */
+/* Quizshows, Shows 8 bis 13: Buzzer und Tempo. Baukasten: qs-kit.js */
 (function(){
 "use strict";
 var K=window.GWKit,esc=K.esc,num=K.num;
@@ -43,7 +43,7 @@ K.def({id:"ping",title:"Ping!",logo:["Ping","!"],color:"#FF5E5E",bot:true,
   }});
 
 /* 9 60-Second Sprint */
-K.def({id:"sprint",title:"60-Second Sprint",logo:["60-Second","Sprint"],color:"#3DDC97",need:20,
+K.def({id:"sprint",title:"60-Sekunden-Sprint",logo:["60 Sekunden","Sprint"],color:"#3DDC97",need:20,
   tag:"So viele richtige Antworten wie möglich, bevor die Zeit abläuft.",
   rules:["Die Uhr läuft durch. Antworte so schnell du kannst.","Jede richtige Antwort bringt <b>100 Punkte</b>, ab drei in Folge 150.","Eine falsche Antwort kostet Zeit: Die richtige Lösung bleibt kurz stehen.","Am Schluss siehst du alle Fragen, die du wiederholen solltest."],
   o:[K.players(1,4,false),K.sel("t","Dauer",[[60,"60 Sekunden"],[90,"90 Sekunden"],[120,"2 Minuten"]],60)],
@@ -65,7 +65,7 @@ K.def({id:"sprint",title:"60-Second Sprint",logo:["60-Second","Sprint"],color:"#
 /* 10 Overclocked */
 function gauge(mhz,f){var a=Math.PI*(1-f),x=200+130*Math.cos(a),y=150-130*Math.sin(a),h=f>.75?"#FF5E5E":f>.45?"#F5B84B":"#3DDC97";
   return '<div class="k-scene"><svg viewBox="0 0 400 172" style="max-height:172px"><path d="M60 150A140 140 0 0 1 340 150" fill="none" stroke="#13202B" stroke-width="20"/><path d="M60 150A140 140 0 0 1 '+(200+140*Math.cos(a)).toFixed(1)+' '+(150-140*Math.sin(a)).toFixed(1)+'" fill="none" stroke="'+h+'" stroke-width="20"/><path d="M200 150L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="150" r="10" fill="#fff"/><text x="200" y="112" text-anchor="middle" font-size="30" font-weight="700" fill="'+h+'">'+(mhz/1000).toLocaleString("de-DE",{minimumFractionDigits:1})+' GHz</text></svg></div>';}
-K.def({id:"overclock",title:"Overclocked",logo:["Over","clocked"],color:"#FF7A3C",need:20,
+K.def({id:"overclock",title:"Übertaktet",logo:["Über","taktet"],color:"#FF7A3C",need:20,
   tag:"Mit jeder Frage wird die Antwortzeit kürzer. Wie weit kannst du übertakten?",
   rules:["Für die erste Frage hast du <b>25 Sekunden</b>, dann wird es immer weniger.","Nach <b>drei Fehlern</b> überhitzt der Prozessor, und die Show ist zu Ende.","Je höher der Takt, desto mehr Punkte bringt eine Antwort.","Nach jeder Antwort kannst du die Erklärung in Ruhe lesen."],
   o:[],unit:function(n){return n+" Fragen geschafft";},
@@ -81,7 +81,7 @@ K.def({id:"overclock",title:"Overclocked",logo:["Over","clocked"],color:"#FF7A3C
   }});
 
 /* 11 Packet Rush */
-K.def({id:"packet",title:"Packet Rush",logo:["Packet","Rush"],color:"#4FA3FF",bot:true,
+K.def({id:"packet",title:"Paketjagd",logo:["Paket","jagd"],color:"#4FA3FF",bot:true,
   tag:"Die Frage kommt Wort für Wort an. Wer früher antwortet, bekommt mehr Punkte.",
   rules:["Die Frage kommt in <b>Paketen</b> an, Wort für Wort. Die vier Antworten siehst du von Anfang an.","Antworte, sobald du die Frage erkennst: Die Punkte sinken von <b>1.000 auf 200</b>.","Eine falsche Antwort bringt keine Punkte. Zu früh raten lohnt sich also nicht."],
   o:[K.players(1,4,true),K.sel("sp","Tempo",[[900,"langsam"],[600,"normal"],[380,"schnell"]],600),K.sel("r","Fragen pro Team",[[5,"5"],[8,"8"],[10,"10"]],8)],
@@ -104,7 +104,7 @@ K.def({id:"packet",title:"Packet Rush",logo:["Packet","Rush"],color:"#4FA3FF",bo
   }});
 
 /* 12 Timeout */
-K.def({id:"timeout",title:"Timeout",logo:["Time","out"],color:"#F25F8A",bot:true,need:20,
+K.def({id:"timeout",title:"Heißer Server",logo:["Heißer","Server"],color:"#F25F8A",bot:true,need:20,
   tag:"Ein versteckter Timer läuft. Antworte richtig und gib die Frage schnell weiter.",
   rules:["Irgendwann läuft der <b>unsichtbare Timer</b> ab. Wer dann dran ist, verliert ein Leben.","Nur mit einer <b>richtigen</b> Antwort gibst du den heißen Server weiter.","Nach einer falschen Antwort bekommst du sofort eine neue Frage.","Wer als Letztes noch Leben hat, gewinnt."],
   o:[K.players(1,4,true,2),K.sel("l","Leben",[[2,"2"],[3,"3"]],2)],
@@ -131,7 +131,7 @@ K.def({id:"timeout",title:"Timeout",logo:["Time","out"],color:"#F25F8A",bot:true
   }});
 
 /* 13 Rapid Reboot */
-K.def({id:"reboot",title:"Rapid Reboot",logo:["Rapid","Reboot"],color:"#9BE15D",
+K.def({id:"reboot",title:"Blitzneustart",logo:["Blitz","neustart"],color:"#9BE15D",
   tag:"Zehn Fragen. Dann kommen nur die falschen zurück, diesmal gegen die Uhr.",
   rules:["Im ersten Durchgang beantwortest du <b>zehn Fragen</b> ohne Zeitdruck.","Dann startet das System neu: Jede verpasste Frage kommt noch einmal, mit nur <b>12 Sekunden</b>.","Es geht weiter, bis alle Fragen richtig sind, höchstens vier Durchgänge.","Punkte: 100 im ersten Durchgang, danach 60, 40 und 20."],
   o:[],unit:function(n){return n+(n===1?" Durchgang":" Durchgänge");},

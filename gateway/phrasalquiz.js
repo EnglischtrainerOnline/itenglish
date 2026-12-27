@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Phrasal Verb Gap Game: Lückensatz-Spiel mit Multiple Choice auf der Seite #phrasal (Wurzel #xPQuiz, Klassen "pq-").
+/* Partikelverben-Quiz: Lückensatz-Spiel mit Multiple Choice auf der Seite #phrasal (Wurzel #xPQuiz, Klassen "pq-").
    Die Sätze werden zur Laufzeit aus phrasal.json erzeugt: [Phrasal Verb, Deutsch, Beispielsatz, Kategorie, deutscher Satz].
    Neue Einträge in phrasal.json erscheinen automatisch im Spiel. Das Verb wird im Satz in jeder Form (Grundform, -s, Past, Partizip, -ing)
    erkannt; die Ablenker werden in dieselbe Form gesetzt. Bei getrennten Verben (plug the cable into) gibt es zwei Lücken.
@@ -449,7 +449,7 @@ function SC(e,d){ if(window.GWScene) window.GWScene.on("pq",e,d); }
 function paintStart(){
   SC("idle",el.stage);
   var n=catItems(S.cat).length, cnt=Math.min(S.count,n);
-  el.stage.innerHTML='<div class="pq-start"><h2>Phrasal Verb <span>Gap Game</span></h2>'
+  el.stage.innerHTML='<div class="pq-start"><h2>Partikelverben-<span>Quiz</span></h2>'
   +'<p>Ein Satz, eine Lücke, vier Antworten: Wähle das <b>passende Phrasal Verb</b> in der <b>richtigen Form</b>. Sammle Punkte, baue eine Serie auf und steige im Level auf. Bei Bedarf helfen dir die <b>deutsche Übersetzung</b> und der <b>50:50-Tipp</b>. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Sätze von selbst.</p>'
   +'<div class="pq-demo" aria-hidden="true"><div class="pq-sent">Please <span class="pq-gap">____</span> the server before you move it.</div><div class="pq-opts">'
   +['turn up','log out','plug in','turn off'].map(function(t,i){ return '<span class="pq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
@@ -660,7 +660,7 @@ function init(){
   root=document.getElementById(ROOT_ID);
   if(!root||built||loading) return;
   loading=true;
-  root.innerHTML='<div class="pq-card" style="margin-top:0"><p class="pq-info">Das Phrasal-Verb-Spiel wird geladen …</p></div>';
+  root.innerHTML='<div class="pq-card" style="margin-top:0"><p class="pq-info">Das Partikelverben-Quiz wird geladen …</p></div>';
   fetch("phrasal.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("phrasal.json"); return r.json(); }).then(function(data){
     items=buildItems(data);
     items.forEach(function(it){ var c=it.x[3]; if(!catN[c]){ catN[c]=0; cats.push(c); } catN[c]++; });
@@ -678,7 +678,7 @@ function init(){
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
     built=true; loading=false; build();
-  }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Phrasal-Verb-Spiel konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
+  }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Partikelverben-Quiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
 function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
 window.addEventListener("hashchange",checkRoute);

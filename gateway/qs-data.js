@@ -1,4 +1,4 @@
-/* Quiz Zone: eigene Inhalte der Spielshows, die nicht mit den Lernfeld-Fragen arbeiten (window.GWData).
+/* Quizshows: eigene Inhalte der Spielshows, die nicht mit den Lernfeld-Fragen arbeiten (window.GWData).
    Eine Zeile = ein Eintrag; Felder sind mit | getrennt. Zum Erweitern einfach Zeilen im gleichen Muster ergänzen. */
 (function(){
 "use strict";

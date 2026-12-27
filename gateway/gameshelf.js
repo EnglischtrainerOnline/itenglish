@@ -1,8 +1,8 @@
-/* Spielauswahl der Quiz Zone (#quizzone) und der alten Game Zone (#gamezone), im Aussehen der Tech Arcade:
+/* Spielauswahl der Quizshows (#quizzone) und der alten Game Zone (#gamezone), im Aussehen der Spielhalle:
    Kacheln mit Bild, Filter nach Regal, Suche, „Überrasch mich“. „Regal“ heißt hier die Kategorie eines Spiels.
    Neues Spiel = eine Zeile in GAMES:
      s   Regal in der Game Zone (id aus SHELVES)
-     q   Regal in der Quiz Zone (id aus QSHELVES); ein Spiel kann in beiden Zonen stehen (s und q)
+     q   Regal in der Quizshows (id aus QSHELVES); ein Spiel kann in beiden Zonen stehen (s und q)
      t   Titel (die Spiele eines Regals werden automatisch alphabetisch sortiert)
      h   Link (#seite oder https-Adresse), top:1 bei einer eigenen Spielseite außerhalb der Hauptseite
      go  id des Elements, zu dem nach dem Öffnen gescrollt wird (nur wenn das Spiel nicht ganz oben steht)
@@ -33,69 +33,69 @@ var QSHELVES=[
 /* Die Spielshows 2 bis 50 (h:"#qs-…") liegen in qs-risk.js bis qs-solve.js, siehe quizshows.js */
 var GAMES=[
   {s:"show",q:"q-team",t:"IT-Jeopardy",h:"#jeopardy",d:"Quizshow für 2 bis 6 Teams, mit oder ohne Trainer",c:["#2A56E8","#101F70"],a:"jeopardy"},
-  {q:"q-risk",t:"Server Ladder",h:"#qs-ladder",d:"15 Fragen, drei Joker: Wie hoch kletterst du?",c:["#2FA36B","#0C3D2A"],a:"ladder"},
-  {q:"q-risk",t:"Cash Out or Crash",h:"#qs-cash",d:"Verdoppeln oder sichern, bevor der Kurs abstürzt",c:["#FF8A5B","#6B2412"],a:"s_cash"},
-  {q:"q-risk",t:"Root Access",h:"#qs-root",d:"Fünf Stufen bis zum Root, jeder Fehler wirft zurück",c:["#2FA36B","#0A3322"],a:"s_root"},
-  {q:"q-risk",t:"Bandwidth Bet",h:"#qs-bet",d:"Erst wetten, dann die Antworten sehen",c:["#1AA3C4","#0B3D55"],a:"s_bet"},
-  {q:"q-risk",t:"Data Vault",h:"#qs-vault",d:"100 Credits auf vier Tresore verteilen",c:["#E3A72E","#6A4108"],a:"s_vault"},
-  {q:"q-risk",t:"Hot Swap",h:"#qs-swap",d:"Tausche eine Frage gegen eine unbekannte",c:["#D9487D","#5E1238"],a:"s_swap"},
-  {q:"q-risk",t:"The Last Backup",h:"#qs-backup",d:"Drei Leben und ein einziges Backup",c:["#5B7FE0","#1C2C6B"],a:"s_backup"},
+  {q:"q-risk",t:"Serverleiter",h:"#qs-ladder",d:"15 Fragen, drei Joker: Wie hoch kletterst du?",c:["#2FA36B","#0C3D2A"],a:"ladder"},
+  {q:"q-risk",t:"Sichern oder Absturz",h:"#qs-cash",d:"Verdoppeln oder sichern, bevor der Kurs abstürzt",c:["#FF8A5B","#6B2412"],a:"s_cash"},
+  {q:"q-risk",t:"Root-Zugriff",h:"#qs-root",d:"Fünf Stufen bis zum Root, jeder Fehler wirft zurück",c:["#2FA36B","#0A3322"],a:"s_root"},
+  {q:"q-risk",t:"Bandbreitenwette",h:"#qs-bet",d:"Erst wetten, dann die Antworten sehen",c:["#1AA3C4","#0B3D55"],a:"s_bet"},
+  {q:"q-risk",t:"Datentresor",h:"#qs-vault",d:"100 Credits auf vier Tresore verteilen",c:["#E3A72E","#6A4108"],a:"s_vault"},
+  {q:"q-risk",t:"Fragentausch",h:"#qs-swap",d:"Tausche eine Frage gegen eine unbekannte",c:["#D9487D","#5E1238"],a:"s_swap"},
+  {q:"q-risk",t:"Letztes Backup",h:"#qs-backup",d:"Drei Leben und ein einziges Backup",c:["#5B7FE0","#1C2C6B"],a:"s_backup"},
   {q:"q-buzz",t:"Ping!",h:"#qs-ping",d:"Wer zuerst buzzert, darf antworten",c:["#E5504A","#641313"],a:"s_ping"},
-  {q:"q-buzz",t:"60-Second Sprint",h:"#qs-sprint",d:"So viele richtige Antworten wie möglich",c:["#2FA36B","#0C3D2A"],a:"s_sprint"},
-  {q:"q-buzz",t:"Overclocked",h:"#qs-overclock",d:"Die Antwortzeit wird immer kürzer",c:["#F0803C","#7A2A12"],a:"s_overclock"},
-  {q:"q-buzz",t:"Packet Rush",h:"#qs-packet",d:"Die Frage kommt Wort für Wort an",c:["#3C86C9","#12355F"],a:"s_packet"},
-  {q:"q-buzz",t:"Timeout",h:"#qs-timeout",d:"Gib den heißen Server weiter, bevor er explodiert",c:["#D9487D","#4E1030"],a:"s_timeout"},
-  {q:"q-buzz",t:"Rapid Reboot",h:"#qs-reboot",d:"Nur die falschen Fragen kommen zurück",c:["#7DB43C","#2B4A10"],a:"s_reboot"},
-  {q:"q-team",t:"Red Team vs Blue Team",h:"#qs-redblue",d:"Greife an oder verteidige dein Netzwerk",c:["#8A3FA0","#2A1040"],a:"s_redblue"},
-  {q:"q-team",t:"Capture the Server",h:"#qs-hex",d:"Verbinde deine beiden Seiten des Spielfelds",c:["#7C5BE0","#2C1A66"],a:"s_hex"},
-  {q:"q-team",t:"Tug of Wire",h:"#qs-tug",d:"Tauziehen mit dem Netzwerkkabel",c:["#1F9D6B","#0A4631"],a:"s_tug"},
-  {q:"q-team",t:"One Against All",h:"#qs-oneall",d:"Eine Person gegen die Mehrheit der Gruppe",c:["#D99A2B","#5E3C08"],a:"s_oneall"},
-  {q:"q-team",t:"Relay Race",h:"#qs-relay",d:"Staffellauf mit USB-Stick und fester Reihenfolge",c:["#1AA3B4","#0A3F49"],a:"s_relay"},
-  {q:"q-team",t:"Weakest Node",h:"#qs-chain",d:"Gemeinsam die Bank füllen, ein Fehler leert sie",c:["#4C74C9","#182C5C"],a:"s_chain"},
-  {q:"q-team",t:"Penalty Shootout",h:"#qs-penalty",d:"Fünf Schüsse, das andere Team wählt das Thema",c:["#4FA33C","#174012"],a:"s_penalty"},
-  {q:"q-rank",t:"Top 5 Tickets",h:"#qs-top5",d:"Finde die fünf versteckten Antworten",c:["#2A56C8","#101F60"],a:"s_top5"},
-  {q:"q-rank",t:"Rank the Stack",h:"#qs-rank",d:"Bringe vier Begriffe in die richtige Reihenfolge",c:["#1AA3C4","#0B3D55"],a:"s_rank"},
-  {q:"q-rank",t:"Higher or Lower",h:"#qs-hilo",d:"Ist der nächste Wert höher oder niedriger?",c:["#8A5BE0","#3A1F7A"],a:"s_hilo"},
-  {q:"q-rank",t:"Closest Byte",h:"#qs-closest",d:"Schätze eine Zahl, wer liegt am nächsten?",c:["#2FA36B","#0C3D2A"],a:"s_closest"},
-  {q:"q-rank",t:"Timeline Showdown",h:"#qs-timeline",d:"Setze Erfindungen an die richtige Stelle",c:["#B98A55","#4E3118"],a:"s_timeline"},
-  {q:"q-rank",t:"Price Check IT",h:"#qs-price",d:"Schätze den Preis eines Angebots",c:["#5B9E3C","#1F4512"],a:"s_price"},
-  {q:"q-word",t:"Spin the Server",h:"#qs-spin",d:"Dreh am Rad und löse den IT-Begriff",c:["#E3A72E","#7A4A08"],a:"s_spin"},
-  {q:"q-word",t:"Letter by Letter",h:"#qs-letters",d:"Der Begriff erscheint Buchstabe für Buchstabe",c:["#12958F","#07383F"],a:"s_letters"},
-  {q:"q-word",t:"A to Z",h:"#qs-atoz",d:"Ein Fachbegriff für jeden Buchstaben",c:["#4C74C9","#182C5C"],a:"s_atoz"},
-  {q:"q-word",t:"Acronym Arena",h:"#qs-acronym",d:"Echte Bedeutung oder frei erfunden?",c:["#F0803C","#6B2412"],a:"s_acronym"},
-  {q:"q-word",t:"Collocation Clash",h:"#qs-colloc",d:"Welches Verb passt zum Nomen?",c:["#D9487D","#6B1540"],a:"s_colloc"},
-  {q:"q-word",t:"False Friend Alarm",h:"#qs-falsefriend",d:"Entdecke die deutsch-englische Falle",c:["#D8503F","#6E1A17"],a:"s_falsefriend"},
-  {q:"q-word",t:"Spelling Server",h:"#qs-spelling",d:"Hören und richtig schreiben",c:["#1AA3C4","#0B3D55"],a:"s_spelling"},
-  {q:"q-guess",t:"Forbidden Words",h:"#qs-forbidden",d:"Erkläre einen Begriff ohne fünf verbotene Wörter",c:["#D9487D","#5E1238"],a:"s_forbidden"},
-  {q:"q-guess",t:"Who Am I? IT Edition",h:"#qs-whoami",d:"Fünf Hinweise von schwer bis leicht",c:["#8A5BE0","#3A1F7A"],a:"s_whoami"},
-  {q:"q-guess",t:"Pixel Reveal",h:"#qs-pixel",d:"Welches Gerät versteckt sich in den Pixeln?",c:["#1AA3C4","#0B3D55"],a:"s_pixel"},
-  {q:"q-guess",t:"20 Questions",h:"#qs-twenty",d:"Finde den Begriff mit Ja- und Nein-Fragen",c:["#6FA83A","#24430F"],a:"s_twenty"},
-  {q:"q-guess",t:"Emoji Decoder",h:"#qs-emoji",d:"Welcher IT-Begriff steckt in den Symbolen?",c:["#E3A72E","#7A4A08"],a:"s_emoji"},
-  {q:"q-guess",t:"Sound Check",h:"#qs-sound",d:"Erkenne Geräte und Signale am Geräusch",c:["#F0803C","#6B2412"],a:"s_sound"},
-  {q:"q-bluff",t:"Bluff the Admin",h:"#qs-bluff",d:"Drei Erklärungen, nur eine ist echt",c:["#2FA36B","#0C3D2A"],a:"s_bluff"},
-  {q:"q-bluff",t:"Two Truths and a Bug",h:"#qs-twotruths",d:"Finde die falsche Aussage",c:["#F0803C","#7A2A12"],a:"s_twotruths"},
-  {q:"q-bluff",t:"Phish or Real?",h:"#qs-phish",d:"Echte E-Mail oder Phishing?",c:["#3C86C9","#12355F"],a:"s_phish"},
-  {q:"q-bluff",t:"Fact or Fake",h:"#qs-fact",d:"Technik-Mythen auf dem Prüfstand",c:["#D9487D","#5E1238"],a:"s_fact"},
-  {q:"q-bluff",t:"Code Impostor",h:"#qs-code",d:"Welche Zeile gehört nicht in den Code?",c:["#4C6A86","#1B2C3E"],a:"s_code"},
-  {q:"q-solve",t:"Help Desk Live",h:"#qs-helpdesk",d:"Finde am Telefon immer die beste Antwort",c:["#1F9D6B","#0A4631"],a:"s_helpdesk"},
-  {q:"q-solve",t:"Escape the Server Room",h:"#qs-escape",d:"Fünf Rätsel, dann öffnet sich die Tür",c:["#C7443A","#4E1210"],a:"s_escape"},
-  {q:"q-solve",t:"Odd One Out",h:"#qs-odd",d:"Was passt nicht? Begründe es auf Englisch",c:["#D99A2B","#5E3C08"],a:"s_odd"},
-  {q:"q-solve",t:"Connect Four Terms",h:"#qs-connect",d:"16 Begriffe, vier versteckte Gruppen",c:["#5B7FE0","#1C2C6B"],a:"s_connect"},
-  {q:"q-solve",t:"Pitch or Pass",h:"#qs-pitch",d:"30 Sekunden, um die Jury zu überzeugen",c:["#D9487D","#6B1540"],a:"s_pitch"},
-  {q:"q-solve",t:"Grand Final Mix",h:"#qs-final",d:"Zufällige Runden aus allen Shows",c:["#E3A72E","#5E3C08"],a:"s_final"},
-  {s:"show",t:"Tech Term Hoops",h:"../tech-term-hoops/",top:1,d:"Wirf den Ball in den Korb mit der richtigen Antwort",c:["#F0803C","#7A2A12"],a:"hoops"},
-  {s:"show",t:"Tech Term Maze",h:"../tech-term-maze/",top:1,d:"Steuere Bit durchs Labyrinth zum richtigen Begriff",c:["#12958F","#07383F"],a:"maze"},
+  {q:"q-buzz",t:"60-Sekunden-Sprint",h:"#qs-sprint",d:"So viele richtige Antworten wie möglich",c:["#2FA36B","#0C3D2A"],a:"s_sprint"},
+  {q:"q-buzz",t:"Übertaktet",h:"#qs-overclock",d:"Die Antwortzeit wird immer kürzer",c:["#F0803C","#7A2A12"],a:"s_overclock"},
+  {q:"q-buzz",t:"Paketjagd",h:"#qs-packet",d:"Die Frage kommt Wort für Wort an",c:["#3C86C9","#12355F"],a:"s_packet"},
+  {q:"q-buzz",t:"Heißer Server",h:"#qs-timeout",d:"Gib den heißen Server weiter, bevor er explodiert",c:["#D9487D","#4E1030"],a:"s_timeout"},
+  {q:"q-buzz",t:"Blitzneustart",h:"#qs-reboot",d:"Nur die falschen Fragen kommen zurück",c:["#7DB43C","#2B4A10"],a:"s_reboot"},
+  {q:"q-team",t:"Rot gegen Blau",h:"#qs-redblue",d:"Greife an oder verteidige dein Netzwerk",c:["#8A3FA0","#2A1040"],a:"s_redblue"},
+  {q:"q-team",t:"Erobere den Server",h:"#qs-hex",d:"Verbinde deine beiden Seiten des Spielfelds",c:["#7C5BE0","#2C1A66"],a:"s_hex"},
+  {q:"q-team",t:"Kabelziehen",h:"#qs-tug",d:"Tauziehen mit dem Netzwerkkabel",c:["#1F9D6B","#0A4631"],a:"s_tug"},
+  {q:"q-team",t:"Allein gegen alle",h:"#qs-oneall",d:"Eine Person gegen die Mehrheit der Gruppe",c:["#D99A2B","#5E3C08"],a:"s_oneall"},
+  {q:"q-team",t:"Staffellauf",h:"#qs-relay",d:"Staffellauf mit USB-Stick und fester Reihenfolge",c:["#1AA3B4","#0A3F49"],a:"s_relay"},
+  {q:"q-team",t:"Schwächster Knoten",h:"#qs-chain",d:"Gemeinsam die Bank füllen, ein Fehler leert sie",c:["#4C74C9","#182C5C"],a:"s_chain"},
+  {q:"q-team",t:"Elfmeterschießen",h:"#qs-penalty",d:"Fünf Schüsse, das andere Team wählt das Thema",c:["#4FA33C","#174012"],a:"s_penalty"},
+  {q:"q-rank",t:"Top-5-Tickets",h:"#qs-top5",d:"Finde die fünf versteckten Antworten",c:["#2A56C8","#101F60"],a:"s_top5"},
+  {q:"q-rank",t:"Rangfolge",h:"#qs-rank",d:"Bringe vier Begriffe in die richtige Reihenfolge",c:["#1AA3C4","#0B3D55"],a:"s_rank"},
+  {q:"q-rank",t:"Höher oder tiefer",h:"#qs-hilo",d:"Ist der nächste Wert höher oder niedriger?",c:["#8A5BE0","#3A1F7A"],a:"s_hilo"},
+  {q:"q-rank",t:"Gut geschätzt",h:"#qs-closest",d:"Schätze eine Zahl, wer liegt am nächsten?",c:["#2FA36B","#0C3D2A"],a:"s_closest"},
+  {q:"q-rank",t:"Zeitleiste",h:"#qs-timeline",d:"Setze Erfindungen an die richtige Stelle",c:["#B98A55","#4E3118"],a:"s_timeline"},
+  {q:"q-rank",t:"IT-Preisfrage",h:"#qs-price",d:"Schätze den Preis eines Angebots",c:["#5B9E3C","#1F4512"],a:"s_price"},
+  {q:"q-word",t:"IT-Glücksrad",h:"#qs-spin",d:"Dreh am Rad und löse den IT-Begriff",c:["#E3A72E","#7A4A08"],a:"s_spin"},
+  {q:"q-word",t:"Buchstabenweise",h:"#qs-letters",d:"Der Begriff erscheint Buchstabe für Buchstabe",c:["#12958F","#07383F"],a:"s_letters"},
+  {q:"q-word",t:"Von A bis Z",h:"#qs-atoz",d:"Ein Fachbegriff für jeden Buchstaben",c:["#4C74C9","#182C5C"],a:"s_atoz"},
+  {q:"q-word",t:"Kürzel-Arena",h:"#qs-acronym",d:"Echte Bedeutung oder frei erfunden?",c:["#F0803C","#6B2412"],a:"s_acronym"},
+  {q:"q-word",t:"Wortpaare",h:"#qs-colloc",d:"Welches Verb passt zum Nomen?",c:["#D9487D","#6B1540"],a:"s_colloc"},
+  {q:"q-word",t:"Falsche Freunde",h:"#qs-falsefriend",d:"Entdecke die deutsch-englische Falle",c:["#D8503F","#6E1A17"],a:"s_falsefriend"},
+  {q:"q-word",t:"IT-Diktat",h:"#qs-spelling",d:"Hören und richtig schreiben",c:["#1AA3C4","#0B3D55"],a:"s_spelling"},
+  {q:"q-guess",t:"Verbotene Wörter",h:"#qs-forbidden",d:"Erkläre einen Begriff ohne fünf verbotene Wörter",c:["#D9487D","#5E1238"],a:"s_forbidden"},
+  {q:"q-guess",t:"Wer bin ich?",h:"#qs-whoami",d:"Fünf Hinweise von schwer bis leicht",c:["#8A5BE0","#3A1F7A"],a:"s_whoami"},
+  {q:"q-guess",t:"Pixelrätsel",h:"#qs-pixel",d:"Welches Gerät versteckt sich in den Pixeln?",c:["#1AA3C4","#0B3D55"],a:"s_pixel"},
+  {q:"q-guess",t:"20 Fragen",h:"#qs-twenty",d:"Finde den Begriff mit Ja- und Nein-Fragen",c:["#6FA83A","#24430F"],a:"s_twenty"},
+  {q:"q-guess",t:"Emoji-Rätsel",h:"#qs-emoji",d:"Welcher IT-Begriff steckt in den Symbolen?",c:["#E3A72E","#7A4A08"],a:"s_emoji"},
+  {q:"q-guess",t:"Geräusche raten",h:"#qs-sound",d:"Erkenne Geräte und Signale am Geräusch",c:["#F0803C","#6B2412"],a:"s_sound"},
+  {q:"q-bluff",t:"Admin-Bluff",h:"#qs-bluff",d:"Drei Erklärungen, nur eine ist echt",c:["#2FA36B","#0C3D2A"],a:"s_bluff"},
+  {q:"q-bluff",t:"Zwei wahr, eins falsch",h:"#qs-twotruths",d:"Finde die falsche Aussage",c:["#F0803C","#7A2A12"],a:"s_twotruths"},
+  {q:"q-bluff",t:"Echt oder Phishing?",h:"#qs-phish",d:"Echte E-Mail oder Phishing?",c:["#3C86C9","#12355F"],a:"s_phish"},
+  {q:"q-bluff",t:"Fakt oder Mythos",h:"#qs-fact",d:"Technik-Mythen auf dem Prüfstand",c:["#D9487D","#5E1238"],a:"s_fact"},
+  {q:"q-bluff",t:"Falsche Zeile",h:"#qs-code",d:"Welche Zeile gehört nicht in den Code?",c:["#4C6A86","#1B2C3E"],a:"s_code"},
+  {q:"q-solve",t:"Support-Telefon",h:"#qs-helpdesk",d:"Finde am Telefon immer die beste Antwort",c:["#1F9D6B","#0A4631"],a:"s_helpdesk"},
+  {q:"q-solve",t:"Flucht aus dem Serverraum",h:"#qs-escape",d:"Fünf Rätsel, dann öffnet sich die Tür",c:["#C7443A","#4E1210"],a:"s_escape"},
+  {q:"q-solve",t:"Was passt nicht?",h:"#qs-odd",d:"Was passt nicht? Begründe es auf Englisch",c:["#D99A2B","#5E3C08"],a:"s_odd"},
+  {q:"q-solve",t:"Vierergruppen",h:"#qs-connect",d:"16 Begriffe, vier versteckte Gruppen",c:["#5B7FE0","#1C2C6B"],a:"s_connect"},
+  {q:"q-solve",t:"Überzeug die Jury",h:"#qs-pitch",d:"30 Sekunden, um die Jury zu überzeugen",c:["#D9487D","#6B1540"],a:"s_pitch"},
+  {q:"q-solve",t:"Großes Finale",h:"#qs-final",d:"Zufällige Runden aus allen Shows",c:["#E3A72E","#5E3C08"],a:"s_final"},
+  {s:"show",t:"IT-Basketball",h:"../tech-term-hoops/",top:1,d:"Wirf den Ball in den Korb mit der richtigen Antwort",c:["#F0803C","#7A2A12"],a:"hoops"},
+  {s:"show",t:"IT-Labyrinth",h:"../tech-term-maze/",top:1,d:"Steuere Bit durchs Labyrinth zum richtigen Begriff",c:["#12958F","#07383F"],a:"maze"},
   {s:"wort",t:"Lückentext",h:"#lexicon?tab=luecken",d:"Setze den passenden Fachbegriff in den Satz ein",c:["#D9487D","#6B1540"],a:"gap"},
-  {s:"wort",q:"q-sprache",t:"Phrasal Verb Gap Game",h:"#phrasal",go:"xPQuiz",d:"Finde das richtige Phrasal Verb für den IT-Alltag",c:["#8A5BE0","#3A1F7A"],a:"phrasal"},
+  {s:"wort",q:"q-sprache",t:"Partikelverben-Quiz",h:"#phrasal",go:"xPQuiz",d:"Finde das richtige Phrasal Verb für den IT-Alltag",c:["#8A5BE0","#3A1F7A"],a:"phrasal"},
   {s:"wort",t:"Tipptrainer",h:"#tipptrainer",d:"Tippe Fachbegriffe schnell und fehlerfrei",c:["#3C86C9","#12355F"],a:"keys"},
   {s:"wort",q:"q-sprache",t:"Vokabelquiz",h:"#lexicon?tab=quiz",d:"Teste dein Wissen: über 12.000 Begriffe",c:["#E3A72E","#7A4A08"],a:"cards"},
   {s:"gram",q:"q-sprache",t:"Satz-Check",h:"#fehler",go:"xSQuiz",d:"Welcher Satz ist richtig? Typische Fehler erkennen",c:["#D8503F","#6E1A17"],a:"check"},
-  {s:"gram",q:"q-sprache",t:"Sentence Circuit",h:"#satzbau",d:"Zieh Wörter in die richtige Reihenfolge und wecke Geräte auf",c:["#1C8A78","#08302B"],a:"circuit"},
-  {s:"gram",t:"Tense Trainer",h:"#tensetrainer",d:"Bilde Frage, positiven und negativen Satz",c:["#1F9D6B","#0A4631"],a:"clock"},
+  {s:"gram",q:"q-sprache",t:"Satzbau",h:"#satzbau",d:"Zieh Wörter in die richtige Reihenfolge und wecke Geräte auf",c:["#1C8A78","#08302B"],a:"circuit"},
+  {s:"gram",t:"Zeitformen",h:"#tensetrainer",d:"Bilde Frage, positiven und negativen Satz",c:["#1F9D6B","#0A4631"],a:"clock"},
   {s:"gram",q:"q-sprache",t:"Verbindungs\u00ADwörter",h:"#linking",go:"xLQuiz",d:"Verbinde Sätze mit dem passenden Linking Word",c:["#4C6A86","#1B2C3E"],a:"links"},
-  {s:"quiz",q:"q-wissen",t:"History Quiz",h:"#computergeschichte",go:"xHQuiz",d:"Rechner, Pioniere und Hacker-Kultur",c:["#B98A55","#4E3118"],a:"retro"},
-  {s:"quiz",q:"q-wissen",t:"Research Quiz",h:"#recherche",go:"xRQuiz",d:"Fragen zu den IT-Themen der Recherche-Seite",c:["#1AA3C4","#0B3D55"],a:"lens"},
-  {s:"quiz",q:"q-wissen",t:"Test-Generator",h:"#tests",d:"Stelle dir einen Test zusammen und übe online",c:["#6C7BE8","#272F78"],a:"test"}
+  {s:"quiz",q:"q-wissen",t:"Geschichtsquiz",h:"#computergeschichte",go:"xHQuiz",d:"Rechner, Pioniere und Hacker-Kultur",c:["#B98A55","#4E3118"],a:"retro"},
+  {s:"quiz",q:"q-wissen",t:"Recherche-Quiz",h:"#recherche",go:"xRQuiz",d:"Fragen zu den IT-Themen der Recherche-Seite",c:["#1AA3C4","#0B3D55"],a:"lens"},
+  {s:"quiz",q:"q-wissen",t:"Tests",h:"#tests",d:"Stelle dir einen Test zusammen und übe online",c:["#6C7BE8","#272F78"],a:"test"}
 ];
 /* Titelbilder, Zeichenfläche 240 x 200 */
 function R(x,y,w,h,f,r,o){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+f+'"'+(o||"")+'/>';}
@@ -226,7 +226,7 @@ var ART={
     return s;
   }
 };
-/* Aussehen wie die Tech Arcade: Kacheln mit Bild (16:9), Filter nach Regal, Suche, „Überrasch mich“.
+/* Aussehen wie die Spielhalle: Kacheln mit Bild (16:9), Filter nach Regal, Suche, „Überrasch mich“.
    Schrift wie auf der Startseite: Outfit. */
 var CSS=''+
 '.gs-page{--gs-panel:#0e2230;--gs-line:#1d4356;--gs-deep:#040c13;--gs-soft:#a5c3ce;--gs-cy2:#5fe3f3}'+
@@ -305,7 +305,7 @@ function zone(id,key,shelves,word){
   window.addEventListener("hashchange",function(){if(page&&!page.hidden)cards();});
   cards();
 }
-/* Leiste über der Quiz Zone: Lernfeld und Thema für alle Spielshows (gleiche Auswahl wie in quizshows.js, qsSet1.src) */
+/* Leiste über der Quizshows: Lernfeld und Thema für alle Spielshows (gleiche Auswahl wie in quizshows.js, qsSet1.src) */
 function pick(){
   var host=document.getElementById("qzPick");if(!host)return;
   fetch("qindex.json").then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){

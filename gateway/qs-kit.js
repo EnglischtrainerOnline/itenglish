@@ -1,4 +1,4 @@
-/* Quiz Zone: Baukasten für die Spielshows 2 bis 50 (window.GWKit). Klassen beginnen mit "k-".
+/* Quizshows: Baukasten für die Spielshows 2 bis 50 (window.GWKit). Klassen beginnen mit "k-".
    K.def({id,title,logo,tag,color,src,need,rules,o:[Einstellungen],unit,mc,start(G)}) meldet eine Show bei quizshows.js an.
    G (laufendes Spiel): G.opt (Einstellungen), G.items (Fragen oder Begriffe), G.html(h), G.acts.<name>=function(wert,knopf) für Knöpfe mit data-a="<name>" data-v="…",
      G.after(ms,f), G.every(ms,f) (enden automatisch mit der Show), G.q() nächste Frage, G.ask(host,x,o) Frage mit Antworten, G.board(aktiv) Punktestand, G.end({...}) Ergebnis.
@@ -168,7 +168,7 @@ P.end=function(o){
   var ti=o.title||(two?(rank[0].p===rank[1].p?"Unentschieden!":(rank[0].n==="Du"?"Du gewinnst!":rank[0].n+" gewinnt!")):pts>0?"Geschafft!":"Show beendet");
   g.html('<div class="k-end k-pop"><h3>'+esc(ti)+'</h3>'+(two&&!o.big?'':'<div class="p">'+(o.big||num(Math.round(pts))+' Punkte')+'</div>')+(o.text?'<p>'+o.text+'</p>':'')+(g.C.label?'<p>'+esc(g.C.label)+'</p>':'')+
     (two?'<ol class="k-rank">'+rank.map(function(t){return '<li style="--c:'+t.c+'"><span>'+esc(t.n)+'</span><b>'+(o.val?o.val(t):num(t.p))+'</b></li>';}).join("")+'</ol>':'')+(o.html||'')+
-    '<div class="k-row c">'+K.btn("Nochmal spielen","_again","","pri big")+K.btn(g.d.src==="own"?"Einstellungen ändern":"Andere Themen wählen","_setup","","big")+'<a class="qs-btn big" href="#quizzone">Zur Quiz Zone</a></div>'+
+    '<div class="k-row c">'+K.btn("Nochmal spielen","_again","","pri big")+K.btn(g.d.src==="own"?"Einstellungen ändern":"Andere Themen wählen","_setup","","big")+'<a class="qs-btn big" href="#quizzone">Zu den Quizshows</a></div>'+
     (g.missed.length?'<details class="k-rev"'+(g.missed.length<6?" open":"")+'><summary>Zum Wiederholen ('+g.missed.length+')</summary><ol>'+g.missed.slice(0,25).map(function(x){return '<li><b>'+(x.h?x.h:esc(x.q))+'</b><em>'+esc(x.o[x.a])+'</em>'+(x.e?' · '+esc(x.e):'')+(x.noDuck?'':'<br>'+g.C.duck(x))+'</li>';}).join("")+'</ol></details>':'')+'</div>');
   if(o.win||(two&&rank[0]===best&&rank[0].p>rank[1].p)){g.sfx("win");g.C.confetti();}
   g.top();

@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Tipptrainer: Tipp- und Rechtschreibtraining mit Begriffen aus dem LF Lexicon (lexicon.json).
+/* Tipptrainer: Tipp- und Rechtschreibtraining mit Begriffen aus dem Fachwortschatz (lexicon.json).
    Baut sich in #xTipp auf, sobald die Seite #tipptrainer geöffnet wird. Alle Klassen beginnen mit "tt-". */
 
 var ROOT_ID="xTipp", ROUTE="tipptrainer", MAXLEN=30, BEST_KEY="ttBest1", SET_KEY="ttSet1";
@@ -708,7 +708,7 @@ function newRound(list,resume){
 }
 function info(){
   if(!DATA) return;
-  if(GM()){ var gn=gramPool().length; el.info.innerHTML='<b>'+esc(gramName())+'</b> · '+((needUnits()&&GRS<2)?'Aufgaben werden geladen …':('<b>'+gn.toLocaleString("de-DE")+'</b> Lückensätze'+(S.g.indexOf("z:")===0?' (positive und verneinte Sätze; Fragen übst du im <a href="#tensetrainer">Tense Trainer</a>)':''))); progUi(); return; }
+  if(GM()){ var gn=gramPool().length; el.info.innerHTML='<b>'+esc(gramName())+'</b> · '+((needUnits()&&GRS<2)?'Aufgaben werden geladen …':('<b>'+gn.toLocaleString("de-DE")+'</b> Lückensätze'+(S.g.indexOf("z:")===0?' (positive und verneinte Sätze; Fragen übst du unter <a href="#tensetrainer">Zeitformen</a>)':''))); progUi(); return; }
   var n=pool().length, names=[];
   (DATA.lfs||[]).forEach(function(lf){ if(S.lfs.indexOf(lf.id)>-1) names.push(lf.id); });
   var one=S.lfs.length===1?(DATA.lfs.filter(function(l){ return l.id===S.lfs[0]; })[0]||{}):null;

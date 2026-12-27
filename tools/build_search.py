@@ -12,54 +12,54 @@ Themenpool|gateway/#pool|Alle Lernfeld-Themen mit Material|lernfelder topics ler
 Kursinfos|gateway/#course|Infos zum laufenden Kurs|course
 Willkommen|gateway/#willkommen|Ablauf, Pausenzeiten, Kontakt und Feedback|pausen pausenzeiten kontakt feedback trainer brb
 Gruppenaufgaben|gateway/#aufgaben|Aufgaben für Gruppen, zum Abhaken|group tasks aufgaben
-Selbstlernaufgaben|gateway/#selbstlernen|Aufgaben für 15 bis 30 Minuten allein|self study selbststudium
+Selbstlernen|gateway/#selbstlernen|Aufgaben für 15 bis 30 Minuten allein|self study selbststudium selbstlernaufgaben
 Notizen|gateway/#notes|Unterrichtsnotizen und Kollokationen|lesson notes unterrichtsnotizen karteikarten quizlet
 Zusammenfassungen|gateway/#zusammenfassungen|Zusammenfassungen des Unterrichts|lesson summaries
 Folien|gateway/#folien|Präsentationen zu jedem Lernfeld|slides powerpoint presentation pdf präsentationen
 Durchsagen|gateway/#durchsagen|Poster für den Unterricht, z. B. Break Time|poster announcements break lunch pause
-Lerntools|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps links
+Lernhilfen|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps links lerntools
 Lerntipps|gateway/#lerntipps|Tipps und Strategien zum Englischlernen|tips learning strategies
 Einstufungstest|gateway/#einstufung|100 Fragen, A1 bis C2|level test placement niveau cefr assessment
 Lernpfad|gateway/#lernpfad|Checkliste von A1 bis C2|learning path checklist
 Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung fallprüfung fallprüfungen zahnarztpraxis reisebüro offene aufgaben wiederholen wiederholung heute fällig
-Test-Generator|gateway/#tests|Tests und Quiz zu deinen Themen, online oder zum Drucken|test quiz generator fragen multiple choice
-Arbeitsblatt-Generator|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammatik|worksheet übungsblatt word pdf
-Mindmap-Generator|gateway/#mindmap|Interaktive Mindmap zu deinem Thema|mind map markmap
-Roadmap-Generator|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learning path lernpfad
-Spickzettel-Generator|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung
+Tests|gateway/#tests|Tests und Quiz zu deinen Themen, online oder zum Drucken|test quiz generator fragen multiple choice test-generator
+Arbeitsblätter|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammatik|worksheet übungsblatt word pdf arbeitsblatt-generator
+Mindmaps|gateway/#mindmap|Interaktive Mindmap zu deinem Thema|mind map markmap mindmap-generator
+Lernpläne|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learning path lernpfad roadmap-generator
+Spickzettel|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung spickzettel-generator
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
 Dialogtrainer|gateway/#dialoge|Gespräche aus dem IT-Alltag und zu allen Lernfeld- und IT-Recherche-Themen|fachgespräch lernfeld recherche dialog dialogue conversation gespräch telefonat telephone call helpdesk service desk support meeting kunde client customer incident report rollenspiel role play sprechen speaking höflich polite
 E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter
 Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
-Tech News|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette
-Live-Captioner|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions
+IT-Nachrichten|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette tech news
+Live-Untertitel|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions live-captioner
 Lesetrainer|gateway/#lesetrainer|Texte lesen, Wörter anklicken und sofort übersetzen, Wortliste speichern|lesen reading reader readlang übersetzen übersetzung translate translation wörterbuch dictionary vokabeln vocabulary wortliste google drive lesetraining leseverstehen
-Text-Vorleser|gateway/#vorleser|Texte einfügen, hochladen oder verlinken und anhören|vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache
+Vorleser|gateway/#vorleser|Texte einfügen, hochladen oder verlinken und anhören|vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache text-vorleser
 Kurse|kurse/|Fertige Kurse zum Durcharbeiten|courses lektionen
 Grammatik|gateway/#grammar|Alle Grammatikthemen mit Übungen und Videos|grammar
-Tense Trainer|gateway/#tensetrainer|Spiel zu allen Zeitformen und zum Passiv|tenses zeiten zeitformen passive passiv
+Zeitformen|gateway/#tensetrainer|Spiel zu allen Zeitformen und zum Passiv|tenses zeiten zeitformen passive passiv tense trainer
 Häufige Fehler|gateway/#fehler|Typische Fehler deutscher Sprecher, mit Quiz|common mistakes errors false friends falsche freunde
-Phrasal Verbs|gateway/#phrasal|IT Phrasal Verbs mit Karteikarten und Spiel|
-Phrase Bank|gateway/#phrasen|Fertige Sätze für Telefon, Meetings und Support|phrases redewendungen redemittel telefon meeting
+Partikelverben|gateway/#phrasal|Phrasal Verbs mit Karteikarten und Spiel|phrasal verbs
+Redemittel|gateway/#phrasen|Fertige Sätze für Telefon, Meetings und Support|phrases redewendungen redemittel telefon meeting phrase bank
 Verbindungswörter|gateway/#linking|Linking Words mit Lückentext|linking words connectors konnektoren
-Sentence Circuit|gateway/#satzbau|Satzbau-Spiel|word order satzbau sentence building wortstellung
+Satzbau|gateway/#satzbau|Spiel mit Wörtern zum Ziehen|word order satzbau sentence building wortstellung sentence circuit
 Vokabeltrainer|gateway/#lexicon|Fachbegriffe mit Quiz und Lückentext|vocabulary vokabeln wortschatz lexikon lexicon glossary fachbegriffe
-Vocab Visualizer|gateway/#vocabviz|Fachbegriffe hören und nachsprechen|pronunciation aussprache hören listening
-Tech Term Clouds|gateway/#techclouds|Zufallsbegriffe aus allen Lernfeldern|word cloud wortwolke
+Nachsprechen|gateway/#vocabviz|Fachbegriffe hören und nachsprechen|pronunciation aussprache hören listening vocab visualizer
+Wortwolken|gateway/#techclouds|Zufallsbegriffe aus allen Lernfeldern|word cloud wortwolke tech term clouds
 Tipptrainer|gateway/#tipptrainer|Fachbegriffe tippen, mit Erklärungen|typing tippen rechtschreibung spelling tastatur
 Prompts|gateway/#prompts|Fertige KI-Prompts für jedes Thema|ki ai chatgpt claude gemini duck.ai
-Trainer-Prompts|gateway/#trainerprompts|Prompts des Trainers|ki ai
-Tutorial-Prompts|gateway/#tutorials|KI-Prompts zu IT-Themen|ki ai tutorials w3schools
-Gaming-Prompts|gateway/#gaming|KI-Prompts zu Spielen|games ki ai
-Computergeschichte-Prompts|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte
-Quiz Zone|gateway/#quizzone|Alle Quizspiele|quiz game show
-Tech Arcade|tech-arcade/|Lernspiele mit IT-Vokabeln|games spiele game zone
-Tech Term Cards|tech-term-cards/|Kartenspiel mit IT-Vokabeln für 2 bis 8 Personen|spiel game cards karten uno memory multiplayer online
+Vom Trainer|gateway/#trainerprompts|Prompts des Trainers|ki ai trainer-prompts
+Minikurse|gateway/#tutorials|KI-Prompts zu IT-Themen|ki ai tutorials w3schools tutorial-prompts mini-course
+Videospiele|gateway/#gaming|KI-Prompts zu Spielen|games ki ai gaming-prompts
+Computergeschichte|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte computergeschichte-prompts
+Quizshows|gateway/#quizzone|Alle Quizspiele|quiz game show quiz zone
+Spielhalle|tech-arcade/|Lernspiele mit IT-Vokabeln|games spiele game zone tech arcade
+IT-Karten|tech-term-cards/|Kartenspiel mit IT-Vokabeln für 2 bis 8 Personen|spiel game cards karten uno memory multiplayer online tech term cards
 Stapelspeicher|tech-arcade/#stapel|Fallende Blöcke stapeln und IT-Begriffe lösen|spiel game tetris blocks blöcke abkürzungen acronyms
-Tech Term Maze|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth
-Tech Term Hoops|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball
-Chill Zone|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner
-Cinema|gateway/#edutainment|Tech-Dokus und Netflix-Tipps|film movie documentary doku edutainment
+IT-Labyrinth|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth tech term maze
+IT-Basketball|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball tech term hoops
+Musikecke|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner chill zone
+Kino|gateway/#edutainment|Tech-Dokus und Netflix-Tipps|film movie documentary doku edutainment cinema
 Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
 Impressum|gateway/#impressum|Angaben zum Betreiber|
@@ -98,7 +98,7 @@ for c in load("gateway/linking.json"):
 for s in load("gateway/fehler.json")["sections"]:
     for i in s["items"]: add("f", i["head"], re.sub(r"<[^>]+>","",i.get("why",""))[:110], "gateway/#fehler", "fehler mistake", "fhQ", i["head"])
 for m in load("gateway/email-models.json"): add("e", m["t"], m["td"] + " · " + m["c"] + " · " + m["l"], "gateway/#email", "email e-mail brief letter " + m["s"], "emQ", m["t"])
-for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Tutorial-Prompt"),("computer-history-prompts","chQ","computergeschichte","Computergeschichte"),("gaming-prompts","gmQ","gaming","Gaming-Prompt")):
+for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Minikurs"),("computer-history-prompts","chQ","computergeschichte","Computergeschichte"),("gaming-prompts","gmQ","gaming","Videospiele")):
     for p in load(f"gateway/{f}.json"): add("k", p["t"], f"{n} · {p['c']}", "gateway/#"+h, "prompt", b, p["t"])
 for r in load("gateway/research-topics.json"): add("k", r[0], "Recherche-Thema", "gateway/#recherche", "research", "rtQ", r[0])
 for c in load("gateway/lerntools.json")["tools"]:

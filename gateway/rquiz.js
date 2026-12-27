@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Research Quiz: Multiple-Choice-Spiel oben auf der Seite #recherche (Wurzel #xRQuiz, Klassen "rq-").
+/* Recherche-Quiz: Multiple-Choice-Spiel oben auf der Seite #recherche (Wurzel #xRQuiz, Klassen "rq-").
    Fragen kommen aus research-quiz.json: {t:[{t:Thema,c:Bereich}],q:[[Themenindex,Frage,richtig,falsch1,falsch2,falsch3,Erklärung]]}.
    Info-Block (infoblock.js, wie in den anderen Trainern): nur im Vollbild, nach jeder Antwort und in der Auflösung des Sofa-Modus (#rqGwi).
    Passt ein Vokabeltrainer-Begriff sicher zur Frage, zeigt die Box diesen Begriff; sonst das Recherche-Thema mit der Erklärung aus research-info.json.
@@ -298,7 +298,7 @@ function paintStart(){
   SC("idle",el.stage);
   looseInfo();
   var n=selN(S.cat), cnt=Math.min(S.count,n);
-  el.stage.innerHTML='<div class="rq-start"><h2>Research <span>Quiz</span></h2>'
+  el.stage.innerHTML='<div class="rq-start"><h2>Recherche-<span>Quiz</span></h2>'
   +'<p>Teste dein Wissen zu den <b>IT-Recherche-Themen</b> dieser Seite: vier Antworten, eine ist richtig. Sammle Punkte, baue eine Serie auf und steige im Level auf. Nach jeder Antwort bekommst du eine <b>kurze Erklärung</b> und Links zur passenden Mini-Lesson. Im <b>Vollbild</b> siehst du darunter zusätzlich eine Info-Box mit Erklärung auf Englisch und Deutsch, YouTube-Link und „Mehr Infos“. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Fragen von selbst.</p>'
   +'<div class="rq-demo" aria-hidden="true"><div class="rq-qt">What does a firewall do?</div><div class="rq-opts">'
   +['It filters network traffic based on rules','It speeds up the hard disk','It cools the processor','It prints network plans'].map(function(t,i){ return '<span class="rq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
@@ -530,7 +530,7 @@ function init(){
   root=document.getElementById(ROOT_ID);
   if(!root||built||loading) return;
   loading=true;
-  root.innerHTML='<div class="rq-card" style="margin-top:0"><p class="rq-info">Das Research Quiz wird geladen …</p></div>';
+  root.innerHTML='<div class="rq-card" style="margin-top:0"><p class="rq-info">Das Recherche-Quiz wird geladen …</p></div>';
   Promise.all([getJson("research-quiz.json"),getJson("research-topics.json").catch(function(){ return []; }),getJson("research-info.json").catch(function(){ return null; })]).then(function(res){
     var d=res[0], rows=res[1]||[];
     RINFO=(res[2]&&res[2].d)||{}; try{ if(window.GWInfo) window.GWInfo.warm(); }catch(e){}
@@ -554,7 +554,7 @@ function init(){
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
     built=true; loading=false; build();
-  }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Research Quiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
+  }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Recherche-Quiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
 function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
 window.addEventListener("hashchange",checkRoute);

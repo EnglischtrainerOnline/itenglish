@@ -1,4 +1,4 @@
-/* IT English Learning Gateway – Druckerpresse: Aussehen der Seite Arbeitsblatt-Generator (#arbeitsblatt)
+/* IT English Learning Gateway – Druckerpresse: Aussehen der Seite Arbeitsblätter (#arbeitsblatt)
    Die Seite ist die Presse: Titel auf dem Kopfbalken, darunter Spindel, Pressbengel und Tiegel, der Generator liegt auf dem Karren,
    fertige Arbeitsblätter (LIVE und Vorschau) sind bedrucktes Papier. Nur Aussehen, keine Funktion: ohne diese Datei läuft worksheet.js unverändert.
    Beim Erstellen ruft worksheet.js GWPress.pull() auf: der Bengel wird gezogen, der Tiegel senkt sich, das Blatt kommt heraus.

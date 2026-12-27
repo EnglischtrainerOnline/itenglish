@@ -20,7 +20,7 @@ function glow(x,y,r,c,o){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="
 function gear(x,y,r,k,c){ var d="",i,a,s=PI/k; for(i=0;i<k;i++){ a=i*2*s; [[-.55,r*.82],[-.36,r],[.36,r],[.55,r*.82]].forEach(function(q,j){ d+=(i||j?"L":"M")+n(x+q[1]*cos(a+q[0]*s))+" "+n(y+q[1]*sin(a+q[0]*s)); }); } return S(d+"Z",c)+C(x,y,r*.3,"dk"); }
 
 var P={
-/* Roadmap-Generator: motorway at night, stage signs from start to goal */
+/* Lernpläne: motorway at night, stage signs from start to goal */
 road:{w:"#FF9F5A",f:["Outfit","",700],
  css:"$ .step{border-radius:10px;padding-left:46px;background:linear-gradient(var(--w),var(--w)) 13px 0/3px 0 no-repeat,repeating-linear-gradient(180deg,var(--w) 0 16px,transparent 16px 30px) 13px 12px/3px calc(100% - 24px) no-repeat,linear-gradient(90deg,#070b0f 0 27px,rgba(232,240,245,.5) 27px 29px,transparent 29px),var(--surface)}"
   +"$ .step h3{font-family:var(--display);font-weight:700;font-size:18px}$ .step h3 .n{display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding-top:1px;border-radius:6px;background:var(--accent);color:var(--accent-ink);font:700 15px var(--display);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px var(--accent-ink)}"
@@ -36,7 +36,7 @@ road:{w:"#FF9F5A",f:["Outfit","",700],
    +sign(.93,-1,"ZIEL","w3",.62)+sign(.6,1,"B1","a3",.8)+sign(.27,-1,"A2","a3",1)
    +G("translate("+n(c.x+c.h*.47)+" "+n(c.y)+")",S("M-21 0V-13Q-20-17-15-18L-10-29Q-9-31-6-31H6Q9-31 10-29L15-18Q20-17 21-13V0Z","a4")+S("M-11-18L-7.500-27H7.500L11-18Z","dk")+R(-19,-13,8,4,"ro",1.5)+R(11,-13,8,4,"ro",1.5)+R(-7,-9,14,5,"lt",1)+R(-18,-1,8,4,"dk",1)+R(10,-1,8,4,"dk",1))
    +R(655,60,7,196,"gy",2)+R(757,60,7,196,"gy",2)+R(624,28,166,104,"lt",9)+R(627,31,160,98,"a3",7)+T(641,59,"Subnetting",18,"lt","start","ti")+T(641,86,"Routing",18,"lt","start","ti")+T(641,113,"Firewall",18,"lt","start","ti")+[53,80,107].map(function(y){ return L("M758 "+(y+7)+"V"+(y-7)+"M752 "+(y-1)+"L758 "+(y-7)+"L764 "+(y-1),"sL",2.6); }).join(""); }},
-/* Spickzettel-Generator: folded crib sheet under the magnifying glass */
+/* Spickzettel: folded crib sheet under the magnifying glass */
 spick:{w:"#E4F25C",f:["Outfit","",700],
  css:"$ .step{position:relative;border-radius:3px;margin-top:26px;background:linear-gradient(var(--k) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--k) 1px,transparent 1px) 0 0/20px 20px,var(--surface);box-shadow:0 10px 22px rgba(0,0,0,.35)}$ .step::before{content:'';position:absolute;top:-11px;right:34px;width:92px;height:22px;background:color-mix(in srgb,var(--w) 62%,transparent);transform:rotate(2.5deg);clip-path:polygon(0 0,4% 25%,0 50%,4% 75%,0 100%,100% 100%,96% 75%,100% 50%,96% 25%,100% 0);pointer-events:none}$ .step:nth-of-type(even)::before{right:auto;left:34px;transform:rotate(-3deg);background:color-mix(in srgb,var(--accent) 62%,transparent)}"
   +"$ .step h3{font:700 19px/1.25 var(--display)}$ .step h3 .n{display:inline-block;padding:0 9px;border-radius:7px 3px 9px 4px;background:var(--w);color:#1d2204;font:700 17px/1.45 var(--display);transform:rotate(-3deg)}"

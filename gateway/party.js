@@ -1,4 +1,4 @@
-/* Party-Modus (Chill Zone): zweiter Bildschirmschoner, nur zum Entspannen.
+/* Party-Modus (Musikecke): zweiter Bildschirmschoner, nur zum Entspannen.
    Die Schallplatte ohne Beschriftung dreht sich langsam vor einer Party-Szene. Start: Knopf #czParty auf dem Plattenspieler.
    Kein eigener Ton (nur die Geräusche der Party-Effekte). Dieselben Party-Effekte wie im Bildschirmschoner: Knopf oder Taste P (psfx.js, Abschnitt "Party-Effekte").
    Zweite Fassung BREAK TIME! für den Unterricht (Seite #durchsagen, direkte Adresse #break-party): gleiche Szene, anderes Logo in der Mitte;
@@ -19,9 +19,9 @@ var COL=[[0,178,202],[0,122,178],[110,228,240],[61,220,151],[255,200,87]];
 var calm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
 var root,cv,g,W=0,H=0,FH=0,S=1,q=1,raf=0,last=0,t=0,open=false,idle=0,slow=0,lock=null;
 var disc=null,logo=null,dots=null,spots=[],conf=[],bits=[],cell=20,crowd=[[],[]],extra=[],R=0,cx=0,cy=0;
-var CZ={src:"gateway-logo.webp",msg:"CHILL ZONE * ",name:"Party-Modus: Schallplatte vor einer Party-Szene",end:"Party beenden"},
+var CZ={src:"gateway-logo.webp",msg:"MUSIKECKE * ",name:"Party-Modus: Schallplatte vor einer Party-Szene",end:"Party beenden"},
     BT={src:"gateway-break.webp",msg:"BREAK TIME! * ",name:"Break Time: Schallplatte vor einer Party-Szene",end:"Pause beenden",id:"break-party"},
-    QT={src:"gateway-quiz.webp",msg:"QUIZ TIME! * ",name:"Quiz Time: Quizstudio mit Frage und vier Antworten",end:"Quiz beenden",id:"quiz-time",ch:"?ABCD",quiz:true},LV=[BT,QT],V=CZ,O=CZ,ALL=[[CZ,"Chill Zone"],[BT,"Break Time"],[QT,"Quiz Time"]],sw=null;
+    QT={src:"gateway-quiz.webp",msg:"QUIZ TIME! * ",name:"Quiz Time: Quizstudio mit Frage und vier Antworten",end:"Quiz beenden",id:"quiz-time",ch:"?ABCD",quiz:true},LV=[BT,QT],V=CZ,O=CZ,ALL=[[CZ,"Musikecke"],[BT,"Break Time"],[QT,"Quiz Time"]],sw=null;
 var PI=Math.PI,TAU=PI*2,sin=Math.sin,cos=Math.cos;
 function hash(i,s){ var x=sin(i*127.1+s*311.7)*43758.5453; return x-Math.floor(x); }
 function rgba(c,a){ return "rgba("+(c[0]|0)+","+(c[1]|0)+","+(c[2]|0)+","+a.toFixed(3)+")"; }
@@ -59,7 +59,7 @@ function rain(){
 }
 
 /* ---------- Design (lesson-themes.js) ---------- 
-   Die Chill Zone merkt sich ihr eigenes Design (Start: Farben des Gateways), die Fassungen für den Unterricht teilen sich eines: GT.scope(). Die alte Ansicht wird weich ausgeblendet. */
+   Die Musikecke merkt sich ihr eigenes Design (Start: Farben des Gateways), die Fassungen für den Unterricht teilen sich eines: GT.scope(). Die alte Ansicht wird weich ausgeblendet. */
 var GT=window.GWThemes,TH=null,BG=["#0A0F14","#0b2533","#070b10"];
 function fade(){ var o=layer(cv.width,cv.height); try{ o.getContext("2d").drawImage(cv,0,0); o.className="czp-old"; o.style.cssText="width:100%;height:100%"; cv.after(o); requestAnimationFrame(function(){ requestAnimationFrame(function(){ o.style.opacity="0"; }); }); setTimeout(function(){ o.remove(); },1000); }catch(e){} }
 /* still = nur die Farben setzen, ohne neu zu zeichnen (swap() blendet selbst über) */
@@ -88,7 +88,7 @@ function build(){
   ["pointermove","pointerdown","keydown","focusin"].forEach(function(n){ root.addEventListener(n,wake); });
   mkDots();
 }
-/* ---------- Umschalter Chill Zone / Break Time / Quiz Time ---------- */
+/* ---------- Umschalter Musikecke / Break Time / Quiz Time ---------- */
 function switcher(){
   var st=document.createElement("style"); st.textContent=
   '.czp-sw{position:absolute;left:50%;bottom:calc(max(var(--czp-b,0px),var(--lt-h,0px)) + 18px);transform:translateX(-50%);display:flex;gap:4px;padding:4px;border:1px solid #00B2CA;border-radius:28px;background:rgba(10,15,20,.86);transition:opacity .4s}.czp .czp-sw{border-color:var(--th-a,#00B2CA)}'+

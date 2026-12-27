@@ -1,4 +1,4 @@
-/* IT English Learning Gateway – Arbeitsblatt-Generator (#arbeitsblatt, root #wsApp)
+/* IT English Learning Gateway – Arbeitsblätter (#arbeitsblatt, root #wsApp)
    Drei Wege zum Arbeitsblatt: LIVE am Bildschirm (mit Prüfung und „Meine Arbeit speichern“), Word-Datei, PDF-Datei.
    Inhalte: Wortschatz (vocab.json, vocab-topics.json, lexicon.json) und Grammatik (alle Units der Grammatik-Seite; Aufgaben in grammar-ws.json,
    wird erst geladen, wenn jemand Grammatik wählt). Beides lässt sich in einem Arbeitsblatt mischen.
@@ -48,8 +48,8 @@ var TCODE={match:"m",gap:"g",de2en:"d",en2de:"e",gmc:"c",ggap:"f"};
 /* ---------- Grammatik: Units kommen von der Grammatik-Seite (window.GWGrammar aus index.html), Aufgaben aus grammar-ws.json ---------- */
 var GWG=window.GWGrammar||null, GR=null, GRP=null, GAC=null, GP="Grammatik · ";
 var GTYPES=[["gmc","Grammatik: Multiple Choice (A–D)"],["ggap","Grammatik: Lückensätze"]];
-/* Zeitformen: dieselben 22 wie im Tense Trainer (window.GWTense aus tensetrainer.js); die Sätze werden erzeugt, nicht geladen */
-var GZ=GP+"Zeitformen · alle 22 aus dem Tense Trainer", TC={k:"",v:{}};
+/* Zeitformen: dieselben 22 wie im Zeitformen (window.GWTense aus tensetrainer.js); die Sätze werden erzeugt, nicht geladen */
+var GZ=GP+"Zeitformen · alle 22", TC={k:"",v:{}};
 function TT(){ return window.GWTense||null; }
 function needsGR(){ return gsel().some(function(a){return !a.z;}); }
 /* Lernfelder für die Zeitformen-Sätze: die Lernfelder der gewählten Themen, sonst alle */
@@ -225,10 +225,10 @@ function setupView(){
 var NOTES='<div class="ws-notes"><div data-gwp="ws"></div><h2 class="sec">Gut zu wissen</h2>'
   +'<p class="sub"><b>LIVE mit Sofort-Rückmeldung und Punkten:</b> Nach jeder Antwort siehst du sofort, ob sie richtig oder falsch ist, und die richtige Lösung. Auswahl-Aufgaben werden beim Anklicken gewertet, geschriebene Antworten mit Enter oder „OK“. Für jede richtige Antwort gibt es 100 Punkte, in einer Serie richtiger Antworten mehr, dazu einen Bonus für ein fehlerfreies Arbeitsblatt. Mit den Punkten steigst du im Level, dazu gibt es Sterne und Konfetti. Über „Vollbild“ siehst du nur das Arbeitsblatt (zurück mit Esc), und mit „Ton“ schaltest du Töne ein.</p>'
   +'<p class="sub">Du wählst Themen und Übungsarten, die Seite mischt die Aufgaben. Du kannst das Arbeitsblatt LIVE am Bildschirm ausfüllen und prüfen lassen oder als Word- oder PDF-Datei herunterladen. Die Themen kommen aus dem Basis-Wortschatz, aus den Fachbegriffen aller Lernfelder und aus den Wendungen zu den Themenpool-Themen.</p>'
-  +'<p class="sub"><b>Zeitformen:</b> Im Feld „Grammatik: Zeitformen und einzelne Grammatikthemen“ stehen alle 22 Zeitformen aus dem <a href="#tensetrainer">Tense Trainer</a> (13 im Aktiv, 9 im Passiv), jede einzeln wählbar. Die Sätze enthalten Lernfeld-Wortschatz. Wählst du zusätzlich Lernfeld-Themen, kommen die Sätze aus genau diesen Lernfeldern. Bei „Lückensätze“ setzt du das Verb in der angegebenen Zeitform ein; Verneinungen darfst du ausschreiben oder verkürzen (did not oder didn’t).</p>'
+  +'<p class="sub"><b>Zeitformen:</b> Im Feld „Grammatik: Zeitformen und einzelne Grammatikthemen“ stehen alle 22 Zeitformen der Seite <a href="#tensetrainer">Zeitformen</a> (13 im Aktiv, 9 im Passiv), jede einzeln wählbar. Die Sätze enthalten Lernfeld-Wortschatz. Wählst du zusätzlich Lernfeld-Themen, kommen die Sätze aus genau diesen Lernfeldern. Bei „Lückensätze“ setzt du das Verb in der angegebenen Zeitform ein; Verneinungen darfst du ausschreiben oder verkürzen (did not oder didn’t).</p>'
   +'<p class="sub"><b>Grammatik:</b> Im selben Feld findest du alle Grammatikthemen der Seite <a href="#grammar">Grammatik</a> einzeln, mit Nummer, Titel und Stufe; die Suche findet sie nach Begriff oder Nummer. Zu jedem Thema gibt es Multiple-Choice-Aufgaben mit IT-Wortschatz; viele davon lassen sich auch als Lückensatz mit Auswahl üben. Du kannst nur Grammatik, nur Wortschatz oder beides zusammen in ein Arbeitsblatt nehmen. Nach dem Prüfen führt „Erklärung“ zu einer kurzen Erklärung des jeweiligen Themas.</p>'
   +'<p class="sub"><b>Für Gruppen:</b> Über „Link zum Teilen“ bekommen alle genau dasselbe Arbeitsblatt in der LIVE-Version. Am Ende speichert jede Person mit „Meine Arbeit speichern“ eine eigene Datei mit Namen, Antworten und Ergebnis auf dem eigenen Computer. Es werden keine Daten übertragen.</p>'
-  +'<p class="disc"><b>Tipp:</b> Zum Üben mit Punkten und Levels nutze den <a href="#lexicon">Vokabeltrainer</a>. Arbeitsblätter mit Multiple-Choice-Fragen zu IT-Inhalten findest du im <a href="#tests">Test-Generator</a>.</p>'
+  +'<p class="disc"><b>Tipp:</b> Zum Üben mit Punkten und Levels nutze den <a href="#lexicon">Vokabeltrainer</a>. Arbeitsblätter mit Multiple-Choice-Fragen zu IT-Inhalten findest du unter <a href="#tests">Tests</a>.</p>'
   +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-24">24. Dezember 2026</time></b></p></div>';
 
 /* ---------- Aufgaben bauen ---------- */
@@ -695,7 +695,7 @@ function render(focus){
   var setup=!DOC&&ESS; if(setup) ensureHost(); if(srcHost&&srcHost.parentNode===app) app.removeChild(srcHost);
   var st0=Array.prototype.map.call(app.querySelectorAll(".ws-panel"),function(x){ return x.scrollTop; });
   fsApply();
-  var h=DOC?docView():(ESS?setupView():'<p class="hint">Der Arbeitsblatt-Generator wird geladen …</p>'); app.innerHTML=h;
+  var h=DOC?docView():(ESS?setupView():'<p class="hint">Die Arbeitsblätter werden geladen …</p>'); app.innerHTML=h;
   if(FX.c&&FX.p.length) app.appendChild(FX.c);
   if(DOC&&LV&&S.mode==="live") progUp(true);
   if(setup&&srcHost){ var hd=document.createElement("div"); hd.innerHTML='<h2 class="sec" style="margin-top:28px">Oder: Lückentext aus einer eigenen Datei</h2><p class="hint">Lade ein PDF, Word-Dokument, eine Textdatei oder ein Bild hoch. Danach erscheint oben im Generator eine Anleitung zum Erstellen.</p>'; app.appendChild(hd); app.appendChild(srcHost); }
@@ -905,7 +905,7 @@ var CSS=".ws-note{margin:0 0 14px;padding:10px 14px;border:1px solid #FFB86B;bor
 try{ var st=document.createElement("style"); st.textContent=CSS; document.head.appendChild(st); }catch(e){}
 
 function fj(u){ return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }); }
-/* Wortschatz erst laden, wenn die Seite geöffnet ist: Test-Generator und Einstufungstest nutzen aus dieser Datei nur das Speichern */
+/* Wortschatz erst laden, wenn die Seite geöffnet ist: Tests und Einstufungstest nutzen aus dieser Datei nur das Speichern */
 var asked=false;
 function first(){ var p=location.hash.slice(1).split("?")[0]; if(asked||(p!=="arbeitsblatt"&&p.indexOf("ab-")!==0)) return; asked=true;
 Promise.all([fj("vocab.json"),fj("vocab-topics.json"),fj("lexicon.json").catch(function(){ return null; })]).then(function(d){
@@ -913,7 +913,7 @@ Promise.all([fj("vocab.json"),fj("vocab-topics.json"),fj("lexicon.json").catch(f
   if(d[2]&&d[2].lfs){ d[2].lfs.forEach(function(lf){ var nm=String(lf.name||"").replace(/^(FIAE|FISI):\s*/,"$1 · "); (lf.cats||[]).forEach(function(c,ci){ if(c.t&&c.t.length) TOP.areas.push({id:"lx-"+lf.id+"-"+ci,name:c.c,g:"Lexikon · "+lf.id+" · "+nm,items:c.t,lf:lf.id}); }); }); }
   function boot(){ GAC=null; render(false); applyHash(); }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
-}).catch(function(){ app.innerHTML='<p class="hint">Der Arbeitsblatt-Generator konnte nicht geladen werden. Bitte lade die Seite neu.</p>'; });
+}).catch(function(){ app.innerHTML='<p class="hint">Die Arbeitsblätter konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
 }
 window.addEventListener("hashchange",first); first();
 window.GWWorksheet={tenseItems:tenseItems,gapOf:gapOf,needGR:needGR,save:saveBlocks,saveFile:saveFile,blocksDOCX:blocksDOCX,loadPDF:loadPDF,code:cfgCode,link:cfgLink,read:readCode,blocksPDF:blocksPDF,sheetBlocks:sheetBlocks,proofBlocks:proofBlocks,state:function(){ return {S:S,DOC:DOC,LV:LV,DL:DL}; }};

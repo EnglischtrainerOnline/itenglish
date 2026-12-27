@@ -1,10 +1,10 @@
-/* Quiz Zone: Spielshows (Seite #qs-<id>, Abschnitt page-show, Wurzel #qsApp). Alle Klassen beginnen mit "qs-".
+/* Quizshows: Spielshows (Seite #qs-<id>, Abschnitt page-show, Wurzel #qsApp). Alle Klassen beginnen mit "qs-".
    Diese Datei ist der gemeinsame Rahmen aller Spielshows: Themenwahl, Fragen laden, Sound, Konfetti, Vollbild,
    Bestenliste, Sofa-Modus. Jede Show ist eine eigene Datei, die sich mit GWShow.add({...}) anmeldet.
    Neue Show:
      1. Datei qs-<id>.js mit GWShow.add({id, title, logo:[weiß, farbig], tag, rules:[...], need, opts(set), read(root), start(ctx,fragen,opt), stop()})
      2. eine Zeile in FILES (unten)
-     3. eine Zeile in GAMES in gameshelf.js (h:"#qs-<id>", q = Regal der Quiz Zone)
+     3. eine Zeile in GAMES in gameshelf.js (h:"#qs-<id>", q = Regal der Quizshows)
    Shows 2 bis 50 liegen in Gruppen-Dateien (qs-risk.js, qs-buzz.js, …) und nutzen den Baukasten qs-kit.js (GWKit.def) und die Inhalte in qs-data.js.
      src:"q" = Lernfeld-Fragen, src:"words" = Begriffe aus lexicon.json und lexplus-<Gruppe>.json, src:"own" = eigene Inhalte aus qs-data.js
      mc() = Aufgaben mit Auswahlantworten für den Sofa-Modus (nur src "own" und "words"; sonst die Lernfeld-Fragen)
@@ -171,13 +171,13 @@ var CSS='#qsApp{position:relative;scroll-margin-top:76px;border-radius:22px;padd
 '@media (max-width:720px){.qs-hero{position:relative}.qs-logo{flex-basis:100%;padding-right:54px}.qs-hero .qs-x{position:absolute;top:0;right:0}}'+
 '@media (prefers-reduced-motion:reduce){#qsApp *{animation:none!important;transition:none!important}}';
 function css(){if($("qsCss"))return;var s=document.createElement("style");s.id="qsCss";s.textContent=CSS;document.head.appendChild(s);}
-/* play = Show oder Sofa-Modus läuft: das X führt zur Themenwahl, von dort zur Quiz Zone */
+/* play = Show oder Sofa-Modus läuft: das X führt zur Themenwahl, von dort zu den Quizshows */
 function hero(noFull,play){
   var s=set(),d=cur;
   return '<div class="qs-hero"><h2 class="qs-logo">'+esc(d.logo[0])+' <em>'+esc(d.logo[1])+'</em></h2>'+
     '<button type="button" class="qs-btn" id="qsSnd" aria-pressed="'+!!s.snd+'">Sound: '+(s.snd?"an":"aus")+'</button>'+
     (noFull?'':'<button type="button" class="qs-btn" id="qsFull" aria-pressed="false">Vollbild</button>')+
-    '<button type="button" class="qs-btn qs-x" id="qsX" title="'+(play?"Show beenden":"Zurück zur Quiz Zone")+'" aria-label="'+(play?"Show beenden":"Zurück zur Quiz Zone")+'"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l13 13M16.5 3.5l-13 13"/></svg></button></div>';
+    '<button type="button" class="qs-btn qs-x" id="qsX" title="'+(play?"Show beenden":"Zurück zu den Quizshows")+'" aria-label="'+(play?"Show beenden":"Zurück zu den Quizshows")+'"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l13 13M16.5 3.5l-13 13"/></svg></button></div>';
 }
 function full(on){
   if(!root)return;root.classList.toggle("qs-full",on);
@@ -289,7 +289,7 @@ function sofaGo(){
 /* ---------- Seite ---------- */
 function head(d){
   var h=$("qsH1"),p=$("qsSub");
-  if(h)h.textContent=d?d.title:"Quiz Zone";
+  if(h)h.textContent=d?d.title:"Quizshows";
   if(p)p.textContent=d?d.tag:"";
   if(d)document.title=d.title+" · IT English Learning Gateway";
 }
@@ -298,7 +298,7 @@ function mount(id){
   if(cur&&cur.id===id&&root.firstChild)return;
   stopAll();if(isFull())full(false);
   cur=null;
-  if(!FILES[id]){head(null);root.innerHTML='<p class="empty">Diese Spielshow gibt es noch nicht. <a class="qs-more" href="#quizzone">Zur Quiz Zone</a></p>';return;}
+  if(!FILES[id]){head(null);root.innerHTML='<p class="empty">Diese Spielshow gibt es noch nicht. <a class="qs-more" href="#quizzone">Zu den Quizshows</a></p>';return;}
   if(SHOWS[id]){cur=SHOWS[id];head(cur);loadQI().then(function(){if(cur===SHOWS[id])setup();});return;}
   root.innerHTML='<p class="hint">Die Show wird geladen …</p>';
   /* Dateien nacheinander laden: Inhalte, Baukasten, Show */

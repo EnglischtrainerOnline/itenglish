@@ -1,4 +1,4 @@
-/* Tech Term Fighter: one-on-one fighting game for the Tech Arcade.
+/* IT-Duell: one-on-one fighting game for the Spielhalle.
    The student fights for a chosen time (Q_STEPS, default 2 minutes), then one vocabulary question comes up.
    The time between questions can be changed at any moment: side panel, question card, keys + and -.
    Parts: fighters (HERO, FOE), moves (MV), poses (PO), drawing (rig), arenas (ARENA), fight rules (sim), computer player (think),
@@ -303,7 +303,7 @@ function draw(g,c){const s=g.s;C=c;if(g.demo)return tileShow(g,c);if(!s.f)return
 const ds=()=>{const d=Math.min(2,devicePixelRatio||1);return[cv.width/d,cv.height/d]};
 /* tile and demo in the arcade hall: real pictures of the game */
 const TILE=['tile1','tile2','tile3'];
-function tileShow(g,c){const n=TILE.length,u=g.t/4,i=Math.floor(u)%n,f=u%1,a=pic(TILE[i]),b=pic(TILE[(i+1)%n]);if(!okPic(a)){box(0,0,g.W,g.H,'#0a0614');big('Tech Term Fighter',270,84,'#ffd65c','',g.W);return}const put=(m,z,al)=>{c.globalAlpha=al;const w=960*z,h=540*z;c.drawImage(m,(960-w)/2,(540-h)*.6,w,h);c.globalAlpha=1};put(a,1.02+f*.05,1);if(f>.82&&okPic(b))put(b,1.02,(f-.82)/.18)}
+function tileShow(g,c){const n=TILE.length,u=g.t/4,i=Math.floor(u)%n,f=u%1,a=pic(TILE[i]),b=pic(TILE[(i+1)%n]);if(!okPic(a)){box(0,0,g.W,g.H,'#0a0614');big('IT-Duell',270,84,'#ffd65c','',g.W);return}const put=(m,z,al)=>{c.globalAlpha=al;const w=960*z,h=540*z;c.drawImage(m,(960-w)/2,(540-h)*.6,w,h);c.globalAlpha=1};put(a,1.02+f*.05,1);if(f>.82&&okPic(b))put(b,1.02,(f-.82)/.18)}
 
 /* ---------- display over the fight ---------- */
 const SK=.32; /* slant of all bars */
@@ -482,7 +482,7 @@ function act(s,g,a){if(a==='train'){if(!ready(s))return;shut(s);match(s,g,0,true
 const clean=()=>{for(const e of[sd,ov,hu,tb,document.getElementById('fHint')])e&&e.remove();sd=ov=hu=tb=null};
 
 const RAW={q:'dl',e:'dr',u:'throw',o:'turbo',h:'hud',j:'punch',x:'punch',k:'kick',c:'kick',l:'special',v:'special',i:'super',b:'super','+':'more','*':'more','-':'less'};
-game({id:'fighter',clear:true,n:'Tech Term Fighter',cat:'Action',manual:true,free:true,pad:['left'],
+game({id:'fighter',clear:true,n:'IT-Duell',cat:'Action',manual:true,free:true,pad:['left'],
  d:'Kämpfe gegen Bug, Spam und Kryptor. Wie oft Fragen kommen, bestimmst du.',h:'Besiege fünf Gegner, zwei gewonnene Runden pro Kampf. Die Knöpfe im Bild steuern deinen Kämpfer. Zwischendurch kommt eine Frage. Wie oft, stellst du jederzeit selbst ein.',
  init(g){g.s={g,n:0,pt:0,fx:[],shots:[],cam:700,mid:700,k:0,acc:0,MV,sum:{hits:0,blocks:0,perfect:0,combo:0},left:F.every,demo:g.demo,f:null,ph:'pick'}},
  begin(g){const s=g.s;if(!g.demo){const b=$('stage').getBoundingClientRect();if(b.width>b.height)g.W=clamp(540*b.width/b.height,640,1240)|0;fit()}if(g.demo){s.k=ri(5);s.f=[mk(HERO[ri(4)],0,1,1),mk(FOE[s.k],0,-1,1)];s.f.forEach(f=>f.lvl=.62);reset(s);s.f[0].x=600;s.f[1].x=800;s.f[0].wins=1;s.ph='fight';return}
@@ -496,6 +496,6 @@ game({id:'fighter',clear:true,n:'Tech Term Fighter',cat:'Action',manual:true,fre
  num(g,n){reply(g.s,g,n)},
  swap(g){const s=g.s;if(s.card==='ask'&&s.ans===null)build(s,g)},
  end(){clean();if(L3&&L3.v)L3.v.cv.remove()},
- thumb(g,c){const s=g.s={},i=pic(TILE[0]),go=()=>c.drawImage(i,0,0,960,540);if(okPic(i))go();else{box(0,0,960,540,'#0a0614');big('Tech Term Fighter',270,84,'#ffd65c','',960);i.addEventListener('load',go,{once:true})}}});
+ thumb(g,c){const s=g.s={},i=pic(TILE[0]),go=()=>c.drawImage(i,0,0,960,540);if(okPic(i))go();else{box(0,0,960,540,'#0a0614');big('IT-Duell',270,84,'#ffd65c','',960);i.addEventListener('load',go,{once:true})}}});
 if(location.protocol==='http:'&&location.hostname==='localhost')window.FT={get L3(){return L3},LES,T,pick,hurtF,lit,MV,begin,set,draw,sim,think,match,askQ,reply,on,every,HERO,FOE,F,PO,rig,mk,reset};
 }

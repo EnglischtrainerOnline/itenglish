@@ -1,4 +1,4 @@
-/* Motive für den Musik-Bildschirmschoner (screensaver.js) und den Vocab Visualizer (vocabviz.js). Muss vor beiden geladen werden.
+/* Motive für den Musik-Bildschirmschoner (screensaver.js) und den Nachsprechen (vocabviz.js). Muss vor beiden geladen werden.
    Jedes Motiv ist ein eigenes kleines Shader-Programm und wird erst übersetzt, wenn es gebraucht wird (Maler, unten).
    Neues Motiv: m(Name, Gruppe, {Einstellungen}, `vec3 s(vec2 p){...}`). Nur hinten anfügen: die Nummer wird im Browser gespeichert (psSet1, vvSet1).
    p = Bildpunkt (Mitte 0/0, oben/unten etwa ±.86), T = Zeit, B/M/H = Bass/Mitten/Höhen, G = Grundton, ac(t) = kräftige Farbe des Schemas, pal(t) = Farbe des Schemas.
@@ -99,7 +99,7 @@ m("Wellenspiel",0,{},`vec3 s(vec2 p){float v=0.,w=0.;for(int i=0;i<4;i++){float 
 float s=smoothstep(-.35,.35,sin(v*1.7));vec3 c=mix(pal(w*.16+T*.03)*.35,pal(w*.16+v*.07+T*.03+.33),s);float e=exp(-abs(sin(v*1.7))*7.);return c*(.8+.15*B)+e*pal(v*.1+.1)*.35;}`);
 
 /* ===== Unterwegs ===== */
-/* aE = 1 + Lichthupe, gefahrene Strecke, Platz auf der Straße, Kurve; aV = Entfernung der Autos vorn, Turbo; aX = ihr Platz auf der Straße; aO = Gegenverkehr; aW = Fernlicht, Regen, Schnee, Ausweichen. Alles 0 (Vocab Visualizer): fährt von selbst. */
+/* aE = 1 + Lichthupe, gefahrene Strecke, Platz auf der Straße, Kurve; aV = Entfernung der Autos vorn, Turbo; aX = ihr Platz auf der Straße; aO = Gegenverkehr; aW = Fernlicht, Regen, Schnee, Ausweichen. Alles 0 (Nachsprechen): fährt von selbst. */
 m("Nachtfahrt",1,{p:"fahrt",w:"schild",v:[0,.06],k:.349,z:[-.02,1],auto:1},`uniform vec4 aE,aV,aO,aW,aX;
 vec3 s(vec2 p){vec2 q=p-vec2(0,.06);float on=step(.5,aE.x),cv=mix(.22*sin(T*.11),aE.w,on),D=mix(T*2.4,aE.y,on),L=aE.z,hi=aW.x;vec3 c;
 if(q.y<0.){vec2 w=rd(q,.3,cv);float f=exp(-w.y*.14),z=w.y+D,h=exp(-w.y*(.5-.27*hi))*exp(-w.x*w.x*(2.5-1.2*hi))*(1.+.35*hi);w.x+=L;c=ac(.55)*.05*(.4+ns(vec2(w.x*7.,z*4.)));

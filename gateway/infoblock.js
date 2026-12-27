@@ -3,7 +3,7 @@
      show(el, w)            w = {t: englischer Begriff, d: deutsch, lf: Lernfeld-ID, c: Thema}
      showFor(el, q, lfId)   sucht zu einer Testfrage {q, o, a, e} den passenden Begriff aus dem Vokabeltrainer
      clear(el), warm(lfId), ready()
-     w.inf = [englisch, deutsch, beispiel] gibt die Erklärung direkt mit (Research Quiz: Recherche-Themen); w.topic = true: Thema statt Fachbegriff
+     w.inf = [englisch, deutsch, beispiel] gibt die Erklärung direkt mit (Recherche-Quiz: Recherche-Themen); w.topic = true: Thema statt Fachbegriff
    Daten: lexicon.json (Begriffe), lexplus-<LF>.json (lange Erklärungen), lexinfo.json (kurze Erklärungen als Reserve). */
 (function(){
 "use strict";

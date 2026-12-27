@@ -330,7 +330,7 @@ function SC(e,d){ if(window.GWScene) window.GWScene.on("lq",e,d); }
 function paintStart(){
   SC("idle",el.stage);
   var n=catItems(S.lf).length, cnt=Math.min(S.count,n);
-  el.stage.innerHTML='<div class="lq-start"><h2>Linking Words <span>Gap Game</span></h2>'
+  el.stage.innerHTML='<div class="lq-start"><h2>Verbindungswörter-<span>Quiz</span></h2>'
   +'<p>Ein Satz, eine Lücke, vier Antworten: Wähle das <b>passende Verbindungswort</b>. Achte auf Satzbau und Bedeutung: <b>because</b> oder <b>because of</b>, <b>although</b> oder <b>despite</b>? Sammle Punkte, baue eine Serie auf und steige im Level auf. Bei Bedarf helfen dir die <b>deutsche Übersetzung</b> und der <b>50:50-Tipp</b>. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Sätze von selbst.</p>'
   +'<div class="lq-demo" aria-hidden="true"><div class="lq-sent">The laptop is fast, <span class="lq-gap">____</span> the battery is weak.</div><div class="lq-opts">'
   +['but','so','because','also'].map(function(t,i){ return '<span class="lq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'

@@ -1,4 +1,4 @@
-/* Seite Test-Generator. Bis 27.12.2026 stand dieser Teil in index.html; lazy.js lädt ihn, wenn die Seite geöffnet wird. */
+/* Seite Tests. Bis 27.12.2026 stand dieser Teil in index.html; lazy.js lädt ihn, wenn die Seite geöffnet wird. */
 (function(){
   var app=document.getElementById("tbApp"); if(!app) return;
   var IDX=null, CACHE={}, R=null, DOC=null, LASTSET=null, applied="";
@@ -113,7 +113,7 @@
     return h;
   }
   var NOTES='<div class="ws-notes"><h2 class="sec">Gut zu wissen</h2>'
-    +'<p class="sub">Stelle dir Tests und Arbeitsblätter zu den Lernfeld-Themen zusammen. Du kannst direkt online üben und siehst nach jeder Antwort, ob sie richtig oder falsch war, mit der richtigen Lösung. Oder du lädst alles als Word- oder PDF-Datei herunter. Für Wortschatz-Übungen nutze den <a href="#arbeitsblatt">Arbeitsblatt-Generator</a>.</p>'
+    +'<p class="sub">Stelle dir Tests und Arbeitsblätter zu den Lernfeld-Themen zusammen. Du kannst direkt online üben und siehst nach jeder Antwort, ob sie richtig oder falsch war, mit der richtigen Lösung. Oder du lädst alles als Word- oder PDF-Datei herunter. Für Wortschatz-Übungen nutze die <a href="#arbeitsblatt">Arbeitsblätter</a>.</p>'
     +'<p class="disc"><b>Info:</b> Die Fragen sind originale Übungsfragen im IHK-Stil auf Englisch (Niveau A2–B1), keine offiziellen IHK-Prüfungsfragen. Pro Thema stehen bis zu 50 Fragen bereit.</p>'
     +'</div>';
 
@@ -486,7 +486,7 @@
       if(!set.length){ render(false); return; }
       if(S.goal==="online"){ DOC=null; startOnline(set); }
       else { DOC={set:set,kind:S.goal,txt:!!(set[0]&&set[0].tx)}; LASTSET=set; render(); window.scrollTo(0,0); }
-    }).catch(function(e){ try{ console.error("Test-Generator",e); }catch(x){} app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
+    }).catch(function(e){ try{ console.error("Tests",e); }catch(x){} app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
   }
   function toDocFromRun(){ DOC={set:R.qs,kind:"test",txt:R.txt}; R=null; render(); window.scrollTo(0,0); }
   document.addEventListener("keydown",function(e){
@@ -570,7 +570,7 @@
   function first(){ var p=location.hash.slice(1).split("?")[0]; if(asked||(p!=="tests"&&p.indexOf("tg-")!==0)) return; asked=true;
   fetch("qindex.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(function(d){
     IDX=d; loadSaved(); render(false); applyHash();
-  }).catch(function(){ app.innerHTML='<p class="hint">Der Test-Generator konnte nicht geladen werden. Bitte lade die Seite neu.</p>'; });
+  }).catch(function(){ app.innerHTML='<p class="hint">Die Tests konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
   }
   window.addEventListener("hashchange",first);
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",first); else first();

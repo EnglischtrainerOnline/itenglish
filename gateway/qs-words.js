@@ -1,4 +1,4 @@
-/* Quiz Zone, Shows 27 bis 33: Wörter und Buchstaben. Begriffe: lexicon.json und lexplus-*.json (über quizshows.js), eigene Inhalte: qs-data.js */
+/* Quizshows, Shows 27 bis 33: Wörter und Buchstaben. Begriffe: lexicon.json und lexplus-*.json (über quizshows.js), eigene Inhalte: qs-data.js */
 (function(){
 "use strict";
 var K=window.GWKit,esc=K.esc,num=K.num;
@@ -17,7 +17,7 @@ function asMiss(w){return {q:K.mask(K.sent(w.en)[0],w.t),o:[w.t+" = "+w.d],a:0,n
 var SEG=[["100","#12958F"],["300","#3C86C9"],["200","#8A5BE0"],["CRASH","#C73A3A"],["500","#E3A72E"],["150","#12958F"],["400","#3C86C9"],["LAG","#4C6A86"],["250","#8A5BE0"],["350","#D9487D"],["800","#E3A72E"],["200","#1F9D6B"]];
 function wheel(){var s="",n=SEG.length,i;for(i=0;i<n;i++){var a=(i-.5)*2*Math.PI/n,b=(i+.5)*2*Math.PI/n,p=function(z){return (120+116*Math.sin(z)).toFixed(1)+" "+(120-116*Math.cos(z)).toFixed(1);};s+='<path d="M120 120L'+p(a)+'A116 116 0 0 1 '+p(b)+'Z" fill="'+SEG[i][1]+'" stroke="#04141C" stroke-width="2"/><text x="120" y="32" text-anchor="middle" font-size="'+(SEG[i][0].length>3?13:20)+'" font-weight="700" fill="#fff" transform="rotate('+i*360/n+' 120 120)">'+SEG[i][0]+'</text>';}
   return '<div class="kw-w"><svg viewBox="0 0 240 240" style="font-family:Outfit,sans-serif">'+s+'<circle cx="120" cy="120" r="22" fill="#04141C" stroke="#fff" stroke-width="3"/><text x="120" y="128" text-anchor="middle" font-size="22">🖥️</text></svg></div>';}
-K.def({id:"spin",title:"Spin the Server",logo:["Spin the","Server"],color:"#F5B84B",src:"words",need:8,mc:K.defMC,
+K.def({id:"spin",title:"IT-Glücksrad",logo:["IT-","Glücksrad"],color:"#F5B84B",src:"words",need:8,mc:K.defMC,
   tag:"Dreh am Rad, rate Buchstaben und löse den IT-Begriff.",
   rules:["<b>Drehen</b>, dann einen Buchstaben wählen. Jeder Treffer bringt die Punkte vom Rad.","<b>CRASH</b>: Deine Punkte dieser Runde sind weg. <b>LAG</b>: Der Zug ist verloren.","Weißt du den Begriff? Dann <b>lösen</b>: Das bringt 500 Extrapunkte und sichert deine Runde.","Allein hast du zehn Drehungen pro Begriff. Drei Begriffe pro Spiel."],
   o:[K.players(1,4,false)],unit:function(n){return n+" von 3 gelöst";},
@@ -55,7 +55,7 @@ K.def({id:"spin",title:"Spin the Server",logo:["Spin the","Server"],color:"#F5B8
   }});
 
 /* 28 Letter by Letter */
-K.def({id:"letters",title:"Letter by Letter",logo:["Letter","by Letter"],color:"#4FE3D6",src:"words",need:8,mc:K.defMC,
+K.def({id:"letters",title:"Buchstabenweise",logo:["Buchstaben","weise"],color:"#4FE3D6",src:"words",need:8,mc:K.defMC,
   tag:"Der Begriff erscheint Buchstabe für Buchstabe, und die Punkte schmelzen.",
   rules:["Du liest eine Erklärung, der Begriff fehlt. Alle paar Sekunden erscheint ein <b>Buchstabe</b>.","Tippe den Begriff ein, sobald du ihn erkennst. Je früher, desto mehr Punkte.","Ein falscher Versuch kostet 100 Punkte.","Acht Begriffe pro Spiel."],
   o:[K.sel("sp","Tempo",[[3500,"langsam"],[2200,"normal"],[1400,"schnell"]],2200)],
@@ -75,7 +75,7 @@ K.def({id:"letters",title:"Letter by Letter",logo:["Letter","by Letter"],color:"
   }});
 
 /* 29 A to Z */
-K.def({id:"atoz",title:"A to Z",logo:["A","to Z"],color:"#8FB3FF",src:"words",need:30,mc:K.defMC,
+K.def({id:"atoz",title:"Von A bis Z",logo:["Von A","bis Z"],color:"#8FB3FF",src:"words",need:30,mc:K.defMC,
   tag:"Ein Fachbegriff für jeden Buchstaben des Alphabets.",
   rules:["Zu jedem Buchstaben gibt es eine Erklärung. Der gesuchte Begriff <b>beginnt</b> mit diesem Buchstaben.","Tippe ihn ein oder drücke <b>Später</b>. Übersprungene Buchstaben kommen in der nächsten Runde wieder.","Richtig bringt 100 Punkte, mit deutscher Hilfe 60.","Buchstaben ohne passenden Begriff in deinem Lernfeld fallen weg."],
   o:[K.sel("t","Zeit",[[0,"Ohne Zeitlimit"],[180,"3 Minuten"],[300,"5 Minuten"],[480,"8 Minuten"]],300)],unit:function(n){return n+" Buchstaben gelöst";},
@@ -98,7 +98,7 @@ K.def({id:"atoz",title:"A to Z",logo:["A","to Z"],color:"#8FB3FF",src:"words",ne
   }});
 
 /* 30 Acronym Arena */
-K.def({id:"acronym",title:"Acronym Arena",logo:["Acronym","Arena"],color:"#FF8A5B",src:"own",mc:K.MC.acro,bot:true,
+K.def({id:"acronym",title:"Kürzel-Arena",logo:["Kürzel-","Arena"],color:"#FF8A5B",src:"own",mc:K.MC.acro,bot:true,
   tag:"Echte Bedeutung oder frei erfunden? Entscheide schnell.",
   rules:["Du siehst eine Abkürzung mit einer Bedeutung. Ist sie <b>real</b> oder <b>invented</b>?","Manche Erfindungen klingen sehr echt.","Serien bringen Extrapunkte."],
   o:[K.players(1,4,true),K.sel("r","Aufgaben pro Team",[[8,"8"],[12,"12"],[16,"16"]],12),K.secs(0,[0,8,12,20])],
@@ -108,21 +108,21 @@ K.def({id:"acronym",title:"Acronym Arena",logo:["Acronym","Arena"],color:"#FF8A5
   }});
 
 /* 31 Collocation Clash */
-K.def({id:"colloc",title:"Collocation Clash",logo:["Collocation","Clash"],color:"#D9487D",src:"own",mc:K.MC.colloc,bot:true,
+K.def({id:"colloc",title:"Wortpaare",logo:["Wort","paare"],color:"#D9487D",src:"own",mc:K.MC.colloc,bot:true,
   tag:"Welches Verb gehört zum Nomen? Do, make, run oder doch take?",
   rules:["Zu jedem Nomen passt nur <b>eines</b> der vier Verben.","Die falschen Verben sind oft wörtliche Übersetzungen aus dem Deutschen.","Nach der Antwort siehst du einen Beispielsatz und die deutsche Übersetzung.","Im Kurs: Bildet einen eigenen Satz mit der Kombination."],
   o:[K.players(1,4,true),K.sel("r","Aufgaben pro Team",[[6,"6"],[10,"10"],[12,"12"]],10),K.secs(0)],
   start:function(G){K.round(G,{items:K.MC.colloc(),n:G.opt.r,sec:G.opt.sec,skin:function(x){return '<div class="k-scene kw-n"><em id="kGap">＿＿＿</em> '+esc(x.q.replace(/^___ /,""))+'</div>';},qh:function(){return "Which verb fits?";},done:function(r){var g=document.getElementById("kGap");if(g){g.textContent=r.x.o[r.x.a];g.className="k-pop";}}});}});
 
 /* 32 False Friend Alarm */
-K.def({id:"falsefriend",title:"False Friend Alarm",logo:["False Friend","Alarm"],color:"#FF5E5E",src:"own",mc:K.MC.ff,bot:true,
+K.def({id:"falsefriend",title:"Falsche Freunde",logo:["Falsche","Freunde"],color:"#FF5E5E",src:"own",mc:K.MC.ff,bot:true,
   tag:"Steckt in diesem Satz eine deutsch-englische Falle?",
   rules:["Lies den englischen Satz. Klingt er richtig, oder steckt eine <b>Falle</b> darin?","Drücke <b>Alarm</b>, wenn ein falscher Freund oder ein typischer Fehler vorkommt.","Danach siehst du den richtigen Satz und eine kurze Erklärung."],
   o:[K.players(1,4,true),K.sel("r","Sätze pro Team",[[8,"8"],[10,"10"],[15,"15"]],10),K.secs(0,[0,10,15,20])],
   start:function(G){K.round(G,{items:K.MC.ff(),n:G.opt.r,sec:G.opt.sec,noDuck:false,skin:function(x){return '<div class="k-scene kw-n" style="font-size:clamp(22px,3.2vw,36px)">“'+esc(x.q)+'”</div>';},qh:function(){return "Alarm oder alles in Ordnung?";}});}});
 
 /* 33 Spelling Server */
-K.def({id:"spelling",title:"Spelling Server",logo:["Spelling","Server"],color:"#5FD4E4",src:"words",need:10,mc:K.defMC,
+K.def({id:"spelling",title:"IT-Diktat",logo:["IT-","Diktat"],color:"#5FD4E4",src:"words",need:10,mc:K.defMC,
   tag:"Hör den Fachbegriff und schreibe ihn richtig.",
   rules:["Klicke auf <b>Anhören</b>. Eine Computerstimme spricht den Begriff auf amerikanischem Englisch.","Schreibe ihn richtig. Du kannst ihn so oft hören, wie du willst, auch langsam.","Beim ersten Versuch gibt es 100 Punkte, beim zweiten 50.","Du brauchst Lautsprecher oder Kopfhörer."],
   o:[K.sel("lv","Länge der Begriffe",[[1,"Kurz"],[2,"Mittel"],[3,"Lang"]],2),K.sel("r","Begriffe",[[8,"8"],[10,"10"],[15,"15"]],10)],

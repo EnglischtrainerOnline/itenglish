@@ -1,4 +1,4 @@
-/* Party-Effekte der Chill Zone: im Musik-Bildschirmschoner (screensaver.js) und im Party-Modus des Plattenspielers (party.js).
+/* Party-Effekte der Musikecke: im Musik-Bildschirmschoner (screensaver.js) und im Party-Modus des Plattenspielers (party.js).
    Zeichnet auf eine eigene Fläche über dem jeweiligen Bild. party.js holt Fläche und Bedienfeld mit PSParty.mount() zu sich und gibt sie mit unmount() zurück.
    Aufbau: Teilchen (P) -> Bausteine (shell, conf, emo, say ...) -> Verzeichnis FX -> Umgebungen (ENV) -> Bedienfeld.
    Neuer Effekt: eine Zeile mit shot(Kategorie, Name, Funktion(x,y)) oder loop(Kategorie, Name, Zeichenfunktion oder Teilchenquelle).

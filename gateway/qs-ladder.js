@@ -1,4 +1,4 @@
-/* Quiz Zone, Show 1: Server Ladder. 15 Fragen, Sicherheitsstufen bei 5 und 10, drei Joker.
+/* Quizshows, Show 1: Serverleiter. 15 Fragen, Sicherheitsstufen bei 5 und 10, drei Joker.
    Rahmen und Fragen kommen aus quizshows.js (GWShow). Klassen: "sl-". */
 (function(){
 "use strict";
@@ -128,12 +128,12 @@ function next(){
 function finish(pts,lvl,how){
   stopT();C.record(pts,lvl,G.name);
   var t=how==="top"?"Ganz oben!":how==="quit"?"Gut gepokert!":"Show beendet",x=G.qs[G.n-1],e=C.esc;
-  var p=how==="top"?"Alle 15 Fragen richtig. Du hast die Spitze der Server Ladder erreicht.":
+  var p=how==="top"?"Alle 15 Fragen richtig. Du hast die Spitze der Serverleiter erreicht.":
     how==="quit"?"Du bist nach "+lvl+" richtigen Antworten ausgestiegen und nimmst deine Punkte mit.":
     lvl+" von "+N+" Fragen richtig."+(pts?" Dank der Sicherheitsstufe behältst du "+C.num(pts)+" Punkte.":" Die erste Sicherheitsstufe liegt bei Frage 5.");
   C.stage.innerHTML='<div class="sl-end"><h3>'+t+'</h3><div class="sl-big">'+C.num(pts)+' Punkte</div><p>'+p+'</p><p>'+e(C.label)+'</p>'+
     (how==="quit"?'<div class="sl-sol"><p><b>Die Frage wäre gewesen:</b> '+e(x.q)+'</p><p><b>Richtig:</b> '+e(x.o[x.a])+'</p>'+(x.e?'<p>'+e(x.e)+'</p>':'')+'</div>':'')+
-    '<div class="sl-row"><button type="button" class="qs-btn pri big" id="slAgain">Nochmal spielen</button><button type="button" class="qs-btn big" id="slSetup">Andere Themen wählen</button><a class="qs-btn big" href="#quizzone">Zur Quiz Zone</a></div></div>';
+    '<div class="sl-row"><button type="button" class="qs-btn pri big" id="slAgain">Nochmal spielen</button><button type="button" class="qs-btn big" id="slSetup">Andere Themen wählen</button><a class="qs-btn big" href="#quizzone">Zu den Quizshows</a></div></div>';
   if(how==="top")C.confetti();
   G.state="end";
 }
@@ -180,7 +180,7 @@ function stop(){stopT();G=null;}
 document.addEventListener("click",onClick);
 document.addEventListener("keydown",onKey);
 window.GWShow.add({
-  id:"ladder",title:"Server Ladder",logo:["Server","Ladder"],need:N,
+  id:"ladder",title:"Serverleiter",logo:["Server","leiter"],need:N,
   tag:"Die Quizshow mit 15 Fragen: Jede richtige Antwort bringt dich eine Stufe höher. Wie weit kommst du?",
   rules:[
     "<b>15 Fragen</b> auf Englisch, jede mit vier Antworten. Die Fragen werden von Stufe zu Stufe länger.",

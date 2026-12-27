@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 /* Prüfungstrainer (Seite #pruefung, Wurzel #xExam, Klassen "px-").
-   Fragen: dieselben Dateien wie der Test-Generator (qindex.json + q-<Lernfeld>.json, je Thema bis zu 50 Fragen {q,o,a,e}).
+   Fragen: dieselben Dateien wie der Tests (qindex.json + q-<Lernfeld>.json, je Thema bis zu 50 Fragen {q,o,a,e}).
    Wird eine Zusatzfrage an ihrer Stelle ersetzt: version der Datei erhöhen und bei der Frage "rev":<version> eintragen, dann vergisst der Trainer alte Ergebnisse dazu einmal (P.xv, xv in pxRun1).
    Zusätzliche Prüfungsfragen: exam-pool.json, Form {"version":1,"sets":[{"id":"ap1-2025","name":"…","profiles":["ap1"],"q":[{"q":"…","o":["…","…","…","…"],"a":0,"e":"…"}]}]}.
    Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden.
@@ -716,7 +716,7 @@ function build(){
   +'<li><b>Sicher oder offen:</b> Eine Frage gilt als sicher, wenn du sie öfter richtig als falsch beantwortet hast. Nach einem Fehler brauchst du also zwei richtige Antworten.</li>'
   +'<li><b>Heute fällig:</b> Beantwortete Fragen kommen in wachsenden Abständen wieder. Nach einem Fehler schon am nächsten Tag, danach nach 3, 7 und 21 Tagen, wenn du richtig antwortest. Das gilt für alle Fragen aus Training und Prüfungssimulation.</li>'
   +'<li><b>Alle Lernfelder:</b> Jede Übungsart gibt es für alle Lernfelder im Themenpool: gemeinsam (Auswahl „Alle Lernfelder im Themenpool“), als Prüfungsprofil oder einzeln.</li>'
-  +'<li><b>Mehr üben:</b> Einzelne Themen als Test oder Arbeitsblatt findest du im <a href="#tests">Test-Generator</a>, Fachbegriffe im <a href="#lexicon">Vokabeltrainer</a>.</li></ul>'
+  +'<li><b>Mehr üben:</b> Einzelne Themen als Test oder Arbeitsblatt findest du unter <a href="#tests">Tests</a>, Fachbegriffe im <a href="#lexicon">Vokabeltrainer</a>.</li></ul>'
   +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p></div>';
   el.arena=root.querySelector("#pxArena"); el.stage=root.querySelector("#pxStage"); el.ready=root.querySelector("#pxReady"); el.lfFs=root.querySelector("#pxLfFs"); el.ibox=root.querySelector("#pxIbox"); el.topFs=root.querySelector("#pxTopFs");
   el.arena.addEventListener("click",onClick); el.stage.addEventListener("toggle",onToggle,true); el.arena.addEventListener("change",onChange); el.ready.addEventListener("click",onReadyClick);

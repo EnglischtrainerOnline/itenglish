@@ -1,4 +1,4 @@
-/* Tech Term Fighter: the five arenas in 3D. FSTAGE.build(k, view) returns scenery, floor with reflections,
+/* IT-Duell: the five arenas in 3D. FSTAGE.build(k, view) returns scenery, floor with reflections,
    light, fog, colour grading and a step() for everything that moves. The fight takes place on the line z = 0. */
 window.FSTAGE=(function(){
 'use strict';

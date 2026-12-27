@@ -1,4 +1,4 @@
-/* Tech Term Fighter: 3D picture. Reads the fight (s) from g-fight.js and never changes it.
+/* IT-Duell: 3D picture. Reads the fight (s) from g-fight.js and never changes it.
    Fighter = skeleton + one sculpted mesh; FX = sparks, dust, trails, shots, beam; camera; light; glow.
    Loaded only when the game is opened. Arenas are in stage.js, poses in anim.js, bodies in body.js. */
 window.FVIEW=(function(){

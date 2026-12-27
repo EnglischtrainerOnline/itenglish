@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 /* Satz-Check ("Spot the Correct Sentence"): Multiple-Choice-Spiel oben auf der Seite #fehler (Wurzel #xSQuiz, Klassen "sq-").
-   Aufgebaut wie das Research Quiz (rquiz.js), mit eigener Sofa-Modus-Kopie (SF_Q, SF_A).
+   Aufgebaut wie das Recherche-Quiz (rquiz.js), mit eigener Sofa-Modus-Kopie (SF_Q, SF_A).
    Daten: spot-quiz.json = {t:[{t:Thema,c:Bereich}],q:[[Themenindex,richtiger Satz,falsch1,falsch2,falsch3,Erklärung auf Deutsch]]}.
    Neue Zeilen in spot-quiz.json erscheinen automatisch. Die vier Sätze werden zur Laufzeit gemischt. */
 var ROOT_ID="xSQuiz", ROUTE="fehler", SET_KEY="sqSet1", PROG_KEY="sqProg1";

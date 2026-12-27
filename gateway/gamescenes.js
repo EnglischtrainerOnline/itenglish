@@ -59,7 +59,7 @@ sq:{nm:"Case File",ac:"#FF9C7C",ink:"#2B0E05",how:"Jede richtige Antwort klärt 
   glow(c,w*.5,-10,w*.42,"255,214,150",.3); var v=c.createLinearGradient(0,0,w,0); v.addColorStop(0,"rgba(20,8,4,.6)"); v.addColorStop(.25,"rgba(20,8,4,0)"); v.addColorStop(.75,"rgba(20,8,4,0)"); v.addColorStop(1,"rgba(20,8,4,.6)"); c.fillStyle=v; c.fillRect(0,0,w,200);
   if(s.f>0){ var q=ez(s.f*1.6),t=pc(s)>=.8?"CASE CLOSED":"TO BE CONTINUED"; c.save(); c.globalAlpha=q; c.translate(w/2,102); c.rotate(-.09); c.scale(2-q,2-q); c.font="700 34px Outfit,sans-serif"; var tw=c.measureText(t).width+34; rr(c,-tw/2,-28,tw,56,6,"rgba(255,246,230,.9)","#c8302c",4); tx(c,t,0,2,34,"#c8302c"); c.restore(); }
  }},
-/* Phrasal Verb Gap Game: Brücke über die Dächer */
+/* Partikelverben-Quiz: Brücke über die Dächer */
 pq:{nm:"Rooftop Bridge",ac:"#C3A6FF",ink:"#180A36",how:"Jede richtige Antwort legt eine Planke über die Lücke.",tx:function(s){ return okN(s)+" von "+s.n+" Planken gelegt"; },end:function(s){ return pc(s)===1?"Lückenlos ans Ziel!":"Drüben angekommen, mit "+(s.n-okN(s))+(s.n-okN(s)===1?" Sprung.":" Sprüngen."); },
  draw:function(c,w,s){
   sky(c,w,["#150b34","#41256f","#d0648c"]); stars(c,w,40,3,80,s.T); glow(c,w*.76,118,90,"255,190,150",.4); ci(c,w*.76,118,26,"#ffd2a8");
@@ -90,7 +90,7 @@ lq:{nm:"Link Express",ac:"#FFC06A",ink:"#2B1600",how:"Jede richtige Antwort kopp
   for(i=0;i<5;i++){ var a=((s.T*(s.f?.7:.28)+i*.2)%1); c.globalAlpha=(1-a)*(s.f?.5:.26); ci(c,lx+51-a*(s.f?120:26),y-60-a*46,5+a*15,"#fff"); } c.globalAlpha=1;
   if(s.up>.55) spark(c,lx-14-Math.ceil(s.p)*cw+cw,y-14,(s.up-.55)/.45,["#FFD166","#fff"]);
  }},
-/* History Quiz: Zeitmaschine */
+/* Geschichtsquiz: Zeitmaschine */
 hq:{nm:"Time Machine",ac:"#F2C98C",ink:"#2A1703",how:"Jede Frage bringt dich ein Stück weiter Richtung Gegenwart.",tx:function(s){ return "Jahr "+Math.round(1945+81*cl(s.h.length/s.n,0,1))+", "+okN(s)+" richtig"; },end:function(s){ return "Zurück im Jahr 2026 mit "+okN(s)+" von "+s.n+" Treffern."; },
  draw:function(c,w,s){
   var t=cl(s.q/(s.n||10),0,1),cx=w/2,cy=92,i,z,spd=s.T*.10+s.q*.6; c.fillStyle="#120b1c"; c.fillRect(0,0,w,200);
@@ -109,7 +109,7 @@ hq:{nm:"Time Machine",ac:"#F2C98C",ink:"#2A1703",how:"Jede Frage bringt dich ein
   var n=s.n||10,x0=w*.12,ww=w*.76; c.strokeStyle="#7b5c49"; c.lineWidth=2; c.beginPath(); c.moveTo(x0,182); c.lineTo(x0+ww,182); c.stroke(); for(i=0;i<n;i++){ var h=s.h[i]; ci(c,x0+ww*(i+.5)/n,182,h===1?6:4.5,h===1?"#3DDC97":h===0?"#FF7A7A":"#2a1c33","#F2C98C",1.5); }
   po(c,[x0+ww*t-6,168,x0+ww*t+6,168,x0+ww*t,176],"#FFE3B5");
  }},
-/* Research Quiz: Tauchgang zur Datentruhe */
+/* Recherche-Quiz: Tauchgang zur Datentruhe */
 rq:{nm:"Deep Research",ac:"#52DDF0",ink:"#00232B",how:"Jede richtige Antwort bringt dich tiefer zum Datenschatz.",tx:function(s){ return "Tiefe "+(okN(s)*100).toLocaleString("de-DE")+" m, Ziel "+(s.n*100).toLocaleString("de-DE")+" m"; },end:function(s){ return pc(s)>=.8?"Datenschatz gefunden!":"Auftauchen aus "+okN(s)*100+" Metern Tiefe."; },
  draw:function(c,w,s){
   var t=cl(s.p/(s.n||10),0,1),cam=Math.min(1,t/.85)*560,i,x,y,T=s.T; function mix(a,b,k){ return "rgb("+a.map(function(v,j){ return Math.round(v+(b[j]-v)*k); }).join(",")+")"; }
@@ -124,7 +124,7 @@ rq:{nm:"Deep Research",ac:"#52DDF0",ink:"#00232B",how:"Jede richtige Antwort bri
   c.save(); c.translate(sx-52,sy); var pr=Math.cos(T*9)*13; rr(c,-3,-Math.abs(pr),6,Math.abs(pr)*2+2,3,"#d9e8ee"); c.restore(); po(c,[sx-52,sy-3,sx-34,sy-16,sx-34,sy+16,sx-52,sy+3],"#d89a1e"); c.beginPath(); c.ellipse(sx,sy,46,24,0,0,TAU); c.fillStyle="#ffc23d"; c.fill(); c.beginPath(); c.ellipse(sx,sy+9,42,14,0,0,Math.PI); c.fillStyle="#e39d1c"; c.fill(); rr(c,sx-12,sy-38,26,18,5,"#ffc23d"); c.strokeStyle="#d9e8ee"; c.lineWidth=4; c.beginPath(); c.moveTo(sx+4,sy-37); c.lineTo(sx+4,sy-50); c.lineTo(sx+14,sy-50); c.stroke(); [-20,0,20].forEach(function(o){ ci(c,sx+o,sy-2,7.5,"#bff3ff","#8a5a10",2.5); }); ci(c,sx+43,sy+3,5,"#fff8d8");
   var gx=w-26; rr(c,gx-5,20,10,160,5,"rgba(0,20,30,.55)","rgba(210,250,255,.5)",1); rr(c,gx-3,22,6,156*t,3,"#52DDF0"); po(c,[gx-9,22+156*t-5,gx-9,22+156*t+5,gx-3,22+156*t],"#ffc23d");
  }},
-/* Tense Trainer: Uhrwerk */
+/* Zeitformen: Uhrwerk */
 tn:{nm:"Clockwork",ac:"#EBCB74",ink:"#251A02",how:"Jeder gelöste Satz setzt ein Zahnrad ins Uhrwerk.",tx:function(s){ return okN(s)+" von "+s.n+" Zahnrädern eingesetzt"; },end:function(s){ return pc(s)>=.8?"Das Uhrwerk läuft!":okN(s)+" Zahnräder drehen sich schon."; },
  draw:function(c,w,s){
   sky(c,w,["#1c1710","#2e2417","#17110a"]); var i,r=rs(4); for(i=0;i<w/46+1;i++){ c.fillStyle=i%2?"rgba(255,220,150,.028)":"rgba(0,0,0,.14)"; c.fillRect(i*46,0,46,200); }
@@ -148,7 +148,7 @@ gx:{nm:"Board Builder",ac:"#FF9BC2",ink:"#33071C",how:"Jede richtige Antwort set
    if(on){ c.save(); c.globalAlpha=t; c.translate(X,Y-(1-t)*40); c.fillStyle="#d8e2e8"; for(k=0;k<4;k++){ var o=-cs*.33+k*cs*.22; c.fillRect(o-1.5,-cs/2-3,3.5,cs+6); c.fillRect(-cs/2-3,o-1.5,cs+6,3.5); } rr(c,-cs/2+2,-cs/2+2,cs-4,cs-4,4,"#1b2430","#465568",1.5); rr(c,-cs*.2,-cs*.2,cs*.4,cs*.4,3,"#FF9BC2"); ci(c,-cs*.33,-cs*.33,2,"#fff"); c.restore(); if(t>.9){ glow(c,X,Y,cs*.8,"255,155,194",.22); var u=((s.T*.45+i*.17)%1), ex=w-mon-24; if(X+(ex-X)*u<ex) ci(c,X+(ex-X)*u,bus,3.4,"#fff"); } } }
   var mx=w-mon-14,done=cl(s.p/n,0,1); rr(c,mx+mon/2-14,150,28,26,2,"#5d6b78"); rr(c,mx+mon/2-34,174,68,8,4,"#7d8b98"); rr(c,mx,26,mon,126,10,"#28323e","#8b99a6",2); rr(c,mx+9,35,mon-18,108,5,"#0a1420"); tx(c,s.f>0&&pc(s)>=.8?"HELLO, WORLD!":"BOOT "+Math.round(done*100)+" %",mx+mon/2,78,Math.min(21,mon*.105),s.f>0&&pc(s)>=.8?"#8DF0B8":"#FFD0E2"); rr(c,mx+24,100,mon-48,12,6,"#1d2b3a"); if(done>.02) rr(c,mx+24,100,Math.max(12,(mon-48)*done),12,6,"#FF9BC2"); ci(c,mx+mon-14,146,2.5,done>0?"#3DDC97":"#FF7A7A");
  }},
-/* Test-Generator: Gipfelsturm */
+/* Tests: Gipfelsturm */
 tb:{nm:"Summit Test",ac:"#A9B6FF",ink:"#0B1036",how:"Jede Frage bringt dich höher zum Gipfel.",tx:function(s){ return Math.round(s.h.length/s.n*3000).toLocaleString("de-DE")+" m erreicht, Gipfel bei 3.000 m"; },end:function(s){ return "Gipfel erreicht, "+okN(s)+" von "+s.n+" richtig!"; },
  draw:function(c,w,s){
   sky(c,w,["#141c4c","#5165b8","#f3b7a3"]); stars(c,w,36,13,60,s.T); glow(c,w*.2,128,120,"255,226,190",.5); ci(c,w*.2,128,20,"#fff1d6"); ridge(c,w,150,70,31,"#5a6bb4",0,64); ridge(c,w,168,60,12,"#3d4c94",0,50);
@@ -253,7 +253,7 @@ function on(id,ev,d){
   else if(ev==="fin"&&!s.demo){ s.over=true; clearTimeout(b.f1); clearTimeout(b.f2); }
   text(b); wake(b);
 }
-/* Stand auf einmal setzen (Test-Generator, Jeopardy): Seite wird dort bei jedem Schritt neu aufgebaut */
+/* Stand auf einmal setzen (Tests, Jeopardy): Seite wird dort bei jedem Schritt neu aufgebaut */
 function sync(id,o){
   var b=mount(id,o.before); if(!b) return; var s=b.s;
   if(o.demo){ b.s=demo(id); }

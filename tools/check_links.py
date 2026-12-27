@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft alle Links zu anderen Websites (Google Docs/Drive, YouTube, Gimkit, Lerntools ...). Läuft wöchentlich auf GitHub.
+"""Prüft alle Links zu anderen Websites (Google Docs/Drive, YouTube, Gimkit, Lernhilfen ...). Läuft wöchentlich auf GitHub.
 Drive-Dateien: zuerst über das Vorschaubild (Drive selbst sperrt nach etwa 400 Anfragen), erst bei Misserfolg über die Drive-Seite.
 Google: Leitet ein Dokument zur Anmeldung um, ist es nicht öffentlich. YouTube-Videos: über die oEmbed-Auskunft.
 Gemeldet wird nur, was zweimal eindeutig fehlschlägt. Antworten wie 403 oder 429 heißen "nicht prüfbar", nicht "tot".

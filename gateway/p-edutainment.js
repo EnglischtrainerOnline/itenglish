@@ -1,4 +1,4 @@
-/* Seite Cinema: Filme, Vokabeln, Leinwand. Bis 27.12.2026 stand dieser Teil in index.html; lazy.js lädt ihn, wenn die Seite geöffnet wird. */
+/* Seite Kino: Filme, Vokabeln, Leinwand. Bis 27.12.2026 stand dieser Teil in index.html; lazy.js lädt ihn, wenn die Seite geöffnet wird. */
 (function(){
   var root=document.getElementById("page-edutainment"); if(!root) return;
   var CATS=[["hack","Hacking & Cybersecurity"],["priv","Überwachung & Datenschutz"],["ai","KI & Zukunft"],["big","Internet & Tech-Kultur"],["game","Gaming-Geschichte"],["crypto","Krypto & Geld"],["hw","Hardware & Weltraum"],["sf","Sci-Fi & Serien"]];

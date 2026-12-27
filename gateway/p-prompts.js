@@ -1,4 +1,4 @@
-/* Seite Prompts: Prompt-Karten und Trainer-Prompts. Bis 27.12.2026 stand dieser Teil in index.html; lazy.js lädt ihn, wenn die Seite geöffnet wird. */
+/* Seite Prompts: Prompt-Karten und Vom Trainer. Bis 27.12.2026 stand dieser Teil in index.html; lazy.js lädt ihn, wenn die Seite geöffnet wird. */
 (function(){
 const plEsc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PLV = ["A1-A2","B1-B2","C1-C2"];
@@ -72,7 +72,7 @@ function plTCard(c){
   const [name,desc,id] = c, url = PD(id);
   return `<div class="pl-card"><b>${plEsc(name)}</b><p>${plEsc(desc)}</p><span class="acts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><a class="btn key" href="${plEsc(url)}" target="_blank" rel="noopener">Dokument</a><button type="button" class="cp" data-cp="${id}" data-url="${plEsc(url)}" title="Prompt kopieren · Copy prompt">⧉ Copy</button></span></div>`;
 }
-const TGROUP = ["Trainer-Prompts","Trainer tools",[
+const TGROUP = ["Vom Trainer","Trainer tools",[
   ["Presentation Analyzer","Präsentationstexte prüfen: Korrekturen, Aufbau, Vortragstipps","1fypnZD5IUBc-fTS_e1tJ8xzJaiFtGZ8Fiq1ZkrF1RIg"],
   ["IT Summarizer","Kurze zweisprachige Zusammenfassungen zu IT-Begriffen","1RiClR2Dz4rb8x0I8bKCEOPa5o8WhA7zFP24k32CZhUI"],
   ["Text Editor","Objektive Fehler finden und auf Deutsch erklären","1BfeF1IKm7jyKuWCcR__ixXarI6B9Qj4zsfUWsQ0Cgws"],
@@ -110,7 +110,7 @@ function plPCard(c){
 }
 function plRender(){
   const n = PGROUPS.reduce((a,g)=>a+g[2].length,0);
-  const sub = `<h3 class="pl-group" style="margin-top:4px">Weitere Prompt-Seiten<small>3</small></h3><div class="xlinks" style="margin-bottom:14px"><a class="xlk" href="#computergeschichte"><b>Computergeschichte-Prompts</b><br>224 Prompts zur Geschichte der Informatik</a><a class="xlk" href="#gaming"><b>Gaming-Prompts</b><br>95 Prompts zu Spielen und Gaming-Tools</a><a class="xlk" href="#tutorials"><b>Tutorial-Prompts</b><br>321 Prompts zu IT-Tutorial-Themen</a></div>`;
+  const sub = `<h3 class="pl-group" style="margin-top:4px">Weitere Prompt-Seiten<small>3</small></h3><div class="xlinks" style="margin-bottom:14px"><a class="xlk" href="#computergeschichte"><b>Computergeschichte</b><br>224 Prompts zur Geschichte der Informatik</a><a class="xlk" href="#gaming"><b>Videospiele</b><br>95 Prompts zu Spielen und Gaming-Tools</a><a class="xlk" href="#tutorials"><b>Minikurse</b><br>321 Prompts zu IT-Tutorial-Themen</a></div>`;
   return `<div id="plFeat">${plFeatView()}</div>` + sub + `<p class="hint" style="margin:0 0 4px"><b>${n} Prompts · A1–C2.</b> Für jedes Thema und jedes Niveau: Wähle ein Prompt und dein Niveau, klicke auf „Copy“ (oder öffne das Dokument), füge das Prompt in eine KI ein (z. B. duck.ai, Claude, ChatGPT, Gemini) und trage unten dein eigenes Thema ein.</p>` + PGROUPS.map(g=>`<h3 class="pl-group">${plEsc(g[0])}<small>${g[2].length}</small></h3><div class="pl-grid">${g[2].map(plPCard).join("")}</div>`).join("")
     + `<h3 class="pl-group" id="trainerprompts" style="scroll-margin-top:70px">${plEsc(TGROUP[0])}<small>${TGROUP[2].length}</small></h3><p class="hint" style="margin:0 0 8px">Diese Prompts nutzt der Trainer im Unterricht; du kannst sie auch selbst verwenden. Kopiere den Prompt in einen neuen KI-Chat (z. B. duck.ai, Claude, ChatGPT, Gemini) und schicke danach deinen Text als normale Nachricht.</p><div class="pl-grid">${TGROUP[2].map(plTCard).join("")}${plQuick()}</div>`;
 }

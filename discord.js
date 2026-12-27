@@ -84,7 +84,7 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 var dlg;
 function ctxId(){ if(part!=="main") return part; var p=[].filter.call(D.querySelectorAll(".page[id^=page-]"),function(x){ return !x.hidden; })[0]; return p?p.id.slice(5):"pool"; }
 /* englische Namen für Seiten mit deutschem Titel, damit die Nachricht ganz auf Englisch ist */
-var EN={start:"the IT English Gateway",pool:"the topic pool",kurse:"the courses",grammar:"the grammar page",fehler:"common mistakes",linking:"linking words",lexicon:"the vocabulary trainer",tipptrainer:"the typing trainer",news:"Tech News",computergeschichte:"the computer history prompts",gaming:"the gaming prompts",tutorials:"the tutorial prompts",gamezone:"the Tech Arcade",show:"a quiz show",hoops:"Tech Term Hoops",cards:"Tech Term Cards",maze:"Tech Term Maze",einstufung:"the placement test",tests:"the test generator",mindmap:"the mind map generator"};
+var EN={start:"the IT English Gateway",pool:"the topic pool",kurse:"the courses",grammar:"the grammar page",fehler:"common mistakes",linking:"linking words",lexicon:"the vocabulary trainer",tipptrainer:"the typing trainer",news:"the tech news page",computergeschichte:"the computer history prompts",gaming:"the gaming prompts",tutorials:"the tutorial prompts",gamezone:"the games arcade",arcade:"the games arcade",quizzone:"the quiz shows",show:"a quiz show",hoops:"the basketball game",cards:"the card game",maze:"the maze game",einstufung:"the placement test",tests:"the test generator",mindmap:"the mind map generator",arbeitsblatt:"the worksheets",tensetrainer:"the tense trainer",satzbau:"the sentence building game",phrasen:"the phrase bank",phrasal:"phrasal verbs",vocabviz:"the pronunciation practice",techclouds:"the word clouds",chillzone:"the music corner",edutainment:"the cinema",selbstlernen:"the self-study tasks",lerntools:"the learning tools",vorleser:"the text reader",caption:"the live captions",road:"the learning roadmaps",spick:"the cheat sheets"};
 function name(id){ if(EN[id]) return EN[id]; var h,p=part==="main"?D.getElementById("page-"+id):D; h=p&&p.querySelector("h1"); return h?h.textContent.replace(/\s+/g," ").trim():D.title.split(/[·|]/)[0].trim(); }
 function pageUrl(){ return location.origin+location.pathname+location.hash.split("?")[0]; }
 /* o = {title, text, ch, voice, sub} ; ohne Angaben: passend zur aktuellen Seite */
@@ -106,8 +106,8 @@ function menu(){
   var a=D.createElement("a"),q=m.querySelector('a[href$="#quizzone"]'),x=m.querySelector("a"); if(!q) return;
   a.className="sl"; a.textContent="Discord"; a.setAttribute("data-dc","1"); if(x&&x.getAttribute("role")) a.setAttribute("role","menuitem");
   if(part==="main"){ a.setAttribute("data-r","discord"); a.href="#discord"; } else { a.href=base+"gateway/#discord"; a.target="_top"; }
-  q.parentNode.insertBefore(a,q);
-  [].forEach.call(D.querySelectorAll(".gameTab"),function(g){ ["aria-label","title"].forEach(function(n){ var v=g.getAttribute(n); if(v&&v.indexOf("Discord")<0) g.setAttribute(n,v.replace("Cinema,","Cinema, Discord,")); }); });
+  x.parentNode.insertBefore(a,x); /* alphabetisch: vor Kino */
+  [].forEach.call(D.querySelectorAll(".gameTab"),function(g){ ["aria-label","title"].forEach(function(n){ var v=g.getAttribute(n); if(v&&v.indexOf("Discord")<0) g.setAttribute(n,v.replace("Kino,","Discord, Kino,")); }); });
 }
 function start(){
   if(!on) return; menu();

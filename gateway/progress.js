@@ -20,24 +20,24 @@ var cs=document.currentScript, APP=(cs&&cs.getAttribute("data-app"))||"gw";
    4. Eintrag "keep" = bleibt bei „Fortschritt löschen“ erhalten (z. B. eigene Jeopardy-Fragen) */
 var APPS={
   gw:{name:"IT English Learning Gateway",tools:[
-    {id:"rq",name:"Research Quiz",keys:[["rqProg1","max"],["rqSet1","set"]]},
+    {id:"rq",name:"Recherche-Quiz",keys:[["rqProg1","max"],["rqSet1","set"]]},
     {id:"sq",name:"Satz-Check",keys:[["sqProg1","max"],["sqSet1","set"]]},
-    {id:"hq",name:"History Quiz",keys:[["hqProg1","max"],["hqSet1","set"]]},
+    {id:"hq",name:"Geschichtsquiz",keys:[["hqProg1","max"],["hqSet1","set"]]},
     {id:"vq",name:"Vokabelquiz",keys:[["vqProg1","max"],["vqSet1","set"]]},
     {id:"gx",name:"Lückentext-Übung",keys:[["gxProg1","max"],["gxSet1","set"]]},
     {id:"pq",name:"Phrasal Verbs: Gap Game",keys:[["pqProg1","max"],["pqSet1","set"]]},
     {id:"lq",name:"Verbindungswörter: Gap Game",keys:[["lqProg1","max"],["lqSet1","set"]]},
-    {id:"sc",name:"Sentence Circuit",keys:[["scProg1","max"],["scSet1","set"],["scOwn1","union",false,"keep"]]},
+    {id:"sc",name:"Satzbau",keys:[["scProg1","max"],["scSet1","set"],["scOwn1","union",false,"keep"]]},
     {id:"dl",name:"Dialogtrainer",keys:[["dlProg1","max"],["dlSet1","set"]]},
-    {id:"tn",name:"Tense Trainer",keys:[["tnProg1","max"],["tnSet1","set"]]},
+    {id:"tn",name:"Zeitformen",keys:[["tnProg1","max"],["tnSet1","set"]]},
     {id:"tt",name:"Tipptrainer",keys:[["ttProg1","tt"],["ttBest1","max"],["ttSet1","set"]]},
     {id:"fh",name:"Häufige Fehler: Quiz",keys:[["fhProg1","max"]]},
-    {id:"tb",name:"Test-Generator (Online üben)",keys:[["tbProg1","max"],["tbRun1","newer"],["tbSet1","set"]]},
-    {id:"ws",name:"Arbeitsblatt-Generator (LIVE)",keys:[["wsProg1","max"],["wsSet1","set"]]},
+    {id:"tb",name:"Tests (Online üben)",keys:[["tbProg1","max"],["tbRun1","newer"],["tbSet1","set"]]},
+    {id:"ws",name:"Arbeitsblätter (LIVE)",keys:[["wsProg1","max"],["wsSet1","set"]]},
     {id:"ts",name:"Einstufungstest",keys:[["tsRun1","newer"],["tsRes1","newer"]]},
     {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxCase1","newer"],["pxCase2","newer"],["pxSet1","set"]]},
-    {id:"qs",name:"Quiz Zone (Spielshows)",keys:[["qsRec1","max"],["qsSet1","set"]]},
-    {id:"gz",name:"Tech Arcade (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
+    {id:"qs",name:"Quizshows",keys:[["qsRec1","max"],["qsSet1","set"]]},
+    {id:"gz",name:"Spielhalle (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
     {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]}
   ]},
   kurse:{name:"Kurse",tools:[

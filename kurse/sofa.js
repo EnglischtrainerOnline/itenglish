@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Sofa-Modus (gemeinsame Version für alle Quizze und Spiele außer dem Research Quiz, das seine eigene Kopie in rquiz.js hat).
+/* Sofa-Modus (gemeinsame Version für alle Quizze und Spiele außer dem Recherche-Quiz, das seine eigene Kopie in rquiz.js hat).
    Die Karten laufen von selbst: Q_SEC Sekunden Frage, danach A_SEC Sekunden Auflösung, ohne Punkte, bis zum Beenden.
    Jedes Spiel erzeugt mit GWSofa.create({...}) eine eigene Instanz und liefert die Karten über next():
      { tag, task, taskA, q (HTML), qa (HTML oder Funktion, optional: Anzeige in der Auflösung), opts:[{label, ok}] (optional), ex (HTML oder Funktion) }

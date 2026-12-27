@@ -1,4 +1,4 @@
-/* Tech Term Cards: page and table. Rules: engine.js, connection: net.js. */
+/* IT-Karten: page and table. Rules: engine.js, connection: net.js. */
 (()=>{
 "use strict";
 const $=i=>document.getElementById(i),{Table,ri}=TCEngine,{Host,Guest,ticker,rid}=TCNet;
@@ -8,7 +8,7 @@ const get=(s,k)=>{try{return JSON.parse(s.getItem(k))||null}catch(e){return null
 const store={nick:'',play:true,set:'LF1',cat:'all',own:'',snd:false,say:false,opts:{},...get(localStorage,'techCards1')};const save=()=>put(localStorage,'techCards1',store);
 store.opts={game:'last',mode:'en',q:'all',time:60,talk:true,hand:5,...store.opts};
 const ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',newCode=()=>Array.from({length:5},()=>ABC[ri(ABC.length)]).join('');
-/* ---------- words (same files as the Tech Arcade) ---------- */
+/* ---------- words (same files as the Spielhalle) ---------- */
 let BANK=[];const LF={},jobs={};
 const getJ=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
 const load=id=>LF[id]?Promise.resolve():jobs[id]=jobs[id]||getJ('../tech-arcade/w/'+id+'.json').then(r=>{LF[id]=r.map(([en,de,ci,def,clue,sen])=>({en,de,ci,def,clue,sen,s:id}))}).catch(e=>{delete jobs[id];throw e});
@@ -72,7 +72,7 @@ function joinTable(c,old){role='g';code=c;token=old||rid(12);V=null;put(sessionS
 document.addEventListener('visibilitychange',()=>{if(role==='g'&&net&&net.key&&V)net.send({t:'ping',rev:V.rev,hid:document.hidden})});
 function act(m){if(!V)return;if(isHost())host.T.act(host.me,m);else{if(Date.now()-sent<250)return;sent=Date.now();net.send({t:'act',m})}}
 function leave(why){const g=role==='g',n=net;if(host){for(const s of host.net.ses.values())host.net.send(s,{t:'end'});host.stop();host.net.close();host=null}else if(n){if(!why)n.send({t:'bye'});n.stop&&n.stop();n.close()}
-  net=null;role=null;V=null;online=false;lastTurn=null;wild=sel=null;put(sessionStorage,'ttcT',null);document.title='Tech Term Cards';closeBox();show('home');if(document.fullscreenElement)document.exitFullscreen();if(why)toast(why)}
+  net=null;role=null;V=null;online=false;lastTurn=null;wild=sel=null;put(sessionStorage,'ttcT',null);document.title='IT-Karten';closeBox();show('home');if(document.fullscreenElement)document.exitFullscreen();if(why)toast(why)}
 /* ---------- new view ---------- */
 function got(v){const o=V,g=v.g;V=v;dl=g&&g.left!=null?Date.now()+g.left:0;
   if(!g||!o||!o.g||o.g.no!==g.no){sel=wild=null;logN=0;lastN=0;seen.clear();$('hand').innerHTML=''}
@@ -81,7 +81,7 @@ function got(v){const o=V,g=v.g;V=v;dl=g&&g.left!=null?Date.now()+g.left:0;
     if(!my||g.phase!=='turn')wild=null;
     const nw=g.log.filter(l=>l.n>logN);if(logN)nw.forEach(l=>{if(l.t==='play'||l.t==='pair')SFX.play();if(l.t==='last')SFX.last();if(l.t==='win')SFX.win()});if(g.log.length)logN=g.log[g.log.length-1].n;
     if(g.last&&g.last.n!==lastN){if(lastN){if(g.last.p===v.me&&g.last.ok!==null)SFX[g.last.ok?'good':'bad']();say(g.last.w.en)}lastN=g.last.n}}
-  document.title=(g&&g.turn&&g.turn===v.me?'● Du bist dran! ':'')+'Tech Term Cards';draw()}
+  document.title=(g&&g.turn&&g.turn===v.me?'● Du bist dran! ':'')+'IT-Karten';draw()}
 /* ---------- drawing ---------- */
 const net1=()=>online?'<span class="on">verbunden</span>':isHost()?'<span class="off">Verbindung wird aufgebaut … Spiele gegen den Computer gehen schon.</span>':'<span class="off">Verbindung wird gesucht …</span>';
 const link=()=>location.origin+location.pathname+'?tisch='+code;
