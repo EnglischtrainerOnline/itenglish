@@ -138,6 +138,7 @@ a.gk:hover{border-color:var(--accent);background:rgba(0,178,202,.12)}
 .ttl mark{background:rgba(0,178,202,.28);color:var(--text);border-radius:3px;padding:0 1px}
 .ttl .tag{margin-left:8px;vertical-align:1px}
 .acts{display:flex;gap:6px}
+@media(min-width:721px) and (max-width:900px){#page-pool .row .acts{flex-wrap:wrap;justify-content:flex-end;max-width:280px}}
 .row.rrow{grid-template-columns:32px 28px 34px 1fr auto}
 .row.rrow .acts{flex-wrap:wrap;justify-content:flex-end;max-width:760px}
 @media (max-width:720px){.row.rrow{grid-template-columns:32px 26px minmax(0,1fr);grid-template-areas:"v c t" ". . a"}.row.rrow .vid,.row.rrow .gk{grid-area:v}.row.rrow .acts{max-width:none;justify-content:stretch}}
@@ -2307,7 +2308,7 @@ button.ed-go{background:transparent;cursor:pointer}
   <div class="top"><div>
     <h1><span>Recherche</span></h1>
     <p class="sub">So recherchierst du IT-Themen mit KI und prüfst Quellen. Dazu gibt es Deep-Research-Berichte und Materialien zu über 100 IT-Themen. Oben kannst du dich mit dem Research Quiz zu allen Themen testen.</p>
-    <p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-24">24. Dezember 2026</time></b></p>
+    <p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p>
   </div>
   </div>
 </div></header>
@@ -2709,7 +2710,7 @@ function row(t, q, showLF){
     <input type="checkbox" data-id="${esc(id)}" ${d?'checked':''} aria-label="Erledigt: ${esc(t.t)}">
     <span class="num">${t.n}</span>
     <span class="ttl" lang="en"><a href="${esc(topicSearch(t.t))}" target="_blank" rel="noopener">${hl(t.t,q)}</a>${showLF?` <span class="badge tag">${t.lf} · ${SUBS[t.s].split(' ').pop()}</span>`:''}</span>
-    <span class="acts">${(t.k||t.m||t.q||t.r)?"":'<span style="opacity:.6;font-size:.85em">Material folgt</span>'}${!(t.k||t.m||t.q||t.r)?"":btn("Keywords",t.k,"100 Fachbegriffe",1)+btn("Mini-Lesson",t.m,"Prompt zum Kopieren",1)+btn("Questions",t.q,"100 Gesprächsfragen",1)+btn("Roadmap",t.r,"Lernpfad (PDF)",1)}</span>
+    <span class="acts"><a class="btn key" href="#dialoge?${esc(t.lf)}-${t.s}-${t.n}" title="Gespräch zum Thema üben (Dialogtrainer)" aria-label="Dialog üben: ${esc(t.t)}">Dialog</a>${(t.k||t.m||t.q||t.r)?"":'<span style="opacity:.6;font-size:.85em">Material folgt</span>'}${!(t.k||t.m||t.q||t.r)?"":btn("Keywords",t.k,"100 Fachbegriffe",1)+btn("Mini-Lesson",t.m,"Prompt zum Kopieren",1)+btn("Questions",t.q,"100 Gesprächsfragen",1)+btn("Roadmap",t.r,"Lernpfad (PDF)",1)}</span>
   </div>`;
 }
 function presBlock(lf, only){
