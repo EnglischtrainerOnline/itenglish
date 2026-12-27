@@ -853,7 +853,6 @@ nav.site li.nlgrp .nlwrap.on a.nl,nav.site li.nlgrp .nlwrap.on .nl-caret{color:v
 .cl-fbook::after{content:"";position:absolute;left:-14px;right:-18px;bottom:-22px;height:16px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 65%,transparent),transparent)}}
 
 @media (min-width:900px){.cl-case.half{grid-column:auto;display:flex;flex-direction:column}.cl-case.half .tiles{flex:1}}
-#page-pool .lfhead{scroll-margin-top:88px}
 @media (max-width:720px){
 #page-pool>header{padding-top:0}#clHall{position:relative;inset:auto;height:210px;margin-bottom:-26px}
 #page-pool>header::before{height:211px;bottom:auto;background:linear-gradient(0deg,var(--bg) 0,transparent 55%)}
@@ -861,6 +860,27 @@ nav.site li.nlgrp .nlwrap.on a.nl,nav.site li.nlgrp .nlwrap.on .nl-caret{color:v
 .cl-case .tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
 #page-pool .lfhead{padding:16px 14px 16px 32px}#page-pool h4{margin-left:8px}}
 @media (prefers-reduced-motion:reduce){#clHall .bit{animation:none;opacity:.5}#page-pool .tile{transition:none}}
+/* selection bar (always reachable) */
+#poolBar{position:sticky;top:var(--pb-nav,70px);z-index:15;background:color-mix(in srgb,var(--accent) 7%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 8px 22px rgba(0,0,0,.35)}
+#poolBar .wrap{display:flex;align-items:flex-end;gap:8px 12px;padding-top:8px;padding-bottom:10px}
+#poolBar label{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12.5px;color:var(--muted)}
+#poolBar .pb-lf{flex:1.3 1 0}#poolBar .pb-tp{flex:1.3 1 0}
+#poolBar select,#poolBar button{height:42px;min-width:0;width:100%;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:9px;background:var(--surface);color:var(--text);font:500 14.5px var(--body);padding:0 10px;text-overflow:ellipsis;cursor:pointer}
+#poolBar button{width:auto;padding:0 16px}#poolBar button:hover{border-color:var(--accent)}
+#poolBar :is(select,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#poolBar select option,#poolBar select optgroup{background:var(--surface);color:var(--text)}
+#poolBar .pb-fil{display:flex;align-items:flex-end;gap:8px 12px;flex:1.2 1 0;min-width:0}#poolBar .pb-fil label{flex:1 1 0}
+#poolBar:not(.stuck) .pb-fil,#poolBar .pb-more{display:none}
+#page-pool :is(.lfhead,#lernfelder,#app h2.sec){scroll-margin-top:calc(var(--pb-nav,70px) + var(--pb-h,80px) + 14px)}
+#page-pool .row{scroll-margin-top:calc(var(--pb-nav,70px) + var(--pb-h,80px) + 14px)}
+#page-pool #app .row.pb-hit{background:color-mix(in srgb,var(--accent) 24%,transparent);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (max-width:900px){
+#poolBar .wrap{flex-wrap:wrap}
+#poolBar.stuck .pb-more{display:block}
+#poolBar .pb-fil{flex:1 1 100%}
+#poolBar.stuck:not(.more) .pb-fil{display:none}}
+@media (max-width:520px){#poolBar .wrap{gap:6px 8px;padding-top:6px;padding-bottom:8px}#poolBar button{padding:0 11px}#poolBar select{font-size:16px;padding:0 6px}#poolBar label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media (max-height:480px){#poolBar{position:static}}
 /* CYBER-LIBRARY:END */</style>
 <style>/* Platz halten, bis die Listen da sind: So springt beim Laden nichts */
 @media(max-width:720px){#page-pool>header:not(:has(#clHall)){padding-top:184px}}#app:empty{min-height:100vh}#gFeat:empty,#ltFeat:empty,#fFeat:empty,#poolFeat:empty{min-height:60vh}#glist:empty,#ltApp:empty,#ltpApp:empty,#plApp:empty,#selfApp:empty,#taskApp:empty{min-height:100vh}</style>
@@ -1148,6 +1168,7 @@ window.GWDice=(function(){
   <p><b>Dialogtrainer:</b> Deine Antworten verlassen deinen Browser nicht. Deine Sterne und Einstellungen bleiben im lokalen Speicher deines Browsers. „Vorlesen“ nutzt eine Stimme deines Browsers oder Geräts; manche Browser senden den vorgelesenen Satz dafür an den Anbieter der Stimme, zum Beispiel Google oder Microsoft. Der Knopf „Frei weiterüben mit Duck.ai“ öffnet Duck.ai mit einem fertigen Prompt.</p>
   <p><b>Lesetrainer:</b> Dein Browser liest eingefügte Texte und Dateien selbst und schlägt angeklickte Wörter in einem Wörterbuch nach, das zu dieser Website gehört. Die letzten sechs Texte und dein Dokument mit den Wörtern und Quellen bleiben im lokalen Speicher deines Browsers, bis du sie löschst. Für Links gilt dasselbe wie beim Text-Vorleser. Steht ein Ausdruck nicht im Wörterbuch oder möchtest du einen Satz übersetzen, nutzt der Lesetrainer den Übersetzer deines Browsers, falls es einen gibt. Sonst fragt er dich, ob er den Dienst MyMemory (Translated S.r.l., Italien) nutzen darf. Erst nach deiner Zustimmung sendet er den Ausdruck oder den Satz dorthin; der Dienst verarbeitet dabei auch deine IP-Adresse (Art. 6 Abs. 1 lit. a DSGVO). „In Google Drive speichern“ kopiert die Liste und öffnet Google Docs; Google bekommt die Liste erst, wenn du sie dort einfügst.</p>
   <p><b>Text-Vorleser:</b> Eingefügte Texte und hochgeladene Dateien liest dein Browser selbst. Die letzten acht Texte bleiben im lokalen Speicher deines Browsers, bis du sie in der Liste löschst. Wenn du einen Link angibst und auf „Text holen“ klickst, sendet dein Browser den Link an einen Dienst, der den Text liefert: bei Wikipedia-Artikeln an Wikipedia (Wikimedia Foundation, USA), bei Google Docs an Google, bei allen anderen Seiten an Jina Reader (Jina AI). Dabei verarbeitet der Dienst zum Beispiel auch deine IP-Adresse; eine Übermittlung in Drittländer ist möglich. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Die Stimme gehört zu deinem Browser oder Gerät. Bei Stimmen mit dem Zusatz „online“ sendet der Browser den vorgelesenen Text an den Anbieter der Stimme, zum Beispiel Google oder Microsoft. Wähle für vertrauliche Texte eine Stimme ohne diesen Zusatz.</p>
+  <p><b>Tech Term Cards (Kartenspiel für mehrere Personen):</b> Damit mehrere Geräte zusammen spielen können, laufen die Spielnachrichten verschlüsselt über öffentliche Vermittlungsserver von EMQ (broker.emqx.io) und HiveMQ (broker.hivemq.com). Über PeerJS (0.peerjs.com) kann auch eine direkte Verbindung zwischen den Geräten am Tisch entstehen; dann ist die IP-Adresse technisch für das andere Gerät sichtbar. Die Vermittlungsserver verarbeiten technisch notwendige Daten wie die IP-Adresse, den Inhalt der Nachrichten können sie nicht lesen. Übertragen werden nur der gewählte Name und die Spielzüge; ich speichere nichts davon. Verbunden wird erst, wenn du einen Tisch eröffnest oder an einem Tisch mitspielst.</p>
   <p class="dc-only"><b>Discord:</b> Der Discord-Server zum Gateway ist ein freiwilliges Angebot. Das Gateway selbst sendet nichts an Discord: Nachrichten, die du hier vorbereitest, bleiben in deinem Browser, bis du sie selbst kopierst und einfügst. Erst wenn du einen Discord-Link anklickst<span class="dc-widg"> oder auf der Seite Discord die Anzeige „Wer ist gerade online?“ lädst</span>, verarbeitet Discord Daten, zum Beispiel deine IP-Adresse und Browserdaten.<span class="dc-widg"> Rechtsgrundlage für das Laden der Anzeige ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO). Die Anzeige zeigt öffentlich Namen und Bilder von Mitgliedern, die gerade online sind.</span> Auf dem Server sehen andere Mitglieder dein Profil, deine Nachrichten und deine Teilnahme an Sprachkanälen; Spiele und Bots anderer Anbieter erhalten zusätzlich die Daten, die sie dafür brauchen. Verantwortlich für die Plattform ist für Nutzer im Europäischen Wirtschaftsraum Discord Netherlands BV, Schiphol Boulevard 195, 1118 BG Schiphol, Niederlande. Discord verarbeitet Daten auch in den USA. Einzelheiten stehen in der <a href="https://discord.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Discord</a>.</p>
   <h2 class="sec">7. Kontaktaufnahme per E-Mail</h2>
   <p>Wenn du mir schreibst, verarbeite ich deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dein Anliegen zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Ich lösche die Nachrichten, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Der Versand erfolgt über deinen E-Mail-Anbieter und den E-Mail-Dienst von Englischtrainer Online (Startmail).</p>
@@ -2465,13 +2486,24 @@ button.ed-go{background:transparent;cursor:pointer}
 </section>
 
 <div id="page-pool" class="page" hidden>
+<!-- Selection bar: stays below the top menu while scrolling, so Lernfeld, Thema and filters can always be changed -->
+<div id="poolBar" role="group" aria-label="Lernfeld und Thema auswählen"><div class="wrap">
+  <label class="pb-lf"><span>Lernfeld</span><select id="pbLf"></select></label>
+  <label class="pb-tp"><span>Thema</span><select id="pbTp"></select></label>
+  <button type="button" class="pb-more" id="pbMore" aria-expanded="false" aria-controls="pbFil">Filter</button>
+  <div class="pb-fil" id="pbFil">
+    <label><span>Themenart</span><select id="pbTrack"></select></label>
+    <label><span>Richtung</span><select id="pbPath"></select></label>
+    <button type="button" id="pbQ">Suche</button>
+  </div>
+</div></div>
 <header><div class="wrap">
   <div class="top">
     <div>
       <h1>IT English <span>Themenpool</span></h1>
       <p class="disc"><b>Zweck:</b> Der Themenpool bietet dir vielfältige Zugänge zu IT-Englisch rund um die Lernfeld-Themen deiner Umschulung. Inhalt und Struktur bilden nicht exakt ab, was du in den einzelnen Lernfeldern im Unterricht lernst.</p>
       <p class="sub">Alle Lernfeld-Themen für Fachinformatiker/innen (FISI und FIAE), dazu Basismodule, Zusatzqualifikationen sowie die Kaufmann/-frau-Richtungen IT-Systemmanagement und Büromanagement, mit Keywords, Mini-Lektionen, Gesprächsfragen und Lernpfaden. Du musst nicht alles bearbeiten: Wähle die Themen, die dich interessieren. Das IT English Learning Gateway und der Themenpool sind als langfristige Lernressourcen gedacht: Alles bleibt auch nach dem Kurs online und steht dir weiterhin zur Verfügung.</p>
-      <p class="upd">Zuletzt aktualisiert: <b><time id="updTop" datetime="2026-12-24">24. Dezember 2026</time></b></p>
+      <p class="upd">Zuletzt aktualisiert: <b><time id="updTop" datetime="2026-12-27">27. Dezember 2026</time></b></p>
     </div>
   </div>
   <div class="search">
@@ -2671,7 +2703,7 @@ function btn(label, url, tip, key){
 }
 function row(t, q, showLF){
   const id = idOf(t), d = done.has(id);
-  return `<div class="row${d?' done':''}">
+  return `<div class="row${d?' done':''}" data-tid="${esc(id)}">
     <a class="vid" href="${esc(ytSearch(t.t))}" target="_blank" rel="noopener" title="YouTube-Videos zum Thema (englisch)" aria-label="YouTube-Videos suchen: ${esc(t.t)}">${YT_ICON}</a>
     ${t.g ? `<a class="gk" href="${esc(t.g)}" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz: ${esc(t.t)}">${GK_ICON}</a>` : `<span class="gk off" role="img" title="Gimkit-Quiz folgt" aria-label="Gimkit-Quiz folgt">${GK_ICON}</span>`}
     <input type="checkbox" data-id="${esc(id)}" ${d?'checked':''} aria-label="Erledigt: ${esc(t.t)}">
@@ -2748,16 +2780,59 @@ function searchView(q){
   return h;
 }
 function prompts(){ return ""; }
+/* Selection bar below the top menu */
+const poolBar = (function(){
+  const bar=$("#poolBar"), lfS=$("#pbLf"), tpS=$("#pbTp"), trS=$("#pbTrack"), paS=$("#pbPath"), more=$("#pbMore");
+  const go = el => { if(el) el.scrollIntoView({block:"start"}); };
+  const head = () => go(document.getElementById(slug(st.open)));
+  lfS.innerHTML = Object.keys(SHELF).map(k=>`<optgroup label="${esc(SHELF[k])}">${LFS.filter(l=>PATH(l)===k).map(l=>`<option value="${l}">${l}: ${esc(k!=="ZQ"&&DE[l]||META.titles[l])}</option>`).join("")}</optgroup>`).join("");
+  const copy = (sel,from) => { sel.innerHTML = [...document.querySelectorAll(from+" button")].map(b=>`<option value="${b.dataset.v}">${esc(b.textContent)}</option>`).join(""); };
+  copy(trS,"#fTrack"); copy(paS,"#fPath");
+  function sync(){
+    lfS.value=st.open; trS.value=st.track; paS.value=st.path;
+    const it=T.filter(t=>t.lf===SRC(st.open)&&passes(t,st.open));
+    tpS.innerHTML=`<option value="">${it.length} ${it.length===1?"Thema":"Themen"}: auswählen …</option>`+Object.keys(SUBS).map(s=>{ const x=it.filter(t=>t.s===s); return x.length?`<optgroup label="${SUBS[s]}">${x.map(t=>`<option value="${esc(idOf(t))}">${t.n}. ${esc(t.t)}</option>`).join("")}</optgroup>`:""; }).join("");
+    tpS.disabled=!it.length;
+  }
+  lfS.addEventListener("change",()=>{ const lf=lfS.value; history.replaceState(null,"","#"+slug(lf)); openLF(lf,true); });
+  tpS.addEventListener("change",()=>{ const id=tpS.value; if(!id) return;
+    if(st.q){ st.q=""; $("#q").value=""; render(); tpS.value=id; }
+    document.querySelectorAll("#app .pb-hit").forEach(x=>x.classList.remove("pb-hit"));
+    const el=[...document.querySelectorAll("#app .row")].find(x=>x.dataset.tid===id); if(el){ el.classList.add("pb-hit"); go(el); } });
+  const press = (from,v) => { const b=document.querySelector(from+' button[data-v="'+v+'"]'); if(b) b.click(); };
+  const res = () => st.q.trim() ? go(document.querySelector("#app h2.sec:not(#lernfelder)")) : head();
+  trS.addEventListener("change",()=>{ press("#fTrack",trS.value); res(); });
+  paS.addEventListener("change",()=>{ press("#fPath",paS.value); st.q.trim() ? res() : go(document.getElementById("lernfelder")); });
+  $("#pbQ").addEventListener("click",()=>{ const q=$("#q"); q.scrollIntoView({block:"center"}); q.focus({preventScroll:true}); q.select(); });
+  more.addEventListener("click",()=>{ more.setAttribute("aria-expanded",bar.classList.toggle("more")); });
+  const nav=document.querySelector("nav.site"), hdr=document.querySelector("#page-pool>header"), root=document.documentElement;
+  function measure(){
+    if(!bar.offsetParent) return;
+    const n=nav&&getComputedStyle(nav).position==="sticky"?nav.offsetHeight:0;
+    root.style.setProperty("--pb-nav",n+"px"); root.style.setProperty("--pb-h",bar.offsetHeight+"px");
+    bar.classList.toggle("stuck",hdr.getBoundingClientRect().bottom<=n+1);
+  }
+  window.addEventListener("scroll",measure,{passive:true}); window.addEventListener("resize",measure); window.addEventListener("hashchange",()=>setTimeout(measure,0));
+  if(window.ResizeObserver){ const ro=new ResizeObserver(measure); ro.observe(bar); if(nav) ro.observe(nav); }
+  measure();
+  return {sync};
+})();
 function render(){
   let h = tiles();
   if(st.q.trim()) h += searchView(st.q);
   else { h += `<div class="path">${PATH(st.open)==="FIAE"?"Drittes Jahr · FIAE":PATH(st.open)==="FISI"?"Drittes Jahr · FISI":GL[PATH(st.open)]?GL[PATH(st.open)]:"Lernfeld"}</div>` + lfView(st.open); }
   h += prompts();
   $("#app").innerHTML = h;
+  poolBar.sync();
+}
+/* A chosen Lernfeld must always show its topics: filters that would hide it are switched to fitting ones. */
+function showable(lf){
+  if(!visibleLF(lf)){ const p=PATH(lf); st.path = ["ITSM","BUERO","ZQ"].includes(p) ? p : "all"; syncSeg("#fPath",st.path); }
+  if(st.track!=="all" && !T.some(t=>t.lf===SRC(lf)&&t.s===st.track)){ st.track="all"; syncSeg("#fTrack","all"); }
 }
 function openLF(lf, scroll){
   if(!LFS.includes(lf)) return;
-  if(!visibleLF(lf)){ st.path="all"; syncSeg("#fPath","all"); }
+  showable(lf);
   st.open = lf; st.q = ""; $("#q").value = ""; render();
   if(scroll){ const el = document.getElementById(slug(lf)); if(el) el.scrollIntoView({block:"start"}); }
 }
@@ -2830,7 +2905,7 @@ window.addEventListener("hashchange", ()=>{ const h=location.hash.slice(1); if(h
 Promise.resolve(DATA).then(d=>{
   T = d; foot();
   const h = location.hash.slice(1), lf = LFS.find(x=>slug(x)===h);
-  if(lf) st.open = lf;
+  if(lf){ showable(lf); st.open = lf; }
   render();
   if(lf) setTimeout(()=>{const el=document.getElementById(slug(lf)); if(el) el.scrollIntoView();},50);
 }).catch(()=>{ $("#app").innerHTML = '<div class="list"><div class="empty">Die Themenliste konnte nicht geladen werden. Bitte lade die Seite neu.</div></div>'; });

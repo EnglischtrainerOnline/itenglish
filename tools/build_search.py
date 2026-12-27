@@ -54,6 +54,8 @@ Gaming-Prompts|gateway/#gaming|KI-Prompts zu Spielen|games ki ai
 Computergeschichte-Prompts|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte
 Quiz Zone|gateway/#quizzone|Alle Quizspiele|quiz game show
 Tech Arcade|tech-arcade/|Lernspiele mit IT-Vokabeln|games spiele game zone
+Tech Term Cards|tech-term-cards/|Kartenspiel mit IT-Vokabeln für 2 bis 8 Personen|spiel game cards karten uno memory multiplayer online
+Stapelspeicher|tech-arcade/#stapel|Fallende Blöcke stapeln und IT-Begriffe lösen|spiel game tetris blocks blöcke abkürzungen acronyms
 Tech Term Maze|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth
 Tech Term Hoops|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball
 Chill Zone|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner
