@@ -125,6 +125,9 @@ for n in names:
     if (ROOT/f"gateway/dialoge/{n}.ink").exists(): h.update((n+"\n"+rd(f"gateway/dialoge/{n}.ink").replace("\r", "")).encode())
 if h.hexdigest() != d["src"] or set(names) != {f.stem for f in (ROOT/"gateway/dialoge").glob("*.ink")}: bad("Dialogues out of date", "run node tools/build_dialogs.mjs (see the top of that file)")
 
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_dialog_topics.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Topic dialogues out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_dialog_topics.py")
+
 # 8 Browser
 def browser():
     from playwright.sync_api import sync_playwright
