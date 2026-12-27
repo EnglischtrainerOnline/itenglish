@@ -1,5 +1,5 @@
 /* Texte holen und aufbereiten, gemeinsam für Text-Vorleser und Lesetrainer (window.GWText).
-   file(File) und link(Adresse) liefern ein Promise {t: Titel, x: Text}; Fehler mit e.nice haben eine Meldung für die Nutzer.
+   file(File) und link(Adresse) liefern ein Promise {t: Titel, x: Text, bei link auch u: Adresse}; Fehler mit e.nice haben eine Meldung für die Nutzer.
    Links: Wikipedia über die eigene Schnittstelle, Google Docs als Textexport, alle anderen Seiten über Jina Reader (r.jina.ai). */
 (function(){
 "use strict";
@@ -58,6 +58,6 @@ function link(v){ var u; v=v.trim(); if(v&&!/^[a-z][a-z0-9+.-]*:/i.test(v)) v="h
   try{ u=new URL(v); if(!/^https?:$/.test(u.protocol)||!/\.[a-z]{2,}$/i.test(u.hostname)||u.username||u.password) throw 0; }catch(e){ return Promise.reject(err("Das ist kein gültiger Link. Er beginnt mit https://")); }
   if(/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname)) return Promise.reject(err("Videos lassen sich hier nicht öffnen. Kopiere das Transkript bei YouTube und nutze „Einfügen“."));
   if(/^(drive\.google\.com|.*\.sharepoint\.com|onedrive\.live\.com|1drv\.ms)$/.test(u.hostname)) return Promise.reject(err("Dateien aus einem Cloud-Speicher gehen nicht als Link. Lade die Datei herunter und nutze „Hochladen“."));
-  u.hash=""; return (wiki(u)||gdoc(u)||web(u)).catch(function(e){ throw e&&e.nice?e:err("Der Text konnte nicht geholt werden. Prüfe deine Internetverbindung."+HELP); }); }
+  u.hash=""; return (wiki(u)||gdoc(u)||web(u)).then(function(r){ r.u=u.href; return r; }).catch(function(e){ throw e&&e.nice?e:err("Der Text konnte nicht geholt werden. Prüfe deine Internetverbindung."+HELP); }); }
 window.GWText={tidy:tidy,plain:plain,paras:paras,sents:sents,words:words,langOf:langOf,clear:clear,titleOf:titleOf,file:file,link:link};
 })();
