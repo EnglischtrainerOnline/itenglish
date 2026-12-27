@@ -5,7 +5,7 @@
    Zusätzliche Prüfungsfragen: exam-pool.json, Form {"version":1,"sets":[{"id":"ap1-2025","name":"…","profiles":["ap1"],"q":[{"q":"…","o":["…","…","…","…"],"a":0,"e":"…"}]}]}.
    Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden.
    Drei Wege: Prüfungssimulation (Zeitlimit, Auswertung mit IHK-Notenschlüssel; S.strict=1: Rückmeldung erst am Ende), Training (sofortige Rückmeldung), Fehlertraining.
-   Speicher: pxProg1 (Stand je Frage [richtig, falsch], letzte Prüfungen, gemeldete Fragen), pxRun1 (offene Prüfung), pxSet1 (Auswahl). */
+   Speicher: pxProg1 (Stand je Frage [richtig, falsch], letzte Prüfungen, gemeldete Fragen, d = Wiederholungstermine), pxRun1 (offene Prüfung), pxSet1 (Auswahl). */
 var ROOT_ID="xExam", ROUTE="pruefung", SET_KEY="pxSet1", PROG_KEY="pxProg1", RUN_KEY="pxRun1";
 var PROFILES=[
   {id:"all",short:"Alle Lernfelder",name:"Alle Lernfelder im Themenpool",all:true},
@@ -20,7 +20,8 @@ var LENS=[[20,30],[40,60],[60,90]];           /* Fragen, Minuten */
 var GRADES=[[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
 var MAX_EXAM=12, MAX_TRAIN=6, MAX_WEAK=10;   /* so viele Lernfeld-Dateien werden pro Runde höchstens geladen */
 var S={v:2,prof:"all",own:[],scope:"core",len:40,strict:0,tn:10,lf:"",top:""};
-var P={v:1,q:{},ex:[],fl:[],n:0};
+var P={v:1,q:{},d:{},ex:[],fl:[],n:0};
+var GAPS=[0,1,3,7,21], DUE_N=20;         /* Abstand in Tagen je Stufe 1 bis 4 (Stufe 5 = fertig); Fragen pro Wiederholungsrunde */
 var IDX=null, LFS=[], LF={}, CACHE={}, PEND={}, EXTRA=[];
 var root=null, built=false, loading=false, el={}, R=null, LAST=null, isFull=false, tmr=0, sofa=null, SQ=null, busy=false, CX=null;
 var LETTERS=["A","B","C","D"];
@@ -63,7 +64,43 @@ function state(tk,qi){ var r=st(tk,qi); if(!r) return 0; return r[0]>r[1]?2:1; }
 function record(ref,ok){
   var o=P.q[ref.tk]||(P.q[ref.tk]={}), r=o[ref.qi]||(o[ref.qi]=[0,0]);
   if(ok) r[0]++; else r[1]++;
-  P.n++;
+  P.n++; plan(ref,ok);
+}
+/* ---------- Wiederholungstermine ----------
+   P.d[Thema][Frage] = Tag der letzten Planung * 10 + Stufe. Eine einzige Zahl in einem eigenen Feld: Beim Laden eines Codes gewinnt so der neuere Stand (progress.js, "max").
+   Falsch -> Stufe 1 (morgen). Zum ersten Mal richtig -> Stufe 2 (3 Tage). Am Termin richtig -> eine Stufe weiter (7, dann 21 Tage, dann fertig). Vor dem Termin richtig -> Termin bleibt. */
+function today(){ var d=new Date(); return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5); }
+function planOf(tk,qi){ var o=P.d[tk]; return o&&o[qi]||0; }
+function dueDay(x){ var l=x%10; return l>=GAPS.length?Infinity:Math.floor(x/10)+GAPS[l]; }
+/* fällig am … ; ältere Einträge ohne Termin: offene Fragen sofort, sichere gar nicht */
+function dueOf(tk,qi){ var x=planOf(tk,qi); return x?dueDay(x):state(tk,qi)===1?0:Infinity; }
+function plan(ref,ok){
+  var o=P.d[ref.tk]||(P.d[ref.tk]={}), x=o[ref.qi]||0, t=today(), r=st(ref.tk,ref.qi);
+  if(!ok) o[ref.qi]=t*10+1;
+  else if(!x) o[ref.qi]=t*10+(r&&r[1]>0?1:2);
+  else if(dueDay(x)<=t) o[ref.qi]=t*10+Math.min(GAPS.length,x%10+1);
+}
+function inDays(n){ return n<=0?"heute":n===1?"morgen":"in "+n+" Tagen"; }
+function nextText(ref){ var d=dueOf(ref.tk,ref.qi); return d===Infinity?"Diese Frage sitzt. Sie kommt nicht mehr automatisch zur Wiederholung.":"Diese Frage kommt "+inDays(d-today())+" wieder."; }
+/* alle Lernfelder, unabhängig von der Auswahl: fällige Fragen (älteste zuerst) und der nächste Termin */
+function dueList(){
+  var t=today(), list=[], next=Infinity, nn=0;
+  LFS.forEach(function(l){ l.topics.forEach(function(tp,ti){ var tk=tkey(l.id,tp), o=P.q[tk]; if(!o) return;
+    Object.keys(o).forEach(function(k){ if(+k>=tp.all) return; var d=dueOf(tk,k); if(d<=t) list.push({lf:l.id,ti:ti,qi:+k,d:d,r:Math.random()}); else if(d<next){ next=d; nn=1; } else if(d===next&&d!==Infinity) nn++; }); }); });
+  list.sort(function(a,b){ return a.d-b.d||a.r-b.r; });
+  return {list:list,next:next,nn:nn};
+}
+function startDue(){
+  if(busy) return; var pick=[], lfs=[];
+  dueList().list.some(function(x){ if(lfs.indexOf(x.lf)<0){ if(lfs.length>=MAX_WEAK) return false; lfs.push(x.lf); } pick.push(x); return pick.length>=DUE_N; });
+  if(!pick.length){ paintStart(); return; }
+  startTraining("due",pick,lfs);
+}
+function dueHtml(){
+  var u=dueList(), n=u.list.length;
+  if(n) return '<div class="px-due"><p><b>Heute fällig: '+nf(n)+(n===1?" Frage":" Fragen")+'</b>Kurz wiederholen, damit du sie behältst. Eine Runde hat höchstens '+DUE_N+' Fragen.</p><button type="button" class="px-btn px-go" data-act="due">Jetzt wiederholen</button></div>';
+  if(u.next<Infinity) return '<div class="px-due px-dueok"><p><b>Heute ist nichts mehr fällig.</b>Nächste Wiederholung: '+inDays(u.next-today())+', '+nf(u.nn)+(u.nn===1?" Frage":" Fragen")+'.</p></div>';
+  return "";
 }
 function saveProg(){ save(PROG_KEY,P); }
 /* Zahlen je Lernfeld, ohne die Fragendateien zu laden */
@@ -178,6 +215,8 @@ var CSS=""
 /* Start */
 +X+".px-resume{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 14px;margin:0 0 16px;border-radius:12px;border:2px solid var(--px-gold);background:rgba(255,209,102,.07)}"
 +X+".px-resume p{margin:0;flex:1 1 240px;font-size:15px}"
++X+".px-due{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 16px;margin:0 0 16px;border-radius:4px;border:2px solid var(--accent);background:var(--bg)}"
++X+".px-due p{margin:0;flex:1 1 280px;font-size:15px;color:var(--muted)}"+X+".px-due p b{display:block;font:600 18px/1.35 var(--display);color:var(--text)}"+X+".px-due.px-dueok{border-width:1px;border-color:var(--line)}"+X+".px-due.px-dueok p b{font-size:16px}"
 +X+".px-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}"
 +X+".px-mode{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-width:0}"
 +X+".px-mode.px-first{border-color:var(--accent);box-shadow:0 0 26px rgba(0,178,202,.12)}"
@@ -216,7 +255,7 @@ var CSS=""
 +X+".px-fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--ok);font-size:15.5px}"
 +X+".px-fb.px-bad{border-left-color:var(--px-bad)}"
 +X+".px-fb b.px-v{color:var(--ok)}"+X+".px-fb.px-bad b.px-v{color:var(--px-bad)}"
-+X+".px-fb p{margin:4px 0 0}"
++X+".px-fb p{margin:4px 0 0}"+X+".px-fb p.px-next{margin-top:8px;font-size:14.5px;color:var(--muted)}"
 +X+".px-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}"
 +X+".px-nav .px-sp{flex:1 1 auto}"
 +X+".px-keys{margin:12px 0 0;font-size:12.5px;color:var(--muted)}"
@@ -307,6 +346,7 @@ function paintStart(){
   var h='';
   if(run){ var done=run.ans.filter(function(x){ return x!=null&&x>=0; }).length;
     h+='<div class="px-resume"><p><b>Offene Prüfung:</b> '+esc(run.name)+', '+done+' von '+run.it.length+' Fragen beantwortet, noch '+mmss(run.left)+' Minuten.</p><button type="button" class="px-btn px-go" data-act="resume">Prüfung fortsetzen</button><button type="button" class="px-btn" data-act="dropRun">Verwerfen</button></div>'; }
+  h+=dueHtml();
   h+='<div class="px-row"><div class="px-f"><label class="px-lab" for="pxProf">Auf welche Prüfung bereitest du dich vor?</label><select class="px-sel px-main" id="pxProf">'+profOptions()+'</select></div>'
    +'<div class="px-f"><span class="px-lab">Themen</span>'+seg("scope",[["core","Kernthemen"],["all","Alle Themen"]])+'</div></div>';
   if(S.prof==="own") h+=ownHtml();
@@ -446,14 +486,15 @@ function paintResult(){
 }
 
 /* ---------- Training ---------- */
-function startTraining(kind,refs){
-  if(busy) return; var lfs=kind==="refs"?[]:selLfs(); if(kind!=="refs"&&!lfs.length) return;
-  if(kind==="weak") lfs=pickLfs(lfs,MAX_WEAK,true,true); else if(kind!=="refs") lfs=pickLfs(lfs,MAX_TRAIN,true);
+function startTraining(kind,refs,need){
+  if(busy) return; var given=kind==="refs"||kind==="due", lfs=given?(need||[]):selLfs(); if(!given&&!lfs.length) return;
+  if(kind==="weak") lfs=pickLfs(lfs,MAX_WEAK,true,true); else if(!given) lfs=pickLfs(lfs,MAX_TRAIN,true);
   if(kind==="weak"&&!lfs.length){ paintStart(); return; }
   busy=true; loadingView();
   loadAll(lfs).then(function(){
     busy=false; if(!onPage()) return;
-    var items=kind==="refs"?shuffle(refs).map(function(r){ return item(r); }):buildTraining(lfs,kind==="weak"?20:S.tn,kind==="weak");
+    if(kind==="due") refs=refs.map(function(x){ return ref(x.lf,x.ti,x.qi); }).filter(Boolean);
+    var items=given?shuffle(refs).map(function(r){ return item(r); }):buildTraining(lfs,kind==="weak"?20:S.tn,kind==="weak");
     if(!items.length){ paintStart(); return; }
     R={mode:"train",kind:kind,items:items,i:0,ok:0,chosen:-1,answered:false,flagged:false};
     el.arena.classList.add("px-train"); paintTrain(); toTop();
@@ -461,13 +502,13 @@ function startTraining(kind,refs){
 }
 function paintTrain(){
   var it=R.items[R.i], n=R.items.length, q=it.ref.q, good=R.chosen===q.a;
-  var title=R.kind==="weak"?"Fehlertraining":R.kind==="refs"?"Fehler aus der Prüfung":"Training";
+  var title=R.kind==="weak"?"Fehlertraining":R.kind==="refs"?"Fehler aus der Prüfung":R.kind==="due"?"Wiederholung":"Training";
   var h='<div class="px-top"><span class="px-badge px-tag">'+title+'</span><span class="px-badge">Frage '+(R.i+1)+' von '+n+'</span><span class="px-badge">'+esc(it.ref.lf.replace(/^X-/,""))+' · '+esc(it.ref.topic)+'</span>'
    +'<div class="px-tools">'+fullBtn()+'<button type="button" class="px-btn" data-act="home">Beenden</button></div></div>'
    +'<div class="px-bar" aria-hidden="true"><i style="width:'+((R.i+(R.answered?1:0))/n*100)+'%"></i></div>'
    +'<div class="px-q'+(R.answered?(good?" px-good":" px-bad"):"")+'"><p class="px-qt">'+esc(q.q)+'</p>'+optsHtml(it,R.chosen,R.answered)+'</div>';
   if(R.answered){
-    h+='<div class="px-fb'+(good?"":" px-bad")+'" role="status"><b class="px-v">'+(good?"Richtig!":"Leider falsch.")+'</b> '+(good?"":'Richtig ist: <b>'+esc(q.o[q.a])+'</b>')+(q.e?'<p>'+esc(q.e)+'</p>':'')+'</div>'
+    h+='<div class="px-fb'+(good?"":" px-bad")+'" role="status"><b class="px-v">'+(good?"Richtig!":"Leider falsch.")+'</b> '+(good?"":'Richtig ist: <b>'+esc(q.o[q.a])+'</b>')+(q.e?'<p>'+esc(q.e)+'</p>':'')+'<p class="px-next">'+nextText(it.ref)+'</p></div>'
      +'<div class="px-nav"><button type="button" class="px-link" data-act="report"'+(R.flagged?" disabled":"")+'>'+(R.flagged?"Danke, die Frage ist gemeldet.":"Diese Frage ist unklar oder falsch")+'</button><span class="px-sp"></span><button type="button" class="px-btn px-go" data-act="tnext">'+(R.i<n-1?"Weiter →":"Runde beenden")+'</button></div>'
      +'<div id="pxInfo"></div>';
   } else h+='<p class="px-keys">Tasten: <kbd>A</kbd> bis <kbd>D</kbd> oder <kbd>1</kbd> bis <kbd>4</kbd> antworten, <kbd>Enter</kbd> weiter.</p>';
@@ -483,10 +524,10 @@ function answerTrain(oi){
 function nextTrain(){
   if(!R||!R.answered) return;
   if(R.i<R.items.length-1){ R.i++; R.chosen=-1; R.answered=false; R.flagged=false; paintTrain(); return; }
-  var n=R.items.length, ok=R.ok, kind=R.kind, weak=weakCount(selLfs()); room("done",{ok:ok,n:n,title:kind==="weak"?"Fehlertraining":"Training"}); R=null; el.arena.classList.remove("px-train");
+  var n=R.items.length, ok=R.ok, kind=R.kind, weak=weakCount(selLfs()), due=dueList().list.length; room("done",{ok:ok,n:n,title:kind==="weak"?"Fehlertraining":kind==="due"?"Wiederholung":"Training"}); R=null; el.arena.classList.remove("px-train");
   el.stage.innerHTML='<div class="px-top"><span class="px-badge px-tag">Runde beendet</span><div class="px-tools">'+fullBtn()+'</div></div>'
-   +'<div class="px-score'+(ok/n>=0.5?"":" px-fail")+'" style="max-width:420px;margin:10px auto"><span class="px-pct">'+ok+' / '+n+'</span><span class="px-gr">'+(ok===n?"Alles richtig!":ok/n>=0.8?"Sehr stark!":ok/n>=0.5?"Gut gemacht!":"Dranbleiben, das wird.")+'</span><small>'+(weak?nf(weak)+" Fragen in dieser Auswahl sind noch offen.":"In dieser Auswahl ist keine Frage mehr offen.")+'</small></div>'
-   +'<div class="px-nav" style="justify-content:center"><button type="button" class="px-btn px-go" data-act="'+(kind==="weak"&&weak?"weak":"train")+'">Noch eine Runde</button>'+(weak&&kind!=="weak"?'<button type="button" class="px-btn" data-act="weak">Meine Fehler üben</button>':'')+'<button type="button" class="px-btn" data-act="home">Zur Übersicht</button></div>';
+   +'<div class="px-score'+(ok/n>=0.5?"":" px-fail")+'" style="max-width:420px;margin:10px auto"><span class="px-pct">'+ok+' / '+n+'</span><span class="px-gr">'+(ok===n?"Alles richtig!":ok/n>=0.8?"Sehr stark!":ok/n>=0.5?"Gut gemacht!":"Dranbleiben, das wird.")+'</span><small>'+(kind==="due"?(due?nf(due)+(due===1?" Frage ist":" Fragen sind")+" heute noch fällig.":"Für heute hast du alles wiederholt."):weak?nf(weak)+" Fragen in dieser Auswahl sind noch offen.":"In dieser Auswahl ist keine Frage mehr offen.")+'</small></div>'
+   +'<div class="px-nav" style="justify-content:center"><button type="button" class="px-btn px-go" data-act="'+(kind==="due"&&due?"due":kind==="weak"&&weak?"weak":"train")+'">'+(kind==="due"?(due?"Weiter wiederholen":"Neue Fragen trainieren"):"Noch eine Runde")+'</button>'+(weak&&kind!=="weak"&&kind!=="due"?'<button type="button" class="px-btn" data-act="weak">Meine Fehler üben</button>':'')+'<button type="button" class="px-btn" data-act="home">Zur Übersicht</button></div>';
   paintIbox(); paintReady();
 }
 
@@ -606,6 +647,7 @@ function onClick(e){
   else if(a==="dropRun"){ drop(RUN_KEY); paintStart(); }
   else if(a==="train") startTraining("train");
   else if(a==="weak") startTraining("weak");
+  else if(a==="due") startDue();
   else if(a==="trainWrong"&&LAST) startTraining("refs",LAST.wrong);
   else if(a==="sofa") sofaStart();
   else if(a==="home"){ if(CX) CX.leave(); if(R&&R.mode==="exam") saveRun(); LAST=null; paintStart(); toTop(); }
@@ -671,6 +713,7 @@ function build(){
   +'<li><b>Fallprüfung:</b> Ein zusammenhängender Fall mit offenen Aufgaben, 90 Minuten und 100 Punkten. Texte bewertest du selbst mit Musterlösung und Punkteplan, Rechen- und Auswahlaufgaben prüft der Trainer. Die Note ist deshalb ein Richtwert. Jede Aufgabe gibt es auch einzeln, ohne Zeitlimit und mit Tipps. Bei deinen Texten kannst du das Englisch nach der Abgabe bei Duck.ai prüfen lassen.</li>'
   +'<li><b>Zeit:</b> Pro Frage stehen 90 Sekunden zur Verfügung. Die lange Variante dauert 90 Minuten, so lange wie eine schriftliche IHK-Prüfung in den IT-Berufen.</li>'
   +'<li><b>Sicher oder offen:</b> Eine Frage gilt als sicher, wenn du sie öfter richtig als falsch beantwortet hast. Nach einem Fehler brauchst du also zwei richtige Antworten.</li>'
+  +'<li><b>Heute fällig:</b> Beantwortete Fragen kommen in wachsenden Abständen wieder. Nach einem Fehler schon am nächsten Tag, danach nach 3, 7 und 21 Tagen, wenn du richtig antwortest. Das gilt für alle Fragen aus Training und Prüfungssimulation.</li>'
   +'<li><b>Alle Lernfelder:</b> Jede Übungsart gibt es für alle Lernfelder im Themenpool: gemeinsam (Auswahl „Alle Lernfelder im Themenpool“), als Prüfungsprofil oder einzeln.</li>'
   +'<li><b>Mehr üben:</b> Einzelne Themen als Test oder Arbeitsblatt findest du im <a href="#tests">Test-Generator</a>, Fachbegriffe im <a href="#lexicon">Vokabeltrainer</a>.</li></ul>'
   +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p></div>';
@@ -720,6 +763,8 @@ function init(){
       if(p.q&&typeof p.q==="object") Object.keys(p.q).forEach(function(tk){ var o=p.q[tk]; if(!o||typeof o!=="object") return; var c={};
         Object.keys(o).forEach(function(k){ var a=o[k]; if(/^\d{1,3}$/.test(k)&&Array.isArray(a)&&((+a[0]||0)+(+a[1]||0))>0) c[k]=[+a[0]||0,+a[1]||0]; });
         if(Object.keys(c).length) P.q[tk]=c; });
+      if(p.d&&typeof p.d==="object") Object.keys(p.d).forEach(function(tk){ var o=p.d[tk]; if(!o||typeof o!=="object") return; var c={}, mx=(today()+1)*10+9;
+        Object.keys(o).forEach(function(k){ var x=+o[k]; if(/^\d{1,3}$/.test(k)&&x>0&&x<=mx&&x%1===0&&x%10>0&&x%10<=GAPS.length) c[k]=x; }); if(Object.keys(c).length) P.d[tk]=c; });
       if(Array.isArray(p.ex)) P.ex=p.ex.filter(function(e){ return Array.isArray(e)&&e.length>=4&&+e[2]>0; }).slice(-30);
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
