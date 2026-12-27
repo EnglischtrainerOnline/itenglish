@@ -6,7 +6,9 @@
    Aufgabenarten: text (offen; rub = Kriterien mit Punkten), num (f = Felder; a = richtige Werte, tol = Toleranz, txt = Texteingabe), sel (o = Auswahl, f[].a = Index).
    Ablauf: work (bearbeiten) -> mark (mit Musterlösung selbst bewerten; num und sel sind vorbewertet) -> done (Ergebnis).
    Einzeln üben (R.pr=1): dieselben Aufgaben ohne Uhr, mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
-   Speicher: pxCase1 = ein Fall mit Antworten, Punkten und Restzeit, pxCase2 = einzeln geübte Aufgaben. */
+   Mehrere Fälle: Auswahl auf der Startseite (cur), sobald die Liste mehr als einen Fall hat.
+   Speicher: pxCase1 = Prüfung mit Antworten, Punkten und Restzeit, pxCase2 = einzeln geübte Aufgaben. Oben steht der zuletzt benutzte Fall,
+   die anderen Fälle liegen im Feld o = {Fall-ID: Stand}. So bleibt jeder Fall erhalten, und progress.js braucht keine neuen Schlüssel. */
 var KEY="pxCase1", KEY2="pxCase2", X="#xExam ";
 var CSS=""
 +X+".px-case{grid-column:1/-1}"+X+".px-case .px-btn{width:auto}"+X+".px-case .fp-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}"
@@ -19,7 +21,7 @@ var CSS=""
 +X+".fp-intro{margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font-size:16px}"+X+".fp-intro p{margin:0 0 8px}"+X+".fp-intro p:last-child{margin:0}"
 +X+".fp-intro summary{cursor:pointer;font-weight:600}"+X+".fp-intro[open] summary{margin-bottom:8px}"
 +X+".fp-item{padding:18px 0;border-top:1px solid #A9ABA1}"
-+X+".fp-q{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 8px;margin:0 0 12px;font:500 17px/1.5 var(--body);color:var(--text)}"+X+".fp-q>b{font-family:var(--display)}"+X+".fp-q>i{font:500 14px/1.8 var(--body);color:var(--muted);white-space:nowrap}"
++X+".fp-q{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 8px;margin:0 0 12px;font:500 17px/1.5 var(--body);color:var(--text)}"+X+".fp-q>b{font-family:var(--display)}"+X+".fp-q>div,"+X+".fp-sol,"+X+".fp-tip p{overflow-wrap:anywhere}"+X+".fp-q>i{font:500 14px/1.8 var(--body);color:var(--muted);white-space:nowrap}"
 +X+".fp-body{margin-left:42px}"
 +X+".fp-scroll{overflow-x:auto;margin:0 0 12px}"
 +X+".fp-t{border-collapse:collapse;font-size:15.5px;min-width:min(100%,420px);background:var(--bg)}"+X+".fp-t th,"+X+".fp-t td{border:1px solid #A9ABA1;padding:6px 12px;text-align:left;vertical-align:top}"+X+".fp-t th{background:var(--surface2);font-weight:600}"
@@ -40,20 +42,31 @@ var CSS=""
 +X+".fp-msg{margin:12px 0 0;font-size:15.5px;color:#B3261E}"+X+".fp-msg:empty{display:none}"
 +X+".fp-terms{columns:2;column-gap:32px;margin:0;padding:0;list-style:none;font-size:16px}"+X+".fp-terms li{break-inside:avoid;padding:4px 0}"
 +X+".fp-solo{border-top:1px solid #A9ABA1;margin-top:6px;padding-top:14px}"+X+".fp-solo h3{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-solo .fp-tabs{margin:12px 0 0}"+X+".fp-solo .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-solo .fp-tab span{font:500 14.5px/1.35 var(--body)}"+X+".fp-solo .fp-tab small{margin-top:auto}"
++X+".fp-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:0 0 14px;padding:0;border:0}"+X+".fp-cases legend{padding:0;margin:0 0 8px;font:600 17px var(--display);color:var(--text)}"+X+".fp-cases .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-cases .fp-tab span{font:500 15.5px/1.35 var(--body)}"+X+".fp-cases .fp-tab small{margin-top:auto}"+X+".fp-tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"+X+".fp-tab[aria-pressed=true] small{color:#fff}"
 +X+".fp-tip{margin-top:10px}"+X+".fp-tip p{margin:0 0 8px;padding:9px 14px;background:#FFF6CF;border-radius:2px;font-size:16px}"
 +X+".fp-duck{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}"+X+".fp-duck small{font-size:14px;color:var(--muted)}"
 +"@media (max-width:640px){"+X+".fp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}"+X+".fp-body{margin-left:0}"+X+".fp-q{grid-template-columns:28px minmax(0,1fr)}"+X+".fp-q>i{grid-column:2}"+X+".fp-f,"+X+".fp-c{grid-template-columns:1fr}"+X+".fp-terms{columns:1}}";
 
 function create(api){
-  var LIST=[], DATA={}, C=null, R=null, tmr=0, ask=false, dropAsk=false, msg="", busy=false, saveT=0;
+  var LIST=[], DATA={}, cur="", C=null, R=null, tmr=0, ask=false, dropAsk=false, msg="", busy=false, saveT=0;
   var esc=api.esc, stage=api.stage;
   if(!document.getElementById("fpCss")){ var st=document.createElement("style"); st.id="fpCss"; st.textContent=CSS; document.head.appendChild(st); }
 
   /* ---------- Speicher ---------- */
-  function read(k){ try{ var r=JSON.parse(localStorage.getItem(k||KEY)||"null"); return r&&r.v===1&&r.a&&typeof r.a==="object"&&r.m&&typeof r.m==="object"&&/^(work|mark|done)$/.test(r.ph)&&LIST.some(function(c){ return c.id===r.id; })?r:null; }catch(e){ return null; } }
-  function save(){ clearTimeout(saveT); saveT=0; if(!R) return; R.ts=Date.now(); try{ localStorage.setItem(R.pr?KEY2:KEY,JSON.stringify(R)); }catch(e){} }
+  function raw(k){ try{ var r=JSON.parse(localStorage.getItem(k)||"null"); return r&&r.v===1&&typeof r.id==="string"?r:null; }catch(e){ return null; } }
+  function others(r){ return r&&r.o&&typeof r.o==="object"&&!Array.isArray(r.o)?r.o:{}; }
+  function valid(r){ return !!(r&&r.v===1&&r.a&&typeof r.a==="object"&&r.m&&typeof r.m==="object"&&/^(work|mark|done)$/.test(r.ph)&&LIST.some(function(c){ return c.id===r.id; })); }
+  function read(k,id){ var r=raw(k); if(!r) return null; if(r.id!==id) r=others(r)[id]; if(!valid(r)||r.id!==id) return null; delete r.o; return r; }
+  function save(){ clearTimeout(saveT); saveT=0; if(!R) return; R.ts=Date.now(); var k=R.pr?KEY2:KEY, old=raw(k), o={}, x;
+    if(old){ for(x in others(old)) o[x]=old.o[x]; if(old.id!==R.id){ delete old.o; o[old.id]=old; } } delete o[R.id];
+    if(Object.keys(o).length) R.o=o; else delete R.o; try{ localStorage.setItem(k,JSON.stringify(R)); }catch(e){} delete R.o; }
   function soon(){ if(!saveT) saveT=setTimeout(save,700); }
-  function drop(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+  function drop(id){ var r=raw(KEY); if(!r) return; var o=others(r), n;
+    if(r.id===id){ n=Object.keys(o).sort(function(a,b){ return (o[b].ts||0)-(o[a].ts||0); })[0]; if(n){ r=o[n]; delete o[n]; r.ts=Date.now(); } else r=null; } else delete o[id];
+    try{ if(r){ if(Object.keys(o).length) r.o=o; else delete r.o; localStorage.setItem(KEY,JSON.stringify(r)); } else localStorage.removeItem(KEY); }catch(e){} }
+  function info(id){ return LIST.filter(function(c){ return c.id===id; })[0]||LIST[0]; }
+  /* beim ersten Zeigen: der zuletzt benutzte Fall, sonst der erste */
+  function pick(){ if(LIST.some(function(c){ return c.id===cur; })) return; var t=[raw(KEY),raw(KEY2)].filter(valid).sort(function(a,b){ return (b.ts||0)-(a.ts||0); })[0]; cur=t?t.id:LIST[0].id; }
 
   /* ---------- Texte: Englisch, darunter auf Wunsch Deutsch ---------- */
   function en(t){ return Array.isArray(t)?t[0]:t; }
@@ -68,7 +81,7 @@ function create(api){
   /* ---------- Antworten prüfen ---------- */
   /* 1.234,50 und 1,234.50 sind beide richtig; bei „1.234“ gelten beide Lesarten */
   function numbers(s){
-    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%)$/i,"").replace(/,-+$/,"");
+    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
     if(!/^[-+]?\d[\d.,]*$/.test(s)) return [];
     var d=s.lastIndexOf("."), c=s.lastIndexOf(","), out=[];
     if(d>=0&&c>=0){ var dec=d>c?".":",", th=d>c?",":"."; if(s.split(dec).length>2) return []; out.push(parseFloat(s.split(th).join("").replace(dec,"."))); }
@@ -79,7 +92,7 @@ function create(api){
   function right(i,f,v){
     if(v==null||v==="") return false;
     if(i.type==="sel") return +v===f.a;
-    if(f.txt){ var s=String(v).toLowerCase().replace(/\s+/g,""); return f.a.some(function(a){ return a===s; }); }
+    if(f.txt){ var s=String(v).toLowerCase().replace(/\s+/g,""); return f.a.some(function(a){ return a.toLowerCase()===s; }); }
     return numbers(v).some(function(n){ return f.a.some(function(a){ return Math.abs(n-a)<=(f.tol||0)+1e-9; }); });
   }
   function filled(i){ var a=R.a[i.id]; return i.type==="text"?!!String(a||"").trim():(Array.isArray(a)&&a.some(function(x){ return String(x==null?"":x).trim()!==""; })); }
@@ -94,16 +107,23 @@ function create(api){
   function openMarks(k){ var n=0; C.tasks[k].items.forEach(function(i){ (R.m[i.id]||[]).forEach(function(x){ if(x==null) n++; }); }); return n; }
 
   /* ---------- Startseite ---------- */
+  function caseInfo(c){
+    var r=read(KEY,c.id), q=read(KEY2,c.id), n=0;
+    if(r&&r.ph==="work") return "Prüfung angefangen"; if(r&&r.ph==="mark") return "Bewertung offen";
+    if(r){ Object.keys(r.m).forEach(function(x){ if(Array.isArray(r.m[x])) r.m[x].forEach(function(y){ n+=+y||0; }); }); return "Letztes Ergebnis: "+Math.round(n)+" von 100 Punkten"; }
+    return q&&Array.isArray(q.tp)&&(Object.keys(q.a).length||q.tp.some(function(x){ return x!=="work"; }))?"Einzelne Aufgaben geübt":"Noch nicht bearbeitet";
+  }
   function html(){
-    if(!LIST.length) return ""; var r=read(), c=LIST.filter(function(x){ return r?x.id===r.id:true; })[0], h;
-    h='<div class="px-mode px-case"><h2>Fallprüfung: ein ganzer Fall mit offenen Aufgaben</h2>'
-     +'<p><b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b> ('+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte). Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan.</p><div class="fp-row">';
+    if(!LIST.length) return ""; pick(); var c=info(cur), r=read(KEY,c.id), h;
+    h='<div class="px-mode px-case"><h2>Fallprüfung: ein ganzer Fall mit offenen Aufgaben</h2>';
+    if(LIST.length>1) h+='<fieldset class="fp-cases"><legend>Fall auswählen</legend>'+LIST.map(function(x){ return '<button type="button" class="fp-tab" data-fpc="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?"true":"false")+'">'+esc(x.profile)+(x.short?' · '+esc(x.short[1]):'')+'<span lang="en">'+esc(x.name[0])+'</span><small>'+caseInfo(x)+'</small></button>'; }).join("")+'</fieldset>';
+    h+='<p>'+(LIST.length>1?'':'<b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b> ')+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan.</p><div class="fp-row">';
     if(r&&r.ph==="work") h+=btn("fpResume","Fallprüfung fortsetzen (noch "+api.mmss(r.left)+")",1);
     else if(r&&r.ph==="mark") h+=btn("fpResume","Bewertung fortsetzen",1);
     else h+=btn("fpStart",r?"Fall neu starten":"Fallprüfung starten",1)+(r?btn("fpResume","Letztes Ergebnis ansehen"):"");
     if(r&&r.ph!=="done") h+=btn("fpDrop",dropAsk?"Wirklich alle Antworten löschen?":"Verwerfen");
     h+='</div>';
-    if(Array.isArray(c.tasks)){ var q=read(KEY2); if(q&&(!q.pr||q.id!==c.id||!Array.isArray(q.tp))) q=null;
+    if(Array.isArray(c.tasks)){ var q=read(KEY2,c.id); if(q&&(!q.pr||!Array.isArray(q.tp))) q=null;
       h+='<div class="fp-solo"><h3>Einzeln üben, ohne Zeitlimit</h3><p>Nimm dir eine Aufgabe vor, etwa 25 Minuten. Du bekommst Tipps, wenn du nicht weiterkommst, und siehst die Lösung direkt danach.</p><div class="fp-tabs">'+c.tasks.map(function(t,k){ var pre=String(k+1), s="Noch nicht geübt", n=0;
         if(q){ if(q.tp[k]==="done"){ Object.keys(q.m).forEach(function(x){ if(x.charAt(0)===pre&&Array.isArray(q.m[x])) q.m[x].forEach(function(y){ n+=+y||0; }); }); s=pt(n)+" von 25 Punkten"; }
           else if(q.tp[k]==="mark") s="Bewertung offen"; else if(Object.keys(q.a).some(function(x){ return x.charAt(0)===pre; })) s="Angefangen"; }
@@ -117,11 +137,11 @@ function create(api){
     (DATA[id]?Promise.resolve(DATA[id]):fetch("faelle/"+encodeURIComponent(id)+".json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(id); return r.json(); }))
       .then(function(d){ busy=false; DATA[id]=d; if(!api.onPage()) return; C=d; ask=false; msg=""; fn(); },function(){ busy=false; api.fail(); });
   }
-  function start(){ var id=LIST[0].id; open(id,function(){ R={v:1,id:id,ph:"work",t:0,de:0,left:C.min*60,total:C.min*60,a:{},m:{},ts:0}; save(); paint(); clock(); api.toTop(); }); }
-  function resume(){ var r=read(); if(!r){ api.home(); return; } open(r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); R.left=Math.max(1,+R.left||1); paint(); if(R.ph==="work") clock(); api.toTop(); }); }
+  function start(){ var id=cur; open(id,function(){ R={v:1,id:id,ph:"work",t:0,de:0,left:C.min*60,total:C.min*60,a:{},m:{},ts:0}; save(); paint(); clock(); api.toTop(); }); }
+  function resume(){ var r=read(KEY,cur); if(!r){ api.home(); return; } open(r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); R.left=Math.max(1,+R.left||1); paint(); if(R.ph==="work") clock(); api.toTop(); }); }
   /* einzelne Aufgabe ohne Zeitlimit */
-  function practice(k){ var id=LIST[0].id; open(id,function(){ var r=read(KEY2);
-    R=r&&r.id===id&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,pr:1,ph:"work",tp:[],t:0,de:0,left:0,total:0,a:{},m:{},h:{},ts:0};
+  function practice(k){ var id=cur; open(id,function(){ var r=read(KEY2,id);
+    R=r&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,pr:1,ph:"work",tp:[],t:0,de:0,left:0,total:0,a:{},m:{},h:{},ts:0};
     if(!R.h||typeof R.h!=="object") R.h={};
     C.tasks.forEach(function(t,j){ if(!/^(work|mark|done)$/.test(R.tp[j])||(R.tp[j]!=="work"&&t.items.some(function(i){ return !Array.isArray(R.m[i.id])||R.m[i.id].length!==crits(i).length; }))) R.tp[j]="work"; });
     go(k); save(); paint(); api.toTop(); }); }
@@ -159,7 +179,7 @@ function create(api){
     if(i.type==="text") return '<textarea class="fp-in" data-in="'+i.id+'" rows="'+(i.rows||4)+'" lang="en" spellcheck="false" aria-label="Antwort '+i.id+'">'+esc(a||"")+'</textarea>'+(i.wc?'<p class="fp-wc" data-wc="'+i.id+'">'+wcText(i,a)+'</p>':'');
     return i.f.map(function(f,k){ var v=a&&a[k]!=null?String(a[k]):"", c;
       if(i.type==="sel") c='<select class="fp-in" data-in="'+i.id+'" data-k="'+k+'"><option value="">Bitte wählen</option>'+i.o.map(function(o,j){ return '<option value="'+j+'"'+(v===String(j)?" selected":"")+'>'+esc(optText(o))+'</option>'; }).join("")+'</select>';
-      else c='<input class="fp-in" data-in="'+i.id+'" data-k="'+k+'" inputmode="'+(f.txt?"text":"decimal")+'" autocomplete="off" value="'+esc(v)+'">'+(f.u?'<span>'+esc(f.u)+'</span>':'');
+      else c='<input class="fp-in" data-in="'+i.id+'" data-k="'+k+'" inputmode="'+(f.txt?"text":"decimal")+'" autocomplete="off" value="'+esc(v)+'">'+(f.u?'<span>'+esc(optText(f.u))+'</span>':'');
       return '<label class="fp-f"><span>'+both(f.l)+'</span><span class="fp-u">'+c+'</span></label>'; }).join("");
   }
   function tips(i){
@@ -171,8 +191,8 @@ function create(api){
     var p='Du bist Englischlehrer für Auszubildende in IT-Berufen. Ich lerne Englisch auf dem Niveau A2–B1. Prüfe nur die Sprache meines Textes, nicht den fachlichen Inhalt.\n\nAufgabe: '+i.q[0]+'\n\nMein Text:\n"""\n'+String(R.a[i.id]).trim().slice(0,2500)+'\n"""\n\n1. Zeig mir den korrigierten Text auf Englisch. Ändere nur, was falsch oder unnatürlich ist, und schreibe nicht schwieriger als A2–B1.\n2. Erkläre meine wichtigsten Fehler kurz auf Deutsch (höchstens fünf): falsch, richtig, warum.\n3. Nenne zwei nützliche englische Ausdrücke für diese Aufgabe mit deutscher Übersetzung.\n4. Sag mir auf Deutsch, was sprachlich schon gut ist.';
     return '<p class="fp-duck"><a class="px-btn" target="_blank" rel="noopener noreferrer" href="https://duck.ai/?q='+esc(encodeURIComponent(p))+'">Englisch bei Duck.ai prüfen ↗</a><small>Dein Text wird dabei an Duck.ai übergeben. Die KI kann sich irren.</small></p>';
   }
-  function given(i,k){ var a=R.a[i.id], v=a&&a[k]!=null?String(a[k]).trim():""; if(v==="") return ""; return i.type==="sel"?optText(i.o[+v]):v+(i.f[k].u?" "+i.f[k].u:""); }
-  function wanted(i,k){ var f=i.f[k]; return i.type==="sel"?optText(i.o[f.a]):f.txt?f.a[0]:thou(f.a[0])+(f.u?" "+f.u:""); }
+  function given(i,k){ var a=R.a[i.id], v=a&&a[k]!=null?String(a[k]).trim():""; if(v==="") return ""; return i.type==="sel"?optText(i.o[+v]):v+(i.f[k].u?" "+optText(i.f[k].u):""); }
+  function wanted(i,k){ var f=i.f[k]; return i.type==="sel"?optText(i.o[f.a]):f.txt?f.a[0]:thou(f.a[0])+(f.u?" "+optText(f.u):""); }
   function review(i){
     var lock=R.ph==="done", h="";
     if(i.type==="text") h+=filled(i)?'<div class="fp-ans">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>'; if(i.type==="text"&&filled(i)) h+=duck(i);
@@ -220,7 +240,7 @@ function create(api){
   function finish(){
     for(var k=0;k<C.tasks.length;k++) if((!R.pr||k===R.t)&&openMarks(k)){ R.t=k; msg="Hier fehlen noch Punkte. Bewerte bitte alle markierten Zeilen."; paint(); var m=stage.querySelector(".fp-miss"); if(m) m.scrollIntoView({block:"center"}); return; }
     msg=""; setPh("done"); if(R.pr){ save(); paint(); api.toTop(); return; } R.t=0; if(!R.at) R.at=Date.now();
-    api.result(R.at,"Fallprüfung "+C.profile,100,Math.round(total()),R.total-R.left); save(); paint(); api.toTop();
+    api.result(R.at,"Fallprüfung "+C.profile+(info(C.id).short?" · "+info(C.id).short[1]:""),100,Math.round(total()),R.total-R.left); save(); paint(); api.toTop();
   }
   function plain(){
     var o=["Fallprüfung "+C.profile+": "+C.name[0],"Ergebnis: "+Math.round(total())+" von 100 Punkten (selbst bewertet)",""];
@@ -233,6 +253,8 @@ function create(api){
   function click(e){
     var t=e.target, b=t.closest("[data-fpt]");
     if(b&&R){ go(+b.getAttribute("data-fpt")); save(); paint(); api.toTop(); return true; }
+    b=t.closest("[data-fpc]");
+    if(b&&!R){ cur=b.getAttribute("data-fpc"); dropAsk=false; var box=b.closest(".px-case"); box.outerHTML=html(); var nc=stage.querySelector('[data-fpc="'+cur+'"]'); if(nc) nc.focus({preventScroll:true}); return true; }
     b=t.closest("[data-fpp]"); if(b){ practice(+b.getAttribute("data-fpp")); return true; }
     b=t.closest("[data-tip]");
     if(b&&R){ var ti=b.getAttribute("data-tip"); R.h[ti]=(R.h[ti]|0)+1; save(); items().forEach(function(o){ if(o.i.id===ti) stage.querySelector('[data-tips="'+ti+'"]').outerHTML=tips(o.i); });
@@ -243,7 +265,7 @@ function create(api){
       stage.querySelectorAll(".fp-tab small").forEach(function(s,j){ s.textContent=tabInfo(j); }); return true; }
     b=t.closest("[data-fp]"); if(!b||b.disabled) return false; var a=b.getAttribute("data-fp");
     if(a==="fpStart") start(); else if(a==="fpResume") resume();
-    else if(a==="fpDrop"){ if(dropAsk){ dropAsk=false; drop(); api.home(); } else { dropAsk=true; b.textContent="Wirklich alle Antworten löschen?"; setTimeout(function(){ dropAsk=false; if(b.isConnected) b.textContent="Verwerfen"; },5000); } }
+    else if(a==="fpDrop"){ if(dropAsk){ dropAsk=false; drop(cur); api.home(); } else { dropAsk=true; b.textContent="Wirklich alle Antworten löschen?"; setTimeout(function(){ dropAsk=false; if(b.isConnected) b.textContent="Verwerfen"; },5000); } }
     else if(!R) return true;
     else if(a==="fpDe"){ R.de=R.de?0:1; save(); paint(); }
     else if(a==="fpPrev"||a==="fpNext"){ go(R.t+(a==="fpNext"?1:-1)); save(); paint(); api.toTop(); }
