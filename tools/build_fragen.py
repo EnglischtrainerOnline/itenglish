@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Baut die Fragen zu den Lernzielen: tools/fragen/<bereich>.txt -> lernziele/fragen/<bereich>.json, und trägt die fertigen Bereiche in lernziele.json ein ("fr").
 Aufruf: python3 tools/build_fragen.py [--check]. Format der Textdateien: siehe Kopf von tools/fragen/lf1.txt."""
-import json, sys, pathlib, hashlib
+import json, re, sys, pathlib, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CHECK = "--check" in sys.argv
 D = json.loads((ROOT/"lernziele/lernziele.json").read_text(encoding="utf-8")); err = []; out = {}; new = 0
 for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
@@ -31,7 +31,16 @@ for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
     for d, c in cards.items():
         for i in range(len(c)):
             x = R.get(d, {}).get(str(i))
-            if not x or len(x["p"])+len(x["n"]) < 8 or not x["t"]: err.append(f"{f.stem}: {d}~{i} fehlt oder hat weniger als 8 Fragen")
+            if not x or len(x["p"])+len(x["n"]) != 20 or not x["t"]: err.append(f"{f.stem}: {d}~{i} braucht genau 20 Fragen und eine Aufgabe, hat {len(x['p'])+len(x['n']) if x else 0}")
+    for d, y in R.items():
+        for i, x in y.items():
+            t = [n[0].lower() for n in x["n"]]
+            for a in x["p"]:
+                k, b = a.split("."); z = Q.get((k[0] if k[0] in "eh" else "", int(k.lstrip("eh"))))
+                if z and int(b) < len(z): t.append(z[int(b)]["q"].lower())
+            for u in {u for u in t if t.count(u) > 1 and not re.match(r"which (sentence|collocation|statement) is correct", u)}: err.append(f"{f.stem}: {d}~{i} Frage zweimal: {u}")
+    N = [n for y in R.values() for x in y.values() for n in x["n"]]; lg = sum(len(n[1][n[2]]) > 5+1.15*max(len(o) for j, o in enumerate(n[1]) if j != n[2]) for n in N)
+    if lg > len(N)*.12: err.append(f"{f.stem}: richtige Antwort zu oft deutlich die längste ({lg} von {len(N)})")
     out[f"lernziele/fragen/{f.stem}.json"] = json.dumps(R, ensure_ascii=False, separators=(",", ":"))+"\n"
 if err: print(*err[:20], sep="\n"); sys.exit(1)
 fr = sorted(f.stem for f in (ROOT/"tools/fragen").glob("*.txt"))
