@@ -624,7 +624,7 @@ function mkTask(item,lf,tid,form,time){
 var DE=null, DES=0;
 function loadDe(){
   if(DES) return; DES=1;
-  fetch("tense-de.json").then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(function(x){ DE=x; if(R&&(R.state==="fb"||(R.state==="ask"&&R.tries))) paintDe(); }).catch(function(){ DES=0; });
+  fetch("tense-de.json").then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(function(x){ DE=x; if(R&&R.state==="fb") paintDe(); }).catch(function(){ DES=0; });
 }
 function deOf(t,f){ return DE?tenseDe(DE,t.lf,BANK[t.lf].indexOf(t.item),t.tid,f,t.time):""; }
 function paintDe(){
@@ -690,7 +690,7 @@ function liveChange(){
   if(sofaOn()){ sofaGo(); return; }
   var note="";
   if(R&&!R.done){
-    var busy=R.state==="fb"||R.tries>0||R.hints>0, from=R.i+(busy?1:0), rest=R.tasks.length-from;
+    var busy=R.state==="fb"||R.hints>0, from=R.i+(busy?1:0), rest=R.tasks.length-from;
     if(rest>0) R.tasks=R.tasks.slice(0,from).concat(makeTasks(rest));
     if(!busy) paintTask(); else note=rest>0?"Gilt ab dem nächsten Satz.":"Gilt ab der nächsten Runde.";
   } else paintStart();
@@ -700,7 +700,7 @@ function paintSettings(){
   if(el.tenseFs){ el.tenseFs.value=S.tense; el.lfFs.value=S.lf; }
   root.querySelectorAll(".tn-seg").forEach(function(sg){ var k=sg.getAttribute("data-seg"); sg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed",String(S[k])===b.getAttribute("data-v")?"true":"false"); }); });
   var n=itemPool().length, tp=tensePool().length;
-  el.info.innerHTML="<b>"+n+" Lernfeld-Sätze</b> × <b>"+tp+" "+(tp===1?"Zeitform":"Zeitformen")+"</b> × 3 Satzarten. "+(S.mode==="tiles"?"Bausteine: Baue den Satz aus Wörtern zusammen (gut fürs Handy, 60 % der Punkte).":"Tippen: Schreibe den fehlenden Satz selbst (volle Punkte).")+" Bei jedem Satz gibt es drei Tipps, beliebig viele Versuche und den Knopf „Lösung zeigen“.";
+  el.info.innerHTML="<b>"+n+" Lernfeld-Sätze</b> × <b>"+tp+" "+(tp===1?"Zeitform":"Zeitformen")+"</b> × 3 Satzarten. "+(S.mode==="tiles"?"Bausteine: Baue den Satz aus Wörtern zusammen (gut fürs Handy, 60 % der Punkte).":"Tippen: Schreibe den fehlenden Satz selbst (volle Punkte).")+" Bei jedem Satz gibt es drei Tipps und den Knopf „Lösung zeigen“. Nach einer falschen Antwort siehst du deinen Satz und den richtigen Satz.";
 }
 function demoLines(task,gapForm){
   return FORMS.map(function(f){ return '<div class="tn-line'+(f===gapForm?" tn-gap":"")+'" data-f="'+f+'"><span class="tn-kind"><i>'+FORM_IC[f]+'</i>'+FORM_DE[f]+'</span><span class="tn-sent">'+(f===gapForm?'<span style="color:var(--muted)">________________</span>':esc(task.s[f].text))+'</span></div>'; }).join("");
@@ -720,7 +720,7 @@ function paintStart(){
 }
 function startRound(tasks){
   if(SOFA) SOFA.stop();
-  R={tasks:tasks||makeTasks(S.count),i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,tries:0,state:"ask",done:false,mode:S.mode};
+  R={tasks:tasks||makeTasks(S.count),i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,state:"ask",done:false,mode:S.mode};
   loadDe(); SC("start",R.tasks.length); paintTask();
 }
 function statHtml(){
@@ -729,7 +729,7 @@ function statHtml(){
 }
 function paintTask(){
   SC("ask");
-  var t=R.tasks[R.i], tn=TBY[t.tid]; R.state="ask"; R.hints=0; R.tries=0; R.counted=false; R.built=[];
+  var t=R.tasks[R.i], tn=TBY[t.tid]; R.state="ask"; R.hints=0; R.counted=false; R.built=[];
   var h='<div class="tn-top"><span class="tn-badge">'+esc(tn.n)+'</span><span class="tn-badge">'+(tn.v==="p"?"Passiv":"Aktiv")+'</span><span class="tn-badge tn-lf">'+esc(t.lf)+'</span>'
   +'<span class="tn-prog">Satz '+(R.i+1)+' / '+R.tasks.length+'</span><div class="tn-bar"><i style="width:'+(R.i/R.tasks.length*100)+'%"></i></div>'
   +'<div class="tn-tools"><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="quit">Runde beenden</button></div></div>'
@@ -787,13 +787,9 @@ function submit(){
   if(!String(raw).trim()){ shake(); return; }
   var res=check(t,raw);
   if(res.cls==="bad"){
-    /* Noch kein Aufdecken: Rückmeldung geben und weiter versuchen lassen */
-    if(!R.tries) R.miss.push({task:t,raw:raw});
-    R.tries++; R.streak=0; countTask(t,false);
-    var a=String(raw).trim().split(/\s+/), d=lcsDiff(a.map(norm),t.ans.text.split(" ").map(norm));
-    fb.innerHTML='<div class="tn-fb tn-bad"><h3>❌ Noch nicht ganz <small>Versuch '+R.tries+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+a.map(function(w,i){ return d[0][i]?'<span class="tn-x">'+esc(w)+'</span>':esc(w); }).join(" ")+'</span></p><p><span class="tn-k">Grammatiktipp</span></p><ul>'+tipFor(t,res,raw).map(function(x){ return "<li>"+x+"</li>"; }).join("")+'</ul><p class="tn-next">Die rot markierten Wörter passen noch nicht, oder es fehlt etwas. Versuche es noch einmal, hol dir einen Tipp oder lass dir die Lösung zeigen.</p></div>';
-    paintDe(); shake(); beep("bad"); refreshStats(false);
-    var inp=el.stage.querySelector("#tnInp"); if(inp) try{ inp.focus({preventScroll:true}); }catch(e){}
+    /* Falsch: eigener Satz und richtiger Satz stehen untereinander, der Satz kommt bei „Fehler wiederholen“ noch einmal */
+    R.miss.push({task:t,raw:raw}); R.streak=0; countTask(t,false);
+    resolve(t,res,raw); shake(); beep("bad");
     return;
   }
   resolve(t,res,raw);
@@ -801,29 +797,31 @@ function submit(){
 function reveal(){
   if(!R||R.state!=="ask") return;
   var t=R.tasks[R.i];
-  if(!R.tries) R.miss.push({task:t,raw:""});
+  R.miss.push({task:t,raw:""});
   R.streak=0; countTask(t,false);
   resolve(t,{cls:"show"},"");
 }
 function resolve(t,res,raw){
-  var good=res.cls!=="show", pts=0, gap=el.stage.querySelector("#tnGap"), fb=el.stage.querySelector("#tnFb"), h="", tn=TBY[t.tid];
+  var good=res.cls!=="show"&&res.cls!=="bad", pts=0, gap=el.stage.querySelector("#tnGap"), fb=el.stage.querySelector("#tnFb"), h="", tn=TBY[t.tid];
   R.state="fb";
   if(good){
-    if(!R.tries){ R.streak++; R.best=Math.max(R.best,R.streak); }
+    R.streak++; R.best=Math.max(R.best,R.streak);
     R.ok++; countTask(t,true);
     var mult=Math.min(2,1+(Math.max(1,R.streak)-1)*.1);
-    pts=Math.round((res.cls==="typo"?70:100)*mult*[1,.8,.6,.4][R.hints]*Math.max(.25,1-.25*R.tries)*(R.mode==="tiles"?.6:1)/5)*5; R.score+=pts;
+    pts=Math.round((res.cls==="typo"?70:100)*mult*[1,.8,.6,.4][R.hints]*(R.mode==="tiles"?.6:1)/5)*5; R.score+=pts;
   }
-  gap.classList.remove("tn-gap","tn-shake"); gap.classList.add(good?"tn-good":"tn-shown"); if(good&&!reduced()) gap.classList.add("tn-win");
+  gap.classList.remove("tn-gap","tn-shake"); gap.classList.add(good?"tn-good":res.cls==="bad"?"tn-miss":"tn-shown"); if(good&&!reduced()) gap.classList.add("tn-win");
   gap.innerHTML='<span class="tn-kind"><i>'+FORM_IC[t.form]+'</i>'+FORM_DE[t.form]+'</span><span class="tn-sent tn-sol">'+esc(t.ans.text)+'</span>';
   paintDe();
-  var extra=R.tries?" Du hast es im "+(R.tries+1)+". Versuch geschafft. Dranbleiben lohnt sich!":"";
   if(res.cls==="ok"){
-    h='<div class="tn-fb"><h3>✅ Richtig <small>'+esc(pick(PRAISE))+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+esc(raw.trim())+'</span></p><p><span class="tn-k">Feedback</span>Sehr gut! Dein Satz ist grammatikalisch korrekt.'+(res.note?" "+esc(res.note):"")+extra+'</p>';
+    h='<div class="tn-fb"><h3>✅ Richtig <small>'+esc(pick(PRAISE))+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+esc(raw.trim())+'</span></p><p><span class="tn-k">Feedback</span>Sehr gut! Dein Satz ist grammatikalisch korrekt.'+(res.note?" "+esc(res.note):"")+'</p>';
   } else if(res.cls==="alt"){
-    h='<div class="tn-fb tn-alt"><h3>🟢 Akzeptabel <small>'+esc(pick(PRAISE_ALT))+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+esc(raw.trim())+'</span></p><p><span class="tn-k">Feedback</span>Deine Antwort ist ebenfalls richtig, auch wenn sie etwas anders formuliert ist. '+esc(res.note||"")+extra+'</p>';
+    h='<div class="tn-fb tn-alt"><h3>🟢 Akzeptabel <small>'+esc(pick(PRAISE_ALT))+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+esc(raw.trim())+'</span></p><p><span class="tn-k">Feedback</span>Deine Antwort ist ebenfalls richtig, auch wenn sie etwas anders formuliert ist. '+esc(res.note||"")+'</p>';
   } else if(res.cls==="typo"){
-    h='<div class="tn-fb tn-typo"><h3>🟡 Grammatik richtig <small>kleiner Tippfehler</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+diffHtml(raw,t.ans.text)[0]+'</span></p><p><span class="tn-k">Feedback</span>Die Zeitform stimmt. Achte auf die Schreibweise: '+res.typos.map(function(x){ return '<span class="tn-m tn-x">'+esc(x[0])+'</span> → <span class="tn-m tn-y">'+esc(x[1])+'</span>'; }).join(", ")+'.'+extra+'</p>';
+    h='<div class="tn-fb tn-typo"><h3>🟡 Grammatik richtig <small>kleiner Tippfehler</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+diffHtml(raw,t.ans.text)[0]+'</span></p><p><span class="tn-k">Feedback</span>Die Zeitform stimmt. Achte auf die Schreibweise: '+res.typos.map(function(x){ return '<span class="tn-m tn-x">'+esc(x[0])+'</span> → <span class="tn-m tn-y">'+esc(x[1])+'</span>'; }).join(", ")+'.'+'</p>';
+  } else if(res.cls==="bad"){
+    var df=diffHtml(raw,t.ans.text);
+    h='<div class="tn-fb tn-bad"><h3>❌ Noch nicht richtig</h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+df[0]+'</span></p><p><span class="tn-k">Richtiger Satz</span><span class="tn-m">'+df[1]+'</span></p><p><span class="tn-k">Grammatiktipp</span></p><ul>'+tipFor(t,res,raw).map(function(x){ return "<li>"+x+"</li>"; }).join("")+'<li>Dieser Satz kommt am Ende bei „Fehler wiederholen“ noch einmal.</li></ul>';
   } else {
     h='<div class="tn-fb tn-show"><h3>👀 Lösung angezeigt</h3><p><span class="tn-k">Richtiger Satz</span><span class="tn-m tn-y">'+esc(t.ans.text)+'</span></p><p><span class="tn-k">Bauplan</span><span class="tn-m">'+esc(formula(t.tid,t.form))+'</span></p><ul><li>'+esc(INFO[tn.b].use)+'</li><li>Vergleiche den Satz mit den beiden anderen: Was ändert sich am Verb? Dieser Satz kommt am Ende bei „Fehler wiederholen“ noch einmal.</li></ul>';
   }
@@ -857,7 +855,7 @@ function finish(){
   +'<div class="tn-big"><div class="tn-stat"><b>'+R.ok+' / '+n+'</b><span>Richtig</span></div><div class="tn-stat"><b>'+Math.round(acc*100)+' %</b><span>Genauigkeit</span></div><div class="tn-stat"><b>'+R.best+'</b><span>Längste Serie</span></div><div class="tn-stat"><b>'+nf(P.best)+'</b><span>Rekord</span></div></div>'
   +'<div class="tn-xp">'+xpHtml()+'</div>';
   if(R.miss.length){
-    h+='<h3 class="tn-h3">Noch einmal ansehen</h3><ul class="tn-again">'+R.miss.map(function(m){ return '<li>'+esc(tenseLabel(m.task.tid))+' · '+FORM_DE[m.task.form]+'<b>'+esc(m.task.ans.text)+'</b>'+(String(m.raw).trim()?'Dein erster Versuch: <em>'+esc(String(m.raw).trim())+'</em>':'Lösung angezeigt')+'</li>'; }).join("")+'</ul>';
+    h+='<h3 class="tn-h3">Noch einmal ansehen</h3><ul class="tn-again">'+R.miss.map(function(m){ return '<li>'+esc(tenseLabel(m.task.tid))+' · '+FORM_DE[m.task.form]+'<b>'+esc(m.task.ans.text)+'</b>'+(String(m.raw).trim()?'Deine Antwort: <em>'+esc(String(m.raw).trim())+'</em>':'Lösung angezeigt')+'</li>'; }).join("")+'</ul>';
   }
   h+='<div class="tn-acts">'+(R.miss.length?'<button type="button" class="tn-btn tn-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="tn-btn'+(R.miss.length?"":" tn-go")+'" data-act="start">Neue Runde</button><button type="button" class="tn-btn" data-act="menu">Zeitform wechseln</button></div></div>';
   el.stage.innerHTML=h;
@@ -912,7 +910,7 @@ function onArenaClick(e){
   else if(a==="reveal") reveal();
   else if(a==="fulloff") setFull(false);
   else if(a==="fullon"){ setFull(true); var fi=el.stage.querySelector("#tnInp"); if(fi) try{ fi.focus({preventScroll:true}); }catch(x){} }
-  else if(a==="quit"){ if(!R||R.done){ R=null; paintStart(); } else if(R.i>0||R.state==="fb"||R.tries){ R.tasks=R.tasks.slice(0,R.i+(R.state==="fb"||R.tries?1:0)); finish(); } else { R=null; paintStart(); } }
+  else if(a==="quit"){ if(!R||R.done){ R=null; paintStart(); } else if(R.i>0||R.state==="fb"){ R.tasks=R.tasks.slice(0,R.i+(R.state==="fb"?1:0)); finish(); } else { R=null; paintStart(); } }
   else if(a==="sound"){ S.sound=!S.sound; save(SET_KEY,S); root.querySelectorAll("[data-act=sound]").forEach(function(x){ x.setAttribute("aria-pressed",S.sound?"true":"false"); x.textContent="Ton: "+(S.sound?"an":"aus"); }); if(S.sound) beep("ok"); }
 }
 function onKey(e){
