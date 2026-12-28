@@ -4,7 +4,7 @@
    Jede Antwort hat q2 (beste), q1 (geht) oder q0 (ungünstig). Danach richtet sich die Stimmung (Variable mood im Dialog, 0 bis 5), und die Stimmung verändert das Gespräch und das Ende.
    Themen-Dialoge (jedes Themenpool-Thema, jedes Recherche-Thema): #dialoge?lernfelder und #dialoge?recherche = Auswahl, #dialoge?LF3-core-1 und #dialoge?r-machine-learning = Dialog.
    Sie werden bei jedem Start aus dialogthemen/*.json neu zusammengestellt (dialogthemen.js, Daten: tools/build_dialog_topics.py).
-   Speicher (nur im Browser): dlProg1 = {Kennung: {s Sterne, p Prozent}}, dlSet1 = {t vorlesen, d Deutsch zeigen, f erst selbst sprechen (Antworten verdeckt), r Rolle Lernfeld-Thema, rr Rolle Recherche-Thema}. Alle Klassen beginnen mit "dl-". */
+   Speicher (nur im Browser): dlProg1 = {Kennung: {s Sterne, p Prozent}}, dlSet1 = {t vorlesen, d Deutsch zeigen, r Rolle Lernfeld-Thema, rr Rolle Recherche-Thema}. Alle Klassen beginnen mit "dl-". */
 (function(){
 "use strict";
 var root=document.getElementById("dlApp"); if(!root) return;
@@ -50,7 +50,6 @@ var st=document.createElement("style"); st.textContent=
 +".dl-side{display:grid;gap:14px;align-self:center}.dl-side h3{font:600 18px/1.3 var(--display)}.dl-side h3:focus{outline:none}.dl-fb{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:12px 16px;font-size:16px;line-height:1.5}.dl-fb p{margin-top:4px!important}.dl-best{border-top:1px solid var(--line);padding-top:7px;margin-top:8px!important}.dl-best b{color:var(--ok)}"
 +".dl-q{display:inline-flex;align-items:center;gap:7px;font-size:16px}.dl-q svg{width:22px;height:22px;padding:3px;border-radius:50%;color:#071016;stroke-width:3;flex:none}.dl-q2{color:var(--ok)}.dl-q2 svg{background:var(--ok)}.dl-q1{color:#FFC857}.dl-q1 svg{background:#FFC857}.dl-q0{color:#FF9A8F}.dl-q0 svg{background:#FF9A8F}"
 +".dl-ch{display:grid;gap:10px}.dl-ch button{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:54px;padding:12px 15px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font:500 17.5px/1.4 var(--body);cursor:pointer;touch-action:manipulation}.dl-ch button:hover{border-color:var(--accent);background:var(--surface2)}.dl-ch kbd{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font:600 14px/1 var(--body);color:var(--muted)}"
-+".dl-self{border:1px dashed var(--accent);border-radius:14px;padding:18px;font-size:17px;line-height:1.5}.dl-self .dl-b{margin-top:14px}"
 /* Auswertung */
 +".dl-res{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:4px 0 6px}.dl-res .dl-st svg{width:44px;height:44px}.dl-res p{font-size:18px;line-height:1.45;flex:1 1 260px}.dl-c>h3{font:600 19px/1.3 var(--display);margin:24px 0 8px}.dl-rv{list-style:none;margin:0;padding:0}.dl-rv li{padding:12px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.5}.dl-rv .dl-s{display:flex;align-items:center;gap:6px;font-weight:600}.dl-rv p{color:var(--muted)}.dl-rv .dl-good{color:var(--text);display:flex;align-items:center;gap:6px}.dl-good span{min-width:0}.dl-good b{color:var(--ok);font-weight:600}.dl-c>.dl-row{margin-top:22px}"
 /* Vollbild: gut lesbar am Beamer oder beim Bildschirmteilen */
@@ -107,8 +106,8 @@ function brief(){
   var who=d.roles?'<h3 class="dl-sub" style="font-size:16px;margin-top:18px!important">Mit wem möchtest du sprechen?</h3><div class="dl-who3" style="margin-top:0">'+d.roles.map(function(k){ return '<button type="button" class="dl-b" data-r="'+k+'" aria-pressed="'+(k===d.who)+'">'+TH.ROLES[k].label+'</button>'; }).join("")+'</div>':"";
   root.innerHTML='<div class="dl-c"><div class="dl-hd">'+face(d.partner)+'<div><h2 lang="en" tabindex="-1">'+esc(d.title)+'</h2><p class="dl-mut">'+esc(d.de)+' · '+esc(d.level)+' · '+esc(d.lf)+(b?' · dein bestes Ergebnis: '+b.p+' %':'')+'</p></div></div>'
 +(NEAR===d.id?'<p class="dl-near">Zu deinem Thema gibt es noch kein eigenes Gespräch. Dieses Gespräch ist verwandt.</p>':"")+who+'<div class="dl-brief"><div><h3>Situation</h3><p>'+esc(d.role)+'</p><h3>Dein Ziel</h3><p>'+esc(d.goal)+'</p><h3>So geht es</h3><p>Wähle, was du sagst. '+esc(d.partner)+' reagiert darauf, und das Gespräch verändert sich.</p></div><div>'+words(d)+'</div></div>'
-   +'<div class="dl-row"><button type="button" class="dl-b dl-go" data-a="open">Gespräch starten</button><button type="button" class="dl-b" data-a="self">Erst selbst sprechen</button>'+all(d)+'</div>'
-   +'<p class="dl-mut" style="margin-top:12px">„Gespräch starten“: Du siehst sofort drei Antworten und wählst eine aus. „Erst selbst sprechen“: Das Gespräch startet mit verdeckten Antworten. Du sagst zuerst deine eigene Antwort laut und deckst die drei Vorschläge dann auf.'+(d.roles?" Die Fragen werden bei jedem Start neu gemischt. Fachfragen erscheinen nur auf Englisch, auch wenn „Deutsch“ eingeschaltet ist.":"")+'</p></div>';
+   +'<div class="dl-row"><button type="button" class="dl-b dl-go" data-a="start">Gespräch starten</button>'+all(d)+'</div>'
+   +(d.roles?'<p class="dl-mut" style="margin-top:12px">Die Fragen werden bei jedem Start neu gemischt. Fachfragen erscheinen nur auf Englisch, auch wenn „Deutsch“ eingeschaltet ist.</p>':"")+'</div>';
 }
 /* ---------- Gespräch ---------- */
 function tag(t,k){ t=(t||[]).filter(function(x){ return x.indexOf(k+": ")===0; }).pop(); /* letzter Treffer: an der ersten Zeile hängen auch die Angaben aus dem Kopf der Datei */ return t?t.slice(k.length+2):""; }
@@ -132,16 +131,15 @@ function mood(){ var m=story.variablesState.mood,h=""; for(var i=1;i<=5;i++) h+=
 function choices(){ return story.currentChoices.map(function(c){ return {i:c.index,t:c.text,q:+((c.tags||[]).filter(function(x){ return /^q[012]$/.test(x); })[0]||"q1").charAt(1),f:tag(c.tags,"f"),x:tag(c.tags,"x")}; }); }
 function hint(a){ return a.x?'<p class="dl-x" lang="'+(cur.file==="research"?"de":"en")+'">'+esc(a.x)+'</p>':""; }
 function fb(a){ return '<div class="dl-fb">'+mark(a.q)+'<p>'+esc(a.f)+'</p>'+(a.q<2?"":hint(a))+(a.q<2?'<p class="dl-best"><b>Besser:</b> <span lang="en">'+esc(a.b)+'</span></p>'+hint(a):"")+'</div>'; }
-var CH=[],free=false;
+var CH=[];
 function side(){
   var s=document.getElementById("dlSide"),l=ANS[ANS.length-1]; CH=choices();
   for(var i=CH.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),x=CH[i]; CH[i]=CH[j]; CH[j]=x; }
-  free=CH.length>0&&!!set.f;
-  s.innerHTML=(l?fb(l):"")+(!CH.length?'<h3 tabindex="-1">Das Gespräch ist zu Ende.</h3><button type="button" class="dl-b dl-go" data-a="end">Auswertung ansehen</button>':'<h3 tabindex="-1">'+(l?"Und jetzt?":"Was sagst du?")+'</h3>'+(free?'<div class="dl-self">Was würdest du sagen? Sprich deine Antwort laut auf Englisch. Vergleiche sie danach mit den drei Vorschlägen.<br><button type="button" class="dl-b dl-go" data-a="show">Antworten zeigen</button></div>':opts()));
+  s.innerHTML=(l?fb(l):"")+(!CH.length?'<h3 tabindex="-1">Das Gespräch ist zu Ende.</h3><button type="button" class="dl-b dl-go" data-a="end">Auswertung ansehen</button>':'<h3 tabindex="-1">'+(l?"Und jetzt?":"Was sagst du?")+'</h3>'+opts());
 }
 function opts(){ return '<div class="dl-ch" lang="en">'+CH.map(function(c,i){ return '<button type="button" data-c="'+i+'"><kbd aria-hidden="true">'+(i+1)+'</kbd><span>'+esc(c.t)+'</span></button>'; }).join("")+'</div>'; }
 function pick(n){
-  var c=CH[n]; if(!c||free) return; c.b=CH.filter(function(x){ return x.q===2; })[0].t; ANS.push(c); LOG.push(["You",c.t]);
+  var c=CH[n]; if(!c) return; c.b=CH.filter(function(x){ return x.q===2; })[0].t; ANS.push(c); LOG.push(["You",c.t]);
   var v=story.variablesState; v.mood=Math.max(0,Math.min(5,v.mood+(c.q===2?1:c.q===0?-1:0)));
   document.getElementById("dlLog").insertAdjacentHTML("beforeend",'<div class="dl-l dl-me"><div lang="en">'+esc(c.t)+'</div>'+sp(c.t)+'</div>');
   story.ChooseChoiceIndex(c.i); go(); focus("#dlSide h3");
@@ -174,10 +172,8 @@ root.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return; if(b.dataset.say) return say([b.dataset.say]); if(b.dataset.c) return pick(+b.dataset.c);
   if(b.dataset.r){ set[cur.mem]=b.dataset.r; put(KS,set); cast(cur); brief(); focus('[data-r="'+cur.who+'"]'); return; }
   switch(b.dataset.a){
-    case "open": case "self": set.f=b.dataset.a==="self"?1:0; put(KS,set);   /* weiter wie "start"; "Noch einmal spielen" behält die Art bei */
     case "start": start(); top(); focus("#dlSide h3"); break; case "end": end(); break; case "copy": copy(b); break; case "full": full(!isFull); if(!open&&!isFull) b.remove(); break;
     case "quit": full(false); brief(); top(); focus("h2"); break;
-    case "show": free=false; b.closest(".dl-self").outerHTML=opts(); focus(".dl-ch button"); break;
     case "tts": set.t=set.t?0:1; put(KS,set); b.setAttribute("aria-pressed",!!set.t); if(set.t){ var l=LOG.filter(function(x){ return x[0]&&x[0]!=="You"; }).pop(); if(l) say([l[1]]); } else hush(); break;
     case "de": set.d=set.d?0:1; put(KS,set); b.setAttribute("aria-pressed",!!set.d); var g=document.getElementById("dlLog"); g.classList.toggle("de",!!set.d); g.scrollTop=g.scrollHeight; break;
     case "again": boot(); break; } });
