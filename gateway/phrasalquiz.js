@@ -446,10 +446,14 @@ function paintSettings(){
 }
 /* Spielwelt über der Frage: gamescenes.js */
 function SC(e,d){ if(window.GWScene) window.GWScene.on("pq",e,d); }
+/* Heute fällige Einträge (merke.js): Hinweis auf der Startseite und eigene Runde */
+function dueItems(){ var by={}; items.forEach(function(it){ if(!by[it.x[0]]) by[it.x[0]]=it; }); return by; }
+function dueBox(){ if(!window.GWDue) return ""; var by=dueItems(); return window.GWDue.box("pq",function(k){ return !!by[k]; },"pq-btn pq-go"); }
+function startDue(){ var by=dueItems(), l=window.GWDue.list("pq",function(k){ return !!by[k]; }).slice(0,window.GWDue.ROUND).map(function(k){ var it=by[k]; return makeQ(it,items); }).filter(Boolean); if(l.length) startRound(l); }
 function paintStart(){
   SC("idle",el.stage);
   var n=catItems(S.cat).length, cnt=Math.min(S.count,n);
-  el.stage.innerHTML='<div class="pq-start"><h2>Partikelverben-<span>Quiz</span></h2>'
+  el.stage.innerHTML=dueBox()+'<div class="pq-start"><h2>Partikelverben-<span>Quiz</span></h2>'
   +'<p>Ein Satz, eine Lücke, vier Antworten: Wähle das <b>passende Phrasal Verb</b> in der <b>richtigen Form</b>. Sammle Punkte, baue eine Serie auf und steige im Level auf. Bei Bedarf helfen dir die <b>deutsche Übersetzung</b> und der <b>50:50-Tipp</b>. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Sätze von selbst.</p>'
   +'<div class="pq-demo" aria-hidden="true"><div class="pq-sent">Please <span class="pq-gap">____</span> the server before you move it.</div><div class="pq-opts">'
   +['turn up','log out','plug in','turn off'].map(function(t,i){ return '<span class="pq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
@@ -544,7 +548,7 @@ function refreshStats(solved){
 }
 function count(x,ok){
   var c=P.c[x[3]]||(P.c[x[3]]={ok:0,n:0}); c.n++; if(ok) c.ok++;
-  var r=P.i[x[0]]||(P.i[x[0]]=[0,0]); r[1]++; if(ok) r[0]++; saveProg();
+  var r=P.i[x[0]]||(P.i[x[0]]=[0,0]); var bad=r[1]>r[0]; r[1]++; if(ok) r[0]++; saveProg(); if(window.GWDue) window.GWDue.hit("pq",x[0],ok,bad);
 }
 function next(){
   if(!R||R.state!=="fb") return;
@@ -597,7 +601,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="start") startRound();
+  if(a==="start") startRound(); else if(a==="due") startDue();
   else if(a==="sofa") sofaGo();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length){ var t=[]; m.forEach(function(it){ var q=makeQ(it,items); if(q) t.push(q); }); startRound(shuffle(t)); } }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
@@ -677,10 +681,10 @@ function init(){
       if(p.i&&typeof p.i==="object") Object.keys(p.i).forEach(function(k){ var a=p.i[k]; if(Array.isArray(a)) P.i[k]=[+a[0]||0,+a[1]||0]; });
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
-    built=true; loading=false; build();
+    built=true; loading=false; build(); if(window.GWDue&&window.GWDue.asked(ROUTE)) startDue();
   }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Partikelverben-Quiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
-function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
+function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE){ if(built){ if(window.GWDue&&window.GWDue.asked(ROUTE)) startDue(); } else init(); } }
 window.addEventListener("hashchange",checkRoute);
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",checkRoute); else checkRoute();
 

@@ -1,14 +1,14 @@
-/* Fortschritt (Gateway-weit): einheitliche Leiste für alle Quiz und Spiele.
+/* Fortschritt (Gateway-weit): einheitliche Leiste für alle Quiz und Spiele, auch in kurse/ und lernziele/.
    - Jedes Quiz speichert seinen Stand selbst im Browser (localStorage).
    - Diese Datei zeigt überall dieselbe Leiste: Fortschritt sichern (Code), laden (Code), löschen.
-   - Der Code enthält den Stand aller Quiz dieser Seite und wird nirgends hochgeladen.
+   - Ein Code enthält den Stand des ganzen Gateways und wird nirgends hochgeladen.
    Einbau in einem Quiz: <div data-gwp="TOOL-ID"></div> ins HTML schreiben, die Leiste erscheint von selbst.
-   Die Datei liegt identisch im Haupt-Gateway und im Kurse-Artefakt (dort: <script src="progress.js" data-app="kurse">).
+   Die Datei liegt nur in gateway/; kurse/ und lernziele/ laden ../gateway/progress.js.
    Alle Klassen beginnen mit "gwp-". */
 (function(){
 "use strict";
 if(window.GWProg) return;
-var cs=document.currentScript, APP=(cs&&cs.getAttribute("data-app"))||"gw";
+var APP="gw";
 
 /* ---------- Welche Quiz gibt es, und unter welchen Schlüsseln speichern sie? ----------
    how: "max"    = zusammenführen, es zählt jeweils der höhere Stand (Listen werden vereinigt)
@@ -16,17 +16,20 @@ var cs=document.currentScript, APP=(cs&&cs.getAttribute("data-app"))||"gw";
         "newer"  = angefangene Sitzung: es gilt die neuere (Feld ts)
         "union"  = Liste: beide Listen werden vereinigt
         "tt"     = Tipptrainer (eigene Regel)
+        "lz"     = Lernziele: je Karte zählt die höhere Einschätzung
+        "lr"     = Lesetrainer: Einträge vereinigen, gleiche Wörter nur einmal
+        "src"    = Quellenangaben: vereinigen, dieses Gerät hat Vorrang
    3. Eintrag true = Wert ist reiner Text, kein JSON
    4. Eintrag "keep" = bleibt bei „Fortschritt löschen“ erhalten (z. B. eigene Jeopardy-Fragen) */
 var APPS={
   gw:{name:"IT English Learning Gateway",tools:[
-    {id:"rq",name:"Recherche-Quiz",keys:[["rqProg1","max"],["rqSet1","set"]]},
-    {id:"sq",name:"Satz-Check",keys:[["sqProg1","max"],["sqSet1","set"]]},
-    {id:"hq",name:"Geschichtsquiz",keys:[["hqProg1","max"],["hqSet1","set"]]},
-    {id:"vq",name:"Vokabelquiz",keys:[["vqProg1","max"],["vqSet1","set"]]},
+    {id:"rq",name:"Recherche-Quiz",keys:[["rqProg1","max"],["due-rq","max"],["rqSet1","set"]]},
+    {id:"sq",name:"Satz-Check",keys:[["sqProg1","max"],["due-sq","max"],["sqSet1","set"]]},
+    {id:"hq",name:"Geschichtsquiz",keys:[["hqProg1","max"],["due-hq","max"],["hqSet1","set"]]},
+    {id:"vq",name:"Vokabelquiz",keys:[["vqProg1","max"],["due-vq","max"],["vqSet1","set"]]},
     {id:"gx",name:"Lückentext-Übung",keys:[["gxProg1","max"],["gxSet1","set"]]},
-    {id:"pq",name:"Phrasal Verbs: Gap Game",keys:[["pqProg1","max"],["pqSet1","set"]]},
-    {id:"lq",name:"Verbindungswörter: Gap Game",keys:[["lqProg1","max"],["lqSet1","set"]]},
+    {id:"pq",name:"Phrasal Verbs: Gap Game",keys:[["pqProg1","max"],["due-pq","max"],["pqSet1","set"]]},
+    {id:"lq",name:"Verbindungswörter: Gap Game",keys:[["lqProg1","max"],["due-lq","max"],["lqSet1","set"]]},
     {id:"sc",name:"Satzbau",keys:[["scProg1","max"],["scSet1","set"],["scOwn1","union",false,"keep"]]},
     {id:"dl",name:"Dialogtrainer",keys:[["dlProg1","max"],["dlSet1","set"]]},
     {id:"tn",name:"Zeitformen",keys:[["tnProg1","max"],["tnSet1","set"]]},
@@ -38,12 +41,19 @@ var APPS={
     {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxCase1","newer"],["pxCase2","newer"],["pxTalk1","max"],["pxTalk2","set"],["pxVor1","max"],["pxVor2","set"],["pxSet1","set"]]},
     {id:"qs",name:"Quizshows",keys:[["qsRec1","max"],["qsSet1","set"]]},
     {id:"gz",name:"Spielhalle (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
-    {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]}
-  ]},
-  kurse:{name:"Kurse",tools:[
-    {id:"ku",name:"Kurse (Übungen und Abschlussquiz)",keys:[["kuProg1","max"],["itg-kurs-last2","set",true]]}
+    {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]},
+    {id:"ku",name:"Kurse (Übungen und Abschlussquiz)",keys:[["kuProg1","max"],["itg-kurs-last2","set",true]]},
+    {id:"lz",name:"Lernziele (Selbstcheck)",keys:[["lzR1","lz"],["lzS1","set"],["due-lz","max"]]},
+    {id:"lr",name:"Lesetrainer (Wortliste)",keys:[["lrList1","lr"],["lrSrc1","src"],["lrSet1","set"]]},
+    {id:"gr",name:"Grammatik (erledigte Units)",keys:[["itgram-done","union"],["due-gr","max"]]},
+    {id:"ho",name:"Hörtrainer",keys:[["hoProg1","max"],["hoSet1","set"],["due-ho","max"]]},
+    {id:"pl",name:"Praxislabor",keys:[["plProg1","max"],["plSet1","set"]]},
+    {id:"ht",name:"Heute (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]}
   ]}
 };
+/* Seit 28.12.2026 gibt es einen Code für das ganze Gateway: Alle Teile liegen auf derselben Adresse und teilen sich den Speicher.
+   Alte Codes der Kurse (ITG2.kurse.…), des Tipptrainers (TT1.…) und der Lernziele (LZ1:…) bleiben gültig. */
+APP="gw"; var OLDAPP={kurse:1};
 var CFG=APPS[APP]||APPS.gw, TOOLS=CFG.tools, BY={};
 TOOLS.forEach(function(t){ BY[t.id]=t; });
 
@@ -98,6 +108,17 @@ function mergeTT(cur,inc){
   var cn=cur.n||{}, n2=inc.n||{};
   return {v:1,m:m,h:h,gm:gm,gh:gh,n:{rounds:Math.max(cn.rounds|0,n2.rounds|0),words:Math.max(cn.words|0,n2.words|0),gaps:Math.max(cn.gaps|0,n2.gaps|0)},round:inc.round||cur.round||null};
 }
+function mergeLZ(cur,inc){
+  if(!isObj(inc)) return cur; var o={}; Object.keys(cur||{}).forEach(function(k){ o[k]=cur[k]; });
+  Object.keys(inc).forEach(function(k){ var a=String(o[k]||""), b=inc[k], r="", i; if(typeof b!=="string"||!/^[0-3]{0,400}$/.test(b)) return; for(i=0;i<Math.max(a.length,b.length);i++) r+=Math.max(+a.charAt(i)||0,+b.charAt(i)||0); r=r.replace(/0+$/,""); if(r) o[k]=r; });
+  return o;
+}
+function mergeLR(cur,inc){
+  if(!Array.isArray(inc)) return cur; cur=Array.isArray(cur)?cur.slice():[]; var seen={}, n=0, id=function(e){ return String(e.k)+"|"+String(e.w||e.b).toLowerCase()+"|"+(e.f==null?"":e.f); };
+  cur.forEach(function(e){ if(isObj(e)){ seen[id(e)]=1; n=Math.max(n,e.n|0); } });
+  inc.forEach(function(e){ if(!isObj(e)||typeof e.w!=="string"||e.w.length>200||seen[id(e)]) return; seen[id(e)]=1; var c={}; Object.keys(e).forEach(function(k){ c[k]=e[k]; }); c.n=++n; c.r=0; cur.push(c); });
+  return cur.slice(-600);
+}
 function mergeKey(how,cur,inc){
   if(inc===undefined||inc===null) return cur;
   if(cur===undefined||cur===null) return inc;
@@ -105,6 +126,9 @@ function mergeKey(how,cur,inc){
   if(how==="newer") return (+(inc&&inc.ts)||0)>=(+(cur&&cur.ts)||0)?inc:cur;
   if(how==="union") return (Array.isArray(cur)&&Array.isArray(inc))?unionArr(cur,inc):cur;
   if(how==="tt") return mergeTT(cur,inc);
+  if(how==="lz") return mergeLZ(cur,inc);
+  if(how==="lr") return mergeLR(cur,inc);
+  if(how==="src"){ var o={}; [inc,cur].forEach(function(x){ if(isObj(x)) Object.keys(x).forEach(function(k){ o[k]=x[k]; }); }); return o; }
   return mergeMax(cur,inc);
 }
 
@@ -137,16 +161,17 @@ function makeCode(){
 function readCode(txt){
   var c=String(txt||"").replace(/[\s\u200b\u00ad"'„“”]+/g,"");
   if(!c) return Promise.resolve({ok:false,why:"empty"});
+  if(c.indexOf("LZ1:")===0) return Promise.resolve(readLegacyLZ(c));
   if(c.indexOf("TT1.")===0) return Promise.resolve(readLegacyTT(c));
   var i=c.indexOf(PRE); if(i<0) return Promise.resolve({ok:false,why:"format"});
   var p=c.slice(i+PRE.length).split(".");
   if(p.length!==3||p[1].length<2) return Promise.resolve({ok:false,why:"cut"});
   if(sum(p[1])!==p[2]) return Promise.resolve({ok:false,why:"cut"});
-  if(p[0]!==APP) return Promise.resolve({ok:false,why:"app",app:p[0]});
+  if(p[0]!==APP&&!OLDAPP[p[0]]) return Promise.resolve({ok:false,why:"app",app:p[0]});
   var tag=p[1].charAt(0), bytes;
   try{ bytes=unb64u(p[1].slice(1)); }catch(e){ return Promise.resolve({ok:false,why:"cut"}); }
   function parse(u){
-    try{ var j=JSON.parse(unutf8(u)); if(!j||j.a!==APP||!isObj(j.d)) return {ok:false,why:"format"}; return {ok:true,data:j.d,t:+j.t||0}; }
+    try{ var j=JSON.parse(unutf8(u)); if(!j||(j.a!==APP&&!OLDAPP[j.a])||!isObj(j.d)) return {ok:false,why:"format"}; return {ok:true,data:j.d,t:+j.t||0}; }
     catch(e){ return {ok:false,why:"format"}; }
   }
   if(tag==="U") return Promise.resolve(parse(bytes));
@@ -154,6 +179,15 @@ function readCode(txt){
   if(typeof DecompressionStream!=="function") return Promise.resolve({ok:false,why:"old"});
   try{ return pipe(bytes,new DecompressionStream("deflate-raw")).then(parse,function(){ return {ok:false,why:"cut"}; }); }
   catch(e){ return Promise.resolve({ok:false,why:"old"}); }
+}
+/* alte Lernziele-Codes: LZ1:<Stapel=Daten~…>:<Prüfsumme>, je 3 Karten ein Zeichen */
+function readLegacyLZ(c){
+  var p=c.split(":"), h=7, i, o={}, AB="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  if(p.length!==3) return {ok:false,why:"cut"};
+  for(i=0;i<p[1].length;i++) h=(h*31+p[1].charCodeAt(i))>>>0;
+  if(h.toString(36)!==p[2]) return {ok:false,why:"cut"};
+  p[1].split("~").forEach(function(e){ var a=e.split("="); if(a.length===2) o[a[0]]=a[1].split("").map(function(x){ return ("00"+Math.max(0,AB.indexOf(x)).toString(4)).slice(-3); }).join("").replace(/0+$/,""); });
+  return {ok:true,data:{lzR1:o},t:0};
 }
 /* alte Tipptrainer-Codes (TT1.…) bleiben gültig */
 function readLegacyTT(c){
@@ -225,7 +259,7 @@ function mount(box){
   box.innerHTML='<div class="gwp-h"><span>Fortschritt</span><span class="gwp-st'+(storeOk?'':' bad')+'">'+(storeOk?'✓ wird automatisch in diesem Browser gespeichert':'⚠ Dieser Browser speichert hier nichts (z. B. privates Fenster). Sichere deinen Stand mit dem Code.')+'</span></div>'
     +'<div class="gwp-row"><button type="button" class="gwp-b" data-a="out">Fortschritt sichern (Code)</button><button type="button" class="gwp-b" data-a="in">Fortschritt laden (Code)</button><button type="button" class="gwp-b" data-a="del">Fortschritt löschen</button></div>'
     +'<div class="gwp-p" hidden></div>'
-    +'<p class="gwp-note">Der Stand bleibt nur in diesem Browser auf diesem Gerät. Für ein anderes Gerät, zum Beispiel dein Smartphone, erstellst du hier einen Code und gibst ihn dort ein. Der Code enthält nur Lernstände, keine persönlichen Daten, und wird nirgends hochgeladen.</p>';
+    +'<p class="gwp-note">Der Stand bleibt nur in diesem Browser auf diesem Gerät. Für ein anderes Gerät, zum Beispiel dein Smartphone, erstellst du hier einen Code und gibst ihn dort ein. Ein Code gilt für das ganze Gateway: Quiz, Kurse, Lernziele, Wortliste und Wiederholungen. Er enthält deine Lernstände und die Wörter aus deiner Wortliste und wird nirgends hochgeladen.</p>';
   var panel=box.querySelector(".gwp-p"), arm=0, armT=0, delB=box.querySelector('[data-a="del"]');
   function close(){ panel.hidden=true; panel.innerHTML=""; }
   function disarm(){ arm=0; clearTimeout(armT); delB.textContent="Fortschritt löschen"; delB.classList.remove("arm"); }
@@ -233,7 +267,7 @@ function mount(box){
   function out(){
     panel.hidden=false;
     panel.innerHTML='<label for="gwpT'+n+'">Dein Fortschritts-Code</label><textarea id="gwpT'+n+'" readonly rows="4" aria-describedby="gwpH'+n+'"></textarea>'
-      +'<ol id="gwpH'+n+'"><li><b>Code kopieren</b> und an dich selbst schicken, zum Beispiel per E-Mail, Messenger oder Notiz-App.</li><li>Auf dem anderen Gerät diese Seite öffnen und bei einem Quiz auf <b>Fortschritt laden (Code)</b> tippen.</li><li>Code einfügen und laden. Du machst dort weiter, wo du hier aufgehört hast.</li></ol>'
+      +'<ol id="gwpH'+n+'"><li><b>Code kopieren</b> und an dich selbst schicken, zum Beispiel per E-Mail, Messenger oder Notiz-App.</li><li>Auf dem anderen Gerät die Seite „Heute“ oder ein Quiz öffnen und auf <b>Fortschritt laden (Code)</b> tippen.</li><li>Code einfügen und laden. Du machst dort weiter, wo du hier aufgehört hast.</li></ol>'
       +'<div class="gwp-row"><button type="button" class="gwp-b key" data-a="copy">Code kopieren</button><button type="button" class="gwp-b" data-a="close">Schließen</button><span class="gwp-msg" role="status" aria-live="polite"></span></div>';
     var ta=panel.querySelector("textarea"); ta.value="Der Code wird erstellt …";
     makeCode().then(function(r){

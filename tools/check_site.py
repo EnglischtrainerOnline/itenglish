@@ -25,7 +25,7 @@ for f in files:
         if r.returncode: bad("Broken script", f"{f.relative_to(ROOT)}: "+next((l for l in r.stderr.splitlines() if "Error" in l), "syntax error"))
 
 # 2 Gemeinsame Dateien gibt es nur einmal, im Hauptordner (sonst lädt der Browser sie in jedem Teil neu)
-for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"]:
+for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js", "merke.js", "melden.js", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"]:
     if not (ROOT/n).exists(): bad("Shared file missing", n)
     for p in PARTS[1:]:
         if (ROOT/p/n).exists(): bad("Shared file copied", f"{p}{n}: keep only the one in the main folder and link to ../{n}")
@@ -33,8 +33,7 @@ for f in ["sw.js"]+json.loads("["+re.search(r"NEXT=\[(.*?)\]", rd("suche.js")).g
     if not (ROOT/f).exists(): bad("Faster loading", f"suche.js names {f}, which does not exist")
 # gateway/index.html soll klein bleiben (Listen und Werkzeuge gehören in p-….js oder eigene Dateien)
 if len(main.encode()) > 620000: bad("Page too heavy", f"gateway/index.html has {len(main.encode())//1000} KB (limit 620): move page scripts to a file in lazy.js")
-a, b = ROOT/"gateway/progress.js", ROOT/"kurse/progress.js"
-if b.exists() and a.read_bytes() != b.read_bytes(): bad("Copies differ", "progress.js in gateway/ and kurse/")
+if (ROOT/"kurse/progress.js").exists(): bad("Shared file copied", "kurse/progress.js: the page loads ../gateway/progress.js")
 
 # 3 Menü in allen Teilen gleich
 def menu(p):

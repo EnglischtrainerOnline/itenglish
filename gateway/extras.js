@@ -1370,6 +1370,13 @@ INIT.email=function(){
 /* ---------- Routing hook ---------- */
 
 /* ---------- Einstufungstest ---------- */
+/* Empfehlungen nach dem Einstufungstest: lf Lernfeld (Vokabeltrainer und Themenseiten), w Wortschatz, n Name, d Dialog, h Aufnahme (hoeren.json), x noch ein Schritt */
+var RECO={
+A1:{lf:"LF1",w:"einfache Begriffe aus Betrieb und Ausbildung",n:"Das Unternehmen und deine Rolle",d:["locked-account","The Locked Account","A2"],h:["v1","Please call me back","A2"],x:["#lernpfad","Lernpfad A1–A2","Schritt für Schritt von Anfang an"]},
+A2:{lf:"LF2",w:"Hardware und Arbeitsplatz",n:"Arbeitsplätze ausstatten",d:["new-laptops","Ten New Laptops","A2–B1"],h:["c2","A locked account","A2–B1"],x:["#phrasen","Redemittel","Fertige Sätze für Telefon, E-Mail und Support"]},
+B1:{lf:"LF3",w:"Netzwerke",n:"Clients in Netzwerke einbinden",d:["strange-email","The Strange E-Mail","B1"],h:["c3","No internet in the home office","B1"],x:["#praxislabor","Praxislabor","Fehler finden und die Lösung auf Englisch erklären"]},
+B2:{lf:"LF9",w:"Netzwerke und Dienste",n:"Netzwerke und Dienste bereitstellen",d:["delayed-migration","The Delayed Migration","B1–B2"],h:["s4","Moving the network","B1–B2"],x:["#pruefung?tab=muendlich","Mündliche Prüfung","Projektpräsentation und Fachgespräch üben"]},
+C:{lf:"LF11b",w:"Betrieb und Sicherheit von Systemen",n:"Betrieb und Sicherheit vernetzter Systeme",d:["big-app","The App That Does Everything","B1–B2"],h:["c6","The shop is slow","B1–B2"],x:["#pruefung?tab=muendlich","Mündliche Prüfung","Projektpräsentation und Fachgespräch üben"]}};
 INIT.einstufung=function(){
   var root=$("xTest"),LV=["A1","A2","B1","B2","C1","C2"];
   var LD={A1:"Du verstehst und nutzt sehr einfache IT-Sätze (Hardware, Benutzerkonten, einfache Fragen).",A2:"Du kommunizierst in einfachen Alltagssituationen im IT-Support und beschreibst Probleme in kurzen Sätzen.",B1:"Du erklärst technische Probleme, berichtest über Vergangenes und Zukünftiges und führst Routine-Gespräche im Job.",B2:"Du diskutierst technische Themen flüssig, nutzt komplexe Satzstrukturen und schreibst klare Berichte.",C1:"Du drückst dich präzise und formell aus, auch in Fachtexten und Präsentationen.",C2:"Du beherrschst auch feine Nuancen und seltene Strukturen annähernd muttersprachlich."};
@@ -1727,7 +1734,17 @@ INIT.einstufung=function(){
       LV.forEach(function(l){var t=by[l],p=t.n?Math.round(t.c/t.n*100):0;h+='<div style="margin:8px 0"><b>'+l+'</b> · '+t.c+' / '+t.n+' ('+p+' %)<div class="progbar"><i style="width:'+p+'%"></i></div></div>';});
       h+='</div><h2 class="sec">Ergebnis nach Grammatikthema</h2><div class="xq">';
       Object.keys(ar).sort(function(a,b){return ar[a].c/ar[a].n-ar[b].c/ar[b].n;}).forEach(function(k){var t=ar[k],p=Math.round(t.c/t.n*100);h+='<div style="margin:8px 0"><b>'+esc(k)+'</b> · '+t.c+' / '+t.n+' ('+p+' %)<div class="progbar"><i style="width:'+p+'%"></i></div></div>';});
-      h+='</div><h2 class="sec">Nächste Schritte</h2><div class="xlinks"><a class="xlk" href="#grammar"><b>Grammatik-Übungen</b><br>439 Units mit Prompt, Quiz und Video</a><a class="xlk" href="#fehler"><b>Häufige Fehler</b><br>typische Fehler deutscher Sprecher</a><a class="xlk" href="'+(lvl&&lvl!=="A1"&&lvl!=="A2"?'#linking':'#lernpfad')+'"><b>'+(lvl&&lvl!=="A1"&&lvl!=="A2"?'Verbindungswörter':'Lernpfad')+'</b><br>passend zu deinem Niveau</a></div>';
+      var nx=RECO[!lvl?"A1":/^C/.test(lvl)?"C":lvl],wk=Object.keys(ar).filter(function(k){return ar[k].c<ar[k].n;}).sort(function(a,b){return ar[a].c/ar[a].n-ar[b].c/ar[b].n;}).slice(0,2);
+      var cd=function(u,b,t){return '<a class="xlk" href="'+u+'"><b>'+b+'</b><br>'+t+'</a>';};
+      h+='</div><h2 class="sec">Nächste Schritte</h2><p>Passend zu '+(lvl?'deinem Niveau '+lvl:'deinem Ergebnis')+':</p><div class="xlinks">'
+        +cd('#heute','Heute: dein Plan für 15 Minuten','Wiederholen, ein Thema und Sprechen. Dein Niveau ist schon eingestellt.')
+        +cd('#lexicon?lf='+nx.lf,'Wortschatz: '+nx.lf,'Vokabelquiz: '+esc(nx.w))
+        +cd('../thema/'+nx.lf.toLowerCase()+'/','Lernfeld: '+nx.lf,esc(nx.n))
+        +cd('#dialoge?'+nx.d[0],'Dialog: '+esc(nx.d[1]),'Ein Gespräch auf Niveau '+nx.d[2])
+        +cd('#hoertrainer?'+nx.h[0],'Hören: '+esc(nx.h[1]),'Eine Aufnahme auf Niveau '+nx.h[2])
+        +cd('#grammar','Grammatik'+(wk.length?': '+esc(wk.join(' und ')):''),wk.length?'Hier hattest du die meisten Fehler.':'439 Units mit Prompt, Quiz und Video')
+        +cd('#fehler','Häufige Fehler','Satz-Check zu typischen Fehlern deutscher Sprecher')
+        +cd(nx.x[0],nx.x[1],nx.x[2])+'</div>';
       h+='<div class="xrow" style="margin-top:18px"><button type="button" class="btn key" id="tsAgain">Test wiederholen</button><button type="button" class="btn" id="tsWrong">Meine Fehler anzeigen ('+wrong.length+')</button><button type="button" class="btn" data-tspdf="1">Als PDF speichern</button></div><p class="ts-pdfmsg"></p>';
       h+=GWP_SLOT("ts");
       h+='<div id="tsWL" hidden>'+wrong.map(function(q){var a=ans[q.n],cor=q.o.filter(function(o){return o.ok;})[0].t;return '<div class="xq"><p><b>'+q.n+'.</b> ('+q.l+') '+esc(q.q)+'</p><p>Deine Antwort: <b>'+(a==null||a<0?'– (Weiß nicht)':esc(q.o[a].t))+'</b><br>Richtig: <b>'+esc(cor)+'</b></p><p class="hint">Thema: '+esc(q.ar)+(q.e?' · '+esc(q.e):'')+'</p></div>';}).join("")+'</div>';

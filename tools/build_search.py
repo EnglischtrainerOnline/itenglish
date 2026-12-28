@@ -20,10 +20,11 @@ Durchsagen|gateway/#durchsagen|Poster für den Unterricht, z. B. Break Time|post
 Lernhilfen|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps links lerntools
 Lerntipps|gateway/#lerntipps|Tipps und Strategien zum Englischlernen|tips learning strategies
 Einstufungstest|gateway/#einstufung|100 Fragen, A1 bis C2|level test placement niveau cefr assessment
+Heute|gateway/#heute|Lernplan für 15 Minuten: wiederholen, ein Thema, sprechen|today daily plan heute fällig wiederholen wiederholung lernplan 15 minuten tagesplan review spaced repetition
 Lernziele|lernziele/|Karten zum Selbstcheck: Was kannst du schon, was noch nicht?|learning objectives goals can do self check selbsteinschätzung selbsttest karten lücken lernfeld grammatik
 Lernpfad|gateway/#lernpfad|Checkliste von A1 bis C2|learning path checklist
 Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung wiso wirtschaft sozialkunde arbeitsrecht kündigung betriebsrat tarifvertrag sozialversicherung wiederholen wiederholung heute fällig
-Fallprüfung|gateway/#pruefung?tab=fall|Ganze Fälle mit offenen Aufgaben für AP1 und AP2|exam case ihk prüfung ap1 ap2 fallprüfungen zahnarztpraxis reisebüro möbelhersteller fisi raid subnetz firewall fahrradverleih fiae sql pseudocode offene aufgaben
+Fallprüfung|gateway/#pruefung?tab=fall|Ganze Fälle mit offenen Aufgaben für AP1 und AP2|exam case ihk prüfung ap1 ap2 fallprüfungen zahnarztpraxis reisebüro möbelhersteller fisi raid subnetz firewall fahrradverleih fiae sql pseudocode offene aufgaben wiso itsm büromanagement kaufleute kundenbeziehungsprozesse unterstützungsprozesse
 Mündliche Prüfung|gateway/#pruefung?tab=muendlich|Projektpräsentation und Fachgespräch üben|oral exam speaking ihk prüfung ap2 fachgespräch projektpräsentation projektarbeit vortrag präsentation üben gliederung
 Tests|gateway/#tests|Tests und Quiz zu deinen Themen, online oder zum Drucken|test quiz generator fragen multiple choice test-generator
 Arbeitsblätter|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammatik|worksheet übungsblatt word pdf arbeitsblatt-generator
@@ -33,6 +34,9 @@ Spickzettel|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
 Dialogtrainer|gateway/#dialoge|Gespräche aus dem IT-Alltag und zu allen Lernfeld- und IT-Recherche-Themen|fachgespräch lernfeld recherche dialog dialogue conversation gespräch telefonat telephone call helpdesk service desk support meeting kunde client customer incident report rollenspiel role play sprechen speaking höflich polite
 E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter
+Hörtrainer|gateway/#hoertrainer|Support-Gespräche, Sprachnachrichten und Stand-ups mit Fragen|listening comprehension hören hörverstehen voicemail anrufbeantworter mailbox call telefon stand-up daily notizen
+Praxislabor|gateway/#praxislabor|Übungs-Kommandozeile und Ticket-Desk|simulator lab cmd terminal kommandozeile command line ping ipconfig linux windows bash netsh tracert nslookup ticket helpdesk service desk troubleshooting fehlersuche
+Prompt-Generator|gateway/#prompt-generator|Aus deiner Idee wird ein klarer Prompt|prompt ki ai chatgpt gemini claude duck.ai prompt helper
 Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
 IT-Nachrichten|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette tech news
 Live-Untertitel|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions live-captioner

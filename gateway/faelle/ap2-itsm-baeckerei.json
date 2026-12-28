@@ -1,0 +1,1364 @@
+{
+ "v": 1,
+ "id": "ap2-itsm-baeckerei",
+ "profile": "AP2 ITSM",
+ "min": 90,
+ "name": [
+  "A New Checkout System for a Bakery Chain",
+  "Ein neues Kassensystem für eine Bäckereikette"
+ ],
+ "intro": [
+  [
+   "You work in sales at Talwerk Systems GmbH, an IT company. The bakery chain Kornblum GmbH has twelve shops. Its old cash registers often fail. Kornblum wants a new checkout system with tablets, card readers and one central program.",
+   "Du arbeitest im Vertrieb der Talwerk Systems GmbH, einem IT-Unternehmen. Die Bäckereikette Kornblum GmbH hat zwölf Filialen. Ihre alten Kassen fallen oft aus. Kornblum möchte ein neues Kassensystem mit Tablets, Kartenlesern und einem zentralen Programm."
+  ],
+  [
+   "Your contact is Ms. Ines Kornblum, the managing director. All prices are without VAT unless the task says something else.",
+   "Deine Ansprechpartnerin ist die Geschäftsführerin, Frau Ines Kornblum. Alle Preise sind ohne Umsatzsteuer, wenn nichts anderes in der Aufgabe steht."
+  ],
+  [
+   "All companies, people, products and prices in this case are fictional.",
+   "Alle Firmen, Personen, Produkte und Preise in diesem Fall sind erfunden."
+  ]
+ ],
+ "tasks": [
+  {
+   "t": [
+    "Compare offers and choose a supplier",
+    "Angebote vergleichen und Lieferanten auswählen"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "1a",
+     "type": "num",
+     "q": [
+      "Talwerk buys the tablets and card readers from a wholesaler. There are two offers. Calculate the final purchase price of each offer. Talwerk always pays within 10 days.",
+      "Talwerk kauft die Tablets und Kartenleser bei einem Großhändler. Es gibt zwei Angebote. Berechne für jedes Angebot den Bezugspreis. Talwerk zahlt immer innerhalb von 10 Tagen."
+     ],
+     "f": [
+      {
+       "l": [
+        "Offer A: final purchase price",
+        "Angebot A: Bezugspreis"
+       ],
+       "a": [
+        16026
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Offer B: final purchase price",
+        "Angebot B: Bezugspreis"
+       ],
+       "a": [
+        16150
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "Offer A: €18,000 − 10 % = €16,200. Minus 2 % cash discount (€324) = €15,876. Plus delivery €150 = €16,026.00\nOffer B: €17,000 − 5 % = €16,150. No cash discount, free delivery = €16,150.00",
+      "Angebot A: 18.000 € − 10 % = 16.200 €. Minus 2 % Skonto (324 €) = 15.876 €. Plus Lieferung 150 € = 16.026,00 €\nAngebot B: 17.000 € − 5 % = 16.150 €. Kein Skonto, Lieferung frei = 16.150,00 €"
+     ],
+     "tip": [
+      [
+       "Order: list price, minus discount, minus cash discount, plus delivery.",
+       "Reihenfolge: Listenpreis, minus Rabatt, minus Skonto, plus Bezugskosten."
+      ],
+      [
+       "Calculate the cash discount from the price after the first discount.",
+       "Rechne das Skonto vom Preis nach dem Rabatt."
+      ]
+     ],
+     "p": 6,
+     "mat": [
+      {
+       "head": [
+        [
+         "",
+         ""
+        ],
+        [
+         "Offer A",
+         "Angebot A"
+        ],
+        [
+         "Offer B",
+         "Angebot B"
+        ]
+       ],
+       "rows": [
+        [
+         [
+          "List price",
+          "Listenpreis"
+         ],
+         [
+          "€18,000.00",
+          "18.000,00 €"
+         ],
+         [
+          "€17,000.00",
+          "17.000,00 €"
+         ]
+        ],
+        [
+         [
+          "Discount",
+          "Rabatt"
+         ],
+         "10 %",
+         "5 %"
+        ],
+        [
+         [
+          "Cash discount within 10 days",
+          "Skonto bei Zahlung in 10 Tagen"
+         ],
+         "2 %",
+         [
+          "none",
+          "keins"
+         ]
+        ],
+        [
+         [
+          "Delivery",
+          "Lieferung"
+         ],
+         [
+          "€150.00",
+          "150,00 €"
+         ],
+         [
+          "free",
+          "kostenlos"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1b",
+     "type": "num",
+     "q": [
+      "The price is not everything. Talwerk also rates the support and the delivery time. Calculate the weighted points (weight in percent × points).",
+      "Der Preis ist nicht alles. Talwerk bewertet auch den Support und die Lieferzeit. Berechne die gewichteten Punkte (Gewicht in Prozent × Punkte)."
+     ],
+     "f": [
+      {
+       "l": [
+        "Offer A: total",
+        "Angebot A: Summe"
+       ],
+       "a": [
+        355
+       ],
+       "p": 2,
+       "tol": 0.01
+      },
+      {
+       "l": [
+        "Offer B: total",
+        "Angebot B: Summe"
+       ],
+       "a": [
+        435
+       ],
+       "p": 2,
+       "tol": 0.01
+      },
+      {
+       "l": [
+        "Which offer is better (A or B)?",
+        "Welches Angebot ist besser (A oder B)?"
+       ],
+       "a": [
+        "B",
+        "Offer B",
+        "Angebot B"
+       ],
+       "p": 2,
+       "txt": 1
+      }
+     ],
+     "sol": [
+      "Offer A: 40 × 5 + 35 × 3 + 25 × 2 = 200 + 105 + 50 = 355\nOffer B: 40 × 4 + 35 × 5 + 25 × 4 = 160 + 175 + 100 = 435\nOffer B has more points.",
+      "Angebot A: 40 × 5 + 35 × 3 + 25 × 2 = 200 + 105 + 50 = 355\nAngebot B: 40 × 4 + 35 × 5 + 25 × 4 = 160 + 175 + 100 = 435\nAngebot B hat mehr Punkte."
+     ],
+     "tip": [
+      [
+       "Multiply in each line, then add the results.",
+       "Multipliziere in jeder Zeile und addiere dann die Ergebnisse."
+      ],
+      [
+       "Offer A, first line: 40 × 5 = 200.",
+       "Angebot A, erste Zeile: 40 × 5 = 200."
+      ]
+     ],
+     "p": 6,
+     "mat": [
+      {
+       "head": [
+        [
+         "Criterion",
+         "Kriterium"
+        ],
+        [
+         "Weight",
+         "Gewicht"
+        ],
+        [
+         "Points A",
+         "Punkte A"
+        ],
+        [
+         "Points B",
+         "Punkte B"
+        ]
+       ],
+       "rows": [
+        [
+         [
+          "Price",
+          "Preis"
+         ],
+         "40",
+         "5",
+         "4"
+        ],
+        [
+         [
+          "Support",
+          "Support"
+         ],
+         "35",
+         "3",
+         "5"
+        ],
+        [
+         [
+          "Delivery time",
+          "Lieferzeit"
+         ],
+         "25",
+         "2",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1c",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "Your team leader asks which offer you recommend. Use both results (price and points) and give two reasons. Write three to five sentences.",
+      "Deine Teamleitung fragt, welches Angebot du empfiehlst. Nutze beide Ergebnisse (Preis und Punkte) und nenne zwei Gründe. Schreibe drei bis fünf Sätze."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Clear recommendation",
+        "Klare Empfehlung"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Difference in price: €124.00",
+        "Preisunterschied: 124,00 €"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Two reasons, for example better support and faster delivery",
+        "Zwei Gründe, zum Beispiel besserer Support und schnellere Lieferung"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Polite and professional language",
+        "Höfliche, sachliche Sprache"
+       ],
+       "p": 2
+      }
+     ],
+     "sol": [
+      "I recommend offer B. It is €124.00 more expensive than offer A, but it reaches 435 points and offer A only 355. The support is better, and this is important because the shops need fast help when a checkout fails. In addition, the delivery is faster, so we can start the project on time.",
+      "Ich empfehle Angebot B. Es ist 124,00 € teurer als Angebot A, erreicht aber 435 Punkte, Angebot A nur 355. Der Support ist besser. Das ist wichtig, weil die Filialen schnelle Hilfe brauchen, wenn eine Kasse ausfällt. Außerdem wird schneller geliefert, und wir können pünktlich mit dem Projekt beginnen."
+     ],
+     "tip": [
+      [
+       "The cheaper offer is not always the better one. What happens if a checkout fails on a Saturday?",
+       "Das günstigere Angebot ist nicht immer das bessere. Was passiert, wenn eine Kasse am Samstag ausfällt?"
+      ],
+      [
+       "Useful start: I recommend offer … because …",
+       "Nützlicher Anfang: I recommend offer … because …"
+      ]
+     ],
+     "p": 6
+    },
+    {
+     "id": "1d",
+     "type": "sel",
+     "q": [
+      "Which model fits? Use each answer once.",
+      "Welches Modell passt? Jede Antwort kommt einmal vor."
+     ],
+     "o": [
+      [
+       "open source software",
+       "Open-Source-Software"
+      ],
+      [
+       "software as a service",
+       "Software as a Service"
+      ],
+      [
+       "purchase license",
+       "Kauflizenz"
+      ],
+      [
+       "maintenance contract",
+       "Wartungsvertrag"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "Kornblum pays once and may use this version without a time limit.",
+        "Kornblum zahlt einmal und darf diese Version unbegrenzt nutzen."
+       ],
+       "a": 2,
+       "p": 1
+      },
+      {
+       "l": [
+        "Kornblum pays every month and uses the program over the internet.",
+        "Kornblum zahlt jeden Monat und nutzt das Programm über das Internet."
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "Everybody may read, change and pass on the source code.",
+        "Alle dürfen den Quellcode lesen, ändern und weitergeben."
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "Talwerk installs updates regularly and repairs faults for a fixed fee.",
+        "Talwerk spielt regelmäßig Updates ein und behebt Störungen zu einem festen Preis."
+       ],
+       "a": 3,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "Purchase license: pay once. Software as a service: monthly fee, the provider runs the program. Open source: the source code is open. Maintenance contract: regular service for existing systems.",
+      "Kauflizenz: einmal zahlen. Software as a Service: monatliche Gebühr, der Anbieter betreibt das Programm. Open Source: Der Quellcode ist offen. Wartungsvertrag: regelmäßiger Service für vorhandene Systeme."
+     ],
+     "tip": [
+      [
+       "Look at the payment: once, every month or a fixed fee for a service?",
+       "Achte auf die Zahlung: einmal, jeden Monat oder ein fester Preis für einen Service?"
+      ],
+      [
+       "Only one description talks about the source code.",
+       "Nur eine Beschreibung spricht vom Quellcode."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "1e",
+     "type": "num",
+     "q": [
+      "The provider of the central program promises an availability of 99.5 %. How many minutes may the program be down in a month with 30 days?",
+      "Der Anbieter des zentralen Programms verspricht eine Verfügbarkeit von 99,5 %. Wie viele Minuten darf das Programm in einem Monat mit 30 Tagen ausfallen?"
+     ],
+     "f": [
+      {
+       "l": [
+        "Longest downtime per month",
+        "Höchste Ausfallzeit pro Monat"
+       ],
+       "a": [
+        216
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": [
+        "minutes",
+        "Minuten"
+       ]
+      }
+     ],
+     "sol": [
+      "30 days × 24 hours × 60 minutes = 43,200 minutes. 0.5 % of 43,200 = 216 minutes (3 hours and 36 minutes).",
+      "30 Tage × 24 Stunden × 60 Minuten = 43.200 Minuten. 0,5 % von 43.200 = 216 Minuten (3 Stunden und 36 Minuten)."
+     ],
+     "tip": [
+      [
+       "How many minutes does a month with 30 days have?",
+       "Wie viele Minuten hat ein Monat mit 30 Tagen?"
+      ],
+      [
+       "100 % − 99.5 % = 0.5 %",
+       "100 % − 99,5 % = 0,5 %"
+      ]
+     ],
+     "p": 3
+    }
+   ]
+  },
+  {
+   "t": [
+    "Calculate prices and costs",
+    "Preise und Kosten berechnen"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "2a",
+     "type": "num",
+     "q": [
+      "Calculate the price of the complete solution for Kornblum. The overhead is calculated from the hardware and the work together. Round to cents.",
+      "Berechne den Preis der Gesamtlösung für Kornblum. Die Gemeinkosten werden von Hardware und Arbeit zusammen berechnet. Runde auf Cent."
+     ],
+     "f": [
+      {
+       "l": [
+        "Cost price",
+        "Selbstkosten"
+       ],
+       "a": [
+        22020
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Price with profit (cash price)",
+        "Barverkaufspreis"
+       ],
+       "a": [
+        24222
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Price that includes 2 % cash discount for the customer",
+        "Zielverkaufspreis mit 2 % Skonto für den Kunden"
+       ],
+       "a": [
+        24716.33
+       ],
+       "p": 3,
+       "tol": 0.02,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "Hardware €16,150 + work 40 hours × €55 = €2,200: €18,350\nOverhead 20 %: €3,670. Cost price: €22,020.00\nProfit 10 %: €2,202. Cash price: €24,222.00\nThe customer may take off 2 %, so the cash price is only 98 %: €24,222 ÷ 0.98 = €24,716.33",
+      "Hardware 16.150 € + Arbeit 40 Stunden × 55 € = 2.200 €: 18.350 €\nGemeinkosten 20 %: 3.670 €. Selbstkosten: 22.020,00 €\nGewinn 10 %: 2.202 €. Barverkaufspreis: 24.222,00 €\nDer Kunde darf 2 % abziehen, der Barverkaufspreis ist also nur 98 %: 24.222 € ÷ 0,98 = 24.716,33 €"
+     ],
+     "tip": [
+      [
+       "First add hardware and work. Then add the overhead, then the profit.",
+       "Addiere zuerst Hardware und Arbeit. Dann kommen die Gemeinkosten dazu, dann der Gewinn."
+      ],
+      [
+       "For the last step, divide by 0.98. Do not multiply by 1.02.",
+       "Teile im letzten Schritt durch 0,98. Multipliziere nicht mit 1,02."
+      ]
+     ],
+     "p": 8,
+     "mat": [
+      {
+       "list": [
+        [
+         "Hardware: €16,150.00",
+         "Hardware: 16.150,00 €"
+        ],
+        [
+         "Work: 40 hours, €55.00 per hour",
+         "Arbeit: 40 Stunden, 55,00 € pro Stunde"
+        ],
+        [
+         "Overhead: 20 %",
+         "Gemeinkosten: 20 %"
+        ],
+        [
+         "Profit: 10 %",
+         "Gewinn: 10 %"
+        ],
+        [
+         "Cash discount for the customer: 2 %",
+         "Skonto für den Kunden: 2 %"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2b",
+     "type": "num",
+     "q": [
+      "Talwerk also sells support contracts. A contract costs the customer €80 per month. Talwerk has variable costs of €30 per contract and fixed costs of €12,000 per month.",
+      "Talwerk verkauft auch Supportverträge. Ein Vertrag kostet 80 € pro Monat. Talwerk hat variable Kosten von 30 € pro Vertrag und Fixkosten von 12.000 € pro Monat."
+     ],
+     "f": [
+      {
+       "l": [
+        "Break-even point",
+        "Gewinnschwelle (Break-even-Point)"
+       ],
+       "a": [
+        240
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": [
+        "contracts",
+        "Verträge"
+       ]
+      },
+      {
+       "l": [
+        "Profit per month with 300 contracts",
+        "Gewinn pro Monat bei 300 Verträgen"
+       ],
+       "a": [
+        3000
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "Contribution margin: €80 − €30 = €50 per contract. Break-even point: €12,000 ÷ €50 = 240 contracts.\nProfit: 300 × €50 − €12,000 = €3,000",
+      "Deckungsbeitrag: 80 € − 30 € = 50 € pro Vertrag. Gewinnschwelle: 12.000 € ÷ 50 € = 240 Verträge.\nGewinn: 300 × 50 € − 12.000 € = 3.000 €"
+     ],
+     "tip": [
+      [
+       "How much money is left from one contract after the variable costs?",
+       "Wie viel bleibt von einem Vertrag nach den variablen Kosten übrig?"
+      ],
+      [
+       "Break-even point = fixed costs ÷ contribution margin per contract.",
+       "Gewinnschwelle = Fixkosten ÷ Deckungsbeitrag pro Vertrag."
+      ]
+     ],
+     "p": 6
+    },
+    {
+     "id": "2c",
+     "type": "sel",
+     "q": [
+      "Fixed costs or variable costs? The question is always: do the costs change when Talwerk sells more?",
+      "Fixkosten oder variable Kosten? Die Frage ist immer: Ändern sich die Kosten, wenn Talwerk mehr verkauft?"
+     ],
+     "o": [
+      [
+       "fixed costs",
+       "Fixkosten"
+      ],
+      [
+       "variable costs",
+       "variable Kosten"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "rent for the office",
+        "Miete für das Büro"
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "tablets for the customers",
+        "Tablets für die Kunden"
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "yearly insurance for the building",
+        "jährliche Versicherung für das Gebäude"
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "shipping costs per package",
+        "Versandkosten pro Paket"
+       ],
+       "a": 1,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "Rent and insurance stay the same, even if Talwerk sells nothing. Tablets and shipping costs increase with every order.",
+      "Miete und Versicherung bleiben gleich, auch wenn Talwerk nichts verkauft. Kosten für Tablets und Versand steigen mit jedem Auftrag."
+     ],
+     "tip": [
+      [
+       "Imagine a month without any orders. Which costs are still there?",
+       "Stell dir einen Monat ohne Aufträge vor. Welche Kosten gibt es trotzdem?"
+      ],
+      [
+       "Two answers are fixed, two are variable.",
+       "Zwei Antworten sind fix, zwei sind variabel."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "2d",
+     "type": "num",
+     "q": [
+      "Kornblum buys a server for €9,600 in January and uses it for three years. The value goes down by the same amount every year (straight-line depreciation).",
+      "Kornblum kauft im Januar einen Server für 9.600 € und nutzt ihn drei Jahre. Der Wert sinkt jedes Jahr um den gleichen Betrag (lineare Abschreibung)."
+     ],
+     "f": [
+      {
+       "l": [
+        "Depreciation per year",
+        "Abschreibung pro Jahr"
+       ],
+       "a": [
+        3200
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Book value after two years",
+        "Buchwert nach zwei Jahren"
+       ],
+       "a": [
+        3200
+       ],
+       "p": 1,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "€9,600 ÷ 3 = €3,200 per year. After two years: €9,600 − 2 × €3,200 = €3,200.",
+      "9.600 € ÷ 3 = 3.200 € pro Jahr. Nach zwei Jahren: 9.600 € − 2 × 3.200 € = 3.200 €."
+     ],
+     "tip": [
+      [
+       "Divide the price by the number of years.",
+       "Teile den Preis durch die Anzahl der Jahre."
+      ],
+      [
+       "The book value is the price minus all depreciation so far.",
+       "Der Buchwert ist der Preis minus alle bisherigen Abschreibungen."
+      ]
+     ],
+     "p": 3
+    },
+    {
+     "id": "2e",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "Ms. Kornblum writes: “Your offer is good, but too expensive. Give me 10 % off.” Your profit is only 10 %, so this is not possible. Answer politely. Say no to the 10 %, give a reason and offer something else.",
+      "Frau Kornblum schreibt: „Ihr Angebot ist gut, aber zu teuer. Geben Sie mir 10 % Rabatt.“ Dein Gewinn beträgt nur 10 %, das geht also nicht. Antworte höflich. Lehne die 10 % ab, nenne einen Grund und biete etwas anderes an."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Polite no with a reason",
+        "Höfliche Absage mit Begründung"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Another offer, for example 2 % cash discount, free training or fewer features",
+        "Ein anderes Angebot, zum Beispiel 2 % Skonto, kostenlose Schulung oder weniger Funktionen"
+       ],
+       "p": 2
+      }
+     ],
+     "sol": [
+      "Dear Ms. Kornblum,\nthank you for your message. I understand that the price is important to you. Unfortunately, we cannot offer 10 % off because the price is calculated very carefully. However, you can take off 2 % if you pay within ten days, and we would be happy to train your staff in the first shop free of charge.",
+      "Sehr geehrte Frau Kornblum,\nvielen Dank für Ihre Nachricht. Ich verstehe, dass der Preis für Sie wichtig ist. Leider können wir keine 10 % Rabatt geben, weil der Preis sehr knapp kalkuliert ist. Sie können aber 2 % Skonto abziehen, wenn Sie innerhalb von zehn Tagen zahlen. Außerdem schulen wir das Personal in der ersten Filiale gern kostenlos."
+     ],
+     "tip": [
+      [
+       "Do not only say no. What can you offer that costs Talwerk less?",
+       "Sag nicht nur nein. Was kannst du anbieten, das Talwerk weniger kostet?"
+      ],
+      [
+       "Useful phrases: Unfortunately, … However, …",
+       "Nützliche Ausdrücke: Unfortunately, … However, …"
+      ]
+     ],
+     "p": 4
+    }
+   ]
+  },
+  {
+   "t": [
+    "Introduce the new system",
+    "Das neue System einführen"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "3a",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "Before Talwerk plans the system, you talk to Ms. Kornblum. Write four questions that you need to ask her about her needs. Each question should be about a different subject.",
+      "Bevor Talwerk das System plant, sprichst du mit Frau Kornblum. Schreibe vier Fragen, die du zu ihrem Bedarf stellen musst. Jede Frage soll ein anderes Thema haben."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Four useful questions about different subjects (1 point each)",
+        "Vier sinnvolle Fragen zu verschiedenen Themen (je 1 Punkt)"
+       ],
+       "p": 4
+      }
+     ],
+     "sol": [
+      "1. How many checkouts do you need in each shop?\n2. What should happen if the internet connection fails?\n3. Which other programs does the new system have to work with, for example your accounting software?\n4. When should the first shop start with the new system?",
+      "1. Wie viele Kassen brauchen Sie in jeder Filiale?\n2. Was soll passieren, wenn die Internetverbindung ausfällt?\n3. Mit welchen anderen Programmen muss das neue System arbeiten, zum Beispiel mit Ihrer Buchhaltung?\n4. Wann soll die erste Filiale mit dem neuen System starten?"
+     ],
+     "tip": [
+      [
+       "Think of number, failure, other programs, time, budget and staff.",
+       "Denk an Anzahl, Ausfall, andere Programme, Zeit, Budget und Personal."
+      ],
+      [
+       "Open questions start with how, what, which, when or who.",
+       "Offene Fragen beginnen mit how, what, which, when oder who."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "3b",
+     "type": "sel",
+     "q": [
+      "How can a company introduce a new system? Match the descriptions.",
+      "Wie kann ein Unternehmen ein neues System einführen? Ordne die Beschreibungen zu."
+     ],
+     "o": [
+      [
+       "pilot project",
+       "Pilotprojekt"
+      ],
+      [
+       "direct changeover on one day",
+       "Umstellung an einem Tag (Big Bang)"
+      ],
+      [
+       "parallel operation",
+       "Parallelbetrieb"
+      ],
+      [
+       "step-by-step introduction",
+       "schrittweise Einführung"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "One shop tests the new system first. The others wait for the results.",
+        "Eine Filiale testet das neue System zuerst. Die anderen warten auf das Ergebnis."
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "On Monday, all twelve shops switch off the old system and use the new one.",
+        "Am Montag schalten alle zwölf Filialen das alte System ab und nutzen das neue."
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "For two weeks, the shops use the old and the new system at the same time.",
+        "Zwei Wochen lang nutzen die Filialen das alte und das neue System gleichzeitig."
+       ],
+       "a": 2,
+       "p": 1
+      },
+      {
+       "l": [
+        "Every week, three more shops get the new system.",
+        "Jede Woche bekommen drei weitere Filialen das neue System."
+       ],
+       "a": 3,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "A pilot project finds problems early. A direct changeover is fast but risky. Parallel operation is safe but means double work. A step-by-step introduction takes longer, but the team can learn from every step.",
+      "Ein Pilotprojekt findet Probleme früh. Eine Umstellung an einem Tag ist schnell, aber riskant. Parallelbetrieb ist sicher, bedeutet aber doppelte Arbeit. Eine schrittweise Einführung dauert länger, aber das Team lernt bei jedem Schritt dazu."
+     ],
+     "tip": [
+      [
+       "Look at the number of shops and the time.",
+       "Achte auf die Zahl der Filialen und die Zeit."
+      ],
+      [
+       "Parallel means at the same time.",
+       "Parallel bedeutet gleichzeitig."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "3c",
+     "type": "num",
+     "q": [
+      "Two technicians install the system in twelve shops. Each shop needs 3 hours of work and half an hour of travel. Each technician works alone and has 8 hours a day.",
+      "Zwei Techniker installieren das System in zwölf Filialen. Jede Filiale braucht 3 Stunden Arbeit und eine halbe Stunde Fahrt. Jeder Techniker arbeitet allein und hat 8 Stunden pro Tag."
+     ],
+     "f": [
+      {
+       "l": [
+        "Hours for all shops together",
+        "Stunden für alle Filialen zusammen"
+       ],
+       "a": [
+        42
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": [
+        "hours",
+        "Stunden"
+       ]
+      },
+      {
+       "l": [
+        "Shops that one technician can finish in one day",
+        "Filialen, die ein Techniker an einem Tag schafft"
+       ],
+       "a": [
+        2
+       ],
+       "p": 2,
+       "tol": 0.01
+      },
+      {
+       "l": [
+        "Working days for the whole installation",
+        "Arbeitstage für die ganze Installation"
+       ],
+       "a": [
+        3
+       ],
+       "p": 1,
+       "tol": 0.01,
+       "u": [
+        "days",
+        "Tage"
+       ]
+      }
+     ],
+     "sol": [
+      "12 × 3.5 hours = 42 hours\nOne technician: 8 ÷ 3.5 = 2.28, so 2 complete shops per day.\nTwo technicians finish 4 shops per day: 12 ÷ 4 = 3 days.",
+      "12 × 3,5 Stunden = 42 Stunden\nEin Techniker: 8 ÷ 3,5 = 2,28, also 2 ganze Filialen pro Tag.\nZwei Techniker schaffen 4 Filialen pro Tag: 12 ÷ 4 = 3 Tage."
+     ],
+     "tip": [
+      [
+       "Work and travel together: 3.5 hours per shop.",
+       "Arbeit und Fahrt zusammen: 3,5 Stunden pro Filiale."
+      ],
+      [
+       "Count only complete shops per day.",
+       "Zähle nur ganze Filialen pro Tag."
+      ]
+     ],
+     "p": 5
+    },
+    {
+     "id": "3d",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "The new system also stores customer cards with names, birthdays and purchases. Explain three rules of data protection that Kornblum has to follow. Give an example for each rule.",
+      "Das neue System speichert auch Kundenkarten mit Namen, Geburtstagen und Einkäufen. Erkläre drei Regeln des Datenschutzes, die Kornblum beachten muss. Nenne zu jeder Regel ein Beispiel."
+     ],
+     "rub": [
+      {
+       "t": [
+        "First rule with an example",
+        "Erste Regel mit Beispiel"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Second rule with an example",
+        "Zweite Regel mit Beispiel"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Third rule with an example",
+        "Dritte Regel mit Beispiel"
+       ],
+       "p": 2
+      }
+     ],
+     "sol": [
+      "1. Purpose: Kornblum may use the data only for the customer card and not sell it to other companies.\n2. Data minimization: The system should store only what is necessary. The day and month of birth are enough for a birthday coupon.\n3. Right to deletion: If a customer returns the card and asks for it, Kornblum has to delete the data that it no longer needs.\nOther correct answers: consent, information, access rights for staff, encryption, a contract with the provider who processes the data.",
+      "1. Zweckbindung: Kornblum darf die Daten nur für die Kundenkarte nutzen und nicht an andere Unternehmen verkaufen.\n2. Datenminimierung: Das System soll nur speichern, was nötig ist. Für einen Geburtstagsgutschein reichen Tag und Monat.\n3. Recht auf Löschung: Wenn eine Kundin die Karte zurückgibt und es verlangt, muss Kornblum die Daten löschen, die nicht mehr gebraucht werden.\nAuch richtig: Einwilligung, Information, Zugriffsrechte für das Personal, Verschlüsselung, ein Vertrag mit dem Anbieter, der die Daten verarbeitet."
+     ],
+     "tip": [
+      [
+       "Think of three questions: What for? How much? How long?",
+       "Denk an drei Fragen: Wofür? Wie viel? Wie lange?"
+      ],
+      [
+       "The rules come from the GDPR (DSGVO).",
+       "Die Regeln stehen in der DSGVO."
+      ]
+     ],
+     "p": 6
+    },
+    {
+     "id": "3e",
+     "type": "text",
+     "rows": 6,
+     "q": [
+      "About 80 employees will use the new checkout. Many of them work part-time and have little time. Plan the training: who, how, when and what material? Write four to six sentences.",
+      "Etwa 80 Beschäftigte werden die neue Kasse benutzen. Viele arbeiten in Teilzeit und haben wenig Zeit. Plane die Schulung: wer, wie, wann und mit welchem Material? Schreibe vier bis sechs Sätze."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Who: for example one key user per shop",
+        "Wer: zum Beispiel eine Schlüsselperson pro Filiale"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "How and when: short sessions that fit the shifts",
+        "Wie und wann: kurze Termine, die zu den Schichten passen"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Material, for example a one-page guide or short videos",
+        "Material, zum Beispiel eine Anleitung auf einer Seite oder kurze Videos"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Help after the start",
+        "Hilfe nach dem Start"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "First, we train one person from every shop for half a day. These key users then show their colleagues how the checkout works. The sessions in the shops take only 30 minutes and are at the beginning of a shift. Every checkout gets a one-page guide with pictures, and there are short videos for the most important steps. In the first week, a technician can be reached by phone all day.",
+      "Zuerst schulen wir eine Person aus jeder Filiale einen halben Tag lang. Diese Schlüsselpersonen zeigen dann den anderen, wie die Kasse funktioniert. Die Termine in den Filialen dauern nur 30 Minuten und liegen am Anfang einer Schicht. An jeder Kasse liegt eine Anleitung mit Bildern auf einer Seite, und es gibt kurze Videos zu den wichtigsten Schritten. In der ersten Woche ist den ganzen Tag ein Techniker telefonisch erreichbar."
+     ],
+     "tip": [
+      [
+       "You cannot train 80 people at the same time. Who could pass on the knowledge?",
+       "Du kannst nicht 80 Personen gleichzeitig schulen. Wer könnte das Wissen weitergeben?"
+      ],
+      [
+       "Use the order: first, then, in the first week.",
+       "Nutze die Reihenfolge: first, then, in the first week."
+      ]
+     ],
+     "p": 6
+    }
+   ]
+  },
+  {
+   "t": [
+    "Invoice, payment and customer service",
+    "Rechnung, Zahlung und Kundenservice"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "4a",
+     "type": "num",
+     "q": [
+      "Talwerk writes an invoice for the first four shops. The net amount is €8,000.00, and VAT is 19 %. Kornblum pays within ten days and takes off 2 % cash discount from the gross amount.",
+      "Talwerk schreibt eine Rechnung für die ersten vier Filialen. Der Nettobetrag ist 8.000,00 €, die Umsatzsteuer beträgt 19 %. Kornblum zahlt innerhalb von zehn Tagen und zieht 2 % Skonto vom Bruttobetrag ab."
+     ],
+     "f": [
+      {
+       "l": [
+        "Gross amount",
+        "Bruttobetrag"
+       ],
+       "a": [
+        9520
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Payment after the cash discount",
+        "Zahlung nach Abzug von Skonto"
+       ],
+       "a": [
+        9329.6
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "€8,000 × 1.19 = €9,520.00\n€9,520 × 0.98 = €9,329.60",
+      "8.000 € × 1,19 = 9.520,00 €\n9.520 € × 0,98 = 9.329,60 €"
+     ],
+     "tip": [
+      [
+       "Gross = net + VAT.",
+       "Brutto = Netto + Umsatzsteuer."
+      ],
+      [
+       "After 2 % off, 98 % are left.",
+       "Nach 2 % Abzug bleiben 98 %."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "4b",
+     "type": "num",
+     "q": [
+      "The next invoice has the date March 3. The terms are: 2 % cash discount within 10 days, payment within 30 days. Count from the day after the date of the invoice.",
+      "Die nächste Rechnung hat das Datum 3. März. Die Bedingungen: 2 % Skonto innerhalb von 10 Tagen, Zahlung innerhalb von 30 Tagen. Zähle ab dem Tag nach dem Rechnungsdatum."
+     ],
+     "f": [
+      {
+       "l": [
+        "Last day for the cash discount (for example June 5)",
+        "Letzter Tag für Skonto (zum Beispiel 5. Juni)"
+       ],
+       "a": [
+        "March 13",
+        "March 13th",
+        "13 March",
+        "13. März",
+        "13.03.",
+        "13.3.",
+        "3/13",
+        "Mar 13"
+       ],
+       "p": 2,
+       "txt": 1
+      },
+      {
+       "l": [
+        "Last day for the payment",
+        "Letzter Tag für die Zahlung"
+       ],
+       "a": [
+        "April 2",
+        "April 2nd",
+        "2 April",
+        "2. April",
+        "02.04.",
+        "2.4.",
+        "4/2",
+        "Apr 2"
+       ],
+       "p": 2,
+       "txt": 1
+      }
+     ],
+     "sol": [
+      "March 3 + 10 days = March 13.\nMarch has 31 days. 28 days are left in March after March 3. 30 − 28 = 2, so the last day is April 2.",
+      "3. März + 10 Tage = 13. März.\nDer März hat 31 Tage. Nach dem 3. März bleiben noch 28 Tage. 30 − 28 = 2, der letzte Tag ist also der 2. April."
+     ],
+     "tip": [
+      [
+       "How many days does March have?",
+       "Wie viele Tage hat der März?"
+      ],
+      [
+       "28 of the 30 days are still in March.",
+       "28 der 30 Tage liegen noch im März."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "4c",
+     "type": "text",
+     "rows": 8,
+     "q": [
+      "It is April 10, and Kornblum has not paid this invoice yet (number 2041, €4,760.00). Write a friendly first reminder to Ms. Kornblum. Include all important details and a new date.",
+      "Es ist der 10. April, und Kornblum hat diese Rechnung noch nicht bezahlt (Nummer 2041, 4.760,00 €). Schreibe eine freundliche erste Zahlungserinnerung an Frau Kornblum. Nenne alle wichtigen Angaben und einen neuen Termin."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Greeting, closing and subject",
+        "Anrede, Gruß und Betreff"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Invoice number, amount and date of the invoice or due date",
+        "Rechnungsnummer, Betrag und Rechnungs- oder Fälligkeitsdatum"
+       ],
+       "p": 3
+      },
+      {
+       "t": [
+        "New date for the payment",
+        "Neuer Zahlungstermin"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Friendly tone, no threat",
+        "Freundlicher Ton, keine Drohung"
+       ],
+       "p": 2
+      }
+     ],
+     "sol": [
+      "Subject: Reminder: invoice 2041\n\nDear Ms. Kornblum,\nmaybe you have overlooked our invoice number 2041 of March 3 over €4,760.00. The payment was due on April 2. We would be grateful if you could transfer the amount by April 20. If you have already paid, please ignore this message. If you have any questions about the invoice, please call me.\nKind regards",
+      "Betreff: Zahlungserinnerung zur Rechnung 2041\n\nSehr geehrte Frau Kornblum,\nvielleicht haben Sie unsere Rechnung Nummer 2041 vom 3. März über 4.760,00 € übersehen. Die Zahlung war am 2. April fällig. Bitte überweisen Sie den Betrag bis zum 20. April. Falls Sie schon bezahlt haben, betrachten Sie diese Nachricht bitte als gegenstandslos. Wenn Sie Fragen zur Rechnung haben, rufen Sie mich gern an.\nMit freundlichen Grüßen"
+     ],
+     "tip": [
+      [
+       "Good customers sometimes forget a payment. Stay friendly.",
+       "Auch gute Kunden vergessen manchmal eine Zahlung. Bleib freundlich."
+      ],
+      [
+       "Useful phrases: The payment was due on …, please transfer the amount by …",
+       "Nützliche Ausdrücke: The payment was due on …, please transfer the amount by …"
+      ]
+     ],
+     "p": 7
+    },
+    {
+     "id": "4d",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "Two weeks after the delivery, three card readers do not work, although nobody dropped them. Kornblum wants its money back at once. Explain to a new colleague what the customer can ask for first and what comes later.",
+      "Zwei Wochen nach der Lieferung funktionieren drei Kartenleser nicht, obwohl niemand sie fallen gelassen hat. Kornblum will sofort das Geld zurück. Erkläre einer neuen Kollegin, was der Kunde zuerst verlangen kann und was später kommt."
+     ],
+     "rub": [
+      {
+       "t": [
+        "First: repair or replacement (subsequent performance)",
+        "Zuerst: Reparatur oder Ersatz (Nacherfüllung)"
+       ],
+       "p": 3
+      },
+      {
+       "t": [
+        "Later, if this fails: lower price or withdrawal from the contract",
+        "Später, wenn das scheitert: Preisminderung oder Rücktritt vom Vertrag"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Clear order with first and then",
+        "Klare Reihenfolge mit first und then"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "If a product is defective, the customer can first ask us to repair it or to send a new one. We must get a chance to solve the problem. If the repair fails or takes too long, the customer can pay less or withdraw from the contract and get the money back. So I suggest that we send three new card readers today.",
+      "Wenn ein Produkt mangelhaft ist, kann der Kunde zuerst eine Reparatur oder ein neues Gerät verlangen. Wir müssen die Chance bekommen, das Problem zu lösen. Wenn das nicht klappt oder zu lange dauert, kann der Kunde den Preis mindern oder vom Vertrag zurücktreten und sein Geld zurückbekommen. Ich schlage deshalb vor, dass wir heute drei neue Kartenleser schicken."
+     ],
+     "tip": [
+      [
+       "The seller gets a second chance first.",
+       "Der Verkäufer bekommt zuerst eine zweite Chance."
+      ],
+      [
+       "Useful words: repair, replace, then, withdraw from the contract.",
+       "Nützliche Wörter: repair, replace, then, withdraw from the contract."
+      ]
+     ],
+     "p": 6
+    },
+    {
+     "id": "4e",
+     "type": "sel",
+     "q": [
+      "The project is finished. How can Talwerk keep the customer? Match the actions and the goals.",
+      "Das Projekt ist fertig. Wie kann Talwerk den Kunden behalten? Ordne die Maßnahmen den Zielen zu."
+     ],
+     "o": [
+      [
+       "find out how satisfied the customer is",
+       "Zufriedenheit herausfinden"
+      ],
+      [
+       "sell something that goes with the product",
+       "etwas Passendes dazu verkaufen (Cross-Selling)"
+      ],
+      [
+       "help quickly in case of problems",
+       "bei Problemen schnell helfen"
+      ],
+      [
+       "win new customers",
+       "neue Kunden gewinnen"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "a short survey four weeks after the start",
+        "eine kurze Umfrage vier Wochen nach dem Start"
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "a hotline that answers within one hour",
+        "eine Hotline, die innerhalb einer Stunde antwortet"
+       ],
+       "a": 2,
+       "p": 1
+      },
+      {
+       "l": [
+        "an offer for matching receipt printers",
+        "ein Angebot für passende Bondrucker"
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "a report about the project on the website, with Kornblum's permission",
+        "ein Projektbericht auf der Website, mit Erlaubnis von Kornblum"
+       ],
+       "a": 3,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "A survey measures satisfaction. A hotline helps with problems. Receipt printers go with the checkout, so this is cross-selling. A project report shows new customers what Talwerk can do.",
+      "Eine Umfrage misst die Zufriedenheit. Eine Hotline hilft bei Problemen. Bondrucker passen zur Kasse, das ist Cross-Selling. Ein Projektbericht zeigt neuen Kunden, was Talwerk kann."
+     ],
+     "tip": [
+      [
+       "Who sees the action: the old customer or new ones?",
+       "Wer sieht die Maßnahme: der alte Kunde oder neue?"
+      ],
+      [
+       "A printer goes with a checkout.",
+       "Ein Drucker passt zu einer Kasse."
+      ]
+     ],
+     "p": 4
+    }
+   ]
+  }
+ ],
+ "terms": [
+  [
+   "the purchase price",
+   "der Bezugspreis"
+  ],
+  [
+   "a cash discount",
+   "das Skonto"
+  ],
+  [
+   "the overhead",
+   "die Gemeinkosten"
+  ],
+  [
+   "the contribution margin",
+   "der Deckungsbeitrag"
+  ],
+  [
+   "the break-even point",
+   "die Gewinnschwelle"
+  ],
+  [
+   "straight-line depreciation",
+   "die lineare Abschreibung"
+  ],
+  [
+   "a maintenance contract",
+   "ein Wartungsvertrag"
+  ],
+  [
+   "a pilot project",
+   "ein Pilotprojekt"
+  ],
+  [
+   "data minimization",
+   "die Datenminimierung"
+  ],
+  [
+   "the payment is due",
+   "die Zahlung ist fällig"
+  ],
+  [
+   "withdraw from the contract",
+   "vom Vertrag zurücktreten"
+  ],
+  [
+   "customer satisfaction",
+   "die Kundenzufriedenheit"
+  ]
+ ]
+}

@@ -255,10 +255,14 @@ function paintSettings(){
 }
 /* Spielwelt über der Frage: gamescenes.js */
 function SC(e,d){ if(window.GWScene) window.GWScene.on("hq",e,d); }
+/* Heute fällige Einträge (merke.js): Hinweis auf der Startseite und eigene Runde */
+function dueItems(){ var by={}; items.forEach(function(it){ if(!by[it.id]) by[it.id]=it; }); return by; }
+function dueBox(){ if(!window.GWDue) return ""; var by=dueItems(); return window.GWDue.box("hq",function(k){ return !!by[k]; },"hq-btn hq-go"); }
+function startDue(){ var by=dueItems(), l=window.GWDue.list("hq",function(k){ return !!by[k]; }).slice(0,window.GWDue.ROUND).map(function(k){ var it=by[k]; return makeQ(it); }).filter(Boolean); if(l.length) startRound(l); }
 function paintStart(){
   SC("idle",el.stage);
   var n=selN(S.cat), cnt=Math.min(S.count,n);
-  el.stage.innerHTML='<div class="hq-start"><h2>Geschichts<span>quiz</span></h2>'
+  el.stage.innerHTML=dueBox()+'<div class="hq-start"><h2>Geschichts<span>quiz</span></h2>'
   +'<p>Teste dein Wissen zur <b>Geschichte der Informatik</b>: Pioniere, frühe Rechner, Heimcomputer, Programmiersprachen, Netze, Spiele und Hacker-Kultur. Vier Antworten, eine ist richtig. Sammle Punkte, baue eine Serie auf und steige im Level auf. Nach jeder Antwort bekommst du eine <b>kurze Erklärung</b> und den Link zum passenden Prompt. Keine Lust zu klicken? Im <b>Sofa-Modus</b> laufen die Fragen von selbst.</p>'
   +'<div class="hq-demo" aria-hidden="true"><div class="hq-qt">What did ENIAC use as its switching elements?</div><div class="hq-opts">'
   +['Vacuum tubes','Transistors','Integrated circuits','Wooden gears'].map(function(t,i){ return '<span class="hq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
@@ -349,7 +353,7 @@ function refreshStats(solved){
 }
 function count(it,ok){
   var c=P.c[it.topic]||(P.c[it.topic]={ok:0,n:0}); c.n++; if(ok) c.ok++;
-  var r=P.i[it.id]||(P.i[it.id]=[0,0]); r[1]++; if(ok) r[0]++; saveProg();
+  var r=P.i[it.id]||(P.i[it.id]=[0,0]); var bad=r[1]>r[0]; r[1]++; if(ok) r[0]++; saveProg(); if(window.GWDue) window.GWDue.hit("hq",it.id,ok,bad);
 }
 function next(){
   if(!R||R.state!=="fb") return;
@@ -407,7 +411,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="start") startRound();
+  if(a==="start") startRound(); else if(a==="due") startDue();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length) startRound(shuffle(m.map(makeQ))); }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
   else if(a==="hintFifty") hintFifty();
@@ -507,10 +511,10 @@ function init(){
       if(p.i&&typeof p.i==="object") Object.keys(p.i).forEach(function(k){ var a=p.i[k]; if(Array.isArray(a)) P.i[k]=[+a[0]||0,+a[1]||0]; });
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);
     }
-    built=true; loading=false; build();
+    built=true; loading=false; build(); if(window.GWDue&&window.GWDue.asked(ROUTE)) startDue();
   }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Geschichtsquiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
-function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
+function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE){ if(built){ if(window.GWDue&&window.GWDue.asked(ROUTE)) startDue(); } else init(); } }
 window.addEventListener("hashchange",checkRoute);
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",checkRoute); else checkRoute();
 

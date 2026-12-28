@@ -1,0 +1,1351 @@
+{
+ "v": 1,
+ "id": "ap2-bm-buerobedarf",
+ "profile": "AP2 Büromanagement",
+ "min": 90,
+ "name": [
+  "Forty Chairs for a Language School",
+  "Vierzig Stühle für eine Sprachschule"
+ ],
+ "intro": [
+  [
+   "You work in the office of Sommer Bürobedarf GmbH. The company sells office furniture and supplies to other companies. A new customer, the language school Lingua Nova, wants to buy forty chairs.",
+   "Du arbeitest im Büro der Sommer Bürobedarf GmbH. Das Unternehmen verkauft Büromöbel und Bürobedarf an andere Unternehmen. Eine neue Kundin, die Sprachschule Lingua Nova, möchte vierzig Stühle kaufen."
+  ],
+  [
+   "Your contact at the school is Ms. Elena Ricci. Your team leader is Mr. Hansen.",
+   "Deine Ansprechpartnerin an der Schule ist Frau Elena Ricci. Dein Teamleiter ist Herr Hansen."
+  ],
+  [
+   "All companies, people, products and prices in this case are fictional.",
+   "Alle Firmen, Personen, Produkte und Preise in diesem Fall sind erfunden."
+  ]
+ ],
+ "tasks": [
+  {
+   "t": [
+    "Answer the inquiry and make an offer",
+    "Anfrage beantworten und Angebot erstellen"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "1a",
+     "type": "sel",
+     "q": [
+      "What kind of message is it? Use each answer once.",
+      "Um welche Art von Nachricht geht es? Jede Antwort kommt einmal vor."
+     ],
+     "o": [
+      [
+       "inquiry",
+       "Anfrage"
+      ],
+      [
+       "offer",
+       "Angebot"
+      ],
+      [
+       "order",
+       "Bestellung"
+      ],
+      [
+       "order confirmation",
+       "Auftragsbestätigung"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "“We can deliver 40 chairs of the model Arco at €120.00 each.”",
+        "„Wir können 40 Stühle des Modells Arco zu je 120,00 € liefern.“"
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "“Thank you. We will deliver the 40 chairs that you ordered on May 12.”",
+        "„Vielen Dank. Wir liefern die von Ihnen bestellten 40 Stühle am 12. Mai.“"
+       ],
+       "a": 3,
+       "p": 1
+      },
+      {
+       "l": [
+        "“Do you have chairs for classrooms, and what do they cost?”",
+        "„Haben Sie Stühle für Unterrichtsräume, und was kosten sie?“"
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "“We would like to buy 40 chairs of the model Arco at the price in your offer.”",
+        "„Wir möchten 40 Stühle des Modells Arco zum Preis aus Ihrem Angebot kaufen.“"
+       ],
+       "a": 2,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "The usual order is: inquiry, offer, order, order confirmation. An inquiry only asks for information and is not binding.",
+      "Die übliche Reihenfolge ist: Anfrage, Angebot, Bestellung, Auftragsbestätigung. Eine Anfrage fragt nur nach Informationen und ist nicht bindend."
+     ],
+     "tip": [
+      [
+       "Who is writing: the customer or the seller?",
+       "Wer schreibt: die Kundin oder der Verkäufer?"
+      ],
+      [
+       "Two messages come from the customer, two from the seller.",
+       "Zwei Nachrichten kommen von der Kundin, zwei vom Verkäufer."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "1b",
+     "type": "num",
+     "q": [
+      "Calculate the price for Lingua Nova. The discount is only for the chairs, not for the delivery.",
+      "Berechne den Preis für Lingua Nova. Der Rabatt gilt nur für die Stühle, nicht für die Lieferung."
+     ],
+     "f": [
+      {
+       "l": [
+        "Price of the chairs after the discount",
+        "Preis der Stühle nach Rabatt"
+       ],
+       "a": [
+        4080
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Net total with delivery",
+        "Nettosumme mit Lieferung"
+       ],
+       "a": [
+        4170
+       ],
+       "p": 1,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "VAT",
+        "Umsatzsteuer"
+       ],
+       "a": [
+        792.3
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Gross total",
+        "Bruttosumme"
+       ],
+       "a": [
+        4962.3
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "40 × €120 = €4,800. Minus 15 % (€720) = €4,080.00\nPlus delivery €90 = €4,170.00\nVAT: €4,170 × 19 % = €792.30\nGross total: €4,962.30",
+      "40 × 120 € = 4.800 €. Minus 15 % (720 €) = 4.080,00 €\nPlus Lieferung 90 € = 4.170,00 €\nUmsatzsteuer: 4.170 € × 19 % = 792,30 €\nBruttosumme: 4.962,30 €"
+     ],
+     "tip": [
+      [
+       "Start with 40 × €120, then take off 15 %.",
+       "Beginne mit 40 × 120 € und zieh dann 15 % ab."
+      ],
+      [
+       "Add the delivery before you calculate the VAT.",
+       "Rechne die Lieferung dazu, bevor du die Umsatzsteuer berechnest."
+      ]
+     ],
+     "p": 7,
+     "mat": [
+      {
+       "list": [
+        [
+         "Model Arco: €120.00 per chair",
+         "Modell Arco: 120,00 € pro Stuhl"
+        ],
+        [
+         "Quantity discount from 30 chairs: 15 %",
+         "Mengenrabatt ab 30 Stühlen: 15 %"
+        ],
+        [
+         "Delivery: €90.00",
+         "Lieferung: 90,00 €"
+        ],
+        [
+         "VAT: 19 %",
+         "Umsatzsteuer: 19 %"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1c",
+     "type": "text",
+     "rows": 9,
+     "q": [
+      "Write the e-mail with the offer to Ms. Ricci. Use the numbers from task 1b and the notes.",
+      "Schreibe die E-Mail mit dem Angebot an Frau Ricci. Nutze die Zahlen aus Aufgabe 1b und die Notizen."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Subject, greeting and closing",
+        "Betreff, Anrede und Gruß"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Thanks for the inquiry",
+        "Dank für die Anfrage"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Product, quantity and price",
+        "Produkt, Menge und Preis"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Delivery time and terms of payment",
+        "Lieferzeit und Zahlungsbedingungen"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Date until the offer is valid",
+        "Datum, bis zu dem das Angebot gilt"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Polite and complete sentences",
+        "Höfliche, vollständige Sätze"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "Subject: Our offer for 40 chairs\n\nDear Ms. Ricci,\nthank you for your inquiry. We are happy to offer you 40 chairs of the model Arco for €4,080.00. This price includes a quantity discount of 15 %. The delivery costs €90.00. With 19 % VAT, the total is €4,962.30.\nWe can deliver the chairs two weeks after your order. Please pay within 30 days. This offer is valid until April 30.\nIf you would like to try a chair first, we can send you a sample.\nKind regards",
+      "Betreff: Unser Angebot über 40 Stühle\n\nSehr geehrte Frau Ricci,\nvielen Dank für Ihre Anfrage. Gern bieten wir Ihnen 40 Stühle des Modells Arco für 4.080,00 € an. Darin ist ein Mengenrabatt von 15 % enthalten. Die Lieferung kostet 90,00 €. Mit 19 % Umsatzsteuer ergibt das 4.962,30 €.\nWir können zwei Wochen nach Ihrer Bestellung liefern. Bitte zahlen Sie innerhalb von 30 Tagen. Das Angebot gilt bis zum 30. April.\nWenn Sie einen Stuhl vorher testen möchten, schicken wir Ihnen gern ein Muster.\nMit freundlichen Grüßen"
+     ],
+     "tip": [
+      [
+       "The customer should have no questions after reading: what, how many, how much, when, how to pay, until when.",
+       "Nach dem Lesen soll die Kundin keine Fragen haben: was, wie viele, wie teuer, wann, wie zahlen, bis wann."
+      ],
+      [
+       "Useful phrases: We are happy to offer you …, This offer is valid until …",
+       "Nützliche Ausdrücke: We are happy to offer you …, This offer is valid until …"
+      ]
+     ],
+     "p": 8,
+     "mat": [
+      {
+       "list": [
+        [
+         "delivery time: two weeks after the order",
+         "Lieferzeit: zwei Wochen nach der Bestellung"
+        ],
+        [
+         "payment within 30 days",
+         "Zahlung innerhalb von 30 Tagen"
+        ],
+        [
+         "valid until April 30",
+         "gültig bis 30. April"
+        ],
+        [
+         "sample chair possible",
+         "Musterstuhl möglich"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1d",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "Ms. Ricci answers on April 20: “We order 40 chairs, but only for €100 each.” Mr. Hansen asks: “Do we have a contract now?” Answer and explain why. Say what has to happen next.",
+      "Frau Ricci antwortet am 20. April: „Wir bestellen 40 Stühle, aber nur zu je 100 €.“ Herr Hansen fragt: „Haben wir jetzt einen Vertrag?“ Antworte und begründe. Sag, was als Nächstes passieren muss."
+     ],
+     "rub": [
+      {
+       "t": [
+        "No, there is no contract yet",
+        "Nein, es gibt noch keinen Vertrag"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Reason: she changed the price, so it is a new offer",
+        "Grund: Sie hat den Preis geändert, das ist ein neues Angebot"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Next step: Sommer has to accept or refuse it",
+        "Nächster Schritt: Sommer muss annehmen oder ablehnen"
+       ],
+       "p": 2
+      }
+     ],
+     "sol": [
+      "No, we don't have a contract yet. A contract needs an offer and an acceptance that say the same. Ms. Ricci changed the price, so her message is a new offer to us. Now we have to decide: if we accept €100 per chair, there is a contract. If not, we should tell her soon and explain our price.",
+      "Nein, wir haben noch keinen Vertrag. Ein Vertrag braucht ein Angebot und eine Annahme, die übereinstimmen. Frau Ricci hat den Preis geändert, ihre Nachricht ist also ein neues Angebot an uns. Jetzt müssen wir entscheiden: Wenn wir 100 € pro Stuhl akzeptieren, gibt es einen Vertrag. Wenn nicht, sollten wir ihr das bald sagen und unseren Preis erklären."
+     ],
+     "tip": [
+      [
+       "Do both sides say the same thing?",
+       "Sagen beide Seiten dasselbe?"
+      ],
+      [
+       "If somebody says “yes, but …”, it is a new offer.",
+       "Wenn jemand „ja, aber …“ sagt, ist das ein neues Angebot."
+      ]
+     ],
+     "p": 6
+    }
+   ]
+  },
+  {
+   "t": [
+    "Check the stock and buy goods",
+    "Lager prüfen und Waren einkaufen"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "2a",
+     "type": "num",
+     "q": [
+      "Sommer sells 12 boxes of printer paper per day. The delivery from the supplier takes 5 days. For emergencies, 40 boxes must always be in stock. Today there are 280 boxes.",
+      "Sommer verkauft pro Tag 12 Kartons Druckerpapier. Die Lieferung vom Lieferanten dauert 5 Tage. Für Notfälle müssen immer 40 Kartons im Lager sein. Heute sind es 280 Kartons."
+     ],
+     "f": [
+      {
+       "l": [
+        "Reorder level",
+        "Meldebestand"
+       ],
+       "a": [
+        100
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": [
+        "boxes",
+        "Kartons"
+       ]
+      },
+      {
+       "l": [
+        "Days until this level is reached",
+        "Tage, bis dieser Bestand erreicht ist"
+       ],
+       "a": [
+        15
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": [
+        "days",
+        "Tage"
+       ]
+      }
+     ],
+     "sol": [
+      "Reorder level: 12 × 5 + 40 = 100 boxes. When 100 boxes are left, Sommer has to order.\n(280 − 100) ÷ 12 = 15 days",
+      "Meldebestand: 12 × 5 + 40 = 100 Kartons. Wenn noch 100 Kartons da sind, muss Sommer bestellen.\n(280 − 100) ÷ 12 = 15 Tage"
+     ],
+     "tip": [
+      [
+       "How many boxes are sold while Sommer waits for the delivery? Add the emergency stock.",
+       "Wie viele Kartons werden verkauft, während Sommer auf die Lieferung wartet? Addiere den Mindestbestand."
+      ],
+      [
+       "How many boxes can be sold until 100 are left?",
+       "Wie viele Kartons kann man verkaufen, bis noch 100 da sind?"
+      ]
+     ],
+     "p": 6
+    },
+    {
+     "id": "2b",
+     "type": "num",
+     "q": [
+      "Look at the numbers for the desk lamps. Calculate with 360 days per year.",
+      "Sieh dir die Zahlen für die Schreibtischlampen an. Rechne mit 360 Tagen pro Jahr."
+     ],
+     "f": [
+      {
+       "l": [
+        "Average stock",
+        "Durchschnittlicher Lagerbestand"
+       ],
+       "a": [
+        160
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": [
+        "lamps",
+        "Lampen"
+       ]
+      },
+      {
+       "l": [
+        "Stock turnover rate per year",
+        "Umschlagshäufigkeit pro Jahr"
+       ],
+       "a": [
+        9
+       ],
+       "p": 2,
+       "tol": 0.01
+      },
+      {
+       "l": [
+        "Average storage time",
+        "Durchschnittliche Lagerdauer"
+       ],
+       "a": [
+        40
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": [
+        "days",
+        "Tage"
+       ]
+      }
+     ],
+     "sol": [
+      "Average stock: (200 + 120) ÷ 2 = 160 lamps\nTurnover rate: 1,440 ÷ 160 = 9 times per year\nStorage time: 360 ÷ 9 = 40 days",
+      "Durchschnittlicher Lagerbestand: (200 + 120) ÷ 2 = 160 Lampen\nUmschlagshäufigkeit: 1.440 ÷ 160 = 9 Mal pro Jahr\nLagerdauer: 360 ÷ 9 = 40 Tage"
+     ],
+     "tip": [
+      [
+       "Average = (first number + last number) ÷ 2.",
+       "Durchschnitt = (Anfangsbestand + Endbestand) ÷ 2."
+      ],
+      [
+       "Use each result for the next step.",
+       "Nutze jedes Ergebnis für den nächsten Schritt."
+      ]
+     ],
+     "p": 6,
+     "mat": [
+      {
+       "head": [
+        [
+         "Desk lamps",
+         "Schreibtischlampen"
+        ],
+        [
+         "Number",
+         "Anzahl"
+        ]
+       ],
+       "rows": [
+        [
+         [
+          "Stock on January 1",
+          "Bestand am 1. Januar"
+         ],
+         "200"
+        ],
+        [
+         [
+          "Stock on December 31",
+          "Bestand am 31. Dezember"
+         ],
+         "120"
+        ],
+        [
+         [
+          "Sold in the year",
+          "Im Jahr verkauft"
+         ],
+         [
+          "1,440",
+          "1.440"
+         ]
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2c",
+     "type": "sel",
+     "q": [
+      "Sommer sorts its products: A = few products with a very high share of the value, B = medium, C = many cheap products. Which group fits?",
+      "Sommer teilt seine Produkte ein: A = wenige Produkte mit sehr hohem Wertanteil, B = mittel, C = viele günstige Produkte. Welche Gruppe passt?"
+     ],
+     "o": [
+      [
+       "A",
+       "A"
+      ],
+      [
+       "B",
+       "B"
+      ],
+      [
+       "C",
+       "C"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "Conference tables: 5 % of the items, 60 % of the value",
+        "Konferenztische: 5 % der Artikel, 60 % des Werts"
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "Pens and paper clips: 70 % of the items, 8 % of the value",
+        "Stifte und Büroklammern: 70 % der Artikel, 8 % des Werts"
+       ],
+       "a": 2,
+       "p": 1
+      },
+      {
+       "l": [
+        "Office chairs: 10 % of the items, 20 % of the value",
+        "Bürostühle: 10 % der Artikel, 20 % des Werts"
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "Folders and envelopes: 15 % of the items, 12 % of the value",
+        "Ordner und Umschläge: 15 % der Artikel, 12 % des Werts"
+       ],
+       "a": 1,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "Sommer should compare the prices of A products very carefully because they are worth the most. For C products, simple rules are enough. The chairs and folders are in between, so they belong to group B.",
+      "Bei A-Produkten sollte Sommer die Preise sehr genau vergleichen, weil sie am meisten wert sind. Für C-Produkte reichen einfache Regeln. Stühle und Ordner liegen dazwischen und gehören zur Gruppe B."
+     ],
+     "tip": [
+      [
+       "Compare the two percentages in each line.",
+       "Vergleiche die beiden Prozentzahlen in jeder Zeile."
+      ],
+      [
+       "Group B appears twice.",
+       "Gruppe B kommt zweimal vor."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "2d",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "A supplier offers a lower price if Sommer buys printer paper for a whole year at once. Name two advantages and two disadvantages. Then say what you would do.",
+      "Ein Lieferant bietet einen niedrigeren Preis, wenn Sommer das Druckerpapier für ein ganzes Jahr auf einmal kauft. Nenne zwei Vorteile und zwei Nachteile. Sag dann, was du tun würdest."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Two advantages",
+        "Zwei Vorteile"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Two disadvantages",
+        "Zwei Nachteile"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Own decision",
+        "Eigene Entscheidung"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "The advantages are the lower price and fewer deliveries. There is also always enough paper. The disadvantages are that we need a lot of space and have to pay a lot of money at once. The paper can also get wet or damaged. I would buy paper for three months because our storage room is small.",
+      "Die Vorteile sind der niedrigere Preis und weniger Lieferungen. Außerdem ist immer genug Papier da. Nachteile sind, dass wir viel Platz brauchen und auf einmal viel Geld bezahlen müssen. Das Papier kann auch nass oder beschädigt werden. Ich würde Papier für drei Monate kaufen, weil unser Lagerraum klein ist."
+     ],
+     "tip": [
+      [
+       "Think of money, space, time and risk.",
+       "Denk an Geld, Platz, Zeit und Risiko."
+      ],
+      [
+       "Useful phrases: One advantage is …, On the other hand, …, I would …",
+       "Nützliche Ausdrücke: One advantage is …, On the other hand, …, I would …"
+      ]
+     ],
+     "p": 5
+    },
+    {
+     "id": "2e",
+     "type": "sel",
+     "q": [
+      "The chairs arrive at Sommer. What do you do at each step?",
+      "Die Stühle kommen bei Sommer an. Was machst du bei welchem Schritt?"
+     ],
+     "o": [
+      [
+       "compare the delivery note with the order",
+       "Lieferschein mit der Bestellung vergleichen"
+      ],
+      [
+       "check the boxes from the outside",
+       "Kartons von außen prüfen"
+      ],
+      [
+       "open the boxes and check the goods",
+       "Kartons öffnen und die Ware prüfen"
+      ],
+      [
+       "enter the goods in the system",
+       "Ware im System erfassen"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "The driver is still there. You look for holes and wet spots.",
+        "Der Fahrer ist noch da. Du suchst nach Löchern und nassen Stellen."
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "You want to know if the supplier sent the correct product and number.",
+        "Du willst wissen, ob der Lieferant das richtige Produkt und die richtige Menge geschickt hat."
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "You look for scratches and missing parts.",
+        "Du suchst nach Kratzern und fehlenden Teilen."
+       ],
+       "a": 2,
+       "p": 1
+      },
+      {
+       "l": [
+        "Everything is correct. Now the colleagues in sales should see the new stock.",
+        "Alles stimmt. Jetzt sollen die Kolleginnen und Kollegen im Verkauf den neuen Bestand sehen."
+       ],
+       "a": 3,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "You check the boxes while the driver is there, because he has to confirm damage. Then you compare the papers, check the goods without delay and enter them in the system. Companies have to report defects to the supplier immediately.",
+      "Du prüfst die Kartons, solange der Fahrer da ist, weil er Schäden bestätigen muss. Dann vergleichst du die Papiere, prüfst die Ware ohne Verzögerung und erfasst sie im System. Unternehmen müssen Mängel sofort beim Lieferanten melden."
+     ],
+     "tip": [
+      [
+       "Holes and wet spots: inside or outside?",
+       "Löcher und nasse Stellen: innen oder außen?"
+      ],
+      [
+       "Scratches on a chair are visible only when the box is open.",
+       "Kratzer an einem Stuhl siehst du erst, wenn der Karton offen ist."
+      ]
+     ],
+     "p": 4
+    }
+   ]
+  },
+  {
+   "t": [
+    "Solve a complaint and handle a late payment",
+    "Eine Reklamation lösen und eine späte Zahlung bearbeiten"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "3a",
+     "type": "sel",
+     "q": [
+      "The chairs were delivered to Lingua Nova. What kind of problem is it?",
+      "Die Stühle wurden an Lingua Nova geliefert. Um welches Problem geht es?"
+     ],
+     "o": [
+      [
+       "damaged goods",
+       "beschädigte Ware"
+      ],
+      [
+       "wrong goods",
+       "falsche Ware"
+      ],
+      [
+       "too few goods",
+       "zu wenig Ware"
+      ],
+      [
+       "bad instructions",
+       "mangelhafte Anleitung"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "The school ordered blue chairs, but the chairs are green.",
+        "Die Schule hat blaue Stühle bestellt, aber die Stühle sind grün."
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "There are only 38 chairs.",
+        "Es sind nur 38 Stühle."
+       ],
+       "a": 2,
+       "p": 1
+      },
+      {
+       "l": [
+        "One chair has a broken leg.",
+        "Ein Stuhl hat ein gebrochenes Bein."
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "Nobody can put the chairs together because two steps are missing on the sheet.",
+        "Niemand kann die Stühle aufbauen, weil auf dem Blatt zwei Schritte fehlen."
+       ],
+       "a": 3,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "All four problems are defects. The customer can ask for a solution, for example the missing chairs, new chairs or correct instructions.",
+      "Alle vier Probleme sind Mängel. Die Kundin kann eine Lösung verlangen, zum Beispiel die fehlenden Stühle, neue Stühle oder eine richtige Anleitung."
+     ],
+     "tip": [
+      [
+       "Is something broken, missing, different or not explained?",
+       "Ist etwas kaputt, fehlt etwas, ist es anders oder nicht erklärt?"
+      ],
+      [
+       "Compare the number: 40 were ordered.",
+       "Vergleiche die Zahl: Bestellt waren 40."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "3b",
+     "type": "text",
+     "rows": 9,
+     "q": [
+      "Ms. Ricci writes: “Two chairs are missing, and one has a broken leg. Our courses start on Monday!” Answer her e-mail. Apologize, offer a solution with a date and tell her what happens with the broken chair.",
+      "Frau Ricci schreibt: „Zwei Stühle fehlen, und einer hat ein gebrochenes Bein. Unsere Kurse beginnen am Montag!“ Beantworte ihre E-Mail. Entschuldige dich, biete eine Lösung mit Termin an und sag, was mit dem kaputten Stuhl passiert."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Greeting, closing and thanks for the message",
+        "Anrede, Gruß und Dank für die Nachricht"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Apology",
+        "Entschuldigung"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Solution: three chairs",
+        "Lösung: drei Stühle"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Date before Monday",
+        "Termin vor Montag"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "What happens with the broken chair, without costs for the school",
+        "Was mit dem kaputten Stuhl passiert, ohne Kosten für die Schule"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Friendly tone",
+        "Freundlicher Ton"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "Dear Ms. Ricci,\nthank you for letting us know. I am very sorry about the missing chairs and the damaged one. We will deliver three new chairs on Friday morning between 8 and 10, so everything will be ready for your courses on Monday. Our driver will take the broken chair with him. Of course, there are no extra costs for you.\nI hope that your courses get off to a good start.\nKind regards",
+      "Sehr geehrte Frau Ricci,\nvielen Dank für Ihre Nachricht. Die fehlenden Stühle und der beschädigte Stuhl tun mir sehr leid. Wir liefern am Freitagvormittag zwischen 8 und 10 Uhr drei neue Stühle, damit für Ihre Kurse am Montag alles bereit ist. Unser Fahrer nimmt den kaputten Stuhl mit. Für Sie entstehen natürlich keine Kosten.\nIch wünsche Ihnen einen guten Start in die Kurse.\nMit freundlichen Grüßen"
+     ],
+     "tip": [
+      [
+       "How many chairs does she need in total: the missing ones and the broken one?",
+       "Wie viele Stühle braucht sie insgesamt: die fehlenden und der kaputte?"
+      ],
+      [
+       "Useful phrases: I am very sorry about …, We will deliver …, no extra costs",
+       "Nützliche Ausdrücke: I am very sorry about …, We will deliver …, no extra costs"
+      ]
+     ],
+     "p": 8
+    },
+    {
+     "id": "3c",
+     "type": "num",
+     "q": [
+      "Another customer pays an invoice of €5,000.00 sixty days late. Calculate the interest. Use 10 % per year and 360 days. The reminder costs €5.00. Round to cents.",
+      "Ein anderer Kunde bezahlt eine Rechnung über 5.000,00 € sechzig Tage zu spät. Berechne die Verzugszinsen. Rechne mit 10 % pro Jahr und 360 Tagen. Die Mahnung kostet 5,00 €. Runde auf Cent."
+     ],
+     "f": [
+      {
+       "l": [
+        "Interest",
+        "Zinsen"
+       ],
+       "a": [
+        83.33
+       ],
+       "p": 3,
+       "tol": 0.01,
+       "u": "€"
+      },
+      {
+       "l": [
+        "Total amount with the reminder",
+        "Gesamtbetrag mit Mahnung"
+       ],
+       "a": [
+        5088.33
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "€5,000 × 10 × 60 ÷ (100 × 360) = €83.33\n€5,000.00 + €83.33 + €5.00 = €5,088.33",
+      "5.000 € × 10 × 60 ÷ (100 × 360) = 83,33 €\n5.000,00 € + 83,33 € + 5,00 € = 5.088,33 €"
+     ],
+     "tip": [
+      [
+       "Interest for a whole year would be €500. Sixty days are one sixth of a year.",
+       "Die Zinsen für ein ganzes Jahr wären 500 €. Sechzig Tage sind ein Sechstel davon."
+      ],
+      [
+       "Add the invoice, the interest and the reminder.",
+       "Addiere Rechnung, Zinsen und Mahnung."
+      ]
+     ],
+     "p": 5
+    },
+    {
+     "id": "3d",
+     "type": "text",
+     "rows": 4,
+     "q": [
+      "Explain to a trainee what Sommer does when a customer does not pay. Describe three steps in the right order.",
+      "Erkläre einer Auszubildenden, was Sommer tut, wenn ein Kunde nicht bezahlt. Beschreibe drei Schritte in der richtigen Reihenfolge."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Three sensible steps",
+        "Drei sinnvolle Schritte"
+       ],
+       "p": 3
+      },
+      {
+       "t": [
+        "Right order with words like first and then",
+        "Richtige Reihenfolge mit Wörtern wie first und then"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "First, we send a friendly reminder because the customer may have forgotten the invoice. If nothing happens, we send a second reminder with a new date and a fee. Finally, we send a last reminder and say that we will go to court if the customer still doesn't pay.",
+      "Zuerst schicken wir eine freundliche Zahlungserinnerung, weil der Kunde die Rechnung vielleicht vergessen hat. Wenn nichts passiert, schicken wir eine zweite Mahnung mit einem neuen Termin und einer Gebühr. Am Ende schicken wir eine letzte Mahnung und kündigen an, dass wir vor Gericht gehen, wenn der Kunde weiter nicht zahlt."
+     ],
+     "tip": [
+      [
+       "Start friendly and become stricter.",
+       "Beginne freundlich und werde dann strenger."
+      ],
+      [
+       "Useful words: first, if nothing happens, finally.",
+       "Nützliche Wörter: first, if nothing happens, finally."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "3e",
+     "type": "text",
+     "rows": 4,
+     "q": [
+      "Someone calls and says: “I'm a friend of Mr. Hansen. Please give me his private phone number.” What do you do, and what do you say?",
+      "Jemand ruft an und sagt: „Ich bin ein Freund von Herrn Hansen. Bitte geben Sie mir seine private Telefonnummer.“ Was tust du, und was sagst du?"
+     ],
+     "rub": [
+      {
+       "t": [
+        "You don't give the number",
+        "Du gibst die Nummer nicht heraus"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Reason: personal data",
+        "Grund: persönliche Daten"
+       ],
+       "p": 1
+      },
+      {
+       "t": [
+        "Polite solution, for example take a message",
+        "Höfliche Lösung, zum Beispiel eine Nachricht aufnehmen"
+       ],
+       "p": 2
+      }
+     ],
+     "sol": [
+      "I don't give the number because it is personal data, and I don't know who is calling. I say: “I'm sorry, but I can't give you his private number. I can take a message, and Mr. Hansen will call you back. What is your name and number, please?”",
+      "Ich gebe die Nummer nicht heraus, weil es persönliche Daten sind und ich nicht weiß, wer anruft. Ich sage: „Es tut mir leid, aber ich darf Ihnen seine private Nummer nicht geben. Ich nehme gern eine Nachricht auf, und Herr Hansen ruft Sie zurück. Wie ist Ihr Name und Ihre Nummer, bitte?“"
+     ],
+     "tip": [
+      [
+       "Do you know who is really calling?",
+       "Weißt du, wer wirklich anruft?"
+      ],
+      [
+       "Say no politely and offer something else.",
+       "Sag höflich nein und biete etwas anderes an."
+      ]
+     ],
+     "p": 4
+    }
+   ]
+  },
+  {
+   "t": [
+    "Organize the office",
+    "Das Büro organisieren"
+   ],
+   "mat": [],
+   "items": [
+    {
+     "id": "4a",
+     "type": "num",
+     "q": [
+      "Mr. Hansen visited a trade fair for two nights. Calculate the costs of the trip.",
+      "Herr Hansen war zwei Nächte auf einer Messe. Berechne die Kosten der Reise."
+     ],
+     "f": [
+      {
+       "l": [
+        "Total cost of the trip",
+        "Gesamtkosten der Reise"
+       ],
+       "a": [
+        394.3
+       ],
+       "p": 4,
+       "tol": 0.01,
+       "u": "€"
+      }
+     ],
+     "sol": [
+      "Train: 2 × €89.90 = €179.80\nHotel: 2 × €95.00 = €190.00\nTaxi: €24.50\nTotal: €394.30",
+      "Bahn: 2 × 89,90 € = 179,80 €\nHotel: 2 × 95,00 € = 190,00 €\nTaxi: 24,50 €\nSumme: 394,30 €"
+     ],
+     "tip": [
+      [
+       "He needed the train twice: there and back.",
+       "Er brauchte die Bahn zweimal: hin und zurück."
+      ],
+      [
+       "Two nights in the hotel.",
+       "Zwei Nächte im Hotel."
+      ]
+     ],
+     "p": 4,
+     "mat": [
+      {
+       "list": [
+        [
+         "train: €89.90 one way",
+         "Bahn: 89,90 € pro Strecke"
+        ],
+        [
+         "hotel: €95.00 per night",
+         "Hotel: 95,00 € pro Nacht"
+        ],
+        [
+         "taxi: €24.50 in total",
+         "Taxi: insgesamt 24,50 €"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4b",
+     "type": "sel",
+     "q": [
+      "Which program is best for each task? Use each answer once.",
+      "Welches Programm passt am besten zu welcher Aufgabe? Jede Antwort kommt einmal vor."
+     ],
+     "o": [
+      [
+       "word processing",
+       "Textverarbeitung"
+      ],
+      [
+       "spreadsheet",
+       "Tabellenkalkulation"
+      ],
+      [
+       "presentation software",
+       "Präsentationsprogramm"
+      ],
+      [
+       "shared calendar",
+       "gemeinsamer Kalender"
+      ]
+     ],
+     "f": [
+      {
+       "l": [
+        "compare the sales of twelve months and draw a chart",
+        "die Umsätze von zwölf Monaten vergleichen und ein Diagramm erstellen"
+       ],
+       "a": 1,
+       "p": 1
+      },
+      {
+       "l": [
+        "send the same letter to 200 customers with different names",
+        "den gleichen Brief an 200 Kunden mit verschiedenen Namen schicken"
+       ],
+       "a": 0,
+       "p": 1
+      },
+      {
+       "l": [
+        "find a time when five colleagues are free",
+        "einen Termin finden, an dem fünf Kolleginnen und Kollegen Zeit haben"
+       ],
+       "a": 3,
+       "p": 1
+      },
+      {
+       "l": [
+        "show new products to visitors on a big screen",
+        "Besuchern neue Produkte auf einem großen Bildschirm zeigen"
+       ],
+       "a": 2,
+       "p": 1
+      }
+     ],
+     "sol": [
+      "A spreadsheet calculates and draws charts. Word processing can create form letters. A shared calendar shows when people are free. Presentation software is made for a big screen.",
+      "Eine Tabellenkalkulation rechnet und erstellt Diagramme. Mit der Textverarbeitung kann man Serienbriefe schreiben. Ein gemeinsamer Kalender zeigt, wer wann Zeit hat. Ein Präsentationsprogramm ist für den großen Bildschirm gemacht."
+     ],
+     "tip": [
+      [
+       "Which program can calculate?",
+       "Welches Programm kann rechnen?"
+      ],
+      [
+       "A letter with different names is called a form letter (Serienbrief).",
+       "Ein Brief mit verschiedenen Namen heißt form letter (Serienbrief)."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "4c",
+     "type": "text",
+     "rows": 8,
+     "q": [
+      "You took notes in a team meeting. Turn them into short minutes in complete sentences. Say who does what by when.",
+      "Du hast in einer Teamsitzung Notizen gemacht. Schreibe daraus ein kurzes Protokoll in ganzen Sätzen. Sag, wer was bis wann macht."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Date, participants and subject",
+        "Datum, Teilnehmende und Thema"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Results of the meeting",
+        "Ergebnisse der Sitzung"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Tasks with names and dates",
+        "Aufgaben mit Namen und Terminen"
+       ],
+       "p": 2
+      },
+      {
+       "t": [
+        "Complete, neutral sentences",
+        "Vollständige, sachliche Sätze"
+       ],
+       "p": 1
+      }
+     ],
+     "sol": [
+      "Minutes of the team meeting on May 4\nParticipants: Mr. Hansen, Ms. Yilmaz, Mr. Koch\nSubject: open house day\n\nThe team decided to hold the open house day on June 19 from 10 a.m. to 4 p.m. About 80 visitors are expected. The budget is €1,500.\nMs. Yilmaz will write the invitation by May 11. Mr. Koch will ask two catering companies for offers by May 15.\nThe next meeting is on May 18 at 9 a.m.",
+      "Protokoll der Teamsitzung vom 4. Mai\nTeilnehmende: Herr Hansen, Frau Yilmaz, Herr Koch\nThema: Tag der offenen Tür\n\nDas Team hat beschlossen, den Tag der offenen Tür am 19. Juni von 10 bis 16 Uhr zu veranstalten. Es werden etwa 80 Gäste erwartet. Das Budget beträgt 1.500 €.\nFrau Yilmaz schreibt bis zum 11. Mai die Einladung. Herr Koch fragt bis zum 15. Mai zwei Catering-Firmen nach Angeboten.\nDie nächste Sitzung ist am 18. Mai um 9 Uhr."
+     ],
+     "tip": [
+      [
+       "Start with the facts: date, people, subject.",
+       "Beginne mit den Fakten: Datum, Personen, Thema."
+      ],
+      [
+       "Useful phrases: The team decided to …, Ms. Yilmaz will … by May 11.",
+       "Nützliche Ausdrücke: The team decided to …, Ms. Yilmaz will … by May 11."
+      ]
+     ],
+     "p": 7,
+     "mat": [
+      {
+       "list": [
+        [
+         "May 4, Hansen, Yilmaz, Koch",
+         "4. Mai, Hansen, Yilmaz, Koch"
+        ],
+        [
+         "open house day: June 19, 10 to 4, about 80 visitors, €1,500",
+         "Tag der offenen Tür: 19. Juni, 10 bis 16 Uhr, etwa 80 Gäste, 1.500 €"
+        ],
+        [
+         "invitation: Yilmaz, May 11",
+         "Einladung: Yilmaz, 11. Mai"
+        ],
+        [
+         "catering, two offers: Koch, May 15",
+         "Catering, zwei Angebote: Koch, 15. Mai"
+        ],
+        [
+         "next meeting May 18, 9 a.m.",
+         "nächste Sitzung 18. Mai, 9 Uhr"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "id": "4d",
+     "type": "num",
+     "q": [
+      "Mr. Hansen needs two numbers for his report. Sommer sold office chairs for €84,000 last year and for €96,600 this year. All products together brought in €420,000 this year.",
+      "Herr Hansen braucht zwei Zahlen für seinen Bericht. Sommer hat letztes Jahr Bürostühle für 84.000 € verkauft und dieses Jahr für 96.600 €. Alle Produkte zusammen brachten dieses Jahr 420.000 € ein."
+     ],
+     "f": [
+      {
+       "l": [
+        "Growth of the sales of chairs",
+        "Wachstum beim Verkauf der Stühle"
+       ],
+       "a": [
+        15
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "%"
+      },
+      {
+       "l": [
+        "Share of the chairs in all sales this year",
+        "Anteil der Stühle am gesamten Umsatz dieses Jahr"
+       ],
+       "a": [
+        23
+       ],
+       "p": 2,
+       "tol": 0.01,
+       "u": "%"
+      }
+     ],
+     "sol": [
+      "Growth: €96,600 − €84,000 = €12,600. 12,600 ÷ 84,000 × 100 = 15 %\nShare: 96,600 ÷ 420,000 × 100 = 23 %",
+      "Wachstum: 96.600 € − 84.000 € = 12.600 €. 12.600 ÷ 84.000 × 100 = 15 %\nAnteil: 96.600 ÷ 420.000 × 100 = 23 %"
+     ],
+     "tip": [
+      [
+       "Growth is always compared with the old number.",
+       "Wachstum vergleichst du immer mit der alten Zahl."
+      ],
+      [
+       "Share = part ÷ total × 100.",
+       "Anteil = Teil ÷ Ganzes × 100."
+      ]
+     ],
+     "p": 4
+    },
+    {
+     "id": "4e",
+     "type": "text",
+     "rows": 5,
+     "q": [
+      "Sommer wants to use less paper and make the office more friendly for the environment. Suggest three measures and explain briefly what each one does.",
+      "Sommer möchte weniger Papier verbrauchen und das Büro umweltfreundlicher machen. Schlage drei Maßnahmen vor und erkläre kurz, was jede bewirkt."
+     ],
+     "rub": [
+      {
+       "t": [
+        "Three measures (1 point each)",
+        "Drei Maßnahmen (je 1 Punkt)"
+       ],
+       "p": 3
+      },
+      {
+       "t": [
+        "Short explanation for each measure (1 point each)",
+        "Kurze Erklärung zu jeder Maßnahme (je 1 Punkt)"
+       ],
+       "p": 3
+      }
+     ],
+     "sol": [
+      "First, we could send invoices by e-mail. This saves paper, envelopes and postage. Second, the printers should print on both sides by default, so we need only half as much paper. Third, we could switch off all screens in the evening. That saves electricity.",
+      "Erstens könnten wir Rechnungen per E-Mail schicken. Das spart Papier, Umschläge und Porto. Zweitens sollten die Drucker automatisch beidseitig drucken, dann brauchen wir nur halb so viel Papier. Drittens könnten wir abends alle Bildschirme ausschalten. Das spart Strom."
+     ],
+     "tip": [
+      [
+       "Think of printing, mail, electricity and shopping.",
+       "Denk an Drucken, Post, Strom und Einkauf."
+      ],
+      [
+       "Useful phrases: We could …, This saves …",
+       "Nützliche Ausdrücke: We could …, This saves …"
+      ]
+     ],
+     "p": 6
+    }
+   ]
+  }
+ ],
+ "terms": [
+  [
+   "an inquiry",
+   "eine Anfrage"
+  ],
+  [
+   "a quantity discount",
+   "ein Mengenrabatt"
+  ],
+  [
+   "an order confirmation",
+   "eine Auftragsbestätigung"
+  ],
+  [
+   "the reorder level",
+   "der Meldebestand"
+  ],
+  [
+   "the average stock",
+   "der durchschnittliche Lagerbestand"
+  ],
+  [
+   "the stock turnover rate",
+   "die Umschlagshäufigkeit"
+  ],
+  [
+   "the delivery note",
+   "der Lieferschein"
+  ],
+  [
+   "damaged goods",
+   "beschädigte Ware"
+  ],
+  [
+   "a payment reminder",
+   "eine Zahlungserinnerung"
+  ],
+  [
+   "interest on late payment",
+   "die Verzugszinsen"
+  ],
+  [
+   "take the minutes",
+   "das Protokoll führen"
+  ],
+  [
+   "a form letter",
+   "ein Serienbrief"
+  ]
+ ]
+}

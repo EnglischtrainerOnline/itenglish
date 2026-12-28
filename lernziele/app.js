@@ -1,5 +1,5 @@
 /* Lernziele: Kartenstapel zur Selbsteinschätzung. Karten: lernziele.json.
-   Einschätzung je Karte: 0 offen, 1 noch nicht, 2 teilweise, 3 sicher. Speicher: lzR1 {Stapel:"0123…"}, lzS1 Einstellungen.
+   Einschätzung je Karte: 0 offen, 1 noch nicht, 2 teilweise, 3 sicher. Speicher: lzR1 {Stapel:"0123…"}, lzS1 Einstellungen, due-lz Wiederholungstermine (../merke.js). Code zum Mitnehmen: ../gateway/progress.js.
    Direkte Links: #lf4 (Bereich), #lf4-3 (Kapitel 3), #lf4-k (Kernthemen). */
 (function(){
 "use strict";
@@ -24,17 +24,22 @@ function nm(g){return (g.c?g.c+" · ":"")+g.t+(g.x?" ("+g.x+")":"");}
 /* ---- Bereiche mit zusammengestellten Stapeln ---- */
 function virt(id){
   if(id==="schnell")return {id:id,c:"",t:"Schnellcheck: alle Lernfelder",d:[{id:"schnell.1",t:"Drei Hauptziele je Lernfeld",refs:[].concat.apply([],DATA.groups.filter(function(g){return g.a==="ba"||g.a==="lf";}).map(function(g){return [0,1,2].map(function(i){return [g.id+".0",i];});}))}]};
+  if(id==="heute")return {id:id,c:"",t:"Heute wiederholen",d:[{id:"heute.1",t:"Heute fällige Karten",refs:dueRefs().slice(0,20)}]};
   if(id==="luecken"){var ds=[];DATA.areas.forEach(function(a){var r=[];DATA.groups.forEach(function(g){if(g.a===a[0])g.d.forEach(function(d){all(d).forEach(function(q){var v=rate(q[0],q[1]);if(v===1||v===2)r.push(q);});});});if(r.length)ds.push({id:"luecken."+a[0],t:a[1],refs:r});});
     return {id:id,c:"",t:"Meine Lücken",d:ds.length?ds:[{id:"luecken.0",t:"Noch keine Lücken markiert",refs:[]}]};}
   return null;
 }
+/* Wiederholen (../merke.js): noch nicht = morgen, teilweise = 3 Tage, sicher = 7, dann 21 Tage. Schlüssel: Stapel|Karte */
+var DU=window.GWDue;
+function dueRefs(){return DU?DU.list("lz",function(k){var a=k.split("|");return DK[a[0]]&&DK[a[0]].cards&&+a[1]<DK[a[0]].cards.length;}).map(function(k){var a=k.split("|");return [a[0],+a[1]];}):[];}
+function plan(q,r){if(!DU)return;var k=q[0]+"|"+q[1];if(r===3&&DU.step("lz",k)>=3)DU.hit("lz",k,true);else DU.set("lz",k,r);}
 var cur=null;
 function grp(){if(cur&&cur.id===S.g)return cur;return cur=virt(S.g)||GR[S.g]||GR.lf1;}
 function decks(){return grp().d.filter(function(d){return !S.k||d.refs||(d.k||"k")===S.k;});}
 
 /* ---- Auswahl ---- */
 function fillG(){
-  $("selG").innerHTML='<optgroup label="Schnell starten"><option value="schnell">Schnellcheck: alle Lernfelder</option><option value="luecken">Meine Lücken</option></optgroup>'+DATA.areas.map(function(a){return '<optgroup label="'+esc(a[1])+'">'+DATA.groups.filter(function(g){return g.a===a[0];}).map(function(g){return '<option value="'+g.id+'">'+esc(nm(g))+'</option>';}).join("")+'</optgroup>';}).join("");
+  $("selG").innerHTML='<optgroup label="Schnell starten"><option value="schnell">Schnellcheck: alle Lernfelder</option><option value="heute">Heute wiederholen</option><option value="luecken">Meine Lücken</option></optgroup>'+DATA.areas.map(function(a){return '<optgroup label="'+esc(a[1])+'">'+DATA.groups.filter(function(g){return g.a===a[0];}).map(function(g){return '<option value="'+g.id+'">'+esc(nm(g))+'</option>';}).join("")+'</optgroup>';}).join("");
 }
 function fillD(){
   var ds=decks(),g=grp();
@@ -64,9 +69,9 @@ function build(keep){
 function go(g,d,keep){S.g=g;S.d=d||"";cur=null;var x=grp();if(S.k&&!x.d.some(function(e){return e.refs||(e.k||"k")===S.k;}))S.k="";
   if(d&&S.k){var e=x.d.find(function(e){return e.id===d;});if(e&&!e.refs&&(e.k||"k")!==S.k)S.k="";}
   fillD();build(keep);hash();}
-function hash(){var h="#"+(S.d?S.d.replace(".","-"):S.g);if(/^#(luecken|schnell)-/.test(h))h="#"+S.g;if(location.hash!==h){try{history.replaceState(null,"",h);}catch(e){}}}
+function hash(){var h="#"+(S.d?S.d.replace(".","-"):S.g);if(/^#(luecken|schnell|heute)-/.test(h))h="#"+S.g;if(location.hash!==h){try{history.replaceState(null,"",h);}catch(e){}}}
 function fromHash(){var h=location.hash.slice(1).toLowerCase();if(!h)return false;
-  if(h==="schnell"||h==="luecken"){go(h);return true;}
+  if(h==="heute"||h==="schnell"||h==="luecken"){go(h);return true;}
   if(GR[h]){go(h);return true;}
   var i=h.lastIndexOf("-"),d=h.slice(0,i)+"."+h.slice(i+1);if(DK[d]){go(DK[d].g,d);return true;}
   return false;}
@@ -112,14 +117,14 @@ function side(){
 }
 function finish(){
   var c=cnt(Q),ds=decks(),k=ds.findIndex(function(d){return d.id===S.d;}),nx=S.d&&ds[k+1],G=DATA.groups,gi=G.findIndex(function(g){return g.id===S.g;}),ng=!nx&&gi>=0&&G[gi+1],gap=c[1]+c[2];
-  var msg=!Q.length?(S.g==="luecken"&&S.f===""?"Du hast noch keine Karte mit „Noch nicht“ oder „Teilweise“ markiert.":"Mit dieser Einstellung gibt es hier keine Karten. Stell „Zeigen“ auf „Alle Karten“."):c[3]+" sicher, "+c[2]+" teilweise, "+c[1]+" noch nicht"+(c[0]?", "+c[0]+" noch offen":"")+".";
-  $("card").innerHTML='<div class="face end"><h2>'+(Q.length?"Stapel durchgesehen":"Keine Karten")+"</h2>"+(Q.length?'<div class="meter">'+meter(c)+"</div>":"")+"<p>"+msg+"</p><div>"+(nx?'<button type="button" class="go" data-a="nd">Weiter: '+esc(dn(nx))+"</button>":ng?'<button type="button" class="go" data-a="ng">Weiter: '+esc(ng.c||ng.t)+"</button>":"")+(gap&&S.g!=="luecken"?'<button type="button" data-a="gap">Lücken wiederholen ('+gap+")</button>":"")+(Q.length?'<button type="button" data-a="again">Noch einmal von vorn</button>':'<button type="button" data-a="allc">Alle Karten zeigen</button>')+"</div></div>";
+  var msg=!Q.length?(S.g==="heute"?"Heute ist keine Karte fällig. Karten kommen nach deiner Einschätzung zurück: noch nicht = morgen, teilweise = in 3 Tagen, sicher = nach 7 und 21 Tagen.":S.g==="luecken"&&S.f===""?"Du hast noch keine Karte mit „Noch nicht“ oder „Teilweise“ markiert.":"Mit dieser Einstellung gibt es hier keine Karten. Stell „Zeigen“ auf „Alle Karten“."):c[3]+" sicher, "+c[2]+" teilweise, "+c[1]+" noch nicht"+(c[0]?", "+c[0]+" noch offen":"")+".";
+  $("card").innerHTML='<div class="face end"><h2>'+(Q.length?"Stapel durchgesehen":"Keine Karten")+"</h2>"+(Q.length?'<div class="meter">'+meter(c)+"</div>":"")+"<p>"+msg+"</p><div>"+(nx?'<button type="button" class="go" data-a="nd">Weiter: '+esc(dn(nx))+"</button>":ng?'<button type="button" class="go" data-a="ng">Weiter: '+esc(ng.c||ng.t)+"</button>":"")+(gap&&S.g!=="luecken"&&S.g!=="heute"?'<button type="button" data-a="gap">Lücken wiederholen ('+gap+")</button>":"")+(Q.length?'<button type="button" data-a="again">Noch einmal von vorn</button>':'<button type="button" data-a="allc">Alle Karten zeigen</button>')+"</div></div>";
 }
 function move(n){if(busy)return;at=Math.max(0,Math.min(Q.length,at+n));show();}
 function mark(r){
   var q=Q[at];if(!q||busy)return;var old=rate(q[0],q[1]);
-  if(old===r){setRate(q[0],q[1],0);show();mine();return;}
-  setRate(q[0],q[1],r);mine();
+  if(old===r&&S.g!=="heute"){setRate(q[0],q[1],0);plan(q,0);show();mine();return;}
+  setRate(q[0],q[1],r);plan(q,r);mine();
   var c=$("card");busy=1;var x=[0,-60,0,60][r];c.style.transform="translate("+x+"%,"+(r===2?70:46)+"%) rotate("+x/6+"deg)"+(flip?" rotateY(180deg)":"");c.classList.add("out");
   setTimeout(function(){busy=0;c.style.cssText="transition:none";at++;show();void c.offsetWidth;c.style.cssText="";},matchMedia("(prefers-reduced-motion:reduce)").matches?0:220);
 }
@@ -144,12 +149,6 @@ function gapList(){var L=[];DATA.groups.forEach(function(g){g.d.forEach(function
 function copy(t,b){var o=b.dataset.o||(b.dataset.o=b.textContent),ok=function(s){b.textContent=s;setTimeout(function(){b.textContent=o;},1800);};
   try{navigator.clipboard.writeText(t).then(function(){ok("Kopiert");},function(){ok("Bitte von Hand kopieren");});}catch(e){ok("Bitte von Hand kopieren");}}
 
-/* ---- Code: LZ1:<Stapel=Daten~…>:<Prüfsumme>, je 3 Karten ein Zeichen ---- */
-var AB="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-function sum(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h.toString(36);}
-function enc(){var s=Object.keys(R).map(function(k){var o="",v=R[k];for(var i=0;i<v.length;i+=3)o+=AB[parseInt(v.substr(i,3).padEnd(3,"0"),4)];return k+"="+o;}).join("~");return "LZ1:"+s+":"+sum(s);}
-function dec(t){var p=t.replace(/\s+/g,"").split(":");if(p.length!==3||p[0]!=="LZ1"||sum(p[1])!==p[2])return null;var o={};p[1].split("~").forEach(function(e){var a=e.split("=");if(!DK[a[0]])return;o[a[0]]=a[1].split("").map(function(c){return AB.indexOf(c).toString(4).padStart(3,"0");}).join("").slice(0,DK[a[0]].cards.length);});return o;}
-function msg(t){$("cMsg").textContent=t;}
 
 function start(D,hot){
   DATA=D;D.groups.forEach(function(g){GR[g.id]=g;g.d.forEach(function(d){d.g=g.id;DK[d.id]=d;});});
@@ -174,7 +173,7 @@ function start(D,hot){
     else if(a==="ng")go(DATA.groups[DATA.groups.findIndex(function(g){return g.id===S.g;})+1].id);
     else if(a==="gap"){Q=Q.filter(function(q){var v=rate(q[0],q[1]);return v===1||v===2;});at=0;show();}
     else if(a==="again"){at=0;show();}
-    else if(a==="allc"){S.f=$("selF").value="";S.k="";if(S.g==="luecken")go("lf1");else{fillD();build();}}};
+    else if(a==="allc"){S.f=$("selF").value="";S.k="";if(S.g==="luecken"||S.g==="heute")go("lf1");else{fillD();build();}}};
   document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,nav"))return;var k=e.key;
     if((k===" "||k==="Enter")&&!e.target.closest("button,a,summary")){e.preventDefault();turn();}
     else if(k==="1"||k==="2"||k==="3")mark(+k);else if(k==="ArrowRight")move(1);else if(k==="ArrowLeft")move(-1);});
@@ -182,10 +181,6 @@ function start(D,hot){
   $("gaps").onclick=function(e){var b=e.target.closest("[data-q]");if(!b)return;var q=b.dataset.q.split("|");S.f=$("selF").value="";go(DK[q[0]].g,q[0],[q[0],+q[1]]);up();};
   $("gapGo").onclick=function(){S.f=$("selF").value="";S.k="";go("luecken");up();};
   $("gapCp").onclick=function(){copy("Meine Lücken (Lernziele, IT English Learning Gateway)\n"+gapList().map(function(e){return "\n"+(e.g.c||e.g.t)+" · "+e.d.t+"\n"+e.q.map(function(q){return (rate(q[0],q[1])===1?"[noch nicht] ":"[teilweise] ")+line(e.d,q[1]);}).join("\n");}).join("\n"),this);};
-  $("cGet").onclick=function(){if(!Object.keys(R).length){msg("Schätze zuerst mindestens eine Karte ein.");return;}$("code").value=enc();$("code").select();copy($("code").value,this);msg("Schick dir den Code selbst, zum Beispiel per E-Mail.");};
-  $("cPut").onclick=function(){var o=dec($("code").value);if(!o){msg("Dieser Code ist nicht vollständig. Kopiere ihn noch einmal ganz in das Feld.");return;}
-    Object.keys(o).forEach(function(k){o[k].split("").forEach(function(v,i){if(+v)setRate(k,i,+v);});});cur=null;mine();fillD();build();msg("Code geladen. Einschätzungen aus dem Code ersetzen ältere auf diesem Gerät.");};
-  var sure=0;$("cDel").onclick=function(){if(!sure){sure=1;this.textContent="Wirklich alles löschen?";var b=this;setTimeout(function(){sure=0;b.textContent="Alles zurücksetzen";},4000);return;}sure=0;this.textContent="Alles zurücksetzen";R={};put("lzR1",R);cur=null;mine();fillD();build();msg("Alle Einschätzungen sind gelöscht.");};
   $("reload").onclick=function(e){e.preventDefault();try{localStorage.removeItem("lzS1");history.replaceState(null,"",location.pathname+location.search);}catch(x){}S={g:"lf1",d:"",k:"",f:"",mix:0};cur=null;$("selF").value="";fillD();build();hash();};
   addEventListener("hashchange",fromHash);
   try{self.claude&&claude.hot&&claude.hot.snapshot(function(){return {R:R,S:S,q:Q[at]};});}catch(e){}
