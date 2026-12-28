@@ -20,7 +20,9 @@ var PROFILES=[
 var LENS=[[20,30],[40,60],[60,90]];           /* Fragen, Minuten */
 var GRADES=[[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
 var MAX_EXAM=12, MAX_TRAIN=6, MAX_WEAK=10;   /* so viele Lernfeld-Dateien werden pro Runde höchstens geladen */
-var S={v:2,prof:"all",own:[],scope:"core",len:40,strict:0,tn:10,lf:"",top:""};
+var S={v:2,prof:"all",own:[],scope:"core",len:40,strict:0,tn:10,lf:"",top:"",tab:"q"};
+/* Startseite in drei Registern. Direkt aufrufen: #pruefung?tab=fragen, ?tab=fall, ?tab=muendlich. tab = Schlüssel in pxSet1 */
+var TABS=[["q","Fragen","fragen"],["case","Fallprüfung","fall"],["oral","Mündliche Prüfung","muendlich"]];
 var P={v:1,q:{},d:{},ex:[],fl:[],n:0};
 var GAPS=[0,1,3,7,21], DUE_N=20;         /* Abstand in Tagen je Stufe 1 bis 4 (Stufe 5 = fertig); Fragen pro Wiederholungsrunde */
 var IDX=null, LFS=[], LF={}, CACHE={}, PEND={}, EXTRA=[], XV=0;
@@ -218,6 +220,11 @@ var CSS=""
 +X+".px-resume p{margin:0;flex:1 1 240px;font-size:15px}"
 +X+".px-due{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 16px;margin:0 0 16px;border-radius:4px;border:2px solid var(--accent);background:var(--bg)}"
 +X+".px-due p{margin:0;flex:1 1 280px;font-size:15px;color:var(--muted)}"+X+".px-due p b{display:block;font:600 18px/1.35 var(--display);color:var(--text)}"+X+".px-due.px-dueok{border-width:1px;border-color:var(--line)}"+X+".px-due.px-dueok p b{font-size:16px}"
++X+".px-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:0 0 20px;border-bottom:3px solid var(--accent)}"
++X+".px-tabs button{font:600 18px/1.25 var(--display);min-height:56px;padding:8px 10px;border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--surface2);color:var(--text);cursor:pointer;overflow-wrap:anywhere}"
++X+".px-tabs button small{display:block;margin-top:2px;font:500 14px/1.3 var(--body)}"
++X+".px-tabs button:hover{border-color:var(--accent)}"+X+".px-tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--bg)}"
++X+".px-panel[hidden]{display:none}"
 +X+".px-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}"
 +X+".px-mode{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-width:0}"
 +X+".px-mode.px-first{border-color:var(--accent);box-shadow:0 0 26px rgba(0,178,202,.12)}"
@@ -306,6 +313,7 @@ var CSS=""
 +X+".px-load{padding:40px 10px;text-align:center;color:var(--muted)}"
 +X+".px-notes p{font-size:14.5px}"
 +X+".px-notes li{margin:4px 0;font-size:14.5px;color:var(--muted)}"+X+".px-notes li b{color:var(--text)}"
++"@media (max-width:560px){"+X+".px-tabs{gap:4px}"+X+".px-tabs button{font-size:15.5px;padding:8px 4px}}"
 +"@media (max-width:820px){"+X+".px-modes{grid-template-columns:1fr}"+X+".px-res{grid-template-columns:1fr}}"
 +"@media (max-width:640px){"+X+".px-opts{grid-template-columns:1fr}"+X+".px-stage{padding:14px 12px}"+X+".px-arena.px-full{padding:54px 8px 10px}"+X+".px-n{width:34px;height:34px}"+X+".px-ex{grid-template-columns:auto minmax(0,1fr) auto}"+X+".px-ex span:nth-child(4n+3){display:none}}";
 
@@ -340,10 +348,24 @@ function selInfo(){
 }
 function runInfo(){ var r=load(RUN_KEY); if(!r||r.v!==1||!Array.isArray(r.it)||!r.it.length||r.ver!==String(IDX.version||"")) return null; return r; }
 
-function roomStart(){ var l=LENS.filter(function(x){ return x[0]===S.len; })[0]||LENS[1]; room("start",{name:prof(S.prof).short,n:l[0],min:l[1]}); }
+function hashTab(){ var h=/[?&]tab=([a-z]+)/.exec(location.hash), t=h&&TABS.filter(function(x){ return x[2]===h[1]; })[0]; if(!t) return "";
+  try{ history.replaceState(null,"","#"+ROUTE); }catch(e){} return t[0]; }   /* einmal benutzen, danach gilt wieder die eigene Wahl */
+var xReady=false;
+function boxes(id){ return CX.html(id)||'<p class="px-info">'+(xReady?"Dieser Bereich konnte nicht geladen werden. Lade die Seite bitte neu.":"Wird geladen …")+'</p>'; }
+/* kurze Hinweise auf den Registern, damit nichts Offenes übersehen wird */
+function tabNote(id,run){ if(id==="q"){ var n=dueList().list.length; return run?"Prüfung offen":n?nf(n)+" fällig":""; } return CX?CX.note(id):""; }
+function tabsHtml(run){ return '<div class="px-tabs" role="tablist" aria-label="Was möchtest du üben?">'+TABS.filter(function(t){ return t[0]==="q"||CX; }).map(function(t){ var on=S.tab===t[0], n=tabNote(t[0],run);
+  return '<button type="button" role="tab" id="pxT-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+on+'" aria-controls="pxP-'+t[0]+'" tabindex="'+(on?0:-1)+'">'+t[1]+(n?'<small>'+esc(n)+'</small>':'')+'</button>'; }).join("")+'</div>'; }
+function panel(id,h){ return '<div class="px-panel" role="tabpanel" id="pxP-'+id+'" aria-labelledby="pxT-'+id+'"'+(S.tab===id?"":" hidden")+'>'+h+'</div>'; }
+/* wechselt nur die Anzeige: Alle drei Bereiche bleiben im Dokument, nichts wird neu geladen */
+function setTab(id,focus){ if(!el.stage.querySelector("#pxT-"+id)) return; S.tab=id; saveSet();
+  el.stage.querySelectorAll("[data-tab]").forEach(function(b){ var on=b.getAttribute("data-tab")===id; b.setAttribute("aria-selected",on?"true":"false"); b.tabIndex=on?0:-1; if(on&&focus) b.focus({preventScroll:true}); });
+  el.stage.querySelectorAll(".px-panel").forEach(function(p){ p.hidden=p.id!=="pxP-"+id; }); roomStart(); }
+function roomStart(){ if(S.tab==="case"){ room("start",{name:"Fallprüfung",lines:["Offene Aufgaben mit Punkteplan","","Bearbeitungszeit","90 Minuten"]}); return; } if(S.tab==="oral"){ room("start",{name:"Mündliche Prüfung",lines:["Präsentation","höchstens 15 Min.","Mit Fachgespräch","höchstens 30 Min."]}); return; } var l=LENS.filter(function(x){ return x[0]===S.len; })[0]||LENS[1]; room("start",{name:prof(S.prof).short,n:l[0],min:l[1]}); }
 function paintStart(){
   stopClock(); R=null; el.arena.classList.remove("px-train");
-  roomStart(); var inf=selInfo(), run=runInfo(), weak=weakCount(inf.lfs), none=!profLfs().length;
+  var inf=selInfo(), run=runInfo(), weak=weakCount(inf.lfs), none=!profLfs().length;
+  if(!TABS.some(function(t){ return t[0]===S.tab; })||!CX) S.tab="q"; roomStart();
   var h='';
   if(run){ var done=run.ans.filter(function(x){ return x!=null&&x>=0; }).length;
     h+='<div class="px-resume"><p><b>Offene Prüfung:</b> '+esc(run.name)+', '+done+' von '+run.it.length+' Fragen beantwortet, noch '+mmss(run.left)+' Minuten.</p><button type="button" class="px-btn px-go" data-act="resume">Prüfung fortsetzen</button><button type="button" class="px-btn" data-act="dropRun">Verwerfen</button></div>'; }
@@ -366,8 +388,8 @@ function paintStart(){
    +  '<button type="button" class="px-btn px-go" data-act="weak"'+(weak&&!none?"":" disabled")+'>Meine Fehler üben</button>'
    +  '<button type="button" class="px-btn" data-act="sofa"'+(none?" disabled":"")+' title="'+esc(window.GWSofa?window.GWSofa.tip:"")+'">🛋 Sofa-Modus</button>'
    +  '<button type="button" class="px-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"⛶ Vollbild")+'</button></div>'
-   +(CX?CX.html():'')+'</div>';
-  el.stage.innerHTML=h;
+   +'</div>';
+  el.stage.innerHTML=tabsHtml(run)+panel("q",h)+(CX?panel("case",'<div class="px-modes">'+boxes("case")+'</div>')+panel("oral",'<p class="px-info">Der mündliche Teil der AP2: Zuerst hältst du deinen Vortrag, danach beantwortest du Fragen dazu. Beides kannst du hier mit demselben Projekt üben.</p><div class="px-modes">'+boxes("oral")+'</div>'):"");
   el.lfFs.innerHTML=lfOptions(); el.topFs.innerHTML=topOptions(); el.topFs.disabled=!S.lf;
   paintIbox(); paintReady();
 }
@@ -626,6 +648,7 @@ function selChanged(){
 function onClick(e){
   var t=e.target;
   if(t.closest("[data-full]")){ setFull(!isFull); return; }
+  var tb=t.closest("[data-tab]"); if(tb){ setTab(tb.getAttribute("data-tab"),true); return; }
   if(CX&&CX.click(e)) return;
   var sg=t.closest(".px-seg"), b;
   if(sg&&(b=t.closest("button"))){
@@ -682,6 +705,8 @@ function onChange(e){
 }
 function onKey(e){
   if(!onPage()||e.ctrlKey||e.metaKey||e.altKey) return;
+  var tb=e.target&&e.target.closest&&e.target.closest("[data-tab]");
+  if(tb&&/^(Arrow(Left|Right)|Home|End)$/.test(e.key)){ var bs=[].slice.call(el.stage.querySelectorAll("[data-tab]")), i=bs.indexOf(tb), n=bs.length; i=e.key==="Home"?0:e.key==="End"?n-1:(i+(e.key==="ArrowRight"?1:n-1))%n; e.preventDefault(); setTab(bs[i].getAttribute("data-tab"),true); return; }
   if(e.key==="Escape"&&isFull){ setFull(false); return; }
   if(!R||(sofa&&sofa.on())) return;
   var tag=e.target&&e.target.tagName; if(tag==="SELECT"||tag==="INPUT"||tag==="TEXTAREA") return;
@@ -728,16 +753,16 @@ function build(){
   var API={stage:el.stage,esc:esc,mmss:mmss,grade:grade,room:room,fullBtn:fullBtn,toTop:toTop,onPage:onPage,loading:loadingView,fail:failView,home:function(){ LAST=null; paintStart(); toTop(); },
     /* gleiche Zeit = dieselbe Prüfung, neu bewertet: Eintrag ersetzen */
     result:function(ts,name,n,ok,used){ P.ex=P.ex.filter(function(x){ return x[0]!==ts; }); P.ex.push([ts,name,n,ok,used]); P.ex.sort(function(x,y){ return x[0]-y[0]; }); if(P.ex.length>30) P.ex=P.ex.slice(-30); saveProg(); paintReady(); }};
-  var XS=[window.GWCase,window.GWVortrag,window.GWTalk].map(function(m){ try{ return m?m.create(API):null; }catch(e){ return null; } }).filter(Boolean);
+  var XS=[[window.GWCase,"case"],[window.GWVortrag,"oral"],[window.GWTalk,"oral"]].map(function(m){ try{ var x=m[0]?m[0].create(API):null; if(x) x.tab=m[1]; return x; }catch(e){ return null; } }).filter(Boolean);
   if(XS.length){
-    CX={html:function(){ return XS.map(function(x){ return x.html(); }).join(""); },on:function(){ return XS.some(function(x){ return x.on(); }); },
+    CX={html:function(tab){ return XS.map(function(x){ return x.tab===tab?x.html():""; }).join(""); },note:function(tab){ return XS.map(function(x){ return x.tab===tab&&x.note?x.note():""; }).filter(Boolean).join(", "); },on:function(){ return XS.some(function(x){ return x.on(); }); },
       leave:function(){ XS.forEach(function(x){ x.leave(); }); },save:function(){ XS.forEach(function(x){ x.save(); }); },
       click:function(e){ return XS.some(function(x){ return x.click(e); }); },input:function(e){ return XS.some(function(x){ return x.input(e); }); }};
     el.arena.addEventListener("input",function(e){ CX.input(e); });
-    Promise.all(XS.map(function(x){ return x.ready; })).then(function(){ if(!R&&!CX.on()&&!(sofa&&sofa.on())&&el.stage.querySelector("#pxProf")) paintStart(); });
+    Promise.all(XS.map(function(x){ return x.ready; })).then(function(){ xReady=true; if(!R&&!CX.on()&&!(sofa&&sofa.on())&&el.stage.querySelector("#pxProf")) paintStart(); });
   }
   document.addEventListener("fullscreenchange",function(){ if(isFull&&!document.fullscreenElement) setFull(false); });
-  window.addEventListener("hashchange",function(){ if(!onPage()){ if(CX) CX.leave(); if(isFull) setFull(false); if(R&&R.mode==="exam"){ saveRun(); stopClock(); R=null; } else if(R){ R=null; } LAST=null; if(built&&!(sofa&&sofa.on())) paintStart(); } });
+  window.addEventListener("hashchange",function(){ if(onPage()){ var h=hashTab(); if(h&&!R&&!(CX&&CX.on())&&!(sofa&&sofa.on())&&el.stage.querySelector("#pxProf")) setTab(h); return; } if(!onPage()){ if(CX) CX.leave(); if(isFull) setFull(false); if(R&&R.mode==="exam"){ saveRun(); stopClock(); R=null; } else if(R){ R=null; } LAST=null; if(built&&!(sofa&&sofa.on())) paintStart(); } });
   window.addEventListener("pagehide",function(){ if(CX) CX.save(); if(R&&R.mode==="exam") saveRun(); });
   paintStart();
 }
@@ -759,8 +784,9 @@ function init(){
     });
     var s=load(SET_KEY);
     if(s&&typeof s==="object"){ /* Auswahl vor Stand 2 (ohne „Alle Lernfelder“ als Standard) einmalig zurücksetzen */
-      (s.v===2?["prof","scope","len","strict","tn","lf","top"]:["scope","len","tn"]).forEach(function(k){ if(s[k]!=null) S[k]=s[k]; }); if(Array.isArray(s.own)) S.own=s.own.filter(function(id){ return !!LF[id]; }); }
+      (s.v===2?["prof","scope","len","strict","tn","lf","top","tab"]:["scope","len","tn"]).forEach(function(k){ if(s[k]!=null) S[k]=s[k]; }); if(Array.isArray(s.own)) S.own=s.own.filter(function(id){ return !!LF[id]; }); }
     if(!PROFILES.some(function(p){ return p.id===S.prof; })&&!(/^lf:/.test(String(S.prof))&&LF[String(S.prof).slice(3)])) S.prof="all";
+    var ht=hashTab(); if(ht) S.tab=ht;
     if(S.scope!=="all") S.scope="core";
     if(!LENS.some(function(l){ return l[0]===S.len; })) S.len=40;
     if([10,20,30].indexOf(S.tn)<0) S.tn=10;

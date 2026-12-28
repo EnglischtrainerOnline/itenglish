@@ -292,7 +292,8 @@ function create(api){
     return true;
   }
   var ready=fetch("faelle/index.json",{cache:"no-cache"}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ LIST=d&&Array.isArray(d.list)?d.list:[]; },function(){});
-  return {ready:ready,html:html,on:function(){ return !!R; },leave:leave,save:function(){ if(R) save(); },click:click,input:input,_numbers:numbers};
+  function hint(){ return LIST.some(function(x){ var r=read(KEY,x.id); return r&&(r.ph==="work"||r.ph==="mark"); })?"angefangen":""; }
+  return {ready:ready,html:html,note:hint,on:function(){ return !!R; },leave:leave,save:function(){ if(R) save(); },click:click,input:input,_numbers:numbers};
 }
 window.GWCase={create:create};
 })();

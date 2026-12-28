@@ -110,7 +110,7 @@ function show(st,d){
   else if(st==="result"){ t="Prüfung beendet"; a=[d.name,d.pct+" von 100 Punkten","Richtig",d.ok+" von "+d.n]; f=["Ergebnisbogen",d.name]; }
   else if(st==="done"){ t="Runde beendet"; a=["Richtig",d.ok+" von "+d.n,"",""]; f=["Übungsbogen",d.title]; }
   else if(st==="sofa"){ t="Sofa-Modus"; a=["Zurücklehnen und mitraten","","",""]; f=["Übungsbogen","Sofa-Modus"]; }
-  else { t="IT-Prüfung: Fachenglisch"; a=[d.name,d.n+" Fragen","Bearbeitungszeit",d.min+" Minuten"]; f=["Anmeldebogen",d.name]; }
+  else { t="IT-Prüfung: Fachenglisch"; a=d.lines||[d.name,d.n+" Fragen","Bearbeitungszeit",d.min+" Minuten"]; f=["Anmeldebogen",d.name]; }
   board.querySelector("b").textContent=t; put(board,"span",a); put(form,"b",[f[0],f[1],"12",day()]);
 }
 function build(arena,stage){

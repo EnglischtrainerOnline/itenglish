@@ -11,7 +11,7 @@
    Aufnahmen und geschriebene Antworten werden nie gespeichert. */
 var KEY="pxTalk1", KEY2="pxTalk2", KEY3="pxTalkT", X="#xExam ", WAIT=[1,3,7,21], MAXREC=180, GOAL=60;
 var CSS=""
-+X+".fg-opt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px}"+X+".fg-opt label{display:flex;gap:9px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}"+X+".fg-opt input{width:20px;height:20px;accent-color:var(--accent)}"
++X+".fg-opt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px}"+X+".fg-opt label{display:flex;gap:9px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}"+X+".fg-opt input{flex:none;width:20px;height:20px;accent-color:var(--accent)}"
 +X+".fg-title{display:block;margin:0 0 14px;font-size:16px}"+X+".fg-title input{display:block;margin-top:6px;max-width:560px}"
 +X+".fg-q{margin:18px 0 14px;padding:18px 20px;border-left:4px solid var(--accent);background:var(--bg);font:600 23px/1.4 var(--display);color:var(--text);overflow-wrap:anywhere}"+X+".fg-q small{display:block;margin-bottom:6px;font:500 14.5px/1.4 var(--body);color:var(--muted)}"+X+".fg-q .fp-de{font:400 17px/1.45 var(--body)}"
 +X+".fg-time{display:flex;align-items:center;gap:14px;margin:16px 0}"+X+".fg-time b{font:600 30px/1 var(--mono);min-width:84px}"+X+".fg-bar{flex:1 1 auto;height:12px;border-radius:6px;background:var(--surface2);overflow:hidden}"+X+".fg-bar i{display:block;height:100%;width:0;background:var(--accent)}"
@@ -87,7 +87,7 @@ function create(api){
   /* ---------- Startseite ---------- */
   function html(){
     if(!LIST.length) return ""; fresh(); var c=info(S.id), s=stat(c), h;
-    h='<div class="px-mode px-case fg-box"><h2>Fachgespräch: die mündliche Prüfung üben</h2>'
+    h='<div class="px-mode px-case fg-box"><h2>Fachgespräch: Fragen zum Projekt beantworten</h2>'
      +'<p>Du hörst oder liest Fragen, die Prüferinnen und Prüfer zu einem Projekt stellen können. Antworte laut auf Englisch. Danach hakst du ab, was du genannt hast, und vergleichst mit einer Beispielantwort. Du brauchst keinen Partner.</p>'
      +'<fieldset class="fp-cases"><legend>Projekt auswählen</legend>'+LIST.map(function(x){ var t=stat(x); return '<button type="button" class="fp-tab" data-fgc="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?"true":"false")+'">'+(x.own?"Mein eigenes Projekt":esc(x.profile)+" · Beispielprojekt")+'<span'+(x.own?'>Fragen, die zu jedem Projekt passen':' lang="en">'+esc(x.name[0]))+'</span><small>'
        +(t.seen?t.ok+" von "+t.n+" Fragen sicher"+(t.due?", "+t.due+" heute fällig":""):t.n+" Fragen, noch nicht geübt")+'</small></button>'; }).join("")+'</fieldset>';
@@ -158,7 +158,8 @@ function create(api){
     if(t.hasAttribute("data-fgk")){ if(R) R.k[t.getAttribute("data-fgk")]=t.checked?1:0; return true; }
     return t.classList.contains("fg-text"); }
   var ready=fetch("fachgespraech/index.json",{cache:"no-cache"}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ LIST=d&&Array.isArray(d.list)?d.list:[]; },function(){});
-  return {ready:ready,html:html,on:function(){ return !!R; },leave:leave,save:function(){},click:click,input:input};
+  function dueAll(){ fresh(); var n=LIST.reduce(function(a,c){ return a+stat(c).due; },0); return n?n+" fällig":""; }
+  return {ready:ready,html:html,note:dueAll,on:function(){ return !!R; },leave:leave,save:function(){},click:click,input:input};
 }
 window.GWTalk={create:create};
 })();
