@@ -20,6 +20,8 @@ def add(u, where):
 for t in json.loads((ROOT/"gateway/topics.json").read_text(encoding="utf-8")):
     for k, n in (("k","Begriffe"),("m","Lektion"),("q","Fragen"),("r","Lernplan"),("g","Gimkit")):
         if t.get(k): add(t[k], f"Themenpool {t['lf']}, {t['s']} {t['n']} {t['t']}: {n}")
+for c in json.loads((ROOT/"gateway/zusammenfassungen.json").read_text(encoding="utf-8")):
+    for t, i in c["d"]: add(f"https://docs.google.com/document/d/{i}/edit", f"Zusammenfassungen, Archiv: {t}")
 for f in sorted(ROOT.rglob("*")):
     r = f.relative_to(ROOT)
     if f.suffix not in (".html",".json",".js",".txt") or r.parts[0] in (".git","thema","tools") or f.name in ("topics.json","three.min.js") or "LICENSE" in f.name: continue
