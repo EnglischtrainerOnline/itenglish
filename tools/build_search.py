@@ -20,6 +20,7 @@ Durchsagen|gateway/#durchsagen|Poster für den Unterricht, z. B. Break Time|post
 Lernhilfen|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps links lerntools
 Lerntipps|gateway/#lerntipps|Tipps und Strategien zum Englischlernen|tips learning strategies
 Einstufungstest|gateway/#einstufung|100 Fragen, A1 bis C2|level test placement niveau cefr assessment
+Lernziele|lernziele/|Karten zum Selbstcheck: Was kannst du schon, was noch nicht?|learning objectives goals can do self check selbsteinschätzung selbsttest karten lücken lernfeld grammatik
 Lernpfad|gateway/#lernpfad|Checkliste von A1 bis C2|learning path checklist
 Prüfungstrainer|gateway/#pruefung|Prüfung simulieren und je Lernfeld trainieren|exam ihk prüfung ap1 ap2 abschlussprüfung wiso wirtschaft sozialkunde arbeitsrecht kündigung betriebsrat tarifvertrag sozialversicherung wiederholen wiederholung heute fällig
 Fallprüfung|gateway/#pruefung?tab=fall|Ganze Fälle mit offenen Aufgaben für AP1 und AP2|exam case ihk prüfung ap1 ap2 fallprüfungen zahnarztpraxis reisebüro möbelhersteller fisi raid subnetz firewall fahrradverleih fiae sql pseudocode offene aufgaben

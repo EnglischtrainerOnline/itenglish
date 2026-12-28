@@ -20,6 +20,7 @@ PARTS = {
  "tech-news":("IT English","IT-Nachrichten","Read real tech news in English"),
  "tech-term-hoops":("IT English","IT-Basketball","Basketball mit IT-Vokabeln"),
  "tech-term-cards":("IT English","IT-Karten","Kartenspiel für 2 bis 8 Personen"),
+ "lernziele":("IT English","Lernziele","Selbstcheck mit 3.700 Karten"),
  "tech-term-maze":("IT English","IT-Labyrinth","Labyrinth mit IT-Vokabeln"),
 }
 for lf in LFS: PARTS[lf.lower()] = (lf, M[lf], DE.get(lf) or "IT English Learning Gateway")

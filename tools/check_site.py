@@ -11,7 +11,7 @@ BAD = []
 def bad(area, msg):
     if (area, msg) not in BAD: BAD.append((area, msg))
 rd = lambda p: (ROOT/p).read_text(encoding="utf-8")
-PARTS = ["", "gateway/", "kurse/", "live-captioner/", "roadmap-generator/", "spickzettel-generator/", "tech-arcade/", "tech-news/", "tech-term-hoops/", "tech-term-maze/", "tech-term-cards/"]
+PARTS = ["", "gateway/", "kurse/", "live-captioner/", "roadmap-generator/", "spickzettel-generator/", "tech-arcade/", "tech-news/", "tech-term-hoops/", "tech-term-maze/", "tech-term-cards/", "lernziele/"]
 files = [f for f in ROOT.rglob("*") if f.is_file() and ".git" not in f.parts and "node_modules" not in f.parts]
 main = rd("gateway/index.html")
 

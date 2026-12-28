@@ -204,7 +204,7 @@ for p, s in PAGES.items():
     d = TODAY; m = re.search(r'<time datetime="(\d{4}-\d\d-\d\d)"', old)
     if m and norm(old) == norm(s): d = datetime.date.fromisoformat(m.group(1))
     s = s.replace("@@ISO@@", d.isoformat()).replace("@@DATE@@", f"{d.day}. {MON[d.month-1]} {d.year}"); dates[p] = d; OUT[p] = s
-PARTS = ["","gateway/","kurse/","live-captioner/","roadmap-generator/","spickzettel-generator/","tech-arcade/","tech-news/","tech-term-hoops/","tech-term-maze/","tech-term-cards/"]
+PARTS = ["","gateway/","kurse/","live-captioner/","roadmap-generator/","spickzettel-generator/","tech-arcade/","tech-news/","tech-term-hoops/","tech-term-maze/","tech-term-cards/","lernziele/"]
 def partdate(p):
     m = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)"', read(p+"index.html")); return max(m) if m else None
 OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items())+"</urlset>\n"
