@@ -1,0 +1,688 @@
+{
+ "id": "fiae-urlaub",
+ "profile": "FIAE",
+ "name": [
+  "A Web App for Vacation Requests",
+  "Eine Web-App für Urlaubsanträge"
+ ],
+ "facts": [
+  [
+   [
+    "Customer",
+    "Kunde"
+   ],
+   [
+    "The HR department of my own company, 60 employees",
+    "Die Personalabteilung der eigenen Firma, 60 Beschäftigte"
+   ]
+  ],
+  [
+   [
+    "Problem",
+    "Problem"
+   ],
+   [
+    "Paper forms: about 360 requests a year, 20 minutes of work for each one",
+    "Papierformulare: etwa 360 Anträge im Jahr, je 20 Minuten Arbeit"
+   ]
+  ],
+  [
+   [
+    "Goal",
+    "Ziel"
+   ],
+   [
+    "Requests online, 5 minutes of work for each one, everybody sees the remaining days",
+    "Anträge online, je 5 Minuten Arbeit, alle sehen ihre Resttage"
+   ]
+  ],
+  [
+   [
+    "Options",
+    "Varianten"
+   ],
+   [
+    "A: shared spreadsheet (48 points) · B: ready-made software (71, 2,160 EUR per year) · C: own web app (84)",
+    "A: gemeinsame Tabelle (48 Punkte) · B: fertige Software (71, 2.160 EUR pro Jahr) · C: eigene Web-App (84)"
+   ]
+  ],
+  [
+   [
+    "Solution",
+    "Lösung"
+   ],
+   [
+    "Option C with Python (Flask), PostgreSQL, HTML and JavaScript on a server that the company already had",
+    "Variante C mit Python (Flask), PostgreSQL, HTML und JavaScript auf einem vorhandenen Server der Firma"
+   ]
+  ],
+  [
+   [
+    "Roles",
+    "Rollen"
+   ],
+   [
+    "Employee, team leader, HR",
+    "Mitarbeiter, Teamleitung, Personalabteilung"
+   ]
+  ],
+  [
+   [
+    "Time",
+    "Zeit"
+   ],
+   [
+    "80 hours: analysis 10, design 16, coding 34, tests 10, documents and handover 10",
+    "80 Stunden: Analyse 10, Entwurf 16, Programmierung 34, Tests 10, Dokumentation und Übergabe 10"
+   ]
+  ],
+  [
+   [
+    "Costs",
+    "Kosten"
+   ],
+   [
+    "80 × 35 EUR = 2,800 EUR. Saving: 90 hours a year = 3,150 EUR",
+    "80 × 35 EUR = 2.800 EUR. Ersparnis: 90 Stunden im Jahr = 3.150 EUR"
+   ]
+  ],
+  [
+   [
+    "Tests",
+    "Tests"
+   ],
+   [
+    "32 unit tests, then a test with 5 employees",
+    "32 Unit-Tests, danach ein Test mit 5 Beschäftigten"
+   ]
+  ],
+  [
+   [
+    "Difficulty",
+    "Schwierigkeit"
+   ],
+   [
+    "The app counted public holidays as vacation days. A table with the public holidays of each state solved the problem",
+    "Die App zählte Feiertage als Urlaubstage. Eine Tabelle mit den Feiertagen je Bundesland hat das Problem gelöst"
+   ]
+  ]
+ ],
+ "q": [
+  {
+   "id": "1",
+   "g": "Einstieg",
+   "q": [
+    "Please summarize your project in about one minute.",
+    "Bitte fassen Sie Ihr Projekt in etwa einer Minute zusammen."
+   ],
+   "k": [
+    [
+     "the customer and the problem",
+     "der Kunde und das Problem"
+    ],
+    [
+     "the goal",
+     "das Ziel"
+    ],
+    [
+     "the solution",
+     "die Lösung"
+    ],
+    [
+     "the result",
+     "das Ergebnis"
+    ]
+   ],
+   "a": [
+    "My project is a web app for vacation requests. My customer was the HR department of my company. Before, employees used paper forms, and this took a lot of time. My goal was to do everything online. Now employees send a request in the browser, and the team leader approves it. HR needs only five minutes for each request instead of 20. The project took 80 hours.",
+    "Mein Projekt ist eine Web-App für Urlaubsanträge. Mein Kunde war die Personalabteilung meiner Firma. Früher wurden Papierformulare verwendet, und das kostete viel Zeit. Mein Ziel war es, alles online zu erledigen. Jetzt stellen die Beschäftigten ihren Antrag im Browser, und die Teamleitung genehmigt ihn. Pro Antrag fallen nur noch fünf statt 20 Minuten an. Das Projekt hat 80 Stunden gedauert."
+   ],
+   "p": [
+    [
+     "my goal was to …",
+     "mein Ziel war es, …"
+    ],
+    [
+     "… minutes instead of …",
+     "… Minuten statt …"
+    ]
+   ]
+  },
+  {
+   "id": "2",
+   "g": "Einstieg",
+   "q": [
+    "How did the process work before your project?",
+    "Wie lief der Prozess vor Ihrem Projekt ab?"
+   ],
+   "k": [
+    [
+     "the steps of the old process",
+     "die Schritte des alten Prozesses"
+    ],
+    [
+     "the time for each request",
+     "die Zeit pro Antrag"
+    ],
+    [
+     "typical mistakes",
+     "typische Fehler"
+    ]
+   ],
+   "a": [
+    "First, the employee filled in a paper form. Then the form went to the team leader and after that to HR. HR typed the data into a spreadsheet and calculated the remaining days. This took about 20 minutes for each request. Sometimes a form got lost, and sometimes the number of days was wrong.",
+    "Zuerst wurde ein Papierformular ausgefüllt. Dann ging das Formular an die Teamleitung und danach an die Personalabteilung. Die Personalabteilung tippte die Daten in eine Tabelle und berechnete die Resttage. Das dauerte etwa 20 Minuten pro Antrag. Manchmal ging ein Formular verloren, und manchmal stimmte die Zahl der Tage nicht."
+   ],
+   "p": [
+    [
+     "the form went to …",
+     "das Formular ging an …"
+    ],
+    [
+     "this took about … minutes",
+     "das dauerte etwa … Minuten"
+    ]
+   ]
+  },
+  {
+   "id": "3",
+   "g": "Planung",
+   "q": [
+    "How did you collect the requirements?",
+    "Wie haben Sie die Anforderungen gesammelt?"
+   ],
+   "k": [
+    [
+     "talks with all user groups",
+     "Gespräche mit allen Nutzergruppen"
+    ],
+    [
+     "user stories or a list",
+     "User Storys oder eine Liste"
+    ],
+    [
+     "priorities",
+     "Prioritäten"
+    ],
+    [
+     "approval by the customer",
+     "Freigabe durch den Kunden"
+    ]
+   ],
+   "a": [
+    "I talked to two people from HR, one team leader and three employees. I wrote their wishes as user stories. For example: as an employee, I want to see my remaining days. Then we decided what was a must and what was only nice to have. HR approved the final list. An app for the phone was only nice to have, so I left it out.",
+    "Ich habe mit zwei Personen aus der Personalabteilung, einer Teamleiterin und drei Beschäftigten gesprochen. Ihre Wünsche habe ich als User Storys aufgeschrieben. Zum Beispiel: Als Mitarbeiter möchte ich meine Resttage sehen. Dann haben wir entschieden, was ein Muss und was nur wünschenswert ist. Die Personalabteilung hat die fertige Liste freigegeben. Eine App fürs Handy war nur wünschenswert, deshalb habe ich sie weggelassen."
+   ],
+   "p": [
+    [
+     "as an employee, I want to …",
+     "als Mitarbeiter möchte ich …"
+    ],
+    [
+     "this was only nice to have",
+     "das war nur wünschenswert"
+    ]
+   ]
+  },
+  {
+   "id": "4",
+   "g": "Entscheidung",
+   "q": [
+    "Why did you build your own app and not buy ready-made software?",
+    "Warum haben Sie eine eigene App entwickelt und keine fertige Software gekauft?"
+   ],
+   "k": [
+    [
+     "the comparison of options",
+     "der Vergleich der Varianten"
+    ],
+    [
+     "the costs per year",
+     "die Kosten pro Jahr"
+    ],
+    [
+     "the fit with the process",
+     "die Passung zum Prozess"
+    ],
+    [
+     "one disadvantage of the own app",
+     "ein Nachteil der eigenen App"
+    ]
+   ],
+   "a": [
+    "I compared a spreadsheet, ready-made software and an own app. The ready-made software costs 2,160 euros every year. It also has many functions that we don't need. Our own app fits our process, and the data stays in the company. The disadvantage is that we must maintain it ourselves. But the app is small, and two colleagues know Python.",
+    "Ich habe eine Tabelle, fertige Software und eine eigene App verglichen. Die fertige Software kostet jedes Jahr 2.160 Euro. Außerdem hat sie viele Funktionen, die wir nicht brauchen. Unsere eigene App passt zu unserem Prozess, und die Daten bleiben in der Firma. Der Nachteil ist, dass wir sie selbst warten müssen. Die App ist aber klein, und zwei Kollegen kennen Python."
+   ],
+   "p": [
+    [
+     "our own app fits our process",
+     "unsere eigene App passt zu unserem Prozess"
+    ],
+    [
+     "the disadvantage is that …",
+     "der Nachteil ist, dass …"
+    ]
+   ]
+  },
+  {
+   "id": "5",
+   "g": "Entscheidung",
+   "q": [
+    "Why did you use Python and PostgreSQL?",
+    "Warum haben Sie Python und PostgreSQL verwendet?"
+   ],
+   "k": [
+    [
+     "knowledge in the team",
+     "Wissen im Team"
+    ],
+    [
+     "no license costs",
+     "keine Lizenzkosten"
+    ],
+    [
+     "a reason for the relational database",
+     "ein Grund für die relationale Datenbank"
+    ],
+    [
+     "one alternative",
+     "eine Alternative"
+    ]
+   ],
+   "a": [
+    "We already use Python in our team, so my colleagues can maintain the app later. Flask is a small framework, and that is enough for this project. PostgreSQL is open source, so there are no license costs. My data has clear relationships, for example between employees and requests. That is why a relational database is a good choice. An alternative was PHP with MySQL, but we have less experience with it.",
+    "Wir nutzen Python schon im Team, deshalb können meine Kollegen die App später warten. Flask ist ein kleines Framework, und das reicht für dieses Projekt. PostgreSQL ist Open Source, es gibt also keine Lizenzkosten. Meine Daten haben klare Beziehungen, zum Beispiel zwischen Mitarbeitern und Anträgen. Deshalb ist eine relationale Datenbank eine gute Wahl. Eine Alternative war PHP mit MySQL, aber damit haben wir weniger Erfahrung."
+   ],
+   "p": [
+    [
+     "we already use … in our team",
+     "wir nutzen … schon im Team"
+    ],
+    [
+     "that is why … is a good choice",
+     "deshalb ist … eine gute Wahl"
+    ]
+   ]
+  },
+  {
+   "id": "6",
+   "g": "Planung",
+   "q": [
+    "How did you organize your work?",
+    "Wie haben Sie Ihre Arbeit organisiert?"
+   ],
+   "k": [
+    [
+     "the model, for example iterative",
+     "das Vorgehensmodell, zum Beispiel iterativ"
+    ],
+    [
+     "the phases with hours",
+     "die Phasen mit Stunden"
+    ],
+    [
+     "feedback from the customer",
+     "Rückmeldung vom Kunden"
+    ]
+   ],
+   "a": [
+    "I worked in small steps. After the analysis and the design, I built the app in three parts: the request form, the approval and the overview for HR. After each part, I showed the result to HR and got feedback. This helped me to find misunderstandings early. The coding took 34 of the 80 hours. A strict waterfall model was not a good fit, because some details were still open.",
+    "Ich habe in kleinen Schritten gearbeitet. Nach der Analyse und dem Entwurf habe ich die App in drei Teilen gebaut: das Antragsformular, die Genehmigung und die Übersicht für die Personalabteilung. Nach jedem Teil habe ich das Ergebnis gezeigt und Rückmeldung bekommen. So konnte ich Missverständnisse früh erkennen. Die Programmierung dauerte 34 der 80 Stunden. Ein strenges Wasserfallmodell passte nicht gut, weil einige Details noch offen waren."
+   ],
+   "p": [
+    [
+     "I worked in small steps",
+     "ich habe in kleinen Schritten gearbeitet"
+    ],
+    [
+     "after each part, I got feedback",
+     "nach jedem Teil habe ich Rückmeldung bekommen"
+    ]
+   ]
+  },
+  {
+   "id": "7",
+   "g": "Technik",
+   "q": [
+    "Describe your database.",
+    "Beschreiben Sie Ihre Datenbank."
+   ],
+   "k": [
+    [
+     "the most important tables",
+     "die wichtigsten Tabellen"
+    ],
+    [
+     "primary and foreign keys",
+     "Primär- und Fremdschlüssel"
+    ],
+    [
+     "one relationship",
+     "eine Beziehung"
+    ],
+    [
+     "no duplicate data",
+     "keine doppelten Daten"
+    ]
+   ],
+   "a": [
+    "There are four tables: employees, teams, requests and public holidays. Each table has a primary key. A request has a foreign key that points to the employee. One employee can have many requests, so this is a one-to-many relationship. The name of the employee is stored only once. So if a name changes, we must change it in only one place.",
+    "Es gibt vier Tabellen: Mitarbeiter, Teams, Anträge und Feiertage. Jede Tabelle hat einen Primärschlüssel. Ein Antrag hat einen Fremdschlüssel, der auf den Mitarbeiter zeigt. Ein Mitarbeiter kann viele Anträge haben, das ist also eine 1:n-Beziehung. Der Name des Mitarbeiters ist nur einmal gespeichert. Wenn sich ein Name ändert, müssen wir ihn also nur an einer Stelle ändern."
+   ],
+   "p": [
+    [
+     "one … can have many …",
+     "ein … kann viele … haben"
+    ],
+    [
+     "the foreign key points to …",
+     "der Fremdschlüssel zeigt auf …"
+    ]
+   ]
+  },
+  {
+   "id": "8",
+   "g": "Technik",
+   "q": [
+    "Explain the structure of your application.",
+    "Erklären Sie den Aufbau Ihrer Anwendung."
+   ],
+   "k": [
+    [
+     "the user interface",
+     "die Benutzeroberfläche"
+    ],
+    [
+     "the program logic",
+     "die Programmlogik"
+    ],
+    [
+     "the data access",
+     "der Datenzugriff"
+    ],
+    [
+     "the advantage of the separation",
+     "der Vorteil der Trennung"
+    ]
+   ],
+   "a": [
+    "My application has three layers. The first layer is the user interface in the browser. The second layer is the logic, for example the calculation of the remaining days. The third layer reads and writes the data in the database. The layers are separate, so I can change one part without changing everything. For example, we could add an app for the phone later and use the same logic.",
+    "Meine Anwendung hat drei Schichten. Die erste Schicht ist die Benutzeroberfläche im Browser. Die zweite Schicht ist die Logik, zum Beispiel die Berechnung der Resttage. Die dritte Schicht liest und schreibt die Daten in der Datenbank. Die Schichten sind getrennt, deshalb kann ich einen Teil ändern, ohne alles zu ändern. Wir könnten zum Beispiel später eine Handy-App ergänzen und dieselbe Logik verwenden."
+   ],
+   "p": [
+    [
+     "my application has three layers",
+     "meine Anwendung hat drei Schichten"
+    ],
+    [
+     "I can change one part without …",
+     "ich kann einen Teil ändern, ohne …"
+    ]
+   ]
+  },
+  {
+   "id": "9",
+   "g": "Technik",
+   "q": [
+    "How do you make sure that employees can't approve their own requests?",
+    "Wie stellen Sie sicher, dass niemand den eigenen Antrag genehmigen kann?"
+   ],
+   "k": [
+    [
+     "roles and permissions",
+     "Rollen und Rechte"
+    ],
+    [
+     "a check on the server",
+     "eine Prüfung auf dem Server"
+    ],
+    [
+     "a test for this case",
+     "ein Test für diesen Fall"
+    ]
+   ],
+   "a": [
+    "Every user has a role: employee, team leader or HR. Only team leaders can approve requests, and only for their own team. The server also compares the user with the person who made the request. If it is the same person, the server refuses the approval. It is not enough to hide the button in the browser, because a user could send the command directly. I wrote a test for this case.",
+    "Jeder Benutzer hat eine Rolle: Mitarbeiter, Teamleitung oder Personalabteilung. Nur Teamleitungen können Anträge genehmigen, und nur für ihr eigenes Team. Der Server vergleicht außerdem den Benutzer mit der Person, die den Antrag gestellt hat. Ist es dieselbe Person, lehnt der Server die Genehmigung ab. Es reicht nicht, die Schaltfläche im Browser auszublenden, denn ein Benutzer könnte den Befehl direkt senden. Für diesen Fall habe ich einen Test geschrieben."
+   ],
+   "p": [
+    [
+     "every user has a role",
+     "jeder Benutzer hat eine Rolle"
+    ],
+    [
+     "it is not enough to …",
+     "es reicht nicht, …"
+    ]
+   ]
+  },
+  {
+   "id": "10",
+   "g": "Technik",
+   "q": [
+    "How did you protect the app against SQL injection?",
+    "Wie haben Sie die App vor SQL-Injection geschützt?"
+   ],
+   "k": [
+    [
+     "what SQL injection is",
+     "was SQL-Injection ist"
+    ],
+    [
+     "parameterized queries",
+     "parametrisierte Abfragen"
+    ],
+    [
+     "a check of the input",
+     "eine Prüfung der Eingaben"
+    ]
+   ],
+   "a": [
+    "In an SQL injection attack, someone types SQL code into a form field. If the program puts this text directly into a query, the database may run it. I use parameterized queries. The database gets the query and the values separately, so it never runs the values as code. The server also checks the input. For example, a date field accepts only a real date.",
+    "Bei einer SQL-Injection gibt jemand SQL-Code in ein Formularfeld ein. Setzt das Programm diesen Text direkt in eine Abfrage ein, führt die Datenbank ihn möglicherweise aus. Ich verwende parametrisierte Abfragen. Die Datenbank bekommt die Abfrage und die Werte getrennt, deshalb führt sie die Werte nie als Code aus. Der Server prüft außerdem die Eingaben. Ein Datumsfeld akzeptiert zum Beispiel nur ein echtes Datum."
+   ],
+   "p": [
+    [
+     "I use parameterized queries",
+     "ich verwende parametrisierte Abfragen"
+    ],
+    [
+     "the server checks the input",
+     "der Server prüft die Eingaben"
+    ]
+   ]
+  },
+  {
+   "id": "11",
+   "g": "Technik",
+   "q": [
+    "How are the passwords stored?",
+    "Wie werden die Passwörter gespeichert?"
+   ],
+   "k": [
+    [
+     "no plain text",
+     "kein Klartext"
+    ],
+    [
+     "a hash with a salt",
+     "ein Hash mit Salt"
+    ],
+    [
+     "how the login works",
+     "wie die Anmeldung funktioniert"
+    ]
+   ],
+   "a": [
+    "The app never stores a password as plain text. It stores only a hash value. A hash can't simply be turned back into the password. Each password also gets a random salt, so two equal passwords have different hash values. I use Argon2, which is made for passwords. When a user logs in, the app calculates the hash again and compares the two values.",
+    "Die App speichert ein Passwort nie als Klartext. Sie speichert nur einen Hashwert. Ein Hash lässt sich nicht einfach in das Passwort zurückverwandeln. Jedes Passwort bekommt außerdem einen zufälligen Salt, deshalb haben zwei gleiche Passwörter verschiedene Hashwerte. Ich verwende Argon2, das für Passwörter entwickelt wurde. Wenn sich ein Benutzer anmeldet, berechnet die App den Hash erneut und vergleicht die beiden Werte."
+   ],
+   "p": [
+    [
+     "the app never stores …",
+     "die App speichert nie …"
+    ],
+    [
+     "the app compares the two values",
+     "die App vergleicht die beiden Werte"
+    ]
+   ]
+  },
+  {
+   "id": "12",
+   "g": "Abschluss",
+   "q": [
+    "How did you test the application?",
+    "Wie haben Sie die Anwendung getestet?"
+   ],
+   "k": [
+    [
+     "unit tests",
+     "Unit-Tests"
+    ],
+    [
+     "boundary values",
+     "Grenzwerte"
+    ],
+    [
+     "a test with real users",
+     "ein Test mit echten Nutzern"
+    ],
+    [
+     "a test record",
+     "ein Testprotokoll"
+    ]
+   ],
+   "a": [
+    "First, I wrote 32 unit tests for the logic. I paid special attention to boundary values, for example an employee with exactly zero remaining days. Then five employees tested the app for one week. They found two small problems with the texts, and I corrected them. I wrote all results in a test record. At the end, HR accepted the app.",
+    "Zuerst habe ich 32 Unit-Tests für die Logik geschrieben. Besonders habe ich auf Grenzwerte geachtet, zum Beispiel auf einen Mitarbeiter mit genau null Resttagen. Dann haben fünf Beschäftigte die App eine Woche lang getestet. Sie fanden zwei kleine Probleme mit den Texten, und ich habe sie behoben. Alle Ergebnisse habe ich in einem Testprotokoll festgehalten. Am Ende hat die Personalabteilung die App abgenommen."
+   ],
+   "p": [
+    [
+     "I paid special attention to …",
+     "besonders habe ich auf … geachtet"
+    ],
+    [
+     "five employees tested the app",
+     "fünf Beschäftigte haben die App getestet"
+    ]
+   ]
+  },
+  {
+   "id": "13",
+   "g": "Abschluss",
+   "q": [
+    "What was the biggest problem in your project?",
+    "Was war das größte Problem in Ihrem Projekt?"
+   ],
+   "k": [
+    [
+     "the problem",
+     "das Problem"
+    ],
+    [
+     "the cause",
+     "die Ursache"
+    ],
+    [
+     "the solution",
+     "die Lösung"
+    ],
+    [
+     "what you learned",
+     "was Sie gelernt haben"
+    ]
+   ],
+   "a": [
+    "The biggest problem was the calculation of the vacation days. The app counted public holidays as vacation days, so the result was wrong. The cause was simple: I had forgotten that public holidays are different in each German state. I added a table with the public holidays of each state. I also wrote new tests for it. I learned that I should ask more questions about special cases.",
+    "Das größte Problem war die Berechnung der Urlaubstage. Die App zählte Feiertage als Urlaubstage, deshalb war das Ergebnis falsch. Die Ursache war einfach: Ich hatte vergessen, dass die Feiertage in jedem Bundesland anders sind. Ich habe eine Tabelle mit den Feiertagen je Bundesland ergänzt. Außerdem habe ich dafür neue Tests geschrieben. Ich habe gelernt, dass ich mehr nach Sonderfällen fragen sollte."
+   ],
+   "p": [
+    [
+     "the biggest problem was …",
+     "das größte Problem war …"
+    ],
+    [
+     "I learned that …",
+     "ich habe gelernt, dass …"
+    ]
+   ]
+  },
+  {
+   "id": "14",
+   "g": "Abschluss",
+   "q": [
+    "What did the project cost, and when does it pay off?",
+    "Was hat das Projekt gekostet, und wann rechnet es sich?"
+   ],
+   "k": [
+    [
+     "the costs of the project",
+     "die Projektkosten"
+    ],
+    [
+     "the hours saved each year",
+     "die gesparten Stunden pro Jahr"
+    ],
+    [
+     "the saving in euros",
+     "die Ersparnis in Euro"
+    ],
+    [
+     "the payback period",
+     "die Amortisationszeit"
+    ]
+   ],
+   "a": [
+    "My work cost 2,800 euros: 80 hours at 35 euros. We already had the server. The company saves 15 minutes for each request. With 360 requests a year, that is 90 hours or 3,150 euros. So the project pays off after about eleven months. We also need some hours for maintenance each year, so in real life it takes a little longer.",
+    "Meine Arbeit hat 2.800 Euro gekostet: 80 Stunden zu 35 Euro. Den Server hatten wir schon. Die Firma spart 15 Minuten pro Antrag. Bei 360 Anträgen im Jahr sind das 90 Stunden oder 3.150 Euro. Das Projekt rechnet sich also nach etwa elf Monaten. Wir brauchen jedes Jahr auch einige Stunden für die Wartung, deshalb dauert es in Wirklichkeit etwas länger."
+   ],
+   "p": [
+    [
+     "the company saves … hours a year",
+     "die Firma spart … Stunden im Jahr"
+    ],
+    [
+     "the project pays off after …",
+     "das Projekt rechnet sich nach …"
+    ]
+   ]
+  },
+  {
+   "id": "15",
+   "g": "Abschluss",
+   "q": [
+    "How could the app be improved in the future?",
+    "Wie könnte man die App in Zukunft verbessern?"
+   ],
+   "k": [
+    [
+     "one useful idea",
+     "eine sinnvolle Idee"
+    ],
+    [
+     "the benefit",
+     "der Nutzen"
+    ],
+    [
+     "the reason why it is not included yet",
+     "der Grund, warum sie noch fehlt"
+    ]
+   ],
+   "a": [
+    "The next step could be a calendar for each team. Then team leaders would see at once who is away. This would help them to plan the work. I did not build it, because it was only nice to have and my time was limited to 80 hours. But I prepared the database for it, so it is easy to add later.",
+    "Der nächste Schritt könnte ein Kalender für jedes Team sein. Dann würden die Teamleitungen sofort sehen, wer nicht da ist. Das würde ihnen bei der Arbeitsplanung helfen. Ich habe ihn nicht gebaut, weil er nur wünschenswert war und meine Zeit auf 80 Stunden begrenzt war. Die Datenbank habe ich aber darauf vorbereitet, deshalb lässt er sich später leicht ergänzen."
+   ],
+   "p": [
+    [
+     "the next step could be …",
+     "der nächste Schritt könnte … sein"
+    ],
+    [
+     "this would help … to …",
+     "das würde … helfen, …"
+    ]
+   ]
+  }
+ ]
+}
