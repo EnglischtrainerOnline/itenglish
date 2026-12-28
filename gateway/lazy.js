@@ -7,14 +7,14 @@
    Nutzt ein Werkzeug ein anderes (z. B. window.GWTense), gehören beide zur Seite. tools/check_site.py prüft das mit. */
 (function(){
 "use strict";
-var ORDER=["p-grammar.js","gamescenes.js","press.js","worksheet.js","infoblock.js","extras.js","source-upload.js","textgen.js","markmap.js","mindmap.js","itee-topics.js","podium.js","minipraes.js","gamezone.js","gameshelf.js","quizshows.js","tipparena.js","tipptrainer.js","tensetrainer.js","sentencecircuit.js","phrasalquiz.js","rquiz.js","linkingquiz.js","spotquiz.js","vocabquiz.js","histquiz.js","examroom.js","fallpruefung.js","fachgespraech.js","prexam.js","p-aufgaben.js","p-selbstlernen.js","p-edutainment.js","p-lerntools.js","p-prompts.js","p-tests.js","p-fehler.js","motive.js","nachtfahrt.js","screensaver.js","psfx.js","vocabviz.js","textsource.js","vorleser.js","lesetrainer.js","ink.js","dialogthemen.js","dialogtrainer.js","party-words.js","party.js","announce.js","virtualworld.js","discordpage.js"];
+var ORDER=["p-grammar.js","gamescenes.js","press.js","worksheet.js","infoblock.js","extras.js","source-upload.js","textgen.js","markmap.js","mindmap.js","itee-topics.js","podium.js","minipraes.js","gamezone.js","gameshelf.js","quizshows.js","tipparena.js","tipptrainer.js","tensetrainer.js","zeitentafel.js","sentencecircuit.js","phrasalquiz.js","rquiz.js","linkingquiz.js","spotquiz.js","vocabquiz.js","histquiz.js","examroom.js","fallpruefung.js","fachgespraech.js","prexam.js","p-aufgaben.js","p-selbstlernen.js","p-edutainment.js","p-lerntools.js","p-prompts.js","p-tests.js","p-fehler.js","motive.js","nachtfahrt.js","screensaver.js","psfx.js","vocabviz.js","textsource.js","vorleser.js","lesetrainer.js","ink.js","dialogthemen.js","dialogtrainer.js","party-words.js","party.js","announce.js","virtualworld.js","discordpage.js"];
 var VER={"tensetrainer.js":"?v=20261225b"};
 var SHEET="p-grammar press worksheet infoblock source-upload textgen tensetrainer", SCREEN="p-grammar motive nachtfahrt screensaver", PARTY=SCREEN+" psfx party-words party";
 var PAGES={
   arbeitsblatt:SHEET, tests:SHEET+" gamescenes p-tests", einstufung:SHEET+" gamescenes extras",
   praesentationen:"itee-topics", praesentieren:"extras source-upload podium minipraes", mindmap:"source-upload markmap mindmap",
   gamezone:"gameshelf", quizzone:"gameshelf", show:"quizshows", jeopardy:"p-grammar gamescenes gamezone",
-  tipptrainer:"p-grammar tensetrainer tipparena tipptrainer", tensetrainer:"gamescenes tensetrainer", satzbau:"sentencecircuit",
+  tipptrainer:"p-grammar tensetrainer tipparena tipptrainer", tensetrainer:"gamescenes tensetrainer", zeitentafel:"zeitentafel", satzbau:"sentencecircuit",
   phrasal:"gamescenes extras phrasalquiz", linking:"gamescenes extras linkingquiz", fehler:"gamescenes extras spotquiz p-fehler",
   lexicon:"gamescenes infoblock extras vocabquiz", recherche:"gamescenes infoblock extras rquiz", computergeschichte:"gamescenes extras histquiz",
   pruefung:"infoblock examroom fallpruefung fachgespraech prexam",

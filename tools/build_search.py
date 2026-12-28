@@ -37,6 +37,7 @@ Lesetrainer|gateway/#lesetrainer|Texte lesen, Wörter anklicken und sofort über
 Vorleser|gateway/#vorleser|Texte einfügen, hochladen oder verlinken und anhören|vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache text-vorleser
 Kurse|kurse/|Fertige Kurse zum Durcharbeiten|courses lektionen
 Grammatik|gateway/#grammar|Alle Grammatikthemen mit Übungen und Videos|grammar
+Zeitentafel|gateway/#zeitentafel|Alle Zeitformen, Modalverben und If-Sätze auf einen Blick, Aktiv und Passiv|tenses zeiten übersicht tense chart overview modal verbs modalverben conditionals if-sätze passive passiv
 Zeitformen|gateway/#tensetrainer|Spiel zu allen Zeitformen und zum Passiv|tenses zeiten zeitformen passive passiv tense trainer
 Häufige Fehler|gateway/#fehler|Typische Fehler deutscher Sprecher, mit Quiz|common mistakes errors false friends falsche freunde
 Partikelverben|gateway/#phrasal|Phrasal Verbs mit Karteikarten und Spiel|phrasal verbs
