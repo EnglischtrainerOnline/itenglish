@@ -458,37 +458,7 @@ function solve(){
    Grammatikthemen: gramde-<Bereich 0–5>.json = {d:{<hk der Lücke>:"deutscher Satz"}}; fehlt die Datei oder der Eintrag, bleibt die Zeile leer. */
 var TDE=null, TDES=0, GDE={};
 function deJson(u,ok,fail){ fetch(u).then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(ok).catch(fail); }
-function tenseDe(lf,i,tid,form,time){
-  var D=TDE, T=GT(), t=T&&T.by[tid]; if(!D||!t) return "";
-  var it=(D.bank[lf]||[])[i], tm=(D.times[t.b]||{})[time]; if(!it||!tm) return "";
-  var inf=it[3], v=D.verbs[inf]||(/ieren$/.test(inf)?[inf.slice(0,-2)+"t",inf.slice(0,-2)+"te",inf.slice(0,-2)+"t",""]:null); if(!v) return "";
-  var pas=t.v==="p", neg=form==="neg", b=t.b, pl=(pas?it[6]:it[1])==="p", pfx=v[3]||"";
-  var pres=pl?(pfx?inf.slice(pfx.replace(/ /g,"").length):inf):v[0], prat=pl?v[1]+(/e$/.test(v[1])?"n":"en"):v[1], pp=v[2], wd=pl?"werden":"wird", fin, end;
-  if(pas){
-    if(b==="ps"||b==="pc"||b==="gt"){ fin=wd; end=pp; }
-    else if(b==="pas"||b==="pac"){ fin=pl?"wurden":"wurde"; end=pp; }
-    else if(b==="pp"){ fin=pl?"sind":"ist"; end=pp+" worden"; }
-    else if(b==="pap"){ fin=pl?"waren":"war"; end=pp+" worden"; }
-    else if(b==="fs"){ fin=wd; end=pp+" werden"; }
-    else if(b==="fp"){ fin=wd; end=pp+" worden sein"; }
-    else return "";
-  } else {
-    if(b==="ps"||b==="pc"||b==="gt"||b==="ppc"){ fin=pres; end=pfx; }
-    else if(b==="pas"||b==="pac"){ fin=prat; end=pfx; }
-    else if(b==="pp"){ fin=pl?"haben":"hat"; end=pp; }
-    else if(b==="pap"||b==="papc"){ fin=pl?"hatten":"hatte"; end=pp; }
-    else if(b==="fs"||b==="fc"||b==="fpc"){ fin=wd; end=inf; }
-    else if(b==="fp"){ fin=wd; end=pp+" haben"; }
-    else return "";
-  }
-  var a=tm[0], f=tm[1], c=tm[2], run=(b==="pac"||b==="fc")?"gerade":"", dur=b==="ppc"||b==="papc"||b==="fpc", mid;
-  if(pas) mid=neg?[a,run,dur?"noch":"","nicht",f,it[2]]:[a,run,dur?"schon":"",f,it[2]];
-  else if(!neg) mid=[a,run,dur?"schon":"",f,it[4]];
-  else if(it[7]) mid=[a,run,f,it[7]];
-  else mid=[it[4],a,run,dur?"noch":"","nicht",f];
-  var s=[pas?(it[5]||it[4]):it[0],fin].concat(mid,[end]).filter(Boolean).join(" ");
-  return s.charAt(0).toUpperCase()+s.slice(1)+(c?", "+c:"")+".";
-}
+function tenseDe(lf,i,tid,form,time){ var T=GT(); return T&&T.de?T.de(TDE,lf,i,tid,form,time):""; }   /* Satzbau: tenseDe() in tensetrainer.js */
 function areaOf(n){ var G=GG(), k=-1; if(G&&G.BK) G.BK.forEach(function(b,i){ if(n>=b[2]&&n<=b[3]) k=i; }); return k; }
 function deText(w){
   if(!w||!w.g) return "";

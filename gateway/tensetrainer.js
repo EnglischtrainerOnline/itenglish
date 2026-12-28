@@ -280,6 +280,39 @@ function formula(tid,form){
   return a.split("/").map(cap).join("/")+" + "+S+" + "+tail+"?";
 }
 
+/* ---------- Deutscher Satz (Daten: tense-de.json, Aufbau siehe tipptrainer.js; D = Inhalt der Datei) ---------- */
+function tenseDe(D,lf,i,tid,form,time){
+  var t=TBY[tid]; if(!D||!t) return "";
+  var it=(D.bank[lf]||[])[i], tm=(D.times[t.b]||{})[time]; if(!it||!tm) return "";
+  var inf=it[3], v=D.verbs[inf]||(/ieren$/.test(inf)?[inf.slice(0,-2)+"t",inf.slice(0,-2)+"te",inf.slice(0,-2)+"t",""]:null); if(!v) return "";
+  var pas=t.v==="p", neg=form==="neg", b=t.b, pl=(pas?it[6]:it[1])==="p", pfx=v[3]||"";
+  var pres=pl?(pfx?inf.slice(pfx.replace(/ /g,"").length):inf):v[0], prat=pl?v[1]+(/e$/.test(v[1])?"n":"en"):v[1], pp=v[2], wd=pl?"werden":"wird", fin, end;
+  if(pas){
+    if(b==="ps"||b==="pc"||b==="gt"){ fin=wd; end=pp; }
+    else if(b==="pas"||b==="pac"){ fin=pl?"wurden":"wurde"; end=pp; }
+    else if(b==="pp"){ fin=pl?"sind":"ist"; end=pp+" worden"; }
+    else if(b==="pap"){ fin=pl?"waren":"war"; end=pp+" worden"; }
+    else if(b==="fs"){ fin=wd; end=pp+" werden"; }
+    else if(b==="fp"){ fin=wd; end=pp+" worden sein"; }
+    else return "";
+  } else {
+    if(b==="ps"||b==="pc"||b==="gt"||b==="ppc"){ fin=pres; end=pfx; }
+    else if(b==="pas"||b==="pac"){ fin=prat; end=pfx; }
+    else if(b==="pp"){ fin=pl?"haben":"hat"; end=pp; }
+    else if(b==="pap"||b==="papc"){ fin=pl?"hatten":"hatte"; end=pp; }
+    else if(b==="fs"||b==="fc"||b==="fpc"){ fin=wd; end=inf; }
+    else if(b==="fp"){ fin=wd; end=pp+" haben"; }
+    else return "";
+  }
+  var a=tm[0], f=tm[1], c=tm[2], run=(b==="pac"||b==="fc")?"gerade":"", dur=b==="ppc"||b==="papc"||b==="fpc", mid;
+  if(pas) mid=neg?[a,run,dur?"noch":"","nicht",f,it[2]]:[a,run,dur?"schon":"",f,it[2]];
+  else if(!neg) mid=[a,run,dur?"schon":"",f,it[4]];
+  else if(it[7]) mid=[a,run,f,it[7]];
+  else mid=[it[4],a,run,dur?"noch":"","nicht",f];
+  var su=pas?(it[5]||it[4]):it[0], q=form==="q", s=(q?[fin,su]:[su,fin]).concat(mid,[end]).filter(Boolean).join(" ");
+  return s.charAt(0).toUpperCase()+s.slice(1)+(c?", "+c:"")+(q?"?":".");
+}
+
 /* ---------- Antwort prüfen ---------- */
 function norm(s){
   s=String(s||"").replace(/[\u2018\u2019\u00B4`]/g,"'").toLowerCase();
@@ -353,7 +386,7 @@ function tipFor(task,res,raw){
   return lines;
 }
 
-if(typeof document==="undefined"){ module.exports={gen:gen,check:check,forms:forms,formula:formula,BANK:BANK,TENSES:TENSES,TIMES:TIMES,INFO:INFO,norm:norm}; return; }
+if(typeof document==="undefined"){ module.exports={gen:gen,de:tenseDe,check:check,forms:forms,formula:formula,BANK:BANK,TENSES:TENSES,TIMES:TIMES,INFO:INFO,norm:norm}; return; }
 
 /* =====================================================================  UI  ===================================================================== */
 var S={tense:"a_ps",lf:"all",blank:"rnd",mode:"type",count:10,sound:false};
@@ -451,6 +484,7 @@ var CSS=""
 +"#xTense .tn-line[data-f=q] .tn-kind i{color:var(--accent)}#xTense .tn-line[data-f=pos] .tn-kind i{color:var(--ok)}#xTense .tn-line[data-f=neg] .tn-kind i{color:var(--tn-bad)}"
 +"#xTense .tn-sent{font:500 clamp(16px,2.5vw,20px)/1.4 var(--mono);color:var(--text);min-width:0;overflow-wrap:anywhere}"
 +"#xTense .tn-sent.tn-sol{color:var(--ok)}"
++"#xTense .tn-de{grid-column:2;margin:0;font:italic 400 clamp(15px,2.1vw,17.5px)/1.4 var(--body);color:var(--muted);min-width:0;overflow-wrap:anywhere}#xTense .tn-arena.tn-full .tn-de{font-size:clamp(16px,2vw,20px)}#xTense .gsf-line .tn-de{display:block;grid-column:auto;margin-top:3px;font-size:.82em}"
 +"#xTense input.tn-inp{width:100%;min-width:0;font:500 clamp(16px,2.5vw,20px)/1.4 var(--mono);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text)}"
 +"#xTense input.tn-inp::placeholder{color:var(--muted);opacity:.7}"
 +"#xTense input.tn-inp:focus{outline:none;border-color:var(--accent)}"
@@ -519,7 +553,7 @@ var CSS=""
 +"@keyframes tnShake{0%,100%{transform:translateX(0)}30%{transform:translateX(-5px)}70%{transform:translateX(5px)}}"
 +"@keyframes tnFloat{0%{opacity:0;transform:translateY(14px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-46px) scale(1)}}"
 +"@keyframes tnBump{0%{transform:scale(1)}40%{transform:scale(1.28)}100%{transform:scale(1)}}"
-+"@media (max-width:720px){#xTense .tn-line{grid-template-columns:1fr;padding:10px}#xTense .tn-stats,#xTense .tn-big{grid-template-columns:repeat(2,1fr)}#xTense .tn-card,#xTense .tn-stage{padding:12px}#xTense .tn-fb p .tn-k{display:block;min-width:0}#xTense .tn-tools{margin-left:0}#xTense select.tn-sel{width:100%}#xTense .tn-f{width:100%}}"
++"@media (max-width:720px){#xTense .tn-line{grid-template-columns:1fr;padding:10px}#xTense .tn-de{grid-column:1}#xTense .tn-stats,#xTense .tn-big{grid-template-columns:repeat(2,1fr)}#xTense .tn-card,#xTense .tn-stage{padding:12px}#xTense .tn-fb p .tn-k{display:block;min-width:0}#xTense .tn-tools{margin-left:0}#xTense select.tn-sel{width:100%}#xTense .tn-f{width:100%}}"
 +"@media (prefers-reduced-motion:reduce){#xTense .tn-line.tn-win,#xTense .tn-line.tn-shake,#xTense .tn-stat.tn-bump b{animation:none}#xTense .tn-float{display:none}#xTense .tn-bar i,#xTense .tn-pbar i{transition:none}}";
 
 /* ---------- Effekte ---------- */
@@ -584,6 +618,21 @@ function mkTask(item,lf,tid,form,time){
   FORMS.forEach(function(f){ o.s[f]=gen(item,tid,f,time); });
   o.ans=o.s[form];
   return o;
+}
+
+/* ---------- Deutsche Sätze: nach jeder geprüften Antwort kursiv unter allen drei Sätzen ---------- */
+var DE=null, DES=0;
+function loadDe(){
+  if(DES) return; DES=1;
+  fetch("tense-de.json").then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).then(function(x){ DE=x; if(R&&(R.state==="fb"||(R.state==="ask"&&R.tries))) paintDe(); }).catch(function(){ DES=0; });
+}
+function deOf(t,f){ return DE?tenseDe(DE,t.lf,BANK[t.lf].indexOf(t.item),t.tid,f,t.time):""; }
+function paintDe(){
+  var t=R.tasks[R.i];
+  el.stage.querySelectorAll(".tn-lines .tn-line").forEach(function(l){
+    var x=deOf(t,l.getAttribute("data-f")); if(!x||l.querySelector(".tn-de")) return;
+    var p=document.createElement("p"); p.className="tn-de"; p.lang="de"; p.textContent=x; l.appendChild(p);
+  });
 }
 
 /* ---------- Aufbau ---------- */
@@ -672,7 +721,7 @@ function paintStart(){
 function startRound(tasks){
   if(SOFA) SOFA.stop();
   R={tasks:tasks||makeTasks(S.count),i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,tries:0,state:"ask",done:false,mode:S.mode};
-  SC("start",R.tasks.length); paintTask();
+  loadDe(); SC("start",R.tasks.length); paintTask();
 }
 function statHtml(){
   var lv=level(P.xp+R.score);
@@ -743,7 +792,7 @@ function submit(){
     R.tries++; R.streak=0; countTask(t,false);
     var a=String(raw).trim().split(/\s+/), d=lcsDiff(a.map(norm),t.ans.text.split(" ").map(norm));
     fb.innerHTML='<div class="tn-fb tn-bad"><h3>❌ Noch nicht ganz <small>Versuch '+R.tries+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+a.map(function(w,i){ return d[0][i]?'<span class="tn-x">'+esc(w)+'</span>':esc(w); }).join(" ")+'</span></p><p><span class="tn-k">Grammatiktipp</span></p><ul>'+tipFor(t,res,raw).map(function(x){ return "<li>"+x+"</li>"; }).join("")+'</ul><p class="tn-next">Die rot markierten Wörter passen noch nicht, oder es fehlt etwas. Versuche es noch einmal, hol dir einen Tipp oder lass dir die Lösung zeigen.</p></div>';
-    shake(); beep("bad"); refreshStats(false);
+    paintDe(); shake(); beep("bad"); refreshStats(false);
     var inp=el.stage.querySelector("#tnInp"); if(inp) try{ inp.focus({preventScroll:true}); }catch(e){}
     return;
   }
@@ -767,6 +816,7 @@ function resolve(t,res,raw){
   }
   gap.classList.remove("tn-gap","tn-shake"); gap.classList.add(good?"tn-good":"tn-shown"); if(good&&!reduced()) gap.classList.add("tn-win");
   gap.innerHTML='<span class="tn-kind"><i>'+FORM_IC[t.form]+'</i>'+FORM_DE[t.form]+'</span><span class="tn-sent tn-sol">'+esc(t.ans.text)+'</span>';
+  paintDe();
   var extra=R.tries?" Du hast es im "+(R.tries+1)+". Versuch geschafft. Dranbleiben lohnt sich!":"";
   if(res.cls==="ok"){
     h='<div class="tn-fb"><h3>✅ Richtig <small>'+esc(pick(PRAISE))+'</small></h3><p><span class="tn-k">Dein Satz</span><span class="tn-m">'+esc(raw.trim())+'</span></p><p><span class="tn-k">Feedback</span>Sehr gut! Dein Satz ist grammatikalisch korrekt.'+(res.note?" "+esc(res.note):"")+extra+'</p>';
@@ -879,7 +929,7 @@ var SOFA=null, SQ=[], SFRESH=true;
 function sofaLines(t,filled){
   return '<div class="gsf-lines">'+FORMS.map(function(f){
     var gap=f===t.form;
-    return '<div class="gsf-line'+(gap?(filled?" gsf-got":" gsf-miss"):"")+'"><span class="gsf-kind">'+FORM_IC[f]+' '+FORM_DE[f]+'</span><span>'+((gap&&!filled)?'<span style="color:var(--muted)">________________</span>':esc(t.s[f].text))+'</span></div>';
+    return '<div class="gsf-line'+(gap?(filled?" gsf-got":" gsf-miss"):"")+'"><span class="gsf-kind">'+FORM_IC[f]+' '+FORM_DE[f]+'</span><span>'+((gap&&!filled)?'<span style="color:var(--muted)">________________</span>':esc(t.s[f].text)+(filled&&deOf(t,f)?'<span class="tn-de" lang="de">'+esc(deOf(t,f))+'</span>':''))+'</span></div>';
   }).join("")+'</div>';
 }
 function sofaNext(){
@@ -892,11 +942,11 @@ function sofaNext(){
   return {tag:tn.n+(tn.v==="p"?" · Passiv":" · Aktiv")+" · "+t.lf,
     task:"Wie lautet der fehlende Satz ("+FORM_DE[t.form]+") im <b>"+esc(tn.n)+"</b>"+(tn.v==="p"?" <b>Passiv</b>":"")+"?",
     taskA:"Hier ist der <b>fehlende Satz</b>.",
-    q:sofaLines(t,false), qa:sofaLines(t,true),
+    q:sofaLines(t,false), qa:function(){ return sofaLines(t,true); },
     ex:'<p><span class="gsf-lab">Bauplan</span>'+esc(formula(t.tid,t.form))+'</p>'};
 }
 function sofaGo(){
-  R=null; SQ=[]; SFRESH=true;
+  loadDe(); R=null; SQ=[]; SFRESH=true;
   if(!SOFA&&window.GWSofa) SOFA=window.GWSofa.create({host:function(){ return el.stage; },next:sofaNext,onOff:paintStart,isFull:function(){ return isFull; },
     tools:function(){ return '<button type="button" class="gsf-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button>'; }});
   if(!SOFA||!SOFA.start()){ paintStart(); return; }
@@ -917,7 +967,7 @@ function init(){
   build();
 }
 /* Für den Arbeitsblätter (worksheet.js): dieselben Zeitformen und derselbe Satzgenerator */
-window.GWTense={T:TENSES,by:TBY,gen:gen,bank:BANK,lfs:LFS,times:TIMES,label:tenseLabel,ex:exUrl,info:INFO,formula:formula};
+window.GWTense={T:TENSES,by:TBY,gen:gen,de:tenseDe,bank:BANK,lfs:LFS,times:TIMES,label:tenseLabel,ex:exUrl,info:INFO,formula:formula};
 function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE) init(); }
 window.addEventListener("hashchange",checkRoute);
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",checkRoute); else checkRoute();
