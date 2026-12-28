@@ -141,7 +141,7 @@ def browser():
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
     B = f"http://127.0.0.1:{srv.server_address[1]}/itenglish/"
     th = sorted(str(f.parent.relative_to(ROOT))+"/" for f in (ROOT/"thema").rglob("index.html"))
-    direct = PARTS+th[:2]+th[100::250]; routes = sorted(PG-{"pool", "show"})+["qs-buzz", "break-time", "trainerprompts"]
+    direct = PARTS+th[:2]+th[100::250]+sorted(str(f.parent.relative_to(ROOT))+"/" for f in (ROOT/"uebungen").rglob("index.html")); routes = sorted(PG-{"pool", "show"})+["qs-buzz", "break-time", "trainerprompts"]
     with sync_playwright() as p:
         b = p.chromium.launch(); count = 0
         for w in (1280, 390):

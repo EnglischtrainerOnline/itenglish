@@ -34,6 +34,7 @@ Spickzettel|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
 Dialogtrainer|gateway/#dialoge|Gespräche aus dem IT-Alltag und zu allen Lernfeld- und IT-Recherche-Themen|fachgespräch lernfeld recherche dialog dialogue conversation gespräch telefonat telephone call helpdesk service desk support meeting kunde client customer incident report rollenspiel role play sprechen speaking höflich polite
 E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter
+Alle Übungen|uebungen/|Übersicht über 16 Übungen mit Beispielen|exercises übungen übersicht overview practice üben
 Hörtrainer|gateway/#hoertrainer|Support-Gespräche, Sprachnachrichten und Stand-ups mit Fragen|listening comprehension hören hörverstehen voicemail anrufbeantworter mailbox call telefon stand-up daily notizen
 Praxislabor|gateway/#praxislabor|Übungs-Kommandozeile und Ticket-Desk|simulator lab cmd terminal kommandozeile command line ping ipconfig linux windows bash netsh tracert nslookup ticket helpdesk service desk troubleshooting fehlersuche
 Prompt-Generator|gateway/#prompt-generator|Aus deiner Idee wird ein klarer Prompt|prompt ki ai chatgpt gemini claude duck.ai prompt helper

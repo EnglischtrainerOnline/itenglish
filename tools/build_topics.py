@@ -183,7 +183,24 @@ b = ""
 for k, n in SHELF:
     l = [lf for lf in BY if path(lf) == k]
     if l: b += f'<section><h2 class="sec">{n}</h2><ul class="lfl">'+"".join(f'<li><a href="thema/{lf.lower()}/"><b>{lf}</b> <span lang="en">{e(META[lf])}</span><small>{e(DE[lf])+" · " if DE.get(lf) else ""}{len(BY[lf])} Themen</small></a></li>' for lf in l)+'</ul></section>\n'
+b += '<section><h2 class="sec">Übungen</h2><p>Hörverstehen, Dialoge, Vokabeln, Grammatik und Prüfungstraining.</p><div class="mat"><a class="btn key" href="uebungen/">Alle Übungen ansehen</a></div></section>\n'
 PAGES["thema/index.html"] = page("thema/","Alle IT-Englisch-Themen nach Lernfeld | IT English Learning Gateway",f"{len(TOPICS)} IT-Englisch-Themen für Fachinformatiker/innen und Kaufleute, sortiert nach Lernfeld, mit Fachbegriffen und Übungsfragen.","start",f"THEMEN · {len(TOPICS)} Themen","Alle Themen nach Lernfeld",f"{len(BY)} Lernfelder und Module",[("Themenpool","gateway/#pool")],b,{"@context":"https://schema.org",**crumbs_ld([("Alle Themen","thema/")])},"de")
+
+# ---------- Seiten für die wichtigsten Übungen: uebungen/<name>/ (Inhalt in tools/tool_pages.py) ----------
+sys.path.insert(0, str(ROOT/"tools"))
+sys.dont_write_bytecode = True; import tool_pages
+TP = tool_pages.build(load, read); TN = {t["slug"]: t for t in TP}
+offcur = '<script src="thema/menu.js"></script><script>document.querySelectorAll("#gwNav [aria-current],.gnav [aria-current]").forEach(function(a){a.removeAttribute("aria-current")})</script>'
+def toolpage(*a): return page(*a, "de").replace('<script src="thema/menu.js"></script>', offcur, 1)
+HOME = ("Startseite", SITE)
+for t in TP:
+    u = f"uebungen/{t['slug']}/"; cr = [HOME, ("Übungen","uebungen/")]; go = f'gateway/#{t["route"]}'
+    b = f'<div class="mat"><a class="btn key" href="{go}">{e(t["name"])} öffnen</a></div>\n<p class="hint" style="margin-top:12px">Kostenlos und ohne Anmeldung. Dein Fortschritt bleibt in deinem Browser.</p>\n'+t["body"]
+    b += f'<section><h2 class="sec">Jetzt üben</h2><div class="mat"><a class="btn key" href="{go}">{e(t["name"])} öffnen</a>'+"".join(f'<a class="btn" href="uebungen/{s}/">{e(TN[s]["name"])}</a>' for s in t["see"])+'<a class="btn" href="uebungen/">Alle Übungen</a></div></section>\n'
+    ld = {"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":t["title"],"description":t["desc"],"url":SITE+u,"inLanguage":["de","en"],"learningResourceType":"Übung","isAccessibleForFree":True,"license":"https://creativecommons.org/licenses/by-nc/4.0/","provider":{"@type":"Organization","name":"Englischtrainer Online","url":"https://www.englischtraineronline.com"}},crumbs_ld(cr+[(t["name"],u)])]}
+    PAGES[u+"index.html"] = toolpage(u, t["title"]+" | IT English", t["desc"], "gateway", f"ÜBUNG · {t['name']}", t["title"], e(t["sub"]), cr, b, ld)
+b = '<section><h2 class="sec">Alle Übungen</h2><ul class="lfl">'+"".join(f'<li><a href="uebungen/{t["slug"]}/"><b>{e(t["name"])}</b><small>{e(t["sub"])}</small></a></li>' for t in TP)+'</ul></section>\n<section><h2 class="sec">Nach Themen lernen</h2><p>Zu jedem Thema aus deinem Lernfeld gibt es eine eigene Seite mit Fachbegriffen und Fragen.</p><div class="mat"><a class="btn key" href="thema/">Alle Themen nach Lernfeld</a><a class="btn" href="kurse/">Kurse</a><a class="btn" href="lernziele/">Lernziele</a><a class="btn" href="gateway/#heute">Heute: Plan für 15 Minuten</a></div></section>'
+PAGES["uebungen/index.html"] = toolpage("uebungen/", "IT-Englisch üben: kostenlose Übungen für Fachinformatiker/innen | IT English", "Kostenlose Übungen für IT-Englisch: Hörverstehen, Dialoge, Vokabeln, Grammatik, E-Mails, Kommandozeile und Prüfungstraining für Fachinformatiker/innen.", "gateway", f"ÜBUNGEN · {len(TP)} Übungen", "IT-Englisch üben", "Hören, sprechen, schreiben und für die Prüfung trainieren", [HOME], b, {"@context":"https://schema.org",**crumbs_ld([HOME,("Übungen","uebungen/")])})
 
 # ---------- Menü und Menü-CSS aus kurse/index.html (dort ändern, dann neu bauen) ----------
 k = read("kurse/index.html")
@@ -213,7 +230,7 @@ for p, s in OUT.items():
     if not f.exists() or f.read_text(encoding="utf-8") != s:
         stale.append(p)
         if not CHECK: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(s, encoding="utf-8")
-gone = [str(f.relative_to(ROOT)) for f in (ROOT/"thema").rglob("index.html") if str(f.relative_to(ROOT)) not in OUT]
+gone = [str(f.relative_to(ROOT)) for d in ("thema","uebungen") for f in (ROOT/d).rglob("index.html") if str(f.relative_to(ROOT)) not in OUT]
 if not CHECK:
     for g in gone: (ROOT/g).unlink()
 print(f"{len(PAGES)} Seiten, {len(stale)} {'veraltet' if CHECK else 'geschrieben'}, {len(gone)} überzählig; mit Fachbegriffen: {sum(1 for x in TERMS.values() if x)}, mit Fragen: {sum(1 for t in TOPICS if questions(t))} von {len(TOPICS)}")
