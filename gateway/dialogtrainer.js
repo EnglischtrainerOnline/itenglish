@@ -4,7 +4,7 @@
    Jede Antwort hat q2 (beste), q1 (geht) oder q0 (ungünstig). Danach richtet sich die Stimmung (Variable mood im Dialog, 0 bis 5), und die Stimmung verändert das Gespräch und das Ende.
    Themen-Dialoge (jedes Themenpool-Thema, jedes Recherche-Thema): #dialoge?lernfelder und #dialoge?recherche = Auswahl, #dialoge?LF3-core-1 und #dialoge?r-machine-learning = Dialog.
    Sie werden bei jedem Start aus dialogthemen/*.json neu zusammengestellt (dialogthemen.js, Daten: tools/build_dialog_topics.py).
-   Speicher (nur im Browser): dlProg1 = {Kennung: {s Sterne, p Prozent}}, dlSet1 = {t vorlesen, d Deutsch zeigen, f erst selbst antworten, r Rolle Lernfeld-Thema, rr Rolle Recherche-Thema}. Alle Klassen beginnen mit "dl-". */
+   Speicher (nur im Browser): dlProg1 = {Kennung: {s Sterne, p Prozent}}, dlSet1 = {t vorlesen, d Deutsch zeigen, f erst selbst sprechen (Antworten verdeckt), r Rolle Lernfeld-Thema, rr Rolle Recherche-Thema}. Alle Klassen beginnen mit "dl-". */
 (function(){
 "use strict";
 var root=document.getElementById("dlApp"); if(!root) return;
@@ -14,7 +14,7 @@ var Q={2:["Sehr gut","M5 12.5l4.5 4.5L19 7.5"],1:["Geht, aber …","M12 6v7M12 1
 var MOOD=["verärgert","verärgert","unzufrieden","neutral","zufrieden","sehr zufrieden"];
 function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function svg(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'; }
-var I={say:svg("M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"),x:svg("M6 6l12 12M18 6L6 18"),full:svg("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"),mic:svg("M12 4a3 3 0 013 3v4a3 3 0 01-6 0V7a3 3 0 013-3zM6 11a6 6 0 0012 0M12 17v3")};
+var I={say:svg("M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"),x:svg("M6 6l12 12M18 6L6 18"),full:svg("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")};
 function load(k){ try{ var v=JSON.parse(localStorage.getItem(k)||"null"); return v&&typeof v==="object"&&!Array.isArray(v)?v:{}; }catch(e){ return {}; } }
 function put(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 var set=load(KS);
@@ -107,8 +107,8 @@ function brief(){
   var who=d.roles?'<h3 class="dl-sub" style="font-size:16px;margin-top:18px!important">Mit wem möchtest du sprechen?</h3><div class="dl-who3" style="margin-top:0">'+d.roles.map(function(k){ return '<button type="button" class="dl-b" data-r="'+k+'" aria-pressed="'+(k===d.who)+'">'+TH.ROLES[k].label+'</button>'; }).join("")+'</div>':"";
   root.innerHTML='<div class="dl-c"><div class="dl-hd">'+face(d.partner)+'<div><h2 lang="en" tabindex="-1">'+esc(d.title)+'</h2><p class="dl-mut">'+esc(d.de)+' · '+esc(d.level)+' · '+esc(d.lf)+(b?' · dein bestes Ergebnis: '+b.p+' %':'')+'</p></div></div>'
 +(NEAR===d.id?'<p class="dl-near">Zu deinem Thema gibt es noch kein eigenes Gespräch. Dieses Gespräch ist verwandt.</p>':"")+who+'<div class="dl-brief"><div><h3>Situation</h3><p>'+esc(d.role)+'</p><h3>Dein Ziel</h3><p>'+esc(d.goal)+'</p><h3>So geht es</h3><p>Wähle, was du sagst. '+esc(d.partner)+' reagiert darauf, und das Gespräch verändert sich.</p></div><div>'+words(d)+'</div></div>'
-   +'<div class="dl-row"><button type="button" class="dl-b dl-go" data-a="start">Gespräch starten</button><button type="button" class="dl-b" data-a="self" aria-pressed="'+!!set.f+'">'+I.mic+'Erst selbst antworten</button>'+all(d)+'</div>'
-   +'<p class="dl-mut" style="margin-top:12px">„Erst selbst antworten“: Die drei Antworten bleiben verdeckt, bis du deine eigene laut gesagt hast.'+(d.roles?" Die Fragen werden bei jedem Start neu gemischt. Fachfragen erscheinen nur auf Englisch, auch wenn „Deutsch“ eingeschaltet ist.":"")+'</p></div>';
+   +'<div class="dl-row"><button type="button" class="dl-b dl-go" data-a="open">Gespräch starten</button><button type="button" class="dl-b" data-a="self">Erst selbst sprechen</button>'+all(d)+'</div>'
+   +'<p class="dl-mut" style="margin-top:12px">„Gespräch starten“: Du siehst sofort drei Antworten und wählst eine aus. „Erst selbst sprechen“: Das Gespräch startet mit verdeckten Antworten. Du sagst zuerst deine eigene Antwort laut und deckst die drei Vorschläge dann auf.'+(d.roles?" Die Fragen werden bei jedem Start neu gemischt. Fachfragen erscheinen nur auf Englisch, auch wenn „Deutsch“ eingeschaltet ist.":"")+'</p></div>';
 }
 /* ---------- Gespräch ---------- */
 function tag(t,k){ t=(t||[]).filter(function(x){ return x.indexOf(k+": ")===0; }).pop(); /* letzter Treffer: an der ersten Zeile hängen auch die Angaben aus dem Kopf der Datei */ return t?t.slice(k.length+2):""; }
@@ -174,10 +174,10 @@ root.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return; if(b.dataset.say) return say([b.dataset.say]); if(b.dataset.c) return pick(+b.dataset.c);
   if(b.dataset.r){ set[cur.mem]=b.dataset.r; put(KS,set); cast(cur); brief(); focus('[data-r="'+cur.who+'"]'); return; }
   switch(b.dataset.a){
+    case "open": case "self": set.f=b.dataset.a==="self"?1:0; put(KS,set);   /* weiter wie "start"; "Noch einmal spielen" behält die Art bei */
     case "start": start(); top(); focus("#dlSide h3"); break; case "end": end(); break; case "copy": copy(b); break; case "full": full(!isFull); if(!open&&!isFull) b.remove(); break;
     case "quit": full(false); brief(); top(); focus("h2"); break;
     case "show": free=false; b.closest(".dl-self").outerHTML=opts(); focus(".dl-ch button"); break;
-    case "self": set.f=set.f?0:1; put(KS,set); b.setAttribute("aria-pressed",!!set.f); break;
     case "tts": set.t=set.t?0:1; put(KS,set); b.setAttribute("aria-pressed",!!set.t); if(set.t){ var l=LOG.filter(function(x){ return x[0]&&x[0]!=="You"; }).pop(); if(l) say([l[1]]); } else hush(); break;
     case "de": set.d=set.d?0:1; put(KS,set); b.setAttribute("aria-pressed",!!set.d); var g=document.getElementById("dlLog"); g.classList.toggle("de",!!set.d); g.scrollTop=g.scrollHeight; break;
     case "again": boot(); break; } });
