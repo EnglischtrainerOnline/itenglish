@@ -1,6 +1,6 @@
 /* Lernziele: Kartenstapel zur Selbsteinschätzung. Karten: lernziele.json.
    Einschätzung je Karte: 0 offen, 1 noch nicht, 2 teilweise, 3 sicher. Speicher: lzR1 {Stapel:"0123…"}, lzS1 Einstellungen, due-lz Wiederholungstermine (../merke.js). Code zum Mitnehmen: ../gateway/progress.js.
-   Direkte Links: #lf4 (Bereich), #lf4-3 (Kapitel 3), #lf4-k (Kernthemen). */
+   Direkte Links: #lf4 (Bereich), #lf4-3 (Kapitel 3), #lf4-k (Kernthemen), #lf4-3~1 (zweite Karte in Kapitel 3). */
 (function(){
 "use strict";
 var BASE="../",$=function(i){return document.getElementById(i);};
@@ -71,6 +71,7 @@ function go(g,d,keep){S.g=g;S.d=d||"";cur=null;var x=grp();if(S.k&&!x.d.some(fun
   fillD();build(keep);hash();}
 function hash(){var h="#"+(S.d?S.d.replace(".","-"):S.g);if(/^#(luecken|schnell|heute)-/.test(h))h="#"+S.g;if(location.hash!==h){try{history.replaceState(null,"",h);}catch(e){}}}
 function fromHash(){var h=location.hash.slice(1).toLowerCase();if(!h)return false;
+  var m=/^(.+)~(\d+)$/.exec(h);if(m){var c=m[1].replace(/-(?=[^-]*$)/,".");if(DK[c]&&DK[c].cards&&+m[2]<DK[c].cards.length){S.f=$("selF").value="";S.k="";go(DK[c].g,c,[c,+m[2]]);return true;}return false;}
   if(h==="heute"||h==="schnell"||h==="luecken"){go(h);return true;}
   if(GR[h]){go(h);return true;}
   var i=h.lastIndexOf("-"),d=h.slice(0,i)+"."+h.slice(i+1);if(DK[d]){go(DK[d].g,d);return true;}
@@ -80,6 +81,8 @@ function fromHash(){var h=location.hash.slice(1).toLowerCase();if(!h)return fals
 function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
 function mk(x){return esc(x).replace(/\[(.+?)\]/g,"<mark>$1</mark>");}
 function pairs(p){return "<ul>"+p.map(function(x){return '<li><span lang="en">'+esc(x[0])+'</span> <i>= '+esc(x[1])+"</i></li>";}).join("")+"</ul>";}
+/* Knopf „Fragen“: alle Themenkarten (50 Fragen aus ../gateway/q-*.json) und die Bereiche in DATA.fr (tools/fragen/*.txt) */
+function hasQ(d){return d.k==="w"?/^(lf|itsm|bm|zq).*\.[keh]$/.test(d.id):(DATA.fr||[]).indexOf(d.g)>=0;}
 function back(d,i){
   var b=Object.assign({},d,d.cb?d.cb[i]:null),h="",t=txt(d,i).toLowerCase(),q=b.k==="w"?"Kannst du diese Begriffe erklären?":"Diese Begriffe solltest du kennen";
   if(b.de)h+="<div><h3>Darum geht es</h3><p>"+esc(b.de)+"</p></div>";
@@ -96,7 +99,7 @@ function back(d,i){
   if(b.facts_de)h+="<div><h3>Achtung, typischer Fehler</h3><p>"+esc(b.facts_de[0])+"</p></div>";
   if(d.l==="de")h+="<div><h3>Mach die Probe</h3><p>Sag oder schreib jetzt zwei englische Sätze dazu. Klappt das ohne Hilfe, kannst du es.</p></div>";
   var ai="Ich lerne IT-Englisch (Niveau A2–B1). Mein Lernziel: \""+line(d,i)+"\" Erkläre mir kurz, was ich dafür wissen und sagen können muss, zuerst auf Englisch und danach auf Deutsch. Nenne ein Beispiel aus dem IT-Alltag und stelle mir am Ende drei kurze Fragen, mit denen ich mich selbst prüfen kann.";
-  return '<div class="in" tabindex="0"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+esc(line(d,i))+"</p>"+h+'</div><div class="ln">'+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
+  return '<div class="in" tabindex="0"><div class="co"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+esc(line(d,i))+"</p>"+h+'</div></div><div class="ln">'+(hasQ(d)?'<a class="qz" href="fragen/#'+d.id+"~"+i+'">Fragen</a>':"")+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
 }
 function show(){
   var c=$("card"),q=Q[at];flip=false;c.className="";
@@ -167,7 +170,7 @@ function start(D,hot){
   if(!document.fullscreenEnabled)$("full").hidden=true;
   $("prev").onclick=function(){move(-1);};$("next").onclick=function(){move(1);};
   $("rate").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b){if(e.detail)b.blur();mark(+b.dataset.r);}});
-  $("card").onclick=function(e){if(e.target.closest("a"))return;var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,ds=decks();
+  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(l.className==="qz"&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,ds=decks();
     if(a==="flip")turn();else if(a==="say")speak();
     else if(a==="nd")go(S.g,ds[ds.findIndex(function(d){return d.id===S.d;})+1].id);
     else if(a==="ng")go(DATA.groups[DATA.groups.findIndex(function(g){return g.id===S.g;})+1].id);

@@ -202,6 +202,9 @@ for t in TP:
 b = '<section><h2 class="sec">Alle Übungen</h2><ul class="lfl">'+"".join(f'<li><a href="uebungen/{t["slug"]}/"><b>{e(t["name"])}</b><small>{e(t["sub"])}</small></a></li>' for t in TP)+'</ul></section>\n<section><h2 class="sec">Nach Themen lernen</h2><p>Zu jedem Thema aus deinem Lernfeld gibt es eine eigene Seite mit Fachbegriffen und Fragen.</p><div class="mat"><a class="btn key" href="thema/">Alle Themen nach Lernfeld</a><a class="btn" href="kurse/">Kurse</a><a class="btn" href="lernziele/">Lernziele</a><a class="btn" href="gateway/#heute">Heute: Plan für 15 Minuten</a></div></section>'
 PAGES["uebungen/index.html"] = toolpage("uebungen/", "IT-Englisch üben: kostenlose Übungen für Fachinformatiker/innen | IT English", "Kostenlose Übungen für IT-Englisch: Hörverstehen, Dialoge, Vokabeln, Grammatik, E-Mails, Kommandozeile und Prüfungstraining für Fachinformatiker/innen.", "gateway", f"ÜBUNGEN · {len(TP)} Übungen", "IT-Englisch üben", "Hören, sprechen, schreiben und für die Prüfung trainieren", [HOME], b, {"@context":"https://schema.org",**crumbs_ld([HOME,("Übungen","uebungen/")])})
 
+# ---------- lernziele/fragen/: Fragen zu einer Lernziel-Karte (Inhalt lädt lernziele/fragen/fragen.js, Fragen aus tools/fragen/*.txt und gateway/q-*.json) ----------
+PAGES["lernziele/fragen/index.html"] = toolpage("lernziele/fragen/", "Fragen zu deinem Lernziel | IT English Learning Gateway", "Übungsfragen mit Lösungen zu den Lernzielen für IT-Englisch.", "lernziele", "FRAGEN · Lernziele", "Fragen zum Lernziel", "Überlege zuerst, öffne dann die Lösung und schätze dich danach auf der Karte ein", [("Lernziele","lernziele/")], '<div id="fr" aria-live="polite"><p>Die Fragen werden geladen …</p></div><noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>', {"@context":"https://schema.org",**crumbs_ld([("Lernziele","lernziele/"),("Fragen","lernziele/fragen/")])}).replace('<meta property="og:type"','<meta name="robots" content="noindex,follow">\n<meta property="og:type"',1).replace('<script src="lesson-themes.js">','<script src="lernziele/fragen/fragen.js"></script>\n<script src="lesson-themes.js">',1)
+
 # ---------- Menü und Menü-CSS aus kurse/index.html (dort ändern, dann neu bauen) ----------
 k = read("kurse/index.html")
 nav = re.search(r'<nav class="gnav".*?</nav>', k, re.S).group(0).replace('href="../','href="').replace('nlwrap on"','nlwrap"').replace(' aria-current="page"','')
@@ -224,7 +227,7 @@ for p, s in PAGES.items():
 PARTS = ["","gateway/","kurse/","live-captioner/","roadmap-generator/","spickzettel-generator/","tech-arcade/","tech-news/","tech-term-hoops/","tech-term-maze/","tech-term-cards/","lernziele/"]
 def partdate(p):
     m = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)"', read(p+"index.html")); return max(m) if m else None
-OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items())+"</urlset>\n"
+OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items() if not p.startswith("lernziele/"))+"</urlset>\n"
 for p, s in OUT.items():
     f = ROOT/p
     if not f.exists() or f.read_text(encoding="utf-8") != s:

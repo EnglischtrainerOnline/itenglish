@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Baut die Fragen zu den Lernzielen: tools/fragen/<bereich>.txt -> lernziele/fragen/<bereich>.json, und trägt die fertigen Bereiche in lernziele.json ein ("fr").
+Aufruf: python3 tools/build_fragen.py [--check]. Format der Textdateien: siehe Kopf von tools/fragen/lf1.txt."""
+import json, sys, pathlib, hashlib
+ROOT = pathlib.Path(__file__).resolve().parent.parent; CHECK = "--check" in sys.argv
+D = json.loads((ROOT/"lernziele/lernziele.json").read_text(encoding="utf-8")); err = []; out = {}; new = 0
+for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
+    g = next(x for x in D["groups"] if x["id"] == f.stem); cards = {d["id"]: d["cards"] for d in g["d"] if d.get("k") != "w"}
+    Q = {({"core":"","extra":"e","history":"h"}[t["s"]], t["n"]): t["q"] for t in json.loads((ROOT/f"gateway/q-{g['c']}.json").read_text(encoding="utf-8"))["topics"]}
+    R = {}; cur = None
+    for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        if not l.strip() or l[0] == "#": continue
+        bad = lambda m: err.append(f"{f.name}:{no} {m}")
+        if l[0] == "@":
+            d, i = l[1:].split("~"); cur = R.setdefault(d, {})[i] = {"p": [], "n": [], "t": []}
+            if d not in cards or int(i) >= len(cards[d]): bad("Karte gibt es nicht")
+        elif l[:2] == "P ":
+            for x in l[2:].split():
+                a, b = x.split("."); s = a[0] if a[0] in "eh" else ""; q = Q.get((s, int(a.lstrip("eh"))))
+                if not q or int(b) >= len(q): bad(f"Frage {x} gibt es nicht")
+                cur["p"].append(x)
+            if len(set(cur["p"])) != len(cur["p"]): bad("Frage doppelt")
+        elif l[:2] == "N ":
+            p = [x.strip() for x in l[2:].split("|")]
+            if len(p) != 6 or len(set(x.lower() for x in p[1:5])) != 4: bad("Frage braucht 6 Teile und 4 verschiedene Antworten"); continue
+            a = int(hashlib.md5(p[0].encode()).hexdigest(), 16) % 4; o = p[2:5]; o.insert(a, p[1]); cur["n"].append([p[0], o, a, p[5]]); new += 1
+        elif l[:2] == "A ":
+            cur["t"] = [x.strip() for x in l[2:].split("|")]
+            if len(cur["t"]) != 2: bad("Aufgabe braucht 2 Teile")
+        else: bad("Zeile nicht verstanden")
+    for d, c in cards.items():
+        for i in range(len(c)):
+            x = R.get(d, {}).get(str(i))
+            if not x or len(x["p"])+len(x["n"]) < 8 or not x["t"]: err.append(f"{f.stem}: {d}~{i} fehlt oder hat weniger als 8 Fragen")
+    out[f"lernziele/fragen/{f.stem}.json"] = json.dumps(R, ensure_ascii=False, separators=(",", ":"))+"\n"
+if err: print(*err[:20], sep="\n"); sys.exit(1)
+fr = sorted(f.stem for f in (ROOT/"tools/fragen").glob("*.txt"))
+raw = (ROOT/"lernziele/lernziele.json").read_text(encoding="utf-8")
+if D.get("fr") != fr:
+    import re; r2 = re.sub(r'^\{"v":1,(?:"fr":\[[^\]]*\],)?', lambda m: '{"v":1,"fr":'+json.dumps(fr, separators=(",", ":"))+",", raw, count=1)
+    assert json.loads(r2)["fr"] == fr; out["lernziele/lernziele.json"] = r2
+stale = [p for p, s in out.items() if not (ROOT/p).exists() or (ROOT/p).read_text(encoding="utf-8") != s]
+if not CHECK:
+    (ROOT/"lernziele/fragen").mkdir(exist_ok=True)
+    for p in stale: (ROOT/p).write_text(out[p], encoding="utf-8")
+print(f"Lernziel-Fragen: {len(fr)} Bereiche, {new} neue Fragen, {len(stale)} {'veraltet' if CHECK else 'geschrieben'}")
+if CHECK and stale: print("Bitte 'python3 tools/build_fragen.py' ausführen"); sys.exit(1)
