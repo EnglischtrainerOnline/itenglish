@@ -35,7 +35,7 @@ var APPS={
     {id:"tb",name:"Tests (Online üben)",keys:[["tbProg1","max"],["tbRun1","newer"],["tbSet1","set"]]},
     {id:"ws",name:"Arbeitsblätter (LIVE)",keys:[["wsProg1","max"],["wsSet1","set"]]},
     {id:"ts",name:"Einstufungstest",keys:[["tsRun1","newer"],["tsRes1","newer"]]},
-    {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxCase1","newer"],["pxCase2","newer"],["pxTalk1","max"],["pxTalk2","set"],["pxSet1","set"]]},
+    {id:"px",name:"Prüfungstrainer",keys:[["pxProg1","max"],["pxRun1","newer"],["pxCase1","newer"],["pxCase2","newer"],["pxTalk1","max"],["pxTalk2","set"],["pxVor1","max"],["pxVor2","set"],["pxSet1","set"]]},
     {id:"qs",name:"Quizshows",keys:[["qsRec1","max"],["qsSet1","set"]]},
     {id:"gz",name:"Spielhalle (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
     {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]}

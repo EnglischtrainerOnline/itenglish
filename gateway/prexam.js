@@ -4,7 +4,7 @@
    Fragen: dieselben Dateien wie der Tests (qindex.json + q-<Lernfeld>.json, je Thema bis zu 50 Fragen {q,o,a,e}).
    Wird eine Zusatzfrage an ihrer Stelle ersetzt: version der Datei erhöhen und bei der Frage "rev":<version> eintragen, dann vergisst der Trainer alte Ergebnisse dazu einmal (P.xv, xv in pxRun1).
    Zusätzliche Prüfungsfragen: exam-pool.json, Form {"version":1,"sets":[{"id":"ap1-2025","name":"…","profiles":["ap1"],"q":[{"q":"…","o":["…","…","…","…"],"a":0,"e":"…"}]}]}.
-   Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden. Ebenso das Fachgespräch (mündliche Prüfung): fachgespraech.js.
+   Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden. Ebenso die Projektpräsentation (vortrag.js) und das Fachgespräch (fachgespraech.js).
    Drei Wege: Prüfungssimulation (Zeitlimit, Auswertung mit IHK-Notenschlüssel; S.strict=1: Rückmeldung erst am Ende), Training (sofortige Rückmeldung), Fehlertraining.
    Speicher: pxProg1 (Stand je Frage [richtig, falsch], letzte Prüfungen, gemeldete Fragen, d = Wiederholungstermine), pxRun1 (offene Prüfung), pxSet1 (Auswahl). */
 var ROOT_ID="xExam", ROUTE="pruefung", SET_KEY="pxSet1", PROG_KEY="pxProg1", RUN_KEY="pxRun1";
@@ -712,6 +712,7 @@ function build(){
   +'<p class="disc"><b>Info:</b> Alle Fragen sind originale Übungsfragen im IHK-Stil auf Englisch (Niveau A2–B1), keine offiziellen IHK-Prüfungsfragen. Die echten schriftlichen IHK-Prüfungen sind auf Deutsch und bestehen überwiegend aus offenen Aufgaben. Der Prüfungstrainer festigt dein Fachwissen, dein Fachenglisch und deine Routine unter Zeitdruck.</p>'
   +'<ul><li><b>Note:</b> Die Auswertung nutzt den IHK-Notenschlüssel mit 100 Punkten: ab 92 sehr gut, ab 81 gut, ab 67 befriedigend, ab 50 ausreichend, ab 30 mangelhaft, darunter ungenügend. Bestanden ist ab 50 Punkten.</li>'
   +'<li><b>Fallprüfung:</b> Ein zusammenhängender Fall mit offenen Aufgaben, 90 Minuten und 100 Punkten. Du kannst zwischen mehreren Fällen wählen, und dein Stand bleibt für jeden Fall gespeichert. Die AP2-Fälle üben beide Prüfungsbereiche in einem Fall. FISI: IT-Systeme (Aufgaben 1 und 2) und Netzwerke (Aufgaben 3 und 4). FIAE: Softwareprodukt planen (Aufgaben 1 und 2) und Algorithmen (Aufgabe 3), dazu Tests und Kundenkontakt (Aufgabe 4). In der echten Prüfung sind das zwei Teile mit je 90 Minuten. Texte bewertest du selbst mit Musterlösung und Punkteplan, Rechen- und Auswahlaufgaben prüft der Trainer. Die Note ist deshalb ein Richtwert. Jede Aufgabe gibt es auch einzeln, ohne Zeitlimit und mit Tipps. Bei deinen Texten kannst du das Englisch nach der Abgabe bei Duck.ai prüfen lassen.</li>'
+  +'<li><b>Projektpräsentation:</b> Übung für den Vortrag in der AP2, höchstens 15 Minuten. Die acht Teile und ihre Zeiten sind ein Vorschlag, keine Vorgabe der IHK. Welche Medien und Unterlagen du brauchst, steht im Merkblatt deiner IHK. Deine Stichworte bleiben in diesem Browser. Sie sind nicht im Übertragungscode und werden über „Stichworte löschen“ entfernt.</li>'
   +'<li><b>Fachgespräch:</b> Übung für den mündlichen Teil der AP2. Dort stellst du dein Projekt vor (höchstens 15 Minuten) und beantwortest danach Fragen dazu. Zusammen dauert das höchstens 30 Minuten. In der echten Prüfung sprichst du in der Regel Deutsch. Hier übst du auf Englisch, die deutsche Fassung kannst du einblenden. Die Projekte und Fragen sind erfunden und keine offiziellen Prüfungsfragen. Ob deine Antwort vollständig war, schätzt du selbst ein, eine Note gibt es nicht. Nicht vollständig beantwortete Fragen kommen am nächsten Tag wieder, die anderen nach 3, 7 und 21 Tagen.</li>'
   +'<li><b>Zeit:</b> Pro Frage stehen 90 Sekunden zur Verfügung. Die lange Variante dauert 90 Minuten, so lange wie eine schriftliche IHK-Prüfung in den IT-Berufen.</li>'
   +'<li><b>Sicher oder offen:</b> Eine Frage gilt als sicher, wenn du sie öfter richtig als falsch beantwortet hast. Nach einem Fehler brauchst du also zwei richtige Antworten.</li>'
@@ -723,11 +724,11 @@ function build(){
   el.arena.addEventListener("click",onClick); el.stage.addEventListener("toggle",onToggle,true); el.arena.addEventListener("change",onChange); el.ready.addEventListener("click",onReadyClick);
   if(window.GWExamRoom) try{ window.GWExamRoom.build(el.arena,el.stage); }catch(e){}
   document.addEventListener("keydown",onKey);
-  /* Bausteine der Startseite: Fallprüfung (fallpruefung.js) und Fachgespräch (fachgespraech.js). CX spricht beide an; fehlt einer, läuft der andere weiter. */
+  /* Bausteine der Startseite: Fallprüfung (fallpruefung.js), Projektpräsentation (vortrag.js) und Fachgespräch (fachgespraech.js). CX spricht alle an; fehlt einer, laufen die anderen weiter. */
   var API={stage:el.stage,esc:esc,mmss:mmss,grade:grade,room:room,fullBtn:fullBtn,toTop:toTop,onPage:onPage,loading:loadingView,fail:failView,home:function(){ LAST=null; paintStart(); toTop(); },
     /* gleiche Zeit = dieselbe Prüfung, neu bewertet: Eintrag ersetzen */
     result:function(ts,name,n,ok,used){ P.ex=P.ex.filter(function(x){ return x[0]!==ts; }); P.ex.push([ts,name,n,ok,used]); P.ex.sort(function(x,y){ return x[0]-y[0]; }); if(P.ex.length>30) P.ex=P.ex.slice(-30); saveProg(); paintReady(); }};
-  var XS=[window.GWCase,window.GWTalk].map(function(m){ try{ return m?m.create(API):null; }catch(e){ return null; } }).filter(Boolean);
+  var XS=[window.GWCase,window.GWVortrag,window.GWTalk].map(function(m){ try{ return m?m.create(API):null; }catch(e){ return null; } }).filter(Boolean);
   if(XS.length){
     CX={html:function(){ return XS.map(function(x){ return x.html(); }).join(""); },on:function(){ return XS.some(function(x){ return x.on(); }); },
       leave:function(){ XS.forEach(function(x){ x.leave(); }); },save:function(){ XS.forEach(function(x){ x.save(); }); },
