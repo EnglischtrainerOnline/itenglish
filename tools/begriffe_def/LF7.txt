@@ -945,3 +945,887 @@ integration testing sensors|Testing sensors together with the rest of the system
 device commissioning checklist|A list of checks before a device goes into operation (Inbetriebnahme).
 fault diagnostic procedures|The steps of finding faults.
 embedded lifecycle maintenance|Looking after an embedded product through its life.
+general-purpose input|A pin of a controller set up to read a signal (the "I" in GPIO).
+general-purpose output|A pin of a controller set up to give out a signal (the "O" in GPIO).
+GPIO pin configuration|Setting up a general-purpose pin as input or output with its options.
+microcontroller pin assignments|Which function each pin of a microcontroller has.
+device pinout diagrams|Drawings that show what each pin of a device does.
+hardware connector layouts|The arrangement of the contacts of plugs and sockets.
+embedded digital interfaces|The digital connections of an embedded device.
+pin function mapping|Recording which function lies on which pin.
+electronic board headers|The rows of pins on a board for plugging in cables or modules.
+GPIO hardware documentation|The technical papers about the GPIO pins.
+input/output direction control|Setting whether a pin reads or writes.
+pin mode configuration|Setting the mode of a pin, as with pinMode() in Arduino.
+high logic states|The states that count as 1.
+low logic states|The states that count as 0.
+digital voltage thresholds|The voltages at which a digital signal counts as high or low.
+logic level compatibility|Two devices using logic voltages that fit, such as both 3.3 V.
+pin state reading|Reading whether a pin is high or low.
+pin output writing|Setting a pin high or low.
+microcontroller port registers|The registers through which the pins of a port are read and set.
+GPIO port groups|Groups of pins that belong to one port, such as PA0 to PA15.
+pin multiplexing functions|One pin being able to serve several functions, of which one is chosen.
+alternate pin functions|The other functions a pin can have besides plain input and output, such as UART or PWM.
+GPIO configuration bits|The bits that set up a GPIO pin.
+output drive strength|How much current an output can deliver.
+push-pull outputs|Outputs that can actively drive both high and low.
+open-drain outputs|Outputs that can only pull low and need a pull-up resistor for high.
+input hysteresis features|Inputs with two switching thresholds, so that a noisy signal does not flicker (Schmitt trigger).
+pin reset states|The states pins have after a reset, usually input.
+floating input problems|The random readings of an input that is connected to nothing.
+internal pull resistors|Resistors built into the chip that hold an input high or low.
+switch input wiring|The wiring of a switch to an input.
+button press detection|Noticing that a button was pressed.
+debounce circuit methods|Circuits that take out the flicker of a mechanical contact.
+digital sensor connections|The connections of digital sensors.
+input noise suppression|Holding down disturbances at an input.
+stable logic readings|Readings of a logic signal that do not jump about.
+GPIO voltage ratings|The voltages GPIO pins are built for.
+3.3-volt logic levels|Logic signals with 3.3 V as high, as on the Raspberry Pi and ESP32.
+5-volt logic levels|Logic signals with 5 V as high, as on the classic Arduino Uno.
+maximum output current|The highest current an output may deliver.
+pin current limits|The limits of current per pin.
+absolute maximum ratings|The values in a data sheet that must never be exceeded, or the part may be destroyed.
+input overvoltage risks|The danger of too high a voltage at an input.
+protective series resistors|Resistors in line with a pin that limit the current.
+level shifting circuits|Circuits that change a signal from one logic voltage to another (Pegelwandler).
+electrical pin protection|Protecting pins electrically.
+Raspberry Pi GPIO|The 40-pin header of the Raspberry Pi with its 3.3 V input-output pins.
+Raspberry Pi pinout|The plan of what each pin of the Raspberry Pi header does.
+Arduino digital pins|The numbered digital pins of an Arduino board.
+ESP32 GPIO functions|What the GPIO pins of the ESP32 can do.
+STM32 port configuration|Setting up the ports of an STM32 microcontroller.
+development board headers|The pin rows of a development board.
+GPIO numbering schemes|The different ways of numbering GPIO pins, such as BCM and physical numbers on the Raspberry Pi.
+physical pin numbers|The numbers of pins by their place on the header.
+board pin identifiers|The names of pins printed on a board.
+microcontroller package pins|The pins of the chip housing.
+ADC input pinouts|Which pins are inputs of the analog-to-digital converter.
+PWM output pins|The pins that can give out a pulse-width signal.
+UART serial pins|The pins TX and RX of a serial link.
+I2C SDA pin|The data pin of the I2C bus.
+I2C SCL pin|The clock pin of the I2C bus.
+SPI MOSI pin|The SPI pin for data from the controller to the device.
+SPI MISO pin|The SPI pin for data from the device to the controller.
+SPI SCK pin|The clock pin of the SPI bus.
+interrupt capable pins|Pins that can raise an interrupt.
+timer channel pins|Pins linked to a channel of a timer.
+GPIO peripheral connections|The devices connected to GPIO pins.
+LED output wiring|The wiring of an LED to an output, with a series resistor.
+relay module inputs|The control inputs of a relay board.
+buzzer signal pins|The pins that drive a buzzer.
+sensor digital outputs|The digital outputs of sensors.
+motor control signals|The signals that control a motor.
+rotary encoder inputs|The inputs for a rotary encoder.
+limit switch wiring|The wiring of end switches.
+external interrupt inputs|Inputs at which an outside signal raises an interrupt.
+button matrix scanning|Reading many buttons wired in rows and columns by testing them in turn.
+pinout reading practices|Good habits in reading pin plans.
+connector orientation checks|Checks that a plug is put in the right way round.
+ground pin identification|Finding the ground pin.
+power supply pin|The pin that carries the supply voltage.
+signal pin assignments|Which signal lies on which pin.
+pin 1 markings|The dot, square pad or notch that marks pin 1.
+miswiring prevention methods|Ways of stopping wrong wiring.
+datasheet pin tables|The tables of pins in a data sheet.
+header cable labels|Labels on the cables of a pin header.
+schematic pin crosschecking|Comparing the pins in the circuit drawing with the real wiring.
+GPIO troubleshooting methods|Ways of finding faults with GPIO pins.
+incorrect pin configuration|A pin that is set up wrongly.
+unconnected ground references|Devices whose grounds are not joined, so signals have no common reference.
+damaged GPIO pins|Pins that were destroyed, for example by too much voltage.
+wrong logic voltage|The wrong logic level, such as 5 V on a 3.3 V pin.
+unexpected input noise|Disturbances at an input nobody expected.
+pin assignment conflicts|Two functions wanting the same pin.
+multimeter pin checks|Checks of pins with a multimeter.
+logic analyzer testing|Testing digital signals with a logic analyzer.
+documented pin configurations|Pin settings that are written down.
+microcontroller control logic|The logic by which a microcontroller steers a device.
+embedded program structure|The build of an embedded program: set up once, then loop for ever.
+firmware control loops|The loops in which firmware reads, decides and acts.
+input-output signal processing|Working on signals from input to output.
+simple automation algorithms|Simple step-by-step methods for automatic control.
+embedded decision making|An embedded system choosing what to do.
+microcontroller source code|The program text for a microcontroller.
+device control functions|Functions that control a device.
+sensor actuator programming|Programming sensors and actuators.
+control software fundamentals|The basics of software that controls devices.
+firmware setup functions|The functions that run once at start, such as setup() in Arduino.
+hardware initialization steps|The steps of setting up the hardware at start.
+serial communication setup|Setting up the serial link, for example the baud rate.
+sensor driver initialization|Starting the software that operates a sensor.
+timer peripheral settings|The settings of the built-in timers.
+output default states|The states outputs have at start.
+watchdog initialization code|The code that starts the watchdog timer.
+startup safety checks|Safety checks at start.
+embedded configuration constants|Fixed settings written into embedded code.
+main loop execution|The running of the main loop.
+periodic sensor reading|Reading a sensor at even intervals.
+conditional actuator control|Switching an actuator depending on a condition.
+control cycle repetition|The control round being repeated.
+loop timing requirements|The demands on how long a loop round may take.
+blocking delay functions|Wait functions that stop the whole program, such as delay().
+non-blocking timer logic|Timing by comparing the clock, so that the program keeps running, as with millis().
+event processing loops|Loops that work through events.
+system status updates|News on the state of a system.
+embedded runtime behavior|How an embedded program acts while it runs.
+if statement conditions|The conditions of if commands.
+boolean control variables|True-or-false variables that steer the control.
+threshold comparison logic|Logic that compares a value with a limit.
+else branch behavior|What the else branch does.
+switch-case selection logic|Choosing one of several blocks by a value.
+sensor state decisions|Decisions made from the state of a sensor.
+fault condition checks|Checks for faults.
+emergency shutdown conditions|The conditions under which a device switches off at once.
+control command validation|Checking control commands.
+digital input reading|Reading a digital input.
+pushbutton press detection|Noticing the press of a push button.
+debounce software logic|Code that ignores the flicker of a contact.
+proximity sensor states|The states of a proximity sensor.
+limit switch conditions|The conditions at end switches.
+input interrupt handlers|The functions that run when an input raises an interrupt.
+input state transitions|The changes of state at an input.
+sensor fault detection|Noticing that a sensor is faulty.
+stable input filtering|Filtering that gives steady input readings.
+digital output writing|Setting a digital output.
+LED indicator control|Switching an LED that shows a state.
+relay state switching|Switching a relay on or off.
+buzzer alarm signals|Alarm sounds from a buzzer.
+motor enable commands|Commands that allow a motor to run.
+output polarity selection|Choosing whether "on" is high or low at an output.
+safe output defaults|Start states of outputs that are safe.
+actuator stop commands|Commands that stop an actuator.
+GPIO driver functions|The functions that operate GPIO pins.
+output state verification|Checking the state of an output.
+duty cycle adjustment|Changing the share of on-time of a PWM signal.
+servo pulse timing|The pulse length of 1 to 2 ms, repeated every 20 ms, that sets a servo's position.
+motor speed regulation|Keeping the speed of a motor at its setpoint.
+timer compare registers|Registers that hold the count at which a timer switches its output.
+PWM frequency configuration|Setting the frequency of a PWM signal.
+pulse width calculations|Working out the on-time of a pulse.
+output signal generation|Producing an output signal.
+motor driver interfaces|The connections of a motor driver.
+simple feedback controllers|Simple controllers that work with feedback.
+target temperature setpoint|The temperature that should be reached.
+measured sensor feedback|The measured value fed back from a sensor.
+bang-bang control strategy|Control that only switches fully on or fully off (Zweipunktregler).
+hysteresis threshold logic|Using separate switch-on and switch-off limits so that the output does not flicker.
+temperature fan control|Controlling a fan by temperature.
+water level regulation|Keeping a water level at its setpoint.
+automatic lighting control|Switching light automatically.
+feedback loop stability|A feedback loop staying steady.
+embedded code debugging|Finding faults in embedded code.
+serial monitor messages|Messages shown in the serial monitor.
+debugger breakpoint usage|Using stop marks in the debugger.
+sensor value logging|Recording sensor values.
+fault reproduction steps|The steps that make a fault appear again.
+input simulation techniques|Ways of imitating inputs for a test.
+output function testing|Testing the functions of outputs.
+logic branch coverage|How many branches of the logic the tests ran through.
+timing problem diagnosis|Finding timing faults.
+firmware unit testing|Testing single functions of firmware.
+embedded programming safety|Safety in embedded programming.
+sensor error handling|Dealing with sensor errors.
+watchdog reset recovery|Getting going again after a watchdog reset.
+safe startup behavior|Safe behavior at start.
+fail-safe output states|Output states that are safe when something fails.
+power loss detection|Noticing that power is failing.
+control state documentation|Writing down the states of a control.
+software change testing|Testing changes to software.
+device commissioning verification|The checks when a device is put into operation.
+IoT device architecture|The build of a device for the Internet of Things: sensor, controller, radio and power.
+embedded sensing systems|Embedded systems that measure.
+smart connected sensors|Sensors with their own processing and network link.
+sensor node configuration|Setting up a sensor node.
+sensor measurement intervals|The times between measurements.
+physical environment monitoring|Watching the physical surroundings.
+real-time sensor readings|Sensor values as they are measured.
+remote device monitoring|Watching devices from a distance.
+digital sensor signals|Signals of digital sensors.
+analog sensor readings|Values read from analog sensors.
+sensor calibration procedure|The steps of setting a sensor so that it measures correctly.
+temperature sensor measurements|Values measured by a temperature sensor.
+humidity sensor readings|Values of a sensor for the dampness of the air.
+pressure sensor measurements|Values measured by a pressure sensor.
+motion detection sensor|A sensor that notices movement, such as a PIR sensor.
+light intensity measurements|Measurements of how bright it is.
+accelerometer data sampling|Reading an acceleration sensor at regular moments.
+gyroscope motion readings|The values of a turning-rate sensor.
+GPS location tracking|Following a position by satellite.
+environmental sensor networks|Networks of sensors that watch the environment.
+industrial sensor nodes|Sensor nodes for industry.
+smart meter readings|The values of networked electricity, gas or water meters.
+wearable device sensors|The sensors of devices worn on the body.
+connected home appliances|Household devices linked to a network.
+embedded data acquisition|Collecting data in an embedded system.
+data acquisition system|A system that collects measured data (DAQ).
+sensor reading accuracy|How close a sensor value is to the true value (Genauigkeit).
+sensor measurement precision|How close repeated measurements are to each other (Präzision).
+sensor resolution requirements|How small a change a sensor must be able to show (Auflösung).
+sensor response time|How fast a sensor follows a change.
+measurement unit conversion|Changing a measured value into another unit.
+timestamp generation methods|Ways of creating time stamps.
+synchronized sensor clocks|Sensor clocks set to the same time.
+device identification numbers|The numbers that identify devices.
+unique device identifiers|IDs that exist only once, such as a MAC address.
+sensor metadata fields|Fields with data about a sensor, such as type, place and unit.
+device configuration metadata|Data that describes how a device is set up.
+data collection frequency|How often data is collected.
+event-triggered data recording|Recording data only when something happens.
+continuous data streaming|Sending data in a constant flow.
+local data buffering|Keeping data on the device until it can be sent.
+flash memory logging|Recording data in flash memory.
+data logger configuration|Setting up a device that records measurements.
+edge device processing|Working on data on the device close to the sensor.
+sensor signal filtering|Smoothing a sensor signal.
+noise reduction methods|Ways of cutting down disturbances.
+outlier detection techniques|Ways of finding values far from the rest.
+missing measurement values|Measured values that are not there.
+invalid sensor readings|Sensor values that cannot be right.
+sensor failure detection|Noticing that a sensor has failed.
+data format selection|Choosing the format of data.
+JSON sensor payloads|Sensor data packed as JSON.
+CSV measurement records|Measurements stored as comma-separated lines.
+binary data formats|Compact formats that store data as raw bytes.
+data serialization methods|Ways of turning data into a form for storing or sending.
+structured telemetry messages|Measurement messages with a fixed build.
+device telemetry transmission|Sending a device's measured data.
+wireless data collection|Collecting data by radio.
+Wi-Fi sensor connectivity|Sensors connected by Wi-Fi.
+Bluetooth sensor communication|Sensors exchanging data by Bluetooth, often Bluetooth Low Energy.
+Zigbee sensor networks|Low-power mesh networks of sensors by the Zigbee standard.
+LoRaWAN sensor communication|Sensor data sent over kilometers with very little power and low data rate.
+cellular IoT connectivity|IoT devices connected by the mobile network, for example NB-IoT or LTE-M.
+gateway device functions|What a gateway does: collect, translate and pass on.
+IoT gateway aggregation|A gateway gathering the data of many devices.
+device-to-gateway communication|Data exchange between device and gateway.
+gateway-to-cloud integration|Linking the gateway with the cloud.
+message queue buffering|Holding messages in a queue until they can be handled.
+MQTT telemetry publishing|Sending measured data to an MQTT broker.
+HTTP data uploads|Sending data by HTTP.
+REST API endpoints|The addresses of a REST interface.
+cloud ingestion service|A cloud service that takes in device data.
+time-series database storage|Storing values with their time in a database made for that, such as InfluxDB.
+measurement data indexing|Ordering measured data so that it is found fast.
+historical data retrieval|Fetching data of the past.
+sensor data visualization|Showing sensor data in charts.
+real time dashboards|Screens that show data as it arrives.
+alert threshold configuration|Setting the limits that raise an alarm.
+measurement anomaly alerts|Alarms about unusual measured values.
+battery powered sensors|Sensors that run on a battery.
+energy efficient sampling|Measuring in a way that saves energy.
+sleep mode scheduling|Planning when a device sleeps.
+network transmission overhead|The extra data and energy that sending over a network costs.
+bandwidth usage optimization|Using as little data rate as possible.
+intermittent network connectivity|A network connection that comes and goes.
+offline data collection|Collecting data without a network.
+data retransmission strategies|Plans for sending data again when it did not arrive.
+duplicate reading prevention|Stopping a value from being stored twice.
+data privacy requirements|The demands on protecting personal data.
+secure telemetry storage|Storing measured data safely.
+IoT collection documentation|The written record of how IoT data is collected.
+IoT communication protocols|The rule sets by which IoT devices exchange data.
+wireless IoT connectivity|IoT devices connected by radio.
+Wi-Fi network access|Access to a Wi-Fi network.
+network SSID configuration|Setting the name of the wireless network.
+Wi-Fi password authentication|Logging in to Wi-Fi with a password.
+WPA2 network protection|Wi-Fi protection by the WPA2 standard.
+WPA3 network protection|Wi-Fi protection by the newer WPA3 standard.
+wireless coverage planning|Planning where the radio signal reaches.
+radio interference sources|The things that disturb radio signals.
+Wi-Fi channel selection|Choosing the radio channel of a Wi-Fi network.
+network connection stability|How steady a network connection is.
+wireless connection retries|Trying again to connect by radio.
+device IP configuration|The IP settings of a device.
+static IP addressing|Giving a device a fixed IP address by hand.
+local network gateway|The router of the local network.
+DNS server resolution|A DNS server turning names into addresses.
+internet gateway connectivity|The connection to the internet through the gateway.
+wireless power consumption|The power used by a radio link.
+Wi-Fi power-saving modes|Modes in which the Wi-Fi radio sleeps between transmissions.
+Wi-Fi provisioning process|The steps of giving a new device the network name and password.
+network credential storage|Storing the network login data on the device.
+secure device onboarding|Bringing a new device into the system safely.
+HTTP protocol basics|The basics of the web's request-and-response protocol.
+HTTP GET requests|Requests that fetch data.
+HTTP POST requests|Requests that send data to the server.
+HTTP request headers|The lines at the start of a request with extra information.
+HTTP response codes|The three-digit numbers a server answers with, such as 200 OK.
+HTTP response bodies|The content of the server's answer.
+JSON request payloads|JSON data sent in a request.
+REST API communication|Data exchange through a REST interface.
+HTTP endpoint configuration|Setting the address to which HTTP requests go.
+web server responses|The answers of a web server.
+HTTP polling intervals|How often a device asks the server for news.
+HTTP connection overhead|The extra data and time each HTTP connection costs.
+HTTP authentication headers|Header lines that carry the login, such as Authorization.
+HTTPS encrypted transport|HTTP sent through an encrypted TLS connection.
+TLS certificate validation|Checking the certificate of the server.
+API access tokens|Keys that prove a caller may use an interface.
+request rate limits|Limits on how many requests are allowed in a time.
+HTTP error handling|Dealing with HTTP errors.
+connection retry strategies|Plans for trying a connection again, often with growing waits.
+MQTT messaging protocol|A lightweight protocol in which devices publish messages to topics on a broker.
+publish-subscribe messaging architecture|A build in which senders publish to topics and receivers subscribe to them, without knowing each other.
+MQTT broker functions|What the central MQTT server does: receive messages and pass them to subscribers.
+MQTT client connections|The connections of devices to the broker.
+MQTT topic hierarchy|Topics ordered in levels with slashes, such as building/floor1/temperature.
+topic naming conventions|Rules for naming topics.
+MQTT message payloads|The content of MQTT messages.
+sensor telemetry topics|Topics to which sensors publish their values.
+device command topics|Topics on which devices receive commands.
+MQTT publish operation|Sending a message to a topic.
+MQTT subscribe operation|Signing up to receive the messages of a topic.
+broker address configuration|Setting the address of the broker.
+MQTT broker authentication|Logging in to the broker.
+MQTT TLS connections|MQTT connections protected by TLS, usually on port 8883.
+MQTT retained messages|Messages the broker keeps and gives to every new subscriber of the topic at once.
+MQTT quality-of-service levels|The three levels of delivery guarantee: 0, 1 and 2.
+QoS zero delivery|Delivery at most once, without confirmation.
+QoS one delivery|Delivery at least once, which can cause doubles.
+QoS two delivery|Delivery exactly once, by a four-step handshake.
+MQTT persistent sessions|Sessions the broker remembers, with subscriptions and missed messages.
+MQTT clean sessions|Sessions that start fresh, with nothing kept from before.
+MQTT keepalive interval|The time within which a client must show the broker it is still there.
+MQTT last-will messages|Messages a client leaves with the broker to be sent if it disappears unexpectedly.
+MQTT connection monitoring|Watching MQTT connections.
+MQTT message filtering|Choosing which messages are received.
+MQTT wildcard subscriptions|Subscriptions with + for one level and # for all further levels.
+broker access controls|Rules about which client may publish or subscribe to which topic.
+MQTT payload encoding|The way the content of a message is coded, such as JSON.
+message delivery reliability|How dependably messages arrive.
+network outage recovery|Getting going again after the network was down.
+offline message buffering|Keeping messages while there is no connection.
+duplicate message handling|Dealing with messages that arrive twice.
+message ordering limitations|The limits of keeping messages in order.
+device status reporting|A device reporting its state.
+remote actuator commands|Commands to an actuator from a distance.
+bidirectional IoT messaging|Messages going both ways between device and server.
+telemetry update frequency|How often measured data is sent.
+communication bandwidth usage|How much data rate communication uses.
+protocol energy requirements|How much energy a protocol needs.
+HTTP versus MQTT comparison|The comparison: HTTP asks and gets an answer each time, MQTT keeps a light connection open and pushes messages.
+MQTT broker deployment|Setting up an MQTT broker.
+cloud MQTT services|MQTT brokers offered as a cloud service.
+local MQTT broker|A broker in your own network, such as Mosquitto.
+gateway protocol translation|A gateway changing one protocol into another.
+MQTT client libraries|Ready-made code for MQTT clients.
+HTTP client libraries|Ready-made code for HTTP requests.
+Wi-Fi troubleshooting procedures|The steps of finding Wi-Fi faults.
+HTTP request debugging|Finding faults in HTTP requests.
+MQTT topic diagnostics|Checking the messages on MQTT topics.
+IoT protocol documentation|The written record of the protocols used.
+IoT security fundamentals|The basics of protecting networked devices.
+connected device threats|Dangers for networked devices.
+IoT attack surfaces|The points at which IoT systems can be attacked.
+device security requirements|The security demands on devices.
+unique device credentials|Login data that is different for every device.
+default password removal|Getting rid of the passwords devices come with.
+device authentication methods|Ways for a device to prove which device it is.
+device certificate management|Looking after the certificates of devices.
+secret key protection|Protecting secret keys.
+firmware signature validation|Checking the digital signature of firmware.
+firmware integrity checks|Checks that firmware is unchanged.
+trusted firmware updates|Firmware updates from a source that can be trusted.
+over-the-air firmware updates|Firmware updates sent to the device over the network (OTA).
+secure update distribution|Delivering updates safely.
+firmware rollback protection|Stopping an attacker from installing an older, weaker firmware version.
+patch management schedules|Plans for installing updates.
+vulnerability assessment procedures|The steps of judging weak points.
+known vulnerability tracking|Following the weak points that are known.
+device software inventory|A list of the software on the devices.
+component dependency tracking|Following which software parts a product contains.
+isolated IoT networks|Networks for IoT devices kept apart from the rest.
+firewall access rules|The rules by which a firewall lets traffic through.
+least-privilege access controls|Giving only the rights that are needed.
+role-based access permissions|Rights given by role.
+remote management restrictions|Limits on managing devices from a distance.
+secure administrative interfaces|Admin pages and ports that are protected.
+TLS transport security|Protecting data on its way with TLS.
+MQTT broker permissions|The rights of clients on an MQTT broker.
+HTTP API authentication|Logging in to an HTTP interface.
+Wi-Fi security settings|The security settings of a Wi-Fi network.
+Bluetooth pairing security|The security of linking two Bluetooth devices.
+exposed network services|Network services that can be reached from outside.
+unnecessary port closure|Closing ports that are not needed.
+device logging configuration|Setting up what a device records.
+anomaly detection alerts|Alarms about unusual behavior.
+device intrusion indicators|Signs that somebody broke into a device.
+compromised device isolation|Cutting off a device that attackers control.
+device recovery steps|The steps of bringing a device back.
+factory reset procedures|The steps of setting a device back to its state at delivery.
+secure factory reset|A reset that also wipes all data and keys safely.
+device enrollment process|The steps of signing a device up to the management system.
+device provisioning records|Notes on how devices were set up.
+device ownership tracking|Following who owns which device.
+device configuration profiles|Sets of settings applied to devices.
+device health checks|Checks of how a device is doing.
+device availability monitoring|Watching whether devices can be reached.
+device status dashboards|Screens that show the state of devices.
+central management platform|One system from which all devices are managed.
+fleet management tools|Tools for managing large numbers of devices.
+remote diagnostic access|Access from a distance for finding faults.
+device decommissioning procedures|The steps of taking a device out of service.
+secure data deletion|Deleting data so that it cannot be brought back.
+credential revocation procedures|The steps of making login data invalid.
+certificate expiry monitoring|Watching when certificates run out.
+device end-of-life management|Dealing with devices at the end of their life.
+unsupported firmware risks|The dangers of firmware that no longer gets updates.
+manufacturer security advisories|The maker's warnings about security holes.
+software update policies|Rules for software updates.
+device backup settings|The settings for backing up a device.
+access audit records|Records of who reached what.
+third-party device integrations|Links to devices of other makers.
+supplier security assessment|Judging how secure a supplier is.
+IoT privacy principles|The basic rules for protecting personal data in IoT.
+personal data collection|Collecting data about people.
+GDPR compliance requirements|What the EU data protection law demands.
+privacy notice requirements|The duty to tell people how their data is used.
+consent management procedures|The steps of asking for and keeping consent.
+data retention periods|How long data is kept.
+personal data deletion|Deleting data about people.
+data pseudonymization methods|Ways of replacing names with codes.
+device location privacy|Protecting data about where a device and its user are.
+user tracking risks|The danger of users being followed.
+camera privacy settings|The privacy settings of a camera.
+telemetry privacy assessment|Judging what measured data means for privacy.
+cloud storage security|The security of storage in the cloud.
+shared device privacy|Privacy on devices used by several people.
+IoT security documentation|The written record of IoT security.
+system requirements analysis|Finding out what a system must be able to do.
+device operating environment|The surroundings a device works in.
+functional system requirements|What a system must do.
+non-functional system requirements|How well a system must do it: speed, reliability, safety and so on.
+measurable acceptance criteria|Conditions for acceptance that can be measured.
+system performance targets|The goals for how a system performs.
+real-time response requirements|The demand to react within a guaranteed time.
+response time limits|The longest reaction times allowed.
+data collection requirements|What data must be collected and how.
+sensor accuracy requirements|How exact a sensor must be.
+measurement range requirements|What range of values must be measurable.
+sampling frequency requirements|How often per second must be measured.
+signal resolution requirements|How fine the steps of a signal must be.
+actuator output requirements|What an actuator must deliver.
+actuator control precision|How exactly an actuator can be steered.
+processing capacity requirements|How much computing power is needed.
+memory capacity requirements|How much working memory is needed.
+storage capacity requirements|How much storage is needed.
+communication interface requirements|Which data connections are needed.
+Wi-Fi coverage requirements|Where Wi-Fi must reach.
+Bluetooth range requirements|How far Bluetooth must reach.
+Ethernet interface availability|Whether an Ethernet port is there.
+MQTT protocol support|Whether a device can speak MQTT.
+HTTP API compatibility|Whether a device works with an HTTP interface.
+GPIO pin availability|How many free GPIO pins there are.
+I2C bus compatibility|Whether a part works on the I2C bus.
+SPI interface compatibility|Whether a part works on the SPI bus.
+UART serial communication|Data exchange over a simple serial link.
+digital output channels|The digital outputs.
+PWM output capability|Whether and how many PWM outputs there are.
+ADC conversion resolution|How many bits the analog-to-digital converter has.
+microcontroller clock frequency|The clock speed of a microcontroller, such as 16 MHz.
+CPU processing performance|How fast the processor works.
+hardware interrupt support|Whether the hardware can raise interrupts.
+operating voltage range|The range of supply voltage a part works with.
+power supply requirements|What the power supply must deliver.
+peak current consumption|The highest current drawn.
+average energy consumption|The mean energy used.
+battery capacity requirements|How large the battery must be, in mAh or Wh.
+battery lifetime estimation|Estimating how long a battery lasts: capacity divided by average current.
+power management features|Functions that manage power use.
+low-power operating modes|Modes in which a device uses little power.
+electrical safety requirements|The demands on electrical safety.
+environmental temperature range|The range of surrounding temperatures.
+operating humidity tolerance|How much dampness a device can stand.
+dust protection rating|The first digit of the IP code, which rates protection against dust.
+water ingress protection|Protection against water getting in, the second digit of the IP code.
+device enclosure selection|Choosing the housing of a device.
+physical mounting requirements|How and where a device must be fixed.
+component dimensions|The sizes of parts.
+connector compatibility assessment|Judging whether plugs and sockets fit.
+wire gauge selection|Choosing the thickness of a wire for its current (Leitungsquerschnitt).
+thermal management requirements|What is needed to keep heat under control.
+heat dissipation limits|The limits of how much heat can be given off.
+mechanical durability requirements|How much mechanical stress a part must stand.
+vibration resistance criteria|How much shaking a part must stand.
+reliability performance targets|The goals for how reliably something works.
+serviceability design criteria|Design points that make a device easy to service.
+component availability assessment|Judging whether a part can be had.
+supplier lead times|How long a supplier needs to deliver.
+manufacturer support period|How long the maker supports a product.
+security patch support|Whether and how long security updates are delivered.
+device authentication requirements|The demands on a device proving which device it is.
+encrypted communications support|Whether a device can encrypt its data exchange.
+access control requirements|The demands on who may reach what.
+secure boot capability|The ability to start only software with a valid signature.
+hardware watchdog timer|A timer in the hardware that resets the system when the software hangs.
+fault detection mechanisms|The ways a system notices faults.
+fail safe behavior|A system going to a safe state when something fails.
+redundancy design requirements|The demands on doubled parts.
+system scalability requirements|The demand that a system can grow.
+interoperability testing criteria|The points for testing whether products of different makers work together.
+vendor compatibility checks|Checks that products of makers fit together.
+standards compliance verification|Checking that standards are met.
+component datasheet comparison|Comparing the data sheets of parts.
+technical specification evaluation|Judging technical descriptions.
+component selection matrix|A table that scores parts against weighted criteria (Entscheidungsmatrix).
+installation cost estimation|Estimating what installing costs.
+operating cost estimation|Estimating the running costs.
+component selection justification|The reasons given for choosing a part.
+IoT installation planning|Planning the installing of IoT devices.
+device integration workflow|The steps of building a device into a system.
+system integration requirements|What is needed to join the parts of a system.
+site readiness assessment|Judging whether the place is ready for the installation.
+hardware compatibility verification|Checking that hardware fits together.
+equipment inventory check|Checking that all equipment is there.
+component delivery inspection|Checking delivered parts.
+sensor installation procedures|The steps of installing sensors.
+actuator mounting instructions|Instructions for fixing actuators.
+enclosure mounting requirements|How a housing must be fixed.
+cable routing plans|Plans of where cables run.
+power supply installation|Installing the power supply.
+power polarity verification|Checking that plus and minus are the right way round.
+protective grounding inspection|Checking the protective earth connection.
+electrical continuity testing|Testing that a connection conducts (Durchgangsprüfung).
+safe wiring practices|Safe ways of wiring.
+connector pinout verification|Checking which pin of a plug carries which signal.
+microcontroller firmware installation|Loading the firmware onto a microcontroller.
+device boot sequence|The steps a device goes through at start.
+firmware version verification|Checking which firmware version is installed.
+factory default settings|The settings a device has at delivery.
+device provisioning workflow|The steps of giving a device its identity, keys and settings.
+unique device registration|Recording each device once in the system.
+device identity assignment|Giving a device its identity.
+device certificate enrollment|Getting a certificate for a device.
+secure credential provisioning|Putting login data onto a device safely.
+administrator password setup|Setting the admin password.
+network access configuration|Setting up access to the network.
+Wi-Fi network provisioning|Giving a device the Wi-Fi name and password.
+wireless signal verification|Checking the radio signal.
+Ethernet link testing|Testing the Ethernet connection.
+DHCP lease verification|Checking that a device got an address from the DHCP server.
+gateway connectivity checks|Checks of the connection to the gateway.
+firewall policy verification|Checking the firewall rules.
+network segment assignment|Putting a device into its part of the network.
+MQTT broker connection|The connection to the MQTT broker.
+MQTT topic configuration|Setting the topics a device uses.
+API authentication verification|Checking the login to an interface.
+gateway integration setup|Setting up the link with the gateway.
+cloud platform enrollment|Signing a device up to the cloud platform.
+device registry synchronization checks|Checks that the list of devices matches on all sides.
+data ingestion configuration|Setting up how data is taken in.
+sensor interface initialization|Starting the connection to a sensor.
+measurement range verification|Checking the range of measurement.
+analog input calibration|Setting an analog input so that it reads correctly.
+digital input testing|Testing digital inputs.
+actuator function verification|Checking that an actuator works.
+relay switching test|A test of whether a relay switches.
+PWM output verification|Checking a PWM output.
+I2C bus scanning|Searching the I2C bus for the addresses of connected devices.
+SPI device communication|Data exchange with a device on the SPI bus.
+UART serial diagnostics|Finding faults over the serial link.
+signal quality measurements|Measurements of how clean a signal is.
+sampling interval configuration|Setting the time between samples.
+clock synchronization setup|Setting up the syncing of clocks, for example with NTP.
+timestamp accuracy verification|Checking that time stamps are right.
+telemetry payload validation|Checking the content of measurement messages.
+JSON message inspection|Looking at JSON messages.
+data format consistency|Data having the same format everywhere.
+sensor value plausibility checks|Checks whether sensor values can be right (Plausibilitätsprüfung).
+message delivery testing|Testing that messages arrive.
+network reconnection testing|Testing that a device connects again after losing the network.
+offline buffering verification|Checking that data is kept while there is no connection.
+device sleep configuration|Setting up when a device sleeps.
+battery operation verification|Checking operation on battery.
+temperature operating tests|Tests of operation at different temperatures.
+environmental protection inspection|Checking the protection against dust and water.
+firmware update testing|Testing firmware updates.
+logging configuration setup|Setting up what is recorded.
+remote monitoring activation|Switching on watching from a distance.
+health status reporting|A device reporting how it is doing.
+dashboard visualization checks|Checks that values show correctly on the dashboard.
+error handling verification|Checking how errors are dealt with.
+fault recovery testing|Testing how a system recovers from faults.
+emergency stop verification|Checking the emergency stop (Not-Halt).
+fail-safe behavior testing|Testing that a system goes to a safe state on failure.
+integration test cases|Test cases for parts working together.
+commissioning test plan|The plan of tests for putting a system into operation.
+acceptance criteria verification|Checking the conditions for acceptance.
+functional acceptance testing|Tests that show the functions meet the requirements.
+installation defect correction|Fixing faults of the installation.
+commissioning protocol documentation|The written record of putting a system into operation (Inbetriebnahmeprotokoll).
+device configuration backup creation|Making a safety copy of a device's settings.
+device handover checklist|A list for handing a device over.
+operator training materials|Materials for teaching the people who run the system.
+maintenance schedule agreement|Agreeing on the plan for upkeep.
+electrical measurement fundamentals|The basics of measuring electrical values.
+voltage measurement techniques|Ways of measuring voltage.
+current measurement techniques|Ways of measuring current.
+resistance measurement techniques|Ways of measuring resistance.
+power measurement methods|Ways of measuring power.
+DC voltage measurement|Measuring direct voltage.
+AC voltage measurement|Measuring alternating voltage.
+DC current measurement|Measuring direct current.
+AC current measurement|Measuring alternating current.
+multimeter measurement functions|What a multimeter can measure: voltage, current, resistance and more.
+voltage probe placement|Where the test leads are put for measuring voltage.
+series current measurement|Measuring current with the meter in line with the load.
+parallel voltage measurement|Measuring voltage with the meter across the part.
+circuit resistance testing|Testing the resistance of a circuit.
+continuity test procedure|The steps of testing whether a connection conducts, usually with a beep.
+current clamp measurement|Measuring current without opening the circuit, with a clamp around the wire (Stromzange).
+oscilloscope waveform inspection|Looking at a signal on an oscilloscope.
+oscilloscope probe settings|The settings of an oscilloscope probe, such as 1x or 10x.
+measurement equipment calibration|Setting measuring devices so that they read correctly.
+measurement uncertainty assessment|Judging how far a measured value may be off (Messunsicherheit).
+instrument accuracy specifications|The maker's statement of how exact an instrument is.
+measurement resolution limits|The smallest step an instrument can show.
+measurement range selection|Choosing the measuring range.
+probe safety ratings|The safety classes of test leads, such as CAT II or CAT III.
+electrical safety precautions|Steps taken for electrical safety.
+protective equipment selection|Choosing protective gear.
+safe isolation procedures|The steps of cutting off power safely, in Germany the five safety rules.
+live circuit hazards|The dangers of circuits under voltage.
+short circuit prevention|Stopping short circuits.
+polarity verification procedure|The steps of checking plus and minus.
+ground reference selection|Choosing the point against which voltages are measured.
+protective earth connection|The connection to protective earth.
+supply voltage verification|Checking the supply voltage.
+load current measurement|Measuring the current a load draws.
+idle current measurement|Measuring the current a device draws when doing nothing.
+startup current surge|The short, high current at switch-on (Einschaltstrom).
+peak current demand|The highest current needed.
+average current consumption|The mean current drawn.
+standby power consumption|The power used in standby.
+sleep mode current|The current drawn in sleep.
+active mode power|The power used when active.
+transmission power demand|The power needed for sending by radio.
+sensor operating current|The current a sensor draws.
+actuator power demand|The power an actuator needs.
+microcontroller power demand|The power a microcontroller needs.
+conversion efficiency measurement|Measuring how much of the input power a converter delivers as output.
+DC power calculation|Working out direct-current power: P = U · I.
+AC real power|The power that really does work in an alternating-current circuit, in watts (Wirkleistung).
+apparent power calculation|Working out voltage times current in an AC circuit, in volt-amperes (Scheinleistung).
+reactive power measurement|Measuring the power that swings back and forth without doing work, in var (Blindleistung).
+power factor measurement|Measuring the ratio of real to apparent power (cos φ).
+energy usage estimation|Estimating how much energy is used.
+watt-hour calculations|Working out energy as power times time, in Wh.
+battery capacity measurement|Measuring how much charge a battery holds.
+battery runtime estimation|Estimating how long a device runs on a battery.
+battery discharge characteristics|How the voltage of a battery falls as it is used.
+battery voltage monitoring|Watching the voltage of a battery.
+battery state estimation|Estimating how full a battery is.
+energy storage capacity|How much energy can be stored.
+power budget calculation|Adding up the power needs of all parts and comparing with the supply.
+component power allocation|Assigning power to the parts.
+system power profile|The picture of a system's power use over time.
+operating duty cycle|The share of time a device is active.
+duty cycle calculation|Working out the share of on-time: on-time divided by period.
+measurement time interval|The time over which something is measured.
+data logging duration|How long data is recorded.
+energy logging device|A device that records energy use.
+smart power meter|A networked meter for electrical power.
+energy monitoring dashboard|A screen that shows energy use.
+measurement record format|The form in which measurements are written down.
+electrical measurement protocol|The written record of electrical measurements (Messprotokoll).
+baseline energy consumption|The energy used in the normal starting state.
+load-dependent energy consumption|Energy use that changes with the load.
+supply voltage variation|Changes in the supply voltage.
+power supply voltage drop|The supply voltage sinking under load.
+cable resistance losses|Power lost in the resistance of cables.
+heat generation losses|Power lost as heat.
+temperature influence measurement|Measuring what temperature does to the values.
+peak load verification|Checking the highest load.
+rated power comparison|Comparing with the power a device is rated for (Nennleistung).
+manufacturer datasheet values|The values in the maker's data sheet.
+measured specification deviation|How far measured values differ from the stated ones.
+energy demand validation|Checking the energy needs by measurement.
+requirements compliance testing|Testing that requirements are met.
+operating scenario testing|Testing in the cases of real use.
+worst-case electrical load|The highest electrical load that can occur.
+continuous operation estimate|An estimate for operation without a break.
+annual energy projection|An estimate of the energy used in a year.
+energy saving strategies|Plans for saving energy.
+low-power consumption optimization|Making a device use as little power as possible.
+sleep interval adjustment|Changing how long a device sleeps.
+wireless transmission optimization|Making radio sending cost less energy.
+measurement results interpretation|Working out what measured results mean.
+energy calculation documentation|Writing down the energy calculations.
+test result traceability|Being able to follow each test result back to its test and requirement.
+functional test objectives|What function tests should show.
+system acceptance criteria|The conditions under which a system is accepted.
+test case identification|Finding and numbering the test cases.
+test plan preparation|Getting the test plan ready.
+test environment setup|Setting up the place and systems for testing.
+test equipment selection|Choosing the test devices.
+test fixture configuration|Setting up the holder or adapter that connects a device for testing.
+test procedure sequence|The order of the test steps.
+precondition verification checklist|A list for checking that everything needed before a test is in place.
+input stimulus selection|Choosing the signals fed into a device for a test.
+expected output definition|Fixing what output is expected.
+measured output recording|Writing down the measured output.
+test result classification|Sorting results into pass and fail.
+test step documentation|Writing down each test step.
+test execution timestamp|The time a test was run.
+test operator identification|Noting who ran the test.
+sensor function testing|Testing that sensors work.
+actuator response testing|Testing how actuators react.
+digital output testing|Testing digital outputs.
+analog input testing|Testing analog inputs.
+PWM output testing|Testing PWM outputs.
+GPIO pin verification|Checking GPIO pins.
+relay switching verification|Checking that a relay switches.
+emergency stop testing|Testing the emergency stop.
+control loop verification|Checking a control loop.
+voltage measurement procedure|The steps of measuring voltage.
+current measurement procedure|The steps of measuring current.
+resistance measurement procedure|The steps of measuring resistance.
+power measurement procedure|The steps of measuring power.
+multimeter range selection|Choosing the range on a multimeter.
+oscilloscope waveform capture|Recording a signal on an oscilloscope.
+sensor calibration verification|Checking that a sensor is set correctly.
+instrument accuracy verification|Checking how exact an instrument is.
+measurement uncertainty estimation|Estimating how far a measurement may be off.
+measurement protocol template|A ready form for recording measurements.
+SI measurement units|The international units, such as volt, ampere, ohm, watt and second.
+reference value comparison|Comparing with a known correct value.
+tolerance range assessment|Judging whether a value lies within the allowed range.
+measurement reproducibility study|Checking whether repeated measurements give the same result.
+sampling interval selection|Choosing the time between samples.
+data logging configuration|Setting up the recording of data.
+measurement record integrity|Measurement records being complete and unchanged.
+device communication testing|Testing the data exchange of a device.
+MQTT publish verification|Checking that MQTT messages are published.
+HTTP response validation|Checking HTTP answers.
+wireless signal monitoring|Watching the radio signal.
+network latency testing|Testing the delay on the network.
+timeout behavior testing|Testing what happens when an answer takes too long.
+reconnection behavior testing|Testing how a device connects again.
+data transmission verification|Checking that data was sent correctly.
+normal operation testing|Testing normal running.
+invalid input testing|Testing with input that is not allowed.
+fault injection testing|Causing faults on purpose to see how the system reacts.
+outage recovery testing|Testing how a system comes back after an outage.
+battery failure simulation|Imitating a failing battery.
+power cycling tests|Tests that switch power off and on again and again.
+overload protection testing|Testing the protection against overload.
+fail-safe behavior verification|Checking that a system goes to a safe state on failure.
+system performance testing|Testing how a system performs.
+sampling frequency verification|Checking the sampling frequency.
+energy consumption testing|Testing how much energy is used.
+battery runtime testing|Testing how long the battery lasts.
+temperature tolerance testing|Testing which temperatures a device stands.
+humidity exposure testing|Testing a device in damp air.
+continuous operation testing|Testing operation without a break.
+stress testing scenarios|Cases that load a system beyond normal.
+long-duration monitoring|Watching over a long time.
+defect report creation|Writing a report of a fault.
+test deviation documentation|Writing down where a test differed from the plan.
+test case revision|Changing a test case.
+repair verification testing|Testing that a repair worked.
+test result review|Checking the test results.
+unresolved defect register|The list of faults not yet fixed.
+commissioning test protocol|The written record of the tests at commissioning.
+quality assurance records|The records of quality assurance.
+test report summary|A short account of a test report.
+test evidence attachments|Proof attached to a test record.
+measurement table formatting|The layout of tables of measurements.
+test protocol approval|The yes to a test record.
+acceptance test sign-off|The formal signature under the acceptance test.
+test record archiving|Storing test records for the long term.
+functional compliance confirmation|Confirming that the functions meet the requirements.
+device process overview|A short view of what a device does, step by step.
+system purpose description|A description of what a system is for.
+device function explanation|Explaining what a device does.
+process input identification|Naming what goes into a process.
+process output identification|Naming what comes out of a process.
+operating sequence description|A description of the order of operation.
+step-by-step operating sequence|The order of operation, one step after the other.
+device component roles|What each part of a device does.
+system boundary definition|Fixing where a system ends.
+user interaction description|A description of how the user works with the device.
+device startup procedure|The steps of starting a device.
+boot sequence explanation|Explaining the steps of starting up.
+initial configuration loading|Loading the settings at start.
+system self-test procedure|The steps by which a system tests itself.
+sensor initialization process|The steps of starting the sensors.
+network connection setup|Setting up the network connection.
+normal operating state|The state of normal running.
+device shutdown sequence|The steps of switching a device off.
+restart procedure explanation|Explaining how a device is restarted.
+sensor input detection|A sensor noticing an input.
+physical quantity measurement|Measuring a physical value such as temperature or pressure.
+analog signal conversion|Turning an analog signal into numbers.
+measurement threshold detection|Noticing that a measured value crosses a limit.
+sensor value sampling|Reading sensor values at regular moments.
+input filtering process|The steps of smoothing input.
+event detection logic|The logic that notices events.
+microcontroller program execution|A microcontroller running its program.
+control algorithm explanation|Explaining the control algorithm.
+conditional decision logic|Logic that decides by conditions.
+timer-based control logic|Logic steered by timers.
+interrupt handling sequence|The steps of dealing with an interrupt.
+actuator command generation|Producing the commands for an actuator.
+output pin activation|Switching on an output pin.
+PWM signal generation|Producing a PWM signal.
+control feedback processing|Working on the feedback of a control.
+control loop repetition|The control loop running again and again.
+data flow description|A description of how data flows.
+data packet creation|Building a data packet.
+JSON payload generation|Building the JSON content of a message.
+MQTT message publishing|Sending a message to an MQTT topic.
+HTTP request transmission|Sending an HTTP request.
+gateway data forwarding|A gateway passing data on.
+cloud data storage|Storing data in the cloud.
+dashboard value update|A value being refreshed on the dashboard.
+device status monitoring|Watching the state of a device.
+system health reporting|A system reporting how it is doing.
+warning indicator activation|Switching on a warning sign.
+error detection sequence|The steps of noticing an error.
+fault diagnosis process|The steps of finding a fault.
+automatic recovery action|A step the system takes by itself to recover.
+manual reset procedure|The steps of resetting by hand.
+fail-safe device response|A device going to a safe state on failure.
+alarm notification process|The steps of announcing an alarm.
+event log recording|Writing events into a log.
+operating mode selection|Choosing the mode of operation.
+automatic operating mode|The mode in which the device controls itself.
+manual control mode|The mode in which a person controls the device.
+standby power mode|The mode of waiting with little power.
+sleep wake cycle|The round of sleeping and waking of a device.
+maintenance operating mode|The mode for service work.
+remote control operation|Operating from a distance.
+local button operation|Operating by buttons on the device.
+emergency stop activation|Pressing the emergency stop.
+normal operation restoration|Getting back to normal running.
+process flow diagram|A drawing of the steps of a process.
+block diagram explanation|Explaining a block drawing.
+signal path description|A description of the path of a signal.
+component interaction sequence|The order in which parts act on each other.
+cause effect relationship|The link between a cause and what follows from it.
+input-output device relationship|How the inputs and outputs of a device hang together.
+process timing chart|A chart that shows when the steps of a process happen.
+state transition diagram|A drawing of the states of a system and the changes between them (Zustandsdiagramm).
+sequence diagram description|A description of a drawing that shows messages between parts in time order.
+technical diagram labels|The names in a technical drawing.
+first next finally|Sequence words for explaining steps in order: first …, next …, finally ….
+when then explanation|An explanation in the pattern "When X happens, then Y follows."
+if condition occurs|A sentence pattern for a condition: "If the temperature rises, the fan starts."
+because of input|A sentence pattern for a cause: "Because of the sensor signal, the valve opens."
+before sensor activation|A time phrase: what happens before the sensor is triggered.
+after data processing|A time phrase: what happens after the data has been processed.
+while device operates|A time phrase: what happens while the device is running.
+until threshold reached|A time phrase: something goes on until a limit is reached.
+during system startup|A time phrase: what happens while the system is starting.
+plain language explanation|An explanation in simple words.
+technical terminology clarification|Making technical terms clear.
+audience appropriate detail|As much detail as fits the listeners.
+process step summary|A short account of the steps of a process.
+typical operation example|An example of usual operation.
+device demonstration script|A written plan for showing a device.
+process comparison statement|A sentence that compares two processes.
+troubleshooting explanation example|An example of explaining how a fault is found.
+operational limitation description|A description of what a device cannot do in operation.
+safety warning communication|Telling people about safety dangers.
