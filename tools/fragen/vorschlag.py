@@ -12,7 +12,7 @@ for arg in sys.argv[2:]:
     k, ts = arg.split("="); did, i = k.split("~"); x = D[did]; ob = set(W(x["cards"][int(i)])); fa = set(W(" ".join(x.get("facts") or []))); L = []
     for t in ts.split():
         for j, q in enumerate(Q[t]["q"]):
-            if re.search(r"translation|Translate|start a short talk|fits a short talk|invites a discussion|German term|Which word means", q["q"]): continue
+            if re.search(r"translation|Translate|English (term|word) means|Complete the sentence|start a short talk|fits a short talk|invites a discussion|German term|Which word means", q["q"]): continue
             w = set(W(q["q"]+" "+q["o"][q["a"]])); s = sum(3/math.log(3+df[z]) for z in w & ob)+sum(1/math.log(3+df[z]) for z in w & fa)
             s += .5*(not re.match(r'What does "to |What is the German|Which word means|Translate', q["q"]))+.4*bool(re.match(r"Why|How|Which|A |Your|You ", q["q"])); s -= 1.2*used[(t, j)]
             L.append((s, t, j, q))
