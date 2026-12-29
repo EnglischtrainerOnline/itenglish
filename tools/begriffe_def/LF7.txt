@@ -1829,3 +1829,903 @@ process comparison statement|A sentence that compares two processes.
 troubleshooting explanation example|An example of explaining how a fault is found.
 operational limitation description|A description of what a device cannot do in operation.
 safety warning communication|Telling people about safety dangers.
+serial communication basics|The basics of sending data one bit after the other over a line.
+embedded communication buses|The shared lines over which chips in a device exchange data, such as I2C, SPI and UART.
+device interface selection|Choosing the connection for a device.
+bus protocol comparison|Comparing bus protocols by speed, wires and number of devices.
+controller peripheral communication|Data exchange between a controller and the devices attached to it.
+serial data transmission|Sending data bit by bit.
+synchronous communication methods|Ways of sending data together with a clock signal.
+clock signal coordination|Timing the data by a shared clock line.
+data transfer timing|When the bits of a transfer are sent and read.
+I2C protocol fundamentals|The basics of I2C: a two-wire bus on which a controller talks to many addressed devices.
+I2C bus wiring|The wiring of the I2C bus: SDA, SCL, ground and pull-up resistors.
+SDA data line|The data line of the I2C bus.
+SCL clock line|The clock line of the I2C bus.
+I2C device addresses|The numbers by which devices on the I2C bus are called.
+7-bit I2C addressing|The usual I2C addressing with 7 bits, which allows up to 127 device addresses.
+10-bit I2C addressing|The extended I2C addressing with 10 bits, for more devices.
+I2C start condition|The signal that opens an I2C transfer: SDA goes low while SCL is high.
+I2C stop condition|The signal that ends an I2C transfer: SDA goes high while SCL is high.
+I2C acknowledgment bit|The bit with which the receiver confirms each byte (ACK).
+I2C read transaction|A transfer in which the controller reads from a device.
+I2C write transaction|A transfer in which the controller writes to a device.
+repeated start condition|A new start without a stop before it, so that the controller keeps the bus.
+I2C pull-up resistors|The resistors that pull SDA and SCL to the supply voltage, since devices only pull the lines low.
+I2C bus capacitance|The electrical capacitance of the bus lines, which limits length and speed.
+clock stretching behavior|A slow I2C device holding the clock line low to gain time.
+I2C arbitration mechanism|The way two controllers that start at once decide which one may go on.
+multiple controller support|A bus allowing more than one controller.
+I2C address conflicts|Two devices on one bus having the same address.
+SPI protocol fundamentals|The basics of SPI: a fast bus with clock, two data lines and one select line per device.
+SPI clock line|The line on which the controller gives the clock (SCK).
+SPI MOSI line|The data line from the controller to the device.
+SPI MISO line|The data line from the device to the controller.
+chip select signal|The line with which the controller picks the device it talks to (CS).
+SPI master controller|The device that gives the clock and starts every SPI transfer.
+SPI peripheral devices|The devices that answer the controller on the SPI bus.
+full-duplex transfer|Sending and receiving at the same time.
+SPI clock polarity|The setting whether the SPI clock rests low or high (CPOL).
+SPI clock phase|The setting on which clock edge the data is read (CPHA).
+SPI mode selection|Choosing one of the four SPI modes made of clock polarity and phase.
+SPI data framing|How the bits of an SPI transfer are grouped.
+SPI transfer speed|How fast SPI sends data, often several megabits per second.
+SPI peripheral selection|Picking the device on the SPI bus by its select line.
+SPI bus sharing|Several devices using the same SPI lines, each with its own select line.
+SPI wiring requirements|What the wiring of SPI needs.
+SPI signal integrity|SPI signals arriving clean.
+SPI transmission errors|Errors in an SPI transfer.
+SPI device configuration|Setting up a device on the SPI bus.
+SPI waveform analysis|Studying the SPI signals over time.
+UART protocol fundamentals|The basics of UART: serial data over two lines without a clock, at an agreed speed.
+UART transmit pin|The pin on which a UART sends (TX).
+UART receive pin|The pin on which a UART receives (RX).
+UART baud rate|The speed of a UART in symbols per second, such as 9,600 or 115,200.
+UART data bits|The bits of data in one UART frame, usually 8.
+UART parity bit|An extra bit for a simple error check.
+UART stop bits|The one or two bits that end a UART frame.
+UART frame structure|The build of a UART frame: start bit, data bits, optional parity bit, stop bits.
+UART serial console|A text console of a device reached over UART.
+UART receive buffer|The memory that holds received bytes until the program reads them.
+UART asynchronous framing|Marking each byte with start and stop bits because there is no clock line.
+UART timing accuracy|How exactly both sides keep the agreed speed.
+UART hardware flow control|Extra lines with which the receiver tells the sender to wait.
+RTS/CTS flow-control signals|The two lines "request to send" and "clear to send" used for flow control.
+UART overrun errors|Errors because new data arrived before the old was read.
+UART framing errors|Errors because the stop bit was not where it should be.
+UART parity errors|Errors found by the parity check.
+UART loopback testing|Testing a UART by connecting its TX to its own RX.
+USB-to-UART adapter|A small adapter that links a computer's USB port with a UART.
+serial terminal settings|The settings of a terminal program, such as 115200 8N1.
+voltage level compatibility|Two devices using voltage levels that fit.
+logic level conversion|Changing a signal from one logic voltage to another.
+3.3 V logic levels|Logic signals with 3.3 V as high.
+common ground connection|The joined ground that all connected devices need.
+signal cable length|How long a signal cable is.
+electrical noise interference|Disturbances from electrical noise.
+bus termination requirements|The need for resistors at the ends of some buses, such as 120 Ω on CAN.
+hardware datasheet lookup|Looking something up in the data sheet.
+protocol throughput comparison|Comparing how much data protocols move per second.
+bus latency comparison|Comparing the delays of buses.
+pin count requirements|How many pins an interface needs.
+device count limits|How many devices a bus can carry.
+transmission distance limits|How far a bus can reach.
+power consumption comparison|Comparing how much power is used.
+implementation complexity comparison|Comparing how hard something is to build.
+sensor interface suitability|How well an interface fits a sensor.
+display interface selection|Choosing the connection for a display.
+memory device communication|Data exchange with a memory chip.
+oscilloscope signal inspection|Looking at signals with an oscilloscope.
+serial data decoding|Turning recorded serial signals back into bytes.
+bus transaction monitoring|Watching the transfers on a bus.
+I2C acknowledgment troubleshooting|Finding out why an I2C device does not acknowledge.
+SPI clock troubleshooting|Finding faults with the SPI clock.
+UART baud mismatch|The two sides of a UART using different speeds, which gives garbled characters.
+wiring fault diagnosis|Finding faults in wiring.
+communication error logging|Recording communication errors.
+interface test documentation|The written record of interface tests.
+Raspberry Pi models|The versions of the small single-board computer Raspberry Pi.
+Raspberry Pi hardware|The hardware of the Raspberry Pi.
+microSD boot storage|The microSD card from which a Raspberry Pi starts.
+headless Pi installation|Setting up a Raspberry Pi without screen and keyboard.
+SSH remote access|Reaching a device's command line over an encrypted connection.
+Raspberry Pi Imager|The official program for writing an operating system onto a card for the Raspberry Pi.
+first boot configuration|The settings made at the first start.
+GPIO header pins|The pins of the 40-pin header.
+digital input signals|Signals read as on or off.
+digital output signals|Signals given out as on or off.
+3.3-volt GPIO logic|The 3.3 V logic of the Raspberry Pi's pins, which must never get 5 V.
+pull-up resistor configuration|Setting a pull-up resistor so that an input rests high.
+pull-down resistor configuration|Setting a pull-down resistor so that an input rests low.
+PWM output signals|Pulse-width signals given out.
+I2C device connections|The connections of devices on the I2C bus.
+temperature sensor integration|Building in a temperature sensor.
+humidity sensor integration|Building in a humidity sensor.
+motion sensor detection|A motion sensor noticing movement.
+light sensor readings|Values of a light sensor.
+door contact sensors|Sensors that notice whether a door is open.
+water leak sensors|Sensors that notice leaking water.
+relay module control|Switching a relay board.
+servo motor control|Steering a servo.
+smart button input|Input from a networked button.
+Python GPIO programming|Programming the GPIO pins in Python.
+GPIO Zero library|A simple Python library for the Raspberry Pi's pins.
+Python sensor scripts|Python programs that read sensors.
+event-driven home automation|Home automation that reacts to events.
+conditional control statements|Commands that act only under a condition.
+scheduled task execution|Running tasks at set times.
+cron automation jobs|Tasks started at set times by the Linux scheduler cron.
+systemd service configuration|Setting up a program as a service that Linux starts and watches.
+exception handling logic|Code that deals with errors.
+sensor data logging|Recording sensor data.
+home automation architecture|The build of a home automation system.
+smart home controller|The central unit that steers a smart home.
+Home Assistant installation|Installing the open-source smart home software Home Assistant.
+automation trigger conditions|The events and conditions that start an automation.
+automation action sequences|The rows of actions an automation carries out.
+automation rule testing|Testing automation rules.
+automation state management|Keeping track of the states of devices in an automation.
+device entity naming|Naming the devices and values in the system.
+smart home dashboards|Screens that show and control a smart home.
+custom control panels|Control screens built to your own needs.
+Wi-Fi network setup|Setting up a Wi-Fi network.
+Ethernet network connection|A network connection by cable.
+local IP addressing|The IP addresses in the local network.
+DHCP address reservation|Telling the DHCP server always to give a device the same address.
+MQTT broker configuration|Setting up an MQTT broker.
+MQTT message topics|The topics of MQTT messages.
+HTTP API requests|Requests to an interface over HTTP.
+REST service integration|Linking with a REST service.
+Zigbee gateway integration|Linking a Zigbee gateway.
+smart lighting control|Controlling networked lights.
+automatic heating schedules|Time plans that steer the heating.
+room occupancy detection|Noticing whether somebody is in a room.
+window contact monitoring|Watching whether windows are open.
+energy usage tracking|Following how much energy is used.
+irrigation pump automation|Switching a watering pump automatically.
+garage door monitoring|Watching the state of a garage door.
+ventilation fan control|Controlling a fan for fresh air.
+environmental alert notifications|Messages about values such as temperature or humidity crossing a limit.
+USB power adapters|Power supplies with a USB plug.
+power supply stability|A power supply delivering a steady voltage.
+battery backup options|Ways of keeping a device running on battery when the power fails.
+heat sink installation|Fitting a metal part that carries heat away from a chip.
+operating temperature monitoring|Watching the temperature during operation.
+low power scheduling|Planning work so that little power is used.
+home network segmentation|Dividing a home network into separate parts.
+secure SSH configuration|Safe settings for SSH, such as key login instead of a password.
+software package updates|Updates of installed software packages.
+TLS encrypted connections|Connections encrypted by TLS.
+privacy friendly automation|Automation that keeps data local and private.
+automation troubleshooting steps|The steps of finding faults in an automation.
+sensor calibration checks|Checks that sensors are set correctly.
+GPIO wiring verification|Checking the wiring of the pins.
+device status inspection|Looking at the state of a device.
+service log analysis|Reading the log of a service.
+network connectivity diagnostics|Finding faults in network connections.
+MQTT message inspection|Looking at MQTT messages.
+configuration restore testing|Testing that settings can be brought back.
+home automation documentation|The written record of a home automation system.
+system handover checklist|A list for handing a system over.
+smart environment concepts|The ideas of surroundings that sense and react.
+connected infrastructure systems|Infrastructure linked by networks.
+cyber-physical infrastructure integration|Joining physical infrastructure with digital control.
+embedded sensing technologies|Sensor technology built into things.
+real-time infrastructure monitoring|Watching infrastructure as things happen.
+IoT device networks|Networks of IoT devices.
+automated control systems|Systems that control automatically.
+data-driven operational decisions|Decisions in operations based on data.
+smart system interoperability|Smart systems of different makers working together.
+smart home automation|Automating a home with networked devices.
+connected household appliances|Household devices linked to a network.
+automated lighting control|Lights controlled automatically.
+smart heating systems|Heating that is networked and controls itself.
+room occupancy sensors|Sensors that notice people in a room.
+door access automation|Doors opened and locked automatically.
+voice assistant integration|Linking with a voice assistant.
+smart office environments|Offices with networked sensing and control.
+desk occupancy monitoring|Watching which desks are in use.
+meeting room scheduling|Booking meeting rooms.
+automated climate control|Heating and cooling controlled automatically.
+building access management|Managing who may enter a building.
+smart workplace lighting|Networked lighting at the workplace.
+employee comfort monitoring|Watching values that matter for employees' comfort, such as temperature and air.
+office energy optimization|Making an office use less energy.
+workspace utilization analysis|Studying how much workplaces are used.
+visitor management systems|Systems that register and guide visitors.
+smart building management|Managing a building with networked technology.
+HVAC control integration|Linking the control of heating, ventilation and air conditioning.
+indoor air quality|How good the air inside is.
+intelligent ventilation systems|Ventilation that controls itself by measured values.
+predictive building maintenance|Servicing building equipment before it fails, based on data.
+water consumption monitoring|Watching how much water is used.
+elevator condition monitoring|Watching the state of elevators.
+digital building twins|Digital models of buildings fed with live data.
+smart city infrastructure|The networked infrastructure of a city.
+intelligent traffic lights|Traffic lights that adapt to the traffic.
+smart parking management|Managing parking with sensors and apps.
+connected street lighting|Street lights linked to a network.
+urban air monitoring|Watching the air of a city.
+waste collection optimization|Planning waste collection by how full the bins are.
+public transport tracking|Following buses and trains in real time.
+city infrastructure dashboards|Screens that show the state of a city's infrastructure.
+smart factory automation|Automation in a networked factory.
+industrial IoT networks|Networks of IoT devices in industry (IIoT).
+production line monitoring|Watching a production line.
+robotic assembly systems|Systems in which robots put products together.
+machine condition sensors|Sensors that watch the state of machines.
+automated quality inspection|Checking quality automatically.
+industrial energy management|Managing energy in industry.
+manufacturing execution systems|Software that steers and records production on the shop floor (MES).
+production data collection|Collecting data from production (Betriebsdatenerfassung).
+factory equipment maintenance|The upkeep of factory equipment.
+edge computing nodes|Computers that process data close to where it arises.
+cloud platform integration|Linking with a cloud platform.
+sensor gateway architecture|The build in which sensors reach the network through a gateway.
+Wi-Fi device connectivity|Devices connected by Wi-Fi.
+Zigbee device networks|Networks of devices by the Zigbee standard.
+LoRaWAN city networks|Long-range, low-power radio networks covering a city.
+industrial Ethernet communication|Data exchange over industrial Ethernet.
+MQTT telemetry transport|Carrying measured data by MQTT.
+data format interoperability|Systems understanding each other's data formats.
+smart system cybersecurity|The IT security of smart systems.
+device identity management|Managing the identities of devices.
+secure remote maintenance|Maintenance from a distance in a protected way.
+employee monitoring privacy|The privacy questions of watching employees.
+system availability requirements|The demands on how available a system must be.
+communication latency limits|The longest delays allowed in communication.
+sensor measurement accuracy|How exact sensor measurements are.
+scalable deployment design|A design that can be rolled out to many devices.
+component compatibility assessment|Judging whether parts fit together.
+interoperability testing methods|Ways of testing whether systems work together.
+technology lifecycle planning|Planning technology through its life.
+smart technology benefits|The gains of smart technology.
+automation cost savings|What automation saves.
+digital accessibility requirements|The demand that digital services can be used by everybody.
+public trust concerns|Worries about the trust of the public.
+algorithmic decision transparency|Being open about how algorithms decide.
+citizen privacy expectations|What citizens expect about their privacy.
+employee training needs|What training employees need.
+stakeholder project communication|Communication with everybody a project concerns.
+smart infrastructure evaluation|Judging smart infrastructure.
+fourth industrial revolution|The networking of machines, products and data in industry, after steam, electricity and computers.
+Industry 4.0 principles|The basic ideas of Industry 4.0: networking, transparency of information, technical assistance and decentralized decisions.
+industrial digital transformation|Industry changing through digital technology.
+connected manufacturing systems|Production systems linked by networks.
+cyber physical production|Production with cyber-physical systems.
+smart factory architecture|The build of a networked factory.
+industrial internet technologies|The technologies of the industrial internet.
+production process digitization|Turning production processes digital.
+horizontal system integration|Linking systems along the value chain, from supplier to customer.
+vertical system integration|Linking the levels of a company, from the sensor up to the ERP system.
+industrial IoT devices|IoT devices for industry.
+machine mounted sensors|Sensors fixed to machines.
+industrial actuators|Actuators for industry.
+PLC control systems|Controls built with programmable logic controllers (SPS).
+embedded machine controllers|Controllers built into machines.
+industrial edge gateways|Rugged devices that collect machine data and pass it on.
+industrial Ethernet networks|Ethernet networks for industry.
+Modbus TCP communication|Modbus data exchange over TCP/IP, on port 502.
+MQTT machine telemetry|Machine data sent by MQTT.
+real-time production data|Production data as it arises.
+machine status monitoring|Watching the state of machines.
+production cycle tracking|Following the cycles of production.
+equipment performance indicators|Numbers that show how equipment performs, such as OEE.
+downtime reason analysis|Studying why machines stood still.
+manufacturing data collection|Collecting data in manufacturing.
+machine condition monitoring|Watching the state of machines to notice wear early.
+production output reporting|Reports on how much was produced.
+factory dashboard visualization|Showing factory data on a dashboard.
+robotic production cells|Fenced work areas in which robots produce.
+collaborative industrial robots|Robots built to work next to people without a fence (cobots).
+automated material handling|Moving material automatically.
+computer vision inspection|Checking products with cameras and image analysis.
+automated assembly lines|Lines on which products are put together automatically.
+robot safety zones|Areas around a robot with safety rules.
+machine motion control|Controlling the movement of machines.
+conveyor system automation|Automating conveyors.
+automated warehouse logistics|Automated moving and storing in a warehouse.
+human robot collaboration|People and robots working together.
+predictive maintenance models|Models that estimate when a machine will need service (vorausschauende Wartung).
+vibration condition monitoring|Watching vibration to judge the state of a machine.
+temperature trend analysis|Studying how temperature develops.
+equipment failure prediction|Estimating when equipment will fail.
+anomaly detection systems|Systems that notice unusual behavior.
+maintenance scheduling optimization|Planning maintenance in the best way.
+spare parts forecasting|Estimating which spare parts will be needed.
+remaining useful life|The estimated time a part will still work (RUL).
+condition based maintenance|Maintenance done when the measured state calls for it, not by the calendar.
+maintenance alert thresholds|The limits that raise a maintenance alarm.
+digital twin models|Digital copies of real machines or plants, kept in step with live data (digitaler Zwilling).
+virtual machine representation|A virtual picture of a machine.
+production process simulation|Playing a production process through on the computer.
+real time model synchronization|Keeping a model in step with reality as things happen.
+machine parameter optimization|Finding the best settings of a machine.
+virtual commissioning procedures|Testing the control software on a simulated plant before the real one is started.
+simulation based testing|Testing with simulations.
+production scenario analysis|Studying different cases of production.
+digital thread integration|Linking all data of a product from design through production to service.
+asset lifecycle modeling|Modeling an asset through its life.
+ERP system integration|Linking with the ERP system.
+industrial data platforms|Platforms that collect and offer industrial data.
+production traceability records|Records that let each product be followed back through production (Rückverfolgbarkeit).
+product quality data|Data on the quality of products.
+supply chain visibility|Being able to see what happens along the supply chain.
+inventory level monitoring|Watching the stock levels.
+automatic order processing|Handling orders automatically.
+manufacturing data governance|The rules for managing manufacturing data.
+industrial network security|The security of industrial networks.
+operational technology security|The security of the systems that control physical processes (OT).
+industrial firewall segmentation|Dividing a plant network into zones with firewalls.
+PLC firmware management|Looking after the firmware of PLCs.
+industrial asset inventory|The list of all industrial devices.
+production system availability|Production systems being usable.
+IEC 62443 standards|The international series of standards for the security of industrial automation systems.
+incident recovery planning|Planning how to recover from an incident.
+additive manufacturing systems|Systems that build parts layer by layer (3D printing).
+flexible production lines|Lines that can quickly be changed to other products.
+mass customization methods|Ways of producing customer-specific products at mass-production cost (lot size 1).
+autonomous mobile robots|Robots that find their own way through a plant (AMR).
+AI assisted inspection|Checking with the help of AI.
+edge AI inference|Running a trained AI model on a device close to the machine.
+energy efficient manufacturing|Manufacturing that uses little energy.
+industrial waste reduction|Cutting down waste in industry.
+digital quality management|Quality management with digital tools.
+resource usage optimization|Using resources in the best way.
+Industry 4.0 benefits|The gains of Industry 4.0.
+implementation cost analysis|Studying what putting something in place costs.
+legacy equipment integration|Linking old machines to new systems (retrofit).
+workforce digital skills|The digital skills of the employees.
+technical employee training|Technical training for employees.
+change management planning|Planning how people are taken along through a change.
+vendor interoperability challenges|The difficulties of making products of different makers work together.
+industrial privacy requirements|The data protection demands in industry.
+production project milestones|The important points in a production project.
+smart factory evaluation|Judging a smart factory.
+industrial robotics fundamentals|The basics of robots in industry.
+robotic automation systems|Systems that automate with robots.
+industrial robot anatomy|The parts of an industrial robot: base, arm, joints, wrist and tool.
+robot arm joints|The joints of a robot arm.
+robot degrees of freedom|The number of independent movements a robot can make; six for a typical arm.
+robot coordinate systems|The systems of axes in which a robot's positions are given, such as world, base and tool.
+end-effector selection|Choosing the tool at the end of the arm, such as a gripper.
+robot payload capacity|The weight a robot can carry (Traglast).
+robot reach specifications|How far a robot arm reaches.
+robot repeatability requirements|How exactly a robot must return to the same point (Wiederholgenauigkeit).
+stepper motor control|Controlling a motor that turns in fixed steps.
+robot drive systems|The motors and gears that move a robot.
+motion controller functions|What the unit does that steers the movements.
+joint position sensors|Sensors that measure the angle of a joint.
+torque sensor measurements|Measurements of turning force.
+force sensor integration|Building in a sensor for force.
+proximity sensor detection|A proximity sensor noticing an object.
+robot calibration procedures|The steps of setting a robot so that its positions are exact.
+industrial control logic|The logic of industrial controls.
+ladder logic programming|Programming a PLC with a diagram that looks like relay circuits (Kontaktplan).
+structured text programming|Programming a PLC in a text language like Pascal (Strukturierter Text).
+industrial I/O modules|Units that connect sensors and actuators to a PLC.
+analog output signals|Output signals that vary smoothly.
+safety interlock logic|Logic that stops a dangerous movement unless safe conditions are met.
+robot motion planning|Planning the movements of a robot.
+point-to-point motion|Movement from one point to the next, in which only the end points matter (PTP).
+continuous path control|Control in which the tool follows an exact path, such as a line or circle.
+trajectory planning algorithms|Methods that work out the path and its timing.
+robot speed limits|The highest speeds allowed for a robot.
+acceleration profile configuration|Setting how a movement speeds up and slows down.
+position feedback control|Control that measures the position and corrects it.
+PID controller tuning|Setting the three parts of a PID controller: proportional, integral and derivative.
+robot workspace mapping|Recording the space a robot can reach.
+collision detection systems|Systems that notice when a robot hits something.
+robot programming methods|Ways of programming a robot: teaching, offline and by text.
+teach pendant operation|Working with the hand-held unit used to move and program a robot.
+robot program sequences|The rows of steps in a robot program.
+robot task scheduling|Planning the tasks of a robot.
+program variable handling|Working with variables in a program.
+conditional task execution|Carrying out a task only under a condition.
+looped motion routines|Movements repeated in a loop.
+robot error handling|Dealing with errors of a robot.
+program backup procedures|The steps of backing up programs.
+robot simulation software|Software that plays a robot's movements through on the computer.
+industrial communication networks|The data networks of industry.
+industrial Ethernet protocols|The protocols of industrial Ethernet, such as PROFINET and EtherCAT.
+PROFINET network integration|Linking devices by PROFINET, the industrial Ethernet standard common with Siemens controls.
+EtherNet/IP communication|Data exchange by the industrial Ethernet protocol common with Rockwell controls.
+OPC UA data exchange|Data exchange by the maker-independent standard OPC UA.
+PLC robot communication|Data exchange between PLC and robot.
+fieldbus device integration|Linking devices by a fieldbus.
+real-time messaging|Messages that arrive within a guaranteed time.
+network latency requirements|The demands on the delay of the network.
+collaborative robot applications|Uses of robots that work next to people.
+robot safety standards|The safety standards for robots, such as ISO 10218.
+emergency stop circuits|The circuits of the emergency stop.
+protective safety fencing|Fences that keep people out of a robot's reach.
+safety laser scanners|Scanners that watch an area and stop the machine when somebody enters.
+safe operating zones|Areas in which it is safe to work.
+risk assessment procedures|The steps of judging risks (Gefährdungsbeurteilung).
+lockout-tagout procedures|Switching a machine off, locking the switch and tagging it before service.
+safety validation tests|Tests that prove the safety functions work.
+automated assembly operations|Assembly work done automatically.
+robotic welding processes|Welding by robots.
+robotic palletizing systems|Robots that stack goods on pallets.
+pick-and-place operations|Picking up a part and putting it down elsewhere.
+machine tending automation|Robots loading and unloading machines.
+robotic quality inspection|Checking quality with robots.
+automated packaging lines|Lines that pack automatically.
+conveyor robot coordination|Timing robots with a conveyor.
+vision-guided robotics|Robots steered by camera pictures.
+industrial material handling|Moving material in industry.
+robot operating parameters|The settings a robot runs with.
+cycle time measurement|Measuring the time for one work cycle (Taktzeit).
+production throughput monitoring|Watching how much is produced per time.
+robot fault diagnosis|Finding faults of a robot.
+motor temperature monitoring|Watching the temperature of motors.
+predictive maintenance sensors|Sensors whose data is used to foresee service needs.
+equipment downtime analysis|Studying the times equipment stood still.
+maintenance interval planning|Planning the times between services.
+lubrication schedule management|Managing the plan for oiling and greasing.
+robot performance reporting|Reports on how a robot performs.
+automation requirements analysis|Finding out what an automation must do.
+robot selection criteria|The points by which a robot is chosen.
+virtual commissioning tests|Tests of the control on a simulated plant.
+factory acceptance testing|Testing a machine at the maker's before delivery (FAT).
+site acceptance testing|Testing a machine at the customer's after installation (SAT).
+operator training procedures|The steps of training the people who run a machine.
+automation cost analysis|Studying what automation costs.
+robot lifecycle management|Managing a robot through its life.
+warehouse automation systems|Systems that store, move and pick goods in a warehouse automatically.
+intralogistics process mapping|Drawing the flows of goods inside a company (Intralogistik).
+warehouse control systems|Software that steers the automated equipment of a warehouse in real time (WCS).
+inventory management software|Software that keeps track of stock.
+warehouse execution systems|Software that plans and steers the work in a warehouse, between management and control level (WES).
+storage location management|Managing where each item is stored.
+order fulfillment workflows|The steps from an order to its delivery.
+warehouse data integration|Linking the data of the warehouse with other systems.
+real-time inventory visibility|Being able to see the stock as it is right now.
+automated storage systems|Systems that put goods into storage automatically.
+automated retrieval systems|Systems that fetch goods from storage automatically.
+high-bay storage systems|Very tall racks served by automatic cranes (Hochregallager).
+shuttle storage systems|Storage in which small vehicles run on each level of the rack.
+vertical lift modules|Closed towers with trays that a lift brings to the operator.
+carousel storage systems|Storage in which shelves turn to bring the item to the operator.
+robotic shelf systems|Systems in which robots carry whole shelves to the picker.
+automated pallet storage|Storing pallets automatically.
+goods-to-person picking systems|Picking in which the goods come to the worker instead of the worker walking to them (Ware-zur-Person).
+mobile robot navigation|A mobile robot finding its way.
+robot fleet management|Steering many robots as one fleet.
+warehouse route planning|Planning the paths through a warehouse.
+obstacle avoidance sensors|Sensors that let a vehicle go round things in its way.
+robot charging stations|Places where robots charge their batteries.
+vehicle traffic coordination|Steering the traffic of vehicles so that they do not block each other.
+robot payload limits|The highest weights robots may carry.
+fleet utilization monitoring|Watching how much a fleet is used.
+conveyor belt systems|Systems of belts that carry goods.
+motorized roller conveyors|Conveyors with driven rollers.
+sortation equipment selection|Choosing the machines that sort goods.
+barcode sorting systems|Systems that sort goods by their barcode.
+diverter control mechanisms|The parts that push or steer goods onto another track.
+conveyor speed control|Controlling the speed of a conveyor.
+conveyor sensor placement|Where the sensors of a conveyor are put.
+conveyor jam detection|Noticing that goods are stuck on a conveyor.
+automated goods routing|Sending goods on their way automatically.
+robotic picking systems|Systems in which robots pick items.
+pick-and-place robotic operations|Robots picking up items and putting them down elsewhere.
+robot gripper selection|Choosing the gripper of a robot.
+computer vision recognition|Recognizing things in camera pictures by software.
+object localization methods|Ways of finding where an object is.
+picking accuracy measurement|Measuring how many picks were right.
+automated depalletizing equipment|Machines that take goods off pallets.
+order consolidation stations|Places where the parts of an order are brought together.
+packing station automation|Automating the packing place.
+barcode label scanning|Reading barcode labels.
+RFID inventory tracking|Following stock with radio tags that are read without line of sight.
+QR code identification|Identifying things by a QR code.
+handheld scanner integration|Linking hand-held scanners with the system.
+fixed scanner configuration|Setting up scanners that are fixed in place.
+item identification errors|Mistakes in identifying items.
+automatic stock updates|Stock numbers being updated automatically.
+inventory discrepancy detection|Noticing differences between the stock in the system and the real stock.
+batch traceability records|Records that let a production batch be followed (Chargenrückverfolgung).
+warehouse location codes|The codes that name storage places, such as aisle, rack and level.
+warehouse IoT sensors|Networked sensors in a warehouse.
+weight sensor integration|Building in sensors for weight.
+humidity monitoring devices|Devices that watch the dampness of the air.
+cold-chain temperature tracking|Following the temperature of chilled goods without a gap (Kühlkette).
+equipment condition monitoring|Watching the state of equipment.
+industrial network connectivity|Connection to an industrial network.
+edge gateway processing|Processing data on a gateway close to the devices.
+warehouse safety requirements|The safety demands in a warehouse.
+automated vehicle zones|Areas in which driverless vehicles run.
+emergency stop systems|Systems that stop machines at once in an emergency.
+pedestrian separation measures|Measures that keep people on foot apart from vehicles.
+safety light curtains|Rows of light beams that stop a machine when something breaks them (Lichtvorhang).
+collision prevention systems|Systems that keep vehicles from hitting something.
+load handling limits|The limits for moving loads.
+worker ergonomics assessment|Judging how well the work fits the human body.
+machine safety inspections|Safety checks of machines.
+order picking performance|How well and fast orders are picked.
+throughput capacity measurement|Measuring how much a system can handle per time.
+warehouse cycle time|The time one job takes in the warehouse.
+inventory accuracy indicators|Numbers that show how well system stock and real stock match.
+stock replenishment triggers|The levels at which stock is refilled.
+order processing latency|The delay in handling an order.
+energy demand monitoring|Watching how much energy is needed.
+warehouse KPI dashboards|Screens with the key numbers of a warehouse.
+warehouse integration planning|Planning how the warehouse systems are linked.
+ERP data synchronization|Keeping data in step with the ERP system.
+API integration testing|Testing the links through programming interfaces.
+automated system commissioning|Putting an automated system into operation.
+acceptance testing protocols|The written records of acceptance tests.
+staff training programs|Planned training for staff.
+maintenance schedule planning|Planning the upkeep.
+system failure recovery|Getting a system back after a failure.
+scalability expansion planning|Planning how a system can grow.
+precision agriculture fundamentals|The basics of farming that treats each part of a field by measured need (Präzisionslandwirtschaft).
+smart farming systems|Farming systems with sensors, data and automation.
+agricultural IoT applications|Uses of networked devices in farming.
+farm sensor networks|Networks of sensors on a farm.
+data-driven farming decisions|Farming decisions based on data.
+automated farm equipment|Farm machines that work automatically.
+farm management software|Software for managing a farm.
+digital crop monitoring|Watching crops with digital tools.
+agriculture technology integration|Linking the technologies of a farm.
+sustainable farming practices|Ways of farming that spare soil, water and climate.
+soil moisture sensors|Sensors that measure how wet the soil is.
+soil temperature monitoring|Watching the temperature of the soil.
+soil conductivity measurements|Measurements of how well the soil conducts electricity, a sign of salts and nutrients.
+soil pH testing|Testing how acid the soil is.
+soil nutrient monitoring|Watching the nutrients in the soil.
+weather station sensors|The sensors of a weather station.
+ambient humidity readings|Values of the dampness of the surrounding air.
+rainfall measurement devices|Devices that measure rain.
+light intensity sensors|Sensors that measure brightness.
+leaf wetness sensors|Sensors that notice whether leaves are wet, used to judge disease risk.
+automated irrigation control|Watering controlled automatically.
+irrigation scheduling algorithms|Methods that decide when and how much to water.
+water flow monitoring|Watching the flow of water.
+soil moisture thresholds|The limits of soil wetness that start or stop watering.
+pump relay control|Switching a pump through a relay.
+irrigation valve actuators|The drives that open and close watering valves.
+water pressure measurement|Measuring water pressure.
+water consumption tracking|Following how much water is used.
+leak detection systems|Systems that notice leaks.
+water-saving irrigation strategies|Plans for watering with less water, such as drip irrigation.
+greenhouse climate control|Controlling temperature, humidity and light in a greenhouse.
+greenhouse temperature sensors|Temperature sensors in a greenhouse.
+automated ventilation fans|Fans switched automatically.
+humidity regulation systems|Systems that keep the dampness of the air at its setpoint.
+CO2 concentration monitoring|Watching how much carbon dioxide is in the air.
+grow light scheduling|Planning when plant lamps are on.
+greenhouse shading control|Controlling the screens that shade a greenhouse.
+heating system automation|Automating the heating.
+remote greenhouse monitoring|Watching a greenhouse from a distance.
+controlled environment agriculture|Growing plants indoors under fully controlled conditions.
+drone field monitoring|Watching fields with drones.
+drone image collection|Taking pictures with drones.
+multispectral camera imaging|Taking pictures in several bands of light, also outside what the eye sees.
+crop health assessment|Judging how healthy crops are.
+NDVI vegetation index|A value worked out from red and near-infrared light that shows how green and healthy plants are.
+aerial field mapping|Making maps of fields from the air.
+plant stress detection|Noticing that plants suffer, for example from drought.
+pest outbreak identification|Finding outbreaks of pests.
+field boundary mapping|Recording the borders of fields.
+precision spraying systems|Systems that spray only where it is needed.
+GPS-guided agricultural tractors|Tractors steered by satellite positioning.
+autonomous farm vehicles|Farm vehicles that drive by themselves.
+vehicle positioning accuracy|How exactly the position of a vehicle is known.
+variable-rate fertilizer application|Spreading different amounts of fertilizer on different parts of a field.
+fertilizer spreader control|Controlling the machine that spreads fertilizer.
+seed placement monitoring|Watching how seeds are placed.
+tractor telemetry reporting|A tractor sending its operating data.
+machine operating hours|The hours a machine has run.
+agricultural robot navigation|A farm robot finding its way.
+automatic harvesting equipment|Machines that harvest automatically.
+livestock monitoring sensors|Sensors that watch farm animals.
+animal location tracking|Following where animals are.
+wearable animal devices|Devices worn by animals, such as collars with sensors.
+automated feeding systems|Systems that feed animals automatically.
+water trough monitoring|Watching the drinking troughs.
+barn temperature management|Managing the temperature in a barn.
+animal activity tracking|Following how active animals are.
+livestock health alerts|Alarms about the health of farm animals.
+smart milking systems|Milking systems that work automatically and record data.
+farm biosecurity monitoring|Watching the measures that keep diseases off a farm.
+rural network connectivity|Network connection in the countryside.
+cellular field connectivity|Connection in the field by mobile network.
+farm Wi-Fi networks|Wi-Fi networks on a farm.
+edge data processing|Processing data close to where it arises.
+solar-powered field sensors|Field sensors powered by a solar cell.
+offline data buffering|Keeping data while there is no connection.
+cloud telemetry storage|Storing measured data in the cloud.
+MQTT farm gateways|Gateways on a farm that pass sensor data on by MQTT.
+agricultural data dashboards|Screens that show farm data.
+historical soil measurements|Soil measurements of the past.
+seasonal weather analysis|Studying the weather through the seasons.
+yield prediction models|Models that estimate the harvest.
+crop growth datasets|Sets of data on how crops grow.
+farm data visualization|Showing farm data in charts and maps.
+automated alert notifications|Alarm messages sent automatically.
+sensor data validation|Checking sensor data.
+measurement calibration procedures|The steps of setting measurements so that they are correct.
+farm record documentation|The written records of a farm.
+smart farming cybersecurity|The IT security of smart farming.
+device access permissions|Rights to reach devices.
+farm network segmentation|Dividing a farm network into separate parts.
+sensor enclosure protection|Protecting sensors with a housing against weather and dirt.
+remote firmware updates|Updating built-in software from a distance.
+equipment maintenance schedules|Plans for the upkeep of equipment.
+technology investment analysis|Studying whether spending on technology pays.
+energy efficiency evaluation|Judging how efficiently energy is used.
+farm system commissioning|Putting a farm system into operation.
+wearable computing devices|Small computers worn on the body.
+smartwatch sensor systems|The sensors of a smartwatch.
+fitness tracker hardware|The hardware of a fitness band.
+connected medical wearables|Networked devices worn on the body for medical use.
+wearable device architecture|The build of a wearable: sensors, processor, radio, battery.
+body-worn wearable sensors|Sensors worn on the body.
+wearable technology applications|Uses of wearables.
+personal health monitoring|Watching one's own health values.
+consumer health devices|Health devices for ordinary buyers.
+remote patient monitoring|Watching patients' values from a distance.
+heart rate sensors|Sensors that measure the pulse.
+photoplethysmography sensor technology|Measuring the pulse by shining light into the skin and reading how much comes back (PPG).
+blood oxygen estimation|Estimating the oxygen in the blood with light (SpO2).
+skin temperature sensing|Measuring the temperature of the skin.
+motion sensor measurements|Values of motion sensors.
+accelerometer activity tracking|Following activity with an acceleration sensor.
+gyroscope movement detection|Noticing turning movements with a gyroscope.
+step counting algorithms|Methods that count steps from motion data.
+sleep tracking estimates|Estimates of sleep from movement and pulse.
+electrocardiogram sensors|Sensors that record the electrical activity of the heart (ECG).
+wearable smartphone pairing|Linking a wearable with a phone.
+wireless sensor synchronization|Syncing sensor data by radio.
+wearable Wi-Fi connectivity|A wearable connecting by Wi-Fi.
+device data transmission|A device sending its data.
+mobile app integration|Linking with a phone app.
+health data synchronization|Keeping health data the same on device, phone and cloud.
+wearable cloud connectivity|A wearable's connection to the cloud.
+secure device communication|Protected data exchange of a device.
+wireless connection recovery|Getting a radio connection back.
+embedded processor selection|Choosing the processor for an embedded device.
+sensor sampling intervals|The times between sensor readings.
+onboard signal processing|Working on signals on the device itself.
+measurement error detection|Noticing wrong measurements.
+signal noise filtering|Filtering disturbances out of a signal.
+activity classification models|Models that tell activities apart, such as walking and running.
+real-time user feedback|Feedback to the user at once.
+device event detection|A device noticing events.
+data collection accuracy|How exact collected data is.
+battery capacity planning|Planning how large the battery must be.
+wearable charging methods|Ways of charging a wearable, such as a magnetic dock or wireless charging.
+power-efficient wearable sensors|Wearable sensors that use little power.
+sleep mode configuration|Setting up the sleep mode.
+low-power wireless communication|Radio links that use little power, such as Bluetooth Low Energy.
+battery level monitoring|Watching how full the battery is.
+power consumption profiling|Recording how power use changes over time.
+wearable energy management|Managing the energy of a wearable.
+charging circuit protection|Protection of the charging circuit against too much current, voltage or heat.
+battery life estimation|Estimating how long a battery lasts.
+wearable user interfaces|The ways a user works with a wearable.
+touchscreen interaction design|Designing how a touch screen is used.
+haptic feedback signals|Signals the user feels, such as a short vibration.
+vibration alert patterns|Patterns of vibration that mean different alerts.
+device notification settings|The settings for messages on a device.
+accessibility design requirements|The design demands so that people with disabilities can use a product.
+display readability considerations|Things to think about so that a display is easy to read.
+user comfort assessment|Judging how comfortable a device is to wear.
+wearable ergonomics evaluation|Judging how well a wearable fits the body.
+device weight distribution|How the weight of a device is spread.
+health data privacy|Protecting data about health.
+GDPR personal data|Personal data under the EU data protection law.
+sensitive health information|Health information that needs special protection.
+device consent controls|Settings with which the user agrees to or refuses data use.
+health data encryption|Encrypting health data.
+secure account authentication|Safe login to an account.
+cloud retention policies|Rules for how long data stays in the cloud.
+health data deletion|Deleting health data.
+wearable firmware updates|Updates of a wearable's built-in software.
+device compatibility testing|Testing whether devices work together.
+sensor function verification|Checking that sensors work.
+Bluetooth connection troubleshooting|Finding faults in a Bluetooth connection.
+measurement validation protocols|Written procedures for checking measurements.
+device maintenance procedures|The steps of looking after a device.
+wearable application testing|Testing apps for wearables.
+device error logging|A device recording its errors.
+customer support documentation|Documents for customer support.
+medical device classification|Sorting medical devices into risk classes, in the EU I, IIa, IIb and III.
+consumer wellness distinction|The difference between a wellness gadget and a medical device.
+regulatory approval pathways|The ways to official approval, such as CE marking under the EU Medical Device Regulation.
+medical software standards|Standards for medical software, such as IEC 62304.
+measurement uncertainty limits|The limits of how far a measurement may be off.
+false alarm risks|The danger of alarms without cause.
+sensor performance limitations|The limits of what a sensor can do.
+clinical interpretation restrictions|The limits on reading wearable data as a medical finding.
+professional medical oversight|Doctors or other professionals watching over the use.
+wearable technology trends|The direction wearables are taking.
+smart textile sensors|Sensors built into fabric.
+fall detection systems|Systems that notice when a person falls and call for help.
+occupational safety wearables|Wearables for safety at work.
+remote rehabilitation monitoring|Watching a patient's exercises and recovery from a distance.
+sports performance tracking|Following performance in sport.
+elder-care monitoring devices|Devices that watch over old people who need care.
+wearable accessibility tools|Wearables that help people with disabilities.
+employee monitoring concerns|Worries about watching employees.
+wearable deployment planning|Planning the rollout of wearables.
+smart electricity grids|Power grids with digital measuring and control that balance supply and demand (Smart Grid).
+electrical distribution networks|The networks that carry electricity to homes and businesses (Verteilnetz).
+grid monitoring systems|Systems that watch the power grid.
+digital energy infrastructure|Energy infrastructure with digital technology.
+electricity generation sources|The sources electricity is made from.
+transmission and distribution systems|The high-voltage lines over long distances and the local networks to customers.
+electricity demand patterns|The patterns of how much power is used over the day and year.
+grid modernization goals|The aims of bringing the grid up to date.
+distributed energy resources|Many small sources and stores of energy spread through the grid, such as roof solar and batteries.
+smart grid architecture|The build of a smart grid.
+smart electricity meters|Digital electricity meters that send their readings (Smart Meter).
+advanced metering infrastructure|The system of smart meters, communication and data management (AMI).
+meter data collection|Collecting the data of meters.
+meter reading intervals|The times between meter readings, such as 15 minutes.
+bidirectional energy metering|Measuring energy in both directions, bought and fed in.
+remote meter communication|Meters exchanging data from a distance.
+meter data validation|Checking meter data.
+energy usage profiles|Pictures of energy use over time.
+meter access security|Protecting access to meters.
+meter firmware updates|Updates of a meter's built-in software.
+load distribution analysis|Studying how load is spread.
+peak electricity demand|The highest demand for power (Spitzenlast).
+electricity demand forecasting|Estimating future demand for power.
+load profile monitoring|Watching the course of load over time (Lastgang).
+real-time electrical load|The electrical load right now.
+load shifting strategies|Plans for moving power use to times of low demand or much supply.
+demand response programs|Programs in which customers lower or shift their use when the grid asks (Lastmanagement).
+peak shaving methods|Ways of cutting the highest load peaks, for example with a battery.
+load scheduling optimization|Planning when loads run in the best way.
+grid frequency monitoring|Watching the grid frequency, 50 Hz in Europe, which shows the balance of supply and demand.
+grid voltage regulation|Keeping the grid voltage within its limits.
+three-phase electrical power|Power carried on three alternating currents shifted against each other (Drehstrom).
+phase load imbalance|The three phases being loaded unevenly (Schieflast).
+power quality monitoring|Watching how clean voltage and frequency are.
+reactive power compensation|Balancing out reactive power, for example with capacitors.
+voltage fluctuation detection|Noticing swings in voltage.
+transformer load monitoring|Watching how heavily a transformer is loaded.
+distribution feeder analysis|Studying the lines that run from a substation to the customers.
+renewable energy integration|Bringing renewable energy into the grid.
+solar power generation|Making electricity from sunlight.
+wind power variability|Wind power going up and down with the wind.
+distributed solar inverters|The many inverters that turn the direct current of solar panels into grid current.
+battery storage integration|Building battery storage into a system.
+grid-connected battery systems|Battery systems linked to the grid.
+renewable generation forecasts|Estimates of how much wind and solar power will come.
+energy storage dispatch|Deciding when a store is charged and discharged.
+surplus energy management|Dealing with more energy than is needed.
+renewable power curtailment|Turning down wind or solar plants because the grid cannot take their power (Abregelung).
+electric vehicle charging|Charging electric cars.
+smart charging stations|Charging points that can be steered and measured over a network (Wallbox).
+charging demand management|Managing the power needs of charging.
+charging load coordination|Tuning the loads of several charging points to each other.
+dynamic charging limits|Charging power limits that change with the situation of the grid.
+vehicle grid integration|Linking electric cars with the grid, up to feeding power back (V2G).
+charging schedule control|Controlling when a car is charged.
+charging station telemetry|The operating data a charging point sends.
+EV load forecasting|Estimating the load from electric cars.
+charging infrastructure planning|Planning the charging points.
+home energy management|Steering the energy use and production of a home (HEMS).
+building energy management|Steering the energy of a building.
+industrial demand management|Managing the power demand of industry.
+smart thermostat control|Control by a networked thermostat.
+automated appliance scheduling|Devices being started automatically at good times.
+heat pump coordination|Tuning the running of heat pumps to the grid.
+energy price signals|Prices sent to customers or devices to steer their use.
+time varying tariffs|Electricity prices that change with the time (dynamische Tarife).
+flexible load control|Controlling loads that can be shifted.
+customer energy dashboards|Screens that show customers their energy use.
+SCADA monitoring systems|Systems that watch and steer large technical plants from a control room.
+grid sensor networks|Networks of sensors in the grid.
+smart grid gateways|Devices that link meters and controls with the network, in Germany the Smart Meter Gateway.
+grid telemetry messages|Messages with measured values from the grid.
+remote device management|Managing devices from a distance.
+edge processing systems|Systems that process data close to its source.
+grid data analytics|Analysis of grid data.
+network latency constraints|Limits set by the delay of the network.
+grid control reliability|How dependable the control of the grid is.
+grid cybersecurity requirements|The IT security demands on the grid.
+secure grid communication|Protected data exchange in the grid.
+remote access controls|Measures around access from a distance.
+grid incident response|What is done after an incident in the grid.
+grid fault detection|Noticing faults in the grid.
+service restoration procedures|The steps of getting supply back.
+grid resilience planning|Planning how the grid stands up to failures.
+kilowatt load measurement|Measuring load in kilowatts.
+kilowatt-hour energy consumption|Energy use measured in kilowatt-hours (kWh).
+maximum demand calculation|Working out the highest load in a period.
+load balancing documentation|The written record of how load is balanced.
+grid performance indicators|Numbers that show how the grid performs.
+demand response verification|Checking that load was really shifted or cut.
+electricity cost analysis|Studying what electricity costs.
+grid efficiency assessment|Judging how efficiently the grid works.
+smart grid commissioning|Putting smart grid systems into operation.
+edge computing fundamentals|The basics of processing data close to where it arises instead of in a far data center.
+local data processing|Working on data on the spot.
+edge device architecture|The build of an edge device.
+distributed computing nodes|Computers spread over many places that work together.
+edge versus cloud|The comparison: edge is close and fast, cloud is central and powerful.
+embedded edge processors|Processors in embedded edge devices.
+sensor gateway devices|Devices that collect sensor data and pass it on.
+edge system requirements|What an edge system needs.
+near source analytics|Analyzing data close to its source.
+edge hardware selection|Choosing hardware for the edge.
+ARM-based embedded processors|Embedded processors with ARM cores.
+industrial edge controllers|Rugged edge computers for industry.
+edge memory requirements|How much memory an edge device needs.
+local storage capacity|How much storage there is on the device.
+power consumption limits|Limits on how much power may be used.
+fanless edge computers|Edge computers cooled without a fan, so that dust does no harm.
+environmental operating limits|The limits of the surroundings a device may work in.
+edge device enclosures|The housings of edge devices.
+real-time sensor processing|Working on sensor data at once.
+local data acquisition|Collecting data on the spot.
+data sampling intervals|The times between samples.
+input signal filtering|Filtering input signals.
+data preprocessing pipelines|Chains of steps that clean and prepare data.
+local event detection|Noticing events on the device.
+threshold-based event alerts|Alarms raised when a value crosses a limit.
+stream processing methods|Ways of working on data while it flows.
+real time inference|A model giving its result at once.
+low latency decisions|Decisions made with very little delay.
+edge AI applications|Uses of AI on edge devices.
+on-device AI models|AI models that run on the device itself.
+model quantization methods|Ways of making a model smaller and faster by using numbers with fewer bits.
+inference performance measurement|Measuring how fast a model gives results.
+hardware AI accelerators|Chips built to run AI models fast, such as a GPU or NPU.
+computer vision processing|Analyzing pictures by software.
+local object detection|Finding objects in pictures on the device.
+predictive maintenance inference|A model on the device estimating service needs.
+edge model deployment|Putting a model onto edge devices.
+edge gateway communication|The data exchange of an edge gateway.
+industrial Ethernet connectivity|Connection by industrial Ethernet.
+Wi-Fi network interfaces|Network connections by Wi-Fi.
+Bluetooth device integration|Linking Bluetooth devices.
+HTTP API communication|Data exchange through an HTTP interface.
+OPC UA integration|Linking systems by OPC UA.
+Modbus device polling|Asking Modbus devices for their values again and again.
+protocol translation gateways|Gateways that change one protocol into another.
+local database storage|Storing data in a database on the device.
+time series buffering|Keeping time-stamped values until they can be sent.
+persistent message queues|Queues that keep messages even through a restart.
+storage retention policies|Rules for how long stored data is kept.
+local data encryption|Encrypting data on the device.
+data synchronization strategies|Plans for keeping data the same in several places.
+cloud upload scheduling|Planning when data is sent to the cloud.
+cloud workload distribution|Spreading work between edge and cloud.
+hybrid computing architecture|A build that combines edge, own data center and cloud.
+edge orchestration platforms|Platforms that roll out and steer software on many edge devices.
+remote application deployment|Installing programs from a distance.
+containerized edge services|Services on edge devices packed in containers.
+Docker edge containers|Docker containers running on edge devices.
+edge workload monitoring|Watching the work running on edge devices.
+configuration synchronization methods|Ways of keeping settings the same on many devices.
+remote management interfaces|Interfaces for managing devices from a distance.
+edge system security|The security of edge systems.
+device authentication certificates|Certificates with which devices prove which device they are.
+firmware update management|Managing firmware updates.
+software vulnerability scanning|Searching software for known weak points.
+physical device security|Protecting a device against theft and tampering.
+local network segmentation|Dividing a local network into separate parts.
+incident logging procedures|The steps of recording incidents.
+edge performance testing|Testing how an edge system performs.
+memory pressure monitoring|Watching whether memory is running short.
+latency measurement tests|Tests that measure delay.
+network bandwidth savings|The data rate saved by processing locally.
+processing throughput benchmarks|Standard tests of how much a system processes per time.
+fault tolerance testing|Testing how a system copes with failures.
+system availability metrics|Numbers that show how available a system is.
+resource optimization techniques|Ways of using resources in the best way.
+smart factory edge|Edge computing in a networked factory.
+connected vehicle processing|Processing data in networked vehicles.
+agricultural edge gateways|Edge gateways on farms.
+smart building automation|Automation of networked buildings.
+retail edge analytics|Analyzing data in the shop itself.
+remote environmental monitoring|Watching the environment in far-off places.
+healthcare edge devices|Edge devices in health care.
+industrial fault detection|Noticing faults in industry.
+edge deployment documentation|The written record of an edge rollout.
+edge lifecycle management|Managing edge devices through their life.
