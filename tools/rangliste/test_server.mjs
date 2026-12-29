@@ -28,20 +28,20 @@ if(serve>-1){
   http.createServer((q,r)=>{ let b=""; q.on("data",d=>b+=d).on("end",()=>{ r.writeHead(200,{"access-control-allow-origin":"*","content-type":"application/json"}); r.end(JSON.stringify(q.method==="POST"?M.post(b):M.get())); }); }).listen(+process.argv[serve+1]||8099);
 }else{
   const M=make(); M.setup();
-  for(const n of ["","A","Max Mustermann","1abc","=1+1","x".repeat(17),"a<b>"]) assert.equal(M.post({a:"join",n}).err,"name",n);
-  for(const n of ["F1cker","Hitler88","Admin"]) assert.equal(M.post({a:"join",n}).err,"word",n);
-  const a=M.post({a:"join",n:"Neo"}), b=M.post({a:"join",n:"Zoë_7"}); assert(a.k&&b.k); assert.equal(M.post({a:"join",n:"NEO"}).err,"taken");
+  for(const n of ["","Max","Mustermann","MaxFuchs","PixelMax","Pixel","Fuchs","pixelfuchs","PixelFuchs1","PixelFuchs100","PixelFuchs MaxM","=1+1","a<b>"]) assert.equal(M.post({a:"join",n}).err,"name",n);
+  const cl=fs.readFileSync(new URL("../../rangliste.js",import.meta.url),"utf8"), li=(t,v)=>t.match(new RegExp("[ ,]"+v+" ?= ?(?:'|\")([A-Za-zö ]+)(?:'|\")[.]split"))[1]; for(const v of ["A","Z"]) assert.equal(li(cl,v),li(src,v),"same word lists");
+  const a=M.post({a:"join",n:"PixelFuchs"}), b=M.post({a:"join",n:"NeonWal7"}); assert(a.k&&b.k); assert.equal(M.post({a:"join",n:"PixelFuchs"}).err,"taken");
   assert(!JSON.stringify(M.S.Spieler.r).includes(a.k),"key must not be stored in plain text");
   const s=(p,d,c,x={})=>M.post({a:"sync",k:p.k,d,c,...x});
   assert.equal(s(a,"geraet1",100,{t:"vq",r:{golf:900}}).week,100); assert.equal(s(a,"geraet1",100).week,100,"sent twice counts once");
   assert.equal(s(a,"geraet2",40).week,140,"second device adds up"); assert.equal(s(a,"geraet1",60).week,140,"never less");
   assert.equal(s(b,"geraet3",300,{r:{golf:800,"=x":5}}).week,300);
-  let t=M.get(); assert.deepEqual(t.week.map(x=>x[0]),["Zoë_7","Neo"]); assert.deepEqual(t.rec,{golf:["Neo",900]}); assert(!JSON.stringify(t).includes("geraet"));
+  let t=M.get(); assert.deepEqual(t.week.map(x=>x[0]),["NeonWal7","PixelFuchs"]); assert.deepEqual(t.rec,{golf:["PixelFuchs",900]}); assert(!JSON.stringify(t).includes("geraet"));
   assert.equal(s(b,"geraet3",99999).week,5000,"daily limit"); assert.equal(s({k:"falsch"},"geraet1",5).err,"gone"); assert.equal(M.post("kaputt").err,"format");
-  assert.equal(M.post({a:"name",k:a.k,n:"zoë_7"}).err,"taken"); assert.equal(M.post({a:"name",k:a.k,n:"Trinity"}).n,"Trinity"); assert.equal(M.get().rec.golf[0],"Trinity");
-  M.go(7); t=s(a,"geraet1",150).top; assert.deepEqual(t.week.map(x=>x.slice(0,2)),[["Trinity",50]]); assert.deepEqual(t.last.l,[["Zoë_7",5000],["Trinity",140]]); assert.equal(t.all[0][0],"Zoë_7");
-  M.S.Spieler.r.find(r=>r[0]==="Zoë_7")[1]="x"; M.go(.001); t=M.get(); assert(!JSON.stringify(t).includes("Zoë"),"hidden everywhere");
+  assert.equal(M.post({a:"name",k:a.k,n:"NeonWal7"}).err,"taken"); assert.equal(M.post({a:"name",k:a.k,n:"ByteEule"}).n,"ByteEule"); assert.equal(M.get().rec.golf[0],"ByteEule");
+  M.go(7); t=s(a,"geraet1",150).top; assert.deepEqual(t.week.map(x=>x.slice(0,2)),[["ByteEule",50]]); assert.deepEqual(t.last.l,[["NeonWal7",5000],["ByteEule",140]]); assert.equal(t.all[0][0],"NeonWal7");
+  M.S.Spieler.r.find(r=>r[0]==="NeonWal7")[1]="x"; M.go(.001); t=M.get(); assert(!JSON.stringify(t).includes("NeonWal"),"hidden everywhere");
   M.go(181); s(a,"geraet1",160); assert.equal(M.S.Spieler.r.length,1,"unused names are deleted"); assert.equal(s(a,"geraet1",161).err,"gone");
-  const c=M.post({a:"join",n:"Cypher"}); s(c,"geraet9",50,{r:{golf:5}}); assert(M.post({a:"leave",k:c.k}).ok); assert(!JSON.stringify([M.S.Spieler.r,M.S.Rekorde.r]).includes("Cypher"));
+  const c=M.post({a:"join",n:"NanoYeti"}); s(c,"geraet9",50,{r:{golf:5}}); assert(M.post({a:"leave",k:c.k}).ok); assert(!JSON.stringify([M.S.Spieler.r,M.S.Rekorde.r]).includes("NanoYeti"));
   console.log("Server: alles in Ordnung");
 }

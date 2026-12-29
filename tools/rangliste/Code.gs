@@ -1,7 +1,7 @@
 /**
  * Rangliste des IT English Learning Gateway: der kleine Server dazu.
  * Läuft als Web-App in der Google-Tabelle des Trainers (Erweiterungen > Apps Script). Anleitung: README.md in diesem Ordner.
- * Gespeichert werden nur: Name oder Pseudonym, Punkte, stärkstes Werkzeug, Datum. Keine E-Mail, keine IP-Adresse.
+ * Gespeichert werden nur: Fantasiename (aus festen Wortlisten), Punkte, stärkstes Werkzeug, Datum. Keine E-Mail, keine IP-Adresse.
  *
  * Für den Trainer, direkt in der Tabelle:
  *   - Spalte „Ausblenden“ im Blatt „Spieler“: ein x blendet einen Namen überall aus.
@@ -17,8 +17,9 @@ var HEAD = {
 };
 var NUM = { Spieler: [3, 5, 11], Rekorde: [3], Wochensieger: [2, 4] };
 var N = 0, HIDE = 1, SUM = 2, WEEK = 3, WPTS = 4, TOOL = 5, LAST = 6, KEY = 7, DEV = 8, DAY = 9, DPTS = 10, SINCE = 11;
-var BLOCK = ['arsch', 'fick', 'fuck', 'fotze', 'hure', 'nutte', 'schlampe', 'wichs', 'hitler', 'nazi', 'siegheil', 'nigger', 'neger', 'kanake', 'porn', 'penis', 'vagina', 'pussy', 'bitch', 'cunt', 'whore', 'scheiss', 'scheiß', 'schwuchtel', 'spast', 'missgeburt', 'vergewalt', 'rapist', 'faggot', 'shit', 'dick', 'titten'];
-var BLOCK_EXACT = ['ss', 'sa', 'kkk', 'admin', 'trainer', 'kip', 'claude', 'computer', 'frei'];
+/* Nur Fantasienamen: erster Teil + zweiter Teil + Zahl von 2 bis 99, falls nötig. Dieselben Listen stehen in rangliste.js (A und Z); test_server.mjs vergleicht sie. */
+var A = 'Bit Byte Cache Chip Cloud Code Cyber Daten Funk Giga Hyper Kabel Kernel Krypto Laser Logik Matrix Mega Modem Nano Neon Ping Pixel Plasma Proxy Quanten Retro Robo Router Script Server Signal Socket Switch Tera Token Turbo Vektor'.split(' ');
+var Z = 'Adler Biber Dachs Delfin Drache Einhorn Eule Falke Fuchs Gecko Greif Hai Igel Koala Kobold Komet Krake Lama Luchs Marder Ninja Orakel Otter Panda Phönix Pilot Pinguin Pirat Puma Rabe Ritter Robbe Tiger Titan Uhu Wal Wolf Yeti Zebra'.split(' ');
 
 function doGet() { return out(guard(function () { return top_(); })); }
 function doPost(e) {
@@ -68,13 +69,11 @@ function hash_(k) { return Utilities.base64Encode(Utilities.computeDigest(Utilit
 function low(n) { return str(n).toLowerCase(); }
 function dirty_() { CacheService.getScriptCache().remove('top'); }
 
-/* ---------- Namen: ein Wort, 2 bis 16 Zeichen, beginnt mit einem Buchstaben ---------- */
+/* ---------- Namen: nur zusammengesetzte Fantasienamen, niemals frei getippter Text ---------- */
 function name_(n) {
-  n = String(n || '').trim().normalize('NFC');
-  if (!/^[A-Za-zÀ-ÖØ-öø-ÿĀ-ž][A-Za-zÀ-ÖØ-öø-ÿĀ-ž0-9_-]{1,15}$/.test(n)) return { err: 'name' };
-  var l = n.toLowerCase(), p = l.replace(/[_-]/g, '').replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't');
-  if (BLOCK_EXACT.indexOf(l) > -1 || BLOCK.some(function (b) { return p.indexOf(b) > -1; })) return { err: 'word' };
-  return { n: n };
+  n = String(n || '').normalize('NFC');
+  var m = /^([A-Z][a-z]+)([A-Z][a-zö]+?)([2-9]|[1-9][0-9])?$/.exec(n);
+  return m && A.indexOf(m[1]) > -1 && Z.indexOf(m[2]) > -1 ? { n: n } : { err: 'name' };
 }
 function find_(R, q) { var h = hash_(q.k || '-'); for (var i = 0; i < R.length; i++) if (str(R[i][KEY]) === h) return i; return -1; }
 
