@@ -26,15 +26,14 @@ function doPost(e) {
   return out(guard(function () {
     var q; try { q = JSON.parse(e.postData.contents); } catch (x) { return { err: 'format' }; }
     if (!q || typeof q !== 'object') return { err: 'format' };
+    var f = { join: join_, sync: sync_, name: rename_, leave: leave_ }[q.a], a;
+    if (!f) return { err: 'format' };
+    /* Nur das Schreiben ist gesperrt. Die Rangliste (a.top) wird erst danach berechnet und kommt meist aus dem Zwischenspeicher, sonst staut es sich in einer Klasse. */
     var lock = LockService.getScriptLock();
-    if (!lock.tryLock(15000)) return { err: 'busy' };
-    try {
-      if (q.a === 'join') return join_(q);
-      if (q.a === 'sync') return sync_(q);
-      if (q.a === 'name') return rename_(q);
-      if (q.a === 'leave') return leave_(q);
-      return { err: 'format' };
-    } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
+    if (!lock.tryLock(25000)) return { err: 'busy' };
+    try { a = f(q); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
+    if (a.top) a.top = top_();
+    return a;
   }));
 }
 function guard(f) { try { return f(); } catch (x) { console.error(x && x.stack || x); return { err: 'server' }; } }
@@ -52,12 +51,13 @@ function sheet_(name) {
   }
   return s;
 }
-function rows_(name) { var s = sheet_(name), n = s.getLastRow(); return n < 2 ? [] : s.getRange(2, 1, n - 1, HEAD[name].length).getValues(); }
+function rows_(name) { return sheet_(name).getDataRange().getValues().slice(1); }
 function put_(name, i, row) {
-  var s = sheet_(name), r = s.getRange(i + 2, 1, 1, row.length);
-  if (i + 2 > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 50);
-  r = s.getRange(i + 2, 1, 1, row.length);
-  r.setNumberFormats([row.map(function (_, c) { return NUM[name].indexOf(c + 1) > -1 ? '0' : '@'; })]); r.setValues([row]);
+  var s = sheet_(name), add = i >= s.getLastRow() - 1;
+  if (add && i + 2 > s.getMaxRows()) s.insertRowsAfter(s.getMaxRows(), 50);
+  var r = s.getRange(i + 2, 1, 1, row.length);
+  if (add) r.setNumberFormats([row.map(function (_, c) { return NUM[name].indexOf(c + 1) > -1 ? '0' : '@'; })]);
+  r.setValues([row]);
 }
 /* Falls jemand die Zelle von Hand geändert hat, steht dort vielleicht ein Datum statt Text */
 function str(v) { return v instanceof Date ? day_(v) : String(v == null ? '' : v); }
@@ -104,7 +104,7 @@ function join_(q) {
   var k = Utilities.getUuid(), t = today_();
   put_('Spieler', R.length, [v.n, '', 0, week_(), 0, '', t, hash_(k), '{}', t, 0, t]);
   C.put('joins', String(j + 1), 3600); dirty_();
-  return { ok: 1, n: v.n, k: k, top: top_() };
+  return { ok: 1, n: v.n, k: k, top: 1 };
 }
 /* d = Gerät, c = alle Punkte, die dieses Gerät bisher gesammelt hat. Der Server zählt nur den Zuwachs: Doppelt gesendet zählt nicht doppelt. */
 function sync_(q) {
@@ -122,12 +122,11 @@ function sync_(q) {
   [N, HIDE, WEEK, TOOL, LAST, KEY, DEV, DAY, SINCE].forEach(function (x) { r[x] = str(r[x]); });
   put_('Spieler', i, r);
   if (!r[HIDE]) best_(q.r, r[N], t);
-  dirty_();
-  return { ok: 1, n: r[N], sum: r[SUM], week: r[WPTS], full: r[DPTS] >= DAY_MAX ? 1 : 0, top: top_() };
+  return { ok: 1, n: r[N], sum: r[SUM], week: r[WPTS], full: r[DPTS] >= DAY_MAX ? 1 : 0, top: 1 };
 }
 /* Rekorde je Spiel: {golf: 1200} */
 function best_(o, n, t) {
-  if (!o || typeof o !== 'object') return;
+  if (!o || typeof o !== 'object' || !Object.keys(o).length) return;
   var R = rows_('Rekorde');
   Object.keys(o).slice(0, 12).forEach(function (g) {
     var p = Math.floor(+o[g]); if (!/^[a-z][a-z0-9-]{1,19}$/.test(g) || !(p > 0 && p < 1e6)) return;
@@ -143,7 +142,7 @@ function rename_(q) {
   if (R.some(function (r, j) { return j !== i && low(r[N]) === low(v.n); })) return { err: 'taken' };
   var old = low(R[i][N]); sheet_('Spieler').getRange(i + 2, 1).setValue(v.n);
   ['Rekorde', 'Wochensieger'].forEach(function (s) { var c = HEAD[s].indexOf('Name'); rows_(s).forEach(function (r, j) { if (low(r[c]) === old) sheet_(s).getRange(j + 2, c + 1).setValue(v.n); }); });
-  dirty_(); return { ok: 1, n: v.n, top: top_() };
+  dirty_(); return { ok: 1, n: v.n, top: 1 };
 }
 function leave_(q) {
   var R = rows_('Spieler'), i = find_(R, q); if (i < 0) return { ok: 1 };
