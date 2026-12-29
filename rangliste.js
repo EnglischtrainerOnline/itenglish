@@ -4,7 +4,7 @@
    beim Speichern zählt der Zuwachs. Neues Werkzeug: eine Zeile in T und ein Name in NAME. Spiele ohne eigenen Gesamtstand rufen GWRang.game(...) auf (Spielhalle, Labyrinth, Basketball, Karten, Quizshows).
    Maß: ungefähr 10 Punkte je richtiger Antwort, höchstens CAP je Spielrunde, damit Lernen mehr zählt als Ballern. Der Server begrenzt zusätzlich den Tag.
    Speicher: gwRang1 {n Name, k Schlüssel} (reist im Fortschritts-Code mit), gwRang2 {o Besitzer, d Gerät, c gesammelt, s gesendet, t je Werkzeug, b beste Runde je Spiel, r noch zu senden},
-   gwRangT letzte Rangliste, gwRangS {see: Rangliste laden erlaubt, ask: Einladung schon gezeigt}. Nichts geht an den Server, bevor jemand mitmacht oder die Rangliste öffnet.
+   gwRangT letzte Rangliste, gwRangS {see: Rangliste laden erlaubt, ask: Einladung schon gezeigt, hall: Begrüßung in der Spielhalle schon gezeigt, no: abgelehnt, nie wieder fragen}. Nichts geht an den Server, bevor jemand mitmacht oder die Rangliste öffnet.
    Für andere Dateien: window.GWRang, Ereignis "gwrang" bei neuem Stand. Ehrenhalle: tech-arcade/halle.js. Alle Klassen beginnen mit "rl-". */
 (function(){
 "use strict";
@@ -115,13 +115,24 @@ function badge(){ if(!tab) return; var r=rank(list("week")), b=tab.querySelector
 var sumUp=0, ut=0;
 function plus(n){ if(!tab) return; var e=D.querySelector(".rl-plus"); if(!e){ e=D.createElement("div"); e.className="rl-plus"; e.setAttribute("aria-hidden","true"); D.body.appendChild(e); sumUp=0; } sumUp+=n; e.textContent="+"+nf(sumUp)+" Punkte"; clearTimeout(ut); ut=setTimeout(function(){ e.remove(); },2600); }
 function invite(c){
-  var s=get("gwRangS"); if(s.ask||c<50||!tab||D.querySelector(".rl-ask")||D.querySelector("dialog[open]")) return; s.ask=1; put("gwRangS",s);
+  var s=get("gwRangS"); if(s.ask||s.no||c<50||!tab||D.querySelector(".rl-ask")||D.querySelector("dialog[open]")) return; s.ask=1; put("gwRangS",s);
   var e=D.createElement("div"); e.className="rl-ask"; e.lang="de"; e.setAttribute("role","status"); e.innerHTML='<p><b>Du hast gerade '+nf(Math.min(c,PRE))+' Punkte gesammelt.</b> Möchtest du damit in die Rangliste?</p><button type="button" class="rl-b k">Ja, mitmachen</button><button type="button" class="rl-b">Nein danke</button>';
-  D.body.appendChild(e); var b=e.querySelectorAll("button"); b[0].onclick=function(){ e.remove(); open(); }; b[1].onclick=function(){ e.remove(); }; setTimeout(function(){ e.remove(); },25e3);
+  D.body.appendChild(e); var b=e.querySelectorAll("button"); b[0].onclick=function(){ e.remove(); open(); }; b[1].onclick=function(){ e.remove(); refuse(); }; setTimeout(function(){ e.remove(); },25e3);
 }
 
 /* ---------- Fenster ---------- */
-var dlg=null, kind="week", note="", form="";
+var dlg=null, kind="week", note="", form="", hi=0;   /* hi: 1 = Begrüßung in der Spielhalle, 2 = gerade dort beigetreten */
+function refuse(){ var s=get("gwRangS"); s.no=1; put("gwRangS",s); }
+/* Erster Besuch in der Spielhalle: einmal zum Mitmachen einladen, noch vor dem ersten Spiel. Ohne Verbindung zu Google, bis jemand „Mitmachen“ tippt. */
+function hello(){
+  var s=get("gwRangS"); if(!tab||me()||s.hall||s.no||D.hidden||D.querySelector("dialog[open]")) return;
+  s.hall=1; put("gwRangS",s); var a=D.querySelector(".rl-ask"); if(a) a.remove();
+  if(!dlg) build(); if(!dlg.showModal) return; hi=1; dice(); paint(); dlg.showModal(); dlg.querySelector("[data-a=dice]").focus();
+}
+function helloHtml(){
+  return '<p class="rl-hi">Such dir einen Spielernamen aus und sammle ab dem ersten Spiel Punkte. Die drei Besten der Woche stehen hier in der Ehrenhalle.</p><p class="rl-m" role="status">'+esc(note)+'</p>'+field("Mitmachen")+
+    '<p><button type="button" class="rl-b" data-a="no">Nein danke, nur spielen</button></p><p class="rl-s">Freiwillig, nur mit Fantasienamen. Wenn du auf „Mitmachen“ tippst, werden dein Fantasiename und deine Punkte bei Google gespeichert und sind für alle sichtbar. Du kannst jederzeit aussteigen oder auch später mitmachen. <a href="'+BASE+'gateway/#datenschutz">Datenschutz</a></p>';
+}
 var ERR={name:"Dieser Name geht nicht. Lade die Seite neu und wähle noch einmal.",busy:"Gerade ist viel los. Versuch es in einer Minute noch einmal.",full:"Es ist gerade kein Platz frei. Sag bitte dem Trainer Bescheid.",net:"Keine Verbindung zur Rangliste. Deine Punkte bleiben gespeichert und werden später gesendet.",gone:"Dein Name steht nicht mehr in der Rangliste. Du kannst neu anfangen."};
 function msg(e){ return ERR[e]||"Das hat nicht geklappt. Versuch es später noch einmal."; }
 function rowsHtml(l,k){
@@ -141,20 +152,22 @@ function meHtml(){
 }
 function paint(){
   if(!dlg) return; var l=list(kind), ae=D.activeElement, fp=dlg.contains(ae)&&ae.dataset?ae.dataset.p?'[data-p="'+ae.dataset.p+'"]':ae.dataset.a?'[data-a="'+ae.dataset.a+'"]':"":"", op=[].map.call(dlg.querySelectorAll("details"),function(d){ return d.open; }), box=dlg.querySelector(".rl-o"), y=box.scrollTop;
-  box.innerHTML='<div class="rl-g" role="group" aria-label="Zeitraum"><button type="button" data-k="week" aria-pressed="'+(kind==="week")+'">Diese Woche</button><button type="button" data-k="all" aria-pressed="'+(kind==="all")+'">Gesamt</button></div>'+
+  dlg.classList.toggle("rl-w",hi===1); dlg.querySelector("#rlH span").textContent=hi===1?"Willkommen in der Spielhalle!":"Rangliste";
+  box.innerHTML=hi===1?helloHtml():'<div class="rl-g" role="group" aria-label="Zeitraum"><button type="button" data-k="week" aria-pressed="'+(kind==="week")+'">Diese Woche</button><button type="button" data-k="all" aria-pressed="'+(kind==="all")+'">Gesamt</button></div>'+
     '<p class="rl-m" role="status">'+esc(note||(err?msg(err):""))+'</p>'+
-    '<div class="rl-c"><section>'+(l.length?rowsHtml(l,kind):'<p class="rl-e">'+(TOP.at||err?kind==="week"?"Diese Woche ist noch alles offen. Wer holt sich Platz 1?":"Noch hat niemand Punkte gesammelt.":"Rangliste wird geladen …")+'</p>')+'</section><section class="rl-me">'+meHtml()+'<details><summary>So wird gezählt</summary><p>Eine richtige Antwort bringt ungefähr 10 Punkte, eine Serie etwas mehr. Eine Spielrunde bringt höchstens '+CAP+' Punkte, ein Tag höchstens 5.000. Die Wochenliste beginnt jeden Montag neu.</p></details><p><a class="rl-b" href="'+BASE+'tech-arcade/#rangliste">Zur Ehrenhalle</a></p></section></div>';
+    '<div class="rl-c"><section>'+(l.length?rowsHtml(l,kind):'<p class="rl-e">'+(TOP.at||err?kind==="week"?"Diese Woche ist noch alles offen. Wer holt sich Platz 1?":"Noch hat niemand Punkte gesammelt.":"Rangliste wird geladen …")+'</p>')+'</section><section class="rl-me">'+meHtml()+'<details><summary>So wird gezählt</summary><p>Eine richtige Antwort bringt ungefähr 10 Punkte, eine Serie etwas mehr. Eine Spielrunde bringt höchstens '+CAP+' Punkte, ein Tag höchstens 5.000. Die Wochenliste beginnt jeden Montag neu.</p></details><p>'+(hi===2?'<button type="button" class="rl-b k" data-a="no">Jetzt spielen</button>':'<a class="rl-b" href="'+BASE+'tech-arcade/#rangliste">Zur Ehrenhalle</a>')+'</p></section></div>';
   [].forEach.call(dlg.querySelectorAll("details"),function(d,i){ d.open=!!op[i]; }); box.scrollTop=y;
   if(fp&&(fp=dlg.querySelector(fp))) fp.focus({preventScroll:true});
 }
 function build(){
   dlg=D.createElement("dialog"); dlg.className="rl-d"; dlg.lang="de"; dlg.setAttribute("aria-labelledby","rlH");
-  dlg.innerHTML='<header><h2 id="rlH">'+CUP+'Rangliste</h2><button type="button" class="rl-x" aria-label="Rangliste schließen">×</button></header><div class="rl-o"></div>'; D.body.appendChild(dlg);
+  dlg.innerHTML='<header><h2 id="rlH">'+CUP+'<span>Rangliste</span></h2><button type="button" class="rl-x" aria-label="Rangliste schließen">×</button></header><div class="rl-o"></div>'; D.body.appendChild(dlg);
   ["keydown","keyup","keypress"].forEach(function(n){ dlg.addEventListener(n,function(e){ e.stopPropagation(); }); });
-  dlg.addEventListener("close",function(){ note=form=""; if(tab) tab.focus({preventScroll:true}); });
+  dlg.addEventListener("close",function(){ if(hi===1&&!me()) refuse(); hi=0; note=form=""; if(tab) tab.focus({preventScroll:true}); });
   dlg.addEventListener("click",function(e){
     if(e.target===dlg||e.target.closest(".rl-x")||e.target.closest("a")){ dlg.close(); return; }
     var b=e.target.closest("button"); if(!b) return; if(b.dataset.k){ kind=b.dataset.k; paint(); dlg.querySelector('[data-k="'+kind+'"]').focus(); }
+    if(b.dataset.a==="no"){ dlg.close(); return; }
     if(b.dataset.a==="name"){ form="name"; note=""; dice(); paint(); dlg.querySelector("select").focus(); }
     if(b.dataset.a==="dice"){ dice(); note=""; paint(); }
     if(b.dataset.a==="leave"){ if(form!=="leave"){ form="leave"; paint(); dlg.querySelector('[data-a="leave"]').focus(); return; }
@@ -166,7 +179,7 @@ function build(){
     b.disabled=true; b.textContent="Einen Moment …"; call(m?{a:"name",k:m.k,n:n}:{a:"join",n:n}).then(function(a){
       if(!a.ok){ if(a.err==="taken"){ PICK.n=2+Math.floor(Math.random()*98); note=n+" gibt es schon. Wie wäre es mit "+pick()+"?"; } else note=msg(a.err); paint(); return; }
       if(m) put("gwRang1",{n:a.n,k:m.k}); else { var l=led(); l.c=Math.min(l.c,PRE); l.s=0; l.o=a.k.slice(0,8); put("gwRang1",{n:a.n,k:a.k}); put("gwRang2",l); put("gwRangM",{sum:0,week:0,w:a.top.w}); }
-      err=""; form=""; note=m?"Dein neuer Name ist gespeichert.":"Willkommen, "+a.n+"! Ab jetzt zählt jede Übung."; got(a.top); fire(); if(!m) sync();
+      if(hi===1){ hi=2; see(); } err=""; form=""; note=m?"Dein neuer Name ist gespeichert.":"Willkommen, "+a.n+"! Ab jetzt zählt jede Übung."; got(a.top); fire(); if(!m) sync();
     }).catch(function(){ note="Keine Verbindung. Versuch es später noch einmal."; paint(); });
   });
 }
@@ -183,13 +196,13 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".rl-d{position:fixed;inset:0;width:min(900px,100vw);max-width:100vw;height:min(84vh,780px);max-height:100dvh;margin:auto;padding:0;border:1.5px solid #ffd65c;border-radius:20px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:400 16px/1.5 Outfit,system-ui,sans-serif;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.rl-d[open]{display:flex;flex-direction:column}.rl-d::backdrop{background:rgba(3,7,11,.74)}.rl-d *{box-sizing:border-box;letter-spacing:normal;text-transform:none}"+
 ".rl-d header{display:flex;align-items:center;justify-content:space-between;flex:none;margin:0;padding:12px 14px 12px 22px;border:0;border-bottom:1px solid #243443;background:none}.rl-d h2{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0;color:#ffd65c;font:700 26px/1.2 Outfit,system-ui,sans-serif}.rl-d h2 svg{width:30px;height:30px}.rl-x{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#b9c9d4;font:400 30px/1 Outfit,sans-serif;cursor:pointer}.rl-x:hover{background:#17232F;color:#fff}"+
 ".rl-o{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 22px 24px}.rl-g{display:inline-flex;border:1px solid #33485a;border-radius:12px;overflow:hidden}.rl-g button{min-height:44px;margin:0;padding:0 18px;border:0;border-radius:0;background:#111923;color:#c6d5df;font:600 15px Outfit,system-ui,sans-serif;cursor:pointer}.rl-g [aria-pressed=true]{background:#ffd65c;color:#1d1503}.rl-m{margin:10px 0 0;color:#ffd65c;font-weight:600}.rl-m:empty{display:none}"+
-".rl-c{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;margin-top:14px;align-items:start}.rl-c section{margin:0;padding:0;border:0;background:none}.rl-l{list-style:none;margin:0;padding:0}.rl-l li{display:grid;grid-template-columns:30px 34px minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:0;padding:8px 10px;border-bottom:1px solid #1b2936}.rl-l i{grid-row:1/3;font:700 18px/1 Outfit,sans-serif;text-align:center;color:#9fb3c0}.rl-l .rl-bot{grid-row:1/3}.rl-l b{font-weight:600;font-size:18px;line-height:1.2;overflow-wrap:anywhere;grid-column:3}.rl-l b small{margin-left:4px;padding:1px 7px;border-radius:99px;background:#ffd65c;color:#1d1503;font-size:13px}.rl-l span{grid-column:3;grid-row:2;color:#9fb3c0;font-size:14px;line-height:1.3}.rl-l em{grid-column:4;grid-row:1/3;font:700 19px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.rl-l .t1 i,.rl-l .t1 em{color:#ffd65c}.rl-l .t2 i,.rl-l .t2 em{color:#d5e0e8}.rl-l .t3 i,.rl-l .t3 em{color:#f0a468}.rl-l .me{border-radius:10px;background:#2a24104d;box-shadow:inset 0 0 0 1.5px #ffd65c}.rl-e{margin:16px 0;color:#c6d5df;font-size:18px}"+
+".rl-d.rl-w{width:min(560px,100vw);height:fit-content}.rl-w .rl-o{flex:0 1 auto}.rl-hi{margin:0 0 16px;font-size:18px}.rl-w .rl-v .rl-bot{width:96px;height:96px}.rl-w .rl-v b{font-size:30px}.rl-w .rl-m{margin:0 0 10px}.rl-c{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;margin-top:14px;align-items:start}.rl-c section{margin:0;padding:0;border:0;background:none}.rl-l{list-style:none;margin:0;padding:0}.rl-l li{display:grid;grid-template-columns:30px 34px minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:0;padding:8px 10px;border-bottom:1px solid #1b2936}.rl-l i{grid-row:1/3;font:700 18px/1 Outfit,sans-serif;text-align:center;color:#9fb3c0}.rl-l .rl-bot{grid-row:1/3}.rl-l b{font-weight:600;font-size:18px;line-height:1.2;overflow-wrap:anywhere;grid-column:3}.rl-l b small{margin-left:4px;padding:1px 7px;border-radius:99px;background:#ffd65c;color:#1d1503;font-size:13px}.rl-l span{grid-column:3;grid-row:2;color:#9fb3c0;font-size:14px;line-height:1.3}.rl-l em{grid-column:4;grid-row:1/3;font:700 19px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.rl-l .t1 i,.rl-l .t1 em{color:#ffd65c}.rl-l .t2 i,.rl-l .t2 em{color:#d5e0e8}.rl-l .t3 i,.rl-l .t3 em{color:#f0a468}.rl-l .me{border-radius:10px;background:#2a24104d;box-shadow:inset 0 0 0 1.5px #ffd65c}.rl-e{margin:16px 0;color:#c6d5df;font-size:18px}"+
 ".rl-d .rl-me{padding:16px 18px;border-radius:16px;background:#111923}.rl-me h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:0;border:0;background:none;color:#fff;font:700 21px/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.rl-me p{margin:0 0 12px}.rl-me p:last-child{margin:0}.rl-s{color:#a9bbc8;font-size:14.5px;line-height:1.45}.rl-d a:not(.rl-b){color:#5fe3f3}.rl-n{display:flex;flex-wrap:wrap;gap:6px 20px;color:#a9bbc8}.rl-n b{display:block;color:#fff;font-size:24px;line-height:1.1}.rl-v{display:flex;align-items:center;gap:14px;margin:0 0 12px}.rl-v .rl-bot{width:64px;height:64px}.rl-v b{font-size:24px;line-height:1.15;overflow-wrap:anywhere}.rl-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.rl-f select{width:100%;height:48px;margin:0;padding:0 10px;border:1px solid #3b5264;border-radius:10px;background:#0A0F14;color:#fff;font:600 17px Outfit,system-ui,sans-serif}.rl-f{margin:0 0 12px}.rl-r{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}"+
 ".rl-me details{margin:0 0 12px;padding:0;border:0;background:none}.rl-me summary{padding:6px 0;color:#d6e3ec;font-weight:600;font-size:15px;cursor:pointer}.rl-t{list-style:none;margin:0;padding:0}.rl-t li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:4px 0;font-size:15px}.rl-d :focus-visible{outline:2px solid #fff;outline-offset:2px}"+
 "@media(max-width:720px){.rl-d{height:100dvh;border:0;border-radius:0}.rl-c{grid-template-columns:minmax(0,1fr)}.rl-o{padding:14px 16px 24px}.rl-c:has(form) .rl-me{order:-1}}@media print{.rl-tab,.rl-d,.rl-plus,.rl-ask{display:none!important}}";
 D.head.appendChild(css);
 
-var api=window.GWRang={off:false,game:game,add:earn,open:open,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
+var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
 D.documentElement.classList.add("rl-on");
 function init(){
   tab=D.createElement("button"); tab.type="button"; tab.className="rl-tab"; tab.title="Rangliste"; tab.setAttribute("aria-haspopup","dialog"); tab.innerHTML=CUP+"<b hidden></b>"; tab.onclick=open; D.body.appendChild(tab); badge();

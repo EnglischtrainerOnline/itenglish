@@ -39,7 +39,7 @@ function draw(){
   const G=RL();if(!G||!G.robot)return;
   if(!box){document.head.append(css);box=document.createElement('section');box.id='halle';box.setAttribute('aria-labelledby','ehH');$('lobby').querySelector('.top').after(box);
     box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){kind=b.dataset.k;draw();box.querySelector(`[data-k=${kind}]`).focus()}else if(b.dataset.a==='see'){b.disabled=true;G.see()}else G.open()};
-    if(G.may())G.load();clearInterval(tm);tm=setInterval(()=>{if(!document.hidden&&!$('lobby').hidden&&RL().may())RL().load()},60000);jump()}
+    if(G.may())G.load();clearInterval(tm);tm=setInterval(()=>{if(!document.hidden&&!$('lobby').hidden&&RL().may())RL().load()},60000);jump();greet()}
   const may=G.may(),l=may?G.list(kind):[],T=G.top(),r=G.rank(l),me=G.me(),w=may&&T.last&&T.last.l||[],a=document.activeElement,fk=box.contains(a)&&a.dataset?Object.entries(a.dataset)[0]:null;
   box.innerHTML=`<ol class="eh-st" style="list-style:none;margin:0">${[1,0,2].map(i=>machine(l[i],i,may)).join('')}</ol>
   <div class="eh-r"><div class="eh-h"><h2 id="ehH">Ehrenhalle</h2><p>${kind==='week'?left():'Alle Punkte seit dem Start'}</p></div>
@@ -53,9 +53,11 @@ function draw(){
 function kings(){const G=RL(),rec=G&&G.top&&G.may()&&G.top().rec||{};document.querySelectorAll('#grid .eh-k').forEach(e=>e.remove());
   document.querySelectorAll('#grid canvas').forEach(c=>{const k=rec[c.dataset.id];if(k)c.insertAdjacentHTML('afterend',`<small class="eh-k" title="Rekord im ganzen Gateway">${G.robot(k[0])}${G.esc(k[0])} ${G.nf(k[1])}</small>`)})}
 const cards0=cards;cards=function(){cards0();kings()};$('find').oninput=()=>cards();
+/* Erster Besuch: zum Mitmachen einladen, sobald die Spielauswahl zu sehen ist (nicht mitten in einem Spiel) */
+let ht0=0;function greet(){clearTimeout(ht0);ht0=setTimeout(()=>{if(!$('lobby').hidden&&RL()&&RL().hello)RL().hello()},1200)}
 function jump(){if(box&&location.hash==='#rangliste')setTimeout(()=>box.scrollIntoView({block:'start'}),60)}
 /* Runde zu Ende: Punkte melden. Zwei Personen an einem Gerät zählen nicht. */
 const fin0=results;results=function(g,won,text){fin0(g,won,text);const G=RL();if(G&&g.score>0&&!g.s.two)G.game('sh',g.score/10,g.def.id,g.score)};
-addEventListener('gwrang',draw);addEventListener('gwrang:open',()=>{if(live())togglePause(true)});addEventListener('hashchange',jump);
+addEventListener('gwrang',draw);addEventListener('gwrang:open',()=>{if(live())togglePause(true)});addEventListener('hashchange',()=>{jump();greet()});
 draw();
 }
