@@ -45,6 +45,7 @@ var CSS=""
 +X+".fp-pts button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"
 +X+".fp-msg{margin:12px 0 0;font-size:15.5px;color:#B3261E}"+X+".fp-msg:empty{display:none}"
 +X+".fp-terms{columns:2;column-gap:32px;margin:0;padding:0;list-style:none;font-size:16px}"+X+".fp-terms li{break-inside:avoid;padding:4px 0}"
++X+".fp-gh{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-g h4{margin:10px 0 6px;font:600 15px var(--display);color:var(--muted)}"
 +X+".fp-solo{border-top:1px solid #A9ABA1;margin-top:6px;padding-top:14px}"+X+".fp-solo h3{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-solo .fp-tabs{margin:12px 0 0}"+X+".fp-solo .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-solo .fp-tab span{font:500 14.5px/1.35 var(--body)}"+X+".fp-solo .fp-tab small{margin-top:auto}"
 +X+".fp-cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px;margin:0 0 14px;padding:0;border:0}"+X+".fp-cases legend{padding:0;margin:0 0 8px;font:600 17px var(--display);color:var(--text)}"+X+".fp-cases .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-cases .fp-tab span{font:500 15.5px/1.35 var(--body)}"+X+".fp-cases .fp-tab small{margin-top:auto}"+X+".fp-tab[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"+X+".fp-tab[aria-pressed=true] small{color:#fff}"
 +X+".fp-tip{margin-top:10px}"+X+".fp-tip p{margin:0 0 8px;padding:9px 14px;background:#FFF6CF;border-radius:2px;font-size:16px}"
@@ -120,8 +121,11 @@ function create(api){
   function html(){
     if(!LIST.length) return ""; pick(); var c=info(cur), r=read(KEY,c.id), h;
     h='<div class="px-mode px-case"><h2>Fallprüfung: ein ganzer Fall mit offenen Aufgaben</h2>';
-    if(LIST.length>1) h+='<fieldset class="fp-cases"><legend>Fall auswählen</legend>'+LIST.map(function(x){ return '<button type="button" class="fp-tab" data-fpc="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?"true":"false")+'">'+esc(x.profile)+(x.short?' · '+esc(x.short[1]):'')+'<span lang="en">'+esc(x.name[0])+'</span><small>'+caseInfo(x)+'</small></button>'; }).join("")+'</fieldset>';
-    h+='<p>'+(LIST.length>1?'':'<b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b> ')+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan. Dafür brauchst du niemanden: Zu jeder Aufgabe siehst du, was auch richtig ist, welche Fehler häufig sind und wo du das Thema nachlesen kannst.</p><div class="fp-row">';
+    /* nach Prüfung gruppiert, sobald es viele Fälle gibt (gleiche Optik wie bei den Englischtexten) */
+    if(LIST.length>1){ var G=[]; LIST.forEach(function(x){ if(G.indexOf(x.profile)<0) G.push(x.profile); });
+      h+='<h3 class="fp-gh">Fall auswählen</h3>'+G.map(function(g,i){ return '<div class="fp-g" role="group" aria-labelledby="fpg'+i+'"><h4 id="fpg'+i+'">'+esc(g)+'</h4><div class="fp-cases">'+LIST.filter(function(x){ return x.profile===g; }).map(function(x){ return '<button type="button" class="fp-tab" data-fpc="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?"true":"false")+'">'+(x.short?esc(x.short[1]):esc(x.profile))+'<span lang="en">'+esc(x.name[0])+'</span><small>'+caseInfo(x)+'</small></button>'; }).join("")+'</div></div>'; }).join("");
+    }
+    h+='<p class="fp-sel"><b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b><br>'+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan. Dafür brauchst du niemanden: Zu jeder Aufgabe siehst du, was auch richtig ist, welche Fehler häufig sind und wo du das Thema nachlesen kannst.</p><div class="fp-row">';
     if(r&&r.ph==="work") h+=btn("fpResume","Fallprüfung fortsetzen (noch "+api.mmss(r.left)+")",1);
     else if(r&&r.ph==="mark") h+=btn("fpResume","Bewertung fortsetzen",1);
     else h+=btn("fpStart",r?"Fall neu starten":"Fallprüfung starten",1)+(r?btn("fpResume","Letztes Ergebnis ansehen"):"");
@@ -265,7 +269,7 @@ function create(api){
     var t=e.target, b=t.closest("[data-fpt]");
     if(b&&R){ go(+b.getAttribute("data-fpt")); save(); paint(); api.toTop(); return true; }
     b=t.closest("[data-fpc]");
-    if(b&&!R){ cur=b.getAttribute("data-fpc"); dropAsk=false; var box=b.closest(".px-case"); box.outerHTML=html(); var nc=stage.querySelector('[data-fpc="'+cur+'"]'); if(nc) nc.focus({preventScroll:true}); return true; }
+    if(b&&!R){ cur=b.getAttribute("data-fpc"); dropAsk=false; var box=b.closest(".px-case"); box.outerHTML=html(); var nc=stage.querySelector('[data-fpc="'+cur+'"]'); if(nc) nc.focus({preventScroll:true}); var sl=stage.querySelector('.fp-sel'), go=stage.querySelector('.px-case .fp-sel+.fp-row'); if(sl&&go&&go.getBoundingClientRect().bottom>innerHeight) sl.scrollIntoView({block:'center'}); return true; }
     b=t.closest("[data-fpp]"); if(b){ practice(+b.getAttribute("data-fpp")); return true; }
     b=t.closest("[data-tip]");
     if(b&&R){ var ti=b.getAttribute("data-tip"); R.h[ti]=(R.h[ti]|0)+1; save(); items().forEach(function(o){ if(o.i.id===ti) stage.querySelector('[data-tips="'+ti+'"]').outerHTML=tips(o.i); });
