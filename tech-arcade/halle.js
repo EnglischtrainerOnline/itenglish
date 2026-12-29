@@ -34,7 +34,7 @@ let box=null,kind='week',tm=0;
 const RL=()=>window.GWRang;
 const crown='<svg class="eh-kr" viewBox="0 0 46 30" aria-hidden="true"><path d="M3 27 0 6l12 9L23 0l11 15 12-9-3 21z"/></svg>';
 const left=()=>{const d=(8-(new Date().getDay()||7))%7||7;return d===1?'Endet heute um Mitternacht':d===2?'Endet morgen um Mitternacht':'Noch '+d+' Tage'};
-function machine(p,i,may){const G=RL();return`<li class="eh-a p${i+1}">${i?'':crown}<div class="eh-m">${p?G.esc(p[0]):may?'Noch frei':'Wer führt?'}</div><div class="eh-sc"><div>${p?G.robot(p[0]):`<span class="eh-free">${may?'Dein<br>Platz?':'???'}</span>`}</div></div><div class="eh-cp" aria-hidden="true"><i></i><i></i><i></i></div><div class="eh-bo"><b>${p?G.nf(p[1]):'· · ·'}</b><span>Platz ${i+1}</span></div></li>`}
+function machine(p,i,may){const G=RL();return`<li class="eh-a p${i+1}">${i?'':crown}<div class="eh-m">${p?G.esc(p[0]).replace(/([a-zö])([A-Z])/,"$1<wbr>$2"):may?'Noch frei':'Wer führt?'}</div><div class="eh-sc"><div>${p?G.robot(p[0]):`<span class="eh-free">${may?'Dein<br>Platz?':'???'}</span>`}</div></div><div class="eh-cp" aria-hidden="true"><i></i><i></i><i></i></div><div class="eh-bo"><b>${p?G.nf(p[1]):'· · ·'}</b><span>Platz ${i+1}</span></div></li>`}
 function draw(){
   const G=RL();if(!G||!G.robot)return;
   if(!box){document.head.append(css);box=document.createElement('section');box.id='halle';box.setAttribute('aria-labelledby','ehH');$('lobby').querySelector('.top').after(box);
