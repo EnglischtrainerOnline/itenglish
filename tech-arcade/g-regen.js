@@ -15,9 +15,11 @@ let IX=null,POOL=[],fresh=true,setEl=null;
 const jobs={},lfData=id=>jobs[id]=jobs[id]||getJ('begriffe/'+id+'.json').catch(e=>{delete jobs[id];throw e});
 const index=async()=>IX=IX||await getJ('begriffe/index.json');
 const mk=(s,k)=>{const[w,de]=s.split('=');return{w,de:de||'',k}};
+/* short explanation: one sentence (label empty) or up to three building blocks of the term, see tools/build_begriffe_info.py */
+const inf={},infoData=l=>inf[l]=inf[l]||getJ('begriffe/info/'+l+'.json').catch(e=>{delete inf[l];throw e});
 const topicOf=k=>{const[l,i]=k.split('|'),b=IX&&IX.find(b=>b[0]===l);return b&&b[3][i]?b[3][i][1]:''};
 async function load(){await index();SET.sel=SET.sel.filter(topicOf);const out=[],seen=new Set(),off=new Set(SET.off);
-  for(const k of SET.sel){const[l,i]=k.split('|');for(const s of(await lfData(l))[i]){const t=mk(s,k),q=t.w.toLowerCase();if(!seen.has(q)&&!off.has(k+'|'+t.w)){seen.add(q);out.push(t)}}}
+  for(const k of SET.sel){const[l,i]=k.split('|');for(const[j,s]of(await lfData(l))[i].entries()){const t=mk(s,k),q=t.w.toLowerCase();if(!seen.has(q)&&!off.has(k+'|'+t.w)){seen.add(q);t.j=j;out.push(t)}}}
   return POOL=out}
 /* sofa: after the last term the next topic follows, Lernfeld after Lernfeld */
 async function further(){const[l,i]=SET.sel[SET.sel.length-1].split('|'),b=IX.findIndex(b=>b[0]===l),k=+i+1<IX[b][3].length?l+'|'+(+i+1):IX[(b+1)%IX.length][0]+'|0';SET.sel=[k];save();return load()}
@@ -46,7 +48,7 @@ const wave=(g,x,y,c,m=120)=>g.s.rg.push({x,y,c,r:12,m,l:1});
 function shards(g,r,n=9){const s=g.s;if(calm)n=4;for(let i=0;i<n;i++){const a=rf(0,TAU),v=rf(50,210);s.sh.push({x:r.x+Math.cos(a)*r.rx*.6,y:r.y+Math.sin(a)*r.ry*.6,vx:Math.cos(a)*v,vy:Math.sin(a)*v,a:rf(0,6),w:rf(-6,6),z:rf(8,20),c:r.c,l:rf(.4,.9)})}}
 
 /* ---------- hits ---------- */
-function hit(g,r,strong){const s=g.s;if(r.dead)return;if(r.i!=='boss')s.last=r.T.t;r.fl=1;r.hp-=strong?5:1;const T=r.T;
+function hit(g,r,strong){const s=g.s;if(r.dead)return;if(r.i!=='boss'){s.last=r.T.t;if(!s.demo)infoData(s.last.k.split('|')[0]).catch(()=>{})}r.fl=1;r.hp-=strong?5:1;const T=r.T;
   if(r.hp>0){beep(r.i==='boss'?120+r.hp*18:240,.07,'square',.035);shards(g,r,3);r.vy=-24;return}
   r.dead=true;shards(g,r);boom(.28,1100,.13);
   if(r.i==='boss'){g.score+=s.auto?0:500;float(g,s.auto?'Geschafft!':'+500',r.x,r.y,'#ffdc5c',34);wave(g,r.x,r.y,r.c,420);boom(.9,700,.22);g.shake=.3;drop(g,r.x,r.y);nextWave(g);return tally(g)}
@@ -98,9 +100,11 @@ const FINGER=matchMedia('(hover:none)').matches,SP=FINGER?'':' <kbd>Leertaste</k
 function infoBtn(){noInfo();const b=document.createElement('button');b.type='button';b.id='rgI';b.title='Spiel anhalten und den letzten Begriff nachlesen (Leertaste)';b.innerHTML='Pause + Info'+SP;b.onclick=()=>togglePause(true);$('stage').appendChild(b)}
 function showCard(){noCard();const s=ME.g.s,t=s.last,old=s.log.filter(x=>x!==t).slice(0,4),el=card=document.createElement('div');el.id='rgP';el.setAttribute('role','dialog');el.setAttribute('aria-label','Pause');
   const ext=(u,c,h,l)=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener"${l?' lang="en"':''}>${h}</a>`;
-  el.innerHTML=`<div>${t?`<p class="k">Pause. Zuletzt getroffen:</p><h2 lang="en">${esc(t.w)}</h2>${t.de?`<p class="de">${esc(t.de)}</p>`:''}<p class="tp" lang="en">${esc(topicOf(t.k))}</p><div class="b">${ext(duck(t.w),'go','Bei Duck.ai nachlesen')}${ext(YT(t.w),'','YouTube')}</div>`:'<h2>Pause</h2><p class="tp">Triff einen Begriff. Danach kannst du ihn hier nachlesen.</p>'}<button type="button">Weiterspielen${SP}</button>
+  el.innerHTML=`<div>${t?`<p class="k">Pause. Zuletzt getroffen:</p><h2 lang="en">${esc(t.w)}</h2>${t.de?`<p class="de">${esc(t.de)}</p>`:''}<p class="tp" lang="en">${esc(topicOf(t.k))}</p><div class="ex" lang="en" hidden></div><div class="b">${ext(duck(t.w),'go','Bei Duck.ai nachlesen')}${ext(YT(t.w),'','YouTube')}</div>`:'<h2>Pause</h2><p class="tp">Triff einen Begriff. Danach kannst du ihn hier nachlesen.</p>'}<button type="button">Weiterspielen${SP}</button>
   ${old.length?`<p class="k">Davor getroffen (öffnet Duck.ai)</p><p class="rgV">${old.map(x=>ext(duck(x.w),'',esc(x.w),1)).join('')}</p>`:''}</div>`;
-  $('stage').appendChild(el);el.querySelector('button').onclick=()=>{togglePause(false);cv.focus({preventScroll:true})};(el.querySelector('a.go')||el.querySelector('button')).focus({preventScroll:true})}
+  $('stage').appendChild(el);
+  if(t){const[l,i]=t.k.split('|');infoData(l).then(d=>{const b=el.querySelector('.ex'),x=d.t[i][t.j].map(n=>d.d[n]);if(x.length){b.innerHTML=x.map(([w,e])=>`<p>${w&&!e.toLowerCase().replace(/^(an?|the) /,'').startsWith(w.toLowerCase())?`<b>${esc(w)}:</b> `:''}${esc(e)}${/[.!?]$/.test(e)?'':'.'}</p>`).join('');b.hidden=false}}).catch(()=>{})}
+  el.querySelector('button').onclick=()=>{togglePause(false);cv.focus({preventScroll:true})};(el.querySelector('a.go')||el.querySelector('button')).focus({preventScroll:true})}
 const tp0=togglePause;togglePause=function(v){tp0(v);if(!ME.g||!ME.def||ME.def.id!=='regen'||ME.g.s.ph!=='play')return;if(ME.pause&&ME.run)showCard();else noCard()};
 /* space bar = pause and go on, so it does not shoot here (up arrow or Enter shoot). Buttons outside the playfield keep their space bar. */
 addEventListener('keydown',e=>{if(e.key!==' '||e.ctrlKey||e.metaKey||e.altKey||!ME.g||!ME.def||ME.def.id!=='regen'||ME.g.s.ph!=='play'||ME.g.over||!ME.run)return;
@@ -116,8 +120,9 @@ body:has(#play[data-g=regen]:not([hidden])) #pick>label:not(:last-child){display
 #rgI kbd,#rgP kbd{font:600 13px/1 Outfit,sans-serif;border:1px solid currentColor;border-bottom-width:3px;border-radius:6px;padding:3px 7px;margin-left:7px;opacity:.85}
 #rgP{position:absolute;inset:0;z-index:6;display:grid;place-items:center;overflow:auto;padding:14px;background:#050b18d9;text-align:center}#rgP>div{width:min(620px,100%);background:#0b1626;border:2px solid var(--k);border-radius:22px;padding:20px 24px 22px}
 #rgP p{margin:0}#rgP .k{color:var(--soft);font-size:15px}#rgP h2{font-size:clamp(26px,3.6vw,44px);color:#fff;margin:4px 0 6px;overflow-wrap:anywhere}#rgP .de{font-size:20px}#rgP .tp{color:var(--soft);font-size:15px;margin-bottom:12px}
-#rgP .b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 10px}#app #rgP .b a{display:inline-flex;align-items:center;min-height:50px;padding:6px 24px;border-radius:12px;border:1px solid var(--cy);font-weight:700;text-decoration:none;font-size:18px}#app #rgP .b a.go{background:var(--cy);color:#03202a}
+#rgP .ex{text-align:left;margin:4px auto 0;padding:12px 16px;border-radius:12px;background:#12283a;color:#eaf6f9;font-size:18px;line-height:1.4;display:grid;gap:7px}#rgP .ex[hidden]{display:none}#rgP .b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 10px}#app #rgP .b a{display:inline-flex;align-items:center;min-height:50px;padding:6px 24px;border-radius:12px;border:1px solid var(--cy);font-weight:700;text-decoration:none;font-size:18px}#app #rgP .b a.go{background:var(--cy);color:#03202a}
 #rgP .rgV{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}#rgP .rgV a{padding:7px 0}#rgP button{margin:0 0 14px;padding:6px 28px}
+@media(max-width:560px){#rgP{padding:10px}#rgP>div{padding:12px 14px 14px}#rgP h2~.tp:has(~.b){display:none}#rgP .ex{font-size:16px;padding:10px 12px}#app #rgP .b a{padding:4px 14px;font-size:16px;min-height:44px}#rgP .b{gap:8px;margin:10px 0 8px}}
 .rgO{max-height:max(130px,calc(100vh - 650px));overflow:auto;margin-top:8px;text-align:left}.rgO ul{columns:2 200px;column-gap:24px}.rgO li{break-inside:avoid}
 #rgSet{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:#050b18ea;text-align:left}
 #rgSet .bd{flex:1;overflow:auto;padding:18px 22px 8px}#rgSet h2{font-size:clamp(24px,2.6vw,34px);margin:0 0 12px;color:#fff}
