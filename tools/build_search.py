@@ -44,7 +44,7 @@ IT-Nachrichten|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen z
 Live-Untertitel|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions live-captioner
 Lesetrainer|gateway/#lesetrainer|Texte lesen, Wörter anklicken und sofort übersetzen, Wortliste speichern|lesen reading reader readlang übersetzen übersetzung translate translation wörterbuch dictionary vokabeln vocabulary wortliste google drive lesetraining leseverstehen
 Schreibtrainer|gateway/#schreibtrainer|Tickets, E-Mails, Anleitungen und Fehlerberichte schreiben und verbessern|writing write schreiben text prüfen korrigieren grammatikprüfung rechtschreibprüfung grammar check spell checker languagetool deepl write ticket bug report fehlerbericht documentation dokumentation anleitung kunden-e-mail schreibübung
-Vorleser|gateway/#vorleser|Texte einfügen, hochladen oder verlinken und anhören|vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache text-vorleser
+Vorleser|gateway/#vorleser|Erklärungen zu allen Lernfeld-Themen anhören, dazu eigene Texte, Dateien und Links|lernfeld erklärungen vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache text-vorleser
 Kurse|kurse/|Fertige Kurse zum Durcharbeiten|courses lektionen
 Grammatik|gateway/#grammar|Alle Grammatikthemen mit Übungen und Videos|grammar
 Zeitentafel|gateway/#zeitentafel|Alle Zeitformen, Modalverben und If-Sätze auf einen Blick, Aktiv und Passiv|tenses zeiten übersicht tense chart overview modal verbs modalverben conditionals if-sätze passive passiv

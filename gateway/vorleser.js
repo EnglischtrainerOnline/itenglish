@@ -1,5 +1,5 @@
 /* Vorleser (#page-vorleser, Container #vlApp): liest englische (und deutsche) Texte laut vor, zum Hörtraining.
-   Quellen: eingefügter Text, Datei, Link (textsource.js, auch für den Lesetrainer). Nichts wird vor dem Klick gesendet.
+   Quellen: fertige Texte zu allen Lernfeld-Themen (vorlesen/*.json, gebaut von tools/build_vorleser.py; Direktlink #vorleser?LF3-core-5), eingefügter Text, Datei, Link (textsource.js, auch für den Lesetrainer). Nichts wird vor dem Klick gesendet.
    Stimme: speechSynthesis des Browsers, Satz für Satz (lange Sätze in Stücken, sonst bricht Chrome nach etwa 15 s ab).
    Pause = abbrechen und den Satz später neu beginnen, weil pause() auf Android nicht funktioniert.
    Sprache: jeder Satz ist Englisch oder Deutsch (langOf, clear), oder der Nutzer legt eine Sprache fest (set.l). Je Sprache eine eigene Stimme (set.v, set.vd), nach Varianten gruppiert (VAR).
@@ -24,8 +24,8 @@ var DEMO=[
 ];
 
 /* ---------- Einstellungen und gespeicherte Texte ---------- */
-var set={m:"lesen",r:1,w:1,f:22,l:"auto",v:"",vd:""};
-try{ var q=JSON.parse(localStorage.getItem(KS)||"{}"); if(/^(lesen|hoeren|sprechen)$/.test(q.m)) set.m=q.m; if(q.r>=.5&&q.r<=1.5) set.r=+q.r; if(q.w>=1&&q.w<=3) set.w=Math.round(q.w); if(q.f>=16&&q.f<=44) set.f=+q.f; if(/^(en|de)$/.test(q.l)) set.l=q.l; if(typeof q.v==="string") set.v=q.v; if(typeof q.vd==="string") set.vd=q.vd; }catch(e){}
+var set={m:"lesen",r:1,w:1,f:22,l:"auto",v:"",vd:"",lf:"LF1",k:"e"};
+try{ var q=JSON.parse(localStorage.getItem(KS)||"{}"); if(/^(lesen|hoeren|sprechen)$/.test(q.m)) set.m=q.m; if(q.r>=.5&&q.r<=1.5) set.r=+q.r; if(q.w>=1&&q.w<=3) set.w=Math.round(q.w); if(q.f>=16&&q.f<=44) set.f=+q.f; if(/^(en|de)$/.test(q.l)) set.l=q.l; if(typeof q.v==="string") set.v=q.v; if(typeof q.vd==="string") set.vd=q.vd; if(typeof q.lf==="string") set.lf=q.lf; if(/^[edw]$/.test(q.k)) set.k=q.k; }catch(e){}
 function save(){ try{ localStorage.setItem(KS,JSON.stringify(set)); }catch(e){} }
 var texts=[]; try{ texts=(JSON.parse(localStorage.getItem(KT)||"[]")||[]).filter(function(t){ return t&&typeof t.x==="string"&&t.x; }); }catch(e){ texts=[]; }
 function store(){ for(;;){ try{ localStorage.setItem(KT,JSON.stringify(texts)); return; }catch(e){ if(texts.length<2) return; texts.pop(); } } }
@@ -54,15 +54,17 @@ var st=document.createElement("style"); st.textContent=
 ".vl-tr{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.vl-tr .vl-go{min-height:56px;min-width:148px;font-size:17px;border-radius:999px}.vl-tr .vl-i{width:50px;height:50px;padding:0;border-radius:50%}"+
 ".vl-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.vl-f{display:block;font:600 14px/1.3 var(--body);color:var(--muted);min-width:0}.vl-f>span{display:block;margin-bottom:6px}.vl-f output{color:var(--text)}.vl-f select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:500 15px/1.2 var(--body);padding:8px 10px}.vl-f input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}.vl-vo{grid-column:span 2}.vl-st{display:flex;gap:8px}.vl-st .vl-b{flex:1}"+
 ".vl-note{margin-top:14px!important}"+
+".vl-pick{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:12px 16px}.vl-pick input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:500 15px/1.2 var(--body);padding:8px 12px}.vl-tps{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none;max-height:min(56vh,560px);overflow:auto}.vl-tps button{width:100%;display:flex;gap:12px;align-items:center;min-height:50px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);text-align:left;font:500 15px/1.35 var(--body);cursor:pointer}.vl-tps button:hover{border-color:var(--accent)}.vl-tps button:focus-visible{outline-offset:-3px}.vl-tps svg{width:18px;height:18px;flex:none;color:var(--accent)}.vl-tps span{flex:1;min-width:0}.vl-tps b{display:block;font-weight:600}.vl-tps i{display:block;font-style:normal;color:var(--muted);font-size:13.5px;margin-top:2px}.vl-tps small{color:var(--muted);white-space:nowrap;font-size:13.5px}.vl-nx{display:flex;justify-content:center;margin-top:12px}.vl-nx .vl-b{max-width:100%}.vl-nx b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"+
 "#vlApp.full{position:fixed;inset:0;z-index:7000;margin:0;background:var(--bg);display:flex}#vlApp.full .vl-rd{flex:1;display:flex;flex-direction:column;min-height:0;min-width:0;border:0;border-radius:0;padding:14px clamp(14px,3vw,36px)}#vlApp.full .vl-tx{flex:1;height:auto;min-height:0}#vlApp.full .vl-op,#vlApp.full .vl-note,#vlApp.full .vl-ed{display:none}#vlApp.full .vl-hd{margin-bottom:10px;flex-wrap:nowrap}#vlApp.full .vl-hd>div:first-child{flex:1 1 0}#vlApp.full .vl-hd h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vlApp.full .vl-seg{align-self:center;width:min(460px,100%);margin-bottom:10px;flex:none}"+
 ".vl-seg{margin-bottom:12px;max-width:460px}"+
-"@media(max-width:600px){.vl-c{padding:16px 14px}.vl-tabs button{flex:1;padding:8px 6px;font-size:15px}.vl-lk{grid-template-columns:1fr}.vl-seg{max-width:none}.vl-seg button{padding:6px 4px}.vl-vo{grid-column:auto}.vl-op{grid-template-columns:1fr}.vl-tx{height:34vh;min-height:210px;padding:16px 14px}#vlApp{scroll-margin-top:152px}.vl-hd .vl-row{gap:6px;flex-wrap:nowrap}.vl-hd .vl-b{padding:8px 10px;font-size:14px;gap:6px}.vl-hd .vl-b svg{width:17px;height:17px}.vl-tr{gap:8px}.vl-tr .vl-go{min-width:118px}.vl-tr .vl-i{width:46px;height:46px}.vl-list small{display:none}}";
+"@media(max-width:600px){.vl-c{padding:16px 14px}.vl-tabs button{flex:1 1 auto;padding:8px 4px;font-size:15px}.vl-pick{grid-template-columns:1fr}.vl-lk{grid-template-columns:1fr}.vl-seg{max-width:none}.vl-seg button{padding:6px 4px}.vl-vo{grid-column:auto}.vl-op{grid-template-columns:1fr}.vl-tx{height:34vh;min-height:210px;padding:16px 14px}#vlApp{scroll-margin-top:152px}.vl-hd .vl-row{gap:6px;flex-wrap:nowrap}.vl-hd .vl-b{padding:8px 10px;font-size:14px;gap:6px}.vl-hd .vl-b svg{width:17px;height:17px}.vl-tr{gap:8px}.vl-tr .vl-go{min-width:118px}.vl-tr .vl-i{width:46px;height:46px}.vl-list small{display:none}}";
 document.head.appendChild(st);
 
 root.innerHTML=
 '<div class="vl-c vl-src"><h2>Welchen Text möchtest du hören?</h2><p class="vl-mut">Englisch oder Deutsch, auch gemischt. Der Vorleser erkennt die Sprache.</p>'+
-'<div class="vl-tabs" role="tablist" aria-label="Quelle des Texts">'+[["paste","Einfügen"],["file","Hochladen"],["link","Link"]].map(function(t,i){ return '<button type="button" role="tab" id="vlT-'+t[0]+'" aria-controls="vlP-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+!i+'" tabindex="'+(i?-1:0)+'">'+t[1]+'</button>'; }).join("")+'</div>'+
-'<div class="vl-pane" role="tabpanel" id="vlP-paste" aria-labelledby="vlT-paste"><textarea class="vl-in" id="vlText" aria-label="Text zum Vorlesen" placeholder="Kopiere einen Text und füge ihn hier ein …" spellcheck="false"></textarea><div class="vl-row"><button type="button" class="vl-b vl-go" data-a="use">'+I.play+'Text vorlesen</button><button type="button" class="vl-b" data-a="clear">Feld leeren</button></div></div>'+
+'<div class="vl-tabs" role="tablist" aria-label="Quelle des Texts">'+[["topic","Lernfelder"],["paste","Einfügen"],["file","Hochladen"],["link","Link"]].map(function(t,i){ return '<button type="button" role="tab" id="vlT-'+t[0]+'" aria-controls="vlP-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+!i+'" tabindex="'+(i?-1:0)+'">'+t[1]+'</button>'; }).join("")+'</div>'+
+'<div class="vl-pane" role="tabpanel" id="vlP-topic" aria-labelledby="vlT-topic"><div class="vl-pick"><label class="vl-f"><span>Lernfeld</span><select id="vlLf"></select></label><label class="vl-f"><span>Was möchtest du hören?</span><select id="vlKind"><option value="e">Erklärung</option><option value="d">Dialog</option><option value="w">Fachbegriffe</option></select></label><label class="vl-f"><span>Thema suchen (alle Lernfelder)</span><input type="search" id="vlFind" autocomplete="off" placeholder="zum Beispiel firewall"></label></div><p class="vl-mut" id="vlTpn" role="status"></p><ul class="vl-tps" id="vlTps"></ul></div>'+
+'<div class="vl-pane" role="tabpanel" id="vlP-paste" aria-labelledby="vlT-paste" hidden><textarea class="vl-in" id="vlText" aria-label="Text zum Vorlesen" placeholder="Kopiere einen Text und füge ihn hier ein …" spellcheck="false"></textarea><div class="vl-row"><button type="button" class="vl-b vl-go" data-a="use">'+I.play+'Text vorlesen</button><button type="button" class="vl-b" data-a="clear">Feld leeren</button></div></div>'+
 '<div class="vl-pane" role="tabpanel" id="vlP-file" aria-labelledby="vlT-file" hidden><div class="vl-drop"><button type="button" class="vl-b vl-go" data-a="pick">Datei wählen</button><p class="vl-mut">oder hierher ziehen: PDF, Word (.docx) oder Textdatei (.txt, .md)</p></div><input type="file" id="vlFile" accept=".pdf,.docx,.txt,.md" aria-label="Datei wählen" hidden><p class="vl-mut">Die Datei wird nur in deinem Browser gelesen und nicht hochgeladen.</p></div>'+
 '<form class="vl-pane" role="tabpanel" id="vlP-link" aria-labelledby="vlT-link" hidden novalidate><div class="vl-lk"><input class="vl-in" id="vlUrl" type="url" inputmode="url" autocomplete="off" aria-label="Link zum Text" placeholder="https://…"><button type="submit" class="vl-b vl-go">Text holen</button></div><p class="vl-mut">Für öffentliche Webseiten, Wikipedia-Artikel, freigegebene Google Docs und PDF-Links. Webseiten holt der Dienst Jina Reader. Er bekommt dafür den Link, also bitte keine privaten Links verwenden.</p></form>'+
 '<p class="vl-msg" id="vlMsg" role="status"></p>'+
@@ -72,7 +74,7 @@ root.innerHTML=
 '<div class="vl-seg" role="group" aria-label="Übungsart"><button type="button" data-m="hoeren">Nur hören</button><button type="button" data-m="lesen">Mitlesen</button><button type="button" data-m="sprechen">Nachsprechen</button></div>'+
 '<div class="vl-tx" id="vlTx" tabindex="0" role="region" aria-label="Text"></div>'+
 '<div class="vl-ctl"><input type="range" class="vl-pg" id="vlPg" min="0" value="0" step="1" aria-label="Stelle im Text"><div class="vl-inf"><span id="vlPos"></span><span id="vlLeft"></span></div>'+
-'<div class="vl-tr"><button type="button" class="vl-b vl-i" data-a="prev" aria-label="Voriger Satz" title="Voriger Satz (Pfeil links)">'+I.prev+'</button><button type="button" class="vl-b vl-i" data-a="again" aria-label="Satz noch einmal hören" title="Satz noch einmal hören (R)">'+I.again+'</button><button type="button" class="vl-b vl-go" data-a="toggle" id="vlPlay"></button><button type="button" class="vl-b vl-i" data-a="next" aria-label="Nächster Satz" title="Nächster Satz (Pfeil rechts)">'+I.next+'</button><button type="button" class="vl-b" data-a="show" id="vlShow">Satz zeigen</button></div></div>'+
+'<div class="vl-tr"><button type="button" class="vl-b vl-i" data-a="prev" aria-label="Voriger Satz" title="Voriger Satz (Pfeil links)">'+I.prev+'</button><button type="button" class="vl-b vl-i" data-a="again" aria-label="Satz noch einmal hören" title="Satz noch einmal hören (R)">'+I.again+'</button><button type="button" class="vl-b vl-go" data-a="toggle" id="vlPlay"></button><button type="button" class="vl-b vl-i" data-a="next" aria-label="Nächster Satz" title="Nächster Satz (Pfeil rechts)">'+I.next+'</button><button type="button" class="vl-b" data-a="show" id="vlShow">Satz zeigen</button></div><div class="vl-nx" id="vlNx" hidden></div></div>'+
 '<div class="vl-op"><label class="vl-f"><span>Sprache</span><select id="vlLang"><option value="auto">Automatisch erkennen</option><option value="en">Alles auf Englisch</option><option value="de">Alles auf Deutsch</option></select></label><label class="vl-f vl-vo"><span>Englische Stimme</span><select id="vlVen" data-v="en"></select></label><label class="vl-f vl-vo"><span>Deutsche Stimme</span><select id="vlVde" data-v="de"></select></label><label class="vl-f"><span>Tempo: <output id="vlRo"></output></span><input type="range" id="vlRate" min="0.5" max="1.5" step="0.05"></label><label class="vl-f"><span>Jeden Satz</span><select id="vlRep"><option value="1">1-mal vorlesen</option><option value="2">2-mal vorlesen</option><option value="3">3-mal vorlesen</option></select></label><div class="vl-f" role="group" aria-label="Schriftgröße"><span>Schriftgröße</span><div class="vl-st"><button type="button" class="vl-b" data-a="fless" aria-label="Schrift kleiner">A−</button><button type="button" class="vl-b" data-a="fmore" aria-label="Schrift größer">A+</button></div></div></div>'+
 '<p class="vl-mut vl-note" id="vlNote"></p></div>';
 var src=$(".vl-src"),rd=$(".vl-rd"),ta=$("#vlText"),fi=$("#vlFile"),url=$("#vlUrl"),msg=$("#vlMsg"),tx=$("#vlTx"),pg=$("#vlPg"),drop=$(".vl-drop"),pos=$("#vlPos"),left=$("#vlLeft");
@@ -82,16 +84,37 @@ function say(t,err){ msg.textContent=t||""; msg.classList.toggle("err",!!err); }
 var doc=null,S=[],busy=0,editing=null;
 function tab(n,foc){ [].forEach.call(root.querySelectorAll("[data-tab]"),function(b){ var on=b.dataset.tab===n; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; $("#vlP-"+b.dataset.tab).hidden=!on; if(on&&foc) b.focus(); }); busy++; say(""); }
 /* id: gespeicherter Text wird fortgesetzt statt neu angelegt */
-function open(x,title,at,old){
+function open(x,title,at,old,k){
   x=tidy(x).trim(); if(!/[\wÀ-ž]/.test(x)){ say("Hier ist noch kein Text zum Vorlesen.",true); return false; }
   var cut=x.length>MAX; if(cut) x=x.slice(0,MAX).replace(/\s+\S*$/,"");
-  stop(); texts=texts.filter(function(t){ return t!==old&&t.x!==x; }); doc={x:x,t:title||titleOf(x),i:at||0}; texts.unshift(doc); texts=texts.slice(0,KEEP); store();
-  doc.l=langOf(x); Object.defineProperty(doc,"l",{enumerable:false}); editing=null; build(); say("");
+  stop(); texts=texts.filter(function(t){ return t!==old&&t.x!==x; }); doc={x:x,t:title||titleOf(x),i:at||0}; if(k=k||(old&&old.x===x&&old.k)) doc.k=k; texts.unshift(doc); texts=texts.slice(0,KEEP); store();
+  doc.l=doc.k?"en":langOf(x); Object.defineProperty(doc,"l",{enumerable:false}); editing=null; build(); say("");
   src.hidden=true; rd.hidden=false; $("#vlTitle").textContent=doc.t; $("#vlTitle").lang=doc.l; var n=words(x);
-  $("#vlMeta").textContent=n.toLocaleString("de-DE")+(n===1?" Wort":" Wörter")+(cut?" · Der Text war sehr lang. Er wurde nach etwa 200.000 Zeichen gekürzt.":""); fillVoices(); draw(); try{ $("#vlTitle").focus({preventScroll:true}); }catch(e){} root.scrollIntoView({block:"start"}); return true; }
-function build(){ S=[]; var h=""; paras(doc.x).forEach(function(p){ var pl=clear(p,doc.l); h+="<p>"; sents(p,pl).forEach(function(s){ var l=clear(s,pl); h+='<span class="vl-s" lang="'+l+'" data-i="'+S.length+'">'+esc(s)+"</span>"; S.push({s:s,w:words(s),l:l}); }); h+="</p>"; }); tx.innerHTML=h; tx.lang=doc.l; tx.scrollTop=0; var nodes=tx.querySelectorAll(".vl-s"); S.forEach(function(o,i){ o.e=nodes[i]; }); if(doc.i>=S.length) doc.i=0; pg.max=Math.max(0,S.length-1); }
+  $("#vlMeta").textContent=(doc.k?doc.k.split("|")[0]+" · "+KIND[doc.k.split("|")[2]]+" · ":"")+n.toLocaleString("de-DE")+(n===1?" Wort":" Wörter")+(cut?" · Der Text war sehr lang. Er wurde nach etwa 200.000 Zeichen gekürzt.":""); fillVoices(); draw(); nextB(); try{ $("#vlTitle").focus({preventScroll:true}); }catch(e){} root.scrollIntoView({block:"start"}); return true; }
+function build(){ S=[]; var h=""; paras(doc.x).forEach(function(p){ var pl=doc.k?"en":clear(p,doc.l); h+="<p>"; sents(p,pl).forEach(function(s){ var l=doc.k?"en":clear(s,pl); h+='<span class="vl-s" lang="'+l+'" data-i="'+S.length+'">'+esc(s)+"</span>"; S.push({s:s,w:words(s),l:l}); }); h+="</p>"; }); tx.innerHTML=h; tx.lang=doc.l; tx.scrollTop=0; var nodes=tx.querySelectorAll(".vl-s"); S.forEach(function(o,i){ o.e=nodes[i]; }); if(doc.i>=S.length) doc.i=0; pg.max=Math.max(0,S.length-1); }
 function back(){ stop(); full(false); rd.hidden=true; src.hidden=false; last(); say(""); root.scrollIntoView({block:"start"}); }
 function last(){ $("#vlLast").innerHTML=texts.length?'<h3>Zuletzt gehört</h3><ul class="vl-list">'+texts.map(function(t,i){ return '<li><button type="button" class="vl-b" data-last="'+i+'"><b>'+esc(t.t)+'</b><small>'+(t.i?"weiter ab Satz "+(t.i+1):"von Anfang an")+'</small></button><button type="button" class="vl-b" data-del="'+i+'" aria-label="Aus der Liste löschen: '+esc(t.t)+'" title="Aus der Liste löschen">'+I.x+'</button></li>'; }).join("")+'</ul>':""; $("#vlLast").hidden=!texts.length; }
+
+/* ---------- Texte zu den Lernfeldern ---------- */
+var KIND={e:"Erklärung",d:"Dialog",w:"Fachbegriffe"},LI=null,LD={},KI={e:0,d:1,w:2},lfS=$("#vlLf"),find=$("#vlFind"),tps=$("#vlTps"),tpn=$("#vlTpn");
+function json(n){ return fetch("vorlesen/"+n+".json").then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+function mins(w){ return "ca. "+Math.max(1,Math.round(w/150))+" Min."; }
+function norm(s){ return s.toLowerCase().replace(/[^a-z0-9äöüß+#]+/g," ").trim(); }
+function area(lf){ return LI.filter(function(b){ return b[0]===lf; })[0]; }
+function shelf(){ if(LI) return Promise.resolve(); tpn.textContent="Die Themen werden geladen …"; return json("index").then(function(d){ LI=d.l; if(!area(set.lf)) set.lf="LF1"; var g="",h=""; LI.forEach(function(b){ if(b[2]!==g){ h+=(g?"</optgroup>":"")+'<optgroup label="'+esc(b[2])+'">'; g=b[2]; } h+='<option value="'+b[0]+'">'+b[0]+" · "+esc(b[1])+"</option>"; }); lfS.innerHTML=h+"</optgroup>"; lfS.value=set.lf; $("#vlKind").value=set.k; rows(); nextB(); },function(){ LI=null; tpn.innerHTML='Die Themen konnten nicht geladen werden. <button type="button" class="vl-b" data-a="shelf">Nochmal versuchen</button>'; }); }
+function rows(){ if(!LI) return; var q=norm(find.value),qs=q.split(" "),out=[],no=0,c=KI[set.k];
+  LI.forEach(function(b){ if(!q&&b[0]!==set.lf) return; b[3].forEach(function(r){ var s; if(q){ s=" "+norm(b[0]+" "+r[1]+" "+r[4].join(" ")); if(!qs.every(function(w){ return s.indexOf(" "+w)>=0; })) return; } if(r[2][c]) out.push([b[0],r]); else no++; }); });
+  var all=out.length; out=out.slice(0,80);
+  tpn.textContent=(all?all+(all===1?" Text":" Texte")+(all>80?", die ersten 80 stehen hier. Ein genaueres Suchwort hilft":""):q?"Kein Thema gefunden. Suche mit einem englischen Wort":"Keine Texte dieser Art")+"."+(no?" "+no+(no===1?" Thema hat":" Themen haben")+(set.k==="d"?" keinen Dialog, aber eine Erklärung.":" keine Liste mit Fachbegriffen, aber eine Erklärung."):"");
+  tps.innerHTML=out.map(function(o){ var r=o[1]; return '<li><button type="button" data-tp="'+o[0]+"|"+r[0]+'">'+I.play+'<span lang="en"><b>'+(q?o[0]+" · ":"")+esc(r[1])+"</b>"+(r[4].length?"<i>"+r[4].map(esc).join(" · ")+"</i>":"")+"</span><small>"+mins(r[2][c])+"</small></button></li>"; }).join(""); tps.scrollTop=0; }
+/* k: Lernfeld|Text|Art. Ist das Lernfeld schon geladen, läuft alles sofort (iOS verlangt für die Stimme einen direkten Klick) */
+function topic(k,play){ var a=k.split("|"),b=area(a[0]),r=b&&b[3].filter(function(r){ return r[0]===a[1]||r[3].indexOf(a[1])>=0; })[0]; if(!r){ say("Dieses Thema gibt es nicht. Wähle eines aus der Liste.",true); return; } if(!r[2][KI[a[2]]]) a[2]="e";
+  function show(d){ var x=d[r[0]][a[2]].join("\n\n"),key=a[0]+"|"+r[0]+"|"+a[2],o=texts.filter(function(t){ return t.x===x; })[0]; if(open(x,r[1],play?0:o&&o.i,o,key)&&play) go(0); }
+  if(LD[a[0]]) return show(LD[a[0]]); var my=++busy; say("Der Text wird geladen …"); json(a[0]).then(function(d){ LD[a[0]]=d; if(my===busy) show(d); },function(){ if(my===busy) say("Der Text konnte nicht geladen werden. Prüfe deine Internetverbindung und versuche es noch einmal.",true); }); }
+function following(){ if(!LI||!doc||!doc.k) return null; var a=doc.k.split("|"),b=area(a[0]); if(!b) return null; var l=b[3].filter(function(r){ return r[2][KI[a[2]]]; }),i=l.map(function(r){ return r[0]; }).indexOf(a[1]); return i>=0&&l[i+1]?[a[0]+"|"+l[i+1][0]+"|"+a[2],l[i+1][1]]:null; }
+function nextB(){ var n=following(),e=$("#vlNx"); e.hidden=!n; e.innerHTML=n?'<button type="button" class="vl-b" data-a="nextt"><span>Nächstes Thema:</span> <b lang="en">'+esc(n[1])+"</b>"+I.next+"</button>":""; }
+/* Direktlink #vorleser?LF3-core-5 */
+function direct(){ var h=location.hash.slice(1).split("?"),m=h[0]==="vorleser"&&/^([A-Za-z0-9-]+?)-((?:core|extra|history)-\d+)(?:-(dialog|begriffe))?$/.exec(h[1]||""); if(!m) return; shelf().then(function(){ if(!LI) return; tab("topic"); if(area(m[1])){ set.lf=m[1]; lfS.value=m[1]; rows(); } topic(m[1]+"|"+m[2]+"|"+(m[3]==="dialog"?"d":m[3]?"w":"e")); }); }
 
 function file(f){ if(!f) return; var my=++busy; say("„"+f.name+"“ wird gelesen …"); X.file(f).then(function(r){ if(my===busy) open(r.x,r.t); },function(e){ if(my===busy) say(e.message,true); }); }
 function link(){ var my=++busy; say("Der Text wird geholt. Das kann bis zu 30 Sekunden dauern …"); X.link(url.value).then(function(r){ if(my===busy) open(r.x,r.t); },function(e){ if(my===busy) say(e.message,true); }); }
@@ -163,6 +186,7 @@ document.addEventListener("fullscreenchange",function(){ if(!document.fullscreen
 root.addEventListener("click",function(e){ var b=e.target.closest("button"),s;
   if(!b){ s=e.target.closest(".vl-s"); if(s&&!String(window.getSelection())) go(+s.dataset.i); return; }
   if(b.dataset.tab) return tab(b.dataset.tab);
+  if(b.dataset.tp) return topic(b.dataset.tp+"|"+set.k);
   if(b.dataset.demo){ var d=DEMO[+b.dataset.demo],o=texts.filter(function(t){ return t.x===d[2]; })[0]; return void open(d[2],d[0],o&&o.i,o); }
   if(b.dataset.last){ var t=texts[+b.dataset.last]; return void open(t.x,t.t,t.i,t); }
   if(b.dataset.del){ texts.splice(+b.dataset.del,1); store(); return last(); }
@@ -171,6 +195,8 @@ root.addEventListener("click",function(e){ var b=e.target.closest("button"),s;
     case "use": busy++; if(open(ta.value,editing&&editing.t,0,editing)) go(0); break;
     case "clear": ta.value=""; editing=null; say(""); ta.focus(); break;
     case "pick": fi.value=""; fi.click(); break;
+    case "shelf": shelf(); break;
+    case "nextt": var nt=following(); if(nt) topic(nt[0],on||doc.i===0&&pos.textContent==="Fertig!"); break;
     case "new": back(); ta.value=""; editing=null; break;
     case "edit": editing=doc; back(); tab("paste"); ta.value=doc.x; ta.focus(); ta.setSelectionRange(0,0); ta.scrollTop=0; break;
     case "full": full(!isFull); break;
@@ -178,8 +204,11 @@ root.addEventListener("click",function(e){ var b=e.target.closest("button"),s;
     case "again": go(doc.i); break; case "prev": move(-1); break; case "next": move(1); break;
     case "show": shown=shown===doc.i?-1:doc.i; draw(); break;
     case "fless": set.f=Math.max(16,set.f-2); save(); draw(true); break; case "fmore": set.f=Math.min(44,set.f+2); save(); draw(true); break; } });
-$(".vl-tabs").addEventListener("keydown",function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0,a=["paste","file","link"]; if(!d) return; e.preventDefault(); tab(a[(a.indexOf(e.target.dataset.tab)+d+3)%3],true); });
+$(".vl-tabs").addEventListener("keydown",function(e){ var d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0,a=["topic","paste","file","link"]; if(!d) return; e.preventDefault(); tab(a[(a.indexOf(e.target.dataset.tab)+d+4)%4],true); });
 $("#vlP-link").addEventListener("submit",function(e){ e.preventDefault(); link(); });
+lfS.addEventListener("change",function(){ set.lf=this.value; find.value=""; save(); rows(); });
+$("#vlKind").addEventListener("change",function(){ set.k=this.value; save(); rows(); });
+find.addEventListener("input",rows);
 fi.addEventListener("change",function(){ file(fi.files[0]); });
 ["dragenter","dragover"].forEach(function(n){ drop.addEventListener(n,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
 ["dragleave","drop"].forEach(function(n){ drop.addEventListener(n,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
@@ -193,7 +222,7 @@ function here(){ return root.offsetParent!==null||isFull; }
 document.addEventListener("keydown",function(e){ if(!here()||rd.hidden||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented) return; if(e.key==="Escape"&&isFull){ full(false); return; }
   if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable],nav,[role=dialog]")) return; var btn=e.target.closest&&e.target.closest("button,a");
   if(e.key===" "&&!btn){ e.preventDefault(); if(on) stop(); else go(doc.i); } else if(e.key==="ArrowLeft"){ e.preventDefault(); move(-1); } else if(e.key==="ArrowRight"){ e.preventDefault(); move(1); } else if(e.key==="r"||e.key==="R") go(doc.i); });
-window.addEventListener("hashchange",function(){ if(location.hash.slice(1).split("?")[0]!=="vorleser"){ if(on) stop(); full(false); } });
+window.addEventListener("hashchange",function(){ if(location.hash.slice(1).split("?")[0]!=="vorleser"){ if(on) stop(); full(false); } else direct(); });
 window.addEventListener("pagehide",function(){ if(on) stop(); });
-fullB(); fillVoices(); last(); if(!TTS) say("Dieser Browser kann nicht vorlesen. Öffne die Seite in Chrome, Edge, Firefox oder Safari.",true);
+fullB(); fillVoices(); last(); shelf(); direct(); if(!TTS) say("Dieser Browser kann nicht vorlesen. Öffne die Seite in Chrome, Edge, Firefox oder Safari.",true);
 })();
