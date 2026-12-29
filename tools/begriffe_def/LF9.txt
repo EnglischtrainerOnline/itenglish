@@ -2950,3 +2950,867 @@ cost governance reviews|Regular checks of the cost rules.
 vendor pricing comparisons|Comparisons of the prices of providers.
 multi-cloud cost tracking|Following the costs across several clouds.
 cloud cost benchmark comparisons|Comparing cloud costs with reference values.
+resource utilization metrics|Numbers that show how much of CPU, memory, disk and network is in use.
+system health indicators|Values that show whether a system is doing well.
+performance monitoring dashboards|Screens that show performance values.
+CPU load average|The average number of processes running or waiting for the CPU, on Linux over 1, 5 and 15 minutes.
+CPU throttling|Slowing a processor or a process down on purpose, for example because of heat or a set limit.
+CPU core saturation|All cores being fully busy, so that work has to wait.
+processor queue length|The number of threads waiting for the processor.
+context switch rate|How often per second the processor changes from one task to another.
+process CPU consumption|How much CPU time a process uses.
+CPU steal time|The time a virtual machine wanted the CPU but the hypervisor gave it to others.
+available physical memory|The real memory that is free for use.
+memory pressure|Memory getting short, so that the system must swap or free caches.
+memory allocation rate|How fast a program asks for new memory.
+page fault rate|How often a program touches a memory page that must first be loaded.
+memory cache hit|Data being found in the cache.
+garbage collection pauses|Short stops of a program while unused memory is freed.
+disk read throughput|How much data is read from a drive per second.
+disk write throughput|How much data is written to a drive per second.
+disk IOPS|The read and write operations a drive does per second.
+disk access latency|How long one read or write on a drive takes.
+disk queue depth|The number of requests waiting for a drive.
+storage capacity usage|How much of the storage is used.
+storage free space|How much storage is free.
+filesystem inode usage|How many of a Linux file system's inodes are used; when they run out, no new file can be created.
+storage error rate|The share of faulty storage operations.
+network bandwidth usage|How much of the data rate is in use.
+network packet loss|The share of packets that do not arrive.
+network round-trip time|The time a packet needs there and back.
+network jitter|The change in delay from packet to packet.
+network interface errors|Errors counted on a network interface.
+network retransmission rate|The share of packets that had to be sent again.
+TCP connection states|The states of a TCP connection, such as LISTEN, ESTABLISHED and TIME_WAIT.
+request processing latency|How long handling a request takes.
+transactions per second|The number of transactions handled each second (TPS).
+application throughput|How much work an application gets done per time.
+error response rate|The share of answers that are errors.
+application crash frequency|How often an application crashes.
+system availability percentage|The share of time a system could be used, in percent.
+95th-percentile response latency|The answer time that 95 % of requests stay under (p95).
+p99 response latency|The answer time that 99 % of requests stay under.
+latency distribution|How the answer times are spread.
+error budget consumption|How much of the allowed share of failures has been used up.
+Apdex performance score|A value from 0 to 1 for how satisfied users are with the answer times.
+database query latency|How long a database query takes.
+database connection count|The number of open database connections.
+database lock contention|Transactions waiting for each other's locks.
+database cache efficiency|How often a database finds data in its cache.
+database transaction throughput|The number of database transactions per time.
+web server concurrency|The number of requests a web server handles at the same time.
+thread pool saturation|All threads of a pool being busy, so that new work waits.
+container CPU limits|The upper limits of CPU a container may use.
+container memory limits|The upper limits of memory a container may use; above them it is killed.
+pod resource requests|The resources Kubernetes reserves for a pod when placing it.
+pod resource limits|The most resources a pod may use.
+Kubernetes resource metrics|The CPU and memory values of pods and nodes, from the metrics server.
+virtual machine overhead|The extra resources virtualization costs.
+hypervisor resource contention|Virtual machines fighting for the host's resources.
+cloud instance metrics|The measured values of cloud servers.
+autoscaling trigger metrics|The values that start automatic scaling, such as CPU above 70 %.
+horizontal scaling metrics|Values that show the effect of adding machines.
+vertical scaling effects|The effects of giving one machine more power.
+soak testing|Testing under normal load for a long time to find slow problems such as memory leaks.
+benchmark test results|The results of standard speed tests.
+bottleneck identification|Finding the narrow point.
+performance root-cause analysis|Finding the real cause of a speed problem.
+performance trend forecasting|Estimating how performance will develop.
+observability correlation|Linking metrics, logs and traces of the same event.
+cloud-native architecture|A build made for the cloud: small services in containers, automated and scalable.
+cloud native principles|The ground rules of cloud-native building.
+cloud native applications|Applications built for the cloud from the start.
+distributed application design|Planning an application whose parts run on many machines.
+monolithic application architecture|An application built and rolled out as one single block.
+modular service design|Building a system from separate services.
+loosely coupled services|Services that depend on each other as little as possible.
+service boundary definition|Fixing what belongs to which service.
+independent service deployment|Rolling out one service without touching the others.
+stateless application design|Building an application that keeps no session data in itself.
+stateful application workloads|Applications that must keep data, such as databases.
+twelve factor applications|Applications that follow the twelve rules for cloud software, such as settings in the environment.
+GitOps deployment workflows|Rollouts in which a Git repository holds the wanted state and tools apply it.
+automated infrastructure provisioning|Creating infrastructure automatically from code.
+container image layers|The stacked read-only layers an image is made of.
+container image registry|A store for container images.
+Docker container engine|The Docker software that builds and runs containers.
+OCI image specification|The open standard for the format of container images.
+container networking|The networking of containers.
+container persistent storage|Storage that outlives a container.
+Kubernetes clusters|Groups of machines on which Kubernetes runs containers.
+Kubernetes control plane|The part of Kubernetes that decides and manages: API server, scheduler, controllers and etcd.
+Kubernetes worker nodes|The machines on which the pods run.
+Kubernetes Pods|The smallest units of Kubernetes: one or more containers that belong together.
+Kubernetes Services|Fixed addresses in Kubernetes that pass traffic to a changing group of pods.
+Kubernetes namespaces|Separate areas inside a Kubernetes cluster.
+Kubernetes ConfigMaps|Kubernetes objects that hold settings for pods.
+Kubernetes Secrets|Kubernetes objects that hold passwords and keys.
+Kubernetes Ingress|The Kubernetes object that routes HTTP traffic from outside to services.
+Kubernetes operators|Programs that manage a complex application in Kubernetes automatically.
+Helm package charts|Packages of Kubernetes files for installing an application with Helm.
+internal service communication|Data exchange between the services of a system.
+REST API design|Planning a REST interface.
+gRPC service communication|Services calling each other with gRPC.
+asynchronous messaging|Sending messages without waiting for the answer.
+message queue services|Services that hold messages until a receiver fetches them.
+event streaming platforms|Platforms that pass on steady flows of events, such as Apache Kafka.
+distributed event processing|Processing events on several machines.
+function as service|Running single functions in the cloud without managing servers (FaaS).
+managed cloud services|Cloud services the provider runs for you.
+cloud managed databases|Databases run by the cloud provider.
+database per service|The rule that every microservice has its own database.
+eventual data consistency|Copies of data agreeing after a short time, not at once.
+distributed transactions|Transactions that span several systems.
+saga transaction pattern|A row of local transactions, each with a step that undoes it if a later one fails.
+retry backoff strategies|Plans for waiting longer before each new try.
+idempotent request processing|Handling a repeated request without a second effect.
+bulkhead isolation pattern|Dividing resources so that one failing part cannot pull the rest down.
+horizontal application scaling|Growing by running more copies of an application.
+automatic workload scaling|The number of copies rising and falling with the load by itself.
+traffic routing policies|Rules on where traffic is sent.
+sidecar proxy pattern|A helper container next to each service that handles its network traffic.
+workload identity management|Giving services their own identities instead of stored passwords.
+policy as code|Writing rules as code that is checked automatically.
+runtime security controls|Security measures that watch running software.
+CI/CD pipelines|Automatic chains that build, test and roll out software.
+automated deployment testing|Tests that run automatically at rollout.
+canary release strategies|Giving a new version to a small share of users first.
+feature flag management|Switching functions on and off by setting, without a new rollout.
+observability architecture|The build of metrics, logs and traces of a system.
+centralized application logging|Collecting the logs of all services in one place.
+distributed request tracing|Following one request through all services.
+OpenTelemetry instrumentation|Adding code that produces metrics, logs and traces in the OpenTelemetry standard.
+readiness and liveness probes|Kubernetes checks: is the container ready for traffic, and is it still alive.
+fault tolerance design|Building a system so that it copes with failures.
+multizone deployment|Running a system in several availability zones.
+serverless architecture|A build in which the provider runs and scales the code and you manage no servers.
+event driven functions|Functions that run when an event happens.
+managed execution environment|An environment for running code that the provider looks after.
+cloud function runtime|The language environment in which a cloud function runs.
+function deployment|Uploading and activating a function.
+function invocation|One call of a function.
+HTTP function trigger|An HTTP request starting a function.
+scheduled function trigger|A timer starting a function.
+queue message trigger|A message in a queue starting a function.
+object storage trigger|A new or changed file in object storage starting a function.
+database change trigger|A change in a database starting a function.
+event bus integration|Linking functions with an event bus.
+serverless API endpoints|API addresses behind which serverless functions run.
+stateless function design|Writing functions that keep nothing between calls.
+short-lived execution|Running only for a short time.
+cold start latency|The delay when a function must first be loaded because no instance is ready.
+warm function instances|Instances of a function that are already loaded and answer at once.
+provisioned concurrency|Instances kept warm for a fee, to avoid cold starts.
+reserved concurrency|A fixed share of the concurrency limit set aside for one function.
+concurrent execution limits|Limits on how many instances may run at once.
+function execution timeout|The longest time a function may run.
+function memory allocation|The memory given to a function.
+CPU allocation scaling|CPU power rising with the memory chosen for a function.
+ephemeral local storage|Temporary storage that is gone after the run.
+temporary function filesystem|The temporary folder of a function, such as /tmp.
+environment configuration variables|Settings passed to a function as environment variables.
+function dependency packaging|Packing the libraries a function needs with it.
+function deployment package|The archive with the code and libraries of a function.
+container image functions|Functions delivered as a container image.
+supported runtime languages|The programming languages a platform can run.
+runtime version updates|Updates of the language version.
+runtime deprecation|A language version being announced as ending.
+function version management|Managing the versions of a function.
+function aliases|Names that point to a certain version of a function.
+traffic shifting deployments|Rollouts that move traffic to the new version step by step.
+function rollback|Going back to an earlier version of a function.
+serverless framework|A tool for defining and rolling out serverless applications.
+Google Cloud Functions|Google's service for running functions.
+Cloud Run functions|The present name of Google's function service, built on Cloud Run.
+serverless application model|AWS SAM, a short way of describing serverless applications for AWS.
+managed service dependencies|The managed services a function relies on.
+object storage integration|Linking functions with object storage.
+managed database connections|Database connections managed for functions, for example by a proxy.
+connection exhaustion|Many function instances using up all connections of a database.
+serverless SQL databases|SQL databases that scale and bill by use.
+serverless NoSQL databases|NoSQL databases that scale and bill by use, such as DynamoDB.
+function orchestration|Steering several functions as one process.
+workflow state machines|Work flows described as states and the changes between them.
+step function workflows|Work flows built with AWS Step Functions.
+durable function patterns|Patterns of Azure Durable Functions for long-running work flows with state.
+asynchronous invocation|Calling a function without waiting for its result.
+synchronous invocation|Calling a function and waiting for its result.
+event delivery guarantees|Promises on how events are delivered, usually at least once.
+event duplication handling|Dealing with events that arrive twice.
+idempotent function logic|Function code that can run twice without a second effect.
+message retry policies|Rules for trying a message again.
+exponential retry backoff|Doubling the wait after each failed try.
+event filtering|Letting only the wanted events start a function.
+function error handling|Dealing with errors in a function.
+poison message handling|Dealing with a message that fails every time, usually by moving it to a dead-letter queue.
+centralized function logs|The logs of all functions in one place.
+function performance metrics|Measured values on how functions perform.
+invocation failure rates|The shares of calls that fail.
+function execution duration|How long a function runs.
+cold start monitoring|Watching how often and how long cold starts happen.
+serverless observability|Being able to see what serverless functions are doing.
+serverless authentication|Checking who calls a serverless function.
+execution identity roles|The roles whose rights a function runs with.
+encrypted environment variables|Environment variables stored encrypted.
+outbound network connections|Connections a function opens to the outside.
+function security scanning|Checking function code for security holes.
+dependency vulnerability management|Finding and fixing known holes in the libraries used.
+serverless threat modeling|Working out how a serverless application could be attacked.
+event schema validation|Checking that an event has the expected form.
+event source permissions|The rights that let an event source start a function.
+serverless cost models|The ways serverless is priced.
+per invocation billing|Paying for each call.
+execution duration charges|Fees for the time a function runs.
+cost optimization strategies|Plans for bringing costs down.
+portability limitations|The limits of moving to another provider.
+serverless scaling limits|The limits of how far serverless scales.
+serverless testing strategies|Plans for testing serverless applications.
+local function emulation|Imitating the function platform on the own computer for tests.
+cloud computing|Using computing power, storage and software over the internet as a service.
+fog computing|Processing data in a layer between the devices and the cloud, for example in local gateways.
+cloud-fog-edge computing|The three levels of processing: central cloud, fog layer in between, edge at the devices.
+distributed computing models|Ways of spreading computing over several places.
+centralized cloud processing|Processing data in central cloud data centers.
+decentralized data processing|Processing data in many places instead of one.
+fog node processing|Processing on a fog node, such as a local gateway or small server.
+regional cloud infrastructure|The data centers of a cloud in one region.
+network edge locations|Places at the edge of the network, close to users and devices.
+fog gateway devices|Gateways that collect and pre-process the data of many devices.
+IoT device sensors|The sensors of networked devices.
+local processing units|Computing units on the spot.
+remote computing resources|Computing power in a far-off place.
+processing location comparison|Comparing where data is processed.
+computation placement|Deciding where computing happens.
+workload placement decisions|Decisions on where a piece of work runs.
+data processing proximity|How near to its source data is processed.
+data source distance|How far the source of the data is.
+network hop count|The number of routers on a path.
+end-to-end latency|The whole delay from sender to receiver.
+cloud network latency|The delay on the way to the cloud.
+fog network latency|The delay on the way to the fog layer.
+edge processing latency|The delay of processing at the edge.
+low-latency applications|Applications that need very short delays.
+response time requirements|How fast a system must answer.
+WAN bandwidth costs|What data rate on wide area lines costs.
+local bandwidth savings|Data rate saved by processing on the spot.
+backhaul traffic reduction|Sending less traffic back to the central site.
+data transmission volume|The amount of data sent.
+offline application operation|An application working without a network.
+edge autonomy|Edge devices being able to work on their own.
+cloud dependency|Depending on the cloud.
+fog layer coordination|The fog layer tuning the work between edge and cloud.
+edge cloud synchronization|Bringing edge and cloud data into step.
+distributed data aggregation|Summing up data at several places before passing it on.
+local data filtering|Sorting data out on the spot.
+cloud analytics|Analyzing data in the cloud.
+fog analytics|Analyzing data in the fog layer.
+cloud model training|Training AI models in the cloud.
+model deployment edge|Putting a trained model onto edge devices.
+federated learning|Devices training a shared model without sending their raw data away.
+local data residency|Data staying in the place or country where it arises.
+fog node security|The security of fog nodes.
+cloud infrastructure security|The security of cloud infrastructure.
+distributed identity management|Managing identities across many places.
+data encryption transit|Encrypting data on the way.
+physical device protection|Protecting devices from theft and tampering.
+edge patch management|Keeping many edge devices up to date.
+cloud policy enforcement|Applying rules centrally from the cloud.
+edge resource constraints|The limits of power, memory and energy at the edge.
+cloud elastic scaling|The cloud growing and shrinking with need.
+fog resource pooling|Fog nodes sharing their resources.
+edge compute capacity|The computing power available at the edge.
+distributed workload scheduling|Planning work across many machines.
+fault tolerance comparison|Comparing how well the levels cope with failures.
+centralized system monitoring|Watching all systems from one place.
+distributed system monitoring|Watching systems spread over many places.
+observability across layers|Being able to see what happens in cloud, fog and edge together.
+fog deployment costs|What setting up a fog layer costs.
+battery powered endpoints|End devices that run on batteries.
+edge power limitations|The limits of power at the edge.
+cloud cooling demand|The cooling that cloud data centers need.
+fog infrastructure maintenance|Looking after the fog layer.
+edge device maintenance|Looking after edge devices.
+scalability tradeoffs|Having to weigh growth against other goals.
+management complexity|How hard something is to manage.
+deployment flexibility|How freely something can be rolled out.
+smart factory systems|The systems of a networked factory.
+remote healthcare monitoring|Watching patients' values from a distance.
+video analytics edge|Analyzing video on devices at the edge.
+agricultural sensor networks|Networks of sensors on farms.
+data center energy|The energy a data center uses.
+electricity consumption|The electric energy used.
+total facility power|All the power a data center draws, including cooling and losses.
+IT equipment power|The power drawn by servers, storage and network devices alone.
+server power consumption|The power a server draws.
+server energy efficiency|How much computing a server does per unit of energy.
+compute energy demand|The energy computing needs.
+storage energy consumption|The energy storage uses.
+network equipment power|The power network devices draw.
+switch power consumption|The power a switch draws.
+router energy consumption|The energy a router uses.
+rack power density|The power drawn per rack.
+power per rack|The power one rack draws.
+kilowatts per rack|The unit for the power of a rack.
+data center megawatts|The size of a data center given by its power in megawatts.
+facility energy metering|Measuring the energy use of a building.
+PUE calculation|Working out power usage effectiveness: total facility energy divided by IT energy; 1.0 would be ideal.
+data center infrastructure|The power, cooling and building systems of a data center.
+total energy efficiency|The energy efficiency of the whole.
+IT equipment utilization|How much of the IT equipment's capacity is used.
+idle server power|The power a server draws when it has nothing to do.
+virtual machine density|The number of virtual machines per host.
+container resource efficiency|How well containers use resources.
+workload utilization patterns|The patterns of how load changes over time.
+dynamic voltage scaling|A processor lowering voltage and clock speed when there is little to do.
+processor power states|The energy-saving states of a processor (C-states and P-states).
+SSD energy efficiency|SSDs needing less energy than hard disks.
+HDD power consumption|The power a hard disk draws.
+storage tier optimization|Putting data on the storage class that fits its use.
+data deduplication savings|Storage saved by keeping identical data only once.
+UPS conversion losses|Energy lost in the uninterruptible power supply when converting current.
+UPS battery systems|The batteries of an uninterruptible power supply (USV).
+electrical distribution losses|Energy lost on the way through cables and switchgear.
+transformer efficiency|How little energy a transformer loses.
+backup generator fuel|The diesel for the emergency generators.
+grid electricity supply|Power from the public grid.
+solar power procurement|Buying solar power.
+wind power procurement|Buying wind power.
+power purchase agreements|Long-term contracts to buy power directly from a producer (PPAs).
+renewable energy certificates|Tradable proofs that a certain amount of green power was produced.
+carbon-free electricity|Power produced without CO2 emissions.
+hourly carbon matching|Covering the use of every single hour with carbon-free power.
+electricity carbon intensity|The grams of CO2 per kilowatt-hour of power.
+operational carbon emissions|The CO2 from running equipment.
+embodied carbon footprint|The CO2 from making, moving and disposing of equipment.
+lifecycle emissions assessment|Working out the emissions over the whole life.
+cooling energy consumption|The energy cooling uses.
+computer room cooling|Cooling the server room, with CRAC or CRAH units.
+chiller electricity demand|The power the cooling machines draw.
+air cooling systems|Systems that cool with air.
+direct liquid cooling|Cooling in which liquid flows through plates directly on the chips.
+immersion cooling|Cooling in which whole servers sit in a non-conducting liquid.
+free air cooling|Cooling with outside air.
+economizer cooling|Using cool outside air or water instead of chillers when the weather allows.
+hot-aisle containment|Closing off the aisle with the warm exhaust air so that it does not mix with cold air (Warmgangeinhausung).
+cold-aisle containment|Closing off the aisle with the cold supply air (Kaltgangeinhausung).
+cooling setpoints|The target temperatures of the cooling.
+thermal monitoring sensors|Sensors that watch temperature.
+humidity control energy|The energy needed to keep the dampness of the air in range.
+cooling water consumption|The water cooling uses.
+water usage effectiveness|The water used per kilowatt-hour of IT energy (WUE).
+WUE calculation|Working out WUE: liters of water divided by kilowatt-hours of IT energy.
+cooling tower operation|Running towers that cool water by evaporation.
+evaporative cooling tradeoffs|The weighing: evaporation saves power but uses water.
+heat recovery systems|Systems that catch waste heat for reuse.
+waste heat reuse|Using the heat of the servers, for example for heating buildings.
+district heating integration|Feeding waste heat into a district heating network (Fernwärme).
+climate cooling advantages|The gain of cool climates, where outside air cools most of the year.
+power grid constraints|The limits of how much power the grid can deliver at a place.
+carbon-aware scheduling|Running flexible work when or where the power is cleanest.
+energy-aware orchestration|Placing work so that energy is saved.
+AI workload energy|The energy AI work needs.
+GPU cluster power|The power a cluster of graphics processors draws.
+accelerator energy efficiency|How much work an accelerator chip does per unit of energy.
+training energy consumption|The energy used for training AI models.
+inference energy consumption|The energy used for running trained AI models.
+energy efficiency benchmarks|Standard comparisons of energy efficiency.
+energy reporting standards|Standards for reporting energy use.
+ISO 50001 management|Energy management by the standard ISO 50001.
+energy audit procedures|The steps of a formal check of energy use.
+capacity planning efficiency|Planning capacity so that little stands unused.
+sustainable cloud computing|Using the cloud with as little harm to the environment as possible.
+green cloud infrastructure|Cloud infrastructure built and run to spare the environment.
+cloud environmental impact|The effect of the cloud on the environment.
+cloud carbon footprint|The CO2 emissions caused by cloud use.
+cloud energy efficiency|How efficiently the cloud uses energy.
+renewable cloud energy|Renewable power for cloud data centers.
+cloud sustainability targets|The environmental goals of cloud providers, such as net zero by a certain year.
+location based accounting|Counting emissions with the average power mix of the local grid.
+market based accounting|Counting emissions by the power contracts and certificates a company has bought.
+carbon accounting methods|Ways of working out CO2 emissions.
+emissions reporting standards|Standards for reporting emissions, such as the Greenhouse Gas Protocol with scopes 1, 2 and 3.
+cloud carbon calculators|Tools that estimate the emissions of cloud use.
+carbon emissions dashboards|Screens that show emissions.
+workload carbon intensity|The CO2 caused per unit of work.
+carbon aware scheduling|Running flexible work when or where the power is cleanest.
+regional carbon differences|Regions differing in how clean their power is.
+renewable electricity matching|Buying as much renewable power as is used.
+hourly energy matching|Matching use with clean power hour by hour, not only over the year.
+carbon free energy|Energy without CO2 emissions.
+additional renewable capacity|New renewable plants built because of the purchase, not just existing ones.
+grid decarbonization|The power grid becoming free of CO2.
+grid electricity demand|The demand for power from the grid.
+PUE monitoring|Watching power usage effectiveness.
+WUE monitoring|Watching water usage effectiveness.
+liquid cooling technology|Cooling with liquid instead of air.
+cooling temperature settings|The temperatures cooling is set to; higher ones save energy.
+water consumption reduction|Using less water.
+water stressed regions|Regions where water is scarce.
+cooling water sourcing|Where the cooling water comes from.
+heat reuse efficiency|How much of the waste heat is reused.
+server power management|Steering the power use of servers.
+processor energy efficiency|How much a processor computes per unit of energy.
+GPU energy consumption|The energy graphics processors use.
+workload power measurement|Measuring the power a piece of work needs.
+idle server reduction|Cutting the number of servers that run without work.
+server utilization rates|The shares of server capacity really used.
+container resource optimization|Fitting the resources of containers to their real need.
+cloud resource rightsizing|Choosing cloud resources of the size really needed.
+automatic instance shutdown|Servers switching off by themselves when not needed.
+elastic resource scaling|Resources growing and shrinking with demand.
+scheduled compute shutdown|Switching computing off at planned times.
+serverless resource efficiency|Serverless using resources only while code runs.
+managed service efficiency|Shared managed services using hardware better than single installations.
+cold storage tiers|Storage classes for rarely used data.
+data retention optimization|Keeping data only as long as needed.
+redundant data elimination|Removing data that is stored twice.
+data compression benefits|The gains from storing and sending data compressed.
+network traffic reduction|Sending less data over the network.
+data transfer energy|The energy moving data needs.
+edge computing tradeoffs|The pros and cons of processing at the edge.
+workload placement strategy|The plan for where work runs.
+cloud region selection|Choosing the region, also by how clean its power is.
+geographic latency tradeoffs|Weighing a clean but far region against longer delays.
+hardware embodied carbon|The CO2 from making hardware.
+server manufacturing emissions|The emissions from building servers.
+equipment lifecycle assessment|Studying the environmental effect of equipment over its whole life.
+hardware repairability|How easily hardware can be repaired.
+server lifecycle extension|Using servers longer.
+recycling server hardware|Recovering the materials of old servers.
+supplier environmental reporting|Suppliers reporting their environmental data.
+cloud provider transparency|Providers being open about their energy and emissions.
+sustainability service agreements|Contract terms on environmental goals.
+environmental impact assessments|Studies of the effects on the environment.
+environmental management systems|Fixed ways of managing a company's environmental effects (Umweltmanagementsysteme).
+ISO 14001 certification|A certificate for environmental management by ISO 14001.
+ISO 50001 certification|A certificate for energy management by ISO 50001.
+EU sustainability reporting|The EU rules on reporting about sustainability.
+CSRD reporting obligations|The duties under the EU Corporate Sustainability Reporting Directive.
+green procurement criteria|Environmental points for buying decisions.
+supplier sustainability audits|Checks of suppliers for sustainability.
+sustainability performance metrics|Numbers that measure sustainability.
+carbon reduction benchmarks|Reference values for cutting CO2.
+energy consumption forecasting|Estimating future energy use.
+sustainability cost tradeoffs|Weighing sustainability against costs.
+sustainable cloud migration|Moving to the cloud with care for the environment.
+multicloud environmental comparison|Comparing the environmental effect of several clouds.
+shared responsibility sustainability|The split: the provider answers for the sustainability of the cloud, the customer for how it is used.
+long-term sustainability|Lasting for the long run without using up resources.
+mainframe computing|Computing on very large, very dependable central computers.
+enterprise mainframe systems|The mainframes of large companies such as banks and insurers.
+IBM z/OS|IBM's main operating system for mainframes.
+legacy enterprise applications|Old business applications still in use.
+batch processing workloads|Work done in collected runs, often at night.
+online transaction processing|Handling many small transactions at once and immediately (OLTP).
+CICS transaction server|IBM's system for running online transactions on mainframes.
+IMS database management|IBM's hierarchical database and transaction system for mainframes.
+Db2 for z/OS|IBM's relational database for mainframes.
+VSAM file organization|IBM's file access method for mainframe data sets with keyed records.
+JCL batch jobs|Batch jobs described in the Job Control Language of the mainframe.
+COBOL application code|Programs written in COBOL, the classic language of business software.
+PL/I programming|Programming in PL/I, an IBM language for business and science.
+REXX automation scripts|Scripts in REXX, the scripting language of IBM systems.
+3270 terminal emulation|Software that imitates the classic text terminal of IBM mainframes.
+mainframe dataset management|Managing the data sets, the files of a mainframe.
+mainframe storage architecture|The build of mainframe storage.
+mainframe resource management|Sharing out the resources of a mainframe among its work.
+logical partition (LPAR) management|Managing the logical partitions that divide one mainframe into several separate systems.
+Parallel Sysplex|IBM's technology that joins several mainframe systems into one cluster.
+mainframe high availability|Mainframes almost never being down.
+mainframe disaster recovery|Bringing mainframe operations back after a disaster.
+RACF access control|Access control with IBM's security system for mainframes.
+mainframe encryption services|The encryption functions of a mainframe.
+mainframe audit logging|Recording actions on a mainframe for checks.
+legacy system dependencies|What depends on an old system.
+application portfolio assessment|Judging all applications of a company.
+migration readiness assessment|Judging whether everything is ready for a migration.
+legacy code inventory|The list of the old program code.
+transaction volume analysis|Studying how many transactions there are.
+batch processing windows|The time slots in which batch runs must finish.
+mainframe CPU utilization|How much of a mainframe's processor power is in use.
+MIPS capacity measurement|Measuring mainframe power in millions of instructions per second.
+MSU capacity pricing|Pricing mainframe software by million service units used.
+mainframe licensing costs|What mainframe software licenses cost.
+migration business case|The reasons in costs and gains for a migration.
+mainframe modernization|Renewing mainframe applications and how they are run.
+application rehosting|Moving an application to a new platform without changing it.
+application replatforming|Moving an application with small changes for the new platform.
+application refactoring|Reworking the code of an application without changing what it does.
+application rearchitecting|Rebuilding the structure of an application.
+application replacement|Replacing an application by a new product.
+application retirement|Switching an application off for good.
+strangler fig pattern|Replacing an old system piece by piece while it goes on running.
+hybrid mainframe-cloud integration|Linking a mainframe with cloud systems.
+mainframe API integration|Linking a mainframe with other systems through APIs.
+REST API exposure|Offering functions of a system as a REST interface.
+API management gateways|Gateways that publish, protect and watch APIs.
+event-driven system integration|Linking systems through events.
+IBM MQ|IBM's message queue software.
+database replication strategy|The plan for copying a database to another system.
+EBCDIC character encoding|IBM's 8-bit character encoding of mainframes.
+ASCII encoding conversion|Changing text from EBCDIC to ASCII or back.
+packed decimal fields|Number fields that store two digits per byte (COMP-3 in COBOL).
+copybook data layouts|COBOL files that describe the layout of records.
+data schema mapping|Matching two data plans.
+data quality validation|Checking the quality of data.
+database migration planning|Planning the move of a database.
+historical data migration|Moving old data.
+incremental data transfer|Moving data in steps, only the changes each time.
+parallel system operation|Running old and new system side by side.
+cutover planning|Planning the moment of switching to the new system.
+data reconciliation testing|Testing that old and new system hold the same data.
+application functional testing|Testing that an application does what it should.
+load testing scenarios|Cases for testing under high load.
+transaction latency testing|Testing how long transactions take.
+cloud scaling differences|The difference that mainframes grow by a bigger machine, clouds by more machines.
+network connectivity planning|Planning the network connections.
+private cloud connectivity|A private connection to the cloud.
+hybrid identity management|Managing identities across own systems and cloud.
+access control migration|Moving the access rules to the new system.
+secret management controls|The controls for storing passwords and keys.
+regulated workload compliance|Meeting the special laws for certain work.
+data sovereignty requirements|The demand that data stays under the law of a certain country.
+data residency controls|Controls on where data is stored.
+migration downtime planning|Planning the downtime of a migration.
+business continuity testing|Testing that the business can go on in a crisis.
+legacy skills shortage|The lack of people who still know old technology.
+COBOL developer training|Training programmers in COBOL.
+migration team responsibilities|Who does what in the migration team.
+modernization project governance|The rules and roles of a modernization project.
+phased migration roadmap|A plan that moves systems in stages.
+postmigration performance monitoring|Watching performance after the migration.
+advanced cloud networking|The more demanding parts of cloud networking.
+VPC design patterns|Proven layouts for virtual private clouds.
+cloud subnet segmentation|Dividing a cloud network into subnets.
+public and private subnets|Subnets that can be reached from the internet, and subnets that cannot.
+CIDR address planning|Planning address ranges in the form 10.0.0.0/16.
+IPv4 address exhaustion|The free IPv4 addresses having run out.
+IPv6 cloud networking|Using IPv6 in the cloud.
+dual-stack networks|Networks that run IPv4 and IPv6 side by side.
+virtual routing tables|Routing tables of virtual networks.
+custom route tables|Route tables you define yourself instead of the default.
+cloud network gateways|The gateways of cloud networks.
+internet gateway routing|Sending traffic through the internet gateway.
+NAT gateway deployment|Setting up a NAT gateway.
+egress gateway design|Planning the point through which traffic leaves.
+private service endpoints|Private addresses for reaching cloud services.
+service endpoint policies|Rules on which resources may be reached through an endpoint.
+private DNS resolution|Resolving names that are valid only inside private networks.
+hybrid DNS forwarding|Passing DNS requests between own data center and cloud.
+cross-region DNS|Name resolution across regions.
+layer four balancing|Load balancing by IP address and port.
+layer seven balancing|Load balancing by content, such as the URL.
+global traffic management|Guiding users worldwide to the best site.
+weighted DNS routing|DNS giving out addresses in set shares, such as 90 % and 10 %.
+health check failover|DNS or a load balancer leaving out a target that fails its checks.
+cloud transit gateways|Central cloud routers that link many networks.
+hub-and-spoke topology|A layout in which all outer networks connect to one central one.
+transitive network routing|Traffic from network A reaching C through B; peering alone does not allow it.
+VPC peering connections|Direct private links between two virtual private clouds.
+cross account peering|Peering between networks of different accounts.
+shared virtual networks|Virtual networks several accounts or projects use together.
+network account isolation|Keeping the networks of accounts apart.
+cloud landing zones|Ready, secured base setups of accounts, networks and rules for a company's cloud use.
+dedicated private connectivity|A private line to the provider.
+IPsec tunnel configuration|Setting up an encrypted IPsec tunnel.
+BGP route advertisement|A router announcing its routes to its BGP neighbors.
+BGP route filtering|Accepting or announcing only certain BGP routes.
+dynamic routing policies|Rules for routes learned by routing protocols.
+route table convergence|All route tables agreeing again after a change.
+multiprotocol BGP|BGP extended to carry other address families, such as IPv6 and VPN routes.
+cloud network overlays|Logical networks laid over the provider's network.
+overlay network segmentation|Dividing networks by overlays.
+Kubernetes networking|The networking of pods and services in Kubernetes.
+CNI plugin selection|Choosing the network plug-in of a Kubernetes cluster, such as Calico or Cilium.
+pod network routing|How traffic finds its way between pods.
+service network addressing|The virtual addresses of Kubernetes services.
+container ingress controllers|Programs that route outside HTTP traffic to services in a cluster.
+service mesh networking|A layer of proxies that handles the traffic between services, such as Istio.
+microsegmentation policies|Rules that allow traffic only between named workloads.
+cloud firewall rules|The rules of cloud firewalls.
+stateless network ACLs|Rule lists that check every packet by itself, so that answers need their own rule.
+mutual TLS connections|Connections in which both sides prove themselves with certificates (mTLS).
+identity-aware proxy|A proxy that lets requests through by who the user is, not by network.
+private workload connectivity|Workloads reaching each other without the internet.
+DDoS protection services|Services that soak up flooding attacks.
+traffic inspection appliances|Devices that check the content of traffic.
+centralized egress inspection|Checking all outgoing traffic at one central point.
+TLS traffic inspection|Opening encrypted traffic at a proxy to check it.
+cloud network logging|Recording what happens in a cloud network.
+flow log analysis|Studying the records of connections.
+packet mirroring|Copying traffic to an analysis system.
+distributed network tracing|Following a request through the network of many services.
+network observability dashboards|Screens that show the state of the network.
+latency performance metrics|Measured values of delay.
+packet loss diagnosis|Finding out why packets get lost.
+bandwidth utilization metrics|Measured values of how much data rate is used.
+network throughput testing|Testing how much data gets through.
+network path analysis|Studying the way traffic takes.
+cloud routing troubleshooting|Finding faults in cloud routing.
+hybrid connectivity resilience|The link between own data center and cloud withstanding failures.
+multiregion network redundancy|Spare network paths across regions.
+active-active failover|Two sites working at once, each able to take the other's load.
+active-passive failover|One site working and the other waiting to take over.
+network cost optimization|Bringing network costs down.
+cross region transfer costs|Costs of moving data between regions.
+egress bandwidth charges|Fees for outgoing data.
+VPC endpoint security|The security of private endpoints.
+cloud traffic segmentation|Dividing cloud traffic into separate areas.
+energy-efficient computer networks|Networks built and run to use little energy.
+green networking principles|The ground rules of networks that spare the environment.
+network power consumption|The power a network draws.
+network electricity demand|The electric power a network needs.
+network carbon footprint|The CO2 emissions a network causes.
+network sustainability metrics|Numbers that measure how sustainable a network is.
+energy-aware network management|Managing a network with its energy use in view.
+IEEE 802.3az standard|The standard for Energy-Efficient Ethernet, which lets links rest when no data flows.
+energy efficient switches|Switches that use little energy.
+energy efficient routers|Routers that use little energy.
+low-power wireless access points|Access points that use little power.
+network device power|The power a network device draws.
+switch power budgets|The power a switch may use or can give out by PoE.
+router power budgets|The power planned for routers.
+network power monitoring|Watching the power use of the network.
+network energy dashboards|Screens that show the energy use of the network.
+network efficiency benchmarking|Comparing the efficiency of networks in a standard way.
+energy per bit|The energy needed to carry one bit.
+energy per packet|The energy needed to carry one packet.
+network throughput efficiency|The data carried per unit of energy.
+active power consumption|The power drawn while working.
+device sleep modes|Energy-saving rest states of devices.
+adaptive link rate|A link lowering its speed when there is little traffic, to save energy.
+link power management|Steering the power use of links.
+port shutdown policies|Rules for switching ports off.
+unused port disabling|Switching off ports nobody uses.
+scheduled device shutdown|Switching devices off at planned times.
+automated power scheduling|Switching power on and off automatically by plan.
+PoE device classification|Sorting PoE devices into classes by the power they need.
+IEEE 802.3af|The first PoE standard, with up to 15.4 watts per port.
+IEEE 802.3at|PoE+, with up to 30 watts per port.
+IEEE 802.3bt|PoE++, with up to 60 or 90 watts per port.
+PoE power losses|Power lost in the cable on the way to the device.
+PoE switch efficiency|How little power a PoE switch loses.
+powered device efficiency|How well a device fed by PoE uses its power.
+network cable losses|Energy lost in network cables.
+copper cable efficiency|How little energy copper cable loses.
+optical transceiver power|The power an optical module draws.
+short reach optics|Optical modules for short distances, usually over multimode fiber (SR).
+long reach optics|Optical modules for long distances over single-mode fiber (LR).
+network distance tradeoffs|Weighing distance against cost and energy.
+link speed optimization|Choosing link speeds that fit the real need.
+network utilization analysis|Studying how much a network is used.
+traffic pattern monitoring|Watching how traffic changes over time.
+traffic consolidation|Putting traffic together on fewer links so that others can rest.
+link aggregation efficiency|How well bundled links are used.
+load adaptive routing|Routing that adjusts to the load.
+energy aware routing|Routing that chooses paths with energy use in view.
+routing path optimization|Finding better paths.
+green traffic engineering|Steering traffic to save energy.
+network virtualization benefits|The gains of virtual networks, such as fewer devices.
+software-defined network management|Managing a network centrally by software.
+SDN energy optimization|Saving energy by central software control of the network.
+virtual network functions|Network tasks such as firewall or router run as software on standard servers (VNFs).
+network function consolidation|Putting several network tasks on one device.
+cloud network efficiency|How efficiently cloud networks work.
+spine leaf architecture|A two-level data center layout in which every leaf switch is linked with every spine switch.
+switch fabric efficiency|How efficiently the mesh of switches works.
+rack network design|Planning the network inside a rack.
+server network interfaces|The network connections of servers.
+NIC power management|Steering the power use of network cards.
+smart NIC efficiency|Network cards with their own processors taking work off the server CPU.
+energy efficient Wi-Fi|WLAN that uses little energy.
+Wi-Fi power saving|WLAN functions that let clients sleep.
+wireless airtime efficiency|Making good use of the time on the radio channel.
+dynamic radio management|Access points setting channels and transmit power automatically.
+Wi-Fi target wake time|A Wi-Fi 6 function by which a device agrees when it wakes up, which saves battery (TWT).
+Wi-Fi 6 efficiency|The gains of Wi-Fi 6, such as OFDMA and target wake time.
+Wi-Fi 7 efficiency|The gains of Wi-Fi 7, such as using several bands at once.
+edge network energy|The energy networks at the edge use.
+IoT device power|The power networked small devices need.
+low power WAN|Radio networks for small data over long distances with very little energy (LPWAN).
+LoRaWAN energy efficiency|LoRaWAN sensors running for years on one battery.
+NB-IoT power saving|The sleep functions of Narrowband IoT, such as power saving mode.
+sensor battery lifetime|How long the battery of a sensor lasts.
+battery life optimization|Making a battery last longer.
+network equipment lifecycle|The life of network devices from purchase to disposal.
+hardware reuse strategies|Plans for using hardware again.
+network device recycling|Recovering the materials of old network devices.
+renewable network electricity|Renewable power for networks.
+carbon-aware network operations|Running a network with its CO2 emissions in view.
+network energy reporting|Reporting the energy use of the network.
+sustainable network procurement|Buying network equipment with care for the environment.
+cloud computing history|The story of cloud computing from time-sharing in the 1960s to today.
+origins of cloud computing|The roots of the cloud in time-sharing, virtualization and the internet.
+time-sharing computing systems|Systems of the 1960s on which many users shared one computer at the same time.
+mainframe time sharing|Many users sharing one mainframe through terminals.
+remote computing services|Computing offered from a distance.
+utility computing model|The idea of selling computing like electricity or water, by use.
+computing as utility|Computing as a public supply, an idea John McCarthy put forward in 1961.
+centralized computing history|The story of computing on central machines.
+distributed computing evolution|The development of computing spread over many machines.
+client-server computing architecture|The model of the 1980s and 1990s in which PCs use central servers.
+networked application hosting|Running applications for others over a network.
+internet infrastructure growth|The growth of the lines and data centers of the internet.
+commercial internet expansion|The growth of the internet for business in the 1990s.
+web hosting evolution|The development from shared web space to cloud hosting.
+application service providers|Companies of the late 1990s that rented out applications over the internet (ASPs).
+ASP business model|The model of renting single-customer software over the internet, a forerunner of SaaS.
+early SaaS platforms|The first software-as-a-service offers around 2000.
+Salesforce SaaS launch|The start of Salesforce in 1999, which sold CRM only over the web.
+on-demand software services|Software used when needed over the internet.
+grid computing origins|The start in the 1990s of joining computers of many sites for science.
+distributed resource pooling|Putting the resources of many machines together.
+virtualization technology history|The story of virtualization, from IBM mainframes in the 1960s to x86 around 2000.
+server virtualization evolution|The development of running many virtual servers on one machine.
+hypervisor technology development|The development of the software that runs virtual machines.
+virtual machine adoption|Virtual machines coming into wide use in the 2000s.
+VMware virtualization history|The story of VMware, founded in 1998, which brought virtualization to x86 computers.
+Xen hypervisor project|The open-source hypervisor from the University of Cambridge, published in 2003 and used by early AWS.
+Linux KVM development|The development of KVM, part of the Linux kernel since 2007.
+data center consolidation|Bringing many small server rooms together into few large ones.
+elastic computing concept|The idea that capacity grows and shrinks with demand.
+public cloud emergence|The public cloud coming up from 2006.
+AWS launch history|The start of Amazon Web Services in its present form in 2006.
+Amazon S3 launch|The start of Amazon's object storage S3 in March 2006.
+Amazon EC2 launch|The start of Amazon's virtual servers EC2 in August 2006.
+Microsoft Azure launch|The start of Microsoft's cloud, announced in 2008 and available from 2010.
+IBM cloud history|The story of IBM's cloud offers, including the purchase of SoftLayer in 2013.
+hyperscaler growth|The growth of the few very large cloud providers.
+regional cloud providers|Cloud providers that work in one region.
+private cloud development|The development of clouds for one organization.
+hybrid cloud adoption|Companies starting to mix own systems and public cloud.
+multicloud strategy evolution|The development of using several clouds.
+IaaS model emergence|Infrastructure as a service coming up, with Amazon EC2 in 2006.
+PaaS model emergence|Platform as a service coming up, with offers such as Heroku and Google App Engine around 2007 and 2008.
+SaaS model development|The development of software as a service since about 1999.
+cloud service taxonomy|The ordering of cloud services into IaaS, PaaS and SaaS.
+NIST cloud definition|The US standards institute's definition of cloud computing from 2011, with five characteristics, three service models and four deployment models.
+cloud standardization history|The story of standards for the cloud.
+cloud API evolution|The development of the interfaces for steering cloud services.
+REST service adoption|REST becoming the usual style of web interfaces in the 2000s.
+web services foundations|The base technologies of web services, such as SOAP and XML.
+SOA to microservices|The path from service-oriented architecture to many small services.
+microservices adoption history|Microservices coming into wide use from about 2014.
+container technology origins|The roots of containers in Unix chroot, FreeBSD jails and Solaris zones.
+Linux containers history|The story of containers on Linux, with cgroups, namespaces and LXC in 2008.
+Docker launch history|The start of Docker in 2013, which made containers easy to use.
+Kubernetes project origins|The start of Kubernetes at Google, published as open source in 2014.
+cloud-native development movement|The movement to build software for the cloud from the start.
+CNCF foundation history|The story of the Cloud Native Computing Foundation, founded in 2015 as the home of Kubernetes.
+DevOps movement origins|The start of DevOps around 2009, which brought development and operations together.
+continuous delivery adoption|Automatic, frequent releases coming into wide use.
+configuration automation history|The story of tools such as Puppet, Chef and Ansible.
+serverless computing emergence|Serverless coming up from 2014.
+AWS Lambda launch|The start of Amazon's function service Lambda in 2014.
+functions as service|Running single functions in the cloud without servers of your own (FaaS).
+managed database evolution|The development of databases run by the provider.
+cloud content delivery|Delivering content from servers close to the users.
+CDN adoption history|Content delivery networks coming into use since Akamai in the late 1990s.
+cloud networking evolution|The development of networks in the cloud.
+cloud security development|The development of security in the cloud.
+cloud compliance evolution|The development of rules and certificates for the cloud.
+GDPR cloud implications|What the EU data protection law, in force since May 2018, means for cloud use.
+data sovereignty debates|The debates on which country's law holds for data in the cloud.
+cloud outage history|The story of large cloud failures.
+cloud reliability engineering|The engineering work of keeping cloud services dependable.
+cloud pricing evolution|The development of cloud prices and price models.
+reserved capacity pricing|Lower prices for booking capacity in advance.
+cloud market expansion|The growth of the cloud market.
+enterprise cloud migration|Large companies moving to the cloud.
+cloud mobile integration|Smartphone apps relying on cloud services.
+edge computing emergence|Processing close to the devices coming up.
+AI cloud infrastructure|Cloud infrastructure for artificial intelligence.
+GPU cloud services|Cloud services that rent out graphics processors.
+cloud industry milestones|The key events of the cloud industry.
+future cloud trends|The directions in which the cloud is developing.
+cloud computing chronology|The events of cloud computing in order of time.
+social media history|The story of social media from the first communities to today's platforms.
+cloud services history|The story of services offered from the cloud.
+early online communities|The first communities on the net, such as Usenet and bulletin boards.
+online forum communities|Communities that talk in web forums.
+internet chat services|Services for writing to each other live.
+IRC communication history|The story of Internet Relay Chat, created in 1988.
+early social networking|The first social networks around 1997 to 2003.
+SixDegrees platform launch|The start of SixDegrees in 1997, often called the first social network.
+Friendster social networking|Friendster, a social network started in 2002.
+Myspace platform growth|The growth of Myspace, started in 2003 and for a time the largest social network.
+Facebook platform history|The story of Facebook, started in 2004 at Harvard.
+LinkedIn launch history|The start of the career network LinkedIn in 2003.
+Twitter platform origins|The start of the short-message service Twitter in 2006, renamed X in 2023.
+YouTube platform launch|The start of the video platform YouTube in 2005.
+Instagram platform launch|The start of the photo app Instagram in 2010.
+Snapchat platform launch|The start of Snapchat in 2011, with messages that disappear.
+TikTok platform growth|The growth of the short-video app TikTok, launched internationally in 2017.
+social networking evolution|The development of social networks.
+user-generated social content|Content the users themselves create and share.
+social media timelines|The running lists of posts in social media.
+news feed development|The development of the personal stream of posts, introduced by Facebook in 2006.
+social graph technology|Technology for storing who is connected with whom.
+online identity profiles|The profile pages by which people show themselves online.
+digital friend networks|Networks of online contacts.
+social media messaging|Private messages inside social platforms.
+instant messaging evolution|The development of live messaging from ICQ to WhatsApp.
+social platform APIs|Interfaces through which other programs use a social platform.
+social login integration|Logging in to other sites with a social media account.
+social sharing widgets|Buttons on websites for sharing a page on social media.
+social media mobile apps|The smartphone apps of social platforms.
+smartphone adoption growth|The spread of smartphones after 2007.
+app store ecosystem|The world of app stores, developers and apps, since 2008.
+mobile-first social platforms|Social platforms built for the smartphone from the start.
+mobile push notifications|Messages an app sends to the phone screen.
+social media livestreaming|Broadcasting live video on social platforms.
+live video infrastructure|The systems needed for live video.
+video hosting infrastructure|The systems for storing and delivering video.
+CDN network caching|A content delivery network keeping copies of content close to the users.
+media transcoding pipelines|Chains that convert video into several formats and sizes.
+cloud video storage|Storing video in the cloud.
+cloud photo backups|Backups of photos in the cloud.
+photo sharing platforms|Platforms for sharing photos.
+real-time cloud messaging|Cloud services that deliver messages at once.
+websocket messaging systems|Messaging over WebSocket connections, which stay open in both directions.
+push notification services|Services that deliver messages to apps, such as APNs and Firebase Cloud Messaging.
+cloud database services|Databases offered as a cloud service.
+elastic server capacity|Server capacity that grows and shrinks with demand.
+load balancing services|Services that share requests among servers.
+distributed database architecture|The build of a database spread over many servers.
+database replication methods|Ways of copying a database to other servers.
+global user distribution|Users being spread over the whole world.
+high availability systems|Systems that almost never go down.
+regional data centers|Data centers in single regions.
+multi-region cloud deployments|Running a system in several cloud regions.
+platform traffic spikes|Sudden peaks in the use of a platform.
+user growth scalability|A platform coping with a fast-growing number of users.
+social media analytics|Analysis of social media data.
+cloud data warehouses|Central stores for analysis data in the cloud.
+big data processing|Processing very large amounts of data.
+recommendation algorithm evolution|The development of the methods that suggest content.
+personalized content feeds|Streams of content chosen for each single user.
+machine learning recommendations|Suggestions made by machine learning.
+content ranking systems|Systems that decide the order in which content is shown.
+advertising technology platforms|Platforms that sell and place online ads automatically.
+targeted advertising models|Business models that show ads by the user's data.
+social commerce integration|Selling products directly inside social platforms.
+creator economy platforms|Platforms on which people earn money with their own content.
+influencer marketing growth|The growth of advertising through people with many followers.
+platform monetization models|The ways a platform earns money.
+social media moderation|Checking and removing posts that break the rules.
+automated content filtering|Software sorting out unwanted content.
+cloud AI services|AI functions offered as cloud services.
+image recognition systems|Systems that recognize what is in pictures.
+misinformation detection systems|Systems that try to find false information.
+user consent management|Managing what users have agreed to.
+GDPR compliance obligations|The duties under the EU data protection law.
+account security controls|The measures that protect an account.
+multi-factor authentication adoption|More and more accounts using a second login factor.
+password breach prevention|Keeping passwords from being stolen.
+platform cybersecurity risks|The IT security dangers of a platform.
+data breach incidents|Cases in which data got out.
+social media data portability|Users being able to take their data to another service.
+interoperability challenges|The difficulty of making platforms work together.
+platform API restrictions|Platforms limiting what others may do through their interfaces.
+centralized platform control|One company controlling a platform.
+federated social networks|Social networks of many independent servers that talk to each other.
+ActivityPub protocol adoption|The spread of ActivityPub, the W3C standard from 2018 for federated social networks.
+Mastodon platform development|The development of Mastodon, the federated short-message network started in 2016.
+decentralized social media|Social media without one central owner.
+social media energy demand|The energy that social media need for data centers and networks.
