@@ -1749,14 +1749,23 @@ button.ed-go{background:transparent;cursor:pointer}
 .ed-after ol{margin:8px 0 0 20px;padding:0}.ed-after li{margin:5px 0;line-height:1.5}
 .ed-after p{margin:0;color:var(--muted);font-size:14.5px}
 @media (max-width:640px){.ed-marquee{grid-template-columns:1fr}.ed-marquee .ed-bulbs{display:none}.ed-frame{padding:8px}.ed-time{display:none}.ed-ov{padding:8px 12px}.ed-ov .ed-now{display:none}.ed-ov h2{margin:0 0 2px;font-size:20px}.ed-ov p.m{margin:0 0 8px}.ed-priv{margin-top:8px;font-size:11.5px;line-height:1.3}.ed-grid{grid-template-columns:1fr}}
+.ed-yt{color:var(--text);transition:border-color .15s}
+.ed-yt:hover,.ed-yt:focus-visible{border-color:var(--ed-gold)}
+.ed-yt .ed-stub{background:linear-gradient(#2a0f16,#14070b)}
+.ed-yt .ed-stub svg{width:34px;height:34px}
+.ed-yt .ed-main>*{display:block}
+.ed-yt b{margin:3px 0 4px;font:600 17px/1.25 var(--display);overflow-wrap:anywhere}
+.ed-kd{margin:0 0 8px;font-size:14px;line-height:1.45;color:var(--muted)}
+#edKHead{scroll-margin-top:90px}@media (max-width:1040px){#edKHead{scroll-margin-top:155px}}
 @media (prefers-reduced-motion:reduce){.ed-bulbs{animation:none}.ed-curtain{transition:none}}
 </style>
 <header class="ed-top"><div class="wrap">
   <div class="top"><div>
     <h1><span>Kino</span></h1>
-    <p class="sub">Lernen mit Popcorn: Dokumentarfilme, Filme und Serien rund um Technik, Computer, Hacking und KI. Die Dokus laufen direkt hier auf der Leinwand, auf Wunsch im Vollbild. Netflix-Titel öffnest du über den Link.</p>
+    <p class="sub">Lernen mit Popcorn: Dokumentarfilme, Filme und Serien rund um Technik, Computer, Hacking und KI. Die Dokus laufen direkt hier auf der Leinwand, auf Wunsch im Vollbild. Netflix-Titel öffnest du über den Link. Weiter unten findest du außerdem YouTube-Kanäle, die IT mit Animationen und Bildern erklären.</p>
+    <p><button type="button" class="ed-go" id="edKGo">Zu den YouTube-Kanälen ↓</button></p>
     <p class="disc"><b>Info:</b> Die Dokus kommen von YouTube und gehören nicht zum Gateway. Erst wenn du einen Film startest, wird der Player des Anbieters geladen (siehe <a href="#datenschutz">Datenschutz</a>). Netflix lässt sich nicht einbetten: Dort zeigt die Leinwand eine kurze Vorschau, der Film öffnet sich in einem neuen Tab. Netflix braucht ein Konto, und welche Titel es gibt, hängt vom Land und vom Abo ab. Tipp: englische Originalfassung mit englischen Untertiteln schauen und dabei fünf neue Wörter notieren.</p>
-    <p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p>
+    <p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-29">29. Dezember 2026</time></b></p>
   </div></div>
 </div></header>
 <main class="wrap">
@@ -1799,6 +1808,12 @@ button.ed-go{background:transparent;cursor:pointer}
   <div class="ed-chips" id="edCats" role="group" aria-label="Thema"></div>
   <p class="ed-count" id="edCount" role="status" aria-live="polite"></p>
   <div class="ed-grid" id="edGrid"></div>
+
+  <div class="ed-strip" id="edKHead">YouTube-Kanäle<span>IT auf Englisch, mit Animationen und Bildern erklärt. Ein Klick öffnet die Videos in einem neuen Tab.</span></div>
+  <div class="ed-bar"><input class="ed-q" id="edKQ" type="search" placeholder="Kanal oder Thema suchen …" aria-label="Kanal oder Thema suchen" autocomplete="off"></div>
+  <div class="ed-chips" id="edKCats" role="group" aria-label="Thema der Kanäle"></div>
+  <p class="ed-count" id="edKCount" role="status" aria-live="polite"></p>
+  <div class="ed-grid" id="edKan"></div>
 
   <div class="ed-strip">Kuratierte Listen<span>Themenseiten von topdocumentaryfilms.com mit mehreren Filmen</span></div>
   <div class="ed-lists">

@@ -71,7 +71,7 @@ Stapelspeicher|tech-arcade/#stapel|Fallende Blöcke stapeln und IT-Begriffe lös
 IT-Labyrinth|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth tech term maze
 IT-Basketball|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball tech term hoops
 Musikecke|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner chill zone
-Kino|gateway/#edutainment|Tech-Dokus und Netflix-Tipps|film movie documentary doku edutainment cinema
+Kino|gateway/#edutainment|Tech-Dokus, Netflix-Tipps und YouTube-Kanäle|film movie documentary doku edutainment cinema youtube channels kanäle animation animated videos erklärvideos
 Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
 Impressum|gateway/#impressum|Angaben zum Betreiber|
@@ -115,6 +115,8 @@ for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Minikurs"),("computer-
 for r in load("gateway/research-topics.json"): add("k", r[0], "Recherche-Thema", "gateway/#recherche", "research", "rtQ", r[0])
 for c in load("gateway/lerntools.json")["tools"]:
     for l in c["links"]: add("w", l[0], c["name"], l[1], l[2] if len(l) > 2 else "")
+K = json.loads(re.sub(r",\s*\]$", "]", re.search(r"var KAN=(\[.*?\n  \]);", read("gateway/p-edutainment.js"), re.S).group(1)))
+for k in K: add("w", k[2], "YouTube-Kanal · "+k[3], f"https://www.youtube.com/@{k[1]}/videos", "youtube kanal channel animation video")
 bad = [x for x in I if len(x[1]) > 220 or "\n" in x[1]]
 assert not bad, bad[:2]
 # Themen A–Z: jeder Begriff muss am Anfang eines Wortes in einem Thementitel stehen, damit die Auswahl sicher Themen findet

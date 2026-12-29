@@ -328,6 +328,89 @@
     if(ST==="playing"){ pt+=dt; if(pt>=DUR){pt=DUR;ST="ended";} }
     draw(); sync();
   }
+  /* ---------- YouTube-Kanäle: [Thema, Handle, Name, Beschreibung]. Neuer Kanal = eine Zeile, danach python3 tools/build_search.py ---------- */
+  var KCATS=[["base","Computer-Grundlagen"],["net","Netzwerke & Zertifikate"],["hw","Hardware & Chips"],["dev","Software, Datenbanken & Cloud"],["cs","Informatik & Algorithmen"],["ai","KI & Daten"],["sec","Sicherheit & IT-Pannen"],["el","Elektronik & Automatisierung"]];
+  var KAN=[
+    ["net","PowerCertAnimatedVideos","PowerCert Animated Videos","Netzwerke, Hardware und CompTIA-Themen als kurze Animationen."],
+    ["net","KnowledgeCatch","KnowledgeCatch","Netzwerke, CCNA und Algorithmen, komplett animiert."],
+    ["net","PracticalNetworking","Practical Networking","Subnetting und der Weg der Daten durchs Netz, Schritt für Schritt."],
+    ["net","Certbros","CertBros","Netzwerke und IT-Sicherheit für CompTIA- und Cisco-Prüfungen."],
+    ["net","sunnyclassroom24","Sunny Classroom","Grundlagen zu Netzwerken und Sicherheit: IDS, Firewall, Proxy."],
+    ["net","TechTermsDG","TechTerms","Protokolle, OSI-Modell, FTP, Streaming und Peer-to-Peer."],
+    ["net","WhiteboardDoodles24","WhiteboardDoodles","IPv4-Subnetting, Suchalgorithmen und Rechnerarithmetik am Whiteboard."],
+    ["net","The-Hacker-Academy","The Hacker Academy","Netzwerk-, Linux- und Programmierkonzepte im Überblick."],
+    ["net","Breakeventech","Breakeven","Windows, Linux-Distributionen und Nginx, komplett animiert."],
+    ["net","IBMTechnology","IBM Technology","Fachleute zeichnen KI, Cloud und Cybersecurity auf einer Glastafel."],
+    ["hw","BranchEducation","Branch Education","3D-Animationen: Computer, Chips und Speicher von innen."],
+    ["hw","InOneLesson","In One Lesson","Wie CPU, RAM und Pixel funktionieren."],
+    ["hw","CoreDumpped","Core Dumped","CPU, Speicher und Betriebssysteme genau erklärt."],
+    ["hw","BitLemonSoftware","BitLemon","DDR5, Speicheradressen und Prozessoren verständlich gemacht."],
+    ["hw","BenEater","Ben Eater","Computer und Schaltungen Schritt für Schritt auf dem Steckbrett gebaut."],
+    ["hw","bytesizedexplainer","Byte Sized Explainer","RAM-Größen, USB-Farben und Betriebssysteme in wenigen Minuten."],
+    ["hw","BitByBitExplained404","Bit by Bit Explained","Laptop-Bauformen, Speichergenerationen und Rechenleistung im Vergleich."],
+    ["hw","theprimexplained","Prime Explained","Prozessortypen, Mobilfunknetze und Arten von Malware."],
+    ["hw","explodedworks","Exploded Works","3D-Animationen: GPS, Quantencomputer und andere Technik."],
+    ["hw","TechVisionAnimated","TechVision Animated","Motherboard und CPU-Kühlung in 3D."],
+    ["hw","ByteAnatomy3D","ByteAnatomy 3D","Arduino, Raspberry Pi und Quantencomputer in 3D."],
+    ["hw","techquickie","Techquickie","Kurze Erklärvideos zu Hardware, Software und Begriffen."],
+    ["hw","SamsungSemiconductorGlobal","Samsung Semiconductor","Transistoren und Chips erklärt, Kanal des Herstellers."],
+    ["hw","Lukas-Lab","Lukas's Lab","Quantencomputer einfach erklärt."],
+    ["dev","ByteByteGo","ByteByteGo","Systemdesign, APIs und KI-Agenten mit animierten Diagrammen."],
+    ["dev","Fireship","Fireship","Programmiersprachen und Tools im Schnelldurchlauf, sehr schnelles Englisch."],
+    ["dev","LearnThatStack","LearnThatStack","Git, Microservices und KI-Systeme anschaulich erklärt."],
+    ["dev","CodistCS","Codist","APIs, Datenstrukturen und Deep Learning."],
+    ["dev","decomplexify","Decomplexify","Relationale Datenbanken: Normalformen und ER-Diagramme."],
+    ["dev","CodeAesthetic","CodeAesthetic","Sauberer Code, Entwurfsmuster und Dependency Injection."],
+    ["dev","VisuallyExplainedEducation","Visually Explained (Python)","Python für Einsteiger, visuell erklärt."],
+    ["dev","TechPrepYT","TechPrep","Backend- und Datenbankkonzepte in etwa vier Minuten."],
+    ["dev","ashishps_1","Ashish Pratap Singh","Systemdesign vom Einstieg bis zum Vorstellungsgespräch."],
+    ["dev","ByteMonk","ByteMonk","Systemdesign, Datenbanken und KI."],
+    ["dev","CtrlAltExplainYT","Ctrl Alt Explain","Compiler, SVG und KI-Agenten."],
+    ["dev","visualcomputerscience","Visual Computer Science","Java-Speicher, Threads und Datenbanken sichtbar gemacht."],
+    ["dev","nicbarkeragain","Nic Barker","Speicherverwaltung einfach erklärt."],
+    ["dev","themoderncoder","The Modern Coder","Git und Arbeitsabläufe beim Programmieren."],
+    ["dev","TechWorldwithNana","TechWorld with Nana","Docker, Kubernetes und DevOps."],
+    ["dev","KodeKloud","KodeKloud","Container, Cloud und GPUs."],
+    ["cs","Reducible","Reducible","Algorithmen mit aufwendigen Animationen."],
+    ["cs","SpanningTree","Spanning Tree","Kurze Animationen zu Informatik, Verschlüsselung und Logik."],
+    ["cs","ArtOfTheProblem","Art of the Problem","Informationstheorie, Kryptografie und KI als Geschichten."],
+    ["cs","SebastianLague","Sebastian Lague","Programmierprojekte und Simulationen zum Zuschauen."],
+    ["cs","makingITsimple1","making IT simple","Scheduling und andere Betriebssystem-Themen."],
+    ["cs","WilliamFiset-videos","WilliamFiset","Datenstrukturen, Rekursion und Graphenalgorithmen."],
+    ["cs","b001","b001","Python und Algorithmen in kurzen, ruhigen Animationen."],
+    ["cs","UndefinedBehavior","Undefined Behavior","Theoretische Informatik: NP-Vollständigkeit und Algorithmen."],
+    ["ai","3blue1brown","3Blue1Brown","Neuronale Netze, Sprachmodelle und Mathematik, berühmt für die Animationen."],
+    ["ai","WelchLabs","Welch Labs","Wie KI-Modelle funktionieren und wie sie entstanden sind."],
+    ["ai","statquest","StatQuest with Josh Starmer","Statistik und maschinelles Lernen in kleinen Schritten."],
+    ["ai","ArtemKirsanov","Artem Kirsanov","Gehirn, Gedächtnis und KI im Vergleich."],
+    ["ai","InfiniteCodes_","Infinite Codes","Maschinelles Lernen für den Einstieg."],
+    ["ai","VisuallyExplained","Visually Explained (Machine Learning)","Regression und Optimierung, visuell erklärt."],
+    ["ai","g5min","Graphics in 5 Minutes","Computergrafik und Sprachmodelle in kurzen Videos."],
+    ["ai","Byte_Quest","ByteQuest","Transformer und neuronale Netze, visuell erklärt."],
+    ["ai","OfficialGradientDescent","The Gradient Descent","KI-Agenten und multimodale KI einfach erklärt."],
+    ["sec","kevinfaang","Kevin Fang","Echte IT-Ausfälle und was schiefging, mit viel Humor erzählt."],
+    ["sec","DanielBoctor","Daniel Boctor","Sicherheitslücken und Angriffe im Detail, dazu einige Finanzthemen."],
+    ["base","Learnfree_skills","LearnFree","Computer- und Office-Grundlagen in ruhigem, einfachem Englisch."],
+    ["base","simplyexplained","Simply Explained","Verschlüsselung, Blockchain und andere Technik, einfach erklärt."],
+    ["base","commoncraft","Common Craft","Erklärvideos im Papierschnitt-Stil, auch zu Technik."],
+    ["el","EngineeringMindset","The Engineering Mindset","Strom, Dioden, Spulen und andere Bauteile, animiert."],
+    ["el","realpars","RealPars","SPS (PLC), SCADA und Automatisierungstechnik."]
+  ];
+  var kcat="", klab={}; KCATS.forEach(function(c){klab[c[0]]=c[1];});
+  function kanaele(){
+    var q=$("edKQ").value.trim().toLowerCase(), h="", n=0;
+    KCATS.forEach(function(c){ if(kcat&&kcat!==c[0]) return;
+      KAN.forEach(function(k){ if(k[0]!==c[0]||q&&(k[2]+" "+k[3]+" "+c[1]).toLowerCase().indexOf(q)<0) return; n++;
+        var u="https:/"+"/www.youtube.com/@"+k[1]+"/videos";
+        h+='<a class="ed-tk ed-yt" href="'+u+'" target="_blank" rel="noopener noreferrer"><span class="ed-stub" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF4E45"/><path d="M10 9l5.2 3L10 15z" fill="#fff"/></svg></span><span class="ed-main"><span class="ed-cat">'+esc(c[1])+'</span><b>'+esc(k[2])+'</b><span class="ed-kd">'+esc(k[3])+'</span><span class="ed-src">Alle Videos auf YouTube ↗</span></span></a>'; }); });
+    $("edKan").innerHTML=h||'<p class="ed-count">Kein Kanal gefunden. Andere Suchbegriffe oder ein anderes Thema probieren.</p>';
+    $("edKCount").textContent=n+" von "+KAN.length+" Kanälen";
+    $("edKCats").innerHTML=[["","Alle Themen"]].concat(KCATS).map(function(c){return '<button type="button" data-v="'+c[0]+'" aria-pressed="'+(kcat===c[0])+'">'+esc(c[1])+'</button>';}).join("");
+  }
+  $("edKCats").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=b.getAttribute("data-v");kcat=v;kanaele();var x=$("edKCats").querySelector('[data-v="'+v+'"]');if(x)x.focus({preventScroll:true});});
+  $("edKQ").addEventListener("input",kanaele);
+  $("edKGo").addEventListener("click",function(){$("edKHead").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});});
+  kanaele();
   /* Zufällige Doku im Rampenlicht: bei jedem Laden der Seite neu */
   (function(){var docs=[];IT.forEach(function(it,i){if(film(i))docs.push(i);});if(docs.length)cur=docs[Math.floor(Math.random()*docs.length)];})();
   describe(); chips(); render(); sync();
