@@ -79,13 +79,15 @@ function fromHash(){var h=location.hash.slice(1).toLowerCase();if(!h)return fals
 
 /* ---- Karte ---- */
 function cap(x){return x.charAt(0).toUpperCase()+x.slice(1);}
+/* `Befehl` in Karten als Code zeigen */
+function cd(x){return esc(x).replace(/`([^`]+)`/g,"<code>$1</code>");}
 function mk(x){return esc(x).replace(/\[(.+?)\]/g,"<mark>$1</mark>");}
 function pairs(p){return "<ul>"+p.map(function(x){return '<li><span lang="en">'+esc(x[0])+'</span> <i>= '+esc(x[1])+"</i></li>";}).join("")+"</ul>";}
 /* Knopf „Fragen“: alle Themenkarten (50 Fragen aus ../gateway/q-*.json) und die Bereiche in DATA.fr (tools/fragen/*.txt) */
 function hasQ(d){return d.k==="w"?/^(lf|itsm|bm|zq).*\.[keh]$/.test(d.id):(DATA.fr||[]).indexOf(d.g)>=0;}
 function back(d,i){
   var b=Object.assign({},d,d.cb?d.cb[i]:null),h="",t=txt(d,i).toLowerCase(),q=b.k==="w"?"Kannst du diese Begriffe erklären?":"Diese Begriffe solltest du kennen";
-  if(b.de)h+="<div><h3>Darum geht es</h3><p>"+esc(b.de)+"</p></div>";
+  if(b.de)h+="<div><h3>Darum geht es</h3><p>"+cd(b.de)+"</p></div>";
   if(b.sig)h+='<div><h3>Signalwörter</h3><p lang="en">'+esc(b.sig)+"</p></div>";
   if(b.terms&&b.terms.length){
     var ws=t.split(/[^a-z0-9äöü]+/).filter(function(w){return w.length>3;}),sc=function(x){x=x[0].toLowerCase();return ws.reduce(function(n,w){return n+(x.indexOf(w.slice(0,6))>=0?1:0);},0);};
@@ -93,20 +95,20 @@ function back(d,i){
     h+="<div><h3>"+(d.id.indexOf("ko.")===0?"Beispiele":q)+"</h3>"+pairs(s)+"</div>";}
   if(b.qa&&b.qa.length)h+='<div><h3>Kurz gefragt</h3><ul lang="en">'+b.qa.map(function(x){return "<li>"+esc(x[0])+"<br><i>"+esc(cap(x[1]))+"</i></li>";}).join("")+"</ul></div>";
   if(b.pairs)h+="<div><h3>"+(d.id==="pr.g"?"Fragen aus dem Fachgespräch":d.id==="ko.e"?"Muster im E-Mail-Trainer":"Das kannst du sagen")+"</h3>"+pairs(b.pairs)+"</div>";
-  if(b.facts)h+='<div><h3>'+(d.id==="gr.c"?"Bauplan":"Das Wichtigste")+'</h3><ul class="f" lang="en">'+b.facts.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul></div>";
+  if(b.facts)h+='<div><h3>'+(d.id==="gr.c"?"Bauplan":"Das Wichtigste")+'</h3><ul class="f" lang="en">'+b.facts.map(function(x){return "<li>"+cd(x)+"</li>";}).join("")+"</ul></div>";
   if(b.ex)h+='<div><h3>Beispiele</h3><ul lang="en">'+b.ex.map(function(x){return "<li>"+mk(x)+"</li>";}).join("")+"</ul></div>";
   if(b.rw)h+='<div><h3>Richtig und falsch</h3><ul lang="en">'+b.rw.map(function(x){return "<li>"+esc(x[0])+"<br><s>"+esc(x[1])+"</s></li>";}).join("")+"</ul></div>";
-  if(b.facts_de)h+="<div><h3>Achtung, typischer Fehler</h3><p>"+esc(b.facts_de[0])+"</p></div>";
+  if(b.facts_de)h+="<div><h3>Achtung, typischer Fehler</h3><p>"+cd(b.facts_de[0])+"</p></div>";
   if(d.l==="de")h+="<div><h3>Mach die Probe</h3><p>Sag oder schreib jetzt zwei englische Sätze dazu. Klappt das ohne Hilfe, kannst du es.</p></div>";
   var ai="Ich lerne IT-Englisch (Niveau A2–B1). Mein Lernziel: \""+line(d,i)+"\" Erkläre mir kurz, was ich dafür wissen und sagen können muss, zuerst auf Englisch und danach auf Deutsch. Nenne ein Beispiel aus dem IT-Alltag und stelle mir am Ende drei kurze Fragen, mit denen ich mich selbst prüfen kann.";
-  return '<div class="in" tabindex="0"><div class="co"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+esc(line(d,i))+"</p>"+h+'</div></div><div class="ln">'+(hasQ(d)?'<a class="qz" href="fragen/#'+d.id+"~"+i+'">Fragen</a>':"")+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
+  return '<div class="in" tabindex="0"><div class="co"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+cd(line(d,i))+"</p>"+h+'</div></div><div class="ln">'+(hasQ(d)?'<a class="qz" href="fragen/#'+d.id+"~"+i+'">Fragen</a>':"")+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
 }
 function show(){
   var c=$("card"),q=Q[at];flip=false;c.className="";
   $("stack").classList.toggle("last",at>=Q.length-1);
   if(!q){finish();side();return;}
   var d=DK[q[0]],i=q[1],g=GR[d.g],s=say(d,i),r=rate(q[0],i),n=note(d,i),L=s[1].length;
-  c.innerHTML='<div class="face fr" data-a="flip"><div class="where"><b>'+esc(g.c||g.t)+"</b><span>"+esc(d.t)+(n?" · "+esc(n):"")+"</span>"+(r?'<em class="r'+r+'">'+["","Noch nicht","Teilweise",d.k==="w"?"Weiß ich":"Kann ich"][r]+"</em>":"")+'</div><p class="say'+(L>95?" long":"")+'" lang="'+(d.l||"en")+'">'+(s[0]?"<small>"+esc(s[0])+"</small>":"")+esc(s[1])+'</p><div class="ft"><span></span>'+("speechSynthesis" in window?'<button type="button" data-a="say">Vorlesen</button>':"")+'<button type="button" data-a="flip">Umdrehen</button></div></div><div class="face bk">'+back(d,i)+"</div>";
+  c.innerHTML='<div class="face fr" data-a="flip"><div class="where"><b>'+esc(g.c||g.t)+"</b><span>"+esc(d.t)+(n?" · "+esc(n):"")+"</span>"+(r?'<em class="r'+r+'">'+["","Noch nicht","Teilweise",d.k==="w"?"Weiß ich":"Kann ich"][r]+"</em>":"")+'</div><p class="say'+(L>95?" long":"")+'" lang="'+(d.l||"en")+'">'+(s[0]?"<small>"+esc(s[0])+"</small>":"")+cd(s[1])+'</p><div class="ft"><span></span>'+("speechSynthesis" in window?'<button type="button" data-a="say">Vorlesen</button>':"")+'<button type="button" data-a="flip">Umdrehen</button></div></div><div class="face bk">'+back(d,i)+"</div>";
   $("okT").textContent=d.k==="w"?"Weiß ich":"Kann ich";
   side();
 }
@@ -144,7 +146,7 @@ function mine(){
   var N=T[0]+T[1]+T[2]+T[3],f=function(x){return x.toLocaleString("de-DE");};
   $("sum").innerHTML="<b>"+f(N-T[0])+"</b> von "+f(N)+" Karten eingeschätzt: "+f(T[3])+" sicher, "+f(T[2])+" teilweise, "+f(T[1])+" noch nicht.";
   var L=gapList(),m=0,x="";
-  L.forEach(function(e){if(m>=60)return;x+="<h3>"+esc((e.g.c||e.g.t)+" · "+e.d.t)+"</h3><ul>"+e.q.slice(0,60-m).map(function(q){m++;return '<li><button type="button" data-q="'+q[0]+"|"+q[1]+'"><i class="m'+rate(q[0],q[1])+'"></i><span'+(e.d.l==="de"?"":' lang="en"')+">"+esc(e.d.k==="w"?txt(e.d,q[1]):line(e.d,q[1]))+"</span></button></li>";}).join("")+"</ul>";});
+  L.forEach(function(e){if(m>=60)return;x+="<h3>"+esc((e.g.c||e.g.t)+" · "+e.d.t)+"</h3><ul>"+e.q.slice(0,60-m).map(function(q){m++;return '<li><button type="button" data-q="'+q[0]+"|"+q[1]+'"><i class="m'+rate(q[0],q[1])+'"></i><span'+(e.d.l==="de"?"":' lang="en"')+">"+cd(e.d.k==="w"?txt(e.d,q[1]):line(e.d,q[1]))+"</span></button></li>";}).join("")+"</ul>";});
   var n=T[1]+T[2];$("gaps").innerHTML=x;$("gapGo").disabled=$("gapCp").disabled=!n;
   $("gapT").textContent=n?(n>60?"Die ersten 60 von "+f(n)+" Lücken. ":"")+"Rot heißt noch nicht, Gelb heißt teilweise. Tippe auf einen Eintrag, um die Karte zu öffnen.":"Hier sammeln sich alle Karten, die du mit „Noch nicht“ oder „Teilweise“ markierst. So siehst du, was du als Nächstes lernen kannst.";
 }

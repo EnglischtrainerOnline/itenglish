@@ -4,6 +4,7 @@
 "use strict";
 var B=document.getElementById("fr"),N=10,DATA=null,run=0;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function cd(x){return esc(x).replace(/`([^`]+)`/g,"<code>$1</code>");}
 function nl(x){return esc(x).replace(/\n/g,"<br>");}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
 function item(q){return '<li><p class="q" lang="en">'+nl(q[0])+'</p><ul class="op" lang="en">'+q[1].map(function(o,i){return "<li><b>"+"ABCDEF"[i]+"</b> "+esc(o)+"</li>";}).join("")+'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>'+"ABCDEF"[q[2]]+"</b> "+esc(q[1][q[2]])+(q[3]?"<br><span>"+esc(q[3])+"</span>":"")+"</p></details></li>";}
@@ -27,13 +28,13 @@ function show(){
         qs=x.p.map(function(p){var a=/^([eh]?)(\d+)\.(\d+)$/.exec(p);return conv(T[P[a[1]]+a[2]][+a[3]]);}).concat(x.n);
         task="<p>"+esc(x.t[0])+'</p><details><summary>Musterantwort zeigen</summary><p lang="en">'+esc(x.t[1])+"</p></details>";}
       var one=/^know /.test(t)?"I "+t+".":"I can "+t+".";
-      B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+esc(t):esc(one))+'</p><p class="hint">'+esc(g.c+" · "+d.t)+" · "+qs.length+' Fragen. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p><ol class="qs"></ol><p><button type="button" class="btn key" id="frM"></button></p><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
+      B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+cd(t):cd(one))+'</p><p class="hint">'+esc(g.c+" · "+d.t)+" · "+qs.length+' Fragen. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p><ol class="qs"></ol><p><button type="button" class="btn key" id="frM"></button></p><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
       var ol=B.querySelector(".qs"),more=document.getElementById("frM"),n=0;
       function add(f){var from=n;n=Math.min(qs.length,n+N);ol.insertAdjacentHTML("beforeend",qs.slice(from,n).map(item).join(""));
         more.parentNode.hidden=n>=qs.length;more.textContent="Weitere "+Math.min(N,qs.length-n)+" Fragen ("+n+" von "+qs.length+")";
         if(f){var x=ol.children[from].querySelector(".q");x.tabIndex=-1;x.focus();}}
       more.onclick=function(){add(1);};add();
-      document.title=(S?t:one)+" | Fragen zum Lernziel";
+      document.title=(S?t:one).replace(/`/g,"")+" | Fragen zum Lernziel";
     });
   }).catch(function(e){if(me===run)fail(e?"Die Fragen konnten nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.":"Zu dieser Karte gibt es noch keine Fragen.");});
 }
