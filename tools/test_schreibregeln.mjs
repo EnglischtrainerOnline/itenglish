@@ -20,6 +20,7 @@ The meeting is at 14 o'clock.|The meeting is at 2 p.m.
 I think, that the CPU has 3,5 GHz.|I think that the CPU has 3.5 GHz.
 Each users has a password.|Each user has a password.
 I have restarted it yesterday, but the printer dont work.|I restarted it yesterday, but the printer doesn't work.
+We were not able to fixing it.|We were not able to fix it.
 She is administrator.|She is an administrator.
 I have worked here since 2020. She has used it for two years.|I have worked here since 2020. She has used it for two years.`;
 T.split("\n").forEach(l=>{ const [a,b]=l.split("|"),c=fix(a,{l:"B1",f:"ticket"}); if(c!==b) say(`${a}\n   erwartet: ${b}\n   bekommen: ${c}`); });
