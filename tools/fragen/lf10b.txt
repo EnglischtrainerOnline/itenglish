@@ -189,7 +189,7 @@ N Which software can be a web server and a reverse proxy?|nginx|PostgreSQL|Outlo
 N Why do the internal web servers have no public address?|Attackers cannot reach them directly.|They work only on weekends.|Public addresses are much too long.|The users like it better.|Only the proxy is visible.
 A Erkläre einem Kunden, was ein Webserver und ein Reverse Proxy tun.|A web server stores your website and sends the pages to the browser. A reverse proxy stands in front of it. All visitors talk to the proxy, and it forwards the requests to the right web server. It also handles the encryption. So your web servers are not directly visible on the internet.
 @lf10b.6~0
-P 16.2 16.15 16.13 16.22 16.12 16.16 16.17 16.34 16.0 16.40 16.19 16.14 16.1 16.4
+P 16.2 16.0 5.35 16.3 16.4 16.1 16.30 16.40 16.45 16.34 16.22 e10.45 16.20 e10.49
 N What does a container not have, but a virtual machine has?|its own kernel|its own files|its own processes|its own network address|Containers use the kernel of the host.
 N Which one usually starts in a second?|a container|a virtual machine|a physical server|a RAID rebuild|It does not start a complete operating system.
 N You need a Windows desktop and a Linux server on one host. What do you use?|two virtual machines|two containers from one image|one container with two names|a shared folder|They need different kernels.
@@ -198,7 +198,7 @@ N Why can you run more containers than VMs on the same host?|They need less memo
 N A host has a problem in its kernel. What can be affected?|all the containers on it|only the first container|only stopped containers|none of the containers|They all share this kernel.
 A Erkläre einer Kollegin den Unterschied zwischen Container und virtueller Maschine.|A virtual machine has its own complete operating system. It is well isolated, but it needs several gigabytes. A container has only the application and its libraries. It shares the kernel of the host. So it is small and starts in a second. For a small web app, a container is a good choice.
 @lf10b.6~1
-P 16.14 16.18 16.28 16.13 16.12 16.39 16.11 16.24 16.47 16.41 16.1 16.4 16.20 16.27
+P 16.12 16.13 16.15 16.17 16.16 16.18 16.19 16.24 16.14 16.11 16.39 16.47 16.28 16.41
 N You typed docker ps, but your container is not in the list. What can be the reason?|It has stopped.|It is too large.|It has a name.|It runs in the background.|docker ps -a also shows stopped containers.
 N What does -d mean in docker run -d nginx?|run in the background|delete after the start|download only|show debug messages|d stands for "detached".
 N What does this command do? docker stop web|It stops the container "web".|It deletes the image "web".|It blocks the website for users.|It lists all web containers.|The container can be started again.
