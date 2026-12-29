@@ -41,16 +41,16 @@ function list(t,ok){
   return l.sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }).map(function(x){ return x[2]; });
 }
 function next(t){ var o=data(t), d=today(), m=Infinity, n=0; Object.keys(o).forEach(function(k){ var y=day(+o[k]||0); if(!+o[k]||y<=d) return; if(y<m){ m=y; n=1; } else if(y===m&&m!==Infinity) n++; }); return m===Infinity?null:{in:m-d,n:n}; }
-/* Prüfungstrainer und Fachgespräch führen ihre Termine selbst (gleiche Zahl, eigene Schlüssel) */
+/* Prüfungstrainer, Englischtexte und Fachgespräch führen ihre Termine selbst (gleiche Zahl, eigene Schlüssel) */
 function exam(){
   var p=raw("pxProg1"), d=today(), n=0; if(!p||!p.q) return 0;
   Object.keys(p.q).forEach(function(t){ var q=p.q[t], z=(p.d||{})[t]||{}; if(!q||typeof q!=="object") return; Object.keys(q).forEach(function(k){ var a=q[k], x=+z[k]||0; if(!Array.isArray(a)) return; if(x?day(x)<=d:(a[0]+a[1]>0&&a[0]<=a[1])) n++; }); });
   return n;
 }
-function talk(){ var p=raw("pxTalk1"), d=today(), n=0; (function w(o){ if(!o||typeof o!=="object") return; Object.keys(o).forEach(function(k){ var x=o[k]; if(typeof x==="number"){ if(x>1e5&&day(x)<=d) n++; } else w(x); }); })(p); return n; }
+function own(k){ var p=raw(k), d=today(), n=0; (function w(o){ if(!o||typeof o!=="object") return; Object.keys(o).forEach(function(k){ var x=o[k]; if(typeof x==="number"){ if(x>1e5&&day(x)<=d) n++; } else w(x); }); })(p); return n; }
 function all(){
   var l=Object.keys(TOOLS).map(function(t){ var T=TOOLS[t]; return {id:t,n:T.n,one:T.one,many:T.many,u:T.u,due:list(t).length}; });
-  l.push({id:"px",n:"Prüfungstrainer",one:"Frage",many:"Fragen",u:"gateway/#pruefung?tab=fragen",due:exam()},{id:"fg",n:"Fachgespräch",one:"Frage",many:"Fragen",u:"gateway/#pruefung?tab=muendlich",due:talk()});
+  l.push({id:"px",n:"Prüfungstrainer",one:"Frage",many:"Fragen",u:"gateway/#pruefung?tab=fragen",due:exam()},{id:"et",n:"Englischtexte",one:"Text",many:"Texte",u:"gateway/#pruefung?tab=englischtexte",due:own("pxText1")},{id:"fg",n:"Fachgespräch",one:"Frage",many:"Fragen",u:"gateway/#pruefung?tab=muendlich",due:own("pxTalk1")});
   return l.filter(function(x){ return x.due>0; });
 }
 var css=0;

@@ -84,7 +84,7 @@ function create(api){
   /* ---------- Antworten prüfen ---------- */
   /* 1.234,50 und 1,234.50 sind beide richtig; bei „1.234“ gelten beide Lesarten */
   function numbers(s){
-    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|hours?|Stunden?|weeks?|Wochen?|sprints?|contracts?|Verträge|boxes|Kartons?|lamps?|Lampen|months?|Monate?|times?|Mal|Watt|W|VA|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
+    s=String(s==null?"":s).trim().replace(/[\s\u00a0\u202f'’]/g,"").replace(/^(€|EUR)/i,"").replace(/(€|EUR|kWh|[MGT]bit\/s|[MGT]bit|MB|GB|TB|%|days?|Tagen?|Tage|pixels?|photos?|Fotos?|hours?|Stunden?|h|weeks?|Wochen?|sprints?|contracts?|Verträge|boxes|Kartons?|lamps?|Lampen|months?|Monate?|times?|Mal|Watt|W|VA|min\.?|minutes?|Minuten?|bits?)$/i,"").replace(/,-+$/,"");
     if(!/^[-+]?\d[\d.,]*$/.test(s)) return [];
     var d=s.lastIndexOf("."), c=s.lastIndexOf(","), out=[];
     if(d>=0&&c>=0){ var dec=d>c?".":",", th=d>c?",":"."; if(s.split(dec).length>2) return []; out.push(parseFloat(s.split(th).join("").replace(dec,"."))); }

@@ -66,6 +66,18 @@ def build(load, read):
         + sec("Mehr als Multiple Choice", "<p>Zum Prüfungstrainer gehören auch ganze Fälle mit offenen Aufgaben und ein Training für die mündliche Prüfung.</p>"),
         ["fallpruefung", "muendliche-pruefung", "praxislabor"])
 
+    # ---------- Englischtexte ----------
+    ET = load("gateway/englischtexte.json")["list"]; t = ET[2]
+    add("englischtexte", "Englischtexte", "pruefung?tab=englischtexte", "Englischer Text in der IHK-Prüfung: Übungen für Fachinformatiker",
+        f"{len(ET)} kurze englische Fachtexte mit deutschen Fragen, Punkten, Musterlösung und Wortschatz. Zum Üben für AP1 und AP2 der IT-Berufe.",
+        "Englische Fachtexte lesen und auf Deutsch beantworten, wie in der Prüfung",
+        sec("Was du hier übst", "<p>In vielen schriftlichen Prüfungen der IT-Berufe steht ein kurzer englischer Text, zum Beispiel aus einer Anleitung. Die Fragen sind auf Deutsch, und du antwortest auf Deutsch. Die Texte hier sind selbst geschrieben und keine offiziellen IHK-Aufgaben.</p>")
+        + steps(["Text lesen und die Fragen in eigenen Worten beantworten.", "Antworten mit der Musterlösung vergleichen und Punkte vergeben. Die passenden Textstellen sind markiert.", "Wortschatz ansehen. Schwierige Texte kommen am nächsten Tag noch einmal dran."])
+        + sec("Beispiel: "+t["title"]+" ("+t["exam"]+")", f'<p>{e(t["scene"])}</p>'+"".join(f'<p lang="en">{e(p)}</p>' for p in t["text"])+'<ol class="qs">'+"".join(f'<li><p class="q">{e(q["q"])} ({q["p"]} Punkte)</p><details><summary>Lösung zeigen</summary><p>{nl(q["sol"][1])}</p></details></li>' for q in t["q"])+'</ol>')
+        + sec("Wortschatz aus diesem Text", voc(t["terms"]))
+        + sec("Alle Texte", table(["Text", "Prüfung", "Thema", "Punkte"], [(x["title"], x["exam"], x["topic"], x["p"]) for x in ET], (0,))),
+        ["pruefungstrainer", "fallpruefung", "it-vokabeln"])
+
     # ---------- Fallprüfung ----------
     w = load("gateway/faelle/"+next((c.get("file") or c["id"]) for c in C if c["id"] == "wiso-start")+".json"); it = next(i for t in w["tasks"] for i in t["items"] if i["type"] == "text")
     add("fallpruefung", "Fallprüfung", "pruefung?tab=fall", "IHK-Übungsaufgaben mit Lösungen: ganze Fälle für AP1, AP2 und WiSo",

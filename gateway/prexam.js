@@ -4,7 +4,7 @@
    Fragen: dieselben Dateien wie der Tests (qindex.json + q-<Lernfeld>.json, je Thema bis zu 50 Fragen {q,o,a,e}).
    Wird eine Zusatzfrage an ihrer Stelle ersetzt: version der Datei erhöhen und bei der Frage "rev":<version> eintragen, dann vergisst der Trainer alte Ergebnisse dazu einmal (P.xv, xv in pxRun1).
    Zusätzliche Prüfungsfragen: exam-pool.json, Form {"version":1,"sets":[{"id":"ap1-2025","name":"…","profiles":["ap1"],"q":[{"q":"…","o":["…","…","…","…"],"a":0,"e":"…"}]}]}.
-   Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden. Ebenso die Projektpräsentation (vortrag.js) und das Fachgespräch (fachgespraech.js).
+   Fallprüfung (offene Aufgaben mit Selbstbewertung): fallpruefung.js, hier nur eingebunden. Ebenso die Englischtexte (englischtext.js), die Projektpräsentation (vortrag.js) und das Fachgespräch (fachgespraech.js).
    Drei Wege: Prüfungssimulation (Zeitlimit, Auswertung mit IHK-Notenschlüssel; S.strict=1: Rückmeldung erst am Ende), Training (sofortige Rückmeldung), Fehlertraining.
    Speicher: pxProg1 (Stand je Frage [richtig, falsch], letzte Prüfungen, gemeldete Fragen, d = Wiederholungstermine), pxRun1 (offene Prüfung), pxSet1 (Auswahl). */
 var ROOT_ID="xExam", ROUTE="pruefung", SET_KEY="pxSet1", PROG_KEY="pxProg1", RUN_KEY="pxRun1";
@@ -21,8 +21,8 @@ var LENS=[[20,30],[40,60],[60,90]];           /* Fragen, Minuten */
 var GRADES=[[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
 var MAX_EXAM=12, MAX_TRAIN=6, MAX_WEAK=10;   /* so viele Lernfeld-Dateien werden pro Runde höchstens geladen */
 var S={v:2,prof:"all",own:[],scope:"core",len:40,strict:0,tn:10,lf:"",top:"",tab:"q"};
-/* Startseite in drei Registern. Direkt aufrufen: #pruefung?tab=fragen, ?tab=fall, ?tab=muendlich. tab = Schlüssel in pxSet1 */
-var TABS=[["q","Fragen","fragen"],["case","Fallprüfung","fall"],["oral","Mündliche Prüfung","muendlich"]];
+/* Startseite in vier Registern. Direkt aufrufen: #pruefung?tab=fragen, ?tab=englischtexte, ?tab=fall, ?tab=muendlich. tab = Schlüssel in pxSet1 */
+var TABS=[["q","Fragen","fragen"],["text","Englischtexte","englischtexte"],["case","Fallprüfung","fall"],["oral","Mündliche Prüfung","muendlich"]];
 var P={v:1,q:{},d:{},ex:[],fl:[],n:0};
 var GAPS=[0,1,3,7,21], DUE_N=20;         /* Abstand in Tagen je Stufe 1 bis 4 (Stufe 5 = fertig); Fragen pro Wiederholungsrunde */
 var IDX=null, LFS=[], LF={}, CACHE={}, PEND={}, EXTRA=[], XV=0;
@@ -313,7 +313,7 @@ var CSS=""
 +X+".px-load{padding:40px 10px;text-align:center;color:var(--muted)}"
 +X+".px-notes p{font-size:14.5px}"
 +X+".px-notes li{margin:4px 0;font-size:14.5px;color:var(--muted)}"+X+".px-notes li b{color:var(--text)}"
-+"@media (max-width:560px){"+X+".px-tabs{gap:4px}"+X+".px-tabs button{font-size:15.5px;padding:8px 4px}}"
++"@media (max-width:560px){"+X+".px-tabs{gap:4px;grid-auto-flow:row;grid-template-columns:1fr 1fr}"+X+".px-tabs button{font-size:15.5px;padding:8px 4px}}"
 +"@media (max-width:820px){"+X+".px-modes{grid-template-columns:1fr}"+X+".px-res{grid-template-columns:1fr}}"
 +"@media (max-width:640px){"+X+".px-opts{grid-template-columns:1fr}"+X+".px-stage{padding:14px 12px}"+X+".px-arena.px-full{padding:54px 8px 10px}"+X+".px-n{width:34px;height:34px}"+X+".px-ex{grid-template-columns:auto minmax(0,1fr) auto}"+X+".px-ex span:nth-child(4n+3){display:none}}";
 
@@ -357,11 +357,11 @@ function tabNote(id,run){ if(id==="q"){ var n=dueList().list.length; return run?
 function tabsHtml(run){ return '<div class="px-tabs" role="tablist" aria-label="Was möchtest du üben?">'+TABS.filter(function(t){ return t[0]==="q"||CX; }).map(function(t){ var on=S.tab===t[0], n=tabNote(t[0],run);
   return '<button type="button" role="tab" id="pxT-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+on+'" aria-controls="pxP-'+t[0]+'" tabindex="'+(on?0:-1)+'">'+t[1]+(n?'<small>'+esc(n)+'</small>':'')+'</button>'; }).join("")+'</div>'; }
 function panel(id,h){ return '<div class="px-panel" role="tabpanel" id="pxP-'+id+'" aria-labelledby="pxT-'+id+'"'+(S.tab===id?"":" hidden")+'>'+h+'</div>'; }
-/* wechselt nur die Anzeige: Alle drei Bereiche bleiben im Dokument, nichts wird neu geladen */
+/* wechselt nur die Anzeige: Alle Bereiche bleiben im Dokument, nichts wird neu geladen */
 function setTab(id,focus){ if(!el.stage.querySelector("#pxT-"+id)) return; S.tab=id; saveSet();
   el.stage.querySelectorAll("[data-tab]").forEach(function(b){ var on=b.getAttribute("data-tab")===id; b.setAttribute("aria-selected",on?"true":"false"); b.tabIndex=on?0:-1; if(on&&focus) b.focus({preventScroll:true}); });
   el.stage.querySelectorAll(".px-panel").forEach(function(p){ p.hidden=p.id!=="pxP-"+id; }); roomStart(); }
-function roomStart(){ if(S.tab==="case"){ room("start",{name:"Fallprüfung",lines:["Offene Aufgaben mit Punkteplan","","Bearbeitungszeit","60 bis 90 Minuten"]}); return; } if(S.tab==="oral"){ room("start",{name:"Mündliche Prüfung",lines:["Präsentation","höchstens 15 Min.","Mit Fachgespräch","höchstens 30 Min."]}); return; } var l=LENS.filter(function(x){ return x[0]===S.len; })[0]||LENS[1]; room("start",{name:prof(S.prof).short,n:l[0],min:l[1]}); }
+function roomStart(){ if(S.tab==="text"){ room("start",{name:"Englischtexte",lines:["Text auf Englisch","Antworten auf Deutsch","","Etwa 10 Minuten pro Text"]}); return; } if(S.tab==="case"){ room("start",{name:"Fallprüfung",lines:["Offene Aufgaben mit Punkteplan","","Bearbeitungszeit","60 bis 90 Minuten"]}); return; } if(S.tab==="oral"){ room("start",{name:"Mündliche Prüfung",lines:["Präsentation","höchstens 15 Min.","Mit Fachgespräch","höchstens 30 Min."]}); return; } var l=LENS.filter(function(x){ return x[0]===S.len; })[0]||LENS[1]; room("start",{name:prof(S.prof).short,n:l[0],min:l[1]}); }
 function paintStart(){
   stopClock(); R=null; el.arena.classList.remove("px-train");
   var inf=selInfo(), run=runInfo(), weak=weakCount(inf.lfs), none=!profLfs().length;
@@ -389,7 +389,7 @@ function paintStart(){
    +  '<button type="button" class="px-btn" data-act="sofa"'+(none?" disabled":"")+' title="'+esc(window.GWSofa?window.GWSofa.tip:"")+'">🛋 Sofa-Modus</button>'
    +  '<button type="button" class="px-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"⛶ Vollbild")+'</button></div>'
    +'</div>';
-  el.stage.innerHTML=tabsHtml(run)+panel("q",h)+(CX?panel("case",'<div class="px-modes">'+boxes("case")+'</div>')+panel("oral",'<p class="px-info">Der mündliche Teil der AP2: Zuerst hältst du deinen Vortrag, danach beantwortest du Fragen dazu. Beides kannst du hier mit demselben Projekt üben.</p><div class="px-modes">'+boxes("oral")+'</div>'):"");
+  el.stage.innerHTML=tabsHtml(run)+panel("q",h)+(CX?panel("text",'<div class="px-modes">'+boxes("text")+'</div>')+panel("case",'<div class="px-modes">'+boxes("case")+'</div>')+panel("oral",'<p class="px-info">Der mündliche Teil der AP2: Zuerst hältst du deinen Vortrag, danach beantwortest du Fragen dazu. Beides kannst du hier mit demselben Projekt üben.</p><div class="px-modes">'+boxes("oral")+'</div>'):"");
   el.lfFs.innerHTML=lfOptions(); el.topFs.innerHTML=topOptions(); el.topFs.disabled=!S.lf;
   paintIbox(); paintReady();
 }
@@ -737,6 +737,7 @@ function build(){
   +'<p class="disc"><b>Info:</b> Alle Fragen sind originale Übungsfragen im IHK-Stil auf Englisch (Niveau A2–B1), keine offiziellen IHK-Prüfungsfragen. Die echten schriftlichen IHK-Prüfungen sind auf Deutsch und bestehen überwiegend aus offenen Aufgaben. Der Prüfungstrainer festigt dein Fachwissen, dein Fachenglisch und deine Routine unter Zeitdruck.</p>'
   +'<ul><li><b>Note:</b> Die Auswertung nutzt den IHK-Notenschlüssel mit 100 Punkten: ab 92 sehr gut, ab 81 gut, ab 67 befriedigend, ab 50 ausreichend, ab 30 mangelhaft, darunter ungenügend. Bestanden ist ab 50 Punkten.</li>'
   +'<li><b>Fallprüfung:</b> Ein zusammenhängender Fall mit offenen Aufgaben, 60 oder 90 Minuten und 100 Punkten. Du kannst zwischen mehreren Fällen wählen, und dein Stand bleibt für jeden Fall gespeichert. Die AP2-Fälle üben beide Prüfungsbereiche in einem Fall. FISI: IT-Systeme (Aufgaben 1 und 2) und Netzwerke (Aufgaben 3 und 4). FIAE: Softwareprodukt planen (Aufgaben 1 und 2) und Algorithmen (Aufgabe 3), dazu Tests und Kundenkontakt (Aufgabe 4). In der echten Prüfung sind das zwei Teile mit je 90 Minuten. ITSM: Aufgaben aus „Einführen einer IT-Systemlösung“ und „Kaufmännische Unterstützungsprozesse“, in der echten Prüfung ebenfalls zwei Teile mit je 90 Minuten. Büromanagement: „Kundenbeziehungsprozesse“, in der echten Prüfung 150 Minuten. WiSo dauert 60 Minuten wie in der echten Prüfung; dort gibt es aber meist nur Aufgaben zum Ankreuzen. Texte bewertest du selbst mit Musterlösung und Punkteplan, Rechen- und Auswahlaufgaben prüft der Trainer. Die Note ist deshalb ein Richtwert. Jede Aufgabe gibt es auch einzeln, ohne Zeitlimit und mit Tipps. Bei deinen Texten kannst du das Englisch nach der Abgabe bei Duck.ai prüfen lassen.</li>'
+  +'<li><b>Englischtexte:</b> In vielen schriftlichen IHK-Prüfungen steht ein kurzer englischer Text, zu dem du Fragen auf Deutsch beantwortest. Oft gibt es dafür etwa 4 bis 9 Punkte. Die Texte hier sind selbst geschrieben, keine offiziellen Prüfungstexte. Deine Antworten vergleichst du mit der Musterlösung und vergibst die Punkte selbst. Ab 80 % kommt der Text nach 3, 7 und 21 Tagen wieder, darunter am nächsten Tag.</li>'
   +'<li><b>Projektpräsentation:</b> Übung für den Vortrag in der AP2, höchstens 15 Minuten. Die acht Teile und ihre Zeiten sind ein Vorschlag, keine Vorgabe der IHK. Welche Medien und Unterlagen du brauchst, steht im Merkblatt deiner IHK. Deine Stichworte bleiben in diesem Browser. Sie sind nicht im Übertragungscode und werden über „Stichworte löschen“ entfernt.</li>'
   +'<li><b>Fachgespräch:</b> Übung für den mündlichen Teil der AP2. Dort stellst du dein Projekt vor (höchstens 15 Minuten) und beantwortest danach Fragen dazu. Zusammen dauert das höchstens 30 Minuten. In der echten Prüfung sprichst du in der Regel Deutsch. Hier übst du auf Englisch, die deutsche Fassung kannst du einblenden. Die Projekte und Fragen sind erfunden und keine offiziellen Prüfungsfragen. Ob deine Antwort vollständig war, schätzt du selbst ein, eine Note gibt es nicht. Nicht vollständig beantwortete Fragen kommen am nächsten Tag wieder, die anderen nach 3, 7 und 21 Tagen.</li>'
   +'<li><b>Zeit:</b> Pro Frage stehen 90 Sekunden zur Verfügung. Die lange Variante dauert 90 Minuten, so lange wie eine schriftliche IHK-Prüfung in den IT-Berufen.</li>'
@@ -744,16 +745,16 @@ function build(){
   +'<li><b>Heute fällig:</b> Beantwortete Fragen kommen in wachsenden Abständen wieder. Nach einem Fehler schon am nächsten Tag, danach nach 3, 7 und 21 Tagen, wenn du richtig antwortest. Das gilt für alle Fragen aus Training und Prüfungssimulation.</li>'
   +'<li><b>Alle Lernfelder:</b> Jede Übungsart gibt es für alle Lernfelder im Themenpool: gemeinsam (Auswahl „Alle Lernfelder im Themenpool“), als Prüfungsprofil oder einzeln.</li>'
   +'<li><b>Mehr üben:</b> Einzelne Themen als Test oder Arbeitsblatt findest du unter <a href="#tests">Tests</a>, Fachbegriffe im <a href="#lexicon">Vokabeltrainer</a>.</li></ul>'
-  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-28">28. Dezember 2026</time></b></p></div>';
+  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-29">29. Dezember 2026</time></b></p></div>';
   el.arena=root.querySelector("#pxArena"); el.stage=root.querySelector("#pxStage"); el.ready=root.querySelector("#pxReady"); el.lfFs=root.querySelector("#pxLfFs"); el.ibox=root.querySelector("#pxIbox"); el.topFs=root.querySelector("#pxTopFs");
   el.arena.addEventListener("click",onClick); el.stage.addEventListener("toggle",onToggle,true); el.arena.addEventListener("change",onChange); el.ready.addEventListener("click",onReadyClick);
   if(window.GWExamRoom) try{ window.GWExamRoom.build(el.arena,el.stage); }catch(e){}
   document.addEventListener("keydown",onKey);
-  /* Bausteine der Startseite: Fallprüfung (fallpruefung.js), Projektpräsentation (vortrag.js) und Fachgespräch (fachgespraech.js). CX spricht alle an; fehlt einer, laufen die anderen weiter. */
+  /* Bausteine der Startseite: Englischtexte (englischtext.js), Fallprüfung (fallpruefung.js), Projektpräsentation (vortrag.js) und Fachgespräch (fachgespraech.js). CX spricht alle an; fehlt einer, laufen die anderen weiter. */
   var API={stage:el.stage,esc:esc,mmss:mmss,grade:grade,room:room,fullBtn:fullBtn,toTop:toTop,onPage:onPage,loading:loadingView,fail:failView,home:function(){ LAST=null; paintStart(); toTop(); },
     /* gleiche Zeit = dieselbe Prüfung, neu bewertet: Eintrag ersetzen */
     result:function(ts,name,n,ok,used){ P.ex=P.ex.filter(function(x){ return x[0]!==ts; }); P.ex.push([ts,name,n,ok,used]); P.ex.sort(function(x,y){ return x[0]-y[0]; }); if(P.ex.length>30) P.ex=P.ex.slice(-30); saveProg(); paintReady(); }};
-  var XS=[[window.GWCase,"case"],[window.GWVortrag,"oral"],[window.GWTalk,"oral"]].map(function(m){ try{ var x=m[0]?m[0].create(API):null; if(x) x.tab=m[1]; return x; }catch(e){ return null; } }).filter(Boolean);
+  var XS=[[window.GWExamText,"text"],[window.GWCase,"case"],[window.GWVortrag,"oral"],[window.GWTalk,"oral"]].map(function(m){ try{ var x=m[0]?m[0].create(API):null; if(x) x.tab=m[1]; return x; }catch(e){ return null; } }).filter(Boolean);
   if(XS.length){
     CX={html:function(tab){ return XS.map(function(x){ return x.tab===tab?x.html():""; }).join(""); },note:function(tab){ return XS.map(function(x){ return x.tab===tab&&x.note?x.note():""; }).filter(Boolean).join(", "); },on:function(){ return XS.some(function(x){ return x.on(); }); },
       leave:function(){ XS.forEach(function(x){ x.leave(); }); },save:function(){ XS.forEach(function(x){ x.save(); }); },
