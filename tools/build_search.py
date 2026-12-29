@@ -65,6 +65,7 @@ Videospiele|gateway/#gaming|KI-Prompts zu Spielen|games ki ai gaming-prompts
 Computergeschichte|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte computergeschichte-prompts
 Quizshows|gateway/#quizzone|Alle Quizspiele|quiz game show quiz zone
 Spielhalle|tech-arcade/|Lernspiele mit IT-Vokabeln|games spiele game zone tech arcade
+Rangliste|tech-arcade/#rangliste|Die Besten der Woche in der Ehrenhalle|ranking leaderboard ehrenhalle punkte highscore wochensieger
 IT-Karten|tech-term-cards/|Kartenspiel mit IT-Vokabeln für 2 bis 8 Personen|spiel game cards karten uno memory multiplayer online tech term cards
 Stapelspeicher|tech-arcade/#stapel|Fallende Blöcke stapeln und IT-Begriffe lösen|spiel game tetris blocks blöcke abkürzungen acronyms
 IT-Labyrinth|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth tech term maze
