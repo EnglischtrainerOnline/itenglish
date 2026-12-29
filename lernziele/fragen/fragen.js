@@ -1,5 +1,5 @@
 /* Fragen zu einer Lernziel-Karte. Adresse: lernziele/fragen/#lf1.1~0 = Stapel lf1.1, Karte 0.
-   Themenkarten (Stapel .k .e .h): alle Fragen des Themas aus gateway/q-*.json. Andere Karten: lernziele/fragen/<bereich>.json (gebaut von tools/build_fragen.py). */
+   Themenkarten (Stapel .k .e .h): alle Fragen des Themas aus gateway/q-*.json. Andere Karten: lernziele/fragen/<bereich>.json, Grammatik: je Stapel, z. B. gr.t.json (gebaut von tools/build_fragen.py). */
 (function(){
 "use strict";
 var B=document.getElementById("fr"),N=10,DATA=null,run=0;
@@ -17,7 +17,7 @@ function show(){
   (DATA?Promise.resolve(DATA):get("lernziele/lernziele.json")).then(function(D){
     DATA=D;var g=D.groups.find(function(g){return g.id===m[1];}),d=g&&g.d.find(function(d){return d.id===id;}),c=d&&d.cards[i];
     if(!c)throw 0;
-    return Promise.all([get("gateway/q-"+g.c+".json"),S?null:get("lernziele/fragen/"+g.id+".json")]).then(function(r){
+    return Promise.all([g.c?get("gateway/q-"+g.c+".json"):{topics:[]},S?null:get("lernziele/fragen/"+(g.c?g.id:id)+".json")]).then(function(r){
       if(me!==run)return;
       var T={},qs,task="",t=typeof c==="string"?c:c[0],back="lernziele/#"+id.replace(".","-")+"~"+i;
       r[0].topics.forEach(function(x){T[x.s+x.n]=x.q;});
@@ -28,7 +28,7 @@ function show(){
         qs=x.p.map(function(p){var a=/^([eh]?)(\d+)\.(\d+)$/.exec(p);return conv(T[P[a[1]]+a[2]][+a[3]]);}).concat(x.n);
         task="<p>"+esc(x.t[0])+'</p><details><summary>Musterantwort zeigen</summary><p lang="en">'+esc(x.t[1])+"</p></details>";}
       var one=/^know /.test(t)?"I "+t+".":"I can "+t+".";
-      B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+cd(t):cd(one))+'</p><p class="hint">'+esc(g.c+" · "+d.t)+" · "+qs.length+' Fragen. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p><ol class="qs"></ol><p><button type="button" class="btn key" id="frM"></button></p><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
+      B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+cd(t):cd(one))+'</p><p class="hint">'+esc((g.c||g.t)+" · "+d.t)+" · "+qs.length+' Fragen. Eigene Übungsfragen'+(g.c?', keine offiziellen IHK-Prüfungsfragen':'')+'.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p><ol class="qs"></ol><p><button type="button" class="btn key" id="frM"></button></p><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
       var ol=B.querySelector(".qs"),more=document.getElementById("frM"),n=0;
       function add(f){var from=n;n=Math.min(qs.length,n+N);ol.insertAdjacentHTML("beforeend",qs.slice(from,n).map(item).join(""));
         more.parentNode.hidden=n>=qs.length;more.textContent="Weitere "+Math.min(N,qs.length-n)+" Fragen ("+n+" von "+qs.length+")";

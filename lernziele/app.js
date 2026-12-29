@@ -84,7 +84,7 @@ function cd(x){return esc(x).replace(/`([^`]+)`/g,"<code>$1</code>");}
 function mk(x){return esc(x).replace(/\[(.+?)\]/g,"<mark>$1</mark>");}
 function pairs(p){return "<ul>"+p.map(function(x){return '<li><span lang="en">'+esc(x[0])+'</span> <i>= '+esc(x[1])+"</i></li>";}).join("")+"</ul>";}
 /* Knopf „Fragen“: alle Themenkarten (50 Fragen aus ../gateway/q-*.json) und die Bereiche in DATA.fr (tools/fragen/*.txt) */
-function hasQ(d){return d.k==="w"?/^(lf|itsm|bm|zq).*\.[keh]$/.test(d.id):(DATA.fr||[]).indexOf(d.g)>=0;}
+function hasQ(d){return d.k==="w"?/^(lf|itsm|bm|zq).*\.[keh]$/.test(d.id):(DATA.fr||[]).indexOf(d.g)>=0||(DATA.fr||[]).indexOf(d.id)>=0;}
 function back(d,i){
   var b=Object.assign({},d,d.cb?d.cb[i]:null),h="",t=txt(d,i).toLowerCase(),q=b.k==="w"?"Kannst du diese Begriffe erklären?":"Diese Begriffe solltest du kennen";
   if(b.de)h+="<div><h3>Darum geht es</h3><p>"+cd(b.de)+"</p></div>";

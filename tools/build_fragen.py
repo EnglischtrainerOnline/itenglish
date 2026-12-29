@@ -5,8 +5,10 @@ import json, re, sys, pathlib, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CHECK = "--check" in sys.argv
 D = json.loads((ROOT/"lernziele/lernziele.json").read_text(encoding="utf-8")); err = []; out = {}; new = 0
 for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
-    g = next(x for x in D["groups"] if x["id"] == f.stem); cards = {d["id"]: d["cards"] for d in g["d"] if d.get("k") != "w"}
-    Q = {({"core":"","extra":"e","history":"h"}[t["s"]], t["n"]): t["q"] for t in json.loads((ROOT/f"gateway/q-{g['c']}.json").read_text(encoding="utf-8"))["topics"]}
+    # gr.1 = ein Grammatikstapel ohne Quiz: 10 neue Fragen je Karte. lf1 = ganzer Bereich: 20 je Karte
+    sub = "." in f.stem; g = next(x for x in D["groups"] if x["id"] == f.stem.split(".")[0]); W = 10 if sub else 20
+    cards = {d["id"]: d["cards"] for d in g["d"] if (d["id"] == f.stem if sub else d.get("k") != "w")}
+    Q = {} if sub else {({"core":"","extra":"e","history":"h"}[t["s"]], t["n"]): t["q"] for t in json.loads((ROOT/f"gateway/q-{g['c']}.json").read_text(encoding="utf-8"))["topics"]}
     R = {}; cur = None
     for no, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         if not l.strip() or l[0] == "#": continue
@@ -23,7 +25,7 @@ for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
         elif l[:2] == "N ":
             p = [x.strip() for x in l[2:].split("|")]
             if len(p) != 6 or len(set(x.lower() for x in p[1:5])) != 4: bad("Frage braucht 6 Teile und 4 verschiedene Antworten"); continue
-            a = int(hashlib.md5(p[0].encode()).hexdigest(), 16) % 4; o = p[2:5]; o.insert(a, p[1]); cur["n"].append([p[0], o, a, p[5]]); new += 1
+            a = int(hashlib.md5((p[0]+(p[1] if sub else "")).encode()).hexdigest(), 16) % 4; o = p[2:5]; o.insert(a, p[1]); cur["n"].append([p[0], o, a, p[5]]); new += 1
         elif l[:2] == "A ":
             cur["t"] = [x.strip() for x in l[2:].split("|")]
             if len(cur["t"]) != 2: bad("Aufgabe braucht 2 Teile")
@@ -31,7 +33,7 @@ for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
     for d, c in cards.items():
         for i in range(len(c)):
             x = R.get(d, {}).get(str(i))
-            if not x or len(x["p"])+len(x["n"]) != 20 or not x["t"]: err.append(f"{f.stem}: {d}~{i} braucht genau 20 Fragen und eine Aufgabe, hat {len(x['p'])+len(x['n']) if x else 0}")
+            if not x or len(x["p"])+len(x["n"]) != W or not x["t"]: err.append(f"{f.stem}: {d}~{i} braucht genau {W} Fragen und eine Aufgabe, hat {len(x['p'])+len(x['n']) if x else 0}")
     for d, y in R.items():
         for i, x in y.items():
             t = [n[0].lower() for n in x["n"]]
