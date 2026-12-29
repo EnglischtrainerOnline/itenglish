@@ -1,0 +1,334 @@
+# Fragen zu den Lernzielen von LF8. Format: siehe lf1.txt. Gebaut mit: python3 tools/build_fragen.py
+@lf8.0~0
+P 2.35 2.36 2.49 1.6 2.33 4.30 2.34 2.48 2.8 2.3 2.4 2.6 2.29 1.14
+N You open a file and see: name;city;age. What is it probably?|a CSV file|a JSON file|an XML file|a photo|The values are separated by semicolons.
+N You open a file and see: {"name": "Eva", "age": 31}. What is it?|JSON|CSV|XML|PDF|Curly brackets and pairs of name and value are typical.
+N You open a file and see: <name>Eva</name>. What is it?|XML|CSV|JSON|TXT without a structure|XML uses opening and closing tags.
+N You get data from a new source. What do you check first?|what the fields mean and how they are written|how many people know the name of the source|if the file name has fewer than ten letters|which color the website of the source has|You need to understand the structure.
+N Some rows in a CSV file have five values, others have six. What is a likely reason?|A value contains the separator.|The file was opened too often.|The computer has counted wrong.|The city names are too long.|Values with a comma or semicolon need quotation marks.
+N A customer sends his orders as a scanned PDF. Why is this difficult?|A program cannot read the values easily.|A PDF can only be opened by the police.|A scan always contains wrong prices.|A PDF is never allowed for orders.|A picture has no fields.
+A Vergleiche CSV, JSON und XML und nenne einen Einsatz für jedes Format.|CSV is a simple table with one record per line. I use it for a customer list. JSON has names and values in curly brackets, and many web APIs use it. XML uses tags, and it is common for electronic invoices.
+@lf8.0~1
+P 13.38 13.41 14.3 14.21 14.23 17.13 17.30 17.49 19.42 19.49 13.0 13.11 13.18 13.21
+N Two companies want to exchange orders. What must they agree on?|the fields and the format|the color and size of the paper|the size of the office|the names of the pets|Both systems must understand the data.
+N What is an interface between two systems?|a defined way to exchange data|a wall between two offices|a screen saver for two monitors|a contract with two signatures|For example, an API or a shared file.
+N Your model has an order with several items. How do you show the items in JSON?|as a list inside the order|as one very long number|as a second file name|as a comment at the end|JSON uses square brackets for lists.
+N The shop calls it "zip", and the warehouse calls it "postal_code". What do you need?|a mapping|a new warehouse|a longer zip code|a second shop|The mapping links the two field names.
+N Which field does a data model for a customer need in any case?|a unique customer number|a photo of the customer|the favorite color|the shoe size|With it, you can identify the customer.
+N Why do you document an interface?|Other developers can use it without asking you.|The interface will send the data faster.|The customer cannot find any mistakes.|The format can then be changed without any test.|Fields, formats and errors should be described.
+A Beschreib ein einfaches Datenmodell für eine Bestellung und wie du sie an das Lager schickst.|An order has an order number, a date, a customer number and a list of items. Each item has a product number and a quantity. The shop sends the order as JSON to the API of the warehouse. The warehouse answers with a confirmation.
+@lf8.0~2
+P 9.5 12.33 10.37 9.0 9.1 9.2 9.3 9.11 9.29 9.35 9.38 9.43 12.32 12.35
+N Which of these is a data quality problem?|the same customer is stored three times|the file was sent through an encrypted connection|the names are sorted from A to Z|the table has a primary key|These are duplicates.
+N Which of these is a data protection problem?|A list with health data is sent to the whole company.|A product price has two digits after the comma.|A CSV file uses semicolons and not commas.|A server is restarted during the night.|Personal data reaches people who should not see it.
+N Which of these is a data security problem?|A database is open to the internet without a password.|A customer's first name is spelled with one "n".|A report shows the sales of the wrong month.|A date is written with dots and not hyphens.|Anybody could read or change the data.
+N You find wrong prices in the export. Where do you correct them?|in the source system|only in the exported file|in the e-mail to the customer|on the printed list|Otherwise, the error comes back with the next export.
+N A partner needs the postal codes for a statistic. What do you send?|only the postal codes without names|the complete customer table|the names and all the bank accounts|a photo of every customer|Share only what is necessary.
+N What do you do before you send personal data?|check the permission and encrypt the file|change the file name to "secret"|send a test with real data to everybody|print it and scan it again|You need a legal basis and a secure way.
+A Erkläre, worauf du bei einem Datenexport für einen Partner achtest.|First, I check the quality: Are there duplicates or empty fields? Then I check if we are allowed to share the data. I export only the fields that the partner needs. Finally, I encrypt the file and send it over a secure connection.
+@lf8.0~3
+P 5.28 1.0 1.35 2.37 1.5 5.22 1.1 1.3 1.10 1.11 1.15 1.17 1.25 1.26
+N How do you explain a data format to a beginner?|It is the way in which data is written down.|It is the place where a computer is standing.|It is the price that you pay for some data.|It is the person who has typed in the data.|For example, CSV or JSON.
+N Which source is more reliable for an exchange rate?|the website of the central bank|a comment on a video|a message from an unknown person|a newspaper from last year|It is official and up to date.
+N Which sentence is about the reliability of a source?|The data is checked every day by the statistics office.|The data is in a blue table with twelve columns.|The data can be downloaded as a CSV file for free.|The data has about four thousand rows and is quite small.|Regular checks build trust.
+N The data on a website has no date. Why is this a problem?|You do not know if it is still correct.|You cannot copy it to your own computer.|You must pay more for old data.|You have to add a date by hand.|Old data can lead to wrong decisions.
+N Which sentence compares two formats?|JSON is shorter than XML.|JSON was sent to me today.|JSON is in the same folder.|JSON has four letters.|"Shorter than" makes a comparison.
+N Two sources show different numbers of inhabitants for the same city. What do you do?|check the date and the method of both|take the number that looks nicer to you|add both numbers together|choose the one with more colors|The numbers may be from different years.
+A Beschreib eine Datenquelle, die du für zuverlässig hältst, und erkläre warum.|I think that the website of the statistics office is a reliable source. It is official, and it shows the date of each table. The method is explained, too. The data can be downloaded as CSV, so it is easy to use.
+@lf8.0~4
+P 12.36 10.33 11.12 11.31 8.28 11.21 11.40 10.24 11.30 8.5 12.14 12.42 8.25 11.15
+N A colleague asks: "Can you send me all customer data, just in case?" What do you answer?|What do you need it for? I can send only those fields.|Of course, I will send you everything in one e-mail.|No, and please never ask me anything again.|Yes, but you must delete it in twenty years.|The purpose decides what may be shared.
+N What does "encrypted" mean in simple words?|Only people with the key can read it.|Nobody can delete it any more.|The file is smaller than before.|The file was checked for viruses twice.|In German: verschlüsselt.
+N An employee leaves the project. What happens to the access to the shared folder?|It is removed on the last day.|It stays for old times' sake.|It is given to a friend.|It is extended by one year.|Only people who need the data should have access.
+N Which way is best for sending a file with salaries?|an encrypted transfer such as SFTP|a normal e-mail to the whole team|a public link without a password|a USB stick in the mailroom|Salaries are confidential.
+N How do you send the password for an encrypted file?|in a different way, for example by phone|in the same e-mail as the encrypted file|as the name of the file|in a public chat|Otherwise, one stolen e-mail is enough.
+N Which phrase explains a rule politely?|We are only allowed to use the data for the delivery.|You have no idea about data protection, do you?|Data protection is a problem that only lawyers like.|I do not care what you do with the data later.|It names the rule and the purpose.
+A Erkläre einem Kollegen drei Regeln für geteilte Kundendaten.|First, share only the fields that the other person needs. Second, give access only to people who work with the data. Third, encrypt the file and send the password in a different way. If you are not sure, ask the data protection officer.
+@lf8.0~5
+P 23.30 20.14 20.11 20.15 20.42 13.41 13.20 20.10 20.13 20.44 13.8 13.27 13.31 13.36
+N What does "mapping" mean in simple words?|which field goes where|where the server is on a map|how long a table is|who drives the parcel|For example, "zip" goes to "postal_code".
+N Which three steps are ETL?|get, change, load|enter, test, leave|empty, turn, lock|earn, trade, lose|Extract, transform, load.
+N The API answers with 404. What do you check?|the address and the ID|the volume of the PC|the color of the button|the speed of the printer|The server did not find the resource.
+N What do you do before a migration?|make a backup and a test run|delete the old system|give all users a new password|turn off the backup|Then you can go back if something fails.
+N After the import, 20 records are missing. What helps you to find the reason?|the log file of the import|the invoice for the server|the user manual of the monitor|a second cup of coffee|It shows which records were rejected.
+N Which sentence describes an integration test?|We send a test order and check if it arrives.|We ask the users if they like the new colors.|We read the source code of one small function.|We count the computers in both of the offices.|The two systems are tested together.
+A Beschreib, wie Kundendaten aus einem alten System in ein neues kommen.|First, we make a backup. Then we extract the data from the old system. We map the fields and change the date format. After that, we load the data into the new system. Finally, we compare the number of records and check some examples.
+@lf8.0~6
+P 25.14 24.0 24.6 26.26 26.27 26.36 25.15 24.7 24.1 24.2 25.1 25.4 25.24 25.25
+N What does a user want to know first at a handover?|What do I have to do each day?|Which library parses the JSON?|How was the first version coded?|Who invented the CSV format?|Start with the daily work.
+N Which sentence explains a data flow simply?|Every night, new orders go from the shop to the warehouse.|A cron job calls an endpoint and posts a payload to it.|The ETL runs idempotently on a staging schema at night.|The consumer subscribes to a topic and commits the offset.|There are no difficult technical words.
+N What should the user do if the import fails?|follow the steps in the guide and call the contact person|delete the data and hope that nobody notices|start the import again until the evening|change the program code during the next lunch break|A good handover explains errors, too.
+N How do you check that the user can work alone?|The user shows you the process.|The user signs an empty paper.|You ask if everything is clear, yes?|You leave the room for an hour.|Doing it is better than only listening.
+N Which picture helps to explain a data flow?|boxes with arrows between the systems|a photo of the development team|a pie chart of all the monthly costs|a map of the office building|The arrows show the direction.
+N Which phrase invites questions?|Please stop me if anything is unclear.|There will be no questions, I hope.|This is so easy that a child can do it.|Questions can be sent by post next month.|Users should feel free to ask.
+A Übergib einen täglichen Import an eine Kollegin: Ablauf, Kontrolle, Ansprechpartner.|Every morning at six, the orders are imported from the shop. Please open the log at eight and check if there are errors. If the number is zero, everything is fine. If not, start the import again. If it still fails, please call Lukas.
+@lf8.1~0
+P 1.4 1.11 1.6 1.47 1.48 1.2 1.49 1.3 1.1 1.15 1.16 1.17 1.10 1.19
+N Which of these is structured data?|a table with order numbers and prices|a voice message from an angry customer|a photo of a damaged parcel|a free text in a letter|Rows and columns have a fixed form.
+N Which of these is unstructured data?|a recorded phone call|a table of products|an XML invoice|a list of postal codes|There are no fields.
+N Why is JSON called semi-structured?|It has names for its values but no fixed table.|It has only half as many values as a CSV file.|It is only correct in about half of all cases.|It can only be read by one half of the programs.|Each object can have different fields.
+N An e-mail has a sender, a date and a free text. What is the free text?|unstructured data|structured data|a primary key|a database table|The sender and the date are fields, but the text is free.
+N You want to calculate the average price of 10,000 products. Which data is easiest to use?|structured data|unstructured data|photos of the price tags|videos from the shop|A program can add up a column.
+N Which question is hard to answer with unstructured data?|How many customers complained about the price?|Which file did the customer send us this week?|Is there a new voice message today?|How long is this video?|First, somebody or a program must understand the content.
+A Nenne strukturierte, halbstrukturierte und unstrukturierte Daten aus einem Online-Shop.|The order table is structured data, because it has rows and columns. A JSON message from the payment service is semi-structured. Photos and customer reviews are unstructured data. They are harder to analyze.
+@lf8.1~1
+P 2.5 2.27 2.15 2.10 2.33 2.12 2.13 2.16 2.3 2.24 2.43 2.2 2.7 2.23
+N What does the first line of a CSV file often contain?|the names of the columns|the password of the file|the sum of all prices|the name of the author's city|It is called the header.
+N What is wrong here? {"name": "Eva" "city": "Linz"}|A comma is missing.|A bracket is missing.|A quotation mark is missing.|The name is too short.|There must be a comma between the two pairs.
+N What is wrong here? <city>Linz<city>|The closing tag has no slash.|The city name is not in quotes.|The tag name is too short.|The first tag must be <CITY>.|Correct: <city>Linz</city>
+N How does JSON write a list?|["red", "blue"]|<red><blue>|red;blue;|(red - blue)|Lists use square brackets.
+N Which file can you open directly as a table in Excel?|a CSV file|a photo|a text of a letter|a ZIP file with videos|Each line becomes a row.
+N What does this CSV line tell you, if the header is "product;price;stock"? mouse;19.90;45|There are 45 mice, and one costs 19.90.|There are 19.90 mice, and one costs 45.|The mouse has the number 19.90 and 45 keys.|The mouse was sold 45 times for 19.90 in total.|The order of the values follows the header.
+A Beschreib die drei Dateiformate CSV, JSON und XML mit dem Beispiel „Eva aus Linz“.|In a CSV file, there is a line "Eva;Linz", and the first line has the column names. In JSON, I write a pair for the name and a pair for the city in curly brackets. In XML, each value stands between two tags, for example <city>Linz</city>.
+@lf8.1~2
+P 3.19 3.11 3.12 3.0 3.10 3.14 3.15 3.31 3.44 3.5 3.13 3.18 3.49 3.20
+N A letter shows "MÃ¼ller" and not "Müller". What is wrong?|the character encoding|the name of the customer|the printer cartridge|the internet speed|The file was read with the wrong encoding.
+N What does a character encoding do?|It gives each character a number.|It translates English into German.|It protects a text with a password.|It makes a text shorter.|Computers store numbers, not letters.
+N Why is UTF-8 a good choice for a customer list from all of Europe?|It contains the letters of all these languages.|It is only used in the European Union.|It deletes all the special characters.|It changes "ß" into "ss" in every single name.|For example ä, é, ł and š.
+N Which character needs more than plain ASCII?|ß|A|7|?|ASCII contains only basic English letters, digits and signs.
+N Two systems exchange a file. What should they agree on?|the same encoding|the same monitor|the same keyboard|the same time zone of the users|Usually, this is UTF-8.
+N Umlauts look strange after an import. What do you do first?|import again and choose the right encoding|delete all the names with umlauts|correct 5,000 names by hand|ask all the customers to change their names|The original file is usually still fine.
+A Erkläre einem Kollegen, warum Umlaute nach einem Import falsch aussehen können.|Each character is stored as a number. The encoding tells the program which number belongs to which letter. If the file was saved in UTF-8 but opened with a different encoding, "ü" becomes two strange characters. So we should use UTF-8 in both systems.
+@lf8.2~0
+P 4.5 4.29 4.1 4.6 4.22 4.23 4.27 4.28 4.43 4.44 4.0 4.2 4.4 4.13
+N What do you use to ask a database for data?|a query|a screwdriver|a printer|a newsletter|For example, SELECT in SQL.
+N What do you use to ask an API for data?|a request|a table|a primary key|a backup|The API answers with a response.
+N A weather service offers its data to other programs. What does it probably provide?|an API|its complete server|the password of its database|a printed list|Outside programs should not access the database directly.
+N Why does a partner not get direct access to your database?|He could see or change too much.|He would have to learn German.|He could find the correct data.|He would need a larger monitor.|An API shows only what is allowed.
+N Which comparison fits an API?|a waiter who takes orders to the kitchen|a cook who eats all the meals by himself|a table that has only three legs|a closed door without a handle|You order from the menu, and you do not enter the kitchen.
+N What is an advantage of direct access to your own database?|You can write your own flexible queries.|You never need any rights or passwords.|You cannot make any mistakes in it.|You do not need to know the tables.|With an API, you can use only the offered functions.
+A Erkläre den Unterschied zwischen einer Datenbank und einer API als Datenquelle.|A database stores the data in tables, and I can ask questions with SQL. An API is a door to another system. I send a request and get only the data that the provider offers. For data from partners, we normally use an API.
+@lf8.2~1
+P 5.1 5.14 5.24 5.48 5.0 5.26 5.41 5.42 5.13 5.2 5.3 5.27 5.37 5.49
+N The file has 200 empty e-mail fields. What does this tell you about the source?|The data is not complete.|The data is very secure.|The data is in real time.|The data is well structured.|Completeness is one part of quality.
+N Which question checks the structure?|Which fields are there, and what type are they?|Who has paid for the data?|When will the data be deleted from the server?|How many people like the data?|You need to know this before the import.
+N Which question checks the reliability?|Where does the data come from?|How many columns does it have?|Is the separator a comma?|Which program can open it?|A known origin builds trust.
+N The API was offline four times last week. What is the problem?|low availability|a wrong date format|too many columns|a missing license|Your own system depends on this source.
+N How can you test a data source quickly?|check a small sample by hand|import everything at once|read only the first letter|ask the source if it is good|Compare 20 records with reality.
+N The field "date" sometimes shows 03/04/2026 and sometimes 2026-04-03. What is the problem?|The format is not consistent.|The date is too far away.|The field has no name.|The values are too short.|You cannot be sure if it is March or April.
+A Beschreib, wie du eine neue Datenquelle prüfst.|First, I look at the structure: Which fields are there, and which types do they have? Then I check a sample of 20 records by hand. I also ask where the data comes from and how often it is updated. If many values are missing, I look for another source.
+@lf8.2~2
+P 6.2 6.36 6.5 6.11 6.12 6.49 6.0 6.1 6.32 6.10 6.20 6.27 6.28 6.30
+N A shop needs the stock every minute. Source A is updated once a day, source B every 30 seconds. Which one fits?|B, because it is current enough|A, because it changes less often|A, because one day is not long|both, because more is always better|Timeliness is the most important criterion here.
+N Source A is free, but you may not use it for business. What does this mean for your shop?|You cannot use source A.|You can use A in secret.|You must delete your shop.|You can use A at night.|The license is a must-have criterion.
+N Which question is about the purpose?|Does the source answer our question?|How large is the file?|Is the format of the file CSV or JSON?|What does the access cost?|Data without a purpose is not useful.
+N Which three criteria are useful?|quality, format, cost|logo, font, color|age, height, weight|name, joke, music|You can also check the access rights and the update time.
+N Two sources are equally good. One has clear documentation. Why is this important?|The connection takes less time to build.|The data becomes more secret.|The documentation replaces all of the tests.|The source is always cheaper.|You do not have to guess what a field means.
+N Which sentence explains a choice?|We chose the API because it is always up to date.|We have an API, and there are also some files.|The API was built by a company in Salzburg.|Is the API better, or should we use the file?|"Because" gives the reason.
+A Nenne drei Kriterien für eine Datenquelle und wähle zwischen einer täglichen CSV-Datei und einer Live-API für Lagerbestände.|My criteria are timeliness, cost and access rights. The CSV file is free, but it is updated only once a day. The API costs 20 euros a month, but it shows the current stock. I recommend the API, because customers must see the correct stock.
+@lf8.3~0
+P 7.0 7.49 7.10 7.20 7.8 7.7 7.42 7.4 7.1 7.12 7.14 7.18 7.23 7.36
+N Marketing wants to use the customer data of the sales team. Whom do they ask?|the data owner|the newest trainee|the hardware vendor|nobody|The owner decides about the use.
+N Two teams change the same product list in different ways. What is missing?|clear rules and responsibilities|a much faster internet connection|a second copy of the list|a bigger database server|Governance says who may change what.
+N What is a typical governance rule?|New customers are entered only by the sales team.|New customers should always have a nice first name.|Our server was bought from a large company.|Everybody likes to work with clean data.|It defines a role and a task.
+N Is the IT department always the owner of the data?|No, often a business department is.|Yes, because IT owns all the servers.|Yes, because IT has all the passwords.|No, the data belongs to the internet.|IT manages the systems, but the department is responsible for the content.
+N What happens without governance rules?|Nobody knows who may decide.|The data becomes more accurate.|All reports show the same numbers.|The data is deleted at once.|Then errors are often not corrected.
+N Which question belongs to governance?|How long do we keep this data?|How fast is this processor?|Which font does the report use?|Where can I buy a new cable?|Retention is one of the rules.
+A Erkläre, wer für die Kundendaten verantwortlich ist und warum Regeln wichtig sind.|The head of sales is the owner of the customer data. She decides who may use it. The IT team manages the database. We need rules, because otherwise different teams change the data in different ways, and nobody corrects the errors.
+@lf8.3~1
+P 8.44 8.16 8.21 8.2 8.15 8.22 8.4 8.40 8.0 8.1 8.20 8.17 8.3 8.23
+N A customer gave you his address for a delivery. You want to use it for the delivery. Is this allowed?|Yes, it is necessary for the contract.|No, addresses are always forbidden.|Yes, but only on Mondays.|No, first he must pay a fee.|The purpose is the same.
+N You find a list of e-mail addresses on the internet. May you send advertising to them?|No, the people have not agreed.|Yes, because the list is public.|Yes, because e-mails are free.|No, because the list is too long.|Public does not mean free to use for everything.
+N You want to use customer photos on your website. What do you need?|the consent of the customers|a better camera|the names of the customers|a faster website|Photos of people are personal data.
+N Which three questions help you?|What data? What purpose? What legal basis?|What price? What color? What size?|What file? What folder? What kind of printer?|What day? What time? What weather?|Answer them before you use the data.
+N The planned use is a statistic without names or other personal details. What is true?|Anonymous data is much easier to use.|Anonymous data needs the most protection.|A statistic is always against the law.|A statistic must show all the names.|The GDPR does not apply to anonymous data.
+N You are not sure if a use is allowed. What do you do?|ask the data protection officer first|try it and see if somebody complains|use the data only at night|change the file name|Ask before you start.
+A Prüfe laut: Die Firma möchte Lieferadressen für Werbung nutzen.|We collected the addresses for the delivery. Advertising is a new purpose. So we need a legal basis, for example the consent of the customers. I suggest that we ask them during the next order. Until then, we should not use the addresses for advertising.
+@lf8.3~2
+P 9.6 9.1 9.32 9.37 9.44 9.42 9.40 9.34 9.49 9.2 9.41 9.24 9.20 9.0
+N You notice a wrong phone number in the CRM. What do you do?|correct it or report it|ignore it, because it is not yours|delete the whole customer|wait for the next system|Quality is a job for everybody.
+N Who should correct errors in a source system of a partner?|the partner, after your message|you, in secret at night|the customer, by phone|nobody, because it is far away|The error must be fixed at the source.
+N The same error comes back every week. What is a good solution?|find the cause at the data entry|correct it by hand every Friday|hide the column in the report|tell the team to look away|Prevention is better than correction.
+N How can a form help to improve data quality?|It checks the format of the e-mail address.|It accepts every value without a message.|It has as many free text fields as possible.|It saves the data without a customer number.|Wrong values are stopped at the start.
+N What does a data steward do in daily work?|check the data and help the team|drive the backup tapes home at night|sell the data to partners|repair the office chairs|The owner is responsible, and the steward takes care of the details.
+N What does the sentence "Quality is a shared responsibility" mean?|Everybody who works with data must be careful.|Everybody can blame somebody else for errors.|Everybody owns the same part of the server.|Everybody must check the data on Sundays.|Each step can create or stop errors.
+A Erkläre, wer für die Datenqualität verantwortlich ist, und gib ein Beispiel.|Everybody who works with the data is responsible for its quality. The data owner sets the rules. The data steward checks the data. For example, if I notice a wrong address, I correct it in the source system or report it to the steward.
+@lf8.4~0
+P 10.0 10.19 10.36 10.40 10.1 10.37 10.9 10.49 10.28 10.11 10.3 10.4 10.15 10.41
+N A delivery service needs data for a parcel. Which fields do you export?|name and address|name, address and date of birth|the complete order history|name, address and bank account|This is enough for the delivery.
+N Your export has a column "marital status", but nobody uses it. What do you do?|remove the column|make the column wider|rename the column|move it to the end|Data that is not needed should not be shared.
+N An analyst wants to know how many customers come from each city. What do you send?|a table with cities and numbers|a table with names and streets|all customer records|a list of phone numbers|He does not need any persons.
+N Which SQL query follows data minimization?|SELECT name, city FROM customers|SELECT * FROM customers|SELECT * FROM customers, orders|SELECT everything FROM customers|Choose only the columns that you need.
+N What is a good question for each field?|Why do we need this?|Who has invented this?|How long is this word?|Can we sell this?|If there is no answer, leave the field out.
+N Why is a smaller export also more secure?|Less data can be lost or stolen.|Small files cannot be opened.|Hackers do not like CSV files.|It is always encrypted.|The risk grows with the amount of data.
+A Erkläre Datenminimierung und wende sie auf einen Export für den Paketdienst an.|Data minimization means that we share only the data that is necessary. The parcel service needs the name and the address. It may also need a phone number for the delivery. It does not need the date of birth or the price, so I remove these columns.
+@lf8.4~1
+P 11.0 11.3 11.8 11.25 11.24 11.27 11.33 11.49 11.26 11.32 11.23 11.1 11.31 11.19
+N Which of these is authentication?|You log in with your password and a code.|You may open the folder "Projects".|You cannot delete the file.|You are a member of the group "Sales team".|The system checks who you are.
+N Which of these is a permission?|Eva may change the file.|Eva types her password.|Eva has a new laptop.|Eva is on vacation.|It says what a user may do.
+N The external partner only needs to look at the report. Which right do you give?|read|write|delete|full control|Reading is enough.
+N The link to the folder works for "anyone with the link". What is the risk?|Strangers could open it.|The link could be too long.|The folder could be empty.|The files could become larger.|A link can be forwarded easily.
+N A project ends. What do you do with the access rights of the partner?|remove them|extend them|double them|forget them|Check the rights regularly.
+N Ten people share one account. What is the problem?|You cannot see who changed the data.|The account becomes ten times slower.|The password must have ten letters.|Ten people cannot read one file.|Every person needs an own account.
+A Erkläre einer Kollegin, wie du einen Ordner sicher mit einem Partner teilst.|I create an account for the partner. He logs in with a password and a code from his phone. He gets only read access to one folder. I set an end date, so his access stops when the project is over.
+@lf8.4~2
+P 12.41 12.0 12.8 12.16 12.30 12.42 12.19 12.2 12.3 12.23 12.38 12.40 12.44 12.4
+N Which address shows an encrypted website?|https://shop.example|http://shop.example|ftp://shop.example|file://shop|The "s" stands for "secure".
+N You copy customer data to a USB stick. What must you do?|encrypt the stick|paint the stick red|lend it to a friend|write "secret" on it|A stick is lost easily.
+N Which protocol is better for sending files to a partner?|SFTP|FTP|plain HTTP|Telnet|SFTP encrypts the connection.
+N What is "data at rest"?|data on a hard drive|data in a cable|data in a phone call|data that is being typed|It is stored and not moving.
+N Where should a backup be kept?|in a different, safe place|next to the server on the same desk|on the same hard drive|in the car of a colleague|A fire could destroy both copies.
+N The checksum after the transfer is different. What do you do?|send the file again and compare|use the file, because it looks fine|change the checksum by hand|delete the original file|The file was changed or damaged on the way.
+A Nenne zwei Wege, Daten sicher zu übertragen, und zwei, sie sicher zu speichern.|I can send files with SFTP or over a VPN. Both encrypt the connection. To store data securely, I encrypt the hard drive and give access only to the right people. I also keep a backup in a different place.
+@lf8.5~0
+P 13.0 13.5 13.6 13.4 13.21 13.11 13.34 13.8 13.12 13.18 13.23 13.10 13.35 13.43
+N The source has "Mr/Ms", and the target has "salutation". What do you write in the mapping?|Mr/Ms goes to salutation|salutation is not a nice word|Mr/Ms is deleted for ever|both fields get a new color|It links the source field to the target field.
+N The source stores "1" and "0", and the target needs "yes" and "no". What do you need?|a rule that converts the values|a larger target system|a second source system|a new field for the numbers 2 and 3|1 becomes yes, and 0 becomes no.
+N The target field "name" allows 20 characters, but one name has 28. What can happen?|The end of the name is cut off.|The name gets a new meaning.|The source system is deleted.|The name is translated.|Check the field lengths in the mapping.
+N The target needs a country, but the source has no such field. What can you do?|set a default value or ask for the data|leave the project at once|invent a new country for each customer|remove the target system|The decision must be written down.
+N Which mapping is wrong?|city goes to phone|zip goes to postal_code|surname goes to last_name|mail goes to email|The meaning of both fields must be the same.
+N Who should check the mapping?|someone who knows the data well|someone who likes maps|someone who sells good printers|someone without any access|Field names alone can be misleading.
+A Erkläre Data Mapping mit drei Feldern aus einem Shop und einem CRM.|Data mapping links the fields of two systems. The field "zip" in the shop goes to "postal_code" in the CRM. "surname" goes to "last_name". The date must be converted, because the shop writes 03.12.2026 and the CRM needs 2026-12-03.
+@lf8.5~1
+P 14.41 14.2 14.28 14.1 14.0 14.4 14.38 14.22 14.20 14.25 14.29 14.30 14.32 14.44
+N You save the customer list from the CRM as a CSV file. What is this?|an export|an import|a merge|a login|Data goes out of the system.
+N You load a price list from a supplier into your shop. What is this?|an import|an export|a backup of the shop|a commit|Data comes into your system.
+N Which comparison fits serialization?|packing furniture flat for the transport|painting furniture in a new color|buying furniture in a small shop|sitting on furniture for a long time|At the target, it is put together again.
+N What does "deserialization" do?|It turns the text back into an object.|It deletes the text after reading.|It sends the text a second time.|It counts the objects in a text.|It is the opposite of serialization.
+N The import stops at row 350. What do you look at?|the data in row 350|the title of the file|the size of the screen|the first three rows only|Maybe there is a wrong date or a missing value.
+N You import the same file twice by mistake. What can happen?|There are duplicate records.|The file becomes twice as long.|The system removes all records.|The prices are divided by two.|A check for existing numbers prevents this.
+A Erkläre Import, Export und Serialisierung in einfachen Worten.|An export saves data from a system to a file. An import loads data from a file into a system. Serialization turns an object from a program into text, for example JSON. Then it can be sent to another system, which reads it again.
+@lf8.5~2
+P 15.3 15.0 15.2 15.1 15.7 15.4 15.40 15.49 15.42 15.8 15.33 15.37 15.15 15.16
+N Reading all orders of yesterday from the shop: Which step is this?|extract|transform|load|delete|The data is taken from the source.
+N Changing "Österreich" into "AT": Which step is this?|transform|extract|load|export|The value gets a different form.
+N Writing the finished table into the data warehouse: Which step is this?|load|extract|transform|validate|The data arrives in the target.
+N You have customers in file A and orders in file B. How do you combine them?|with the customer number|with the date of today|with the file size|with the row color|Both files need a common key.
+N One file has prices in euros, the other in dollars. What do you do before you add them?|convert them into one currency|add them without a change|delete the higher prices|write "money" next to them|You can add only values with the same unit.
+N Why do many companies run ETL at night?|The systems are used less then.|The data is only true at night.|The electricity has more power.|The law does not allow it by day.|Users are not disturbed.
+A Beschreib einen ETL-Prozess für einen täglichen Verkaufsbericht.|Every night, we extract the orders from the shop and the cash register. Then we transform the data: We use one date format and convert all prices to euros. We combine both lists by product number. Finally, we load the result into the report database.
+@lf8.6~0
+P 16.25 16.26 16.32 16.40 16.1 16.21 16.22 16.23 16.24 16.3 16.4 16.45 16.49 16.35
+N You get 200 files every day and must rename them all. What saves time?|a script|a larger mouse|a second monitor|a new folder icon|A computer can repeat this task quickly.
+N What does this Python code do? for line in file: print(line)|It shows every line of the file.|It deletes every line of the file.|It counts the files in a folder.|It shows only the last line.|The loop goes through the file line by line.
+N Your script changes files. What do you do before the first run?|test it with copies of the files|run it on the most important files|delete the script after writing it|start it and leave the room|A mistake could damage many files.
+N What does a script need to find a file?|the correct path|the owner's birthday|the size of the monitor|a printed copy|For example: /data/orders.csv
+N Which task fits Python better than a short Bash command?|reading a CSV file and calculating averages|showing the files in a folder|copying one single file to another place on the disk|changing to a different folder|Python has good libraries for data.
+N Why do you write comments in a script?|Others can understand what it does.|The script runs twice as fast.|The computer needs to read them.|The files become smaller.|You will also be happy about it after six months.
+A Beschreib ein Skript, das jeden Tag eine CSV-Datei prüft.|The script starts every morning at six. It opens the CSV file and reads it line by line. If an e-mail address is missing, it writes the line number into a log file. At the end, it shows the number of errors.
+@lf8.6~1
+P 17.34 17.1 17.27 17.0 17.3 17.32 17.10 17.15 17.31 17.37 17.6 17.2 17.38 17.17
+N GET https://api.shop.example/products/15. What does this request ask for?|the product with the number 15|the 15 newest products|a new product for 15 euros|the deletion of 15 products|The number at the end is the ID.
+N Which part of the request says what you want to do?|the method|the port|the domain|the language|For example, GET reads and POST creates.
+N Which method do you use to create a new customer?|POST|GET|DELETE|HEAD|The data of the customer is in the body.
+N What are the two main parts of a response?|the status code and the body|the client and the cable|the user name and the password|the question and the goodbye|The code tells you if it worked.
+N Where do you often put an API key?|in a header|in the public source code|in the file name|in a chat|Never publish your key.
+N The response says 200 and {"stock": 12}. What do you know?|There are 12 pieces in stock.|There are 200 pieces in stock.|The request has failed 12 times.|The server needs 200 seconds.|200 means that the request was successful.
+A Erkläre eine API-Anfrage und die Antwort am Beispiel „Produkt 15 abfragen“.|The client sends a GET request to the endpoint products/15. In the header, there is an API key. The server checks the key and looks for the product. Then it sends a response with the status code 200 and the product data in JSON.
+@lf8.6~2
+P 17.7 17.27 16.5 16.6 16.7 16.8 16.9 16.10 16.11 16.12 16.13 16.14 16.15 16.16
+N What does this command do? cp orders.csv backup/|It copies the file into the folder "backup".|It moves the file out of the folder "backup".|It prints the file and then deletes it.|It compares the file with the backup.|cp means copy.
+N What does this command do? grep "ERROR" import.log|It shows the lines that contain "ERROR".|It deletes the lines that contain "ERROR".|It writes "ERROR" into the log file.|It counts all the lines in the file.|grep searches in text.
+N What does this command do? wc -l customers.csv|It counts the lines of the file.|It sorts the lines of the file.|It makes the file shorter.|It shows the last line of the file.|The option -l stands for lines.
+N What does this Python line do? data = json.loads(text)|It turns a JSON text into a Python object.|It loads a photo from the internet.|It saves the text in a database table.|It turns a Python object into a JSON text.|After that, you can use data["name"].
+N What does this command do? sort names.txt > sorted.txt|It sorts the names and saves them in a new file.|It sorts the names and prints them on paper.|It deletes the file after sorting the names.|It compares two files and shows the larger one.|The sign > writes the output into a file.
+N What does this code do? if response.status_code == 200: print("OK")|It prints "OK" if the request was successful.|It prints "OK" exactly 200 times on the screen.|It sends 200 requests to the server.|It changes the status code to "OK".|The condition checks the status code.
+A Erkläre laut: grep "Wien" customers.csv > wien.csv|This command searches the file customers.csv for the word "Wien". It finds every line that contains this word. The sign "greater than" writes the result into a new file called wien.csv. The original file is not changed.
+@lf8.7~0
+P 18.38 18.4 18.1 18.3 18.0 18.2 18.44 18.26 18.31 18.32 18.16 18.25 18.49 18.21
+N The API answers with 401. What do you do?|check the login or the API key|wait for a new server|make the request a lot longer|change the date format|401 means that the authentication is missing or wrong.
+N The API answers with 403. What does it mean?|You are known, but you have no permission.|The page has moved to a new address.|The server was found, but it is too old.|The request was successful.|Ask the owner for the rights.
+N The API answers with 404. What is a likely mistake?|a wrong ID or address|a full hard drive on your PC|a missing backup|a slow keyboard|The resource was not found.
+N The API answers with 500. Whose problem is it probably?|the server's|the client's|the user's keyboard|the browser's color settings|5xx codes are server errors.
+N The API answers with 429. What do you do?|send fewer requests|send more requests|send the same request at once|change the password|429 means "too many requests".
+N Which code shows that something new was created?|201|404|301|503|201 means "Created".
+A Erkläre einem Kollegen die Codes 200, 401, 404 und 500 und was er jeweils tun soll.|200 means that everything is fine. 401 means that the login is wrong, so check your API key. 404 means that the resource was not found, so check the address. 500 is a server error. Wait a moment, try again, and then contact the provider.
+@lf8.7~1
+P e14.23 18.4 18.3 e14.22 18.29 e14.41 18.30 18.33 18.35 e14.43 e14.17 e14.49 18.38 18.39
+N The server does not answer. What stops your script from waiting for ever?|a timeout|a comment|a loop without an end|a longer URL|After some seconds, the script goes on.
+N The server is overloaded for a moment. What does a good script do?|wait a little and try again|send 1,000 requests at once|delete the old data|turn off the computer|The pause becomes longer after each try.
+N The third try has also failed. What should the script do?|stop and write an error into the log|try again until next year|pretend that everything worked|send the data to another company|Then a person can look at the problem.
+N Which log entry is useful?|10:15 GET /orders/7 failed, code 503, try 2|Something did not work, no idea why|Error|It is raining, and the server is slow today|Time, request, code and number of tries help you.
+N What does the script do first when a response arrives?|check the status code|print the whole page|close the program|change the endpoint|Only a successful response contains the expected data.
+N Which error message is good for a user?|The orders could not be loaded. Please try again in five minutes.|java.net.SocketTimeoutException at line 212 in OrderClient|You have done something wrong, so please think about it.|Error 0x1F. Contact somebody who knows what this could mean.|It is clear and says what to do.
+A Beschreib, wie dein Skript auf Fehler bei einem API-Aufruf reagiert.|The script sends the request and waits for ten seconds. If there is no answer, it waits a little and tries again, but not more than three times. If the code is 400, it does not try again, because the request is wrong. Every error is written into the log.
+@lf8.7~2
+P 19.0 19.10 19.16 19.17 19.1 19.9 19.8 19.20 19.23 19.30 19.39 19.40 19.37 19.26
+N What is a protocol in simple words?|rules that both sides follow|a cable between two buildings|a report about a meeting|a password for a server|Here it is not the "Protokoll" of a meeting, which is called minutes.
+N What is the payload?|the real content of the message|the price of the whole transfer|the weight of the server|the address of the sender|The other parts help with the transport.
+N Which comparison fits a protocol?|the rules of a telephone call|the color of a telephone|the bill for a telephone|the factory of a telephone|You say hello, speak in turn and say goodbye.
+N A large file is split into small pieces for the transfer. What are these pieces called?|packets|branches|tables|schemas|At the target, they are put together again.
+N One system sends JSON, and the other expects XML. What happens?|The target cannot read the data without a conversion.|The data is translated by the network cable on its way.|The data arrives twice as fast as usual.|The source system changes its language.|Both sides must agree on the format.
+N You need every single record, and nothing may be lost. Which protocol fits better?|TCP|UDP|ICMP|ARP|TCP checks if all the packets arrive.
+A Erkläre, wie eine Bestellung vom Shop zum Lager übertragen wird.|The shop turns the order into JSON. Then it sends the data to the warehouse with the protocol HTTPS. The rules say how the message must look. The payload is the order itself. The warehouse checks the data and sends back a confirmation.
+@lf8.8~0
+P 20.0 20.2 20.1 20.29 20.9 20.41 20.39 20.7 20.5 20.40 20.12 20.17 20.6 20.43
+N Your phone and your laptop show the same calendar. What is this?|synchronization|migration|serialization|minimization|Changes are copied in both directions.
+N A company moves all data to a new CRM and switches off the old one. What is this?|a migration|a synchronization|a merge conflict|a query|It is a one-time move.
+N After the job, the old system is still used every day. What was it probably?|a synchronization|a data migration|a deletion|a handover|Both systems continue to work.
+N You changed a contact on both devices at the same time. What can happen?|a conflict between two versions|a migration to a third device|a loss of the internet connection|a new phone number for the contact|The system must decide which version is right.
+N Which comparison fits a migration?|moving to a new apartment|having the same key as your neighbor|reading the same book twice|calling your friend every day|You take your things with you and leave the old place.
+N Which comparison fits a synchronization?|two clocks that always show the same time|a clock that was sold at a market last week|a clock without any hands|a clock in a closed box|If one changes, the other follows.
+A Erkläre den Unterschied zwischen Synchronisation und Migration mit Beispielen.|Synchronization keeps two systems the same. For example, my phone and my laptop show the same calendar. Migration means that data moves to a new system once. For example, we moved all customers to a new CRM and then switched off the old one.
+@lf8.8~1
+P 20.2 20.11 20.10 20.4 20.13 20.7 20.49 20.14 20.9 20.15 20.42 20.45 20.12 20.18
+N Which order is right?|plan, backup, test, migrate, check|migrate, plan, check, backup, test|test, check, migrate, plan, backup|check, migrate, backup, test, plan|The backup comes before any change.
+N When do you delete the data in the old system?|after the new system was checked and accepted|before the backup is made|during the first test|on the day before the migration takes place|Until then, you may need the old data.
+N The old system has 12,400 customers, and the new one has 12,400. Is the check finished?|No, also compare the content of some records.|Yes, the same number proves everything.|Yes, because the users will find the errors.|No, the new system needs more customers.|The number can be right although the values are wrong.
+N Why do you migrate at the weekend?|Fewer users are disturbed.|The data is lighter on Sundays.|The servers are cheaper then.|No backup is needed then.|There is time to go back if something fails.
+N The new system does not work on Monday morning. What helps you?|the rollback plan|the marketing plan|the old user manual|the invoice|You return to the old system.
+N Whom do you inform before the migration?|all users of the system|only the server|the neighbors of the company|nobody, to avoid questions|They must know when the system is offline.
+A Beschreib die Schritte einer sicheren Datenmigration.|First, we make a plan and clean the data. Then we make a full backup. After that, we do a test migration with a small sample. At the weekend, we migrate all the data and check the result. If there is a serious problem, we go back to the old system.
+@lf8.8~2
+P 21.12 21.8 21.11 21.13 21.4 21.5 21.7 21.15 21.19 21.48 21.3 21.18 21.30 21.1
+N Which comparison fits a commit?|a saved step in a game|a new game controller|the end of all games|the name of a player|You can go back to this point.
+N You want to try a new idea without disturbing the others. What do you create?|a branch|a backup tape|a new company|a merge conflict|Your changes stay separate.
+N Your idea works, and it should go into the main version. What do you do?|merge the branch|delete the main version|rename the project|print the branch|The two lines come together.
+N Two people changed the same line in different ways. What does Git report?|a merge conflict|a successful login|a full hard drive|a new branch name|A person must decide which version is right.
+N Which commit message helps the team?|Add check for empty e-mail fields|Work from Tuesday and Wednesday|Now it is really good|...|It says what was changed.
+N What do you do in the morning before you start to work?|get the latest changes from the team|delete all the branches|write a commit without any changes|send your password to the team|With git pull, you have the current version.
+A Erkläre einer neuen Kollegin commit, branch und merge.|A commit is a saved step with a short message. A branch is a separate line of work, so you can try something without disturbing the others. When your work is finished and tested, you merge the branch into the main version.
+@lf8.9~0
+P 22.0 22.2 22.28 22.42 22.3 22.17 22.45 22.1 22.16 22.40 22.4 22.5 22.6 22.7
+N The shop shows 5 pieces in stock, and the warehouse shows 8. What is the problem?|The data is not consistent.|The data is not encrypted.|The data is not structured.|The data is not personal.|Two systems show different values for the same thing.
+N A form rejects the postal code "ABCD" for Austria. What is this?|validation|migration|encryption|a rollback|Austrian postal codes have four digits.
+N Programs from two different companies can exchange invoices. What is this called?|interoperability|inheritance|redundancy|isolation|Common standards make it possible.
+N What helps two systems to work together?|a common standard|the same office chair|the same administrator password|a secret format|For example, UTF-8, JSON and ISO dates.
+N Which value should a validation reject for "birth date"?|2087-05-01|1987-05-01|2001-12-24|1965-02-28|The date is in the future.
+N Validation says that "eva@mail.at" is fine. What do you still not know?|if the address really belongs to Eva|if there is an "@" in the address|if the address has a domain|if the address has a valid form|Validation checks the form and not the truth.
+A Erkläre consistency, validation und interoperability am Beispiel von Shop und Lager.|Consistency means that the shop and the warehouse show the same stock. Validation means that wrong values are rejected, for example a negative number. Interoperability means that both systems can work together, although they come from different companies.
+@lf8.9~1
+P 23.4 23.13 23.45 23.18 23.49 23.10 23.9 23.19 23.43 23.2 23.7 23.11 23.33 23.1
+N What do you test in an integration test?|if two systems work together|if one function adds two numbers|if the button has a nice color|if the user likes the program|Each part alone may work, but not together.
+N Which step comes first?|prepare the test data|compare the results|report the defects|close the test|You also need the expected result.
+N You send 100 test orders and 98 arrive. What do you do?|find out which two are missing and why|write that 98 percent is good enough|send 102 orders the next time|delete the two orders in the shop|Compare the order numbers of both systems.
+N Why do you also send a wrong record on purpose?|to see if the system reacts correctly|to annoy the other team|to fill up the database with rows|to make the test shorter|The system should reject it with a clear message.
+N Where do you run the integration test?|in a test environment|in the live shop on Black Friday|on the customer's phone|in a text editor|Real customers must not be affected.
+N What do you write in the test report?|test data, expected result, actual result|only the word "finished"|the names and hobbies of all your colleagues|the history of the company|Then others can repeat the test.
+A Beschreib einen einfachen Integrationstest zwischen Shop und Lager.|First, I prepare ten test orders. Then I send them from the shop to the warehouse system. After that, I compare the number of orders and check two of them in detail. I also send one wrong order. Finally, I write down the results.
+@lf8.9~2
+P 24.38 24.1 24.9 24.34 24.43 24.33 24.27 24.20 24.31 24.41 24.7 24.8 24.39 24.10
+N What do the arrows in a data flow diagram show?|where the data goes|who has the most work|how old the systems are|how much money is spent|They point from the source to the target.
+N Which of these belongs in a data flow diagram?|the shop, the warehouse and the invoice system|the birthdays and hobbies of the developers|the furniture in the server room|the menu of the cafeteria|It shows systems and the data between them.
+N A developer asks: "Is this field required?" Where should the answer be?|in the interface documentation|in the photo album|in the server's log file|in the employment contract|Fields, types and rules are described there.
+N What helps a developer most in the documentation of an API?|an example of a request and a response|a list of all the former employees|a long story about the project|a picture of the company building|With an example, you can start quickly.
+N The API has a new field, but the documentation is old. What can happen?|Partners do not use the field or use it wrongly.|The field deletes itself after some days.|The API answers only in the old language.|The partners get two answers for each request.|Update the documentation together with the change.
+N Who reads a data flow diagram?|developers and also managers|only the printer|only people without computers|nobody after the project start|It is easy to understand for many people.
+A Nenne den Inhalt eines Datenflussdiagramms und einer Schnittstellenbeschreibung.|A data flow diagram shows the systems, the data and the direction of the flow. Interface documentation contains the address, the fields, the data types and the error codes. It should also have an example of a request and a response.
+@lf8.10~0
+P 25.40 25.3 25.0 25.11 25.7 25.12 25.6 25.39 25.49 25.13 25.4 25.1 25.10 25.2
+N Which instruction is clear?|Click on "Export" and choose "CSV".|Do the export in the usual way.|The export should be done somehow.|You know how to export, right?|It names the exact button.
+N How many actions should one step contain?|one|five|as many as possible|none|Short steps are easier to follow.
+N What do you write after an important step?|what the user should see now|what the developer had for lunch|what the program has cost|what other programs can do|The user can check if the step worked.
+N Which word starts a good instruction?|Open|Maybe|However|Somebody|Use the imperative: Open the file.
+N You present the instructions to the users. What is a good way?|show the steps live and let them try|read all the pages out loud|send the link and then leave the call|speak only about the source code|People learn by doing.
+N What must be in the guide in case of problems?|a contact person|a joke|a password for everyone|a complaint form for the weather|Write down the name, the phone number and the times.
+A Schreib und präsentiere vier Schritte für einen CSV-Export.|First, open the customer list. Second, click on "Export" and choose "CSV". Third, select the folder and click on "Save". You should now see the message "Export finished". If there is an error, please call the service desk.
+@lf8.10~1
+P 26.23 26.21 26.2 26.1 26.0 26.20 26.31 26.19 26.30 26.40 26.34 26.33 26.39 26.41
+N How do you explain "source" to a non-expert?|It is the place where the data comes from.|It is the endpoint of a REST resource.|It is a relational schema with a key.|It is a stream with an offset.|Use simple words.
+N How do you explain "transformation" with an example?|We write all dates in the same way.|We parse the payload and cast the types.|We have a job that runs on a cluster.|We use a function from a library.|Everybody can imagine this.
+N Which comparison fits source, transformation and target?|farm, kitchen, plate|plate, farm, kitchen|kitchen, plate, farm|spoon, fork, knife|The vegetables come from the farm, are cooked and then served.
+N Which sentence explains the benefit?|The manager sees the sales of all shops in one report.|The script uses a dictionary to replace the values.|The database has an index on the date column.|The job is started by a scheduler at 2 a.m.|It says why the data flow is useful.
+N Your listener asks: "Why does it take until the morning?" What do you say?|The data is collected and checked during the night.|The batch window is limited by the I/O of the SAN.|The DAG has too many upstream dependencies.|It takes until the morning, because it is slow.|Give a clear reason without technical terms.
+N Which question checks if your listener has understood the target?|Where can you see the finished report?|Which driver does the database use?|How many threads does the script have?|What is the name of the function?|The listener can answer it from daily work.
+A Erkläre einer Managerin ohne IT-Kenntnisse, wie die Verkaufszahlen in ihren Bericht kommen.|Your report gets its data from our three shops. During the night, we collect all the sales. Then we check the numbers and write them in the same form. In the morning, the finished numbers are in your report. So you always see the sales of yesterday.
+@lf8.10~2
+P 27.1 27.24 27.2 27.25 27.22 27.20 27.5 27.14 27.19 27.6 27.27 27.44 27.21 27.0
+N What does a schema say?|which fields and types are allowed|who may enter the building|how fast the new server must be|when the backup will start|It is like a plan for the data.
+N The schema says that "age" is a number. A record contains "age": "old". What happens?|The validation fails.|The record is translated.|The schema is deleted.|The age is set to 100.|"old" is a text and not a number.
+N You rename the field "mail" to "email_address" in your API. What is this for your partners?|a breaking change|a small improvement without effects|a backup|a new contract partner|Their programs still look for "mail".
+N Which change is usually safe?|adding an optional field|deleting a required field|renaming a field|changing a number to a text|Old programs simply ignore the new field.
+N You must make a breaking change. What is a good way?|offer a new version and inform the partners early|change it at night and say nothing|delete the old version exactly one hour later|wait for the first complaints|For example, v1 and v2 run at the same time for six months.
+N What does "backward compatible" mean?|Old programs still work with the new version.|New programs run only on old computers.|The data is sent back to the source system.|The new version can be read from right to left.|Nobody has to change anything at once.
+A Erkläre einem Partner, warum eine Feldumbenennung ein Problem ist und wie ihr es löst.|We want to rename the field "mail". This is a breaking change, because your program still uses the old name. So we will offer a new version of the API. The old version will work for six more months. Please change your program during this time.
