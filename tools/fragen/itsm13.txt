@@ -1,0 +1,226 @@
+# Fragen zu den Lernzielen von ITSM13. Format: siehe lf1.txt. Gebaut mit: python3 tools/build_fragen.py
+@itsm13.0~0
+P 1.0 1.1 1.2 1.30 1.35 1.36 1.37 1.38 1.39 2.2 2.3 2.4 2.5 1.33
+N A customer says: "We need a fast network." What do you ask next?|What do you use the network for every day?|Which brand of cable do you like most?|Do you want to sign the order right now?|Why do you not have a fast network yet?|The use tells you which speed is needed.
+N 18 PCs, 4 printers and 6 phones need a network cable. How many ports do you need at least?|28|18|22|24|18 + 4 + 6 = 28
+N The access points hang on the ceiling, and there is no power socket nearby. Which switch do you choose?|a switch with PoE|a switch with a fan|a switch without ports|a switch with a display|PoE sends the power through the data cable.
+N Visitors want to use Wi-Fi in the meeting room. What do you plan?|a separate guest network|one password for everybody|a second internet contract|a long cable for each visitor|Guests must not reach the internal systems.
+N Which device connects the office network to the internet?|a router|a patch panel|a rack|a network printer|It connects different networks.
+N The firm will grow from 20 to 35 people next year. What does this mean for your plan?|Choose devices with enough free ports.|Buy exactly 20 ports and wait.|Plan a smaller network and extend it later.|Ask the firm to hire fewer people.|Plan for growth from the start.
+A Nimm die Anforderungen für ein Netzwerk in einem kleinen Büro auf und schlag passende Komponenten vor.|How many people work here? Fifteen, and you plan to hire five more. Do you also need Wi-Fi for visitors? Yes. Which devices need a cable? Fifteen PCs, two printers and one server. Then I suggest a router with a firewall, one switch with 48 ports and two access points. The access points get their power through the network cable. We also need a patch panel and a small rack. With 48 ports, you have enough space to grow.
+@itsm13.0~1
+P 1.30 1.31 1.32 1.33 1.34 1.35 2.4 2.5 2.16 3.5 3.9 3.24 3.25 6.8
+N Every PC in the office is connected to one central switch. Which topology is this?|star|ring|bus|full mesh|All the cables meet in the middle.
+N What happens in a star topology if one cable to a PC breaks?|Only this PC is offline.|The whole network is offline.|Half of the PCs are offline.|The switch must be replaced.|The other PCs have their own cables.
+N What is the maximum length of a copper Ethernet link in a normal office?|100 meters|10 meters|500 meters|2 kilometers|For longer distances, use fiber.
+N Two buildings are 400 meters apart. Which cable connects them?|fiber-optic cable|a normal patch cable|an HDMI cable|a telephone cable from 1980|Copper Ethernet ends at 100 meters.
+N A /24 network has 256 addresses. How many can you give to devices?|254|256|255|128|The network address and the broadcast address are not available.
+N Which device should have a fixed IP address?|the printer that everybody uses|the phone of a visitor|the laptop of a guest speaker|the tablet of a customer|PCs must always find it at the same address.
+A Plane Topologie, Verkabelung und IP-Adressen für ein Büro mit 20 Arbeitsplätzen.|I would use a star topology. All 20 workstations are connected to one switch. If one cable breaks, the others still work. For the cabling, we use copper cables from each desk to the patch panel in the server room. No cable may be longer than 100 meters. For the IP addresses, we take the network 192.168.10.0/24. The server and the printers get fixed addresses. The PCs get their addresses automatically from the DHCP server.
+@itsm13.0~2
+P 1.17 1.18 1.19 1.21 1.23 1.24 1.25 1.49 2.8 2.10 2.11 2.12 2.21 2.48
+N Material 2,000 euros, 10 working hours at 70 euros. What is the net total?|2,700 euros|2,070 euros|2,080 euros|9,000 euros|2,000 + 10 × 70 = 2,700
+N Which of these is a running cost?|the monthly fee for the internet line|the price of the new switch|the first installation of the cables|the purchase of the rack|It comes back every month.
+N A device uses 100 watts all day and all year. A kilowatt-hour costs 0.30 euros. What does it cost a year?|about 263 euros|about 26 euros|about 88 euros|about 876 euros|0.1 kW × 24 × 365 = 876 kWh, and 876 × 0.30 = 262.80
+N You have forgotten the travel time in the calculation. What is the result?|The firm earns less than planned.|The customer pays too much.|The project ends one day sooner.|The material becomes cheaper.|The cost is real, but nobody pays for it.
+N Which order makes sense?|list the material, estimate the hours, add the costs, write the quote|write the quote, list the material, add the costs, estimate the hours|add the costs, write the quote, estimate the hours, list the material|estimate the hours, write the quote, list the material, add the costs|You need all the numbers before you write the quote.
+N License 240 euros a year, power 160 euros a year. What are the running costs for five years?|2,000 euros|400 euros|1,200 euros|2,400 euros|(240 + 160) × 5 = 2,000
+A Kalkuliere ein kleines Netzwerk: Material 1.500 Euro, 12 Stunden zu 70 Euro, 300 Euro Betriebskosten im Jahr.|The material costs 1,500 euros. This includes the switch, the access points and the cables. We need 12 hours at 70 euros, so the working time costs 840 euros. Together, this is 2,340 euros net. Then I add 19 percent VAT. That makes 2,784.60 euros gross. The customer also has running costs of 300 euros a year for licenses and power. In five years, that is 1,500 euros. I show the running costs separately in the quote.
+@itsm13.0~3
+P 1.4 1.5 1.6 1.8 1.9 1.10 1.11 1.12 1.17 2.24 4.1 4.5 4.6 4.26
+N 3 access points at 120 euros and 1 switch at 240 euros. What is the net total?|600 euros|360 euros|480 euros|840 euros|3 × 120 + 240 = 600
+N Hardware 600 euros net, work 400 euros net, VAT 19 percent. What is the gross price?|1,190 euros|1,019 euros|1,000 euros|1,114 euros|1,000 × 1.19 = 1,190
+N Two people work 7 hours each at 50 euros. What are the personnel costs?|700 euros|350 euros|100 euros|450 euros|2 × 7 × 50 = 700
+N Which one belongs to the personnel costs?|the hours of the technician|the price of the router|the fee for the domain|the rent of the server room|You pay for working time.
+N You must calculate 20 percent discount on 900 euros net. What is left?|720 euros|880 euros|700 euros|180 euros|900 × 0.8 = 720
+N In which order do you calculate?|net price, discount, VAT, gross price|gross price, VAT, discount, net price|VAT, net price, gross price, discount|discount, gross price, net price, VAT|The VAT is added to the reduced net price.
+A Berechne laut: 4 Access Points zu 150 Euro, 5 Stunden zu 60 Euro, 19 Prozent Mehrwertsteuer.|Four access points cost four times 150 euros. That is 600 euros. The technician needs five hours at 60 euros an hour, so the personnel costs are 300 euros. Together, the net price is 900 euros. Now I add the VAT. Nineteen percent of 900 euros is 171 euros. So the gross price is 1,071 euros. The customer is a company, so I show both the net price and the gross price in the quotation.
+@itsm13.0~4
+P 2.0 2.6 2.7 2.25 2.26 2.27 2.28 2.30 2.32 2.36 2.42 2.43 2.44 2.46
+N "Payable within 14 days, 2 percent discount within 7 days." The invoice is 1,000 euros. What do you pay on day 5?|980 euros|1,000 euros|998 euros|1,020 euros|2 percent of 1,000 is 20 euros.
+N "Electrical work is not included." The customer needs a new power socket. Who pays?|the customer pays extra|our firm pays for it|the manufacturer pays|nobody has to pay|The quotation excludes this work.
+N A quotation was valid until 31 May. The customer orders on 20 June. What does this mean?|The supplier may offer a new price.|The old price is valid for ever.|The order is an invoice.|The customer must pay double.|The supplier is no longer bound to the old offer.
+N How do you explain "30 percent down payment" simply?|You pay 30 percent before we start.|You get 30 percent back later.|You pay 30 percent less in total.|You pay everything after 30 days.|The rest is paid later.
+N Which question checks if the customer has understood the conditions?|Is there anything I should explain again?|You have read everything, haven't you?|Why have you not signed it yet?|Do you always need so much time?|It is friendly and open.
+N What is the difference between a quotation and an invoice?|One is an offer, and the other asks for money.|One is for firms, and the other is for schools.|One is on paper, and the other is an email.|One has prices, and the other has none.|The quotation comes before the work.
+A Erkläre einer Kundin ein Angebot: Lieferzeit, Zahlung, Gültigkeit und was nicht enthalten ist.|Here is our quotation for your new network. You can see the devices and the work, each with its own price. The delivery time is three weeks. That means that we can start about three weeks after your order. You pay 30 percent when you order and the rest after the installation. The offer is valid until 31 May. Please note that electrical work is not included. If you need new power sockets, an electrician must do that. Do you have any questions?
+@itsm13.0~5
+P 3.0 3.1 3.2 3.3 3.4 3.12 3.15 3.16 3.29 3.37 3.38 3.41 3.46 3.49
+N The customer moves out of the building in one year. Which variant is probably better?|Wi-Fi with little new cabling|new fiber in all the walls|a large server room|cables for the next 15 years|Fixed cabling stays in the building.
+N Variant A is cheaper, but it does not meet the security rules of the customer. What do you do?|leave it out|recommend it because of the price|hide the problem in a footnote|offer it with a bigger discount|A must-have requirement is not met.
+N Which sentence compares two variants correctly?|Variant B is more expensive but easier to extend.|Variant B is expensiver but more easy to extend.|Variant B is more expensive as easier to extend.|Variant B is the more expensive than variant A.|"More expensive than", "easier than".
+N What makes a recommendation convincing?|It refers to the customer's own goals.|It is as long as possible.|It uses many abbreviations.|It mentions only the variant with the best name.|The customer sees why it fits.
+N Speed is very important to a customer, and the color is not. How do you show this in a table?|with different weights|with different fonts|with two separate tables|with a longer title|Important criteria count more.
+N Two variants have nearly the same score. What do you do?|talk about the most important criterion|throw a coin in the meeting|take the one with the nicer name|start again with ten completely new variants|The numbers help, but people decide.
+A Vergleiche zwei Varianten für ein Büronetzwerk und empfiehl eine mit Begründung.|We have compared two variants. Variant A uses cables for all the desks. It costs 6,000 euros, and it is fast and stable. Variant B uses mainly Wi-Fi. It costs 3,500 euros, but it is slower when many people are online. You told us that your team works with large video files. So speed is your most important criterion. That is why we recommend variant A. It costs more at the start, but your team will save time every day.
+@itsm13.0~6
+P 5.1 5.2 5.3 5.7 5.8 5.38 5.39 6.0 6.1 6.3 6.6 6.20 6.21 6.22
+N An upgrade costs 4,000 euros and brings a benefit of 5,000 euros. What is the ROI?|25 percent|20 percent|125 percent|80 percent|(5,000 − 4,000) ÷ 4,000 = 0.25
+N How do you explain "return on investment" to a colleague?|how much we get back for our money|how long the project takes|how many people work on the project|how we send a device back|It compares gain and cost.
+N 60 percent of the money is spent, but only 40 percent of the work is done. What does this show?|The project may become too expensive.|The project is cheaper than planned.|The project is almost finished.|The project has no budget.|The money is going faster than the work.
+N The switches arrive on 10 March, but the installation is planned for 8 March. What do you do?|move the installation to a later date|install the cables without switches and test them|send the technicians home for good|change the date on the delivery note|The task depends on the delivery.
+N Which sentence reports a delay?|We are two days behind schedule.|We are two days before schedule.|We are two days over the budget.|We are two days on time.|"Behind schedule" means late.
+N A manager asks: "Will the money be enough?" Which answer helps most?|Yes, we have used 7,000 of 10,000 euros, and one task is left.|Yes, I think so, it has always been enough.|I don't know, please ask the accountant.|Money is not the most important thing here.|Numbers make the answer clear.
+A Erkläre einer Kollegin ROI, Budget und Zeitplan am Beispiel eines neuen WLANs.|Our new Wi-Fi costs 4,000 euros. It saves us 5,000 euros, because the team loses less time. So the gain is 1,000 euros, and the ROI is 25 percent. The budget is the money that we planned. We have used 3,000 of 4,000 euros so far. The schedule shows the tasks and the dates. The access points arrive on Monday, and we install them on Tuesday. The milestone is Friday: Then the Wi-Fi must work in all rooms.
+@itsm13.1~0
+P 1.0 1.1 1.2 1.19 1.30 1.31 1.32 1.33 1.35 1.36 1.37 1.38 1.39 2.8
+N Which columns does a good bill of materials have?|item, quantity, unit price, total|name, age, address, phone|date, time, room, topic of meeting|user, password, role, group|You can calculate the total from it.
+N The bill of materials has a switch, a router and two access points. What is missing for the PCs?|the network cables|the office chairs|the electricity bill|the user manuals of the programs|Without cables, there is no connection.
+N 12 desks need two network sockets each. How many sockets do you list?|24|12|14|6|12 × 2 = 24
+N How do you write a switch in the list so that anyone can order it?|switch, 24 ports, PoE, 1 Gbit/s|switch, a good one|switch, as last time|switch, gray, not too big or heavy|Ports, functions and speed are clear.
+N You see "patch cable, 0.5 m" in the list. Where is it used?|in the rack, from the patch panel to the switch|between two buildings|from the desk of a user to the server room upstairs|under the street|It is very short.
+N Which item is not a network component?|a coffee machine|an access point|a firewall|a patch panel|It does not carry any data for the network.
+A Nenne die Stückliste für ein kleines Büronetzwerk mit 10 Arbeitsplätzen.|For ten workstations, I need the following components. One router with a firewall, one switch with 24 ports and one access point. The cables from the walls end on a patch panel with 24 ports. All of this goes into a small rack. I also need ten network sockets, ten patch cables for the desks and ten short patch cables for the rack. I add two spare cables. For each item, I write down the quantity and the unit price.
+@itsm13.1~1
+P 1.4 1.5 1.6 1.7 1.8 1.9 1.10 1.11 1.12 1.13 1.15 1.17 1.34 2.24
+N 2 switches at 250 euros and 20 cables at 5 euros. What is the net total?|600 euros|255 euros|350 euros|1,100 euros|2 × 250 + 20 × 5 = 600
+N The net total is 600 euros, and the VAT is 19 percent. What is the gross total?|714 euros|619 euros|700 euros|504 euros|600 × 1.19 = 714
+N The gross price is 357 euros with 19 percent VAT. What is the net price?|300 euros|289.17 euros|338 euros|424.83 euros|357 ÷ 1.19 = 300
+N A colleague takes 19 percent off the gross price to get the net price. What is wrong?|He must divide by 1.19.|He must add 19 percent again.|He must divide by 19.|He must use the unit price.|The 19 percent refers to the net price.
+N Each cable costs 4 euros. From 50 cables, it is 3 euros. You need 48. What is cheaper?|buy 50 for 150 euros|buy 48 for 192 euros|buy 40 and wait|both cost the same|48 × 4 = 192, but 50 × 3 = 150
+N Which word is right? "The unit price is 12 euros, and the ___ is 10, so the total is 120 euros."|quantity|quality|discount|amount of tax|How many pieces you buy.
+A Berechne laut: 3 Switches zu 200 Euro und 40 Kabel zu 5 Euro, netto und brutto.|Three switches cost 200 euros each. Three times 200 is 600 euros. Then we have 40 cables at five euros each. That is 200 euros. So the net total is 800 euros. Now I calculate the VAT. Nineteen percent of 800 is 152 euros. I add this to the net price, and the gross total is 952 euros. To check it, I divide 952 by 1.19, and I get 800 again. So the calculation is correct.
+@itsm13.1~2
+P 1.2 1.3 1.7 1.16 1.17 1.18 1.33 1.34 1.35 1.40 1.43 1.49 2.9 2.20
+N The technician is at the customer's office, but one cable is missing. What does this cost?|time and a second trip|only the price of the cable|nothing at all|the whole project budget|Small missing parts can stop the work.
+N 60 small parts cost 4 euros each. You forgot them in the calculation. How much is missing?|240 euros|64 euros|24 euros|400 euros|60 × 4 = 240
+N Why do you buy one spare power supply for an important switch?|You can repair it at once.|It makes the switch faster.|You save electricity.|The switch gets more ports.|You do not have to wait for a delivery.
+N The customer asks: "Why are there 25 cables for 20 desks?" What do you answer?|Some are for the printers, and some are spare.|That is a mistake in our program.|Cables are very cheap in winter.|You can sell the other five to your neighbors.|Give an honest and simple reason.
+N Which group contains only accessories?|cable ties, labels, screws|router, switch, firewall|server, PC, laptop|license, training, support|They are small but necessary.
+N Why do you label the cables?|You find the right one quickly later.|The data travels faster through them.|The cables become longer.|The price gets lower.|Fault finding takes less time.
+A Erkläre einem Kunden, warum Kabel, Zubehör und Ersatzteile in der Kalkulation stehen.|You may ask why there are so many small items on the list. A network does not work with the big devices alone. We need cables, sockets, screws and labels, too. One cable costs only a few euros, but we need 40 of them. If we forget them, the total price is wrong. We also calculate some spare parts. If a cable breaks, we can replace it at once. Without spare parts, your team would have to wait for the next delivery.
+@itsm13.2~0
+P 2.0 2.6 2.7 2.8 2.9 2.10 2.14 2.20 2.26 2.27 2.30 2.32 2.33 2.48
+N Which sentence belongs in the introduction of a quotation?|Thank you for your inquiry of 12 April.|Please pay the amount by Friday.|The delivery of the cables was three days late.|The meeting ended at 4 p.m.|It refers to the customer's request.
+N The customer cannot see how many hours are planned. Which part must you improve?|the labor costs|the delivery address|the validity period|the greeting|Hours and hourly rate belong there.
+N Where do you write "All devices have a two-year warranty"?|in the conditions|in the subject line|in the list of attendees|in the company logo|It is one of the terms of the offer.
+N Which total should be easiest to find?|the final price|the price of the screws|the VAT on the travel costs|the discount from last year|The customer looks for it first.
+N The quotation has only one line: "Network, 9,000 euros." What will the customer probably say?|What exactly do I get for that?|Thank you for all the details.|Which of the ten items is optional?|Why are there so many pages?|Separate items make the price clear.
+N What do you add so that the customer can accept the offer easily?|a line for date and signature|a list of other suppliers|a photo of the warehouse|a second price without a reason|Then he can order at once.
+A Nenne die wichtigsten Teile eines schriftlichen Angebots für ein Netzwerkprojekt.|A quotation for a network project has several parts. At the top, there are the addresses, the date and the quotation number. Then we thank the customer for the inquiry. The main part is a table with the hardware, the cables and the labor costs. Under the table, you see the net price, the VAT and the gross price. After that come the conditions: delivery time, payment terms, validity period and warranty. We also write down what is not included.
+@itsm13.2~1
+P 1.12 1.13 1.14 2.13 2.19 2.25 2.26 2.27 2.28 2.29 2.30 2.36 2.42 2.43
+N "10 percent off for orders of more than 20 devices." Which term is this?|quantity discount|delivery time|down payment|warranty|You buy more, and each piece costs less.
+N "Payment is due within 30 days of the invoice date." Which term is this?|payment terms|validity period|delivery terms|discount|It says when to pay.
+N "This offer is valid for four weeks." Which term is this?|validity period|delivery time|warranty period|working time|After that, prices may change.
+N The delivery time is six weeks. The customer needs the network in four weeks. What do you suggest?|a similar device that is in stock|a longer payment term|a discount after the delivery|a second quotation for the same device|A different device solves the time problem.
+N A price of 1,200 euros is reduced by 5 percent. What does the customer save?|60 euros|50 euros|5 euros|240 euros|1,200 × 0.05 = 60
+N Which sentence explains "delivery time" to a beginner?|how long you wait after your order|how many hours the driver works|when you have to pay the invoice|how long the device will last|From the order to the arrival.
+A Erkläre die Begriffe Rabatt, Lieferzeit, Zahlungsbedingungen und Gültigkeitsdauer in einfachem Englisch.|A discount means that you pay less than the normal price. For example, you get ten percent off if you order more than 20 devices. The delivery time tells you how long you have to wait after your order. The payment terms say when and how you pay, for example within 30 days by bank transfer. The validity period shows how long the offer is valid. If it is valid until the end of May and you order in June, the price may be different.
+@itsm13.2~2
+P 1.41 1.42 2.1 2.2 2.3 2.4 2.5 2.15 2.17 2.18 2.34 2.35 2.46 2.49
+N Which order is right?|request, quotation, order, order confirmation|order, request, order confirmation, quotation|quotation, order confirmation, request, order|order confirmation, order, quotation, request|From the question to the confirmed order.
+N What does a customer send if he wants to know your price?|a request for quotation|an order confirmation|a delivery note|a reminder|He asks for an offer.
+N The order arrives. It differs from your quotation in one item. What do you do?|clarify it before you confirm the order|confirm it and change it secretly|deliver both versions and see which one he keeps|wait until the customer calls|Both sides must mean the same thing.
+N What does an order confirmation tell the customer?|We have your order and will deliver as agreed.|We do not have time for your order.|Your last payment is now three weeks late.|Your old network was checked.|It repeats the agreed points.
+N A week after your quotation, there is no answer. What is a good step?|call and ask if there are questions|send an invoice|cancel the project|send the same email again every single hour|A friendly follow-up shows interest.
+N Which document comes after the work is finished and accepted?|the invoice|the request|the quotation|the floor plan|Now the customer has to pay.
+A Beschreib die Schritte von der Angebotsanfrage bis zur Auftragsbestätigung.|First, the customer sends us a request for quotation. He writes that he needs a network for 20 people. We call him and ask some questions. Then we visit the office and look at the rooms. After that, we calculate the material and the hours and write the quotation. The customer reads it and maybe asks for a change. If he agrees, he sends us an order. We compare the order with our quotation. Then we send an order confirmation with the dates.
+@itsm13.3~0
+P 2.33 3.0 3.1 3.2 3.19 3.20 3.21 3.22 3.23 3.24 3.25 3.36 3.46 3.49
+N You offer only one expensive variant. What may the customer do?|ask another firm for an offer|order it twice|forget his own budget|ask us for an even higher price|He has nothing to compare it with.
+N How many variants are usually helpful for a customer?|two or three|none|at least ten|exactly one|Enough choice, but still clear.
+N Which pair shows two real variants?|cabled network and Wi-Fi network|blue cable and gray cable|offer on paper and offer by email|delivery in the morning and at noon|They solve the same problem in different ways.
+N The customer does not know if he should host the server himself. Which variants do you compare?|own server, cloud and a mix of both|small, medium and large monitors|fiber, copper and paper|Monday, Tuesday and Friday|These are the possible places for the server.
+N Why can the cheapest variant be a bad choice?|It may be too small after one year.|It is always illegal.|Cheap devices never work.|The customer must pay more VAT for it.|Then the firm pays twice.
+N The customer has a fixed budget of 5,000 euros. How do variants help?|He sees what he can get for his money.|His budget becomes larger.|He no longer has to decide.|The VAT is not calculated.|Each variant shows a different balance of price and service.
+A Erkläre, warum man bei einem Netzwerkprojekt oft mehrere Varianten anbietet.|There is often more than one good solution. For example, we can connect an office with cables, with Wi-Fi or with a mix of both. Cables are fast and stable, but the installation is expensive. Wi-Fi is cheaper and flexible, but it can be slower. If we show two or three variants, the customer can compare the price and the benefits. He knows best what is important for his firm. So he can make a good decision and does not have to ask other firms.
+@itsm13.3~1
+P 3.3 3.4 3.12 3.13 3.14 3.15 3.16 3.17 3.26 3.27 3.28 3.29 3.30 3.47
+N Variant A: 8,000 euros plus 500 a year. Variant B: 5,000 euros plus 1,300 a year. Which is cheaper over five years?|A with 10,500 euros|B with 11,500 euros|B with 6,300 euros|A with 8,500 euros|A: 8,000 + 2,500. B: 5,000 + 6,500.
+N Speed: weight 3, points 4. Price: weight 2, points 5. What is the total score?|22|14|9|45|3 × 4 + 2 × 5 = 22
+N Which weights add up correctly?|50, 30 and 20 percent|50, 40 and 20 percent|30, 30 and 30 percent|60, 60 and 10 percent|The sum must be 100 percent.
+N Which criterion is easy to measure?|price per year|friendly design|good feeling|modern style|It is a clear number.
+N Both variants must be compared over the same time. Why?|Otherwise, the costs are not comparable.|Otherwise, the prices are secret.|Otherwise, the VAT is too high.|Otherwise, the devices will break much sooner.|Two years of A and five years of B would be unfair.
+N Who should decide how important each criterion is?|the customer, with our help|the cheapest supplier|the newest colleague|the comparison table itself|The customer's needs count.
+A Vergleiche zwei Varianten über fünf Jahre: A kostet 8.000 Euro plus 500 im Jahr, B 5.000 plus 1.300 im Jahr.|Let's compare the costs over five years. Variant A costs 8,000 euros at the start and 500 euros a year. Five times 500 is 2,500, so the total is 10,500 euros. Variant B costs only 5,000 euros at the start, but 1,300 euros a year. That is 6,500 euros in five years, so the total is 11,500 euros. So variant B looks cheaper today, but variant A saves 1,000 euros over five years. We should also compare speed and security.
+@itsm13.3~2
+P 2.45 3.4 3.18 3.29 3.33 3.34 3.35 3.36 3.37 3.38 3.41 3.46 3.48 3.49
+N Which sentence starts a recommendation?|We recommend variant B for two reasons.|There are two variants.|Variant B was written on Monday morning.|Do you know variant B?|The reasons follow.
+N Complete: "We suggest the cabled network ___ your team works with large files."|because|although|but|because of|A reason with subject and verb follows.
+N Complete: "We chose this switch ___ its low power consumption."|because of|because|so that|although|A noun follows.
+N Your recommended variant has a disadvantage. What do you do?|name it and explain how we deal with it|say nothing until the customer finds it|write it in very small letters|say that all the others are worse|Honesty builds trust.
+N Which reason fits a customer who had three failures last year?|Variant A has a second line as a backup.|Variant A has a very nice menu.|Variant A is sold in many different countries.|Variant A comes in a small box.|It answers the customer's main problem.
+N The customer chooses a different variant from the one you recommended. What do you say?|That is possible. Let me explain what this means for you.|That is wrong. Please choose again.|Then we cannot work with you on this project any longer.|I am sure that you did not listen.|The customer decides, and you advise.
+A Empfiehl einem Kunden eine Netzwerkvariante und nenne drei klare Gründe.|We recommend variant A, the network with cables and two access points. There are three reasons for this. First, your team works with large files, and cables are faster than Wi-Fi. Second, variant A is cheaper over five years, because the running costs are lower. Third, you have 20 free ports, so you can grow. There is one disadvantage: The installation takes three days. But we can do it in the summer vacation, so that nobody has to stop working.
+@itsm13.4~0
+P 4.0 4.7 4.8 4.9 4.10 4.11 4.12 4.13 4.14 4.15 4.16 4.38 4.42 6.5
+N Which list shows work packages of a network project?|cabling, configuration, test, documentation|router, switch, firewall, access point|Monday, Tuesday, Wednesday, Thursday, Friday|net price, VAT, discount, gross price|Each package is a piece of work.
+N One socket takes 30 minutes. How long do 16 sockets take?|8 hours|16 hours|4 hours|30 hours|16 × 0.5 = 8
+N Cabling 16 hours, configuration 6, test 4, documentation 2. What is the total?|28 hours|22 hours|26 hours|32 hours|16 + 6 + 4 + 2 = 28
+N "Do the network" is written in the plan as one task of 60 hours. What is the problem?|It is too big to estimate well.|It is too short for a plan.|It has too many letters.|It can only be done at night.|Split it into smaller packages.
+N Whom do you ask for a good estimate of the cabling?|a technician who has done it before|the customer's accountant|the newest trainee|the person who sells the cables|Experience helps to estimate.
+N Which package do people often forget?|the documentation|the installation|the devices|the cables|It also takes time.
+A Zerleg ein kleines Netzwerkprojekt in Arbeitspakete und schätze die Stunden.|I split the project into five work packages. The first one is the planning. I estimate four hours for the visit and the plan. The second one is the cabling. We have 16 sockets, and each one takes about half an hour, so that is eight hours. The third one is the installation of the devices with three hours. The fourth one is the configuration and the test with five hours. The last one is the documentation with two hours. In total, that is 22 hours.
+@itsm13.4~1
+P 2.11 2.12 4.1 4.3 4.4 4.5 4.6 4.21 4.26 4.27 4.28 4.29 4.37 4.43
+N 22 hours at 65 euros. What are the personnel costs?|1,430 euros|1,300 euros|87 euros|1,365 euros|22 × 65 = 1,430
+N An expert works 4 hours at 90 euros, a trainee 6 hours at 30 euros. What is the total?|540 euros|1,200 euros|360 euros|600 euros|360 + 180 = 540
+N The personnel costs are 1,200 euros at 60 euros an hour. How many hours are planned?|20|12|60|72|1,200 ÷ 60 = 20
+N Two technicians drive one hour each. The rate is 50 euros. What does the travel time cost?|100 euros|50 euros|25 euros|200 euros|2 × 1 × 50 = 100
+N The job takes 25 hours and not 20 hours as planned. The rate is 60 euros. How much more does it cost?|300 euros|1,500 euros|1,200 euros|65 euros|5 × 60 = 300
+N Which formula is right for personnel costs?|hours × hourly rate|hours ÷ hourly rate|hours + hourly rate|hourly rate ÷ hours|More hours mean higher costs.
+A Berechne laut die Personalkosten: zwei Technikerinnen, je 8 Stunden zu 60 Euro, und ein Azubi, 6 Stunden zu 30 Euro.|Two technicians work eight hours each. That is 16 hours. The hourly rate is 60 euros, so I multiply 16 by 60. That is 960 euros. The trainee works six hours at 30 euros. That is 180 euros. So the total personnel costs are 1,140 euros. The travel time is not included yet. If each technician drives for one hour, we have to add another 120 euros. Then the total is 1,260 euros.
+@itsm13.4~2
+P 2.14 4.17 4.18 4.19 4.20 4.22 4.23 4.25 4.30 4.31 4.32 4.33 4.34 4.49
+N A technician works on Sunday and gets 50 percent more. The normal rate is 60 euros. What is the rate on Sunday?|90 euros|110 euros|30 euros|65 euros|60 × 1.5 = 90
+N What is a surcharge?|an extra amount on top of the normal price|a lower price for good customers|a tax for foreign firms|the price of a spare part for a device|For example, for work at night.
+N What is an external contractor?|a firm that we pay for a part of the work|a customer from a different country|a colleague in the office next to ours|a device outside the building|For example, an electrician.
+N Why does a firm hire an external contractor for fiber cables?|It needs special tools and skills.|Its own team has nothing to do.|The customer has asked for more people.|Fiber cables are sold only on Sundays.|Buying the equipment for one job is too expensive.
+N The customer asks why there is a buffer of two days. What do you say?|It protects your date if a delivery is late.|It is a holiday for our team.|It makes the project look bigger.|We always add two days to all our plans.|Explain the benefit for the customer.
+N The plan says 40 hours, and you add a buffer of 15 percent. What is the planned time?|46 hours|55 hours|41.5 hours|60 hours|40 × 1.15 = 46
+A Erkläre einer Kundin Puffer, Zuschläge und externe Dienstleister in einfachem Englisch.|I would like to explain three points in our calculation. The first one is the buffer. We plan two extra days in case a delivery is late. So we can keep the date. The second one is the surcharge. You want us to work on Saturday, so your office can stay open during the week. Work on Saturday costs 25 percent more. The third one is the external contractor. We do not lay fiber cables ourselves. We pay a special firm for this, and you still have only one contact: us.
+@itsm13.5~0
+P 1.21 1.23 5.0 5.10 5.11 5.12 5.13 5.14 5.15 5.16 5.17 5.18 5.19 5.41
+N Which of these is an investment?|buying a new firewall|paying the monthly electricity bill|paying for coffee|paying a yearly license fee|You pay once for a benefit over several years.
+N The old network costs 9,000 euros a year, the new one 6,500 euros. What are the annual savings?|2,500 euros|15,500 euros|6,500 euros|9,000 euros|9,000 − 6,500 = 2,500
+N Which of these are operating costs?|power, support and licenses|the purchase and the installation|the price of the old network|the profit of the supplier|They come up again and again.
+N What does "annual" mean?|every year|every month|only once|every day|"Annual savings" are the savings per year.
+N New switches use less power: 1,000 kWh less a year at 0.30 euros. What do you save a year?|300 euros|30 euros|3,000 euros|1,000 euros|1,000 × 0.30 = 300
+N Which sentence is about operating costs?|We pay 80 euros a month for support.|We paid 5,000 euros for the server.|We sold the old devices for 200 euros.|We signed the contract in May.|It is a regular payment.
+A Erkläre Investition, jährliche Einsparung und Betriebskosten am Beispiel eines neuen Switches.|An investment is money that we spend now because it helps us later. For example, we buy a new switch for 1,500 euros. The operating costs are the costs that come back every year. For the switch, these are the power and the support, together 200 euros a year. The old switch cost us 700 euros a year, because it used a lot of power and was often broken. So our annual savings are 500 euros. After three years, we have saved as much as we paid.
+@itsm13.5~1
+P 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 5.9 5.24 5.26 5.34 5.35 5.40
+N An investment of 7,500 euros saves 2,500 euros a year. What is the payback period?|3 years|2.5 years|5 years|7.5 years|7,500 ÷ 2,500 = 3
+N The same investment of 7,500 euros saves 2,500 euros a year for five years. What is the total gain after the costs?|5,000 euros|12,500 euros|2,500 euros|7,500 euros|5 × 2,500 − 7,500 = 5,000
+N Cost 7,500 euros, total savings 12,500 euros. What is the ROI?|about 67 percent|about 167 percent|about 40 percent|about 60 percent|(12,500 − 7,500) ÷ 7,500 = 0.67
+N Option A pays back after 2 years, option B after 6. The devices last 5 years. What do you conclude?|B never earns its money back.|A never earns its money back.|Both are equally good.|B is better, because 6 is more.|The devices are too old before B has paid off.
+N The annual savings are smaller than expected. What happens to the payback period?|It gets longer.|It gets shorter.|It stays the same.|It becomes negative.|You need more years to earn the money back.
+N Which formula gives the payback period?|investment ÷ annual savings|annual savings ÷ investment|investment × annual savings|investment − annual savings|The result is the number of years.
+A Berechne laut Amortisationszeit und ROI: 6.000 Euro Investition, 2.000 Euro Ersparnis im Jahr, fünf Jahre.|The investment is 6,000 euros, and we save 2,000 euros a year. 6,000 divided by 2,000 is three. So the payback period is three years. The network will be used for five years. In five years, we save 10,000 euros. Now I calculate the ROI. 10,000 minus 6,000 is 4,000. This is our gain. 4,000 divided by 6,000 is about 0.67, so the ROI is about 67 percent. That is a good investment.
+@itsm13.5~2
+P 5.10 5.11 5.12 5.28 5.30 5.31 5.32 5.33 5.36 5.37 5.38 5.39 5.46 5.48
+N The manager asks: "Why should we pay for a new network?" Which answer is best?|The old one stopped five times and cost us 4,000 euros.|The old one is not very modern any more.|All the other firms in our street already have a new one.|The new one has a 10-gigabit backbone with LACP.|A fact and a number that managers understand.
+N The manager says: "It still works, so we can wait." What do you answer?|It gets no more security updates after June.|That is not a clever idea.|You are the boss, so it is your problem.|Nothing in this world lasts for ever.|A clear risk with a date.
+N What do you do with a benefit that you cannot count, for example security?|describe it with an example|leave it out|invent a number|add it to the VAT|For example: one attack could stop us for a week.
+N How long should your explanation for a busy manager be?|short, with the three main points|as long as the technical manual|two hours with 80 slides|one word|Keep the details for questions.
+N Which sentence links the upgrade to a goal of the firm?|With faster access, we can serve customers sooner.|The upgrade has a new version number.|The switches were made last year.|Our team likes the new cables.|It shows the benefit for the business.
+N What do you offer if the budget is too small for everything?|a plan in two steps|a loan from your own money|the same plan without a price|a letter of complaint|Start with the most important part.
+A Überzeug eine Managerin von einem Netzwerk-Upgrade für 6.000 Euro.|Our network is eight years old. Last year, it stopped five times. Each time, 20 people could not work for two hours. That cost us about 6,000 euros. The new network costs 6,000 euros once. If it prevents only half of these failures, we get our money back in two years. There is one more point. The old devices do not get security updates any more. An attack could stop the whole firm for days. So I recommend that we start in March. May I show you the plan?
+@itsm13.6~0
+P 2.9 2.10 2.20 6.0 6.2 6.3 6.15 6.16 6.17 6.18 6.22 6.37 6.38 6.47
+N Which list shows cost categories?|hardware, labor, licenses, travel|January, February, March, April|planning, cabling, test, end|high, medium, low, none|Each cost belongs to one group.
+N Hardware 5,000, labor 3,000, licenses 1,000 euros. What share is labor?|one third|one half|30 percent|3 percent|3,000 ÷ 9,000 = 1/3
+N The costs are 9,000 euros. You plan a contingency reserve of 10 percent. What is the total budget?|9,900 euros|9,010 euros|10,000 euros|8,100 euros|9,000 × 1.1 = 9,900
+N What may the contingency reserve be used for?|a problem that nobody expected|a better coffee machine|the normal hardware costs|a present for the supplier|For example, a wall that is harder to drill than expected.
+N The project ends, and the reserve was not needed. What happens to it?|The money stays with the firm.|It must be spent quickly.|The project has failed.|It is paid to the tax office.|A reserve does not have to be used.
+N Why do you split the budget into categories?|You see where the money goes.|The total becomes smaller.|Nobody has to check it any more.|The project ends sooner.|You notice problems in one group early.
+A Teile ein Netzwerkbudget von 10.000 Euro in Kategorien auf und erkläre die Reserve.|Our budget is 10,000 euros. I split it into four categories. The hardware costs 5,000 euros. The labor costs are 3,000 euros. The licenses cost 600 euros, and the travel costs are 400 euros. That is 9,000 euros. The last 1,000 euros are our contingency reserve. We use it only if something unexpected happens, for example if a device breaks or if we need more cable. If nothing happens, we do not spend this money.
+@itsm13.6~1
+P 6.1 6.5 6.6 6.7 6.8 6.9 6.10 6.11 6.12 6.13 6.14 6.30 6.42 6.48
+N Which of these is a milestone?|All the cables are installed by 12 May.|Tim is drilling holes.|The team has a meeting every week.|The cables are blue.|It is a result with a date.
+N "We can test the network only after the configuration." What does this sentence describe?|a dependency|a budget|a milestone payment|a deadline|One task must wait for the other.
+N Which two tasks can run at the same time?|ordering the devices and laying the cables|configuring the switch and unpacking the switch|testing the Wi-Fi and planning the Wi-Fi|training the users and choosing the software|They do not depend on each other.
+N Cabling takes 4 days, configuration 2 and the test 1, one after the other. You start on Monday morning. When are you ready?|on Tuesday of the next week|on Friday of the same week|on Sunday of the same week|on Thursday of the next week|7 working days: Monday to Friday, then Monday and Tuesday.
+N What is a deadline?|the latest date for the end|the first day of the project|the line between two devices|the day after the last meeting|The work must be finished by then.
+N The first task is two days late, and it is on the critical path. What happens?|The end of the project moves by two days.|Nothing changes at all.|Only the budget gets smaller.|The last task becomes shorter.|There is no slack on the critical path.
+A Beschreib einen einfachen Zeitplan für ein Netzwerkprojekt mit Abhängigkeiten, Meilenstein und Deadline.|Our project starts on Monday, 4 May. First, we lay the cables. This takes four days. Then we install and configure the switches. This task depends on the cabling, so we cannot start it earlier. It takes two days. The first milestone is 11 May: All the devices are installed. After that, we test the network for one day and train the users. The deadline is 15 May, because the office opens on the following Monday. We have two days as a buffer.
+@itsm13.6~2
+P 6.17 6.18 6.19 6.20 6.21 6.22 6.23 6.24 6.25 6.26 6.32 6.33 6.40 6.41
+N Which status report is clear?|Cabling is done, the test starts on Monday, and we are on budget.|Everything is more or less fine.|We have worked a lot this week, and everybody is really tired.|There were some things, but we will see.|It names results, next step and money.
+N The switches will arrive a week late. What do you tell your manager first?|the effect on the end date|the name of the driver|the history of the supplier|the weather at the port|The manager must know what this means for the project.
+N The budget is 10,000 euros. You expect final costs of 11,000 euros. How do you report it?|We expect to be 10 percent over budget.|We expect to be 10 percent under budget.|We have 1,000 euros left.|We are 10 percent ahead of schedule.|1,000 ÷ 10,000 = 0.1
+N Which action can bring the date back?|let two tasks run in parallel|write a longer report|stop all the meetings with the customer|add more tasks to the plan|You save time without extra work.
+N The customer asks for ten more sockets in the middle of the project. What do you do?|check costs and time and agree on the change in writing|install them at once for free|say that changes are forbidden|wait until the end and then add them to the invoice|A change needs a clear agreement.
+N Which sentence recommends an action?|I suggest that we order from a second supplier.|The supplier is late again.|I called the supplier yesterday.|There are many other suppliers in the whole of Europe.|"I suggest that we ..." makes a proposal.
+A Berichte den Status eines Netzwerkprojekts mit Verzögerung und empfiehl eine Maßnahme.|Here is the status of our network project. The cabling is finished, and we are on budget. We have used 6,000 of 10,000 euros. But there is a problem with the schedule. The switches will arrive one week late, so we cannot start the configuration on Monday. I see two options. We can wait and finish a week later, or we can rent two switches for 150 euros. I recommend the second option. The reserve is large enough, and we can keep the deadline.
