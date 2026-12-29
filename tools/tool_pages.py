@@ -84,10 +84,10 @@ def build(load, read):
         f"{len(C)} Übungsfälle für AP1, AP2 und WiSo mit offenen Aufgaben, Musterlösung und Punkteplan. Auf Englisch, deutsche Fassung zum Einblenden.",
         "Offene Aufgaben wie in der Prüfung, mit Musterlösung und Punkten",
         sec("Was du hier übst", "<p>In der Abschlussprüfung schreibst du eigene Antworten. Genau das übst du hier: Jeder Fall erzählt eine Situation aus einem Betrieb und stellt vier große Aufgaben. Danach vergleichst du deine Antworten mit der Musterlösung und gibst dir Punkte. Die Fälle sind selbst erstellt und keine offiziellen IHK-Aufgaben.</p>")
-        + sec("Alle Fälle", table(["Fall", "Auf Deutsch", "Prüfung", "Zeit"], [(c["name"][0], c["name"][1], c["profile"], f"{c['min']} Minuten") for c in C], (0,)))
+        + sec("Alle Fälle", table(["Fall", "Auf Deutsch", "Prüfung"], [(c["name"][0], c["name"][1], c["profile"]) for c in C], (0,)))
         + sec("Das kommt in den Fällen vor", '<ul class="lfl2">'+"".join(f"<li><b>{e(c['name'][1])}</b>: {e(' · '.join(t[1] for t in c['tasks']))}</li>" for c in C)+'</ul>')
         + sec("Eine Beispielaufgabe (WiSo)", f'<p lang="en">{e(it["q"][0])}</p><p>{e(it["q"][1])}</p><p>Dafür gibt es Punkte:</p>'+ul([f'{r["t"][1]} ({r["p"]} Punkte)' for r in it["rub"]])+f'<details><summary>Musterlösung zeigen</summary><p lang="en">{nl(it["sol"][0])}</p><p>{nl(it["sol"][1])}</p></details>')
-        + steps(["Ganze Prüfung mit Zeitlimit bearbeiten oder eine Aufgabe einzeln üben, dann ohne Uhr und mit Tipps.", "Antworten mit Musterlösung und Punkteplan vergleichen.", "Note und Punkte pro Aufgabe ansehen."]),
+        + steps(["Ganzen Fall ohne Zeitlimit bearbeiten oder eine Aufgabe einzeln mit Tipps üben.", "Antworten mit Musterlösung und Punkteplan vergleichen.", "Note und Punkte pro Aufgabe ansehen."]),
         ["pruefungstrainer", "muendliche-pruefung", "e-mail-trainer"])
 
     # ---------- Mündliche Prüfung ----------

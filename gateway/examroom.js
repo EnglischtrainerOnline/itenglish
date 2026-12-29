@@ -105,7 +105,7 @@ function put(box,sel,list){ var n=box.querySelectorAll(sel); for(var i=0;i<n.len
 function show(st,d){
   if(!board) return; d=d||{}; var t,a,f,e;
   root.classList.toggle("xr-busy",st==="exam"||st==="train"||st==="sofa");   /* Handy: während der Aufgaben ohne Wand, damit die Frage oben steht */
-  if(st==="exam"){ e=new Date(Date.now()+d.left*1000); t="Prüfung läuft"; a=[d.name,"Ende "+hm(e)+" Uhr","Bearbeitet",d.done+" von "+d.n]; f=["Prüfungsbogen",d.name]; }
+  if(st==="exam"){ e=d.left?new Date(Date.now()+d.left*1000):0; t="Prüfung läuft"; a=[d.name,e?"Ende "+hm(e)+" Uhr":"Ohne Zeitlimit","Bearbeitet",d.done+" von "+d.n]; f=["Prüfungsbogen",d.name]; }
   else if(st==="train"){ t=d.title; a=["Mit Lösung und Erklärung","","Frage",(d.i+1)+" von "+d.n]; f=["Übungsbogen",d.topic]; }
   else if(st==="result"){ t="Prüfung beendet"; a=[d.name,d.pct+" von 100 Punkten","Richtig",d.ok+" von "+d.n]; f=["Ergebnisbogen",d.name]; }
   else if(st==="done"){ t="Runde beendet"; a=["Richtig",d.ok+" von "+d.n,"",""]; f=["Übungsbogen",d.title]; }

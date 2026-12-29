@@ -1,14 +1,14 @@
 (function(){
 "use strict";
-/* Fallprüfung: zusammenhängender Fall mit vier Aufgaben, 90 Minuten, 100 Punkten (Teil des Prüfungstrainers, Seite #pruefung).
+/* Fallprüfung: zusammenhängender Fall mit vier Aufgaben und 100 Punkten, ohne Zeitlimit (Kips Wunsch, 29.12.2026) (Teil des Prüfungstrainers, Seite #pruefung).
    prexam.js ruft window.GWCase.create(api) auf und zeigt html() auf der Startseite; ohne diese Datei läuft der Trainer wie bisher.
    Fälle: faelle/index.json (Liste) und faelle/<id>.json. Texte sind Paare [Englisch, Deutsch]. Neuer Fall: Datei anlegen, in die Liste eintragen.
    Aufgabenarten: text (offen; rub = Kriterien mit Punkten), num (f = Felder; a = richtige Werte, tol = Toleranz, txt = Texteingabe), sel (o = Auswahl, f[].a = Index). text mit code:1 = Antwort ist Code oder SQL (Codeschrift, keine Sprachprüfung).
    Ablauf: work (bearbeiten) -> mark (mit Musterlösung selbst bewerten; num und sel sind vorbewertet) -> done (Ergebnis).
-   Einzeln üben (R.pr=1): dieselben Aufgaben ohne Uhr, mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
+   Einzeln üben (R.pr=1): dieselben Aufgaben mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
    Mehrere Fälle: Auswahl auf der Startseite (cur), sobald die Liste mehr als einen Fall hat.
    Rückmeldungen (fb, rub[].k, Sprung zu schwachen Themen): feedback.js, dort steht auch das Datenformat.
-   Speicher: pxCase1 = Prüfung mit Antworten, Punkten und Restzeit, pxCase2 = einzeln geübte Aufgaben. Oben steht der zuletzt benutzte Fall,
+   Speicher: pxCase1 = Prüfung mit Antworten und Punkten, pxCase2 = einzeln geübte Aufgaben. Oben steht der zuletzt benutzte Fall,
    die anderen Fälle liegen im Feld o = {Fall-ID: Stand}. So bleibt jeder Fall erhalten, und progress.js braucht keine neuen Schlüssel.
    Fragen später ändern: neue Datei anlegen, in index.json als file eintragen, geänderte Aufgaben mit rev kennzeichnen. Begonnene und fertige Prüfungen
    behalten ihre alte Datei (R.f, ohne R.f = <id>.json), beim einzelnen Üben werden nur die Antworten zu den Aufgaben mit rev gelöscht. */
@@ -53,7 +53,7 @@ var CSS=""
 +"@media (max-width:640px){"+X+".fp-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}"+X+".fp-body{margin-left:0}"+X+".fp-q{grid-template-columns:28px minmax(0,1fr)}"+X+".fp-q>i{grid-column:2}"+X+".fp-f,"+X+".fp-c{grid-template-columns:1fr}"+X+".fp-terms{columns:1}}";
 
 function create(api){
-  var LIST=[], DATA={}, cur="", C=null, R=null, tmr=0, ask=false, dropAsk=false, msg="", busy=false, saveT=0;
+  var LIST=[], DATA={}, cur="", C=null, R=null, ask=false, dropAsk=false, msg="", busy=false, saveT=0;
   var esc=api.esc, stage=api.stage, F=window.GWFeed||null; if(F) F.style();
   if(!document.getElementById("fpCss")){ var st=document.createElement("style"); st.id="fpCss"; st.textContent=CSS; document.head.appendChild(st); }
 
@@ -125,14 +125,14 @@ function create(api){
     if(LIST.length>1){ var G=[]; LIST.forEach(function(x){ if(G.indexOf(x.profile)<0) G.push(x.profile); });
       h+='<h3 class="fp-gh">Fall auswählen</h3>'+G.map(function(g,i){ return '<div class="fp-g" role="group" aria-labelledby="fpg'+i+'"><h4 id="fpg'+i+'">'+esc(g)+'</h4><div class="fp-cases">'+LIST.filter(function(x){ return x.profile===g; }).map(function(x){ return '<button type="button" class="fp-tab" data-fpc="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?"true":"false")+'">'+(x.short?esc(x.short[1]):esc(x.profile))+'<span lang="en">'+esc(x.name[0])+'</span><small>'+caseInfo(x)+'</small></button>'; }).join("")+'</div></div>'; }).join("");
     }
-    h+='<p class="fp-sel"><b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b><br>'+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan. Dafür brauchst du niemanden: Zu jeder Aufgabe siehst du, was auch richtig ist, welche Fehler häufig sind und wo du das Thema nachlesen kannst.</p><div class="fp-row">';
-    if(r&&r.ph==="work") h+=btn("fpResume","Fallprüfung fortsetzen (noch "+api.mmss(r.left)+")",1);
+    h+='<p class="fp-sel"><b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b><br>'+esc(c.profile)+', 100 Punkte, ohne Zeitlimit. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan. Dafür brauchst du niemanden: Zu jeder Aufgabe siehst du, was auch richtig ist, welche Fehler häufig sind und wo du das Thema nachlesen kannst.</p><div class="fp-row">';
+    if(r&&r.ph==="work") h+=btn("fpResume","Fallprüfung fortsetzen",1);
     else if(r&&r.ph==="mark") h+=btn("fpResume","Bewertung fortsetzen",1);
     else h+=btn("fpStart",r?"Fall neu starten":"Fallprüfung starten",1)+(r?btn("fpResume","Letztes Ergebnis ansehen"):"");
     if(r&&r.ph!=="done") h+=btn("fpDrop",dropAsk?"Wirklich alle Antworten löschen?":"Verwerfen");
     h+='</div>';
     if(Array.isArray(c.tasks)){ var q=read(KEY2,c.id); if(q&&(!q.pr||!Array.isArray(q.tp))) q=null;
-      h+='<div class="fp-solo"><h3>Einzeln üben, ohne Zeitlimit</h3><p>Nimm dir eine Aufgabe vor, etwa 25 Minuten. Du bekommst Tipps, wenn du nicht weiterkommst, und siehst die Lösung direkt danach.</p><div class="fp-tabs">'+c.tasks.map(function(t,k){ var pre=String(k+1), s="Noch nicht geübt", n=0;
+      h+='<div class="fp-solo"><h3>Einzeln üben, mit Tipps</h3><p>Nimm dir nur eine Aufgabe vor. Du bekommst Tipps, wenn du nicht weiterkommst, und siehst die Lösung direkt danach.</p><div class="fp-tabs">'+c.tasks.map(function(t,k){ var pre=String(k+1), s="Noch nicht geübt", n=0;
         if(q){ if(q.tp[k]==="done"){ Object.keys(q.m).forEach(function(x){ if(x.charAt(0)===pre&&Array.isArray(q.m[x])) q.m[x].forEach(function(y){ n+=+y||0; }); }); s=pt(n)+" von 25 Punkten"; }
           else if(q.tp[k]==="mark") s="Bewertung offen"; else if(Object.keys(q.a).some(function(x){ return x.charAt(0)===pre; })) s="Angefangen"; }
         return '<button type="button" class="fp-tab" data-fpp="'+k+'">Aufgabe '+pre+'<span lang="en">'+esc(t[0])+'</span><small>'+s+'</small></button>'; }).join("")+'</div></div>'; }
@@ -146,24 +146,18 @@ function create(api){
     (DATA[id]?Promise.resolve(DATA[id]):fetch("faelle/"+encodeURIComponent(id)+".json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error(id); return r.json(); }))
       .then(function(d){ busy=false; DATA[id]=d; if(!api.onPage()) return; C=d; ask=false; msg=""; fn(); },function(){ busy=false; api.fail(); });
   }
-  function start(){ var id=cur, f=fileOf(id); open(f,function(){ R={v:1,id:id,f:f,ph:"work",t:0,de:0,left:C.min*60,total:C.min*60,a:{},m:{},ts:0}; save(); paint(); clock(); api.toTop(); }); }
-  function resume(){ var r=read(KEY,cur); if(!r){ api.home(); return; } open(r.f||r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); R.left=Math.max(1,+R.left||1); paint(); if(R.ph==="work") clock(); api.toTop(); }); }
-  /* einzelne Aufgabe ohne Zeitlimit */
+  function start(){ var id=cur, f=fileOf(id); open(f,function(){ R={v:1,id:id,f:f,ph:"work",t:0,de:0,a:{},m:{},ts:0}; save(); paint(); api.toTop(); }); }
+  function resume(){ var r=read(KEY,cur); if(!r){ api.home(); return; } open(r.f||r.id,function(){ R=r; R.t=Math.min(C.tasks.length-1,Math.max(0,R.t|0)); paint(); api.toTop(); }); }
+  /* einzelne Aufgabe mit Tipps */
   function practice(k){ var id=cur, f=fileOf(id); open(f,function(){ var r=read(KEY2,id);
-    R=r&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,f:f,pr:1,ph:"work",tp:[],t:0,de:0,left:0,total:0,a:{},m:{},h:{},ts:0};
+    R=r&&r.pr&&Array.isArray(r.tp)?r:{v:1,id:id,f:f,pr:1,ph:"work",tp:[],t:0,de:0,a:{},m:{},h:{},ts:0};
     if(!R.h||typeof R.h!=="object") R.h={};
     if((R.f||id)!==f){ items().forEach(function(o){ if(o.i.rev){ delete R.a[o.i.id]; delete R.m[o.i.id]; delete R.h[o.i.id]; } }); R.f=f; }
     C.tasks.forEach(function(t,j){ if(!/^(work|mark|done)$/.test(R.tp[j])||(R.tp[j]!=="work"&&t.items.some(function(i){ return !Array.isArray(R.m[i.id])||R.m[i.id].length!==crits(i).length; }))) R.tp[j]="work"; });
     go(k); save(); paint(); api.toTop(); }); }
   function again(){ C.tasks[R.t].items.forEach(function(i){ delete R.a[i.id]; delete R.m[i.id]; delete R.h[i.id]; }); setPh("work"); save(); paint(); api.toTop(); }
-  function clock(){ clearInterval(tmr); tmr=setInterval(function(){
-    if(!R||R.ph!=="work") return stop(); R.left--;
-    var c=stage.querySelector("#pxClock"); if(c){ c.textContent=api.mmss(R.left); c.classList.toggle("px-low",R.left<=300); }
-    if(R.left%10===0) save(); if(R.left<=0) handIn(true);
-  },1000); }
-  function stop(){ clearInterval(tmr); tmr=0; }
-  function leave(){ if(!R) return; stop(); save(); R=null; C=null; }
-  function handIn(late){ stop(); setPh("mark"); R.late=late?1:0; if(!R.pr) R.t=0; ask=false; preMark(); save(); paint(); api.toTop(); }
+  function leave(){ if(!R) return; save(); R=null; C=null; }
+  function handIn(){ setPh("mark"); if(!R.pr) R.t=0; ask=false; preMark(); save(); paint(); api.toTop(); }
 
   /* ---------- Zeichnen ---------- */
   function material(m){
@@ -220,10 +214,10 @@ function create(api){
   function paint(){
     var T=C.tasks[R.t], n=C.tasks.length, h, last=R.t===n-1;
     if(R.ph==="work"){
-      h=head((R.pr?"Einzeln üben · ":"Fallprüfung · ")+esc(C.profile),R.pr?'<span class="px-badge">Ohne Zeitlimit</span>':'<span class="px-clock'+(R.left<=300?" px-low":"")+'" id="pxClock" title="Verbleibende Zeit">'+api.mmss(R.left)+'</span>')+tabs()
+      h=head((R.pr?"Einzeln üben · ":"Fallprüfung · ")+esc(C.profile),'<span class="px-badge">Ohne Zeitlimit</span>')+tabs()
        +'<details class="fp-intro"'+(R.t===0||R.pr?" open":"")+'><summary>Ausgangssituation</summary><p><b>'+both(C.name)+'</b></p>'+C.intro.map(function(p){ return '<p>'+both(p)+'</p>'; }).join("")+'<p>Antworte auf Englisch. Kurze, einfache Sätze reichen. Dezimalzahlen gehen mit Punkt oder Komma, ein Taschenrechner ist erlaubt.</p></details>';
     } else if(R.ph==="mark"){
-      h=head((R.pr?"Einzeln üben · ":"")+"Bewertung · "+esc(C.profile),R.late?'<span class="px-badge" style="color:var(--px-bad)">Zeit abgelaufen</span>':"")+tabs()
+      h=head((R.pr?"Einzeln üben · ":"")+"Bewertung · "+esc(C.profile))+tabs()
        +'<div class="fp-intro"><p><b>Jetzt bewertest du deine Antworten.</b> Vergleiche sie mit der Musterlösung und gib für jeden Punkt des Punkteplans Punkte. Andere richtige Antworten zählen genauso. Es geht um den Inhalt, kleine Sprachfehler kosten keine Punkte.</p><p>„Erkannt“ heißt: Das Programm hat passende Stichwörter gefunden. Es versteht den Sinn nicht, also entscheide selbst. Bist du unsicher, lass den Inhalt bei Duck.ai prüfen. Dabei gehen Musterlösung und Punkteplan mit.</p><p>Rechen- und Auswahlaufgaben sind schon bewertet. War dein Rechenweg richtig und nur das Ergebnis falsch, kannst du dir die halbe Punktzahl geben.</p></div>';
     } else h=R.pr?soloResult():result()+tabs();
     h+='<h2 class="fp-h">Aufgabe '+(R.t+1)+': '+both(T.t)+'</h2>';
@@ -233,10 +227,10 @@ function create(api){
      +(!last?btn("fpNext","Aufgabe "+(R.t+2)+" →",1):R.ph==="work"?btn("fpAsk","Prüfung abgeben",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):btn("fpHome","Zur Übersicht",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>';
     if(R.ph==="work"&&ask){ var o=items().filter(function(x){ return (!R.pr||x.k===R.t)&&!filled(x.i); }).length;
       h+='<div class="px-confirm" role="alertdialog" aria-label="Abgeben"><p><b>'+(R.pr?"Lösung ansehen?":"Prüfung wirklich abgeben?")+'</b> '+(o?o+(o===1?" Teilaufgabe ist":" Teilaufgaben sind")+' noch leer. ':'Alle Teilaufgaben sind bearbeitet. ')+'Danach siehst du die Lösungen und kannst deine Antworten nicht mehr ändern.</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+btn("fpYes",R.pr?"Ja, Lösung ansehen":"Ja, abgeben",1)+btn("fpNo","Weiter bearbeiten")+'</div></div>'; }
-    if(R.ph==="work") h+='<p class="px-keys">Deine Antworten werden laufend in diesem Browser gespeichert.'+(R.pr?' Du kannst jederzeit aufhören und später weitermachen.':' Wenn du die Seite verlässt, hält die Uhr an.')+'</p>';
+    if(R.ph==="work") h+='<p class="px-keys">Deine Antworten werden laufend in diesem Browser gespeichert. Du kannst jederzeit aufhören und später weitermachen.</p>';
     stage.innerHTML=h;
     if(R.pr) api.room("train",{title:"Einzeln üben",topic:"Fallprüfung "+C.profile+" · Aufgabe "+(R.t+1),i:R.t,n:n});
-    else api.room(R.ph==="done"?"result":R.ph==="mark"?"done":"exam",R.ph==="work"?{name:"Fallprüfung "+C.profile,left:R.left,done:items().filter(function(x){ return filled(x.i); }).length,n:items().length}:{name:"Fallprüfung "+C.profile,title:"Fallprüfung "+C.profile,pct:Math.round(total()),ok:pt(total()),n:100});
+    else api.room(R.ph==="done"?"result":R.ph==="mark"?"done":"exam",R.ph==="work"?{name:"Fallprüfung "+C.profile,done:items().filter(function(x){ return filled(x.i); }).length,n:items().length}:{name:"Fallprüfung "+C.profile,title:"Fallprüfung "+C.profile,pct:Math.round(total()),ok:pt(total()),n:100});
   }
   function soloResult(){
     var T=C.tasks[R.t], m=T.items.reduce(function(s,i){ return s+i.p; },0), p=taskSum(R.t), q=p/m;
@@ -245,8 +239,8 @@ function create(api){
   }
   function result(){
     var p=Math.round(total()), g=api.grade(p), pass=p>=50;
-    return head("Ergebnis · Fallprüfung "+esc(C.profile),R.late?'<span class="px-badge" style="color:var(--px-bad)">Zeit abgelaufen</span>':"")
-     +'<div class="px-res"><div class="px-score'+(pass?"":" px-fail")+'"><span class="px-pct">'+p+'</span><small>von 100 Punkten (selbst bewertet)</small><span class="px-gr">Note '+g[1]+' · '+g[2]+'</span><span class="xr-stamp">'+(pass?"BESTANDEN":"NICHT BESTANDEN")+'</span><small>Zeit: '+api.mmss(R.total-R.left)+' von '+api.mmss(R.total)+'</small></div>'
+    return head("Ergebnis · Fallprüfung "+esc(C.profile))
+     +'<div class="px-res"><div class="px-score'+(pass?"":" px-fail")+'"><span class="px-pct">'+p+'</span><small>von 100 Punkten (selbst bewertet)</small><span class="px-gr">Note '+g[1]+' · '+g[2]+'</span><span class="xr-stamp">'+(pass?"BESTANDEN":"NICHT BESTANDEN")+'</span></div>'
      +'<div><h3 class="px-h3" style="margin-top:0">Ergebnis je Aufgabe</h3>'+C.tasks.map(function(t,k){ var m=t.items.reduce(function(s,i){ return s+i.p; },0), q=taskSum(k)/m*100;
        return '<div class="px-lfrow"><span><b>'+(k+1)+'</b> <small>'+esc(R.de?t.t[1]:t.t[0])+'</small></span><span class="px-num">'+pt(taskSum(k))+'/'+m+'</span><span class="px-meter"><i class="'+(q>=67?"":q>=50?"px-m":"px-w")+'" style="width:'+Math.max(q,2)+'%"></i></span></div>'; }).join("")+'</div></div>'
      +'<div class="px-nav">'+btn("fpCopy","Antworten und Punkte kopieren")+btn("fpBack","Bewertung ändern")+btn("fpHome","Zur Übersicht")+'</div>'+weak(items().map(function(o){ return o.i; }))
@@ -255,7 +249,7 @@ function create(api){
   function finish(){
     for(var k=0;k<C.tasks.length;k++) if((!R.pr||k===R.t)&&openMarks(k)){ R.t=k; msg="Hier fehlen noch Punkte. Bewerte bitte alle markierten Zeilen."; paint(); var m=stage.querySelector(".fp-miss"); if(m) m.scrollIntoView({block:"center"}); return; }
     msg=""; setPh("done"); if(R.pr){ save(); paint(); api.toTop(); return; } R.t=0; if(!R.at) R.at=Date.now();
-    api.result(R.at,"Fallprüfung "+C.profile+(info(C.id).short?" · "+info(C.id).short[1]:""),100,Math.round(total()),R.total-R.left); save(); paint(); api.toTop();
+    api.result(R.at,"Fallprüfung "+C.profile+(info(C.id).short?" · "+info(C.id).short[1]:""),100,Math.round(total()),0); save(); paint(); api.toTop();
   }
   function plain(){
     var o=["Fallprüfung "+C.profile+": "+C.name[0],"Ergebnis: "+Math.round(total())+" von 100 Punkten (selbst bewertet)",""];
@@ -269,7 +263,7 @@ function create(api){
     var t=e.target, b=t.closest("[data-fpt]");
     if(b&&R){ go(+b.getAttribute("data-fpt")); save(); paint(); api.toTop(); return true; }
     b=t.closest("[data-fpc]");
-    if(b&&!R){ cur=b.getAttribute("data-fpc"); dropAsk=false; var box=b.closest(".px-case"); box.outerHTML=html(); var nc=stage.querySelector('[data-fpc="'+cur+'"]'); if(nc) nc.focus({preventScroll:true}); var sl=stage.querySelector('.fp-sel'), go=stage.querySelector('.px-case .fp-sel+.fp-row'); if(sl&&go&&go.getBoundingClientRect().bottom>innerHeight) sl.scrollIntoView({block:'center'}); return true; }
+    if(b&&!R){ cur=b.getAttribute("data-fpc"); dropAsk=false; var box=b.closest(".px-case"); box.outerHTML=html(); var nc=stage.querySelector('[data-fpc="'+cur+'"]'); if(nc) nc.focus({preventScroll:true}); var sl=stage.querySelector('.fp-sel'), sr=stage.querySelector('.px-case .fp-sel+.fp-row'); if(sl&&sr&&sr.getBoundingClientRect().bottom>innerHeight) sl.scrollIntoView({block:'center'}); return true; }
     b=t.closest("[data-fpp]"); if(b){ practice(+b.getAttribute("data-fpp")); return true; }
     b=t.closest("[data-tip]");
     if(b&&R){ var ti=b.getAttribute("data-tip"); R.h[ti]=(R.h[ti]|0)+1; save(); items().forEach(function(o){ if(o.i.id===ti) stage.querySelector('[data-tips="'+ti+'"]').outerHTML=tips(o.i); });
@@ -286,7 +280,7 @@ function create(api){
     else if(a==="fpPrev"||a==="fpNext"){ go(R.t+(a==="fpNext"?1:-1)); save(); paint(); api.toTop(); }
     else if(a==="fpAsk"){ ask=true; paint(); var c=stage.querySelector(".px-confirm"); if(c){ c.scrollIntoView({block:"center"}); c.querySelector("button").focus({preventScroll:true}); } }
     else if(a==="fpNo"){ ask=false; paint(); }
-    else if(a==="fpYes") handIn(false);
+    else if(a==="fpYes") handIn();
     else if(a==="fpDone") finish();
     else if(a==="fpAgain") again();
     else if(a==="fpBack"){ setPh("mark"); if(!R.pr) R.t=0; save(); paint(); api.toTop(); }
