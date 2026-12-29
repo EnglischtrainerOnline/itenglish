@@ -30,8 +30,11 @@ def sg(w):
 DEF={}
 for f in sorted((ROOT/'tools/begriffe_def').glob('*.txt')):
     DEF[f.stem]={a.strip().lower():b.strip() for a,b in (x.split('|',1) for x in f.read_text(encoding='utf-8').splitlines() if '|' in x)}
+ANY={}
+for d in DEF.values():
+    for k,v in d.items(): ANY.setdefault(k,v)
 def parts(l,t):
-    q=DEF.get(l,{}).get(t.strip().lower())
+    q=DEF.get(l,{}).get(t.strip().lower()) or ANY.get(t.strip().lower())  # sonst die Definition desselben Begriffs aus einem anderen Lernfeld
     if q: return [('',q)]
     x=norm(t);home='ZQ' if l.startswith('ZQ') else 'BM' if l.startswith('BM') else l
     d=LEX.get(x)
