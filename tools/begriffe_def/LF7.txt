@@ -1,0 +1,947 @@
+CPS system architecture|The build of a cyber-physical system: sensors, controllers, actuators and networks working together.
+physical-digital system integration|Joining physical machines with digital control and data.
+embedded control systems|Small computers built into devices to control them.
+connected physical devices|Physical devices linked to a network.
+real world processes|Processes in the physical world, such as heating, moving or filling.
+cyber physical interaction|Software and physical processes acting on each other.
+distributed system components|Parts of a system spread over several devices or places.
+automated physical control|Physical processes being steered automatically.
+intelligent industrial systems|Industrial systems that sense, decide and act by themselves.
+physical process components|The parts of a physical process.
+electrical power supplies|Devices that deliver the electrical power a system needs.
+mechanical system parts|The mechanical parts of a system.
+industrial sensor modules|Sensor units built for industrial use.
+actuator output devices|Devices that turn a control signal into a physical action.
+microcontroller control units|Control units built around a microcontroller.
+embedded processor boards|Circuit boards with a processor for building into devices.
+industrial communication interfaces|Connections through which industrial devices exchange data.
+network gateway equipment|Devices that link two different networks or protocols.
+sensor input functions|What sensors deliver as input to a system.
+temperature measurement sensors|Sensors that measure temperature.
+pressure sensing devices|Devices that measure pressure.
+optical detection sensors|Sensors that detect things with light.
+proximity sensor modules|Sensor units that notice a nearby object without touching it.
+motion detection systems|Systems that notice movement.
+analog sensor signals|Sensor signals whose voltage or current changes smoothly with the measured value.
+digital sensor outputs|Sensor outputs that are either on or off, or numbers sent as bits.
+measurement data acquisition|Collecting measured values.
+sensor calibration requirements|What is needed to set a sensor so that it measures correctly.
+actuator output functions|What actuators do as output of a system.
+electric motor drivers|Circuits that give a motor the current it needs and control it.
+electromagnetic relay switches|Switches moved by an electromagnet, which let a small current switch a large one.
+solenoid valve controls|Controls for valves opened and closed by an electromagnet (Magnetventil).
+robotic movement actuators|The drives that move a robot.
+pneumatic control systems|Control systems that work with compressed air.
+hydraulic actuator units|Drives that work with oil under pressure.
+heating element control|Controlling a heating element.
+indicator light outputs|Lamps that show a state.
+physical action execution|Carrying out a physical action.
+embedded controller architecture|The build of a controller inside a device.
+microcontroller processor cores|The processing units of microcontrollers.
+RAM working memory|The fast memory for data in use, which is lost without power.
+flash firmware storage|The memory that keeps the firmware without power.
+digital input pins|Pins that read whether a signal is high or low.
+digital output pins|Pins that can be set high or low.
+analog input channels|Inputs that measure a voltage as a value.
+PWM output functions|Outputs that switch on and off quickly to imitate a variable voltage.
+device timer peripherals|The built-in timer units of a microcontroller.
+CPS network communication|The data exchange in a cyber-physical system.
+industrial Ethernet connections|Ethernet links built for industrial use, such as PROFINET.
+fieldbus communication protocols|The rule sets of networks that link sensors, actuators and controllers in a plant (Feldbus).
+CAN bus networks|Robust networks for control units, first made for cars.
+Modbus device exchanges|Data exchange between devices by the simple industrial protocol Modbus.
+OPC UA communication|Data exchange by the open standard OPC UA, which links machines of different makers.
+MQTT telemetry messages|Small measurement messages sent by the lightweight publish-subscribe protocol MQTT.
+wireless sensor networking|Linking sensors by radio.
+device gateway routing|A gateway passing data between devices and networks.
+edge cloud integration|Linking processing close to the machine with the cloud.
+control feedback loops|Loops in which the measured result is fed back to correct the control (Regelkreis).
+measured physical variables|Physical values that are measured.
+desired setpoint values|The values a controlled variable should have (Sollwert).
+controller error calculation|Working out the difference between setpoint and measured value (Regelabweichung).
+corrective actuator commands|Commands to an actuator that correct a deviation.
+real time response|A reaction within a guaranteed time.
+feedback sensor readings|The measured values fed back to the controller.
+control system stability|A control system settling to the setpoint instead of swinging more and more.
+system integration interfaces|The connections through which parts of a system are joined.
+input output wiring|The wiring of inputs and outputs.
+power distribution circuits|The circuits that carry power to all parts.
+component voltage compatibility|Parts working with the same voltage levels.
+sensor actuator mapping|Recording which sensor and actuator are connected to which input and output.
+device addressing conventions|Rules for the addresses of devices.
+communication timing requirements|The demands on when data must arrive.
+system configuration parameters|The settings of a system.
+interface testing procedures|The steps of testing connections.
+component dependency documentation|The record of which part depends on which.
+CPS security requirements|The security demands on cyber-physical systems.
+device authentication controls|Measures that check which device is connecting.
+encrypted network communication|Data exchange over the network in encrypted form.
+secure firmware updates|Updates of built-in software that are signed and delivered safely.
+industrial network segmentation|Dividing a plant network into separate zones.
+safety-critical industrial operations|Industrial operations in which a fault could hurt people.
+unauthorized command prevention|Stopping commands from somebody who is not allowed.
+physical process protection|Protecting the physical process.
+incident response planning|Planning what to do in an incident.
+architecture design documentation|The written record of the design of a system's build.
+CPS block diagrams|Drawings that show the parts of a cyber-physical system as blocks with their links.
+system component inventories|Lists of the parts of a system.
+physical process models|Models of physical processes.
+control logic diagrams|Drawings of the logic of a control.
+device interface specifications|The exact descriptions of a device's connections.
+system acceptance testing|Testing a system before it is accepted.
+maintenance support procedures|The steps of upkeep and support.
+cyber physical troubleshooting|Finding faults in cyber-physical systems.
+input-process-output model|The model that describes a system by what goes in, what is done and what comes out (EVA-Prinzip).
+IPO system model|The input-process-output model of a system.
+cyber-physical system behavior|How a cyber-physical system acts.
+system processing stages|The steps in which a system works.
+input data acquisition|Collecting the input data.
+internal logic processing|The working out of the logic inside the system.
+physical output generation|Producing a physical output.
+automatic control sequence|A row of control steps that runs automatically.
+system functional behavior|What a system does, seen from its functions.
+information flow interpretation|Reading how information flows.
+input device signals|The signals of input devices.
+push button inputs|Inputs from push buttons.
+proximity switch detection|A proximity switch noticing an object.
+pressure sensor values|The values of a pressure sensor.
+digital input states|The states high or low at a digital input.
+analog voltage levels|Voltage values that can lie anywhere in a range.
+network command inputs|Commands that come in over the network.
+operator control requests|Commands from the person operating the machine.
+sensor signal processing|Working on sensor signals.
+analog-to-digital signal conversion|Turning a smooth voltage into numbers.
+measurement unit scaling|Turning a raw value into a real unit, such as volts into degrees Celsius.
+sensor data filtering|Smoothing sensor data.
+input validation checks|Checks of input.
+sampling interval settings|The settings for how often a value is measured.
+sensor threshold detection|Noticing that a sensor value crosses a limit.
+noise reduction filters|Filters that take out unwanted disturbances.
+data normalization steps|Steps that bring data to a common scale.
+input timestamp recording|Recording the time of each input.
+microcontroller processing logic|The logic a microcontroller works through.
+repeated control loops|Control steps that run again and again.
+numeric value calculation|Working out number values.
+threshold comparison conditions|Conditions that compare a value with a limit.
+digital state evaluation|Working out the on-or-off states.
+sensor reading interpretation|Working out what a sensor value means.
+system variable updates|Changes to the values a system keeps.
+control algorithm execution|Running the control algorithm.
+processing decision examples|Examples of decisions in processing.
+temperature limit checking|Checking a temperature against its limit.
+motor speed calculation|Working out the speed of a motor.
+object presence detection|Noticing that an object is there.
+water level comparison|Comparing a water level with a limit.
+alarm condition evaluation|Checking whether an alarm must be raised.
+user command validation|Checking a user's command.
+energy consumption calculation|Working out how much energy is used.
+machine status interpretation|Working out the state of a machine.
+equipment safety checks|Safety checks of equipment.
+output actuator commands|Commands sent to actuators as output.
+motor rotation control|Controlling how a motor turns.
+relay switching signals|Signals that switch a relay.
+valve opening actions|Opening a valve.
+warning light activation|Switching on a warning light.
+display message generation|Producing a message on a display.
+fan speed adjustments|Changes to the speed of a fan.
+robotic movement output|Movements of a robot as output.
+alarm buzzer activation|Switching on an alarm buzzer.
+network status messages|Status messages sent over the network.
+open-loop control systems|Control without feedback: the output is set but the result is not measured (Steuerung).
+predefined output actions|Output actions fixed in advance.
+timer based control|Control by time.
+no feedback measurement|The result not being measured and fed back.
+fixed motor duration|A motor running for a fixed time.
+scheduled lighting operation|Lights switched by a time plan.
+command response mapping|Each command leading to a fixed response.
+open loop limitations|The weak points of control without feedback: disturbances are not corrected.
+unmonitored physical results|Physical results nobody measures.
+simple control systems|Simple controls.
+closed-loop control systems|Control with feedback: the result is measured and the output corrected (Regelung).
+measured output feedback|The measured output fed back to the controller.
+desired system setpoints|The values a system should reach (Sollwerte).
+actual process values|The values a process really has (Istwerte).
+feedback error calculation|Working out the difference between setpoint and actual value.
+automatic correction actions|Corrections made automatically.
+sensor feedback signals|Signals from sensors fed back to the controller.
+real time adjustment|Correcting at once.
+system control stability|A controlled system staying steady.
+feedback based regulation|Regulating by feedback.
+IPO block diagrams|Block drawings of input, processing and output.
+input signal labels|The names of input signals.
+processing function blocks|The blocks that stand for processing functions.
+output device labels|The names of output devices.
+directional signal arrows|Arrows that show the direction of signals.
+system boundary definitions|Fixing where a system ends.
+component interaction diagrams|Drawings of how parts act on each other.
+IPO table examples|Example tables of input, processing and output.
+system behavior descriptions|Descriptions of how a system acts.
+functional testing diagrams|Diagrams for testing functions.
+IPO troubleshooting steps|Finding a fault by checking input, processing and output in turn.
+verify input signals|To check the input signals.
+inspect processing logic|To look at the processing logic.
+test output devices|To test the output devices.
+check sensor calibration|To check that sensors are set correctly.
+review control conditions|To look at the conditions of the control.
+measure actuator voltage|To measure the voltage at an actuator.
+compare expected outputs|To compare the outputs with what was expected.
+record diagnostic findings|To write down what the checks found.
+confirm correct operation|To make sure everything works correctly.
+energy-material-information flow relationships|How the flows of energy, material and information in a system hang together.
+cyber-physical system flows|The flows of energy, material and information in a cyber-physical system.
+industrial process flows|The flows in an industrial process.
+physical resource movement|Physical resources being moved.
+digital information exchange|The exchange of information in digital form.
+system flow diagrams|Drawings of the flows in a system.
+production process inputs|What goes into a production process.
+transformed process outputs|What comes out of a process after it was changed.
+automation system interactions|How the parts of an automation system act on each other.
+cross-flow dependency analysis|Studying how the flows depend on each other.
+electrical energy flow|The flow of electrical energy.
+power supply connections|The connections of the power supply.
+voltage distribution pathways|The paths on which voltage is carried to the parts.
+motor electrical consumption|How much electricity a motor uses.
+resistive heat generation|Heat arising when current flows through a resistance.
+battery energy storage|Storing energy in a battery.
+power conversion devices|Devices that change electrical power, such as power supplies and inverters.
+energy transfer efficiency|The share of energy that arrives as useful output (Wirkungsgrad).
+electrical circuit losses|The energy lost in a circuit, mostly as heat.
+power safety monitoring|Watching power for safety.
+mechanical energy transfer|Passing on energy by movement.
+motor shaft rotation|The turning of a motor's shaft.
+gearbox torque transmission|A gearbox passing on turning force.
+moving conveyor mechanisms|The moving parts of a conveyor.
+pneumatic pressure energy|Energy stored in compressed air.
+hydraulic pressure energy|Energy in oil under pressure.
+linear actuator movement|Movement of a drive in a straight line.
+mechanical load characteristics|The features of what a drive has to move.
+friction energy losses|Energy lost through rubbing.
+physical motion control|Controlling physical movement.
+thermal energy flow|The flow of heat.
+heating element operation|A heating element at work.
+cooling system circulation|The flow of air or liquid in a cooling system.
+temperature sensor monitoring|Watching with temperature sensors.
+heat exchanger behavior|How a device that passes heat from one medium to another behaves.
+thermal insulation requirements|What is needed to keep heat in or out.
+process temperature regulation|Keeping the temperature of a process at its setpoint.
+waste heat recovery|Using heat that would otherwise be lost.
+heat transfer measurement|Measuring how heat is passed on.
+temperature safety limits|The temperature limits for safe operation.
+material input streams|The flows of material going in.
+raw material delivery|The delivery of raw materials.
+production material handling|Moving and storing material in production.
+conveyor belt transport|Moving things on a conveyor belt.
+automated component sorting|Sorting parts automatically.
+liquid flow control|Controlling the flow of a liquid.
+industrial mixing systems|Systems that mix materials.
+packaging material transfer|Moving packaging material.
+waste material removal|Taking away waste.
+finished product output|The finished products that come out.
+sensor information flow|The flow of information from sensors.
+analog measurement signals|Measurement signals that vary smoothly.
+digital sensor values|Sensor values as numbers or on-off states.
+sampling frequency settings|The settings for how many times per second a value is measured.
+data acquisition modules|Units that collect measured values.
+control system feedback|The feedback in a control system.
+microcontroller input channels|The inputs of a microcontroller.
+sensor calibration records|Notes on how sensors were set.
+measurement data filtering|Smoothing measured data.
+timestamped sensor readings|Sensor values stored with their time.
+control information flow|The flow of control information.
+PLC program commands|The commands of a program in a programmable logic controller (SPS).
+network control packets|Data packets that carry control commands.
+actuator setpoint messages|Messages that tell an actuator its target value.
+machine status responses|Answers of a machine about its state.
+industrial communication protocols|The rule sets for data exchange in industry.
+feedback control instructions|Control commands based on feedback.
+operator interface messages|Messages on the operator's screen (HMI).
+alarm notification signals|Signals that announce an alarm.
+material flow monitoring|Watching the flow of material.
+production quantity sensors|Sensors that count what is produced.
+inventory movement records|Records of stock going in and out.
+flow rate measurement|Measuring how much flows per unit of time.
+conveyor speed sensing|Measuring the speed of a conveyor.
+industrial process tracking|Following an industrial process.
+manufacturing quality checks|Quality checks in production.
+resource consumption data|Data on how much of a resource is used.
+material shortage detection|Noticing that material is running out.
+production efficiency indicators|Numbers that show how efficiently production runs.
+data source identification|Finding where data comes from.
+communication endpoint labels|The names of the two ends of a data link.
+industrial network diagrams|Drawings of an industrial network.
+control signal direction|The direction a control signal travels.
+sensor-actuator control relationships|How sensors and actuators are linked through the control.
+system component dependencies|How the parts of a system depend on each other.
+process flowchart symbols|The symbols of a process flow drawing.
+CPS architecture documentation|The written record of a cyber-physical system's build.
+flow efficiency evaluation|Judging how efficient a flow is.
+energy consumption measurement|Measuring how much energy is used.
+material waste reduction|Cutting down wasted material.
+information-flow latency monitoring|Watching the delay of information on its way.
+system bottleneck identification|Finding the narrow point of a system.
+feedback loop testing|Testing a feedback loop.
+physical process optimization|Making a physical process better.
+safety control verification|Checking the safety controls.
+sustainable production practices|Ways of producing that spare resources.
+industrial performance reporting|Reports on how a plant performs.
+electrical voltage fundamentals|The basics of voltage, the "pressure" that drives current (Spannung).
+electric potential difference|The difference in electrical potential between two points, which is the voltage.
+voltage measurement units|The units of voltage: volts, millivolts and kilovolts.
+volts electrical unit|The volt (V), the unit of voltage.
+direct current voltage|A voltage that keeps the same direction (DC, Gleichspannung).
+alternating current voltage|A voltage that keeps changing direction (AC, Wechselspannung).
+supply voltage levels|The voltages at which devices are supplied, such as 5 V, 24 V or 230 V.
+voltage source behavior|How a source of voltage behaves under load.
+circuit voltage drops|The voltages that fall across the parts of a circuit.
+voltage safety limits|The voltage limits for safe work.
+electrical current fundamentals|The basics of current, the flow of charge (Stromstärke).
+electric charge movement|Electric charge moving.
+amperes current unit|The ampere (A), the unit of current.
+current flow direction|The direction in which current flows.
+conventional current direction|The agreed direction of current, from plus to minus.
+electron flow concepts|The idea that electrons really move from minus to plus.
+direct current circuits|Circuits in which the current keeps one direction.
+alternating current circuits|Circuits in which the current keeps changing direction.
+current measurement instruments|Instruments that measure current.
+maximum current ratings|The highest currents parts are built for.
+electrical resistance principles|The basics of resistance, which holds current back (Widerstand).
+ohms resistance unit|The ohm (Ω), the unit of resistance.
+resistor component values|The resistance values of resistors.
+conductor electrical resistance|The resistance of a wire.
+resistance measurement methods|Ways of measuring resistance.
+temperature resistance effects|What temperature does to resistance.
+circuit current limitation|Limiting the current in a circuit.
+series resistor arrangements|Resistors connected one after the other (Reihenschaltung).
+parallel resistor arrangements|Resistors connected side by side (Parallelschaltung).
+resistance tolerance ratings|How far the real value of a resistor may differ from the printed one, such as ±5 %.
+electric power fundamentals|The basics of electrical power, the energy turned over per second (Leistung).
+current-voltage multiplication|Multiplying voltage by current to get power: P = U · I.
+electrical energy conversion|Turning electrical energy into heat, light or movement.
+resistor power dissipation|The power a resistor turns into heat.
+device power requirements|The power a device needs.
+electrical load sizing|Working out how large a load is so that supply and cables fit.
+power rating limits|The highest power parts are built for.
+Ohm's law relationships|The relationships of Ohm's law between voltage, current and resistance.
+voltage-current-resistance relationship|The link U = R · I between voltage, current and resistance.
+U equals IR|Ohm's law in the German notation: voltage U equals current I times resistance R.
+current-voltage-resistance calculations|Calculations with voltage, current and resistance.
+resistance calculation formula|The formula R = U / I.
+simple circuit calculations|Easy calculations on circuits.
+Ohm law triangle|The memory triangle with U on top and R and I below.
+basic electrical equations|The basic formulas of electricity.
+circuit measurement examples|Examples of measuring in circuits.
+formula unit conversion|Changing units for a formula, such as mA into A.
+series circuit analysis|Working out a circuit with parts in a row.
+series voltage division|The supply voltage splitting over the parts of a series circuit.
+equal series current|The same current flowing through every part of a series circuit.
+total series resistance|The sum of all resistances in a series circuit.
+multiple resistor circuits|Circuits with several resistors.
+series component measurement|Measuring at the parts of a series circuit.
+voltage drop calculations|Working out the voltage across a part.
+series circuit diagrams|Drawings of series circuits.
+resistor chain behavior|How resistors in a row behave.
+series power consumption|The power used in a series circuit.
+parallel circuit analysis|Working out a circuit with parts side by side.
+equal branch voltage|The same voltage across every branch of a parallel circuit.
+current branch division|The total current splitting over the branches.
+total parallel resistance|The combined resistance of branches side by side, which is smaller than the smallest branch.
+parallel load connections|Loads connected side by side.
+multiple current pathways|Several paths for the current.
+equivalent circuit resistance|The single resistance that could replace a group of resistors.
+branch current measurement|Measuring the current in a branch.
+parallel circuit diagrams|Drawings of parallel circuits.
+parallel power distribution|Spreading power over branches side by side.
+electrical measuring tools|Tools for measuring electricity.
+digital multimeter selection|Choosing a digital multimeter.
+voltage meter connection|Connecting a voltmeter, in parallel with the part.
+current meter connection|Connecting an ammeter, in series in the circuit.
+resistance meter usage|Using an ohmmeter, with the power off.
+proper measurement ranges|The right measuring ranges.
+meter probe safety|Safety with the test leads of a meter.
+measurement accuracy checks|Checks of how exact a measurement is.
+electrical test procedures|The steps of electrical tests.
+instrument calibration considerations|Things to think about in setting an instrument so that it reads correctly.
+electrical circuit components|The parts of an electrical circuit.
+DC power supplies|Devices that deliver direct voltage.
+battery voltage sources|Batteries as sources of voltage.
+electrical load devices|Devices that use electrical power.
+conductive circuit wires|The wires that carry current in a circuit.
+circuit protection fuses|Fuses that cut a circuit when the current is too high (Sicherung).
+electronic resistor components|Resistors as parts.
+electric motor loads|Motors as loads.
+LED indicator circuits|Circuits with a light-emitting diode that shows a state.
+electrical switching devices|Devices that switch a circuit on and off.
+electrical safety practices|Safe ways of working with electricity.
+low voltage precautions|Care needed even with low voltages.
+protective insulation requirements|The demands on insulation that protects people.
+electric shock prevention|Stopping people from getting an electric shock.
+safe circuit isolation|Cutting a circuit off from power safely before working on it.
+short circuit risks|The dangers of a direct connection between plus and minus (Kurzschluss).
+overcurrent protection devices|Fuses and breakers that cut off a current that is too high.
+correct power supply selection|Choosing the right power supply.
+authorized electrical work|Electrical work that only trained and allowed people may do.
+electrical hazard awareness|Knowing the dangers of electricity.
+Ohm's law principles|The principle that the current through a conductor is proportional to the voltage across it.
+electric circuit relationships|How the values in a circuit hang together.
+electrical circuit calculations|Calculations on circuits.
+basic electronic formulas|The basic formulas of electronics.
+resistor current relationships|How resistance and current hang together.
+electrical measurement safety|Safety when measuring electricity.
+low voltage circuit|A circuit with low voltage.
+technical electrical vocabulary|The technical words of electricity.
+voltage equals current×resistance|Ohm's law solved for voltage: U = I · R.
+current equals voltage/resistance|Ohm's law solved for current: I = U / R.
+resistance equals voltage/current|Ohm's law solved for resistance: R = U / I.
+V equals IR|Ohm's law in the English notation: voltage V equals current I times resistance R.
+I equals V/R|Ohm's law solved for current in the English notation.
+R equals V/I|Ohm's law solved for resistance in the English notation.
+formula rearrangement methods|Ways of solving a formula for another value.
+unknown quantity calculation|Working out the value that is not known.
+electrical calculation examples|Examples of electrical calculations.
+measuring circuit voltage|Measuring the voltage in a circuit.
+digital voltmeter function|What a digital voltmeter does.
+voltmeter parallel connection|Connecting a voltmeter in parallel with the part to be measured.
+correct meter range|The right measuring range of a meter.
+DC voltage selection|Choosing the setting for direct voltage.
+AC voltage selection|Choosing the setting for alternating voltage.
+test probe polarity|Which test lead goes to plus and which to minus.
+voltage drop across|The voltage that falls across a part.
+battery voltage measurement|Measuring the voltage of a battery.
+safe voltage checks|Checking voltage safely.
+measuring circuit current|Measuring the current in a circuit.
+ammeter series connection|Connecting an ammeter in series, so that the whole current flows through it.
+current meter range|The measuring range of an ammeter.
+electrical current units|The units of current: amperes and milliamperes.
+milliamperes conversion steps|The steps of changing milliamperes into amperes: divide by 1,000.
+current limiting components|Parts that limit the current, such as a resistor.
+circuit current paths|The paths of the current in a circuit.
+overcurrent hazard awareness|Knowing the danger of too high a current.
+safe current measurement|Measuring current safely.
+fuse protected meter|A meter whose current input is protected by a fuse.
+measuring electrical resistance|Measuring resistance.
+resistor value identification|Finding out the value of a resistor, for example from its color rings.
+digital ohmmeter readings|The values a digital ohmmeter shows.
+power disconnected measurement|Measuring with the power switched off, as resistance must be.
+parallel resistance effects|What other parts in parallel do to a resistance measurement.
+resistor tolerance bands|The color ring that shows the tolerance of a resistor.
+open circuit resistance|The endlessly high resistance of a broken circuit.
+short circuit resistance|The resistance near zero of a short circuit.
+component temperature effects|What temperature does to parts.
+resistance measurement errors|Mistakes in measuring resistance.
+series resistor circuits|Circuits with resistors in a row.
+shared circuit current|The current that all parts of a series circuit share.
+individual voltage drops|The voltages across the single parts.
+Kirchhoff voltage law|The rule that all voltages around a closed loop add up to zero (Maschenregel).
+voltage divider circuits|Circuits of two resistors in series that give a part of the voltage (Spannungsteiler).
+series circuit calculation|The calculation of a series circuit.
+component resistance sums|Adding up the resistances of the parts.
+circuit current calculation|Working out the current in a circuit.
+series resistor examples|Examples with resistors in a row.
+parallel resistor circuits|Circuits with resistors side by side.
+equivalent parallel resistance|The combined resistance of parallel resistors: 1/R = 1/R1 + 1/R2.
+common branch voltage|The voltage all branches share.
+branch current calculation|Working out the current in a branch.
+current division principle|The rule that current splits over parallel branches, more through the smaller resistance.
+Kirchhoff current law|The rule that the currents flowing into a junction equal those flowing out (Knotenregel).
+parallel circuit characteristics|The features of a parallel circuit.
+multiple load branches|Several branches with loads.
+parallel resistance calculation|The calculation of resistances side by side.
+circuit branch examples|Examples of branches in a circuit.
+electrical power calculation|Working out electrical power.
+power equals VI|The power formula P = V · I: power is voltage times current.
+power equals I²R|The power formula P = I² · R.
+power equals V²/R|The power formula P = V² / R.
+resistor power rating|The highest power a resistor can turn into heat without damage, such as 0.25 W.
+watts electrical power|The watt (W), the unit of power.
+thermal power dissipation|Power given off as heat.
+component overheating risk|The danger of a part getting too hot.
+energy consumption estimates|Guesses of how much energy is used.
+electrical safety standards|The standards for electrical safety, in Germany the VDE rules.
+shock hazard awareness|Knowing the danger of electric shock.
+disconnect before servicing|The rule to cut the power before working on a device.
+live circuit restrictions|The limits on working on circuits under voltage.
+electrical protective insulation|Insulation that protects people from touching live parts.
+safe multimeter handling|Using a multimeter safely.
+ground fault protection|Protection that cuts the power when current leaks to earth (FI-Schutzschalter).
+proper probe condition|Test leads being undamaged.
+equipment rated voltage|The voltage equipment is built for.
+qualified personnel requirements|The rule that certain work may be done only by trained people (Elektrofachkraft).
+practical Ohm law|Ohm's law used in practice.
+LED resistor selection|Choosing the series resistor for an LED: R = (supply voltage − LED voltage) / current.
+sensor circuit planning|Planning a circuit for a sensor.
+low voltage motors|Motors that run on low voltage.
+microcontroller circuit loads|The loads connected to a microcontroller.
+current limit verification|Checking that a current stays below its limit.
+resistor heating checks|Checks of whether a resistor gets too hot.
+circuit diagram reading|Reading a circuit diagram.
+measurement result documentation|Writing down the results of measurements.
+electrical fault troubleshooting|Finding electrical faults.
+electrical circuit diagrams|Drawings that show the parts of a circuit and how they are connected (Schaltplan).
+electronic schematic symbols|The standard signs for parts in a circuit drawing (Schaltzeichen).
+technical device documentation|The technical papers of a device.
+wiring connection diagrams|Drawings that show which wire goes where.
+electronic component labeling|Marking the parts of a circuit.
+circuit design representation|Showing the design of a circuit.
+device installation manuals|Guides for installing a device.
+technical drawing conventions|The agreed rules of technical drawings.
+electrical documentation standards|The standards for electrical documents.
+system component specifications|The exact descriptions of the parts of a system.
+resistor diagram symbols|The signs for a resistor: a rectangle in Europe, a zigzag line in the USA.
+capacitor schematic symbols|The signs for a capacitor: two parallel lines.
+inductor coil symbols|The signs for a coil.
+diode polarity symbols|The diode sign, whose triangle shows the direction in which current can flow.
+LED component symbols|The diode sign with two small arrows for light.
+transistor schematic symbols|The signs for transistors.
+switch contact symbols|The signs for the contacts of a switch.
+relay coil notation|The way the coil of a relay is drawn.
+electric motor symbols|The sign for a motor: a circle with an M.
+ground reference symbols|The signs for ground, the reference point of a circuit.
+voltage source diagrams|Drawings of sources of voltage.
+power supply terminals|The connection points of a power supply.
+positive and negative polarity|Which side is plus and which is minus.
+battery schematic symbols|The sign for a battery: a long and a short line.
+protective earth symbols|The sign for the protective earth connection (PE).
+common ground connections|Connections of several parts to the same ground.
+DC power rails|The shared supply lines of a circuit, such as +5 V and ground.
+fuse protection symbols|The signs for a fuse.
+circuit breaker symbols|The signs for a switch that cuts off automatically at too high a current.
+electrical isolation markings|Marks that show parts are electrically separated.
+parallel branch diagrams|Drawings of branches side by side.
+junction dot notation|The dot that shows two crossing wires are connected.
+connected wire crossings|Crossings of wires that are joined, marked with a dot.
+signal routing arrows|Arrows that show where a signal goes.
+electronic node labels|The names of connection points in a circuit.
+reference designator identifiers|The short names of parts in a schematic, such as R1, C3 or U2.
+schematic net names|The names of the connections in a schematic.
+component pin numbering|The numbers of the pins of a part.
+electrical current paths|The paths the current takes.
+sensor circuit schematics|Circuit drawings for sensors.
+temperature sensor wiring|The wiring of a temperature sensor.
+proximity sensor connections|The connections of a proximity sensor.
+analog sensor outputs|The outputs of sensors with a smoothly varying signal.
+digital sensor inputs|Inputs for sensors that deliver on-off signals.
+pull-up resistor circuits|Circuits in which a resistor to the supply voltage keeps an input high until a switch pulls it low.
+voltage divider wiring|The wiring of two resistors that divide a voltage.
+signal conditioning circuits|Circuits that prepare a sensor signal by amplifying or filtering it.
+sensor power requirements|The supply a sensor needs.
+sensor connector pinouts|Which pin of a sensor's plug carries which signal.
+actuator wiring diagrams|Wiring drawings for actuators.
+relay control circuits|Circuits that switch a relay.
+motor driver connections|The connections of a motor driver.
+transistor switching outputs|Outputs that switch a load with a transistor.
+solenoid valve wiring|The wiring of a valve moved by an electromagnet.
+flyback diode protection|A diode across a coil that protects the switch from the voltage spike at switch-off (Freilaufdiode).
+PWM signal connections|The connections for a pulse-width signal.
+actuator supply voltage|The voltage an actuator is supplied with.
+output terminal labeling|Marking the output connection points.
+actuator safety interlocks|Safety locks that stop an actuator from moving under unsafe conditions.
+microcontroller pin diagrams|Drawings that show what each pin of a microcontroller does.
+GPIO header layouts|The arrangement of the general input-output pins on a board.
+serial communication pins|The pins for sending data bit by bit.
+I2C bus connections|The two lines SDA and SCL that link chips on the I2C bus.
+SPI signal connections|The lines of the SPI bus: clock, data out, data in and chip select.
+UART transmit-receive connections|The TX and RX lines of a serial link, crossed between the two devices.
+pin voltage ratings|The voltages a pin can stand, such as 3.3 V or 5 V.
+device datasheet sections|The parts of the maker's data sheet of a component.
+manufacturer model numbers|The model numbers given by the maker.
+electrical characteristic tables|Tables of the electrical values of a part.
+maximum voltage ratings|The highest voltages a part can stand.
+operating current limits|The limits of current in normal use.
+temperature range specifications|The stated range of temperatures a part may work in.
+connector pin assignment|Which pin of a plug carries which signal (Pinbelegung).
+component timing diagrams|Drawings that show how the signals of a part change over time.
+functional block diagrams|Drawings that show the functions of a device as blocks.
+device safety notices|Safety notes for a device.
+circuit diagram interpretation|Reading and understanding a circuit drawing.
+component location identification|Finding where a part sits.
+signal path tracing|Following the path of a signal.
+input-output signal mapping|Recording which signal belongs to which input and output.
+reference designator lookup|Finding a part by its short name.
+wiring fault identification|Finding faults in wiring.
+connector mismatch checking|Checking that plugs and sockets fit.
+diagram version tracking|Following the versions of a drawing.
+technical troubleshooting references|Reference material for finding faults.
+circuit documentation quality|How good the documents of a circuit are.
+consistent schematic labels|The same naming everywhere in a schematic.
+approved drawing revisions|Versions of drawings that were approved.
+readable wire routing|Wires drawn so that they are easy to follow.
+electrical warning statements|Warnings about electrical dangers.
+component inventory tables|Tables that list the parts (Stückliste).
+installation checklist preparation|Getting the checklist for an installation ready.
+circuit test points|Points on a board made for measuring.
+device handover records|The record of handing a device over.
+engineering drawing reviews|Checks of technical drawings.
+industrial sensor devices|Sensors built for industry.
+electromechanical actuator devices|Actuators that turn electricity into movement.
+measurement and control|Measuring values and steering processes with them (Mess- und Regeltechnik).
+physical input detection|Noticing physical inputs.
+control system outputs|The outputs of a control system.
+cyber-physical system components|The parts of a cyber-physical system.
+sensor actuator interaction|Sensors and actuators working together through the control.
+automated process operation|A process running automatically.
+embedded hardware interfaces|The hardware connections of an embedded device.
+industrial device selection|Choosing industrial devices.
+temperature sensing devices|Devices that measure temperature.
+thermistor temperature sensors|Sensors whose resistance changes strongly with temperature (NTC or PTC).
+thermocouple measurement probes|Probes of two different metals that give a small voltage depending on temperature (Thermoelement).
+digital temperature sensors|Temperature sensors that deliver the value as a number, such as the DS18B20.
+infrared temperature measurement|Measuring temperature without contact by heat radiation.
+sensor operating range|The range of values in which a sensor works.
+thermal measurement accuracy|How exact a temperature measurement is.
+temperature signal output|The signal a temperature sensor gives.
+sensor calibration procedures|The steps of setting a sensor so that it measures correctly.
+temperature monitoring applications|Uses of watching temperature.
+industrial pressure transducers|Devices that turn pressure into an electrical signal.
+absolute pressure sensors|Sensors that measure pressure against a vacuum.
+differential pressure sensors|Sensors that measure the difference between two pressures.
+pressure signal conversion|Turning a pressure into a signal.
+fluid pressure monitoring|Watching the pressure of a liquid or gas.
+sensor pressure ratings|The pressures a sensor is built for.
+pressure measurement calibration|Setting a pressure measurement so that it is correct.
+pressure sensor wiring|The wiring of a pressure sensor.
+process pressure feedback|The pressure of a process fed back to the control.
+proximity sensing devices|Devices that notice nearby objects without touching them (Näherungssensoren).
+inductive proximity sensors|Sensors that detect metal objects by a magnetic field.
+capacitive proximity sensors|Sensors that detect almost any material, also liquids, by an electric field.
+optical object detection|Detecting objects with light, as a light barrier does.
+ultrasonic distance sensors|Sensors that measure distance by the time sound takes to come back.
+magnetic reed switches|Small switches in a glass tube that close when a magnet comes near.
+Hall effect sensors|Sensors that measure a magnetic field.
+non-contact detection methods|Ways of detecting without touching.
+object presence signals|Signals that say an object is there.
+proximity sensor placement|Where a proximity sensor is put.
+motion and position sensors|Sensors for movement and place.
+rotary encoder feedback|The pulses a rotary encoder gives about angle and turning direction (Drehgeber).
+linear position sensors|Sensors that measure position along a straight line.
+accelerometer motion readings|The values of a sensor that measures acceleration.
+gyroscope orientation data|The data of a sensor that measures turning rate.
+vibration monitoring sensors|Sensors that watch vibration.
+optical position detection|Finding position with light.
+angular displacement measurement|Measuring how far something has turned.
+motion sensor calibration|Setting a motion sensor so that it measures correctly.
+machine movement monitoring|Watching the movement of a machine.
+voltage output signals|Signals given as a voltage, such as 0 to 10 V.
+current loop signals|Signals given as a current in a loop.
+4–20 mA current loops|The industrial standard signal in which 4 mA stands for the lowest and 20 mA for the highest value.
+ADC measurement channels|The inputs of an analog-to-digital converter.
+sensor signal noise|Unwanted disturbances on a sensor signal.
+sampling rate selection|Choosing how often per second a signal is measured.
+electric motor actuators|Electric motors as actuators.
+servo motor movement|The movement of a motor that is steered to an exact position by feedback.
+stepper motor positioning|Positioning with a motor that turns in fixed small steps (Schrittmotor).
+DC motor control|Controlling a direct-current motor.
+AC motor drives|Electronic units that control the speed of alternating-current motors (Frequenzumrichter).
+pneumatic cylinder actuators|Cylinders moved by compressed air.
+hydraulic valve actuators|Drives that move valves with oil pressure.
+solenoid switching devices|Devices switched by an electromagnet.
+relay output controls|Outputs that switch through a relay.
+motor driver modules|Ready-made boards that drive a motor.
+actuator control signals|The signals that steer an actuator.
+PWM duty cycles|The share of time a pulse-width signal is on, in percent (Tastgrad).
+motor speed commands|Commands that set the speed of a motor.
+actuator direction control|Controlling the direction of an actuator.
+relay coil energizing|Sending current through the coil of a relay so that it switches.
+valve opening commands|Commands that open a valve.
+position setpoint values|The positions an actuator should reach.
+output current limits|The limits of current at an output.
+actuator response times|How fast actuators react.
+mechanical safety stops|Mechanical end stops that limit movement for safety.
+controller decision logic|The logic by which a controller decides.
+actuator output adjustment|Changing the output to an actuator.
+setpoint comparison process|Comparing the measured value with the setpoint.
+control error calculation|Working out the difference between setpoint and actual value.
+feedback response timing|How fast the feedback leads to a reaction.
+system stability monitoring|Watching whether a system stays steady.
+measured output verification|Checking the measured output.
+control loop troubleshooting|Finding faults in a control loop.
+device integration criteria|The points by which a device is chosen for building in.
+sensor electrical ratings|The electrical values a sensor is built for.
+actuator power requirements|The power an actuator needs.
+interface signal compatibility|Signals of two connections fitting together.
+environmental operating conditions|The surroundings a device may work in, such as temperature and humidity.
+device calibration documentation|The record of how a device was set.
+component installation procedures|The steps of installing parts.
+functional testing methods|Ways of testing functions.
+device failure detection|Noticing that a device has failed.
+analog signal fundamentals|The basics of signals that can take any value in a range.
+digital signal fundamentals|The basics of signals that take only fixed values, usually two.
+electrical signal representation|Showing information as an electrical signal.
+continuous voltage values|Voltage values that change without steps.
+discrete logic states|The separate states of a digital signal, high and low.
+signal transmission methods|Ways of sending signals.
+signal processing systems|Systems that work on signals.
+analog versus digital signals|The difference: analog signals vary smoothly, digital signals jump between fixed levels.
+embedded device signals|The signals of embedded devices.
+measurement data communication|Sending measured data.
+continuous analog values|Analog values that change without steps.
+varying voltage levels|Voltage levels that change.
+analog waveform shapes|The shapes of analog signals over time, such as a sine wave.
+time-varying electrical current|A current that changes over time.
+continuous sensor outputs|Sensor outputs that change smoothly.
+analog signal amplitude|The height of an analog signal.
+analog signal frequency|How many times per second an analog signal repeats, in hertz.
+analog signal phase|The shift in time of a wave against another.
+continuous measurement ranges|Ranges of measurement without gaps.
+analog output scaling|Fitting an analog output to a range.
+binary digital signals|Digital signals with two states.
+high logic levels|The voltage levels that count as 1.
+low logic levels|The voltage levels that count as 0.
+digital one state|The state 1, high.
+digital zero state|The state 0, low.
+binary signal transitions|The changes of a signal between 0 and 1 (edges).
+logic voltage thresholds|The voltages above or below which a signal counts as high or low.
+digital input sampling|Reading a digital input at certain moments.
+digital signal timing|When a digital signal changes.
+digital communication bits|The bits sent in digital communication.
+analog sensor examples|Examples of sensors with an analog signal.
+temperature voltage outputs|Voltages given by a temperature sensor.
+pressure transducer signals|The signals of a pressure converter.
+light intensity signals|Signals that show how bright it is.
+microphone audio waveforms|The waves of sound picked up by a microphone.
+vibration sensor outputs|The outputs of a vibration sensor.
+potentiometer position values|The values that show the position of an adjustable resistor.
+analog current loops|Loops that carry a value as a current.
+analog signal measurement|Measuring an analog signal.
+sensor signal calibration|Setting a sensor signal so that it is correct.
+digital sensor examples|Examples of sensors with a digital signal.
+pushbutton logic states|The states pressed and not pressed of a push button.
+proximity switch outputs|The on-off outputs of a proximity switch.
+digital temperature readings|Temperature values delivered as numbers.
+encoder pulse signals|The pulses of an encoder.
+binary status indicators|Signals or lamps that show one of two states.
+limit switch signals|The signals of switches that report the end of a movement (Endschalter).
+digital pulse counters|Counters of digital pulses.
+interrupt input events|Events at an input that break into the running program at once.
+digital sensor interfaces|The connections of digital sensors, such as I2C or SPI.
+signal sampling principles|The basics of measuring a signal at regular moments (Abtastung).
+sampling frequency selection|Choosing how many samples per second are taken.
+sampling interval duration|The time between two samples.
+analog signal capture|Recording an analog signal.
+quantization step sizes|The sizes of the steps into which the range is divided when converting.
+digital sample values|The number values of the samples.
+sampling resolution requirements|How fine the steps of a measurement must be.
+sampling accuracy considerations|Things to think about for exact sampling.
+aliasing distortion problems|False frequencies that appear when a signal is sampled too slowly.
+sampling theorem basics|The rule that a signal must be sampled at more than twice its highest frequency.
+analog noise sources|The things that put disturbances on an analog signal.
+electromagnetic interference effects|What electromagnetic disturbance from other devices does (EMV).
+signal attenuation losses|A signal getting weaker on its way.
+analog filtering circuits|Circuits that filter analog signals.
+low-pass signal filters|Filters that let low frequencies through and hold back high ones (Tiefpass).
+high-pass signal filters|Filters that let high frequencies through and hold back low ones (Hochpass).
+digital noise immunity|The fact that digital signals stand up well to disturbances.
+input debounce methods|Ways of ignoring the short flicker of a mechanical switch contact (Entprellen).
+shielded signal cabling|Cables with a screen against disturbances.
+signal integrity testing|Testing that a signal arrives clean.
+PWM digital control|Controlling power with a digital signal of variable pulse width.
+duty cycle settings|The settings for the share of on-time.
+digital square waves|Signals that jump between two levels.
+PWM frequency values|How many pulses per second a PWM signal has.
+motor speed adjustment|Changing the speed of a motor.
+LED brightness control|Changing how bright an LED is.
+timer output channels|The outputs of a timer unit.
+pulse generation methods|Ways of producing pulses.
+PWM measurement tools|Tools for measuring pulse-width signals.
+analog versus digital|The comparison of smoothly varying and stepped signals.
+signal precision tradeoffs|Weighing exactness against cost or speed.
+transmission reliability differences|How reliably analog and digital signals are sent.
+digital conversion costs|What converting to digital costs.
+analog circuit complexity|How complicated analog circuits are.
+digital storage benefits|The gains of storing data digitally.
+signal bandwidth requirements|The range of frequencies a signal needs.
+measurement resolution limitations|The limits of how finely something can be measured.
+signal compatibility challenges|The difficulties of making signals fit together.
+hybrid signal processing|Processing with both analog and digital parts.
+oscilloscope waveform display|The picture of a signal over time on an oscilloscope.
+multimeter voltage measurements|Measuring voltage with a multimeter.
+logic analyzer capture|Recording many digital signals at once with a logic analyzer.
+signal period measurement|Measuring the time of one full cycle.
+frequency calculation methods|Ways of working out frequency: f = 1 / T.
+digital edge detection|Noticing the change of a signal from low to high or back.
+analog waveform inspection|Looking at an analog wave.
+timing diagram interpretation|Reading a drawing of signals over time.
+signal fault diagnosis|Finding faults in signals.
+measurement result reporting|Reporting the results of measurements.
+analog-to-digital conversion|Turning a smoothly varying voltage into numbers (Analog-Digital-Wandlung).
+ADC conversion fundamentals|The basics of analog-to-digital conversion: sample, quantize, code.
+continuous signal sampling|Measuring a continuous signal at regular moments.
+digital measurement values|Measured values as numbers.
+digital data acquisition|Collecting data in digital form.
+ADC hardware modules|Hardware units that convert analog to digital.
+measurement conversion accuracy|How exact the conversion is.
+embedded signal processing|Working on signals inside an embedded device.
+ADC sampling frequency|How many times per second the converter measures.
+sample interval calculation|Working out the time between samples: T = 1 / f.
+Nyquist sampling theorem|The rule that the sampling frequency must be more than twice the highest signal frequency.
+analog bandwidth limits|The limits of the frequency range of an analog input.
+sampling clock stability|The clock that times the samples running steadily.
+oversampling techniques|Sampling much faster than needed to gain accuracy.
+undersampling distortion risks|The danger of false results when sampling too slowly.
+signal aliasing effects|False low frequencies that appear through too slow sampling.
+measurement timing requirements|The demands on when measurements are taken.
+ADC quantization levels|The number of steps a converter can tell apart: 2 to the power of its bits.
+quantization error effects|The small error because a value is rounded to the nearest step.
+resolution bit depth|The number of bits of a converter, which fixes how fine its steps are.
+8-bit ADC conversion|Conversion with 8 bits, which gives 256 steps.
+10-bit ADC conversion|Conversion with 10 bits, which gives 1,024 steps.
+12-bit ADC conversion|Conversion with 12 bits, which gives 4,096 steps.
+16-bit ADC conversion|Conversion with 16 bits, which gives 65,536 steps.
+least significant bit|The bit with the smallest value; in a converter, one step of the measuring range (LSB).
+digital output codes|The numbers a converter gives out.
+quantization noise behavior|How the rounding error of conversion acts like a small noise.
+reference voltage selection|Choosing the voltage against which the converter measures.
+ADC full scale|The highest voltage a converter can measure.
+signal voltage scaling|Fitting a signal's voltage to the converter's range.
+reference accuracy requirements|How exact the reference voltage must be.
+input offset errors|Errors that shift all values by the same amount.
+gain error measurement|Measuring the error in the slope of a converter.
+conversion linearity testing|Testing that all steps of a converter are equally wide.
+reference voltage stability|The reference voltage staying constant.
+successive approximation ADC|A converter that finds the value bit by bit by halving the range (SAR).
+SAR conversion process|The steps of successive approximation.
+flash ADC architecture|A very fast converter that compares the input with all levels at once.
+sigma delta conversion|A very exact conversion method that samples extremely fast with one bit and averages.
+ADC technology comparison|Comparing the kinds of converters by speed, accuracy and cost.
+sample-and-hold circuits|Circuits that hold the input voltage still while it is converted.
+comparator circuit functions|What a circuit does that compares two voltages.
+conversion timing behavior|How a conversion runs in time.
+ADC power consumption|How much power a converter uses.
+ADC selection criteria|The points by which a converter is chosen.
+analog signal conditioning|Preparing an analog signal by amplifying, filtering or shifting it.
+low pass filtering|Filtering that lets low frequencies through.
+high pass filtering|Filtering that lets high frequencies through.
+anti-aliasing filters|Low-pass filters before the converter that remove frequencies too high to sample.
+signal amplification stages|Stages that make a signal larger.
+sensor bias adjustment|Setting the resting point of a sensor signal.
+noise reduction circuits|Circuits that cut down disturbances.
+input protection components|Parts that protect an input against too high voltages.
+impedance matching requirements|The need for source and input resistances to fit.
+analog front end|The analog circuits between sensor and converter.
+digital signal filtering|Filtering a signal by calculation.
+finite impulse response|A kind of digital filter whose output depends only on a limited number of past inputs (FIR).
+infinite impulse response|A kind of digital filter that also feeds back its own past outputs (IIR).
+digital smoothing methods|Ways of smoothing data by calculation, such as a moving average.
+noise averaging techniques|Ways of cutting down noise by averaging several samples.
+sample window selection|Choosing how many samples are looked at together.
+signal trend detection|Finding the direction a signal is taking.
+digital filter coefficients|The numbers that define a digital filter.
+filter response characteristics|How a filter treats each frequency.
+sensor measurement calibration|Setting a sensor's measurement so that it is correct.
+raw ADC readings|The bare numbers from the converter.
+engineering unit conversion|Turning raw numbers into real units, such as degrees or bar.
+temperature scale calculation|Working out a temperature from a raw value.
+pressure sensor scaling|Turning the signal of a pressure sensor into pressure.
+voltage measurement correction|Correcting a measured voltage.
+linear calibration functions|Straight-line formulas (y = m·x + b) that correct a sensor.
+sensor offset compensation|Taking away a constant error of a sensor.
+measured value verification|Checking a measured value.
+calibration record keeping|Keeping records of calibrations.
+microcontroller ADC configuration|Setting up the converter of a microcontroller.
+ADC input pins|The pins of the converter's inputs.
+ADC peripheral registers|The control registers of the converter in a microcontroller.
+ADC interrupt handling|Reacting to the signal that a conversion is finished.
+DMA sample transfers|Moving samples into memory directly, without the processor handling each one.
+multi channel sampling|Sampling several inputs.
+input channel multiplexing|Switching several inputs to one converter in turn.
+continuous conversion mode|A mode in which the converter measures again and again without stopping.
+triggered sample capture|Taking a sample when a trigger signal comes.
+ADC driver software|The software that operates the converter.
+ADC troubleshooting methods|Ways of finding faults with a converter.
+incorrect reference voltage|A wrong reference voltage.
+noisy sensor measurements|Sensor values with much disturbance.
+poor grounding effects|What bad ground connections do to measurements.
+insufficient ADC resolution|Steps of the converter that are too coarse.
+signal clipping symptoms|Signs that a signal is cut off at the top or bottom of the range.
+aliasing diagnosis steps|The steps of finding out whether aliasing is the fault.
+sampling jitter errors|Errors because the samples are not taken at exactly even times.
+conversion result validation|Checking the results of conversion.
+measurement documentation reports|Written reports on measurements.
+microcontroller system fundamentals|The basics of the single chip that holds processor, memory and inputs and outputs.
+embedded computing devices|Small computers built into other devices.
+microcontroller hardware architecture|The build of a microcontroller.
+dedicated control software|Software written for one control task.
+resource-constrained embedded computers|Embedded computers with little memory, speed and power.
+real-time control systems|Control systems that must react within fixed time limits.
+firmware execution cycles|The rounds in which firmware runs its main loop.
+embedded system applications|Uses of embedded systems.
+microcontroller development platforms|Boards and tools for developing with microcontrollers.
+integrated electronic control|Control by electronics built into a device.
+program flash memory|The flash memory that holds the program.
+SRAM working memory|The static working memory of a microcontroller.
+nonvolatile EEPROM storage|Small memory that keeps settings without power and can be rewritten.
+hardware timer modules|The built-in timer units.
+interrupt controller logic|The logic that handles interrupts by priority.
+serial communication peripherals|The built-in units for serial data links.
+GPIO port controllers|The units that control the general input-output pins.
+watchdog timer functions|A timer that resets the system if the program stops answering.
+Arduino microcontroller boards|Easy-to-use open-source boards, popular for learning.
+ESP32 development boards|Low-cost boards with built-in Wi-Fi and Bluetooth, made by Espressif.
+Raspberry Pi Pico|A small microcontroller board with the RP2040 chip.
+STM32 microcontroller families|STMicroelectronics' families of 32-bit ARM microcontrollers.
+Microchip PIC controllers|The PIC family of microcontrollers from Microchip.
+AVR microcontroller chips|The 8-bit microcontrollers used on the classic Arduino boards.
+ARM Cortex-M processors|ARM's processor cores for microcontrollers.
+embedded board comparison|Comparing boards for embedded work.
+development board selection|Choosing a development board.
+microcontroller hardware documentation|The technical papers of a microcontroller.
+embedded input interfaces|The inputs of an embedded system.
+digital button inputs|Inputs from buttons.
+analog sensor channels|Inputs for analog sensors.
+temperature sensor connection|Connecting a temperature sensor.
+rotary encoder signals|The signals of a rotary encoder.
+interrupt-driven input handling|Reacting to inputs through interrupts instead of asking again and again.
+pull up configuration|Switching on a pull-up resistor for an input.
+input voltage thresholds|The voltages at which an input counts as high or low.
+sensor sampling schedules|Plans for when sensors are read.
+input signal validation|Checking input signals.
+embedded output interfaces|The outputs of an embedded system.
+LED status indicators|LEDs that show a state.
+relay driver circuits|Circuits that give a relay coil the current a pin cannot deliver.
+servo motor commands|Commands that set the position of a servo.
+buzzer alarm outputs|Outputs that sound a buzzer.
+output current limitations|The limits of the current an output can deliver, often about 20 mA per pin.
+actuator interface protection|Protecting the outputs that drive actuators.
+output switching frequency|How often per second an output switches.
+embedded firmware programming|Writing the software built into a device.
+Arduino C++ sketches|Arduino programs, written in C++ with setup() and loop().
+MicroPython application scripts|Programs for microcontrollers written in MicroPython.
+embedded C functions|Functions written in C for embedded systems.
+firmware initialization routines|The code that sets everything up at start.
+main control loops|The endless loops in which firmware does its work.
+state machine logic|Logic built from states and the changes between them (Zustandsautomat).
+timing delay functions|Functions that wait for a set time.
+hardware abstraction libraries|Libraries that hide the details of the hardware behind simple functions (HAL).
+real time constraints|The fixed time limits a system must keep.
+deterministic task scheduling|Planning tasks so that their timing can be foreseen exactly.
+response deadline requirements|The latest times by which a reaction must come.
+interrupt latency measurement|Measuring the delay between an event and the start of its handling.
+periodic sensor sampling|Reading sensors at even intervals.
+control loop timing|The timing of a control loop.
+task priority assignment|Giving tasks their priority.
+timing jitter effects|What small changes in timing do.
+watchdog reset behavior|What happens when the watchdog restarts the system.
+embedded communication interfaces|The data connections of an embedded system.
+UART serial ports|Simple serial connections with one sending and one receiving line.
+I2C sensor buses|Two-wire buses that link sensors and chips.
+CAN bus networking|Linking control units by the CAN bus.
+USB serial communication|Serial data exchange over USB.
+Wi-Fi enabled controllers|Microcontrollers with built-in Wi-Fi.
+industrial network gateways|Devices that link industrial networks.
+embedded power management|Managing the power use of an embedded device.
+low power sleep|Sleep states in which a controller uses very little power.
+battery powered systems|Systems that run on a battery.
+voltage regulator selection|Choosing the part that keeps the supply voltage constant.
+device wakeup sources|The events that wake a sleeping device.
+power supply decoupling|Small capacitors close to a chip that smooth its supply voltage.
+brownout reset detection|Resetting the chip when the supply voltage sinks too low.
+energy efficient firmware|Firmware written to save energy.
+thermal design constraints|Limits set by heat.
+embedded development testing|Testing during embedded development.
+hardware debugger interfaces|Connections for finding faults on the chip, such as JTAG or SWD.
+serial monitor logging|Printing messages over the serial link to watch what a program does.
+firmware upload procedures|The steps of loading firmware onto a device (flashing).
+embedded firmware unit testing|Testing single functions of firmware.
+integration testing sensors|Testing sensors together with the rest of the system.
+device commissioning checklist|A list of checks before a device goes into operation (Inbetriebnahme).
+fault diagnostic procedures|The steps of finding faults.
+embedded lifecycle maintenance|Looking after an embedded product through its life.
