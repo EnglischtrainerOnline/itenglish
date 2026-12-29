@@ -7,6 +7,7 @@
    Ablauf: work (bearbeiten) -> mark (mit Musterlösung selbst bewerten; num und sel sind vorbewertet) -> done (Ergebnis).
    Einzeln üben (R.pr=1): dieselben Aufgaben ohne Uhr, mit Tipps (item.tip = Paare); jede Aufgabe hat ihre eigene Phase in R.tp, R.ph ist immer die der offenen Aufgabe.
    Mehrere Fälle: Auswahl auf der Startseite (cur), sobald die Liste mehr als einen Fall hat.
+   Rückmeldungen (fb, rub[].k, Sprung zu schwachen Themen): feedback.js, dort steht auch das Datenformat.
    Speicher: pxCase1 = Prüfung mit Antworten, Punkten und Restzeit, pxCase2 = einzeln geübte Aufgaben. Oben steht der zuletzt benutzte Fall,
    die anderen Fälle liegen im Feld o = {Fall-ID: Stand}. So bleibt jeder Fall erhalten, und progress.js braucht keine neuen Schlüssel.
    Fragen später ändern: neue Datei anlegen, in index.json als file eintragen, geänderte Aufgaben mit rev kennzeichnen. Begonnene und fertige Prüfungen
@@ -52,7 +53,7 @@ var CSS=""
 
 function create(api){
   var LIST=[], DATA={}, cur="", C=null, R=null, tmr=0, ask=false, dropAsk=false, msg="", busy=false, saveT=0;
-  var esc=api.esc, stage=api.stage;
+  var esc=api.esc, stage=api.stage, F=window.GWFeed||null; if(F) F.style();
   if(!document.getElementById("fpCss")){ var st=document.createElement("style"); st.id="fpCss"; st.textContent=CSS; document.head.appendChild(st); }
 
   /* ---------- Speicher ---------- */
@@ -120,7 +121,7 @@ function create(api){
     if(!LIST.length) return ""; pick(); var c=info(cur), r=read(KEY,c.id), h;
     h='<div class="px-mode px-case"><h2>Fallprüfung: ein ganzer Fall mit offenen Aufgaben</h2>';
     if(LIST.length>1) h+='<fieldset class="fp-cases"><legend>Fall auswählen</legend>'+LIST.map(function(x){ return '<button type="button" class="fp-tab" data-fpc="'+esc(x.id)+'" aria-pressed="'+(x.id===c.id?"true":"false")+'">'+esc(x.profile)+(x.short?' · '+esc(x.short[1]):'')+'<span lang="en">'+esc(x.name[0])+'</span><small>'+caseInfo(x)+'</small></button>'; }).join("")+'</fieldset>';
-    h+='<p>'+(LIST.length>1?'':'<b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b> ')+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan.</p><div class="fp-row">';
+    h+='<p>'+(LIST.length>1?'':'<b style="color:var(--text)" lang="en">'+esc(c.name[0])+'</b> ')+esc(c.profile)+', '+c.min+' Minuten, 100 Punkte. Vier zusammenhängende Aufgaben: rechnen, begründen, Fehler suchen und eine E-Mail schreiben. Die Aufgaben sind auf Englisch, eine deutsche Fassung kannst du einblenden. Danach bewertest du deine Antworten mit Musterlösung und Punkteplan. Dafür brauchst du niemanden: Zu jeder Aufgabe siehst du, was auch richtig ist, welche Fehler häufig sind und wo du das Thema nachlesen kannst.</p><div class="fp-row">';
     if(r&&r.ph==="work") h+=btn("fpResume","Fallprüfung fortsetzen (noch "+api.mmss(r.left)+")",1);
     else if(r&&r.ph==="mark") h+=btn("fpResume","Bewertung fortsetzen",1);
     else h+=btn("fpStart",r?"Fall neu starten":"Fallprüfung starten",1)+(r?btn("fpResume","Letztes Ergebnis ansehen"):"");
@@ -194,19 +195,24 @@ function create(api){
   /* Sprachprüfung bei Duck.ai: der Text wird erst beim Klick übergeben */
   function duck(i){
     var p='Du bist Englischlehrer für Auszubildende in IT-Berufen. Ich lerne Englisch auf dem Niveau A2–B1. Prüfe nur die Sprache meines Textes, nicht den fachlichen Inhalt.\n\nAufgabe: '+i.q[0]+'\n\nMein Text:\n"""\n'+String(R.a[i.id]).trim().slice(0,2500)+'\n"""\n\n1. Zeig mir den korrigierten Text auf Englisch. Ändere nur, was falsch oder unnatürlich ist, und schreibe nicht schwieriger als A2–B1.\n2. Erkläre meine wichtigsten Fehler kurz auf Deutsch (höchstens fünf): falsch, richtig, warum.\n3. Nenne zwei nützliche englische Ausdrücke für diese Aufgabe mit deutscher Übersetzung.\n4. Sag mir auf Deutsch, was sprachlich schon gut ist.';
-    return '<p class="fp-duck"><a class="px-btn" target="_blank" rel="noopener noreferrer" href="https://duck.ai/?q='+esc(encodeURIComponent(p))+'">Englisch bei Duck.ai prüfen ↗</a><small>Dein Text wird dabei an Duck.ai übergeben. Die KI kann sich irren.</small></p>';
+    return '<p class="fp-duck">'+(F?F.ask({q:i.q[0],sol:i.sol[0],rub:i.rub.map(function(r){ return [optDe(r.t),r.p]; }),a:R.a[i.id],en:!i.code}):'')+(i.code?'':'<a class="px-btn" target="_blank" rel="noopener noreferrer" href="https://duck.ai/?q='+esc(encodeURIComponent(p))+'">Englisch bei Duck.ai prüfen ↗</a>')+'<small>Dein Text wird dabei an Duck.ai übergeben. Die KI kann sich irren.</small></p>';
   }
+  function optDe(x){ return Array.isArray(x)?x[1]:x; }
+  function miss(i){ return sum(i)<i.p&&i.type!=="text"&&Array.isArray(i.tip)?'<details class="fp-intro fb-tips"><summary>So kommst du auf die Lösung</summary>'+i.tip.map(function(t){ return '<p>'+both(t)+'</p>'; }).join("")+'</details>':""; }
   function given(i,k){ var a=R.a[i.id], v=a&&a[k]!=null?String(a[k]).trim():""; if(v==="") return ""; return i.type==="sel"?optText(i.o[+v]):v+(i.f[k].u?" "+optText(i.f[k].u):""); }
   function wanted(i,k){ var f=i.f[k]; return i.type==="sel"?optText(i.o[f.a]):f.txt?f.a[0]:thou(f.a[0])+(f.u?" "+optText(f.u):""); }
   function review(i){
     var lock=R.ph==="done", h="";
-    if(i.type==="text") h+=filled(i)?'<div class="fp-ans'+(i.code?" fp-code":"")+'">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>'; if(i.type==="text"&&filled(i)&&!i.code) h+=duck(i);
-    h+='<div class="fp-sol"><b>'+(i.type==="text"?"Musterlösung":"Lösungsweg")+'</b><div'+(i.code?' class="fp-code"':"")+'>'+both(i.sol)+'</div></div>';
-    crits(i).forEach(function(c,k){ var m=R.m[i.id][k], steps=c.s||(c.p>=1?[0,c.p/2,c.p]:[0,c.p]), g=i.type==="text"?"":given(i,k);
-      h+='<div class="fp-c'+(m==null&&msg?" fp-miss":"")+'"><div>'+both(c.t||c.l)+(i.type==="text"?"":'<small>Deine Antwort: <b>'+esc(g||"keine")+'</b> · Richtig: <b>'+esc(wanted(i,k))+'</b></small>')+'</div>'
+    if(i.type==="text") h+=filled(i)?'<div class="fp-ans'+(i.code?" fp-code":"")+'">'+esc(R.a[i.id])+'</div>':'<div class="fp-ans fp-none">Keine Antwort</div>'; if(i.type==="text"&&filled(i)&&(F||!i.code)) h+=duck(i);
+    h+='<div class="fp-sol"><b>'+(i.type==="text"?"Musterlösung":"Lösungsweg")+'</b><div'+(i.code?' class="fp-code"':"")+'>'+both(i.sol)+'</div></div>'+(F?F.notes(i.fb):'')+miss(i);
+    crits(i).forEach(function(c,k){ var m=R.m[i.id][k], steps=c.s||(c.p>=1?[0,c.p/2,c.p]:[0,c.p]), g=i.type==="text"?"":given(i,k), x="";
+      if(F&&!lock&&i.type==="text"&&filled(i)) x=F.hint(c.k,R.a[i.id]);
+      if(F&&i.type==="num"&&g&&!right(i,c,R.a[i.id][k])){ x=F.why(i,k,R.a[i.id][k],numbers,function(j){ return optDe(i.f[j].l); }); x=x?'<small class="fb-w">'+esc(x)+'</small>':""; }
+      h+='<div class="fp-c'+(m==null&&msg?" fp-miss":"")+'"><div>'+both(c.t||c.l)+(i.type==="text"?"":'<small>Deine Antwort: <b>'+esc(g||"keine")+'</b> · Richtig: <b>'+esc(wanted(i,k))+'</b></small>')+x+'</div>'
        +(lock?'<b>'+pt(m||0)+' von '+c.p+'</b>':'<div class="fp-pts" role="group" aria-label="Punkte">'+steps.map(function(s){ return '<button type="button" data-mk="'+i.id+'" data-k="'+k+'" data-p="'+s+'" aria-pressed="'+(m===s?"true":"false")+'">'+pt(s)+'</button>'; }).join("")+'</div>')+'</div>'; });
     return h;
   }
+  function weak(l){ return F?F.next(l.map(function(i){ return {th:i.fb&&i.fb.th,p:sum(i),m:i.p,id:i.id}; })):""; }
   function paint(){
     var T=C.tasks[R.t], n=C.tasks.length, h, last=R.t===n-1;
     if(R.ph==="work"){
@@ -214,7 +220,7 @@ function create(api){
        +'<details class="fp-intro"'+(R.t===0||R.pr?" open":"")+'><summary>Ausgangssituation</summary><p><b>'+both(C.name)+'</b></p>'+C.intro.map(function(p){ return '<p>'+both(p)+'</p>'; }).join("")+'<p>Antworte auf Englisch. Kurze, einfache Sätze reichen. Dezimalzahlen gehen mit Punkt oder Komma, ein Taschenrechner ist erlaubt.</p></details>';
     } else if(R.ph==="mark"){
       h=head((R.pr?"Einzeln üben · ":"")+"Bewertung · "+esc(C.profile),R.late?'<span class="px-badge" style="color:var(--px-bad)">Zeit abgelaufen</span>':"")+tabs()
-       +'<div class="fp-intro"><p><b>Jetzt bewertest du deine Antworten.</b> Vergleiche sie mit der Musterlösung und gib für jeden Punkt des Punkteplans Punkte. Andere richtige Antworten zählen genauso. Es geht um den Inhalt, kleine Sprachfehler kosten keine Punkte.</p><p>Rechen- und Auswahlaufgaben sind schon bewertet. War dein Rechenweg richtig und nur das Ergebnis falsch, kannst du dir die halbe Punktzahl geben.</p></div>';
+       +'<div class="fp-intro"><p><b>Jetzt bewertest du deine Antworten.</b> Vergleiche sie mit der Musterlösung und gib für jeden Punkt des Punkteplans Punkte. Andere richtige Antworten zählen genauso. Es geht um den Inhalt, kleine Sprachfehler kosten keine Punkte.</p><p>„Erkannt“ heißt: Das Programm hat passende Stichwörter gefunden. Es versteht den Sinn nicht, also entscheide selbst. Bist du unsicher, lass den Inhalt bei Duck.ai prüfen. Dabei gehen Musterlösung und Punkteplan mit.</p><p>Rechen- und Auswahlaufgaben sind schon bewertet. War dein Rechenweg richtig und nur das Ergebnis falsch, kannst du dir die halbe Punktzahl geben.</p></div>';
     } else h=R.pr?soloResult():result()+tabs();
     h+='<h2 class="fp-h">Aufgabe '+(R.t+1)+': '+both(T.t)+'</h2>';
     T.items.forEach(function(i){ h+='<section class="fp-item">'+prompt(i)+'<div class="fp-body">'+(i.mat||[]).map(material).join("")+(R.ph==="work"?inputs(i)+tips(i):review(i))+'</div></section>'; });
@@ -231,7 +237,7 @@ function create(api){
   function soloResult(){
     var T=C.tasks[R.t], m=T.items.reduce(function(s,i){ return s+i.p; },0), p=taskSum(R.t), q=p/m;
     return head("Einzeln üben · "+esc(C.profile))+tabs()+'<div class="px-score'+(q>=0.5?"":" px-fail")+'" style="max-width:420px;margin:0 auto 16px"><span class="px-pct">'+pt(p)+' / '+m+'</span><small>Punkten (selbst bewertet)</small><span class="px-gr">'+(q>=0.92?"Hervorragend!":q>=0.67?"Stark!":q>=0.5?"Gut gemacht!":"Dranbleiben, das wird.")+'</span></div>'
-     +'<div class="px-nav" style="justify-content:center;margin-bottom:18px">'+btn("fpAgain","Aufgabe neu starten")+btn("fpBack","Bewertung ändern")+'</div>';
+     +'<div class="px-nav" style="justify-content:center;margin-bottom:18px">'+btn("fpAgain","Aufgabe neu starten")+btn("fpBack","Bewertung ändern")+'</div>'+weak(T.items);
   }
   function result(){
     var p=Math.round(total()), g=api.grade(p), pass=p>=50;
@@ -239,7 +245,7 @@ function create(api){
      +'<div class="px-res"><div class="px-score'+(pass?"":" px-fail")+'"><span class="px-pct">'+p+'</span><small>von 100 Punkten (selbst bewertet)</small><span class="px-gr">Note '+g[1]+' · '+g[2]+'</span><span class="xr-stamp">'+(pass?"BESTANDEN":"NICHT BESTANDEN")+'</span><small>Zeit: '+api.mmss(R.total-R.left)+' von '+api.mmss(R.total)+'</small></div>'
      +'<div><h3 class="px-h3" style="margin-top:0">Ergebnis je Aufgabe</h3>'+C.tasks.map(function(t,k){ var m=t.items.reduce(function(s,i){ return s+i.p; },0), q=taskSum(k)/m*100;
        return '<div class="px-lfrow"><span><b>'+(k+1)+'</b> <small>'+esc(R.de?t.t[1]:t.t[0])+'</small></span><span class="px-num">'+pt(taskSum(k))+'/'+m+'</span><span class="px-meter"><i class="'+(q>=67?"":q>=50?"px-m":"px-w")+'" style="width:'+Math.max(q,2)+'%"></i></span></div>'; }).join("")+'</div></div>'
-     +'<div class="px-nav">'+btn("fpCopy","Antworten und Punkte kopieren")+btn("fpBack","Bewertung ändern")+btn("fpHome","Zur Übersicht")+'</div>'
+     +'<div class="px-nav">'+btn("fpCopy","Antworten und Punkte kopieren")+btn("fpBack","Bewertung ändern")+btn("fpHome","Zur Übersicht")+'</div>'+weak(items().map(function(o){ return o.i; }))
      +'<h3 class="px-h3">Fachenglisch aus diesem Fall</h3><ul class="fp-terms">'+C.terms.map(function(x){ return '<li><b lang="en">'+esc(x[0])+'</b> = '+esc(x[1])+'</li>'; }).join("")+'</ul><h3 class="px-h3">Alle Aufgaben mit Lösung</h3>';
   }
   function finish(){

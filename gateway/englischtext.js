@@ -2,7 +2,7 @@
 "use strict";
 /* Englischtexte: kurze englische Fachtexte mit deutschen Fragen, wie sie in der schriftlichen Prüfung vorkommen (Teil des Prüfungstrainers, Seite #pruefung).
    prexam.js ruft window.GWExamText.create(api) auf und zeigt html() auf der Startseite; ohne diese Datei läuft der Trainer wie bisher.
-   Daten: englischtexte.json. text und de = Absätze, q = Fragen (deutsch, p = Punkte), rub = Kriterien (t, p, ev = Textstelle, wörtlich aus text), sol = [Englisch, Deutsch], terms = Wortschatz.
+   Daten: englischtexte.json. text und de = Absätze, q = Fragen (deutsch, p = Punkte), rub = Kriterien (t, p, ev = Textstelle, wörtlich aus text), sol = [Englisch, Deutsch], terms = Wortschatz. fb, k und th: siehe feedback.js.
    Neuer Text: in englischtexte.json anhängen, 60 bis 150 Wörter, 4 bis 9 Punkte. Bestehende Fragen nicht umstellen, die gespeicherten Antworten hängen an der Reihenfolge.
    Ablauf: work (lesen und antworten) -> check (mit Musterlösung selbst bewerten) -> done.
    Speicher: pxText1 = {v:1, q:{Text: Tag*10+Stufe}} (wird mit "max" zusammengeführt), pxText2 = angefangener Text mit Antworten.
@@ -17,7 +17,7 @@ var CSS=""
 +"@media (min-width:1000px){"+X+".et-s{position:sticky;top:76px;max-height:calc(100vh - 100px);overflow:auto}}";
 
 function create(api){
-  var LIST=[], C=null, R=null, P, msg="", saveT=0, esc=api.esc, stage=api.stage, L="abcdef";
+  var LIST=[], C=null, R=null, P, msg="", saveT=0, esc=api.esc, stage=api.stage, L="abcdef", F=window.GWFeed||null; if(F) F.style();
   if(!document.getElementById("etCss")){ var st=document.createElement("style"); st.id="etCss"; st.textContent=CSS; document.head.appendChild(st); }
 
   function obj(x){ return !!x&&typeof x==="object"&&!Array.isArray(x); }
@@ -49,7 +49,7 @@ function create(api){
   function html(){
     if(!LIST.length) return ""; fresh(); var d=draft(), n=LIST.filter(function(c){ return isDue(c.id); }).length;
     return '<div class="px-mode px-case"><h2>Englischtexte: lesen wie in der Prüfung</h2>'
-     +'<p>In vielen schriftlichen IHK-Prüfungen der IT-Berufe steht ein kurzer englischer Fachtext, zum Beispiel aus einer Anleitung oder Dokumentation. Die Fragen dazu sind auf Deutsch, und du antwortest auf Deutsch. Hier übst du genau das mit eigenen Texten. Danach siehst du Musterlösung, Textstellen und Wortschatz.</p>'
+     +'<p>In vielen schriftlichen IHK-Prüfungen der IT-Berufe steht ein kurzer englischer Fachtext, zum Beispiel aus einer Anleitung oder Dokumentation. Die Fragen dazu sind auf Deutsch, und du antwortest auf Deutsch. Hier übst du genau das mit eigenen Texten. Danach siehst du Musterlösung, Textstellen, häufige Fehler und Wortschatz. So kannst du deine Antworten allein prüfen.</p>'
      +'<div class="fp-row">'+(d?btn("resume","Text fortsetzen",1)+btn("next","Anderen Text üben"):btn("next",n?"Fällige Texte wiederholen ("+n+")":"Nächsten Text üben",1))+'</div>'
      +["AP1","AP2 FISI","AP2 FIAE"].map(function(x){ var l=LIST.filter(function(c){ return c.exam===x; }); return l.length?'<div class="et-g"><h3>'+x+'</h3><div class="fp-cases">'+l.map(function(c){ return '<button type="button" class="fp-tab" data-ett="'+esc(c.id)+'">'+esc(c.topic)+'<span lang="en">'+esc(c.title)+'</span><small>'+pts(c.p)+' · '+state(c,d)+'</small></button>'; }).join("")+'</div></div>':""; }).join("")+'</div>';
   }
@@ -71,17 +71,17 @@ function create(api){
   function question(q,i){
     var h='<section class="et-q"><div class="fp-q"><b>'+L[i]+')</b><div>'+esc(q.q)+'</div><i>'+pts(q.p)+'</i></div>', lock=R.ph==="done";
     if(R.ph==="work") return h+'<textarea class="fp-in" data-eta="'+i+'" rows="'+(q.p>3?5:3)+'" lang="de" maxlength="3000" aria-label="Antwort '+L[i]+'">'+esc(R.a[i])+'</textarea></section>';
-    h+='<div class="fp-ans'+(R.a[i].trim()?'">'+esc(R.a[i]):' fp-none">Keine Antwort')+'</div><div class="fp-sol"><b>Musterlösung</b><div>'+esc(q.sol[1])+'</div><div lang="en" class="fp-de">'+esc(q.sol[0])+'</div></div>';
+    h+='<div class="fp-ans'+(R.a[i].trim()?'">'+esc(R.a[i]):' fp-none">Keine Antwort')+'</div>'+(F&&R.a[i].trim()?'<p class="fp-duck">'+F.ask({q:q.q+' (Grundlage ist dieser Text: "'+C.text.join(" ")+'")',sol:q.sol[1],rub:q.rub.map(function(r){ return [r.t,r.p]; }),a:R.a[i]})+'<small>Deine Antwort wird dabei an Duck.ai übergeben. Die KI kann sich irren.</small></p>':'')+'<div class="fp-sol"><b>Musterlösung</b><div>'+esc(q.sol[1])+'</div><div lang="en" class="fp-de">'+esc(q.sol[0])+'</div></div>'+(F?F.notes(q.fb):'');
     q.rub.forEach(function(r,k){ var m=R.m[i][k], s=[]; for(var x=0;x<=r.p;x++) s.push(x);
-      h+='<div class="fp-c'+(m==null&&msg?" fp-miss":"")+'"><div>'+esc(r.t)+'</div>'+(lock?'<b>'+pt(m)+' von '+r.p+'</b>':'<div class="fp-pts" role="group" aria-label="Punkte">'+s.map(function(v){ return '<button type="button" data-etm="'+i+'" data-k="'+k+'" data-p="'+v+'" aria-pressed="'+(m===v?"true":"false")+'">'+v+'</button>'; }).join("")+'</div>')+'</div>'; });
+      h+='<div class="fp-c'+(m==null&&msg?" fp-miss":"")+'"><div>'+esc(r.t)+(F&&!lock&&R.a[i].trim()?F.hint(r.k,R.a[i]):'')+'</div>'+(lock?'<b>'+pt(m)+' von '+r.p+'</b>':'<div class="fp-pts" role="group" aria-label="Punkte">'+s.map(function(v){ return '<button type="button" data-etm="'+i+'" data-k="'+k+'" data-p="'+v+'" aria-pressed="'+(m===v?"true":"false")+'">'+v+'</button>'; }).join("")+'</div>')+'</div>'; });
     return h+'</section>';
   }
   function paint(){
     var w=R.ph==="work", f=R.ph==="done", g=f?got():0;
     var h='<div class="px-top"><span class="px-badge px-tag">Englischtext · '+esc(C.exam)+'</span><span class="px-badge">'+pts(C.p)+' · etwa '+(C.p+2)+' Minuten</span><div class="px-tools">'+api.fullBtn()+'</div></div>';
     if(f) h+='<div class="px-score'+(g>=C.p/2?"":" px-fail")+'" style="max-width:460px;margin:0 auto 16px"><span class="px-pct">'+pt(g)+' / '+C.p+'</span><small>Punkten (selbst bewertet)</small><span class="px-gr">'+(R.ok?"Stark! Der Text kommt später noch einmal dran.":"Dranbleiben: Morgen übst du den Text noch einmal.")+'</span></div>'
-      +'<h3 class="px-h3">Wortschatz aus diesem Text</h3><ul class="fp-terms">'+C.terms.map(function(x){ return '<li><b lang="en">'+esc(x[0])+'</b> = '+esc(x[1])+'</li>'; }).join("")+'</ul><div class="px-nav" style="margin:16px 0 22px">'+btn("home","Zur Übersicht")+btn("again","Text noch einmal bearbeiten")+'<span class="px-sp"></span>'+btn("other","Nächster Text →",1)+'</div>';
-    else h+='<div class="fp-intro"><p>'+(w?esc(C.scene)+'</p><p><b>Antworte auf Deutsch.</b> Stichworte reichen, wenn „Nennen“ verlangt ist. Bei „Erläutern“ und „Begründen“ schreibst du ganze Gedanken.':'<b>Vergleiche deine Antworten mit der Musterlösung</b> und gib dir Punkte. Andere Formulierungen zählen genauso, wenn der Inhalt stimmt. Leere Antworten haben schon 0 Punkte.')+'</p></div>';
+      +(F&&C.th?F.notes(null,C.th):'')+'<h3 class="px-h3">Wortschatz aus diesem Text</h3><ul class="fp-terms">'+C.terms.map(function(x){ return '<li><b lang="en">'+esc(x[0])+'</b> = '+esc(x[1])+'</li>'; }).join("")+'</ul><div class="px-nav" style="margin:16px 0 22px">'+btn("home","Zur Übersicht")+btn("again","Text noch einmal bearbeiten")+'<span class="px-sp"></span>'+btn("other","Nächster Text →",1)+'</div>';
+    else h+='<div class="fp-intro"><p>'+(w?esc(C.scene)+'</p><p><b>Antworte auf Deutsch.</b> Stichworte reichen, wenn „Nennen“ verlangt ist. Bei „Erläutern“ und „Begründen“ schreibst du ganze Gedanken.':'<b>Vergleiche deine Antworten mit der Musterlösung</b> und gib dir Punkte. Andere Formulierungen zählen genauso, wenn der Inhalt stimmt. Leere Antworten haben schon 0 Punkte.</p><p>„Erkannt“ heißt: Das Programm hat passende Stichwörter gefunden. Es versteht den Sinn nicht, also entscheide selbst. Bist du unsicher, schau auf die gelben Textstellen.')+'</p></div>';
     h+='<div class="et-w">'+textBox()+'<div>'+C.q.map(question).join("")+'</div></div>';
     if(!f) h+='<div class="px-nav">'+btn("home","Zur Übersicht")+'<span class="px-sp"></span>'+(w?btn("check","Fertig: Lösung ansehen",1):btn("done","Ergebnis anzeigen",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>';
     if(w) h+='<p class="px-keys">Wörter, die du nicht kennst, kannst du oft aus dem Zusammenhang erschließen. Die Übersetzung siehst du nach dem Abgeben. Deine Antworten werden in diesem Browser gespeichert.</p>';

@@ -24,6 +24,20 @@ for f in files:
         r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
         if r.returncode: bad("Broken script", f"{f.relative_to(ROOT)}: "+next((l for l in r.stderr.splitlines() if "Error" in l), "syntax error"))
 
+# 1b Rückmeldungen in Fallprüfung und Englischtexten: Themenseiten vorhanden, Stichwörter gültig (Format: gateway/feedback.js)
+def feedback(name, items):
+    for i in items:
+        for th in [(i.get("fb") or {}).get("th"), i.get("th")]:
+            if th and not (ROOT/"thema"/th[0]/"index.html").exists(): bad("Feedback", f"{name}: topic page thema/{th[0]}/ not found")
+        for r in i.get("rub") or []:
+            for k in (r.get("k") or [])[1:]:
+                if k == "?": continue
+                try: re.compile(k)
+                except re.error as x: bad("Feedback", f"{name}: pattern {k!r}: {x}")
+for f in (ROOT/"gateway/faelle").glob("*.json"):
+    if f.name != "index.json": feedback(f.name, [i for t in json.loads(f.read_text(encoding="utf-8"))["tasks"] for i in t["items"]])
+for t in json.loads(rd("gateway/englischtexte.json"))["list"]: feedback("englischtexte.json "+t["id"], [t]+t["q"])
+
 # 2 Gemeinsame Dateien gibt es nur einmal, im Hauptordner (sonst lädt der Browser sie in jedem Teil neu)
 for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js", "merke.js", "melden.js", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"]:
     if not (ROOT/n).exists(): bad("Shared file missing", n)
