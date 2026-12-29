@@ -599,7 +599,8 @@ function step(dt){
 const recap=(l,c)=>'<ul class="recap">'+l.map(w=>`<li><b lang="en"${c?` class="${c}"`:''}>${esc(w.en)}</b> = ${esc(w.de)}</li>`).join('')+'</ul>';
 function over(h){$('over').innerHTML='<div>'+h+'</div>';$('over').hidden=false;$('over').scrollTop=0;pill('');btns();const b=$('over').querySelector('.go');setTimeout(()=>b&&b.focus({preventScroll:true}),350)}
 const recKey=()=>[store.set,store.set==='all'||store.set==='own'?'all':store.cat,store.mode,store.diff].join('|');
-function best(){if(sofa)return false;const k=recKey(),rec=!focus&&score>(store.best[k]||0);if(rec){store.best[k]=score;save()}return rec}
+let told=0;function rang(){if(score<told)told=0;const n=score-told;told=score;if(n>0&&window.GWRang)GWRang.game('sh',n*5,'hoops',score)}
+function best(){if(sofa)return false;rang();const k=recKey(),rec=!focus&&score>(store.best[k]||0);if(rec){store.best[k]=score;save()}return rec}
 function levelUp(){mode='level';cheer=2;confetti();crowdSnd();tune([523,659,784,1047]);best();
   over(`<h2>Level ${level} geschafft</h2><p>${score} Punkte</p>${recap(ok.slice(-PER))}<div class="row"><button class="go" data-a="next">Level ${level+1} starten</button></div>`)}
 function gameOver(){mode='over';ch=-1;buzz();const rec=best();if(rec){confetti();cheer=1.5}

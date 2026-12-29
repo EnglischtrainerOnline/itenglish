@@ -135,7 +135,7 @@ if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",later); else 
 window.GWSuche={open:open};
 /* Schneller laden: sw.js behält geladene Dateien auf dem Gerät (Erklärung dort). OFF=true schaltet es auf allen Geräten wieder ab.
    NEXT = was als Nächstes gebraucht wird. Es wird erst geladen, wenn die offene Seite fertig ist, und nicht im Datensparmodus oder bei langsamer Verbindung. */
-var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","merke.js","melden.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
+var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","merke.js","melden.js","rangliste.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
 var SW=navigator.serviceWorker, NET=navigator.connection||{}, SLOW=!!NET.saveData||/2g|3g/.test(NET.effectiveType||"");
 function warm(list){ if(SW&&!OFF&&list.length) SW.ready.then(function(r){ if(r.active) r.active.postMessage({warm:list}); }); }
 function speed(){
@@ -160,6 +160,8 @@ window.addEventListener("click",function(e){
 },true);
 /* „Fehler melden“ im Fuß jeder Seite */
 try{ var ml=D.createElement("script"); ml.src=BASE+"melden.js"; ml.defer=true; D.head.appendChild(ml); }catch(e){}
+/* Rangliste: früh laden, damit kein gespeicherter Punktestand verpasst wird */
+try{ var rl=D.createElement("script"); rl.src=BASE+"rangliste.js"; rl.async=false; D.head.appendChild(rl); }catch(e){}
 /* Voice editor of the owner (editor.js): only where he set it up, or with ?trainer in the address. Students never load it. */
 try{ if(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault")){ var ed=D.createElement("script"); ed.src=BASE+"editor.js"; D.head.appendChild(ed); } }catch(e){}
 })();

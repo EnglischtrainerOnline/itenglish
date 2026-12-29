@@ -164,6 +164,7 @@ P.end=function(o){
   var g=this;g.kill();g.tm=[];g.iv=[];g.A=null;g.key=null;
   var hum=g.teams.filter(function(t){return !t.bot;}),best=hum.slice().sort(function(a,b){return b.p-a.p;})[0],two=o.teams!==false&&g.teams.length>1;
   var pts=o.pts!=null?o.pts:best.p,lvl=o.lvl!=null?o.lvl:g.right,rank=g.teams.slice().sort(function(a,b){return b.p-a.p;});
+  if(pts>0&&hum.length<2&&window.GWRang)window.GWRang.game("qs",pts/10);   /* Rangliste: nur, wenn eine Person allein spielt */
   if(!o.noRec&&pts>0)g.C.record(Math.round(pts),lvl,two?(best.n==="Du"?"":best.n):g.name);
   var ti=o.title||(two?(rank[0].p===rank[1].p?"Unentschieden!":(rank[0].n==="Du"?"Du gewinnst!":rank[0].n+" gewinnt!")):pts>0?"Geschafft!":"Show beendet");
   g.html('<div class="k-end k-pop"><h3>'+esc(ti)+'</h3>'+(two&&!o.big?'':'<div class="p">'+(o.big||num(Math.round(pts))+' Punkte')+'</div>')+(o.text?'<p>'+o.text+'</p>':'')+(g.C.label?'<p>'+esc(g.C.label)+'</p>':'')+

@@ -126,7 +126,7 @@ function next(){
   G.n++;draw();var q=$("slQ");if(q)try{q.focus({preventScroll:true});}catch(e){}
 }
 function finish(pts,lvl,how){
-  stopT();C.record(pts,lvl,G.name);
+  stopT();C.record(pts,lvl,G.name);if(window.GWRang)window.GWRang.game("qs",pts/10);
   var t=how==="top"?"Ganz oben!":how==="quit"?"Gut gepokert!":"Show beendet",x=G.qs[G.n-1],e=C.esc;
   var p=how==="top"?"Alle 15 Fragen richtig. Du hast die Spitze der Serverleiter erreicht.":
     how==="quit"?"Du bist nach "+lvl+" richtigen Antworten ausgestiegen und nimmst deine Punkte mit.":

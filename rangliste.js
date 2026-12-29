@@ -1,0 +1,189 @@
+/* Rangliste für das ganze Gateway (29.12.2026): freiwillig mitmachen, Punkte aus allen Werkzeugen sammeln. Eine Datei für alle Teile, geladen von suche.js.
+   Ein- und ausschalten: Adresse der Web-App in SERVER eintragen (Anleitung: tools/rangliste/README.md). Solange sie leer ist, sieht und merkt niemand etwas.
+   Woher die Punkte kommen: Jedes Werkzeug speichert seinen Stand schon selbst im Browser. T beschreibt je Schlüssel, wie viele Ranglistenpunkte in einem Stand stecken;
+   beim Speichern zählt der Zuwachs. Neues Werkzeug: eine Zeile in T und ein Name in NAME. Spiele ohne eigenen Gesamtstand rufen GWRang.game(...) auf (Spielhalle, Labyrinth, Basketball, Karten, Quizshows).
+   Maß: ungefähr 10 Punkte je richtiger Antwort, höchstens CAP je Spielrunde, damit Lernen mehr zählt als Ballern. Der Server begrenzt zusätzlich den Tag.
+   Speicher: gwRang1 {n Name, k Schlüssel} (reist im Fortschritts-Code mit), gwRang2 {o Besitzer, d Gerät, c gesammelt, s gesendet, t je Werkzeug, b beste Runde je Spiel, r noch zu senden},
+   gwRangT letzte Rangliste, gwRangS {see: Rangliste laden erlaubt, ask: Einladung schon gezeigt}. Nichts geht an den Server, bevor jemand mitmacht oder die Rangliste öffnet.
+   Für andere Dateien: window.GWRang, Ereignis "gwrang" bei neuem Stand. Ehrenhalle: tech-arcade/halle.js. Alle Klassen beginnen mit "rl-". */
+(function(){
+"use strict";
+var SERVER="";
+var URL0=window.GWRANG_TEST||SERVER;
+if(window.GWRang||!URL0) return;
+var D=document, BASE=D.currentScript.src.replace(/rangliste\.js.*$/,""), CAP=150, PRE=500;
+
+/* ---------- Punkte ---------- */
+function ob(o){ return o&&typeof o==="object"?o:{}; }
+function add(o,f){ var n=0; o=ob(o); Object.keys(o).forEach(function(k){ n+=+f(o[k])||0; }); return n; }
+function xp(o){ return (+o.xp||0)/10; }
+var T={
+  vqProg1:["vq",xp],sqProg1:["sq",xp],rqProg1:["rq",xp],hqProg1:["hq",xp],pqProg1:["pq",xp],lqProg1:["lq",xp],scProg1:["sc",xp],tnProg1:["tn",xp],tbProg1:["tb",xp],wsProg1:["ws",xp],
+  gxProg1:["gx",function(o){ return (+o.ok||0)*10; }],
+  fhProg1:["fh",function(o){ return add(o.ok,function(){ return 10; })+(+o.rounds||0)*20; }],
+  ttProg1:["tt",function(o){ var n=ob(o.n); return ((+n.words||0)+(+n.gaps||0))*8; }],
+  dlProg1:["dl",function(o){ return add(o,function(x){ return (+ob(x).s||0)*25; }); }],
+  stStat1:["st",function(o){ return add(o,function(x){ return Array.isArray(x)?(+x[1]||0)*10:0; }); }],
+  hoProg1:["ho",function(o){ return add(o.b,function(x){ return x/2; }); }],
+  plProg1:["pl",function(o){ return add(o.t,function(x){ return x*30; })+add(o.d,function(x){ return x*10; }); }],
+  pxProg1:["px",function(o){ return add(o.q,function(t){ return add(t,function(r){ return Array.isArray(r)?r[0]*10:0; }); }); }],
+  pxText1:["et",function(o){ return add(o.q,function(x){ return x%10*25; }); }],
+  kuProg1:["ku",function(o){ return add(o.c,function(c){ c=ob(c); return add(c.a,function(a){ return Object.keys(ob(a)).length*3; })+(Array.isArray(c.q)?(+c.q[0]||0)*10:0); }); }],
+  tsRes1:["ts",null,function(a,b){ return b.ts!==a.ts?(+b.tot||0)*2:0; }]
+};
+var NAME={vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten"};
+
+/* ---------- Speicher ---------- */
+var set0=Storage.prototype.setItem;
+function get(k){ try{ return ob(JSON.parse(localStorage.getItem(k)||"null")); }catch(e){ return {}; } }
+function put(k,v){ try{ set0.call(localStorage,k,JSON.stringify(v)); }catch(e){} }
+function me(){ var m=get("gwRang1"); return typeof m.k==="string"&&typeof m.n==="string"?m:null; }
+function rid(){ var s="",a=new Uint8Array(10); crypto.getRandomValues(a); a.forEach(function(x){ s+=(x%36).toString(36); }); return s; }
+/* Konto dieses Geräts; kommt über den Fortschritts-Code ein anderer Name dazu, fängt das Gerät bei 0 an */
+function led(){ var l=get("gwRang2"), m=me(), o=m?m.k.slice(0,8):""; if(!l.d||(l.o||"")!==o) l={o:o,d:rid(),c:0,s:0,t:{},b:{},r:{}}; ["t","b","r"].forEach(function(k){ l[k]=ob(l[k]); }); return l; }
+function earn(tool,n,quiet){
+  n=Math.round(n); if(!(n>0)||api.off) return; if(n>4000) n=4000;
+  var l=led(); l.c+=n; l.t[tool]=(l.t[tool]||0)+n; put("gwRang2",l);
+  if(me()){ if(!quiet) plus(n); later(); } else invite(l.c); fire();
+}
+Storage.prototype.setItem=function(k,v){
+  var t=null, old; try{ if(this===localStorage&&!api.off&&Object.prototype.hasOwnProperty.call(T,k)){ t=T[k]; old=localStorage.getItem(k); } }catch(e){ t=null; }
+  set0.apply(this,arguments);
+  if(t&&old!==String(v)) setTimeout(function(){ try{ var a=ob(JSON.parse(old||"null")), b=ob(JSON.parse(v)); earn(t[0],t[2]?t[2](a,b):t[1](b)-t[1](a)); }catch(e){} },0);
+};
+/* Spielrunde zu Ende: tool, Ranglistenpunkte, dazu Spiel-ID und Spielpunkte für den Rekord */
+function game(tool,n,id,score){
+  if(id&&score>0){ var l=led(); score=Math.round(score); if(score>(l.b[id]||0)){ l.b[id]=score; l.r[id]=score; put("gwRang2",l); } }
+  earn(tool,Math.min(CAP,n)); if(me()) later();
+}
+
+/* ---------- Server ---------- */
+var TOP=get("gwRangT"), busy=false, tm=0, lastSend=0, err="";
+function call(q){ return fetch(URL0,q?{method:"POST",body:JSON.stringify(q),credentials:"omit"}:{credentials:"omit"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+function got(t){ if(!t||!t.week) return; t.at=Date.now(); TOP=t; put("gwRangT",t); }
+function fire(){ window.dispatchEvent(new CustomEvent("gwrang")); badge(); if(dlg&&dlg.open) paint(); }
+function load(force){ if(busy||!force&&Date.now()-(TOP.at||0)<45e3) return Promise.resolve(); if(me()&&open_(led())) return sync(); busy=true; return call().then(function(t){ err=t.err||""; got(t); },function(){ err="net"; }).then(function(){ busy=false; fire(); }); }
+function open_(l){ return l.c>l.s||Object.keys(l.r).length>0; }
+function strong(l){ return Object.keys(l.t).sort(function(a,b){ return l.t[b]-l.t[a]; })[0]||""; }
+function pack(l){ return {a:"sync",k:me().k,d:l.d,c:l.c,t:strong(l),r:l.r}; }
+function later(){ clearTimeout(tm); tm=setTimeout(sync,Math.max(5000,lastSend+20e3-Date.now())); }
+function sync(){
+  var m=me(); if(!m) return Promise.resolve(); if(busy){ later(); return Promise.resolve(); }
+  var l=led(), q=pack(l); busy=true; lastSend=Date.now(); clearTimeout(tm);
+  return call(q).then(function(a){
+    err=a.err||"";
+    if(a.err==="gone"){ out(); err="gone"; }
+    if(!a.ok) return;
+    var n=led(); if(n.d===q.d){ n.s=Math.max(n.s,q.c); Object.keys(q.r).forEach(function(g){ if(n.r[g]===q.r[g]) delete n.r[g]; }); put("gwRang2",n); }
+    if(a.n!==m.n) put("gwRang1",{n:a.n,k:m.k}); put("gwRangM",{sum:a.sum,week:a.week,w:a.top&&a.top.w,full:a.full}); got(a.top);
+  },function(){ err="net"; }).then(function(){ busy=false; fire(); if(me()&&open_(led())&&!err) later(); });
+}
+function out(){ ["gwRang1","gwRang2","gwRangM"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); }
+/* Seite wird verlassen: letzter Stand noch schnell weg. Doppelt Gesendetes zählt nicht doppelt. */
+D.addEventListener("visibilitychange",function(){ if(D.visibilityState!=="hidden"||!me()) return; var l=led(); if(open_(l)&&navigator.sendBeacon) navigator.sendBeacon(URL0,JSON.stringify(pack(l))); });
+
+/* ---------- Auswertung ---------- */
+function low(s){ return String(s).toLowerCase(); }
+function rank(list){ var m=me(); if(!m||!list) return 0; for(var i=0;i<list.length;i++) if(low(list[i][0])===low(m.n)) return i+1; return 0; }
+function monday(){ var d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-(d.getDay()+6)%7); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+/* Liste „Diese Woche“ aus dem Zwischenspeicher gilt nur in derselben Woche */
+function list(kind){ return kind==="all"?TOP.all||[]:TOP.w===monday()?TOP.week||[]:[]; }
+function nf(n){ return Math.round(+n||0).toLocaleString("de-DE"); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return "&#"+c.charCodeAt(0)+";"; }); }
+/* Pixel-Roboter aus dem Namen: derselbe Name ergibt immer dieselbe Figur */
+var PAL=["#5fe3f3","#ff7eb6","#8fe388","#ffb648","#c9b2ff","#ffdc5c","#ff8c62","#6fa8ff"];
+function robot(name){
+  var h=2166136261, i, x, y, s="", c, on=[]; name=low(name); for(i=0;i<name.length;i++){ h^=name.charCodeAt(i); h=Math.imul(h,16777619); }
+  function r(){ h^=h<<13; h^=h>>>17; h^=h<<5; return (h>>>0)/4294967296; } r(); r(); c=PAL[Math.floor(r()*PAL.length)];
+  for(y=0;y<9;y++) for(x=0;x<5;x++){ var p=y===0?.28:y<2?.7:y<6?(x>0?1:.45):y===6?.62:y===7?(x===4?.2:.75):(x===2||x===3?.8:.15); if(r()<p) on.push([x,y]); }
+  on.forEach(function(q){ s+="M"+q[0]+" "+q[1]+"h1v1h-1z"; if(q[0]<4) s+="M"+(8-q[0])+" "+q[1]+"h1v1h-1z"; });
+  var e=r()<.5?1:2, m=r()<.5?"M3 5h3v.6h-3z":"M2 5h5v.6h-5z";
+  return '<svg class="rl-bot" viewBox="-.5 -.5 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="'+c+'" d="'+s+'"/><path fill="#04101a" d="M2 3h2v'+e*.75+'h-2zM5 3h2v'+e*.75+'h-2z'+m+'"/><path fill="#fff" d="M2.4 3h.7v.7h-.7zM5.4 3h.7v.7h-.7z"/></svg>';
+}
+
+/* ---------- Knopf unten links, Punkte-Blase, Einladung ---------- */
+var tab=null, CUP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.5H3.8c0 3 1.2 4.8 3.6 5.2M17 5.5h3.2c0 3-1.2 4.8-3.6 5.2M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z"/></svg>';
+function badge(){ if(!tab) return; var r=rank(list("week")), b=tab.querySelector("b"); b.textContent=r?r+".":""; b.hidden=!r; tab.setAttribute("aria-label","Rangliste"+(r?", du bist diese Woche auf Platz "+r:"")); }
+var sumUp=0, ut=0;
+function plus(n){ if(!tab) return; var e=D.querySelector(".rl-plus"); if(!e){ e=D.createElement("div"); e.className="rl-plus"; e.setAttribute("aria-hidden","true"); D.body.appendChild(e); sumUp=0; } sumUp+=n; e.textContent="+"+nf(sumUp)+" Punkte"; clearTimeout(ut); ut=setTimeout(function(){ e.remove(); },2600); }
+function invite(c){
+  var s=get("gwRangS"); if(s.ask||c<50||!tab||D.querySelector(".rl-ask")||D.querySelector("dialog[open]")) return; s.ask=1; put("gwRangS",s);
+  var e=D.createElement("div"); e.className="rl-ask"; e.lang="de"; e.setAttribute("role","status"); e.innerHTML='<p><b>Du hast gerade '+nf(Math.min(c,PRE))+' Punkte gesammelt.</b> Möchtest du damit in die Rangliste?</p><button type="button" class="rl-b k">Ja, mitmachen</button><button type="button" class="rl-b">Nein danke</button>';
+  D.body.appendChild(e); var b=e.querySelectorAll("button"); b[0].onclick=function(){ e.remove(); open(); }; b[1].onclick=function(){ e.remove(); }; setTimeout(function(){ e.remove(); },25e3);
+}
+
+/* ---------- Fenster ---------- */
+var dlg=null, kind="week", note="", form="";
+var ERR={name:"Bitte nur ein Wort: 2 bis 16 Zeichen, am Anfang ein Buchstabe, danach auch Zahlen, - und _.",word:"Dieser Name geht hier nicht. Bitte nimm einen anderen.",taken:"Diesen Namen gibt es schon. Bitte nimm einen anderen.",busy:"Gerade ist viel los. Versuch es in einer Minute noch einmal.",full:"Es ist gerade kein Platz frei. Sag bitte dem Trainer Bescheid.",net:"Keine Verbindung zur Rangliste. Deine Punkte bleiben gespeichert und werden später gesendet.",gone:"Dein Name steht nicht mehr in der Rangliste. Du kannst neu anfangen."};
+function msg(e){ return ERR[e]||"Das hat nicht geklappt. Versuch es später noch einmal."; }
+function rowsHtml(l,k){
+  var r=rank(l), m=me(), M=get("gwRangM");
+  return '<ol class="rl-l">'+l.map(function(p,i){ return '<li class="'+(i<3?"t t"+(i+1):"")+(r===i+1?" me":"")+'"><i>'+(i+1)+'</i>'+robot(p[0])+'<b>'+esc(p[0])+(r===i+1?' <small>du</small>':"")+'</b><span>'+(NAME[p[2]]?"stark in: "+NAME[p[2]]:"")+'</span><em>'+nf(p[1])+'</em></li>'; }).join("")+(m&&!r&&l.length?'<li class="me"><i>…</i>'+robot(m.n)+'<b>'+esc(m.n)+' <small>du</small></b><span></span><em>'+nf(k==="all"?M.sum:M.w===TOP.w?M.week:0)+'</em></li>':"")+'</ol>';
+}
+function field(v,b){ return '<form class="rl-f"><label>Dein Name oder Pseudonym <small>ein Wort, 2 bis 16 Zeichen</small><input name="n" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" required value="'+esc(v)+'"></label><button class="rl-b k">'+b+'</button></form>'; }
+function meHtml(){
+  var m=me(), l=led(), M=get("gwRangM");
+  if(!m) return '<h3>Mach mit</h3><p>Sammle Punkte in allen Quiz, Trainern und Spielen des Gateways.'+(l.c?' Deine ersten '+nf(Math.min(l.c,PRE))+' Punkte zählen schon.':'')+'</p>'+field("","Mitmachen")+'<p class="rl-s">Nimm am besten ein Pseudonym: Alle Besucher können die Rangliste sehen. Wenn du auf „Mitmachen“ tippst, werden dein Name und deine Punkte bei Google gespeichert. Du kannst jederzeit aussteigen, dann wird alles gelöscht. <a href="'+BASE+'gateway/#datenschutz">Datenschutz</a></p>';
+  var t=Object.keys(l.t).sort(function(a,b){ return l.t[b]-l.t[a]; });
+  return '<h3>'+robot(m.n)+esc(m.n)+'</h3><p class="rl-n"><span><b>'+nf(M.w===TOP.w?M.week:0)+'</b> diese Woche</span><span><b>'+nf(M.sum)+'</b> gesamt</span>'+(l.c>l.s?'<span><b>+'+nf(l.c-l.s)+'</b> unterwegs</span>':"")+'</p>'+(M.full?'<p class="rl-s">Du hast heute das Tagesmaximum erreicht. Morgen geht es weiter.</p>':"")+
+    (t.length?'<details><summary>Woher deine Punkte kommen (dieses Gerät)</summary><ul class="rl-t">'+t.map(function(k){ return '<li><span>'+esc(NAME[k]||k)+'</span><b>'+nf(l.t[k])+'</b></li>'; }).join("")+'</ul></details>':"")+
+    (form==="name"?field(m.n,"Speichern"):'<div class="rl-r"><button type="button" class="rl-b" data-a="name">Namen ändern</button><button type="button" class="rl-b" data-a="leave">'+(form==="leave"?"Wirklich alles löschen?":"Aussteigen")+'</button></div>')+
+    '<p class="rl-s">Anderes Gerät? Dein Name reist im Fortschritts-Code mit. Gib diesen Code deshalb nicht weiter.</p>';
+}
+function paint(){
+  if(!dlg) return; var l=list(kind), inp=dlg.querySelector("input"), v=inp&&D.activeElement===inp?inp.value:null, op=[].map.call(dlg.querySelectorAll("details"),function(d){ return d.open; }), box=dlg.querySelector(".rl-o"), y=box.scrollTop;
+  box.innerHTML='<div class="rl-g" role="group" aria-label="Zeitraum"><button type="button" data-k="week" aria-pressed="'+(kind==="week")+'">Diese Woche</button><button type="button" data-k="all" aria-pressed="'+(kind==="all")+'">Gesamt</button></div>'+
+    '<p class="rl-m" role="status">'+esc(note||(err?msg(err):""))+'</p>'+
+    '<div class="rl-c"><section>'+(l.length?rowsHtml(l,kind):'<p class="rl-e">'+(TOP.at||err?kind==="week"?"Diese Woche ist noch alles offen. Wer holt sich Platz 1?":"Noch hat niemand Punkte gesammelt.":"Rangliste wird geladen …")+'</p>')+'</section><section class="rl-me">'+meHtml()+'<details><summary>So wird gezählt</summary><p>Eine richtige Antwort bringt ungefähr 10 Punkte, eine Serie etwas mehr. Eine Spielrunde bringt höchstens '+CAP+' Punkte, ein Tag höchstens 5.000. Die Wochenliste beginnt jeden Montag neu.</p></details><p><a class="rl-b" href="'+BASE+'tech-arcade/#rangliste">Zur Ehrenhalle</a></p></section></div>';
+  [].forEach.call(dlg.querySelectorAll("details"),function(d,i){ d.open=!!op[i]; }); box.scrollTop=y;
+  if(v!==null&&(inp=dlg.querySelector("input"))){ inp.value=v; inp.focus(); }
+}
+function build(){
+  dlg=D.createElement("dialog"); dlg.className="rl-d"; dlg.lang="de"; dlg.setAttribute("aria-labelledby","rlH");
+  dlg.innerHTML='<header><h2 id="rlH">'+CUP+'Rangliste</h2><button type="button" class="rl-x" aria-label="Rangliste schließen">×</button></header><div class="rl-o"></div>'; D.body.appendChild(dlg);
+  ["keydown","keyup","keypress"].forEach(function(n){ dlg.addEventListener(n,function(e){ e.stopPropagation(); }); });
+  dlg.addEventListener("close",function(){ note=form=""; if(tab) tab.focus({preventScroll:true}); });
+  dlg.addEventListener("click",function(e){
+    if(e.target===dlg||e.target.closest(".rl-x")||e.target.closest("a")){ dlg.close(); return; }
+    var b=e.target.closest("button"); if(!b) return; if(b.dataset.k){ kind=b.dataset.k; paint(); dlg.querySelector('[data-k="'+kind+'"]').focus(); }
+    if(b.dataset.a==="name"){ form="name"; note=""; paint(); dlg.querySelector("input").focus(); }
+    if(b.dataset.a==="leave"){ if(form!=="leave"){ form="leave"; paint(); dlg.querySelector('[data-a="leave"]').focus(); return; }
+      b.disabled=true; call({a:"leave",k:me().k}).then(function(a){ if(!a.ok) throw 0; out(); form=""; err=""; note="Dein Name und deine Punkte sind gelöscht."; return load(true); }).catch(function(){ note="Das Löschen hat nicht geklappt. Versuch es bitte noch einmal."; form=""; }).then(fire); }
+  });
+  dlg.addEventListener("submit",function(e){
+    e.preventDefault(); var n=e.target.n.value.trim(), b=e.target.querySelector("button"), m=me(); if(!/^[A-Za-zÀ-ÖØ-öø-ÿĀ-ž][\wÀ-ÖØ-öø-ÿĀ-ž-]{1,15}$/.test(n)){ note=ERR.name; paint(); dlg.querySelector("input").value=n; return; }
+    b.disabled=true; call(m?{a:"name",k:m.k,n:n}:{a:"join",n:n}).then(function(a){
+      if(!a.ok){ note=msg(a.err); paint(); var i=dlg.querySelector("input"); i.value=n; i.focus(); return; }
+      if(m) put("gwRang1",{n:a.n,k:m.k}); else { var l=led(); l.c=Math.min(l.c,PRE); l.s=0; l.o=a.k.slice(0,8); put("gwRang1",{n:a.n,k:a.k}); put("gwRang2",l); put("gwRangM",{sum:0,week:0,w:a.top.w}); }
+      err=""; form=""; note=m?"Dein neuer Name ist gespeichert.":"Willkommen, "+a.n+"! Ab jetzt zählt jede Übung."; got(a.top); fire(); if(!m) sync();
+    }).catch(function(){ note=msg("net"); paint(); dlg.querySelector("input").value=n; });
+  });
+}
+function see(){ var s=get("gwRangS"); s.see=1; put("gwRangS",s); }
+function open(){ if(!dlg) build(); if(dlg.open||!dlg.showModal) return; if(D.fullscreenElement&&D.exitFullscreen) D.exitFullscreen(); see(); window.dispatchEvent(new CustomEvent("gwrang:open")); paint(); dlg.showModal(); load(); }
+
+var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
+".rl-tab{--a:var(--gwa,var(--accent,#00B2CA));position:fixed;left:calc(max(16px,env(safe-area-inset-left)) + 62px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--lt-h,0px));z-index:45;width:52px;height:52px;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #ffd65c;background:#111923;color:#ffd65c;cursor:pointer;box-shadow:0 6px 24px #0008}.rl-tab:hover{background:#2a2410}.rl-tab svg{width:26px;height:26px}.rl-tab b{position:absolute;right:-8px;top:-8px;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;background:#ffd65c;color:#1d1503;font:700 14px/26px Outfit,system-ui,sans-serif;text-align:center}.rl-tab b[hidden]{display:none}.rl-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}"+
+"html:has(.an-full) .rl-tab{display:none}body:not(:has(.lt-tab)) :is(.rl-tab,.rl-plus){left:max(16px,env(safe-area-inset-left))}body.playing .rl-tab{display:none}@media(max-width:860px){body.playing .rl-plus{display:none}}"+
+".rl-plus{position:fixed;left:calc(max(16px,env(safe-area-inset-left)) + 62px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--lt-h,0px) + 62px);z-index:46;padding:7px 14px;border-radius:999px;background:#ffd65c;color:#1d1503;font:700 16px/1.2 Outfit,system-ui,sans-serif;pointer-events:none;white-space:nowrap}@media(prefers-reduced-motion:no-preference){.rl-plus{animation:rlUp .35s ease-out}}@keyframes rlUp{from{transform:translateY(16px);opacity:0}}"+
+".rl-ask{position:fixed;left:16px;bottom:calc(84px + var(--lt-h,0px));z-index:46;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1.5px solid #ffd65c;border-radius:16px;background:#111923;color:#E8F0F5;font:400 16px/1.45 Outfit,system-ui,sans-serif;box-shadow:0 18px 50px #000b}.rl-ask p{margin:0 0 12px}.rl-ask button+button.rl-b.rl-b{margin-left:8px}"+
+".rl-b.rl-b{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:8px 16px;border:1px solid #33485a;border-radius:10px;background:#17232F;color:#E8F0F5;font:600 15px/1.2 Outfit,system-ui,sans-serif;text-decoration:none;cursor:pointer}.rl-b.rl-b:hover{border-color:#ffd65c}.rl-b.rl-b.k{border-color:#ffd65c;background:#ffd65c;color:#1d1503}.rl-b:disabled{opacity:.6}"+
+".rl-bot{display:block;width:34px;height:34px;flex:none}"+
+".rl-d{position:fixed;inset:0;width:min(900px,100vw);max-width:100vw;height:min(84vh,780px);max-height:100dvh;margin:auto;padding:0;border:1.5px solid #ffd65c;border-radius:20px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:400 16px/1.5 Outfit,system-ui,sans-serif;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.rl-d[open]{display:flex;flex-direction:column}.rl-d::backdrop{background:rgba(3,7,11,.74)}.rl-d *{box-sizing:border-box;letter-spacing:normal;text-transform:none}"+
+".rl-d header{display:flex;align-items:center;justify-content:space-between;flex:none;margin:0;padding:12px 14px 12px 22px;border:0;border-bottom:1px solid #243443;background:none}.rl-d h2{display:flex;align-items:center;gap:12px;margin:0;padding:0;border:0;color:#ffd65c;font:700 26px/1.2 Outfit,system-ui,sans-serif}.rl-d h2 svg{width:30px;height:30px}.rl-x{width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:#b9c9d4;font:400 30px/1 Outfit,sans-serif;cursor:pointer}.rl-x:hover{background:#17232F;color:#fff}"+
+".rl-o{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 22px 24px}.rl-g{display:inline-flex;border:1px solid #33485a;border-radius:12px;overflow:hidden}.rl-g button{min-height:44px;margin:0;padding:0 18px;border:0;border-radius:0;background:#111923;color:#c6d5df;font:600 15px Outfit,system-ui,sans-serif;cursor:pointer}.rl-g [aria-pressed=true]{background:#ffd65c;color:#1d1503}.rl-m{margin:10px 0 0;color:#ffd65c;font-weight:600}.rl-m:empty{display:none}"+
+".rl-c{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;margin-top:14px;align-items:start}.rl-c section{margin:0;padding:0;border:0;background:none}.rl-l{list-style:none;margin:0;padding:0}.rl-l li{display:grid;grid-template-columns:30px 34px minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:0;padding:8px 10px;border-bottom:1px solid #1b2936}.rl-l i{grid-row:1/3;font:700 18px/1 Outfit,sans-serif;text-align:center;color:#9fb3c0}.rl-l .rl-bot{grid-row:1/3}.rl-l b{font-weight:600;font-size:18px;line-height:1.2;overflow-wrap:anywhere;grid-column:3}.rl-l b small{margin-left:4px;padding:1px 7px;border-radius:99px;background:#ffd65c;color:#1d1503;font-size:13px}.rl-l span{grid-column:3;grid-row:2;color:#9fb3c0;font-size:14px;line-height:1.3}.rl-l em{grid-column:4;grid-row:1/3;font:700 19px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.rl-l .t1 i,.rl-l .t1 em{color:#ffd65c}.rl-l .t2 i,.rl-l .t2 em{color:#d5e0e8}.rl-l .t3 i,.rl-l .t3 em{color:#f0a468}.rl-l .me{border-radius:10px;background:#2a24104d;box-shadow:inset 0 0 0 1.5px #ffd65c}.rl-e{margin:16px 0;color:#c6d5df;font-size:18px}"+
+".rl-d .rl-me{padding:16px 18px;border-radius:16px;background:#111923}.rl-me h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:0;border:0;background:none;color:#fff;font:700 21px/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.rl-me p{margin:0 0 12px}.rl-me p:last-child{margin:0}.rl-s{color:#a9bbc8;font-size:14.5px;line-height:1.45}.rl-d a:not(.rl-b){color:#5fe3f3}.rl-n{display:flex;flex-wrap:wrap;gap:6px 20px;color:#a9bbc8}.rl-n b{display:block;color:#fff;font-size:24px;line-height:1.1}.rl-f label{display:block;font-weight:600}.rl-f small{display:block;color:#a9bbc8;font-weight:400;font-size:14px}.rl-f input{display:block;width:100%;height:48px;margin:6px 0 10px;padding:0 14px;border:1px solid #3b5264;border-radius:10px;background:#0A0F14;color:#fff;font:600 19px Outfit,system-ui,sans-serif}.rl-f{margin:0 0 12px}.rl-r{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}"+
+".rl-me details{margin:0 0 12px;padding:0;border:0;background:none}.rl-me summary{padding:6px 0;color:#d6e3ec;font-weight:600;font-size:15px;cursor:pointer}.rl-t{list-style:none;margin:0;padding:0}.rl-t li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:4px 0;font-size:15px}.rl-d :focus-visible{outline:2px solid #fff;outline-offset:2px}"+
+"@media(max-width:720px){.rl-d{height:100dvh;border:0;border-radius:0}.rl-c{grid-template-columns:minmax(0,1fr)}.rl-o{padding:14px 16px 24px}.rl-c:has(form) .rl-me{order:-1}}@media print{.rl-tab,.rl-d,.rl-plus,.rl-ask{display:none!important}}";
+D.head.appendChild(css);
+
+var api=window.GWRang={off:false,game:game,add:earn,open:open,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
+D.documentElement.classList.add("rl-on");
+function init(){
+  tab=D.createElement("button"); tab.type="button"; tab.className="rl-tab"; tab.title="Rangliste"; tab.setAttribute("aria-haspopup","dialog"); tab.innerHTML=CUP+"<b hidden></b>"; tab.onclick=open; D.body.appendChild(tab); badge();
+  if(me()) { if(open_(led())) later(); else load(); }
+  window.dispatchEvent(new CustomEvent("gwrang"));
+}
+if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",init); else init();
+})();

@@ -49,7 +49,8 @@ var APPS={
     {id:"gr",name:"Grammatik (erledigte Units)",keys:[["itgram-done","union"],["due-gr","max"]]},
     {id:"ho",name:"Hörtrainer",keys:[["hoProg1","max"],["hoSet1","set"],["due-ho","max"]]},
     {id:"pl",name:"Praxislabor",keys:[["plProg1","max"],["plSet1","set"]]},
-    {id:"ht",name:"Heute (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]}
+    {id:"ht",name:"Heute (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
+    {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]}
   ]}
 };
 /* Seit 28.12.2026 gibt es einen Code für das ganze Gateway: Alle Teile liegen auf derselben Adresse und teilen sich den Speicher.
@@ -203,7 +204,7 @@ function readLegacyTT(c){
   }catch(e){ return {ok:false,why:"cut"}; }
 }
 function applyData(data){
-  var n=0;
+  var n=0, rl=window.GWRang; if(rl) rl.off=true;   /* übernommene Stände sind keine neuen Ranglistenpunkte */
   TOOLS.forEach(function(t){ t.keys.forEach(function(K){
     if(!Object.prototype.hasOwnProperty.call(data,K[0])) return;
     var inc=data[K[0]]; if(inc==null) return;
@@ -211,6 +212,7 @@ function applyData(data){
     var cur=readKey(K), m=mergeKey(K[1],cur,inc);
     if(writeKey(K,m)) n++;
   }); });
+  if(rl) rl.off=false;
   return n;
 }
 function whyText(r){

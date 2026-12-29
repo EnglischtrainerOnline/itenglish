@@ -76,6 +76,7 @@ function leave(why){const g=role==='g',n=net;if(host){for(const s of host.net.se
 /* ---------- new view ---------- */
 function got(v){const o=V,g=v.g;V=v;dl=g&&g.left!=null?Date.now()+g.left:0;
   if(!g||!o||!o.g||o.g.no!==g.no){sel=wild=null;logN=0;lastN=0;seen.clear();$('hand').innerHTML=''}
+  if(g&&g.phase==='end'&&o&&o.g&&o.g.no===g.no&&o.g.phase!=='end'&&g.end&&window.GWRang)GWRang.game('ka',g.end.mine.filter(m=>m.ok).length*10+(g.end.win===v.me?30:0));
   if(g){const my=g.turn&&g.turn===v.me;
     if(my&&lastTurn!==g.no+g.turn+g.log.length&&(!o||!o.g||o.g.turn!==v.me))SFX.turn();
     if(!my||g.phase!=='turn')wild=null;
