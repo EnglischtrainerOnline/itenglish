@@ -914,3 +914,924 @@ data import failures|Imports of data that failed.
 constraint enforcement overhead|The extra work a database has from checking rules.
 integrity audit queries|Queries that search for data breaking the rules.
 database design quality|How good a database design is.
+SQL database syntax|The way SQL commands are written.
+relational query language|A language for asking questions of relational databases; the standard one is SQL.
+SQL statement structure|The build of an SQL command from keywords, names and conditions.
+database query execution|A database running a query.
+SQL keyword vocabulary|The fixed words of SQL, such as SELECT, FROM and WHERE.
+database command categories|The groups of SQL commands: DDL for structure, DML for data, DCL for rights, TCL for transactions.
+SQL FROM clause|The part of a query that names the tables the data comes from.
+SQL WHERE clause|The part of a query that filters rows by a condition.
+DISTINCT result values|Result values with doubles removed.
+LIMIT result rows|Cutting the result down to a set number of rows.
+SELECT column lists|The columns named after SELECT.
+SELECT wildcard syntax|Writing SELECT * to get all columns.
+query result sets|The rows a query gives back.
+ALTER TABLE commands|Commands that change the structure of a table.
+DROP TABLE commands|Commands that delete a table with all its data.
+database schema definition|The description of the structure of a database.
+SQL column types|The data types of columns in SQL.
+CHECK condition constraints|Rules that a value must meet a condition.
+INSERT INTO statements|Commands that add new rows to a table.
+VALUES insertion clause|The part of INSERT that lists the values of the new row.
+adding database records|Putting new records into a database.
+multi-row INSERT statements|INSERT commands that add several rows at once.
+column value matching|Matching the listed values with the listed columns in the right order.
+inserting NULL values|Storing "no value" in a field.
+insertion constraint errors|Errors because a new row breaks a rule.
+new customer records|Records of new customers.
+transactional record creation|Creating records inside a transaction.
+UPDATE table statements|Commands that change values in existing rows.
+SET assignment clause|The part of UPDATE that gives the new values.
+WHERE update conditions|The conditions that choose which rows are changed.
+changing existing records|Changing records that are already there.
+updating multiple rows|Changing several rows with one command.
+targeted data changes|Changes aimed at certain rows only.
+unintended mass updates|Changing all rows by mistake, for example by forgetting WHERE.
+update constraint checking|The database checking the rules when rows change.
+database modification permissions|Rights to change data.
+data change verification|Checking that a change did what it should.
+DELETE FROM statements|Commands that remove rows from a table.
+WHERE deletion conditions|The conditions that choose which rows are deleted.
+removing selected rows|Deleting the chosen rows.
+deleting customer records|Deleting records of customers.
+foreign key restrictions|Limits set by foreign keys, for example on deleting.
+cascading deletion effects|Deleting one row leading to linked rows being deleted too.
+accidental deletion risks|The danger of deleting by mistake.
+DELETE versus TRUNCATE|The difference: DELETE removes chosen rows one by one, TRUNCATE empties the whole table at once.
+record deletion confirmation|Making sure before or after records are deleted.
+safe modification procedures|Safe steps for changing data, such as testing with SELECT first.
+INTEGER numeric columns|Columns for whole numbers.
+VARCHAR text fields|Fields for text of varying length.
+DECIMAL price values|Prices stored as exact decimal numbers.
+DATE calendar values|Values that hold a date.
+TIMESTAMP datetime records|Values that hold date and time.
+BOOLEAN truth values|The values true and false.
+NULL missing values|The marker for "no value known", which is neither zero nor empty text.
+type conversion functions|Functions that turn a value into another type, such as CAST.
+database table relationships|The links between tables.
+related record identification|Finding records that belong together.
+customer order tables|The tables for customers and orders.
+product inventory tables|The tables for products in stock.
+employee department tables|The tables for employees and departments.
+relational table joins|Combining rows of linked tables.
+relationship query planning|Planning queries over linked tables.
+SQL transaction control|The commands that steer transactions: BEGIN, COMMIT and ROLLBACK.
+BEGIN transaction statement|The command that starts a transaction.
+COMMIT transaction command|The command that saves the changes of a transaction for good.
+ROLLBACK transaction command|The command that undoes the changes of a transaction.
+data consistency guarantees|Promises that data stays free of contradictions.
+atomic database changes|Changes that happen completely or not at all.
+concurrent transaction execution|Several transactions running at the same time.
+transaction failure recovery|Getting back to a correct state after a failed transaction.
+database integrity protection|Protecting the correctness of a database.
+safe SQL operations|SQL work done safely.
+PostgreSQL query tools|Tools for queries in PostgreSQL, such as psql and pgAdmin.
+MySQL command line|The text tool mysql for sending commands to MySQL.
+SQLite interactive shell|The text tool sqlite3 for working with SQLite databases.
+SQL error messages|The messages a database gives when a command fails.
+query formatting conventions|Rules for writing queries clearly, such as keywords in capitals.
+database query documentation|The written record of queries.
+read-only database access|Access that allows reading but no changes.
+SQL practice datasets|Example data for practicing SQL.
+basic query exercises|Simple practice tasks with queries.
+SQL query filtering|Choosing rows by conditions in a query.
+WHERE selection criteria|The conditions in WHERE.
+comparison filter operators|The signs for comparing in a filter, such as =, <> and <.
+equality comparison operators|The signs = and <> for equal and not equal.
+greater-than comparison filters|Filters with > or >=.
+less-than comparison filters|Filters with < or <=.
+BETWEEN range filters|Filters that choose values from a range, both ends included.
+SQL IN operator|The operator that checks whether a value is in a list.
+LIKE pattern matching|Searching text with patterns, where % stands for any characters and _ for one.
+IS NULL tests|Checks whether a field has no value.
+AND logical conditions|Conditions joined so that all must be true.
+OR logical conditions|Conditions joined so that one is enough.
+NOT filter conditions|Conditions that are turned around with NOT.
+combined search criteria|Several search conditions together.
+parenthesized SQL conditions|Conditions put in brackets to fix the order of AND and OR.
+combined WHERE conditions|Several conditions in one WHERE.
+boolean filter expressions|Filter conditions that are true or false.
+date range filtering|Choosing rows from a period of time.
+text search patterns|Patterns for searching text.
+numeric threshold conditions|Conditions with a number limit.
+SQL result sorting|Putting the result in order with ORDER BY.
+ascending sort order|Sorting from small to large (ASC).
+descending sort order|Sorting from large to small (DESC).
+sorting multiple columns|Sorting by a first column and then by a second.
+NULL sorting behavior|Where empty values land when sorting, which differs between databases.
+numeric value sorting|Sorting by number.
+alphabetical record sorting|Sorting records by the alphabet.
+date order sorting|Sorting by date.
+stable result ordering|An order of results that is the same every time.
+RIGHT JOIN operations|Joins that return all rows of the right table, with or without a match.
+CROSS JOIN operations|Joins that combine every row of one table with every row of the other.
+joining relational tables|Combining the rows of linked tables.
+matching foreign keys|Foreign key values that find their primary key.
+parent child joins|Joins of a parent table with its child table.
+customer order joins|Joins of customers with their orders.
+join condition expressions|The conditions that say which rows belong together.
+ON join conditions|The conditions after ON in a join.
+USING matching columns|The short form USING for joins on columns with the same name.
+table alias definitions|Short names given to tables in a query.
+ambiguous column references|Column names that exist in several tables of a query, so the database cannot tell which is meant.
+qualified column names|Column names written with their table, such as customers.name.
+join output columns|The columns a join gives back.
+duplicate matching rows|Rows that show up several times because they match several rows.
+unmatched joined records|Records without a partner in the other table.
+junction table joins|Joins that go through a junction table.
+SQL aggregation functions|Functions that work out one value from many rows, such as COUNT and SUM.
+COUNT row totals|Counting rows with COUNT.
+SUM numeric values|Adding up numbers with SUM.
+AVG arithmetic averages|Working out the average with AVG.
+MIN smallest values|Finding the smallest value with MIN.
+MAX largest values|Finding the largest value with MAX.
+grouped summary results|Summary values for each group.
+aggregate NULL handling|The fact that aggregate functions leave out empty values.
+numeric summary calculations|Working out sums and averages.
+database reporting metrics|Numbers for reports taken from a database.
+grouping category values|Grouping rows by a category.
+COUNT grouped rows|Counting the rows of each group.
+SUM grouped sales|Adding up sales for each group.
+average product prices|The average prices of products.
+department employee counts|The number of employees in each department.
+customer order totals|The sums of each customer's orders.
+grouped report generation|Making reports with groups.
+group aggregation levels|The levels at which data is summed up, such as day or month.
+grouping multiple columns|Grouping by more than one column.
+HAVING group conditions|Conditions on groups, written after GROUP BY.
+filtering aggregated results|Filtering by a value that was calculated for a group.
+WHERE versus HAVING|The difference: WHERE filters rows before grouping, HAVING filters groups after it.
+minimum group size|The smallest number of rows a group must have.
+group total thresholds|Limits on the sum of a group.
+aggregate condition expressions|Conditions that use an aggregate function.
+post grouping filters|Filters applied after grouping.
+count based selection|Choosing by a count.
+grouped result restrictions|Limits on the grouped result.
+SQL summary filtering|Filtering summary results in SQL.
+DISTINCT unique values|Each value only once in the result.
+eliminating duplicate rows|Removing double rows.
+SELECT DISTINCT combinations|Each combination of the selected columns only once.
+duplicate result prevention|Stopping double rows in a result.
+distinct count aggregation|Counting different values.
+COUNT DISTINCT values|Counting how many different values there are.
+unique category lists|Lists in which each category appears once.
+distinct customer identifiers|Customer IDs with doubles removed.
+result set duplication|Rows appearing more than once in a result.
+DISTINCT performance considerations|Thinking about the extra work DISTINCT costs.
+query execution order|The logical order of a query: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.
+SQL query readability|How easy a query is to read.
+database index usage|A database using an index to find rows fast.
+filter selectivity effects|What it means for speed how many rows a filter lets through.
+sorting performance costs|The work that sorting costs.
+join performance analysis|Studying how fast joins run.
+aggregation performance testing|Testing how fast grouped queries run.
+sample report queries|Example queries for reports.
+SQL result verification|Checking that a query's result is right.
+database transaction fundamentals|The basics of groups of database changes that belong together.
+ACID transaction properties|The four features of safe transactions: atomicity, consistency, isolation and durability.
+atomic transaction behavior|A transaction happening completely or not at all.
+consistent database states|States of a database in which all rules are met.
+isolated transaction execution|Transactions running without disturbing each other.
+durable committed changes|Saved changes that survive a crash.
+transaction processing systems|Systems that handle many bookings safely.
+database integrity guarantees|Promises that the database stays correct.
+reliable business transactions|Business bookings that can be trusted.
+transaction management concepts|The ideas of steering transactions.
+atomicity property definition|The definition of atomicity: all steps of a transaction or none.
+all-or-nothing atomicity|The all-or-nothing rule of transactions.
+partial update prevention|Stopping only part of a change from being stored.
+atomic database operations|Database steps that cannot be split.
+transaction rollback support|A database being able to undo a transaction.
+failed payment handling|Dealing with a payment that failed.
+multiple statement transactions|Transactions made of several commands.
+atomic record modification|Changing records completely or not at all.
+transaction boundary control|Deciding where a transaction starts and ends.
+atomicity failure scenarios|Cases in which the all-or-nothing rule is at risk.
+consistency property definition|The definition of consistency: a transaction takes the database from one valid state to another.
+valid database constraints|Rules of the database that are met.
+consistent account balances|Account balances that add up.
+constraint checking procedures|The steps of checking rules.
+valid transaction outcomes|Results of a transaction that meet all rules.
+database invariant preservation|Keeping the conditions that must always hold in a database.
+consistency error prevention|Stopping contradictions in data.
+consistent record updates|Changes that leave records consistent.
+isolation property definition|The definition of isolation: transactions running together do not see each other's unfinished work.
+concurrent database transactions|Transactions that run at the same time.
+transaction visibility rules|Rules about which changes a transaction can see.
+isolation level settings|The settings for how strictly transactions are kept apart.
+simultaneous data access|Several users reaching the same data at once.
+transaction interference prevention|Stopping transactions from disturbing each other.
+concurrent update conflicts|Two transactions trying to change the same data.
+isolation tradeoff analysis|Weighing stricter isolation against speed.
+transaction snapshot views|A transaction seeing the data as it was at one moment.
+isolated query execution|A query running without seeing others' unfinished changes.
+durability property definition|The definition of durability: committed changes are never lost.
+committed data persistence|Committed data staying stored.
+transaction log storage|Storing the log of all changes (write-ahead log).
+disk flush mechanisms|The ways data is forced from memory onto the disk.
+database recovery logs|Logs used to restore a database after a crash.
+crash recovery guarantees|Promises about the state after a crash.
+committed record survival|Committed records surviving a failure.
+durable transaction results|Results of transactions that last.
+storage failure considerations|Thinking about what happens when storage fails.
+SAVEPOINT transaction markers|Named points inside a transaction to which it can be rolled back.
+transaction start time|The moment a transaction begins.
+transaction completion status|Whether a transaction was committed or rolled back.
+manual transaction control|Starting and ending transactions by hand.
+automatic transaction commits|Each command being saved at once by itself (autocommit).
+nested savepoint operations|Savepoints inside savepoints.
+transaction timeout handling|Dealing with transactions that take too long.
+dirty read anomaly|Reading data that another transaction has changed but not yet committed.
+non-repeatable read anomaly|Reading the same row twice in one transaction and getting different values.
+phantom read anomaly|Running the same query twice in one transaction and finding new rows the second time.
+lost update problem|One transaction overwriting the change of another without noticing.
+write conflict detection|Noticing that two transactions want to change the same data.
+read committed isolation|The isolation level that shows only committed data.
+repeatable read isolation|The isolation level in which rows read once stay the same for the transaction.
+serializable isolation level|The strictest isolation level, as if transactions ran one after the other.
+snapshot isolation concepts|The ideas of each transaction working on a frozen picture of the data.
+transaction anomaly examples|Examples of errors from transactions running together.
+database lock management|A database managing locks on data.
+row-level locking|Locking single rows.
+table-level locking|Locking a whole table.
+shared read locks|Locks that let many read but nobody write.
+exclusive write locks|Locks that let only one transaction read and write.
+lock contention problems|Problems because many transactions wait for the same locks.
+deadlock detection methods|Ways of noticing that transactions block each other for ever.
+transaction retry policies|Rules for trying a failed transaction again.
+optimistic concurrency control|Working without locks and checking for conflicts only when saving.
+pessimistic concurrency control|Locking data before changing it so that conflicts cannot happen.
+bank transfer transactions|Transfers of money as the classic example: debit and credit must both happen.
+order payment updates|Changes to the payment state of an order.
+inventory stock reduction|Lowering the stock when goods are sold.
+customer account changes|Changes to a customer account.
+reservation booking operations|The steps of booking a reservation.
+financial ledger entries|Entries in the books of account.
+atomic business transactions|Business bookings that happen completely or not at all.
+concurrent purchase requests|Several purchases arriving at the same time.
+transaction validation examples|Examples of checking transactions.
+failed order rollback|Undoing an order that failed.
+ACID compliance testing|Testing that a system keeps the ACID rules.
+transaction logging inspection|Looking at the transaction log.
+database recovery testing|Testing that a database can be restored.
+concurrency test scenarios|Test cases with several users at once.
+consistency constraint verification|Checking the rules that keep data consistent.
+rollback behavior checks|Checks of how undoing works.
+transaction performance metrics|Numbers on how fast transactions run.
+database administrator responsibilities|The duties of the person who runs the databases (DBA).
+transaction troubleshooting procedures|The steps for finding transaction problems.
+reliable database design|A database design that can be trusted.
+data consistency principles|The basic rules for data that does not contradict itself.
+data accuracy requirements|The demand that data is correct.
+reliable business information|Business information that can be trusted.
+database quality management|Managing the quality of a database.
+accurate record keeping|Keeping records correctly.
+consistent attribute values|Attribute values that fit together.
+trusted data processing|Processing data in a way that can be trusted.
+data integrity assurance|Making sure data stays correct and complete.
+data quality objectives|The goals for data quality.
+record validation processes|The steps of checking records.
+correct customer information|Customer information that is right.
+accurate product prices|Product prices that are right.
+valid employee records|Employee records that meet the rules.
+reliable stock quantities|Stock numbers that can be trusted.
+correct invoice totals|Bill sums that are right.
+matching customer orders|Orders that fit their customers.
+current contact details|Contact data that is up to date.
+accurate transaction dates|Booking dates that are right.
+valid supplier addresses|Supplier addresses that are right and usable.
+consistent accounting entries|Entries in the books that fit together.
+database integrity constraints|The rules a database enforces to keep data correct.
+primary key uniqueness|Each primary key value existing only once.
+foreign key validity|Foreign keys pointing to existing rows.
+NOT NULL requirements|The rule that a field must not be empty.
+CHECK value constraints|Rules that values must meet a condition.
+data type enforcement|The database accepting only values of the right type.
+unique attribute restrictions|Rules that an attribute's values must not repeat.
+valid record relationships|Links between records that are right.
+allowed value ranges|The ranges values may lie in.
+regular expression checks|Checks of text against a pattern.
+email address validation|Checking that an email address has a valid form.
+date format checking|Checking that a date is written correctly.
+numeric boundary checks|Checks that a number lies within limits.
+required field validation|Checking that required fields are filled.
+controlled input choices|Input limited to a list of allowed values.
+invalid value rejection|Refusing values that are not allowed.
+conflicting customer profiles|Customer profiles that contradict each other.
+inconsistent field formatting|Values in a field written in different ways.
+outdated database entries|Entries that are no longer current.
+missing essential information|Needed information that is not there.
+incorrect source mappings|Wrong matching of fields between source and target.
+invalid reference values|Reference values that point to nothing.
+unreconciled data differences|Differences between data sets that were not cleared up.
+unnecessary data redundancy|Data stored twice without need.
+manual data entry errors|Mistakes made when typing data in.
+standardizing field formats|Bringing the values of a field into one form.
+merging duplicate records|Joining double records into one.
+correcting invalid entries|Putting wrong entries right.
+handling missing values|Dealing with values that are not there.
+removing obsolete records|Deleting records that are no longer needed.
+normalizing address formats|Bringing addresses into one standard form.
+verifying data sources|Checking where data comes from.
+documenting data corrections|Writing down what was corrected.
+data quality improvement|Making data better.
+transaction consistency controls|Measures that keep data consistent in transactions.
+ACID consistency property|The C in ACID: a transaction leaves the database in a valid state.
+atomic database updates|Updates that happen completely or not at all.
+controlled transaction commits|Saving transactions under control.
+rollback failed changes|To undo changes that failed.
+lost update prevention|Stopping one change from overwriting another unnoticed.
+database locking methods|Ways a database locks data.
+reliable account balances|Account balances that can be trusted.
+transaction validation procedures|The steps of checking transactions.
+data reconciliation processes|The steps of comparing data sets and clearing up differences (Abgleich).
+comparing source datasets|Comparing the data sets of the sources.
+cross-system data consistency|Data being the same in several systems.
+record-count reconciliation|Comparing the number of records in source and target.
+financial total reconciliation|Comparing money sums between systems.
+import validation checks|Checks of imported data.
+reference dataset matching|Comparing data with a trusted reference set.
+daily consistency reports|Daily reports on whether data fits together.
+system synchronization checks|Checks that systems hold the same data.
+reconciliation exception handling|Dealing with the cases that do not match.
+data accuracy metrics|Numbers that measure how correct data is.
+validation error rates|The share of records that fail the checks.
+record completeness percentages|The share of records that are complete.
+duplicate entry counts|The number of double entries.
+consistency rule violations|Cases in which a consistency rule is broken.
+source reliability scores|Scores for how far a source can be trusted.
+data quality dashboards|Screens that show data quality at a glance.
+accuracy sampling methods|Ways of checking correctness with samples.
+quality threshold monitoring|Watching whether quality stays above a limit.
+data correction metrics|Numbers on corrections of data.
+data governance responsibilities|Who is responsible for what in managing data.
+assigned data owners|The people named as responsible for certain data.
+data stewardship roles|The roles of people who look after data quality day by day.
+quality control policies|Rules for checking quality.
+database access restrictions|Limits on access to a database.
+audit trail maintenance|Keeping the records of who changed what.
+periodic data reviews|Regular checks of data.
+continuous improvement plans|Plans for getting better all the time.
+information quality training|Courses on the quality of information.
+database administration basics|The basics of running databases.
+database user accounts|The accounts with which users log in to a database.
+database access permissions|Rights to reach a database and its objects.
+database security management|Managing the security of databases.
+database service configuration|The settings of the database service.
+database maintenance operations|The upkeep work on a database.
+database access policies|Rules for access to databases.
+database system monitoring|Watching a database system.
+database operational procedures|The fixed steps for running a database.
+database authentication methods|Ways of proving who you are to a database.
+username-password authentication|Logging in with user name and password.
+database connection credentials|The login data a program uses to connect to a database.
+secure administrator accounts|Admin accounts that are well protected.
+service account authentication|The login of an account used by a program.
+credential storage requirements|The rules for keeping login data safe.
+database login auditing|Recording and checking logins to a database.
+database password policies|The password rules of a database.
+SQL privilege management|Managing rights with SQL.
+GRANT permission statements|SQL commands that give rights.
+REVOKE permission statements|SQL commands that take rights away.
+SELECT table privilege|The right to read a table.
+INSERT table privilege|The right to add rows to a table.
+UPDATE table privilege|The right to change rows of a table.
+DELETE table privilege|The right to delete rows of a table.
+CREATE schema privilege|The right to create objects in a schema.
+database role assignments|Giving roles to database users.
+effective database permissions|What a user can really do after all roles are added up.
+database roles and groups|Named sets of rights in a database.
+read-only database roles|Roles that may only read.
+data editor roles|Roles that may read and change data.
+database owner privileges|The full rights of the owner of a database.
+schema administrator roles|Roles that manage a schema.
+application service roles|Roles for the accounts of applications.
+role inheritance behavior|How roles pass their rights on to other roles.
+role assignment auditing|Checking who has which role.
+database schema administration|Managing the structure of a database.
+creating database tables|Making new tables.
+managing column definitions|Looking after the definitions of columns.
+modifying table constraints|Changing the rules of a table.
+adding database indexes|Creating indexes.
+maintaining foreign keys|Looking after foreign keys.
+managing database views|Looking after stored queries that act like tables.
+database object ownership|Who owns a table, view or other object.
+schema version documentation|The record of the versions of the structure.
+approved schema changes|Changes of structure that were approved.
+scheduled database backups|Backups of a database at set times.
+full database backups|Complete copies of a database.
+incremental backup methods|Backup methods that save only what changed since the last backup.
+backup retention schedules|Plans for how long backups are kept.
+backup encryption requirements|The rule that backups must be encrypted.
+database restore testing|Testing that a database can be restored from a backup.
+database disaster recovery|Bringing a database back after a disaster.
+database performance monitoring|Watching how fast a database works.
+slow query investigation|Finding out why a query is slow.
+index usage analysis|Studying which indexes are used.
+database storage utilization|How much storage a database uses.
+database connection counts|The number of open connections to a database.
+server memory consumption|How much memory the server uses.
+transaction lock monitoring|Watching the locks held by transactions.
+database service availability|The database service being reachable.
+performance threshold alerts|Alarms when a speed limit is crossed.
+database integrity maintenance|Keeping a database correct.
+constraint violation reports|Reports of broken rules.
+duplicate record investigation|Looking into double records.
+orphaned record detection|Finding rows whose parent row is gone.
+database consistency checks|Checks that a database is free of contradictions and damage.
+transaction log monitoring|Watching the transaction log.
+data corruption warnings|Warnings that data is damaged.
+database repair procedures|The steps for repairing a database.
+routine integrity reviews|Regular checks of correctness.
+database security hardening|Making a database harder to attack.
+network access restrictions|Limits on who may connect over the network.
+encrypted database connections|Connections to a database protected by TLS.
+database server patching|Installing updates on the database server.
+privileged action logging|Recording what accounts with high rights do.
+sensitive data encryption|Encrypting data that needs special protection.
+secure configuration baselines|The minimum safe settings.
+database vulnerability assessment|Judging the weak points of a database.
+compliance audit evidence|Proof for a check that rules are followed.
+PostgreSQL administration tools|Tools for running PostgreSQL, such as psql and pgAdmin.
+MySQL administration utilities|Tools for running MySQL, such as mysqladmin and MySQL Workbench.
+database configuration backups|Safety copies of a database's settings.
+administrative command syntax|The way admin commands are written.
+database maintenance checklists|Lists of upkeep tasks to tick off.
+user support procedures|The steps for helping users.
+database incident documentation|The written record of database incidents.
+administrator handover records|Notes for passing work on to the next admin.
+continuous database improvement|Making a database better all the time.
+programming logic fundamentals|The basics of thinking in clear steps and conditions for a program.
+algorithm design principles|The basic rules for designing step-by-step solutions.
+program execution flow|The order in which the commands of a program run.
+structured programming concepts|The ideas of building programs only from sequence, branching and loops.
+algorithm input values|The values an algorithm is given.
+expected program outputs|What a program should give back.
+logical reasoning practice|Practice in drawing correct conclusions.
+software behavior definition|The description of what software should do.
+algorithm problem statements|Descriptions of the problem an algorithm should solve.
+clear task requirements|Plain statements of what a task needs.
+input data identification|Finding out what data goes in.
+output data specification|Fixing what data should come out.
+processing rule definition|Fixing the rules by which input is turned into output.
+edge case identification|Finding the unusual cases at the limits, such as empty input.
+algorithm planning steps|The steps of planning an algorithm.
+solution scope limits|The limits of what a solution covers.
+business logic examples|Examples of the business rules built into software.
+algorithm acceptance criteria|The conditions an algorithm must meet to be accepted.
+sequence control structures|Commands that run one after the other (Sequenz).
+ordered program instructions|Commands in a fixed order.
+statement execution order|The order in which statements run.
+data assignment steps|Steps that give values to variables.
+function call sequences|The order in which functions are called.
+program initialization tasks|The things a program sets up at the start.
+intermediate calculation results|Results worked out on the way to the final one.
+sequential processing logic|Logic that works step after step.
+operation order examples|Examples of the order of operations.
+program termination conditions|The conditions under which a program ends.
+conditional branching logic|Logic that takes one path or another depending on a condition (Verzweigung).
+if-else branching statements|Commands that run one block if a condition is true and another if not.
+boolean test conditions|Conditions that are true or false.
+comparison operator expressions|Expressions that compare values, such as a > b.
+nested decision structures|Decisions inside decisions.
+multiple conditional branches|More than two paths, as with else if.
+switch case statements|Commands that pick one of several blocks by the value of an expression.
+logical AND conditions|Conditions that are true only if all parts are true.
+logical OR conditions|Conditions that are true if at least one part is true.
+decision path evaluation|Working out which path a decision takes.
+loop control structures|Commands that repeat a block (Schleife).
+for loop iteration|Repeating with a for loop, usually a set number of times.
+while loop conditions|The conditions that keep a while loop running.
+do-while loop structures|Loops that check the condition after the block, so it runs at least once.
+repeated processing steps|Steps that are done again and again.
+loop counter variables|Variables that count the rounds of a loop.
+loop termination checks|Checks of whether a loop should stop.
+nested loop behavior|How loops inside loops run.
+infinite loop prevention|Making sure a loop cannot run for ever.
+iteration boundary examples|Examples of the first and last round of a loop.
+variables and constants|Named values that can change and named values that cannot.
+integer number values|Whole numbers.
+floating-point arithmetic|Calculating with decimal numbers, which can give small rounding errors.
+string text operations|Things done with text, such as joining and searching.
+boolean logic values|The values true and false.
+assignment operator usage|Using the sign that gives a value to a variable.
+variable scope rules|The rules for where a variable can be used.
+constant value definitions|Statements that set a constant.
+type conversion operations|Turning a value into another data type.
+algorithm data structures|The data structures an algorithm works with.
+array element access|Reaching an element of an array by its index.
+list collection operations|Things done with a list, such as adding and removing.
+dictionary key lookup|Finding a value by its key.
+stack push operations|Putting an element on top of a stack.
+queue processing methods|Ways of working through a queue.
+record data structures|Structures that group several fields into one unit.
+collection traversal loops|Loops that visit every element of a collection.
+data structure selection|Choosing the fitting data structure.
+common search algorithms|The usual methods for finding a value.
+linear search process|Checking the elements one after the other.
+binary search method|Finding a value in a sorted list by halving the search area again and again.
+sorting algorithm basics|The basics of methods that put data in order.
+bubble sort example|An example of the simple sort that swaps neighbors until all is in order.
+selection sort steps|The steps of the sort that picks the smallest remaining element each round.
+counting algorithm examples|Examples of algorithms that count.
+maximum value search|Finding the largest value.
+average calculation algorithm|The steps for working out an average.
+duplicate value checking|Checking for values that appear twice.
+algorithm efficiency concepts|The ideas about how much time and memory an algorithm needs.
+execution time complexity|How the running time grows with the size of the input, written in O notation.
+memory usage estimates|Guesses of how much memory is needed.
+input size effects|What the size of the input does to running time.
+nested loop complexity|The running time of loops inside loops, often O(n²).
+unnecessary repeated operations|Work done again without need.
+algorithm optimization goals|What making an algorithm better aims at.
+performance trade-off analysis|Weighing speed against memory or simplicity.
+algorithm scalability concerns|Worries about whether an algorithm copes with large input.
+algorithm testing procedures|The steps of testing an algorithm.
+dry run exercises|Practice in going through code by hand (Schreibtischtest).
+sample input testing|Testing with example input.
+expected result comparison|Comparing the result with what was expected.
+boundary value testing|Testing with values at the edges of the allowed range.
+logic error identification|Finding mistakes in the logic.
+step tracing techniques|Ways of following a program step by step.
+algorithm pseudocode review|Checking the pseudocode of an algorithm.
+flowchart decision verification|Checking the decisions in a flowchart.
+algorithm correctness explanation|Explaining why an algorithm is right.
+pseudocode writing basics|The basics of writing an algorithm in plain structured words.
+algorithm description language|A way of writing down algorithms.
+language-independent algorithm instructions|Steps of an algorithm written for no particular programming language.
+structured logic descriptions|Logic described in an ordered form.
+readable algorithm steps|Steps of an algorithm that are easy to read.
+pseudocode formatting conventions|Rules for the layout of pseudocode, such as indenting.
+algorithm planning documents|Papers that plan an algorithm.
+language-neutral algorithm descriptions|Descriptions of algorithms that fit any programming language.
+procedural task descriptions|Descriptions of a task as steps.
+solution design communication|Explaining the design of a solution to others.
+pseudocode input statements|Pseudocode lines that read input.
+pseudocode output statements|Pseudocode lines that give output.
+variable assignment notation|The way an assignment is written, such as x ← 5.
+IF THEN conditions|Pseudocode for "if this is true, do that".
+ELSE alternative branches|The path taken when the condition is false.
+ENDIF closing statement|The line that ends an IF block.
+FOR loop statements|Pseudocode for a loop with a counter.
+WHILE loop statements|Pseudocode for a loop that runs as long as a condition is true.
+REPEAT UNTIL loops|Loops that run until a condition becomes true, checked at the end.
+function call notation|The way a function call is written.
+flowchart diagram symbols|The shapes of a flowchart (Programmablaufplan).
+start-end terminator symbols|The rounded shapes for start and end.
+process rectangle symbols|The rectangles for a processing step.
+decision diamond shapes|The diamonds for a yes-or-no decision.
+input output parallelograms|The slanted boxes for input and output.
+directional flow arrows|The arrows that show the direction of the flow.
+flowchart connector circles|Small circles that join parts of a flowchart.
+subprocess diagram symbols|The rectangles with double side lines for a subprogram.
+flowchart layout rules|Rules for arranging a flowchart, such as top to bottom.
+flowchart annotation conventions|Rules for notes in a flowchart.
+flowchart sequence paths|The paths of steps one after the other.
+step order representation|Showing the order of steps.
+true-false decision branches|The two ways out of a decision: yes and no.
+conditional decision paths|Paths that depend on a condition.
+loop back arrows|Arrows that lead back to an earlier step to form a loop.
+process initiation point|The point where a process starts.
+program exit nodes|The points where a program ends.
+nested condition visualization|Drawing conditions inside conditions.
+alternative action branches|Branches for other actions.
+flowchart control structure|A sequence, branch or loop drawn in a flowchart.
+UML activity diagrams|UML diagrams that show the steps and decisions of a process (Aktivitätsdiagramm).
+activity action nodes|The rounded rectangles for single actions.
+initial activity node|The filled black circle where an activity starts.
+final activity node|The circle with a dot where an activity ends.
+control flow edges|The arrows between actions.
+decision merge nodes|The diamonds where paths split by a condition or come together again.
+fork-and-join activity nodes|The thick bars where a flow splits into parallel paths and joins again.
+parallel activity paths|Paths that run at the same time.
+activity partition swimlanes|Lanes that show who carries out which actions.
+UML diagram notation|The signs and rules of UML diagrams.
+business process activities|The actions of a business process.
+customer registration flow|The steps of signing up a customer.
+order approval process|The steps of approving an order.
+password validation process|The steps of checking a password.
+service ticket handling|Dealing with support cases.
+inventory quantity checks|Checks of the numbers in stock.
+invoice calculation workflow|The steps of working out a bill.
+employee login process|The steps of an employee logging in.
+database update procedure|The steps of changing a database.
+algorithm input modeling|Showing the input of an algorithm in a model.
+output result descriptions|Descriptions of what comes out.
+data transformation steps|Steps that change data from one form to another.
+logical comparison tests|Tests that compare values.
+calculation process blocks|Blocks that stand for a calculation.
+repetition conditions|The conditions for repeating.
+exceptional processing paths|Paths for unusual cases.
+error handling branches|Branches that deal with errors.
+user interaction steps|Steps in which the user does something.
+data validation flows|The paths of checking data.
+pseudocode flowchart translation|Turning pseudocode into a flowchart.
+flowchart pseudocode conversion|Turning a flowchart into pseudocode.
+consistent logic representation|Showing the same logic the same way everywhere.
+algorithm control equivalence|Two descriptions having the same control flow.
+diagram readability assessment|Judging how easy a diagram is to read.
+step trace verification|Checking a result by following the steps.
+decision coverage review|Checking that every outcome of each decision was looked at.
+loop condition checking|Checking the conditions of loops.
+missing branch identification|Finding branches that were forgotten.
+algorithm diagram corrections|Fixes to the diagram of an algorithm.
+draw.io flowchart editing|Drawing flowcharts with the free tool draw.io (diagrams.net).
+UML modeling software|Programs for drawing UML diagrams.
+activity diagram templates|Ready patterns for activity diagrams.
+collaborative diagram reviews|Checking diagrams together.
+diagram version history|The list of earlier versions of a diagram.
+technical diagram export|Saving a diagram as a picture or PDF.
+diagram documentation standards|Rules for diagrams in documentation.
+software design presentations|Talks that present a software design.
+common modeling errors|Typical mistakes in models.
+ambiguous pseudocode instructions|Pseudocode lines that can be read in two ways.
+unreachable flowchart branches|Branches of a flowchart that can never be reached.
+incorrect loop termination|A loop that ends at the wrong time or never.
+missing decision labels|Decisions whose exits are not marked yes or no.
+confusing arrow directions|Arrows whose direction is unclear.
+unbalanced activity forks|Forks in an activity diagram without a matching join.
+unclear variable initialization|Variables whose start value is not clear.
+inconsistent diagram symbols|Symbols used differently in the same diagram.
+algorithm representation improvements|Better ways of showing an algorithm.
+programming variable concepts|The ideas about named places for values in a program.
+named memory values|Values in memory that have a name.
+variable declaration syntax|The way a variable is announced with name and type.
+variable initialization steps|Giving a variable its first value.
+variable assignment statements|Commands that give a variable a value.
+variable naming rules|The rules for names of variables.
+variable value updates|Changes to the value of a variable.
+variable scope definitions|The descriptions of where a variable is valid (Gültigkeitsbereich).
+variable lifetime concepts|The ideas about how long a variable exists.
+mutable program state|Data of a program that can change.
+immutable program values|Values that cannot be changed after they are made.
+named constant declarations|Statements that create a constant with a name.
+constant naming conventions|Rules for naming constants, often capitals such as MAX_SIZE.
+fixed configuration values|Settings that do not change while the program runs.
+mathematical constant examples|Examples such as pi.
+constant versus variable|The difference: a constant keeps its value, a variable can change.
+compile-time constant values|Constants whose value is known when the program is translated.
+runtime immutable values|Values fixed while the program runs and then never changed.
+accidental modification prevention|Stopping values from being changed by mistake.
+floating-point data types|Data types for decimal numbers, such as float and double.
+string text types|Data types for text.
+character data types|Data types for a single character.
+date time values|Values that hold a date and time.
+nullable type concepts|The ideas about types that may also hold "no value".
+enumerated value types|Types with a fixed list of named values (enum).
+binary data representations|The ways data is shown as bits and bytes.
+arithmetic operator usage|Using the signs for calculating.
+addition operator examples|Examples with +.
+subtraction operator examples|Examples with -.
+multiplication operator expressions|Expressions with *.
+division operator behavior|How / works, for example with whole numbers.
+modulo remainder calculations|Working out the remainder of a division with %.
+integer division rules|The rules for dividing whole numbers, where the part after the point is dropped.
+operator precedence order|The order in which operators are worked out, such as * before +.
+parentheses evaluation grouping|Using brackets to fix what is worked out first.
+numeric expression evaluation|Working out the value of a number expression.
+comparison operator usage|Using the signs for comparing.
+equality testing operators|The operators that test for equal, such as ==.
+inequality comparison expressions|Expressions that test for not equal, such as !=.
+greater than tests|Tests with >.
+less than tests|Tests with <.
+inclusive boundary comparisons|Comparisons that include the limit, with >= or <=.
+boolean comparison results|The true or false that a comparison gives.
+numeric comparison expressions|Expressions that compare numbers.
+string equality checks|Checks whether two texts are the same.
+conditional logic expressions|Expressions used in conditions.
+logical boolean operators|The operators AND, OR and NOT.
+logical AND expressions|Expressions that are true only if both sides are true.
+logical OR expressions|Expressions that are true if at least one side is true.
+logical NOT expressions|Expressions that turn true into false and false into true.
+combined logical tests|Several tests joined with logical operators.
+boolean variable conditions|Conditions that use a true-or-false variable.
+truth table interpretation|Reading a table that lists the result for every mix of true and false.
+conditional expression grouping|Grouping parts of a condition with brackets.
+logical operator precedence|The order of the logical operators: NOT, then AND, then OR.
+assignment operator syntax|The way the assignment sign is written, in most languages =.
+compound assignment operators|Short forms such as += that calculate and assign in one step.
+increment operation examples|Examples of raising a value by one, such as i++.
+decrement operation examples|Examples of lowering a value by one, such as i--.
+variable reassignment behavior|What happens when a variable gets a new value.
+assignment versus equality|The difference between = for assigning and == for comparing.
+expression result assignment|Storing the result of an expression in a variable.
+reference assignment concepts|The ideas about assigning a pointer to an object, not a copy of it.
+initialization versus reassignment|The difference between the first value and a later new value.
+operator side effects|Changes an operator makes besides giving a result, as i++ does.
+type conversion methods|Ways of turning a value into another type.
+implicit type conversion|A type change the language makes by itself.
+explicit casting operations|Type changes the programmer writes out (cast).
+string-to-integer conversion|Turning text such as "42" into a whole number.
+numeric to string|Turning a number into text.
+floating point rounding|Rounding of decimal numbers.
+precision loss risks|The danger of losing exactness, for example when a double is turned into an int.
+type compatibility checking|Checking that types fit together.
+invalid conversion errors|Errors because a value cannot be turned into the wanted type.
+safe data parsing|Reading values from text in a way that catches errors.
+local function variables|Variables that exist only inside a function.
+global program variables|Variables that can be reached from everywhere in the program.
+block scope visibility|A variable being visible only inside its block.
+function parameter variables|The variables that take the values passed to a function.
+scope shadowing problems|Problems when an inner variable hides an outer one with the same name.
+shared mutable state|Changeable data that several parts of a program use.
+constant scope declarations|Statements that fix where a constant is valid.
+variable name collisions|Two variables with the same name getting in each other's way.
+scope-related programming errors|Mistakes that have to do with where variables are valid.
+numeric overflow risks|The danger of a number becoming too large for its type.
+floating point accuracy|How exact decimal numbers are in a computer; 0.1 + 0.2 is not exactly 0.3.
+NULL value handling|Dealing with "no value".
+default variable values|The values variables have when none is given.
+uninitialized variable errors|Errors from using a variable before it has a value.
+variable debugging inspection|Looking at the values of variables while finding a fault.
+meaningful variable names|Names that say what a variable holds.
+type safety benefits|The gains when the language checks types and catches mistakes early.
+variable code examples|Code examples with variables.
+boolean condition evaluation|Working out whether a condition is true or false.
+if statement syntax|The way an if command is written.
+else statement branches|The blocks that run when the condition is false.
+elif conditional branches|Python's "else if" branches for further conditions.
+nested if statements|If commands inside other if commands.
+comparison operator checks|Checks with comparison signs.
+logical operator combinations|Conditions joined with and, or and not.
+conditional execution paths|Paths of a program that run only under a condition.
+program decision making|A program choosing between paths.
+true-false condition results|The true or false a condition gives.
+equality comparison tests|Tests for equal.
+greater than comparisons|Comparisons with >.
+less than comparisons|Comparisons with <.
+membership testing operators|Operators that check whether a value is in a collection, such as in.
+range validation conditions|Conditions that check whether a value lies in a range.
+compound boolean expressions|Conditions made of several parts.
+truthy and falsy values|Values that count as true or false in a condition, such as 0 and the empty string as false.
+condition evaluation order|The order in which the parts of a condition are checked, often stopping early.
+while loop execution|A while loop running.
+iteration variable values|The values the loop variable takes round by round.
+loop termination conditions|The conditions that end a loop.
+loop counter updates|Changes to the counter in each round.
+loop body statements|The commands inside a loop.
+nested loop structures|Loops inside loops.
+iterating over collections|Going through the elements of a collection one by one.
+controlled repetition logic|Repeating under clear control.
+break statement usage|Using break to leave a loop at once.
+continue statement usage|Using continue to jump to the next round.
+early loop termination|Ending a loop before its normal end.
+skipping loop iterations|Leaving out rounds of a loop.
+Python loop-else clauses|The else block of a Python loop, which runs only if the loop was not left with break.
+iteration boundary checks|Checks of the first and last round.
+range function iteration|Looping over the numbers that Python's range() gives.
+enumerate collection elements|Going through a collection with index and value together, as with Python's enumerate().
+loop state tracking|Keeping track of values while a loop runs.
+function definition syntax|The way a function is written.
+function call expressions|Expressions that call a function.
+named function parameters|The names of the values a function expects.
+positional function arguments|Values passed to a function by their position.
+keyword argument values|Values passed to a function by name.
+default parameter values|Values a parameter takes when none is passed.
+function return statements|Commands that give a result back and end the function.
+function result handling|Dealing with what a function gives back.
+reusable programming logic|Logic that can be used again.
+function responsibility scope|What a function is responsible for; ideally one task.
+local variable scope|The area inside a function where its variables are valid.
+global variable access|Reaching global variables.
+function parameter scope|The area in which a parameter is valid.
+return value types|The data types of what functions give back.
+pure function concepts|The ideas about functions that depend only on their input and change nothing outside.
+function side effects|Changes a function makes outside itself, such as writing a file.
+mutable argument behavior|What happens when a function changes a list or object passed to it.
+recursive function calls|A function calling itself.
+base case conditions|The conditions that stop a recursion.
+function execution stack|The stack that keeps track of the functions being run (call stack).
+input validation functions|Functions that check input.
+numeric calculation functions|Functions that calculate with numbers.
+string formatting functions|Functions that bring text into a form.
+collection filtering functions|Functions that pick elements from a collection.
+database helper functions|Small functions that help with database work.
+logging utility functions|Small functions for writing log entries.
+authentication checking functions|Functions that check a login.
+file parsing functions|Functions that read and break down files.
+data transformation functions|Functions that change data from one form to another.
+error handling helpers|Small functions that help deal with errors.
+algorithm flow control|Steering the order of the steps of an algorithm.
+sequence selection iteration|The three basic control structures: sequence, branching and loop.
+pseudocode condition notation|The way conditions are written in pseudocode.
+decision diamond diagrams|Diagrams with diamonds for decisions.
+loop flowcharts|Flowcharts that show a loop.
+function activity diagrams|Activity diagrams of a function.
+algorithm dry runs|Going through an algorithm by hand with example values.
+step tracing examples|Examples of following a program step by step.
+branch coverage evaluation|Judging whether tests ran through every branch.
+loop correctness testing|Testing that loops work correctly.
+function naming conventions|Rules for naming functions.
+small function design|Designing short functions with one task each.
+meaningful parameter names|Parameter names that say what is expected.
+descriptive return values|Return values whose meaning is clear.
+function documentation strings|Texts in the code that describe a function (docstrings).
+reducing code duplication|Cutting down code that appears twice.
+maintainable function structure|A build of functions that is easy to look after.
+reusable helper methods|Small methods that can be used again.
+testable function behavior|Behavior of a function that can be tested.
+conditional logic errors|Mistakes in conditions.
+unreachable program branches|Branches that can never run.
+incorrect loop boundaries|Wrong start or end of a loop, such as off by one.
+missing return statements|Functions that forget to give back a value.
+argument type mismatches|Values passed to a function with the wrong type.
+recursive termination errors|Recursions that never stop.
+function debugging sessions|Rounds of finding faults in functions.
+unit test assertions|The checks in a unit test that compare result and expectation.
+edge case validation|Checking the unusual cases at the limits.
+string data types|Data types for text.
+text value storage|Storing text.
+character sequences|Rows of characters.
+Unicode text strings|Text in Unicode, which covers the characters of all languages.
+string literal syntax|The way text is written in code, in quotation marks.
+string length calculation|Working out how many characters a text has.
+string indexing operations|Reaching single characters of a text by position.
+string slicing methods|Ways of cutting a part out of a text.
+string concatenation operators|The signs that join texts, such as +.
+formatted string output|Text output with values put into a pattern, as with f-strings.
+string search methods|Methods that search inside text.
+substring matching logic|Finding a piece of text inside another.
+case conversion methods|Methods that change capital and small letters.
+leading whitespace removal|Removing spaces at the start of a text.
+trailing whitespace removal|Removing spaces at the end of a text.
+string splitting operations|Cutting a text into parts at a separator.
+joining text values|Putting texts together with a separator.
+string replacement functions|Functions that replace parts of a text.
+text validation checks|Checks of text input.
+array data structures|Structures that hold elements of the same type under numbered positions.
+indexed element storage|Storing elements under index numbers.
+fixed-size array structures|Arrays whose size cannot change.
+multidimensional array structures|Arrays with more than one index, such as a table.
+array index boundaries|The lowest and highest index of an array.
+array iteration loops|Loops that go through an array.
+array initialization syntax|The way an array is created with its first values.
+array memory layout|How the elements of an array lie next to each other in memory.
+array search operations|Searching in an array.
+Python list structures|Python's lists: ordered, changeable collections.
+ordered list elements|Elements that keep their order.
+list append method|The method that adds an element at the end of a list.
+list insert method|The method that adds an element at a chosen position.
+list remove method|The method that deletes the first element with a given value.
+list pop method|The method that removes and gives back an element, by default the last.
+list indexing syntax|The way elements are reached by position, such as items[0].
+list slicing expressions|Expressions that cut out part of a list, such as items[1:3].
+list sorting methods|Methods that sort a list.
+list comprehension syntax|Python's short way of building a list from a loop in one line.
+tuple immutable collections|Python's tuples: ordered collections that cannot be changed.
+tuple element access|Reaching the elements of a tuple.
+tuple unpacking syntax|Giving the elements of a tuple to several variables at once.
+tuple construction methods|Ways of making a tuple.
+fixed record structures|Records with a fixed set of fields.
+tuple versus list|The difference: a tuple cannot be changed, a list can.
+immutable sequence benefits|The gains of sequences that cannot change: safer and usable as keys.
+multiple return values|A function giving back several values, in Python as a tuple.
+tuple membership checks|Checks whether a value is in a tuple.
+tuple iteration examples|Examples of going through a tuple.
+dictionary key mapping|Matching keys with values in a dictionary.
+key-value dictionary pairs|The pairs of key and value in a dictionary.
+dictionary lookup operations|Finding values by key.
+dictionary update methods|Methods that change a dictionary.
+dictionary insertion syntax|The way a new pair is added, such as d[key] = value.
+dictionary deletion operations|Removing pairs from a dictionary.
+dictionary iteration methods|Methods for going through keys, values or pairs.
+dictionary nested structures|Dictionaries inside dictionaries.
+unique dictionary keys|The rule that each key exists only once.
+hash table implementation|The way a dictionary is built inside: a table in which the hash of the key gives the place.
+set collection operations|Things done with sets.
+unique item storage|Storing each item only once.
+duplicate item removal|Removing doubles.
+set union operations|Joining two sets into one with all elements.
+set intersection operations|Finding the elements two sets share.
+set difference operations|Finding the elements of one set that are not in the other.
+set membership tests|Checks whether an element is in a set.
+set update methods|Methods that change a set.
+unordered set collections|Sets, whose elements have no fixed order.
+set comparison expressions|Expressions that compare sets, such as subset tests.
+last-in-first-out stack behavior|The rule of a stack: what was put on last comes off first (LIFO).
+first-in-first-out queue behavior|The rule of a queue: what came in first goes out first (FIFO).
+double-ended queue structures|Queues that can be filled and emptied at both ends (deque).
+priority queue concepts|The ideas about queues that give out the most important element first.
+collection choice criteria|The points by which a collection type is chosen.
+data structure complexity|How the cost of operations on a data structure grows.
+collection performance tradeoffs|Weighing the speed of different collection types.
+memory overhead comparison|Comparing the extra memory structures need.
+nested list structures|Lists inside lists.
+list of dictionaries|A list whose elements are dictionaries, a common form for records.
+JSON object collections|Collections of JSON objects.
+CSV row collections|The rows of a CSV file as a collection.
+structured record collections|Collections of records with fixed fields.
+iterable data objects|Objects that can be gone through element by element.
+generator expression basics|The basics of Python expressions that produce values one at a time.
+collection transformation patterns|Usual ways of turning one collection into another, such as map and filter.
+list filtering conditions|Conditions that choose elements of a list.
+collection index errors|Errors from using an index that does not exist.
+mutable collection pitfalls|Traps with collections that can change.
+shared reference behavior|Two names pointing to the same object, so a change through one shows in the other.
+missing dictionary keys|Keys that are not in the dictionary, which causes a KeyError in Python.
+empty list handling|Dealing with a list that has no elements.
+collection type checking|Checking what type a collection is.
+invalid index prevention|Stopping the use of indexes that do not exist.
+iteration modification risks|The danger of changing a collection while looping over it.
+collection unit tests|Unit tests for code with collections.
+data structure documentation|The written description of data structures.
