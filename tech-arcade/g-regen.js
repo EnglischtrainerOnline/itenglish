@@ -94,14 +94,17 @@ function over(g,won=true,text){if(g.over)return;const s=g.s;if(s.auto)g.score=0;
   const b=document.createElement('button');b.textContent='Andere Begriffe';b.onclick=()=>{fresh=true;start()};$('oA').after(b)}
 
 /* ---------- pause card: read up on the term that was shot last (also when it is not complete yet) ---------- */
-let card=null;const noCard=()=>{if(card)card.remove();card=null},noInfo=()=>{noCard();const b=$('rgI');if(b)b.remove()};
-function infoBtn(){noInfo();const b=document.createElement('button');b.type='button';b.id='rgI';b.title='Spiel anhalten und den letzten Begriff nachlesen (Taste I)';b.textContent='Pause + Info';b.onclick=()=>togglePause(true);$('stage').appendChild(b)}
+const FINGER=matchMedia('(hover:none)').matches,SP=FINGER?'':' <kbd>Leertaste</kbd>';let card=null;const noCard=()=>{if(card)card.remove();card=null},noInfo=()=>{noCard();const b=$('rgI');if(b)b.remove()};
+function infoBtn(){noInfo();const b=document.createElement('button');b.type='button';b.id='rgI';b.title='Spiel anhalten und den letzten Begriff nachlesen (Leertaste)';b.innerHTML='Pause + Info'+SP;b.onclick=()=>togglePause(true);$('stage').appendChild(b)}
 function showCard(){noCard();const s=ME.g.s,t=s.last,old=s.log.filter(x=>x!==t).slice(0,4),el=card=document.createElement('div');el.id='rgP';el.setAttribute('role','dialog');el.setAttribute('aria-label','Pause');
   const ext=(u,c,h,l)=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener"${l?' lang="en"':''}>${h}</a>`;
-  el.innerHTML=`<div>${t?`<p class="k">Pause. Zuletzt getroffen:</p><h2 lang="en">${esc(t.w)}</h2>${t.de?`<p class="de">${esc(t.de)}</p>`:''}<p class="tp" lang="en">${esc(topicOf(t.k))}</p><div class="b">${ext(duck(t.w),'go','Bei Duck.ai nachlesen')}${ext(YT(t.w),'','YouTube')}</div>`:'<h2>Pause</h2><p class="tp">Triff einen Begriff. Danach kannst du ihn hier nachlesen.</p>'}<button type="button">Weiterspielen</button>
+  el.innerHTML=`<div>${t?`<p class="k">Pause. Zuletzt getroffen:</p><h2 lang="en">${esc(t.w)}</h2>${t.de?`<p class="de">${esc(t.de)}</p>`:''}<p class="tp" lang="en">${esc(topicOf(t.k))}</p><div class="b">${ext(duck(t.w),'go','Bei Duck.ai nachlesen')}${ext(YT(t.w),'','YouTube')}</div>`:'<h2>Pause</h2><p class="tp">Triff einen Begriff. Danach kannst du ihn hier nachlesen.</p>'}<button type="button">Weiterspielen${SP}</button>
   ${old.length?`<p class="k">Davor getroffen (öffnet Duck.ai)</p><p class="rgV">${old.map(x=>ext(duck(x.w),'',esc(x.w),1)).join('')}</p>`:''}</div>`;
   $('stage').appendChild(el);el.querySelector('button').onclick=()=>{togglePause(false);cv.focus({preventScroll:true})};(el.querySelector('a.go')||el.querySelector('button')).focus({preventScroll:true})}
 const tp0=togglePause;togglePause=function(v){tp0(v);if(!ME.g||!ME.def||ME.def.id!=='regen'||ME.g.s.ph!=='play')return;if(ME.pause&&ME.run)showCard();else noCard()};
+/* space bar = pause and go on, so it does not shoot here (up arrow or Enter shoot). Buttons outside the playfield keep their space bar. */
+addEventListener('keydown',e=>{if(e.key!==' '||e.ctrlKey||e.metaKey||e.altKey||!ME.g||!ME.def||ME.def.id!=='regen'||ME.g.s.ph!=='play'||ME.g.over||!ME.run)return;
+  const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.closest&&t.closest('button,a,summary')&&!t.closest('#stage'))return;e.preventDefault();e.stopPropagation();if(!e.repeat&&!ME.hold)togglePause()},true);
 
 /* ---------- selection ---------- */
 const css=document.createElement('style');css.textContent=`
@@ -110,8 +113,9 @@ body:has(#play[data-g=regen]:not([hidden])) #pick>label:not(:last-child){display
 [data-g=regen] #ans li{font-size:18px;color:var(--ink)}[data-g=regen] #ans .rgT{font-size:14px;color:var(--soft)}
 .rgH{color:var(--soft);font-size:14px;margin:12px 0 4px!important}.rgL{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rgL a,.rgO a{display:inline-block;padding:3px 0}.rgB{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0!important}
 #rgI{position:absolute;left:12px;top:12px;z-index:2;min-height:44px;border-radius:999px;background:#0b1130d9;border-color:#5fe3f3;color:#dffaff;padding:4px 16px}
+#rgI kbd,#rgP kbd{font:600 13px/1 Outfit,sans-serif;border:1px solid currentColor;border-bottom-width:3px;border-radius:6px;padding:3px 7px;margin-left:7px;opacity:.85}
 #rgP{position:absolute;inset:0;z-index:6;display:grid;place-items:center;overflow:auto;padding:14px;background:#050b18d9;text-align:center}#rgP>div{width:min(620px,100%);background:#0b1626;border:2px solid var(--k);border-radius:22px;padding:20px 24px 22px}
-#rgP p{margin:0}#rgP .k{color:var(--soft);font-size:15px}#rgP h2{font-size:clamp(26px,3.6vw,44px);color:#fff;margin:4px 0 6px;overflow-wrap:anywhere}#rgP .de{font-size:20px}#rgP .tp{color:var(--soft);font-size:15px}
+#rgP p{margin:0}#rgP .k{color:var(--soft);font-size:15px}#rgP h2{font-size:clamp(26px,3.6vw,44px);color:#fff;margin:4px 0 6px;overflow-wrap:anywhere}#rgP .de{font-size:20px}#rgP .tp{color:var(--soft);font-size:15px;margin-bottom:12px}
 #rgP .b{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 10px}#app #rgP .b a{display:inline-flex;align-items:center;min-height:50px;padding:6px 24px;border-radius:12px;border:1px solid var(--cy);font-weight:700;text-decoration:none;font-size:18px}#app #rgP .b a.go{background:var(--cy);color:#03202a}
 #rgP .rgV{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px}#rgP .rgV a{padding:7px 0}#rgP button{margin:0 0 14px;padding:6px 28px}
 .rgO{max-height:max(130px,calc(100vh - 650px));overflow:auto;margin-top:8px;text-align:left}.rgO ul{columns:2 200px;column-gap:24px}.rgO li{break-inside:avoid}
@@ -166,7 +170,7 @@ async function setup(){closeSet();const el=setEl=document.createElement('div');e
 
 /* ---------- the game ---------- */
 game({id:'regen',n:'Begriffsregen',cat:'Action',clear:true,manual:true,free:true,pre:150,d:'Schieße die fallenden Begriffe aus dem Themenpool ab.',
- h:'Ziele mit der Maus oder dem Finger und halte gedrückt, um zu schießen. Mit der Tastatur: Pfeiltasten und Leertaste. Ein Treffer zerlegt den Begriff in seine Wörter. Triff alle Wörter in der richtigen Reihenfolge für Extrapunkte. Taste E oder ein Tipp auf den Stern: Nova. Ist ein Begriff unklar? „Pause + Info“ oder Taste I hält das Spiel an und führt zur Erklärung bei Duck.ai.',
+ h:'Ziele mit der Maus oder dem Finger und halte gedrückt, um zu schießen. Mit der Tastatur: links und rechts steuern, Pfeil hoch oder Enter schießen. Ein Treffer zerlegt den Begriff in seine Wörter. Triff alle Wörter in der richtigen Reihenfolge für Extrapunkte. Taste E oder ein Tipp auf den Stern: Nova. Ist ein Begriff unklar? Die Leertaste oder „Pause + Info“ hält das Spiel an, dort kannst du ihn bei Duck.ai nachlesen.',
  init(g){g.s={ph:'demo',demo:g.demo,x:g.W/2,a:0,r:[],b:[],sh:[],fx:[],rg:[],pw:[],on:{},q:[],log:[],col:ri(6),cq:ri(12),cd:0,think:.4,sp:.2,nova:0,wave:1,k:0,kick:0,lineL:0,uf:null,ut:rf(16,26),cap:null,ban:null,total:0};g.lives=5},
  begin(g){const s=g.s;if(g.demo){s.auto=true;for(const y of[60,190,300])spawn(g,y);return}
   if(ME.fresh)fresh=true;if(fresh||!POOL.length){s.ph='set';s.demo=s.auto=true;setup();return}
@@ -177,7 +181,7 @@ game({id:'regen',n:'Begriffsregen',cat:'Action',clear:true,manual:true,free:true
  step(g,dt0){const s=g.s;if(g.over)return;const slow=s.on.slo>0?.45:1,dt=dt0*slow,L=line0(g);
   for(const k in s.on)s.on[k]-=dt0;s.cd-=dt0;s.kick=Math.max(0,s.kick-dt0*7);s.lineL=Math.max(0,s.lineL-dt0*2);
   if(s.auto)auto(g,dt0);else{const px=s.x;s.x=slide(g,s.x,520,dt0,34);let a=0;if(g.ptr.on)a=angle(g,g.ptr.x,Math.min(g.ptr.y,shipY(g)-40));else{let bd=.2;for(const r of s.r){const b=angle(g,r.x,r.y);if(r.y>0&&Math.abs(b)<bd){bd=Math.abs(b);a=b}}}
-   s.a+=clamp(a-s.a,-14*dt0,14*dt0);s.tilt=clamp((s.x-px)/Math.max(dt0,.001)/520,-1,1);if(g.keys.fire||g.ptr.down)fire(g)}
+   s.a+=clamp(a-s.a,-14*dt0,14*dt0);s.tilt=clamp((s.x-px)/Math.max(dt0,.001)/520,-1,1);if(g.keys.fire||g.keys.up||g.ptr.down)fire(g)}
   /* new terms */
   if(s.ph==='play'&&!s.end&&!s.auto||s.ph!=='play'||s.auto){s.sp-=dt;const n=live2(s),max=s.demo?3:s.auto?2:SET.mode==='arcade'?Math.min(small(g)?4:6,3+(s.wave>>1)):small(g)?2:3;
    if(s.boss){}else if(!s.demo&&s.k>=8){if(!n&&!s.end){s.boss=true;const t=s.log[0]||POOL[0],T={t,p:[],n:1,got:0,out:0,c:'#ff6b98'},r=rockOf(g,T,topicOf(t.k)||'Themenpool','boss',g.W/2,0);r.y=-r.ry;s.r.push(r);s.ban={s:'Themen-Komet',l:1.8};beep(90,.6,'sawtooth',.05)}}
@@ -217,6 +221,7 @@ game({id:'regen',n:'Begriffsregen',cat:'Action',clear:true,manual:true,free:true
   const y=shipY(g)+s.kick*4;at(s.x,y,s.a*.8,()=>{if(!calm)poly([-8,18,0,34+R()*12,8,18],'#ff9d4d');C.globalAlpha=.25;C.strokeStyle='#5fe3f3';C.lineWidth=10;C.lineJoin='round';const P=()=>{C.beginPath();C.moveTo(0,-32);C.lineTo(25,22);C.lineTo(0,11);C.lineTo(-25,22);C.closePath()};P();C.stroke();C.globalAlpha=1;P();C.fillStyle='#0d2c3f';C.fill();C.lineWidth=3.5;C.stroke();circ(0,-4,5,'#eaffff')});
   /* caption: the last complete term */
   const c=s.cap;if(c&&s.ph!=='set'&&!g.demo){const k=Math.min(1,c.l*5),o=clamp((s.auto?14:9)-c.l,0,1);if(o>0){C.globalAlpha=o;let z=32;const m=W-40,w=wide(c.t.w,z);if(w>m)z*=m/w;const sub=[SET.cue?c.q:'',c.t.de].filter(Boolean).join('   ·   ');let z2=18;const w2=wide(sub,z2);if(w2>m)z2*=m/w2;box(0,H-62,W,62,'#070b1ed9');at(W/2,H-(sub?41:31),0,()=>{C.scale(.8+.2*k,.8+.2*k);txt(c.t.w,0,0,z,c.c)});if(sub)txt(sub,W/2,H-15,z2,'#dbe8f5','center',500);C.globalAlpha=1}}
+  if(!c&&s.ph==='play'){box(0,H-62,W,62,'#070b1ed9');txt((FINGER?'„Pause + Info“ oben links':'Leertaste')+': Pause',W/2,H-41,26,'#5fe3f3');txt('Begriff unklar? In der Pause kannst du ihn nachlesen.',W/2,H-15,18,'#dbe8f5','center',500)}
   if(s.ph==='play'&&!s.auto){const x=W-40,q=L-36,f=s.nova>=1,R0=f?24+Math.sin(g.t*5)*2:20;C.save();C.translate(x,q);const st=r=>{C.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*TAU/10,d=i%2?r*.45:r;C[i?'lineTo':'moveTo'](Math.cos(a)*d,Math.sin(a)*d)}C.closePath()};st(R0);C.fillStyle='#0b1130cc';C.fill();C.save();C.clip();box(-30,R0-R0*2*s.nova,60,60,'#ffdc5c');C.restore();st(R0);C.strokeStyle='#ffdc5c';C.lineWidth=2.5;C.stroke();C.restore();if(f)txt('Nova (E)',x-34,q+2,17,'#ffdc5c','right');
    if(SET.mode==='arcade')for(let i=0;i<LIVES;i++){C.globalAlpha=i<g.lives?1:.22;ring(26+i*24,L-24,8,'#5fe3f3',4)}C.globalAlpha=1;
    const n=Math.min(SET.len,s.total);txt(g.right+' / '+n,W-16,22,18,'#dbe8f5','right',600);let yy=small(g)?96:84;for(const k in s.on)if(s.on[k]>0){txt(POW[k][0],16,yy,17,POW[k][2],'left');box(16,yy+13,90*Math.min(1,s.on[k]/9),4,POW[k][2],2);yy+=34}}
