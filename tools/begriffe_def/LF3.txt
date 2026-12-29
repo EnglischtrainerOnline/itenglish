@@ -935,3 +935,923 @@ layer-specific network equipment|Devices that work at a certain layer: hubs at 1
 packet capture interpretation|Reading and understanding recorded packets.
 layered fault isolation|Narrowing down a fault layer by layer.
 network model revision|Going over the network models again for learning.
+network data transmission|Sending data over a network.
+binary data signals|Signals that carry 0s and 1s.
+digital communication channels|Paths over which digital data is sent.
+data packet transfer|Moving data in small blocks called packets.
+network signal encoding|Turning bits into signals for the line.
+transmission medium selection|Choosing between copper, fiber and radio.
+local network communication|Communication inside the local network.
+data transfer reliability|How dependably data arrives.
+network communication timing|The exact timing of sending and receiving.
+transmission rate measurement|Measuring how many bits per second are sent.
+Ethernet frame transmission|Sending an Ethernet frame.
+frame header fields|The parts at the start of a frame, such as the addresses and the type.
+source MAC address|The hardware address of the device that sent a frame.
+destination MAC address|The hardware address of the device a frame is for.
+frame payload data|The data a frame carries.
+frame check sequence|The checksum at the end of a frame that shows whether it was damaged (FCS).
+Ethernet frame size|How long an Ethernet frame may be, from 64 to 1,518 bytes.
+frame encapsulation process|Putting a packet into a frame with header and checksum.
+frame forwarding decisions|A switch deciding out of which port a frame goes.
+data link communication|Communication at layer 2, between neighbors in one network.
+MAC address structure|The two halves of a MAC address: maker part and device part.
+48-bit MAC addresses|Hardware addresses that are 48 bits long, written as 12 hexadecimal digits.
+network interface identifiers|The numbers or names that identify network connections.
+hardware address notation|The way of writing a MAC address, such as 00:1A:2B:3C:4D:5E.
+hexadecimal address representation|Writing an address with the digits 0 to 9 and A to F.
+organizationally unique identifier|The first 24 bits of a MAC address, which name the maker (OUI).
+vendor address assignment|Makers giving each network card its address.
+locally administered addresses|MAC addresses set by the user or system instead of the maker.
+MAC address uniqueness|Each MAC address existing only once in a network.
+physical interface addressing|The addresses of real network ports.
+unicast MAC addresses|Addresses that stand for exactly one network card.
+broadcast MAC address|The address FF:FF:FF:FF:FF:FF, which stands for all devices in the local network.
+multicast MAC addresses|Addresses that stand for a group of devices.
+group frame delivery|Delivering a frame to a group of devices.
+one-to-one frame delivery|Delivering a frame to exactly one device (unicast).
+one-to-many frame delivery|Delivering a frame to several devices (multicast or broadcast).
+network broadcast traffic|Frames sent to all devices of the local network.
+multicast group membership|Belonging to a group that receives certain multicast traffic.
+destination address types|The kinds of destination addresses: unicast, multicast and broadcast.
+frame delivery behavior|How frames are delivered.
+Ethernet switching tables|The tables in which a switch stores which MAC address is on which port.
+MAC address learning|A switch noting the source address of each frame and the port it came in on.
+dynamic MAC entries|Table entries that a switch has learned by itself.
+switch forwarding database|Another name for the MAC address table of a switch.
+unknown unicast flooding|A switch sending a frame out of all ports because it does not know the destination yet.
+frame filtering decisions|A switch deciding not to pass a frame on.
+MAC aging timers|The time after which an unused MAC table entry is deleted, often 300 seconds.
+switch port mapping|The record of which device is on which switch port.
+network loop effects|What happens when frames circle between switches: broadcast storms and a dead network.
+switch table inspection|Looking at the MAC address table of a switch.
+network media access|The way devices get to use the shared medium.
+Ethernet collision domains|The parts of a network in which frames can collide.
+CSMA/CD historical operation|The old Ethernet method: listen first, send, and send again after a collision.
+half-duplex Ethernet|Ethernet in which a device can only send or receive at one time.
+full-duplex Ethernet|Ethernet in which a device sends and receives at the same time.
+shared medium contention|Devices competing for the same line.
+modern switched Ethernet|Today's Ethernet with switches and full duplex, without collisions.
+media access control|The rules for who may send on the medium, and the layer part that gives MAC addresses their name.
+wireless media contention|Wi-Fi devices competing for the radio channel (CSMA/CA).
+data link standards|The standards of layer 2.
+data encoding methods|Ways of turning bits into signals.
+electrical signal levels|The voltages that stand for the bits.
+optical data pulses|Flashes of light that carry data.
+radio signal modulation|Putting data onto a radio wave by changing the wave.
+transmission clock recovery|The receiver finding the timing of the sender from the signal itself.
+signal synchronization techniques|Methods that keep sender and receiver in step.
+physical transmission noise|Unwanted disturbance on a line.
+signal attenuation effects|What the weakening of a signal over distance does.
+bit error detection|Finding bits that arrived wrong.
+digital signal integrity|Digital signals arriving clean and in the right shape.
+transmission error checking|Checking whether data arrived without errors.
+Ethernet CRC calculation|Working out the checksum of an Ethernet frame.
+frame checksum verification|The receiver checking the checksum of a frame.
+corrupted frame rejection|Throwing away a damaged frame.
+reliable protocol recovery|A higher protocol such as TCP sending lost data again.
+packet loss symptoms|Signs that packets are being lost, such as slow or broken connections.
+physical link diagnosis|Finding faults in a physical connection.
+network quality metrics|Numbers that show how good a network is.
+MAC address spoofing|Faking the MAC address of another device.
+randomized MAC addresses|Changing made-up MAC addresses that phones use so that they cannot be followed.
+MAC filtering policies|Rules that let only listed MAC addresses into a network.
+port security restrictions|Limits on which MAC addresses may use a switch port.
+unauthorized device detection|Noticing devices that should not be in the network.
+network access authentication|Checking a device or user before letting them into the network.
+switch security configurations|The security settings of a switch.
+wireless client privacy|Protecting the privacy of Wi-Fi devices.
+hardware address tracking|Following a device by its MAC address.
+MAC security limitations|The weak points of security based on MAC addresses, which are easy to fake.
+Wireshark packet capture|Recording network packets with the free tool Wireshark.
+Ethernet frame inspection|Looking into Ethernet frames.
+MAC address lookup|Looking up which maker or device a MAC address belongs to.
+switch table commands|Commands that show the MAC address table of a switch.
+ARP message analysis|Studying the messages that find the MAC address for an IP address.
+broadcast packet identification|Recognizing broadcast packets.
+network traffic troubleshooting|Finding faults by looking at the network traffic.
+frame destination tracing|Following where a frame goes.
+data transmission testing|Testing the sending of data.
+network documentation practices|The usual ways of writing down a network.
+transport layer protocols|The protocols of layer 4, mainly TCP and UDP.
+TCP networking protocol|The transport protocol that sets up connections and makes sure all data arrives in order.
+UDP networking protocol|The simple, fast transport protocol without connection or guarantee.
+application port numbers|The port numbers that belong to applications.
+network socket communication|Programs talking over the network through sockets.
+client-server transport|The transport of data between client and server.
+transport message delivery|Delivering messages at the transport layer.
+network protocol standards|The standards that describe network protocols.
+network connection behavior|How network connections act.
+TCP SYN segment|The first segment of a TCP connection, which asks to connect.
+TCP ACK response|A TCP segment that confirms received data.
+TCP sequence numbers|Numbers that put the bytes of a TCP stream in order.
+TCP acknowledgment numbers|Numbers by which the receiver says which byte it expects next.
+connection teardown process|The steps of closing a connection.
+TCP FIN flags|The marks in TCP segments that say a side has finished sending.
+TCP reset packets|TCP segments that break off a connection at once (RST).
+TCP state transitions|The changes between the states of a TCP connection, such as LISTEN and ESTABLISHED.
+TCP reliable transmission|TCP making sure data arrives, by confirming and resending.
+packet retransmission rules|The rules for when lost packets are sent again.
+sliding window mechanism|The method by which TCP sends several segments before waiting for confirmation.
+TCP flow control|TCP keeping the sender from flooding the receiver, using the window size.
+TCP congestion control|TCP slowing down when the network is overloaded.
+ordered data delivery|Data arriving in the order it was sent.
+duplicate segment detection|Noticing segments that arrived twice.
+TCP buffer management|Handling the memory in which TCP keeps data waiting.
+TCP performance tuning|Changing TCP settings for more speed.
+UDP datagram communication|Communication with single UDP messages.
+connectionless packet delivery|Sending packets without setting up a connection first.
+UDP header structure|The four fields of the short UDP header: source port, destination port, length and checksum.
+UDP port numbers|The port numbers used with UDP.
+UDP checksum verification|Checking a UDP message for damage with its checksum.
+low-overhead transport|Transport that adds little extra data and work.
+datagram delivery limitations|The limits of UDP: no guarantee, no order, no resending.
+UDP packet loss|UDP packets getting lost, which UDP itself does not repair.
+UDP transmission speed|The high speed of UDP, which comes from doing without checks.
+TCP versus UDP|The comparison between the reliable and the fast transport protocol.
+reliable delivery tradeoffs|What reliable delivery costs in speed and overhead.
+connection overhead differences|The differences in extra work for setting up connections.
+data ordering requirements|The need for data to arrive in the right order.
+real time requirements|The need for data to arrive almost without delay.
+application protocol selection|Choosing the protocol for an application.
+transport performance comparison|Comparing how fast transport protocols are.
+stream versus datagram|The comparison between a steady flow of bytes (TCP) and single messages (UDP).
+network latency sensitivity|How strongly an application suffers from delay.
+transport fault handling|How faults are dealt with at the transport layer.
+registered port numbers|The ports 1024 to 49151, which are registered for certain applications.
+dynamic client ports|The high ports, 49152 to 65535, that clients use for a short time.
+source port identification|Finding the port a segment came from.
+destination port identification|Finding the port a segment is for.
+TCP port 80|The standard port for HTTP.
+TCP port 443|The standard port for HTTPS.
+DNS port 53|The standard port for DNS.
+SSH port 22|The standard port for SSH.
+SMTP port 25|The standard port for sending mail between servers.
+HTTP application protocol|The protocol of the web.
+HTTPS encrypted web|The web protocol protected with TLS.
+DNS query protocol|The protocol for asking name servers.
+DHCP configuration protocol|The protocol that gives devices their IP settings automatically.
+SSH remote administration|Managing a computer from far away over an encrypted command line.
+SMTP email transport|Carrying email from server to server with SMTP.
+IMAP email access|Reading mail that stays on the server, with IMAP.
+NTP time synchronization|Setting the clocks of computers over the network with NTP.
+SNMP network monitoring|Watching network devices with the protocol SNMP.
+socket endpoint addresses|The pair of IP address and port that names one end of a connection.
+IP and port|The address of the computer and the number of the service together.
+server listening socket|The socket on which a server waits for connections.
+client ephemeral ports|Short-lived ports that a client's system picks for outgoing connections.
+TCP socket states|The states a TCP socket can be in.
+UDP socket endpoints|The endpoints of UDP communication.
+port binding errors|Errors when a program cannot take a port, for example because it is in use.
+multiple concurrent connections|Several connections at the same time.
+socket programming basics|The basics of writing programs that talk over the network.
+application transport interfaces|The interfaces through which applications use the transport layer.
+firewall port rules|Firewall rules that allow or block ports.
+TCP port filtering|Letting through or blocking TCP ports.
+UDP port filtering|Letting through or blocking UDP ports.
+blocked service ports|Ports of services that a firewall does not let through.
+network service exposure|Services being reachable from the network or internet.
+port scan interpretation|Understanding the results of a scan for open ports.
+unnecessary open ports|Open ports that nobody needs and that should be closed.
+transport security controls|Protection measures at the transport layer.
+protocol access restrictions|Limits on which protocols may be used.
+service port documentation|The record of which service uses which port.
+TCP connectivity testing|Testing whether a TCP port can be reached.
+UDP connectivity checks|Checks whether a UDP service answers.
+netstat connection listing|Showing open connections and ports with the command netstat.
+ss socket inspection|Showing sockets on Linux with the command ss.
+Wireshark transport analysis|Studying TCP and UDP traffic in Wireshark.
+packet retransmission symptoms|Signs that packets are being sent again, such as slow transfers.
+TCP handshake failures|A TCP connection not getting set up.
+port reachability diagnosis|Finding out why a port cannot be reached.
+application protocol troubleshooting|Finding faults in application protocols.
+transport layer monitoring|Watching the transport layer.
+IPv4 addressing basics|The basics of addresses in IP version 4.
+32-bit IPv4 addresses|Addresses that are 32 bits long, written as four numbers from 0 to 255.
+IP address octets|The four 8-bit parts of an IPv4 address.
+binary address representation|Writing an address in 0s and 1s.
+network interface addressing|Giving addresses to network connections.
+IPv4 address format|The form of an IPv4 address, such as 192.168.1.10.
+public IPv4 addresses|Addresses that are unique worldwide and routed on the internet.
+private IPv4 addresses|Addresses for internal networks that are not routed on the internet.
+IP addressing documentation|The written record of IP addresses.
+IPv4 address classes|The old division of IPv4 addresses into classes A to E.
+historical classful addressing|The old system in which the class of an address fixed the size of its network.
+class A networks|Old very large networks, with first octet 1 to 126 and mask /8.
+class B networks|Old middle-sized networks, with first octet 128 to 191 and mask /16.
+class C networks|Old small networks, with first octet 192 to 223 and mask /24.
+class D multicast|The address range 224 to 239 for multicast.
+class E reserved|The address range from 240 up, kept back for experiments.
+classful addressing limitations|The weak point of classes: network sizes that waste addresses.
+classless network addressing|Addressing in which the prefix length can be chosen freely.
+subnet mask purpose|What a subnet mask is for: marking the network part of an address.
+subnet mask notation|The ways of writing a mask, such as 255.255.255.0 or /24.
+binary subnet masks|Subnet masks written in bits: ones for the network part, zeros for the host part.
+network address identification|Finding the address that names a network.
+host address bits|The bits of an address that name the device.
+network prefix length|The number of bits that belong to the network part.
+subnet mask calculation|Working out a subnet mask.
+contiguous mask bits|The rule that the ones in a mask must stand together at the left.
+subnet boundary identification|Finding where one subnet ends and the next begins.
+mask validity checks|Checks that a subnet mask is allowed.
+CIDR prefix notation|Writing the network size as a slash and a number, such as /24.
+slash prefix lengths|The numbers after the slash that say how many bits name the network.
+classless inter-domain routing|Addressing and routing with freely chosen prefix lengths (CIDR).
+CIDR address blocks|Address ranges given in CIDR form, such as 10.1.0.0/16.
+CIDR network aggregation|Joining several networks into one larger CIDR block.
+CIDR subnet sizing|Choosing the prefix length for the needed number of addresses.
+prefix length comparison|Comparing prefix lengths: a longer prefix means a smaller network.
+CIDR routing entries|Routes written with a CIDR prefix.
+route summarization methods|Ways of joining several routes into one.
+CIDR allocation efficiency|Wasting few addresses by fitting network sizes with CIDR.
+private address ranges|The three IPv4 ranges kept for internal networks.
+10.0.0.0 network|The private range 10.0.0.0/8.
+172.16.0.0 network|The private range 172.16.0.0/12, up to 172.31.255.255.
+192.168.0.0 network|The private range 192.168.0.0/16.
+RFC 1918 addressing|Using the private IPv4 ranges defined in the document RFC 1918.
+private LAN addressing|Private addresses in a local network.
+public internet addressing|Addresses used on the public internet.
+private address routing|Routing private addresses, which works only inside private networks.
+private network design|Planning a network with private addresses.
+loopback address range|The range 127.0.0.0/8, which always means the own computer.
+127.0.0.1 localhost|The address by which a computer talks to itself.
+169.254 address allocation|A device giving itself an address from 169.254.0.0/16 when no DHCP server answers.
+limited broadcast address|The address 255.255.255.255, which reaches all devices in the local network.
+multicast destination addresses|Addresses from 224.0.0.0 to 239.255.255.255 that stand for groups.
+unspecified IPv4 address|The address 0.0.0.0, which means "no particular address".
+special use addresses|Addresses with a special meaning that are not given to normal devices.
+network address reservations|Addresses kept back for certain uses.
+restricted address ranges|Address ranges that must not be used freely.
+network address calculation|Working out the network address by setting all host bits to 0.
+host address calculation|Working out the addresses that devices can use.
+broadcast address calculation|Working out the broadcast address by setting all host bits to 1.
+number of subnets|How many subnets a division gives: 2 to the power of the borrowed bits.
+usable host count|The addresses devices can use: 2 to the power of the host bits, minus 2.
+subnet size determination|Finding out how big a subnet must be.
+binary subnet arithmetic|Calculating subnets in binary.
+IP range boundaries|The first and last address of a range.
+manual static addressing|Typing in fixed addresses by hand.
+DHCP-assigned addresses|Addresses given out by a DHCP server.
+IPv4 adapter properties|The IPv4 settings of a network card.
+subnet mask entry|Typing in the subnet mask.
+default gateway settings|The settings for the default router.
+DNS server configuration|Setting which DNS servers are used.
+address conflict detection|Noticing that two devices have the same address.
+host interface verification|Checking the network connection of a device.
+network configuration testing|Testing the network settings.
+IPv4 routing decisions|A device deciding where to send a packet.
+destination network lookup|Looking up the network of the destination in the routing table.
+longest prefix matching|Choosing the route whose prefix fits the destination most exactly.
+local subnet communication|Communication between devices in the same subnet, without a router.
+remote network forwarding|Sending packets for other networks to a router.
+router subnet interfaces|The ports of a router, one in each subnet.
+routing table inspection|Looking at the list of routes.
+CIDR route advertisement|A router telling others about a route in CIDR form.
+subnet route aggregation|Joining the routes of several subnets into one.
+subnet planning examples|Examples of planning subnets.
+small office addressing|The address plan of a small office.
+department IP segmentation|Giving each department its own subnet.
+guest network addressing|The addresses of the guest network.
+server subnet allocation|Giving the servers their own subnet.
+printer IP reservations|Fixed addresses kept for printers.
+address pool documentation|The record of the address ranges that are given out.
+future address capacity|Room for more addresses later.
+IPv4 exhaustion concerns|The worry that free IPv4 addresses have run out.
+IPv6 transition planning|Planning the move to IPv6.
+network address fundamentals|The basics of network addresses.
+host address identification|Finding the part of an address that names the device.
+IPv4 subnet boundaries|Where IPv4 subnets begin and end.
+subnet membership testing|Checking whether an address belongs to a subnet.
+network prefix separation|Dividing an address into network part and host part.
+host bits identification|Finding which bits name the device.
+subnet mask application|Using the mask on an address to get the network address.
+binary address comparison|Comparing addresses bit by bit.
+address classification practice|Practicing to sort addresses into network, host and broadcast.
+IPv4 network address|The first address of a subnet, which names the network itself.
+first subnet address|The lowest address of a subnet, its network address.
+network identifier bits|The bits that name the network.
+zeroed host bits|Host bits that are all set to 0, as in a network address.
+subnet route reference|Using the network address to name a subnet in a route.
+network route notation|Writing a route as network address and prefix.
+network block identification|Finding the address block a network covers.
+subnet boundary calculation|Working out the first and last address of a subnet.
+network address validity|Whether an address is a correct network address for its mask.
+reserved network identifier|The network address, which cannot be given to a device.
+IPv4 host addresses|The addresses that can be given to devices.
+first usable host|The first address after the network address.
+last usable host|The last address before the broadcast address.
+host identifier bits|The bits that name the device inside its network.
+device IP assignment|Giving a device its IP address.
+router interface addresses|The IP addresses of a router's ports.
+printer host addresses|The IP addresses of printers.
+server host addresses|The IP addresses of servers.
+host address uniqueness|Each host address existing only once in its network.
+IPv4 broadcast address|The last address of a subnet, which reaches all its devices.
+last subnet address|The highest address of a subnet, its broadcast address.
+all-one host bits|Host bits that are all set to 1, as in a broadcast address.
+local broadcast transmission|Sending to all devices of the own subnet.
+broadcast destination behavior|What happens to packets sent to a broadcast address.
+broadcast address derivation|Working out the broadcast address from address and mask.
+directed broadcast concepts|The idea of sending a broadcast to another subnet, usually blocked by routers.
+broadcast domain boundaries|The limits of a broadcast, set by routers and VLANs.
+router broadcast handling|Routers not passing broadcasts on.
+broadcast traffic implications|What much broadcast traffic means for a network.
+subnet mask interpretation|Reading what a subnet mask says.
+CIDR prefix length|The number of network bits written after the slash.
+slash notation example|An example of writing a network with a slash, such as 192.168.1.0/24.
+subnet address range|All addresses from the network address to the broadcast address.
+network bit count|The number of bits in the network part.
+host bit count|The number of bits in the host part.
+subnet size calculation|Working out how many addresses a subnet has.
+binary subnet boundaries|The limits of subnets seen in binary.
+prefix length differences|The differences that the prefix length makes to network size.
+IP address block|A connected range of IP addresses.
+subnet example calculation|A worked example of a subnet.
+192.168.1.0/24 network|A typical private network with 256 addresses, 254 of them usable.
+192.168.1.255 broadcast|The broadcast address of the network 192.168.1.0/24.
+192.168.1.1 gateway|An address often used for the router in 192.168.1.0/24.
+192.168.1.254 host|The last usable device address in 192.168.1.0/24.
+/25 subnet division|Splitting a /24 into two subnets of 128 addresses each.
+/26 subnet ranges|The four ranges of 64 addresses that a /24 gives with /26.
+/27 subnet sizes|Subnets with 32 addresses, 30 of them usable.
+/28 small subnets|Subnets with 16 addresses, 14 of them usable.
+/30 point links|Subnets with 4 addresses, 2 usable, for a link between two routers.
+host capacity formula|The formula 2^h − 2 for the usable addresses with h host bits.
+total address count|All addresses of a subnet, 2 to the power of the host bits.
+reserved subnet addresses|The network address and the broadcast address, which devices cannot use.
+usable IPv4 count|The number of addresses devices can use.
+two address exclusions|Taking off the network and broadcast address when counting hosts.
+/31 routing exception|The special case of a two-address subnet for router links, with no network or broadcast address.
+host count requirements|How many devices a subnet must hold.
+available address planning|Planning with the addresses that are free.
+address capacity limits|The limits on how many addresses there are.
+Ethernet broadcast frames|Frames sent to the MAC address FF:FF:FF:FF:FF:FF.
+ARP request broadcasting|A device asking all others "who has this IP address?".
+DHCP discover broadcasting|A new device calling out to find a DHCP server.
+broadcast-related network congestion|A network slowed down by too many broadcasts.
+VLAN broadcast isolation|VLANs keeping broadcasts inside their own group.
+subnet router boundaries|Routers forming the limits of subnets.
+broadcast packet filtering|Blocking broadcast packets.
+Layer 2 broadcasting|Broadcasts at the level of frames and MAC addresses.
+broadcast performance impacts|What broadcasts do to performance.
+invalid host assignments|Giving a device an address it must not have.
+incorrect broadcast addresses|Wrongly worked-out broadcast addresses.
+subnet mask mismatch|Devices in the same network having different masks.
+network address misassignment|Wrongly giving the network address to a device.
+wrong gateway subnet|A gateway address that is not in the device's own subnet.
+IP configuration errors|Mistakes in the IP settings.
+unreachable network symptoms|Signs that a network cannot be reached.
+address plan verification|Checking the address plan.
+subnet troubleshooting techniques|Ways of finding subnet faults.
+IP address worksheets|Sheets for practicing address calculations.
+binary address conversion|Changing addresses between decimal and binary.
+network range tables|Tables of network ranges.
+subnet diagram labels|The labels of subnets in a drawing.
+address allocation records|Notes on which addresses were given out.
+network testing commands|Commands for testing a network, such as ping and tracert.
+ping host addresses|Sending test packets to devices to see whether they answer.
+router route inspection|Looking at the routes of a router.
+practical subnet exercises|Hands-on tasks with subnets.
+network documentation skills|The ability to write down a network clearly.
+basic IPv4 subnetting|Dividing an IPv4 network into smaller networks.
+network segmentation planning|Planning how a network is divided.
+subnet prefix selection|Choosing the prefix length of a subnet.
+IP address allocation|Giving out IP addresses.
+client IP configuration|The IP settings of an end device.
+subnet size requirements|How big subnets must be.
+network address planning|Planning the addresses of a network.
+host capacity estimation|Guessing how many devices a subnet must hold.
+subnetting practice exercises|Tasks for practicing subnetting.
+IPv4 octet values|The values 0 to 255 of the four parts of an address.
+binary subnet notation|Writing subnets in binary.
+network bits identification|Finding the bits of the network part.
+mask bit counting|Counting the ones in a subnet mask.
+powers of two|The numbers 2, 4, 8, 16, 32 and so on, which fix subnet sizes.
+subnet block sizes|The number of addresses in each subnet, always a power of two.
+binary address arithmetic|Calculating with addresses in binary.
+CIDR prefix calculation|Working out the prefix length.
+/24 network prefix|A prefix with 24 network bits: 256 addresses, mask 255.255.255.0.
+/25 subnet example|An example with 128 addresses, mask 255.255.255.128.
+/26 subnet example|An example with 64 addresses, mask 255.255.255.192.
+/27 subnet example|An example with 32 addresses, mask 255.255.255.224.
+/28 subnet example|An example with 16 addresses, mask 255.255.255.240.
+/29 subnet example|An example with 8 addresses, mask 255.255.255.248.
+/30 subnet example|An example with 4 addresses, mask 255.255.255.252.
+subnet block-size calculation|Working out the step from one subnet to the next, 256 minus the mask value.
+available host counts|How many devices each subnet can hold.
+subnet network address|The first address of a subnet.
+subnet broadcast address|The last address of a subnet.
+address range boundaries|The first and last address of a range.
+IP subnet grouping|Putting devices into subnets.
+usable IPv4 addresses|The addresses that devices can use.
+subnet host assignments|Giving addresses to the devices of a subnet.
+subnet calculation table|A table with network, first host, last host and broadcast for each subnet.
+network mask checking|Checking a subnet mask.
+client static addressing|Giving an end device a fixed address by hand.
+automatic DHCP addressing|Devices getting their addresses by themselves from DHCP.
+IPv4 network settings|The IPv4 settings: address, mask, gateway and DNS.
+IP address entry|Typing in an IP address.
+default gateway configuration|Setting the default router.
+DNS resolver addresses|The addresses of the servers that are asked for name lookups.
+network adapter settings|The settings of a network card.
+interface configuration saving|Saving the settings of a network connection.
+client network validation|Checking that an end device's network works.
+Windows IP settings|The IP settings in Windows.
+Windows ipconfig command|The Windows command that shows the IP settings.
+Linux ip addr|The Linux command that shows the IP addresses of the network connections.
+Linux ip route|The Linux command that shows the routing table.
+Linux NetworkManager configuration|Setting up the network with the Linux service NetworkManager, for example with nmcli.
+macOS network preferences|The network settings of a Mac.
+client command-line tools|Commands on an end device for checking the network.
+IP configuration display|Showing the IP settings.
+network interface selection|Choosing the network connection to use or set up.
+adapter troubleshooting tools|Tools for finding faults in a network card.
+DHCP address pools|The ranges of addresses a DHCP server gives out.
+DHCP lease allocation|A DHCP server lending an address to a device for a time.
+DHCP gateway options|The DHCP setting that tells devices their default router.
+DHCP DNS options|The DHCP setting that tells devices their DNS servers.
+reserved client addresses|Addresses kept for certain devices.
+DHCP address reservations|DHCP entries that always give the same address to the same device.
+lease renewal requests|A device asking to keep its address longer.
+automatic configuration problems|Problems with getting settings automatically.
+APIPA fallback addresses|The 169.254.x.x addresses a Windows device gives itself when DHCP fails.
+DHCP server reachability|Whether the DHCP server can be reached.
+subnet connectivity checks|Checks whether devices in a subnet reach each other.
+ping local hosts|Sending test packets to devices in the own network.
+route table inspection|Looking at the routing table.
+network cable verification|Checking the network cable.
+wireless association status|Whether a device is connected to an access point.
+address conflict troubleshooting|Finding and fixing double IP addresses.
+incorrect subnet mask|A wrong subnet mask.
+client IP mismatch|An end device's address not fitting the network it is in.
+departmental network separation|Keeping the networks of departments apart.
+office client subnets|The subnets for the end devices of an office.
+guest network configuration|Setting up the network for guests.
+printer subnet planning|Planning a subnet or address range for printers.
+server subnet segregation|Keeping the servers in their own subnet.
+VLAN subnet mapping|The record of which subnet belongs to which VLAN.
+addressing growth capacity|Room in the address plan for growth.
+small network examples|Examples of small networks.
+subnet design tradeoffs|What is gained and lost with each subnet design.
+network diagram annotations|Notes written into a network drawing.
+address plan spreadsheets|Tables that hold the address plan.
+configuration screenshots|Pictures of the screen that show settings.
+customer requirement review|Going over what the customer needs.
+subnet verification checklist|A list for checking a subnet plan.
+client acceptance testing|Tests after which the customer accepts the client setup.
+troubleshooting result reports|Reports on what fault finding showed.
+network configuration handover|Handing over the network settings and their record.
+change management records|Notes on changes and their approval.
+IPv6 addressing basics|The basics of addresses in IP version 6.
+128-bit IPv6 addresses|Addresses that are 128 bits long.
+IPv6 hexadecimal notation|Writing IPv6 addresses with the digits 0 to 9 and a to f.
+eight address groups|The eight blocks of four hexadecimal digits in an IPv6 address.
+colon-separated notation|Writing the blocks of an IPv6 address with colons between them.
+IPv6 address compression|Writing an IPv6 address in a shorter form.
+leading zero omission|Leaving out the zeros at the front of a block.
+double colon shorthand|Replacing one run of all-zero blocks with "::", allowed once per address.
+IPv6 expanded notation|An IPv6 address written out in full, with all 32 digits.
+IPv6 address validation|Checking that an IPv6 address is written correctly.
+public IPv6 routing|Routing IPv6 on the public internet.
+global routing prefix|The first part of a global IPv6 address, which the provider gives.
+IPv6 interface identifier|The last 64 bits of an IPv6 address, which name the device's interface.
+provider assigned prefixes|Address prefixes that the internet provider gives a customer.
+globally routable addresses|Addresses that can be reached from the whole internet.
+IPv6 network allocation|Giving out IPv6 networks.
+unicast packet delivery|Delivering a packet to exactly one interface.
+public address configuration|Setting up a public address.
+global address reachability|An address being reachable from anywhere on the internet.
+fe80 address prefix|The start fe80::/10 of the link-local addresses.
+automatic link local|The address every IPv6 interface gives itself for its own link.
+IPv6 neighbor discovery|The IPv6 method for finding neighbors and routers on the link, which replaces ARP (NDP).
+link scope identifiers|Marks that say an address is valid only on one link.
+link local gateways|Routers addressed by their link-local address, as is usual in IPv6.
+interface zone identifiers|The part after a percent sign that says which interface a link-local address belongs to.
+local router discovery|A device finding the routers on its link.
+nonrouted link addresses|Addresses that routers do not pass on beyond the link.
+fc00 address space|The range fc00::/7 of the unique local addresses.
+fd00 local prefixes|The prefixes starting with fd that are used for private IPv6 networks.
+private IPv6 networks|Internal networks with unique local IPv6 addresses.
+local prefix generation|Creating a random private IPv6 prefix.
+internal IPv6 routing|Routing IPv6 inside an organization.
+unique local allocation|Giving out unique local addresses.
+ULA address planning|Planning with unique local addresses.
+local enterprise addressing|The internal addresses of a company.
+internal network isolation|Keeping an internal network apart from the outside.
+IPv6 multicast addresses|IPv6 addresses that stand for a group of interfaces.
+ff00 multicast prefix|The start ff00::/8 of all IPv6 multicast addresses.
+all-nodes multicast|The address ff02::1, which reaches all IPv6 devices on the link.
+all routers multicast|The address ff02::2, which reaches all routers on the link.
+solicited node multicast|A special group address used to find the MAC address of a neighbor.
+multicast scope values|The values that say how far a multicast reaches, such as link or site.
+IPv6 group delivery|Delivering to a group in IPv6.
+neighbor discovery multicast|The multicast messages used by neighbor discovery.
+broadcast replacement mechanisms|The ways IPv6 does with multicast what IPv4 did with broadcast.
+IPv6 anycast addressing|Giving the same address to several devices so that the nearest one answers.
+shared unicast address|One address that several devices have at once.
+nearest routing destination|The closest of several possible destinations.
+anycast service delivery|Offering a service through an anycast address.
+redundant service endpoints|Several places that offer the same service.
+route dependent destinations|Destinations that depend on which route is shortest.
+anycast DNS services|DNS servers around the world that share one address.
+network availability design|Designing a network so that it is always reachable.
+anycast routing behavior|How routing sends anycast packets to the nearest device.
+anycast security considerations|Thoughts about the security of anycast.
+IPv6 special addresses|IPv6 addresses with a special meaning.
+unspecified IPv6 address|The address ::, which means "no address".
+double colon address|The address written only as ::, all zeros.
+IPv6 loopback address|The address ::1, by which a computer talks to itself.
+localhost IPv6 notation|Writing the own computer as ::1.
+IPv4 mapped addresses|IPv6 addresses of the form ::ffff:a.b.c.d that stand for IPv4 addresses.
+documentation address prefix|The prefix 2001:db8::/32, kept for examples in texts.
+reserved IPv6 ranges|IPv6 ranges kept back for special uses.
+transition address types|Kinds of addresses used for the move from IPv4 to IPv6.
+special purpose prefixes|Prefixes with a special use.
+IPv6 prefix lengths|The numbers after the slash that give the network part of an IPv6 address.
+slash 64 notation|The usual prefix /64 for one IPv6 subnet.
+network prefix structure|The parts that make up a network prefix.
+subnet prefix assignment|Giving each subnet its prefix.
+interface identifier length|The length of the interface part, normally 64 bits.
+IPv6 subnet planning|Planning IPv6 subnets.
+prefix delegation basics|The basics of a provider handing a whole prefix to the customer's router.
+router advertised prefixes|The prefixes that a router announces on the link.
+address allocation hierarchy|The levels through which addresses are handed down, from registries to providers to customers.
+IPv6 route summarization|Joining several IPv6 routes into one.
+IPv6 automatic configuration|IPv6 devices setting up their addresses by themselves.
+SLAAC address generation|A device building its own address from the router's prefix, without a DHCP server.
+router advertisement messages|Messages in which a router tells the devices on the link its prefix and settings.
+DHCPv6 address assignment|Giving out IPv6 addresses with a DHCPv6 server.
+IPv6 privacy addresses|Changing random addresses that make it harder to follow a device.
+temporary interface identifiers|Random interface parts that are replaced regularly.
+manual IPv6 configuration|Setting an IPv6 address by hand.
+IPv6 DNS settings|The DNS settings for IPv6.
+client address verification|Checking the address of an end device.
+IPv6 gateway discovery|A device learning its default router from router advertisements.
+IPv4 IPv6 comparison|The comparison between the two IP versions.
+address space expansion|The huge growth in the number of addresses with IPv6.
+hexadecimal versus decimal|The comparison between the base-16 writing of IPv6 and the base-10 writing of IPv4.
+IPv6 address types|The kinds of IPv6 addresses: unicast, multicast and anycast.
+IPv6 network security|The security of IPv6 networks.
+dual-stack networking|Running IPv4 and IPv6 side by side on the same devices.
+IPv6 connectivity testing|Testing whether IPv6 connections work.
+ping IPv6 addresses|Sending test packets to IPv6 addresses.
+IPv6 routing inspection|Looking at the IPv6 routes.
+IPv6 transition fundamentals|The basics of moving from IPv4 to IPv6.
+recursive DNS queries|Requests in which a DNS server finds the full answer for the client by asking other servers.
+A record lookup|Asking DNS for the IPv4 address of a name.
+AAAA record lookup|Asking DNS for the IPv6 address of a name.
+CNAME record mapping|A DNS entry that points one name to another name.
+DNS cache behavior|How DNS answers are stored for a time so that they need not be asked again.
+DNS server addresses|The IP addresses of the name servers a device asks.
+local DNS configuration|The DNS settings on a device or in a local network.
+DNS search domains|Domain endings that a system adds to short names by itself.
+forward DNS lookup|Finding the IP address for a name.
+reverse DNS lookup|Finding the name for an IP address.
+DNS response caching|Storing DNS answers for the time their TTL allows.
+DNS query failures|DNS requests that get no or a wrong answer.
+nslookup command examples|Examples of using the command nslookup to ask DNS.
+dig lookup commands|Commands with the tool dig for detailed DNS lookups.
+DHCP address allocation|A DHCP server giving out addresses.
+dynamic host configuration|Devices getting their network settings automatically.
+DHCP client requests|The messages a device sends to get its settings.
+DHCP discover messages|The first broadcasts by which a device looks for DHCP servers.
+DHCP offer responses|The answers in which a DHCP server offers an address.
+DHCP request messages|The messages in which a device asks for the offered address.
+DHCP acknowledgment messages|The messages in which the server confirms the address (ACK).
+DHCP lease duration|How long a device may keep its address.
+DHCP lease renewal|A device extending the time it may keep its address.
+DHCP scope configuration|Setting up the address range and options a DHCP server gives out.
+subnet mask options|The DHCP setting that tells devices their subnet mask.
+default gateway options|The DHCP setting that tells devices their default router.
+DNS server options|The DHCP setting that tells devices their DNS servers.
+reserved address leases|Addresses that DHCP always gives to the same device.
+DHCP address exclusions|Addresses inside the range that DHCP must not give out.
+DHCP relay agents|Routers that pass DHCP requests on to a server in another subnet.
+automatic IP assignment|Giving out IP addresses automatically.
+DHCP address conflict prevention|DHCP checking that an address is free before giving it out.
+default gateway function|The task of the default router: passing packets to other networks.
+local router address|The address of the router in the own network.
+off-subnet communication|Communication with devices outside the own subnet.
+gateway IP configuration|Setting the address of the gateway.
+network route selection|Choosing the route for a packet.
+packet forwarding decisions|A router deciding where to send each packet.
+default route entries|Routes of the form 0.0.0.0/0 that catch everything else.
+gateway reachability tests|Tests whether the gateway answers.
+redundant default gateways|Two routers that can both serve as default gateway.
+gateway misconfiguration symptoms|Signs of a wrong gateway setting: the local network works, the internet does not.
+NAT private address translation|Changing private addresses into a public one at the router.
+public address sharing|Many devices using one public IP address.
+source NAT translation|Changing the sender address of outgoing packets.
+destination NAT translation|Changing the destination address of incoming packets.
+NAT translation tables|The tables in which a router remembers which inside connection belongs to which outside port.
+NAT router behavior|How a router with NAT handles packets.
+outbound connection mapping|The router noting each outgoing connection so that the answers find their way back.
+inbound port forwarding|Passing connections that arrive on a public port on to an inside device.
+private IPv4 ranges|The IPv4 ranges kept for internal networks.
+public WAN address|The public IP address of a router on the internet side.
+internal host addresses|The addresses of the devices inside the network.
+NAT gateway interfaces|The inside and outside ports of a NAT router.
+PAT source ports|The source ports a router changes so that many devices can share one address.
+port forwarding rules|Rules that pass a public port on to an inside device.
+NAT session timeouts|The times after which unused NAT entries are deleted.
+double NAT issues|Problems when two routers in a row both translate addresses.
+NAT traversal challenges|The difficulty of reaching devices behind NAT from outside.
+home router configuration|Setting up a router at home.
+office network gateways|The gateways of an office network.
+DHCP router integration|A router that also works as DHCP server.
+DNS forwarder settings|The settings by which a router or server passes DNS requests on to other servers.
+internet connectivity setup|Setting up the connection to the internet.
+router LAN interfaces|The ports of a router on the local side.
+network firewall coordination|Making firewall rules fit the rest of the network setup.
+subnet service dependencies|The services a subnet needs to work, such as DHCP and DNS.
+router administration access|Access to the setup of a router.
+client network provisioning|Giving end devices their network settings.
+DNS resolution problems|Problems with turning names into addresses.
+expired DHCP leases|Address loans that have run out.
+incorrect gateway settings|Wrong settings for the gateway.
+duplicate IP conflicts|Two devices using the same IP address.
+unreachable DNS servers|DNS servers that cannot be reached.
+wrong subnet options|Wrong subnet settings sent by DHCP.
+NAT connection errors|Connection problems caused by NAT.
+blocked forwarded ports|Forwarded ports that still do not get through.
+name lookup troubleshooting|Finding out why a name lookup fails.
+internet access diagnosis|Finding out why the internet cannot be reached.
+client IP verification|Checking the IP settings of an end device.
+ipconfig network details|The full network details shown by ipconfig /all.
+Linux ip route command|The Linux command that shows and changes routes.
+nslookup DNS testing|Testing DNS with nslookup.
+DHCP lease inspection|Looking at the addresses a DHCP server has lent out.
+gateway ping commands|Ping commands that test the gateway.
+traceroute path testing|Testing the way of packets hop by hop.
+NAT rule verification|Checking the NAT rules.
+network configuration documentation|The written record of the network settings.
+network service monitoring|Watching the services of a network.
+IPv4 address assignment|Giving devices their IPv4 addresses.
+automatic private IP addressing|A device giving itself a 169.254.x.x address when no DHCP server answers (APIPA).
+APIPA address ranges|The range 169.254.0.0/16 used for self-given addresses.
+address configuration methods|The ways of setting an address: by hand, by DHCP or by itself.
+host addressing policies|The rules for how devices get their addresses.
+client IP provisioning|Giving end devices their IP settings.
+IP address documentation|The written record of IP addresses.
+manual static configuration|Setting a fixed address by hand.
+fixed IPv4 address|An IPv4 address that does not change.
+subnet mask selection|Choosing the subnet mask.
+default gateway entry|Typing in the default gateway.
+DNS resolver selection|Choosing which DNS servers a device asks.
+static device addressing|Giving devices fixed addresses.
+server static addresses|The fixed addresses of servers.
+network printer addresses|The addresses of network printers.
+router interface configuration|Setting up the ports of a router.
+static address planning|Planning the fixed addresses.
+static IP advantages|The good sides of fixed addresses.
+predictable device addresses|Addresses of devices that are always the same.
+fixed service endpoints|Services that are always reachable at the same address.
+reliable printer discovery|Finding printers dependably because their addresses do not change.
+network management simplicity|The network being easy to manage.
+manual configuration workload|The work of setting things by hand.
+static addressing risks|The dangers of fixed addresses, such as typing errors and double addresses.
+configuration change overhead|The extra work when settings must be changed on every device.
+address tracking requirements|The need to keep a list of who has which address.
+DHCP dynamic addressing|Addresses that DHCP gives out for a time.
+DHCP discover message|The first broadcast by which a device looks for a DHCP server.
+DHCP server offers|The addresses a DHCP server offers.
+DHCP request sequence|The order of messages when a device gets its address: discover, offer, request, acknowledge.
+DHCP acknowledgment process|The server confirming the address and settings.
+dynamic address pools|The ranges from which addresses are lent out.
+DHCP server options|The extra settings a DHCP server sends, such as gateway and DNS.
+automatic gateway assignment|Devices getting their gateway automatically.
+DHCP reservation settings|The settings that keep an address for one device.
+MAC-based DHCP reservations|Reservations that recognize the device by its MAC address.
+lease database records|The DHCP server's list of lent addresses.
+DHCP scope exclusions|Addresses in the range that are not given out.
+address pool exhaustion|All addresses of the range being given out.
+multiple DHCP servers|Several DHCP servers in one network.
+DHCP relay configuration|Setting up a router to pass DHCP requests on to a server elsewhere.
+DHCP failover service|Two DHCP servers that take over for each other.
+DHCP lease troubleshooting|Finding out why a device gets no or a wrong address.
+APIPA fallback addressing|Falling back to a self-given 169.254.x.x address when DHCP fails.
+169.254.0.0/16 address range|The range of link-local IPv4 addresses.
+IPv4 link-local addresses|IPv4 addresses that work only in the own local network.
+automatic address selection|A device choosing its own address.
+DHCP server unavailable|The DHCP server not answering.
+APIPA subnet mask|The mask 255.255.0.0 that goes with APIPA addresses.
+link-local network communication|Communication only inside the local network.
+APIPA connectivity limitations|The limits of APIPA: no gateway, so no internet.
+missing gateway information|A device having no gateway setting.
+DHCP failure indicators|Signs that DHCP did not work, such as a 169.254 address.
+Windows TCP/IP settings|The TCP/IP settings in Windows.
+Windows ipconfig commands|Commands such as ipconfig /all, /release and /renew.
+Linux NetworkManager settings|Network settings made with NetworkManager.
+Linux ip commands|The Linux commands ip addr, ip link and ip route.
+macOS TCP/IP configuration|The TCP/IP settings of a Mac.
+client adapter properties|The settings window of a network card.
+IPv4 configuration display|Showing the IPv4 settings.
+network profile settings|The settings of a network profile.
+client lease status|Whether and until when a device has its DHCP address.
+adapter restart procedures|The steps for switching a network card off and on again.
+duplicate static addresses|The same fixed address set on two devices.
+incorrect DHCP leases|Wrong addresses or settings from DHCP.
+invalid subnet masks|Subnet masks that are not allowed.
+unreachable default gateways|Default gateways that cannot be reached.
+wrong DNS server|A wrong DNS server setting.
+DHCP timeout diagnosis|Finding out why a DHCP request got no answer in time.
+APIPA assignment troubleshooting|Finding out why a device has only a 169.254 address.
+local connectivity checks|Checks of the connection inside the local network.
+address management strategies|Plans for managing addresses.
+static versus DHCP|The comparison between fixed addresses and addresses from DHCP.
+server address assignment|Giving servers their addresses.
+employee workstation addressing|The addresses of the employees' computers.
+mobile client addressing|The addresses of mobile devices.
+guest device DHCP|DHCP for the devices of guests.
+IoT device reservations|Fixed DHCP addresses for connected devices such as cameras.
+subnet capacity planning|Planning how many addresses a subnet will need.
+address utilization tracking|Following how many addresses are in use.
+address allocation policies|The rules for giving out addresses.
+IP configuration instructions|Steps for making the IP settings.
+client handover documentation|The papers handed over with an end device.
+DHCP server verification|Checking that the DHCP server works.
+static address change|Changing a fixed address.
+network troubleshooting checklist|A list of points for finding network faults.
+successful address acquisition|A device getting its address without problems.
+gateway connectivity testing|Testing the connection to the gateway.
+DNS functionality testing|Testing whether DNS works.
+IP management tools|Programs for managing IP addresses (IPAM).
+long-term address maintenance|Looking after the address plan over years.
+network bandwidth capacity|The most data per second a connection can carry.
+actual data throughput|The data per second that really gets through.
+network transmission latency|The delay in sending data over a network.
+network quality measurement|Measuring how good a network is.
+network service reliability|How dependable a network service is.
+performance bottleneck analysis|Finding the part that limits performance.
+connection speed assessment|Judging how fast a connection is.
+network performance monitoring|Watching how a network performs.
+bandwidth versus throughput|The comparison between what a link could carry and what it really carries.
+maximum link capacity|The highest data rate of a link.
+available network bandwidth|The bandwidth that is free at the moment.
+shared link bandwidth|Bandwidth that several users share.
+Mbps speed measurement|Measuring speed in megabits per second.
+Gbps network links|Links with speeds of gigabits per second.
+bandwidth allocation methods|Ways of dividing bandwidth among users or applications.
+application bandwidth demands|How much bandwidth applications need.
+traffic capacity planning|Planning how much traffic a network must carry.
+data throughput calculation|Working out throughput: amount of data divided by time.
+measured transfer rates|Data rates that were measured.
+effective network throughput|The useful data per second after overhead and losses.
+protocol overhead effects|What the extra header data of protocols does to the useful rate.
+file transfer speeds|How fast files are moved.
+iperf throughput testing|Measuring throughput between two computers with the tool iperf.
+upload throughput rates|The data rates from the device to the network.
+download throughput rates|The data rates from the network to the device.
+throughput performance baselines|Saved normal throughput values for later comparison.
+link utilization statistics|Numbers on how busy a link is.
+network latency measurement|Measuring the delay in a network.
+one-way delay|The time a packet needs from sender to receiver.
+ping response times|The times ping measures for there and back.
+network propagation delay|The time a signal needs to travel along the line.
+router processing delay|The time a router needs to handle a packet.
+queueing delay effects|What waiting in a router's queue does to the delay.
+high latency connections|Connections with a long delay, such as satellite links.
+latency-sensitive workloads|Uses that suffer from delay, such as calls and games.
+packet loss causes|The reasons why packets get lost.
+congested network links|Links with more traffic than they can carry.
+damaged Ethernet cables|Network cables that are damaged.
+wireless signal interference|Disturbance of a Wi-Fi signal.
+faulty network interfaces|Network ports that do not work properly.
+overloaded router buffers|Router queues that are full, so that packets are dropped.
+packet error rates|The shares of packets that arrive damaged.
+lost packet detection|Noticing that packets are missing.
+network reliability degradation|A network becoming less dependable.
+network jitter variation|The delay of packets going up and down.
+variable packet delay|Packets needing different times to arrive.
+VoIP call quality|How good calls over the internet sound.
+video conferencing performance|How well video meetings run.
+online gaming latency|The delay in online games.
+streaming buffering problems|Video stopping to load because data arrives too slowly.
+jitter buffer management|Handling the small store that evens out uneven packet delays in calls.
+delay variation testing|Testing how much the delay changes.
+communication quality targets|Goals for the quality of calls and video.
+network flow control|Keeping a sender from sending faster than the receiver can take.
+retransmission timeout events|Moments when TCP waits too long for a confirmation and sends again.
+packet acknowledgment delays|Confirmations arriving late.
+TCP throughput reduction|TCP sending less because of loss or delay.
+receive window sizing|Setting how much data a receiver accepts before it must confirm.
+bandwidth-delay product|Bandwidth times delay: the amount of data that is "in flight" on a link.
+congestion avoidance mechanisms|TCP methods that keep a network from being overloaded.
+traffic shaping policies|Rules that slow down or even out certain traffic.
+quality-of-service configuration|Setting up preferred treatment for important traffic (QoS).
+speed test tools|Programs that measure the speed of a connection.
+ping diagnostic utility|The tool that tests whether a device answers and how long it takes.
+traceroute path analysis|Studying the way of packets hop by hop.
+iperf3 bandwidth testing|Measuring the data rate with the tool iperf3.
+Wireshark packet inspection|Looking into recorded packets with Wireshark.
+network interface counters|The counters of a port for packets, bytes and errors.
+SNMP performance monitoring|Watching performance values of devices with SNMP.
+router traffic statistics|Numbers on the traffic through a router.
+network monitoring dashboards|Screens that show the state of a network.
+network fault isolation|Narrowing down where a network fault is.
+slow network complaints|Users reporting that the network is slow.
+high latency diagnosis|Finding out why the delay is high.
+packet drop troubleshooting|Finding out where and why packets are dropped.
+link saturation detection|Noticing that a link is full.
+interface error inspection|Looking at the error counters of a port.
+Wi-Fi interference assessment|Judging how much a Wi-Fi is disturbed.
+router resource utilization|How busy the CPU and memory of a router are.
+service provider issues|Problems on the side of the internet provider.
+performance retesting procedures|The steps for measuring again after a change.
+network performance optimization|Making a network faster.
+adequate uplink capacity|Enough capacity on the link upward.
+switch port upgrades|Changing to faster switch ports.
+wireless channel optimization|Choosing better radio channels.
+traffic prioritization methods|Ways of letting important traffic go first.
+QoS policy evaluation|Judging whether the QoS rules work.
+network segmentation benefits|The advantages of dividing a network.
+connection path improvements|Making the way of the data better.
+performance reporting methods|Ways of reporting performance.
+customer SLA targets|The service levels promised to the customer in the contract.
+network equipment selection|Choosing network devices.
+network component requirements|What the parts of a network must offer.
+network solution costing|Working out what a network solution costs.
+technical specification comparison|Comparing technical data.
+vendor offer evaluation|Judging the offers of sellers.
+network investment planning|Planning the money put into a network.
+equipment selection criteria|The points by which devices are chosen.
+network purchasing documentation|The papers of buying network equipment.
+managed Ethernet switches|Switches that can be set up and watched.
+unmanaged Ethernet switches|Simple switches without setup.
+switch port counts|How many ports switches have.
+switch forwarding capacity|How much data a switch can pass on per second.
+gigabit switch ports|Switch ports with 1 Gbit/s.
+multigigabit switch ports|Switch ports with 2.5, 5 or 10 Gbit/s.
+PoE switch features|What a switch offers for power over the network cable.
+switch VLAN support|A switch being able to work with VLANs.
+managed switch pricing|The prices of managed switches.
+switch warranty conditions|The guarantee terms of switches.
+enterprise router models|Router models for companies.
+router forwarding performance|How fast a router passes packets on.
+WAN connectivity options|The possible kinds of long-distance connection.
+router firewall features|The firewall functions of a router.
+VPN throughput capacity|How much encrypted data per second a device can handle.
+routing protocol support|Which routing protocols a device can use.
+router redundancy features|Functions that let a second router take over.
+router license fees|The fees for functions of a router that need a license.
+router support contracts|Support contracts for routers.
+router device comparisons|Comparisons of routers.
+wireless access point|A device that connects wireless devices to the cabled network.
+Wi-Fi standard support|Which Wi-Fi generations a device can use.
+wireless client capacity|How many devices an access point can serve.
+wireless controller compatibility|Whether access points work with a certain controller.
+PoE power requirements|How much power a device needs over the network cable.
+wireless security functions|The protection functions of wireless devices.
+access point pricing|The prices of access points.
+wireless deployment costs|The costs of setting up a wireless network.
+coverage planning requirements|What the planning of Wi-Fi coverage must take into account.
+Ethernet adapter speeds|The speeds of network cards.
+SFP module compatibility|Whether a plug-in module works in a certain switch.
+patch panel equipment|Patch panels and their extras.
+structured cabling installation|Installing the ordered standard cabling of a building.
+fiber termination costs|The costs of fitting plugs to fiber cables.
+network connector supplies|The stock of network plugs and sockets.
+rack cabinet costs|What server and network cabinets cost.
+product specification datasheets|Sheets with the technical data of products.
+technical compliance requirements|The technical rules a product must meet.
+performance benchmark comparisons|Comparisons of standard speed tests.
+manufacturer compatibility lists|The maker's lists of products that work together.
+network topology requirements|What the layout of the network demands.
+future growth capacity|Room for later growth.
+security baseline features|The security functions every device must have.
+monitoring management functions|The functions for watching and managing a device.
+equipment lifecycle support|The maker's support over the life of a device.
+supplier reputation assessment|Judging the good name of a supplier.
+purchase acquisition costs|The costs of buying.
+hardware unit prices|The prices per piece of hardware.
+bulk purchasing discounts|Lower prices for buying large amounts.
+shipment handling charges|The fees for sending and handling a delivery.
+equipment installation expenses|The costs of installing devices.
+device licensing fees|The license fees for devices.
+maintenance contract charges|The fees for service contracts.
+network subscription costs|Regular payments for network services.
+replacement component costs|What spare parts cost.
+operating expenditure estimates|Guesses of the running costs.
+energy consumption calculations|Working out the energy used.
+equipment support lifespan|How long a device is supported.
+firmware update availability|Whether firmware updates can be had.
+replacement hardware planning|Planning for replacement devices.
+repair service charges|The fees for repairs.
+training and configuration|Teaching the staff and setting up the devices.
+network downtime costs|What it costs when the network is down.
+warranty coverage value|What a guarantee is worth.
+equipment depreciation assumptions|What is taken for granted about how devices lose value.
+technical feature weighting|Giving each technical feature its share of importance.
+supplier reliability scores|Scores for how dependable suppliers are.
+quality criteria evaluation|Judging by points that concern quality.
+price feature comparison|Comparing prices and functions together.
+budget constraint assessment|Judging the limits of the budget.
+customer priority alignment|Making a choice fit what matters most to the customer.
+equipment installation plan|The plan for installing the devices.
+network acceptance tests|Tests after which a network is accepted.
+supplier delivery verification|Checking what a supplier delivered.
+network diagram updates|Bringing the network drawings up to date.
+customer handover requirements|What must be done and given at the handover to the customer.
+procurement contract compliance|Keeping to the buying contract.
+performance monitoring setup|Setting up the watching of performance.
+post purchase evaluation|Judging a purchase afterwards.
