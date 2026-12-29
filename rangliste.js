@@ -8,10 +8,10 @@
    Für andere Dateien: window.GWRang, Ereignis "gwrang" bei neuem Stand. Ehrenhalle: tech-arcade/halle.js. Alle Klassen beginnen mit "rl-". */
 (function(){
 "use strict";
-var SERVER="";
+var SERVER="https://script.google.com/macros/s/AKfycbxXbIicKzoYvxcUTsKMvrxPA596IlQgZlABRNu30Th-A5BFxDU0Qa5CndVz3Q2kgg4x/exec";
 var URL0=window.GWRANG_TEST||SERVER;
 if(window.GWRang||!URL0) return;
-var D=document, BASE=D.currentScript.src.replace(/rangliste\.js.*$/,""), CAP=150, PRE=500;
+var D=document, BASE=D.currentScript.src.replace(/rangliste\.js.*$/,""), CAP=150, PRE=500, GAP=window.GWRANG_TEST?12e3:60e3;   /* GAP: höchstens einmal je Minute senden, sonst staut es sich, wenn eine ganze Klasse spielt */
 
 /* ---------- Punkte ---------- */
 function ob(o){ return o&&typeof o==="object"?o:{}; }
@@ -65,14 +65,16 @@ function game(tool,n,id,score){
 
 /* ---------- Server ---------- */
 var TOP=get("gwRangT"), busy=false, tm=0, lastSend=0, err="";
-function call(q){ return fetch(URL0,q?{method:"POST",body:JSON.stringify(q),credentials:"omit"}:{credentials:"omit"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
+/* Einmal nachfragen, wenn gerade viele gleichzeitig schreiben */
+function call(q){ return ask(q).then(function(a){ return a.err==="busy"&&q&&q.a!=="sync"?new Promise(function(r){ setTimeout(r,3000+Math.random()*5000); }).then(function(){ return ask(q); }):a; }); }
+function ask(q){ return fetch(URL0,q?{method:"POST",body:JSON.stringify(q),credentials:"omit"}:{credentials:"omit"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); }
 function got(t){ if(!t||!t.week) return; t.at=Date.now(); TOP=t; put("gwRangT",t); }
 function fire(){ window.dispatchEvent(new CustomEvent("gwrang")); badge(); if(dlg&&dlg.open) paint(); }
 function load(force){ if(busy||!force&&Date.now()-(TOP.at||0)<45e3) return Promise.resolve(); if(me()&&open_(led())) return sync(); busy=true; return call().then(function(t){ err=t.err||""; got(t); },function(){ err="net"; }).then(function(){ busy=false; fire(); }); }
 function open_(l){ return l.c>l.s||Object.keys(l.r).length>0; }
 function strong(l){ return Object.keys(l.t).sort(function(a,b){ return l.t[b]-l.t[a]; })[0]||""; }
 function pack(l){ return {a:"sync",k:me().k,d:l.d,c:l.c,t:strong(l),r:l.r}; }
-function later(){ clearTimeout(tm); tm=setTimeout(sync,Math.max(5000,lastSend+20e3-Date.now())); }
+function later(){ clearTimeout(tm); tm=setTimeout(sync,Math.max(5000,lastSend+GAP-Date.now())+Math.random()*4000); }
 function sync(){
   var m=me(); if(!m) return Promise.resolve(); if(busy){ later(); return Promise.resolve(); }
   var l=led(), q=pack(l); busy=true; lastSend=Date.now(); clearTimeout(tm);
@@ -82,7 +84,7 @@ function sync(){
     if(!a.ok) return;
     var n=led(); if(n.d===q.d){ n.s=Math.max(n.s,q.c); Object.keys(q.r).forEach(function(g){ if(n.r[g]===q.r[g]) delete n.r[g]; }); put("gwRang2",n); }
     if(a.n!==m.n) put("gwRang1",{n:a.n,k:m.k}); put("gwRangM",{sum:a.sum,week:a.week,w:a.top&&a.top.w,full:a.full}); got(a.top);
-  },function(){ err="net"; }).then(function(){ busy=false; fire(); if(me()&&open_(led())&&!err) later(); });
+  },function(){ err="net"; }).then(function(){ busy=false; fire(); if(me()&&open_(led())&&(!err||err==="busy")) later(); });
 }
 function out(){ ["gwRang1","gwRang2","gwRangM"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); }
 /* Seite wird verlassen: letzter Stand noch schnell weg. Doppelt Gesendetes zählt nicht doppelt. */
@@ -161,7 +163,7 @@ function build(){
   dlg.addEventListener("change",function(e){ var k=e.target.dataset.p; if(!k) return; PICK[k]=e.target.value; PICK.n=""; note=""; paint(); });
   dlg.addEventListener("submit",function(e){
     e.preventDefault(); var n=pick(), b=e.target.querySelector("button.k"), m=me();
-    b.disabled=true; call(m?{a:"name",k:m.k,n:n}:{a:"join",n:n}).then(function(a){
+    b.disabled=true; b.textContent="Einen Moment …"; call(m?{a:"name",k:m.k,n:n}:{a:"join",n:n}).then(function(a){
       if(!a.ok){ if(a.err==="taken"){ PICK.n=2+Math.floor(Math.random()*98); note=n+" gibt es schon. Wie wäre es mit "+pick()+"?"; } else note=msg(a.err); paint(); return; }
       if(m) put("gwRang1",{n:a.n,k:m.k}); else { var l=led(); l.c=Math.min(l.c,PRE); l.s=0; l.o=a.k.slice(0,8); put("gwRang1",{n:a.n,k:a.k}); put("gwRang2",l); put("gwRangM",{sum:0,week:0,w:a.top.w}); }
       err=""; form=""; note=m?"Dein neuer Name ist gespeichert.":"Willkommen, "+a.n+"! Ab jetzt zählt jede Übung."; got(a.top); fire(); if(!m) sync();
