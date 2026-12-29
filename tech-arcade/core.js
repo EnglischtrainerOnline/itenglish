@@ -165,16 +165,18 @@ function results(g,won,text){ME.run=false;ME.def.end&&ME.def.end(g);const id=ME.
   $('over').hidden=false;$('oA').onclick=start;$('oR').onclick=rnd;$('oL').onclick=()=>go('');$('over').querySelector('h2').focus({preventScroll:true});if(won!==false&&g.right)[523,659,784,1047].forEach((f,i)=>beep(f,.2,'triangle',.08,i*.11))}
 
 /* ---------- input ---------- */
-const KEY={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',' ':'fire',Enter:'fire'};
+const KEY={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',Enter:'fire'};
+/* Aktion: Enter, dazu Pfeil hoch in Spielen, die ihn nicht zum Steuern brauchen. Die Leertaste ist die Pause (pause.js). */
+const keyOfEvent=e=>{const k=KEY[e.key]||KEY[e.key.toLowerCase()],p=ME.def&&ME.def.pad;if(k==='up'&&p&&p.includes('fire')&&!p.includes('up'))return'fire';return ME.def&&ME.def.id==='fighter'&&e.key.toLowerCase()==='f'?'fire':k};
 const live=()=>ME.g&&ME.run&&!ME.pause&&!ME.g.over;
 function press(k){const g=ME.g;if(!live())return;g.keys[k]=true;if(!g.lock&&ME.def.press)ME.def.press(g,k)}
 addEventListener('keydown',e=>{if($('play').hidden||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==='p'&&!ME.def.dom)return togglePause();if(ME.def.dom){live()&&ME.def.key&&ME.def.key(ME.g,e);return}
-  if(e.target.closest&&e.target.closest('button,a,summary')&&(e.key===' '||e.key==='Enter'))return;
+  if(e.target.closest&&e.target.closest('button,a,summary')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' ')return e.preventDefault();
   const n='1234'.indexOf(e.key);if(n>=0&&e.key&&live()&&!e.repeat){if(ME.def.num)return void(!ME.g.lock&&ME.def.num(ME.g,n));if(ME.def.chips&&!ME.g.quiet)return ME.g.answer(n)}
   if(!e.repeat&&live()&&ME.def.raw&&ME.def.raw(ME.g,e.key.toLowerCase()))return;
-  const k=KEY[e.key]||KEY[e.key.toLowerCase()];if(!k)return;e.preventDefault();if(!e.repeat)press(k)});
-addEventListener('keyup',e=>{const k=KEY[e.key]||KEY[e.key.toLowerCase()];if(k&&ME.g){ME.g.keys[k]=false;if(k==='fire'&&live()&&!ME.g.lock&&ME.def.let)ME.def.let(ME.g)}});
+  const k=keyOfEvent(e);if(!k)return;e.preventDefault();if(!e.repeat)press(k)});
+addEventListener('keyup',e=>{const k=keyOfEvent(e);if(k&&ME.g){ME.g.keys[k]=false;if(k==='fire'&&live()&&!ME.g.lock&&ME.def.let)ME.def.let(ME.g)}});
 const pos=e=>{const b=cv.getBoundingClientRect(),d=cv.width/b.width;return[((e.clientX-b.left)*d-ox)/sc,((e.clientY-b.top)*d-oy)/sc]};
 cv.addEventListener('pointerdown',e=>{if(!live())return;const g=ME.g,[x,y]=pos(e);try{cv.setPointerCapture(e.pointerId)}catch(_){}Object.assign(g.ptr,{x,y,on:true,down:true});if(!g.lock&&ME.def.tap)ME.def.tap(g,x,y)});
 cv.addEventListener('pointermove',e=>{if(!ME.g)return;const[x,y]=pos(e);Object.assign(ME.g.ptr,{x,y,on:true})});

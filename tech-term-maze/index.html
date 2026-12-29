@@ -284,7 +284,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 <section id="game" class="idle">
 <header><h1>IT-Labyrinth</h1><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}#game:not(.idle) p.gw-upd{display:none}header p.gw-upd{font-size:13px;padding:4px 12px}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p>
  <div class="tools">
-  <button id="bPause" hidden>Pause</button>
+  <button id="bPause" class="ikB" hidden>Pause</button>
   <button id="bQuit" hidden>Neue Auswahl</button>
   <button id="bSnd" aria-pressed="false">Ton</button>
   <button id="bSay" aria-pressed="false">Aussprache</button>
@@ -349,6 +349,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 </div></section>
 
 <script src="../lesson-themes.js"></script>
+<script src="../tech-arcade/infokarte.js"></script>
 <script>
 const $=i=>document.getElementById(i), R=Math.random, ri=n=>R()*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -466,12 +467,13 @@ function nextWord(){
   if(sofa)sofaAsk();
 }
 function hud(){$('hS').textContent=score;$('hL').textContent=level;$('hW').textContent=done+'/'+PER;$('hH').textContent=lives;$('hC').textContent=streak}
-function last(good,head,w){const l=$('last');l.hidden=false;l.innerHTML=`<span class="${good?'ok':'no'}">${esc(head)}</span> <strong><span lang="en">${esc(w.en)}</span> = ${esc(w.de)}</strong> <em lang="en">${esc(w.def)}${w.sen?'<br>Example: '+esc(w.sen.replace('{}',w.en)):''}</em><em><a href="${esc(duck(w.en))}" target="_blank" rel="noopener">Mehr Infos bei Duck.ai</a></em>`}
+let seen=[],peek=null;   /* gespielte Begriffe für „Pause + Info“ (../tech-arcade/infokarte.js); peek = Begriff, dessen Lösung in der Pause gezeigt wurde (halbe Punkte) */
+function last(good,head,w){seen=[w,...seen.filter(x=>x!==w)].slice(0,6);if(good)peek=null;const l=$('last');l.hidden=false;l.innerHTML=`<span class="${good?'ok':'no'}">${esc(head)}</span> <strong><span lang="en">${esc(w.en)}</span> = ${esc(w.de)}</strong> <em lang="en">${esc(w.def)}${w.sen?'<br>Example: '+esc(w.sen.replace('{}',w.en)):''}</em><em><a href="${esc(duck(w.en))}" target="_blank" rel="noopener">Mehr Infos bei Duck.ai</a></em>`}
 const duck=t=>'https://duck.ai/?q='+encodeURIComponent(`Erkläre den IT-Fachbegriff "${t}" kurz und verständlich auf dem Sprachniveau A2–B1. Gib die Erklärung zuerst auf Englisch (English) und danach auf Deutsch (Deutsch). Verwende einfache Sätze, bleibe fachlich korrekt und füge in jeder Sprache einen kurzen Beispielsatz hinzu.`);
 function pill(t){$('pill').hidden=!t;$('pill').textContent=t||''}
 function ready(){mode='ready';pill('Lies die Aufgabe, dann los: Pfeiltaste drücken oder wischen');if(sofa){sofa.w=2;pill('Lies die Aufgabe. Bit spielt gleich los')}btns()}
-function btns(){const on=mode!=='idle';$('game').classList.toggle('idle',!on);$('setup').hidden=on;$('ask').hidden=!on;$('bQuit').hidden=!on;$('bX').hidden=!on;$('aX').hidden=on;$('bPause').hidden=!(mode==='play'||mode==='pause');$('bPause').textContent=mode==='pause'?'Weiter':'Pause';
-  $('game').classList.toggle('sofa',!!sofa);$('sf').hidden=!sofa;$('bQuit').textContent=sofa?'Sofa-Modus beenden':'Neue Auswahl';if(sofa){$('bPause').hidden=false;$('bPause').textContent=sofa.hold?'Weiter':'Pause'}else $('game').classList.remove('solved')}
+function btns(){const on=mode!=='idle';$('game').classList.toggle('idle',!on);$('setup').hidden=on;$('ask').hidden=!on;$('bQuit').hidden=!on;$('bX').hidden=!on;$('aX').hidden=on;$('bPause').hidden=!(mode==='play'||mode==='pause');$('bPause').innerHTML=IK.label(mode==='pause');
+  $('game').classList.toggle('sofa',!!sofa);$('sf').hidden=!sofa;$('bQuit').textContent=sofa?'Sofa-Modus beenden':'Neue Auswahl';if(sofa){$('bPause').hidden=false;$('bPause').innerHTML=IK.label(sofa.hold)}else $('game').classList.remove('solved')}
 
 async function start(words){
   sofa=null;
@@ -487,7 +489,7 @@ async function start(words){
   requestAnimationFrame(()=>{newLevel();if(innerWidth<=760)$('game').scrollIntoView()});
 }
 function newLevel(){done=0;if(sofa)PER=queue.length>11?8:Math.max(1,queue.length);shield=alarm=0;item=null;usedItem=false;P=null;makeMaze();placePlayer();fillDots();fit();spawnFoes();nextWord();$('over').hidden=true;hud();ready()}
-function idle(){if(sofa){sofa=null;ok=[];bad=[];fillSets()}mode='idle';pill('');$('over').hidden=true;$('last').hidden=true;btns();P=null;nodes=[];item=null;shield=alarm=0;level=2;D=DIFF[1];makeMaze();placePlayer();fillDots();fit();spawnFoes();level=1;score=0;lives=3;streak=0;done=0;hud();if(BANK.length)info()}
+function idle(){IK.hide();seen=[];peek=null;if(sofa){sofa=null;ok=[];bad=[];fillSets()}mode='idle';pill('');$('over').hidden=true;$('last').hidden=true;btns();P=null;nodes=[];item=null;shield=alarm=0;level=2;D=DIFF[1];makeMaze();placePlayer();fillDots();fit();spawnFoes();level=1;score=0;lives=3;streak=0;done=0;hud();if(BANK.length)info()}
 
 /* ---------- movement ---------- */
 const opp=d=>(d+2)%4;
@@ -530,7 +532,7 @@ function answer(n){
   const o=opts[n.i];
   if(o===cur){
     const first=!bad.includes(cur)||ok.includes(cur);
-    streak++;const pts=Math.min(300,100+25*(streak-1));score+=pts;done++;
+    streak++;const pts=Math.round(Math.min(300,100+25*(streak-1))*(peek===cur?.5:1));score+=pts;done++;
     if(!ok.includes(cur))ok.push(cur);
     if(first&&!sofa){store.hit[keyOf(cur)]=1;save()}
     burst(n,'#5fe3f3');pop(n,'+'+pts);tune([523,659,784]);say(cur.en);
@@ -590,7 +592,8 @@ function levelUp(){mode='level';tune([523,659,784,1047]);best();
 function gameOver(){mode='over';if(sofa){sofaOver();return}const rec=best();
   over(`<h2>${rec?'Neuer Rekord!':'Spiel vorbei'}</h2><p>${score} Punkte, Level ${level}, ${ok.length} ${ok.length===1?'Wort':'Wörter'} richtig</p>${bad.length?'<h3>Diese Wörter noch einmal üben</h3>'+recap(bad,'no'):ok.length?recap(ok):''}<div class="row"><button class="go" data-a="again">Nochmal spielen</button>${bad.length?'<button data-a="bad">Nur diese Fehler üben</button>':''}<button data-a="menu">Neue Auswahl</button></div>`)}
 $('over').onclick=e=>{const a=e.target.dataset.a;if(a==='next'&&sofa)sofaNext();else if(a==='next'){level++;newLevel()}if(a==='again')start(focus);if(a==='bad')start([...bad]);if(a==='menu')idle();if(a==='go')pause()};
-function pause(){if(sofa){sofaHold();return}if(mode==='play'){mode='pause';over('<h2>Pause</h2><div class="row"><button class="go" data-a="go">Weiter spielen</button></div>')}else if(mode==='pause'){mode='play';$('over').hidden=true;btns();document.activeElement.blur()}}
+function info2(){const w=!sofa&&cur&&!opts.every(o=>o!==cur)&&seen[0]!==cur?cur:null;IK.show({in:$('over').parentNode,last:seen[0],old:seen.slice(1),ask:w?$('q').textContent:'',reveal:w?()=>{peek=w;if(!bad.includes(w))bad.push(w);return w}:null,go:pause})}
+function pause(){if(sofa){sofaHold();return}if(mode==='play'){mode='pause';btns();info2()}else if(mode==='pause'){mode='play';IK.hide();$('over').hidden=true;btns();document.activeElement.blur()}}
 
 /* ---------- Sofa-Modus: Bit plays by himself, topic by topic, nothing is saved ---------- */
 const catsOf=id=>{const b=BANK.find(b=>b.id===id);return b?b.cats.map((c,i)=>c[1]?String(i):null).filter(x=>x!==null):[]};
@@ -620,7 +623,7 @@ function sofaSolved(){
   if($('q').className==='long')$('q').textContent=store.mode==='gap'?cur.sen.replace('{}',cur.en):cur.def;
   $('side').scrollTop=0;
 }
-function sofaHold(){sofa.hold=!sofa.hold;if(sofa.hold){sofa.pt=$('pill').hidden?'':$('pill').textContent;pill('Pause')}else pill(sofa.pt);btns();sofaBar();document.activeElement&&document.activeElement.blur()}
+function sofaHold(){sofa.hold=!sofa.hold;if(sofa.hold){sofa.pt=$('pill').hidden?'':$('pill').textContent;pill('Pause')}else pill(sofa.pt);btns();sofaBar();document.activeElement&&document.activeElement.blur();if(sofa.hold&&$('over').hidden)info2();else IK.hide()}
 function sofaBar(){
   const n=Math.max(0,Math.ceil(sofa.t)),x=mode==='level'||mode==='over'?'Gleich geht es weiter':sofa.ph==='q'?`Überlege mit! Bit fährt in ${n} s los`:sofa.ph==='go'?'Bit fährt zur Lösung':`Nächste Aufgabe in ${n} s`;
   const tx=sofa.hold?'Pause':x;if($('sfN').textContent!==tx)$('sfN').textContent=tx;
@@ -693,6 +696,7 @@ function botTurn(){ // between two tiles: turn round when a trouble blocks the w
   if(a<(1-P.t)/D.p+.12&&b>P.t/D.p+.12&&b>a)want=opp(P.d);
 }
 
+IK.space(()=>sofa||mode==='play'||mode==='pause',pause,()=>$('over').parentNode);
 /* ---------- input ---------- */
 function go(d){if(sofa||mode!=='ready'&&mode!=='play')return;want=d;if(mode==='ready'){mode='play';pill('');btns()}}
 const KEYS={ArrowRight:0,ArrowDown:1,ArrowLeft:2,ArrowUp:3,KeyD:0,KeyS:1,KeyA:2,KeyW:3};
@@ -700,7 +704,7 @@ addEventListener('keydown',e=>{
   if(sofa&&e.key==='Escape'&&!document.querySelector('.gnav details[open],.gnav .submenu:not([hidden])')){idle();return}
   if(mode==='idle'||/SELECT|TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code in KEYS&&(mode==='ready'||mode==='play')){e.preventDefault();go(KEYS[e.code])}
-  else if((e.code==='KeyP'||e.code==='Space'&&e.target.tagName!=='BUTTON')&&!e.repeat){e.preventDefault();pause()}
+  else if(e.code==='KeyP'&&!e.repeat){e.preventDefault();pause()}
 });
 let sw=null;
 $('box').addEventListener('pointerdown',e=>{if(!$('over').hidden)return;sw=[e.clientX,e.clientY];try{$('box').setPointerCapture(e.pointerId)}catch(_){}});

@@ -72,17 +72,24 @@ function joinTable(c,old){role='g';code=c;token=old||rid(12);V=null;put(sessionS
 document.addEventListener('visibilitychange',()=>{if(role==='g'&&net&&net.key&&V)net.send({t:'ping',rev:V.rev,hid:document.hidden})});
 function act(m){if(!V)return;if(isHost())host.T.act(host.me,m);else{if(Date.now()-sent<250)return;sent=Date.now();net.send({t:'act',m})}}
 function leave(why){const g=role==='g',n=net;if(host){for(const s of host.net.ses.values())host.net.send(s,{t:'end'});host.stop();host.net.close();host=null}else if(n){if(!why)n.send({t:'bye'});n.stop&&n.stop();n.close()}
-  net=null;role=null;V=null;online=false;lastTurn=null;wild=sel=null;put(sessionStorage,'ttcT',null);document.title='IT-Karten';closeBox();show('home');if(document.fullscreenElement)document.exitFullscreen();if(why)toast(why)}
+  IK.hide();mineP=false;words=[];$('bInfo').hidden=true;net=null;role=null;V=null;online=false;lastTurn=null;wild=sel=null;put(sessionStorage,'ttcT',null);document.title='IT-Karten';closeBox();show('home');if(document.fullscreenElement)document.exitFullscreen();if(why)toast(why)}
+/* ---------- Pause + Info: Karte aus ../tech-arcade/infokarte.js. Sitzt nur eine Person am Tisch (gegen den Computer), hält das Spiel an; sonst läuft es für alle weiter. ---------- */
+let words=[],mineP=false;
+const alone=()=>isHost()&&V&&V.players.filter(p=>!p.bot).length<2;
+function info(){if(IK.on())return infoOff();if(!V||!V.g||V.g.phase==='end')return;if(alone()&&!V.paused){mineP=true;host.T.pause(true)}
+  IK.show({in:$('table'),last:words[0],old:words.slice(1),go:infoOff,note:alone()?'':'Das Spiel am Tisch läuft weiter.'});infoLab()}
+function infoOff(){IK.hide();if(mineP&&host&&V&&V.paused)host.T.pause(false);mineP=false;infoLab()}
+const infoLab=()=>{const b=$('bInfo'),on=!!(V&&V.g&&V.g.phase!=='end');b.hidden=!on;if(on)b.innerHTML=IK.on()?'Weiter':IK.label(false).replace('Pause + ',alone()?'Pause + ':'');else if(IK.on())infoOff()};
 /* ---------- new view ---------- */
 function got(v){const o=V,g=v.g;V=v;dl=g&&g.left!=null?Date.now()+g.left:0;
-  if(!g||!o||!o.g||o.g.no!==g.no){sel=wild=null;logN=0;lastN=0;seen.clear();$('hand').innerHTML=''}
+  if(!g||!o||!o.g||o.g.no!==g.no){sel=wild=null;logN=0;lastN=0;words=[];seen.clear();$('hand').innerHTML=''}
   if(g&&g.phase==='end'&&o&&o.g&&o.g.no===g.no&&o.g.phase!=='end'&&g.end&&window.GWRang)GWRang.game('ka',g.end.mine.filter(m=>m.ok).length*10+(g.end.win===v.me?30:0));
   if(g){const my=g.turn&&g.turn===v.me;
     if(my&&lastTurn!==g.no+g.turn+g.log.length&&(!o||!o.g||o.g.turn!==v.me))SFX.turn();
     if(!my||g.phase!=='turn')wild=null;
     const nw=g.log.filter(l=>l.n>logN);if(logN)nw.forEach(l=>{if(l.t==='play'||l.t==='pair')SFX.play();if(l.t==='last')SFX.last();if(l.t==='win')SFX.win()});if(g.log.length)logN=g.log[g.log.length-1].n;
-    if(g.last&&g.last.n!==lastN){if(lastN){if(g.last.p===v.me&&g.last.ok!==null)SFX[g.last.ok?'good':'bad']();say(g.last.w.en)}lastN=g.last.n}}
-  document.title=(g&&g.turn&&g.turn===v.me?'● Du bist dran! ':'')+'IT-Karten';draw()}
+    if(g.last&&g.last.n!==lastN){words=[g.last.w,...words.filter(w=>w.en!==g.last.w.en)].slice(0,6);if(lastN){if(g.last.p===v.me&&g.last.ok!==null)SFX[g.last.ok?'good':'bad']();say(g.last.w.en)}lastN=g.last.n}}
+  document.title=(g&&g.turn&&g.turn===v.me?'● Du bist dran! ':'')+'IT-Karten';draw();infoLab()}
 /* ---------- drawing ---------- */
 const net1=()=>online?'<span class="on">verbunden</span>':isHost()?'<span class="off">Verbindung wird aufgebaut … Spiele gegen den Computer gehen schon.</span>':'<span class="off">Verbindung wird gesucht …</span>';
 const link=()=>location.origin+location.pathname+'?tisch='+code;
@@ -181,6 +188,7 @@ addEventListener('keydown',e=>{if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagN
   if((e.target.closest&&e.target.closest('button,a,summary'))&&/^(enter| )$/.test(k))return;
   if(k==='z'&&mine&&g.phase==='turn')act({a:'draw'});else if(k==='l')act({a:'last'});else if(k==='v')DO.hide();
   else if((k==='arrowleft'||k==='arrowright')&&g.hand.length){e.preventDefault();const l=[...$('hand').children],i=l.indexOf(document.activeElement);l[i<0?0:(i+(k==='arrowright'?1:-1)+l.length)%l.length].focus()}});
+$('bInfo').onclick=()=>{info();if(!IK.on())$('bInfo').blur()};IK.space(()=>!!(V&&V.g&&V.g.phase!=='end')&&$('dlg').hidden,info,()=>$('table'));
 /* ---------- host: settings and start ---------- */
 async function startRound(){const T=host.T;if(!T.words.length&&!await applyWords())return;if(!T.start())toast('Es fehlen Mitspieler oder das Thema hat zu wenige Begriffe.')}
 $('bGo').onclick=startRound;$('bBot').onclick=()=>{if(!host.T.addBot())toast('Der Tisch ist voll.')};

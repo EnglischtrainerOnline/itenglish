@@ -285,7 +285,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 <section id="game" class="idle">
 <header><h1>IT-Basketball</h1><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}#game:not(.idle) p.gw-upd{display:none}header p.gw-upd{font-size:13px;padding:4px 12px}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p>
  <div class="tools">
-  <button id="bPause" hidden>Pause</button>
+  <button id="bPause" class="ikB" hidden>Pause</button>
   <button id="bQuit" hidden>Neue Auswahl</button>
   <button id="bSnd" aria-pressed="false">Ton</button>
   <button id="bSay" aria-pressed="false">Aussprache</button>
@@ -335,7 +335,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
  <div class="two">
   <div><h2>Spielregeln</h2><ul class="rules">
    <li>Maus oder Smartphone: Halte einen Korb oder eine Antwort gedrückt. Der Ring um den Ball füllt sich. Lass bei Grün los.</li>
-   <li>Tastatur: A bis D (oder 1 bis 4) halten und loslassen. Oder mit den Pfeiltasten zielen und die Leertaste halten. Pause mit P.</li>
+   <li>Tastatur: A bis D (oder 1 bis 4) halten und loslassen. Oder mit den Pfeiltasten zielen und Pfeil hoch oder Enter halten. Pause mit der Leertaste oder P.</li>
    <li>Ein Treffer gibt 2 Punkte. Lässt du genau in der hellen Mitte los, ist es ein Swish mit 3 Punkten.</li>
    <li>Ab drei richtigen Körben in Folge hast du die Hot Hand: Der Ball leuchtet, die Punkte zählen doppelt und niemand kann ihn blocken.</li>
    <li>Steht eine Störung vor dem Korb, wird der Ball geblockt und du verlierst einen Ball. Warte, bis der Weg frei ist. Auch wenn die Wurfuhr abläuft, verlierst du einen Ball.</li>
@@ -352,6 +352,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 </div></section>
 
 <script src="../lesson-themes.js"></script>
+<script src="../tech-arcade/infokarte.js"></script>
 <script>
 const $=i=>document.getElementById(i), R=Math.random, ri=n=>R()*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -452,13 +453,14 @@ function cur0(){ // free throw: no question, every hoop counts
 }
 function marks(){document.querySelectorAll('#ans li').forEach((l,i)=>l.classList.toggle('aim',mode==='play'&&!sofa&&i===aim&&!off[i]))}
 function hud(){$('hS').textContent=score;$('hL').textContent=level;$('hW').textContent=done+'/'+PER;$('hH').textContent=lives;$('hC').textContent=streak}
-function last(good,head,w){const l=$('last');l.hidden=false;l.innerHTML=`<span class="${good?'ok':'no'}">${esc(head)}</span> <strong><span lang="en">${esc(w.en)}</span> = ${esc(w.de)}</strong> <em lang="en">${esc(w.def)}${w.sen?'<br>Example: '+esc(w.sen.replace('{}',w.en)):''}</em><em><a href="${esc(duck(w.en))}" target="_blank" rel="noopener">Mehr Infos bei Duck.ai</a></em>`}
+let seen=[],peek=null;   /* gespielte Begriffe für „Pause + Info“ (../tech-arcade/infokarte.js); peek = Begriff, dessen Lösung in der Pause gezeigt wurde (halbe Punkte) */
+function last(good,head,w){seen=[w,...seen.filter(x=>x!==w)].slice(0,6);if(good)peek=null;const l=$('last');l.hidden=false;l.innerHTML=`<span class="${good?'ok':'no'}">${esc(head)}</span> <strong><span lang="en">${esc(w.en)}</span> = ${esc(w.de)}</strong> <em lang="en">${esc(w.def)}${w.sen?'<br>Example: '+esc(w.sen.replace('{}',w.en)):''}</em><em><a href="${esc(duck(w.en))}" target="_blank" rel="noopener">Mehr Infos bei Duck.ai</a></em>`}
 const duck=t=>'https://duck.ai/?q='+encodeURIComponent(`Erkläre den IT-Fachbegriff "${t}" kurz und verständlich auf dem Sprachniveau A2–B1. Gib die Erklärung zuerst auf Englisch (English) und danach auf Deutsch (Deutsch). Verwende einfache Sätze, bleibe fachlich korrekt und füge in jeder Sprache einen kurzen Beispielsatz hinzu.`);
 let pillT=0;
 function pill(t,s=0){$('pill').hidden=!t;$('pill').textContent=t||'';pillT=s}
 const say2=(t,c='#5fe3f3')=>flash={t,c,l:1.6};
-function btns(){const on=mode!=='idle';$('game').classList.toggle('idle',!on);$('setup').hidden=on;$('ask').hidden=!on;$('bQuit').hidden=!on;$('bX').hidden=!on;$('aX').hidden=on;$('bPause').hidden=!(mode==='play'||mode==='pause');$('bPause').textContent=mode==='pause'?'Weiter':'Pause';
-  $('game').classList.toggle('sofa',!!sofa);$('sf').hidden=!sofa;$('bQuit').textContent=sofa?'Sofa-Modus beenden':'Neue Auswahl';if(sofa){$('bPause').hidden=false;$('bPause').textContent=sofa.hold?'Weiter':'Pause'}else $('game').classList.remove('solved')}
+function btns(){const on=mode!=='idle';$('game').classList.toggle('idle',!on);$('setup').hidden=on;$('ask').hidden=!on;$('bQuit').hidden=!on;$('bX').hidden=!on;$('aX').hidden=on;$('bPause').hidden=!(mode==='play'||mode==='pause');$('bPause').innerHTML=IK.label(mode==='pause');
+  $('game').classList.toggle('sofa',!!sofa);$('sf').hidden=!sofa;$('bQuit').textContent=sofa?'Sofa-Modus beenden':'Neue Auswahl';if(sofa){$('bPause').hidden=false;$('bPause').innerHTML=IK.label(sofa.hold)}else $('game').classList.remove('solved')}
 
 async function start(words){
   sofa=null;D=DIFF[+store.diff]||DIFF[1];
@@ -474,7 +476,7 @@ async function start(words){
 }
 function clean(){shot=null;ch=-1;alarm=0;free=false;pops=[];rings=[];slow=1;gapT=0;keyHeld=null;ptr=null}
 function newLevel(){clean();done=0;freeUsed=false;if(sofa)PER=queue.length>11?8:Math.max(1,queue.length);mode='play';fit();spawnFoes();$('over').hidden=true;nextWord();hud();pill('');btns();marks();ribbon='Level '+level}
-function idle(){if(sofa){sofa=null;ok=[];bad=[];fillSets()}mode='idle';clean();pill('');$('over').hidden=true;$('last').hidden=true;btns();D=DIFF[1];off=[];fit();spawnFoes();level=1;score=0;lives=3;streak=0;done=0;ribbon='';demo=1.5;hud();if(BANK.length)info()}
+function idle(){IK.hide();seen=[];peek=null;if(sofa){sofa=null;ok=[];bad=[];fillSets()}mode='idle';clean();pill('');$('over').hidden=true;$('last').hidden=true;btns();D=DIFF[1];off=[];fit();spawnFoes();level=1;score=0;lives=3;streak=0;done=0;ribbon='';demo=1.5;hud();if(BANK.length)info()}
 
 /* ---------- shot ---------- */
 let demo=1.5;
@@ -537,7 +539,7 @@ function made(o){
   if(free){lives++;score+=base;pops.push({x:HX[o.i],y:RY+.4,z:RZ,t:'+1 Ball',l:1.5});say2('+1 BALL');cheer=1;tune([660,880,1100]);hud();return}
   const w=opts[o.i];
   if(w===cur){
-    const first=!bad.includes(cur)||ok.includes(cur),pts=base*(o.fire?2:1);
+    const first=!bad.includes(cur)||ok.includes(cur),pts=Math.max(1,Math.round(base*(o.fire?2:1)*(peek===cur?.5:1)));
     streak++;score+=pts;done++;if(!ok.includes(cur))ok.push(cur);
     if(first&&!sofa){store.hit[keyOf(cur)]=1;save()}
     alarm=0;cheer=sw?1.2:.9;o.good=true;
@@ -606,7 +608,8 @@ function levelUp(){mode='level';cheer=2;confetti();crowdSnd();tune([523,659,784,
 function gameOver(){mode='over';ch=-1;buzz();const rec=best();if(rec){confetti();cheer=1.5}
   over(`<h2>${rec?'Neuer Rekord!':'Abpfiff'}</h2><p>${score} Punkte, Level ${level}, ${ok.length} ${ok.length===1?'Wort':'Wörter'} richtig</p>${bad.length?'<h3>Diese Wörter noch einmal üben</h3>'+recap(bad,'no'):ok.length?recap(ok):''}<div class="row"><button class="go" data-a="again">Nochmal spielen</button>${bad.length?'<button data-a="bad">Nur diese Fehler üben</button>':''}<button data-a="menu">Neue Auswahl</button></div>`)}
 $('over').onclick=e=>{const a=e.target.dataset.a;if(a==='next'&&sofa)sofaNext();else if(a==='next'){level++;newLevel()}if(a==='again')start(focus);if(a==='bad')start([...bad]);if(a==='menu')idle();if(a==='go')pause()};
-function pause(){if(sofa){sofaHold();return}if(mode==='play'){ch=-1;mode='pause';over('<h2>Auszeit</h2><div class="row"><button class="go" data-a="go">Weiter spielen</button></div>')}else if(mode==='pause'){mode='play';$('over').hidden=true;btns();document.activeElement.blur()}}
+function info2(){const w=!sofa&&cur&&!opts.every(o=>o!==cur)&&seen[0]!==cur?cur:null;IK.show({in:$('over').parentNode,last:seen[0],old:seen.slice(1),ask:w?$('q').textContent:'',reveal:w?()=>{peek=w;if(!bad.includes(w))bad.push(w);return w}:null,go:pause})}
+function pause(){if(sofa){sofaHold();return}if(mode==='play'){ch=-1;mode='pause';btns();info2()}else if(mode==='pause'){mode='play';IK.hide();$('over').hidden=true;btns();document.activeElement.blur()}}
 
 /* ---------- Sofa-Modus: the game plays by itself, topic by topic, nothing is saved ---------- */
 const catsOf=id=>{const b=BANK.find(b=>b.id===id);return b?b.cats.map((c,i)=>c[1]?String(i):null).filter(x=>x!==null):[]};
@@ -636,7 +639,7 @@ function sofaSolved(){
   if($('q').className==='long')$('q').textContent=store.mode==='gap'?cur.sen.replace('{}',cur.en):cur.def;
   $('side').scrollTop=0;
 }
-function sofaHold(){sofa.hold=!sofa.hold;if(sofa.hold)pill('Pause');else pill('');btns();sofaBar();document.activeElement&&document.activeElement.blur()}
+function sofaHold(){sofa.hold=!sofa.hold;if(sofa.hold)pill('Pause');else pill('');btns();sofaBar();document.activeElement&&document.activeElement.blur();if(sofa.hold&&$('over').hidden)info2();else IK.hide()}
 function sofaBar(){
   const n=Math.max(0,Math.ceil(sofa.t)),x=mode==='level'?'Gleich geht es weiter':sofa.ph==='q'?`Überlege mit! Wurf in ${n} s`:sofa.ph==='go'?'Der Ball fliegt zur Lösung':`Nächste Aufgabe in ${n} s`;
   const tx=sofa.hold?'Pause':x;if($('sfN').textContent!==tx)$('sfN').textContent=tx;
@@ -669,6 +672,7 @@ async function sofaNext(){
   level++;me.busy=false;newLevel();
 }
 
+IK.space(()=>sofa||mode==='play'||mode==='pause',pause,()=>$('over').parentNode);
 /* ---------- input: hold = the ring fills, release = shot ---------- */
 let keyHeld=null,ptr=null;
 const KEYS={KeyA:0,KeyB:1,KeyC:2,KeyD:3,Digit1:0,Digit2:1,Digit3:2,Digit4:3,Numpad1:0,Numpad2:1,Numpad3:2,Numpad4:3};
@@ -677,10 +681,10 @@ addEventListener('keydown',e=>{
   if(sofa&&e.key==='Escape'&&!document.querySelector('.gnav details[open],.gnav .submenu:not([hidden])')){idle();return}
   if(mode==='idle'||/SELECT|TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.code==='KeyP'){if(!e.repeat){e.preventDefault();pause()}return}
-  if(sofa){if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)pause()}return}
+  if(sofa)return;
   if(mode!=='play'||e.target.closest&&e.target.closest('a,summary,.gnav')||e.target.tagName==='BUTTON')return;
   if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();if(ch<0)moveAim(e.code==='ArrowLeft'?-1:1);return}
-  if(e.code==='Space'||e.code==='ArrowUp'||e.code in KEYS){e.preventDefault();if(e.repeat||ch>=0)return;keyHeld=e.code;charge(e.code in KEYS?KEYS[e.code]:aim)}
+  if(e.code==='Enter'||e.code==='ArrowUp'||e.code in KEYS){e.preventDefault();if(e.repeat||ch>=0)return;keyHeld=e.code;charge(e.code in KEYS?KEYS[e.code]:aim)}
 });
 addEventListener('keyup',e=>{if(e.code===keyHeld){keyHeld=null;release()}});
 const near=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*CW/r.width;let b=0;for(let i=1;i<4;i++)if(Math.abs(pr(HX[i],RY,RZ)[0]-x)<Math.abs(pr(HX[b],RY,RZ)[0]-x))b=i;return b};

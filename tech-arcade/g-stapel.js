@@ -29,7 +29,7 @@ function kind(g){const k=cfg().k,s=g.s;if(store.set==='own'||k==='lf')return'lf'
 /* ---------- the game ---------- */
 const D={id:'stapel',n:'Stapelspeicher',cat:'Rätsel',clear:true,manual:true,free:true,hold:true,chips:true,pre:1,pad:['left','right','up','down','fire'],fire:'⤓',
  d:'Staple fallende Hardware-Blöcke, fülle Reihen und halte den Speicher mit richtigen Antworten sauber.',
- h:'Pfeiltasten links und rechts: schieben. Hoch: drehen. Runter: schneller. Leertaste: fallen lassen. Volle Reihen verschwinden. Nach jedem dritten Block kommt eine Frage, dabei steht das Spiel still (Tasten 1 bis 4). Drei richtige Antworten laden „Defrag“ (Taste E): Alle Lücken werden geschlossen. Smartphone: tippen dreht, wischen schiebt.',
+ h:'Pfeiltasten links und rechts: schieben. Hoch: drehen. Runter: schneller. Enter: fallen lassen. Volle Reihen verschwinden. Nach jedem dritten Block kommt eine Frage, dabei steht das Spiel still (Tasten 1 bis 4). Drei richtige Antworten laden „Defrag“ (Taste E): Alle Lücken werden geschlossen. Smartphone: tippen dreht, wischen schiebt.',
  init(g){const s=g.s={b:Array.from({length:RO},()=>Array(CO).fill(0)),p:null,nx:[],ph:'go',pt:.5,cnt:2,en:0,bk:BACKUPS,rows:0,lv:0,cl:[],bags:{},mix:[],ban:null,bub:null,ft:0,das:0,lt:0,fl:[],qt:0,first:g.demo};
   g.quiet=true;const a0=g.answer,n0=g.next;
   g.answer=(i,p)=>{if(s.ph!=='q'||s.qt<.25||!g.opts[i])return;a0(i,p);g.toasts=[];if(g.res&&!g.demo)g.lock=g.res.good?.9:2.8};

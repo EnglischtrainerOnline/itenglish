@@ -108,7 +108,7 @@ function cowboy(m,an,t,o){const b=Math.sin(t*2.6+m.at*30)*1.1,k=o.kick||0,diz=o.
 /* ---------- the game ---------- */
 const D={id:'cowboys',clear:true,n:'Asteroiden-Cowboys',cat:'Action',manual:true,free:true,hold:true,after(){},pre:200,
  d:'Verteidige die Erde mit deiner Cowboy-Crew gegen den Asteroidenregen.',
- h:'Zielen: Maus, Finger oder Pfeiltasten. Schießen: gedrückt halten (oder Leertaste). Kommt eine Frage, dann triff den Asteroiden mit der richtigen Antwort. Tasten 1 bis 4 zielen direkt auf A bis D. Ist der Stern voll: YEEHA mit E oder antippen.',
+ h:'Zielen: Maus, Finger oder Pfeiltasten. Schießen: gedrückt halten (oder Enter). Kommt eine Frage, dann triff den Asteroiden mit der richtigen Antwort. Tasten 1 bis 4 zielen direkt auf A bis D. Ist der Stern voll: YEEHA mit E oder antippen.',
  init(g){const Rr=Math.max(640,g.W*1.3),top=g.H-112;g.s={R:Rr,cx:g.W/2,cy:top+Rr,top,pitch:g.W*1.3/Rr,rot:0,rot0:0,wave:0,ph:'ride',pt:0,hp:100,hpv:100,rk:[],L:[],bl:[],fx:[],fl:[],hole:[],crate:[],cows:[],ufo:null,boss:null,ax:g.W/2,ay:g.H*.35,cd:0,turn:0,men:[],pow:null,pw:0,star:0,combo:0,ct:0,sp:0,run:null,joy:0,bub:null,bt:3,lt:0,kills:0,saved:0,shot:0,ban:null,slow:0,near:null,big:g.W>700?1.08:.92}},
  begin(g){const s=g.s;s.lt=g.t;if(!g.demo){panel(g);cv.style.cursor='crosshair';g.ptr.on=false}wave(g,1)},
  end(g){cv.style.cursor='';const p=$('cowP');p&&p.remove()},

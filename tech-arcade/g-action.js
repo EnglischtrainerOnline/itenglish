@@ -1,5 +1,5 @@
 /* Action */
-game({id:'weltraum',n:'Weltraum-Abwehr',cat:'Action',d:'Schieße das richtige Ufo ab.',h:'Bewege dein Schiff mit den Pfeiltasten, der Maus oder dem Finger. Feuern: Leertaste oder tippen. Weiche den Strahlen aus.',pad:['left','right','fire'],
+game({id:'weltraum',n:'Weltraum-Abwehr',cat:'Action',d:'Schieße das richtige Ufo ab.',h:'Bewege dein Schiff mit den Pfeiltasten, der Maus oder dem Finger. Feuern: Pfeil hoch, Enter oder tippen. Weiche den Strahlen aus.',pad:['left','right','fire'],
  init(g){g.s={x:g.W/2}},ask(g){Object.assign(g.s,{e:shuf([0,1,2,3]).map((i,k)=>({i,k})),sh:[],bo:[],y:80,p:rf(0,6),cd:0,bt:2.5})},
  fire(g){if(g.s.cd<=0){g.s.sh.push({x:g.s.x,y:g.H-70});g.s.cd=.32;beep(900,.06,'square',.03)}},press(g,k){k==='fire'&&this.fire(g)},tap(g){this.fire(g)},
  ex(g,e){return g.W*(e.k+.5)/4+Math.sin(g.s.p)*g.W*.09},ey(g,e){return g.s.y+Math.sin(g.s.p*2+e.k)*14},
@@ -34,7 +34,7 @@ game({id:'sprung',n:'Server-Sprung',cat:'Action',d:'Hüpfe hinauf auf die richti
   box(0,H-40,W,40,'#0c2340');box(0,H-40,W,6,'#5fe3f3');for(const p of s.p){const x=p.cx||p.x;box(x-p.w/2,p.y,p.w,16,'#0c2340',6);box(x-p.w/2,p.y,p.w,6,'#e9fbff',3)}
   s.f.forEach((i,k)=>{const x=W*(k+.5)/4;box(x-W*.09,H-368,W*.18,26,'#0c2340',8);box(x-W*.09,H-368,W*.18,8,COL[i],4);badge(g,x,H-324,20,i)});bit(s.x,s.y-22,1,(g.keys.right?1:0)-(g.keys.left?1:0))}});
 
-game({id:'drohne',n:'Drohnenflug',cat:'Action',d:'Fliege durch das richtige Tor.',h:'Gedrückt halten (Leertaste, Maus oder Finger): Die Drohne steigt. Loslassen: Sie sinkt. Fliege durch das Tor mit der richtigen Antwort und berühre keine Wände.',pad:['fire'],fire:'Steigen',
+game({id:'drohne',n:'Drohnenflug',cat:'Action',d:'Fliege durch das richtige Tor.',h:'Gedrückt halten (Pfeil hoch, Enter, Maus oder Finger): Die Drohne steigt. Loslassen: Sie sinkt. Fliege durch das Tor mit der richtigen Antwort und berühre keine Wände.',pad:['fire'],fire:'Steigen',
  init(g){g.s={y:g.H/2,v:0}},ask(g,same){const s=g.s;if(same)s.y=g.H/2;s.v=0;s.x=g.W*1.5;s.f=shuf([0,1,2,3]);s.b={x:g.W*.95,y:rf(120,g.H-120),a:rf(0,6)}},
  step(g,dt){const s=g.s,px=g.W*.2;if(g.lock){s.x-=170*dt;return}const up=g.keys.fire||g.keys.up||g.ptr.down;s.v=clamp(s.v+(up?-760:620)*dt,-260,300);s.y=clamp(s.y+s.v*dt,16,g.H-16);if(s.y<=16||s.y>=g.H-16)s.v=0;
   s.x-=185*dt;s.b.x-=240*dt;const by=s.b.y+Math.sin(g.t*2+s.b.a)*50;if(dist(px,s.y,s.b.x,by)<34)return g.hurt('Vogel!');
@@ -64,7 +64,7 @@ game({id:'kreuzung',n:'Daten-Kreuzung',cat:'Action',d:'Bring Bit durch den Verke
   for(const l of s.l)for(const x of this.cars(g,l)){const y=(l.y+.5)*h,d=Math.sign(l.v);box(x-42,y-18,84,40,'#0005',10);box(x-42,y-22,84,40,l.c,10);box(x+(d>0?6:-26),y-17,20,30,'#12303c',5);box(x+(d>0?36:-42),y-18,6,9,'#fff6c2');box(x+(d>0?36:-42),y+5,6,9,'#fff6c2')}
   bit((s.x+.5)*s.cw,(s.y+.5)*h+4,1.1)}});
 
-game({id:'lampe',n:'Taschenlampe',cat:'Action',d:'Finde die richtige Antwort im dunklen Serverraum.',h:'Der Strom ist weg. Bewege das Licht mit der Maus, dem Finger oder den Pfeiltasten. Klicke auf die richtige Antwort oder drücke die Leertaste, wenn das Licht darauf steht. Auf dem Smartphone: ziehen und auf der Antwort loslassen.',
+game({id:'lampe',n:'Taschenlampe',cat:'Action',d:'Finde die richtige Antwort im dunklen Serverraum.',h:'Der Strom ist weg. Bewege das Licht mit der Maus, dem Finger oder den Pfeiltasten. Klicke auf die richtige Antwort oder drücke Enter, wenn das Licht darauf steht. Auf dem Smartphone: ziehen und auf der Antwort loslassen.',
  init(g){g.s={x:g.W/2,y:g.H/2}},ask(g){const f=shuf([0,1,2,3]);g.s.f=f.map((i,k)=>({i,x:g.W*(k%2?.74:.26)+rf(-1,1)*g.W*.07,y:g.H*(k>1?.76:.26)+rf(-1,1)*g.H*.1,r:rf(-.14,.14)}));g.s.t0=g.t},
  pick(g){const s=g.s,f=s.f.find(f=>Math.abs(f.x-s.x)<100&&Math.abs(f.y-s.y)<48);if(f)g.answer(f.i,100+Math.max(0,60-(g.t-s.t0)*5|0))},
  press(g,k){k==='fire'&&this.pick(g)},up(g,x,y){g.s.x=x;g.s.y=y;this.pick(g)},step(g,dt){const s=g.s;s.x=slide(g,s.x,900,dt,0);s.y=slideY(g,s.y,900,dt,0,g.H)},
