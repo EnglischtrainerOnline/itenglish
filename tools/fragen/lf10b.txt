@@ -1,0 +1,325 @@
+# Fragen zu den Lernzielen von LF10B. Format: siehe lf1.txt. Gebaut mit: python3 tools/build_fragen.py
+@lf10b.0~0
+P 1.10 1.42 6.2 6.47 1.15 1.40 6.19 6.0 1.0 6.27 6.41 15.2 1.4 1.8
+N The staff need shared folders for their documents. Which service do you install?|a file service|a mail relay service|a time service|a DHCP relay|Shared folders belong to a file server.
+N What do you clarify before you choose a server service?|who needs it and what for|who has the newest laptop|which logo the vendor uses|how old the server room is|The requirement comes first.
+N You have installed a web server, but nobody can reach it from other PCs. What do you check first?|the firewall rule for the port|the color depth of the monitor|the size of the paging file|the license of the browser|The local firewall often blocks new services.
+N After an update, the service does not start. Where do you look?|in the log files|in the recycle bin|in the print queue|in the address book|The log often shows the reason.
+N Which order is right?|plan, install, configure, test|install, test, plan, configure|configure, plan, test, install|test, install, configure, plan|A test comes at the end.
+N Two services want to use port 80 on one server. What happens?|The second one cannot start.|Both of them become faster.|The port is split in half.|The first one is uninstalled.|A port can be used by only one service per address.
+A Beschreib, wie du einen Webserver auswählst, installierst und testest.|First, I ask what the website needs. We use Linux, so I choose nginx. I install it with the package manager and copy the website to the server. Then I open port 443 in the firewall. Finally, I test the page from a different PC and check the log.
+@lf10b.0~1
+P 14.37 14.9 10.12 10.3 13.21 13.49 14.10 14.38 10.42 13.23 13.24 13.26 14.14 14.23
+N Ten new employees start in the sales team. How do they get their rights?|They become members of the group "Sales".|Each file gets ten new entries.|They all use the account of their boss.|They receive the administrator password.|Rights are given to the group.
+N A virtual machine needs more memory. What do you do?|assign more RAM in the hypervisor|buy a second monitor for the host|install the guest system twice|delete the snapshot folder by hand|The host must have enough free memory.
+N A user can read a file but cannot save changes. Which right is missing?|write|read|list|execute|Read alone does not allow changes.
+N An employee leaves the company on Friday. What do you do with the account?|disable it on the last day|delete all the data at once|give it to the next trainee|leave it active for a year|You can delete it later, after a check.
+N A host has 64 GB of RAM. Five VMs each need 16 GB. What is the problem?|The memory is not enough.|The VMs are too small.|The host has too much RAM.|The disk is too slow.|5 × 16 = 80 GB.
+N Why do you give each VM only the resources it needs?|The host has to share them.|The license counts the disks.|The VM gets a shorter name.|The network needs less power.|Too much for one VM means too little for the others.
+A Ein Team bekommt einen neuen virtuellen Server. Erkläre, wie du Benutzer, Rechte und Ressourcen einrichtest.|I create a virtual machine with two CPU cores and 8 gigabytes of RAM. Then I create a group for the team and add the users. The group gets write access to the project folder. Nobody gets administrator rights. After one month, I check if the resources are enough.
+@lf10b.0~2
+P 20.18 25.43 25.48 20.22 22.32 25.0 25.12 25.16 25.38 20.0 20.13 20.25 22.13 20.8
+N You clean up the same folder by hand every Friday. What is better?|a script with a schedule|a reminder on the wall|a second person who checks|a larger hard drive|Recurring tasks are good for automation.
+N A script runs every night, but nobody checks the result. What can happen?|An error stays unnoticed for weeks.|The script becomes slower each night.|The schedule changes by itself.|The log file repairs the error.|Send an alert if the job fails.
+N Which value should trigger an alert on a file server?|95 percent of the disk is used|two users are logged in|the server has been on for a day|the time is correct|A full disk stops the work.
+N What should a script do at the end?|write the result into a log|shut down the server|delete its own source file|send all passwords by e-mail|Then you can check what happened.
+N The CPU load has been at 98 percent since 6 a.m. What do you look for first?|the process that uses the most CPU|the user who has been logged in longest|the oldest file on the disk|the last reboot of the switch|Task Manager or top shows it.
+N Which task should you not automate without a check?|deleting old user accounts|collecting the disk usage|copying the log files|sending a daily report|A mistake here is hard to correct.
+A Erkläre, wie du das Aufräumen alter Logdateien automatisierst und überwachst.|I write a script that deletes log files older than 30 days. First, I test it with a dry run. Then the Task Scheduler starts it every night at two o'clock. The script writes the number of deleted files into a report. If it fails, the monitoring system sends me an alert.
+@lf10b.0~3
+P 1.3 1.38 1.48 9.46 1.46 3.48 1.41 1.11 5.0 1.40 9.1 5.11 3.34 3.36
+N How do you explain a file server to a customer?|It is a central place for your documents.|It is a program that writes your documents.|It is a cable between two offices.|It is a folder on each laptop.|Use words from daily work.
+N Which sentence compares two storage systems?|A SAN is faster but also more expensive.|A SAN was installed in this building last year.|The NAS is in the second rack.|The NAS has a web interface.|"Faster" and "more expensive" compare.
+N Which sentence describes virtualization?|One physical server runs several virtual ones.|Several users share one keyboard.|One program is installed on many different PCs.|Each server has two power supplies.|The hardware is shared.
+N Which sentence describes a directory service?|It stores all users and groups in one place.|It shows visitors the way to the server room.|It lists the files in a folder.|It sorts e-mails by date.|For example, Active Directory.
+N You say: "The server is down." What does it mean?|The server is not working.|The server is in the basement.|The server has become cheaper.|The server is being installed.|"Down" means out of service.
+N Which question checks if a manager has understood you?|Is it clear why we need the second server?|Do you know what a hypervisor is, at all?|Have you ever seen a server room?|Can I go back to my desk now?|It is friendly and about the point that matters.
+A Beschreib einer Kundin ihre Serverumgebung: zwei Hosts, ein NAS, Active Directory.|You have two physical servers. Together, they run six virtual servers. If one of them fails, the other one takes over. Your files are stored on a NAS. All user accounts are in Active Directory, so each employee can log in on any PC.
+@lf10b.0~4
+P 19.41 20.3 20.23 20.49 20.1 20.43 20.47 25.1 24.0 24.6 24.7 24.8 24.10 24.20
+N How do you explain a script to a manager?|It does a routine task for us automatically.|It is a loop with a try-catch block.|It is a text that actors have to learn.|It is an .sh file with execute rights.|Talk about the purpose.
+N Your manager asks: "Why do we need a maintenance window?" What do you say?|The system will be offline for a short time.|The window in the server room is broken.|The team would like to work at night.|The updates are too large for the disk.|Users can plan for it.
+N Which sentence explains the benefit of automation?|It saves us five hours every week.|It was written in PowerShell 7.|It runs on the server in rack two.|It has about 200 lines of code.|A number convinces managers.
+N Which sentence explains the benefit of monitoring?|We see problems before our customers do.|We have a very large screen on the wall.|We collect many gigabytes of data.|We installed it two weeks ago.|It names the advantage.
+N A colleague asks: "Did the backup work?" Which answer is best?|Yes, it finished at 2:40 without errors.|I hope so, it usually works fine.|Nobody has complained about it so far.|The backup is an important topic.|Check the log and give a fact.
+N Which sentence announces an update politely?|Please save your work before 6 p.m. today.|Save your work, or it will be lost.|The update is coming, as you know.|We are not responsible for your files.|Say clearly what the users have to do.
+A Erkläre deinem Vorgesetzten, warum ihr Updates automatisieren und den Erfolg überwachen solltet.|At the moment, we install the updates by hand. It takes one day each month, and sometimes we forget a server. If we automate this, all servers get the updates in the same night. The monitoring shows us if something fails. We save time, and our systems are safer.
+@lf10b.0~5
+P 28.21 28.17 28.0 28.37 28.4 28.15 28.18 28.35 28.1 28.2 28.19 28.20 28.30 28.31
+N Who will read the operating documentation?|other administrators|the customers of the shop|the vendor's sales team|the web designers|Write it so that a colleague can work with it.
+N Which title is best for a document?|Restart the mail service on SRV-MAIL01|Some notes about mail and other things|Important information for everybody|Document 14 (new version)|It names the task and the system.
+N What do you hand over with a new server?|the documentation and the access data|the empty box, the invoice and the cable|only the IP address|a list of the unused ports|The new team must be able to run it.
+N Which sentence belongs in a handover?|One open point is the backup of the database.|The server room is quite cold in winter.|We were happy when the project was over.|The old server had a different color.|Open points must be named.
+N Your document describes version 1, but version 2 is installed. What do you do?|update the document|install version 1 again|write "old" on the server|delete the document|Documentation must be current.
+N Which information does not belong in the documentation?|the plain text password of the administrator|the exact version of the operating system|the name of the responsible person|the time of the daily backup|Use a password manager.
+A Übergib einer Kollegin einen neuen Dateiserver mit Dokumentation und offenen Punkten.|This is our new file server, SRV-FILE02. The documentation is in the wiki. It contains the IP address, the shares and the groups. The backup runs every night at one o'clock. One point is still open: The old server must be switched off next week. Do you have any questions?
+@lf10b.1~0
+P 1.20 1.1 1.2 1.36 1.37 1.48 1.18 1.21 1.25 1.26 1.22 1.10 1.3 1.13
+N Employees want to print on every floor. Which role helps you to manage the printers?|print server|DNS server|web server|time server|It manages printers and queues.
+N PCs get their IP addresses automatically. Which role does this?|DHCP server|DNS server|file server|mail server|DNS translates names.
+N Users log in with the same account on every PC. Which role checks the login?|domain controller|central print server|DHCP server|web server|It stores the accounts of the domain.
+N A company needs a database for its web shop and wants no license costs. What is a typical choice?|a Linux server with PostgreSQL|a Windows PC with a spreadsheet|a print server with two trays|a DHCP server with a long lease|Both are open source.
+N One small server is DNS, file, mail and web server. What is a disadvantage?|If it fails, everything fails.|It needs four IP networks.|It cannot be updated at all.|The users need four passwords.|Important roles should be separated.
+N Which role does this sentence describe? "It translates names into IP addresses."|DNS server|DHCP server|file server|proxy server|For example, www.example.com.
+A Nenne vier Serverrollen in einer Firma und erkläre jede kurz.|The domain controller checks the logins of the users. The DNS server translates names into IP addresses. The DHCP server gives each PC an address. The file server stores the shared folders. In our company, the web server runs on Linux, and the other roles run on Windows Server.
+@lf10b.1~1
+P 2.1 2.2 2.46 2.48 2.34 2.27 2.49 2.41 2.21 2.23 2.38 2.26 2.17 2.3
+N What do you ask before you plan a database server?|How many users and how much data?|Which wallpaper should it have?|How many letters has its name?|Who will switch it on each day?|You need numbers for the plan.
+N 50 users each need 20 GB. The data grows by 20 percent. How much space do you plan?|1,200 GB|1,000 GB|1,020 GB|2,000 GB|50 × 20 = 1,000, plus 20 percent.
+N Three VMs need 8 GB each, and the host itself needs 8 GB. How much RAM must the host have at least?|32 GB|24 GB|16 GB|8 GB|3 × 8 + 8 = 32
+N The server is at 95 percent CPU load at noon and 10 percent at night. What do you plan for?|the peak at noon|the average of the day|the load at night|the load on Sundays|Users must be able to work at the busiest time.
+N Why do you not buy a server that is ten times too big?|It costs more money and power.|It is too fast for the users.|It cannot run an operating system.|It needs a special network.|A reserve of 20 to 30 percent is usually enough.
+N The database is slow, the CPU is almost idle, and the disk is always busy. What do you improve?|the storage|the CPU|the monitor|the network name|The disk is the bottleneck. More RAM for the cache can also help.
+A Plane laut CPU, RAM und Speicher für einen Dateiserver mit 80 Benutzern.|There are 80 users, and each of them gets 25 gigabytes. That is 2 terabytes. The data will grow, so I plan 3 terabytes. A file server does not need much CPU, so four cores are enough. I choose 16 gigabytes of RAM and check the load after one month.
+@lf10b.1~2
+P 3.21 3.20 3.19 3.27 3.5 3.11 3.18 3.26 3.6 3.43 3.1 3.0 3.37 3.4
+N Three 4 TB disks are in RAID 5. How much space can you use?|8 TB|12 TB|4 TB|6 TB|One disk is used for parity.
+N Six 2 TB disks are in RAID 6. How much space can you use?|8 TB|12 TB|10 TB|6 TB|Two disks are used for parity.
+N A server has only two disks and must survive a disk failure. Which level fits?|RAID 1|RAID 0|RAID 5|RAID 6|RAID 5 needs three disks, and RAID 6 needs four.
+N Temporary video files need the highest speed, and a loss does not matter. Which level fits?|RAID 0|RAID 1|RAID 5|RAID 6|It has no redundancy.
+N A disk in RAID 5 fails. What do you do?|replace it soon and start the rebuild|do nothing until the next one fails|remove a second disk for a test|delete the array and go home|A second failure would destroy the data.
+N Which level can survive two failed disks of any position?|RAID 6|RAID 5|RAID 1 with two disks|RAID 0|RAID 10 survives two only if they are in different pairs.
+A Vergleiche RAID 1, 5, 6 und 10 und empfiehl eines für eine Datenbank.|RAID 1 mirrors two disks. It is simple, but you lose half of the space. RAID 5 needs three disks and survives one failure. RAID 6 survives two failures but writes more slowly. RAID 10 is fast and safe, but it needs four disks. For a database, I recommend RAID 10.
+@lf10b.2~0
+P 4.2 4.41 4.5 4.6 4.28 4.46 4.29 4.27 4.16 4.1 4.37 4.40 4.39 4.0
+N A design office wants to share photos with 12 people. What do you recommend?|a NAS|a SAN with Fibre Channel|a USB stick for each person|a second monitor|It is cheap and easy to manage.
+N Three virtualization hosts need fast shared storage for 60 VMs. What do you recommend?|a SAN|a NAS for home users|twelve external USB disks|a tape drive|All hosts can access the same block storage.
+N How does a NAS appear to the user?|as a network drive with folders|as a new local hard drive to format|as a second operating system|as a printer in the list|It works with files.
+N How does a volume from a SAN appear to the server?|like a local disk|like a website|like a shared printer|like a user account|The server formats it itself.
+N Which comparison fits?|NAS: a library; SAN: empty shelves for you|NAS: a short cable; SAN: a much longer cable|NAS: a user; SAN: a password|NAS: a printer; SAN: a scanner|The NAS manages the files, the SAN offers only space.
+N Which sentence is wrong?|A SAN replaces the daily backup.|A NAS can use the normal network.|A SAN is often used for databases.|A NAS can work with SMB and NFS.|Storage is never a replacement for a backup.
+A Erkläre einem Kunden den Unterschied zwischen NAS und SAN und nenne je einen Einsatz.|A NAS offers files over the normal network. It is good for shared folders in a small office. A SAN is a special fast network for storage. The servers see it like a local disk. It is used for databases and virtual machines. For your 15 employees, a NAS is enough.
+@lf10b.2~1
+P 5.7 5.41 5.16 5.46 5.1 5.17 5.18 5.19 5.2 5.5 5.6 5.20 5.26 5.32
+N Which comparison fits a hypervisor?|the manager of a house with many apartments|the owner of one single house|the postman who brings the letters to the houses|the architect of a bridge|It gives each tenant space and keeps them apart.
+N You have a server without an operating system and install Proxmox VE on it. What type of hypervisor is this?|type 1|type 2|type 3|no hypervisor|It runs directly on the hardware.
+N Which product comes from Microsoft?|Hyper-V|Proxmox VE|VMware ESXi|VirtualBox|It is a role in Windows Server.
+N Which product is open source and based on Debian Linux?|Proxmox VE|VMware ESXi|Hyper-V|Windows Admin Center|It uses KVM for virtual machines.
+N One VM crashes. What happens to the other VMs on the host?|They continue to run.|They crash as well.|They get its IP address.|They are deleted.|The hypervisor isolates them.
+N You want to test an update safely in a VM. What do you create first?|a snapshot|a second host|a new user group|a DNS zone|You can go back in a few seconds.
+A Erkläre einer Kollegin, was ein Hypervisor macht, und nenne drei Produkte.|A hypervisor is software that runs several virtual machines on one physical server. Each machine has its own operating system. The hypervisor shares the CPU, the memory and the storage. Well-known products are Proxmox VE, VMware ESXi and Microsoft Hyper-V. In our company, we use Proxmox.
+@lf10b.2~2
+P 6.15 6.42 6.11 6.25 6.20 6.40 6.47 6.21 6.22 6.35 6.12 6.13 6.18 6.31
+N Which order makes sense?|boot, partition, install, network, updates|updates, boot, network, partition, install|network, updates, install, boot, partition|install, boot, updates, partition, network|The updates need a working network.
+N Which hostname is best for the second web server in Vienna?|VIE-WEB02|server|test-new-final|lukas-pc|It shows the place, the role and the number.
+N Why does the server get no address from the normal DHCP range?|Its address must not change.|DHCP works only for printers.|Servers do not need a gateway.|The range is only for the night.|Clients must always find it.
+N What do you check about the time setting?|if the server uses a time server|if the clock is in the taskbar|if the date is in English|if the seconds are visible|Kerberos and the logs need the right time.
+N You have finished the installation. What do you do with the ISO file in the virtual drive?|disconnect it|print it out|rename it to "backup"|copy it to every user|Otherwise, the VM could start from it again.
+N What is the last step before the server goes live?|test the services and write the documentation|install the first updates and restart the server|choose the partition size|create the boot medium|Then the server can be handed over.
+A Nenne die Schritte einer Serverinstallation und die ersten Einstellungen.|First, I start the server from the installation medium. I choose the language, the edition and the partitions. After the installation, I set the hostname and a static IP address. Then I install all updates and turn on the firewall. Finally, I test everything and write the documentation.
+@lf10b.3~0
+P 7.42 7.3 7.37 7.48 7.21 7.0 7.45 7.36 7.6 7.9 7.31 7.4 7.27 7.46
+N Which comparison fits a baseline?|the standard recipe in a restaurant chain|the bill for one single meal at a restaurant|the tip for the waiter|the menu of a competitor|Every kitchen starts from the same recipe.
+N Two servers should be the same, but one of them has telnet turned on. What have you found?|configuration drift|a hardware failure|a backup error|a normal update|It differs from the baseline.
+N You changed a setting two weeks ago, and now a service fails. What helps you?|the change log|the invoice|the asset tag|the wallpaper|It shows what was changed and when.
+N What belongs in a change entry?|date, person, reason, old and new value|only the new value in red|the mood of the administrator on that day|a photo of the server|Then you can go back.
+N How do you set up 30 servers with the same baseline?|with a template or an automation tool|by hand, from memory, one by one|with 30 different manuals|by asking 30 colleagues|This avoids mistakes.
+N Which of these could be part of a baseline?|The host firewall is on.|The server is quite old.|Lukas likes this server.|The room has two doors.|It is a setting that you can check.
+A Erkläre, was eine Konfigurations-Baseline ist und warum du jede Änderung dokumentierst.|A baseline is our approved standard for new servers. For example, the firewall is on, and unused services are off. If I change something, I write down the date, the reason and the old value. If a problem appears later, we can see what was changed and go back.
+@lf10b.3~1
+P 8.13 8.20 8.48 8.41 8.40 8.17 8.0 8.7 8.46 8.37 8.38 8.18 8.21 8.35
+N A new PC starts in the network. What does it get from DHCP that it needs for names?|the address of the DNS server|the password of the user|the name of the next printer|the key for the Wi-Fi|Without it, names do not work.
+N Which sentence describes the difference?|DHCP gives addresses, DNS translates names.|DHCP translates names, DNS gives addresses.|DHCP is for Linux, DNS is for Windows.|DHCP is old, and DNS is its new version.|They work together.
+N A PC gets a new address from DHCP. Why should DNS be updated?|Its name would lead to the old address.|Its user would lose the old password.|The DHCP range would be deleted.|The printer would stop working.|Dynamic DNS can do this automatically.
+N ping 10.0.0.5 works, but ping srv-file does not. Which service has a problem?|DNS|DHCP|the web server|the switch|The connection works, but the name is not translated.
+N A PC has the address 169.254.33.7. Which service did not answer?|DHCP|DNS|Active Directory|the time server|Windows gave itself an address.
+N The DHCP server fails for one hour. What happens to most of the PCs?|They keep their address until the lease ends.|They all go offline at the same second.|They change their host names.|They delete their DNS settings.|New devices have a problem.
+A Beschreib, was DHCP und DNS tun, wenn ein neuer PC ins Netz kommt und einen Server sucht.|The new PC asks for an address. The DHCP server gives it an IP address, the gateway and the address of the DNS server. Now the user opens the server srv-file. The PC asks the DNS server for the address of this name. Then it can connect.
+@lf10b.3~2
+P 9.20 9.26 9.5 9.24 9.4 9.41 9.27 9.28 9.39 9.48 9.0 9.3 9.7 9.8
+N What does a domain controller do when you log in?|It checks your user name and password.|It writes all your documents for you.|It gives your PC more memory.|It prints your login on paper.|It compares them with the directory.
+N The only domain controller fails. What is a likely problem?|Users have problems when they log in.|All the PCs lose their hard drives.|The printers run out of paper.|The internet provider is informed.|That is why you need at least two.
+N What is an advantage of a domain with 200 PCs?|You manage all accounts in one place.|You do not need any passwords.|Each PC has its own rules.|The PCs work without electricity.|Central management saves time.
+N A user changes the password on one PC. Can she log in with it on other PCs in the domain?|Yes, the password is stored centrally.|No, she has to change it everywhere.|No, it works only on this PC.|Yes, but only after a week.|The domain controllers share the information.
+N Which of these is not stored in Active Directory?|the photos of a user's last trip|the groups of a user|the list of computers in the domain|the user names|It is a directory and not a file server.
+N Why must a domain controller be especially well protected?|It knows all the accounts of the company.|It is the most expensive computer in the rack.|It has the largest hard drive.|It is used by the reception.|Whoever controls it controls the domain.
+A Erkläre, welche Rolle Active Directory und ein Domänencontroller im Firmennetz spielen.|Active Directory stores all users, groups and computers of the company. A domain controller is the server that runs this service. When I log in, it checks my name and password. It also sends the company rules to my PC. We have two domain controllers, so the login still works if one of them fails.
+@lf10b.4~0
+P 10.4 10.25 10.11 10.2 10.37 10.10 10.14 10.1 10.8 10.7 10.48 10.33 10.9 10.0
+N Which comparison fits an organizational unit?|a folder for objects|a password for a team|a cable to a server|a type of printer|It helps you to structure the directory.
+N What is the difference between a group and an OU?|A group gets rights, and an OU gives structure.|A group is a folder, and an OU is a user.|A group is for PCs, and an OU is for printers.|There is none, they are two names for the same thing.|Group policies are linked to OUs.
+N Marketing gets five new people. What do you create?|five user accounts and add them to the group|one account that all five new people share|five groups with one member each|a new domain for marketing|Each person needs a personal account.
+N Which name is good for a group?|G_Accounting_Read|Group1|Peter's friends|New group (2)|It shows the department and the right.
+N The help desk should reset passwords only for the branch in Graz. What do you use?|an OU for Graz and a delegation|the domain administrator password|a second forest for each user|a shared account for the help desk|Rights can be delegated for one OU.
+N A user moves from sales to purchasing. What do you change?|her groups and maybe her OU|her computer's IP address|the name of the domain|the password of the sales team|Remove the old group.
+A Beschreib eine einfache Struktur im Verzeichnis für eine Firma mit zwei Standorten.|We have one OU for Vienna and one for Graz. In each of them, there are OUs for users and computers. Each employee has a personal account. The accounts are members of groups, for example G_Sales. The groups get the rights for the folders. So we can manage everything easily.
+@lf10b.4~1
+P 11.44 11.48 11.29 11.32 11.42 11.19 11.23 11.2 11.28 11.14 11.12 11.4 11.21 11.24
+N Which comparison fits LDAP?|looking up a name in a phone book|making a long call to a friend|buying a new phone|losing your phone|You ask the directory for information.
+N Which comparison fits Kerberos?|a ticket that you show at the entrance|a map of the whole city and its streets|a letter without a stamp|a key under the doormat|The ticket proves that you were checked before.
+N A web application wants to show the e-mail address of a colleague from the directory. What does it use?|LDAP|Kerberos|DHCP|SMTP|It searches the directory.
+N You log in once in the morning and open three servers without a new password. What makes this possible?|Kerberos tickets|DHCP leases|LDAP folders|DNS records|This is single sign-on.
+N The clock of a PC is 20 minutes wrong, and the login to servers fails. Why?|Kerberos tickets depend on the time.|LDAP works only in the morning.|The keyboard sends old letters.|The password changes again every hour.|Normally, five minutes is the limit.
+N What does the server get with Kerberos when you open a share?|a ticket, not your password|your password in clear text|a copy of your hard drive|your private e-mail address|The password is not sent to the server.
+A Erkläre einem Trainee LDAP und Kerberos mit je einem Vergleich.|LDAP is like asking a phone book. A program asks the directory for a user or a group and gets an answer. Kerberos is like a ticket for a festival. You show who you are once at the entrance and get a ticket. After that, you show only the ticket and not your password.
+@lf10b.4~2
+P 12.40 12.20 12.45 12.1 12.11 12.15 12.35 12.6 12.49 12.9 12.13 12.17 12.21 12.32
+N You want to work on a Windows server with its desktop. What do you use?|Remote Desktop (RDP)|an old Telnet session|an FTP client|a DHCP request|It shows the screen of the server.
+N You want to work on a Linux server with typed commands. What do you use?|SSH|RDP on port 80|a print dialog|a DNS query|The connection is encrypted.
+N Which account do you use for reading e-mails?|my normal user account|the domain administrator|the local administrator|the account of the backup|Admin accounts are only for admin tasks.
+N ssh admin@10.0.0.8 shows "Connection refused". What does it probably mean?|The SSH service is not running there.|The password has too few letters.|The user has no home directory.|The server is too fast.|The server answers, but nothing listens on the port.
+N How do you write a domain user in the login window?|FIRMA\anna or anna@firma.local|anna#firma/password|http://anna.firma|anna and the date of birth|Domain, backslash, user name or the e-mail form.
+N You connect to a server over the internet. What should you use first?|a VPN connection|an open RDP port|a public Wi-Fi without a password|a second browser|RDP should not be open to the internet.
+A Erkläre, wie du dich an der Domäne anmeldest und dich sicher mit zwei Servern verbindest.|I log in on my PC with my normal domain account. For the Windows server, I open Remote Desktop, enter the name of the server and use my separate admin account. For the Linux server, I use SSH with a key. If I work from home, I start the VPN first.
+@lf10b.5~0
+P 13.0 13.10 13.46 13.39 13.40 13.3 13.9 13.17 13.12 13.19 13.48 13.27 13.29 13.1
+N All PCs in the company should lock the screen after ten minutes. What do you use?|a Group Policy|a file permission|a DHCP reservation|a DNS alias|You set it once for all PCs.
+N Only accounting may open the folder "Invoices". What do you use?|permissions for the group "Accounting"|a Group Policy that hides the wallpaper|a hidden folder name|a sticker on the server|Permissions control the access.
+N You link a policy to the OU "Students". Who gets it?|the users and computers in this OU|every single person in the domain|only the administrators|the printers of the school|It depends on the place in the directory.
+N The new policy has no effect on a PC yet. What can you do?|run gpupdate /force on the PC|format the hard drive of the PC|create the user again|unplug the monitor|Policies are normally updated from time to time.
+N A user asks for full control "because it is easier". What do you do?|give only the rights the job needs|give full control for one week|give the administrator password|say yes, but do not write it down|This is least privilege.
+N Which rule is a typical Group Policy?|Passwords must have at least 12 characters.|Employees must be friendly to customers.|The server must have two power supplies.|Printers must stand near the window.|It is a technical setting.
+A Erkläre, wie Gruppenrichtlinien und Berechtigungen steuern, was Benutzer dürfen.|Group Policy sets rules for many users and computers. For example, the screen locks after ten minutes, and passwords need 12 characters. Permissions control the access to files. For example, only the group "Accounting" can open the invoices. Each user gets only the rights that the job needs.
+@lf10b.5~1
+P 14.46 14.19 14.11 14.35 14.44 14.36 14.0 14.29 14.30 14.3 14.5 14.7 14.8 14.22
+N The share says "Read", and NTFS says "Modify". What can the user do over the network?|only read|read and change|nothing at all|full control|The stricter one counts.
+N The share says "Full Control", and NTFS says "Read". What can the user do over the network?|only read|delete all files|change the permissions|nothing at all|The stricter one counts.
+N A user sits directly at the server and opens the local folder. Which permissions count?|only the NTFS permissions|only the share permissions|both of them|none|Share permissions work only over the network.
+N What does \\srv-file\projects mean?|the share "projects" on the server srv-file|the user "projects" in the domain srv-file|the website "projects" of srv-file|the printer "srv-file" in projects|This is a UNC path.
+N A user cannot open the share, but her colleague can. What do you check first?|the groups of the user|the network cable of the server|the free disk space|the version of the browser|The share works, so the rights may be missing.
+N On Linux, a file shows rw-r-----. What can members of the group do?|read|write|execute|delete the disk|The second block is for the group.
+A Erkläre, wie Freigabe- und NTFS-Berechtigungen zusammenwirken, mit einem Beispiel.|A share makes a folder available in the network. There are share permissions and NTFS permissions. Over the network, the stricter one counts. For example, the share allows changes, but NTFS allows only reading. Then the user can only read. We usually set the exact rights in NTFS.
+@lf10b.5~2
+P 15.39 15.17 15.45 15.16 15.49 15.20 15.35 15.1 15.34 15.21 15.22 15.29 15.0 15.9
+N Which comparison fits a reverse proxy?|a receptionist who sends visitors to the right office|a visitor who opens every single door in the building|a sign on a closed shop|a guard who follows one person|Visitors talk only to the receptionist.
+N One server with one public address hosts shop.example and blog.example. How is this possible?|with virtual hosts|with two monitors|with a longer password|with a second DHCP range|The web server looks at the name in the request.
+N The certificate is installed only on the reverse proxy. What does the proxy do?|It handles the encryption for the web servers.|It hides the website from all of the users.|It writes the HTML of the pages.|It gives the users a password.|This is TLS termination.
+N Users see "502 Bad Gateway". The proxy is running. What is a likely cause?|The web server behind it does not answer.|The user has typed the wrong password.|The page has too many pictures.|The browser has no history.|The proxy cannot reach the backend.
+N Which software can be a web server and a reverse proxy?|nginx|PostgreSQL|Outlook|Kerberos|Apache can do both, too.
+N Why do the internal web servers have no public address?|Attackers cannot reach them directly.|They work only on weekends.|Public addresses are much too long.|The users like it better.|Only the proxy is visible.
+A Erkläre einem Kunden, was ein Webserver und ein Reverse Proxy tun.|A web server stores your website and sends the pages to the browser. A reverse proxy stands in front of it. All visitors talk to the proxy, and it forwards the requests to the right web server. It also handles the encryption. So your web servers are not directly visible on the internet.
+@lf10b.6~0
+P 16.2 16.15 16.13 16.22 16.12 16.16 16.17 16.34 16.0 16.40 16.19 16.14 16.1 16.4
+N What does a container not have, but a virtual machine has?|its own kernel|its own files|its own processes|its own network address|Containers use the kernel of the host.
+N Which one usually starts in a second?|a container|a virtual machine|a physical server|a RAID rebuild|It does not start a complete operating system.
+N You need a Windows desktop and a Linux server on one host. What do you use?|two virtual machines|two containers from one image|one container with two names|a shared folder|They need different kernels.
+N Which comparison fits?|VM: a house; container: an apartment|VM: a chair; container: a table|VM: a key; container: a lock|VM: a book; container: a page number|Apartments share the walls and the water supply.
+N Why can you run more containers than VMs on the same host?|They need less memory and disk space.|They run only one after the other.|They have no programs inside.|They use the memory of the users.|They have no kernel of their own.
+N A host has a problem in its kernel. What can be affected?|all the containers on it|only the first container|only stopped containers|none of the containers|They all share this kernel.
+A Erkläre einer Kollegin den Unterschied zwischen Container und virtueller Maschine.|A virtual machine has its own complete operating system. It is well isolated, but it needs several gigabytes. A container has only the application and its libraries. It shares the kernel of the host. So it is small and starts in a second. For a small web app, a container is a good choice.
+@lf10b.6~1
+P 16.14 16.18 16.28 16.13 16.12 16.39 16.11 16.24 16.47 16.41 16.1 16.4 16.20 16.27
+N You typed docker ps, but your container is not in the list. What can be the reason?|It has stopped.|It is too large.|It has a name.|It runs in the background.|docker ps -a also shows stopped containers.
+N What does -d mean in docker run -d nginx?|run in the background|delete after the start|download only|show debug messages|d stands for "detached".
+N What does this command do? docker stop web|It stops the container "web".|It deletes the image "web".|It blocks the website for users.|It lists all web containers.|The container can be started again.
+N How do you start a stopped container again?|docker start web|docker image web|docker rm web|docker pull web|docker run would create a new container.
+N The container stops right after the start. Which command helps you to find the reason?|docker logs web|docker images|docker volume ls|docker login|You see the messages of the application.
+N Which order is right?|pull, run, ps, stop|stop, run, pull, ps|ps, stop, pull, run|run, stop, pull, ps|Get the image, start it, check it, stop it.
+A Erkläre laut, wie du einen nginx-Container startest, prüfst und stoppst.|First, I type "docker run -d -p 8080:80 --name web nginx". Docker downloads the image and starts the container in the background. With "docker ps", I check if it is running. I open port 8080 in the browser. With "docker stop web", I stop it again.
+@lf10b.6~2
+P 18.2 18.19 18.48 17.47 17.0 17.1 17.2 18.10 17.19 18.7 18.17 18.22 18.47 17.20
+N Which shell do you usually find on a Windows server?|PowerShell|Zsh|Bash only|Fish|It is part of Windows.
+N Which command shows the current folder in Bash?|pwd|cd|ls|rm|It means "print working directory".
+N What does this PowerShell command do? Get-Service|It lists the services.|It starts all services.|It installs a service.|It deletes a service.|"Get" reads information.
+N Which PowerShell command stops the service "Spooler"?|Stop-Service Spooler|Get-Service Spooler|Remove Spooler-Now|Service.Stop = Spooler|Verb, hyphen, noun.
+N What does this Bash command do? ls -l /var/log|It lists the files in /var/log with details.|It deletes the folder /var/log.|It shows only the last line of each log file.|It creates a link to /var/log.|The option -l means "long".
+N Why do administrators use a shell and not only windows and menus?|They can repeat and automate commands.|The shell needs no user rights.|Menus are never allowed on servers.|The shell corrects every mistake.|Commands can be saved in a script.
+A Erkläre, wozu PowerShell und Bash dienen, und nenne je einen einfachen Befehl.|A shell lets me control a server with typed commands. On Windows, I use PowerShell. For example, Get-Service shows all services. On Linux, I use Bash. For example, "ls -l" lists the files in a folder. I can put several commands into a script and run them automatically.
+@lf10b.7~0
+P 19.19 19.4 19.7 19.49 19.2 19.3 19.40 19.30 19.0 19.1 19.8 19.20 19.32 19.36
+N ./backup.sh /home/anna. What is /home/anna here?|a parameter|a loop|a condition|a comment|The script gets this value at the start.
+N The same script should work for ten folders. What do you use?|a parameter for the folder name|ten copies of the same script|a longer file name|a fixed path in the code|Then the script is flexible.
+N "For each server in the list: check the disk." What is this?|a loop|a variable|a parameter|an exit code|The step is repeated for each server.
+N "If the disk is more than 90 percent full, send an e-mail." What is this?|a condition|a loop|a comment|a function name|The script makes a decision.
+N name="srv01" is used in five lines of the script. What is the advantage of the variable?|You change the value in one place.|The script needs no parameters.|The server gets a new address.|The five lines are run only once.|It is also easier to read.
+N What does this pseudocode do? FOR each user IN list: IF user is inactive THEN disable user|It disables all inactive users.|It disables every user in the list.|It deletes the list of users.|It activates the inactive users.|The condition is checked for each user.
+A Erkläre Parameter, Variable, Bedingung und Schleife am Beispiel eines Skripts, das Festplatten prüft.|The script gets a list of servers as a parameter. A loop goes through the list. For each server, the script stores the free space in a variable. Then it checks a condition: If there is less than 10 percent, it sends an e-mail. If not, it goes on with the next server.
+@lf10b.7~1
+P 19.29 19.21 19.45 19.23 19.22 19.30 23.23 19.32 19.36 23.33 19.31 23.17 19.27 19.24
+N What does the exit code 0 mean?|The script was successful.|The script did not start.|The script had zero lines.|The script found one error.|Other numbers usually show an error.
+N A copy command fails, but the script goes on and deletes the original files. What was missing?|a check after the copy command|a faster network|a comment in the first line|a second delete command|Always check the result of important steps.
+N Where do you put a command that could fail in PowerShell?|in the try block|in the catch block|in a comment|in the file name|The catch block reacts to the error.
+N What belongs in the catch block?|the reaction to the error|the normal steps of the script|the parameters|the name of the author|For example, write a log entry.
+N Which error message is most useful?|Cannot open D:\data\users.csv: file not found|Error|Something went wrong, please try again later on|Code 1 in script|It names the file and the reason.
+N A script is started by a monitoring system. How does the system know that it failed?|from the exit code|from the file size|from the script's name|from the time of day|0 means OK, and other values mean an error.
+A Beschreib, wie dein Skript reagiert, wenn eine CSV-Datei fehlt.|The script tries to open the CSV file in a try block. If the file is missing, the catch block runs. It writes the time, the path and the error into the log. Then it sends an e-mail to the admin team. The script ends with the exit code 1, so the scheduler shows an error.
+@lf10b.7~2
+P 20.18 21.0 21.38 21.9 21.14 21.34 21.45 21.19 21.35 20.28 20.27 21.3 21.25 21.29
+N The HR department sends a list of 40 new trainees. What do you do?|import the CSV file with a script|type all 40 accounts by hand|create one account for all of them|ask each trainee to create an account|It is faster and has fewer mistakes.
+N Which columns does the CSV file need for new accounts?|first name, last name, department|height, age, favorite food and drink|IP address, port, protocol|invoice, price, tax|The script creates the user name from them.
+N Two people are called Anna Huber. What must the script do?|create a different user name|skip both of them|give both the same account|stop the whole server|For example: ahuber and ahuber2.
+N How does a script know the right group for a new user?|from the department in the list|from the user's age|from the length of the name|from the time of the import|For example: Sales goes to G_Sales.
+N What do you do before the script creates 40 real accounts?|test it with two test users|delete all the old accounts|turn off the log|tell the trainees their passwords|You see mistakes before they are multiplied.
+N Which of these tasks is recurring?|checking the free disk space every morning|choosing a new server model|planning the move to a much larger office|repairing a broken power supply|It is always the same and can be automated.
+A Erkläre, wie ein Skript 40 neue Benutzerkonten aus einer CSV-Datei anlegt.|The script reads the CSV file line by line. For each person, it creates a user name and checks if it already exists. Then it creates the account and adds it to the group of the department. It writes every step into a log. I test the script with two users first.
+@lf10b.8~0
+P 22.1 22.12 22.11 22.46 22.31 22.29 22.44 22.13 22.0 22.5 22.36 22.30 22.18 22.39
+N What does this cron line mean? 0 2 * * * /scripts/backup.sh|every day at 2:00|every two hours|on the second day of each month|every Tuesday at midnight|Minute 0, hour 2, every day.
+N What does this cron line mean? 30 7 * * 1 /scripts/report.sh|every Monday at 7:30|every day at 7:30|every hour at minute 30|on 30 July|The last field is the day of the week. 1 is Monday.
+N Which tool do you use on Windows for a job at 11 p.m.?|Task Scheduler|cron|Event Viewer|Disk Management|It starts programs and scripts at a set time.
+N The job works when you start it by hand but not in cron. What do you check first?|the paths and the rights|the size of the screen|the age of the server|the name of the company|cron uses a different environment and user.
+N Three large jobs start at 2:00, and the server becomes slow. What do you do?|start them at different times|start them all at noon|delete two of the large jobs|start them twice|Spread the load over the night.
+N How do you know if the job ran last night?|I look at the log.|I ask the first user.|I wait for the next night.|I count the files by hand.|The log shows the start, the end and the result.
+A Erkläre, wie du ein Backup-Skript auf Linux und auf Windows jede Nacht um 1 Uhr startest.|On Linux, I use cron. I open the table with "crontab -e" and write "0 1 * * *" and the path of the script. On Windows, I use Task Scheduler. I create a task, set the trigger to daily at 1 a.m. and choose the script. In the morning, I check the log.
+@lf10b.8~1
+P 23.41 23.0 23.46 23.1 23.2 23.30 23.14 23.38 23.21 23.18 23.49 23.36 23.32 23.40
+N Where do you run a new script for the first time?|on a test server|on the domain controller|on all servers at once|on the customer's PC|Mistakes do not hurt anybody there.
+N The dry run shows: "Would delete 12,000 files." You expected 120. What do you do?|check the condition in the script|start the script as soon as possible|turn off the dry run|buy more disk space|The dry run has saved you.
+N You correct the script. What comes next?|test it again|run it in production|delete the test server|close the ticket|A correction can cause new errors.
+N Which test case is important for a script that reads a file?|The file is empty.|The file has a nice name.|The file is on your desktop.|The file was created today.|Special cases show weak points.
+N PowerShell: what does -WhatIf do?|It shows what would happen.|It asks for the password.|It repeats the last command.|It makes the command faster.|Nothing is really changed.
+N Your colleague should check the script. What do you ask for?|a code review|a new keyboard|a restore test|a longer script|Four eyes see more than two.
+A Beschreib, wie du ein Skript testest, das alte Benutzerkonten löscht.|This script is dangerous, so I test it carefully. First, I run it on a test system with ten test accounts. Then I use a dry run on the real system. It only shows which accounts it would delete. A colleague checks the list. After that, I make a backup and run the script.
+@lf10b.8~2
+P 24.2 24.10 24.38 24.27 24.32 24.33 24.12 24.37 24.9 24.20 24.29 24.46 24.14 24.22
+N In which order do you install updates?|test servers, less important servers, critical servers|critical servers, test servers, all others|all servers in the same minute|only the servers with nice names|Problems appear first where they do little harm.
+N A critical security gap is already used by attackers. The next maintenance window is in three weeks. What do you do?|plan an emergency update|wait for the three weeks|turn off the monitoring|ask the attackers to wait|You still need a backup and an approval.
+N What do you do right before the update of a virtual server?|create a snapshot|delete the old logs|change the hostname|add a new user|Then you can go back quickly.
+N After the update, the web shop does not start. The window ends in 20 minutes. What do you do?|go back to the snapshot|install more updates|leave it for the morning|restart the monitor|The rollback plan is made for this case.
+N What do you check after the restart?|if all services are running|if the server is still warm|if the users have had lunch|if the snapshot is older|Also look at the logs.
+N Whom do you inform before the update?|the users of the system|the maker of the server|nobody, to avoid questions|the neighboring company|Say when and how long.
+A Plane laut die Updates für drei Server und erkläre die Kontrolle danach.|We install the updates on Saturday from 8 to 10 p.m. The users get an e-mail on Wednesday. First, I update the test server. Then I create a snapshot of each production server and install the updates. After the restart, I check the services and the logs. If something fails, I go back to the snapshot.
+@lf10b.9~0
+P 25.48 25.7 25.40 25.4 25.43 25.25 25.1 25.26 25.27 25.29 25.33 25.34 25.35 25.5
+N The monitoring shows that the disk grows by 2 GB per day. 20 GB are free. What do you know?|The disk will be full in about ten days.|The disk was already full ten days ago.|The disk has 40 GB in total.|The disk will never be full.|20 ÷ 2 = 10. You have time to act.
+N A server does not answer to the ping of the monitoring system. What should happen?|The admin on duty gets an alert.|The server is deleted from the list.|The users get a new server.|The alert waits until Monday.|Somebody must look at it.
+N Which log entry explains why a service stopped?|10:02 Out of memory, process mysqld killed|10:02 User anna logged in|10:02 Backup finished without any errors|10:02 Time synchronized|The time and the reason are clear.
+N The limit for a warning is 80 percent and for a critical alert 90 percent. The disk is at 84 percent. What do you get?|a warning|a critical alert|both|nothing|84 is between the two limits.
+N You ignore 50 false alarms per day. What is the danger?|You miss the real one.|The server becomes faster.|The logs are deleted.|The limits get lower.|Adjust the limits.
+N What do you compare to find out if a value is normal?|the values of the last weeks|the value of another company|the price of the server|the wishes of the users|This is the baseline.
+A Erkläre mit einem Beispiel, wie Monitoring, Logs und Alarme ein Problem früh zeigen.|Our monitoring system checks the memory of all servers. Yesterday, it sent a warning, because the mail server was at 85 percent. I looked at the logs and found a process that used more and more memory. I restarted the service before it crashed. The users did not notice anything.
+@lf10b.9~1
+P 26.47 26.25 26.1 26.38 26.26 26.7 26.19 26.0 26.8 26.22 26.42 26.49 26.6 26.27
+N What do you define in a backup job?|source, target, time and type|user, password, wallpaper|price, color and size|printer, tray and paper|For example: D:\data to the NAS at 1 a.m., incremental.
+N The job says "completed with warnings: 14 files skipped". What do you do?|find out which files and why|close the message|delete the 14 files|run the restore of all data|Open files are a typical reason.
+N The backup has been "green" for a year, but the restore fails. What was missing?|regular restore tests|a longer job name|a second green light|more users|Only a restore proves that the backup is good.
+N Which restore test is a good routine?|restore some files every month and compare them|restore everything over the live data every day|look at the backup disk once a year|ask the software if it is happy|Use a separate folder.
+N The backup is on the same server as the data. What is the problem?|Both are lost if the server fails.|The backup is too fast.|The data is stored twice for nothing.|The server has too many disks.|Store it in a different place.
+N What do you measure in a restore test?|how long it takes|how loud the disk is|how many users watch|how old the files are|Compare the time with the RTO.
+A Beschreib einen Backup-Job für einen Dateiserver und erkläre, warum du die Wiederherstellung testest.|The job starts every night at one o'clock. It copies the folder with the user data to the NAS. On Sunday, it makes a full backup, and on the other days an incremental one. Once a month, I restore ten files to a test folder and open them. Only then do I know that the backup really works.
+@lf10b.9~2
+P 27.30 27.5 27.27 27.2 27.0 27.46 27.4 27.1 27.41 27.21 27.22 27.18 27.28 27.37
+N Users say: "The intranet is slow." What do you do first?|measure the response time|buy a much faster server|delete the intranet|restart all the PCs|A number is better than a feeling.
+N CPU 20 %, memory 40 %, disk 100 %, network 5 %. What is the bottleneck?|the disk|the CPU|the memory|the network|The disk has no reserve.
+N The page is fast with 10 users and very slow with 100. Which test shows this?|a load test|a spelling test|a restore test|a login test|You increase the number of users.
+N You change three settings, and the service is faster. What do you not know?|which change has helped|if the service is faster|how many settings you changed|what the service is called|Change one thing at a time.
+N Before: 4.0 seconds. After: 1.0 second. How do you report this?|The response is four times as fast.|The response is one time faster.|The response is 4 percent faster.|The response is slower by 3 seconds.|4.0 ÷ 1.0 = 4
+N What do you test after the installation of a mail server?|sending and receiving a message|the color of the mailbox icon|the number of the rack|the length of the cable|Test the function that the users need.
+A Beschreib, wie du herausfindest, warum das Intranet langsam ist.|First, I measure the response time: four seconds. Then I look at the CPU, the memory, the disk and the network. The CPU has little to do, but the disk is at 100 percent. The log shows that a backup is running at the same time. I move the backup to the night and measure again. Now it takes one second.
+@lf10b.10~0
+P 28.0 28.4 28.2 28.45 28.49 28.7 28.27 28.48 28.23 28.43 28.11 28.1 28.35 28.6
+N The administrator is on vacation, and the mail server stops. What helps the deputy?|the runbook|the marketing plan|the vacation photos|the invoice of the server|It describes the steps for this problem.
+N What does the configuration documentation tell you?|how the system is set up|how the users feel|how much coffee is left|how the company was founded|For example, addresses, versions and services.
+N Which entry belongs in the operating documentation?|To restart the service, type "systemctl restart nginx".|The service was chosen by the management in early 2024.|nginx is pronounced "engine x" in English.|The logo of the service is green.|It is an instruction for daily work.
+N When was the document last checked? Why is this date important?|You can see if it is still current.|You can see who was born first.|The document is deleted on this day.|The server needs the date to start.|Old instructions can be dangerous.
+N Where should the runbook be, in case the file server fails?|also outside the file server|only on the file server itself|in the recycle bin|on the desktop of a user|You need it when the server is down.
+N Two administrators document in two different ways. What helps?|a common template|two different languages|a longer meeting each day|no documentation at all|Everybody finds the information in the same place.
+A Erkläre, warum Betriebsdokumentation wichtig ist und was sie enthält.|Good documentation helps the team when somebody is absent or when a problem appears at night. It contains the names and addresses of the servers, the services and the contacts. It also has instructions, for example how to restart the mail service. After each change, we update it on the same day.
+@lf10b.10~1
+P 29.3 29.1 29.35 29.0 29.11 29.49 29.21 29.18 29.12 29.2 29.39 29.19 29.8 29.48
+N How do you start your explanation?|Today, I will show you how to add a new printer.|So, you click here, and here, and then there.|This is so easy that I will be very quick.|You probably know all of this, do you not?|Name the goal first.
+N Which sentence gives one clear step?|Next, type the name of the server.|You have to do the name thing now.|Then there are some steps with names.|It should have a name at some point.|One action per sentence.
+N Which sentence tells the result of a step?|You should now see the message "Connected".|Now click on "Connect" two or three times.|Connect is a verb and also a button.|Before that, you must open the window.|The colleague can check if it worked.
+N Your colleague did not understand the step. What do you do?|explain it again with an example|say the same sentence much louder|do it yourself without a word|tell the boss about it|Use different words.
+N Which word tells your colleague that a step is dangerous?|careful|finally|easily|maybe|"Be careful: this deletes the data."
+N You use the word "snapshot", and your colleague looks confused. What do you say?|A snapshot saves the state of the machine.|A snapshot is a snapshot, look it up.|Everybody who works in IT knows this word.|Forget the word, it is not important.|Explain technical terms briefly.
+A Erkläre einem Kollegen Schritt für Schritt, wie er einen Windows-Dienst neu startet.|I will show you how to restart the print service. First, open the Services window. Then look for "Print Spooler" in the list. Right-click on it and choose "Restart". Be careful: All print jobs will stop for a moment. You should now see the status "Running". Is that clear so far?
+@lf10b.10~2
+P 31.1 31.43 31.15 31.45 31.39 31.2 30.23 31.0 31.9 31.17 30.48 31.29 31.27 31.47
+N Which comparison fits "desired state"?|a thermostat that is set to 21 degrees|a heater that you switch on by hand|a window that is always open|a thermometer without numbers|You say what you want, and the tool takes care of it.
+N Ansible finds that nginx is already installed. What does it do?|It changes nothing.|It installs it a second time.|It deletes the server.|It reports a serious error.|The desired state is already reached.
+N Somebody turned off the firewall on one of 50 servers. The tool runs again. What happens?|It turns the firewall on again.|It turns it off on all servers.|It removes this server.|It asks all 50 administrators.|It restores the desired state.
+N A table has 80 million rows, and a search takes a minute. What often helps?|an index on the searched column|a shorter and simpler table name|a new color for the header|a second password|The database does not have to read every row.
+N One database server is for writing, and two copies answer the read requests. What is this called?|replication|deduplication|encryption|migration|It spreads the load and improves the availability.
+N Why is a change to a very large production table risky?|It can block the table for a long time.|It makes the table smaller.|It is not allowed to do this on weekends.|It changes the name of the server.|Test it with a copy first.
+A Erkläre „Desired State“ mit Ansible und nenne zwei Maßnahmen für große Datenbanken.|With Ansible, I describe how the servers should look. For example: nginx is installed, and the firewall is on. Ansible checks 50 servers and changes only what is different. For large databases, we use indexes for a fast search. We also use replication, so two other servers can answer read requests.
