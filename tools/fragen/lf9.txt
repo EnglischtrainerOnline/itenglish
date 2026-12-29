@@ -1,0 +1,343 @@
+# Fragen zu den Lernzielen von LF9. Format: siehe lf1.txt. Gebaut mit: python3 tools/build_fragen.py
+@lf9.0~0
+P 7.45 4.29 1.4 1.35 1.42 1.43 4.44 2.1 2.9 2.44 4.28 4.34 4.35 4.36
+N Sales, guests and servers should not see each other's traffic. What do you plan?|one VLAN for each group|one cable for all groups|one password for all groups|one printer for each user|VLANs separate the traffic on the same switches.
+N An office has 60 devices now and will have 90 soon. Which subnet is large enough?|a /25 with 126 hosts|a /27 with 30 hosts|a /28 with 14 hosts|a /26 with 62 hosts|Plan for the number of devices in the future.
+N What do you ask before you draw the network plan?|How many users and devices will there be?|Which color should the cables have later?|How old is the building's front door now?|Who will write the invoice in the end?|The requirements come first.
+N Why do guests get their own network?|They must not reach the company's servers.|They always need a faster connection than staff.|They bring their own switches and routers with them.|They use a different kind of electricity.|This protects the internal data.
+N A plan says: "VLAN 10 = 192.168.10.0/24, VLAN 20 = 192.168.20.0/24". What is good about it?|The numbers are easy to remember.|The VLANs need no router any more.|The addresses can be used on the internet.|The subnets have no limit for devices.|A clear pattern helps with troubleshooting.
+N Which subnet mask belongs to /24?|255.255.255.0|255.255.0.0|255.0.0.0|255.255.255.128|24 bits are three full blocks of 255.
+A Plane laut ein Netz für ein Büro mit 40 Mitarbeitern, Gästen und zwei Servern.|I would create three VLANs: one for the staff, one for guests and one for the servers. Each VLAN gets its own /24 subnet. A router or a layer 3 switch connects them. The firewall blocks the guests, so they can only use the internet.
+@lf9.0~1
+P 18.3 18.23 18.28 18.2 18.32 18.44 18.49 17.2 17.3 17.34 17.37 17.38 17.39 17.41
+N How do you test if DNS works?|nslookup www.example.com|format c: www.example|shutdown /r www.example.com|ipconfig /release|The answer shows the IP address of the name.
+N How do you test if a PC gets an address from DHCP?|ipconfig /release, then ipconfig /renew|ipconfig /all, then turn off the monitor|ping localhost, then ping localhost again|nslookup, then delete the network card|The PC asks for a new address.
+N After the setup, all PCs have an address, but no website opens by name. What did you probably forget?|the DNS server in the DHCP options|the license for the internet browser|the name of the PC's owner|the second network cable|The clients do not know which DNS server to ask.
+N The DHCP range is 10.0.0.100 to 10.0.0.120. How many addresses are in it?|21|20|120|100|120 minus 100 is 20, plus the first address.
+N A second DHCP server is running in the network by mistake. What can happen?|Clients get wrong settings.|Clients get two network cards.|The switch loses its name.|The internet becomes free.|This is called a rogue DHCP server.
+N What do you do after the setup of a new service?|test it from a client PC|delete the installation guide|switch off the monitoring|change the server's color|The user's view is important.
+A Beschreib, wie du DHCP und DNS einrichtest und testest.|First, I create a DHCP scope with the address range, the gateway and the DNS server. Then I add the DNS records for our servers. To test it, I renew the address on a client with ipconfig. After that, I check a name with nslookup.
+@lf9.0~2
+P 25.42 3.2 36.18 36.34 36.39 3.19 36.28 3.8 3.9 3.28 25.0 25.1 25.2 25.6
+N The cheapest solution has no spare parts and no support. What do you tell the customer?|A failure could cost more than the money saved.|The price is always the only important point.|A network without support never has a failure.|Support is something for private customers only.|Look at the total cost and not only at the price.
+N Two power supplies in one server: Which goal does this support?|availability|confidentiality|low purchase cost|a simple design|One can fail, and the server keeps running.
+N When do you document a change?|at once|at the end of the year|when somebody asks for it|after the next failure|Later, you forget the details.
+N A small shop can live with one hour of downtime. Do you recommend a second data center?|No, it would be too expensive for this need.|Yes, every shop needs at least two of them.|Yes, because it makes the website prettier.|No, because data centers are not allowed for shops.|The solution must fit the requirement.
+N Which question is about security?|Who may access the switch settings?|How much power does the switch need?|How many ports are still free?|When does the warranty end?|Only administrators should have access.
+N What helps a colleague who must repair the network at night?|an up-to-date network diagram|a list of the best restaurants|the invoice for the first switch|a printed copy of the internet|He can see how the devices are connected.
+A Erkläre einem Kunden, warum du zwei Switches statt einem empfiehlst, und nenne die Kosten.|If we use only one switch, the whole office is offline when it fails. With two switches, half of the users can still work. The second switch costs about 400 euros. I think it is worth it, because one day without a network costs much more.
+@lf9.0~3
+P 3.0 3.1 3.48 2.45 1.0 1.15 1.28 2.21 2.32 3.16 1.1 1.2 1.3 1.6
+N Which sentence describes a requirement clearly?|The network must support 80 users at the same time.|The network should be big enough for everybody there.|The network must be good, fast and modern at all times.|The network will hopefully work on the first day.|You can test it.
+N Which sentence explains a design choice?|We use fiber because the distance is 300 meters.|We use fiber, and the cable is yellow or orange.|We used fiber in a project two years ago.|We might use fiber, or maybe we will not.|"Because" introduces the reason.
+N Copper Ethernet cable is normally limited to 100 meters. How do you say this to a customer?|The cable must not be longer than 100 meters.|The cable must be longer than 100 meters.|The cable costs more than 100 euros per meter.|The cable needs 100 meters of free space.|"Must not" means that it is not allowed.
+N What does "capacity" mean in a network plan?|how much the network can handle|how long the cables have been there|how many people have built it|how loud the devices are|For example, bandwidth and number of ports.
+N Which sentence compares two designs?|Design B is more secure, but it costs 20 percent more.|Design B was drawn by our colleague Eva last Thursday.|Design B is on the second page of the document.|Design B has a name that is easy to remember.|It shows an advantage and a disadvantage.
+N Your customer asks: "Do we need all these ports?" What do you answer?|We have added a reserve for new employees.|Ports are cheap, so please do not ask.|Nobody knows how many ports you need.|You can cut off the ports that you do not like.|A reserve of 20 to 30 percent is common.
+A Beschreib Anforderungen, Kapazität und eine Entwurfsentscheidung für ein kleines Büronetz.|The network must support 30 users, two printers and a file server. We need about 35 ports today, so I suggest a switch with 48 ports. We chose gigabit Ethernet because the users work with large files. The design leaves room for new employees.
+@lf9.0~4
+P 7.41 15.21 12.13 7.6 12.12 12.45 9.9 9.34 9.35 5.1 5.2 5.3 5.32 5.38
+N Three PCs with private addresses share one internet address. What makes this possible?|NAT|RAID|DNS|a patch panel|The router translates the addresses.
+N Which cloud model do you use when you write e-mails in a browser?|SaaS|IaaS|PaaS|a private data center|The provider runs the complete software.
+N How do you explain virtualization to a customer?|One real server runs several virtual servers.|One virtual user works at several real desks.|One server is copied on paper several times.|One program is sold to several companies.|This uses the hardware better.
+N Two VLANs must talk to each other. What do you need?|routing between them|a longer patch cable|the same password on both|a second printer server|VLANs are separate networks.
+N What is the wall outlet next to a desk connected to?|the patch panel|the power supply of the PC|the Wi-Fi password|the DNS zone|From there, a short cable goes to the switch.
+N Which sentence about the cloud is right?|You rent computing power over the internet.|You store your data in the weather system.|You never pay anything for the resources.|You must buy all the servers yourself first.|You pay for what you use.
+A Erkläre einem neuen Kollegen VLAN, NAT und Virtualisierung in je einem oder zwei Sätzen.|A VLAN separates devices into different networks on the same switch. NAT lets many private addresses share one public address. Virtualization means that one physical server runs several virtual machines. So we need less hardware.
+@lf9.0~5
+P 23.31 22.44 24.19 23.41 23.23 23.32 23.33 22.43 24.22 22.45 25.3 23.17 24.1 24.6
+N Which sentence about RAID is right?|RAID helps when a disk fails, but it is no backup.|RAID protects us from viruses and from user mistakes.|RAID stores the data in three different countries.|RAID makes a backup superfluous for small firms.|A deleted file is deleted on all disks.
+N The web shop is slow. Three servers are fine, and one is overloaded. What should you check?|the load balancer|the DNS name of the shop|the printer queue|the age of the servers|It should share the requests evenly.
+N Which service must work first, so that users can log in to the domain?|DNS and the directory service|the print service|the public website|the music streaming service|Clients find the domain controller with DNS.
+N How do you report a failure to your team lead?|The file server is down because a disk controller failed.|The thing in the server room is broken again somehow.|Everything is terrible, and I do not know where to start.|Somebody should have a look at it when there is time.|Name the service and the cause.
+N Which question helps in a failure analysis?|What was working, and what was not?|Who was in the office first today?|How much did the server cost in 2020?|Which vendor has the nicest website?|This shows which part is affected.
+N What is the difference between storage and backup?|Storage is for daily work, a backup is a separate copy.|Storage is always in the cloud, a backup is on paper.|Storage is for videos, and a backup is for text files.|There is none, the two words have the same meaning.|You need both.
+A Berichte über den Ausfall eines Dateiservers: Ursache, Wirkung, Lösung.|This morning, the file server was down for 40 minutes. About 50 users could not open their files. The cause was a failed disk controller. The second server took over, and no data was lost. We have ordered a new controller.
+@lf9.0~6
+P 30.48 31.22 37.44 30.27 30.28 30.45 30.49 31.40 37.20 37.21 37.22 37.49 30.6 30.24
+N A company makes a backup every night at 10 p.m. The server fails at 4 p.m. How much work is lost?|18 hours of changes|6 hours of changes|24 hours of changes|no changes at all|From 10 p.m. to 4 p.m. are 18 hours.
+N "We must be back online after four hours at the latest." Which value is this?|the RTO|the RPO|the RAID level|the retention period|RTO is about the time until the service works again.
+N "We may lose the data of one hour at the most." Which value is this?|the RPO|the RTO|the SLA number|the load factor|RPO is about data loss.
+N Server in the office, copy on a NAS in the office, copy in the cloud. Does this follow the 3-2-1 rule?|Yes, there are three copies, two kinds of storage and one off-site.|No, because the 3-2-1 rule needs three different cloud providers.|No, because a NAS is never allowed to store a backup copy.|Yes, because the numbers 3, 2 and 1 add up to six copies.|The original counts as the first copy.
+N Which step comes first in a recovery plan?|check what is damaged and inform the team|restore the least important system first|delete all the backup files at once|buy new furniture for the office|Then you restore in the order of importance.
+N Why do you print the recovery plan, too?|The network may be down when you need it.|Paper can be read faster than a screen.|The law does not allow digital plans.|The printer must be used once a year.|A plan on the failed server does not help.
+A Plane laut eine Sicherung nach der 3-2-1-Regel mit RPO 24 Stunden und RTO 4 Stunden.|We make a backup every night, so we lose 24 hours of data at the most. One copy goes to the NAS in the office and one copy to the cloud. With the original, we have three copies. We test the restore every three months to be sure that it takes less than four hours.
+@lf9.0~7
+P 34.21 36.23 38.21 34.9 34.13 34.20 34.26 34.37 36.0 36.36 36.43 38.44 38.46 32.1
+N Which sentence belongs in a monitoring report?|The disk of server 2 is 92 percent full.|The disk of server 2 was made in Asia.|The disk of server 2 is a nice model.|The disk of server 2 should be happy.|It gives a measured value.
+N Which sentence describes a finished migration?|We moved the mail server on Saturday, and all tests passed.|We are going to move the mail server on Saturday morning.|We should move the mail server if there is enough time.|We were moving the mail server when the lights went out.|The simple past describes a finished action.
+N How do you explain Infrastructure as Code to a manager?|We describe our servers in text files and create them automatically.|We draw our servers by hand and hang the picture in the office.|We write the serial numbers of all servers into a long letter.|We count the servers every month and send a code to the vendor.|This makes the setup repeatable.
+N What belongs in a report after a migration?|what was moved, the test results and open points|the names of all the users who were sleeping|the history of the mail protocol since 1982|the opinion of the neighbors about the noise|The reader wants facts and next steps.
+N The test failed. How do you report it?|The restore test failed because the key was missing.|The restore test was not my idea in the first place.|The restore test was almost good, let us forget it.|The restore test is a difficult topic for everyone.|Name the result and the reason.
+N Which phrase introduces a recommendation?|We recommend adding a second disk.|We have added a second disk.|The second disk was quite expensive.|The second disk is in the box.|It suggests what to do next.
+A Berichte kurz über eine Migration des Mailservers: Ablauf, Tests, offene Punkte.|On Saturday, we moved the mail server to the new system. Before that, we made a full backup. All tests passed: Users can send and receive e-mails. One point is still open: Two old phones cannot connect yet. We will update them on Monday.
+@lf9.1~0
+P 1.19 1.11 1.46 1.34 1.4 1.49 1.47 1.8 1.40 1.41 1.12 1.20 1.3 1.6
+N "The service must work from 6 a.m. to 10 p.m." Which requirement is this?|availability|bandwidth|confidentiality|budget|It says when the service must be available.
+N "Only the HR team may open these files." Which requirement is this?|security|scalability|availability|performance|It limits the access.
+N "The solution may cost 8,000 euros at the most." Which requirement is this?|budget|security|capacity|availability|It sets a financial limit.
+N The customer says: "It should be fast." What do you ask?|How long may it take to open a file?|How fast can you type a short letter?|Do you like fast cars or slow ones?|Why do you want a fast solution at all?|Turn a wish into a value that you can measure.
+N Why do you ask how many people work at the same time?|It shows how much load there will be.|It shows how large the office kitchen is.|It shows who comes to work too late.|It shows which users are friends.|200 employees do not always mean 200 active users.
+N Which three groups can tell you about the requirements?|users, managers and IT staff|users, visitors and neighbors|vendors, drivers and cleaners|competitors, artists and tourists|Each group has a different view.
+A Nenne die wichtigsten Anforderungen an einen Dateidienst für 50 Personen.|The file service must support 50 users at the same time. It must be available from 7 a.m. to 7 p.m. Only the right groups may open the folders. The data must be backed up every night. The budget is 6,000 euros.
+@lf9.1~1
+P 2.13 2.12 2.40 2.0 2.3 2.16 2.23 2.48 2.11 2.34 2.35 2.31 2.5 2.6
+N 24 desks need two ports each. How many ports are that?|48|24|26|12|24 × 2 = 48
+N You need 48 ports plus a reserve of 25 percent. How many ports do you plan?|60|50|73|48|25 percent of 48 is 12, and 48 + 12 = 60.
+N 20 users each need 5 Mbit/s for video calls. How much bandwidth is that?|100 Mbit/s|25 Mbit/s|4 Mbit/s|1,000 Mbit/s|20 × 5 = 100
+N Which devices do people often forget when they count the ports?|access points, printers and cameras|office chairs, lamps and windows|keyboards, mice and headsets|phones, watches and glasses of guests|They need a network port, too.
+N The internet line has 50 Mbit/s, but the users need 100. What happens?|The connections become slow at busy times.|The provider sends the missing half by post.|The users get a new IP address every hour.|The switch turns off half of the desks.|The line is overloaded.
+N A file has 1 gigabyte. About how long does it take over 1 Gbit/s in theory?|about 8 seconds|about 1 second|about 1 minute|about 8 minutes|1 gigabyte is 8 gigabits.
+A Schätze laut Ports und Bandbreite für ein Büro mit 20 Arbeitsplätzen.|We have 20 desks with two ports each, so that is 40 ports. We also need ports for two access points and three printers. With a reserve of 20 percent, I plan 54 ports. If every user needs 5 megabits per second, we need 100 megabits per second.
+@lf9.1~2
+P 3.2 3.10 3.12 3.48 3.11 4.8 3.42 3.1 4.0 3.35 4.21 3.13 3.15 4.1
+N In a star network, the central switch fails. What happens?|All connected devices are offline.|Only the device next to it is offline.|The network continues without a change.|The devices build a ring by themselves.|It is a single point of failure.
+N In a star network, one cable to a PC is broken. What happens?|Only this PC is offline.|All PCs are offline.|The switch is destroyed.|Half of the PCs are offline.|The other cables are not affected.
+N Design A uses 300 watts, and design B uses 180 watts. What is an advantage of B?|It saves energy and running costs.|It has a better password policy.|It needs a larger server room.|It has more ports for new users.|This is good for sustainability, too.
+N Which design is more secure?|separate segments for guests and servers|one large network for all the devices|open Wi-Fi for everybody in the street|the same password for all the switches|An attack does not spread so easily.
+N Design B costs 1,000 euros more but uses 200 euros less electricity per year. After how many years is it cheaper?|after 5 years|after 2 years|after 10 years|after 1 year|1,000 divided by 200 is 5.
+N Which sentence compares fairly?|A is cheaper, but B is safer and saves energy.|A is bad, and everybody with a brain knows it.|A is from a vendor with a very nice salesman.|A is the first letter, so it must be better.|It names advantages of both designs.
+A Vergleiche zwei Netzentwürfe nach Kosten, Sicherheit und Nachhaltigkeit und empfiehl einen.|Design A costs 3,000 euros and has one network for all. Design B costs 4,000 euros, but it has separate segments and uses less energy. Both use a star topology. I recommend design B, because it is more secure and saves money in the long run.
+@lf9.2~0
+P 5.0 5.9 5.43 5.7 5.31 5.49 5.4 5.5 5.6 5.32 5.45 5.10 5.2 5.3
+N Which way is right?|PC, patch cable, wall outlet, long cable, patch panel, switch|PC, patch panel, wall outlet, switch, long cable, patch cable|PC, switch, wall outlet, patch panel, patch cable, long cable|PC, long cable, switch, wall outlet, patch cable, patch panel|The long cable is hidden in the wall.
+N A cable has no label. What is the problem?|Finding the right cable takes much longer.|The cable sends the data to the wrong user.|The cable loses its speed after some weeks.|The switch does not accept the cable.|Each cable should have the same label on both ends.
+N What do you do after you have installed a cable?|test it with a cable tester|paint it in the company color|put a heavy cabinet on it|cut it a little shorter|The result belongs in the documentation.
+N You must bend a cable around a corner. What is important?|not to bend it too sharply|to bend it as sharply as possible|to remove the outer jacket first|to do it only in summer|A sharp bend can damage the wires.
+N What is the maximum length of a copper link with patch cables?|100 meters|10 meters|1,000 meters|500 meters|For longer distances, use fiber.
+N Why are two buildings usually connected with fiber?|It covers long distances and is not disturbed by electricity.|It is much easier to repair with normal tape from the office.|It gives power to the devices in the other building for free.|It is the only cable that is allowed to be outside a house.|Lightning and different voltages are no problem either.
+A Beschreib den Weg vom PC zum Switch und nenne drei Regeln für die Verkabelung.|A patch cable connects the PC to the wall outlet. From there, a cable in the wall goes to the patch panel. Another patch cable connects the panel to the switch. We label every cable, we do not bend it too much, and we test it at the end.
+@lf9.2~1
+P 6.20 6.48 6.22 6.23 6.21 6.25 6.39 6.0 6.2 6.31 6.3 6.45 6.15 6.17
+N What is the main difference between a managed and an unmanaged switch?|You can configure a managed switch.|You can only rent a managed switch.|An unmanaged switch has no ports.|An unmanaged switch needs a manager.|VLANs need a managed switch.
+N A PC in accounting is on port 5. Which kind of port do you use?|an access port in the accounting VLAN|a trunk port for all the VLANs|a console port with a password|a mirror port for the monitoring tool|An end device belongs to one VLAN.
+N Two switches must carry the traffic of VLAN 10, 20 and 30. What do you use between them?|a trunk port|three access points|a console cable|a crossover printer|One cable carries several VLANs.
+N How does a switch know which VLAN a frame on a trunk belongs to?|The frame has a VLAN tag.|The frame has a special color.|The switch asks the user.|The switch guesses from the size.|The tag contains the VLAN number.
+N An employee moves from sales to marketing but keeps his desk. What do you change?|the VLAN of his port|the cable in the wall|the switch|the monitor|You only change the configuration.
+N A PC was connected to a wrong port and cannot reach its server. What do you check?|the VLAN assignment of the port|the speed of the fan in the switch|the name of the user|the length of the password|The port may be in a different VLAN.
+A Erkläre einem Trainee VLAN, Access-Port und Trunk-Port.|A VLAN is a separate network on a switch. An access port belongs to one VLAN, and we use it for a PC or a printer. A trunk port carries several VLANs, for example between two switches. A tag in the frame shows the VLAN number.
+@lf9.2~2
+P 7.12 7.5 8.10 8.35 8.15 8.16 8.42 7.49 8.26 7.7 8.6 8.30 8.0 8.29
+N A PC has 192.168.10.5/24. It wants to reach 192.168.20.8. Where does it send the packet?|to the default gateway|directly to 192.168.20.8|to the DNS server|to all PCs in its VLAN|The target is in a different network.
+N A PC can reach all devices in its own network but nothing outside. What do you check first?|the default gateway setting|the size of the hard drive|the language of the keyboard|the printer driver|Without a gateway, there is no way out.
+N What does this route say? "10.5.0.0/16 via 192.168.1.2"|To reach 10.5.x.x, use the router 192.168.1.2.|To reach 192.168.1.2, use the network 10.5.x.x.|Block all the traffic that comes from 10.5.x.x.|Give the address 192.168.1.2 to 16 devices.|"Via" names the next router.
+N When is a static route a good choice?|in a small network that rarely changes|in a large network that changes daily|in a network without any routers|in a network with only one PC|With many changes, dynamic routing is better.
+N Why can VLAN 10 and VLAN 20 not talk directly, even on the same switch?|They are two different IP networks.|They use two different power supplies.|They have two different languages.|They are too far away from each other.|A router must forward the packets.
+N Which comparison fits a default gateway?|the door that leads out of a room|the wallpaper on the walls of a room|the bed in a hotel room|the lamp above a table|All traffic to the outside goes through it.
+A Erkläre, wie ein PC in VLAN 10 einen Server in VLAN 20 erreicht.|The PC sees that the server is in a different network. So it sends the packet to its default gateway, which is the router. The router knows both networks and forwards the packet to VLAN 20. Then the server answers in the same way.
+@lf9.3~0
+P 9.9 9.23 9.22 9.27 9.33 9.13 9.38 9.1 9.20 9.39 9.47 9.2 9.10 9.26
+N A private address like 192.168.1.10 cannot be reached from the internet. Why?|Private addresses are not routed on the internet.|Private addresses are too short for the internet.|Private addresses may only be used at night.|Private addresses belong to a single provider.|That is why we need NAT.
+N You want to publish your web server 192.168.1.20. What do you set on the router?|Forward port 443 to 192.168.1.20.|Forward port 443 to all internal PCs.|Block port 443 for 192.168.1.20.|Change 192.168.1.20 to port 443.|HTTPS uses port 443.
+N Which comparison fits port forwarding?|a receptionist who sends a visitor to the right room|a visitor who walks into every room of the building|a closed door without a bell or a name on it|a phone book with the numbers of all the guests|The router knows which device is meant.
+N What is a risk of port forwarding?|Attackers can reach the internal service, too.|The internal service becomes invisible for everybody.|The router can no longer translate any address.|The public address changes with every visitor.|Keep the service updated, and open only the necessary ports.
+N Which device usually does NAT in a small office?|the router|the printer|the patch panel|the monitor|It connects the office to the internet.
+N Why should public servers be in a DMZ?|If one is hacked, the internal network is still separate.|They work faster if they are far away from the users.|A DMZ gives them free electricity and cooling all year.|The law does not allow servers in a normal network.|A DMZ is a separate zone.
+A Erkläre einem Kunden, wie sein interner Webserver aus dem Internet erreichbar wird und was dabei wichtig ist.|Your router has one public address. We tell the router: If a request comes to port 443, send it to the web server. This is called port forwarding. We open only this port, put the server in a separate zone and install all updates.
+@lf9.3~1
+P 10.19 10.32 10.18 10.9 10.48 10.28 10.33 10.36 10.34 10.0 10.2 10.3 10.4 10.5
+N What does "hot-swap" mean?|You can change a disk while the server is running.|You can warm up the server before you start it.|You can swap two servers between two rooms.|You can buy a used server at a lower price.|There is no downtime.
+N Which feature keeps a server running when one power supply fails?|a redundant power supply|a larger and better monitor|a second keyboard|a colored case|The second one takes over.
+N A server checks user names and passwords for the whole company. Which role is this?|domain controller|print server|web server|proxy for updates|It runs the directory service.
+N Which role does a server have if it stores the shared folders?|file server|mail server|DNS server|time server|Users open their documents there.
+N Which operating system would you suggest for a web server without license costs?|a Linux distribution|Windows 11 Home|macOS on an old laptop|a phone system|Linux is very common for web servers.
+N Why does a server usually have no graphical desktop?|It needs fewer resources and has fewer security gaps.|It has no plug for any kind of monitor or keyboard.|It would confuse the users who sit next to it.|It is only allowed to show text by law.|Administrators work remotely.
+A Beschreib einen typischen Server: Hardware, Rolle und Betriebssystem.|Our file server is a rack server with two power supplies and ECC memory. It has six hot-swap disks, so we can change a disk without downtime. Its role is to store shared folders. It runs Windows Server, because we use Active Directory.
+@lf9.3~2
+P 12.1 12.4 12.5 11.0 11.32 11.25 11.12 11.44 11.1 11.17 12.41 12.48 11.6 11.30
+N A shop needs ten times more power in December only. What fits well?|the cloud, because you can scale up and down|on-premises, because the servers are paid for|on-premises, because December is a cold month|the cloud, because it is offline in January|You pay for the extra power only when you need it.
+N A company has slow internet and works with huge video files. What fits better?|a server in the company|storage in a distant cloud|a public website|a phone with more memory|The local network is much faster.
+N Who repairs a broken disk in the public cloud?|the cloud provider|the customer|the first user|the internet provider|The customer never sees the hardware.
+N A host runs six virtual machines and fails. What is the problem?|All six machines are offline.|Only one machine is offline.|The machines run without a host.|The machines become physical servers.|Use at least two hosts for important systems.
+N What does each virtual machine have?|its own operating system|its own building|its own electricity meter|its own real processor|The hypervisor shares the hardware.
+N Which cost is typical for the cloud?|a monthly fee for what you use|a one-time price for the server room|the salary of the electrician|the price of a new air conditioner|These are operating costs (OPEX).
+A Vergleiche einen eigenen Server mit der Cloud und erkläre, was ein Hypervisor macht.|With our own server, we have full control, but we must buy and repair the hardware. In the cloud, we pay every month and can scale quickly. In both cases, a hypervisor can run several virtual machines on one physical host.
+@lf9.4~0
+P 13.46 13.16 13.39 13.47 13.48 13.18 13.19 13.0 13.2 13.5 13.7 13.12 13.21 13.22
+N Two VMs on the same host want to talk to each other. What connects them?|the virtual switch|a real patch cable|the power supply|the monitor of the host|The traffic does not leave the host.
+N How does a VM reach the internet?|over the virtual switch and the real network card|over the virtual disk and the backup software|over the keyboard and the mouse of the host|over a copy of the operating system|The real card is the uplink.
+N The disk of a VM is too small. What is usually possible?|enlarge the virtual disk in the settings|open the VM with a screwdriver|glue two of the virtual disks together|move the VM to a larger room|It is only a file on the storage.
+N Where is a virtual disk really stored?|as a file on the storage of the host|as a chip in the virtual machine|as a cable in the server room|as a page in the user manual|For example, a .vmdk or .vhdx file.
+N You want to separate test VMs from the live VMs. What can you do?|put them in different virtual networks|give them different wallpapers|start them at different times of day|write "test" on the host with a pen|This works like VLANs on a real switch.
+N Ten VMs share one real network card. What can happen?|The card becomes a bottleneck.|The card is divided into ten pieces.|Nine VMs lose their operating system.|The host needs ten different names.|Use several uplinks for more bandwidth.
+A Erkläre, wie eine virtuelle Maschine mit dem Netz und dem Speicher verbunden ist.|A virtual machine has a virtual network card. It is connected to a virtual switch on the host. The switch uses the real network card to reach the company network. The disk of the VM is only a file. It is stored on the host or on a SAN.
+@lf9.4~1
+P 14.45 14.2 14.44 15.20 15.19 15.17 14.16 14.49 15.18 15.14 14.12 14.6 15.1 15.3
+N A company keeps patient data in its own data center and runs its website in a public cloud. What is this?|a hybrid cloud|a public cloud|a private cloud|a community garden|It combines both models.
+N You rent a virtual server and install Linux yourself. Which model is this?|IaaS|PaaS|SaaS|DaaS for printers|The provider gives you only the infrastructure.
+N You upload your code, and the provider takes care of the server and the updates. Which model is this?|PaaS|IaaS|SaaS|on-premises|You manage only your application and your data.
+N You use Microsoft 365 in the browser. Which model is this?|SaaS|IaaS|PaaS|a private cloud|The software is ready to use.
+N Which comparison fits the three models?|kitchen for rent, meal kit, restaurant|restaurant, restaurant, restaurant|car, bicycle, airplane|breakfast, lunch, dinner|In the restaurant (SaaS), everything is done for you.
+N In all three models, who is responsible for the own data and the passwords?|the customer|the provider|the internet|nobody|This is part of the shared responsibility.
+A Erkläre IaaS, PaaS und SaaS mit dem Vergleich Küche, Kochbox und Restaurant.|IaaS is like renting a kitchen: You get the equipment, but you do the cooking. PaaS is like a meal kit: The preparation is done, and you only cook. SaaS is like a restaurant: You sit down and eat. In IT, the examples are a virtual server, an app platform and web mail.
+@lf9.4~2
+P 16.13 16.15 16.30 16.17 16.18 16.22 16.28 16.16 16.44 16.34 16.40 16.1 16.36 16.48
+N Which comparison fits an image and a container?|recipe and cake|cake and plate|kitchen and cook|spoon and fork|From one recipe, you can bake many cakes.
+N What does this command do? docker run nginx|It starts a container from the image "nginx".|It deletes the image "nginx" from the disk.|It shows all the containers with "nginx".|It stops the web server on the host.|If the image is missing, Docker downloads it.
+N What does this command show? docker ps|the running containers|the paper size|the password store|all the users of the host|With -a, you also see the stopped ones.
+N You delete a database container without a volume. What happens to the data?|It is lost.|It is saved in the image.|It moves to the cloud.|It is printed.|Data that must stay belongs in a volume.
+N Why does a container start faster than a virtual machine?|It uses the kernel of the host.|It has its own power supply.|It has no program inside.|It is always switched on.|A VM must start a complete operating system.
+N It works on your laptop but not on the server. How do containers help here?|The container brings its own environment with it.|The container changes the laptop into a server.|The container repairs the code automatically.|The container removes the need for tests.|The same image runs everywhere in the same way.
+A Erkläre Container, Image und Volume und nenne zwei Docker-Befehle.|An image is like a recipe. A container is a running program that was started from this image. A volume stores data, so it is not lost when the container is removed. With "docker run", I start a container. With "docker ps", I see which containers are running.
+@lf9.5~0
+P 17.1 17.28 17.46 17.41 17.35 17.24 17.31 17.27 17.45 17.9 17.10 17.18 17.20 17.21
+N You enter www.example.com. What does the PC need first?|the IP address of the server|the location of the server|the name of the administrator|the size of the website|DNS gives the answer.
+N Which record do you create for "www" and the address 203.0.113.10?|an A record|an MX record|a TXT record|a PTR record for the mail|A stands for an IPv4 address.
+N E-mails to your new domain do not arrive. Which record do you check?|the MX record|the CNAME of the blog|the PTR of the printer|the AAAA of the camera|It names the mail server.
+N You changed a record, but some users still see the old address. Why?|The old answer is still in a cache.|The users have old computers.|The zone was deleted during the night.|The domain name is too long.|The TTL says how long an answer may be stored.
+N Which comparison fits DNS?|the contacts in your phone|the camera of your phone|the battery of your phone|the ringtone of your phone|You choose a name, and the phone finds the number.
+N What is a DNS zone?|the part of the names that one server is responsible for|the time of day when DNS works fastest|the area around the server that must be cooled|the list of websites that are forbidden|For example, all names that end in example.com.
+A Erkläre einem Kunden, was passiert, wenn er eine Webadresse eingibt.|Your PC knows only the name of the website. It asks a DNS server for the address. The DNS server looks in its zone or asks other servers. The A record contains the IP address. Then your browser can connect to the web server.
+@lf9.5~1
+P 18.43 18.27 18.25 18.24 18.22 18.21 18.23 18.26 18.5 18.8 18.1 18.29 18.4 18.39
+N Which order is right?|Discover, Offer, Request, Acknowledge|Request, Offer, Discover, Acknowledge|Offer, Discover, Acknowledge, Request|Acknowledge, Request, Offer, Discover|Remember DORA.
+N The printer should always get the same address from DHCP. What do you create?|a reservation|a relay|a new zone|a second scope for guests|It links the MAC address to an IP address.
+N The DHCP server is in VLAN 1, but the clients are in VLAN 20. What do you need?|a DHCP relay|a second network card in each PC|a longer lease time|a DNS alias|It forwards the requests to the server.
+N 60 devices need an address, but the scope has only 50. What happens?|Ten devices get no valid address.|Ten devices share one address without a problem.|The scope grows by itself during the day.|All the devices get a new name.|Make the scope larger or the lease time shorter.
+N What is a lease?|the time for which a client may use an address|the price that a client pays for an address|the list of all the forbidden addresses|the password for the DHCP server|After that time, the client must renew it.
+N In a café, many guests stay only one hour. Which lease time makes sense?|a short one, for example one hour|a very long one, for example one year|no lease time at all|exactly 100 days|The addresses are free again quickly.
+A Beschreib, wie ein neuer Laptop seine IP-Adresse bekommt.|The laptop asks in the network: Is there a DHCP server? The server offers an address from its scope. The laptop says that it wants this address. Then the server confirms it. The laptop also gets the gateway and the DNS server.
+@lf9.5~2
+P 19.21 19.37 19.0 19.1 20.2 19.43 19.44 20.10 20.11 19.20 19.22 20.49 20.38 19.3
+N An employee can log in on every PC with the same password. What makes this possible?|the directory service|the central print server|the patch panel|the RAID system|The accounts are stored in one place.
+N Eva starts in accounting. How does she get the right permissions?|You add her to the group "Accounting".|You give her the password of the boss.|You set the rights on each of 400 files.|You make her a domain administrator.|The group already has the rights.
+N Eva moves from accounting to sales. What do you do?|change her groups|create a third account for her|delete all the files in accounting|give her more rights and keep the old ones|Remove the old group and add the new one.
+N Which of these is an object in a directory?|a user account|a coffee cup|an e-mail text|a broken cable|Users, groups and computers are objects.
+N Why is it a mistake to give permissions to 200 single users?|Every change takes a lot of time and causes errors.|The directory can store only 100 different users.|Single users are not allowed to open any folder.|The users would see the names of the others.|With groups, you change one setting.
+N An account is locked after five wrong passwords. Where do you unlock it?|in the directory service|in the user's browser|on the printer's display|in the DNS zone|There, all the accounts are managed centrally.
+A Erkläre, was ein Verzeichnisdienst macht und warum Rechte an Gruppen gehen.|A directory service stores all users, groups and computers in one place. So employees can log in on every PC. We give permissions to groups and not to single users. If somebody changes the department, we only change the group.
+@lf9.6~0
+P 21.23 21.11 21.8 21.26 21.40 21.1 21.2 21.24 21.9 21.49 21.3 21.29 21.6 21.43
+N You send an e-mail. Which protocol brings it to the mail server?|SMTP|HTTPS|SMB|IPP|It is used for sending.
+N A web shop must protect credit card data on the way. Which protocol does it need?|HTTPS|HTTP|FTP|Telnet|The connection is encrypted.
+N 20 people print on three printers. What does the print server do?|It manages the queues and the drivers.|It fills the printers with paper.|It writes the documents for the users.|It repairs the printers at night.|Print jobs are processed one after the other.
+N A document should be available to the whole team. Which service fits?|the file service|the mail service|the DNS service|the time service|Everybody opens the same file in a shared folder.
+N Your mail program shows the same folders on your phone and your PC. Which protocol does this?|IMAP|SMTP|HTTP|DHCP|The e-mails stay on the server.
+N The website is offline, but e-mail works. What do you check?|the web service|the mail queue|the print server|the user's keyboard|The two services are independent.
+A Beschreib vier Dienste und nenne die Protokolle SMTP und HTTPS.|The file server stores shared documents. The print server manages the print jobs. The web server delivers websites over HTTPS, so the connection is encrypted. The mail server sends e-mails with the protocol SMTP and stores them in mailboxes.
+@lf9.6~1
+P 22.46 22.47 22.2 22.20 23.11 23.19 22.21 23.40 22.41 23.30 23.42 22.1 22.15 23.10
+N Two 4 TB disks are in RAID 1. How much can you store?|4 TB|8 TB|2 TB|16 TB|Both disks have the same data.
+N Four 2 TB disks are in RAID 5. How much can you store?|6 TB|8 TB|4 TB|2 TB|One disk is used for the parity.
+N Four 2 TB disks are in RAID 6. How much can you store?|4 TB|6 TB|8 TB|2 TB|Two disks are used for the parity.
+N Two disks are in RAID 0, and one fails. What happens?|All the data is lost.|Half of the data is lost.|Nothing happens.|The other disk takes over.|RAID 0 has no redundancy.
+N Which statement describes a NAS?|It offers shared folders over the normal network.|It is a cable between two very fast servers.|It is a service that sends e-mails at night.|It is a program that repairs broken disks.|A SAN offers block storage for servers.
+N Ransomware encrypts the files on a RAID 6. What helps?|a separate backup|the parity disks|a third RAID level|a hot-spare disk|RAID stores the encrypted files, too.
+A Vergleiche NAS und SAN und erkläre, warum RAID kein Backup ist.|A NAS offers files over the normal network, so it is good for small offices. A SAN gives servers fast block storage, for example for databases. RAID protects us if a disk fails. But if a user deletes a file, it is gone on all disks. So we still need a backup.
+@lf9.6~2
+P 24.7 24.45 24.42 24.46 24.41 24.18 24.15 24.5 24.6 24.29 24.40 24.21 24.34 24.0
+N The web shop needs the database, and the database needs the storage. The storage fails. What do users notice?|The web shop shows an error.|The storage sends them an e-mail.|The database gets a new name.|The web shop becomes faster.|The failure moves up the chain.
+N All services on one host are offline at the same time. What do you suspect?|the host itself|the web shop's design|one user's account|the DNS record of the printer|Look for what they have in common.
+N What do you ask first?|Since when, and who is affected?|Who has the oldest computer?|How much is a new server?|What is the weather forecast?|The answers limit the possible causes.
+N The mail server works, but no e-mail arrives from outside since the DNS change. What is the likely root cause?|a wrong MX record|a slow monitor|a full paper tray|an old keyboard|The change and the failure happened at the same time.
+N You restart the service, and it works for two hours. Then it fails again. What does this show?|The root cause is still there.|The root cause has been removed.|The service does not need any others.|The users have caused the failure.|A restart removes only the symptom.
+N In which order do you check a service that does not answer?|network, server, service, application|application, color, user, weather|service, invoice, network, chair|user, user, user, server|Go from the bottom to the top.
+A Der Webshop zeigt einen Datenbankfehler. Beschreib, wie du die Ursache findest.|The web server answers, so the network and the web service are fine. The error says that the database is not available. I check the database server and see that the service has stopped. The log shows that the disk was full. That is the root cause.
+@lf9.7~0
+P 25.6 25.35 25.43 25.41 25.26 25.42 25.29 25.39 25.47 25.0 25.2 25.30 25.31 25.46
+N Server A fails, and server B takes over automatically. What is this?|failover|backup|migration|compression|The users hardly notice it.
+N A service must be available 99 percent of the time. How many hours may it be down in 30 days?|about 7 hours|about 1 hour|about 30 hours|about 72 hours|30 days are 720 hours, and one percent is 7.2 hours.
+N Three web servers share the requests. What stands in front of them?|a load balancer|a print server|a patch panel|a tape drive|It sends each request to a free server.
+N Two servers are connected to the same power strip. What is the weak point?|the power strip|the second server|the network name|the operating system|Redundancy must include the power.
+N How do you know that the failover works?|You test it regularly.|You hope for the best.|You read the vendor's advertising.|You wait for a real failure.|Plan a test outside working hours.
+N Which comparison fits load balancing?|several open checkouts in a supermarket|one long queue in front of one door|a supermarket that is closed at night|a cashier who counts the money twice|The customers are divided among the checkouts.
+A Erkläre Hochverfügbarkeit, Failover und Load Balancing am Beispiel eines Webshops.|High availability means that the shop keeps running even if a part fails. We have two web servers. A load balancer sends the visitors to both of them. If one server fails, the other one takes over. This is called failover.
+@lf9.7~1
+P 26.41 26.7 26.49 26.38 26.11 26.44 26.10 26.36 26.8 26.40 26.45 26.47 26.3 26.4
+N Full backup on Sunday, incremental from Monday to Thursday. The disk fails on Friday morning. What do you need?|Sunday plus all four incremental backups|only the incremental backup from Thursday night|Sunday and Thursday only|only the backup from Sunday|Each incremental backup contains only one day.
+N Full backup on Sunday, differential from Monday to Thursday. The disk fails on Friday morning. What do you need?|Sunday and Thursday|all five backups|only Thursday|Monday and Tuesday|The differential backup has all changes since Sunday.
+N Which backup gets larger every day until the next full backup?|the differential backup|the incremental backup|the full backup|the snapshot of an empty disk|It always starts from the last full backup.
+N The Tuesday file of an incremental chain is damaged. What is the problem?|You cannot restore Wednesday and later completely.|You can restore everything without a problem.|You can only restore the files from Wednesday.|You must delete the full backup from Sunday.|The chain is broken.
+N Which backup is the easiest to restore?|the full backup|the incremental backup|the differential backup|all are the same|You need only one set.
+N The night is too short for a full backup of 10 TB. What do you suggest?|full at the weekend, smaller backups on weekdays|no backup on weekdays and none at the weekend|a full backup during the busiest hours|a backup of the operating system only|The daily changes are much smaller.
+A Erkläre Voll-, inkrementelle und differenzielle Sicherung und was du zum Wiederherstellen brauchst.|A full backup copies everything. An incremental backup copies only the changes since the last backup. For a restore, I need the full backup and all the increments. A differential backup copies all changes since the last full backup. So I need only two sets.
+@lf9.7~2
+P 27.34 28.12 27.5 28.0 28.14 28.25 27.39 27.4 27.44 28.16 27.1 27.18 28.24 27.20
+N A fire destroys the office. Which copy helps?|the copy in the cloud|the copy on the desk|the copy on the server's second disk|the copy in the same room|It is in a different place.
+N A user has deleted one file. Which copy gives it back the fastest?|the local copy|the tape in another city|the cloud copy over a slow line|the original disk|Local restores do not need the internet.
+N The company has 5 TB of data and a slow internet line. What is a problem with a cloud backup?|The first copy takes a very long time.|The data becomes smaller on the way.|The cloud accepts only text files.|The local copy is deleted by the provider.|Think about the restore time, too.
+N Which plan follows the 3-2-1 rule?|server, NAS, cloud|server, second disk in the server|NAS, second NAS next to it|cloud only|Three copies, two kinds of storage, one off-site.
+N What must you check before you put personal data into a cloud backup?|the location, the contract and the encryption|the color and the shape of the provider's logo|the number of games in the provider's app store|the name and the age of the provider's founder|This is important for data protection.
+N Why is a backup disk that is always connected a risk?|Ransomware can encrypt it, too.|The disk becomes too heavy.|The server becomes offline.|The backup gets older every day.|Keep one copy offline or protected against changes.
+A Erkläre einem kleinen Betrieb die 3-2-1-Regel mit einem Beispiel.|You need three copies of your data. The first one is on your server. The second one is on a NAS in your office, so you can restore files quickly. The third one is in the cloud. It is off-site and helps if there is a fire.
+@lf9.8~0
+P 29.6 29.0 29.47 29.42 29.48 29.39 29.16 29.2 29.43 29.46 29.22 29.21 29.14 29.13
+N "Keep daily backups for 14 days." What happens to the backup after 15 days?|It is deleted.|It is printed.|It is encrypted again.|It becomes a full backup.|The retention period is over.
+N An error is found after three weeks, but backups are kept for only one week. What is the problem?|There is no clean version any more.|There are too many copies of the file.|The restore is too fast.|The key is too long.|The retention period was too short.
+N A backup tape is stolen from a car. The backup is encrypted. What is true?|The thief cannot read the data without the key.|The thief can read everything on a normal PC.|The thief can delete the data on your server.|The data on the tape turns into random photos.|That is why backups are encrypted.
+N Where is a bad place for the encryption key?|on the same disk as the backup|in a password vault|in a safe in another building|in a sealed envelope in the bank|If the disk is lost, the key is lost, too.
+N When should the backup run?|when few people work|at 10 a.m. on Monday|during the customer's demo|only when the disk is full|It needs a lot of disk and network power.
+N The backup job shows "failed" for three nights. Who should notice this?|the administrator, from an alert|the customers, from the website|the thief, from the tape|nobody, until the next restore|Check the result every day.
+A Plane laut einen Sicherungsplan mit Aufbewahrungsfrist und erkläre die Verschlüsselung.|We make a full backup every Sunday and an incremental backup every night. We keep the daily backups for 14 days and the monthly ones for one year. All backups are encrypted, so a thief cannot read them. The key is in a password vault.
+@lf9.8~1
+P 30.22 30.37 30.14 30.23 30.12 30.16 30.46 30.8 30.19 30.18 30.11 30.49 30.42 30.33
+N The backup job says "successful", but nobody has ever restored a file. What is the risk?|The backup may not be usable.|The backup may be too good.|The backup may be too new.|The backup may use too little space.|Only a restore test proves that it works.
+N The RTO is 4 hours. The restore test took 6 hours. What does this mean?|The goal cannot be met, so we must improve.|The test was better than we had expected.|The RTO is now 10 hours for all systems.|The backup contains six hours of data.|For example, use faster storage.
+N The RPO is 1 hour. Backups are made once a day. Does this fit?|No, we could lose up to 24 hours of data.|Yes, because one day has many hours.|Yes, because the RPO is about the restore time.|No, because backups must be made once a week.|Backups must run at least every hour.
+N What is a good first restore test?|restore one folder to a test location|restore everything over the live data|delete the live data and hope|read the backup report twice|Live data must not be overwritten.
+N What do you compare after a restore test?|the restored files with the originals|the price of two backup programs|the color of the old and the new disk|the names of the administrators|Are they complete, and can you open them?
+N Which sentence explains the RPO with an example?|With backups every 4 hours, we lose 4 hours of work at the most.|With backups every 4 hours, we are back online after 4 hours.|With four administrators, the restore is four times as fast.|With four copies, the data is safe for exactly four years.|RPO is about the data, RTO is about the time offline.
+A Erkläre RPO und RTO mit einem Beispiel und beschreib einen Restore-Test.|Our RPO is one hour, so we may lose one hour of data. Our RTO is four hours, so the service must run again after four hours. In a restore test, we restore the database to a test server. We measure the time and check if the data is complete.
+@lf9.8~2
+P 31.1 31.2 31.48 31.4 31.32 31.0 31.20 31.5 31.43 31.47 31.46 31.40 31.31 31.28
+N The servers are restored from the backup. Which part is this?|disaster recovery|business continuity|capacity planning|load balancing|It brings the IT systems back.
+N The phones are down, so the staff take orders on paper. Which part is this?|business continuity|disaster recovery|data encryption|a restore test|The business goes on without the IT system.
+N Which question belongs to business continuity?|How can we serve customers without the system?|Which tape contains the database of Sunday?|How do we install the operating system?|Which disk in the RAID must be replaced?|It is about the work processes.
+N Which question belongs to disaster recovery?|Which server do we restore first?|Where can the staff work next week?|Who tells the customers about delays?|How do we pay the salaries on paper?|It is about the IT systems.
+N The office is flooded. What does a good continuity plan say?|The staff work from home with their laptops.|The staff wait in the parking lot until Friday.|The staff repair the building themselves.|The staff look for new jobs.|The key processes continue.
+N Why do you need both plans?|Restoring the IT takes time, and the work must go on.|The law forbids a company to have only one document.|One plan is for summer, and the other is for winter.|The two plans are always written by two companies.|They fit together.
+A Erkläre den Unterschied zwischen Disaster Recovery und Business Continuity nach einem Brand.|After a fire, disaster recovery means that we restore our servers from the off-site backup. Business continuity means that the company can still work. For example, the staff work from home, and orders are taken by phone. One is about IT, and the other is about the whole business.
+@lf9.9~0
+P 32.31 32.43 32.39 32.1 32.7 32.20 32.26 32.36 32.5 32.33 32.6 32.34 32.35 32.18
+N The disk is 85 percent full. The limit for the alert is 80 percent. What happens?|The administrator gets a message.|The server deletes old files.|The users lose their access.|Nothing, because there is still space.|There is still time to react.
+N You get 300 alerts every day, and most are unimportant. What do you do?|adjust the limits|read all of them twice|turn off the monitoring|ask for a second phone|Otherwise, you will miss the important one.
+N Users say: "It was slow yesterday at three." What helps you?|the monitoring charts of yesterday|the maintenance plan for next year|the user manual|a new network cable|You can look back in time.
+N Which value should you monitor on a file server?|free disk space|the color of the case|the number of keys|the age of the users|A full disk stops the service.
+N Which log entry needs your attention?|500 failed logins for "admin" in ten minutes|one successful login at 8 a.m.|a backup that has finished without errors|a printer that is ready|This could be an attack.
+N Which comparison fits monitoring?|the warning lights in a car|the radio and speakers in a car|the seats of a car|the color of a car|They tell you about a problem before the car stops.
+A Erkläre, wie Monitoring, Logs und Alarme helfen, Probleme früh zu finden.|The monitoring system checks our servers every minute. If the disk is more than 80 percent full, I get an alert. So I can react before the users notice a problem. The logs show me what happened and when it happened.
+@lf9.9~1
+P 33.9 33.10 33.8 33.6 33.49 33.14 33.3 33.0 33.23 33.38 33.32 33.7 33.39 33.35
+N You see thousands of packets, but you need only DNS. What do you type into the filter line?|dns|show me dns please|port names|only|Display filters often use the name of the protocol.
+N What does the filter "ip.addr == 10.0.0.5" show?|all packets from or to 10.0.0.5|all packets without 10.0.0.5|only packets that are 10.0.0.5 bytes long|the owner of the address 10.0.0.5|The two equals signs compare values.
+N What can you see in an HTTP packet but not in an HTTPS packet?|the content of the page in plain text|the IP address of the web server used|the length of the packet|the time of the packet|HTTPS encrypts the content.
+N What must you have before you record traffic in a company?|permission|a new laptop|a private hotspot|a second monitor|The packets can contain personal data.
+N The client sends "DHCP Discover" again and again, and there is no Offer. What does this show?|No DHCP server answers.|The client has an address.|The DNS server is too fast.|The packet list is full.|Check the server and the VLAN.
+N When is Wireshark useful?|when you need to see what really goes over the cable|when you want to write a long document in a team|when you need more space on your hard drive|when you want to change the user's password|For example, to find out why a connection fails.
+A Erkläre, was Wireshark macht, und nenne zwei Anzeigefilter.|Wireshark records the packets on a network card and shows what is inside. I use it when a connection does not work. With the filter "dns", I see only DNS traffic. With "ip.addr == 10.0.0.5", I see only packets from or to this address.
+@lf9.9~2
+P 35.11 35.49 35.32 34.21 35.30 34.25 35.34 34.8 35.12 35.31 34.12 35.35 34.42 34.29
+N When do you start a migration of the mail server?|in a maintenance window at the weekend|on Monday morning at nine|during the big yearly sales campaign|when all the users are online|Fewer users are affected.
+N The requirement is 900 Mbit/s. You measure 940 Mbit/s. What is the result?|The requirement is met.|The requirement is not met.|The test must be deleted.|The network is too slow.|940 is more than 900.
+N What does "latency 200 ms" mean for a phone call?|You hear a delay.|The call costs 200 euros.|The sound is very loud.|The call ends after 200 seconds.|For good calls, it should be much lower.
+N After the migration, an old program cannot connect. The rollback time is over at 6 a.m. It is 5:30. What do you do?|decide now: fix it quickly or go back|wait until the users call at eight|go home and check it on Tuesday|delete the old system to save time|After the deadline, the way back is harder.
+N Who signs the acceptance protocol?|the customer or the responsible manager|the person who has delivered the parcel|the maker of the measuring device|the first user who logs in|It confirms that the result is accepted.
+N Which value shows lost packets?|0.5 percent packet loss|20 ms latency|1 Gbit/s throughput|/24 subnet|In a good LAN, it is close to zero.
+A Plane laut die Migration eines Webdienstes und nenne zwei Abnahmekriterien.|First, we make a backup and test the new server. On Saturday night, we move the data and change the DNS record. If the tests fail, we go back to the old server by 6 a.m. The page must load in less than two seconds, and all user accounts must work.
+@lf9.10~0
+P 36.49 36.6 36.25 36.14 36.18 36.39 36.17 36.1 36.3 36.4 36.35 36.47 36.29 36.30
+N Which document shows which IP address the printer has?|the IP address plan|the change log|the invoice|the photo of the rack|It lists devices and addresses.
+N Which document shows who changed the firewall on Tuesday?|the change log|the network diagram|the cable plan|the warranty card|It contains the date, the person and the reason.
+N You replace a switch. What do you update?|the diagram and the device list|the menu of the cafeteria|the passwords of all the users|the company logo|The documents must match reality.
+N The diagram shows a server that was removed two years ago. What is the danger?|Colleagues make wrong decisions.|The server comes back.|The diagram becomes heavier.|The network gets slower.|Old documents are misleading.
+N Where should the documentation be stored?|where the team can find it, also in an emergency|only on the private laptop of the administrator|on the public website of the company|on a USB stick in a private car|Limit the access to authorized people.
+N Which name is best for a switch?|SW-Floor2-01|Bob|New Switch|test123|It shows the type and the place.
+A Nenne vier wichtige Dokumente eines Netzes und erkläre, wie du sie aktuell hältst.|We have a network diagram, an IP address plan, a device list and a change log. After each change, I update the documents on the same day. Every three months, we compare them with the real network. All documents are stored in our wiki.
+@lf9.10~1
+P 37.49 37.30 37.21 37.1 37.16 37.47 37.9 37.31 37.3 37.4 37.40 37.2 37.25 37.42
+N Which sentence comes first?|This service lets our customers book a room.|If the server fails, the second one takes over.|The database is backed up every night.|To restore it, we need about two hours.|Start with the purpose.
+N Which sentence describes the parts?|It has a web server, a database and a storage system.|It is very important for all of our customers.|It was offline for two hours last month.|It must be available from 6 a.m. to midnight.|It names the components.
+N Which sentence explains what happens in case of a failure?|If one web server fails, the other one takes over.|The web server runs on Linux and has 16 GB of RAM.|The web server was installed by Lukas in March.|The web server delivers the pages to the browser.|"If ..., ..." describes the case.
+N How do you explain a load balancer to a manager?|It sends each visitor to a server that has time.|It is a layer 7 reverse proxy with health checks.|It uses round robin over the upstream pool.|It terminates TLS and rewrites the host header.|Use simple words.
+N Which order is easy to follow?|purpose, parts, failure, recovery|recovery, joke, parts, purpose|failure, price, greeting, parts|parts, parts, recovery, hello|It goes from the overview to the special case.
+N Which question do you ask at the end?|Would you like me to explain any part again?|That was easy, so there are no questions, right?|Did you really listen to me all the time?|Can we stop now, because I have to leave?|It is friendly and open.
+A Erkläre einem Manager den Buchungsdienst: Zweck, Teile, Ausfall, Wiederherstellung.|With this service, customers can book a room online. It has two web servers and one database. If one web server fails, the other one takes over. If the database fails, we restore it from the backup. This takes about two hours.
+@lf9.10~2
+P 38.12 38.43 38.0 38.3 38.7 38.42 38.9 38.2 38.4 38.47 38.31 38.28 38.21 38.32
+N Which order is right?|init, plan, apply|apply, plan, init|plan, destroy, init|apply, init, plan|First prepare, then check, then do it.
+N The plan shows: "1 to add, 0 to change, 3 to destroy". You wanted to add only one server. What do you do?|stop and check the code|apply it quickly|delete the state file|restart your laptop|Three resources would be deleted.
+N What does "terraform apply" do?|It creates or changes the real infrastructure.|It only shows what would be changed.|It downloads a new version of the browser.|It formats the hard drive of your laptop.|You must confirm it with "yes".
+N Why do you keep the files in Git?|The team can see and review each change.|Git makes the servers run much faster.|The provider reads the files from there.|Files outside Git are deleted every day.|You can also go back to an older version.
+N You need the same test environment ten times. How does Infrastructure as Code help?|You run the same code again.|You copy ten cables by hand.|You write ten different manuals.|You call the provider ten times.|All environments are the same.
+N What must never be in the public code?|passwords and access keys|the name of the region|the number of servers|the comments|Use a secret store or variables.
+A Erkläre einem Kollegen Infrastructure as Code und die drei Grundbefehle.|With Infrastructure as Code, we describe our servers and networks in text files. "terraform init" prepares the project. "terraform plan" shows what will be changed. "terraform apply" creates or changes the infrastructure. We always read the plan first.

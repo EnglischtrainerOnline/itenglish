@@ -12,14 +12,15 @@ for arg in sys.argv[2:]:
     k, ts = arg.split("="); did, i = k.split("~"); x = D[did]; ob = set(W(x["cards"][int(i)])); fa = set(W(" ".join(x.get("facts") or []))); L = []
     for t in ts.split():
         for j, q in enumerate(Q[t]["q"]):
-            if re.search(r"translation|Translate|English (term|word) means|Complete the sentence|start a short talk|fits a short talk|invites a discussion|German term|Which word means", q["q"]): continue
+            if re.search(r"translation|Translate|English (term|word) means|Complete the sentence|start a short talk|fits a short talk|invites a discussion|starting a short discussion|Which verb fits|German term|Which word means", q["q"]): continue
             w = set(W(q["q"]+" "+q["o"][q["a"]])); s = sum(3/math.log(3+df[z]) for z in w & ob)+sum(1/math.log(3+df[z]) for z in w & fa)
             s += .5*(not re.match(r'What does "to |What is the German|Which word means|Translate', q["q"]))+.4*bool(re.match(r"Why|How|Which|A |Your|You ", q["q"])); s -= 1.2*used[(t, j)]
             L.append((s, t, j, q))
-    L.sort(key=lambda z: -z[0]); out = []; seen = []
+    L.sort(key=lambda z: -z[0]); out = []; seen = []; txt = set()
     for s, t, j, q in L:
         w = set(W(q["q"]+" "+q["o"][q["a"]]))
         if any(len(w & v) >= .7*min(len(w), len(v)) for v in seen if v and w): continue
-        seen.append(w); out.append((t, j, q)); used[(t, j)] += len(out) <= 14
+        if q["q"].lower() in txt: continue
+        txt.add(q["q"].lower()); seen.append(w); out.append((t, j, q)); used[(t, j)] += len(out) <= 14
         if len(out) >= 18: break
     print("#", k, x["cards"][int(i)]); print("\n".join(f"{t}.{j} {q['q'][:95]} = {q['o'][q['a']][:48]}" for t, j, q in out))
