@@ -1412,3 +1412,778 @@ NVMe-over-Fabrics storage protocol|The protocol that carries the fast NVMe comma
 storage redundancy|Storing data more than once so that a failure costs nothing.
 storage scalability|How well storage can grow.
 storage bottleneck|A narrow point in storage that slows everything down.
+RAID fundamentals|The basics of joining several drives into one unit for safety or speed.
+disk array|A group of drives that work as one unit.
+RAID controller|The card or chip that manages a RAID.
+hardware RAID|A RAID managed by its own controller card.
+software RAID|A RAID managed by the operating system, such as Linux mdadm.
+firmware RAID|A RAID managed by the firmware of the motherboard, with help from a driver.
+RAID initialization|Preparing the drives of a new RAID for use.
+RAID metadata|The data on the drives that describes the RAID they belong to.
+RAID volume|The logical drive a RAID offers to the system.
+RAID array|The drives joined in one RAID.
+RAID disk|A drive that is part of a RAID.
+RAID member disk|One of the drives that make up a RAID.
+RAID virtual disk|The logical drive a controller builds from a RAID.
+RAID stripe|One row of data blocks spread across the drives of a RAID.
+stripe size|The size of one stripe across all drives.
+chunk size|The size of the piece of a stripe that lies on one drive.
+disk striping|Spreading data in pieces over several drives for speed (RAID 0).
+disk mirroring|Writing the same data to two drives (RAID 1).
+parity calculation|Working out check data from which a lost drive can be rebuilt, by XOR.
+distributed parity|Parity spread over all drives, as in RAID 5.
+dual parity|Two sets of parity, so that two drives may fail (RAID 6).
+RAID 2|An old RAID level with Hamming code for error correction; no longer used.
+RAID 3|A RAID level with byte-level striping and one fixed parity drive; rare today.
+RAID 4|A RAID level with block-level striping and one fixed parity drive.
+RAID 01|A mirror of two stripe sets (RAID 0+1); weaker than RAID 10.
+RAID 50|Several RAID 5 groups joined by striping.
+RAID 60|Several RAID 6 groups joined by striping.
+nested RAID levels|RAID levels built from other RAID levels, such as 10 or 50.
+hybrid RAID|A RAID that mixes levels or drive sizes, such as Synology Hybrid RAID.
+RAID level comparison|Comparing RAID levels by safety, speed and usable space.
+minimum disk count|The smallest number of drives a RAID level needs: 2 for RAID 1, 3 for RAID 5, 4 for RAID 6 and 10.
+usable storage capacity|The space left for data after redundancy.
+raw storage capacity|The total space of all drives before redundancy.
+capacity overhead|The space lost to redundancy.
+parity overhead|The space used by parity: one drive in RAID 5, two in RAID 6.
+mirroring overhead|The space used by mirroring: half of the total.
+storage efficiency|The share of the raw space that can be used.
+read performance|How fast data is read.
+write performance|How fast data is written.
+sequential write performance|How fast large connected data is written.
+write penalty|The extra drive operations a RAID needs for each write.
+small write penalty|The slow-down of small writes in parity RAID, because parity must be read and rewritten.
+full stripe write|Writing a whole stripe at once, so that no old data must be read first.
+read-modify-write RAID penalty|The extra reads of old data and parity before a small write in RAID 5 or 6.
+RAID cache|Memory on the controller that speeds up reads and writes.
+write-back caching mode|The mode in which a write is confirmed as soon as it is in the cache; fast but risky at power loss.
+write-through caching mode|The mode in which a write is confirmed only when it is on the drives; safe but slower.
+battery-backed RAID cache|A controller cache that a battery keeps alive during a power failure.
+RAID rebuild|Restoring the data of a failed drive onto a new one.
+rebuild performance|How fast a rebuild runs.
+array degradation|A RAID losing its redundancy because a drive failed.
+degraded mode|A RAID still running with a failed drive, but without full protection.
+failed drive replacement|Changing a drive that has failed.
+cold spare|A spare drive kept on the shelf.
+global hot spare|A built-in spare drive that can step in for any array of the controller.
+dedicated hot spare|A built-in spare drive reserved for one array.
+hot swapping|Changing a part while the system runs.
+disk failure tolerance|How many drives may fail without data loss.
+multiple disk failures|Several drives failing at once.
+uncorrectable read error|A read error the drive cannot fix itself.
+unrecoverable read error|A sector that cannot be read any more (URE); dangerous during a rebuild.
+silent data corruption|Data changing on the drive without any error being reported.
+bit rot|Stored bits slowly flipping over time.
+data scrubbing|Reading all data regularly and checking it against parity or checksums.
+consistency check|A check that data and redundancy of a RAID agree.
+parity check|A check that the parity fits the data.
+RAID monitoring|Watching the state of a RAID.
+predictive disk failure|A warning from the drive's SMART values that it will fail soon.
+drive health|The state of a drive.
+rebuild priority|How much of the controller's power goes to the rebuild.
+rebuild risk|The danger that another drive fails or a read error occurs during the rebuild.
+large capacity drives|Drives with very much space; they make rebuilds long.
+array expansion|Making a RAID bigger by adding drives.
+online capacity expansion|Enlarging a RAID while it stays in use.
+RAID migration|Changing a RAID to another level.
+RAID conversion|Changing the level of a RAID.
+disk size mismatch|Drives of different sizes in one RAID; the smallest decides.
+disk type mismatch|Drives of different kinds in one RAID, such as SSD and HDD.
+RAID controller failure|The failure of the controller, after which the array may not be readable without the same model.
+common mode failure|One cause making several parts fail at once, such as drives of the same batch.
+power loss protection|Protection of data in the cache when the power fails.
+RAID versus data backup|The difference: RAID protects against a failed drive, a backup against deleted, changed or encrypted data.
+data recovery limitations|The limits of getting lost data back.
+RAID failure scenarios|The cases in which a RAID fails.
+rebuild interruption|A rebuild being broken off.
+RAID performance bottlenecks|Narrow points that slow a RAID down.
+RAID capacity calculator|A tool that works out the usable space of a RAID.
+dependency chain|A row of services each needing the one before.
+upstream dependency|A service that another service needs.
+downstream dependency|A service that needs this service.
+service interruption|A break in a service.
+failure domain boundaries|The limits of the area one failure can affect.
+fault propagation|A fault spreading to other parts.
+cascading failure|One failure setting off further failures.
+network incident|An unplanned problem in the network.
+failure symptoms|The signs of a failure.
+failure detection|Noticing a failure.
+fault monitoring|Watching for faults.
+log correlation|Linking log entries of different systems.
+dependency monitoring|Watching the services others depend on.
+service health checks|Regular tests of whether a service works.
+service restart|Starting a service anew.
+recovery sequence|The order in which systems are brought back.
+recovery time|How long recovery takes.
+network path|The way packets take through the network.
+routing dependency|Depending on working routing.
+switching dependency|Depending on working switches.
+VLAN connectivity|The connection within and between VLANs.
+subnet connectivity|The connection between subnets.
+DNS dependency|Depending on working name resolution.
+DNS resolver failure|The failure of the resolver; names can no longer be looked up.
+DNS server outage|A DNS server being down.
+DNS lookup failure|A name request that fails.
+DHCP dependency|Depending on working address assignment.
+DHCP server outage|A DHCP server being down; new clients get no address.
+DHCP lease expiration|Leases running out, after which clients lose their addresses.
+DHCP relay failure|The relay failing, so that requests from other subnets do not reach the server.
+authentication dependency|Depending on a working login service.
+directory service outage|The directory service being down; logins fail.
+Kerberos ticket failure|A Kerberos ticket not being issued or accepted, often because the clocks differ too much.
+LDAP bind failure|A failed login to an LDAP server.
+NTP dependency|Depending on correct time.
+time synchronization failure|Clocks drifting apart, which breaks Kerberos, certificates and logs.
+firewall misconfiguration|Wrong settings of a firewall.
+port blocking|A firewall closing a port.
+NAT failure|Address translation not working.
+connection refused|The answer that nothing is listening on the port.
+TCP retransmission|TCP sending a segment again because no confirmation came.
+TCP handshake failure|The three-step start of a TCP connection failing.
+traceroute command|The command that shows the routers on the way to a target.
+netstat command|The command that shows open connections and listening ports.
+tcpdump capture|A recording of packets with the command-line tool tcpdump.
+Wireshark analysis|Studying recorded packets with Wireshark.
+packet filtering|Letting packets through or blocking them by rules.
+link failure|A connection going down.
+interface errors|Errors counted on an interface, such as CRC errors.
+redundancy testing|Testing that the spare parts really take over.
+failover testing|Testing the switch to the spare system.
+system uptime|The time a system has been running without a break.
+availability percentage|Availability in percent; 99.9 % means about 8.8 hours of downtime a year.
+availability monitoring|Watching whether a system can be reached.
+downtime budget|The downtime that is still allowed in a period.
+system redundancy|A system having spare parts for the case of failure.
+component redundancy|Single parts existing more than once.
+redundant storage|Storage that exists more than once.
+redundant servers|Servers that exist more than once.
+failure domain|The area that one failure can affect.
+failover cluster|A group of servers in which another takes over when one fails.
+active-passive failover cluster|A cluster in which one node works and the other waits.
+active-active server cluster|A cluster in which all nodes work at the same time.
+cluster membership|Which nodes belong to a cluster at the moment.
+cluster quorum|The majority of votes a cluster needs to go on working.
+quorum witness|An extra vote, such as a file share, that breaks a tie in a cluster.
+split-brain cluster condition|Both halves of a cluster thinking the other is dead and both going on alone.
+heartbeat monitoring|Nodes sending each other regular "I am alive" signals.
+cluster fencing|Cutting a faulty node off for sure, so that it cannot damage shared data.
+automatic failover|The switch to the spare system happening by itself.
+manual failover|The switch to the spare system started by a person.
+failback procedure|The steps of going back to the original system after the repair.
+failover time|How long the switch takes.
+load balancing algorithm|The method by which requests are shared among servers.
+round robin scheduling|Giving requests to the servers in turn.
+weighted round robin|Round robin in which stronger servers get more requests.
+least connections algorithm|Sending a request to the server with the fewest open connections.
+weighted least connections|Least connections with weights for stronger servers.
+IP hash balancing|Choosing the server from the client's IP address, so that a client always reaches the same one.
+consistent hashing|A hashing method in which few clients change servers when a server is added or removed.
+traffic distribution|Sharing traffic among servers or paths.
+Layer 4 balancing|Load balancing by IP address and port, without looking into the content.
+Layer 7 balancing|Load balancing by content, such as the URL or a cookie.
+TCP load balancing|Sharing TCP connections among servers.
+HTTP load balancing|Sharing HTTP requests among servers.
+floating IP address|An address that moves to the node that is active.
+backend server|A server behind a load balancer that does the real work.
+server pool|The group of servers a load balancer shares requests among.
+active health checks|Test requests the load balancer sends to the servers itself.
+passive health checks|Judging servers by how they answer the real requests.
+health check interval|The time between two health checks.
+health check timeout|How long a health check waits for an answer.
+health check endpoint|The address a health check calls, such as /health.
+backend health status|Whether a backend server counts as healthy.
+unhealthy server removal|Taking a server that fails its checks out of the pool.
+connection draining|Letting a server finish its open connections before it is taken out.
+session persistence|Sending a user's requests to the same server for the whole session.
+session affinity|Another word for session persistence (sticky sessions).
+cookie persistence|Keeping a user on one server by means of a cookie.
+source IP affinity|Keeping a user on one server by the source IP address.
+session replication|Copying session data to other servers.
+shared session storage|Session data kept in a common store, such as Redis.
+stateless application|An application that keeps no session data on the server itself.
+connection tracking|Following the state of connections.
+global server load balancing|Sharing users among data centers in different places, usually by DNS.
+geographic routing|Sending users to the site nearest to them.
+latency based routing|Sending users to the site with the shortest delay.
+anycast routing|Announcing the same IP address from several places; the network leads to the nearest.
+traffic steering|Guiding traffic along chosen paths.
+multi-region service deployment|Running a service in several regions.
+multi zone deployment|Running a service in several availability zones of one region.
+edge load balancing|Load balancing at the edge of the network, close to the users.
+CDN failover|A content delivery network switching to another origin when one fails.
+vertical scaling|Growing by giving one machine more power.
+autoscaling groups|Groups of cloud servers whose number rises and falls with the load.
+peak traffic handling|Coping with the highest traffic.
+response time monitoring|Watching how fast a service answers.
+backup plan|The plan of what is backed up, when and where (Datensicherungskonzept).
+backup frequency|How often backups are made.
+backup scope|What a backup covers.
+backup repository|The store in which backups are kept.
+complete data copy|A copy of all data.
+full backup cycle|The period from one full backup to the next.
+full backup duration|How long a full backup takes.
+full backup size|How much space a full backup needs.
+full backup restoration|Restoring from a full backup, which needs only that one backup.
+full backup baseline|The full backup on which later backups build.
+periodic full backup|A full backup made at regular intervals.
+active full backup|A new full backup read completely from the source, not built from older backups.
+changed data blocks|The blocks that have changed since the last backup.
+incremental backup chain|The row of a full backup and all incrementals after it.
+incremental backup schedule|The plan of when incrementals run.
+incremental backup size|The small size of an incremental: only the changes since the last backup.
+incremental backup speed|The high speed of an incremental backup.
+incremental restore sequence|The order of a restore: the full backup, then every incremental in turn.
+incremental backup dependency|Each incremental needing all backups before it.
+forever incremental backup|One full backup at the start and only incrementals from then on.
+reverse incremental backup|A method in which the newest backup is always a full one and the older ones are stored as differences.
+differential backup baseline|The full backup a differential compares with.
+differential backup growth|A differential getting bigger every day until the next full backup.
+differential backup size|The size of a differential: all changes since the last full backup.
+differential backup interval|The time between differentials.
+differential restore process|A restore from the full backup plus the last differential only.
+differential backup dependency|A differential needing only its full backup.
+differential backup comparison|Comparing the differential with the other backup types.
+differential backup efficiency|How well a differential uses time and space.
+differential backup retention|How long differentials are kept.
+backup comparison|Comparing kinds of backup.
+backup storage consumption|How much space backups use.
+backup processing time|How long a backup takes.
+backup restore time|How long a restore takes.
+backup chain length|The number of backups that hang on one another.
+backup complexity|How complicated a backup solution is.
+backup job performance|How fast a backup job runs.
+backup data consistency|The data in a backup fitting together.
+backup data integrity|The data in a backup being undamaged.
+file-level backup procedures|Backing up single files and folders.
+block-level backup procedures|Backing up the blocks of a drive instead of files.
+image-based system backup|Backing up a whole system as one image.
+volume level backup|Backing up a whole volume.
+bare-metal system backup|A backup from which a system can be restored onto empty hardware.
+backup software|Programs that make and manage backups.
+backup agent|A small program on the system to be backed up that works with the backup server.
+agentless backup|Backing up without a program on the system itself, for example through the hypervisor.
+backup client|A system that is backed up by a backup server.
+backup catalog|The list of what is in which backup.
+backup index|The search list of the files in the backups.
+backup metadata|Data that describes a backup.
+backup manifest|A list of the files and checksums of one backup.
+backup log|The record of a backup run.
+backup compression|Making backups smaller.
+backup deduplication|Storing identical blocks only once across backups.
+changed block tracking|The hypervisor remembering which blocks changed, so that incrementals are fast (CBT).
+change tracking bitmap|The map in which changed blocks are marked.
+backup access controls|The controls on who may use backups.
+backup checksum|A check value that shows whether a backup is unchanged.
+data transfer optimization|Making data transfer faster or smaller.
+point-in-time data recovery|Restoring data as it was at a chosen moment.
+backup restore test|A test of restoring from a backup.
+test restore environment|A separate environment for restore tests.
+disaster recovery testing|Testing the recovery after a disaster.
+recovery procedure|The steps of recovery.
+recovery validation|Checking that a recovery worked.
+backup reliability|How far backups can be trusted.
+backup rotation|Reusing backup media or deleting old backups by a fixed plan.
+backup expiration|A backup reaching the end of its keeping time.
+backup pruning|Deleting backups that are no longer needed.
+backup chain integrity|All backups of a chain being there and undamaged.
+retention lock|A lock that keeps backups from being deleted before their time.
+backup job monitoring|Watching backup jobs.
+on-site backup storage|Backup storage in the same building as the original data.
+local backup server|A backup server on site.
+local backup storage|Storage for backups on site.
+USB backup drive|An external drive on USB used for backups.
+NAS backup target|A NAS used as the place backups are written to.
+local disk array|A group of drives on site.
+local network backup|A backup over the local network.
+local restore speed|The high speed of restoring from a local backup.
+off-site backup copies|Copies of backups kept in another place.
+remote backup location|A far-off place where backups are kept.
+secondary data center|A second data center.
+offsite storage facility|A building elsewhere for storing backup media.
+geographic separation|Enough distance between the copies that one disaster cannot hit both.
+physical disaster protection|Protection against fire, water and other physical disasters.
+offsite media rotation|Taking backup media to another place and back by a fixed plan.
+backup transport security|Protecting backups while they are moved.
+remote backup server|A backup server in another place.
+remote restoration|Restoring from a far-off backup.
+cloud backup provider|A company that stores backups in its cloud.
+cloud storage bucket|A container for files in cloud object storage.
+cloud backup agent|A program that sends backups to the cloud.
+cloud backup gateway|A device or service that passes local backups on to the cloud.
+cloud backup repository|A store for backups in the cloud.
+cloud backup policy|The rules for backups in the cloud.
+cloud backup retention|How long cloud backups are kept.
+cloud restore process|The steps of restoring from the cloud.
+backup destination|The place a backup is written to.
+backup target|Another word for the place a backup is written to.
+backup source|The data or system that is backed up.
+secondary backup copy|The second copy of the data.
+tertiary backup copy|The third copy of the data.
+backup replication|Copying backups to another place.
+backup synchronization|Keeping two backup stores in step.
+backup transfer|Moving a backup to its store.
+backup staging|Writing a backup to fast storage first and moving it on later.
+hybrid backup|A backup kept both on site and in the cloud.
+local cloud backup|A local backup that is also copied to the cloud.
+disk-to-cloud backup transfer|Moving backups from local disk into the cloud.
+cloud to cloud backup|Backing up data of one cloud service into another cloud.
+multi-cloud backup strategy|A plan to keep backups with several cloud providers.
+cross region replication|Copying data into another region of the provider.
+cross account backup|Copying backups into a separate cloud account, safe from a break-in to the first.
+cloud archive storage|Very cheap cloud storage for data that is rarely fetched.
+cold storage tier|The storage class for rarely used data: cheap to keep, slow or costly to fetch.
+hot storage tier|The storage class for often used data: fast, but dearer to keep.
+client side encryption|Encrypting data before it leaves the own system.
+server side encryption|The provider encrypting data after receiving it.
+encryption key custody|Who holds the encryption keys.
+backup access management|Managing who may access backups.
+backup immutability|Backups that cannot be changed or deleted for a set time.
+ransomware resistant backup|A backup that ransomware cannot encrypt or delete.
+internet bandwidth|The data rate of the internet connection.
+upload bandwidth|The data rate for sending.
+download bandwidth|The data rate for receiving.
+backup transfer time|How long moving a backup takes.
+cloud egress charges|Fees for data leaving the cloud.
+storage retrieval fees|Fees for fetching data from archive storage.
+cloud storage costs|What storage in the cloud costs.
+data transfer costs|What moving data costs.
+backup cost estimation|Estimating what backups cost.
+backup budget planning|Planning the money for backups.
+backup jurisdiction|The country whose laws hold for the stored backups.
+provider service agreement|The contract with a provider.
+cloud provider outage|A cloud provider being down.
+backup service availability|How dependably a backup service can be reached.
+provider exit strategy|The plan for leaving a provider and getting the data back.
+backup retention policy|The rules on how long backups are kept.
+backup version history|The list of the stored versions.
+backup lifecycle policy|Rules that move backups to cheaper storage and delete them later.
+backup deletion policy|The rules for deleting backups.
+backup storage quota|A limit on backup storage.
+backup capacity monitoring|Watching how full the backup storage is.
+backup status alerts|Alarms about the state of backups.
+backup audit logs|Records of who did what with backups.
+local disaster scenario|A case of disaster at the own site.
+site failure|A whole site being down.
+internet outage|The internet connection being down.
+offline backup copy|A backup copy that is not connected to any network.
+air-gapped backup copies|Backup copies physically cut off from all networks.
+3-2-1 backup rule|The rule: three copies of the data, on two kinds of media, one of them off-site.
+three data copies|The original and two backups.
+two storage media|Two different kinds of storage, so that one fault does not hit both.
+one off-site backup copy|One copy kept in another place.
+backup copy diversity|Copies that differ in medium, place or provider.
+primary data copy|The original data in use.
+secondary data copy|The first backup copy.
+tertiary data copy|The second backup copy.
+backup redundancy|Having more than one backup.
+backup resilience|Backups withstanding failures and attacks.
+backup architecture|The build of a backup solution.
+backup planning|Planning backups.
+data protection plan|The plan for protecting data from loss.
+backup risk assessment|Judging the risks for backups.
+backup requirements|What backups must achieve.
+critical business data|Data the business cannot do without.
+backup inventory|The list of all backups and what they cover.
+network-attached backup storage|A NAS used for backups.
+external backup drive|An external drive for backups.
+media diversity|Using different kinds of storage media.
+storage media types|The kinds of storage media, such as disk, tape and cloud.
+disk backup|A backup on hard disks.
+tape storage|Storage on magnetic tape, cheap and long-lasting for archives.
+storage failure|Storage failing.
+media degradation|Storage media getting worse with age.
+storage independence|Copies not depending on the same system.
+shared failure domain risks|The danger that one failure hits original and backup together.
+remote storage location|A far-off place of storage.
+site disaster|A disaster that hits a whole site.
+fire damage|Damage by fire.
+flood damage|Damage by water.
+theft protection|Protection against theft.
+remote data center|A data center in another place.
+regional outage|A failure that hits a whole region.
+offsite transport|Carrying media to another place.
+backup automation|Backups running automatically.
+scheduled backup|A backup that runs at a planned time.
+backup lifecycle|The life of a backup from creation to deletion.
+restore testing|Testing that data can really be restored.
+test recovery|A recovery carried out as a test.
+backup monitoring|Watching backups.
+backup job logs|The records of backup runs.
+recovery readiness|Being ready to recover.
+restore validation|Checking that restored data is right.
+backup access control|Controlling who may use backups.
+ransomware protection|Protection against malware that encrypts data and demands money.
+unauthorized deletion|Deleting without permission.
+data loss tolerance|How much data loss is acceptable.
+restore speed|How fast data can be restored.
+backup availability|Whether a backup can be reached when needed.
+restore priority|What is restored first.
+3-2-1-1-0 rule|The extended rule: 3 copies, 2 media, 1 off-site, 1 offline or immutable, 0 errors after verification.
+additional offline copy|One more copy that is offline or cannot be changed.
+zero verified backup errors|Backups tested and found without errors.
+backup audit|A check of the backups and their rules.
+backup compliance|Backups meeting the rules.
+backup cost analysis|Studying what backups cost.
+backup documentation|The written record of the backup solution.
+scheduled backup job|A backup job that runs at a planned time.
+daily backup|A backup every day.
+weekly backup|A backup every week.
+monthly backup|A backup every month.
+hourly backup|A backup every hour.
+backup scheduler|The program part that starts backups at their times.
+backup calendar|The plan of the backup dates.
+backup execution time|When, or how long, a backup runs.
+backup job dependency|A backup job that must wait for another.
+backup overlap|A backup starting while the one before is still running.
+backup priority|Which backup comes first.
+backup throttling|Slowing a backup so that it does not load network or system too much.
+backup baseline|The first full backup that later ones build on.
+backup cycle|One round of backups, for example a full one and its incrementals.
+backup duration|How long a backup takes.
+backup transfer rate|How much backup data is moved per second.
+backup capacity planning|Planning the storage backups will need.
+retention schedule|The plan of how long each kind of backup is kept.
+retention requirements|The demands on how long data is kept.
+retention rules|The rules on how long data is kept.
+backup deletion|Deleting backups.
+grandfather-father-son backup rotation|A plan that keeps daily (son), weekly (father) and monthly (grandfather) backups for different lengths of time.
+GFS rotation|Short for grandfather-father-son rotation.
+daily restore points|Restore points from each day.
+weekly restore points|Restore points from each week.
+monthly restore points|Restore points from each month.
+annual retention|Keeping a backup of each year.
+short-term backup retention|Keeping backups for days or weeks.
+long-term backup retention|Keeping backups for months or years.
+archival backup|A backup kept for a very long time.
+backup versioning|Keeping several versions of the backed-up data.
+point-in-time backup recovery|Restoring from a backup to a chosen moment.
+immutable retention|Keeping backups so that they cannot be changed for a set time.
+backup chain dependency|Backups that need earlier backups to be restored.
+backup indexing|Building the search list of the backed-up files.
+encrypted backup|A backup that is encrypted.
+client-side encryption|Encrypting data before it leaves the own system.
+server-side encryption|Encryption done by the storage or the provider.
+AES encryption|Encryption with the Advanced Encryption Standard, usually with 256-bit keys.
+encryption key|The secret value needed to encrypt and decrypt.
+key loss risk|The danger of losing the key; without it an encrypted backup is worthless.
+encryption password|The password that protects encrypted data.
+passphrase protection|Protection by a long password of several words.
+backup authorization|The right to make or restore backups.
+backup operator role|A role that may make and restore backups without full admin rights.
+backup administrator account|The account that manages the backup system.
+multi-factor backup authentication|Logging in to the backup system with more than one factor.
+ransomware resilience|Withstanding an attack by ransomware.
+backup policy compliance|Backups keeping the rules.
+GDPR storage limitation|The GDPR rule of keeping personal data no longer than needed, which also holds for backups.
+retention exception|An allowed exception from the retention rules.
+backup failure alert|An alarm that a backup failed.
+backup status report|A report on the state of the backups.
+retention compliance audit|A check of whether the retention rules are kept.
+encrypted restore testing|Testing that encrypted backups can really be restored.
+backup restoration|Bringing data back from a backup.
+test restore|A restore carried out as a test.
+recovery verification|Checking that a recovery worked.
+recovery rehearsal|Practicing a recovery.
+recovery exercise|A practice run of a recovery.
+restore checklist|A list of points for a restore.
+RPO calculation|Working out the recovery point objective.
+RPO target|The agreed recovery point objective: the most data, measured in time, that may be lost.
+RPO compliance|Meeting the recovery point objective.
+RPO monitoring|Watching whether the recovery point objective is met.
+acceptable data loss|The data loss that can be accepted.
+data loss window|The time span whose data would be lost, back to the last backup.
+backup frequency alignment|Fitting how often backups run to the recovery point objective.
+recovery point selection|Choosing the point in time to restore to.
+RTO calculation|Working out the recovery time objective.
+RTO target|The agreed recovery time objective: the longest time a service may be down.
+RTO compliance|Meeting the recovery time objective.
+RTO monitoring|Watching whether the recovery time objective is met.
+acceptable downtime|The downtime that can be accepted.
+service restoration time|The time until a service runs again.
+recovery duration|How long a recovery takes.
+recovery time measurement|Measuring how long a recovery takes.
+recovery deadline|The time by which recovery must be done.
+actual recovery time|The time a recovery really took (RTA).
+actual recovery point|The point to which data could really be restored (RPA).
+actual data loss|The data really lost.
+actual downtime|The time a system was really down.
+recovery success rate|The share of recoveries that worked.
+restore performance|How fast a restore runs.
+restore throughput|How much data is restored per time.
+restoration bottleneck|The narrow point that slows a restore.
+recovery capability|Being able to recover.
+full restore|Restoring everything.
+file-level restore|Restoring single files.
+folder restore|Restoring a folder.
+volume restore|Restoring a whole volume.
+virtual machine restore|Restoring a whole virtual machine.
+application restore|Restoring an application with its data.
+system state restore|Restoring the system settings of Windows, such as the registry and Active Directory.
+granular recovery|Restoring single items, such as one e-mail, out of a large backup.
+transaction log recovery|Replaying the logged transactions of a database up to a chosen moment.
+incremental chain restore|Restoring from a full backup and all incrementals after it.
+differential restore|Restoring from a full backup and the last differential.
+cloud restore|Restoring from the cloud.
+off-site restore|Restoring from a copy kept in another place.
+remote recovery|Recovering from a distance or at another site.
+isolated restore environment|A separate environment in which restored systems cannot harm the live network.
+sandbox recovery|Restoring into a closed test environment.
+backup integrity check|A check that a backup is undamaged.
+backup consistency|The data of a backup fitting together.
+application consistency|A backup in which the application's data is in a clean state, with memory written to disk.
+database consistency|A database being in a state without contradictions.
+data verification|Checking data.
+restored service validation|Checking that a restored service really works.
+restore log|The record of a restore.
+recovery evidence|Proof that a recovery was carried out and worked.
+recovery runbook|The step-by-step guide for a recovery.
+recovery workflow|The steps of a recovery.
+recovery order|The order in which systems are restored.
+critical service prioritization|Putting the most important services first.
+recovery team responsibilities|Who does what in the recovery team.
+recovery escalation|Passing a recovery problem to a higher level.
+incident communication|Informing people during an incident.
+recovery service level|The agreed level of service for recovery.
+recovery resource planning|Planning the people and means for recovery.
+recovery infrastructure|The systems needed for recovery.
+recovery testing schedule|The plan of when recovery is tested.
+recovery gap analysis|Comparing what recovery can do with what it should do.
+failed restore|A restore that did not work.
+incomplete backup chain|A backup chain with a missing part, which cannot be restored fully.
+missing recovery key|The key for decrypting a backup not being there.
+corrupted backup|A backup that is damaged.
+insufficient storage capacity|Not enough storage space.
+network bandwidth limit|The limit of the data rate of the network.
+restore test report|The report on a restore test.
+retest procedure|The steps of testing again after a fix.
+recovery policy|The rules for recovery.
+recovery scope|What a recovery covers.
+recovery coordinator|The person who steers a recovery.
+recovery team|The team that carries out a recovery.
+critical business processes|The processes a company cannot do without.
+critical IT services|The IT services a company cannot do without.
+maximum acceptable outage duration|The longest time a process may be down before the damage becomes too great.
+downtime tolerance|How much downtime can be accepted.
+threat identification|Finding out which threats exist.
+disaster scenarios|Cases of disaster that are planned for.
+network outage|The network being down.
+ransomware incident|An attack in which malware encrypts data and money is demanded.
+data center failure|A whole data center being down.
+recovery site|A second site at which operations can go on after a disaster.
+alternate data center|A second data center that can take over.
+geographic redundancy|Running systems in places far apart.
+cloud recovery|Recovering systems in the cloud.
+managed disaster recovery services|Disaster recovery run by a service provider.
+DRaaS provider|A company that offers disaster recovery as a service.
+replication strategy|The plan for keeping copies up to date in another place.
+synchronous replication|Copying in which a write is confirmed only when both sites have it; no data loss, but short distances.
+asynchronous replication|Copying with a small delay; fast and far-reaching, but the last seconds can be lost.
+storage failover|Storage switching to its spare.
+server failover|A spare server taking over.
+network failover|The network switching to a spare path.
+automated failover|A switch to the spare system that happens by itself.
+redundant infrastructure|Infrastructure that exists more than once.
+emergency response|The first actions in an emergency.
+incident escalation|Passing an incident to a higher level.
+crisis management|Leading an organization through a crisis.
+stakeholder notification|Informing the people concerned.
+vendor coordination|Tuning the work with suppliers.
+recovery status updates|Regular news on how the recovery is going.
+recovery checklist|A list of points for a recovery.
+system restoration|Bringing a system back.
+application restoration|Bringing an application back.
+database recovery|Bringing a database back to a consistent state.
+network restoration|Bringing the network back.
+identity service recovery|Bringing the login and directory services back, usually first of all.
+service validation|Checking that a service works.
+recovery prioritization|Deciding what is recovered first.
+simulation exercise|A practice run that plays a case through.
+recovery drill|A practical exercise of recovery.
+continuity governance|The rules and roles for keeping the business running.
+continuity training|Training for keeping the business running in a crisis.
+continuity awareness|Staff knowing what to do so that the business keeps running.
+plan maintenance|Keeping a plan up to date.
+plan review|Checking a plan regularly.
+recovery metrics|Numbers that measure recovery.
+post-incident recovery review|Looking back at a recovery to learn from it.
+IT monitoring|Watching IT systems.
+application monitoring|Watching applications.
+infrastructure monitoring|Watching servers, networks and storage.
+endpoint monitoring|Watching end devices.
+cloud monitoring|Watching cloud resources.
+database monitoring|Watching databases.
+storage monitoring|Watching storage.
+monitoring agent|A small program on a system that sends measured values to the monitoring server.
+monitoring platform|A system that collects and shows monitoring data.
+monitoring dashboard|A screen that shows the state of systems.
+monitoring template|A ready set of checks for one kind of system.
+monitoring configuration|The settings of monitoring.
+monitoring interval|The time between two measurements.
+polling frequency|How often values are asked for.
+monitoring coverage|How much of the systems is watched.
+monitoring baseline|The normal values used for comparison.
+system metrics|Measured values of a system, such as CPU and memory use.
+disk utilization|How full or how busy a drive is.
+disk latency|How long a drive takes to answer.
+resource monitoring|Watching the use of resources.
+real-user experience monitoring|Measuring how fast an application is for real users (RUM).
+transaction monitoring|Watching single business transactions through a system.
+uptime checks|Regular tests of whether a service can be reached.
+application logs|The logs of applications.
+firewall logs|The logs of a firewall.
+log collection|Gathering logs.
+log forwarding|Sending logs on to a central system.
+log parsing|Splitting log lines into fields.
+log filtering|Keeping only the log lines wanted.
+cross-system log correlation|Linking log entries of several systems.
+log indexing|Building an index so that logs can be searched fast.
+log timestamps|The times in log entries.
+journalctl command|The Linux command that shows the systemd journal.
+JSON logs|Log entries written as JSON.
+log search|Searching logs.
+alert rule|A rule that says when an alarm is raised.
+alert severity|How serious an alarm is, such as warning or critical.
+alert notification|The message that tells someone about an alarm.
+alert escalation|Passing an alarm on when nobody reacts.
+alert suppression|Holding alarms back, for example during maintenance.
+alert deduplication|Joining identical alarms into one.
+alert correlation|Linking alarms that belong to the same cause.
+alert fatigue prevention|Keeping people from being numbed by too many alarms.
+false-positive alert reduction|Cutting the number of false alarms.
+incident alerting|Raising the alarm for an incident.
+email notification|A message by e-mail.
+SMS notification|A message by text message.
+webhook notification|A message sent as an HTTP call to another system.
+on-call engineer rotation|The plan of who is on call when (Rufbereitschaft).
+alert acknowledgment|Confirming that someone has taken an alarm.
+incident ticket|A ticket for an incident.
+escalation policy|The rules on who is told when.
+Prometheus metrics|Measured values collected by the open-source monitoring system Prometheus.
+Zabbix monitoring|Monitoring with the open-source tool Zabbix.
+Nagios checks|The tests of the open-source monitoring tool Nagios.
+OpenTelemetry telemetry|Metrics, logs and traces collected with the open standard OpenTelemetry.
+observability platform|A platform that brings metrics, logs and traces together.
+monitoring reports|Reports from monitoring.
+Wireshark software|The free program for recording and analyzing network packets.
+packet analysis|Studying network packets.
+packet sniffer|A program that records network packets.
+monitor mode|The WLAN mode in which a card records all radio frames, also those of other networks.
+capture permissions|The rights needed to record packets.
+capture driver|The driver that hands packets to the capture program.
+Npcap driver|The capture driver Wireshark uses on Windows.
+libpcap library|The capture library used on Linux and macOS.
+PCAP format|The classic file format for recorded packets.
+PCAPNG format|The newer capture file format, Wireshark's standard.
+filter syntax|The writing rules of filters.
+filter expression|A condition that picks packets, such as ip.addr == 10.0.0.5.
+filter operators|The signs in filters, such as ==, !=, && and ||.
+filter combination|Joining several filter conditions.
+protocol filter|A filter by protocol, such as dns or http.
+IP address filter|A filter by IP address.
+port filter|A filter by port, such as tcp.port == 443.
+MAC address filter|A filter by MAC address, such as eth.addr.
+Ethernet frame|The data unit of Ethernet on layer 2.
+frame header|The first part of a frame with the addresses and the type.
+EtherType field|The field of an Ethernet frame that says which protocol is inside, such as 0x0800 for IPv4.
+ARP packet|A packet of the Address Resolution Protocol.
+IPv4 packet|A data unit of IPv4.
+IPv6 packet|A data unit of IPv6.
+IP header|The first part of an IP packet with the addresses.
+TTL field|The field of an IP packet that every router lowers by one; at 0 the packet is dropped.
+TCP segment|The data unit of TCP.
+TCP handshake|The three-step start of a TCP connection: SYN, SYN-ACK, ACK.
+SYN packet|The first packet of a TCP connection.
+ACK packet|A TCP packet that confirms receipt.
+FIN packet|The TCP packet that closes a connection in an orderly way.
+RST packet|The TCP packet that breaks a connection off at once.
+TCP sequence number|The number that puts the bytes of a TCP stream in order.
+TCP window size|How much data the receiver can take at the moment.
+TCP stream|All segments of one TCP connection.
+UDP datagram|The data unit of UDP.
+UDP port|A port number of UDP.
+DHCP discovery|The first DHCP step: the client searching for a server.
+DHCP offer|The second DHCP step: the server offering an address.
+DHCP request|The third DHCP step: the client asking for the offered address.
+DHCP acknowledgment|The fourth DHCP step: the server confirming.
+ICMP echo request|The packet ping sends.
+ICMP echo reply|The answer to a ping.
+HTTP status code|The three-digit number in an HTTP answer.
+HTTPS traffic|Web traffic encrypted with TLS.
+SNI extension|The part of the TLS start in which the client names the server it wants, usually readable.
+encrypted payload|Content that is encrypted and cannot be read in the capture.
+protocol dissection|Wireshark splitting a packet into the fields of its protocols.
+protocol hierarchy|The Wireshark statistic of which protocols make up the capture.
+follow TCP stream|The Wireshark function that shows the content of one TCP connection in order.
+follow UDP stream|The Wireshark function that shows the content of one UDP exchange.
+conversation statistics|The Wireshark list of who talked to whom and how much.
+endpoint statistics|The Wireshark list of all addresses with their traffic.
+I/O graph|The Wireshark chart of traffic over time.
+expert information|Wireshark's list of things it finds unusual, such as retransmissions.
+packet coloring|Wireshark's color rules for kinds of packets.
+latency analysis|Studying delays.
+packet loss analysis|Studying lost packets.
+duplicate TCP ACK|A repeated confirmation, a sign that a segment is missing.
+out-of-order packet sequence|Packets arriving in the wrong order.
+DNS resolution time|The time between a DNS request and its answer.
+TCP reset analysis|Finding out who broke a connection off and why.
+throughput analysis|Studying how much data got through.
+packet capture file export|Saving a capture as a file.
+packet export|Saving chosen packets.
+packet timestamps|The times at which packets were recorded.
+relative time display|Showing packet times as seconds since the first packet.
+name resolution settings|The settings for showing names instead of addresses.
+protocol preferences|The settings for how Wireshark handles a protocol.
+sensitive packet data handling|Dealing carefully with captures, which can contain passwords and personal data.
+capture anonymization|Removing or replacing addresses and names in a capture.
+analysis report|The report on an analysis.
+system migration|Moving a system to a new environment.
+infrastructure migration|Moving infrastructure to a new environment.
+server migration|Moving a server's services and data to another server.
+workload migration|Moving a piece of work to another platform.
+platform migration|Moving to another platform.
+migration roadmap|The plan of the stages of a migration.
+migration schedule|The time plan of a migration.
+migration budget|The money planned for a migration.
+migration risks|The dangers of a migration.
+migration dependencies|What a migration depends on.
+source environment|The environment moved away from.
+target environment|The environment moved to.
+current state assessment|Recording how things are now (Ist-Analyse).
+target state design|Planning how things should be (Soll-Konzept).
+system inventory|The list of all systems.
+application inventory|The list of all applications.
+capacity assessment|Judging the capacity needed.
+readiness assessment|Judging whether everything is ready.
+migration prerequisites|What must be in place before a migration.
+migration checklist|A list of points for a migration.
+migration runbook|The step-by-step guide for a migration.
+migration team|The team that carries out a migration.
+customer notification|Informing the customer.
+replatforming strategy|Moving an application with small changes to fit the new platform.
+refactoring strategy|Rebuilding an application for the new platform.
+parallel migration|Running old and new system side by side for a time.
+cutover strategy|The plan for the moment of switching to the new system.
+configuration transfer|Moving the settings over.
+identity migration|Moving user accounts and their rights.
+DNS migration|Moving DNS zones or pointing names to the new system.
+pre-migration testing|Tests before a migration.
+post-migration testing|Tests after a migration.
+test plan|The plan of what is tested and how.
+test criteria|The points by which a test is judged.
+functional testing|Testing that functions do what they should.
+data integrity testing|Testing that data arrived complete and unchanged.
+migration validation|Checking that a migration worked.
+service verification|Checking that a service works.
+permission verification|Checking that rights are set correctly.
+monitoring verification|Checking that monitoring covers the new system.
+dependency validation|Checking that everything a system needs is there.
+migration success criteria|The conditions under which a migration counts as a success.
+go live approval|The OK for starting live operation.
+rollback trigger|The condition under which the migration is undone.
+backup checkpoint|A backup made at a fixed point to which one can return.
+restoration procedure|The steps of restoring.
+cutover downtime|The downtime at the moment of switching.
+migration issue log|The list of problems in a migration.
+post migration monitoring|Watching the system closely after a migration.
+migration handover|Handing the migrated system over to operations.
