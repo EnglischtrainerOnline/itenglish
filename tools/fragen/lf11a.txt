@@ -1,0 +1,334 @@
+# Fragen zu den Lernzielen von LF11A. Format: siehe lf1.txt. Gebaut mit: python3 tools/build_fragen.py
+@lf11a.0~0
+P 3.1 3.47 1.3 1.4 1.5 1.26 1.27 1.31 1.35 1.39 1.42 1.47 3.0 3.2
+N The customer says: "Members get free shipping." What do you write in pseudocode?|IF customer is a member THEN shipping = 0|WHILE customer is a member DO shipping + 1|customer = shipping, members = free = 0|PRINT "Members are our best customers"|The rule becomes a condition.
+N "Find the cheapest of 500 offers." Which steps fit?|remember the first price, compare each next one|sort the offers by name and take the first one|add all the prices and divide them by 500|delete offers until only the last one is left|If the next price is lower, you remember it.
+N What do you clarify first when you get a requirement?|the input, the output and the rules|the name of the first variable|the color of the finished program|the version number of the editor|Then you can plan the steps.
+N "Send a reminder to all customers with open invoices." Which structure do you need?|a loop with a condition inside|a constant with a comment inside|a class without any methods|two variables with the same name|You go through all customers and check each one.
+N An algorithm for the average of a list crashes when the list is empty. What was forgotten?|a special case|a faster computer|a second loop|a longer name|You cannot divide by zero.
+N The same calculation is needed for orders and for offers. How do you structure the program?|one method that both parts call|two copies in two different files|one very long method for everything|a comment that explains it twice|This avoids duplicate code.
+A Mach aus dieser Anforderung einen Algorithmus: „Ab 100 Euro gibt es 5 Prozent Rabatt.“|The input is the total of the order. If the total is 100 euros or more, the program calculates 5 percent and subtracts it. If not, the total stays the same. The output is the final price. I would test it with 99.99, 100 and 101 euros.
+@lf11a.0~1
+P 5.0 21.0 5.7 5.42 5.1 6.17 5.36 5.46 6.46 6.48 6.3 21.14 5.8 21.11
+N A shop has books and DVDs. Both have a title and a price. What is a good design?|a class Product with two subclasses|one variable for all the products|a separate program for each book|a table without any columns|The common attributes go into the parent class.
+N The class Account has a private balance. How should other classes change it?|with a method such as deposit()|by writing to it directly|by copying the whole class|with a change in the user manual|The method can check the amount.
+N What does this line do? Customer c = new Customer("Eva");|It creates a customer object.|It deletes the customer Eva.|It creates a new class.|It searches for Eva in a file.|The constructor gets the name.
+N An application reads a customer from the database. What does it often create from the row?|an object of the class Customer|a new table for this customer|a second database server|a backup of the program|The columns become attributes.
+N Where do you put the SQL code in a well-structured program?|in one place for the data access|in every button of the interface|in the comments of the main class|in the user's browser|Then it is easy to change.
+N The user types a name, and the program searches for it. How do you build the query safely?|with a prepared statement|with string concatenation|with a longer table name|without a WHERE clause|This prevents SQL injection.
+A Erkläre, wie eine Klasse „Customer“ aussieht und wie die Anwendung Kunden aus der Datenbank liest.|The class Customer has attributes such as id, name and e-mail. They are private, and methods give access to them. The application sends a SELECT query with a prepared statement. For each row in the result, it creates a Customer object.
+@lf11a.0~2
+P 29.37 16.0 29.14 29.17 29.18 29.10 29.11 29.21 29.23 29.27 29.31 29.38 29.44 29.46
+N You found a bug and fixed it. What do you do before you commit?|run the tests|delete the old commits|rename the project|close the ticket|A fix can break something else.
+N A function worked last week, but now it does not. How can Git help?|It shows what was changed.|It repairs the function by itself.|It asks the author for money.|It stops the computer in time.|Compare the versions with git diff or git log.
+N The test expects 20, but the function returns 0. What do you do first?|look at the values step by step|change the test so that it expects 0|delete the function and the test|write a new operating system|The debugger helps you.
+N You want to try a risky idea. How do you protect the working version?|I create a branch.|I switch off the PC.|I hide the project.|I print the code.|The main branch stays as it is.
+N Which version number shows that only a bug was fixed after 2.4.1?|2.4.2|3.0.0|2.5.0|1.4.1|The last number is for bug fixes.
+N Why do you commit small changes often?|Errors are easier to find.|The disk is full more quickly.|Nobody can read the history.|The tests are not needed then.|You see which small step caused the problem.
+A Beschreib, wie du einen Fehler findest, behebst und die Änderung mit Git speicherst.|First, I repeat the error and read the message. Then I set a breakpoint and check the values. When I find the cause, I fix it on a separate branch. I run all the tests. Finally, I commit the change with a clear message and open a pull request.
+@lf11a.0~3
+P 2.1 2.4 2.44 2.3 2.37 4.22 1.43 2.2 3.0 3.2 3.3 3.4 3.39 4.47
+N Which sentence explains a business rule?|Employees may order lunch until 10 a.m.|The program is written in the language Java 21.|The database has twelve tables.|The start page has a green logo.|It says what is allowed in the company.
+N Which sentence explains a loop?|The program does this for each order.|The program does this only on Mondays.|The program decides if this is allowed.|The program stores this in a file.|"For each" shows a repetition.
+N Which sentence explains a condition?|If the stock is empty, we show a message.|We show a message after every single order.|We have shown this message for three years.|The message has a red background.|"If" introduces a condition.
+N Which sentence explains a method?|It is a named block of code that does one task.|It is a place where the program is stored.|It is a small mistake that the compiler has found.|It is a person who writes the program.|For example, calculateTotal().
+N Your listener asks: "What is a non-functional requirement?" What do you say?|It says how well the system must work.|It says which functions we do not need.|It says that the system does not work.|It says who has written the system.|For example, speed or security.
+N Which connector fits? "First we check the login. ___ we load the data."|Then|Because|Although|Unless|"Then" shows the order.
+A Erkläre einer Kundin eine Geschäftsregel und wie das Programm sie umsetzt.|Your rule is: Only managers may approve orders over 1,000 euros. The program checks two things: the amount and the role of the user. If the amount is higher and the user is not a manager, the button is not active. The user sees a message with the reason.
+@lf11a.0~4
+P 7.3 10.2 7.2 7.4 7.5 7.48 7.43 5.30 7.1 7.6 10.30 7.20 7.21 7.42
+N Which sentence describes a layer?|This part contains only the business rules.|This part was finished before the weekend.|This part has more lines than the others.|This part was written by two people.|Each layer has its own task.
+N You want to show a customer who can do what in the system. Which diagram do you draw?|a use-case diagram|a class diagram|a network diagram|a Gantt chart|It is easy to understand without technical knowledge.
+N Which sentence describes inheritance?|A manager is an employee with extra rights.|A manager has an office with a large window.|A manager uses a computer every day.|A manager knows all of the employees.|"Is a" shows inheritance.
+N A module can be exchanged without changes in the others. What does this show?|low coupling|high costs|bad documentation|a missing class|The modules depend very little on each other.
+N Class A uses class B, and class B uses class A. How do you describe this problem?|a circular dependency|a clean interface|a normal inheritance|a private attribute|You cannot change or test one without the other.
+N Which sentence is good for explaining a UML class box?|The attributes are in the middle part.|The box is on the left side of the desk.|The box was drawn with a blue pen.|The attributes are outside of the diagram.|Name, attributes, methods from top to bottom.
+A Beschreib den Entwurf eines Bibliotheksprogramms: Klassen, Beziehungen und Schichten.|There are three classes: Book, Member and Loan. A loan belongs to one book and one member. The program has three layers. The user interface shows the data. The business layer checks the rules, for example the maximum number of loans. The data layer talks to the database.
+@lf11a.0~5
+P 24.19 24.20 26.19 26.36 24.5 24.7 24.22 24.42 24.48 19.25 19.41 16.34 19.15 19.28
+N How do you start a polite review comment?|What do you think about a shorter method?|This is wrong, as everybody can see.|Who has written this terrible method?|Please learn to program before you commit.|A question invites a discussion.
+N A colleague asks: "Can you have a look at my PR?" What does he want?|a review of his changes|a photo of his screen|a new password|a longer break|PR means pull request.
+N In the meeting you say: "The endpoint returns 500." What do you mean?|The server has an error.|The endpoint has 500 users.|The answer has 500 letters.|The price is 500 euros.|500 is a server error.
+N How do you tell the team that your branch is not finished?|I am still working on it. It will be ready tomorrow.|I worked on it yesterday, and now it is in production.|Nobody should ask me about this branch any more.|The branch is green and has seven letters.|Give the status and a time.
+N You see a password in a colleague's code. What do you say?|Could we move this into a secret store?|Nice password, I think I will use it, too.|Please make it a little longer.|I will send it to the whole team.|Tell him politely, and change the password as well.
+N Which question helps when two people changed the same file?|Which version should we keep here?|Who has the faster laptop?|Why did you get up so early?|Can we delete the whole project?|You solve the conflict together.
+A Sprich im Team-Meeting über deinen Pull Request für eine neue API-Funktion.|I have finished the new endpoint for orders. It reads the data from the database and returns JSON. All inputs are validated, and I use prepared statements. Could somebody review my pull request today? I would like to merge it before lunch tomorrow.
+@lf11a.0~6
+P 37.14 37.0 35.5 37.7 37.11 37.3 37.15 37.23 37.9 37.25 37.37 37.47 37.1 37.2
+N Which sentence reports a test result?|18 tests passed, and two failed.|We should write a few more tests.|Tests are an important topic.|I like to test in the morning.|It gives numbers.
+N Which sentence reports a failed build?|The build failed because a library is missing.|The build is green, so we can all go home now.|The build is a word with five letters.|The build should be faster next year.|It names the result and the reason.
+N How do you say that code came from an AI tool?|I generated this part with an AI tool and tested it.|This part came from somewhere, and I do not know more.|A robot has done my work, so please do not blame me.|Nobody needs to know where this part comes from.|Be open about it.
+N Which summary of a bug is short and clear?|The export creates empty files since version 2.3.|There is a bug, and it is somewhere in the export.|The export was a good idea, but it has never been easy.|Somebody told me that something is empty sometimes.|What, and since when?
+N Your report says "Works on my machine". What is missing?|the test in the real environment|a photo of your machine|the price and the age of your machine|a second author|Other systems may have different settings.
+N Which phrase introduces the next step in a report?|As a next step, we will fix the export.|Last week, we had a very long meeting.|In our opinion, the export is useful.|For this reason, the export was empty.|It shows the plan.
+A Berichte kurz über einen Build, fehlgeschlagene Tests und einen Fehler.|The build of version 2.4 was successful. We ran 120 tests, and two of them failed. The reason is a wrong date format in the export. I have already found the line. As a next step, I will fix it and run all the tests again.
+@lf11a.1~0
+P 1.11 1.2 1.6 1.4 1.1 1.47 1.38 1.3 1.42 1.21 1.0 1.7 1.32 1.17
+N "The user can sort the list by date." What kind of requirement is this?|functional|non-functional|legal|financial|It describes what the user can do.
+N "The list loads in one second with 10,000 entries." What kind of requirement is this?|non-functional|functional|organizational|optional|It describes how well it works.
+N "The app must work on Android and iOS." What kind of requirement is this?|non-functional|functional|a test case|a business goal|It is a quality called portability.
+N Which question leads to a functional requirement?|What should the system do?|How fast should it be?|How safe should it be?|How many users can log in at once?|The other three are about quality.
+N A program does everything right but needs two minutes for each click. Which requirements were forgotten?|the non-functional ones|the important functional ones|the written ones|the cheap ones|Speed is a quality requirement.
+N Which pair is right?|print an invoice: functional, 99 % availability: non-functional|print an invoice: non-functional, 99 % availability: functional|print an invoice: functional, 99 % availability: also functional|print an invoice: non-functional, 99 % availability: also non-functional|A function and a quality.
+A Erkläre den Unterschied zwischen funktionalen und nichtfunktionalen Anforderungen mit einer Banking-App.|A functional requirement says what the app does. For example, the user can transfer money. A non-functional requirement says how well it works. For example, the transfer takes less than three seconds, and all data is encrypted. We need both kinds.
+@lf11a.1~1
+P 2.0 2.34 2.47 2.6 3.43 2.36 3.39 2.46 2.2 2.44 2.18 2.1 2.5 2.10
+N Which of these is a business rule?|Children under six travel for free.|The button is next to the text field.|The server has 32 gigabytes of RAM.|The code is stored in Git.|The rule comes from the company, not from the technology.
+N Which of these is an algorithm?|instructions for finding a word in a dictionary|a dictionary with 50,000 words|a person who likes to read very old dictionaries|the price of a new dictionary|It has clear steps and an end.
+N The company changes the discount from 5 to 7 percent. Where should this number be?|in one place, for example a setting|in 25 different methods of the program|in the name of the program|in the printed manual only|Then the change is quick and safe.
+N Put it in order: 1 show the price, 2 read the age, 3 check the rule "under six".|2, 3, 1|1, 2, 3|3, 1, 2|1, 3, 2|Input, check, output.
+N Two employees explain the same rule differently. What do you do?|clarify it and write it down|choose the shorter version|program both versions|ask the compiler|An unclear rule leads to wrong software.
+N Who decides on a business rule?|the business department|the compiler of the language|the web browser|the test tool|Developers only implement it.
+A Beschreib die Regel „Kinder unter sechs fahren gratis“ und den passenden Algorithmus.|The business rule says that children under six do not pay. The algorithm has three steps. First, the program reads the age. Then it checks if the age is less than six. If yes, the price is zero. If no, the normal price is shown.
+@lf11a.1~2
+P 4.47 4.11 4.49 4.19 4.42 4.0 4.6 4.31 4.32 4.41 4.10 4.12 4.8 4.17
+N Which building block makes a decision?|a condition|a loop|a list|a comment|if and else
+N Which building block repeats steps?|a loop|a condition|a variable|a constant|for and while
+N Which building block stores many values?|a list|an if statement|a return value|a comment|For example, all products in a cart.
+N Which building block can be called again and again by its name?|a method|a data type|a string|a semicolon|You write it once and use it many times.
+N "For each guest, print a name tag. If the guest is a speaker, use a red tag." What do you need?|a loop and a condition|two loops without conditions|a constant and a comment|a single variable|Repeat, and decide inside.
+N You must find the phone number for a name very quickly. Which structure fits?|a dictionary (map)|a very long string|a boolean|a counter|The name is the key.
+A Nenne die Grundbausteine eines Programms am Beispiel einer Einkaufsliste.|A list stores all the products. A loop goes through the list and looks at each product. A condition checks if the product is already in the cart. A method such as printList does one task, and I can call it whenever I need it.
+@lf11a.2~0
+P 5.18 5.15 5.8 5.33 5.6 5.29 5.2 5.3 5.5 5.26 5.31 5.46 5.19 5.38
+N Which comparison fits class and object?|cookie cutter and cookie|a cookie and a large plate|baker and oven|sugar and salt|With one cutter, you can make many cookies.
+N Eva's car is red and has the plate L-123. What is this?|an object|a class|a method|an interface|It is a concrete car with its own values.
+N The PIN of a bank card is stored inside the object, and nobody can read it from outside. What is this?|encapsulation|inheritance|polymorphism|compilation|The data is hidden.
+N Truck and Bus get "speed" and "brake()" from the class Vehicle. What is this?|inheritance|encapsulation|a loop|a conflict|The subclasses reuse the parent class.
+N Which one is a good example of "is a"?|A cat is an animal.|A cat has a tail.|A cat likes milk.|A cat sleeps in a basket.|Then inheritance makes sense.
+N You set the attribute age directly to -5, and nobody stops you. What is missing?|encapsulation with a check|a second and longer constructor|a longer class name|a faster database|A method could reject wrong values.
+A Erkläre Klasse, Objekt, Kapselung und Vererbung am Beispiel von Fahrzeugen.|The class Vehicle is a plan. It says that each vehicle has a speed and can brake. My red car is an object of this class. The speed is private, so it can be changed only with the methods. The classes Car and Truck inherit from Vehicle and add their own attributes.
+@lf11a.2~1
+P 6.11 6.0 6.16 6.24 6.37 6.48 6.39 6.44 6.22 6.1 6.2 6.4 6.8 6.7
+N Which comparison fits an interface?|a power socket that fits many devices|a lamp that is always switched on|a cable that was cut into two parts|a box that nobody can open|The device is not important if the plug fits.
+N PayPal, credit card and invoice all have the method pay(). What does this make possible?|the shop can use them in the same way|the shop needs only one bank account|the customer does not have to pay|the three classes become one class|This is polymorphism.
+N The team adds a new payment type. The class implements the interface Payment. What must change in the shop code?|almost nothing|every single class|the whole database|the programming language|The shop knows only the interface.
+N You drive a car without knowing how the engine works. Which idea is this?|abstraction|recursion|compilation|redundancy|You see only what you need.
+N shape.draw() draws a circle for a Circle and a square for a Square. What is this?|polymorphism|encapsulation|a syntax error|a data type|The same call has different results.
+N Why is an interface good for tests?|You can use a simple test class in its place.|You do not need any tests with an interface.|The interface writes the tests by itself.|The tests can run only once a year.|For example, a fake payment service.
+A Erkläre am Beispiel „Bezahlen“, wie ein Interface Abstraktion und Polymorphismus unterstützt.|The interface Payment says: Every payment type must have the method pay. The shop does not need to know how it works inside. This is abstraction. PayPal and credit card have their own versions of pay. The shop calls the same method, and the right version runs. This is polymorphism.
+@lf11a.2~2
+P 7.2 7.41 7.3 7.4 7.5 7.39 7.19 7.42 7.43 7.22 7.23 7.25 7.26 7.29
+N You want to plan the attributes of Customer and Order. Which diagram do you draw?|a class diagram|a sequence diagram|an activity diagram|a use-case diagram|It shows the structure.
+N You want to show in which order browser, server and database talk to each other. Which diagram?|a sequence diagram|a class diagram|a use-case diagram|a pie chart|Time goes from top to bottom.
+N You want to show the process "return a product" with decisions. Which diagram?|an activity diagram|a class diagram|a package label|a package with an object list|It looks similar to a flowchart.
+N You want to show what customers and employees can do in the shop. Which diagram?|a use-case diagram|a sequence diagram|a class diagram|a Gantt chart|It shows actors and functions.
+N What do the stick figures in a use-case diagram show?|actors|classes|errors|servers only|An actor can be a person or another system.
+N Which two diagrams show behavior and not structure?|sequence and activity diagram|class and object diagram|class and package diagram|object and component diagram|They show what happens over time.
+A Nenne vier UML-Diagramme und sag, was jedes zeigt.|A class diagram shows the classes with their attributes and relationships. A sequence diagram shows the messages between objects in the right order. An activity diagram shows the steps and decisions of a process. A use-case diagram shows what the users can do with the system.
+@lf11a.3~0
+P 9.45 8.39 8.47 9.0 8.8 9.10 9.2 8.40 8.6 8.42 9.31 9.38 8.9 9.11
+N Which comparison fits a layered architecture?|waiter, kitchen, storage room|waiter, second waiter, third waiter|table, chair, window|soup, soup, dessert|Guests talk only to the waiter.
+N In which layer do you check "no alcohol under 18"?|in the business layer|in the presentation layer only|in the CSS file|in the network cable|It is a business rule.
+N The company wants a mobile app in addition to the website. What can be used again?|the business and the data layer|the HTML pages of the website|the mouse events|the size of the browser window|Only the presentation is new.
+N A button handler contains SQL, tax rules and colors. What is the problem?|The code mixes several jobs.|The code is much too short for a handler.|The button is too small.|The tax is too high.|Separation of concerns is missing.
+N The database changes from MySQL to PostgreSQL. Which layer should change?|the data layer|the presentation layer|the business layer|all of them|The other layers do not know the database.
+N Which layer shows an error message to the user?|the presentation layer|the data layer|the operating system|the backup layer|It is responsible for the interface.
+A Beschreib eine Drei-Schichten-Architektur und ihren Vorteil.|The presentation layer shows the data and takes the input. The business layer contains the rules. The data layer reads and writes the database. Each layer has one job. So we can change the database without changing the user interface.
+@lf11a.3~1
+P 10.30 10.42 10.7 10.4 10.38 10.34 10.46 10.1 10.27 10.29 10.26 10.2 10.35 10.36
+N Which comparison fits modules?|toy bricks with standard connections|a statue that was cut from one stone|a cake with sugar in every part|a picture that is glued to the wall|You can take one brick out and replace it.
+N The module "Mail" offers only one method: send(to, text). What is good about this?|It is easy to use and to replace.|It is slow and hard to understand.|It cannot be used by other modules.|It shows all its internal code.|A small interface hides the details.
+N You want to test the module "Invoice" alone. What helps?|clear interfaces and few dependencies|a long list of global variables|one large file with all the program code|a customer who waits on the phone|Then you can replace the other modules with fakes.
+N Two teams work on two modules. What must they agree on first?|the interface between the modules|the names of all local variables|the time for the coffee break|the font of the code editor|Then both teams can work at the same time.
+N A change in the module "Report" breaks the module "Login". What does this show?|The modules are too closely connected.|The modules are perfectly separated.|The login is better than the report.|The report has too few pages.|High coupling makes changes risky.
+N Which module name shows a clear job?|PasswordCheck|Stuff|Helper2|MixedThings|The name tells you what it does.
+A Erkläre, warum Module mit klaren Schnittstellen Software leichter änderbar machen.|A module has one job and a small interface. The other modules use only this interface and do not know the code inside. So we can change or replace a module without touching the others. For example, we can use a new mail provider and change only the mail module.
+@lf11a.3~2
+P 11.18 12.34 12.24 12.48 11.38 11.31 12.25 12.43 12.23 11.48 12.0 12.2 12.35 12.22
+N It is your first day in the project. What do you do first?|install the IDE and clone the repository|deploy a new version to all the customers|delete the old branches of the team|write the final documentation|Then you can build and start the project.
+N What does "npm install" or "pip install -r requirements.txt" do?|It downloads the libraries for the project.|It uninstalls the operating system.|It sends the project to the customer.|It translates the whole project into German.|These are package managers.
+N The test server and the live server use different databases. Where do you store the address?|in a configuration outside the code|in the source code of each class|in the name of the main method|in a comment at the end of the file|The code stays the same.
+N The project runs on your PC but not on your colleague's. What do you compare first?|the versions of the libraries|the size of the two monitors|the names of the two users|the age of the two keyboards|A lock file keeps the versions equal.
+N What can an IDE do that a simple text editor often cannot?|find errors while you type and start the debugger|show all letters and numbers on a white background|save a text file under a new name|open a file from the hard drive|IDE means integrated development environment.
+N What should the README of a project explain?|how to install and start the project|how the team spent the last holiday|why programming is a great job|how much the developers earn|New developers read it first.
+A Erkläre einem neuen Kollegen, wie er das Projekt auf seinem PC einrichtet.|First, install the IDE and Git. Then clone the repository. Run the package manager, and it will download all the libraries. Copy the example configuration and enter the address of your test database. Then start the application and run the tests.
+@lf11a.4~0
+P 13.1 13.2 13.0 13.40 13.39 13.29 13.3 13.32 13.42 13.4 13.43 13.36 13.35 13.5
+N You need to create PDF invoices. What is usually the best way?|use a tested PDF library|write your own PDF format|send a photo of the screen|ask the customer to write them|It saves weeks of work.
+N The license of a library says: "Not for commercial use." You develop for a customer. What do you do?|look for a different library|use it and say nothing|remove the text of the license|use only half of it|You are not allowed to use it.
+N Your shop needs the weather for a delivery. How does it get the data?|over the API of a weather service|over a window in the server room|from a printed newspaper|from the CSS of the shop|The service sends the data, often as JSON.
+N The external payment service is offline. What should your shop do?|show a clear message and try again later|delete the order and all of the customer data|show the complete stack trace|pretend that the customer has paid|Your application must handle this case.
+N Which library do you trust more?|one with regular updates and many users|one without any license or author|one that was last updated in 2009|one that a stranger has sent to you by e-mail|Check the quality before you use it.
+N A project uses 300 libraries for a simple website. What is a risk?|more security gaps and more updates|too much free time for all of the team|a website without any functions|a license that never ends|Each dependency must be maintained.
+A Erkläre, warum ihr eine externe Bibliothek nutzt und wie die Anwendung mit einem Zahlungsdienst spricht.|We use a library for PDF files because it is tested and saves time. Before that, we checked the license and the last updates. For payments, our application sends an HTTPS request to the API of the payment service. The answer says if the payment was successful.
+@lf11a.4~1
+P 14.48 15.46 14.43 15.0 14.20 14.18 15.1 15.2 15.38 15.30 15.37 14.19 14.28 14.2
+N Which method name is clean?|calculateTax|doItNow_final2|x|theThing|A verb and a noun explain the job.
+N A method has 300 lines and does five things. What do you do?|split it into smaller methods|add 300 lines of comments|make the font smaller|copy the method into a second file|Each method should do one job.
+N Which comment is useful?|// rounding rule from the tax office, see ticket 88|// this is a comment about the next line of the code|// i is increased by one here in this line|// sorry, I was tired when I wrote this|It explains the reason that the code does not show.
+N You change the structure of the code, and the program does the same as before. What is this?|refactoring|debugging|deployment|a new feature|The behavior stays the same.
+N The same ten lines are in four places. What is the risk?|You fix an error in only three of them.|The program can be read more quickly.|The compiler deletes three of them.|The four places become one file.|Avoid duplicate code.
+N The comment says "returns the price", but the method returns the weight. What do you do?|correct the comment or the code|leave it, because comments are ignored|delete the method and the class|write a second comment below it|Wrong comments are worse than none.
+A Erkläre einem Kollegen, was sauberer Code ist und wann du refaktorierst.|Clean code is easy to read. It has clear names and short methods, and there are no copies of the same code. When a method becomes too long, I split it into smaller ones. The behavior does not change, so I run the tests before and after. I use comments only to explain the reason.
+@lf11a.4~2
+P 16.14 16.21 16.3 16.5 16.11 16.2 16.4 16.15 16.16 16.9 16.42 16.39 16.27 16.26
+N Which comparison fits a repository?|a photo album with the whole history|a photo that was taken yesterday evening|a camera without a battery|a frame without a picture|It contains all the saved states.
+N What does a commit contain?|a set of changes with a message|only the name and age of the project|the passwords of the team|the whole internet history|Author and date are also saved.
+N Which commit message is good?|Add search by postal code|Update|More changes from today|Final version 7|It says what the commit does.
+N You work on a new feature, and an urgent bug must be fixed in main. How do branches help?|Both tasks stay separate.|Both tasks are done by Git.|The bug moves to the feature.|The feature is deleted.|You switch to a different branch.
+N In which order do you work?|change, add, commit, push|push, commit, change, add|commit, push, add, change|add, change, push, commit|The push sends the commits to the server.
+N You deleted a file by mistake and have already committed. Can you get it back?|Yes, from an earlier commit.|No, it is lost for ever.|Yes, but only from the printer.|No, Git stores no files.|The history still contains it.
+A Erkläre Repository, Commit und Branch mit einem Vergleich.|A repository is like a book about the project with its whole history. A commit is like a new page: It shows what was changed, by whom and when. A branch is like a copy of the book where I can try new ideas. Later, I can add my pages to the main book.
+@lf11a.5~0
+P 17.41 17.36 17.7 17.9 17.35 17.11 17.48 17.46 17.3 17.20 17.6 17.23 17.5 17.38
+N Git shows: <<<<<<< HEAD ... ======= ... >>>>>>> feature. What is this?|a merge conflict in the file|a new programming language|a virus in the repository|a successful merge|You see both versions of the lines.
+N What do you do with these markers after you have chosen the right code?|remove them|translate them|leave them in|move them to the end|They are not part of the program.
+N Eva and Lukas changed different files. What happens when they merge?|Git combines the changes by itself.|Git deletes the files of one person.|Git asks for a new repository.|Git changes the names of both files.|There is no conflict.
+N You are not sure which version is right. What do you do?|ask the colleague who changed it|take the shorter one|delete both versions|choose your own one every time|He knows why he changed it.
+N What do you do after you have solved the conflict?|test the program and commit|turn off Git for the next week|delete the main branch|write the program again|The combined code could have errors.
+N Your branch is four weeks old. What is likely?|There will be many conflicts.|The merge will be very easy.|The branch deletes itself.|The team has the same code.|Short branches are better.
+A Beschreib, wie dein Team Branches zusammenführt und einen Konflikt löst.|When my feature is ready, I open a pull request. After the review, we merge the branch into main. If two people changed the same line, Git reports a conflict. I open the file, choose the right code and remove the markers. Then I run the tests and commit the result.
+@lf11a.5~1
+P 19.21 18.13 18.16 18.5 19.0 18.22 18.48 19.6 18.7 19.48 19.2 19.12 18.4 18.6
+N In pair programming, one person types. What does the other person do?|think ahead and check the code|answer private messages|wait until the program is finished|write a different program|They are called driver and navigator.
+N Which order is right?|branch, commits, pull request, review, merge|merge, review, branch, commits, pull request|review, merge, pull request, commits, branch|pull request, merge, commits, branch, review|The review comes before the merge.
+N A pull request has 3,000 changed lines. What is the problem?|Nobody can check it carefully.|Git allows only 100 lines per day.|The merge is too easy.|The branch has no name.|Small pull requests are better.
+N Which review comment helps most?|If the list is empty, this line will crash.|I do not like this line, sorry, it is really ugly.|Hmm.|Please do it in a better way.|It names a concrete problem.
+N You disagree with a review comment. What do you do?|explain your reasons politely|delete the comment|merge without an answer|review his code more strictly|Discuss the facts.
+N For which task is pair programming especially useful?|a difficult part of the login security|renaming ten image files in a different folder|a simple change of a text|filling in the holiday form|Two people find more errors in difficult code.
+A Beschreib Pair Programming und die Schritte eines Pull Requests.|In pair programming, two developers work on the same code. One of them types, and the other one thinks ahead. After an hour, they change roles. For a pull request, I create a branch, commit my changes and ask for a review. I answer the comments, and then the branch is merged.
+@lf11a.5~2
+P 20.4 20.26 20.0 20.45 20.3 20.40 20.17 20.7 20.18 20.27 20.1 20.14 20.5 20.24
+N After two weeks, the customer says: "The search is good, but I need a filter." What do you do?|plan the filter for a next iteration|tell him that it is now much too late|start the project from zero|remove the search|This is the purpose of early feedback.
+N Why do you show unfinished software to the customer?|Wrong ideas are found early.|He should repair the errors.|He has to pay for each demo.|The team needs a day off.|A change is cheaper now than in six months.
+N Which question gets useful feedback in a demo?|What would make your work easier here?|This is already very good, is it not?|Do you like blue?|Can we go on now?|Open questions bring ideas.
+N Each iteration ends with ...|a working part of the software|a complete and signed new contract|a list of excuses|a finished company|The customer can try it.
+N The customer never has time for a demo. What is the risk?|The team builds the wrong thing.|The software becomes too cheap.|The iterations become shorter.|The code is not saved.|Without feedback, the team can only guess.
+N Which comparison fits iterative development?|tasting a soup while you cook|throwing a coin high up in the air|reading only the last page|waiting for a train|You can add salt before it is served.
+A Erkläre einem Kunden, wie ihr in Iterationen arbeitet und warum sein Feedback wichtig ist.|We work in short cycles of two weeks. At the end of each cycle, we show you a working part of the software. You try it and tell us what is good and what is missing. We use your feedback to plan the next cycle. So the software will really fit your work.
+@lf11a.6~0
+P 22.39 22.12 21.46 21.9 22.14 22.48 22.20 21.21 21.2 22.1 22.2 22.15 21.22 21.1
+N Which steps are in the right order?|connect, send the query, read the result, close|send the query, close, connect, read the result|read the result, connect, close, send the query|close, connect, read the result, send the query|You need a connection first.
+N A user deletes his account. Which CRUD operation is this?|delete|create|read|update|In SQL: DELETE.
+N A user changes his address. Which CRUD operation is this?|update|create|read|delete|In SQL: UPDATE.
+N An order reduces the stock and creates an invoice. The invoice fails. What should happen?|Both steps are undone.|The stock stays reduced.|The invoice is written by hand.|The customer gets two invoices.|This is why you use a transaction.
+N What does the application need to connect to a database?|address, user name and password|a monitor and a printer|the name of the first customer|a Git branch|The password must be stored safely.
+N Which user should the application use for the database?|one with only the rights it needs|the administrator with all rights|the private account of the developer|a user without a password|This is least privilege.
+A Beschreib, wie eine Anwendung eine Bestellung in einer Transaktion speichert.|The application connects to the database and starts a transaction. First, it creates the order with INSERT. Then it reduces the stock with UPDATE. If both steps work, it sends COMMIT. If one step fails, it sends ROLLBACK, and nothing is changed.
+@lf11a.6~1
+P 23.19 23.10 23.1 23.15 23.11 23.20 23.21 23.25 23.12 23.35 23.13 23.47 23.9 23.8
+N Which comparison fits request and response?|an order and the delivered pizza|a pizza and then a second, larger pizza|a kitchen without a door|a menu without prices|The client orders, and the server delivers.
+N You open a page that does not exist. Which status code do you get?|404|200|201|500|Not Found
+N You are not logged in and ask for private data. Which status code fits?|401|200|302|204|Authentication is missing.
+N The program on the server crashes. Which status code fits?|500|404|200|301|Internal Server Error
+N Where is the data of a new user in a POST request?|in the body|in the status code|in the port number|in the file name|Headers describe the data, and the body contains it.
+N What do these three parts belong to? 200 OK, Content-Type: application/json, {"id": 5}|a response|a request|a database table|a commit|Status, header and body.
+A Erkläre eine HTTP-Anfrage und die Antwort beim Laden einer Produktseite.|The browser sends a request with the method GET and the path of the product. The server looks for the product and sends a response. The status code 200 means that everything was fine. The body contains the page or the data. If the product does not exist, the status code is 404.
+@lf11a.6~2
+P 24.7 24.5 24.4 24.12 24.18 24.8 24.9 24.10 24.11 24.3 24.42 24.20 24.46 24.48
+N Which request gets all the orders?|GET /orders|DELETE /orders|POST /orders/all/get|PATCH /orders|GET reads data.
+N Which request deletes order 12?|DELETE /orders/12|GET /orders/12/delete|POST /delete-order|PUT /orders|The method says what to do.
+N Which request changes only the status of order 12?|PATCH /orders/12|GET /orders/12|DELETE /orders/12|POST /orders/new|PATCH changes some fields.
+N What is wrong with the endpoint GET /deleteCustomer?id=7?|GET should not change data.|The number 7 is not allowed.|The word "customer" is too long.|The question mark is missing.|Use DELETE /customers/7.
+N Two apps use the same REST API. What is an advantage?|The logic is written only once.|The apps look exactly the same.|The apps do not need a network.|The API needs two databases.|One server for many clients.
+N What do you need to know to use an endpoint?|address, method and data format|the name and age of the developer|the color of the app|the size of the server room|You find it in the API documentation.
+A Beschreib eine REST-API für Bücher mit Endpunkten und Methoden.|The endpoint is /books. With GET, I read all the books. With GET /books/5, I read one book. POST creates a new book, PUT replaces a book, PATCH changes some fields, and DELETE removes it. The API sends the data as JSON.
+@lf11a.7~0
+P 25.42 25.46 25.6 25.34 25.23 25.28 25.18 25.2 25.16 25.24 25.26 25.48 25.21 25.1
+N { "name": "Eva", "active": true, "points": 30 } Is Eva active?|Yes, the value is true.|No, she has only 30 points.|No, the value is a text.|The object does not say it.|"active" is a boolean.
+N { "id": 7, "tags": ["new", "sale"] } How many tags does the product have?|two|seven|one|none|The list has two entries.
+N { "customer": { "city": "Graz" } } How do you get "Graz" in many languages?|customer.city|city.customer|Graz.city|customer(Graz)|The objects are nested.
+N What is wrong? { "price": 19,90 }|A decimal point is needed.|The price is too low.|The word "price" is not allowed.|The brackets are the wrong color.|JSON uses 19.90.
+N The documentation says: "date: required, format YYYY-MM-DD". Which value do you send?|2026-05-12|12.05.2026|May 12|2026/12|Follow the given format.
+N The API has no documentation. What is the consequence?|Developers must guess or ask.|The API answers faster.|The data is always correct.|Nobody can call the server.|This costs time and causes errors.
+A Lies dieses JSON-Objekt laut vor und erkläre es: { "id": 4, "title": "USB cable", "price": 7.90, "inStock": true }|This object describes a product. The ID is 4, and the title is "USB cable". The price is 7 euros and 90 cents. The field inStock is true, so the product is available. The API documentation tells me which fields there are and which types they have.
+@lf11a.7~1
+P 27.15 26.47 27.31 27.2 27.4 26.1 27.46 27.0 27.1 27.8 27.5 27.9 26.3 26.0
+N The field "quantity" gets the value "abc". What should the program do?|reject it with a clear message|save it as the number zero|delete the user's account|turn the letters into a price|This is input validation.
+N A user types this into the login field: ' OR '1'='1. What is he trying?|SQL injection|a normal login|a spelling test|a faster search|He wants to change the SQL query.
+N A user writes <script>...</script> in a comment. Other visitors open the page, and the script runs. What is this?|cross-site scripting|SQL injection|a very normal nightly backup|a merge conflict|The code runs in the browsers of the others.
+N What stops this script from running?|escaping the text before it is shown|a stronger password for the visitors|a larger comment field|a second database|The browser then shows it as text.
+N Which check is better?|allow only digits for the postal code|forbid the word "script" in all texts|allow everything and hope for the best|check only the first letter|Define what is allowed.
+N How do you explain SQL injection to a manager?|Attackers type commands into our form.|Attackers steal our keyboards at night.|Attackers send us too many e-mails.|Attackers paint our website.|The database then executes these commands.
+A Erkläre Input Validation, SQL Injection und XSS in einfachen Worten.|Input validation means that we check all data before we use it. SQL injection is an attack: Somebody types SQL code into a form to read or change our data. We stop it with prepared statements. In cross-site scripting, somebody puts JavaScript into our page. We stop it by escaping the text.
+@lf11a.7~2
+P 28.0 28.2 28.48 28.30 28.40 28.23 28.46 28.24 28.25 28.22 28.7 28.3 28.18 28.39
+N Where does an API key belong?|in a secret store or an environment variable|in the public Git repository|in a comment above the method|in the frontend code of the public website|Everybody can read the other three places.
+N A key was pushed to a public repository by mistake. What do you do first?|make the key invalid and create a new one|delete the line and tell nobody about it|rename the repository to something else|wait and see if somebody uses it|The old key stays in the history.
+N How does a good application store user passwords?|as a salted hash|as plain text|in an Excel file|as a Base64 text|Nobody can read the original password.
+N A support agent asks a user for his password. What is right?|Support never needs the password.|The password may be sent by e-mail.|The first half of it is enough.|He may ask, but only by phone.|He can reset it if necessary.
+N Should the test system and the live system use the same database password?|No, each system needs its own.|Yes, it is easier to remember.|Yes, because tests are safe.|No, test systems need none.|A leak in the test system must not open the live system.
+N Which entry must not be in the log file?|password=Sommer26!|user=eva logged in|time=10:42|status=200|Many people can read log files.
+A Nenne drei Regeln, wie ihr Passwörter und Schlüssel in der Anwendung schützt.|First, we never write secrets in the source code. They are in a secret store. Second, we save user passwords only as salted hashes. Third, we change a key at once if it was published by mistake. And we never write passwords into log files.
+@lf11a.8~0
+P 29.5 29.0 29.38 29.4 29.25 29.3 29.46 29.23 29.2 29.11 29.28 29.7 29.19 29.33
+N Test: log in with the right name and password. What is the expected result?|The start page appears.|An error message appears.|The account is deleted.|The password is shown.|The user is allowed to enter.
+N Expected: "3 items in the cart". Actual: "2 items in the cart". What is the result?|failed|passed|not important|almost passed|The two results are different.
+N Which test step is clear enough?|Enter "Linz" and click on "Search".|Search for something nice in the app.|Use the app as a normal user.|Check if everything is fine.|Everybody does the same thing.
+N What is missing in this test case? "Open the shop. Put a book into the cart. Click on the cart."|the expected result|the first step|the name of the shop|the last step|For example: "The cart shows one book."
+N You also test a wrong password. Why?|The system must react correctly to errors.|Users always know their password by heart.|The test should take longer.|Wrong passwords are always accepted.|This is a negative test.
+N A tester cannot repeat your test. What was probably missing?|the test data and the starting point|a photo of the tester with his computer|the salary of the tester|a second title|Preconditions are part of the test case.
+A Beschreib einen Testfall für einen Taschenrechner: 10 geteilt durch 0.|The test checks a division by zero. First, I open the calculator. Then I enter 10, click on "divide", enter 0 and click on "equals". The expected result is the message "Division by zero is not possible". The actual result was a crash, so the test failed.
+@lf11a.8~1
+P 30.1 30.34 30.25 30.9 30.5 30.17 30.24 30.8 30.48 30.2 30.0 30.11 30.36 30.46
+N A discount needs 10 to 100 pieces. Which values are at the boundaries?|9, 10, 100, 101|10, 50, 60, 100|1, 2, 3, 4|0, 50, 100, 1,000|One value inside and one outside at each limit.
+N A discount needs 10 to 100 pieces. Which value represents the valid class?|50|5|150|-10|It is in the allowed range.
+N Which values belong to the same class in a field for ages 18 to 65?|20 and 40|17 and 18|65 and 66|10 and 70|The program treats both in the same way.
+N The developer wrote "age > 18" but meant "18 or older". Which value finds the error?|18|17|30|70|It is the boundary value.
+N Why do you not test every number from 1 to 10,000?|A few good values find the same errors.|Numbers over 100 can never be tested.|The tester can count only to 100.|The program has only one user.|You save a lot of time.
+N Tickets: under 6 free, 6 to 17 half price, 18 and over full price. How many classes are there for valid ages?|3|2|6|18|Each price is one class.
+A Erkläre Äquivalenzklassen und Grenzwerte mit einem Feld für 1 bis 12.|The field accepts the months 1 to 12. There are three classes: too small, valid and too large. I test one value from each class, for example -3, 6 and 20. Many errors happen at the limits. So I also test 0, 1, 12 and 13.
+@lf11a.8~2
+P 32.16 32.3 32.1 32.6 31.34 32.2 31.35 31.5 32.0 31.4 32.40 32.14 32.4 32.21
+N You test only the method calculateTax. Which level is this?|unit test|system test|acceptance test|integration test|It is the smallest part.
+N You test if the shop and the payment service work together. Which level is this?|integration test|unit test|acceptance test|usability test|Two parts are connected.
+N The customer checks if the software fits his work. Which level is this?|acceptance test|unit test|integration test|smoke test|He decides if he accepts the software.
+N The report says "coverage 60 percent". What does this mean?|40 percent of the code was never run in a test.|40 percent of the tests have failed.|60 percent of the customers are happy with the app.|60 percent of the errors were found.|It says nothing about the quality of the tests.
+N In TDD, what do you do first?|write a test that fails|write the complete program|fix the failed test|ask the customer to test|Red, green, refactor.
+N Which order is right in TDD?|failing test, code, refactoring|code, refactoring, failing test|refactoring, code, failing test|code, code, test|The test shows when the code is finished.
+A Nenne die vier Teststufen und erkläre Codeabdeckung und TDD.|A unit test checks one method. An integration test checks if parts work together. A system test checks the whole program, and in the acceptance test, the customer decides. Code coverage shows how much code was run by the tests. In test-driven development, I write the test first and then the code.
+@lf11a.9~0
+P 33.42 33.2 33.46 33.48 33.0 33.4 33.3 33.32 33.25 33.31 33.37 33.5 33.1 33.7
+N You changed the discount rule, and now the invoice shows no date. What is this?|a regression|a new feature|a normal update|a test case|Something that worked before is broken.
+N You must repeat 400 tests after each change. What do you do?|automate them|test only on Fridays|do them all by hand|ask the users to do them|A computer can do this in minutes.
+N When do automated tests usually run?|after every push to the repository|once a year in December|only when the customer calls|before the first line of code exists|A pipeline starts them.
+N Which test is not a good candidate for automation?|Is the new design pleasant?|Is the total of the order correct?|Does the login work?|Is the file created?|A person must judge it.
+N You fixed a bug. How do you make sure that it never comes back unnoticed?|I write an automated test for it.|I write a note on my desk.|I tell the bug to stay far away.|I delete the function.|The test runs with every change.
+N The tests are red, but the release is today. What do you do?|find the reason before the release|switch the tests off|release it and go home|change the color of the test report|Red tests are a warning.
+A Erkläre deiner Teamleiterin, warum ihr Regressionstests automatisieren solltet.|Each change can break an old function. At the moment, we test by hand, and it takes two days. If we automate the tests, they run after every change and need only ten minutes. So we find errors early and can release more often. It costs some time at the start, but it is worth it.
+@lf11a.9~1
+P 35.20 35.31 34.21 35.32 35.2 35.7 35.9 34.20 35.1 35.6 35.46 35.8 35.11 35.10
+N The message says "FileNotFoundError: data.csv". What is the problem?|The program cannot find the file.|The file contains a wrong date.|The program has too many files.|The file is too large for the disk.|Check the name and the path.
+N The stack trace says: File "shop.py", line 42, in get_price. Where do you look first?|in line 42 of shop.py|in line 1 of every file|in the user manual|in the last invoice|It shows the place of the error.
+N Which bug report is complete?|steps, expected result, actual result, version|only the sentence "It does not work on my computer"|a photo of the office and a greeting|the name of the person who is guilty|A developer can work with it.
+N What does an exception do if nobody catches it?|It stops the program.|It repairs the program.|It is ignored by everybody.|It starts a second program.|Handle errors that you can expect.
+N What is the best order in a bug report?|open the page, enter "0", click "Save"|click "Save", something, open the page|save, error, page, 0|error, error, error|Write the steps in the order in which they happen.
+N The bug appears only with an empty cart. Where do you write this?|in the reproduction steps|in the color settings|in the license|nowhere, it is a detail|It is the most important information.
+A Beschreib einen Fehler mit Schritten: Die Seite stürzt ab, wenn man eine leere Suche startet.|The search page crashes in version 3.1. Steps: 1. Open the search page. 2. Leave the field empty. 3. Click on "Search". The expected result is a message such as "Please enter a word". The actual result is an error page. The stack trace shows line 57 in search.py.
+@lf11a.9~2
+P 36.49 36.4 36.0 36.26 36.46 36.22 36.24 36.40 36.7 36.23 36.5 36.6 36.3 36.2
+N Which prompt gives the best result?|Write a Python function that checks an Austrian postal code. Return true or false.|Write some code about postal codes, please, and make it good and nice for me.|Python! Postal code! Quickly! I need it for a project that must be ready today.|Can you program? If yes, please show me everything you know about Austria.|Language, goal and result are clear.
+N The answer uses a library that you do not want. What do you do?|write: Please use only the standard library.|throw the computer out of the nearest window|use a different keyboard|copy the code without reading it|You can improve the result step by step.
+N What should you not put into a prompt?|passwords and customer data|the name of the programming language|the error message|an example of the output|The data leaves your company.
+N Which addition helps the AI to understand your problem?|the expected and the actual result|your own favorite programming joke|the price of your computer|the word "please" three times|Context leads to better answers.
+N You want to learn from the answer. What do you add?|Explain each step in simple English.|Do not explain anything.|Answer in one word.|Hide all the difficult parts from me.|You can ask for the language level, too.
+N Which prompt asks for test cases?|Write five unit tests for this method, including edge cases.|Write this method again, but use different variable names.|Delete all the comments that are in this method.|Translate this method from Java into Python.|Edge cases are special values.
+A Formuliere laut einen guten Prompt für eine Funktion, die ein Datum prüft.|Write a Java method that checks if a text is a valid date in the format DD.MM.YYYY. The method returns true or false. Use only the standard library. Also write four unit tests, for example with 29.02.2025. Explain the code in simple English.
+@lf11a.10~0
+P 37.10 37.45 37.19 37.40 37.20 37.30 37.47 37.38 37.31 37.36 37.26 37.13 37.8 37.35
+N The AI has written 50 lines. What do you do before you use them?|read them until you understand them|count them and copy them at once|change only the names of the variables|ask the AI if the code is correct|You are responsible for the code.
+N The AI uses a method that does not exist in the library. What is this called?|a hallucination|a refactoring|a branch|a compilation|It sounds right but is wrong.
+N Which question belongs to the security check?|Is the user input validated?|Is the code longer than mine?|Is the variable name in English?|Is there an empty line at the end?|AI code can have security gaps.
+N Which test values do you try with an AI function for prices?|0, negative numbers and very large numbers|only the single example from the AI's answer|only the number 10|only numbers that end in 5|Special cases show the errors.
+N The code works, but you cannot explain it. What do you do?|ask for an explanation or write it more simply|merge it quickly before anybody asks|add the comment "magic, do not touch"|delete all the tests, because the code works|You must be able to maintain it.
+N Who reviews AI-generated code in the team?|a colleague, as with all other code|nobody, because AI makes no mistakes|only the AI that has written the code|the customer, after the release|The same rules apply.
+A Erkläre, wie du Code prüfst, den ein KI-Assistent geschrieben hat.|First, I read the code and make sure that I understand it. Then I check if all the methods really exist. I look for security problems, for example missing input validation. I write my own tests with special values. Finally, a colleague reviews the code in a pull request.
+@lf11a.10~1
+P 38.46 38.23 38.35 38.39 38.12 38.16 38.49 38.10 38.13 38.17 38.31 38.15 38.22 38.18
+N Which order is usual?|compile, test, package, deploy|deploy, compile, package, test|test, deploy, compile, package|package, deploy, test, compile|Only tested software is deployed.
+N What is an artifact in a build?|the finished package, for example a .jar file|an old and valuable tool from a computer museum|the first idea of a developer|a list of all the open bugs|It can be installed on a server.
+N What is the staging system for?|a last test under realistic conditions|a stage for the company party|the normal daily work of all the customers|the storage of old computers|It is similar to the live system.
+N What do you do before you install the new version on the live server?|make a backup and plan the way back|delete the old version and the data|tell the users that nothing will change|switch off the monitoring|Then you can return to the old version.
+N The build fails because one test is red. What is the effect?|The version is not deployed.|The version is deployed twice.|The test is deleted.|The server is switched off.|The pipeline protects the customers.
+N What do you check after the deployment?|if the main functions work|if the office is clean|if the old bugs are back in fashion|if the source code is long enough|This is a smoke test.
+A Beschreib einen Build und die Schritte einer Bereitstellung.|First, the build server gets the code from Git. It compiles the code and runs the tests. If they are green, it creates a package. We install the package on the staging system and test it. Then we make a backup and deploy it to the live system. Finally, we check the main functions.
+@lf11a.10~2
+P 39.15 39.26 40.36 40.1 39.28 39.19 39.20 39.47 40.2 39.31 40.47 40.20 39.16 39.30
+N You test an order function, but you do not want to charge a real credit card. What do you use?|a fake payment service|your own credit card|a customer's credit card|a printed credit card|It replaces the real part.
+N Which comparison fits a test double?|a stunt double in a movie|a movie ticket|two tickets for the same movie|a large screen|It plays the role of the real actor.
+N What does a stub usually do?|It gives a fixed answer.|It connects to the real server.|It writes the documentation.|It counts the developers.|For example, it always returns "20 degrees".
+N What can you check with a mock?|if a method was called|if the user is happy|if the server is cold|if the code is old|For example: Was sendMail() called once?
+N Which sentence reports a defect in a factual way?|The total is wrong if the cart has over 99 items.|The total is wrong again, thanks to our dear colleague.|The total is a big problem, and I am very disappointed.|The total might be wrong somewhere, but who knows.|Facts, no blame.
+N Which sentence explains code clearly?|This method returns the price with tax.|This method is really quite clever.|This method took me the whole day.|This method is next to the other one.|It says what the method does.
+A Erkläre einem Kollegen einen Mock für den Mailversand und berichte das Testergebnis.|In the test, we do not want to send real e-mails. So we replace the mail service with a mock. After an order, we check if the method sendMail was called exactly once. The test passed. In a second test with an empty cart, the mail was also sent. This is a defect, and I have reported it.
