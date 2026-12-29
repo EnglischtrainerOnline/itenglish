@@ -3701,3 +3701,924 @@ independent data sampling|Samples of data taken by somebody independent.
 documented corrective actions|Written steps that put things right.
 quality assurance sign-off|The formal yes of quality assurance.
 ongoing quality improvement|Making quality better all the time.
+database backup strategies|Plans for how and how often a database is backed up.
+database recovery planning|Planning how a database is brought back after a failure.
+backup policy development|Writing the rules for backups.
+database availability objectives|The goals for how much of the time a database must be usable.
+information restoration procedures|The steps for bringing information back.
+operational database maintenance|The upkeep of a database in daily use.
+backup administration responsibilities|Who is responsible for what in backups.
+database continuity preparation|Getting ready to keep a database running in an emergency.
+incremental backup copies|Backups that hold only what changed since the last backup of any kind.
+differential backup methods|Backup methods that save everything changed since the last full backup.
+physical database backups|Copies of the files in which a database stores its data.
+logical database backups|Backups as SQL commands or data files that rebuild the content.
+online backup operations|Backups taken while the database stays in use (hot backup).
+offline backup procedures|Backups taken while the database is shut down (cold backup).
+snapshot backup techniques|Ways of freezing the state of storage at one moment and copying it.
+continuous backup methods|Methods that save every change as it happens.
+database dump files|Files that hold the exported content of a database.
+SQL export scripts|Files of SQL commands that rebuild tables and data.
+PostgreSQL pg_dump|PostgreSQL's tool for exporting a database.
+MySQL mysqldump utility|MySQL's tool for exporting databases as SQL.
+SQLite backup API|SQLite's interface for copying a database safely while it is in use.
+database snapshot creation|Making a frozen picture of a database.
+backup file compression|Making backup files smaller.
+backup archive naming|Naming backup files, usually with database and date.
+data export verification|Checking that an export is complete and correct.
+consistent backup capture|Taking a backup that shows the database at one single moment.
+backup scheduling policies|Rules for when backups run.
+daily backup windows|The daily time slots in which backups run.
+weekly backup cycles|Backup plans that repeat every week.
+monthly archival copies|Copies made every month for long keeping.
+automated backup jobs|Backups that start by themselves.
+backup retention periods|How long backups are kept.
+rotation of copies|Reusing backup media in a fixed order, as in the grandfather-father-son scheme.
+backup storage capacity|How much room there is for backups.
+scheduled backup monitoring|Watching whether planned backups ran.
+backup completion alerts|Messages that a backup finished or failed.
+maximum data loss|The most data that may be lost, measured in time (recovery point objective, RPO).
+transaction log replay|Running the logged changes again to bring a restored database up to a chosen moment.
+database restoration priorities|Which databases are brought back first.
+restore procedure documentation|The written steps for a restore.
+recovery scenario testing|Testing cases of recovery.
+backup security controls|Security measures for backups.
+backup access permissions|Rights to reach backups.
+immutable backup storage|Backup storage in which data cannot be changed or deleted for a set time.
+off-site backup locations|Places away from the main site where backups are kept.
+backup credential protection|Protecting the login data of the backup system.
+backup storage isolation|Keeping backup storage apart from the normal network.
+secure backup transport|Moving backups in a protected way.
+backup deletion policies|Rules for when backups are deleted.
+backup checksum validation|Checking a backup against its check value.
+scheduled restore testing|Planned tests of restoring.
+test environment restoration|Restoring a backup on a test system.
+recovery data consistency|Restored data fitting together.
+backup corruption detection|Noticing that a backup is damaged.
+recovery process timing|Measuring how long recovery takes, against the recovery time objective (RTO).
+restore error documentation|Writing down errors met during a restore.
+backup success indicators|Signs that a backup worked.
+backup audit trails|Records of all backup actions.
+table field descriptions|Descriptions of the fields of tables.
+index inventory records|A list of all indexes.
+stored procedure descriptions|Descriptions of the programs stored inside the database.
+database relationship diagrams|Drawings of the links between tables.
+database version documentation|Notes on the versions of the database software and schema.
+configuration setting records|Notes on the settings.
+database operations documentation|The written record of how a database is run.
+administrator access procedures|The steps by which admins get access.
+backup runbook instructions|Step-by-step instructions for taking backups.
+restore runbook steps|The step-by-step instructions for restoring.
+maintenance activity logs|Records of upkeep work.
+incident response instructions|Instructions for dealing with incidents.
+database owner contacts|Whom to contact as the person responsible for a database.
+recovery escalation procedures|The steps for passing a recovery problem up.
+backup improvement planning|Planning how to make backups better.
+restore-test lessons learned|What restore tests taught.
+backup failure analysis|Studying why a backup failed.
+retention policy review|Checking the rules for how long data is kept.
+storage cost evaluation|Judging what storage costs.
+database growth forecasting|Estimating how a database will grow.
+disaster recovery exercises|Practice runs of recovering after a disaster.
+documentation update schedules|Plans for when documents are brought up to date.
+recovery capability reporting|Reports on how well recovery works.
+continuous database resilience|Keeping a database robust all the time.
+useful code comments|Comments in code that really help the reader.
+concise technical comments|Short technical comments.
+source code readability|How easy source code is to read.
+comment writing guidelines|Advice on writing comments.
+developer communication clarity|Developers making themselves clear to each other.
+maintainable program documentation|Program documentation that is easy to keep up to date.
+explaining code intent|Saying what code is meant to do.
+comment quality standards|Rules for good comments.
+professional coding conventions|The agreed habits of professional coding.
+code review practices|The usual ways of checking each other's code.
+explain why, not what|The rule that a comment should give the reason, since the code already shows what happens.
+non-obvious design decisions|Design decisions a reader would not guess.
+important business rules|Rules of the business that matter for the code.
+complex algorithm reasoning|The thinking behind a complicated algorithm.
+unexpected implementation limitations|Limits of the code a reader would not expect.
+temporary workaround explanations|Notes that explain a stopgap solution.
+performance tradeoff documentation|Notes on what was given up for speed.
+security-sensitive assumptions|Things the code takes for granted that matter for security.
+external system constraints|Limits set by outside systems.
+legacy compatibility reasons|Reasons that have to do with staying compatible with old systems.
+Python inline comments|Python comments on the same line as code.
+Python hash comments|Python comments, which start with #.
+comment placement conventions|Rules for where comments go, usually above the code they explain.
+function docstring usage|Using the description text at the start of a function.
+module docstring descriptions|The description texts at the top of a module.
+class documentation strings|The description texts of classes.
+parameter explanation text|Text that explains a parameter.
+return value documentation|The description of what is given back.
+exception behavior descriptions|Descriptions of which errors can be raised.
+public interface comments|Comments on the parts others use.
+single-line comments|Comments of one line.
+multiline comment alternatives|Other ways of writing comments over several lines.
+short explanatory notes|Short notes that explain something.
+readable comment sentences|Comment sentences that are easy to read.
+consistent comment formatting|The same form for all comments.
+language style consistency|Keeping to one style of language.
+correct technical vocabulary|The right technical words.
+precise implementation context|The exact background of how something was built.
+avoid excessive commentary|To keep from writing too many comments.
+purposeful comment content|Comments that have a purpose.
+avoiding redundant comments|Not writing comments that only repeat the code.
+obvious assignment statements|Assignments so plain that they need no comment.
+repeating function names|Comments that only say the function's name again.
+restating simple syntax|Comments that only say again what simple code shows.
+unnecessary comment blocks|Blocks of comments nobody needs.
+comment noise reduction|Cutting down comments that only distract.
+verbose explanation avoidance|Staying away from long-winded explanations.
+confusing outdated notes|Old notes that no longer fit and confuse.
+misleading technical statements|Technical statements that lead the reader wrong.
+comment maintenance costs|The work of keeping comments up to date.
+commenting tricky logic|Writing comments for logic that is hard to follow.
+complex condition explanations|Explanations of complicated conditions.
+special mathematical formulas|Unusual formulas that need a note.
+boundary case reasoning|The thinking behind the handling of cases at the limits.
+unusual data transformations|Changes to data that are out of the ordinary.
+cryptographic implementation cautions|Warnings about code that deals with encryption.
+file format assumptions|What the code takes for granted about a file's format.
+API response limitations|The limits of what an interface answers.
+concurrency control reasons|The reasons for locks and other measures for parallel work.
+database consistency assumptions|What the code takes for granted about consistent data.
+TODO comment conventions|The usual way of marking work still to be done with TODO.
+FIXME issue annotations|Marks with FIXME for code that is known to be faulty.
+temporary implementation notes|Notes on code that is meant to stay only for a time.
+future improvement markers|Marks for later improvements.
+ticket reference identifiers|The numbers of tickets named in a comment.
+technical debt tracking|Keeping track of quick solutions that must be cleaned up later.
+comment ownership clarity|It being clear who wrote a note and is responsible for it.
+workaround removal plans|Plans for taking a stopgap solution out again.
+task priority documentation|Notes on how urgent a task is.
+actionable issue wording|Wording a problem so that it is clear what must be done.
+documentation versus comments|The difference: documentation explains use and design, comments explain single places in the code.
+README project guidance|The first help for a project, in its README file.
+docstring API descriptions|Descriptions of an interface in docstrings.
+external design documentation|Design papers kept outside the code.
+database schema comments|Comments stored with tables and columns in the database.
+user instruction manuals|Guides for users.
+developer onboarding notes|Notes that help new developers start.
+code comment boundaries|The limits of what belongs in a comment.
+documentation source selection|Choosing where a piece of information is documented.
+comment accuracy reviews|Checks that comments are right.
+updating changed comments|Changing comments when the code changes.
+deleting obsolete notes|Removing notes that no longer apply.
+checking code consistency|Checking that code and comments fit together.
+code review comments|The remarks reviewers write on code.
+comment spelling correction|Fixing spelling in comments.
+comment terminology verification|Checking the terms used in comments.
+future maintainer understanding|The next developer being able to understand the code.
+comment usefulness evaluation|Judging how useful a comment is.
+reviewing security assumptions|Checking what was taken for granted about security.
+teaching comment examples|Examples used to teach commenting.
+improving unclear comments|Making unclear comments better.
+simplifying long explanations|Making long explanations shorter and plainer.
+writing meaningful docstrings|Writing docstrings that say something.
+recognizing unnecessary comments|Spotting comments that are not needed.
+describing algorithm rationale|Giving the reasons behind an algorithm.
+explaining business exceptions|Explaining special cases of the business.
+refactoring outdated comments|Rewriting comments that are out of date.
+code reading exercises|Practice tasks in reading code.
+clean code culture|A team habit of writing clear, tidy code.
+big data collection|Gathering amounts of data too large for ordinary tools.
+large-scale ingestion|Taking in very much data.
+high-volume datasets|Very large data sets.
+data acquisition strategies|Plans for getting data.
+distributed data processing|Working on data on many computers at once.
+heterogeneous data sources|Sources of data of many different kinds.
+real-time ingestion|Taking in data the moment it arises.
+batch data collection|Collecting data in blocks at set times.
+enterprise data pipelines|A company's chains of steps that move and prepare data.
+scalable data infrastructure|Data systems that can grow.
+structured business records|Business records with fixed fields.
+semi-structured events|Events in a loose but readable form, such as JSON.
+unstructured digital content|Digital content without a fixed form, such as text, pictures and video.
+application event logs|Records of events written by programs.
+machine sensor streams|Flows of measured values from machines.
+web activity records|Records of what users do on websites.
+financial transaction feeds|Flows of payment and trading data.
+geospatial information sources|Sources of data about places on the earth.
+multimedia data collections|Collections of pictures, sound and video.
+data volume growth|The amount of data growing.
+data velocity demands|The demands of data arriving very fast.
+data variety challenges|The difficulties of many different kinds of data.
+data veracity concerns|Worries about how far data can be trusted.
+data value assessment|Judging what data is worth.
+information quality issues|Problems with the quality of information.
+high frequency events|Events that happen very often.
+complex data integration|Bringing complicated data together.
+large dataset storage|Storing very large data sets.
+data collection APIs|Interfaces for collecting data.
+REST API ingestion|Taking in data through REST interfaces.
+webhook event delivery|A system sending an HTTP message to another when something happens.
+database replication feeds|Flows of the changes copied from a database.
+CSV batch imports|Importing CSV files in blocks.
+JSON message ingestion|Taking in messages in JSON.
+IoT sensor collection|Collecting data from networked sensors.
+application telemetry streaming|Sending usage and performance data from programs in a constant flow.
+log forwarder agents|Small programs that send log entries on to a central place.
+Apache Kafka streaming|Passing on flows of events with the open-source platform Kafka.
+message broker topics|The named channels in a message system to which messages are sent.
+event producer clients|Programs that send events.
+event consumer groups|Groups of programs that share the reading of a topic.
+stream processing platforms|Systems that work on data while it flows.
+Apache Flink processing|Working on data streams with the open-source system Flink.
+Apache Spark ingestion|Taking in data with the open-source engine Spark.
+distributed queue systems|Queues spread over several computers.
+streaming data connectors|Ready-made parts that link sources and targets with a stream platform.
+event retention policies|Rules for how long events are kept.
+source connector configuration|The settings of a part that reads from a source.
+extract-transform-load pipelines|Chains that take data out, change it and then load it (ETL).
+extract load transform|Loading raw data first and changing it in the target system (ELT).
+data transformation stages|The steps in which data is changed.
+field schema mapping|Matching the fields of source and target.
+data validation checks|Checks of data.
+duplicate event detection|Finding events that arrived twice.
+missing value handling|Dealing with missing values.
+ingestion error recovery|Getting going again after errors in taking in data.
+distributed data storage|Storing data on many computers.
+cloud object storage|Object storage in the cloud.
+data lake architecture|The build of a store that keeps raw data of all kinds for later analysis.
+data warehouse ingestion|Loading data into a data warehouse.
+HDFS distributed storage|Hadoop's file system, which spreads large files over many machines.
+partitioned data files|Data files split by a value such as the date.
+columnar Parquet formats|The file format Parquet, which stores data column by column.
+data compression techniques|Ways of making data smaller.
+storage lifecycle policies|Rules that move or delete stored data as it gets older.
+scalable storage clusters|Groups of storage machines that can grow.
+data governance requirements|The demands on managing data.
+consent collection rules|Rules for asking people's consent.
+lawful data processing|Processing data with a legal basis.
+source usage permissions|Rights to use a source.
+data ownership responsibilities|The duties of those responsible for data.
+sensitive dataset protection|Protecting data sets that need special care.
+ingestion performance indicators|Numbers that show how well data is taken in.
+events per second|How many events are handled each second.
+stream processing latency|The delay between an event and its processing.
+data pipeline throughput|How much data a pipeline moves in a given time.
+source error rates|How often sources deliver errors.
+schema mismatch counts|How often data does not fit the expected structure.
+data freshness metrics|Numbers that show how current data is.
+pipeline availability tracking|Following whether a pipeline is running.
+ingestion cost monitoring|Watching what taking in data costs.
+big data applications|Uses of big data.
+business intelligence analytics|Analysis of business data for decisions.
+fraud detection pipelines|Data chains that look for cheating.
+predictive maintenance inputs|The data used to foresee when a machine will need service.
+recommendation training data|The data from which a recommendation system learns.
+cybersecurity event monitoring|Watching security events.
+customer behavior analysis|Studying how customers behave.
+industrial IoT analytics|Analysis of data from networked machines.
+supply chain insights|Knowledge gained about the supply chain.
+large scale research|Research with very large amounts of data.
+advanced data visualization|Showing data in pictures beyond simple charts.
+visual analytics techniques|Ways of analyzing data by looking at interactive pictures.
+complex dataset presentation|Presenting complicated data sets.
+interactive analytical dashboards|Screens with charts the user can filter and explore.
+business intelligence graphics|Charts for business analysis.
+data storytelling methods|Ways of telling a story with data and charts.
+visual exploration tools|Tools for exploring data by eye.
+statistical graphic design|Designing charts for statistics.
+data pattern recognition|Seeing patterns in data.
+information visualization principles|The basic rules for showing information in pictures.
+data visualization goals|What a chart should reach.
+audience information needs|What the viewers need to know.
+clear comparison tasks|Tasks in which things are compared clearly.
+trend identification objectives|The aim of seeing trends.
+outlier detection requirements|The need to find values far from the rest.
+distribution analysis methods|Ways of studying how values are spread.
+relationship exploration questions|Questions about how values hang together.
+data quality awareness|Knowing how good the data behind a chart is.
+decision support graphics|Charts that help with decisions.
+visual communication accuracy|Charts telling the truth exactly.
+interactive dashboard filters|Filters a user can set on a dashboard.
+linked chart interactions|A choice in one chart changing the others.
+drill-down chart navigation|Clicking from a summary into the details.
+cross-filtering dashboards|Dashboards in which a selection in one chart filters all others.
+hover tooltip details|Details shown when the mouse rests on a point.
+dynamic date ranges|Periods that move with the current date, such as "last 30 days".
+real-time dashboard updates|A dashboard showing new data at once.
+user-controlled dashboard parameters|Values of a dashboard the user can set.
+dashboard selection states|What is currently chosen on a dashboard.
+responsive analytic layouts|Layouts of analysis screens that fit every screen size.
+time series visualizations|Charts of values over time.
+multiseries line charts|Line charts with several lines.
+rolling average trends|Trends shown with a moving average.
+seasonal pattern plots|Charts that show patterns repeating with the seasons.
+time series forecasting|Estimating future values from past ones.
+confidence interval bands|Shaded areas that show how uncertain a value is.
+anomaly timeline charts|Time charts that mark unusual values.
+event annotation markers|Marks in a chart that point to an event.
+date aggregation levels|The levels at which time data is summed up: day, week, month.
+time range comparisons|Comparing two periods.
+statistical distribution charts|Charts that show how values are spread.
+histogram bin selection|Choosing the width of the bars of a histogram.
+box plot quartiles|The quartiles a box plot shows: the box holds the middle half of the values.
+violin plot densities|The shapes of a violin plot, which show where values are dense.
+kernel density estimation|A method that draws a smooth curve of how values are spread.
+quantile distribution analysis|Studying a spread through its quantiles.
+outlier point highlighting|Marking the points far from the rest.
+probability distribution plots|Charts of probability distributions.
+sample size awareness|Keeping in mind how many values a chart rests on.
+distribution shape comparison|Comparing the shapes of spreads.
+relationship visualizations|Charts that show how values hang together.
+scatter plot matrices|Grids of scatter plots for every pair of variables.
+correlation heatmap patterns|The patterns in a colored grid of correlations.
+bubble chart encoding|Showing a third value by the size of the points.
+regression line overlays|Trend lines drawn over a scatter plot.
+multivariable data mappings|Showing several variables through position, color, size and shape.
+dimensionality reduction plots|Charts that show data of many dimensions in two, as with PCA or t-SNE.
+network graph structures|Pictures of nodes and the links between them.
+relationship strength indicators|Signs of how strong a link is, such as line width.
+visual clustering methods|Ways of showing groups in data.
+geographic data mapping|Showing data on a map.
+choropleth area maps|Maps in which areas are colored by a value.
+point location maps|Maps with points at places.
+regional value comparisons|Comparing values between regions.
+geographic data projections|The ways the round earth is drawn flat.
+spatial heatmap analysis|Studying where points are dense on a map.
+interactive map layers|Layers of a map that can be switched on and off.
+map legend clarity|The key of a map being clear.
+location data privacy|Protecting data about where people are.
+spatial aggregation techniques|Ways of summing data up by area.
+hierarchical visualizations|Charts of data ordered in levels.
+treemap value comparisons|Comparing values by the size of nested rectangles.
+sunburst hierarchy charts|Charts that show levels as rings around a center.
+Sankey flow diagrams|Diagrams in which the width of bands shows the size of flows.
+parallel coordinates plots|Charts with one vertical axis per variable and a line for each record.
+radar chart limitations|The weak points of spider-web charts, which are hard to compare.
+small multiple layouts|Many small charts of the same kind side by side.
+faceted chart comparisons|Comparing groups in separate panels of one chart.
+network dependency maps|Maps of what depends on what in a network.
+decision tree diagrams|Diagrams that show decisions as a branching tree.
+dashboard accessibility requirements|The demand that everybody can use a dashboard.
+color-blind-friendly visualization palettes|Sets of colors that color-blind people can tell apart.
+high contrast labels|Labels that stand out clearly from the background.
+meaningful chart titles|Chart titles that say what the chart shows.
+precise axis units|Exact units on the axes.
+appropriate scale selection|Choosing a fitting scale.
+avoiding misleading baselines|Not cutting off the axis so that differences look bigger than they are.
+screen reader alternatives|Text or tables for people who cannot see the chart.
+annotation readability rules|Rules for notes in charts that are easy to read.
+ethical visualization choices|Decisions about charts that are fair and honest.
+Python Matplotlib charts|Charts made with Python's basic plotting library Matplotlib.
+Plotly interactive graphics|Interactive charts made with the library Plotly.
+Seaborn statistical plots|Statistical charts made with the Python library Seaborn.
+Power BI dashboards|Dashboards made with Microsoft's business analysis tool Power BI.
+Tableau visual analytics|Visual analysis with the tool Tableau.
+Grafana monitoring panels|Panels in Grafana, an open-source tool for showing measured values over time.
+data visualization testing|Testing charts.
+chart performance optimization|Making charts draw faster.
+visualization documentation standards|Rules for documenting charts.
+presentation ready graphics|Charts good enough to present.
+DBMS software functions|What a database management system does: store, query, protect and recover data.
+relational database engines|The core software of relational databases.
+structured data management|Managing data in a fixed form.
+database server platforms|Software and systems that provide database services.
+database administration tools|Tools for running databases.
+database query processing|A database working out queries.
+multi-user database access|Many users using a database at once.
+database software architecture|The build of database software.
+MariaDB database server|An open-source database server that grew out of MySQL.
+IBM Db2 database|IBM's commercial relational database system.
+relational DBMS comparison|Comparing relational database systems.
+database product licensing|The license terms of database products.
+enterprise database software|Database software for large companies.
+database server architecture|The build of a database server.
+database client connections|The connections of programs to a database.
+query processing engine|The part of a DBMS that works out and runs queries.
+storage engine components|The parts of a DBMS that write and read data on disk.
+transaction management subsystem|The part of a DBMS that looks after transactions.
+buffer cache management|Managing the memory in which a database keeps often-used pages.
+database system catalogs|The internal tables in which a database describes itself.
+database log files|The files in which a database records changes and events.
+database background processes|Helper processes of a database that run all the time.
+server configuration parameters|The settings of a server.
+SELECT query processing|Working out a SELECT query.
+INSERT data modification|Adding data with INSERT.
+UPDATE table records|To change records of a table with UPDATE.
+DELETE database rows|To remove rows with DELETE.
+database schema creation|Creating the structure of a database.
+database join processing|A database working out joins.
+aggregation query operations|The steps of queries that sum up data.
+query optimizer planning|The optimizer choosing the best plan.
+execution plan analysis|Studying an execution plan.
+database transaction properties|The ACID features of transactions.
+ACID compliance guarantees|Promises that the ACID rules are kept.
+transaction isolation levels|The steps of how strictly transactions are kept apart.
+concurrent client transactions|Transactions of several clients at once.
+transaction commit processing|What a database does when a transaction is saved.
+transaction rollback mechanisms|The ways a database undoes a transaction.
+deadlock detection systems|The parts that notice transactions blocking each other.
+crash recovery procedures|The steps a database takes after a crash.
+table creation statements|Commands that create tables.
+column data types|The data types of columns.
+unique column restrictions|Rules that a column's values must not repeat.
+database index creation|Creating indexes.
+view definition management|Looking after the definitions of views.
+schema version migrations|Changes from one version of the structure to the next.
+database object permissions|Rights on tables, views and other objects.
+database user authentication|Checking who a database user is.
+role-based privileges|Rights given through roles.
+administrator access controls|Measures around admin access.
+encrypted client connections|Connections of clients that are encrypted.
+database audit logging|Recording who did what in a database.
+least privilege assignments|Giving only the rights that are needed.
+network database restrictions|Limits on reaching a database over the network.
+database security baselines|The minimum security settings for databases.
+database backup procedures|The steps for backing up a database.
+full backup operations|Taking complete backups.
+incremental backup recovery techniques|Ways of restoring from a full backup plus the incremental ones.
+logical database exports|Exports of a database as SQL or data files.
+physical storage snapshots|Frozen pictures of the storage a database lies on.
+backup retention policies|Rules for how long backups are kept.
+restoration test procedures|The steps of testing a restore.
+database high availability|A database set up so that it almost never goes down.
+slow query detection|Finding queries that take long.
+CPU resource utilization|How much of the processor is used.
+storage I/O monitoring|Watching the reading and writing on storage.
+index efficiency analysis|Studying how well indexes work.
+table statistics updates|Bringing the statistics about tables up to date.
+query latency measurement|Measuring how long queries take.
+performance tuning procedures|The steps of making a system faster.
+DBMS selection criteria|The points by which a database system is chosen.
+business workload requirements|What the work of the business demands of a system.
+transaction processing capacity|How many transactions a system can handle.
+data consistency needs|How much consistency is needed.
+application compatibility considerations|Thinking about whether programs work with the system.
+hosting infrastructure costs|The costs of the systems a service runs on.
+cloud deployment options|The ways of running something in the cloud.
+database scalability requirements|The demand that a database can grow.
+machine code programming|Writing programs directly in the binary instructions of a processor.
+higher-level programming languages|Languages closer to human thinking than to the machine, such as Python or Java.
+programming language evolution|How programming languages developed over time.
+computer instruction history|The history of the commands computers understand.
+software abstraction development|The growth of ways to hide machine details from the programmer.
+processor instruction formats|The fixed layouts of a processor's instructions.
+language design milestones|Important steps in the design of languages.
+program translation methods|Ways of turning a program into machine code: assembling, compiling and interpreting.
+historical programming practices|How people programmed in the past.
+computer programming accessibility|How easy it is for people to learn and do programming.
+binary machine instructions|Instructions for a processor written as ones and zeros.
+CPU opcode representation|The way the operation part of an instruction is coded as a number.
+processor machine registers|The small, very fast memory cells inside a processor.
+instruction operand fields|The parts of an instruction that name the data or addresses to work on.
+memory address instructions|Instructions that work with places in memory.
+machine instruction execution|A processor carrying out an instruction.
+processor-specific binary programs|Binary programs that run only on one kind of processor.
+direct hardware programming|Programming the hardware without layers in between.
+binary program storage|Storing a program as bits.
+machine language limitations|The weak points of machine language: hard to read, full of errors, tied to one processor.
+mnemonic instruction names|Short, easy-to-remember names for instructions, such as MOV and ADD.
+assembly source files|Text files with assembly code.
+symbolic memory addresses|Names used in place of memory numbers.
+assembler translation process|An assembler turning assembly code into machine code, one instruction for one.
+assembly register operations|Assembly instructions that work on registers.
+processor addressing modes|The ways an instruction can say where its data is.
+low-level debugging techniques|Ways of finding faults at the level of machine instructions.
+assembly language portability|How far assembly code can be moved to other processors: hardly at all.
+assembly programming examples|Examples of programs in assembly language.
+early computer programming|Programming in the first years of computers.
+plugboard machine configuration|Setting up an early machine by plugging cables, as on the ENIAC.
+punched card programs|Programs stored as holes in cards.
+paper tape instructions|Instructions stored as holes in a paper tape.
+stored program computers|Computers that keep the program in the same memory as the data.
+early assembly systems|The first assemblers, from around 1950.
+computer operator workflows|The work steps of the people who ran early computers.
+program loading techniques|Ways of getting a program into a computer's memory.
+machine-dependent software systems|Software that runs only on one kind of machine.
+historical programming labor|The hard, slow work of programming in the early days.
+high level abstraction|Hiding much machine detail behind simple ideas.
+human readable syntax|A way of writing code that people can read.
+mathematical expression notation|Writing calculations as in mathematics, such as a = b + c * 2.
+structured control statements|Commands such as if and while that give a program clear structure.
+named program variables|Variables with names instead of memory addresses.
+reusable program functions|Functions that can be used again.
+abstract data representation|Describing data apart from how the machine stores it.
+portable source programs|Source programs that can be compiled for different machines.
+reduced hardware dependence|Depending less on the hardware.
+programmer productivity gains|Programmers getting more done.
+FORTRAN language development|The development of FORTRAN at IBM under John Backus, released in 1957.
+scientific computing needs|What science and engineering need from computers.
+IBM compiler research|IBM's research on compilers in the 1950s.
+formula translation systems|Systems that turn formulas into machine code, which gave FORTRAN its name.
+numerical programming applications|Programs that calculate with numbers.
+early optimizing compilers|The first compilers that produced fast machine code.
+mathematical library integration|Building ready-made mathematical functions into programs.
+FORTRAN language history|The history of FORTRAN, the first widely used high-level language.
+high level adoption|High-level languages coming into wide use.
+scientific software development|Building software for science.
+COBOL language development|The development of COBOL for business use, defined in 1959 and 1960.
+business data processing|Processing the data of businesses.
+English-like COBOL syntax|COBOL's way of writing commands almost like English sentences.
+financial transaction programs|Programs that handle money bookings.
+data record definitions|The descriptions of records.
+business reporting software|Software that makes business reports.
+government computing applications|Uses of computers in government.
+COBOL historical standards|The official COBOL standards over time, starting with COBOL-68.
+legacy enterprise systems|Old company systems that are still in use.
+commercial programming growth|The growth of programming for business.
+compiler translation stages|The steps of a compiler from source code to machine code.
+source code parsing|Reading source code and working out its structure.
+syntax tree construction|Building the tree that shows the structure of the code.
+semantic type checking|Checking that the types in the code fit together.
+intermediate code generation|Producing an in-between form of the program.
+machine code emission|Writing out the machine code.
+linker executable creation|The linker joining compiled parts into a program that can run.
+compiler optimization methods|Ways a compiler makes code faster or smaller.
+runtime library support|Ready-made functions a program needs while it runs.
+interpreted language concepts|The ideas about languages run by an interpreter.
+interactive programming environments|Setups in which code is typed and run at once.
+runtime statement evaluation|Working out statements while the program runs.
+script execution workflow|The steps of running a script.
+portable language runtimes|Runtime systems that exist for many platforms.
+dynamic language features|Features of languages that decide much only at run time.
+interpreter error feedback|The error messages an interpreter gives at once.
+rapid prototype development|Building a first try-out version quickly.
+interpreted software applications|Programs that are run by an interpreter.
+language evolution consequences|What the development of languages led to.
+software development democratization|Software development opening up to many more people.
+program portability improvements|Programs becoming easier to move between machines.
+computer science education|Teaching computer science.
+expanded programming careers|More jobs in programming.
+programming language standardization|Fixing languages in official standards.
+modern language influences|What shaped today's languages.
+legacy code maintenance|Looking after old code.
+software engineering growth|The growth of software engineering as a discipline.
+historical computing comparisons|Comparing computing then and now.
+programming language history|The history of programming languages.
+early software languages|The first programming languages.
+influential language families|Groups of related languages that shaped many others.
+programming syntax evolution|How the way of writing code developed.
+language implementation history|The history of how languages were built as compilers and interpreters.
+programming paradigm origins|Where the styles of programming came from.
+language standards development|The growth of official language standards.
+historical computing software|Software of the early computer years.
+programming innovation milestones|Important new steps in programming.
+FORTRAN programming language|The first widely used high-level language, made for scientific calculation.
+IBM FORTRAN development|The work on FORTRAN at IBM from 1954 to 1957.
+scientific calculation programs|Programs for scientific calculation.
+formula translation techniques|Methods of turning formulas into machine code.
+numerical computing applications|Uses of computers for calculating with numbers.
+early compiler technology|The compiler technology of the first years.
+FORTRAN language standards|The official versions of FORTRAN, such as FORTRAN 77 and Fortran 90.
+scientific software libraries|Collections of ready-made scientific routines.
+high-performance numerical computing|Very fast calculation with numbers on large computers.
+legacy FORTRAN systems|Old FORTRAN programs still in use.
+COBOL programming language|A language for business data processing, still used in banks and government.
+English-like COBOL statements|COBOL commands that read like English, such as ADD A TO B.
+banking transaction software|Software that handles the bookings of banks.
+business record definitions|The descriptions of business records.
+government information systems|The information systems of government.
+COBOL language standardization|Fixing COBOL in official standards.
+enterprise mainframe programming|Programming for the large central computers of companies.
+legacy business programs|Old business programs still in use.
+financial application maintenance|Looking after programs for finance.
+LISP programming language|The language of 1958 built on lists, long the main language of AI research.
+John McCarthy LISP|LISP as created by John McCarthy at MIT.
+symbolic list processing|Working on lists of symbols instead of numbers.
+recursive function evaluation|Working out functions that call themselves.
+artificial intelligence research|Research into making machines act intelligently.
+parenthesized expression syntax|LISP's way of writing everything in brackets, such as (+ 1 2).
+LISP dialect development|The growth of the many variants of LISP.
+Scheme programming language|A small, clean dialect of LISP from 1975.
+Common Lisp systems|Systems of the large standard LISP dialect Common Lisp.
+ALGOL programming language|The language of 1958 and 1960 that introduced block structure and shaped most later languages.
+ALGOL structured syntax|ALGOL's ordered way of writing programs with begin and end.
+block-structured program design|Building programs from blocks inside blocks.
+lexical variable scope|A variable being valid in the block of text where it is declared.
+recursive procedure support|A language allowing procedures to call themselves.
+algorithm publication notation|ALGOL as the usual way of printing algorithms in papers.
+programming language research|Research on programming languages.
+ALGOL language influence|What ALGOL passed on to Pascal, C and others.
+formal language definitions|Exact, mathematical descriptions of languages.
+structured syntax concepts|The ideas of an ordered way of writing programs.
+Beginner's All-purpose Symbolic Instruction|The first words of BASIC's full name: Beginner's All-purpose Symbolic Instruction Code.
+Dartmouth BASIC development|The creation of BASIC at Dartmouth College in 1964.
+John Kemeny contributions|The work of John Kemeny, co-inventor of BASIC.
+Thomas Kurtz contributions|The work of Thomas Kurtz, co-inventor of BASIC.
+interactive programming education|Teaching programming at a terminal with direct answers.
+home computer BASIC|The BASIC built into the home computers of the 1970s and 1980s.
+beginner accessible programming|Programming that beginners can get into.
+BASIC interpreter programs|Programs that run BASIC code line by line.
+personal computer influence|What BASIC meant for the first personal computers.
+Pascal programming language|The language Niklaus Wirth published in 1970 for teaching structured programming.
+Niklaus Wirth design|The design work of Niklaus Wirth.
+structured programming education|Teaching structured programming.
+strong data typing|Strict rules about data types.
+Pascal procedure syntax|The way procedures are written in Pascal.
+record data types|Data types that group several named fields.
+Pascal teaching applications|The use of Pascal in teaching.
+Turbo Pascal software|Borland's fast, cheap Pascal compiler with editor, from 1983.
+modular program design|Building programs from separate modules.
+Pascal language influence|What Pascal passed on, for example to Delphi and Ada.
+Dennis Ritchie development|Dennis Ritchie's development of C at Bell Labs around 1972.
+UNIX system programming|Writing the UNIX operating system and its tools, mostly in C.
+portable systems software|System software that can be moved to other machines.
+C pointer operations|Working with memory addresses in C.
+structured function syntax|An ordered way of writing functions.
+C compiler development|The building of C compilers.
+hardware abstraction control|Controlling hardware through a thin layer of abstraction.
+operating system implementation|Writing an operating system.
+modern language influence|The effect on today's languages; C shaped C++, Java, C# and many more.
+Smalltalk programming language|The language from Xerox PARC in the 1970s in which everything is an object.
+object-oriented programming concepts|The ideas of objects, classes, inheritance and messages.
+Alan Kay research|The research of Alan Kay on objects and personal computing.
+message passing objects|Objects that work by sending each other messages.
+graphical development environments|Development tools with windows and a mouse, first seen with Smalltalk.
+Smalltalk class inheritance|Classes taking over from other classes in Smalltalk.
+dynamic object messaging|Messages to objects being resolved while the program runs.
+Xerox PARC innovation|The inventions of Xerox's Palo Alto Research Center, such as the graphical user interface.
+software component reuse|Using parts of software again.
+modern OOP foundations|The basis of today's object-oriented programming.
+language evolution comparisons|Comparing how languages developed.
+procedural language history|The history of languages built on procedures.
+functional language history|The history of languages built on functions.
+object oriented origins|Where object-oriented programming came from: Simula and Smalltalk.
+compiler implementation progress|The progress in building compilers.
+historical software portability|How far software could be moved between machines in the past.
+programming education changes|How the teaching of programming changed.
+modern language design|The design of today's languages.
+longstanding software systems|Software systems that have been in use for a very long time.
+language history research|Research into the history of languages.
+programming language pioneers|The first important creators of programming languages.
+software engineering founders|The people who founded software engineering.
+computer science innovators|People who brought new ideas to computer science.
+historical programming researchers|Researchers of programming in the past.
+language design contributors|People who helped design languages.
+pioneering compiler developers|The first builders of compilers.
+programming research milestones|Important steps in programming research.
+early computer scientists|The first computer scientists.
+software history figures|Important people in the history of software.
+language invention history|The history of how languages were invented.
+Ada Lovelace biography|The life of Ada Lovelace (1815–1852), who wrote what is often called the first program.
+early algorithm concepts|The first ideas of step-by-step instructions for a machine.
+Bernoulli number calculations|The calculation of Bernoulli numbers that Lovelace described for the Analytical Engine in 1843.
+mathematical machine programming|Programming a calculating machine.
+computational creativity ideas|Lovelace's ideas that such a machine could work with more than numbers, for example music.
+Lovelace computing legacy|What Lovelace left to computing; the language Ada is named after her.
+historical program descriptions|Old descriptions of programs.
+mechanical computer research|Work on calculating machines made of gears, such as Babbage's.
+early software thinking|The first thinking about what we now call software.
+Grace Hopper biography|The life of Grace Hopper (1906–1992), US Navy officer and compiler pioneer.
+early compiler development|The building of the first compilers.
+A-0 system history|The story of A-0, Hopper's system of 1952, often called the first compiler.
+FLOW-MATIC programming language|Hopper's language with English words for business data, a model for COBOL.
+COBOL development influence|Hopper's influence on the creation of COBOL.
+business programming innovation|New ideas in programming for business.
+machine-independent software development|Writing software that does not depend on one machine.
+Hopper computer education|Hopper's work in teaching about computers.
+Hopper computing legacy|What Hopper left to computing.
+John Backus biography|The life of John Backus (1924–2007), leader of the FORTRAN team at IBM.
+FORTRAN compiler development|The building of the FORTRAN compiler.
+IBM research team|The IBM team that built FORTRAN.
+formula translation language|FORTRAN, whose name comes from "formula translation".
+compiler optimization research|Research on making compiled code fast.
+Backus-Naur Form notation|The notation for writing down the grammar of a language (BNF).
+formal syntax notation|An exact way of writing the rules of a language.
+functional programming contributions|What somebody added to functional programming.
+FP language research|Backus's research on the functional language FP, presented in his Turing Award lecture.
+Backus language legacy|What Backus left to language design.
+John McCarthy biography|The life of John McCarthy (1927–2011), creator of LISP.
+AI research foundations|The basis of research on artificial intelligence.
+symbolic expression processing|Working on expressions made of symbols (S-expressions).
+recursive list functions|Functions that work through lists by calling themselves.
+time-sharing system research|Research on letting many users share one computer at once.
+artificial intelligence terminology|The words of AI; McCarthy coined the term "artificial intelligence" in 1955.
+MIT computing research|Computing research at the Massachusetts Institute of Technology.
+LISP language history|The history of LISP.
+McCarthy computing influence|What McCarthy's work meant for computing.
+Dennis Ritchie biography|The life of Dennis Ritchie (1941–2011), creator of C and co-creator of UNIX.
+C language creation|The creation of C.
+UNIX operating development|The development of the UNIX operating system.
+Bell Labs computing|Computing work at Bell Labs, the research arm of AT&T.
+systems programming research|Research on programming operating systems and tools.
+portable operating systems|Operating systems that can be moved to other machines.
+C compiler engineering|The engineering of C compilers.
+software engineering history|The history of software engineering.
+Ritchie technical publications|Ritchie's writings, above all the book "The C Programming Language" with Brian Kernighan.
+modern programming influence|The effect on today's programming.
+Ken Thompson biography|The life of Ken Thompson (born 1943), co-creator of UNIX.
+UNIX system design|The design of UNIX.
+B programming language|Thompson's language of 1969, the forerunner of C.
+Go language involvement|Thompson's part in designing Go at Google, released in 2009.
+Bell Labs research|Research at Bell Labs.
+compiler tooling development|Building tools around compilers.
+early software architecture|The build of early software.
+computer programming innovation|New ideas in programming.
+Thompson technology legacy|What Thompson left to technology, including UTF-8 with Rob Pike.
+Niklaus Wirth biography|The life of Niklaus Wirth (1934–2024), Swiss creator of Pascal.
+Pascal language design|The design of Pascal.
+Modula language development|The development of Modula and Modula-2, Wirth's languages with modules.
+Oberon programming environment|Wirth's language and operating system Oberon.
+structured programming advocacy|Speaking up for structured programming.
+compiler construction teaching|Teaching how to build compilers.
+software simplicity principles|The principle of keeping software simple.
+programming education impact|The effect on the teaching of programming.
+Wirth system research|Wirth's research on whole systems.
+language design legacy|What somebody left to language design.
+Alan Kay biography|The life of Alan Kay (born 1940), pioneer of object-oriented programming.
+Smalltalk language development|The development of Smalltalk.
+object oriented concepts|The ideas of object orientation.
+graphical programming environments|Programming setups with windows and a mouse.
+message-based object communication|Objects talking to each other by messages.
+educational computing research|Research on computers for learning.
+Dynabook vision history|The story of Kay's idea, around 1970, of a portable computer for children.
+personal computing interfaces|The ways people work with personal computers.
+Kay programming influence|What Kay's work meant for programming.
+Guido van Rossum|The Dutch programmer who created Python.
+Python language creation|The creation of Python, begun in 1989.
+Python readability philosophy|Python's aim that code should be easy to read.
+1991 Python release|The first public release of Python in 1991.
+Python language governance|How decisions about Python are made; van Rossum was its "benevolent dictator for life" until 2018.
+open-source programming languages|Languages whose implementation is open source.
+Python community development|The growth of the Python community.
+Python design decisions|The decisions made in designing Python.
+software education popularity|Being popular in teaching.
+van Rossum contributions|What van Rossum gave to programming.
+structured programming principles|The basic rules of building programs from sequence, selection and iteration only.
+top-down design|Starting from the whole task and breaking it into smaller and smaller parts.
+stepwise program refinement|Working a program out step by step, from rough to detailed.
+sequence selection and iteration|The three control structures: one after the other, choice and repetition.
+program correctness reasoning|Thinking through why a program is right.
+algorithm design methods|Ways of designing algorithms.
+software control structures|The structures that steer the flow of a program.
+modular program organization|Ordering a program in modules.
+sequential execution flow|Commands running one after the other.
+ordered program statements|Statements in a fixed order.
+assignment operation sequence|A row of assignments.
+input processing stages|The steps of handling input.
+calculation step ordering|The order of the steps of a calculation.
+procedural execution logic|Logic that runs as a row of procedures.
+deterministic processing steps|Steps that always give the same result for the same input.
+intermediate variable values|The values of variables on the way.
+sequential algorithm examples|Examples of algorithms that run straight through.
+selection control structures|Structures that choose between paths.
+if-else branching|Choosing between two paths with if and else.
+nested conditional statements|Conditions inside conditions.
+multiway case selection|Choosing one of several paths by a value.
+boolean decision expressions|True-or-false expressions that decide a path.
+guard condition checks|Checks at the start of a block that stop it if a condition is not met.
+alternative execution paths|Other paths a program can take.
+conditional input validation|Checking input with conditions.
+decision table representation|A table that lists conditions and the actions that follow (Entscheidungstabelle).
+branch logic verification|Checking the logic of branches.
+iteration control structures|Structures that repeat.
+count-controlled loops|Loops that run a set number of times.
+condition-controlled loops|Loops that run as long as a condition holds.
+for loop constructs|Loops written with for.
+while loop constructs|Loops written with while.
+loop invariant concepts|The ideas about a statement that is true before and after every round of a loop.
+loop termination proofs|Proofs that a loop ends.
+nested iteration patterns|Usual forms of loops inside loops.
+structured program blocks|The blocks a structured program is built from.
+single entry blocks|Blocks that can be entered at one point only.
+single exit design|Designing blocks that are left at one point only.
+limited goto usage|Using jump commands seldom or not at all.
+structured control flow|A flow of control built only from clean structures.
+block scope organization|Ordering where variables are valid by blocks.
+function-based decomposition|Splitting a program into functions.
+procedural program modules|Modules made of procedures.
+reusable helper functions|Small functions that can be used again.
+cohesive software units|Units of software whose parts belong closely together.
+flowchart design principles|The basic rules for drawing flowcharts.
+pseudocode algorithm notation|Writing algorithms in pseudocode.
+activity diagram flows|The flows in an activity diagram.
+decision branch tracing|Following the branches of decisions.
+loop simulation tables|Tables that list the values in each round of a loop.
+program state tracking|Following the values of a program step by step.
+step execution checks|Checks of single steps.
+algorithm review techniques|Ways of checking an algorithm.
+logic visualization tools|Tools that show logic in pictures.
+Edsger Dijkstra contributions|The work of Edsger Dijkstra (1930–2002): structured programming, the shortest-path algorithm, semaphores.
+structured programming movement|The movement of the late 1960s and 1970s for programs without wild jumps.
+goto statement criticism|The criticism of the jump command, started by Dijkstra's 1968 letter "Go To Statement Considered Harmful".
+program correctness proofs|Mathematical proofs that a program is right.
+Dijkstra algorithm research|Dijkstra's research on algorithms, such as the shortest path in a graph.
+disciplined software design|Designing software by strict rules.
+software engineering methodology|The ordered methods of software engineering.
+program verification concepts|The ideas of proving programs correct.
+Dijkstra computing influence|What Dijkstra's work meant for computing.
+historical programming debates|Debates about programming in the past.
+Donald Knuth contributions|The work of Donald Knuth (born 1938): "The Art of Computer Programming" and the typesetting system TeX.
+algorithm analysis methods|Ways of working out the cost of algorithms.
+Knuth algorithm textbooks|Knuth's volumes "The Art of Computer Programming", published from 1968.
+computational complexity theory|The theory of how hard problems are to compute.
+algorithm design literature|Books and papers on designing algorithms.
+formal algorithm descriptions|Exact descriptions of algorithms.
+sorting algorithm studies|Studies of sorting methods.
+mathematical programming analysis|Analyzing programs with mathematics.
+algorithm research history|The history of research on algorithms.
+algorithm education resources|Materials for learning about algorithms.
+search algorithm examples|Examples of search methods.
+linear search procedures|The steps of checking elements one after the other.
+bubble sort methods|Sorting by swapping neighbors until all is in order.
+insertion sort procedures|The steps of sorting by putting each element into its place among those already sorted.
+selection sort methods|Sorting by picking the smallest remaining element each round.
+recursive algorithms examples|Examples of algorithms that call themselves, such as the factorial.
+input validation algorithms|Algorithms that check input.
+counting loop examples|Examples of loops that count.
+structured code quality|The quality of well-structured code.
+readable program functions|Functions that are easy to read.
+maintainable control structures|Control structures that are easy to look after.
+testable algorithm behavior|Behavior of an algorithm that can be tested.
+unit testing practices|The usual ways of unit testing.
+clear variable naming|Naming variables clearly.
+defensive input handling|Dealing with input in a way that expects errors.
+algorithm performance analysis|Studying how fast an algorithm is.
+software correctness improvement|Making software more correct.
+relational database model|The model that stores data in tables linked by values.
+relational data theory|The mathematical theory behind relational databases.
+Edgar Codd contributions|The work of Edgar F. Codd (1923–2003), who invented the relational model at IBM in 1970.
+mathematical relation concepts|The mathematical idea of a relation: a set of tuples.
+data independence principle|The rule that programs should not depend on how data is stored.
+relational database foundations|The basis of relational databases.
+formal database structures|Database structures described exactly.
+database research history|The history of research on databases.
+relational information representation|Showing information as relations.
+logical database design|Designing tables, columns and keys.
+database relation terminology|The words of the relational model: relation, tuple, attribute.
+relations versus tables|The difference: a relation is a set without doubles or order, an SQL table may have both.
+relational tuple terminology|The word tuple for a row of a relation.
+relational attribute terminology|The word attribute for a column of a relation.
+relation heading definition|The heading of a relation: its set of attributes with their domains.
+relation body tuples|The tuples that form the body of a relation.
+attribute value domains|The sets of values that attributes may take.
+relation degree meaning|The degree of a relation: its number of attributes.
+relation cardinality count|The cardinality of a relation: its number of tuples.
+relational schema notation|The way a relation is written, such as Customer(CustomerID, Name).
+entity data representation|Showing entities as data.
+unique tuple identity|Each tuple being identifiable.
+relation key constraints|The key rules of a relation.
+candidate key definitions|The definition of a candidate key: a minimal set of attributes that identifies each tuple.
+alternate key identification|Finding the candidate keys that were not chosen as primary key.
+superkey attribute sets|Sets of attributes that identify each tuple, possibly with more attributes than needed.
+composite key relationships|Links built on keys of several attributes.
+domain integrity constraints|Rules that values must come from the attribute's domain.
+entity integrity principle|The rule that a primary key is never empty.
+referential integrity principle|The rule that a foreign key must match an existing primary key or be empty.
+unique record requirements|The demand that records are unique.
+non null primary|The start of the rule that a primary key must not be null.
+valid attribute domains|Allowed sets of values for attributes.
+consistent reference values|Reference values that fit.
+database constraint enforcement|The database making sure its rules are kept.
+legal database states|States of a database that meet all rules.
+relational algebra operations|The operations of relational algebra, which take relations and give relations.
+selection relational operator|The operator σ, which picks the tuples that meet a condition.
+projection relational operator|The operator π, which picks certain attributes.
+union relation operation|Joining the tuples of two relations of the same form into one.
+set difference operation|Taking the tuples that are in one relation but not in the other.
+Cartesian product operation|Combining every tuple of one relation with every tuple of another.
+relation rename operator|The operator ρ, which gives a relation or attribute a new name.
+natural join operations|Joins on all attributes with the same name.
+relational intersection operation|Taking the tuples that are in both relations.
+relational division concepts|The ideas of the operation that answers "which … for all …" questions.
+relational calculus concepts|The ideas of describing a result by a logical condition instead of by steps.
+tuple relational calculus|Relational calculus whose variables stand for tuples.
+domain relational calculus|Relational calculus whose variables stand for single values.
+declarative query descriptions|Queries that say what is wanted, not how to get it.
+predicate based queries|Queries built on conditions that are true or false.
+logical query conditions|The logical conditions of a query.
+relational query semantics|The exact meaning of relational queries.
+first order logic|The logic with "for all" and "there exists" on which relational calculus rests.
+query equivalence principles|The rules for when two queries always give the same result.
+formal query languages|Query languages defined exactly.
+functional dependency theory|The theory of attributes that fix the values of others.
+attribute dependency rules|The rules for dependencies between attributes.
+candidate key analysis|Working out the candidate keys.
+normal form development|The history of the normal forms, from Codd's first three onward.
+Boyce Codd form|Boyce-Codd normal form, a stricter third normal form.
+relation decomposition methods|Ways of splitting relations.
+database anomaly prevention|Stopping anomalies.
+SQL relational implementation|SQL as the practical form of the relational model.
+SELECT query projection|Picking columns in a SELECT, which matches projection.
+WHERE row selection|Picking rows with WHERE, which matches selection.
+JOIN related relations|To combine linked relations with JOIN.
+DISTINCT duplicate elimination|Removing double rows with DISTINCT.
+SQL NULL semantics|How NULL behaves in SQL, with three-valued logic: true, false and unknown.
+table constraint definitions|The rules defined on a table.
+SQL data modification|Changing data with SQL.
+relational query planning|Planning how a relational query is run.
+SQL model differences|Where SQL departs from the pure relational model, for example double rows and NULL.
+Codd relational principles|Codd's rules for what makes a database relational, known as his twelve rules.
+database independence goals|The aims of keeping programs independent of storage.
+hierarchical model comparison|Comparing with the older model that stores data as a tree, as in IBM's IMS.
+network model comparison|Comparing with the older model that links records by pointers (CODASYL).
+relational model advantages|The strong points of the relational model.
+structured business data|Business data in a fixed form.
+ad hoc query|A query written on the spot for a question nobody planned for.
+data integrity support|Support for keeping data correct.
+logical physical separation|Keeping the logical view of data apart from its physical storage.
+database application portability|Being able to move a database program to another system.
+relational model limitations|The weak points of the relational model.
+complex object representation|Showing complicated nested objects, which is awkward in tables.
+large scale joins|Joins over very large tables.
+schema migration challenges|The difficulties of changing a structure.
+relational versus NoSQL|The comparison of table-based databases with document, key-value and other stores.
+distributed database constraints|The limits of databases spread over many machines, as the CAP theorem describes.
+transaction consistency expectations|What is expected about consistency in transactions.
+modern relational implementations|Today's relational database systems.
+database theory education|Teaching database theory.
+relational model legacy|What the relational model left to later times.
