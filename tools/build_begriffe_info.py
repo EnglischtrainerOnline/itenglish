@@ -26,7 +26,13 @@ WS=re.compile(r"[\s/–-]+")
 def best(d,h): return d.get(h) or next((d[k] for k in sorted(d) if k not in('ZQ','BM')),None) or next(iter(d.values()))
 def sg(w):
     a=s1(w.lower());return ''.join(w[i] if i<len(w) and w[i].lower()==c else c for i,c in enumerate(a)) if a!=w.lower() else w
+# Eigene Definitionen für ganze Begriffe: tools/begriffe_def/<Lernfeld>.txt, je Zeile begriff|Definition. Sie gehen allem anderen vor.
+DEF={}
+for f in sorted((ROOT/'tools/begriffe_def').glob('*.txt')):
+    DEF[f.stem]={a.strip().lower():b.strip() for a,b in (x.split('|',1) for x in f.read_text(encoding='utf-8').splitlines() if '|' in x)}
 def parts(l,t):
+    q=DEF.get(l,{}).get(t.strip().lower())
+    if q: return [('',q)]
     x=norm(t);home='ZQ' if l.startswith('ZQ') else 'BM' if l.startswith('BM') else l
     d=LEX.get(x)
     if d and not(home in('ZQ','BM') and x in G): return [('',best(d,home))]
@@ -57,3 +63,5 @@ for b in idx:
         out.append(row)
     n=json.dumps({'d':D,'t':out},ensure_ascii=False,separators=(',',':'));tot+=len(n.encode());open(O+l+'.json','w').write(n)
 print(st,tot,mx)
+for l,d in DEF.items():
+    have={s.split('=')[0].strip().lower() for t in json.load(open(R+'begriffe/'+l+'.json')) for s in t};miss=[s.split('=')[0] for t in json.load(open(R+'begriffe/'+l+'.json')) for s in t if not parts(l,s.split('=')[0]) or parts(l,s.split('=')[0])[0][0]];print(l,len(d),'definitions; terms without one:',len(miss),miss[:12],'; not in the game:',[k for k in d if k not in have][:12])
