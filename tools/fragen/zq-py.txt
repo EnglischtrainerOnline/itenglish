@@ -1,0 +1,280 @@
+# Fragen zu den Lernzielen von ZQ-PY. Format: siehe lf1.txt. Gebaut mit: python3 tools/build_fragen.py
+@zq-py.0~0
+P 1.2 1.3 1.4 1.10 1.11 1.12 1.14 1.16 2.0 2.1 2.12 2.24 1.27 1.34
+N What is the output of: price = 20; tax = 4; print(price + tax)|24|204|price + tax|20 4|The two numbers are added.
+N What is the output of: a = "20"; b = "4"; print(a + b)|204|24|a + b|80|Two strings are joined, not added.
+N What is the output of: x = 10; x -= 3; x *= 2; print(x)|14|4|20|7|10 − 3 = 7, and 7 × 2 = 14
+N You store the price 19.99. Which data type fits?|float|int|bool|list|It has a decimal point.
+N You store the answer to "Is the user logged in?" Which data type fits?|bool|str|float|int|The answer is True or False.
+N What is the output of: n = 17; print(n % 5)|2|3|3.4|85|17 = 3 × 5 + 2
+A Erkläre das Programm: price = 20, tax = 4, print(price + tax). Was passiert, wenn die Werte Strings sind?|This short program has two variables. The first one is called "price", and its value is 20. The second one is called "tax", and its value is four. Both values are integers. The plus operator adds them, and print shows the result on the screen: 24. Now let's change one thing. If I write 20 and four in quotation marks, they are strings. Then the plus operator doesn't add them. It joins them, and the output is 204. That is a typical beginner's mistake. If I get strings, for example from the user, I have to convert them first with int. So the data type decides what an operator does.
+@zq-py.0~1
+P 3.0 3.7 3.10 3.11 3.12 3.13 3.15 3.19 3.20 3.34 5.0 5.6 5.8 5.41
+N What is the output of: for i in range(1, 6, 2): print(i)|1 3 5|1 2 3 4 5|2 4 6|1 3 5 6|Start 1, step 2, stop before 6.
+N What is the output? (↵ = new line) def check(t): return "hot" if t > 30 else "OK" ↵ print(check(25))|OK|hot|25|None|25 is not greater than 30.
+N You want to send an email to each person in a list. What do you use?|a for loop|a single if|a comment|a constant|It goes through the list.
+N You want to ask for a password until it is right. What do you use?|a while loop|a list|a comment|an import|You don't know how many tries are needed.
+N You use the same five lines in three places. What do you write?|a function|a longer comment|a second program|a dictionary|Then you call it three times.
+N What is the output? (↵ = new line) total = 0 ↵ for n in [2, 3, 4]: total += n ↵ print(total)|9|0|4|234|0 + 2 + 3 + 4
+A Erkläre laut, wie Bedingung, Schleife und Funktion ein Programm steuern.|A program usually runs from top to bottom, line by line. But we can control it. With a condition, the program makes a decision. For example, if the temperature is higher than 30, it prints a warning. Otherwise, it does nothing. With a loop, the program repeats something. A for loop goes through a list, for example through all the servers. A while loop repeats as long as a condition is true. With a function, I give a name to a block of code. I can call it again and again, and I don't have to copy the lines. I can also combine all three. My function checks one server, and a loop calls the function for each server in the list. If a server doesn't answer, it sends an email.
+@zq-py.0~2
+P 4.0 4.2 4.4 4.5 4.11 4.15 4.29 4.30 4.31 4.33 7.3 7.4 7.8 7.18
+N What is the output of: users = ["Ann", "Ben"]; users.append("Cem"); print(len(users))|3|2|Cem|["Cem"]|One element was added.
+N What is the output of: stock = {"mouse": 5}; stock["mouse"] -= 1; print(stock["mouse"])|4|5|mouse|-1|The value for the key is reduced by 1.
+N You save the phone number of each colleague. What fits best?|a dictionary|a float|a loop|a comment|The name is the key, the number is the value.
+N You save the temperatures of one day in order. What fits best?|a list|a bool|a function|an exception|Many values in a fixed order.
+N What is the output? (↵ = new line) d = {"a": 1} ↵ try: ↵ print(d["b"]) ↵ except KeyError: ↵ print("missing")|missing|1|b|None|The key "b" does not exist.
+N What is the output of: nums = [4, 8]; nums[0] = 5; print(nums)|[5, 8]|[4, 8]|[5, 4, 8]|[4, 5]|The first element is replaced.
+A Beschreib ein Programm, das Telefonnummern in einem Dictionary sucht und einen Fehler abfängt.|My program is a small phone book. I use a dictionary. The keys are the names, and the values are the phone numbers. For example, the key "Ann" has the value "0650 123". The user types a name, and the program looks it up. If the name exists, it prints the number. If it doesn't exist, Python raises a KeyError, and the program would crash. So I put this line into a try block. In the except block, I print "Sorry, this name is missing". Another way is the get method. It returns None if there is no such key. I also have a list with the last five names that somebody searched for. New names are added with append.
+@zq-py.0~3
+P 1.0 1.1 1.9 2.43 3.19 3.20 3.32 4.41 5.1 5.3 5.4 5.7 5.20 5.35
+N How do you explain count = count + 1?|The counter goes up by one.|The two sides are equal.|The counter is deleted.|The counter is set to one.|The old value plus 1 is stored again.
+N How do you explain if age >= 18: ?|If the age is 18 or more, …|If the age is under 18, …|As long as the age is 18, …|If the age is exactly 18, …|">=" means greater than or equal to.
+N How do you explain for name in names: ?|For each name in the list, …|While the name is in the list, …|If the name is in the list, …|After the last name, …|It goes through all the elements.
+N How do you explain return total?|The function gives back the total.|The function prints the total.|The function starts again.|The total is deleted after the function.|The caller gets the value.
+N How do you explain users[0]?|the first element of the list|an empty list|the number of users|the last element of the list|The index starts at 0.
+N How do you explain print(len(text))?|It shows how long the text is.|It shows the text.|It makes the text a little longer.|It deletes the text.|"len" is short for length.
+A Erkläre in einfachem Englisch: names = ["Ann", "Ben"]; for name in names: print("Hi", name)|Let me explain this code step by step. In the first line, there is a variable called "names". It is a list with two strings, "Ann" and "Ben". The second line starts a for loop. It means: for each name in the list, do the following. The next line is indented, so it belongs to the loop. It prints "Hi" and then the name. In the first round, the variable "name" has the value "Ann", so the output is "Hi Ann". In the second round, the output is "Hi Ben". Then the list is finished, and the loop ends. If I add a third name to the list, I don't have to change the loop. It works with ten names or with a thousand.
+@zq-py.0~4
+P 1.44 1.45 1.46 1.41 2.46 2.43 3.43 3.44 3.46 4.48 5.3 5.4 5.43 8.0
+N Complete: "We ___ the function with two arguments."|call|phone|name of|shout|German: eine Funktion aufrufen.
+N Complete: "The function ___ a value."|returns|comes back|gives up|goes home|German: zurückgeben.
+N Complete: "Assign the value 5 ___ the variable x."|to|at|from|over|To assign something to something.
+N Which word means one round of a loop?|iteration|indentation|instruction|installation|German: Durchlauf.
+N Which word means the space at the start of a line?|indentation|iteration|expression|exception|German: Einrückung.
+N "The program throws an exception." Which verb do Python programmers usually use?|raise|rise|lift|grow|In Python, the keyword is "raise".
+A Beschreib ein kurzes Skript mit den Wörtern variable, string, function, argument, return und loop.|My script says hello to every person in a list. First, I assign a list of names to a variable called "guests". Each name in the list is a string. Then I define a function called "greet". It has one parameter, "name". The function builds a new string, for example "Hello, Ann!", and returns it. It doesn't print anything. After that, there is a loop. It iterates over the list. In each iteration, I call the function and pass the current name as an argument. I print the return value. So the output has one line for each guest. If I pass a number and not a string, the function still works, because I use an f-string. An f-string converts the value automatically.
+@zq-py.0~5
+P 3.15 3.16 3.18 4.17 5.5 5.7 5.10 5.20 6.23 6.31 7.9 7.10 7.12 7.39
+N What is the output? (↵ = new line) def double(n): ↵ return n * 2 ↵ for i in [1, 5]: ↵ print(double(i))|2 10|1 5|6|12|The function is called twice.
+N What is the output? (↵ = new line) count = 0 ↵ for w in ["a", "bb", "c"]: count += len(w) ↵ print(count)|4|3|0|abbc|1 + 2 + 1 characters
+N What is the output? (↵ = new line) try: n = int("7") ↵ except ValueError: n = 0 ↵ print(n + 1)|8|1|71|0|"7" can be converted, so n is 7.
+N Which line is missing? age = input("Age: ") … print(age + 1)|age = int(age)|age = str(age)|age = len(age)|age = print(age)|input() returns a string.
+N What is the output? (↵ = new line) n = 3 ↵ while n > 0: print(n); n -= 1|3 2 1|3 2 1 0|1 2 3|3 3 3|It stops when n is 0.
+N The loop from the last lines has no line n -= 1. What happens?|It never ends.|It runs once.|It doesn't start.|It counts up.|The condition stays True.
+A Lies laut ein Skript vor, das nach dem Alter fragt, einen Fehler abfängt und das Alter im nächsten Jahr ausgibt.|This is a short script with error handling. In the first line, the program asks: "How old are you?" The function input reads the answer, and the answer is always a string. In the next line, I convert it to an integer with int. This line is inside a try block, because the user might type "twenty". Then int raises a ValueError. The except block catches it and prints: "Please type a number." If there is no error, the else block runs. It adds one to the age and prints: "Next year, you will be 31." All of this is in a while loop. So the program asks again until the input is correct. Then it uses break to leave the loop.
+@zq-py.0~6
+P 8.0 8.1 8.13 8.15 8.19 8.22 8.23 8.24 8.25 8.26 8.28 8.40 8.44 8.36
+N A colleague wants to read a CSV file and use only the standard library. What do you recommend?|the csv module|the random module|the math module|the calendar module|It comes with Python.
+N Which sentence is a good recommendation?|I'd use requests because it's easy to read.|Requests exists on the internet.|I have heard of requests from somebody, I think.|Use anything you like.|A recommendation needs a reason.
+N What do you check before you install an unknown package?|its name, its authors and its last update|the length of its name|the color of its logo|the number of the letters in its whole code|Fake packages with similar names exist.
+N Two projects need different versions of a package. What do you recommend?|one virtual environment for each project|one computer for each project|deleting the older project|installing both in the same place|The packages stay separate.
+N Complete: "I would recommend ___ a virtual environment."|using|to use|use|used|After "recommend", use the "-ing" form.
+N Your colleague asks: "How do I get the package?" What do you say?|Run pip install and the package name.|Write it yourself, line by line.|Ask the manager for a USB stick.|Copy it from my screen to your notebook.|pip downloads it from PyPI.
+A Empfiehl einem Kollegen ein Paket für Web-Abfragen und erkläre die Installation.|You want to get data from a web service? I would recommend the package requests. It is a third-party package, so it doesn't come with Python. But it is used by many people, and the code is easy to read. First, create a virtual environment for your project. Then the package doesn't affect your other projects. Activate it and run "pip install requests". Please check the spelling, because there are fake packages with similar names. After that, you can import it at the top of your script. Write the package and its version into the requirements file. Then the others can install the same version. If you only need to read a JSON file, you don't need it. The json module in the standard library is enough.
+@zq-py.1~0
+P 1.0 1.1 1.9 1.10 1.25 1.42 8.0 8.31 8.39 3.38 5.35 6.0 6.27 7.1
+N What do you need to run a file called hello.py?|the Python interpreter|a web browser only|a spreadsheet program|a printer|It reads and runs the code.
+N In which order does a simple script run?|from top to bottom|from bottom to top|from the longest to the shortest line|in random order|Line by line.
+N Which task is typical for a Python script?|rename 500 files automatically|cool the processor|charge the laptop|replace the monitor|Scripts automate repeated work.
+N Which ending does a Python script usually have?|.py|.pt|.exe|.docx|For example, backup.py.
+N Is Python also the name of a snake? Where does the language get its name from?|from a British comedy group|from the snake|from a Greek city|from an old computer company|Monty Python's Flying Circus.
+N What is an advantage of Python for beginners?|The code is short and easy to read.|It works without a computer.|It never shows any errors to the user.|It has no rules at all.|Many people start with Python.
+A Erkläre einer Kollegin, was Python ist und was ein Skript macht.|Python is a programming language. It is popular with beginners because the code is short and easy to read. But professionals use it, too, for example for data analysis, web applications and automation. A Python script is a text file with the ending ".py". It contains instructions, one below the other. When I run it, a program called the interpreter reads the file and carries out the instructions from top to bottom. What can a script do? Here is an example from our office. Every Friday, I had to rename 200 photos by hand. Now a script does it in two seconds. And the name has nothing to do with the snake. The inventor liked the comedy group Monty Python.
+@zq-py.1~1
+P 1.0 1.1 1.25 1.38 1.42 1.49 3.31 6.0 6.2 6.28 7.1 7.22 7.23 1.5
+N Which line is correct?|print("Hello")|print "Hello"|prnt("Hello")|print(Hello"|Small letters, parentheses and two quotation marks.
+N Which line is a comment?|# check the password|check the password|"check the password")|// check the password|A comment starts with #.
+N How many spaces do most Python programmers use for one level?|4|1|3|10|It is the recommended style (PEP 8).
+N What is missing? if x > 5 print("big")|a colon after 5|a comma after 5|a semicolon at the end|a dollar sign|if x > 5:
+N What is a good comment?|# wait because the server is slow|# this is a line|# x is x|# code|It explains why.
+N What does Python do with a comment?|It ignores it.|It prints it.|It translates it.|It saves it in a variable.|Comments are for people.
+A Diktiere drei einfache Zeilen Python mit Kommentar und Einrückung und erkläre sie.|I will write three lines of code. The first line is a comment: hash sign, "check the temperature". Python ignores this line. It is only for the people who read the code. The second line is: if temp, greater than, 30, colon. "if" is written in small letters. Don't forget the colon at the end. The third line is indented with four spaces. It says: print, open parenthesis, quotation mark, "Too hot", quotation mark, close parenthesis. The indentation is very important in Python. It shows that this line belongs to the condition. If I forget the four spaces, I get an IndentationError. If I write "Print" with a capital P, I get a NameError.
+@zq-py.1~2
+P 1.2 1.3 1.4 1.5 1.10 1.7 1.9 1.11 1.26 1.30 1.37 1.41 1.46 1.48
+N Which data type is 42?|int|float|str|bool|A whole number.
+N Which data type is "42"?|str|int|float|bool|The quotation marks make it a string.
+N Which data type is False?|bool|str|int|float|There are only two values: True and False.
+N Which variable name is best for the number of users?|user_count|x|uc1|the_thing|It says what it contains.
+N What is the output of: city = "Linz"; city = "Graz"; print(city)|Graz|Linz|Linz Graz|city|The new value replaces the old one.
+N A phone number starts with 0. Which data type should you use?|str|int|float|bool|As a number, the first 0 would be lost.
+A Lege vier Variablen für einen Computer an und nenne ihre Datentypen.|I want to describe a computer with four variables. The first one is called "brand". I write: brand equals "Lenovo", in quotation marks. This is a string, because it is text. The second one is "ram_gb", and its value is 16. This is an integer, a whole number. The third one is "price", and the value is 799.90. That is a float, because it has a decimal point. In Python, I use a point and not a comma. The fourth one is "is_new". Its value is True, with a capital T. This is a Boolean. It can only be True or False. I don't have to tell Python the type. Python finds it out by itself. If I'm not sure, I can check it with the function type.
+@zq-py.2~0
+P 1.12 1.13 1.14 1.15 2.2 2.3 2.4 2.5 2.24 2.25 2.26 2.10 1.34 2.40
+N What is the output of: print(15 / 3)|5.0|5|3|45|The operator / always gives a float.
+N 50 photos, 8 per page. Which expression gives the number of full pages?|50 // 8|50 % 8|50 / 8|50 ** 8|The result is 6.
+N The same 50 photos: Which expression gives the photos on the last page?|50 % 8|50 // 8|50 - 8|50 / 8|The result is 2.
+N What is the output of: price = 50; print(price * 1.2)|60.0|51.2|50.2|1.2|50 × 1.2 as a float
+N What is the output of: print(3 ** 2)|9|6|5|32|3 × 3
+N Which operator means "to the power of"?|**|*|^|//|2 ** 3 is 8.
+A Berechne laut mit Python: 50 Fotos auf Seiten zu je 8, volle Seiten und Rest.|I have 50 photos, and eight photos fit on one page. How many pages are full? I use two operators. The first one is the double slash. It is called floor division. 50 double slash eight gives six. So six pages are full. The second one is the percent sign. It gives the remainder. 50 percent eight is two, so two photos are left for the last page. If I use a single slash, I get 6.25. That is the exact result, and it is always a float. There are more arithmetic operators: plus, minus, the star for multiplication and the double star for powers. For example, two double star three is eight. If I divide by zero, Python raises a ZeroDivisionError.
+@zq-py.2~1
+P 2.11 2.12 2.13 2.14 2.16 2.17 2.18 2.19 2.27 2.29 2.30 2.31 3.28 3.29
+N What is the output of: age = 17; print(age >= 18)|False|True|17|18|17 is less than 18.
+N What is the output of: x = 7; print(x > 5 and x < 10)|True|False|7|5|Both conditions are true.
+N What is the output of: print(3 == "3")|False|True|3|an error|A number and a string are not equal.
+N Entry is free for children under 6 or people over 65. Which condition fits?|age < 6 or age > 65|age < 6 and age > 65|age > 6 or age < 65|not age < 65|One of the two is enough.
+N Login needs the right name and the right password. Which operator connects them?|and|or|not|in|Both must be true.
+N What is the difference between = and == ?|= assigns, == compares|= compares, == assigns|both compare|== is only for strings|x = 5, but if x == 5
+A Erkläre Bedingungen mit and, or und not am Beispiel einer Anmeldung.|A user wants to log in. The program must check two things. Is the user name correct, and is the password correct? I use the operator double equals, because I compare two values. A single equals sign would assign a value. I connect the two comparisons with "and". The result is True only if both are true. Now the ticket shop. Children under six and people over 65 don't have to pay. Here, I use "or", because one of the two conditions is enough. The third operator is "not". It turns True into False and False into True. For example, if not logged_in, the program shows the login page. All these expressions give a Boolean, so I can use them in an if statement.
+@zq-py.2~2
+P 2.0 2.1 2.6 2.8 2.9 2.19 2.20 2.41 2.42 2.43 2.45 2.46 2.48 1.33
+N What is the output of: print(10 - 2 * 3)|4|24|6|16|First 2 * 3, then 10 − 6.
+N What is the output of: print((10 - 2) * 3)|24|4|30|16|The parentheses come first.
+N What is the output of: print(20 - 5 - 3)|12|18|22|20|From left to right.
+N What is the output of: print(2 * 3 ** 2)|18|36|12|64|First 3 ** 2, then times 2.
+N The average of 4 and 8: Which expression is right?|(4 + 8) / 2|4 + 8 / 2|4 / 2 + 8|4 + (8 / 2)|The addition must come first.
+N What is the output of: print(5 + 1 > 3 * 2)|False|True|6|3|6 > 6 is not true.
+A Sag laut voraus, was 10 - 2 * 3 und (10 - 2) * 3 ergeben, und begründe es.|Let's look at two expressions. The first one is ten minus two times three. Which operation comes first? Multiplication comes before subtraction, just like in math. So Python calculates two times three first, and that is six. Then ten minus six is four. The result is four. The second expression has parentheses around ten minus two. Parentheses always come first. Ten minus two is eight, and eight times three is 24. So the same numbers give a different result. The double star for powers is even stronger than multiplication. If I'm not sure, I use parentheses. They don't cost anything, and the code is easier to read. For the average of two numbers, I must use them: four plus eight, in parentheses, divided by two.
+@zq-py.3~0
+P 3.7 3.8 3.10 3.11 3.14 3.31 3.32 3.33 3.34 3.35 3.36 3.41 3.44 5.37
+N What is the output? (↵ = new line) n = 0 ↵ if n > 0: print("plus") ↵ elif n < 0: print("minus") ↵ else: print("zero")|zero|plus|minus|nothing|No condition is true, so else runs.
+N Disk usage: over 90 "critical", over 70 "warning", else "OK". What must you check first?|over 90|over 70|the else part|any order works|95 is also over 70.
+N How many elif parts can an if statement have?|as many as you need|only one|exactly two|none in Python|One if, any number of elif parts, one else at most.
+N What is the output? (↵ = new line) x = 8 ↵ if x > 5: print("A") ↵ if x > 7: print("B")|A B|A|B|nothing|Two separate if statements.
+N The same with elif: x = 8; if x > 5 prints "A", elif x > 7 prints "B". What is the output?|A|A B|B|nothing|After the first true condition, the rest is skipped.
+N Does every if need an else?|No, it is optional.|Yes, always.|Yes, except with strings.|No, else is not allowed.|Without else, nothing happens in the other case.
+A Erkläre eine if-elif-else-Prüfung für die Festplattenbelegung: über 90 kritisch, über 70 Warnung, sonst OK.|My script checks how full a disk is. The variable is called "usage". The first line is: if usage is greater than 90, print "critical". The second condition is: elif usage is greater than 70, print "warning". At the end, there is else: print "OK". Let's test it with three values. With 95, the first condition is true. The script prints "critical" and skips the rest. With 80, the first condition is false, but the second one is true, so it prints "warning". With 40, both are false, so the else part runs, and it prints "OK". The order is important. If I checked "greater than 70" first, then 95 would only be a warning. That would be a logic error, and Python would not tell me.
+@zq-py.3~1
+P 3.0 3.1 3.2 3.4 3.9 3.17 3.18 3.19 3.20 3.24 3.26 3.40 3.42 3.43
+N What is the output? (↵ = new line) for i in range(2): print("Hi")|Hi Hi|Hi|Hi 2|0 1|The loop runs twice.
+N You must repeat something exactly 10 times. Which start fits?|for i in range(10):|while 10:|if i == 10:|for 10 in i:|It counts from 0 to 9.
+N What is the output? (↵ = new line) x = 1 ↵ while x < 20: x *= 3 ↵ print(x)|27|20|9|18|1, 3, 9, 27: then it stops.
+N What is the output? (↵ = new line) s = 0 ↵ for i in range(1, 4): s += i ↵ print(s)|6|10|3|123|1 + 2 + 3
+N "Read lines until the file ends." You don't know how many. Which loop idea fits?|repeat while there is a line|repeat exactly five times|do it once|repeat zero times|A while loop, or a for loop over the file.
+N The last print is not indented. When does it run?|once, after the loop|in every round|never|before the loop|It does not belong to the loop.
+A Vergleiche eine for- und eine while-Schleife mit je einem Beispiel.|There are two kinds of loops in Python. I use a for loop when I want to go through a list or when I know how often I want to repeat something. For example, I have a list of ten servers. The loop takes one server after another and sends a ping. When the list is finished, the loop ends by itself. I use a while loop when I don't know the number of rounds. For example, the program asks for a password. It repeats the question while the password is wrong. The user may need one try or five. In a while loop, something must change inside the loop. Otherwise, it never ends. So I would say: for a list, use for. For a condition, use while.
+@zq-py.3~2
+P 3.12 3.13 3.15 3.16 3.21 3.22 3.23 3.37 3.9 3.45 3.46 3.48 5.30 3.14
+N You look for one name in a long list and find it. What do you use to stop?|break|continue|pass|return to the start|The rest of the list is not needed.
+N You want to ignore empty lines but go on with the others. What do you use?|continue|break|exit|else|Only this round is skipped.
+N What is the output? (↵ = new line) for n in [1, 2, 3, 4]: ↵ if n % 2 == 0: continue ↵ print(n) (print is in the loop)|1 3|2 4|1|1 2 3 4|Even numbers are skipped.
+N What is the output? (↵ = new line) for n in [3, 5, 0, 7]: ↵ if n == 0: break ↵ print(n) (print is in the loop)|3 5|3 5 7|3 5 0|7|At 0, the loop ends.
+N Your script hangs in an infinite loop in the terminal. What do you press?|Ctrl + C|Ctrl + S|Alt + F1|the space bar|It stops the program.
+N Which loop never ends?|x = 1, while x > 0: x += 1|x = 9, while x > 0: x -= 1|x = 1, while x < 5: x += 1|x = 5, while x < 5: x += 1|x is always greater than 0.
+A Erkläre break, continue und wie du eine Endlosschleife vermeidest.|With break, I leave a loop at once. For example, I search a list of 1,000 users for Ann. When I find her, I don't need to look at the others, so I use break. With continue, I skip only the current round. For example, I read a file and want to ignore empty lines. If a line is empty, I use continue, and the loop goes on with the next line. Now the infinite loop. It is a loop that never ends. This happens in a while loop if the condition never becomes false. Often, I have forgotten to change the counter. To avoid it, I check two things: does something change in each round, and will the condition be false one day? If my program hangs, I press Ctrl and C.
+@zq-py.4~0
+P 4.0 4.1 4.4 4.5 4.6 4.7 4.10 4.25 4.26 4.27 4.28 4.44 4.49 4.22
+N What is the output of: days = ["Mon", "Tue", "Wed"]; print(days[1])|Tue|Mon|Wed|1|The index starts at 0.
+N What is the output of: print(["a", "b", "c"][-2])|b|a|c|an error|The second element from the end.
+N A list has 5 elements. What is the last index?|4|5|0|6|0, 1, 2, 3, 4
+N A position on a map never changes: 48.3 and 14.3. What fits best?|a tuple|a string|a bool|a loop|It is fixed and cannot be changed by mistake.
+N What happens with: a = [1, 2, 3]; print(a[3])|an IndexError is raised|it prints 3|it prints None|it prints 0|The last index is 2.
+N Which brackets does a list have?|[ ]|( )|{ }|< >|Tuples use round brackets.
+A Erkläre Listen, Tupel und den Index mit den Wochentagen.|A list is a collection of values in a fixed order. I write it with square brackets. For example: days equals "Mon", "Tue", "Wed". Every element has a number, the index. The index starts at zero and not at one. So days, square brackets, zero is "Mon", and days one is "Tue". If I want the last element, I can use minus one. If I ask for days three, Python raises an IndexError, because there are only three elements: zero, one and two. A tuple looks similar, but it has round brackets. The big difference is that I can't change a tuple. It is good for values that belong together and stay the same, for example the coordinates of a city. A list is mutable, and a tuple is immutable.
+@zq-py.4~1
+P 4.11 4.12 4.13 4.14 4.15 4.16 4.17 4.18 4.20 4.24 4.41 4.42 5.24 4.19
+N A new server is online. How do you add it at the end of the list?|servers.append("web2")|servers + web2|append(servers)|servers.add_end("web2")|append adds one element.
+N What is the output of: t = ["a", "b", "c"]; t[2] = "z"; print(t)|['a', 'b', 'z']|['a', 'z', 'c']|['a', 'b', 'c', 'z']|['z']|Index 2 is the third element.
+N What is the output of: a = [5, 6, 7]; del a[0]; print(a)|[6, 7]|[5, 6]|[5, 7]|[0, 6, 7]|The first element is deleted.
+N What happens with: a = [1, 2]; a.remove(9)|a ValueError is raised|nothing happens|9 is added|the list is emptied|9 is not in the list.
+N What is the output of: a = [1, 2]; a.append([3, 4]); print(len(a))|3|4|2|1|The new list is one element.
+N You need the old list and a sorted copy. What do you use?|sorted(a)|a.sort()|a.reverse()|sort(a, a)|sorted returns a new list.
+A Beschreib, wie du eine Serverliste änderst: hinzufügen, ersetzen, löschen, sortieren.|I have a list with the names of our servers: "web1", "db1" and "mail1". Now some things change. We have a new server, "web2". I use the method append, and it is added at the end of the list. The mail server gets a new name. It has index two, so I write: servers, square brackets, two, equals "mail2". The old value is replaced. We don't need "db1" anymore. I can use remove with the name. If the name isn't in the list, Python raises a ValueError. If I know the index, I can use del or pop. Pop also gives me the element back. At the end, I want the list in alphabetical order. The method sort changes the list itself. The function sorted makes a new list, and the old one stays the same.
+@zq-py.4~2
+P 4.2 4.29 4.30 4.31 4.32 4.33 4.34 4.35 4.36 4.37 4.38 4.40 4.45 4.48
+N What is the output of: ages = {"Ann": 30}; ages["Ann"] = 31; print(ages)|{'Ann': 31}|{'Ann': 30}|{'Ann': 30, 'Ann': 31}|31|A key exists only once.
+N What is the output? (↵ = new line) d = {"x": 1, "y": 2} ↵ for k in d: ↵ print(k)|x y|1 2|x 1 y 2|0 1|The loop goes through the keys.
+N What is the output of: p = {"pen": 2}; print("pen" in p, 2 in p)|True False|True True|False True|2 pen|"in" checks the keys.
+N Which key is best for a list of employees?|the employee number|the first name|the age|the city|It is unique.
+N You don't know if the key exists. Which code is safe?|d.get("email", "none")|d["email"]|d.email|d("email")|No KeyError, but a default value.
+N Which one is a dictionary?|{"id": 7, "name": "Ann"}|["id", 7]|("id", "name")|"id: 7"|Curly brackets with keys and values.
+A Erkläre ein Dictionary mit Artikelnummern und Preisen: anlegen, nachschlagen, ändern.|A dictionary stores pairs of keys and values. I will show you an example with products. The key is the item number, and the value is the price. I write it with curly brackets: "A100", colon, 25, comma, "A200", colon, 40. If I want to know the price of A200, I write: prices, square brackets, "A200". The answer is 40. I don't have to search through a list, so it is very fast. If a price changes, I assign a new value to the same key. If I use a new key, a new pair is added. What happens if the key doesn't exist? Then I get a KeyError. To avoid that, I use the method get with a default value. Each key can exist only once, so an item number is a good key.
+@zq-py.5~0
+P 5.0 5.2 5.5 5.6 5.33 5.34 5.35 5.41 5.43 5.45 5.49 5.31 8.0 5.27
+N Which line starts a function correctly?|def check_disk():|function check_disk()|def check disk:|check_disk def():|def, a name, parentheses and a colon.
+N What is the output? (↵ = new line) def hi(): print("Hi")|nothing|Hi|None|def|The function is defined but never called.
+N How do you call the function hi?|hi()|hi|call hi|def hi|The parentheses start it.
+N What is the output? (↵ = new line) def hi(): print("Hi") ↵ hi() ↵ hi()|Hi Hi|Hi|Hi hi()|nothing|It is called twice.
+N Which name is good for a function?|send_report|report2x|function1|abc|A verb says what it does.
+N You call a function in line 1 and define it in line 5. What happens?|a NameError is raised|it works normally|it runs twice|line 1 is ignored|Python does not know the name yet.
+A Erkläre, wie man eine Funktion definiert und aufruft.|A function is a block of code with a name. I define it with the keyword def. For example: def, say_hello, two parentheses and a colon. The next lines are indented, and they belong to the function. Here, there is only one line: print "Hello". If I run the script now, nothing happens. I have only defined the function, and that is like writing a recipe. To run it, I have to call it. I write the name with the parentheses: say_hello. Now "Hello" appears on the screen. I can call it as often as I want. The definition must come before the call. Otherwise, I get a NameError. A good name starts with a verb, such as "send_report", because a function does something.
+@zq-py.5~1
+P 5.3 5.4 5.8 5.9 5.10 5.11 5.12 5.13 5.14 5.16 5.25 5.47 5.48 5.24
+N def order(item, count=1): What is count=1?|a default value|a comparison|an error|a return value|It is used if you give no count.
+N def order(item, count=1): Which call is wrong?|order()|order("tea")|order("tea", 3)|order(item="tea", count=2)|The item is missing.
+N What is the output? (↵ = new line) def area(w, h): ↵ return w * h ↵ print(area(3, 5))|15|8|35|3 5|w is 3, and h is 5.
+N What is the output? (↵ = new line) def full(first, last): ↵ return last + first ↵ print(full("a", "b"))|ba|ab|first last|a b|"last" comes first in the result.
+N In print(area(3, 5)), what are 3 and 5?|arguments|parameters|keywords|modules|They are the real values in the call.
+N What is the advantage of order(item="tea", count=2)?|You can see what each value means.|It is shorter.|It runs only once for each program.|The function needs no name.|These are keyword arguments.
+A Erkläre parameter, argument und default value anhand der Funktion order(item, count=1).|Let's look at this function. Its name is "order", and it has two parameters: "item" and "count". Parameters are the names in the definition. They are like empty boxes. When I call the function, I put values into the boxes. These values are called arguments. For example, order "tea", three. Now "item" is "tea", and "count" is three. The second parameter has a default value: count equals one. That means I don't have to give this argument. If I write only order "tea", Python uses one. But "item" has no default value. If I call the function without any argument, I get a TypeError. I can also write the names in the call: item equals "tea", count equals two. Then everybody can see what the values mean.
+@zq-py.5~2
+P 5.1 5.2 5.7 5.18 5.19 5.20 5.22 5.23 5.34 5.36 5.42 5.44 5.46 5.21
+N What is the output? (↵ = new line) def f(): print("A"); return "B" ↵ x = f()|A|B|A B|nothing|"B" is stored in x but not shown.
+N What is the output? (↵ = new line) def f(): print("A") ↵ x = f() ↵ print(x)|A None|A|A A|None|Without return, the result is None.
+N What is the output? (↵ = new line) def f(): return 1; print("X") ↵ print(f())|1|X 1|1 X|X|After return, the function is over.
+N You want to use the result in another calculation. What does the function need?|return|print|input|a comment|print only shows it.
+N What is the output? (↵ = new line) def add(a, b): ↵ return a + b ↵ print(add(1, 2) * 10)|30|3|12|102|(1 + 2) × 10
+N print is like showing a photo. What is return like?|giving the photo to somebody|throwing the photo away|taking no photo|hanging up an empty frame|The other person can work with it.
+A Erkläre den Unterschied zwischen print und return an zwei Funktionen.|Many beginners mix up print and return, so let me explain it. I have two functions, and both add two numbers. The first one uses print. When I call it with two and three, I can see five on the screen. That looks fine. But I can't use the five for anything else. If I save the result in a variable, the variable contains None. The second function uses return. When I call it, I see nothing on the screen, but the function gives the five back to me. I can save it, multiply it by ten or print it later. So print is for people, and return is for the program. And one more thing: return ends the function. Any lines after it don't run. My rule is: calculate and return in the function, and print outside of it.
+@zq-py.6~0
+P 6.4 6.5 6.7 6.9 6.12 6.13 6.14 6.15 6.16 6.22 6.23 6.26 6.44 6.8
+N What is the output of: s = "cat"; s.replace("c", "b"); print(s)|cat|bat|cb|None|The method returns a new string. s stays the same.
+N What is the output of: n = 3; print(f"{n} files")|3 files|{n} files|n files|f3 files|The f-string inserts the value.
+N What is the output of: n = 3; print("{n} files")|{n} files|3 files|n files|an error|The f before the string is missing.
+N The user types "  Ann " with spaces. How do you clean it?|name.strip()|name.split()|name.clean()|name.upper()|strip removes spaces at both ends.
+N What is the output of: print("report.txt".endswith(".txt"))|True|False|.txt|report|It checks the end of the string.
+N What is the output of: print("a b c".split())|['a', 'b', 'c']|abc|['a b c']|a, b, c|Without an argument, it splits at spaces.
+A Erkläre drei String-Methoden und einen f-String mit Beispielen.|Strings are texts, and Python has many useful methods for them. The first one is strip. It removes spaces at the beginning and at the end. That is good when a user types a name with an extra space. The second one is upper. It returns the text in capital letters. The third one is replace. For example, I can replace every comma with a semicolon. One thing is important: these methods don't change the old string. They return a new one, so I have to save it in a variable. I also like f-strings. I write an f before the quotation marks, and inside the text, I put a variable in curly brackets. For example: "Hello, {name}, you have {count} new messages." Python inserts the values, and I don't need any plus signs.
+@zq-py.6~1
+P 6.0 6.1 6.2 6.27 6.29 6.30 6.31 6.32 6.33 6.34 6.37 6.38 6.43 6.47
+N The user types 5 and 6. a = input(), b = input(), print(a + b). What is the output?|56|11|5 6|30|Two strings are joined.
+N How do you ask for a price such as 3.50?|float(input("Price: "))|int(input("Price: "))|input(float)|print("Price: ")|A price has decimals.
+N The user types "yes ", "YES" or "yes". What helps you to compare?|answer.strip().lower()|answer.title()|int(answer)|len(answer)|All three become "yes".
+N What is the output of: print("a", "b", "c", sep="")|abc|a b c|a, b, c|"abc"|No separator.
+N What does the text in input("Name: ") do?|It tells the user what to type.|It is the answer.|It checks the name.|It saves the name in a file.|It is called the prompt.
+N The program waits, and nothing happens. The last line was name = input(). Why?|It is waiting for the user.|It has crashed.|It is in an infinite loop.|The file is missing.|A prompt text would help.
+A Beschreib ein Programm, das zwei Zahlen einliest und die Summe ausgibt, und nenne einen typischen Fehler.|My program adds two numbers. First, it asks: "First number?" I use the function input for this. The text in the parentheses is the prompt, so the user knows what to do. The program waits until the user presses Enter. Then it asks for the second number. Now comes the typical mistake. If I just add the two values, five and six give 56 and not 11. Why? Because input always returns a string, and plus joins two strings. So I have to convert the values with int. If I need decimals, for example for prices, I use float. At the end, I show the result with print and an f-string: "The sum is 11." If the user types a word, int raises a ValueError. I could catch it with try and except.
+@zq-py.6~2
+P 6.39 6.40 6.41 6.42 6.45 6.49 7.19 6.13 6.12 3.42 6.48 6.27 7.5 8.36
+N You want to add a line to a log file and keep the old lines. Which mode?|"a"|"w"|"r"|"x"|"a" means append.
+N You open an important file with mode "w". What happens to its content?|It is deleted.|It is copied.|It is printed.|Nothing happens.|"w" starts with an empty file.
+N Which code reads a file line by line?|for line in f:|for f in line:|while f = line:|if line in f:|The loop goes through the lines.
+N Every line you read ends with \n. How do you remove it?|line.strip()|line.end()|line + ""|len(line)|\n is the new-line character.
+N f.write("one"), f.write("two"): What is in the file?|onetwo|one two|two|one, then two on a new line|write adds no line break.
+N Umlauts look strange in the output. What do you add to open()?|encoding="utf-8"|language="German"|mode="ä"|font="Arial"|The encoding tells Python how to read the letters.
+A Erkläre, wie dein Skript eine Textdatei liest und eine Zeile in eine Logdatei schreibt.|My script works with two text files. First, it reads a file with user names. I write: with open "users.txt" as f. The with statement is useful, because it closes the file automatically, even if there is an error. Then I use a for loop: for line in f. Each round gives me one line. At the end of the line, there is a line break, so I remove it with strip. After that, the script writes into a log file. I open it with the mode "a", for append. The new line is added at the end, and the old lines stay. If I used "w", the old content would be deleted. The method write doesn't add a line break, so I put a backslash n at the end. I also set the encoding to UTF-8 because of the umlauts.
+@zq-py.7~0
+P 7.0 7.1 7.2 7.15 7.16 7.17 7.18 7.20 7.22 7.23 3.31 7.33 7.45 7.46
+N print("Hello" with the last parenthesis missing: What is this?|a syntax error|a logic error|a ValueError|no error|The program does not even start.
+N The program calculates the average as (a + b) / 3. What is this?|a logic error|a syntax error|a TypeError|an ImportError|It runs, but the result is wrong.
+N The file "data.txt" was deleted, and open("data.txt") fails. What is this?|an exception at runtime|a syntax error|a logic error|a comment|The code is correct, but the file is missing.
+N Which error is the hardest to find?|a logic error|a syntax error|an IndentationError|a missing colon|Python gives no message.
+N Which error can you find by running the program with simple test values?|a logic error|a broken monitor|a slow network|a missing comment|You compare the result with your own calculation.
+N Your editor marks a line in red before you run the program. Which error is it probably?|a syntax error|a logic error|a ZeroDivisionError|a KeyError|The editor checks the grammar of the code.
+A Erkläre Syntaxfehler, Ausnahmen und logische Fehler mit je einem Beispiel.|There are three kinds of errors. The first kind is the syntax error. I have broken a rule of the language. For example, I have forgotten a colon after an if statement. The program doesn't start at all, and Python shows me the line. The second kind is the exception. The code is correct, but something goes wrong while the program is running. For example, a file is missing, or I divide by zero. Then the program stops with an error message, unless I handle it. The third kind is the logic error. The program runs without any message, but the result is wrong. For example, I calculate the average of two numbers and divide by three. This is the most dangerous kind, because nobody tells me. I can only find it by testing.
+@zq-py.7~1
+P 7.15 7.16 7.18 7.19 7.21 7.24 7.25 7.27 7.33 7.34 7.44 7.0 4.30 5.23
+N Where in a traceback do you find the type of the error?|in the last line|in the first line|in the middle|in another file|For example, "ValueError: invalid literal".
+N The traceback says: File "shop.py", line 12. What do you do first?|look at line 12 in shop.py|delete shop.py|run the program again|look at line 1|The problem appears there.
+N NameError: name 'pirce' is not defined. What is wrong?|a typo in the variable name|a missing file|a division by zero in line 1|a wrong password|It should be "price".
+N TypeError: can only concatenate str (not "int") to str. What have you done?|added a number to a text|divided by zero|used a missing key|opened a missing file|Use str() or an f-string.
+N IndexError: list index out of range. The list has 3 elements. Which index is too high?|3|2|0|1|Valid are 0, 1 and 2.
+N Python shows a SyntaxError in line 8, but line 8 looks fine. Where do you look, too?|at line 7|at the last line|in the manual of the printer|at line 80|For example, a parenthesis was not closed.
+A Lies laut einen Traceback: File "shop.py", line 12, NameError: name 'pirce' is not defined.|My program has crashed, and Python shows me a traceback. It looks scary, but it is very helpful. I start at the bottom. The last line says: NameError, name "pirce" is not defined. So the type of the error is NameError. Python doesn't know this name. One line above, I can see the file and the line number: shop.py, line 12. It also shows me the code of this line. Now I open the file and go to line 12. I can see the problem at once. I have written "pirce" and not "price". It is a typo. I correct it, save the file and run the program again. If the traceback is long, the upper lines show me which function called which other function. If I don't understand the message, I search for it on the internet.
+@zq-py.7~2
+P 7.3 7.4 7.5 7.6 7.7 7.8 7.11 7.13 7.24 7.26 7.28 7.29 7.37 7.47
+N What is the output? (↵ = new line) try: ↵ print("A") ↵ print(1 / 0) ↵ print("B") ↵ except ZeroDivisionError: ↵ print("C")|A C|A B C|C|A B|After the error, the rest of the try block is skipped.
+N What is the output? (↵ = new line) try: ↵ n = int("x") ↵ except ValueError: ↵ print("bad") ↵ finally: ↵ print("end")|bad end|bad|end|x end|finally always runs.
+N You close a network connection in any case. Where do you put this line?|in finally|in except|in else|in a comment|It runs with or without an error.
+N Which message helps the user most?|Please enter a whole number.|Error 0x0F.|Something is wrong somewhere.|ValueError!|It says what to do.
+N What belongs in the try block?|only the lines that can fail|the whole program|only comments|the import of all modules|Then you know what caused the error.
+N The code except: pass hides a problem. Why is this bad?|You never learn about the error.|It is too long.|It prints too much on the screen.|It stops the program.|At least write a log entry.
+A Erkläre try, except und finally an einem Programm, das eine Datei liest.|My program reads a settings file. But what happens if the file is missing? Without error handling, the program crashes. So I use a try block. I put only the lines in it that can fail, here the line with open. Then comes except FileNotFoundError. If the file is missing, this block runs. It prints a helpful message: "I can't find the settings file. I will use the standard settings." Then the program goes on. At the end, there is a finally block. It always runs, with or without an error. It is good for cleaning up, for example for closing a connection. I always name the exact exception. If I write only "except", I catch every error, and I might hide a real problem. That makes it hard to find mistakes later.
+@zq-py.8~0
+P 8.2 8.3 8.4 8.6 8.9 8.10 8.11 8.12 8.13 8.14 8.15 8.21 8.34 8.42
+N Which code rolls a die? import random …|print(random.randint(1, 6))|print(randint(1, 6))|print(random(6))|print(random.die())|The module name comes first.
+N You wrote from math import sqrt. How do you call it?|sqrt(9)|math.sqrt(9)|import sqrt(9)|sqrt.math(9)|The name sqrt is available directly.
+N NameError: name 'math' is not defined. What did you forget?|import math|print(math)|def math|pip install math|The module must be imported first.
+N Where do the import lines usually go?|at the top of the file|at the end of the file|inside a comment|in every second line|Then everybody sees what the script needs.
+N You name your own script random.py and write import random. What is the problem?|Python imports your own file.|Python has two dice.|The name is too long.|There is no problem at all.|Do not use names of standard modules.
+N What is the output of: import math; print(math.sqrt(25) + 1)|6.0|6|26|5.1|sqrt returns a float.
+A Erkläre, wie du das Modul random importierst und einen Würfel programmierst.|I want to write a small program that rolls a die. Python has a module for random numbers. It is called random. At the top of my script, I write "import random". Now I can use the functions of this module. The function I need is randint. I write the name of the module, a dot and the name of the function: random dot randint. In the parentheses, there are two numbers, one and six. The function returns a whole number from one to six. I print it, and that's my die. If I only need this one function, I can also write "from random import randint". Then I don't need the module name in front. One warning: don't call your own file random.py. Then Python would import your file and not the real module.
+@zq-py.8~1
+P 8.0 8.1 8.13 8.15 8.16 8.17 8.19 8.22 8.25 8.33 8.39 8.40 8.45 8.46
+N Your file tools.py contains three functions. What is it for another script?|a module|a package manager|a virtual environment|an interpreter|You can write import tools.
+N A folder contains tools.py, mail.py and __init__.py. What is it?|a package|a string|a function|a traceback|It is a folder of modules.
+N Which one do you have to install first?|requests|math|random|datetime|It is not part of the standard library.
+N What do people mean with "batteries included"?|Python comes with many modules.|Python needs a power supply.|Python runs only on laptops.|Python costs extra.|The standard library is large.
+N You need the current date. What do you do first?|look in the standard library|write a calendar from zero|install ten packages|ask the user|There is the module datetime.
+N A module is like a book. What is a package like?|a shelf of books|a single page|a bookmark|a pen|Several modules belong together.
+A Erkläre den Unterschied zwischen Modul, Paket und Standardbibliothek mit einem Vergleich.|Let me explain these three words with a picture. A module is like a book. It is one Python file with useful functions. For example, my file tools.py is a module, and I can import it in other scripts. A package is like a shelf with several books. It is a folder that contains modules about the same topic. The standard library is like a small public library in my house. It comes with Python, and I can use it at once. There are modules for dates, random numbers, files and much more. If I can't find what I need there, I go to a big online shop. In Python, this shop is called PyPI. There, I can find third-party packages from other people. I have to install them first with a tool called pip.
+@zq-py.8~2
+P 8.23 8.24 8.25 8.26 8.27 8.28 8.29 8.30 8.40 8.41 8.44 8.48 8.49 7.21
+N Which order is right?|create the environment, activate it, install|install, create the environment, activate it|activate it, install, create it|install, activate it, delete it|Then the package lands in the right place.
+N ModuleNotFoundError: No module named 'requests', but you installed it yesterday. What is a likely reason?|The virtual environment is not active.|The internet is too slow.|The package is asleep.|The script is too short for the package.|It was installed in another environment.
+N Your colleague gets your project. Which file helps her to install the same packages?|requirements.txt|readme.jpg|shop.py|log.txt|She runs pip install -r with it.
+N What does requests==2.32.0 in the file mean?|exactly this version|this version or any other|at least two packages|a comparison in the script|Two equals signs fix the version.
+N Should the folder of the virtual environment go into Git?|No, only the requirements file.|Yes, always.|Yes, but only on Fridays.|No, Git deletes it by itself.|Everybody can create it again.
+N What is a danger with pip install and a typo in the name?|You may install a harmful package.|The keyboard may stop working soon.|Python is deleted.|Nothing can happen.|This trick is called typosquatting.
+A Erkläre einem Kollegen, wie er mit einer virtuellen Umgebung und pip ein Projekt einrichtet.|Welcome to the project! Let me show you how to set it up. First, go to the project folder and create a virtual environment. The command is: python, minus m, venv, and then a name, for example "env". This makes a separate place for our packages. Your other projects don't change. Second, activate the environment. You can see its name at the start of the line in the terminal. Third, install the packages. We have a file called requirements.txt. It contains all the names and versions. You run "pip install -r requirements.txt", and pip downloads everything from PyPI. If you need a new package, tell the team and add it to the file. Please don't put the env folder into Git. And always check the spelling of a package before you install it.
