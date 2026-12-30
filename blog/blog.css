@@ -49,11 +49,6 @@
 .bown[hidden]{display:none}.bown b{font:500 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}.bown small{color:var(--muted);font-size:14px;flex-basis:100%}
 @media print{.bown{display:none}}
 
-/* Bild zum Beitrag: so groß wie das Hauptbild der Startseite (560 px, auf dem Handy fast die ganze Breite), gezeichnet von blog/bild.js in den Farben des Gateways */
-.bpic{margin:0 0 26px;width:min(560px,100%)}
-.bpic svg{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px color-mix(in srgb,var(--accent) 18%,transparent);background:var(--surface)}
-@media(max-width:860px){.bpic{width:min(92vw,100%)}}
-@media print{.bpic{width:9cm}.bpic svg{box-shadow:none}}
 /* Beitrag selbst erstellen */
 .bgs{margin:0 0 26px;padding:16px 18px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--surface2),var(--surface) 60%)}
 .bgs h2.sec{margin-top:0}
@@ -114,3 +109,19 @@ button.btn{cursor:pointer;font-family:inherit}
 @media(max-width:480px){.bw-a{grid-template-columns:1fr;padding:14px}.bw-p{width:min(150px,50%)}.bw-i{left:16px;right:16px}.bw-i span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.bw-a{transition:none}}
 @media print{.bw{display:none}.bl[hidden]{display:grid}}
+
+/* Punkte sammeln: anklickbare Fragen unter einem Beitrag und Punktestand auf der Übersicht (blog/punkte.js) */
+.bq-bar,.bq-sum{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0 0 6px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;background:var(--surface);font:500 14px/1.5 var(--mono);color:var(--muted)}
+.bq-bar b,.bq-sum b{color:var(--accent);font-weight:700}.bq-sum{margin:0 0 18px}.bq-sum>b:first-child{text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.bq .op{display:grid;gap:8px;max-width:72ch}
+.bq-o{display:flex;align-items:baseline;gap:6px;width:100%;min-height:46px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:500 17px/1.4 var(--body);text-align:left;cursor:pointer}
+.bq-o:hover:not(:disabled),.bq-o:focus-visible{border-color:var(--accent);background:var(--surface2)}
+.bq-o:disabled{cursor:default;opacity:.62}
+.bq-o.ok{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface))}.bq-o.ok::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700}
+.bq-o.no{opacity:1;border-color:#FF7A7A;background:color-mix(in srgb,#FF7A7A 14%,var(--surface))}.bq-o.no::after{content:"✗";margin-left:auto;color:#FF7A7A;font-weight:700}
+.bq-fb{margin:10px 0 0;max-width:72ch;padding:9px 14px;border-left:3px solid var(--ok);border-radius:0 10px 10px 0;background:var(--surface)}.bq-fb.no{border-left-color:#FF7A7A}
+.bq-fb[hidden],.bq-end[hidden]{display:none}.bq-fb.ok>b{color:var(--ok)}.bq-fb.no>b{color:#FF7A7A}
+.bq-end{margin:8px 0 0;padding:16px 18px;border:1px solid var(--accent);border-radius:14px;background:linear-gradient(135deg,var(--surface2),var(--surface) 60%)}
+.bq-end>p:first-child{margin:0 0 6px;font:700 22px/1.25 var(--display)}.bq-end>p:first-child b{color:var(--accent)}
+.bm .bq-m{color:var(--accent)}.bm .bq-m.ok{color:var(--ok)}
+@media print{.bq-bar,.bq-sum,.bq-end,.bq-m{display:none}.bq-o{border:0;padding:0;min-height:0;background:none;color:#000}}

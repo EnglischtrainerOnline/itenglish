@@ -9,7 +9,7 @@ Three scheduled tasks in Kip's Claude account start a fresh Claude session every
 3. Read `tools/blog/RULES.md` and follow it. The brief has the same meaning as a brief from the Blog-Studio: `category`, `lf`, `topic`, `level`, `lang`, `length`, `extras`, `notes`. Differences for automatic entries:
    - `notes` names the Gateway's own material for this topic. Read it first; it is vetted. Use web research where RULES.md asks for it (always for `recherche`).
    - `recent_titles` are the newest entries. Choose a different angle and a different kind of opening than they have: a support call, a short dialogue, a mistake and its fix, a comparison, a mini case from a company, a question a customer asks. Do not start every entry the same way.
-   - Add `"icons"`: 3 to 6 names from `icons_available` that fit the topic, the most typical one first. They appear in the entry's picture (the first one large in the middle). The picture is drawn automatically; never add an image to `html`.
+   - Add `"icons"`: 3 to 6 names from `icons_available` that fit the topic, the most typical one first. They appear in the picture shown for the entry in the wheel on the blog overview (the first one large in the middle). The entry page itself has no picture; never add an image to `html`.
    - Do not write `.blog-summary.md`.
 4. Write exactly one new file `blog/posts/<name>.json` and check it: `python3 tools/blog_pages.py check blog/posts/<name>.json`.
 5. Read your entry once more as a student at the given level would: every technical statement correct, every German word correct, quiz answers unambiguous, no sentence that only announces the next one. Repair what you find.

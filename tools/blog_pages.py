@@ -2,7 +2,8 @@
 """Blog des Gateways: blog/ (Übersicht), blog/<name>/ (ein Beitrag), blog/studio/ (Werkzeug des Trainers).
 Quelle ist eine Datei pro Beitrag: blog/posts/<name>.json. Die fertigen Seiten nie von Hand ändern.
 Wird von tools/build_topics.py aufgerufen. Format und Regeln eines Beitrags: tools/blog/RULES.md.
-Jeder Beitrag bekommt ein Bild im Stil des Gateway-Hauptbilds, gezeichnet von blog/bild.js (läuft hier über node, im Browser für selbst erstellte Beiträge).
+Beitragsseiten haben KEIN Bild (Wunsch von Kip, 30.12.2026): weder die geschriebenen Beiträge noch die selbst erstellten. blog/bild.js zeichnet nur noch das Bild im Beitragsrad der Übersicht (im Browser); dafür bleibt das Feld "icons".
+Unter jedem Beitrag mit Fragen sammeln Lernende Punkte (blog/punkte.js, 10 je richtiger Antwort, zählt für die Rangliste).
 blog/neu/ = Beitrag selbst erstellen (blog/gen/gen.js, ohne KI); die Listen für seine Auswahlfelder schreibt diese Datei nach blog/gen/index.json.
 Automatische Beiträge (dreimal täglich): tools/blog/AUTO.md und tools/blog/auto.py.
 
@@ -32,12 +33,6 @@ def icons():
     """Namen der Symbole, die blog/bild.js zeichnen kann"""
     if not _I: _I.extend(x for x in re.findall(r"^([a-z]+):\"M", (ROOT/"blog/bild.js").read_text(encoding="utf-8"), re.M) if x not in ("braces", "prompt", "carets", "tag", "dots", "equals", "hash"))
     return _I
-def pictures(items):
-    """items: [{slug, text, cat, icons, seed, alt}] -> {slug: SVG}"""
-    js = "const B=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const o={};for(const x of JSON.parse(s))o[x.slug]=B.svg(x);process.stdout.write(JSON.stringify(o))})"
-    r = subprocess.run(["node", "-e", js, str(ROOT/"blog/bild.js")], input=json.dumps(items), capture_output=True, text=True)
-    if r.returncode: sys.exit("Blog: blog/bild.js could not draw the pictures (node is needed): "+r.stderr.strip()[-400:])
-    return json.loads(r.stdout)
 
 def good_link(u, extern=None):
     """Innerhalb des Gateways: Adresse ab dem Hauptordner (gateway/#grammar, thema/lf3/…/). Andere Websites: https://…"""
@@ -151,10 +146,10 @@ def posts():
     return out
 
 def card(s, d, cls="bp", pic=False):
-    """pic: Angaben für das Bild im Beitragsrad der Übersicht (blog/blog.js zeichnet es mit blog/bild.js, gleiches Bild wie im Beitrag)"""
+    """pic: Angaben für das Bild im Beitragsrad der Übersicht (blog/blog.js zeichnet es mit blog/bild.js, die Beitragsseiten selbst haben kein Bild)"""
     day = datetime.date.fromisoformat(d["date"])
     px = f' data-seed="{e(s)}" data-pt="{e(d["title"]+" "+" ".join(d.get("tags") or []))}" data-pi="{e(" ".join(d.get("icons") or []))}"' if pic else ""
-    return (f'<li class="{cls}" data-cat="{d["category"]}"{px}><a href="blog/{s}/"><span class="bm"><time datetime="{d["date"]}">{datum(day)}</time><b>{e(CATS[d["category"]])}</b>'
+    return (f'<li class="{cls}" data-cat="{d["category"]}"{px}'+(f' data-q="{len(d["quiz"])}"' if d.get("quiz") else "")+f'><a href="blog/{s}/"><span class="bm"><time datetime="{d["date"]}">{datum(day)}</time><b>{e(CATS[d["category"]])}</b>'
             + (f'<i>{e(d["lf"])}</i>' if d.get("lf") else "") + f'<i>{d["level"]}</i><i>{d["minutes"]} Min.</i></span><strong lang="{d["lang"]}">{e(d["title"])}</strong><span class="bt">{e(d["teaser"])}</span></a></li>')
 
 def build(c):
@@ -174,7 +169,6 @@ def build(c):
         s = s.replace('<meta property="og:type"', head, 1).replace('<header class="page"', cur, 1)
         return s.replace('<script src="lesson-themes.js">', js+'<script src="lesson-themes.js">', 1) if js else s
     pages = {}
-    PIC = pictures([dict(slug=s, text=d["title"]+" "+" ".join(d.get("tags") or []), cat=d["category"], icons=d.get("icons") or [], seed=s, alt=f"Bild zum Beitrag „{d['title']}“: Kapuzenfigur mit Laptop, umgeben von Symbolen zum Thema") for s, d in live])
     # ---------- ein Beitrag ----------
     for i, (s, d) in enumerate(live):
         u = f"blog/{s}/"; day = datetime.date.fromisoformat(d["date"]); cat = CATS[d["category"]]
@@ -182,9 +176,9 @@ def build(c):
         meta = f'<p class="bmeta"><time datetime="{d["date"]}">{datum(day)}</time><a href="blog/#{d["category"]}">{e(cat)}</a>'
         if d.get("lf"): meta += f'<a href="{c["lfurl"].get(d["lf"], "gateway/#pool")}">{e(d["lf"])}: {e(c["lfs"][d["lf"]])}</a>'
         meta += f'<span>Niveau {d["level"]}</span><span>{d["minutes"]} Min. Lesezeit</span>'+(f'<span>Text auf Englisch</span>' if d["lang"] == "en" else "")+'</p>\n'
-        b = f'<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/#{s}">Revise this entry</a><a class="btn" href="blog/studio/">+ New blog entry</a></p>\n'+meta+f'<figure class="bpic">{PIC[s]}</figure>\n<article class="post" lang="{d["lang"]}">{text}</article>\n'
+        b = f'<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/#{s}">Revise this entry</a><a class="btn" href="blog/studio/">+ New blog entry</a></p>\n'+meta+f'<article class="post" lang="{d["lang"]}">{text}</article>\n'
         if d.get("vocab"): b += sec("Wortschatz aus diesem Beitrag", c["voc"](d["vocab"]))
-        if d.get("quiz"): b += sec("Hast du es verstanden?", c["quiz"]([(q["q"], q["o"], q["a"], q.get("e", "")) for q in d["quiz"]]), "Überlege zuerst und öffne dann die Lösung.")
+        if d.get("quiz"): b += sec("Hast du es verstanden?", f'<div class="bq" data-id="{s}">'+c["quiz"]([(q["q"], q["o"], q["a"], q.get("e", "")) for q in d["quiz"]])+'</div>', "Tippe auf die richtige Antwort. Für jede richtige Antwort beim ersten Versuch gibt es 10 Punkte.")   # anklickbar mit Punkten: blog/punkte.js
         if d.get("talk"): b += sec("Zum Sprechen im Kurs", '<ol class="talk" lang="en">'+"".join(f"<li>{e(t)}</li>" for t in d["talk"])+'</ol>', "Fragen für das Gespräch mit einer Partnerin, einem Partner oder in der Gruppe.")
         if d.get("links"): b += sec("Weiter im Gateway", '<div class="mat">'+"".join(f'<a class="btn" href="{e(l["u"])}">{e(l["t"])}</a>' for l in d["links"])+'</div>')
         if d.get("sources"): b += sec("Quellen und mehr zum Thema", '<ul class="src">'+"".join(f'<li><a href="{e(l["u"])}" target="_blank" rel="noopener" lang="en">{e(l["t"])}</a></li>' for l in d["sources"])+'</ul>')
@@ -196,10 +190,10 @@ def build(c):
         b += f'<section><div class="mat">{nav}<a class="btn key" href="blog/">Alle Beiträge</a></div><p class="hint" style="margin-top:14px">Lerninhalte: CC BY-NC 4.0, Englischtrainer Online. Fehler gefunden oder eine Idee für einen Beitrag? Schreib an englischtraineronline@startmail.com.</p></section>\n'
         cr = [HOME, BLOG]
         ld = {"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": d["title"], "description": d["teaser"], "url": SITE+u, "datePublished": d["date"], "dateModified": d.get("updated") or d["date"], "inLanguage": d["lang"], "wordCount": len(plain.split()), "articleSection": cat, "keywords": d.get("tags") or [], "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "author": {"@type": "Organization", "name": "Englischtrainer Online", "url": "https://www.englischtraineronline.com"}, "publisher": {"@type": "Organization", "name": "Englischtrainer Online"}}, c["crumbs_ld"](cr+[(d["title"], u)])]}
-        pages[u+"index.html"] = shell(c["page"](u, d["title"]+" | Blog | IT English", d["teaser"], "gateway", f"BLOG · {cat}", d["title"], e(d["teaser"]), cr, b, ld, d["lang"]), '<script src="blog/blog.js"></script>\n').replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+        pages[u+"index.html"] = shell(c["page"](u, d["title"]+" | Blog | IT English", d["teaser"], "gateway", f"BLOG · {cat}", d["title"], e(d["teaser"]), cr, b, ld, d["lang"]), '<script src="blog/punkte.js"></script>\n<script src="blog/blog.js"></script>\n').replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     # ---------- Übersicht ----------
     used = [k for k in CATS if any(d["category"] == k for _, d in live)]
-    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Bild, Wortschatz, Quiz und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
+    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Wortschatz, Quiz mit Punkten und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
     b = '<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/">+ New blog entry</a><a class="btn" href="blog/studio/#entries">Drafts and all entries</a><small>Only you see this bar, on devices where your voice editor is set up.</small></p>\n'
     if live:
         b += '<h2 class="sec">Bibliothek</h2>\n'
@@ -210,11 +204,11 @@ def build(c):
     b += '<section><h2 class="sec">Worum geht es hier?</h2><p class="hint">Im Blog findest du kurze Texte zu den Lernfeldern, zu Grammatik und Wortschatz, Anleitungen, Recherchen, Lerntipps und Neues aus dem Gateway und aus Virtlantis. Die meisten Beiträge sind auf Englisch, damit du beim Lesen gleich übst. Zu vielen gibt es Wortschatz, Fragen mit Lösung und Links zu passenden Übungen.</p><div class="mat"><a class="btn" href="gateway/#pool">Themenpool</a><a class="btn" href="tech-news/">IT-Nachrichten</a><a class="btn" href="gateway/#lesetrainer">Lesetrainer</a></div></section>\n'
     desc = "Kurze Texte zum Lesen und Lernen: Lernfelder, Grammatik, Wortschatz, Anleitungen, Recherchen und Neues aus dem IT English Learning Gateway."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "Blog des IT English Learning Gateway", "description": desc, "url": SITE+"blog/", "inLanguage": ["de", "en"], "blogPost": [{"@type": "BlogPosting", "headline": d["title"], "url": f"{SITE}blog/{s}/", "datePublished": d["date"]} for s, d in live[:20]]}, c["crumbs_ld"]([HOME, BLOG])]}
-    pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
+    pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/punkte.js"></script>\n<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
     # ---------- Beitrag selbst erstellen ----------
     nb = GEN.replace("<section", '<section id="bgs"', 1)+'<div id="bout" aria-live="polite"></div>\n<section id="bmine"></section>\n<noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>\n<section><h2 class="sec">Gut zu wissen</h2><p class="hint">Diese Beiträge entstehen automatisch aus dem Lernmaterial des Gateways: Fachbegriffe mit Erklärungen, Übungsfragen, Mustersätze. Es schreibt keine KI mit, deshalb sind sie sofort fertig und kosten nichts. Die ausführlichen Beiträge in der <a href="blog/">Blog-Übersicht</a> schreibt der Trainer mit Claude.</p></section>\n'
-    ndesc = "Blogbeitrag selbst erstellen: Lernfeld und Thema, Recherche-Thema, Grammatik oder Gateway-Seite wählen und sofort einen Beitrag mit Bild, Wortschatz und Quiz lesen."
-    pages["blog/neu/index.html"] = shell(c["toolpage"]("blog/neu/", "Blogbeitrag selbst erstellen | IT English Learning Gateway", ndesc, "gateway", "BLOG · Selbst erstellen", "Beitrag erstellen", "Thema wählen und sofort lesen: mit Bild, Wortschatz, Quiz und Gesprächsfragen", [HOME, BLOG], nb, {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Beitrag erstellen", "blog/neu/")])}), '<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
+    ndesc = "Blogbeitrag selbst erstellen: Lernfeld und Thema, Recherche-Thema, Grammatik oder Gateway-Seite wählen und sofort einen Beitrag mit Wortschatz und Quiz lesen."
+    pages["blog/neu/index.html"] = shell(c["toolpage"]("blog/neu/", "Blogbeitrag selbst erstellen | IT English Learning Gateway", ndesc, "gateway", "BLOG · Selbst erstellen", "Beitrag erstellen", "Thema wählen und sofort lesen: mit Wortschatz, Quiz und Gesprächsfragen", [HOME, BLOG], nb, {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Beitrag erstellen", "blog/neu/")])}), '<script src="blog/punkte.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
     # ---------- Studio (nur für den Trainer; ohne seinen GitHub-Schlüssel kann die Seite nichts) ----------
     s = c["toolpage"]("blog/studio/", "Blog-Studio | IT English Learning Gateway", "Werkzeug des Trainers für Blogbeiträge.", "gateway", "BLOG · Studio", "Blog-Studio", "Only for the owner of the Gateway: write, revise and publish blog entries with Claude", [HOME, BLOG], '<div id="studio"><p class="hint">Loading …</p></div><noscript><p>This page needs JavaScript.</p></noscript>', {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Studio", "blog/studio/")])})
     pages["blog/studio/index.html"] = shell(s, '<script src="blog/studio/studio.js"></script>\n').replace('<link rel="stylesheet" href="blog/blog.css">', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="blog/blog.css">\n<link rel="stylesheet" href="blog/studio/studio.css">', 1)
