@@ -13,7 +13,7 @@ function fail(t){B.innerHTML="<p>"+t+'</p><p><a class="btn key" href="lernziele/
 function show(){
   var m=/^#([a-z0-9-]+)\.([a-z0-9]+)~(\d+)$/.exec(location.hash),me=++run;
   if(!m){fail("Öffne eine Karte bei den Lernzielen und tippe auf „Fragen“.");return;}
-  var id=m[1]+"."+m[2],i=+m[3],S={k:"core",e:"extra",h:"history"}[m[2]],P={"":"core",e:"extra",h:"history"};
+  var id=m[1]+"."+m[2],i=+m[3],S=m[1]==="ko"?"":{k:"core",e:"extra",h:"history"}[m[2]],P={"":"core",e:"extra",h:"history"};
   (DATA?Promise.resolve(DATA):get("lernziele/lernziele.json")).then(function(D){
     DATA=D;var g=D.groups.find(function(g){return g.id===m[1];}),d=g&&g.d.find(function(d){return d.id===id;}),c=d&&d.cards[i];
     if(!c)throw 0;
