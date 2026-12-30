@@ -894,3 +894,1012 @@ directory bind failures|Failed logins to a directory.
 IHK authentication scenarios|Login cases as they come up in the IHK exam.
 Fachgespräch protocol comparison|Comparing protocols in the oral exam talk.
 identity security documentation practices|Ways of documenting the security of identities.
+domain login fundamentals|The basics of logging in with an account stored in the domain.
+Windows domain membership|A Windows computer belonging to a domain.
+domain login prerequisites|What is needed to log in to a domain: a joined computer, an account and a reachable domain controller.
+login credential validation|Checking the name and password given at login.
+domain user profiles|The settings and files of a domain user on a computer.
+domain login policies|The rules for logging in to a domain.
+corporate workstation enrollment|Taking a company computer into management.
+domain account provisioning|Creating accounts in the domain.
+domain join procedure|The steps of adding a computer to a domain.
+computer account creation|Creating the account of a computer in the domain.
+domain naming requirements|The rules a domain name must meet.
+domain trust verification|Checking that a trust between domains works.
+domain login testing|Testing the login to a domain.
+domain rejoin troubleshooting|Fixing a broken domain membership by joining again.
+secure channel verification|Checking the protected link between a computer and its domain, for example with Test-ComputerSecureChannel.
+Kerberos login process|The steps of logging in with Kerberos.
+Kerberos ticket exchange|The swapping of tickets between client, KDC and service.
+NTLM fallback authentication|Login with the older NTLM when Kerberos is not possible.
+interactive login sessions|Sessions of users who log in at the screen or by Remote Desktop.
+cached domain credentials|Stored proof of earlier domain logins on a computer.
+offline logon behavior|Logging in with cached credentials when no domain controller can be reached.
+login token generation|Creating the access token with the user's ID and groups at login.
+group membership evaluation|Working out which groups a user belongs to.
+login script execution|Running a script when a user logs in.
+user profile loading|Loading the user's settings at login.
+roaming user profiles|Profiles stored on a server so that they follow the user to any computer.
+folder redirection policies|Policies that move folders such as Documents to a server.
+login drive mappings|Network drives connected at login.
+domain login restrictions|Limits on when and where a user may log in.
+password expiry notifications|Messages that a password will soon run out.
+multi-factor login authentication|Login with two or more proofs, such as password and app code.
+remote administration fundamentals|The basics of managing computers from afar (Fernadministration).
+RDP client configuration|Setting up the Remote Desktop client.
+RDP server enablement|Switching Remote Desktop on at a server.
+Remote Desktop Gateway|A Windows role that carries Remote Desktop over HTTPS from outside into the network.
+remote session permissions|The rights to open a remote session.
+RDP certificate validation|Checking the certificate of a Remote Desktop server.
+RDP connection troubleshooting|Finding out why a Remote Desktop connection fails.
+WinRM service configuration|Setting up Windows Remote Management, the service behind PowerShell remoting.
+PowerShell remoting sessions|Sessions in which PowerShell commands run on another computer.
+Enter-PSSession cmdlet|The PowerShell command that opens an interactive session on another computer.
+Invoke Command execution|Running commands on other computers with Invoke-Command.
+remote management firewall|The firewall rules for remote management, such as ports 5985 and 5986 for WinRM.
+PowerShell endpoint permissions|The rights on the points PowerShell remoting connects to.
+remote command auditing|Recording the commands run from afar.
+SSH protocol basics|The basics of Secure Shell, the encrypted protocol for remote login, on port 22.
+SSH server installation|Installing an SSH server such as OpenSSH.
+SSH client configuration|Setting up the SSH client, for example in ~/.ssh/config.
+public key authentication|Login with a key pair instead of a password.
+SSH authorized keys|The file ~/.ssh/authorized_keys with the public keys allowed to log in.
+SSH key permissions|The file rights SSH demands, such as 600 for the private key.
+SSH agent forwarding|Letting a remote server use the keys of your local SSH agent.
+SSH troubleshooting commands|Commands for finding SSH faults, such as ssh -v.
+remote management security|The security of remote management.
+least-privilege administration|Managing with only the rights a task needs.
+bastion host architecture|A design in which all admin access goes through one hardened server.
+jump server access|Reaching internal servers through an intermediate server.
+VPN remote connections|Connections from outside through an encrypted tunnel.
+administrative session logging|Recording what administrators do in their sessions.
+Linux remote administration|Managing Linux servers from afar, usually over SSH.
+systemctl remote services|Managing services on another host with systemctl -H.
+sudo privilege escalation|Running a command with higher rights through sudo.
+remote package installation|Installing software on a remote server.
+remote service restarts|Restarting services on a remote server.
+remote configuration changes|Changing settings on a remote server.
+Ansible SSH automation|Ansible managing servers over SSH without an agent on them.
+server management dashboards|Screens that show the state of servers.
+domain login diagnostics|Finding the cause of domain login problems.
+login failure events|Entries in the event log for failed logins, such as event 4625 on Windows.
+Kerberos ticket inspection|Looking at the Kerberos tickets, on Windows with klist.
+RDP connection errors|Errors when connecting by Remote Desktop.
+WinRM authentication errors|Login errors with WinRM.
+SSH connection failures|Failed SSH connections.
+IHK remote administration|Remote administration as a topic of the IHK exam.
+Fachgespräch logon explanations|Explaining the login process in the oral exam talk.
+Group Policy fundamentals|The basics of central settings for users and computers in a domain.
+GPO management console|The Windows tool Group Policy Management for creating and linking policies.
+Active Directory policies|Policies stored in and spread through Active Directory.
+domain policy deployment|Rolling out policies in a domain.
+computer configuration settings|The policy settings that apply to computers.
+user configuration settings|The policy settings that apply to users.
+centralized policy administration|Managing policies from one place.
+policy management objectives|The goals of managing policies.
+GPO creation process|The steps of creating a Group Policy object.
+GPO editing procedures|The steps of changing a Group Policy object.
+site-linked policies|Policies tied to an Active Directory site.
+domain-linked policies|Policies tied to the whole domain.
+OU-linked policies|Policies tied to an organizational unit.
+GPO link order|The order of several policies on one container; the one with the lowest number wins.
+GPO enforcement settings|The setting Enforced, which lets a policy win over those below.
+blocked policy inheritance|An organizational unit refusing the policies from above.
+policy precedence rules|The rules on which policy wins: the last one applied.
+local Group Policy|The policy stored on the single computer.
+domain Group Policy|Policy that comes from the domain.
+default domain policy|The policy every new domain has, with the password rules.
+domain controller policy|The default policy for the domain controllers.
+starter GPO templates|Patterns from which new policies are created.
+administrative template files|The files that define the registry-based policy settings.
+ADMX policy definitions|The XML files that describe policy settings.
+central policy store|A folder in SYSVOL where the ADMX files are kept for all admins.
+policy setting categories|The groups of policy settings.
+policy refresh intervals|How often policies are applied again, by default about every 90 minutes.
+security filtering configuration|Setting which groups a policy applies to.
+authenticated users permissions|The rights of the group of all logged-in users, to whom a policy applies by default.
+WMI filtering rules|Rules that apply a policy only to computers with certain properties.
+group-based targeting|Aiming a policy at groups.
+policy scope evaluation|Working out whom a policy reaches.
+GPO delegation settings|The settings on who may manage a policy.
+policy editing rights|The right to change a policy.
+GPO read permissions|The right to read a policy, which a computer or user needs to apply it.
+policy application permissions|The right Apply Group Policy.
+security option settings|The policy settings under Security Options.
+Windows Firewall policies|Firewall rules rolled out by policy.
+Defender security settings|The settings of Microsoft Defender rolled out by policy.
+audit policy configuration|Setting which events are recorded.
+user rights assignment|Setting who may do things such as log on locally or shut down.
+privilege restriction policies|Policies that limit rights.
+software restriction policies|An older Windows feature that limits which programs may run.
+application control policies|Policies such as AppLocker that allow only approved programs.
+login script deployment|Rolling out scripts that run at login.
+startup script execution|Running scripts when the computer starts.
+drive mapping preferences|The Group Policy preference that connects network drives.
+printer deployment preferences|The Group Policy preference that connects printers.
+registry preference items|Group Policy preference entries that set registry values.
+scheduled task preferences|The Group Policy preference that creates scheduled tasks.
+mapped network drives|Network shares shown as drive letters.
+desktop environment policies|Policies for the look and use of the desktop.
+NTFS access permissions|The rights on files and folders of an NTFS drive.
+explicit permission entries|Rights set directly on an object, not inherited.
+effective access calculation|Working out the rights a user really has.
+allow deny precedence|The rule that a deny wins over an allow.
+security principal identification|Finding the user, group or computer a right belongs to.
+file ownership rights|The rights of the owner of a file, who can always change its permissions.
+share permission settings|The rights on a network share: read, change and full control.
+modify access permissions|The NTFS right to read, write and delete.
+full control permissions|The NTFS right to do everything, including changing permissions.
+group permission assignment|Giving rights to groups instead of single users.
+permission delegation planning|Planning who may manage rights.
+resource access reviews|Regular checks of who can reach a resource.
+privileged account controls|Controls on accounts with high rights.
+permission change documentation|Writing down changes to rights.
+gpupdate command usage|Using gpupdate /force to apply policies at once.
+gpresult report analysis|Reading the report of gpresult on applied policies.
+Resultant Set of Policy|The sum of all policy settings that apply to a user and computer (RSoP).
+Group Policy modeling|Simulating which policies would apply in a planned case.
+policy processing errors|Errors in applying policies.
+GPO replication troubleshooting|Finding faults in the copying of policies between domain controllers.
+client event logs|The event logs on the client.
+policy conflict diagnosis|Finding policies that contradict each other.
+slow link detection|Windows noticing a slow connection and skipping some policy parts.
+GPO backup procedures|The steps of backing up policies.
+GPO restore testing|Testing that policies can be restored.
+policy compliance auditing|Checking that policies are kept.
+IHK permissions scenarios|Cases on rights as they come up in the IHK exam.
+Fachgespräch GPO explanation|Explaining Group Policy in the oral exam talk.
+customer policy requirements|What policies the customer needs.
+group policy documentation|The written record of the policies.
+file sharing fundamentals|The basics of offering files to others over the network.
+network file access|Reaching files over the network.
+file server architecture|The build of a file server environment.
+centralized folder management|Managing shared folders in one place.
+departmental shared folders|Shared folders for single departments.
+share naming conventions|The rules for naming shares.
+resource access planning|Planning who gets access to what.
+shared folder documentation|The written record of the shared folders.
+SMB protocol basics|The basics of Server Message Block, the Windows protocol for file and printer sharing, on port 445.
+SMB protocol versions|The versions of SMB; SMB 1 is unsafe and should be switched off, SMB 3 adds encryption.
+Windows file sharing|Sharing files with Windows.
+Samba server configuration|Setting up Samba in the file smb.conf.
+NFS protocol basics|The basics of the Network File System, the file sharing protocol of Unix and Linux.
+NFS export configuration|Setting in /etc/exports which folders are offered to which clients.
+cross-platform file access|Reaching files from different operating systems.
+UNC path syntax|The way a network path is written on Windows: \\server\share\folder.
+network share discovery|Finding the shares in a network.
+shared folder creation|Creating a shared folder.
+Windows sharing wizard|The Windows assistant for sharing a folder.
+Samba share definitions|The sections in smb.conf that describe each share.
+NFS export entries|The lines in /etc/exports, each with a folder, clients and options.
+share access restrictions|Limits on who may use a share.
+share permission configuration|Setting the rights on a share.
+hidden administrative shares|Windows shares that end in $ and are not shown, such as C$ and ADMIN$.
+share availability testing|Testing that a share can be reached.
+share connection troubleshooting|Finding out why a share cannot be connected.
+NTFS permissions fundamentals|The basics of rights on NTFS files and folders.
+NTFS access control|Controlling access with the rights of NTFS.
+read permission settings|The settings for the right to read.
+write permission settings|The settings for the right to write.
+modify permission settings|The settings for the right to read, write and delete.
+folder traversal permission|The right to pass through a folder to reach what lies below.
+permission inheritance settings|The settings for rights passing down from the parent folder.
+explicit access entries|Rights set directly on an object.
+effective permission calculation|Working out the real rights; with share and NTFS rights, the stricter one counts.
+Windows access tokens|Objects created at login that hold the user's ID, groups and privileges.
+security identifier matching|Comparing the SIDs in the token with those in the access list.
+discretionary access lists|Lists on an object that say who is allowed or denied what (DACL).
+deny permission precedence|The rule that explicit deny entries win over allow entries.
+owner rights management|Managing what the owner of a file may do.
+permission inheritance breaking|Switching inheritance off for a folder.
+nested group permissions|Rights that come through groups inside groups.
+group-based authorization|Giving rights through group membership.
+read-write-execute permissions|The three Linux rights r, w and x for owner, group and others.
+chmod permission changes|Changing file rights on Linux with chmod, such as chmod 750.
+chown ownership changes|Changing the owner of a file on Linux with chown.
+chgrp group changes|Changing the group of a file on Linux with chgrp.
+umask default permissions|The mask that takes rights away from new files; 022 gives 644 for files.
+setgid directory inheritance|A folder flag that makes new files take the folder's group.
+sticky bit permissions|A folder flag that lets only the owner delete a file, as on /tmp.
+POSIX ACL configuration|Setting extra rights for single users and groups on Linux.
+getfacl command usage|Using getfacl to show the ACL of a file.
+setfacl command usage|Using setfacl to set an ACL, such as setfacl -m u:anna:rw file.
+Linux Samba permissions|The interplay of Samba share settings and Linux file rights.
+NFS access permissions|The rights with NFS, which rest on user and group IDs.
+root squash settings|The NFS option that treats root on the client as an unprivileged user.
+UID/GID mapping|Matching the user and group numbers of different systems.
+file permission masks|Masks that limit the rights of new files.
+filesystem mount options|The options with which a file system is mounted, such as ro or noexec.
+permission troubleshooting commands|Commands for finding rights problems, such as ls -l, icacls and id.
+shared directory ownership|Who owns a shared folder.
+domain group access|Access given to groups of the domain.
+user account permissions|The rights of a user account.
+service account access|The access of an account used by a service.
+delegated folder administration|The management of a folder passed to others.
+department access models|Models of access by department.
+permission request workflow|The steps of asking for and approving access.
+shared folder monitoring|Watching shared folders.
+file access auditing|Recording who opened which files.
+file change logging|Recording changes to files.
+shadow copy restoration|Getting an earlier version of a file back from Windows shadow copies.
+file server backups|Backups of the file server.
+ransomware protection measures|Measures against malware that encrypts files, such as offline backups and limited write rights.
+share migration planning|Planning the move of shares to a new server.
+file permission preservation|Keeping the rights when files are copied, for example with robocopy /COPYALL.
+share deployment testing|Testing new shares.
+customer handover records|Records of the handover to the customer.
+file access documentation|The written record of who has access to which files.
+shared storage troubleshooting|Finding faults in shared storage.
+IHK file permission tasks|Tasks on file rights as they come up in the IHK exam.
+Fachgespräch permission comparison|Comparing kinds of rights in the oral exam talk.
+customer file-sharing requirements|What the customer needs for sharing files.
+web server fundamentals|The basics of software that answers HTTP requests with web pages.
+reverse proxy fundamentals|The basics of a server that takes requests from clients and passes them on to servers behind it.
+HTTP request processing|How a web server handles an HTTP request.
+HTTPS connection handling|How a server handles encrypted connections.
+reverse proxy architecture|A design with a proxy in front of the application servers.
+web traffic routing|Sending web requests to the right server.
+application delivery requirements|What delivering an application to users demands.
+Apache module configuration|Switching the modules of the Apache web server on and off.
+Apache virtual hosts|Several websites on one Apache server, told apart by name or address.
+Apache document root|The folder from which Apache serves the files of a site.
+Apache directory directives|Apache settings that apply to one folder.
+Apache access logs|The Apache records of every request.
+Apache error logs|The Apache records of errors.
+Apache service management|Starting, stopping and reloading Apache.
+Apache configuration testing|Checking the Apache settings with apachectl configtest.
+Apache rewrite rules|Rules of mod_rewrite that change requested addresses.
+NGINX web server|A fast web server and reverse proxy.
+NGINX server blocks|The NGINX sections that each describe one site, like virtual hosts.
+NGINX location directives|NGINX settings that apply to certain paths.
+NGINX upstream groups|Named groups of backend servers in NGINX.
+NGINX proxy_pass directive|The NGINX setting that passes a request on to a backend.
+NGINX configuration syntax|The way NGINX settings are written: directives with semicolons, blocks in braces.
+NGINX access logging|NGINX recording every request.
+NGINX error logging|NGINX recording errors.
+NGINX configuration testing|Checking the NGINX settings with nginx -t.
+NGINX reload behavior|NGINX taking new settings with reload without dropping connections.
+Microsoft IIS basics|The basics of Internet Information Services, the web server of Windows.
+IIS website configuration|Setting up a website in IIS.
+IIS application pools|Groups of worker processes in IIS that keep applications apart.
+IIS binding settings|The IIS settings of address, port and host name for a site.
+IIS authentication methods|The login methods of IIS, such as anonymous, basic and Windows authentication.
+IIS worker processes|The processes (w3wp.exe) that run the web applications in IIS.
+IIS logging options|The settings for the IIS logs.
+IIS TLS bindings|Tying a certificate to a site in IIS for HTTPS.
+Windows web hosting|Hosting websites on Windows.
+IIS service monitoring|Watching the IIS service.
+forward versus reverse|The difference: a forward proxy acts for the clients, a reverse proxy for the servers.
+reverse proxy use|What a reverse proxy is used for: TLS, load balancing, caching and protection.
+backend application servers|The servers behind the proxy that run the application.
+upstream server selection|Choosing the backend server for a request.
+proxy request headers|The headers a proxy adds or changes in a request.
+X-Forwarded-For header|The header in which a proxy passes on the client's IP address.
+Host header forwarding|Passing the original host name on to the backend.
+client IP preservation|Keeping the client's real address known to the backend.
+proxy connection timeouts|The limits on how long the proxy waits for the backend.
+proxy buffering settings|The settings for the proxy holding answers before sending them on.
+round-robin distribution|Sending requests to the servers in turn.
+least connections balancing|Sending each request to the server with the fewest open connections.
+weighted upstream selection|Sending more requests to servers with a higher weight.
+backend health checks|Regular tests of whether a backend still answers.
+session persistence methods|Ways of sending a user always to the same backend.
+sticky session risks|The dangers of tying users to one backend: uneven load and lost sessions on failure.
+failover routing behavior|Requests going to another server when one fails.
+TLS certificate management|Looking after certificates: issuing, installing and renewing.
+HTTPS certificate renewal|Getting a new certificate before the old one runs out.
+TLS termination options|The choices for where encryption ends: at the proxy or at the backend.
+HTTP-to-HTTPS redirects|Sending visitors from http to https automatically, with status 301.
+HSTS security headers|The header Strict-Transport-Security, which tells browsers to use only HTTPS.
+secure cipher configuration|Allowing only strong encryption methods.
+TLS handshake troubleshooting|Finding faults in setting up the encrypted connection, for example with openssl s_client.
+automated certificate issuance|Getting certificates automatically over the ACME protocol, as with Let's Encrypt and Certbot.
+URL path routing|Sending requests to different backends by their path.
+virtual host matching|Choosing the site by the host name in the request.
+port 80 access|Access over the standard port of HTTP.
+port 443 access|Access over the standard port of HTTPS.
+request rate limiting|Limiting how many requests a client may send per time.
+security header configuration|Setting headers that protect, such as Content-Security-Policy.
+restricted admin endpoints|Admin addresses only certain users or networks may reach.
+directory listing prevention|Keeping the server from showing the list of files in a folder.
+access log monitoring|Watching the access logs.
+DDoS mitigation basics|The basics of fending off attacks that flood a service with requests.
+patch management procedures|The steps of installing updates in a controlled way.
+website deployment checklist|A list of points for putting a website online.
+web application testing|Testing a web application.
+proxy latency measurement|Measuring the delay the proxy adds.
+backend timeout troubleshooting|Finding out why the backend answers too slowly, as with error 504.
+web server documentation|The written record of a web server.
+IHK hosting scenarios|Hosting cases as they come up in the IHK exam.
+Fachgespräch proxy explanation|Explaining a reverse proxy in the oral exam talk.
+customer hosting requirements|What the customer needs for hosting.
+container versus virtual machine|The difference: a container shares the host's kernel and starts in seconds, a virtual machine brings its own operating system.
+OCI container standards|The open standards of the Open Container Initiative for images and runtimes.
+container runtime functions|The tasks of the software that starts and runs containers.
+Linux namespace isolation|Keeping containers apart with kernel namespaces for processes, network and files.
+control group limits|Limits on CPU, memory and I/O that the kernel's cgroups set for containers.
+Docker daemon service|The background service dockerd that builds and runs containers.
+Docker client commands|The commands of the docker program, which talks to the daemon.
+Docker Desktop overview|An overview of Docker's application for Windows and macOS, which runs Linux containers in a small virtual machine.
+Docker image architecture|The build of an image from read-only layers.
+Dockerfile instruction syntax|The way of writing Dockerfile lines: an instruction in capitals followed by its arguments.
+build context management|Keeping the folder sent to the build small, for example with .dockerignore.
+image digest verification|Checking an image by its SHA-256 hash.
+image size optimization|Making images smaller, for example with small base images and multi-stage builds.
+private container registries|Image stores only your own organization can use.
+docker pull command|The command that downloads an image from a registry.
+docker push command|The command that uploads an image to a registry.
+docker image ls|The command that lists the local images.
+docker image inspect|The command that shows the details of an image.
+docker image prune|The command that deletes unused images.
+registry authentication methods|The ways of logging in to a registry, such as docker login with a token.
+image version pinning|Fixing an image to an exact version or digest instead of latest.
+Docker bridge networking|Docker's default network, in which containers on one host reach each other.
+host network mode|The mode in which a container uses the host's network directly.
+overlay network concepts|The ideas of networks that connect containers on several hosts.
+Docker DNS resolution|Containers in a user-defined network finding each other by name.
+network isolation rules|Rules that keep networks apart.
+docker network create|The command that creates a Docker network.
+docker network inspect|The command that shows the details of a Docker network.
+container connectivity testing|Testing whether a container can reach others.
+Docker volume management|Managing the storage areas Docker keeps for containers.
+bind mount configuration|Setting a folder of the host to appear inside a container.
+named volume creation|Creating a volume with a name, with docker volume create.
+volume backup procedures|The steps of backing up volumes.
+volume permission issues|Problems with file rights in volumes, when user IDs in container and host differ.
+read-only mounts|Mounts a container can read but not change.
+temporary container filesystems|File systems in memory that disappear with the container (tmpfs).
+storage driver concepts|The ideas of the driver that stacks image layers, such as overlay2.
+container data recovery|Getting the data of a container back.
+Docker Compose basics|The basics of describing and starting several containers with one YAML file.
+Compose YAML structure|The build of a Compose file, with services, networks and volumes.
+Compose service definitions|The entries under services, one for each container.
+Compose network configuration|Setting up the networks in a Compose file.
+Compose volume configuration|Setting up the volumes in a Compose file.
+Compose environment variables|Values passed to services in Compose, also from a .env file.
+Compose dependency conditions|Settings under depends_on, such as waiting until a service is healthy.
+docker compose up|The command that creates and starts all services of a Compose file.
+docker compose down|The command that stops and removes them.
+Docker security practices|Ways of running Docker safely.
+rootless Docker operation|Running the Docker daemon without root rights.
+non-root container users|Processes in a container running as a normal user, set with USER.
+container capability restrictions|Taking away kernel privileges a container does not need.
+image vulnerability scanning|Checking images for known security holes, for example with Trivy.
+container secret handling|Passing passwords and keys to containers safely, not in the image.
+trusted image sources|Sources of images that can be trusted, such as official images.
+Docker socket risks|The danger of giving a container /var/run/docker.sock, which means root on the host.
+resource exhaustion protection|Protection against one container using up everything.
+container log monitoring|Watching what containers write out, with docker logs.
+CPU and memory limits|Upper limits for a container, set with --cpus and --memory.
+container restart diagnosis|Finding out why a container keeps restarting.
+Docker event monitoring|Watching what happens in Docker, with docker events.
+container performance metrics|The measured values of containers, shown by docker stats.
+failed container troubleshooting|Finding out why a container failed.
+application startup errors|Errors when an application starts.
+container deployment testing|Testing the rollout of containers.
+automated Docker updates|Updating images and containers automatically.
+Docker administration documentation|The written record of a Docker setup.
+container deployment pipelines|Pipelines that roll out containers.
+CI/CD image builds|Building images in the pipeline.
+container release rollback|Going back to the previous image.
+Docker maintenance procedures|The regular upkeep of Docker, such as cleaning up with docker system prune.
+container orchestration introduction|A first look at tools that run containers on many hosts.
+Kubernetes Docker differences|The difference: Docker builds and runs containers on one host, Kubernetes manages them across a cluster.
+customer container deployment requirements|What the customer needs for running containers.
+IHK Docker project|An IHK project with Docker.
+Windows PowerShell fundamentals|The basics of Microsoft's command shell and scripting language, which works with objects.
+PowerShell versus CMD|The difference: CMD passes text, PowerShell passes objects and has far more commands.
+PowerShell version differences|The differences between Windows PowerShell 5.1 and the newer PowerShell 7.
+PowerShell 7 overview|An overview of the cross-platform PowerShell built on .NET, started with pwsh.
+Windows PowerShell 5.1|The PowerShell built into Windows, based on the .NET Framework.
+PowerShell console usage|Working in the PowerShell window.
+PowerShell ISE overview|An overview of the older script editor that comes with Windows PowerShell.
+PowerShell execution environment|The surroundings in which PowerShell commands run.
+command discovery methods|Ways of finding commands, such as Get-Command *service*.
+PowerShell help system|The built-in help, reached with Get-Help.
+PowerShell cmdlet structure|The build of a command: Verb-Noun followed by parameters.
+verb-noun cmdlet naming|The naming rule of PowerShell commands, such as Get-Process.
+Get-Command cmdlet|The command that lists the commands available.
+Get-Help cmdlet|The command that shows the help for a command.
+Get-Member cmdlet|The command that shows the properties and methods of an object.
+Get Process cmdlet|The command Get-Process, which lists the running processes.
+Get Service cmdlet|The command Get-Service, which lists the services.
+Get ChildItem cmdlet|The command Get-ChildItem, which lists files and folders.
+Set Location cmdlet|The command Set-Location, which changes the current folder.
+Clear Host cmdlet|The command Clear-Host, which clears the screen.
+PowerShell object pipeline|The chain in which one command passes objects to the next.
+pipeline operator usage|Using the sign | to connect commands.
+object property access|Reading a property with a dot, such as $p.Name.
+Select Object cmdlet|The command Select-Object, which picks properties or the first objects.
+Where Object filtering|Filtering objects with Where-Object.
+ForEach Object processing|Doing something with each object with ForEach-Object.
+Sort Object cmdlet|The command Sort-Object, which puts objects in order.
+Measure Object cmdlet|The command Measure-Object, which counts and adds up.
+Group Object cmdlet|The command Group-Object, which groups objects by a property.
+Format Table output|Showing objects as a table with Format-Table.
+PowerShell variable declaration|Creating a variable with a dollar sign, such as $name = "Anna".
+PowerShell data types|The types of values, such as [int], [string] and [bool].
+array variable handling|Working with lists, such as $a = 1,2,3 and $a[0].
+hashtable key access|Reading a value from @{ } by its key, such as $h["key"] or $h.key.
+PowerShell string interpolation|Variables being replaced by their value in double quotes.
+automatic PowerShell variables|Variables PowerShell fills itself, such as $_, $? and $PSVersionTable.
+logical operator usage|Using -and, -or and -not.
+PowerShell type conversion|Turning a value into another type, such as [int]"42".
+PowerShell null values|The empty value $null.
+PowerShell script files|Text files with PowerShell commands.
+PS1 file extension|The ending .ps1 of PowerShell scripts.
+PowerShell execution policy|The setting that decides which scripts may run, such as RemoteSigned.
+script parameter blocks|The param( ) block at the top of a script that names its inputs.
+mandatory parameter validation|Marking a parameter as required and checking its value.
+switch parameter behavior|A parameter that is on when named and off when left out.
+PowerShell script scope|The area in which the variables of a script are known.
+script module imports|Loading modules with Import-Module.
+PowerShell profile scripts|Scripts that run every time PowerShell starts.
+conditional if statements|Code that runs only when a condition is true.
+elseif branch logic|A further condition that is tested when the first was false.
+PowerShell switch statements|Statements that compare a value with several cases.
+foreach loop structure|A loop that runs once for each element of a list.
+for loop structure|A loop with start value, condition and step.
+while loop structure|A loop that runs as long as a condition is true.
+do until loops|Loops that run at least once and stop when a condition becomes true.
+break continue statements|break leaves a loop, continue jumps to its next round.
+PowerShell function definition|Creating a function with function Name { }.
+PowerShell error handling|Dealing with errors in PowerShell.
+try catch finally|The three blocks for errors: try the code, catch the error, always run finally.
+terminating error behavior|Errors that stop the command and can be caught with catch.
+ErrorAction parameter usage|Using -ErrorAction to say what happens on an error, such as Stop.
+throw statement usage|Using throw to raise an error yourself.
+PowerShell debugging commands|Commands for finding faults, such as Set-PSBreakpoint.
+Write Error cmdlet|The command Write-Error, which writes an error message.
+Write Warning cmdlet|The command Write-Warning, which writes a warning.
+transcript logging commands|Start-Transcript and Stop-Transcript, which record a session in a file.
+script testing practices|Ways of testing scripts, for example with Pester.
+Windows service administration|Managing Windows services.
+Windows process management|Managing processes on Windows.
+registry key management|Managing the keys of the Windows registry.
+Event Log queries|Searches in the event logs, for example with Get-WinEvent.
+scheduled task management|Managing tasks that run at set times.
+network adapter inspection|Looking at the network cards, with Get-NetAdapter.
+firewall rule management|Managing firewall rules, with New-NetFirewallRule.
+filesystem permission management|Managing file rights, with Get-Acl and Set-Acl.
+Windows update automation|Installing Windows updates automatically.
+PowerShell remoting configuration|Setting up remote PowerShell, with Enable-PSRemoting.
+WinRM service setup|Setting up the Windows Remote Management service.
+Enter PSSession cmdlet|The command Enter-PSSession, which opens an interactive remote session.
+Invoke Command cmdlet|The command Invoke-Command, which runs a script block on other computers.
+New PSSession cmdlet|The command New-PSSession, which creates a lasting remote session.
+remote credentials handling|Dealing with login data for remote sessions, with Get-Credential.
+remote session security|The security of remote sessions.
+PowerShell SSH remoting|Remote PowerShell over SSH, possible with PowerShell 7.
+remote execution troubleshooting|Finding out why remote commands fail.
+Active Directory PowerShell|The PowerShell module for managing Active Directory.
+Get ADUser cmdlet|The command Get-ADUser, which finds users in Active Directory.
+New ADUser cmdlet|The command New-ADUser, which creates a user in Active Directory.
+Set ADUser cmdlet|The command Set-ADUser, which changes a user in Active Directory.
+Get ADGroup cmdlet|The command Get-ADGroup, which finds groups in Active Directory.
+group membership automation|Managing group members automatically.
+CSV import export|Reading and writing CSV files with Import-Csv and Export-Csv.
+PowerShell documentation practices|Ways of documenting scripts, such as comment-based help.
+IHK scripting scenarios|Scripting cases as they come up in the IHK exam.
+Fachgespräch PowerShell explanations|Explaining a PowerShell script in the oral exam talk.
+Unix shell fundamentals|The basics of the program that reads and runs commands on Unix and Linux.
+Bash shell introduction|A first look at Bash, the standard shell of most Linux systems.
+Zsh shell introduction|A first look at Zsh, a shell with strong completion and the default on macOS.
+interactive shell sessions|Sessions in which a user types commands and sees the results.
+login shell behavior|How a shell acts when it is started at login and reads the profile files.
+shell interpreter selection|Choosing the shell that runs a script, with the first line #!/bin/bash.
+shell script files|Text files with shell commands.
+script execution permissions|The right to run a script, given with chmod +x.
+shell command syntax|The way a command is written: name, options and arguments.
+Bash versus Zsh|The difference: Bash is the common standard for scripts, Zsh offers more comfort at the prompt.
+POSIX shell compatibility|A script using only what the POSIX standard defines, so that it runs in any shell.
+Bash specific syntax|Notation only Bash and similar shells understand, such as [[ ]] and arrays.
+Zsh specific syntax|Notation only Zsh understands, such as glob qualifiers.
+shell startup files|The files a shell reads when it starts.
+bashrc configuration file|The file ~/.bashrc, read by every interactive Bash.
+bash_profile startup file|The file ~/.bash_profile, read by Bash at login.
+zshrc configuration file|The file ~/.zshrc, read by every interactive Zsh.
+shell option settings|The switches of a shell, set with set or shopt.
+default shell selection|Choosing a user's standard shell, with chsh.
+shell variable assignment|Giving a variable a value, as in name=Anna with no spaces around the equals sign.
+environment variable export|Passing a variable on to child processes with export.
+positional script parameters|The arguments of a script, read as $1, $2 and so on.
+special shell parameters|Parameters the shell fills, such as $# for the count, $@ for all arguments and $? for the last exit status.
+command substitution syntax|The notation $(command), which puts the output of a command in its place.
+parameter expansion basics|The basics of ${var} notations, such as ${var:-default}.
+quoted string behavior|How the shell treats text in quotes.
+single versus double quotes|The difference: in single quotes nothing is replaced, in double quotes variables are.
+shell arithmetic expansion|Calculating with $(( )), as in $((a + 1)).
+shell command pipelines|Chains of commands in which each passes its output to the next.
+standard input redirection|Reading input from a file with <.
+standard output redirection|Writing output to a file with >.
+standard error redirection|Writing error messages to a file with 2>.
+append output operator|The sign >>, which adds output to the end of a file.
+pipe operator behavior|The sign | sending the output of one command to the input of the next.
+command exit status|The number a command returns: 0 for success, anything else for failure.
+logical command chaining|Linking commands with && (run if the first worked) and || (run if it failed).
+here-document shell syntax|The notation <<EOF, which feeds the following lines to a command.
+process substitution basics|The basics of <(command), which lets output be used like a file.
+if condition statements|Statements that run commands only when a condition is true: if … then … fi.
+test command syntax|The notation of test or [ ] for conditions, such as [ -f file ].
+double bracket conditions|The Bash and Zsh notation [[ ]] for conditions, safer than [ ].
+case statement branches|The branches of case … esac, which compare a value with patterns.
+for loop syntax|The notation for x in list; do … done.
+while loop syntax|The notation while condition; do … done.
+until loop syntax|The notation until condition; do … done, which runs until the condition is true.
+shell function definitions|Creating functions, as in name() { commands; }.
+function parameter access|Reading the arguments of a function as $1, $2 and so on.
+filename glob expansion|The shell replacing patterns such as *.txt with matching file names.
+wildcard matching patterns|Patterns with *, ? and [ ] for file names.
+Bash extended globbing|Extra patterns in Bash, such as !(pattern), switched on with shopt -s extglob.
+Zsh glob qualifiers|Additions in brackets in Zsh that filter matches, such as *(.) for regular files.
+regular expression matching|Testing text against a pattern, in Bash with =~.
+grep pattern searches|Searching for lines that match a pattern with grep.
+sed text substitution|Replacing text with sed, as in sed 's/old/new/g'.
+awk field processing|Working with the columns of each line with awk, as in awk '{print $1}'.
+find file searches|Searching for files with find, by name, age or size.
+xargs argument construction|Turning input lines into arguments of a command with xargs.
+Bash indexed arrays|Lists in Bash numbered from 0, such as arr=(a b c).
+Bash associative arrays|Bash arrays with names as keys, created with declare -A.
+Zsh array indexing|Zsh counting array elements from 1, not from 0.
+Zsh parameter modifiers|Short additions in Zsh that change a value, such as :t for the file name of a path.
+Zsh completion system|The Zsh system that completes commands and options with the Tab key.
+Zsh prompt customization|Changing the look of the Zsh prompt.
+Zsh plugin management|Managing extensions for Zsh, for example with Oh My Zsh.
+shell alias definitions|Short names for commands, such as alias ll='ls -l'.
+shell command history|The list of commands typed before.
+set errexit option|The option set -e, which ends a script when a command fails.
+set nounset option|The option set -u, which treats an unset variable as an error.
+pipefail option behavior|The option set -o pipefail, which makes a pipeline fail when any part fails.
+trap signal handling|Running commands when a signal arrives or the script ends, with trap.
+shell error messages|The error messages of a shell.
+exit code checking|Testing the exit status of a command.
+input validation logic|The code that checks input.
+shell script debugging|Finding faults in shell scripts, for example with bash -x.
+ShellCheck static analysis|Checking shell scripts for mistakes with the tool ShellCheck.
+defensive quoting practices|The habit of putting variables in double quotes, as in "$file".
+file backup scripts|Scripts that back up files.
+log rotation automation|Replacing and compressing log files automatically, for example with logrotate.
+cron scheduled execution|Running scripts at set times with cron.
+systemd timer integration|Running scripts at set times with systemd timers.
+user account automation|Creating and changing accounts automatically.
+SSH remote commands|Commands run on another host over SSH, as in ssh host 'uptime'.
+rsync transfer scripts|Scripts that copy only changed files with rsync.
+package update scripting|Scripts that update software packages.
+shell script documentation|The comments and notes of a shell script.
+Bash portability testing|Testing that a script runs on different systems and Bash versions.
+Zsh compatibility testing|Testing that a script also runs in Zsh.
+script privilege minimization|Running a script with as few rights as possible.
+secure temporary files|Temporary files created safely with mktemp.
+secret handling practices|Ways of dealing with passwords and keys in scripts: never in the code.
+logging output conventions|The rules for what a script writes to its log.
+script maintenance procedures|The regular upkeep of scripts.
+IHK shell projects|IHK projects with shell scripts.
+Fachgespräch scripting explanations|Explaining a script in the oral exam talk.
+script parameter fundamentals|The basics of passing values to a script.
+named script parameters|Parameters given by name, such as -Path C:\Data.
+optional parameter values|Values that may be left out.
+required parameter validation|Checking that needed parameters were given.
+parameter data types|The types of parameters, such as text or number.
+parameter binding behavior|How values are matched to parameters, by name or by position.
+script input handling|Dealing with what goes into a script.
+PowerShell param blocks|The param( ) blocks that declare the parameters of a script or function.
+PowerShell switch parameters|Parameters of type [switch], which are true when named.
+PowerShell parameter sets|Groups of parameters of which only one group may be used at a time.
+PowerShell ValidateSet attributes|The attribute [ValidateSet()], which allows only listed values.
+PowerShell ValidatePattern attributes|The attribute [ValidatePattern()], which demands that a value match a regular expression.
+PowerShell pipeline input|Values a function takes from the pipeline.
+PowerShell splatting syntax|Passing parameters as a hashtable with @params.
+PowerShell automatic variables|Variables PowerShell fills itself, such as $_, $args and $Error.
+PowerShell bound parameters|The parameters really given, found in $PSBoundParameters.
+PowerShell help metadata|The comment block with .SYNOPSIS and .EXAMPLE that Get-Help shows.
+Bash positional arguments|The arguments of a Bash script: $1, $2 and so on.
+Bash special parameters|Bash parameters such as $#, $@, $* and $?.
+Bash getopts parsing|Reading options such as -f file with the built-in getopts.
+Bash shift command|The command that drops the first argument and moves the others up.
+Bash argument count|The number of arguments, in $#.
+Bash parameter expansion|The ${ } notations of Bash for changing values.
+Bash default assignments|Giving a default with ${var:=value} or ${var:-value}.
+Bash input prompts|Asking the user for input with read -p.
+Bash option flags|Short options of a script, such as -v.
+Bash quoted arguments|Arguments in quotes, which keep spaces together.
+conditional statement logic|The logic of if and else.
+if else branches|The two paths of a condition.
+elseif conditional branches|Further conditions tested one after another.
+case selection statements|Statements that choose by comparing a value with patterns.
+switch statement logic|The logic of choosing one of several cases.
+logical NOT conditions|Conditions turned around with ! or -not.
+for loop structures|Loops that count or go through a list.
+foreach iteration logic|Doing something once for each element.
+until loop conditions|Conditions at which an until loop stops.
+array iteration patterns|Usual ways of going through an array.
+pipeline iteration techniques|Ways of handling each object or line that comes through a pipeline.
+iteration termination conditions|The conditions that end a loop.
+function parameter passing|Handing values to a function.
+local script variables|Variables known only inside a function or script, in Bash with local.
+script modular design|Building a script from separate parts.
+reusable function libraries|Files of functions that many scripts load.
+input-output function contracts|The agreement on what a function takes and returns.
+script logic documentation|Writing down how a script works.
+error condition detection|Noticing that something went wrong.
+process exit codes|The numbers processes return when they end.
+command failure handling|Dealing with a command that failed.
+nonzero status checks|Tests of whether the exit status is not 0.
+PowerShell ErrorAction settings|The values of -ErrorAction: Continue, Stop, SilentlyContinue and others.
+PowerShell terminating errors|Errors that stop the command and can be caught.
+Bash errexit option|The Bash option set -e.
+Bash pipefail option|The Bash option set -o pipefail.
+error stream redirection|Sending error messages elsewhere, as with 2>&1.
+standard error messages|Messages written to the error stream.
+PowerShell try-catch blocks|Blocks that try code and catch its errors.
+PowerShell finally blocks|Blocks that always run at the end, for cleaning up.
+Bash trap handlers|Commands set with trap that run on signals, errors or exit.
+exception message logging|Writing error messages to a log.
+retry logic implementation|Building in trying again after a failure.
+retry attempt limits|The upper limit of tries.
+backoff delay strategies|Plans for waiting longer between tries.
+fallback execution paths|Other paths a script takes when the first fails.
+graceful script termination|A script ending in an orderly way and cleaning up.
+type conversion errors|Errors in turning a value into another type.
+missing file detection|Noticing that a file is not there.
+permission denied handling|Dealing with missing rights.
+network timeout handling|Dealing with a network answer that takes too long.
+service unavailable errors|Errors because a service cannot be reached.
+invalid path handling|Dealing with a path that does not exist.
+missing environment variables|Environment variables that are not set.
+dependency check failures|Failed checks of whether needed programs are there.
+script logging procedures|The way a script writes its log.
+debug output control|Switching extra messages for fault finding on and off.
+PowerShell breakpoints|Points at which the PowerShell debugger stops.
+Bash tracing options|The options that show each command as it runs, such as set -x.
+shellcheck linting checks|The checks of ShellCheck on a script.
+script test scenarios|Cases for testing a script.
+IHK script explanations|Explanations of scripts in the IHK exam.
+Fachgespräch error handling|Explaining error handling in the oral exam talk.
+administration automation fundamentals|The basics of letting scripts and tools do admin work.
+repetitive task identification|Finding the tasks that come again and again.
+manual workload reduction|Less work done by hand.
+routine task standardization|Doing routine tasks the same way every time.
+automation scope planning|Planning what is automated and what not.
+administrative workflow mapping|Drawing the steps of admin work.
+automation business benefits|The gains of automation for a company: less time, fewer mistakes.
+Windows Task Scheduler|The Windows tool that starts programs at set times or events (Aufgabenplanung).
+Linux cron jobs|Commands that cron runs at set times on Linux.
+systemd timer units|Units of systemd that start a service at set times.
+PowerShell scheduled jobs|PowerShell jobs that run on a schedule.
+daily maintenance scripts|Scripts for the upkeep done every day.
+weekly maintenance routines|Upkeep done every week.
+monthly compliance checks|Checks of rules done every month.
+event-triggered automation|Automation that starts when something happens.
+schedule dependency planning|Planning which job must run before which.
+automated patch management|Installing updates automatically in a controlled way.
+package update scripts|Scripts that update software packages.
+server reboot scheduling|Planning when servers restart.
+maintenance window coordination|Agreeing on the times for maintenance.
+update failure detection|Noticing that an update failed.
+automated rollback limitations|The limits of going back automatically.
+software version auditing|Checking which software versions are installed.
+update notification workflows|The steps of telling people about updates.
+backup schedule configuration|Setting when backups run.
+backup retention automation|Deleting old backups automatically by the retention rules.
+restore verification scripts|Scripts that test whether a backup can be restored.
+off-site backup synchronization|Copying backups to another place.
+storage cleanup automation|Freeing storage automatically.
+archival job scheduling|Planning the jobs that move old data to the archive.
+recovery evidence reporting|Reports that prove restoring works.
+user onboarding automation|Setting up the accounts of new employees automatically.
+user offboarding workflows|The steps of closing the accounts of those who leave.
+automated password resets|Resetting passwords without an administrator, for example by self-service.
+account expiration checks|Checks for accounts that are about to run out.
+group membership updates|Changes to who is in which group.
+directory synchronization tasks|Tasks that keep directories in line.
+account change auditing|Recording changes to accounts.
+service account rotation|Changing the passwords of service accounts regularly.
+memory utilization checks|Checks of how much memory is used.
+CPU threshold monitoring|Watching whether processor load crosses a limit.
+service uptime checks|Checks that a service is running.
+process restart scripts|Scripts that start a process again.
+log file scanning|Searching log files for certain entries.
+event log collection|Gathering event logs in one place.
+performance report generation|Creating reports on speed and load.
+alert escalation rules|Rules on who is told when an alarm is not answered.
+filesystem cleanup scripts|Scripts that tidy up the file system.
+temporary file removal|Deleting temporary files.
+log rotation schedules|Plans for replacing and compressing log files.
+storage usage reports|Reports on how much storage is used.
+certificate expiration checks|Checks for certificates that will soon run out.
+TLS renewal automation|Renewing certificates automatically.
+configuration drift checks|Checks of whether settings moved away from the standard.
+inventory data collection|Gathering data on hardware and software.
+file permission audits|Checks of the rights on files.
+service configuration validation|Checking the settings of a service.
+PowerShell automation scripts|Scripts in PowerShell that automate tasks.
+Bash administration scripts|Scripts in Bash for admin tasks.
+Ansible playbook execution|Running an Ansible playbook, with ansible-playbook.
+SSH remote tasking|Running tasks on other hosts over SSH.
+WinRM remote commands|Commands run on Windows hosts over WinRM.
+API-based automation|Automation through the programming interfaces of systems.
+automation pipeline triggers|What starts an automation pipeline.
+script parameter management|Managing the inputs of scripts.
+secrets vault integration|Fetching passwords from a protected store at run time.
+automation testing procedures|The steps of testing automation.
+dry-run script execution|Running a script so that it only shows what it would do.
+idempotent operation design|Designing steps so that running them again changes nothing more.
+automation exception handling|Dealing with cases automation cannot handle.
+execution logging standards|The rules for recording runs.
+retry logic safeguards|Protections around trying again, such as a limit of tries.
+script timeout settings|The limits on how long a script may run.
+least privilege scheduling|Running scheduled jobs with only the rights they need.
+production deployment validation|Checking automation before and after it goes into production.
+automation success metrics|Numbers on how well automation works.
+execution duration tracking|Following how long runs take.
+failure rate measurement|Measuring the share of failed runs.
+time savings estimation|Estimating the time saved.
+maintenance procedure documentation|The written steps of maintenance.
+operational handover checklists|Lists of points for handing over to operations.
+job ownership assignments|Naming who is responsible for each job.
+Fachgespräch automation justification|Giving reasons for automation in the oral exam talk.
+continuous automation improvements|Making automation better all the time.
+identity administration automation|Managing users and groups automatically.
+account provisioning workflows|The steps of creating accounts.
+account deprovisioning workflows|The steps of removing accounts and their access.
+directory service automation|Automating work in the directory service.
+user lifecycle management|Looking after users from joining to leaving.
+group lifecycle management|Looking after groups from creation to deletion.
+automated access assignments|Giving access automatically by rules.
+identity management requirements|What managing identities demands.
+directory automation scope|What is automated in the directory.
+account governance responsibilities|Who answers for the rules on accounts.
+Get-ADUser queries|Searches for users with Get-ADUser, such as -Filter 'Enabled -eq $false'.
+New-ADUser commands|Commands that create users with New-ADUser.
+Set-ADUser updates|Changes to users with Set-ADUser.
+Remove-ADUser commands|Commands that delete users with Remove-ADUser.
+Enable ADAccount commands|Commands with Enable-ADAccount, which switch an account on.
+Disable ADAccount commands|Commands with Disable-ADAccount, which switch an account off.
+Unlock ADAccount commands|Commands with Unlock-ADAccount, which lift a lockout.
+Set ADAccountPassword commands|Commands with Set-ADAccountPassword, which set a new password.
+Search ADAccount reporting|Reports with Search-ADAccount, which finds locked, disabled, expired or inactive accounts.
+Get ADGroup queries|Searches for groups with Get-ADGroup.
+New ADGroup creation|Creating groups with New-ADGroup.
+Set ADGroup modifications|Changing groups with Set-ADGroup.
+Remove ADGroup removal|Deleting groups with Remove-ADGroup.
+Add ADGroupMember commands|Commands with Add-ADGroupMember, which add members to a group.
+Remove ADGroupMember commands|Commands with Remove-ADGroupMember, which take members out of a group.
+Get ADGroupMember exports|Lists of group members from Get-ADGroupMember written to a file.
+group nesting checks|Checks of groups inside groups.
+group scope selection|Choosing domain local, global or universal for a group.
+membership change validation|Checking changes of group membership.
+CSV user import|Creating users from a CSV file, with Import-Csv.
+CSV account exports|Writing account data to a CSV file, with Export-Csv.
+bulk user provisioning|Creating many users at once.
+spreadsheet data validation|Checking the data of a table before it is used.
+attribute mapping rules|Rules that match the columns of a source to the fields of the directory.
+unique username generation|Creating user names that exist only once.
+duplicate account prevention|Keeping the same person from getting two accounts.
+bulk operation logging|Recording operations on many objects.
+import error reporting|Reporting the errors of an import.
+organizational unit targeting|Aiming at a certain organizational unit.
+OU path configuration|Setting the path of an organizational unit, such as OU=Sales,DC=example,DC=com.
+distinguished name handling|Working with the full directory names of objects.
+department attribute mapping|Filling the department field from the source data.
+manager attribute assignment|Setting who a user's manager is.
+email address attributes|The directory fields for email addresses, such as mail.
+group assignment rules|Rules on who goes into which group.
+role based provisioning|Giving accounts and rights by the role of the person.
+automated OU placement|Putting new objects into the right organizational unit automatically.
+starter group membership|The groups a new user gets at the start.
+initial password generation|Creating the first password of an account.
+password change requirements|The demand to change the password at first login.
+account activation scheduling|Planning when an account is switched on.
+employee role changes|Employees getting a new role.
+department transfer automation|Changing accounts automatically when someone moves department.
+leaver account suspension|Switching off the account of someone who leaves.
+account deletion retention|Keeping a disabled account for a set time before deleting it.
+account expiration automation|Setting and enforcing end dates of accounts automatically.
+useradd script automation|Creating Linux users in scripts with useradd.
+usermod script automation|Changing Linux users in scripts with usermod.
+userdel script automation|Deleting Linux users in scripts with userdel.
+groupadd script automation|Creating Linux groups in scripts with groupadd.
+groupmod script automation|Changing Linux groups in scripts with groupmod.
+gpasswd group updates|Adding and removing group members on Linux with gpasswd.
+sudo access assignment|Giving a user the right to use sudo.
+Linux account auditing|Checking the accounts on Linux systems.
+LDAP user integration|Linux systems taking their users from an LDAP directory.
+Microsoft Graph API|Microsoft's web interface for Microsoft 365 and Entra ID data.
+cloud user provisioning|Creating users in a cloud directory.
+hybrid identity synchronization|Keeping on-premises Active Directory and the cloud directory in line.
+Microsoft Graph PowerShell|The PowerShell modules for Microsoft Graph, with commands such as Get-MgUser.
+cloud group assignment|Putting users into groups in the cloud directory.
+license allocation automation|Giving software licenses to users automatically.
+conditional access assignments|Assigning rules that allow login only under conditions such as MFA or a managed device.
+cloud account disabling|Switching off accounts in the cloud.
+hybrid account consistency|Accounts being the same on premises and in the cloud.
+least privilege automation|Automation that runs with only the rights it needs.
+privileged group protection|Protecting groups with high rights from automated changes.
+service account separation|Using separate accounts for separate services.
+credential storage security|Keeping login data safe.
+permission delegation boundaries|The limits of rights passed on to others.
+automated access reviews|Regular automatic checks of who has access.
+stale group membership|Group memberships nobody needs any more.
+approval workflow checks|Checks that a request was approved.
+account automation testing|Testing the automation of accounts.
+PowerShell -WhatIf parameter|The parameter that shows what a command would do without doing it.
+dry run validation|Checking with a run that changes nothing.
+rollback operation planning|Planning how changes are undone.
+automated provisioning reports|Reports on accounts created automatically.
+directory change verification|Checking changes in the directory.
+IHK user administration|User management as a topic of the IHK exam.
+Fachgespräch account automation|Explaining account automation in the oral exam talk.
+scheduled task fundamentals|The basics of tasks that start automatically at set times.
+recurring administration jobs|Admin jobs that come back regularly.
+job scheduling requirements|What planning jobs demands.
+automation execution schedules|The times at which automation runs.
+task scheduling policies|The rules for planning tasks.
+job ownership responsibilities|The duties of the person responsible for a job.
+scheduled task inventory|A list of all scheduled tasks.
+job dependency planning|Planning which job needs which.
+execution window selection|Choosing the time span in which a job may run.
+Task Scheduler Library|The folder tree in Windows Task Scheduler that holds all tasks.
+scheduled task triggers|What starts a task: a time, a login, a system start or an event.
+scheduled task actions|What a task does, usually start a program or script.
+task execution conditions|Conditions for a task to run, such as being on AC power or idle.
+task security options|The settings for the account and rights a task runs with.
+scheduled task history|The record of a task's past runs.
+Task Scheduler permissions|The rights to create and change scheduled tasks.
+scheduled task exports|Tasks saved as XML files.
+scheduled task imports|Tasks loaded from XML files.
+PowerShell scheduled tasks|Scheduled tasks managed with PowerShell.
+Register-ScheduledTask cmdlet|The PowerShell command that creates a scheduled task.
+Get-ScheduledTask cmdlet|The PowerShell command that lists scheduled tasks.
+Start ScheduledTask cmdlet|The command Start-ScheduledTask, which runs a task at once.
+Stop ScheduledTask cmdlet|The command Stop-ScheduledTask, which stops a running task.
+Unregister ScheduledTask cmdlet|The command Unregister-ScheduledTask, which deletes a task.
+scheduled task principals|The accounts under which tasks run, set with New-ScheduledTaskPrincipal.
+PowerShell job scheduling|Planning PowerShell jobs.
+background job management|Managing jobs that run in the background, with Start-Job and Get-Job.
+scheduled task credentials|The login data a task runs with.
+crontab syntax basics|The basics of a crontab line: five time fields and a command.
+crontab schedule expressions|The five fields minute, hour, day of month, month and day of week, as in 0 2 * * * for 2:00 every day.
+system crontab entries|Entries in /etc/crontab and /etc/cron.d, which also name the user.
+user crontab files|The cron tables of single users, edited with crontab -e.
+cron daemon management|Managing the cron background service.
+cron environment variables|The few variables cron sets, such as a short PATH.
+cron output redirection|Sending the output of a cron job to a file, as with >> job.log 2>&1.
+cron mail notifications|Cron mailing a job's output to the address in MAILTO.
+cron execution permissions|The rights to use cron, steered by cron.allow and cron.deny.
+systemd service units|Files that describe a service for systemd.
+calendar timer expressions|The OnCalendar= notation of systemd timers, such as Mon *-*-* 02:00.
+monotonic timer scheduling|Timers that count from an event such as system start, as with OnBootSec=.
+persistent systemd timers|Timers with Persistent=true, which catch up a run missed while the system was off.
+systemctl list timers|The command systemctl list-timers, which shows all timers and their next run.
+systemd timer activation|Switching a timer on with systemctl enable --now.
+journalctl timer logs|The log of a timer's service, read with journalctl -u.
+timer dependency configuration|Setting what a timer or its service needs first.
+timer service failures|Failures of the service a timer starts.
+one-time scheduling|Planning a job to run once.
+at command scheduling|Planning a one-time job with the Linux command at.
+batch job execution|Running jobs without a user, often when the system load is low.
+queue management concepts|The ideas of managing jobs that wait in a line.
+scheduled script parameters|The parameters a scheduled script is started with.
+job runtime environments|The surroundings in which a job runs.
+working directory handling|Setting the folder a job works in.
+environment configuration files|Files with the environment settings of a job.
+time zone awareness|Taking time zones and daylight saving time into account.
+job execution monitoring|Watching the runs of jobs.
+scheduled job status|The state of a scheduled job.
+task completion reporting|Reporting that a task finished.
+job exit codes|The numbers jobs return when they end.
+job failure alerts|Alarms when a job fails.
+missed schedule detection|Noticing that a job did not run when planned.
+overlapping job prevention|Keeping a job from starting while its last run is still going, for example with flock.
+long-running jobs|Jobs that run for a long time.
+job retry policies|Rules on trying a failed job again.
+retry interval selection|Choosing the wait between tries.
+task timeout settings|The limits on how long a task may run.
+job cancellation procedures|The steps of stopping a job.
+error escalation workflows|The steps of passing an error to a higher level.
+idempotent job design|Designing jobs so that running them twice does no harm.
+partial completion recovery|Recovering when a job finished only in part.
+job rollback planning|Planning how a job's changes are undone.
+failure evidence collection|Gathering proof of a failure.
+password rotation impact|What a changed password does to jobs that use it.
+secret storage integration|Jobs fetching passwords from a protected store.
+task access permissions|The rights on tasks.
+job audit logging|Recording who changed and ran jobs.
+change approval procedures|The steps of approving changes.
+script integrity checking|Checking that a script was not changed, for example by signature or hash.
+scheduled task hardening|Making scheduled tasks harder to misuse.
+job execution isolation|Keeping jobs apart from each other.
+automated backup schedules|Plans by which backups run automatically.
+log cleanup routines|Regular deleting of old logs.
+account maintenance jobs|Jobs that look after accounts.
+certificate renewal jobs|Jobs that renew certificates.
+scheduled patch checks|Planned checks for updates.
+job documentation standards|The rules for documenting jobs.
+customer service windows|The times agreed with the customer for work on the system.
+IHK scheduling scenarios|Scheduling cases as they come up in the IHK exam.
+Fachgespräch job explanations|Explaining a scheduled job in the oral exam talk.
+job improvement reviews|Regular checks of how jobs can be improved.
+administrative script testing|Testing scripts for admin work.
+script quality requirements|The demands on the quality of scripts.
+automation test objectives|The goals of testing automation.
+script execution safety|Running scripts without doing damage.
+administrative test environments|Separate systems for testing admin scripts.
+test planning fundamentals|The basics of planning tests.
+script validation checklist|A list of points for checking a script.
+script acceptance criteria|The conditions for accepting a script.
+production deployment readiness|Being ready to go into production.
+test evidence documentation|The written proof of testing.
+PowerShell parser errors|Errors PowerShell finds when reading a script, before running it.
+Bash syntax checking|Checking a script's notation without running it, with bash -n.
+PowerShell ScriptAnalyzer|The tool PSScriptAnalyzer, which checks PowerShell code against rules.
+script linting rules|The rules of a tool that checks scripts for mistakes and bad style.
+variable naming checks|Checks of the names of variables.
+undefined variable detection|Finding variables used before they were set.
+script dependency checks|Checks that what a script needs is there.
+unit testing scripts|Testing single functions of scripts.
+PowerShell Pester tests|Tests written with Pester, the test framework of PowerShell.
+Bash unit testing|Testing single functions of Bash scripts.
+Bats test framework|The Bash Automated Testing System, a test framework for Bash.
+test fixture preparation|Setting up the fixed starting state for a test.
+mock command behavior|Replacing a command by a stand-in with fixed answers in a test.
+parameter validation tests|Tests of the checks on parameters.
+expected output assertions|Checks that the output is what was expected.
+function return testing|Testing what a function returns.
+integration testing scripts|Testing scripts together with the real systems.
+test account provisioning|Creating accounts for testing.
+file permission testing|Testing file rights.
+service restart testing|Testing the restart of a service.
+network dependency simulation|Imitating network services a script needs.
+remote command testing|Testing commands run on other hosts.
+scheduled task testing|Testing scheduled tasks.
+test environment cleanup|Tidying up the test environment after testing.
+configuration change testing|Testing changes of settings.
+boundary-value testing|Testing with values at the edges of the allowed range.
+invalid parameter handling|Dealing with wrong parameters.
+missing file scenarios|Test cases in which a file is not there.
+unavailable service scenarios|Test cases in which a service cannot be reached.
+network timeout simulation|Imitating a network that answers too slowly.
+empty input handling|Dealing with no input.
+malformed data testing|Testing with data in the wrong form.
+PowerShell error records|The objects PowerShell creates for errors, collected in $Error.
+terminating error handling|Dealing with errors that stop a command.
+nonterminating error behavior|Errors after which the command goes on with the next object.
+try-catch-finally blocks|The three blocks for trying code, catching errors and cleaning up.
+ErrorAction parameter settings|The values of -ErrorAction, such as Stop and SilentlyContinue.
+throw statement behavior|throw creating a terminating error.
+Bash exit statuses|The numbers Bash commands return: 0 for success.
+set errexit behavior|A script with set -e ending at the first failed command.
+pipefail error propagation|A failure inside a pipeline becoming the status of the whole pipeline.
+error logging practices|Ways of recording errors.
+structured log messages|Log lines in a fixed format such as JSON, with time, level and message.
+standard error output|The stream for error messages (stderr).
+diagnostic context capture|Saving the circumstances of an error, such as host, user and input.
+execution transcript recording|Recording a whole run, in PowerShell with Start-Transcript.
+correlation identifier usage|Using one ID in all log lines of a run so that they can be found together.
+failure notification design|Designing how people are told about failures.
+exponential backoff strategies|Plans in which the wait doubles after each failed try.
+retry limit enforcement|Making sure the upper limit of tries is kept.
+transient failure recognition|Telling passing faults, which are worth a new try, from lasting ones.
+permanent error handling|Dealing with errors that trying again will not fix.
+fallback operation testing|Testing the other path taken on failure.
+partial transaction recovery|Recovering when only part of a change was made.
+rollback procedure testing|Testing the steps of undoing changes.
+idempotency verification|Checking that a second run changes nothing more.
+dry-run operations|Runs that only show what would be done.
+PowerShell -WhatIf testing|Testing with -WhatIf, which shows what a command would change.
+test mode flags|Switches that put a script into test mode.
+script debugging breakpoints|Points at which the debugger stops a script.
+PowerShell debug tracing|Showing each line as it runs with Set-PSDebug -Trace 1.
+Bash xtrace debugging|Showing each command as it runs with set -x.
+stepwise execution analysis|Studying a script by running it step by step.
+code coverage measurement|Measuring how much of the code the tests run.
+regression test automation|Running tests for old functions automatically.
+script review feedback|What a review of a script showed.
+test result reporting|Reporting the results of tests.
+script change verification|Checking a change to a script.
+test data restoration|Putting test data back to its starting state.
+deployment approval evidence|Proof that a rollout was approved.
+IHK script test documentation|The description of script tests in the IHK project report.
+Fachgespräch error analysis|Explaining the analysis of an error in the oral exam talk.
+continuous test improvements|Making tests better all the time.
