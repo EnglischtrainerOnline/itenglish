@@ -4680,3 +4680,1097 @@ animation performance impact|What animations cost in speed.
 user experience metrics|Numbers that measure the experience of users.
 performance testing documentation|The written record of performance tests.
 continuous usability improvement|Making usability better all the time.
+memory management fundamentals|The basics of how memory is given to programs and taken back.
+virtual memory architecture|The design in which every process sees its own address space that is mapped to real memory.
+physical memory organization|How the real RAM is divided, usually into frames of the page size.
+address space layout|The order of the parts of a process in memory: code, data, heap and stack.
+process memory isolation|Each process being unable to see or change the memory of others.
+memory allocation strategies|Plans for handing out memory.
+memory deallocation methods|Ways of giving memory back.
+memory management unit|The part of the processor that translates virtual into physical addresses (MMU).
+operating system memory|The memory the operating system manages and uses itself.
+virtual address translation|Turning a virtual address into a physical one.
+page table structures|The tables, usually in several levels, that map virtual pages to physical frames.
+page table entries|The single lines of a page table, with the frame number and flags such as present and writable.
+translation lookaside buffer|A small fast cache in the processor for recent address translations (TLB).
+TLB cache misses|Cases in which a translation is not in the TLB and the page table must be read.
+page fault handling|What the operating system does when a program touches a page that is not in memory.
+demand paging mechanisms|Loading a page only when it is first used.
+memory page permissions|The read, write and execute rights of a page.
+address translation overhead|The extra time address translation costs.
+huge page support|Support for pages of 2 MB or 1 GB instead of 4 KB, which saves TLB entries.
+memory paging techniques|Ways of managing memory in pages.
+page replacement algorithms|Methods for choosing which page leaves memory when it is full.
+least recently used|The rule of removing what was not used for the longest time (LRU).
+clock replacement algorithm|A page replacement method that goes around the pages like a clock hand and gives used pages a second chance.
+working set model|The idea that a process needs a certain set of pages in a time window to run well.
+page thrashing detection|Noticing that a system does little else than move pages in and out.
+swap space management|Managing the drive space pages are moved out to.
+swap performance costs|The loss of speed caused by swapping.
+page cache behavior|How the operating system keeps file data in free memory.
+stack frame allocation|Reserving the block on the stack for a function call.
+dynamic memory requests|Asking for memory at run time, for example with malloc or new.
+memory allocator internals|How an allocator works inside.
+free list management|Managing the list of free memory blocks.
+memory pool allocation|Taking blocks of the same size from a memory area reserved in advance.
+arena allocation strategy|Allocating from one large region that is freed all at once.
+buddy allocation algorithm|An allocation method that splits memory into halves of power-of-two size and joins free neighbors again.
+fragmentation reduction techniques|Ways of having fewer unusable gaps in memory.
+allocation overhead analysis|Studying what allocation costs in time and space.
+garbage collection basics|The basics of freeing unused memory automatically.
+mark sweep collection|Garbage collection that marks all reachable objects and then frees the rest.
+generational garbage collection|Garbage collection that checks young objects more often, because most objects die young.
+reference counting memory|Memory management that frees an object when no reference points to it any more.
+tracing garbage collectors|Collectors that find live objects by following references from the roots.
+concurrent garbage collection|Garbage collection that runs while the program keeps running.
+incremental collection strategies|Plans for collecting garbage in many small steps.
+object reachability analysis|Finding out which objects can still be reached.
+garbage collection tuning|Adjusting the settings of a garbage collector.
+dangling pointer risks|The dangers of pointers to memory that was already freed.
+use-after-free vulnerabilities|Security holes from using memory after it was freed.
+double-free errors|Errors from freeing the same memory twice.
+buffer overflow prevention|Keeping writes from going past the end of a buffer.
+out of bounds|Outside the valid range of an array or buffer.
+uninitialized memory access|Reading memory before a value was put into it.
+memory corruption debugging|Finding faults that damage memory.
+heap profiling tools|Tools that show what uses the heap, such as Valgrind Massif or heaptrack.
+memory sanitizer tools|Tools that find memory faults at run time, such as AddressSanitizer.
+C++ RAII fundamentals|The C++ rule that an object gets a resource in its constructor and frees it in its destructor.
+smart pointer ownership|Smart pointers saying who owns an object and freeing it automatically.
+unique pointer semantics|The meaning of std::unique_ptr: exactly one owner, can be moved but not copied.
+shared pointer semantics|The meaning of std::shared_ptr: several owners, freed when the last one is gone.
+weak pointer references|References by std::weak_ptr, which watch a shared object without owning it.
+move semantics optimization|Saving copies by handing over the contents of an object.
+object lifetime rules|The rules on when an object begins and ends.
+deterministic resource cleanup|Cleaning up at a known point, such as the end of a scope.
+reference cycle prevention|Keeping objects from holding each other alive in a circle.
+ownership transfer patterns|Ways of handing ownership from one part to another.
+memory mapped files|Files that are shown in the address space and read like memory.
+memory mapping APIs|The interfaces for mapping, such as mmap on Unix and MapViewOfFile on Windows.
+shared memory segments|Memory areas that several processes use together.
+copy-on-write memory|Memory that is shared until someone writes and only then copied.
+memory mapped input|Reading input through a memory-mapped file.
+interprocess memory sharing|Processes sharing memory.
+shared buffer synchronization|Coordinating access to a shared buffer.
+NUMA memory placement|Putting data in the memory near the processor that uses it.
+memory access locality|Accesses lying close together in place or time, which helps the cache.
+cache coherence effects|The effects of keeping the caches of several cores in agreement.
+thread local storage|Variables of which each thread has its own copy.
+concurrent memory access|Several threads touching memory at the same time.
+atomic memory operations|Operations on memory that cannot be interrupted halfway.
+memory ordering models|The rules on the order in which other threads see memory operations.
+data race prevention|Keeping two threads from touching the same data unprotected, at least one of them writing.
+memory barrier semantics|The meaning of instructions that force an order of memory operations.
+lock-free algorithms|Algorithms that work without locks, with atomic operations.
+false sharing effects|The slowdown when threads change different variables that lie on the same cache line.
+thread-safe memory allocation|Allocation that works correctly with several threads.
+concurrent memory reclamation|Freeing memory safely while other threads may still use it, for example with hazard pointers.
+memory performance profiling|Measuring how memory use affects speed.
+resident set size|The part of a process's memory that is really in RAM (RSS).
+virtual memory size|The total size of the address space a process has reserved.
+peak memory usage|The highest memory use reached.
+allocation rate monitoring|Watching how much memory is asked for per time.
+heap snapshot analysis|Studying a picture of the heap taken at one moment.
+memory fragmentation metrics|Numbers on how broken up free memory is.
+memory optimization tradeoffs|What is gained and lost when saving memory.
+low memory handling|Dealing with memory running short.
+memory management testing|Testing how a program handles memory.
+intelligent code suggestions|Code suggestions that fit the context.
+context-aware completion|Completion that takes the code around it into account.
+inline code predictions|Suggestions shown in gray directly in the line.
+multiline code completion|Completion of several lines at once.
+function body generation|Having the content of a function written from its name and signature.
+editor completion acceptance|Taking a suggestion in the editor, usually with the Tab key.
+code suggestion relevance|How well a suggestion fits.
+autocomplete quality assessment|Judging how good the completions are.
+AI completion limitations|What AI completion cannot do reliably.
+coding assistant setup|Setting up a coding assistant.
+IDE extension integration|Building an extension into the development environment.
+repository context selection|Choosing which parts of a repository the assistant sees.
+workspace context awareness|The assistant knowing the open project.
+file context retrieval|Fetching the files that matter for a question.
+language-specific completion|Completion fitted to one programming language.
+project conventions adaptation|Fitting suggestions to the rules of a project.
+assistant configuration settings|The settings of an assistant.
+completion latency considerations|Thoughts on how long a suggestion takes.
+developer workflow integration|Fitting a tool into the way developers work.
+prompt-based coding|Programming by describing what is wanted.
+clear instruction prompts|Prompts with clear instructions.
+function signature context|The name, parameters and return type given as background.
+expected output specification|Stating exactly what result is expected.
+technical constraint prompting|Naming technical limits in the prompt.
+example-driven prompting|Prompting with examples.
+iterative instruction refinement|Improving an instruction over several rounds.
+prompt quality evaluation|Judging how good a prompt is.
+ambiguous prompt handling|Dealing with prompts that can be read in several ways.
+AI code explanation|An AI explaining what code does.
+explain function behavior|To say what a function does.
+summarize module responsibilities|To say in short what a module is in charge of.
+describe control flow|To describe the path through the code.
+identify data dependencies|To find which data depends on which.
+clarify complex algorithms|To make difficult algorithms clear.
+explain unfamiliar syntax|To explain notation that is new to the reader.
+interpret error messages|To say what an error message means.
+describe API interactions|To describe how code talks to an API.
+explain code examples|To explain sample code.
+code refactoring fundamentals|The basics of improving code without changing what it does.
+rename variable refactoring|The refactoring of giving a variable a better name everywhere.
+simplify conditional logic|To make conditions simpler.
+remove duplicated code|To take out code that appears twice.
+improve code readability|To make code easier to read.
+reduce code complexity|To make code less complicated.
+separate component responsibilities|To split the tasks of components.
+preserve external behavior|To keep what the code does to the outside unchanged.
+unit test verification|Checking with unit tests.
+behavior preservation testing|Testing that the behavior stayed the same.
+dependency impact assessment|Judging what a change does to dependent code.
+security review requirements|The demands on a security review.
+code review approval|The approval given in a code review.
+refactoring change documentation|Writing down what a refactoring changed.
+AI-generated tests|Tests written by an AI.
+test case suggestion|A test case that is suggested.
+boundary test generation|Creating tests for values at the edges.
+mock object suggestions|Suggested stand-in objects for tests.
+test assertion review|Checking the checks of a test.
+missing test identification|Finding what is not tested.
+automated testing limitations|What automated tests cannot find.
+human test validation|A person checking the tests.
+hallucinated library methods|Methods an AI made up that do not exist in the library.
+outdated API usage|Using old forms of an API.
+incorrect type assumptions|Wrong guesses about data types.
+invented package dependencies|Packages an AI made up that do not exist.
+insecure coding suggestions|Suggested code with security weaknesses.
+secret exposure prevention|Keeping secrets from getting out.
+license compliance review|Checking that licenses are kept.
+private repository safeguards|Protections for private repositories.
+generated code provenance|Where generated code comes from.
+assistant output verification|Checking what an assistant produced.
+GitHub Copilot completion|Code completion by GitHub Copilot.
+Cursor code editing|Editing code with the AI editor Cursor.
+Visual Studio IntelliCode|Microsoft's AI-assisted completion in Visual Studio.
+ChatGPT code explanation|Having ChatGPT explain code.
+editor chat interfaces|Chat windows inside an editor.
+multi-file refactoring workflows|The steps of refactoring across several files.
+automated diff inspection|Checking changes automatically.
+coding agent permissions|What a coding agent is allowed to do, such as running commands or editing files.
+AI coding productivity|How much AI helps developers get done.
+code comprehension improvement|Understanding code better.
+suggestion acceptance metrics|Numbers on how many suggestions are taken.
+time-saving evaluation|Judging how much time is saved.
+human oversight responsibility|The duty of people to watch over what an AI produces.
+team AI guidelines|A team's rules for using AI.
+responsible AI programming|Programming with AI in a responsible way.
+continuous code quality|Keeping code quality high all the time.
+software copyright basics|The basics of copyright in software (Urheberrecht).
+copyright ownership questions|Questions on who holds the copyright.
+AI-generated source code|Source code written by an AI.
+human authorship requirements|The rule in many legal systems that only works created by a person are protected.
+copyright eligibility standards|The standards a work must meet to be protected.
+originality in software|Software being someone's own intellectual creation.
+code attribution practices|Ways of naming the authors of code.
+training data provenance|Where training data comes from.
+copyrighted training material|Protected works used for training.
+training data licensing|Licenses for training data.
+dataset usage permissions|What a dataset may be used for.
+model training transparency|Openness about how a model was trained.
+training data disputes|Legal fights about training data.
+web scraping legality|Whether collecting data from websites automatically is lawful.
+training corpus documentation|The written record of the texts a model was trained on.
+rights holder consent|The agreement of those who hold the rights.
+text data mining|Analyzing large amounts of text and data automatically, for which EU copyright law has special exceptions.
+copyleft license obligations|The duty to pass on changed code under the same license.
+MIT license conditions|The conditions of the MIT license: keep the copyright and license notice.
+Apache license requirements|The demands of the Apache License 2.0: keep notices, state changes; it includes a patent grant.
+GPL source obligations|The GPL's duty to give the source code to those who get the program.
+license compatibility analysis|Checking whether code under different licenses may be combined.
+license notice preservation|Keeping the license notes in the code.
+generated code licensing|The question under which license generated code stands.
+output ownership policies|Rules on who owns what an AI produces.
+AI provider terms|The terms of use of an AI provider.
+code suggestion provenance|Where a code suggestion comes from.
+generated snippet similarity|How much a generated piece looks like existing code.
+copyright risk assessment|Judging the danger of infringing copyright.
+third-party source code|Source code written by others.
+license compliance scanning|Checking automatically that licenses are kept.
+source code attribution|Naming where source code comes from.
+code reuse restrictions|Limits on using code again.
+developer ethical responsibility|The moral responsibility of developers.
+professional conduct guidelines|Rules for behaving professionally.
+software engineering ethics|The ethics of software development, as in the ACM Code of Ethics.
+ethical design decisions|Design decisions made with their moral effects in mind.
+AI accountability principles|Principles on who answers for what an AI does.
+developer decision transparency|Developers being open about their decisions.
+automation bias awareness|Knowing that people tend to trust automatic suggestions too much.
+confidential source code|Source code that must stay secret.
+proprietary code disclosure|Company-owned code becoming known to others.
+prompt data leakage|Secret data getting out through prompts.
+personal data exposure|Personal data becoming visible to others.
+developer privacy obligations|The data protection duties of developers.
+client confidentiality agreements|Agreements to keep a customer's information secret (NDA).
+secure prompt handling|Dealing with prompts safely.
+sensitive code redaction|Removing sensitive parts from code before sharing it.
+AI code quality|The quality of code written by AI.
+hallucinated function risks|The dangers of functions an AI made up.
+insecure generated patterns|Unsafe ways of coding in generated code.
+dependency security validation|Checking that dependencies are safe.
+generated code testing|Testing generated code.
+human code review|A person reviewing code.
+security vulnerability assessment|Judging security holes.
+reproducible output verification|Checking results in a way that can be repeated.
+reliability of suggestions|How far suggestions can be trusted.
+production deployment accountability|Who answers for what goes into production.
+bias in algorithms|Algorithms treating groups unfairly.
+fairness testing methods|Ways of testing fairness.
+discriminatory software outcomes|Results of software that put groups at a disadvantage.
+inclusive application design|Designing applications for all kinds of people.
+accessibility ethical obligations|The moral duty to make software accessible.
+harmful automation consequences|Bad effects of automation.
+model bias evaluation|Judging the bias of a model.
+user consent mechanisms|The ways users give their agreement (Einwilligung).
+transparency to users|Being open with users.
+contestable automated decisions|Automated decisions a person can object to.
+AI usage disclosure|Saying openly that AI was used.
+developer contribution records|Records of who contributed what.
+authorship documentation practices|Ways of recording who wrote something.
+company AI policies|A company's rules for AI.
+code review traceability|Being able to follow what was reviewed and by whom.
+AI governance procedures|The procedures for steering the use of AI.
+procurement policy considerations|Points to think of in buying rules.
+compliance review procedures|The procedures for checking that rules are kept.
+ethical approval workflows|The steps of getting ethical approval.
+copyright jurisdiction differences|Copyright law differing from country to country.
+EU copyright framework|The EU rules on copyright, such as the Software Directive and the DSM Directive of 2019.
+GDPR development obligations|The duties of the GDPR in development, such as data protection by design (DSGVO).
+software patent concerns|Worries about patents on software.
+copyright dispute resolution|Settling fights about copyright.
+legal compliance monitoring|Watching that laws are kept.
+ethical coding education|Teaching ethics in programming.
+responsible innovation principles|Principles for developing new things responsibly.
+AI code completion|An AI suggesting how the code being typed goes on.
+AI-assisted refactoring|Improving the structure of code with the help of an AI.
+game programming fundamentals|The basics of programming games.
+game development lifecycle|The phases of making a game, from idea to release and upkeep.
+game loop structure|The build of the loop that reads input, updates the game and draws, again and again.
+frame update cycle|The steps done for every picture.
+fixed-timestep game logic|Game logic that always advances by the same time step, so that physics stays stable.
+variable timestep updates|Updates that use the real time since the last picture (delta time).
+game state management|Managing the states of a game, such as menu, playing and paused.
+real-time game applications|Games that must react at once.
+game programming languages|The languages games are written in, such as C++, C# and GDScript.
+Unity engine basics|The basics of Unity, a game engine scripted in C#.
+Unreal Engine development|Developing with Epic's Unreal Engine, in C++ and Blueprints.
+Godot game engine|A free open-source game engine.
+C# Unity scripts|Scripts in C# that steer objects in Unity.
+Unreal C++ programming|Programming for the Unreal Engine in C++.
+GDScript programming examples|Examples in GDScript, Godot's Python-like language.
+engine scene management|How an engine loads and changes scenes.
+game object components|The parts added to a game object to give it behavior.
+entity-component systems|An architecture with entities as IDs, components as data and systems as logic (ECS).
+game engine selection|Choosing a game engine.
+sprite rendering basics|The basics of drawing 2D pictures.
+2D game graphics|Flat graphics for games.
+3D graphics pipelines|The steps that turn 3D data into a picture.
+texture mapping techniques|Ways of putting pictures on 3D surfaces.
+mesh geometry basics|The basics of shapes made of vertices and triangles.
+shader programming fundamentals|The basics of writing small programs for the graphics card.
+camera projection settings|The settings for how the 3D world is shown on screen, in perspective or orthographic.
+lighting calculation methods|Ways of working out light and shadow.
+rendering performance optimization|Making drawing faster.
+animation blending systems|Systems that mix animations smoothly.
+player input handling|Dealing with what the player enters.
+keyboard event processing|Dealing with key presses.
+mouse movement input|Input from moving the mouse.
+controller input mapping|Tying controller buttons to actions.
+touchscreen control events|The events from touching the screen.
+input action systems|Systems that tie named actions such as "jump" to any device.
+character movement logic|The code for moving a figure.
+game interaction design|Designing how players act in a game.
+input latency measurement|Measuring the delay between input and reaction.
+input accessibility support|Support for players who cannot use standard input.
+game physics simulation|Imitating physical behavior in a game.
+collision detection algorithms|Methods for finding out whether objects touch.
+collision response calculation|Working out what happens after a hit.
+rigid body dynamics|The movement of solid bodies that do not change shape.
+gravity simulation implementation|Building in gravity.
+ray casting techniques|Ways of sending an invisible line and finding what it hits.
+trigger volume detection|Noticing that something entered an invisible area.
+physics engine integration|Building in a physics engine such as PhysX or Box2D.
+character controller design|Designing the part that moves a figure.
+physics timestep stability|Physics staying stable because the time step is fixed.
+game artificial intelligence|The code that makes computer-controlled figures seem intelligent.
+nonplayer character behavior|How figures not steered by a player act (NPC).
+behavior tree design|Designing a tree of tasks and conditions that steers a figure.
+pathfinding algorithms A*|Methods for finding a way; A* finds a shortest one with the help of an estimate.
+navigation mesh generation|Creating the walkable areas for pathfinding.
+enemy decision systems|The systems by which enemies decide what to do.
+procedural behavior generation|Creating behavior by rules instead of by hand.
+AI difficulty adjustment|Fitting the difficulty to the player.
+game agent testing|Testing computer-controlled figures.
+game data structures|The data structures used in games.
+scene graph hierarchy|The tree of objects in a scene, in which children move with their parents.
+object pooling techniques|Reusing objects such as bullets instead of creating new ones.
+game event systems|Systems that pass on events in a game.
+resource loading strategies|Plans for loading resources.
+asset management systems|Systems that manage the pictures, sounds and models of a game.
+game memory optimization|Making a game use less memory.
+save game serialization|Turning the state of a game into a saved file.
+configuration data formats|The formats for settings, such as JSON.
+script execution performance|How fast scripts run.
+multiplayer game networking|The networking for games with several players.
+client-server multiplayer architecture|A design in which all players connect to one server.
+network state synchronization|Keeping the game state the same for all players.
+network interpolation techniques|Ways of showing smooth movement between received states.
+latency compensation methods|Ways of making up for delay, such as client-side prediction.
+server-authoritative gameplay|Play in which only the server decides what is true.
+matchmaking service integration|Building in a service that brings players together.
+player session management|Managing the sessions of players.
+network cheat prevention|Keeping players from cheating over the network.
+multiplayer testing procedures|The steps of testing multiplayer play.
+game user interfaces|The interfaces of games.
+menu navigation logic|The code for moving through menus.
+inventory system implementation|Building the system for the things a player carries.
+progress tracking systems|Systems that record how far a player is.
+quest state management|Managing the states of the tasks in a game.
+user feedback effects|Effects that show the player something happened.
+game accessibility options|Settings that help players with disabilities.
+localization system design|Designing how a game is put into other languages.
+interface usability testing|Testing how easy an interface is to use.
+debugging game logic|Finding faults in the rules of a game.
+game performance profiling|Measuring where a game loses time.
+frame rate monitoring|Watching the pictures per second.
+automated gameplay testing|Testing play automatically.
+game build pipelines|The automated steps that build a game.
+platform compatibility testing|Testing on different platforms.
+game deployment packaging|Packing a game for delivery.
+playtesting feedback analysis|Studying what test players said.
+game release maintenance|Looking after a game after release.
+machine learning fundamentals|The basics of programs learning from data.
+supervised learning methods|Methods that learn from examples with known answers.
+unsupervised learning methods|Methods that find structure in data without known answers.
+reinforcement learning basics|The basics of learning by trying, with rewards.
+training dataset preparation|Getting the data for training ready.
+validation dataset selection|Choosing the data used for tuning during training.
+test dataset separation|Keeping the test data apart until the final check.
+model generalization concepts|The ideas about a model working on new data.
+classification problem examples|Examples of sorting into classes, such as spam or not spam.
+regression problem examples|Examples of predicting a number, such as a price.
+clustering algorithm applications|Uses of methods that group similar data.
+recommendation engine basics|The basics of systems that suggest things.
+forecasting model applications|Uses of models that predict future values.
+pattern recognition methods|Methods of finding patterns.
+customer segmentation analysis|Dividing customers into groups.
+fraud detection models|Models that find fraud.
+feature engineering techniques|Ways of creating useful input values from raw data.
+categorical feature encoding|Turning categories into numbers, for example one-hot encoding.
+numerical feature scaling|Bringing numbers to a similar range.
+outlier detection methods|Methods of finding unusual values.
+feature selection strategies|Plans for choosing the useful features.
+data leakage prevention|Keeping information from the test data or the answer out of training.
+class imbalance handling|Dealing with classes of very different size.
+data augmentation techniques|Ways of creating more training data from what there is.
+linear regression models|Models that fit a straight line to data.
+logistic regression classifiers|Classifiers that predict a probability between 0 and 1.
+decision tree models|Models that decide by a tree of questions.
+random forest algorithms|Methods that combine many decision trees.
+gradient boosting models|Models built from many small trees, each correcting the errors of those before.
+support vector machines|Models that separate classes with the widest possible margin.
+k-nearest neighbors algorithm|A method that decides by the k most similar examples.
+k-means clustering algorithm|A method that divides data into k groups around centers.
+naive Bayes classification|Classification with Bayes' theorem that treats the features as independent.
+principal component analysis|A method that reduces data to the few directions with the most variation (PCA).
+deep learning fundamentals|The basics of learning with neural networks of many layers.
+artificial neural networks|Models made of connected artificial neurons.
+neural network layers|The layers of a neural network: input, hidden and output.
+activation function selection|Choosing the function that decides a neuron's output, such as ReLU.
+backpropagation algorithm basics|The basics of the method that passes the error backward to adjust the weights.
+gradient descent optimization|Improving a model in small steps against the gradient of the loss.
+loss function selection|Choosing the function that measures how wrong a model is.
+model weight initialization|Setting the starting values of the weights.
+batch training methods|Ways of training with groups of examples.
+learning rate scheduling|Changing the step size during training.
+convolutional neural networks|Neural networks with filters that slide over images (CNN).
+image classification applications|Uses of sorting images into classes.
+image segmentation techniques|Ways of assigning every pixel to an object.
+recurrent neural networks|Neural networks with a memory for sequences (RNN).
+sequence prediction tasks|Tasks of predicting what comes next in a sequence.
+transformer model architecture|The network design based on attention that today's language models use.
+attention mechanism basics|The basics of a model weighing which parts of the input matter for each other.
+speech recognition systems|Systems that turn speech into text.
+model training pipelines|The automated steps of training a model.
+hyperparameter tuning methods|Ways of finding good settings for training, such as grid search.
+training validation curves|Curves of the error on training and validation data.
+overfitting prevention techniques|Ways of keeping a model from learning the training data by heart.
+regularization parameter selection|Choosing how strongly a model is kept simple.
+early stopping strategies|Plans for stopping training when the validation error stops falling.
+cross-validation methods|Ways of testing with several different splits of the data.
+transfer learning approaches|Ways of reusing a model trained on another task.
+fine-tuning pretrained models|Training ready-made models further on your own data.
+training compute requirements|The computing power training needs.
+model evaluation metrics|The numbers for judging a model.
+accuracy precision recall|Three measures: the share of all predictions that are right, of the positive predictions that are right, and of the real positives that are found.
+confusion matrix interpretation|Reading the table of right and wrong predictions per class.
+F1 score calculation|Working out the harmonic mean of precision and recall.
+ROC curve analysis|Studying the curve of true positive rate against false positive rate.
+mean squared error|The average of the squared errors (MSE).
+mean absolute error|The average size of the errors (MAE).
+model calibration testing|Testing whether predicted probabilities match reality.
+fairness metric assessment|Judging fairness with numbers.
+explainable AI methods|Methods that show why a model decided as it did, such as SHAP or LIME.
+model deployment workflows|The steps of bringing a model into use.
+inference API integration|Building in an interface that returns predictions.
+batch prediction processing|Making many predictions in one run.
+real-time model inference|Predictions made at once on request.
+edge AI deployment|Running models on devices near the data.
+model version management|Managing the versions of a model.
+ML monitoring dashboards|Screens that show how a model does in use.
+data drift detection|Noticing that the input data has changed.
+concept drift monitoring|Watching whether the link between input and answer changes.
+MLOps pipeline automation|Automating the building, testing and delivery of models.
+healthcare prediction systems|Systems that make predictions in health care.
+intelligent document processing|Reading and understanding documents automatically.
+financial risk modeling|Modeling risks in finance.
+energy demand forecasting|Predicting how much energy will be needed.
+predictive customer support|Support that foresees problems of customers.
+privacy preserving learning|Learning that protects personal data, such as federated learning.
+systems programming origins|The beginnings of writing software such as operating systems and compilers.
+early operating systems|The first operating systems of the 1950s and 1960s.
+batch processing systems|Systems that ran jobs one after another without a user at the machine.
+time-sharing operating systems|Systems that let many users work on one computer at the same time.
+Multics project history|The story of Multics, a time-sharing system begun in 1964 by MIT, General Electric and Bell Labs; Bell Labs left in 1969.
+Unix operating system|The multi-user operating system developed at Bell Labs from 1969.
+Unix design philosophy|The idea of small programs that each do one thing well and work together.
+systems software evolution|How systems software changed over time.
+Ken Thompson Unix|The first Unix, which Ken Thompson wrote at Bell Labs in 1969.
+Dennis Ritchie contributions|The work of Dennis Ritchie (1941–2011): the C language and, with Thompson, Unix.
+Brian Kernighan contributions|The work of Brian Kernighan (born 1942): the C book with Ritchie, awk and the name Unix.
+Unix development timeline|The dates of Unix history, from 1969 on.
+Unix first edition|The first documented version of Unix, of November 1971.
+PDP-7 Unix development|The first Unix being written on a DEC PDP-7 in 1969.
+PDP-11 Unix port|Unix being moved to the DEC PDP-11 about 1970.
+Unix assembly implementation|The first Unix being written in assembly language.
+Unix C rewrite|The Unix kernel being written again in C in 1973.
+Unix research editions|The Unix versions from Bell Labs research, First to Tenth Edition.
+BCPL language influence|The influence of the language BCPL on B and, through B, on C.
+C systems programming|Writing systems software in C.
+Unix source portability|Unix being easy to move to other machines because it is written in C.
+hardware-independent systems software|Systems software that does not depend on one kind of machine.
+native code compilation|Translating a program into the machine code of the processor.
+kernel programming history|The history of writing operating system kernels.
+Unix process model|The Unix idea of processes with an ID, a parent and their own address space.
+process creation fork|Creating a process with fork, which makes a copy of the calling process.
+exec system call|The call that replaces the program of a process with a new one.
+process scheduling concepts|The ideas of deciding which process runs when.
+parent-child process relationships|The link between a process and the processes it started.
+interprocess communication history|The history of the ways processes exchange data, such as pipes and signals.
+Unix signals design|The design of the short messages sent to a process, such as SIGINT and SIGKILL.
+file descriptor model|The Unix idea of small numbers that stand for open files.
+Unix standard input|The input stream of a process, file descriptor 0 (stdin).
+Unix standard output|The output stream of a process, file descriptor 1 (stdout).
+hierarchical Unix filesystem|The Unix file system as one tree starting at /.
+Unix directory structure|The usual folders of Unix, such as /bin, /etc, /home and /usr.
+everything-is-a-file philosophy|The Unix idea that devices and other resources are used like files.
+Unix file permissions|The read, write and execute rights for owner, group and others.
+user group ownership|Every file belonging to a user and a group.
+device file abstraction|Devices being shown as files in /dev.
+inode filesystem structures|The structures that hold the data about a file, but not its name.
+filesystem mounting concepts|The ideas of hanging a file system into the directory tree.
+symbolic link history|The history of links that point to a path, introduced with 4.2BSD.
+Unix file utilities|The Unix tools for files, such as ls, cp, mv and rm.
+Unix command shell|The program that reads and runs commands.
+Thompson shell history|The story of the first Unix shell, written by Ken Thompson in 1971.
+Bourne shell development|The making of the shell sh by Stephen Bourne, released with Version 7 Unix in 1979.
+shell script automation|Automating tasks with shell scripts.
+command pipeline invention|The invention of the pipe, suggested by Doug McIlroy and built into Unix in 1973.
+input output redirection|Sending input and output to files with < and >.
+small composable tools|Small programs that can be combined.
+grep command history|The story of grep, written by Ken Thompson about 1973 and named after the ed command g/re/p.
+sed stream editor|A tool that changes text line by line as it flows through, written by Lee McMahon about 1974.
+awk language origins|The beginnings of awk, a text-processing language of 1977 named after Aho, Weinberger and Kernighan.
+Unix networking evolution|How networking in Unix developed.
+Berkeley sockets development|The making of the sockets interface, released with 4.2BSD in 1983.
+TCP/IP Unix integration|TCP/IP being built into Unix, first in BSD.
+BSD networking history|The history of networking in the Berkeley Unix.
+network daemon processes|Background processes that offer network services, such as sshd.
+remote login protocols|The protocols for logging in from afar: Telnet, rlogin and later SSH.
+Unix server administration|Managing Unix servers.
+Unix workstation networks|Networks of Unix workstations, common in the 1980s and 1990s.
+network filesystem development|The making of NFS, which Sun introduced in 1984.
+Unix security history|The history of security in Unix.
+Unix distribution families|The two main lines of Unix: System V and BSD.
+AT&T Unix history|The history of Unix at AT&T, the owner of Bell Labs.
+System V development|The making of AT&T's commercial Unix, first released in 1983.
+Berkeley Software Distribution|The Unix version from the University of California, Berkeley (BSD), from 1977.
+BSD licensing evolution|The BSD license changing over time; the advertising clause was dropped in 1999.
+POSIX standard history|The history of the IEEE standard for Unix-like interfaces, first published in 1988.
+Single UNIX Specification|The standard a system must meet to be called UNIX.
+Unix trademark history|The story of the UNIX name, a trademark held today by The Open Group.
+commercial Unix variants|The Unix versions sold by companies, such as Solaris, AIX and HP-UX.
+Unix vendor competition|The rivalry among Unix makers, called the Unix wars.
+SunOS operating system|Sun Microsystems' Unix of 1982, at first based on BSD.
+Solaris operating system|Sun's later Unix, based on System V Release 4, from 1992; today from Oracle.
+AIX operating system|IBM's Unix, first released in 1986.
+HP-UX operating system|Hewlett-Packard's Unix, first released in the 1980s.
+Xenix operating system|A Unix version for microcomputers that Microsoft licensed in 1980.
+NeXTSTEP Unix heritage|The Unix base of NeXTSTEP, from which macOS grew.
+FreeBSD project origins|The beginnings of FreeBSD, a free BSD system started in 1993.
+NetBSD portability goals|NetBSD's aim of running on as many kinds of hardware as possible.
+OpenBSD security focus|OpenBSD's stress on security; Theo de Raadt started it in 1995.
+GNU project history|The story of the project Richard Stallman started in 1983 to build a free Unix-like system.
+GNU Unix relationship|GNU being Unix-like but containing no Unix code: "GNU's Not Unix".
+Linux kernel origins|The beginnings of the kernel Linus Torvalds started in 1991.
+Unix versus Linux|The difference: Unix is the original system and its certified successors, Linux is a free Unix-like kernel written anew.
+open source Unix|Unix-like systems with open source code, such as the BSDs.
+Unix legacy applications|Old applications that still run on Unix.
+systems programming today|Systems programming now, in C, C++ and Rust.
+Unix programming tools|The Unix tools for programming, such as make, cc and the debugger.
+historical Unix documentation|The old Unix writings, such as the Unix Programmer's Manual.
+Unix influence today|The mark Unix has left on Linux, macOS, Android and the internet.
+object-oriented programming origins|The beginnings of object-oriented programming in the 1960s with Simula.
+programming paradigm evolution|How the basic styles of programming changed over time.
+software simulation history|The history of imitating real systems in software, from which objects grew.
+modular programming development|The growth of building programs from separate modules.
+data abstraction history|The history of hiding how data is stored behind operations.
+object model development|The growth of the ideas of what an object is.
+message passing concepts|The ideas of objects sending each other messages instead of calling code directly.
+class-based programming models|Models in which objects are created from classes.
+object identity concepts|The idea that every object is itself, even if another has the same values.
+object oriented milestones|The important steps of object orientation, such as Simula 67, Smalltalk-80, C++ and Java.
+Simula language origins|The beginnings of Simula, made in Oslo in the 1960s for simulations.
+Simula 67 history|The story of Simula 67, the first language with classes, objects and inheritance.
+Ole-Johan Dahl contributions|The work of Ole-Johan Dahl (1931–2002), who created Simula with Nygaard.
+Kristen Nygaard contributions|The work of Kristen Nygaard (1926–2002), who created Simula with Dahl.
+simulation class concepts|The class ideas Simula brought in for simulations.
+Simula inheritance mechanisms|The way Simula classes build on other classes, by prefixing.
+Simula virtual procedures|Simula's procedures that subclasses can redefine.
+Simula object instances|The objects created from Simula classes.
+Simula language influence|The mark Simula left on Smalltalk, C++ and Java.
+Norwegian Computing Center|The research institute in Oslo where Simula was made.
+Smalltalk language history|The story of Smalltalk, made at Xerox PARC in the 1970s.
+Alan Kay contributions|The work of Alan Kay (born 1940): Smalltalk, the Dynabook idea and the term "object-oriented".
+Adele Goldberg contributions|The work of Adele Goldberg (born 1945), who helped develop Smalltalk-80 and wrote its books.
+Dan Ingalls contributions|The work of Dan Ingalls, who built the Smalltalk systems and invented BitBlt.
+Smalltalk 72 development|The making of the first Smalltalk version of 1972.
+Smalltalk 80 release|The release of Smalltalk-80, the first version available outside Xerox.
+Smalltalk image environment|The Smalltalk way of keeping all objects and code in one saved image.
+Smalltalk message passing|Everything in Smalltalk happening by sending messages to objects.
+Smalltalk live programming|Changing a Smalltalk program while it runs.
+early graphical interfaces|The first interfaces with windows and a mouse, in the 1970s.
+Dynabook project concept|Alan Kay's idea of about 1970 for a portable computer for children.
+object oriented interfaces|Interfaces built from objects such as windows and buttons.
+Smalltalk browser tools|The Smalltalk windows for looking through classes and methods.
+interactive development environments|Environments in which code is written, run and changed at once.
+GUI framework history|The history of the libraries for building graphical interfaces.
+event-driven object systems|Systems of objects that react to events.
+window system abstractions|The simplified models of windows that programs work with.
+object oriented user interfaces|User interfaces in which the user works on objects directly.
+object oriented terminology|The words of object orientation, such as class, object and method.
+encapsulation concept history|The history of the idea of hiding data inside objects.
+inheritance model evolution|How the ideas of inheritance changed.
+polymorphism terminology history|The history of the word for one call working with many types.
+object collaboration models|Models of how objects work together.
+late binding techniques|Ways of choosing the method only at run time.
+prototype-based object models|Models in which objects are made by copying other objects, without classes, as in Self.
+C++ language development|The making of C++ at Bell Labs from 1979.
+Bjarne Stroustrup contributions|The work of Bjarne Stroustrup (born 1950), who created C++.
+C with Classes|The first name of C++, from 1979 to 1983.
+C++ initial release|The first commercial release of C++ in 1985.
+C++ template history|The story of templates, added to C++ about 1990.
+multiple inheritance support|A class being able to inherit from several classes.
+C++ standardization milestones|The ISO standards of C++, the first in 1998.
+object oriented systems|Systems built from objects.
+C++ library development|The growth of the C++ libraries.
+C++ language influence|The mark C++ left on Java, C# and Rust.
+Objective-C development history|The story of Objective-C, made in the early 1980s by adding Smalltalk-style messages to C.
+Brad Cox contributions|The work of Brad Cox (1944–2021), who created Objective-C with Tom Love.
+Stepstone software history|The story of the company of Cox and Love that sold Objective-C.
+NeXT Objective-C adoption|NeXT licensing Objective-C in 1988 for NeXTSTEP.
+Apple Objective-C adoption|Apple taking over Objective-C with its purchase of NeXT.
+Cocoa framework evolution|The growth of Apple's Cocoa framework out of NeXTSTEP.
+James Gosling contributions|The work of James Gosling (born 1955), who created Java.
+Java object model|How Java sees objects: classes with single inheritance and interfaces.
+Eiffel language history|The story of Eiffel, an object-oriented language of 1986 with design by contract.
+Bertrand Meyer contributions|The work of Bertrand Meyer (born 1950): Eiffel and design by contract.
+Object Pascal development|The making of Pascal with objects in the 1980s.
+Delphi language history|The story of Borland's Delphi of 1995.
+Python object model|How Python sees objects: everything is an object.
+Ruby language origins|The beginnings of Ruby, released in 1995.
+Yukihiro Matsumoto contributions|The work of Yukihiro Matsumoto (born 1965), called Matz, who created Ruby.
+C# language development|The making of C# at Microsoft, released in 2002 with .NET.
+Anders Hejlsberg contributions|The work of Anders Hejlsberg (born 1960): Turbo Pascal, Delphi, C# and TypeScript.
+design pattern movement|The movement of the 1990s to collect proven solutions as patterns.
+Design Patterns book|The book of 1994 by Gamma, Helm, Johnson and Vlissides, the "Gang of Four", with 23 patterns.
+SOLID principle origins|The beginnings of the five SOLID rules, collected by Robert C. Martin about 2000.
+object composition preference|The advice to build objects from other objects rather than inherit.
+UML modeling history|The story of UML, made by Booch, Rumbaugh and Jacobson and a standard since 1997.
+object oriented criticism|The criticism of object orientation.
+inheritance complexity problems|The problems of deep class trees that are hard to understand.
+functional paradigm comparison|Comparing object orientation with functional programming.
+prototype inheritance JavaScript|JavaScript objects inheriting from other objects, their prototypes.
+object-relational impedance mismatch|Objects and database tables not fitting together well.
+modern OOP practice|How object orientation is used today.
+refactoring movement history|The history of refactoring, made widely known by Martin Fowler's book of 1999.
+object oriented testing|Testing object-oriented software.
+OOP historical influence|The mark object orientation has left.
+general-purpose programming languages|Languages made for all kinds of tasks.
+high-level programming languages|Languages close to human thinking and far from the machine.
+language standardization history|The history of languages becoming standards.
+compiler technology evolution|How compilers changed over time.
+runtime environment development|The growth of the software a program needs to run.
+cross-platform application programming|Writing applications for several platforms.
+language adoption trends|The directions in which the use of languages moves.
+modern language ecosystems|The tools, libraries and communities around today's languages.
+Pascal language history|The story of Pascal, made by Niklaus Wirth in 1970 for teaching.
+Niklaus Wirth contributions|The work of Niklaus Wirth (1934–2024): Pascal, Modula-2 and Oberon.
+structured programming influence|The mark structured programming left on languages.
+Modula-2 language development|The making of Wirth's Modula-2 of 1978, with modules.
+Ada language origins|The beginnings of Ada, made about 1980 for the US Department of Defense.
+Ada Lovelace naming|Ada being named after Ada Lovelace.
+Ada standardization history|The Ada standards, the first in 1983.
+strong typing evolution|The growth of strict type checking.
+software reliability goals|The aim of software that works dependably.
+C++ language history|The story of C++ since 1979.
+object-oriented C++ programming|Programming with classes in C++.
+C++ template development|The making of templates in C++.
+C++ standard history|The C++ standards: C++98, C++11, C++14, C++17, C++20 and C++23.
+STL library history|The story of the Standard Template Library, designed by Alexander Stepanov.
+C++ systems applications|Systems software written in C++.
+C++ language evolution|How C++ keeps changing.
+C++ compiler ecosystem|The C++ compilers, such as GCC, Clang and MSVC.
+Perl language origins|The beginnings of Perl, released in 1987.
+Larry Wall contributions|The work of Larry Wall (born 1954), who created Perl.
+Perl text processing|Working on text with Perl.
+Perl scripting history|The history of Perl as a scripting language.
+Perl regular expressions|Perl's strong pattern language, copied by many other languages.
+Perl web applications|Web applications in Perl, common in the 1990s.
+Python readability goals|Python's aim of code that is easy to read.
+Ruby programming origins|The beginnings of Ruby in Japan in the mid-1990s.
+Ruby object model|How Ruby sees objects: everything is an object.
+Ruby scripting applications|Uses of Ruby for scripts.
+Java portability goals|Java's aim "write once, run anywhere".
+Java enterprise software|Large business software written in Java.
+JavaScript language creation|The making of JavaScript at Netscape in 1995.
+Brendan Eich contributions|The work of Brendan Eich (born 1961), who created JavaScript.
+ECMAScript standard development|The making of the JavaScript standard ECMA-262, first published in 1997.
+browser scripting evolution|How scripts in the browser developed.
+Node.js runtime history|The story of Node.js, released by Ryan Dahl in 2009.
+TypeScript language origins|The beginnings of TypeScript, released by Microsoft in 2012.
+TypeScript static types|The types TypeScript adds to JavaScript and checks before running.
+C# language origins|The beginnings of C# about 2000.
+Microsoft .NET framework|Microsoft's platform for running and building programs, from 2002.
+C# language design|The design of C#.
+C# standardization history|The C# standards at Ecma and ISO.
+C# generics evolution|Generics in C#, added with version 2.0 in 2005.
+C# asynchronous programming|Programming with async and await in C#, since version 5.
+C# web development|Building web applications with C# and ASP.NET.
+C# language modernization|C# getting newer features, such as records and pattern matching.
+Go language origins|The beginnings of Go, designed at Google from 2007.
+Google Go development|The making of Go at Google, made public in 2009.
+Rob Pike contributions|The work of Rob Pike (born 1956): Go, Plan 9 and UTF-8 with Ken Thompson.
+Ken Thompson involvement|Ken Thompson being one of the three designers of Go.
+Robert Griesemer contributions|The work of Robert Griesemer, one of the three designers of Go.
+Go concurrency model|Go's way of doing many things at once: goroutines and channels.
+goroutine execution concepts|The ideas of Go's very light threads.
+Go module ecosystem|Go's system of modules for dependencies, since 2018.
+Go systems applications|Systems software in Go, such as Docker and Kubernetes.
+Go language philosophy|Go's aim of simplicity.
+Rust language origins|The beginnings of Rust as a private project in 2006.
+Graydon Hoare contributions|The work of Graydon Hoare, who created Rust.
+Mozilla Rust development|Mozilla backing Rust from 2009; version 1.0 came out in 2015.
+Rust ownership model|Rust's rule that every value has exactly one owner.
+Rust borrowing rules|Rust's rules for references: many readers or one writer.
+memory safety goals|The aim of having no memory faults.
+Rust compiler development|The making of the Rust compiler rustc.
+Rust async ecosystem|The Rust tools for asynchronous code, such as Tokio.
+Rust systems programming|Writing systems software in Rust.
+Rust adoption history|The story of who took up Rust, up to the Linux kernel.
+Kotlin language history|The story of Kotlin, announced in 2011.
+JetBrains Kotlin development|JetBrains making Kotlin; version 1.0 came out in 2016.
+Kotlin JVM interoperability|Kotlin and Java code working together on the JVM.
+Android Kotlin adoption|Google supporting Kotlin for Android since 2017.
+Swift language origins|The beginnings of Swift, presented in 2014.
+Apple Swift development|Apple making Swift as the successor of Objective-C.
+Swift type safety|Swift checking types strictly, with optionals for missing values.
+Scala language history|The story of Scala, released in 2004.
+Martin Odersky contributions|The work of Martin Odersky (born 1958), who created Scala.
+cross-language systems comparison|Comparing systems languages with each other.
+early web programming|Programming for the web in the 1990s.
+web language evolution|How the languages of the web changed.
+early HTML development|The making of the first HTML by Tim Berners-Lee at CERN about 1990.
+HTML markup history|The history of HTML's tags.
+HTML standardization|HTML becoming a standard, starting with HTML 2.0 in 1995.
+SGML influences|The mark the older markup standard SGML left on HTML.
+hypertext document structure|The build of documents with links.
+HTML forms history|The history of forms in HTML.
+semantic HTML development|The growth of tags that say what content means.
+HTML5 standardization|HTML5 becoming a W3C Recommendation in 2014.
+HTML document object|The object through which scripts reach an HTML page.
+early CSS proposals|The first ideas for style sheets, such as Håkon Wium Lie's of 1994.
+CSS specification history|The history of the CSS standards.
+Håkon Wium Lie|The Norwegian who proposed CSS in 1994.
+Bert Bos|The Dutch computer scientist who wrote CSS1 with Håkon Wium Lie.
+CSS1 adoption|Browsers taking up CSS1, published in 1996.
+CSS2 development|The making of CSS2, published in 1998.
+CSS3 modules|The separate parts into which CSS was split after CSS2.
+stylesheet separation|Keeping looks in CSS apart from content in HTML.
+CSS layout evolution|Layout going from tables and floats to Flexbox and Grid.
+web typography evolution|How type on the web developed, up to web fonts.
+JavaScript creation|The making of JavaScript in 1995.
+Brendan Eich|The American programmer (born 1961) who created JavaScript at Netscape.
+Netscape Navigator|The leading web browser of the mid-1990s.
+LiveScript renaming|LiveScript being renamed JavaScript in December 1995.
+ECMAScript standardization|JavaScript becoming the standard ECMAScript in 1997.
+ECMAScript editions|The versions of the standard, such as ES5 of 2009 and ES2015.
+JavaScript engine evolution|How JavaScript engines got faster, as with V8 in 2008.
+client-side browser scripting|Scripts that run in the user's browser.
+DOM scripting history|The history of changing pages through the DOM.
+dynamic HTML|The 1990s name for pages changed by JavaScript and CSS (DHTML).
+AJAX development|The growth of loading data without reloading the page; the name dates from 2005.
+XMLHttpRequest origins|The beginnings of XMLHttpRequest at Microsoft about 1999.
+asynchronous browser requests|Requests of the browser in the background.
+jQuery introduction|The arrival of jQuery, released by John Resig in 2006.
+Prototype JavaScript framework|An early JavaScript library of 2005.
+JavaScript libraries history|The history of JavaScript libraries.
+TypeScript creation|The making of TypeScript at Microsoft.
+typed JavaScript development|Developing JavaScript with types.
+JavaScript modules|Files of JavaScript with import and export, standard since ES2015.
+Node.js introduction|The arrival of Node.js in 2009.
+server-side JavaScript development|Developing server programs in JavaScript.
+Common Gateway Interface|The early standard by which a web server starts a program for a request (CGI).
+CGI script development|Writing CGI scripts.
+Perl web scripting|Writing web scripts in Perl.
+Perl CGI modules|Perl modules for CGI, such as CGI.pm.
+Python web development|Building web applications with Python.
+Python CGI history|The history of CGI scripts in Python.
+WSGI specification|The Python standard for the link between web server and application (PEP 333).
+Django framework history|The story of Django, released in 2005.
+Flask framework origins|The beginnings of Flask, released by Armin Ronacher in 2010.
+Ruby web programming|Building web applications with Ruby.
+Rails convention philosophy|Rails' principle "convention over configuration".
+PHP origins|The beginnings of PHP in 1994 and 1995.
+Rasmus Lerdorf|The Danish-Canadian programmer (born 1968) who created PHP.
+Personal Home Page|The first meaning of the name PHP, from Lerdorf's Personal Home Page Tools.
+PHP language evolution|How PHP changed, up to PHP 8.
+PHP template integration|PHP code being written directly into HTML pages.
+Java servlet development|Writing Java classes that answer web requests.
+JavaServer Pages|HTML pages with Java code in them (JSP), from 1999.
+Java web frameworks|The frameworks for web applications in Java.
+Spring framework history|The story of Spring, begun by Rod Johnson in the early 2000s.
+ASP Classic|Microsoft's first Active Server Pages, from 1996.
+Active Server Pages|Microsoft's technology for server-side scripts in web pages (ASP).
+VBScript web applications|Web applications written in Microsoft's VBScript.
+ASP.NET introduction|The arrival of ASP.NET in 2002.
+.NET web frameworks|The web frameworks of .NET, such as ASP.NET Core.
+ColdFusion development|The making of ColdFusion by Allaire in 1995.
+CFML markup scripting|Scripting with ColdFusion's tag-based language.
+server-side templates|Page patterns the server fills with data.
+web application architecture|The basic build of a web application.
+frontend-backend architecture separation|Dividing a web application into a client part and a server part.
+HTTP protocol development|The growth of HTTP from version 0.9 to HTTP/3.
+JSON adoption history|The story of JSON, made popular by Douglas Crockford in the early 2000s.
+XML web applications|Web applications that exchange XML.
+web API evolution|Web interfaces going from SOAP to REST and GraphQL.
+WebAssembly origins|The beginnings of WebAssembly, supported by the large browsers since 2017.
+compiled web languages|Languages that are translated for the web.
+browser language support|What languages and features browsers support.
+W3C language standards|The standards of the World Wide Web Consortium.
+WHATWG living standard|The HTML standard of the browser makers' group, which is updated all the time.
+transpilation history|The history of translating source code into other source code.
+Babel compiler origins|The beginnings of Babel, started in 2014 under the name 6to5.
+modern JavaScript frameworks|Today's frameworks, such as React, Vue and Angular.
+early computer entertainment|The first uses of computers for fun.
+mainframe computer games|Games on the large computers of universities and companies.
+experimental game programming|Writing games as an experiment.
+interactive computing history|The history of working with a computer in dialogue.
+1950s computer games|The games of the 1950s, such as OXO and Tennis for Two.
+OXO computer game|A tic-tac-toe game written in 1952 for the EDSAC computer in Cambridge.
+Alexander Douglas|The British computer scientist who wrote OXO in 1952.
+Tennis for Two|A tennis game of 1958 shown on an oscilloscope.
+William Higinbotham|The American physicist (1910–1994) who built Tennis for Two at Brookhaven National Laboratory.
+oscilloscope game display|An oscilloscope screen used to show a game.
+Spacewar development|The making of Spacewar!, a game of two spaceships, at MIT in 1962.
+Steve Russell|The American programmer (born 1937) who led the making of Spacewar!.
+PDP-1 computer|The DEC computer of 1959 on which Spacewar! ran.
+Spacewar gameplay|How Spacewar! is played: two ships shoot at each other around a star with gravity.
+early arcade influences|The things that shaped the first arcade games.
+computer game pioneers|The first makers of computer games.
+text-only computer game history|The history of games that show only text.
+teletype game interfaces|Games played on a printing terminal.
+terminal game interaction|Playing by typing at a terminal.
+early game algorithms|The methods used in the first games.
+turn-based game mechanics|Rules in which players act one after another.
+random number generation|Creating numbers that cannot be foreseen.
+procedural game events|Game events created by rules and chance.
+computer chess history|The history of chess programs, up to Deep Blue beating Kasparov in 1997.
+early chess programs|The first chess programs of the 1950s and 1960s.
+computer checkers history|The history of checkers programs.
+Arthur Samuel checkers|The checkers program of Arthur Samuel at IBM in the 1950s, which learned from its own games.
+early artificial intelligence|The first AI research of the 1950s and 1960s.
+BASIC game programming|Writing games in BASIC.
+computer time-sharing systems|Systems that many users share at the same time.
+university game distribution|Games being passed on between universities.
+DEC minicomputer games|Games on the minicomputers of DEC.
+mainframe game communities|The groups of players and authors around mainframes.
+PLATO educational network|A learning system of the University of Illinois with networked terminals.
+PLATO multiplayer games|The games for several players on PLATO.
+Empire PLATO game|A space game for many players on PLATO, from 1973.
+Spasim network game|A 3D space game for up to 32 players on PLATO, from 1974.
+MUD origins|The beginnings of text worlds for many players, in 1978.
+Multi-User Dungeon|The first text adventure world for many players at once (MUD).
+Roy Trubshaw|The British student who started MUD at the University of Essex in 1978.
+Richard Bartle|The British game researcher (born 1960) who developed MUD further.
+Essex University MUD|The first MUD, at the University of Essex.
+virtual world precursors|The forerunners of virtual worlds.
+interactive fiction origins|The beginnings of stories the reader steers by typing.
+text adventure history|The history of adventure games in text.
+Colossal Cave Adventure|The first text adventure, of 1976, also called Adventure.
+Will Crowther|The American programmer (born 1936) who wrote Colossal Cave Adventure.
+Don Woods|The American programmer (born 1954) who expanded Adventure in 1977.
+cave exploration mechanics|The rules of exploring a cave room by room.
+Adventure game influence|The mark Adventure left on later games.
+command parser design|Designing the part that understands typed commands.
+two-word parsers|Parsers that understand a verb and a noun, such as "take lamp".
+natural language parsing|Understanding sentences of everyday language.
+verb-noun parser commands|Commands of a verb and a noun, such as "open door".
+room description systems|The systems that describe the place where the player is.
+inventory management mechanics|The rules for the things a player carries.
+puzzle dependency design|Planning which puzzle must be solved before which.
+branching narrative structures|Stories that split into different paths.
+player choice mechanics|The rules by which players' choices matter.
+state tracking systems|Systems that remember what has happened.
+game world mapping|Drawing a map of the game world.
+narrative puzzle design|Designing puzzles that belong to the story.
+Zork development|The making of Zork at MIT from 1977 to 1979.
+MIT Dynamic Modelling|The research group at MIT where Zork was written.
+Dungeon game origins|The beginnings of Dungeon, another name of the mainframe Zork.
+Infocom founding|The founding of Infocom in 1979 by the makers of Zork.
+commercial text adventures|Text adventures that were sold.
+Z-machine virtual machine|Infocom's virtual machine, which let one story file run on many computers.
+ZIL programming language|The Zork Implementation Language, in which Infocom wrote its games.
+portable story files|Game files that run on any computer with an interpreter.
+Zork trilogy|The three Zork games Infocom sold from 1980 to 1982.
+Infocom packaging|The rich boxes of Infocom's games.
+feelies in games|Small objects packed with a game, such as maps or letters.
+Hitchhiker's Guide game|Infocom's text adventure of 1984 after the book by Douglas Adams.
+Douglas Adams collaboration|Douglas Adams writing the game with Steve Meretzky of Infocom.
+Scott Adams adventures|The text adventures of Scott Adams for early home computers.
+Adventureland text adventure|Scott Adams's first game, of 1978.
+Adventure International|The company of Scott Adams, which sold his adventures.
+early home computers|The first home computers of 1977, such as the Apple II, TRS-80 and Commodore PET.
+TRS-80 adventure games|Adventure games for Tandy's TRS-80.
+Apple II adventures|Adventure games for the Apple II.
+Commodore PET games|Games for the Commodore PET.
+microcomputer game publishing|Publishing games for home computers.
+magazine type-in games|Games printed in magazines for readers to type in.
+BASIC source listings|Printed program code in BASIC.
+software cassette distribution|Selling software on audio cassettes.
+floppy disk games|Games on floppy disks.
+parser usability problems|The trouble of guessing which words a parser understands.
+interactive fiction authorship|Writing interactive fiction.
+narrative design limitations|The limits of telling stories in games.
+player exploration freedom|The freedom of players to look around.
+saved game history|The history of saving a game.
+early game documentation|The manuals of early games.
+text adventure walkthroughs|Step-by-step solutions of text adventures.
+interactive fiction preservation|Keeping interactive fiction for the future.
+IF Archive history|The story of the Interactive Fiction Archive, online since 1992.
+modern interactive fiction|Today's interactive fiction, written with tools such as Inform and Twine.
+Twine narrative tools|Twine, a free tool of 2009 for stories with links.
+commercial video game origins|The beginnings of selling video games, about 1971.
+early arcade industry|The arcade business of the 1970s.
+coin-operated arcade machines|Game machines that start when a coin is put in.
+Computer Space release|The release in 1971 of Computer Space, the first commercial arcade video game.
+Nolan Bushnell|The American businessman (born 1943) who founded Atari.
+Ted Dabney|The American engineer (1937–2018) who founded Atari with Bushnell.
+Atari founding|The founding of Atari in 1972.
+Pong arcade success|The great success of Atari's table tennis game Pong from 1972.
+arcade cabinet design|Designing the housing of an arcade machine.
+arcade hardware boards|The circuit boards of arcade machines.
+dedicated game circuits|Circuits built for exactly one game, without a processor.
+microprocessor arcade machines|Arcade machines with a microprocessor, from the mid-1970s.
+Space Invaders success|The world success of Space Invaders from 1978.
+Taito game development|The making of games at the Japanese company Taito.
+Pac-Man development|The making of Pac-Man by Toru Iwatani at Namco, released in 1980.
+Namco arcade games|The arcade games of the Japanese company Namco.
+golden arcade age|The best years of the arcades, from about 1978 to 1983.
+arcade game distribution|Bringing arcade machines to the places where they are played.
+coin-op revenue models|Ways of earning money with coin machines.
+arcade operator relationships|The dealings between makers and those who run the machines.
+home console market|The market for game consoles at home.
+Magnavox Odyssey|The first home video game console, of 1972.
+Ralph Baer|The German-American engineer (1922–2014) who invented the home video game console.
+Atari 2600|Atari's console of 1977 with exchangeable cartridges.
+cartridge game distribution|Selling games on cartridges.
+ROM cartridge production|Making cartridges with memory chips.
+console hardware limitations|The limits of console hardware.
+early console licensing|The first licenses for console games.
+third-party game publishing|Games published by companies other than the console maker.
+Activision founding|The founding of Activision in 1979, the first independent maker of console games.
+former Atari developers|The programmers who left Atari and founded Activision.
+David Crane|The American game designer (born 1953) who co-founded Activision and made Pitfall!.
+game designer credits|Naming the makers of a game.
+early developer royalties|Early shares of sales paid to developers.
+console market crash|The collapse of the console market in North America.
+1983 video game crash|The collapse of the North American video game market in 1983.
+Nintendo Famicom launch|The start of Nintendo's Family Computer in Japan in 1983.
+Nintendo Entertainment System|The Famicom's Western version, sold in North America from 1985 (NES).
+Nintendo licensing policies|Nintendo's strict rules for other makers of NES games.
+Nintendo quality seal|The seal on games Nintendo approved.
+console platform control|The console maker deciding what may appear on its system.
+Sega console history|The history of Sega's consoles, ending with the Dreamcast.
+Master System release|The release of Sega's 8-bit console in the mid-1980s.
+Genesis Mega Drive|Sega's 16-bit console of 1988, called Genesis in North America.
+Nintendo Sega rivalry|The competition between Nintendo and Sega around 1990.
+console exclusivity deals|Deals that a game appears on one console only.
+video game publishers|Companies that pay for, market and sell games.
+game development studios|Companies that make games.
+first-party studio development|Development by studios of the console maker.
+third-party game development|Development by independent companies.
+independent game developers|Developers without a large publisher.
+developer publisher contracts|Contracts between developers and publishers.
+game production budgets|The money planned for making a game.
+game financing models|Ways of paying for a game's development.
+milestone payment contracts|Contracts that pay when agreed stages are reached.
+game publishing agreements|Agreements on publishing a game.
+software retail distribution|Selling software in shops.
+boxed game packaging|Games sold in a box.
+game marketing campaigns|Planned advertising for a game.
+video game advertising|Advertising for video games.
+software piracy challenges|The problems of illegal copies.
+copy protection history|The history of protecting software against copying.
+game localization history|The history of fitting games to other languages and countries.
+regional game releases|Games coming out at different times or in different versions per region.
+quality assurance teams|The teams that test for quality.
+game testing processes|The steps of testing a game.
+bug tracking history|The history of recording and following faults.
+video game producers|The people who manage the making of a game.
+game design documents|The documents that describe a planned game.
+production scheduling methods|Ways of planning the time of production.
+development team specialization|Team members each doing one kind of work.
+programmer artist collaboration|Programmers and artists working together.
+game soundtrack production|Making the music of a game.
+sprite graphics development|Making small 2D pictures that move.
+tile-based graphics|Pictures built from small repeated squares.
+game engine evolution|How game engines changed over time.
+custom game engines|Engines a studio builds for itself.
+3D graphics transition|The change from 2D to 3D in the 1990s.
+polygon rendering hardware|Hardware that draws 3D shapes made of polygons.
+Doom shareware distribution|The first part of Doom being given away for free in 1993.
+id Software history|The story of the studio founded in 1991 that made Wolfenstein 3D, Doom and Quake.
+shareware business model|Giving away a part for free and selling the rest.
+computer game publishers|Publishers of games for computers.
+Sierra On-Line|The company of Ken and Roberta Williams, founded in 1979, known for King's Quest.
+LucasArts adventure games|The adventures of LucasArts, such as Monkey Island.
+Electronic Arts founding|The founding of Electronic Arts by Trip Hawkins in 1982.
+MicroProse founding|The founding of MicroProse by Sid Meier and Bill Stealey in 1982.
+Origin Systems history|The story of the studio founded in 1983 by Richard Garriott, known for Ultima.
+Infogrames expansion|The French publisher Infogrames, founded in 1983, buying many companies in the 1990s.
+1990s PC gaming|Playing on PCs in the 1990s.
+CD-ROM game distribution|Selling games on CD-ROM.
+multimedia game production|Making games with video and sound.
+online game services|Services for playing over the internet.
+multiplayer server costs|What servers for multiplayer games cost.
+subscription game models|Games paid for by a regular fee.
+digital game storefronts|Online shops for games.
+Steam platform launch|The start of Valve's platform Steam in 2003.
+downloadable game distribution|Selling games as downloads.
+indie game publishing|Publishing games of independent developers.
+early-access game funding|Selling a game before it is finished to pay for its development.
+Tetris game origins|The beginnings of Tetris in Moscow in 1984.
+Tetris development history|The story of how Tetris was made and spread.
+Alexey Pajitnov|The Russian programmer (born 1955) who created Tetris.
+Alexey Pajitnov biography|The life of Alexey Pajitnov, who moved to the United States in 1991.
+Soviet computer science|Computer science in the Soviet Union.
+Soviet Academy of Sciences|The highest research institution of the Soviet Union.
+Dorodnitsyn Computing Centre|The Moscow research center where Pajitnov worked.
+Moscow computer laboratory|The laboratory in Moscow where Tetris was written.
+1984 Tetris creation|Tetris being created in June 1984.
+Electronika 60 computer|The Soviet computer on which the first Tetris ran.
+Electronika 60 display|The screen of the Electronika 60, which showed only text.
+text character graphics|Pictures made of text characters.
+tetromino puzzle pieces|The pieces of four squares each.
+polyomino mathematical puzzles|Puzzles with shapes made of joined squares.
+pentomino puzzle inspiration|The puzzle with pieces of five squares that gave Pajitnov the idea.
+tetromino geometric shapes|The shapes that can be made from four squares.
+seven Tetris pieces|The seven pieces of Tetris: I, O, T, S, Z, J and L.
+falling block gameplay|Play with blocks that fall.
+gravity game mechanics|Rules by which things fall.
+horizontal piece movement|Moving a piece left and right.
+piece rotation mechanics|The rules for turning a piece.
+line clearing rules|The rule that a full row disappears.
+four-line Tetris clear|Clearing four rows at once, called a Tetris.
+Tetris scoring history|How points in Tetris were counted over time.
+increasing game speed|The pieces falling faster and faster.
+game over conditions|The conditions for the end of the game: the pieces reach the top.
+Tetris prototype programming|Writing the first test version of Tetris.
+early Tetris code|The first program code of Tetris.
+Vadim Gerasimov|The Russian programmer who, as a schoolboy, moved Tetris to the IBM PC.
+Gerasimov IBM port|Gerasimov's version of Tetris for the IBM PC.
+IBM PC version|The Tetris version for the IBM PC, which spread quickly.
+color graphics adaptation|Adding color to the game.
+early game distribution|The first ways the game was passed on.
+Soviet software sharing|Software being copied freely from person to person in the Soviet Union.
+Tetris international spread|Tetris spreading to other countries, first to Hungary.
+Robert Stein|The businessman who saw Tetris in Hungary and sold rights to it in the West.
+Andromeda Software|Robert Stein's company in London.
+Tetris licensing negotiations|The talks about the rights to Tetris.
+Soviet software exports|The Soviet Union selling software abroad.
+ELORG organization|The Soviet state body for the export of software and hardware.
+Elektronorgtechnica licensing|The granting of rights by Elektronorgtechnica, ELORG's full name.
+Nikolai Belikov|The ELORG official who negotiated the Tetris rights.
+software rights disputes|Fights about the rights to software.
+Western publishing rights|The rights to publish in the West.
+Mirrorsoft Tetris edition|The Tetris version of the British publisher Mirrorsoft.
+Spectrum HoloByte|The American publisher that sold Tetris for PCs in the United States.
+Robert Maxwell|The British media owner (1923–1991) whose group owned Mirrorsoft.
+Kevin Maxwell|Robert Maxwell's son, who took part in the Tetris talks.
+Atari Games involvement|Atari Games taking part through its brand Tengen.
+Tengen Tetris version|Tengen's NES version of Tetris, which had to be taken off the market in 1989.
+Nintendo licensing strategy|Nintendo's plan of getting the console and handheld rights directly from ELORG.
+Henk Rogers|The Dutch-born game publisher (born 1953) who secured Tetris for Nintendo.
+Bullet-Proof Software|Henk Rogers's company in Japan.
+Henk Rogers biography|The life of Henk Rogers, who later founded The Tetris Company with Pajitnov.
+Nintendo Game Boy|Nintendo's handheld console of 1989.
+Game Boy Tetris|The Tetris version for the Game Boy.
+1989 handheld release|Tetris coming out for the Game Boy in 1989.
+Tetris cartridge bundling|Tetris being sold together with the Game Boy.
+Nintendo NES Tetris|Nintendo's own Tetris for the NES, of 1989.
+NES publishing disputes|The fight about who may publish Tetris for the NES.
+Tetris copyright litigation|The court cases about Tetris, such as Nintendo against Tengen.
+Soviet intellectual property|Works made in the Soviet Union belonging to the state.
+international licensing agreements|License contracts across borders.
+handheld game rights|The rights for handheld devices.
+home console rights|The rights for consoles at home.
+arcade game rights|The rights for arcade machines.
+Tetris publishing contracts|The contracts for publishing Tetris.
+Soviet market reforms|The economic reforms of the late Soviet Union (perestroika).
+late Cold War gaming|Games in the last years of the Cold War.
+Tetris worldwide popularity|Tetris being loved all over the world.
+competitive Tetris gameplay|Playing Tetris against others.
+high score competition|Competing for the most points.
+Tetris speedrunning history|The history of playing Tetris as fast as possible.
+Classic Tetris World Championship|The yearly tournament on NES Tetris, held since 2010.
+well placement strategies|Plans for where to leave the empty column.
+stack height management|Keeping the pile low.
+Tetris piece randomization|How the next piece is chosen by chance.
+seven-bag piece randomizer|The method that deals all seven pieces in mixed order before repeating.
+piece preview evolution|How the display of the next pieces changed.
+hold piece mechanic|The rule that lets a player put one piece aside for later.
+hard drop mechanics|Dropping a piece to the bottom at once.
+wall kick systems|Rules that shift a piece when a turn would hit a wall.
+Super Rotation System|The standard rules for turning pieces in today's Tetris games (SRS).
+Tetris Guideline standards|The rules The Tetris Company sets for licensed games.
+modern Tetris implementations|Today's versions of Tetris.
+Tetris effect phenomenon|Seeing falling pieces in the mind after playing for a long time.
+Tetris Effect video game|A Tetris game of 2018 with music and light effects.
+Tetris 99 multiplayer|A Nintendo Switch game of 2019 in which 99 players play against each other.
+Tetris battle royale|Tetris in which many play until one is left.
+Tetris trademark protection|The name Tetris being a protected trademark.
+Tetris trade dress|The protected look of Tetris.
+The Tetris Company|The company founded in 1996 that licenses Tetris.
+Blue Planet Software|Henk Rogers's later company in Hawaii.
+Pajitnov Rogers partnership|Pajitnov and Rogers working together since their meeting in Moscow in 1989.
+Tetris rights ownership|Who owns the rights to Tetris.
+Tetris royalties history|The story of the payments: Pajitnov got a share only from 1996.
+Tetris game preservation|Keeping the versions of Tetris for the future.
+Tetris cultural influence|The mark Tetris has left on culture.
+Tetris educational applications|Uses of Tetris for learning.
