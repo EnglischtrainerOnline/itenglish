@@ -25,8 +25,9 @@ var POSTERS=[
   { id:"test-time", name:"Test Time", title:["TEST","TIME!"], em:2.75, art:board, lvl:function(p,s){ on(s,"an-tick",p); }, mins:45, set:[10,15,20,30,45,60,90], ask:"Wie lange dauert der Test?", at:"oder Ende um", pre:"Ends at",
     lines:["Test mode: on.","Read every question twice.","Start with the easy questions.","Check your answers at the end.","Stay calm. You can do this.","Good luck, everyone!"],
     back:{ title:["TIME’S","UP!"], em:3.25, line:"Please hand in your test now." } },
-  { id:"good-evening", name:"Good Evening", title:["GOOD","EVENING!"], em:4.8, art:moon, lvl:moonLvl, mins:10, set:[5,10,15,20,30], ask:"Wann geht es los?", at:"oder Beginn um", pre:"We start at",
-    lines:["Dark mode: on.","Day shift complete. Evening class loading …","Checking camera and microphone …","City online. Brains online.","Grab a drink. Get comfortable.","Nice to see you!"], back:GO }
+  { id:"good-evening", name:"Good Evening", title:["GOOD","EVENING!"], em:4.8, art:moon, lvl:moonLvl, mins:10, set:[5,10,15,20,30], ask:"Wann ist Schluss?", at:"oder Ende um", pre:"We finish at",
+    lines:["That’s a wrap for today.","Lessons complete. Saving your progress …","Thank you for your hard work today!","Great effort, everyone. Well done!","Closing all tabs. Logging off …","Time to relax. Enjoy your evening!"],
+    back:{ title:["SEE YOU","SOON!"], em:4.15, line:"Schönen Feierabend, everyone!" } }
 ];
 function byId(h){ for(var i=0;i<POSTERS.length;i++) if(POSTERS[i].id===h) return POSTERS[i]; return null; }
 function glass(empty,full){ return function(p,s){ s.querySelector(".an-lvl").style.transform="translateY("+(empty-p*(empty-full))+"px)"; }; }   /* rising liquid */
