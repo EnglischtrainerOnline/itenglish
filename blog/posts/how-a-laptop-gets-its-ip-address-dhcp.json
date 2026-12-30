@@ -1,0 +1,137 @@
+{
+ "title": "How a Laptop Gets Its IP Address: DHCP in Four Steps",
+ "date": "2026-12-31",
+ "status": "published",
+ "category": "lernfeld",
+ "lf": "LF3",
+ "level": "A2–B1",
+ "lang": "en",
+ "teaser": "Laptop auf, WLAN an, fertig. Aber woher kommt eigentlich die IP-Adresse? DHCP erledigt das in vier kurzen Nachrichten, die du hier auf Englisch kennenlernst.",
+ "minutes": 2,
+ "tags": [
+  "Netzwerk",
+  "DHCP",
+  "IP address",
+  "LF3"
+ ],
+ "icons": [
+  "router",
+  "laptop",
+  "wifi",
+  "swap"
+ ],
+ "html": "<p>A guest opens her laptop in a hotel, connects to the Wi-Fi and reads her mail one minute later. Nobody typed an IP address. A small service did the work: <b>DHCP</b>, the Dynamic Host Configuration Protocol.</p><h2>Four short messages</h2><p>The laptop and the DHCP server exchange four messages. Technicians remember them with the word <b>DORA</b>.</p><ol><li><b>Discover:</b> The laptop asks the whole network, “Is there a DHCP server?”</li><li><b>Offer:</b> A server answers, “You can have 192.168.1.50.”</li><li><b>Request:</b> The laptop says, “Yes, I would like this address.”</li><li><b>Acknowledge:</b> The server confirms, “It is yours.”</li></ol><p>The server sends more than an address. The laptop also gets the subnet mask, the default gateway and the DNS server.</p><h2>The address is only borrowed</h2><p>The laptop does not own the address. It gets a <b>lease</b> for a limited time, for example 24 hours. Before the lease ends, the laptop asks the server to renew it.</p><h2>When DHCP fails</h2><p>If no server answers, a Windows computer gives itself an address that starts with 169.254. This is called APIPA. For a technician it is a clear sign: the computer could not reach the DHCP server.</p><pre><code>ipconfig /release\nipconfig /renew</code></pre><p>These two Windows commands give the address back and ask for a new one.</p>",
+ "html_de": "<p>Ein Gast klappt im Hotel den Laptop auf, verbindet sich mit dem WLAN und liest eine Minute später seine E-Mails. Niemand hat eine IP-Adresse eingetippt. Ein kleiner Dienst hat die Arbeit erledigt: <b>DHCP</b>, das <span lang=\"en\">Dynamic Host Configuration Protocol</span>.</p><h2>Vier kurze Nachrichten</h2><p>Der Laptop und der DHCP-Server tauschen vier Nachrichten aus. Als Merkhilfe dient das Wort <b>DORA</b>.</p><ol><li><b><span lang=\"en\">Discover</span></b> (entdecken): Der Laptop fragt das ganze Netzwerk: „Gibt es hier einen DHCP-Server?“</li><li><b><span lang=\"en\">Offer</span></b> (Angebot): Ein Server antwortet: „Du kannst 192.168.1.50 haben.“</li><li><b><span lang=\"en\">Request</span></b> (Anfrage): Der Laptop sagt: „Ja, diese Adresse hätte ich gern.“</li><li><b><span lang=\"en\">Acknowledge</span></b> (bestätigen): Der Server bestätigt: „Sie gehört dir.“</li></ol><p>Der Server schickt mehr als nur eine Adresse. Der Laptop bekommt auch die Subnetzmaske, das Standardgateway und den DNS-Server.</p><h2>Die Adresse ist nur geliehen</h2><p>Die Adresse gehört dem Laptop nicht. Er bekommt eine <b><span lang=\"en\">lease</span></b> (Leihe, Lease) für eine begrenzte Zeit, zum Beispiel 24 Stunden. Bevor die Lease endet, bittet der Laptop den Server, sie zu verlängern.</p><h2>Wenn DHCP ausfällt</h2><p>Wenn kein Server antwortet, gibt sich ein Windows-Computer selbst eine Adresse, die mit 169.254 beginnt. Das heißt APIPA. Für die Fehlersuche ist das ein klares Zeichen: Der Computer hat den DHCP-Server nicht erreicht.</p><pre><code>ipconfig /release\nipconfig /renew</code></pre><p>Diese zwei Windows-Befehle geben die Adresse zurück und fordern eine neue an.</p>",
+ "vocab": [
+  [
+   "to connect to the Wi-Fi",
+   "sich mit dem WLAN verbinden"
+  ],
+  [
+   "to exchange messages",
+   "Nachrichten austauschen"
+  ],
+  [
+   "the default gateway",
+   "das Standardgateway"
+  ],
+  [
+   "the subnet mask",
+   "die Subnetzmaske"
+  ],
+  [
+   "a lease",
+   "eine Lease / eine befristete Zuweisung"
+  ],
+  [
+   "to renew the lease",
+   "die Lease verlängern"
+  ],
+  [
+   "to reach the DHCP server",
+   "den DHCP-Server erreichen"
+  ],
+  [
+   "to confirm a request",
+   "eine Anfrage bestätigen"
+  ],
+  [
+   "a clear sign",
+   "ein klares Zeichen"
+  ]
+ ],
+ "key": [
+  {
+   "en": "The laptop gets a [lease] for a limited time.",
+   "de": "Der Laptop bekommt eine Lease für eine begrenzte Zeit."
+  },
+  {
+   "en": "The laptop asks the server to [renew] the lease.",
+   "de": "Der Laptop bittet den Server, die Lease zu verlängern."
+  },
+  {
+   "en": "The computer could not [reach] the DHCP server.",
+   "de": "Der Computer konnte den DHCP-Server nicht erreichen."
+  },
+  {
+   "en": "The laptop also gets the default [gateway] and the DNS server.",
+   "de": "Der Laptop bekommt auch das Standardgateway und den DNS-Server."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is the correct order of the four DHCP messages?",
+   "o": [
+    "Discover, Offer, Request, Acknowledge",
+    "Request, Offer, Discover, Acknowledge",
+    "Offer, Discover, Acknowledge, Request"
+   ],
+   "a": 0,
+   "e": "The first letters form the word DORA."
+  },
+  {
+   "q": "A Windows computer has the address 169.254.12.7. What does this tell a technician?",
+   "o": [
+    "The DNS server is wrong.",
+    "The lease is 24 hours long.",
+    "No DHCP server answered."
+   ],
+   "a": 2,
+   "e": "An address that starts with 169.254 is an APIPA address, which the computer gives itself."
+  },
+  {
+   "q": "What is a lease?",
+   "o": [
+    "a message from the laptop to the whole network",
+    "an address for a limited time",
+    "the address of the DNS server"
+   ],
+   "a": 1,
+   "e": "The laptop only borrows the address and must renew the lease."
+  }
+ ],
+ "talk": [
+  "Why is automatic address assignment practical in a hotel, a school or a large office?",
+  "Which devices in a company should perhaps always keep the same address, and why?",
+  "How could someone explain a lease to a friend with an example from everyday life?"
+ ],
+ "talk_de": [
+  "Warum ist die automatische Adressvergabe in einem Hotel, einer Schule oder einem großen Büro praktisch?",
+  "Welche Geräte in einem Unternehmen sollten vielleicht immer dieselbe Adresse behalten, und warum?",
+  "Wie könnte jemand einem Freund eine Lease mit einem Beispiel aus dem Alltag erklären?"
+ ],
+ "links": [
+  {
+   "t": "Thema im Themenpool: IPv4 Address Assignment",
+   "u": "thema/lf3/ipv4-address-assignment-static-dhcp-and-apipa/"
+  },
+  {
+   "t": "Praxislabor: ipconfig ausprobieren",
+   "u": "gateway/#praxislabor"
+  },
+  {
+   "t": "Beitrag: Bandwidth, Throughput and Latency",
+   "u": "blog/bandwidth-throughput-latency-explained/"
+  }
+ ]
+}

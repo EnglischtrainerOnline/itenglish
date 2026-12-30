@@ -1,0 +1,137 @@
+{
+ "title": "Primary Key and Foreign Key: How Tables Find Each Other",
+ "date": "2026-12-31",
+ "status": "published",
+ "category": "lernfeld",
+ "lf": "LF5",
+ "level": "A2–B1",
+ "lang": "en",
+ "teaser": "Zwei Kunden heißen Anna Müller. Welche ist gemeint? Mit Primär- und Fremdschlüsseln löst eine Datenbank dieses Problem. Die wichtigsten Wörter dazu auf Englisch.",
+ "minutes": 2,
+ "tags": [
+  "Datenbanken",
+  "SQL",
+  "primary key",
+  "LF5"
+ ],
+ "icons": [
+  "database",
+  "key",
+  "table",
+  "link"
+ ],
+ "html": "<p>An online shop has two customers named Anna Müller. One lives in Graz, the other in Kiel. An order comes in. Which Anna gets the package? A name is not enough. The database needs a key.</p><h2>The primary key</h2><p>Every row in a table gets a value that exists only once. This is the <b>primary key</b>. In the table <code>customers</code>, it is the customer ID.</p><table><thead><tr><th scope=\"col\">customer_id</th><th scope=\"col\">name</th><th scope=\"col\">city</th></tr></thead><tbody><tr><td>17</td><td>Anna Müller</td><td>Graz</td></tr><tr><td>42</td><td>Anna Müller</td><td>Kiel</td></tr></tbody></table><p>A primary key must be <b>unique</b>, and it must never be empty.</p><h2>The foreign key</h2><p>The table <code>orders</code> does not repeat the name and the city. It stores only the customer ID. In this table, the customer ID is a <b>foreign key</b>: it refers to the primary key of another table.</p><table><thead><tr><th scope=\"col\">order_id</th><th scope=\"col\">customer_id</th><th scope=\"col\">product</th></tr></thead><tbody><tr><td>9001</td><td>42</td><td>USB-C cable</td></tr></tbody></table><p>Order 9001 belongs to customer 42. The package goes to Kiel.</p><h2>Why not put everything in one table?</h2><p>If Anna moves, her address is changed in one place only. No old address stays in old orders by mistake. Less repeated data means fewer errors.</p><ul><li>Each row is identified by its primary key.</li><li>The foreign key refers to the customers table.</li><li>The two tables are linked by the customer ID.</li></ul>",
+ "html_de": "<p>Ein Onlineshop hat zwei Kundinnen, die Anna Müller heißen. Die eine wohnt in Graz, die andere in Kiel. Eine Bestellung kommt herein. Welche Anna bekommt das Paket? Ein Name reicht nicht. Die Datenbank braucht einen Schlüssel.</p><h2>Der Primärschlüssel</h2><p>Jede Zeile einer Tabelle bekommt einen Wert, den es nur einmal gibt. Das ist der <b><span lang=\"en\">primary key</span></b> (Primärschlüssel). In der Tabelle <code>customers</code> ist es die Kundennummer.</p><table><thead><tr><th scope=\"col\">customer_id</th><th scope=\"col\">name</th><th scope=\"col\">city</th></tr></thead><tbody><tr><td>17</td><td>Anna Müller</td><td>Graz</td></tr><tr><td>42</td><td>Anna Müller</td><td>Kiel</td></tr></tbody></table><p>Ein Primärschlüssel muss <b><span lang=\"en\">unique</span></b> (eindeutig) sein und darf nie leer sein.</p><h2>Der Fremdschlüssel</h2><p>Die Tabelle <code>orders</code> wiederholt Name und Stadt nicht. Sie speichert nur die Kundennummer. In dieser Tabelle ist die Kundennummer ein <b><span lang=\"en\">foreign key</span></b> (Fremdschlüssel): Er verweist auf den Primärschlüssel einer anderen Tabelle.</p><table><thead><tr><th scope=\"col\">order_id</th><th scope=\"col\">customer_id</th><th scope=\"col\">product</th></tr></thead><tbody><tr><td>9001</td><td>42</td><td>USB-C cable</td></tr></tbody></table><p>Bestellung 9001 gehört zu Kundin 42. Das Paket geht nach Kiel.</p><h2>Warum nicht alles in eine Tabelle?</h2><p>Wenn Anna umzieht, wird ihre Adresse nur an einer Stelle geändert. In alten Bestellungen bleibt nicht aus Versehen eine alte Adresse stehen. Weniger doppelte Daten bedeuten weniger Fehler.</p><ul><li>Jede Zeile wird durch ihren Primärschlüssel identifiziert.</li><li>Der Fremdschlüssel verweist auf die Kundentabelle.</li><li>Die zwei Tabellen sind über die Kundennummer verknüpft.</li></ul>",
+ "vocab": [
+  [
+   "a primary key",
+   "ein Primärschlüssel"
+  ],
+  [
+   "a foreign key",
+   "ein Fremdschlüssel"
+  ],
+  [
+   "a row in a table",
+   "eine Zeile in einer Tabelle"
+  ],
+  [
+   "a unique value",
+   "ein eindeutiger Wert"
+  ],
+  [
+   "to refer to another table",
+   "auf eine andere Tabelle verweisen"
+  ],
+  [
+   "to store the customer ID",
+   "die Kundennummer speichern"
+  ],
+  [
+   "to link two tables",
+   "zwei Tabellen verknüpfen"
+  ],
+  [
+   "repeated data",
+   "doppelte Daten"
+  ],
+  [
+   "by mistake",
+   "aus Versehen"
+  ]
+ ],
+ "key": [
+  {
+   "en": "A primary key must be [unique].",
+   "de": "Ein Primärschlüssel muss eindeutig sein."
+  },
+  {
+   "en": "The foreign key [refers] to the customers table.",
+   "de": "Der Fremdschlüssel verweist auf die Kundentabelle."
+  },
+  {
+   "en": "The two tables are [linked] by the customer ID.",
+   "de": "Die zwei Tabellen sind über die Kundennummer verknüpft."
+  },
+  {
+   "en": "Each [row] is identified by its primary key.",
+   "de": "Jede Zeile wird durch ihren Primärschlüssel identifiziert."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which statement about a primary key is correct?",
+   "o": [
+    "It may be empty in some rows.",
+    "It exists only once in the table.",
+    "It is always a person's name."
+   ],
+   "a": 1,
+   "e": "A primary key is unique and never empty."
+  },
+  {
+   "q": "In the table orders, what is customer_id?",
+   "o": [
+    "a primary key",
+    "a product name",
+    "a foreign key"
+   ],
+   "a": 2,
+   "e": "It refers to the primary key of the table customers."
+  },
+  {
+   "q": "Where does the package for order 9001 go?",
+   "o": [
+    "to Kiel",
+    "to Graz",
+    "to both cities"
+   ],
+   "a": 0,
+   "e": "The order stores customer ID 42, and customer 42 lives in Kiel."
+  }
+ ],
+ "talk": [
+  "Where do people meet unique numbers in everyday life, and why are they needed?",
+  "What could happen in a shop when the same address is stored in five different places?",
+  "Why is a name a bad key for a person?"
+ ],
+ "talk_de": [
+  "Wo begegnen Menschen im Alltag eindeutigen Nummern, und warum braucht man sie?",
+  "Was könnte in einem Shop passieren, wenn dieselbe Adresse an fünf verschiedenen Stellen gespeichert ist?",
+  "Warum ist ein Name ein schlechter Schlüssel für eine Person?"
+ ],
+ "links": [
+  {
+   "t": "Thema im Themenpool: Primary and Foreign Keys",
+   "u": "thema/lf5/primary-and-foreign-keys/"
+  },
+  {
+   "t": "Vokabeltrainer",
+   "u": "gateway/#lexicon"
+  },
+  {
+   "t": "Tests zu deinen Themen",
+   "u": "gateway/#tests"
+  }
+ ]
+}

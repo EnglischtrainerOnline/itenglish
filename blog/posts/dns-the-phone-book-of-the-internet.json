@@ -1,0 +1,137 @@
+{
+ "title": "DNS: The Phone Book of the Internet",
+ "date": "2026-12-31",
+ "status": "published",
+ "category": "lernfeld",
+ "lf": "LF9",
+ "level": "A2–B1",
+ "lang": "en",
+ "teaser": "„Das Internet geht nicht!“ Oft geht das Internet sehr wohl, nur die Namensauflösung nicht. So erklärst du DNS und die wichtigsten Record-Typen auf Englisch.",
+ "minutes": 2,
+ "tags": [
+  "Netzwerkdienste",
+  "DNS",
+  "name resolution",
+  "LF9"
+ ],
+ "icons": [
+  "globe",
+  "book",
+  "server",
+  "search"
+ ],
+ "html": "<p>“The Internet is down!” says a user. The technician opens a command line and types <code>ping 9.9.9.9</code>. Four replies come back. So the Internet connection works. But no website opens. The problem is the phone book.</p><h2>Names for people, numbers for machines</h2><p>People remember names like <code>example.com</code>. Computers need IP addresses. The <b>Domain Name System</b> (DNS) translates names into addresses. This is called <b>name resolution</b>.</p><h2>Who answers?</h2><p>The computer asks a <b>resolver</b>, usually a server of the company or the Internet provider. The resolver finds the answer and remembers it for some time. This memory is the <b>cache</b>. It makes the next request faster.</p><h2>Four record types to know</h2><table><thead><tr><th scope=\"col\">Record</th><th scope=\"col\">What it stores</th></tr></thead><tbody><tr><td>A</td><td>the IPv4 address of a name</td></tr><tr><td>AAAA</td><td>the IPv6 address of a name</td></tr><tr><td>MX</td><td>the mail server of a domain</td></tr><tr><td>CNAME</td><td>a second name (alias) for another name</td></tr></tbody></table><h2>A quick test</h2><pre><code>nslookup example.com</code></pre><p>If this command shows an address, DNS is working. If it shows an error, the technician checks which DNS server the computer is using.</p><ul><li>The name cannot be resolved.</li><li>Which DNS server is the client using?</li><li>The MX record points to the wrong server.</li></ul>",
+ "html_de": "<p>„Das Internet geht nicht!“, sagt eine Benutzerin. Der Techniker öffnet eine Kommandozeile und tippt <code>ping 9.9.9.9</code>. Vier Antworten kommen zurück. Die Internetverbindung funktioniert also. Trotzdem öffnet sich keine Website. Das Problem ist das Telefonbuch.</p><h2>Namen für Menschen, Nummern für Maschinen</h2><p>Menschen merken sich Namen wie <code>example.com</code>. Computer brauchen IP-Adressen. Das <b><span lang=\"en\">Domain Name System</span></b> (DNS) übersetzt Namen in Adressen. Das nennt man <b><span lang=\"en\">name resolution</span></b> (Namensauflösung).</p><h2>Wer antwortet?</h2><p>Der Computer fragt einen <b><span lang=\"en\">resolver</span></b>, meistens einen Server der Firma oder des Internetanbieters. Der Resolver findet die Antwort und merkt sie sich eine Zeit lang. Dieses Gedächtnis ist der <b><span lang=\"en\">cache</span></b> (Zwischenspeicher). Er macht die nächste Anfrage schneller.</p><h2>Vier Record-Typen, die du kennen solltest</h2><table><thead><tr><th scope=\"col\">Record</th><th scope=\"col\">Was er speichert</th></tr></thead><tbody><tr><td>A</td><td>die IPv4-Adresse eines Namens</td></tr><tr><td>AAAA</td><td>die IPv6-Adresse eines Namens</td></tr><tr><td>MX</td><td>den Mailserver einer Domain</td></tr><tr><td>CNAME</td><td>einen zweiten Namen (Alias) für einen anderen Namen</td></tr></tbody></table><h2>Ein schneller Test</h2><pre><code>nslookup example.com</code></pre><p>Wenn dieser Befehl eine Adresse zeigt, funktioniert DNS. Wenn er einen Fehler zeigt, prüft man, welchen DNS-Server der Computer verwendet.</p><ul><li>Der Name kann nicht aufgelöst werden.</li><li>Welchen DNS-Server verwendet der Client?</li><li>Der MX-Eintrag zeigt auf den falschen Server.</li></ul>",
+ "vocab": [
+  [
+   "name resolution",
+   "die Namensauflösung"
+  ],
+  [
+   "to resolve a name",
+   "einen Namen auflösen"
+  ],
+  [
+   "to translate names into addresses",
+   "Namen in Adressen übersetzen"
+  ],
+  [
+   "the cache",
+   "der Zwischenspeicher"
+  ],
+  [
+   "a mail server",
+   "ein Mailserver"
+  ],
+  [
+   "an alias",
+   "ein Alias / ein zweiter Name"
+  ],
+  [
+   "to point to a server",
+   "auf einen Server zeigen"
+  ],
+  [
+   "the Internet provider",
+   "der Internetanbieter"
+  ],
+  [
+   "a command line",
+   "eine Kommandozeile"
+  ]
+ ],
+ "key": [
+  {
+   "en": "DNS [translates] names into addresses.",
+   "de": "DNS übersetzt Namen in Adressen."
+  },
+  {
+   "en": "The name cannot be [resolved].",
+   "de": "Der Name kann nicht aufgelöst werden."
+  },
+  {
+   "en": "The MX record [points] to the wrong server.",
+   "de": "Der MX-Eintrag zeigt auf den falschen Server."
+  },
+  {
+   "en": "The [cache] makes the next request faster.",
+   "de": "Der Zwischenspeicher macht die nächste Anfrage schneller."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Which record stores the mail server of a domain?",
+   "o": [
+    "the A record",
+    "the MX record",
+    "the CNAME record"
+   ],
+   "a": 1,
+   "e": "MX stands for mail exchanger."
+  },
+  {
+   "q": "The ping to 9.9.9.9 works, but no website opens. What is the most likely problem?",
+   "o": [
+    "The network cable is broken.",
+    "The Internet line is down.",
+    "Name resolution does not work."
+   ],
+   "a": 2,
+   "e": "The connection to an IP address works, so only the translation of names is missing."
+  },
+  {
+   "q": "What does a resolver keep in its cache?",
+   "o": [
+    "answers it has already found",
+    "the passwords of the users",
+    "all websites of the Internet"
+   ],
+   "a": 0,
+   "e": "The resolver remembers answers for some time to make the next request faster."
+  }
+ ],
+ "talk": [
+  "Why do people prefer names to numbers, also for phone contacts?",
+  "What would using the Internet be like without DNS?",
+  "How could a support technician explain to a customer that the Internet is not down?"
+ ],
+ "talk_de": [
+  "Warum bevorzugen Menschen Namen statt Nummern, auch bei Telefonkontakten?",
+  "Wie wäre es, das Internet ohne DNS zu benutzen?",
+  "Wie könnte jemand im Support einem Kunden erklären, dass das Internet nicht ausgefallen ist?"
+ ],
+ "links": [
+  {
+   "t": "Thema im Themenpool: DNS Zones, Records and Name Resolution",
+   "u": "thema/lf9/dns-zones-records-and-name-resolution/"
+  },
+  {
+   "t": "Praxislabor: nslookup ausprobieren",
+   "u": "gateway/#praxislabor"
+  },
+  {
+   "t": "Terminal",
+   "u": "gateway/#terminal"
+  }
+ ]
+}
