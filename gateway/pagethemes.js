@@ -130,6 +130,10 @@ hoertrainer:{w:"#7FD6A8",f:"Outfit",bg:"repeating-linear-gradient(90deg,transpar
 praxislabor:{w:"#8FB8FF",f:"Outfit",bg:"linear-gradient(var(--k) 1px,transparent 1px) 0 0/100% 34px",
  css:"$ .lb-term{border-color:var(--w2)}",
  sc:function(){ return R(0,0,800,300,"w0")+glow(520,140,280,"w",.6)+R(286,40,340,214,"dk",12)+R(286,40,340,30,"w2",12)+C(306,55,5,"dk")+C(324,55,5,"dk")+C(342,55,5,"dk")+T(308,104,"> ipconfig",21,"lt","start","mo")+T(308,134,"192.168.1.34",21,"w3","start","mo")+T(308,170,"> ping 192.168.1.1",21,"lt","start","mo")+T(308,200,"Reply  Reply  Reply",21,"w3","start","mo")+R(308,218,14,20,"lt")+R(650,86,118,46,"pp",8)+R(650,146,118,46,"pp",8)+R(650,206,118,46,"w3",8)+T(709,117,"#4172",20,"dk","middle","mo")+T(709,177,"#4173",20,"dk","middle","mo")+T(709,237,"#4174",20,"dk","middle","mo")+R(0,276,800,24,"w1"); }},
+terminal:{w:"#8FB8FF",f:"Outfit",bg:"linear-gradient(var(--k) 1px,transparent 1px) 0 0/100% 34px",
+ css:"$ .tm-win{border-color:var(--w2)}",
+ sc:function(){ function win(x,y,w,h,bar,a,b,dots){ return R(x,y,w,h,"dk",10)+R(x,y,w,26,bar,10)+(dots?C(x+16,y+13,4,"dk")+C(x+30,y+13,4,"dk")+C(x+44,y+13,4,"dk"):"")+T(x+14,y+58,a,18,"lt","start","mo")+T(x+14,y+84,b,18,"w3","start","mo"); }
+  return R(0,0,800,300,"w0")+glow(520,140,280,"w",.6)+win(252,30,250,118,"w2","$ ls -la","notes.txt")+win(398,96,262,118,"pp","PS> Get-Process","notepad")+win(556,162,222,104,"w2","% open .","Finder",1)+R(0,276,800,24,"w1"); }},
 "prompt-generator":{w:"#C9A7FF",f:"Outfit",bg:"radial-gradient(circle,var(--k) 0 2px,transparent 2.5px) 0 0/30px 30px",
  css:"$ #pgOut{border-color:var(--w2);font-family:var(--mono)}",
  sc:function(){ function ln(x,y,w){ return R(x,y,w,8,"sd",3,.45); } return R(0,0,800,300,"w0")+glow(520,150,280,"w",.7)+R(262,70,170,150,"pp",12)+ln(284,96,110)+ln(284,118,80)+ln(284,140,120)+ln(284,162,60)+L("M452 146h62","sW",8)+L("M498 126l22 20-22 20","sW",8)+R(544,44,220,212,"pp",12)+R(544,44,220,32,"w2",12)+ln(566,96,60)+ln(566,116,170)+ln(566,142,76)+ln(566,162,150)+ln(566,188,54)+ln(566,208,160)+C(746,238,24,"w3")+L("M735 238l8 9 15-17","sD",5)+R(0,284,800,16,"w1"); }},

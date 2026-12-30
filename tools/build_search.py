@@ -38,6 +38,7 @@ E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email
 Alle Übungen|uebungen/|Übersicht über 16 Übungen mit Beispielen|exercises übungen übersicht overview practice üben
 Hörtrainer|gateway/#hoertrainer|Support-Gespräche, Sprachnachrichten und Stand-ups mit Fragen|listening comprehension hören hörverstehen voicemail anrufbeantworter mailbox call telefon stand-up daily notizen
 Praxislabor|gateway/#praxislabor|Übungs-Kommandozeile und Ticket-Desk|simulator lab cmd terminal kommandozeile command line ping ipconfig linux windows bash netsh tracert nslookup ticket helpdesk service desk troubleshooting fehlersuche
+Terminal|gateway/#terminal|Linux, PowerShell und macOS: Grundbefehle in drei Übungs-Kommandozeilen|terminal emulator simulator shell bash zsh powershell cmdlet kommandozeile command line cli konsole console linux windows macos mac befehle commands grundbefehle ls cd pwd mkdir cp mv rm grep chmod sudo get-childitem set-location get-content
 Prompt-Generator|gateway/#prompt-generator|Aus deiner Idee wird ein klarer Prompt|prompt ki ai chatgpt gemini claude duck.ai prompt helper
 Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
 IT-Nachrichten|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette tech news

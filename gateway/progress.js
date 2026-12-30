@@ -49,6 +49,7 @@ var APPS={
     {id:"gr",name:"Grammatik (erledigte Units)",keys:[["itgram-done","union"],["due-gr","max"]]},
     {id:"ho",name:"Hörtrainer",keys:[["hoProg1","max"],["hoSet1","set"],["due-ho","max"]]},
     {id:"pl",name:"Praxislabor",keys:[["plProg1","max"],["plSet1","set"]]},
+    {id:"tm",name:"Terminal",keys:[["tmProg1","max"],["tmSet1","set"]]},
     {id:"ht",name:"Heute (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
     {id:"bl",name:"Blog (Fragen zu den Beiträgen)",keys:[["blogProg1","max"]]},
     {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]}
