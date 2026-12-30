@@ -1,4 +1,4 @@
-/* Blog-Übersicht: Beiträge nach Rubrik filtern (blog/#grammatik) und, nur auf den Geräten des Trainers, den Knopf zum Blog-Studio zeigen. */
+/* Blog: auf der Übersicht Beiträge nach Rubrik filtern (blog/#grammatik); auf allen Blog-Seiten, nur auf den Geräten des Trainers, die Leiste zum Blog-Studio zeigen. */
 (function(){
 "use strict";
 var D=document, nav=D.querySelector(".bf"), list=D.getElementById("bl"), none=D.getElementById("bnone");
@@ -14,5 +14,6 @@ if(nav){
   addEventListener("hashchange",function(){ show(location.hash.slice(1)); });
   show(location.hash.slice(1));
 }
-try{ var s=D.getElementById("bstudio"); if(s&&(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault"))) s.hidden=false; }catch(e){}
+/* Leiste des Trainers: nur mit ?trainer in der Adresse oder auf Geräten, auf denen sein Sprach-Editor eingerichtet ist */
+try{ var s=D.getElementById("bown"); if(s&&(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault"))) s.hidden=false; }catch(e){}
 })();

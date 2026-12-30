@@ -28,3 +28,10 @@
 .bs-act{margin-top:28px;padding-top:4px;border-top:1px solid var(--line)}
 @media(max-width:640px){.bs-list li{grid-template-columns:1fr auto}.bs-list .bs-row{grid-column:1/-1}.bs-card{padding:16px 14px}}
 @media(prefers-reduced-motion:reduce){#studio.busy .bs-say::before{animation:none}}
+.bs-steps{margin:0 0 14px;padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+.bs-steps li{counter-increment:s;position:relative;padding:2px 0 2px 44px;min-height:32px;color:var(--text)}
+.bs-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:700 16px var(--body)}
+.bs-how summary{cursor:pointer;font:700 22px/1.25 var(--display);margin:0 0 0}.bs-how[open] summary{margin-bottom:14px}
+.bs-n{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-weight:600;font-size:17px;color:var(--text)}
+.bs-n b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--accent);color:var(--accent);font:600 15px var(--mono)}
+#studio .btn.bs-big{min-height:54px;padding:10px 26px;font-size:18px}

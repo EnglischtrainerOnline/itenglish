@@ -7,7 +7,7 @@
 (function(){
 "use strict";
 const D=document, W=window, BASE=D.currentScript.src.replace(/blog\/studio\/studio\.js.*$/,""), OWNER="EnglischtrainerOnline", REPO="itenglish", API="https://api.github.com", R=API+"/repos/"+OWNER+"/"+REPO, FLOW=R+"/actions/workflows/blog.yml";
-const VAULT="gwEdVault", TOK="gwEdKey", JOB="gwBlogJob", DRAFT="gwBlogForm", LANG="gwEdLang";
+const VAULT="gwEdVault", TOK="gwEdKey", JOB="gwBlogJob", DRAFT="gwBlogForm", LANG="gwEdLang", HOW="gwBlogHow";
 const CATS=[["lernfeld","Lernfeld","A topic from the Themenpool, explained simply"],["recherche","Recherche","A closer look at a topic, with web research and sources"],["anleitung","Anleitung (tutorial)","Step by step: try something out"],["grammatik","Grammatik","One grammar point with IT examples"],["wortschatz","Wortschatz","A word field, collocations or phrases"],["lerntipps","Lerntipps","How to learn English better"],["pruefung","Prüfung","IHK exam preparation"],["geschichte","Computergeschichte","Computer history"],["technik","Technik & Trends","Current technology, explained for learners"],["virtlantis","Virtlantis","News and guides from the virtual world"],["gateway","Neues im Gateway","New pages and tools on this website"],["kurs","Aus dem Kurs","Notes from course life (no student names)"]];
 const CAT=Object.fromEntries(CATS.map(c=>[c[0],c[1].replace(/ \(.*/,"")]));
 const HINT={lernfeld:"e.g. Subnetting for beginners, or pick a Themenpool topic below",recherche:"e.g. What is post-quantum cryptography and why do admins care?",anleitung:"e.g. Your first Git commit, step by step",grammatik:"e.g. Passive voice in technical documentation",wortschatz:"e.g. 12 collocations for talking about backups",lerntipps:"e.g. How to learn vocabulary in 10 minutes a day",pruefung:"e.g. How to read the English text in the AP1 exam",geschichte:"e.g. The story of the first computer bug",technik:"e.g. Wi-Fi 7 in plain English",virtlantis:"e.g. A first visit to Virtlantis: what to do on arrival",gateway:"e.g. New: the Schreibtrainer, and how to use it",kurs:"e.g. What we practiced this week: support calls"};
@@ -35,9 +35,12 @@ let posts=[], topics=[], cur=null, note=["",0], rec=null;
 function say(t,bad){ note=[t||"",bad?1:0]; const s=$("#bsSay"); if(s){ s.textContent=note[0]; s.classList.toggle("bad",!!note[1]); s.hidden=!note[0]; } }
 function gate(){
   if(!W.crypto||!crypto.subtle){ host.innerHTML='<p class="bs-card">This browser cannot open the Studio. Use a current version of Chrome, Edge, Firefox or Safari.</p>'; return; }
-  if(!L(VAULT)){ host.innerHTML='<div class="bs-card"><h2>Only for the owner of the Gateway</h2><p>The Studio uses the same access key as the voice editor. Set up the voice editor once on this device, then come back to this page.</p><p><a class="btn key" href="blog/studio/?trainer">Set up the voice editor</a> <a class="btn" href="blog/">Back to the blog</a></p><p class="hint">After the setup, reload this page.</p></div>'; return; }
+  if(!L(VAULT)){
+    host.innerHTML='<div class="bs-card"><h2>Before your first blog entry: connect this device (once)</h2><p class="hint">Only for the owner of the Gateway. The Studio uses the same access key as your voice editor. If the voice editor already works on this device, you will not see this step.</p><ol class="bs-steps"><li><b>Open the setup.</b> '+(/[?&]trainer\b/.test(location.search)?'The voice editor panel is open at the bottom right of this page (the round microphone button opens it again).':'Tap this button: <a class="btn key" href="blog/studio/?trainer">Open the setup</a>')+'</li><li><b>Create your access key on GitHub</b> with the link in that panel, paste it there, and choose a password for this device.</li><li><b>Done.</b> This page continues by itself as soon as the key is saved.</li></ol><p><a class="btn" href="blog/">Back to the blog</a></p></div>';
+    const t=setInterval(()=>{ if(L(VAULT)){ clearInterval(t); gate(); } },1000); return;
+  }
   if(!S(TOK)){
-    host.innerHTML='<form class="bs-card" id="bsUnlock"><h2>Unlock the Studio</h2><input type="text" autocomplete="username" value="Gateway voice editor" hidden><label>Password of the voice editor on this device<input name="p" type="password" autocomplete="current-password" required></label><p class="bs-say bad" id="bsSay" hidden></p><button class="btn key">Unlock</button></form>';
+    host.innerHTML='<form class="bs-card" id="bsUnlock"><h2>Unlock the Studio to write a blog entry</h2><p class="hint">Enter the password you chose for the voice editor on this device. After that you can write, revise and publish entries.</p><input type="text" autocomplete="username" value="Gateway voice editor" hidden><label>Password of the voice editor on this device<input name="p" type="password" autocomplete="current-password" required></label><p class="bs-say bad" id="bsSay" hidden></p><button class="btn key">Unlock</button></form>';
     $("#bsUnlock").addEventListener("submit",e=>{ e.preventDefault(); const f=e.target; unseal(f.p.value).then(k=>{ S(TOK,k); main(); },()=>{ f.p.value=""; say("Wrong password.",1); }); });
     $("#bsUnlock input[name=p]").focus({preventScroll:true}); return;
   }
@@ -47,22 +50,23 @@ function main(){
   const d=Object.assign({cat:"lernfeld",level:"A2–B1",lang:"en",len:"m",vocab:1,quiz:1,talk:1,links:1,research:0,publish:0,topic:"",notes:"",lf:"",lft:""},J(S(DRAFT),{}));
   const ck=(k,l,h)=>'<label class="bs-ck"><input type="checkbox" name="'+k+'"'+(d[k]?" checked":"")+'> <span>'+l+(h?' <small>'+h+'</small>':"")+'</span></label>';
   const op=(v,l,c)=>'<option value="'+esc(v)+'"'+(c===v?" selected":"")+'>'+esc(l)+'</option>';
-  host.innerHTML='<div class="bs-top"><p class="hint">Describe the entry. Claude writes it, the website check runs, and you decide when it goes live.</p><button type="button" class="btn" data-a="lock">Lock</button></div>'+
+  host.innerHTML='<div class="bs-top"><p class="hint">Unlocked on this device.</p><button type="button" class="btn" data-a="lock">Lock</button></div>'+
+  '<details class="bs-card bs-how" id="bsHow"'+(L(HOW)?"":" open")+'><summary>How to create a blog entry</summary><ol class="bs-steps"><li><b>Say what it is about.</b> Choose the kind of entry and type a topic below. One line is enough, for example "Subnetting for beginners".</li><li><b>Tap "Write with Claude".</b> Claude writes the entry in 2 to 5 minutes. Keep this page open and watch the status line.</li><li><b>Read the draft.</b> It appears on this page. Nobody else sees it on the website yet.</li><li><b>Publish it, or ask for changes.</b> "Publish" puts it on the blog within about a minute. "Revise with Claude" changes it as you say.</li></ol><div class="bs-row"><button type="button" class="btn" data-a="example">Fill in an example for me</button><span class="hint">Drafts and published entries are listed at the bottom, under "All entries".</span></div></details>'+
   '<p class="bs-say" id="bsSay" role="status" hidden></p>'+
   '<div id="bsView" hidden></div>'+
-  '<form class="bs-card" id="bsForm"><h2>New entry</h2>'+
+  '<form class="bs-card" id="bsForm"><h2>New blog entry</h2><p class="bs-n"><b>1</b> What kind of entry, and for whom?</p>'+
     '<div class="bs-grid"><label>Kind of entry<select name="cat">'+CATS.map(c=>op(c[0],c[1]+": "+c[2],d.cat)).join("")+'</select></label>'+
     '<label>Level<select name="level">'+["A1–A2","A2–B1","B1–B2","C1–C2"].map(v=>op(v,v,d.level)).join("")+'</select></label>'+
     '<label>Language of the text<select name="lang">'+op("en","English (students practice reading)",d.lang)+op("de","German",d.lang)+'</select></label>'+
     '<label>Length<select name="len">'+op("s","Short: about 250 words, 2 minutes",d.len)+op("m","Medium: about 500 words, 4 minutes",d.len)+op("l","Long: about 900 words, 7 minutes",d.len)+'</select></label></div>'+
-    '<label>Topic or working title<input name="topic" type="text" maxlength="200" required value="'+esc(d.topic)+'"></label>'+
+    '<p class="bs-n"><b>2</b> What is it about?</p><label>Topic or working title (the only field you must fill in)<input name="topic" type="text" maxlength="200" required value="'+esc(d.topic)+'"></label>'+
     '<div class="bs-grid"><label>Lernfeld (optional)<select name="lf"><option value="">No Lernfeld</option></select></label><label>Themenpool topic (optional)<select name="lft" disabled><option value="">Choose a Lernfeld first</option></select></label></div>'+
-    '<label>Key points, angle, links to mention, anything Claude should know (optional)<textarea name="notes" rows="5" maxlength="6000">'+esc(d.notes)+'</textarea></label>'+
+    '<p class="bs-n"><b>3</b> Anything else? (optional)</p><label>Key points, angle, links to mention, anything Claude should know<textarea name="notes" rows="5" maxlength="6000">'+esc(d.notes)+'</textarea></label>'+
     '<div class="bs-row"><button type="button" class="btn" data-a="mic" data-for="notes" aria-pressed="false">Speak the notes</button><button type="button" class="btn" data-a="lang">'+(lang()==="en-US"?"Speaking English":"Speaking German")+'</button></div>'+
     '<fieldset><legend>Add to the entry</legend>'+ck("vocab","Vocabulary list","English = German")+ck("quiz","Questions with solutions")+ck("talk","Conversation questions for class")+ck("links","Links to matching Gateway pages")+ck("research","Web research with sources","current facts are looked up and linked")+'</fieldset>'+
     '<fieldset><legend>When it is written</legend>'+ck("publish","Publish at once","otherwise it stays a draft until you have read it")+'</fieldset>'+
-    '<div class="bs-row"><button class="btn key" id="bsGo">Write with Claude</button><span class="hint">Takes about 2 to 5 minutes. You can leave this page open.</span></div></form>'+
-  '<section class="bs-card"><div class="bs-top"><h2>All entries</h2><button type="button" class="btn" data-a="reload">Reload list</button></div><div id="bsList"><p class="hint">Loading …</p></div></section>';
+    '<p class="bs-n"><b>4</b> Start</p><div class="bs-row"><button class="btn key bs-big" id="bsGo">Write with Claude</button><span class="hint">Takes about 2 to 5 minutes. The draft then appears at the top of this page.</span></div></form>'+
+  '<section class="bs-card" id="entries"><div class="bs-top"><h2>All entries</h2><button type="button" class="btn" data-a="reload">Reload list</button></div><div id="bsList"><p class="hint">Loading …</p></div></section>';
   const f=$("#bsForm"); say(note[0],note[1]);
   const keep=()=>{ const o={}; ["cat","level","lang","len","topic","lf","lft","notes"].forEach(k=>o[k]=f[k].value); ["vocab","quiz","talk","links","research","publish"].forEach(k=>o[k]=f[k].checked?1:0); S(DRAFT,JSON.stringify(o)); return o; };
   const hint=()=>{ f.topic.placeholder=HINT[f.cat.value]||""; };
@@ -72,7 +76,10 @@ function main(){
   f.addEventListener("submit",e=>{ e.preventDefault(); const o=keep(); if(!o.topic.trim()){ say("Enter a topic first.",1); return; }
     send("write","",{topic:o.topic.trim(),category:o.cat,level:o.level,lang:o.lang,length:o.len,lf:o.lf,lernfeld_topic:o.lft,notes:o.notes.trim(),extras:{vocab:!!o.vocab,quiz:!!o.quiz,talk:!!o.talk,links:!!o.links,research:!!o.research},publish:!!o.publish},o.topic.trim()); });
   loadTopics().then(()=>{ const lfs=[...new Set(topics.map(t=>t.lf))]; f.lf.insertAdjacentHTML("beforeend",lfs.map(x=>op(x,x,d.lf)).join("")); fillTopics(f,d.lft); });
-  busy(!!S(JOB)); list(); if(cur) view(cur.slug,cur.post);
+  $("#bsHow").addEventListener("toggle",e=>L(HOW,e.target.open?null:"1"));
+  busy(!!S(JOB)); const got=list(); if(cur) view(cur.slug,cur.post);
+  /* blog/studio/#name opens that entry ("Revise this entry" on its page), #entries jumps to the list */
+  const h=location.hash.slice(1); if(h&&!cur&&got) got.then(()=>{ if(h==="entries") $("#entries").scrollIntoView(); else if(posts.some(p=>p.slug===h)) open(h); });
 }
 function loadTopics(){ return topics.length?Promise.resolve():fetch(BASE+"gateway/topics.json").then(r=>r.json()).then(t=>{ topics=t; },()=>{}); }
 function fillTopics(f,sel){ const l=topics.filter(t=>t.lf===f.lf.value); f.lft.disabled=!l.length; f.lft.innerHTML='<option value="">'+(l.length?"No single topic":"Choose a Lernfeld first")+'</option>'+l.map(t=>'<option value="'+esc(t.t)+'"'+(t.t===sel?" selected":"")+'>'+esc(t.t)+'</option>').join(""); }
@@ -100,7 +107,7 @@ function view(slug,post){
   (p.talk&&p.talk.length?'<h4>Zum Sprechen im Kurs</h4><ol class="talk" lang="en">'+p.talk.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ol>':"")+
   (p.links&&p.links.length?'<h4>Weiter im Gateway</h4><div class="mat">'+p.links.map(l=>'<a class="btn" href="'+esc(l.u)+'">'+esc(l.t)+'</a>').join("")+'</div>':"")+
   (p.sources&&p.sources.length?'<h4>Quellen</h4><ul class="src">'+p.sources.map(l=>'<li><a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+'</a></li>').join("")+'</ul>':"")+
-  '<div class="bs-act"><h4>What next?</h4><div class="bs-row">'+(live?'<a class="btn" href="blog/'+esc(slug)+'/">View page</a><button type="button" class="btn" data-job data-a="unpublish">Take offline (back to draft)</button>':'<button type="button" class="btn key" data-job data-a="publish">Publish</button>')+'<button type="button" class="btn" data-job data-a="delete">Delete</button></div>'+
+  '<div class="bs-act"><h4>What next?</h4><p class="hint">'+(live?"This entry is on the blog. You can still change it, take it offline or delete it.":"This is a draft: only you can see it here. Happy with it? Tap Publish. Not yet? Say below what should change.")+'</p><div class="bs-row">'+(live?'<a class="btn" href="blog/'+esc(slug)+'/">View page</a><button type="button" class="btn" data-job data-a="unpublish">Take offline (back to draft)</button>':'<button type="button" class="btn key" data-job data-a="publish">Publish</button>')+'<button type="button" class="btn" data-job data-a="delete">Delete</button></div>'+
   '<label>Change something: tell Claude what to revise<textarea id="bsRev" rows="3" maxlength="6000" placeholder="e.g. Make it shorter and easier. Add an example with a printer. Replace question 2."></textarea></label><div class="bs-row"><button type="button" class="btn" data-a="mic" data-for="bsRev" aria-pressed="false">Speak</button><button type="button" class="btn key" data-job data-a="revise">Revise with Claude</button></div></div></section>';
   [].forEach.call(v.querySelectorAll(".post a[href^='http']"),a=>{ a.target="_blank"; a.rel="noopener"; });
   busy(!!S(JOB));
@@ -112,11 +119,14 @@ host.addEventListener("click",e=>{
   else if(a==="lang"){ stop(); L(LANG,lang()==="en-US"?"de-DE":"en-US"); b.textContent=lang()==="en-US"?"Speaking English":"Speaking German"; }
   else if(a==="mic") rec&&rec.btn===b?stop():listen(b);
   else if(a==="closeview"){ cur=null; $("#bsView").hidden=true; $("#bsView").innerHTML=""; }
-  else if(a==="open"){ const s=b.dataset.s; say("Loading the entry …"); file("blog/posts/"+s+".json").then(p=>{ say(""); view(s,p); $("#bsView").scrollIntoView({behavior:"smooth",block:"start"}); },x=>say(x.message,1)); }
+  else if(a==="open") open(b.dataset.s);
+  else if(a==="example"){ const f=$("#bsForm"); f.cat.value="lernfeld"; f.level.value="A2–B1"; f.lang.value="en"; f.len.value="m"; f.topic.value="Subnetting for beginners: why networks are split into smaller parts"; f.notes.value="Start with a small company that gets a second office. Explain the idea with an everyday comparison. One worked example with a /24 network split into two /25 networks."; f.dispatchEvent(new Event("input",{bubbles:true})); f.topic.scrollIntoView({behavior:"smooth",block:"center"}); say('The form is filled in with an example. Change anything you like, then tap "Write with Claude". It will be saved as a draft, not published.'); }
   else if(a==="publish"||a==="unpublish") send(a,cur.slug,null,cur.post.title);
   else if(a==="delete"){ if(b.dataset.sure) send("delete",cur.slug,null,cur.post.title); else { b.dataset.sure=1; b.textContent="Tap again to delete for good"; } }
   else if(a==="revise"){ const t=$("#bsRev").value.trim(); if(!t){ say("Say or type what should change first.",1); return; } send("revise",cur.slug,{request:t},cur.post.title); }
 });
+
+function open(s){ say("Loading the entry …"); return file("blog/posts/"+s+".json").then(p=>{ say(""); view(s,p); $("#bsView").scrollIntoView({behavior:"smooth",block:"start"}); },x=>say(x.message,1)); }
 
 /* ---- dictation ---- */
 const SR=W.SpeechRecognition||W.webkitSpeechRecognition;
