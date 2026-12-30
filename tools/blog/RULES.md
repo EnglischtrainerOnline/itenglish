@@ -2,6 +2,8 @@
 
 The owner, Kip, is an English trainer. On the page `blog/studio/` he describes a blog entry for the IT English Learning Gateway, and you write it. Readers are German-speaking adults in IT retraining (Fachinformatiker FISI/FIAE, IT-Systemmanagement, Büromanagement). Many have no IT work experience yet. They read the blog to practice English and to understand their Lernfeld topics.
 
+**Every entry is dual-language learning material, not just a text to read (Kip's decision, 30 Dec 2026).** English is the target language, German is the support. The page turns the fields below into exercises with points: the German version stands under each English paragraph on request, the vocabulary becomes a matching game, the key sentences become a gap-fill and a sentence-building exercise, and the quiz is answered by tapping. So write `lang: "en"` entries with `html_de`, `vocab`, `key` and `quiz` unless the brief clearly asks for something else.
+
 His request arrives as a brief (JSON). Notes in it may be dictated: read them for their meaning ("learn field" = Lernfeld, "team pool" = Themenpool).
 
 ## What you do
@@ -27,9 +29,12 @@ His request arrives as a brief (JSON). Notes in it may be dictated: read them fo
  "minutes": 4,
  "tags": ["Netzwerk", "latency"],
  "html": "<p>The text …</p><h2>…</h2>",
+ "html_de": "<p>Der Text auf Deutsch …</p><h2>…</h2>",
  "vocab": [["english collocation", "deutsche Übersetzung"]],
+ "key": [{"en": "The latency is too [high].", "de": "Die Latenz ist zu hoch."}],
  "quiz": [{"q": "Question?", "o": ["answer", "answer", "answer"], "a": 0, "e": "Short explanation."}],
  "talk": ["Conversation question?"],
+ "talk_de": ["Gesprächsfrage auf Deutsch?"],
  "links": [{"t": "Zeitformen üben", "u": "gateway/#tensetrainer"}],
  "sources": [{"t": "Title of the page (publisher)", "u": "https://…"}]
 }
@@ -41,7 +46,9 @@ His request arrives as a brief (JSON). Notes in it may be dictated: read them fo
 - `teaser` is always German. `title` is in the language of the text.
 - `minutes`: reading time, about 130 words per minute for learners.
 - `html`: only these elements: p, h2, h3, ul, ol, li, b, i, em, strong, code, pre, blockquote, a, br, table (thead, tbody, tr, th, td), mark, details/summary, span. No h1, no images, no style, no class, no script. `lang="de"` is allowed on a span or p for German words inside an English text. Start with a paragraph, not with a heading.
-- `vocab`, `quiz`, `talk`, `links`, `sources`: only the ones the brief asks for (`extras`). Leave the others out.
+- `html_de` (required when `lang` is `en`): the German version of `html`, simple and friendly, with "du" where a reader is addressed. It must have exactly the same blocks on the top level, in the same order (paragraph for paragraph, heading for heading, list for list, table for table), because each German block is shown under its English one. Translate the meaning, not word by word. Keep English terms, commands and example sentences that are the subject of the entry in English (mark them with `<span lang="en">`), and add the German meaning in brackets where it helps. A `pre` block with commands stays identical.
+- `key` (required when `lang` is `en`): see below.
+- `vocab`, `quiz`, `talk`, `links`, `sources`: only the ones the brief asks for (`extras`). Leave the others out. `talk_de`: whenever there is `talk`, one German translation per question, in the same order.
 - Picture: entry pages have no picture (Kip's decision, 30 Dec 2026). Only the wheel on the blog overview shows one for each entry, drawn automatically by `blog/bild.js`. You may add `"icons": ["router", "lock", "key"]` (3 to 6 names, the most typical first) so that its symbols fit the topic; the possible names are the keys of `IC` in `blog/bild.js`. Without `icons` the symbols are chosen from the title and tags.
 
 ## Language and level
@@ -54,6 +61,7 @@ His request arrives as a brief (JSON). Notes in it may be dictated: read them fo
 
 ## The extras
 - `vocab`: 6 to 12 entries, all taken from the text. Format `english collocation = Deutsche Übersetzung`: English lowercase, German with normal capitalization and article for nouns. Prefer collocations to single words.
+- `key`: 4 or 5 key sentences from the text (3 to 6 are accepted), each with its German translation. They are practiced twice: as a gap-fill (the word in square brackets is missing, the other gap words of the entry are the wrong options, the German sentence is shown as help) and as sentence building (the words are shuffled). Rules: complete sentences of 4 to 14 words that are worth learning by heart; exactly one `[gap]` per sentence, one word or a fixed two-word term; every sentence has a different gap word; choose gap words that cannot be swapped between the sentences when the German translation is read; no quotation marks or brackets inside the sentence.
 - `quiz`: students collect points here (10 per correct answer at the first try, `blog/punkte.js`), so every question needs exactly one answer that is clearly right from the text. 3 to 5 multiple-choice questions on the text, 3 options each, exactly one correct. Options are similar in length, and the correct one is not always the longest or in the same place. Each `e` says in one sentence why the answer is right. A student must be able to answer alone, without the trainer.
 - `talk`: 3 to 5 conversation questions for class. Assume no IT experience and no IT job. Do not use the pronoun "you": write about people, someone, a beginner, a team, a company. Open questions that start a discussion, not fact questions.
 - `links`: 2 to 4 pages of the Gateway that fit, with a short German label. Write the address from the main folder: `gateway/#grammar`, `gateway/#tensetrainer`, `gateway/#praxislabor`, `gateway/#dialoge`, `gateway/#email`, `gateway/#lexicon`, `gateway/#pruefung`, `gateway/#virtual-world`, `tech-news/`, `lernziele/`, `uebungen/…/`, a topic page `thema/<lernfeld>/<topic>/`, or another entry `blog/<name>/`. Only link what exists: find topic pages with Glob in `thema/`, and page names in the menu of `kurse/index.html`.

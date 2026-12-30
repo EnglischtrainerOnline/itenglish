@@ -51,7 +51,7 @@ def pick(slot=None):
     else:
         W = [w for w in load("blog/gen/index.json")["w"] if f"w:{w[0]}" not in used] or load("blog/gen/index.json")["w"]
         w = random.choice(W)
-        b.update(category="gateway", lf="", topic=w[1], ref=f"w:{w[0]}", lang="de", extras=["talk", "links"], notes=f"Gateway page {w[1]!r} at {w[3]} ({w[2]}). Open its code (search gateway/ and the page's folder for it) and describe only what it really does: what a student practices there, how to start, and one concrete 15-minute plan. German text with 'du', English examples where useful. Link the page itself first.")
+        b.update(category="gateway", lf="", topic=w[1], ref=f"w:{w[0]}", notes=f"Gateway page {w[1]!r} at {w[3]} ({w[2]}). Open its code (search gateway/ and the page's folder for it) and describe only what it really does: what a student practices there, how to start, and one concrete 15-minute plan. Simple English text (A2–B1) with the German version in html_de, like every entry. Link the page itself first.")
     return b
 
 def sh(*a, ok=False):

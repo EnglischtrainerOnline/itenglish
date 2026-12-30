@@ -3,7 +3,8 @@
 Quelle ist eine Datei pro Beitrag: blog/posts/<name>.json. Die fertigen Seiten nie von Hand ändern.
 Wird von tools/build_topics.py aufgerufen. Format und Regeln eines Beitrags: tools/blog/RULES.md.
 Beitragsseiten haben KEIN Bild (Wunsch von Kip, 30.12.2026): weder die geschriebenen Beiträge noch die selbst erstellten. blog/bild.js zeichnet nur noch das Bild im Beitragsrad der Übersicht (im Browser); dafür bleibt das Feld "icons".
-Unter jedem Beitrag mit Fragen sammeln Lernende Punkte (blog/punkte.js, 10 je richtiger Antwort, zählt für die Rangliste).
+Jeder Beitrag ist zweisprachiges Lernmaterial (Wunsch von Kip, 30.12.2026): Englisch ist die Zielsprache, Deutsch hilft. Felder dafür: html_de (deutsche Fassung, Absatz für Absatz),
+key (wichtige Sätze mit einer [Lücke], englisch und deutsch), talk_de. blog/punkte.js macht daraus Übungen mit Punkten (Wörter zuordnen, Lückentext, Satzbau, Quiz), die für die Rangliste zählen.
 blog/neu/ = Beitrag selbst erstellen (blog/gen/gen.js, ohne KI); die Listen für seine Auswahlfelder schreibt diese Datei nach blog/gen/index.json.
 Automatische Beiträge (dreimal täglich): tools/blog/AUTO.md und tools/blog/auto.py.
 
@@ -63,7 +64,7 @@ def routes():
 
 class Body(HTMLParser):
     def __init__(self):
-        super().__init__(convert_charrefs=True); self.err, self.open, self.out, self.text = [], [], [], []
+        super().__init__(convert_charrefs=True); self.err, self.open, self.out, self.text, self.top = [], [], [], [], 0
     def handle_starttag(self, tag, attrs):
         if tag not in TAGS: self.err.append(f"tag <{tag}> is not allowed"); return
         a = ""
@@ -76,6 +77,7 @@ class Body(HTMLParser):
                 if v not in ("en", "de"): self.err.append(f"lang={v!r}: only en or de"); continue
                 a += f' lang="{v}"'
             elif k == "scope" and v in ("col", "row"): a += f' scope="{v}"'
+        if not self.open and tag not in VOID: self.top += 1   # Blöcke der obersten Ebene: html und html_de müssen gleich viele haben
         if tag == "table": self.out.append('<div class="tw">')
         self.out.append(f"<{tag}{a}>")
         if tag not in VOID: self.open.append(tag)
@@ -95,6 +97,16 @@ def body(src):
     if p.open: p.err.append("not closed: "+", ".join(f"<{t}>" for t in p.open))
     return "".join(p.out), p.err, " ".join("".join(p.text).split())
 
+def tops(src):
+    p = Body(); p.feed(src or ""); p.close(); return p.top
+GAP = re.compile(r"\[([^\[\]]+)\]")
+def key_plain(en): return " ".join(GAP.sub(r"\1", en).split())
+def key_html(en): return GAP.sub(r"<b>\1</b>", e(" ".join(en.split())), 1)
+def points(d):
+    """Mögliche Punkte eines Beitrags; dieselben Regeln wie in blog/punkte.js (PT und die Mindestzahlen dort)"""
+    v = len(d.get("vocab") or []); k = d.get("key") or []; b = [x for x in k if 4 <= len(key_plain(x["en"]).split()) <= 14]
+    return (v*5 if v >= 3 else 0)+(len(k)*10 if len(k) >= 3 else 0)+(len(b)*10 if len(b) >= 2 else 0)+len(d.get("quiz") or [])*10
+
 def check(name, d, lfs=None):
     """Fehler eines Beitrags als Liste englischer Sätze (leer = in Ordnung)"""
     E = []
@@ -106,7 +118,7 @@ def check(name, d, lfs=None):
         return v
     if not isinstance(d, dict): return ["the file must hold one JSON object"]
     if not SLUG.fullmatch(name) or len(name) > 70 or name in RESERVED: E.append("file name: lowercase letters, digits and hyphens only, at most 70 characters")
-    extra = set(d)-{"title", "date", "updated", "status", "category", "lf", "level", "lang", "teaser", "minutes", "tags", "html", "vocab", "quiz", "talk", "links", "sources", "icons", "auto", "ref"}
+    extra = set(d)-{"title", "date", "updated", "status", "category", "lf", "level", "lang", "teaser", "minutes", "tags", "html", "vocab", "quiz", "talk", "links", "sources", "icons", "auto", "ref", "html_de", "key", "talk_de"}
     if extra: E.append("unknown fields: "+", ".join(sorted(extra)))
     need("title", str, 8, 90); need("teaser", str, 40, 230)
     for k in ("date", "updated"):
@@ -132,6 +144,19 @@ def check(name, d, lfs=None):
         _, err, text = body(src); E += ["html: "+x for x in err[:8]]
         if "<h1" in src: E.append("html: no h1, the title is the heading")
         if len(text.split()) < 120: E.append("html: the text is too short (under 120 words)")
+    de = need("html_de", str, 200, 40000, opt=d.get("lang") != "en")
+    if d.get("lang") == "en" and d.get("html_de") is None: E.append("html_de: an English entry needs the German version of the text (same blocks in the same order), see tools/blog/RULES.md")
+    if de:
+        _, err, _ = body(de); E += ["html_de: "+x for x in err[:8]]
+        if src and tops(de) != tops(src): E.append(f"html_de: it has {tops(de)} blocks on the top level (p, h2, ul, table …), html has {tops(src)}. Both need the same blocks in the same order, so that each German paragraph can stand under its English one.")
+    ks = need("key", list, 3, 6, opt=d.get("lang") != "en")
+    if d.get("lang") == "en" and d.get("key") is None: E.append("key: an English entry needs 3 to 6 key sentences, see tools/blog/RULES.md")
+    for k in ks or []:
+        if not (isinstance(k, dict) and set(k) == {"en", "de"} and all(isinstance(k[x], str) and k[x].strip() for x in k) and len(GAP.findall(k["en"])) == 1 and 4 <= len(key_plain(k["en"]).split()) <= 14 and len(k["en"]) <= 160 and "<" not in k["en"]+k["de"]):
+            E.append('key: each entry is {"en": "English sentence of 4 to 14 words with exactly one [gap word] in square brackets", "de": "German translation"}'); break
+    if ks and len({GAP.findall(k["en"])[0].lower() for k in ks if isinstance(k, dict) and isinstance(k.get("en"), str) and GAP.findall(k["en"])}) < len(ks): E.append("key: every sentence needs a different gap word")
+    td = need("talk_de", list, 0, 8, opt=True)
+    if td is not None and (len(td) != len(d.get("talk") or []) or not all(isinstance(x, str) and x.strip() for x in td)): E.append("talk_de: one German translation for each entry of talk, in the same order")
     for p in need("vocab", list, 0, 20, opt=True) or []:
         if not (isinstance(p, list) and len(p) == 2 and all(isinstance(x, str) and x.strip() for x in p)): E.append('vocab: each entry is ["english collocation", "Deutsche Übersetzung"]'); break
     for q in need("quiz", list, 0, 8, opt=True) or []:
@@ -155,7 +180,7 @@ def card(s, d, cls="bp", pic=False):
     """pic: Angaben für das Bild im Beitragsrad der Übersicht (blog/blog.js zeichnet es mit blog/bild.js, die Beitragsseiten selbst haben kein Bild)"""
     day = datetime.date.fromisoformat(d["date"])
     px = f' data-seed="{e(s)}" data-pt="{e(d["title"]+" "+" ".join(d.get("tags") or []))}" data-pi="{e(" ".join(d.get("icons") or []))}"' if pic else ""
-    return (f'<li class="{cls}" data-cat="{d["category"]}"{px}'+(f' data-q="{len(d["quiz"])}"' if d.get("quiz") else "")+f'><a href="blog/{s}/"><span class="bm"><time datetime="{d["date"]}">{datum(day)}</time><b>{e(CATS[d["category"]])}</b>'
+    return (f'<li class="{cls}" data-cat="{d["category"]}"{px}'+(f' data-p="{points(d)}"' if points(d) else "")+f'><a href="blog/{s}/"><span class="bm"><time datetime="{d["date"]}">{datum(day)}</time><b>{e(CATS[d["category"]])}</b>'
             + (f'<i>{e(d["lf"])}</i>' if d.get("lf") else "") + f'<i>{d["level"]}</i><i>{d["minutes"]} Min.</i></span><strong lang="{d["lang"]}">{e(d["title"])}</strong><span class="bt">{e(d["teaser"])}</span></a></li>')
 
 def build(c):
@@ -184,9 +209,11 @@ def build(c):
         if d.get("lf"): meta += f'<a href="{c["lfurl"].get(d["lf"], "gateway/#pool")}">{e(d["lf"])}: {e(c["lfs"][d["lf"]])}</a>'
         meta += f'<span>Niveau {d["level"]}</span><span>{d["minutes"]} Min. Lesezeit</span>'+(f'<span>Text auf Englisch</span>' if d["lang"] == "en" else "")+'</p>\n'
         b = f'<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/#{s}">Revise this entry</a><a class="btn" href="blog/studio/">+ New blog entry</a></p>\n'+meta+f'<article class="post" lang="{d["lang"]}">{text}</article>\n'
-        if d.get("vocab"): b += sec("Wortschatz aus diesem Beitrag", c["voc"](d["vocab"]))
+        if d.get("html_de"): b += f'<details class="bde"><summary>Den ganzen Text auf Deutsch lesen</summary><div class="post" lang="de">{body(d["html_de"])[0]}</div></details>\n'
+        if d.get("vocab"): b += sec("Wortschatz aus diesem Beitrag", f'<div class="bv" data-id="{s}">'+c["voc"](d["vocab"])+'</div>', "Englisch = Deutsch. Ordne die englischen Wörter ihren deutschen Bedeutungen zu: 5 Punkte für jedes Paar beim ersten Versuch.")
+        if d.get("key"): b += sec("Wichtige Sätze", f'<div class="bk" data-id="{s}"><ol class="bks">'+"".join(f'<li><span lang="en">{key_html(k["en"])}</span> <span lang="de">{e(k["de"])}</span></li>' for k in d["key"])+'</ol></div>', "Übe die wichtigsten Sätze aus dem Beitrag, erst mit Lücken, dann Wort für Wort: 10 Punkte für jede richtige Lösung beim ersten Versuch.")
         if d.get("quiz"): b += sec("Hast du es verstanden?", f'<div class="bq" data-id="{s}">'+c["quiz"]([(q["q"], q["o"], q["a"], q.get("e", "")) for q in d["quiz"]])+'</div>', "Tippe auf die richtige Antwort. Für jede richtige Antwort beim ersten Versuch gibt es 10 Punkte.")   # anklickbar mit Punkten: blog/punkte.js
-        if d.get("talk"): b += sec("Zum Sprechen im Kurs", '<ol class="talk" lang="en">'+"".join(f"<li>{e(t)}</li>" for t in d["talk"])+'</ol>', "Fragen für das Gespräch mit einer Partnerin, einem Partner oder in der Gruppe.")
+        if d.get("talk"): b += sec("Zum Sprechen im Kurs", '<ol class="talk" lang="en">'+"".join(f'<li{(chr(32)+"data-de="+chr(34)+e(d["talk_de"][i])+chr(34)) if d.get("talk_de") else ""}>{e(t)}</li>' for i, t in enumerate(d["talk"]))+'</ol>', "Fragen für das Gespräch mit einer Partnerin, einem Partner oder in der Gruppe."+(" Der Knopf DE zeigt die Frage auf Deutsch." if d.get("talk_de") else ""))
         if d.get("links"): b += sec("Weiter im Gateway", '<div class="mat">'+"".join(f'<a class="btn" href="{e(l["u"])}">{e(l["t"])}</a>' for l in d["links"])+'</div>')
         if d.get("sources"): b += sec("Quellen und mehr zum Thema", '<ul class="src">'+"".join(f'<li><a href="{e(l["u"])}" target="_blank" rel="noopener" lang="en">{e(l["t"])}</a></li>' for l in d["sources"])+'</ul>')
         nav = ""
@@ -200,7 +227,7 @@ def build(c):
         pages[u+"index.html"] = shell(c["page"](u, d["title"]+" | Blog | IT English", d["teaser"], "gateway", f"BLOG · {cat}", d["title"], e(d["teaser"]), cr, b, ld, d["lang"]), '<script src="blog/punkte.js"></script>\n<script src="blog/blog.js"></script>\n').replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     # ---------- Übersicht ----------
     used = [k for k in CATS if any(d["category"] == k for _, d in live)]
-    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Wortschatz, Quiz mit Punkten und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
+    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Übungen, Punkten und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
     b = '<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/">+ New blog entry</a><a class="btn" href="blog/studio/#entries">Drafts and all entries</a><small>Only you see this bar, on devices where your voice editor is set up.</small></p>\n'
     mini = lambda s, cls="": f'<svg{cls} viewBox="0 0 24 24" aria-hidden="true"><path d="{SYM[s]}"/></svg>'
     n_ = lambda n: f"{n:,}".replace(",", ".")
@@ -211,7 +238,7 @@ def build(c):
         b += f'<a class="blib" href="blog/bibliothek/"><span class="blibi">'+"".join(mini(s) for s, _ in live[:9])+f'</span><span class="blibt"><b>Ganze Bibliothek</b><small>Alle <span id="blibn">{n_(len(live))}</span> Beiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht</small></span><i aria-hidden="true">›</i></a>\n'
     else: b += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
     b += GEN+'<section id="bmine"></section>\n'   # Beitrag erstellen: unter der Bibliothek (Kips Wunsch, 30.12.2026)
-    b += '<section><h2 class="sec">Worum geht es hier?</h2><p class="hint">Im Blog findest du kurze Texte zu den Lernfeldern, zu Grammatik und Wortschatz, Anleitungen, Recherchen, Lerntipps und Neues aus dem Gateway und aus Virtlantis. Die meisten Beiträge sind auf Englisch, damit du beim Lesen gleich übst. Zu vielen gibt es Wortschatz, Fragen mit Lösung und Links zu passenden Übungen.</p><div class="mat"><a class="btn" href="gateway/#pool">Themenpool</a><a class="btn" href="tech-news/">IT-Nachrichten</a><a class="btn" href="gateway/#lesetrainer">Lesetrainer</a></div></section>\n'
+    b += '<section><h2 class="sec">Worum geht es hier?</h2><p class="hint">Im Blog findest du kurze Texte zu den Lernfeldern, zu Grammatik und Wortschatz, Anleitungen, Recherchen, Lerntipps und Neues aus dem Gateway und aus Virtlantis. Die meisten Beiträge sind auf Englisch, damit du beim Lesen gleich übst. Deutsch hilft dir dabei: Zu jedem Absatz kannst du die Übersetzung einblenden. Unter dem Text übst du Wörter und Sätze und sammelst Punkte.</p><div class="mat"><a class="btn" href="gateway/#pool">Themenpool</a><a class="btn" href="tech-news/">IT-Nachrichten</a><a class="btn" href="gateway/#lesetrainer">Lesetrainer</a></div></section>\n'
     desc = "Kurze Texte zum Lesen und Lernen: Lernfelder, Grammatik, Wortschatz, Anleitungen, Recherchen und Neues aus dem IT English Learning Gateway."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "Blog des IT English Learning Gateway", "description": desc, "url": SITE+"blog/", "inLanguage": ["de", "en"], "blogPost": [{"@type": "BlogPosting", "headline": d["title"], "url": f"{SITE}blog/{s}/", "datePublished": d["date"]} for s, d in live[:20]]}, c["crumbs_ld"]([HOME, BLOG])]}
     pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/punkte.js"></script>\n<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')

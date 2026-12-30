@@ -71,6 +71,8 @@ function quiz(qs,r,de){ return qs.map(function(q){ var o=mix([q[1]].concat(q[2].
 function terms(Lw,ix){ return ix.map(function(i){ return Lw[i]; }).filter(function(w){ return w&&w[2]; }); }
 function termList(ws){ return '<ul>'+ws.map(function(w){ return '<li><b>'+esc(w[0])+'</b> (<span lang="de">'+esc(w[1])+'</span>): '+esc(dot(w[2]))+'</li>'; }).join("")+'</ul>'; }
 function faq(qs,de){ return qs.map(function(q){ return '<h3>'+esc(q[0])+'</h3><p><b>'+esc(dot(cap(q[1])))+'</b>'+(q[3]?' '+(de?'<span lang="de">'+esc(dot(q[3]))+'</span>':esc(dot(q[3]))):'')+'</p>'; }).join(""); }
+/* Übung "Begriff zur Erklärung": die Erklärung steht da, der Begriff fehlt; das deutsche Wort hilft (blog/punkte.js macht daraus einen Lückentext) */
+function defs(ws){ return ws.filter(function(w){ return w[2]&&w[2].toLowerCase().indexOf(w[0].toLowerCase())<0; }).slice(0,5).map(function(w){ return {h:'<b>'+esc(w[0])+'</b>: '+esc(dot(w[2])),de:"Deutsch: "+w[1],nb:1}; }); }
 function words(html){ return html.replace(/<[^>]+>/g," ").split(/\s+/).filter(Boolean).length; }
 
 /* ---------- Beitrag bauen ---------- */
@@ -85,7 +87,7 @@ function build(code){
       if(ws.length>=3) s+='<h2>Key terms</h2>'+termList(ws.slice(0,6));
       if(nf) s+='<h2>Questions and answers</h2>'+faq(qs.slice(0,nf));
       s+='<h2>Sentence starters for talking about it</h2><ul>'+mix(STARTERS,r).slice(0,4).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>';
-      d.html=s; d.vocab=ws.map(function(w){ return [w[0],w[1]]; }); d.quiz=quiz(qs.slice(nf,nf+4),r); d.talk=fill(TALK_T,T,r,4);
+      d.html=s; d.vocab=ws.map(function(w){ return [w[0],w[1]]; }); d.key=defs(ws); d.quiz=quiz(qs.slice(nf,nf+4),r); d.talk=fill(TALK_T,T,r,4);
       d.links=(h.url?[{t:"Thema im Themenpool: "+T,u:h.url}]:[]).concat([{t:h.lf+" im Überblick",u:"thema/"+h.lf.toLowerCase()+"/"},{t:"Dialogtrainer",u:"gateway/#dialoge"},{t:"Vokabeltrainer",u:"gateway/#lexicon"}]);
       d.tags=[h.lf]; return d;
     });
@@ -95,7 +97,7 @@ function build(code){
       if(ws.length>=2) s+='<h2>Key terms</h2>'+termList(ws.slice(0,6));
       if(nf) s+='<h2>Questions and answers</h2>'+faq(qs.slice(0,nf),true);
       s+='<h2>Research tasks</h2><ol>'+fill(TASK_R,T,r,3).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ol>';
-      d.html=s; d.vocab=ws.map(function(w){ return [w[0],w[1]]; }); d.quiz=quiz(qs.slice(nf,nf+4),r,true); d.talk=fill(TALK_R,T,r,4);
+      d.html=s; d.vocab=ws.map(function(w){ return [w[0],w[1]]; }); d.key=defs(ws); d.quiz=quiz(qs.slice(nf,nf+4),r,true); d.talk=fill(TALK_R,T,r,4);
       d.links=[{t:"Recherche: alle Themen",u:"gateway/#recherche"},{t:"IT-Nachrichten lesen",u:"tech-news/"},{t:"Dialogtrainer",u:"gateway/#dialoge"}];
       var src=(a[1].filter(function(x){ return x[0]===T; })[0]||[])[2]||[];
       d.sources=src.filter(function(x){ return /^https:\/\//.test(x[1]); }).slice(0,5).map(function(x){ return {t:x[0]+": "+T,u:x[1]}; });
@@ -111,6 +113,7 @@ function build(code){
       if(spot.length) s+='<h2>Right and wrong</h2><table><thead><tr><th scope="col">Wrong</th><th scope="col">Right</th></tr></thead><tbody>'+spot.slice(0,4).map(function(x){ return '<tr><td>'+esc(x[2])+'</td><td><b>'+esc(x[1])+'</b></td></tr>'; }).join("")+'</tbody></table>';
       s+='<h2>Find the pattern</h2><ol><li>Read the model sentences aloud, slowly and clearly.</li><li>Which part of the sentence changes, and which part stays the same?</li><li>Write two sentences about a computer problem with the same pattern.</li></ol>';
       d.html=s; d.quiz=quiz(qz,r); d.talk=fill(TALK_G,T,r,3);
+      d.key=gaps.slice(0,6).map(function(x){ return {h:full(x).replace(/<\/?b>/g,"")}; }).filter(function(k){ var n=k.h.split(" ").length; return n>=4&&n<=14; }).slice(0,4); d.keyT="Sätze bauen";
       d.links=[{t:"Grammatik: alle Units",u:"gateway/#grammar"},{t:"Zeitformen-Trainer",u:"gateway/#tensetrainer"},{t:"Häufige Fehler",u:"gateway/#fehler"}];
       if(h.doc) d.sources=[{t:"Übungsblatt zu Unit "+p.n+" (Google Docs)",u:"https://docs.google.com/document/d/"+h.doc+"/edit"}];
       d.tags=["Unit "+p.n]; return d;
@@ -157,9 +160,11 @@ function view(out,d,rec){
   var s='<p class="bmeta"><time datetime="'+rec.d+'">'+datum(rec.d)+'</time><a href="blog/#'+d.category+'">'+esc(KIND[d.code.charAt(0)][1])+'</a>'+(d.lf?'<a href="thema/'+d.lf.toLowerCase()+'/">'+esc(d.lf)+'</a>':'')+'<span>Niveau '+d.level+'</span><span>'+d.minutes+' Min. Lesezeit</span>'+(d.lang==="en"?'<span>Text auf Englisch</span>':'')+'<span>selbst erstellt</span></p>';
   s+='<h2 class="btitle" lang="'+d.lang+'" tabindex="-1">'+esc(d.title)+'</h2>';
   s+='<article class="post" lang="'+d.lang+'">'+d.html+'</article>';
+  var ID=esc(d.code.replace(/-[a-z0-9]{4}$/,""));   /* Punkte je Thema, nicht je Zufallsfassung */
   function sec(h,b,hint){ return '<section><h2 class="sec">'+h+'</h2>'+(hint?'<p class="hint">'+hint+'</p>':'')+b+'</section>'; }
-  if(d.vocab&&d.vocab.length) s+=sec("Wortschatz aus diesem Beitrag",'<dl class="voc">'+d.vocab.map(function(v){ return '<div><dt lang="en">'+esc(v[0])+'</dt><dd>'+esc(v[1])+'</dd></div>'; }).join("")+'</dl>');
-  if(d.quiz&&d.quiz.length) s+=sec("Hast du es verstanden?",'<div class="bq" data-id="'+esc(d.code.replace(/-[a-z0-9]{4}$/,""))+'"><ol class="qs">'+d.quiz.map(function(q){ return '<li><p class="q" lang="en">'+esc(q.q)+'</p><ul class="op" lang="en">'+q.o.map(function(v,i){ return '<li><b>'+"ABCD".charAt(i)+'</b> '+esc(v)+'</li>'; }).join("")+'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>'+"ABCD".charAt(q.a)+'</b> '+esc(q.o[q.a])+(q.e?'<br><span'+(q.de?' lang="de"':'')+'>'+esc(q.e)+'</span>':'')+'</p></details></li>'; }).join("")+'</ol></div>',"Tippe auf die richtige Antwort. Für jede richtige Antwort beim ersten Versuch gibt es 10 Punkte.");
+  if(d.vocab&&d.vocab.length) s+=sec("Wortschatz aus diesem Beitrag",'<div class="bv" data-id="'+ID+'"><dl class="voc">'+d.vocab.map(function(v){ return '<div><dt lang="en">'+esc(v[0])+'</dt><dd>'+esc(v[1])+'</dd></div>'; }).join("")+'</dl></div>',"Englisch = Deutsch. Ordne die englischen Wörter ihren deutschen Bedeutungen zu: 5 Punkte für jedes Paar beim ersten Versuch.");
+  if(d.key&&d.key.length) s+=sec(d.keyT||"Begriffe erkennen",'<div class="bk" data-id="'+ID+'"><ol class="bks">'+d.key.map(function(k){ return '<li'+(k.nb?' data-nb':'')+'><span lang="en">'+k.h+'</span>'+(k.de?' <span lang="de">'+esc(k.de)+'</span>':'')+'</li>'; }).join("")+'</ol></div>',"10 Punkte für jede richtige Lösung beim ersten Versuch.");
+  if(d.quiz&&d.quiz.length) s+=sec("Hast du es verstanden?",'<div class="bq" data-id="'+ID+'"><ol class="qs">'+d.quiz.map(function(q){ return '<li><p class="q" lang="en">'+esc(q.q)+'</p><ul class="op" lang="en">'+q.o.map(function(v,i){ return '<li><b>'+"ABCD".charAt(i)+'</b> '+esc(v)+'</li>'; }).join("")+'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>'+"ABCD".charAt(q.a)+'</b> '+esc(q.o[q.a])+(q.e?'<br><span'+(q.de?' lang="de"':'')+'>'+esc(q.e)+'</span>':'')+'</p></details></li>'; }).join("")+'</ol></div>',"Tippe auf die richtige Antwort. Für jede richtige Antwort beim ersten Versuch gibt es 10 Punkte.");
   if(d.talk&&d.talk.length) s+=sec("Zum Sprechen im Kurs",'<ol class="talk" lang="en">'+d.talk.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ol>',"Fragen und Aufgaben für das Gespräch mit einer Partnerin, einem Partner oder in der Gruppe.");
   if(d.links&&d.links.length) s+=sec("Weiter im Gateway",'<div class="mat">'+d.links.map(function(l){ return '<a class="btn" href="'+esc(l.u)+'">'+esc(l.t)+'</a>'; }).join("")+'</div>');
   if(d.sources&&d.sources.length) s+=sec("Material und mehr zum Thema",'<ul class="src">'+d.sources.map(function(l){ return '<li><a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+esc(l.t)+'</a></li>'; }).join("")+'</ul>');

@@ -30,7 +30,7 @@ var T={
   pxProg1:["px",function(o){ return add(o.q,function(t){ return add(t,function(r){ return Array.isArray(r)?r[0]*10:0; }); }); }],
   pxText1:["et",function(o){ return add(o.q,function(x){ return x%10*25; }); }],
   kuProg1:["ku",function(o){ return add(o.c,function(c){ c=ob(c); return add(c.a,function(a){ return Object.keys(ob(a)).length*3; })+(Array.isArray(c.q)?(+c.q[0]||0)*10:0); }); }],
-  blogProg1:["bl",function(o){ return add(o.q,function(x){ return x*10; }); }],
+  blogProg1:["bl",function(o){ return add(o.q,function(x){ return x*10; })+add(o.g,function(x){ return x*10; })+add(o.s,function(x){ return x*10; })+add(o.v,function(x){ return x*5; }); }],   /* wie PT in blog/punkte.js */
   tsRes1:["ts",null,function(a,b){ return b.ts!==a.ts?(+b.tot||0)*2:0; }]
 };
 var NAME={vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",tm:"Terminal",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten",bl:"Blog"};
