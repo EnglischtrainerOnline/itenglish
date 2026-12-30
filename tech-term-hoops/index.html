@@ -214,6 +214,7 @@ header h1{font-size:clamp(24px,3.4vw,36px);margin-right:auto}
 #box{position:relative;touch-action:none;overflow:hidden}
 #cv{position:absolute;inset:0;margin:auto;display:block}
 #pill{position:absolute;left:50%;top:45%;transform:translateX(-50%);background:var(--ink);color:#06202a;font-weight:700;border-radius:20px;padding:6px 16px;max-width:94%;width:max-content;text-align:center;pointer-events:none}
+#over:not([hidden])~.wt-g{display:none}
 #over{position:absolute;inset:0;background:#040c13e6;display:grid;place-items:safe center;overflow:auto;padding:14px;touch-action:auto}
 #over>div{width:min(560px,100%);text-align:center}
 #over h2{font-size:clamp(26px,4vw,40px);margin-bottom:6px}
@@ -284,7 +285,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 @media(max-width:860px){#play>header{position:relative}#play h1{padding-right:52px}#play>header .gx{position:absolute;top:4px;right:10px;flex:none;padding:0}}
 </style>
 <section id="game" class="idle">
-<header><h1>IT-Basketball</h1><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}#game:not(.idle) p.gw-upd{display:none}header p.gw-upd{font-size:13px;padding:4px 12px}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p>
+<header><h1>IT-Basketball</h1><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}#game:not(.idle) p.gw-upd{display:none}header p.gw-upd{font-size:13px;padding:4px 12px}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-30">30. Dezember 2026</time></b></p>
  <div class="tools">
   <button id="bPause" class="ikB" hidden>Pause</button>
   <button id="bQuit" hidden>Neue Auswahl</button>
@@ -574,8 +575,11 @@ function lose(t){
   if(lives<=0){gameOver();return}
   clock=clockMax();pill(t+' Noch '+lives+(lives===1?' Ball':' Bälle'),2.4);
 }
+/* Weiter-Buzzer (../weiter.js): nach einer richtigen Antwort steht das Spiel, bis der Buzzer gedrückt ist. Nicht im Sofa-Modus. */
+let wt=null;function wtNext(f){if(!window.GWWeiter||sofa)return f();if(wt)return;wt=GWWeiter.gate($('box'),{sound:()=>store.snd,busy:()=>mode!=='play',go(){wt=null;if(mode==='play'||mode==='pause')f()}})}
 function step(dt){
   if(sofa){if(sofa.hold)return;sofaTick(dt)}
+  if(wt){if(mode==='play'||mode==='pause')return;wt.close();wt=null}
   if(mode==='pause')return;
   time+=dt;
   if(pillT>0&&(pillT-=dt)<=0)pill('');
@@ -593,7 +597,7 @@ function step(dt){
   alarm=Math.max(0,alarm-dt);runFoes(dt);
   if(ch>=0){chT+=dt*D.v;const u=chT%2;ch=u<1?u:2-u}
   if(sofa)return;
-  if(gapT>0){gapT-=dt;if(gapT<=0){if(done>=PER)levelUp();else{nextWord();marks()}}return}
+  if(gapT>0){gapT-=dt;if(gapT<=0){if(done>=PER)levelUp();else wtNext(()=>{nextWord();marks()})}return}
   if(clock>0&&!shot){const c0=Math.ceil(clock);clock-=dt;if(clock<5&&Math.ceil(clock)<c0&&clock>0)beep(880,.06,.05);
     if(clock<=0){ch=-1;buzz();say2('ZEIT UM','#ff8a8a');lose('Die Wurfuhr ist abgelaufen!')}}
 }

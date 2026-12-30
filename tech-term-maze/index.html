@@ -214,6 +214,7 @@ header h1{font-size:clamp(24px,3.4vw,36px);margin-right:auto}
 #box{position:relative;touch-action:none;overflow:hidden}
 #cv{position:absolute;inset:0;margin:auto;display:block}
 #pill{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--ink);color:#06202a;font-weight:700;border-radius:20px;padding:6px 16px;max-width:94%;width:max-content;text-align:center;pointer-events:none}
+#over:not([hidden])~.wt-g{display:none}
 #over{position:absolute;inset:0;background:#040c13e6;display:grid;place-items:safe center;overflow:auto;padding:14px;touch-action:auto}
 #over>div{width:min(560px,100%);text-align:center}
 #over h2{font-size:clamp(26px,4vw,40px);margin-bottom:6px}
@@ -283,7 +284,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
 @media(max-width:860px){#play>header{position:relative}#play h1{padding-right:52px}#play>header .gx{position:absolute;top:4px;right:10px;flex:none;padding:0}}
 </style>
 <section id="game" class="idle">
-<header><h1>IT-Labyrinth</h1><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}#game:not(.idle) p.gw-upd{display:none}header p.gw-upd{font-size:13px;padding:4px 12px}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-27">27. Dezember 2026</time></b></p>
+<header><h1>IT-Labyrinth</h1><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}#game:not(.idle) p.gw-upd{display:none}header p.gw-upd{font-size:13px;padding:4px 12px}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2026-12-30">30. Dezember 2026</time></b></p>
  <div class="tools">
   <button id="bPause" class="ikB" hidden>Pause</button>
   <button id="bQuit" hidden>Neue Auswahl</button>
@@ -541,7 +542,7 @@ function answer(n){
     shield=D.sh;combo=0;alarm=0;
     if(done>=PER&&!sofa){levelUp();return}
     if(done===4&&done<PER&&!usedItem){usedItem=true;const c=[];for(let y=1;y<H;y+=2)for(let x=1;x<W;x+=2)if(far({x,y},P)>5)c.push({x,y});item=c[ri(c.length)]}
-    if(sofa)sofaSolved();else nextWord();
+    if(sofa)sofaSolved();else wtNext(nextWord);
   }else{
     n.off=true;$('o'+n.i).className='x';streak=0;alarm=5;shield=0;
     if(!bad.includes(cur))bad.push(cur);
@@ -556,8 +557,11 @@ function hitFoe(){
   if(nodes.some(n=>far(n,P)<2))placeNodes(),nodes.forEach(n=>n.off=$('o'+n.i).className==='x');
   ready();$('pill').textContent='Erwischt! Noch '+lives+' Leben. '+(sofa?'Gleich geht es weiter':'Weiter mit Pfeiltaste oder Wischen');
 }
+/* Weiter-Buzzer (../weiter.js): nach einer richtigen Antwort steht das Spiel, bis der Buzzer gedrückt ist. Nicht im Sofa-Modus. */
+let wt=null;function wtNext(f){if(!window.GWWeiter||sofa)return f();if(wt)return;wt=GWWeiter.gate($('box'),{sound:()=>store.snd,busy:()=>mode!=='play',go(){wt=null;if(mode==='play'||mode==='pause')f()}})}
 function step(dt){
   if(sofa){if(sofa.hold)return;sofaTick(dt)}
+  if(wt){if(mode==='play'||mode==='pause')return;wt.close();wt=null}
   time+=dt;
   for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt}bits=bits.filter(b=>b.l>0);
   for(const p of pops)p.l-=dt;pops=pops.filter(p=>p.l>0);
