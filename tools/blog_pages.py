@@ -150,9 +150,11 @@ def posts():
         out.append((f.stem, json.loads(f.read_text(encoding="utf-8"))))
     return out
 
-def card(s, d, cls="bp"):
+def card(s, d, cls="bp", pic=False):
+    """pic: Angaben für das Bild im Beitragsrad der Übersicht (blog/blog.js zeichnet es mit blog/bild.js, gleiches Bild wie im Beitrag)"""
     day = datetime.date.fromisoformat(d["date"])
-    return (f'<li class="{cls}" data-cat="{d["category"]}"><a href="blog/{s}/"><span class="bm"><time datetime="{d["date"]}">{datum(day)}</time><b>{e(CATS[d["category"]])}</b>'
+    px = f' data-seed="{e(s)}" data-pt="{e(d["title"]+" "+" ".join(d.get("tags") or []))}" data-pi="{e(" ".join(d.get("icons") or []))}"' if pic else ""
+    return (f'<li class="{cls}" data-cat="{d["category"]}"{px}><a href="blog/{s}/"><span class="bm"><time datetime="{d["date"]}">{datum(day)}</time><b>{e(CATS[d["category"]])}</b>'
             + (f'<i>{e(d["lf"])}</i>' if d.get("lf") else "") + f'<i>{d["level"]}</i><i>{d["minutes"]} Min.</i></span><strong lang="{d["lang"]}">{e(d["title"])}</strong><span class="bt">{e(d["teaser"])}</span></a></li>')
 
 def build(c):
@@ -199,15 +201,16 @@ def build(c):
     used = [k for k in CATS if any(d["category"] == k for _, d in live)]
     GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Bild, Wortschatz, Quiz und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
     b = '<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/">+ New blog entry</a><a class="btn" href="blog/studio/#entries">Drafts and all entries</a><small>Only you see this bar, on devices where your voice editor is set up.</small></p>\n'
-    b += GEN
     if live:
+        b += '<h2 class="sec">Bibliothek</h2>\n'
         b += '<nav class="bf" aria-label="Beiträge filtern"><button type="button" class="on" data-cat="" aria-pressed="true">Alle <small>'+str(len(live))+'</small></button>'+"".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></button>' for k in used)+'</nav>\n'
-        b += '<ul class="bl" id="bl">'+"".join(card(s, d, "bp first" if i == 0 else "bp") for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n<section id="bmine"></section>\n'
+        b += '<ul class="bl" id="bl">'+"".join(card(s, d, "bp first" if i == 0 else "bp", True) for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n'
     else: b += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
+    b += GEN+'<section id="bmine"></section>\n'   # Beitrag erstellen: unter der Bibliothek (Kips Wunsch, 30.12.2026)
     b += '<section><h2 class="sec">Worum geht es hier?</h2><p class="hint">Im Blog findest du kurze Texte zu den Lernfeldern, zu Grammatik und Wortschatz, Anleitungen, Recherchen, Lerntipps und Neues aus dem Gateway und aus Virtlantis. Die meisten Beiträge sind auf Englisch, damit du beim Lesen gleich übst. Zu vielen gibt es Wortschatz, Fragen mit Lösung und Links zu passenden Übungen.</p><div class="mat"><a class="btn" href="gateway/#pool">Themenpool</a><a class="btn" href="tech-news/">IT-Nachrichten</a><a class="btn" href="gateway/#lesetrainer">Lesetrainer</a></div></section>\n'
     desc = "Kurze Texte zum Lesen und Lernen: Lernfelder, Grammatik, Wortschatz, Anleitungen, Recherchen und Neues aus dem IT English Learning Gateway."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "Blog des IT English Learning Gateway", "description": desc, "url": SITE+"blog/", "inLanguage": ["de", "en"], "blogPost": [{"@type": "BlogPosting", "headline": d["title"], "url": f"{SITE}blog/{s}/", "datePublished": d["date"]} for s, d in live[:20]]}, c["crumbs_ld"]([HOME, BLOG])]}
-    pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
+    pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
     # ---------- Beitrag selbst erstellen ----------
     nb = GEN.replace("<section", '<section id="bgs"', 1)+'<div id="bout" aria-live="polite"></div>\n<section id="bmine"></section>\n<noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>\n<section><h2 class="sec">Gut zu wissen</h2><p class="hint">Diese Beiträge entstehen automatisch aus dem Lernmaterial des Gateways: Fachbegriffe mit Erklärungen, Übungsfragen, Mustersätze. Es schreibt keine KI mit, deshalb sind sie sofort fertig und kosten nichts. Die ausführlichen Beiträge in der <a href="blog/">Blog-Übersicht</a> schreibt der Trainer mit Claude.</p></section>\n'
     ndesc = "Blogbeitrag selbst erstellen: Lernfeld und Thema, Recherche-Thema, Grammatik oder Gateway-Seite wählen und sofort einen Beitrag mit Bild, Wortschatz und Quiz lesen."

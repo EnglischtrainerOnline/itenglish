@@ -1,4 +1,6 @@
-/* Blog: auf der Übersicht Beiträge nach Rubrik filtern (blog/#grammatik), lange Listen stückweise zeigen, selbst erstellte Beiträge einsortieren; auf allen Blog-Seiten, nur auf den Geräten des Trainers, die Leiste zum Blog-Studio zeigen. */
+/* Blog: auf der Übersicht steht die Bibliothek als Beitragsrad (30.12.2026): eine Walze mit allen Beiträgen, zum Drehen, Ziehen und Wählen, daneben die Karte des gewählten Beitrags.
+   Die Liste #bl bleibt die Quelle (ohne JavaScript ist sie normal zu sehen); Rubriken filtern das Rad (blog/#grammatik); selbst erstellte Beiträge werden einsortiert.
+   Auf allen Blog-Seiten, nur auf den Geräten des Trainers: die Leiste zum Blog-Studio. Alle Klassen des Rads beginnen mit "bw-". */
 (function(){
 "use strict";
 var D=document, nav=D.querySelector(".bf"), list=D.getElementById("bl"), none=D.getElementById("bnone"), more=D.getElementById("bmore"), lim=30, cur="";
@@ -8,10 +10,85 @@ function show(cat){
   var btn=nav.querySelector('[data-cat="'+cat+'"]'); if(!btn){ cat=""; btn=nav.querySelector('[data-cat=""]'); }
   cur=cat;
   [].forEach.call(nav.querySelectorAll("button"),function(b){ var on=b===btn; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
-  var n=0; [].forEach.call(list.children,function(li){ var ok=!cat||li.getAttribute("data-cat")===cat; if(ok) n++; li.hidden=!ok||n>lim; });   /* lange Liste: zuerst die neuesten 30 */
+  var n=0, its=[]; [].forEach.call(list.children,function(li){ var ok=!cat||li.getAttribute("data-cat")===cat; if(ok){ n++; its.push(li); } li.hidden=!ok||n>lim; });   /* ohne Rad: zuerst die neuesten 30 */
   if(none) none.hidden=n>0;
-  if(more) more.hidden=n<=lim;
+  if(more) more.hidden=!!W||n<=lim;
+  if(W) W.set(its);
 }
+/* ---------- Beitragsrad ---------- */
+var W=null;
+function wheel(){
+  var calm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches), ROW=58, IT=[], pos=0, raf=0, sel=-1, pics={}, uid=0;
+  var box=D.createElement("section"); box.className="bw"; box.id="bw";
+  box.innerHTML='<p class="hint bw-h">Dreh das Rad, zieh daran oder klick einen Titel an. „Drehen“ sucht einen Beitrag für dich aus.</p>'
+   +'<div class="bw-l"><div class="bw-d" id="bwD" role="listbox" tabindex="0" aria-label="Beiträge: mit den Pfeiltasten wählen, mit Enter öffnen"><div class="bw-m" aria-hidden="true"></div><div class="bw-s"></div></div>'
+   +'<div class="bw-c"><button type="button" class="bw-b" data-d="-1" aria-label="Vorheriger Beitrag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>'
+   +'<button type="button" class="btn key bw-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>Drehen</button>'
+   +'<button type="button" class="bw-b" data-d="1" aria-label="Nächster Beitrag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="bw-n" aria-hidden="true"></span></div></div>'
+   +'<article class="bw-a" id="bwA" aria-live="polite"></article>';
+  list.parentNode.insertBefore(box,list); list.hidden=true;
+  var drum=box.querySelector(".bw-d"), slots=box.querySelector(".bw-s"), card=box.querySelector(".bw-a"), num=box.querySelector(".bw-n"), go=box.querySelector(".bw-go");
+  function mod(a,n){ return ((a%n)+n)%n; }
+  function txt(li,q){ var x=li.querySelector(q); return x?x.textContent:""; }
+  function range(){ var n=IT.length, c=Math.min(n,7); return [-Math.floor((c-1)/2),Math.ceil((c-1)/2)]; }
+  function draw(){
+    var n=IT.length; if(!n){ slots.innerHTML=""; return; }
+    var base=Math.round(pos), f=pos-base, r=range(), half=Math.min(2.6,(r[1]-r[0]+1)/2), h="", k, d, a, i, li;
+    for(k=r[0];k<=r[1];k++){
+      i=mod(base+k,n); li=IT[i]; d=k-f; a=Math.abs(d);
+      h+='<div class="bw-i'+(a<.5?" on":"")+'" role="option" id="bwo'+i+'" data-i="'+i+'" aria-selected="'+(a<.5)+'" style="transform:translateY('+(d*ROW).toFixed(1)+'px) rotateX('+(-d*19).toFixed(1)+'deg) scale('+(1-Math.min(a,3)*.055).toFixed(3)+');opacity:'+Math.max(0,1-Math.pow(a/(half+.45),2.2)).toFixed(3)+'"><b>'+esc(txt(li,".bm b"))+'</b><span lang="'+(li.querySelector("strong")||box).getAttribute("lang")+'">'+esc(txt(li,"strong"))+'</span></div>';
+    }
+    slots.innerHTML=h; drum.setAttribute("aria-activedescendant","bwo"+mod(base,n));
+  }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function pic(li){
+    var k=li.getAttribute("data-seed")||li.querySelector("a").getAttribute("href");
+    if(!(k in pics)){ try{ pics[k]=window.GWBild?window.GWBild.svg({text:li.getAttribute("data-pt")||txt(li,"strong"),cat:li.getAttribute("data-cat"),icons:(li.getAttribute("data-pi")||"").split(" ").filter(Boolean),seed:k,alt:""}):""; }catch(e){ pics[k]=""; } }
+    return pics[k];
+  }
+  function show1(){
+    var n=IT.length; if(!n){ card.innerHTML=""; card.hidden=true; num.textContent=""; sel=-1; return; }
+    var i=mod(Math.round(pos),n), li=IT[i]; card.hidden=false; num.textContent=(i+1)+" / "+n; box.classList.remove("mv");
+    if(li===sel) return; sel=li;
+    var a=li.querySelector("a"), m=li.querySelector(".bm"), p=pic(li);
+    card.innerHTML=(p?'<a class="bw-p" href="'+esc(a.getAttribute("href"))+'" tabindex="-1" aria-hidden="true">'+p+'</a>':'')+'<div class="bw-x"><p class="bm">'+(m?m.innerHTML:"")+'</p><h3 lang="'+esc((li.querySelector("strong")||box).getAttribute("lang")||"de")+'">'+esc(txt(li,"strong"))+'</h3><p class="bt">'+esc(txt(li,".bt"))+'</p><p class="bw-r"><a class="btn key" href="'+esc(a.getAttribute("href"))+'">Beitrag lesen</a></p></div>';
+  }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } }
+  function to(t,ms){
+    stop(); if(!IT.length) return;
+    if(calm||!ms){ pos=mod(Math.round(t),IT.length); draw(); show1(); return; }
+    var a=pos, t0=performance.now(); box.classList.add("mv");
+    (function step(now){ var x=Math.min(1,(now-t0)/ms), e=1-Math.pow(1-x,ms>900?4:3); pos=a+(t-a)*e; draw(); if(x<1) raf=requestAnimationFrame(step); else { raf=0; pos=mod(Math.round(t),IT.length); draw(); show1(); } })(t0);
+  }
+  function by(d){ to(Math.round(pos)+d,220); }
+  function open(){ var li=IT[mod(Math.round(pos),IT.length)], a=li&&li.querySelector("a"); if(a) location.href=a.href; }
+  function spin(){
+    var n=IT.length; if(n<2) return;
+    var cur=mod(Math.round(pos),n), t=cur; while(t===cur) t=Math.random()*n|0;
+    to(Math.round(pos)+mod(t-cur,n)+n*Math.max(1,Math.ceil(14/n)),calm?0:1900);
+  }
+  box.querySelector(".bw-c").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; if(b===go) spin(); else by(+b.getAttribute("data-d")); });
+  drum.addEventListener("keydown",function(e){
+    var k=e.key, n=IT.length; if(!n) return;
+    if(k==="ArrowDown"||k==="ArrowRight") by(1); else if(k==="ArrowUp"||k==="ArrowLeft") by(-1); else if(k==="PageDown") by(3); else if(k==="PageUp") by(-3);
+    else if(k==="Home") to(Math.round(pos)-mod(Math.round(pos),n),300); else if(k==="End") to(Math.round(pos)-mod(Math.round(pos),n)+n-1,300);
+    else if(k==="Enter") open(); else if(k===" ") spin(); else return;
+    e.preventDefault();
+  });
+  var wt=0; drum.addEventListener("wheel",function(e){ if(IT.length<2||!e.deltaY) return; e.preventDefault(); var now=Date.now(); if(now-wt<70) return; wt=now; by(e.deltaY>0?1:-1); },{passive:false});
+  /* ziehen (Maus, Finger, Stift): die Walze folgt, beim Loslassen rastet sie ein, mit Schwung dreht sie weiter */
+  var dr=null;
+  drum.addEventListener("pointerdown",function(e){ if(e.button) return; stop(); dr={y:e.clientY,p:pos,mv:0,v:0,ly:e.clientY,lt:e.timeStamp,el:e.target.closest(".bw-i")}; try{ drum.setPointerCapture(e.pointerId); }catch(x){} });
+  drum.addEventListener("pointermove",function(e){ if(!dr) return; var dy=e.clientY-dr.y; dr.mv=Math.max(dr.mv,Math.abs(dy)); if(dr.mv<5||IT.length<2) return; var dt=e.timeStamp-dr.lt; if(dt>0){ dr.v=(e.clientY-dr.ly)/dt; dr.ly=e.clientY; dr.lt=e.timeStamp; } pos=dr.p-dy/ROW; box.classList.add("mv"); draw(); });
+  function up(e){
+    if(!dr) return; var d=dr; dr=null;
+    if(d.mv<5){ if(d.el){ var i=+d.el.getAttribute("data-i"), n=IT.length, cur=mod(Math.round(pos),n); if(i===cur) open(); else { var k=mod(i-cur,n); if(k>n/2) k-=n; to(Math.round(pos)+k,260); } } return; }
+    var fl=Math.abs(d.v)>.35&&e.timeStamp-d.lt<90?-d.v*260/ROW:0; fl=Math.max(-12,Math.min(12,fl)); to(Math.round(pos+fl),fl?650:200);
+  }
+  drum.addEventListener("pointerup",up); drum.addEventListener("pointercancel",function(){ if(dr){ dr=null; to(Math.round(pos),200); } });
+  return { set:function(a){ stop(); var keep=sel&&a.indexOf(sel); IT=a; sel=-1; pos=keep>0?keep:0; box.classList.toggle("one",a.length<2); drum.style.height=(Math.max(3,Math.min(5,a.length))*ROW)+"px"; box.hidden=!a.length; draw(); show1(); } };
+}
+if(nav&&list&&list.children.length) try{ W=wheel(); }catch(e){ W=null; list.hidden=false; }
 function count(){
   if(!nav||!list) return;
   var c={}, all=0; [].forEach.call(list.children,function(li){ var k=li.getAttribute("data-cat"); c[k]=(c[k]||0)+1; all++; });
@@ -31,7 +108,7 @@ if(list&&G) fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():
   return G.base().then(function(B){
     L.forEach(function(x){
       var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||!/^\d{4}-\d\d-\d\d$/.test(x[1])) return;
-      var li=D.createElement("li"), e=G.esc; li.className="bp"; li.setAttribute("data-cat",h.cat); li.setAttribute("data-date",x[1]);
+      var li=D.createElement("li"), e=G.esc; li.className="bp"; li.setAttribute("data-cat",h.cat); li.setAttribute("data-date",x[1]); li.setAttribute("data-seed",x[0]); li.setAttribute("data-pt",h.title);
       li.innerHTML='<a href="blog/neu/#'+e(x[0])+'"><span class="bm"><time datetime="'+x[1]+'">'+G.datum(x[1])+'</time><b>'+e(G.KIND[p.k][1])+'</b>'+(h.lf?'<i>'+e(h.lf)+'</i>':'')+'<i>'+h.level+'</i><i>selbst erstellt</i></span><strong lang="'+h.lang+'">'+e(h.title)+'</strong><span class="bt">'+e(h.teaser)+'</span></a>';
       var at=null; [].some.call(list.children,function(o){ var t=o.querySelector("time"), d=o.getAttribute("data-date")||(t&&t.getAttribute("datetime"))||""; if(d<x[1]){ at=o; return true; } });
       list.insertBefore(li,at);

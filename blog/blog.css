@@ -76,3 +76,41 @@
 #bmore{margin:16px 0 0 22px}
 button.btn{cursor:pointer;font-family:inherit}
 @media print{.bgs,.bact,#bmine,#bmore{display:none}}
+
+/* Beitragsrad: die Bibliothek der Übersicht als Walze (blog/blog.js). Links die Walze mit Knöpfen, rechts die Karte des gewählten Beitrags; auf dem Handy untereinander. */
+.bl[hidden]{display:none}
+.bw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 26px;align-items:center;margin:0 0 34px}
+.bw[hidden]{display:none}
+.bw-h{grid-column:1/-1;margin:0}
+.bw-l{min-width:0}
+.bw-d{position:relative;height:290px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:18px;background:linear-gradient(180deg,var(--bg),var(--surface) 34%,var(--surface2) 50%,var(--surface) 66%,var(--bg));box-shadow:inset 0 16px 26px -14px #000,inset 0 -16px 26px -14px #000;perspective:900px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bw-d:active{cursor:grabbing}
+.bw-d:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bw-m{position:absolute;left:8px;right:8px;top:50%;height:54px;margin-top:-27px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+.bw-m::before,.bw-m::after{content:"";position:absolute;top:50%;margin-top:-6px;border:6px solid transparent}
+.bw-m::before{left:-1px;border-left-color:var(--gwm,#F7A541)}.bw-m::after{right:-1px;border-right-color:var(--gwm,#F7A541)}
+.bw-s{position:absolute;inset:0}
+.bw-i{position:absolute;left:22px;right:22px;top:50%;height:58px;margin-top:-29px;display:flex;flex-direction:column;justify-content:center;gap:1px;color:var(--muted);will-change:transform;cursor:pointer}
+.bw-i b{font:500 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bw-i span{font:600 17px/1.25 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw-i.on{color:var(--text)}.bw-i.on b{color:var(--accent)}
+.bw-c{display:flex;align-items:center;gap:10px;margin-top:12px}
+.bw-b{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer}
+.bw-b:hover{border-color:var(--accent);background:var(--surface2)}
+.bw-c svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bw-n{margin-left:auto;font:500 13.5px var(--mono);color:var(--muted)}
+.bw.one .bw-c{display:none}
+.bw-a{min-width:0;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px;align-items:center;padding:18px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--surface2),var(--surface) 60%);transition:opacity .2s}
+.bw-a[hidden]{display:none}
+.bw.mv .bw-a{opacity:.45}
+.bw-p svg{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:14px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:var(--surface)}
+.bw-x{min-width:0}
+.bw-a .bm{margin:0}
+.bw-a h3{margin:8px 0 6px;font:700 clamp(20px,2.4vw,25px)/1.22 var(--display);color:var(--accent);text-wrap:balance;overflow-wrap:anywhere}
+.bw-a .bt{margin:0;font-size:15.5px}
+.bw-r{margin:14px 0 0}
+@media(max-width:1020px){.bw-a{grid-template-columns:1fr}.bw-p{width:min(190px,60%)}}
+@media(max-width:800px){.bw{grid-template-columns:1fr}.bw-a{grid-template-columns:minmax(0,130px) minmax(0,1fr);align-items:start}.bw-p{width:auto}}
+@media(max-width:480px){.bw-a{grid-template-columns:1fr;padding:14px}.bw-p{width:min(150px,50%)}.bw-i{left:16px;right:16px}.bw-i span{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bw-a{transition:none}}
+@media print{.bw{display:none}.bl[hidden]{display:grid}}
