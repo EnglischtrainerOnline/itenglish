@@ -114,8 +114,34 @@ if(list&&G) fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():
       list.insertBefore(li,at);
     });
     count(); show(location.hash.slice(1));
+    var bn=D.getElementById("blibn"); if(bn) bn.textContent=zahl(list.children.length);   /* Zahl am Link zur Bibliothek */
   });
 }).catch(function(){});
+/* Bibliothek (blog/bibliothek/): die Zahl zählt beim Öffnen hoch; veröffentlichte selbst erstellte Beiträge kommen als Symbole dazu (ihre Skripte werden nur dann geladen) */
+function zahl(n){ return String(n).replace(/\B(?=(\d{3})+$)/g,"."); }
+var num=D.getElementById("lbn");
+if(num){
+  var total=+num.getAttribute("data-n")||0;
+  if(total>1&&window.requestAnimationFrame&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){   /* total kann währenddessen noch wachsen (selbst erstellte Beiträge) */
+    var t0=0; requestAnimationFrame(function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/900); num.textContent=zahl(Math.round(total*(1-Math.pow(1-k,3)))); if(k<1) requestAnimationFrame(step); });
+  }
+  var load=function(u){ return new Promise(function(ok,no){ var s=D.createElement("script"); s.src=u; s.onload=ok; s.onerror=no; D.head.appendChild(s); }); };
+  fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){
+    if(!L||!L.length) return;
+    return load("blog/bild.js").then(function(){ return load("blog/gen/gen.js"); }).then(function(){ return window.GWBlogGen.base(); }).then(function(B){
+      var G=window.GWBlogGen, box=D.getElementById("lb-selbst"), ul=box&&box.querySelector("ul"), n=0; if(!ul) return;
+      L.slice().sort(function(a,b){ return a[1]<b[1]?1:a[1]>b[1]?-1:0; }).forEach(function(x){
+        var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h) return;
+        var li=D.createElement("li"); li.innerHTML='<a href="blog/neu/#'+G.esc(x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+window.GWBild.path(window.GWBild.pick({text:h.title,cat:h.cat})[0])+'"/></svg>'+(h.lf?'<i>'+G.esc(h.lf)+'</i>':'')+'<span lang="'+h.lang+'">'+G.esc(h.title)+'</span></a>';
+        ul.appendChild(li); n++;
+      });
+      if(!n) return;
+      box.hidden=false; box.querySelector(".lbc").textContent=n; total+=n; num.setAttribute("data-n",total); num.textContent=zahl(total);
+      var w=num.nextElementSibling; if(w&&total>1) w.textContent="Beiträge in der Bibliothek";
+      var j=D.querySelector(".lbj"); if(j){ var a=D.createElement("a"); a.href="blog/bibliothek/#lb-selbst"; a.innerHTML="Selbst erstellt <small>"+n+"</small>"; j.appendChild(a); }
+    });
+  }).catch(function(){});
+}
 /* Leiste des Trainers: nur mit ?trainer in der Adresse oder auf Geräten, auf denen sein Sprach-Editor eingerichtet ist */
 try{ var s=D.getElementById("bown"); if(s&&(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault"))) s.hidden=false; }catch(e){}
 })();

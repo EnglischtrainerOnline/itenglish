@@ -223,6 +223,6 @@ function svg(o){
   P('</g></svg>');
   return out.join("");
 }
-var api={svg:svg,pick:pick,icons:Object.keys(IC).filter(function(k){ return FACES.indexOf(k)<0; })};
+var api={svg:svg,pick:pick,path:function(n){ return IC[n]||""; },icons:Object.keys(IC).filter(function(k){ return FACES.indexOf(k)<0; })};
 if(typeof module!=="undefined"&&module.exports) module.exports=api; else root.GWBild=api;
 })(typeof window!=="undefined"?window:this);

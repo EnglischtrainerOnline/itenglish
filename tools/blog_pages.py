@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Blog des Gateways: blog/ (Übersicht), blog/<name>/ (ein Beitrag), blog/studio/ (Werkzeug des Trainers).
+"""Blog des Gateways: blog/ (Übersicht), blog/<name>/ (ein Beitrag), blog/bibliothek/ (alle Beiträge als kleine Symbole), blog/studio/ (Werkzeug des Trainers).
 Quelle ist eine Datei pro Beitrag: blog/posts/<name>.json. Die fertigen Seiten nie von Hand ändern.
 Wird von tools/build_topics.py aufgerufen. Format und Regeln eines Beitrags: tools/blog/RULES.md.
 Beitragsseiten haben KEIN Bild (Wunsch von Kip, 30.12.2026): weder die geschriebenen Beiträge noch die selbst erstellten. blog/bild.js zeichnet nur noch das Bild im Beitragsrad der Übersicht (im Browser); dafür bleibt das Feld "icons".
@@ -23,7 +23,7 @@ CATS = {
 }
 LEVELS = ("A1–A2", "A2–B1", "B1–B2", "C1–C2")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-RESERVED = {"studio", "posts", "index", "alle", "neu", "gen"}
+RESERVED = {"studio", "posts", "index", "alle", "neu", "gen", "bibliothek"}
 TAGS = {"p", "h2", "h3", "ul", "ol", "li", "b", "strong", "i", "em", "code", "pre", "blockquote", "a", "br", "table", "thead", "tbody", "tr", "th", "td", "span", "mark", "details", "summary"}
 VOID = {"br"}
 ATTR = {"a": {"href"}, "span": {"lang"}, "p": {"lang"}, "li": {"lang"}, "blockquote": {"lang"}, "td": {"lang"}, "th": {"scope"}, "code": {"lang"}, "pre": {"lang"}}
@@ -33,6 +33,12 @@ def icons():
     """Namen der Symbole, die blog/bild.js zeichnen kann"""
     if not _I: _I.extend(x for x in re.findall(r"^([a-z]+):\"M", (ROOT/"blog/bild.js").read_text(encoding="utf-8"), re.M) if x not in ("braces", "prompt", "carets", "tag", "dots", "equals", "hash"))
     return _I
+def symbols(items):
+    """items: [{slug, text, cat, icons}] -> {slug: SVG-Pfad des Hauptsymbols (24 x 24)}, für die kleinen Kacheln der Bibliothek. Gewählt von blog/bild.js wie im Beitragsrad, deshalb läuft das hier über node."""
+    js = "const B=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const m={};for(const x of JSON.parse(s))m[x.slug]=B.path(B.pick(x)[0]);process.stdout.write(JSON.stringify(m))})"
+    r = subprocess.run(["node", "-e", js, str(ROOT/"blog/bild.js")], input=json.dumps(items), capture_output=True, text=True)
+    if r.returncode: sys.exit("Blog: blog/bild.js could not choose the symbols for blog/bibliothek/ (node is needed): "+r.stderr.strip()[-400:])
+    return json.loads(r.stdout)
 
 def good_link(u, extern=None):
     """Innerhalb des Gateways: Adresse ab dem Hauptordner (gateway/#grammar, thema/lf3/…/). Andere Websites: https://…"""
@@ -169,6 +175,7 @@ def build(c):
         s = s.replace('<meta property="og:type"', head, 1).replace('<header class="page"', cur, 1)
         return s.replace('<script src="lesson-themes.js">', js+'<script src="lesson-themes.js">', 1) if js else s
     pages = {}
+    SYM = symbols([dict(slug=s, text=d["title"]+" "+" ".join(d.get("tags") or []), cat=d["category"], icons=d.get("icons") or []) for s, d in live])
     # ---------- ein Beitrag ----------
     for i, (s, d) in enumerate(live):
         u = f"blog/{s}/"; day = datetime.date.fromisoformat(d["date"]); cat = CATS[d["category"]]
@@ -187,7 +194,7 @@ def build(c):
         if i > 0: nav += f'<a class="btn" href="blog/{live[i-1][0]}/">Neuerer Beitrag ›</a>'
         same = [x for x in live if x[0] != s and (x[1]["category"] == d["category"] or (d.get("lf") and x[1].get("lf") == d["lf"]))][:3]
         if same: b += sec("Ähnliche Beiträge", '<ul class="bl">'+"".join(card(*x) for x in same)+'</ul>')
-        b += f'<section><div class="mat">{nav}<a class="btn key" href="blog/">Alle Beiträge</a></div><p class="hint" style="margin-top:14px">Lerninhalte: CC BY-NC 4.0, Englischtrainer Online. Fehler gefunden oder eine Idee für einen Beitrag? Schreib an englischtraineronline@startmail.com.</p></section>\n'
+        b += f'<section><div class="mat">{nav}<a class="btn key" href="blog/">Alle Beiträge</a><a class="btn" href="blog/bibliothek/">Bibliothek</a></div><p class="hint" style="margin-top:14px">Lerninhalte: CC BY-NC 4.0, Englischtrainer Online. Fehler gefunden oder eine Idee für einen Beitrag? Schreib an englischtraineronline@startmail.com.</p></section>\n'
         cr = [HOME, BLOG]
         ld = {"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": d["title"], "description": d["teaser"], "url": SITE+u, "datePublished": d["date"], "dateModified": d.get("updated") or d["date"], "inLanguage": d["lang"], "wordCount": len(plain.split()), "articleSection": cat, "keywords": d.get("tags") or [], "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "author": {"@type": "Organization", "name": "Englischtrainer Online", "url": "https://www.englischtraineronline.com"}, "publisher": {"@type": "Organization", "name": "Englischtrainer Online"}}, c["crumbs_ld"](cr+[(d["title"], u)])]}
         pages[u+"index.html"] = shell(c["page"](u, d["title"]+" | Blog | IT English", d["teaser"], "gateway", f"BLOG · {cat}", d["title"], e(d["teaser"]), cr, b, ld, d["lang"]), '<script src="blog/punkte.js"></script>\n<script src="blog/blog.js"></script>\n').replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
@@ -195,16 +202,37 @@ def build(c):
     used = [k for k in CATS if any(d["category"] == k for _, d in live)]
     GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Wortschatz, Quiz mit Punkten und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
     b = '<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/">+ New blog entry</a><a class="btn" href="blog/studio/#entries">Drafts and all entries</a><small>Only you see this bar, on devices where your voice editor is set up.</small></p>\n'
+    mini = lambda s, cls="": f'<svg{cls} viewBox="0 0 24 24" aria-hidden="true"><path d="{SYM[s]}"/></svg>'
+    n_ = lambda n: f"{n:,}".replace(",", ".")
     if live:
         b += '<h2 class="sec">Bibliothek</h2>\n'
         b += '<nav class="bf" aria-label="Beiträge filtern"><button type="button" class="on" data-cat="" aria-pressed="true">Alle <small>'+str(len(live))+'</small></button>'+"".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></button>' for k in used)+'</nav>\n'
         b += '<ul class="bl" id="bl">'+"".join(card(s, d, "bp first" if i == 0 else "bp", True) for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n'
+        b += f'<a class="blib" href="blog/bibliothek/"><span class="blibi">'+"".join(mini(s) for s, _ in live[:9])+f'</span><span class="blibt"><b>Ganze Bibliothek</b><small>Alle <span id="blibn">{n_(len(live))}</span> Beiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht</small></span><i aria-hidden="true">›</i></a>\n'
     else: b += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
     b += GEN+'<section id="bmine"></section>\n'   # Beitrag erstellen: unter der Bibliothek (Kips Wunsch, 30.12.2026)
     b += '<section><h2 class="sec">Worum geht es hier?</h2><p class="hint">Im Blog findest du kurze Texte zu den Lernfeldern, zu Grammatik und Wortschatz, Anleitungen, Recherchen, Lerntipps und Neues aus dem Gateway und aus Virtlantis. Die meisten Beiträge sind auf Englisch, damit du beim Lesen gleich übst. Zu vielen gibt es Wortschatz, Fragen mit Lösung und Links zu passenden Übungen.</p><div class="mat"><a class="btn" href="gateway/#pool">Themenpool</a><a class="btn" href="tech-news/">IT-Nachrichten</a><a class="btn" href="gateway/#lesetrainer">Lesetrainer</a></div></section>\n'
     desc = "Kurze Texte zum Lesen und Lernen: Lernfelder, Grammatik, Wortschatz, Anleitungen, Recherchen und Neues aus dem IT English Learning Gateway."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "Blog des IT English Learning Gateway", "description": desc, "url": SITE+"blog/", "inLanguage": ["de", "en"], "blogPost": [{"@type": "BlogPosting", "headline": d["title"], "url": f"{SITE}blog/{s}/", "datePublished": d["date"]} for s, d in live[:20]]}, c["crumbs_ld"]([HOME, BLOG])]}
     pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/punkte.js"></script>\n<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
+    # ---------- Bibliothek: alle Beiträge als kleine Symbole, nach Rubrik; der neueste groß oben; die Zahl wächst mit jedem Beitrag ----------
+    lb = ""
+    if live:
+        s0, d0 = live[0]; day0 = datetime.date.fromisoformat(d0["date"])
+        lb += (f'<section class="lbtop"><p class="lbnum"><b id="lbn" data-n="{len(live)}">{n_(len(live))}</b><span>{"Beitrag" if len(live) == 1 else "Beiträge"} in der Bibliothek</span><small>zuletzt ergänzt am <time datetime="{d0["date"]}">{datum(day0)}</time></small></p>'
+               f'<a class="lbnew" href="blog/{s0}/"><span class="lbpic">{mini(s0)}</span><span class="lbtx"><em>Neu im Blog</em><span class="bm"><time datetime="{d0["date"]}">{datum(day0)}</time><b>{e(CATS[d0["category"]])}</b>'
+               + (f'<i>{e(d0["lf"])}</i>' if d0.get("lf") else "") + f'<i>{d0["level"]}</i><i>{d0["minutes"]} Min.</i></span><strong lang="{d0["lang"]}">{e(d0["title"])}</strong><span class="bt">{e(d0["teaser"])}</span></span></a></section>\n')
+        lb += '<nav class="bf lbj" aria-label="Zur Rubrik springen">'+"".join(f'<a href="blog/bibliothek/#lb-{k}">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></a>' for k in used)+'</nav>\n'
+        for k in used:
+            row = [(s, d) for s, d in live if d["category"] == k]
+            if k == "lernfeld": order = list(c["lfs"]); row.sort(key=lambda x: order.index(x[1]["lf"]) if x[1].get("lf") in order else len(order))   # Lernfeld-Regal in der Reihenfolge des Themenpools, je Lernfeld das Neueste zuerst
+            lb += f'<section id="lb-{k}"><h2 class="sec">{e(CATS[k])} <small class="lbc">{len(row)}</small></h2><ul class="lbg">'
+            lb += "".join(f'<li{" class=\"neu\"" if s == s0 else ""}><a href="blog/{s}/">{mini(s)}'+(f'<i>{e(d["lf"])}</i>' if d.get("lf") else "")+("<em>Neu</em>" if s == s0 else "")+f'<span lang="{d["lang"]}">{e(d["title"])}</span></a></li>' for s, d in row)+'</ul></section>\n'
+        lb += '<section id="lb-selbst" hidden><h2 class="sec">Selbst erstellt <small class="lbc"></small></h2><ul class="lbg"></ul></section>\n'
+    else: lb += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
+    lb += '<section><h2 class="sec">So liest du die Bibliothek</h2><p class="hint">Jedes Symbol ist ein Beitrag. Das Symbol zeigt das Thema, das kleine Schild das Lernfeld. Die Rubrik Lernfeld ist wie der Themenpool geordnet, alle anderen nach Datum. Der neueste Beitrag steht groß oben und ist in seiner Rubrik markiert. Mit jedem neuen Beitrag kommt ein Symbol dazu.</p><div class="mat"><a class="btn key" href="blog/">Zurück zum Blog</a><a class="btn" href="blog/neu/">Eigenen Beitrag erstellen</a><a class="btn" href="gateway/#pool">Themenpool</a></div></section>\n'
+    ldesc = "Alle Beiträge des Blogs auf einen Blick: ein Symbol pro Beitrag, nach Rubrik geordnet, der neueste Beitrag im Rampenlicht."
+    pages["blog/bibliothek/index.html"] = shell(c["toolpage"]("blog/bibliothek/", "Blog-Bibliothek: alle Beiträge auf einen Blick | IT English Learning Gateway", ldesc, "gateway", f"BLOG · Bibliothek · {n_(len(live))} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog-Bibliothek", "Alle Beiträge auf einen Blick: ein Symbol pro Beitrag, nach Rubrik geordnet", [HOME, BLOG], lb, {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Bibliothek", "blog/bibliothek/")])}), '<script src="blog/blog.js"></script>\n')
     # ---------- Beitrag selbst erstellen ----------
     nb = GEN.replace("<section", '<section id="bgs"', 1)+'<div id="bout" aria-live="polite"></div>\n<section id="bmine"></section>\n<noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>\n<section><h2 class="sec">Gut zu wissen</h2><p class="hint">Diese Beiträge entstehen automatisch aus dem Lernmaterial des Gateways: Fachbegriffe mit Erklärungen, Übungsfragen, Mustersätze. Es schreibt keine KI mit, deshalb sind sie sofort fertig und kosten nichts. Die ausführlichen Beiträge in der <a href="blog/">Blog-Übersicht</a> schreibt der Trainer mit Claude.</p></section>\n'
     ndesc = "Blogbeitrag selbst erstellen: Lernfeld und Thema, Recherche-Thema, Grammatik oder Gateway-Seite wählen und sofort einen Beitrag mit Wortschatz und Quiz lesen."
@@ -222,7 +250,7 @@ def build(c):
     tp = {t["route"]: t for t in c["tp"]}
     def first(h, sec_): m = re.search(r'<h2 class="sec">'+sec_+r'</h2>(?:<p class="hint">.*?</p>)?<(p|ol)>(.*?)</\1>', h, re.S); return m.group(2) if m else ""
     txt = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
-    SKIP = {"Startseite", "Kursinfos", "Willkommen", "Notizen", "Zusammenfassungen", "Durchsagen", "Vom Trainer", "Rangliste", "Impressum", "Blog", "Datenschutz", "Discord", "Alle Übungen"}
+    SKIP = {"Blog-Bibliothek", "Startseite", "Kursinfos", "Willkommen", "Notizen", "Zusammenfassungen", "Durchsagen", "Vom Trainer", "Rangliste", "Impressum", "Blog", "Datenschutz", "Discord", "Alle Übungen"}
     W = []
     for l in re.search(r'PAGES = """(.*?)"""', (ROOT/"tools/build_search.py").read_text(encoding="utf-8"), re.S).group(1).strip().splitlines():
         n, u, dsc, _ = l.split("|")
