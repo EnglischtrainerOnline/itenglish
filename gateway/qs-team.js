@@ -93,7 +93,7 @@ K.def({id:"oneall",title:"Allein gegen alle",logo:["Allein","gegen alle"],color:
   start:function(G){
     var n=0,x,mine,V,L="ABCD",t=[{n:G.names[0]||"Einzelperson",p:0,c:"#F5B84B",i:0,ok:0},{n:"Alle",p:0,c:"#4FA3FF",i:1,bot:true,ok:0}];G.teams=t;
     function head(on,w){return '<div class="k-top"><b>Frage '+n+' von '+G.opt.r+'</b></div>'+G.board(on)+'<p class="k-who" style="--c:'+t[on].c+'">'+w+'</p>';}
-    function qh(){return '<div class="k-meta">'+esc(x.lf+" · "+x.topic)+'</div><h3 class="k-q">'+esc(x.q)+'</h3>';}
+    function qh(){return '<div class="k-meta">'+esc(x.lf+" · "+x.topic)+'</div><h3 class="k-q">'+(window.GWCQ||String)(esc(x.q))+'</h3>';}
     function ask(){
       if(n>=G.opt.r){G.end({});return;}n++;x=G.q();V=[0,0,0,0];
       G.html(head(0,'<em>'+esc(t[0].n)+'</em> antwortet geheim')+'<div class="k-card">'+qh()+'<div class="k-ans">'+x.o.map(function(o,i){return '<button type="button" class="k-a" data-a="me" data-v="'+i+'"><b>'+L[i]+'</b><span>'+esc(o)+'</span></button>';}).join("")+'</div></div>');G.top();

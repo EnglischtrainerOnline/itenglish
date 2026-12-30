@@ -117,7 +117,7 @@ P.ask=function(host,x,o){
   o=o||{};var g=this,a={x:x,o:o,out:[],done:false,locked:!!o.locked,t0:Date.now()};
   if(typeof host==="string")host=g.$(host);a.host=host;g.A=a;g.asked++;
   host.innerHTML='<div class="k-card'+(a.locked?" lock":"")+'">'+((x.lf||x.tag||o.sec)?'<div class="k-meta"><span>'+esc(x.tag||(x.lf?x.lf+(x.topic?" · "+x.topic:""):""))+'</span>'+(o.sec?'<span class="k-clock">'+o.sec+'</span>':'')+'</div>':'')+
-    (o.sec?'<div class="k-bar"><i></i></div>':'')+'<h3 class="k-q" tabindex="-1">'+(o.qh||x.h||esc(x.q))+'</h3>'+
+    (o.sec?'<div class="k-bar"><i></i></div>':'')+'<h3 class="k-q" tabindex="-1">'+(o.qh||x.h||(window.GWCQ||String)(esc(x.q)))+'</h3>'+
     '<div class="k-ans '+(o.cls||x.cls||"")+'">'+x.o.map(function(t,i){return '<button type="button" class="k-a" data-i="'+i+'"><b>'+L.charAt(i)+'</b><span>'+esc(t)+'</span></button>';}).join("")+'</div>'+
     '<div class="k-msg" role="status" aria-live="polite"></div><div class="k-row"></div></div>';
   a.bs=host.querySelectorAll(".k-a");a.msg=host.querySelector(".k-msg");a.row=host.querySelector(".k-row");
@@ -170,7 +170,7 @@ P.end=function(o){
   g.html('<div class="k-end k-pop"><h3>'+esc(ti)+'</h3>'+(two&&!o.big?'':'<div class="p">'+(o.big||num(Math.round(pts))+' Punkte')+'</div>')+(o.text?'<p>'+o.text+'</p>':'')+(g.C.label?'<p>'+esc(g.C.label)+'</p>':'')+
     (two?'<ol class="k-rank">'+rank.map(function(t){return '<li style="--c:'+t.c+'"><span>'+esc(t.n)+'</span><b>'+(o.val?o.val(t):num(t.p))+'</b></li>';}).join("")+'</ol>':'')+(o.html||'')+
     '<div class="k-row c">'+K.btn("Nochmal spielen","_again","","pri big")+K.btn(g.d.src==="own"?"Einstellungen ändern":"Andere Themen wählen","_setup","","big")+'<a class="qs-btn big" href="#quizzone">Zu den Quizshows</a></div>'+
-    (g.missed.length?'<details class="k-rev"'+(g.missed.length<6?" open":"")+'><summary>Zum Wiederholen ('+g.missed.length+')</summary><ol>'+g.missed.slice(0,25).map(function(x){return '<li><b>'+(x.h?x.h:esc(x.q))+'</b><em>'+esc(x.o[x.a])+'</em>'+(x.e?' · '+esc(x.e):'')+(x.noDuck?'':'<br>'+g.C.duck(x))+'</li>';}).join("")+'</ol></details>':'')+'</div>');
+    (g.missed.length?'<details class="k-rev"'+(g.missed.length<6?" open":"")+'><summary>Zum Wiederholen ('+g.missed.length+')</summary><ol>'+g.missed.slice(0,25).map(function(x){return '<li><b>'+(x.h?x.h:(window.GWCQ||String)(esc(x.q)))+'</b><em>'+esc(x.o[x.a])+'</em>'+(x.e?' · '+esc(x.e):'')+(x.noDuck?'':'<br>'+g.C.duck(x))+'</li>';}).join("")+'</ol></details>':'')+'</div>');
   if(o.win||(two&&rank[0]===best&&rank[0].p>rank[1].p)){g.sfx("win");g.C.confetti();}
   g.top();
 };

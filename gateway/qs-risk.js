@@ -67,7 +67,7 @@ K.def({id:"bet",title:"Bandbreitenwette",logo:["Bandbreiten","wette"],color:"#5F
     function bet(){
       if(i>=tot){G.end({val:function(t){return num(t.p)+" Mbit";},text:"Gestartet sind alle mit 1.000 Mbit."});return;}
       t=T[i%T.length];if(t.p<=0){t.p=100;t.help=true;}x=G.q();
-      G.html('<div class="k-top"><b>Runde '+(Math.floor(i/T.length)+1)+' von '+G.opt.r+'</b></div>'+G.board(i%T.length)+G.who(t,t.help?"bekommt 100 Mbit Notfall-Bandbreite und setzt":t.n==="Du"?"setzt jetzt":"setzt")+'<div id="kQ"><div class="k-card"><div class="k-meta">'+esc(x.lf+" · "+x.topic)+'</div><h3 class="k-q">'+esc(x.q)+'</h3><p class="k-small">Die vier Antworten sind noch verdeckt. Wie viel setzt du?</p><div class="k-row">'+
+      G.html('<div class="k-top"><b>Runde '+(Math.floor(i/T.length)+1)+' von '+G.opt.r+'</b></div>'+G.board(i%T.length)+G.who(t,t.help?"bekommt 100 Mbit Notfall-Bandbreite und setzt":t.n==="Du"?"setzt jetzt":"setzt")+'<div id="kQ"><div class="k-card"><div class="k-meta">'+esc(x.lf+" · "+x.topic)+'</div><h3 class="k-q">'+(window.GWCQ||String)(esc(x.q))+'</h3><p class="k-small">Die vier Antworten sind noch verdeckt. Wie viel setzt du?</p><div class="k-row">'+
         [.1,.25,.5,1].map(function(f){var v=Math.max(10,Math.round(t.p*f/10)*10);return K.btn((f===1?"Alles: ":"")+num(v)+" Mbit","bet",v,"big"+(f===1?" pri":""),!!t.bot);}).join("")+'</div></div></div>');
       t.help=false;G.top();if(t.bot)G.after(1500,function(){show(Math.max(10,Math.round(t.p*K.one([.1,.25,.25,.5])/10)*10));});
     }
@@ -95,7 +95,7 @@ K.def({id:"vault",title:"Datentresor",logo:["Daten","tresor"],color:"#F5B84B",ne
     function ask(){
       if(n>=8||have<=0){G.end({title:have>0?"Tresor gesichert!":"Alle Tresore sind leer",pts:have*10,lvl:n,win:have>=30,big:have+" Credits",text:have>0?"So viel ist von 100 Credits übrig.":"Bei Frage "+n+" war Schluss."});return;}
       x=Q[n];n++;put=[0,0,0,0];
-      G.html('<div class="k-top"><b>Frage '+n+' von 8</b><span class="k-pts r">'+have+' Credits</span></div><div class="k-card"><div class="k-meta"><span>'+esc(x.lf+" · "+x.topic)+'</span><span class="k-clock"></span></div><h3 class="k-q">'+esc(x.q)+'</h3><div id="kV"></div><div class="k-msg" role="status"></div><div class="k-row" id="kR"></div></div>');draw();G.top();
+      G.html('<div class="k-top"><b>Frage '+n+' von 8</b><span class="k-pts r">'+have+' Credits</span></div><div class="k-card"><div class="k-meta"><span>'+esc(x.lf+" · "+x.topic)+'</span><span class="k-clock"></span></div><h3 class="k-q">'+(window.GWCQ||String)(esc(x.q))+'</h3><div id="kV"></div><div class="k-msg" role="status"></div><div class="k-row" id="kR"></div></div>');draw();G.top();
       if(G.opt.sec){var end=Date.now()+G.opt.sec*1000;iv=G.every(200,function(){var s=Math.max(0,Math.ceil((end-Date.now())/1000)),c=G.$(".k-clock");c.textContent=s;c.classList.toggle("low",s<=10);if(!s)lock();});}
     }
     function lock(){

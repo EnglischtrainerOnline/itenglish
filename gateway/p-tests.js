@@ -32,7 +32,7 @@
   }
   var SEC={core:"Kern",extra:"Extra",history:"Geschichte"};
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function escq(x){return esc(x).replace(/\n/g,'<br>').replace(/ {2,}/g,function(m){return '&nbsp;'.repeat(m.length)})}
+  function escq(x){return (window.GWCQ||String)(esc(x)).replace(/\n/g,'<br>').replace(/ {2,}/g,function(m){return '&nbsp;'.repeat(m.length)})}
   function rng(seed){ var a=seed>>>0; return function(){ a=(a+0x6D2B79F5)>>>0; var t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
   function shuf(a,r){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function tkey(lf,t){ return lf+"|"+t.s+"|"+t.n; }

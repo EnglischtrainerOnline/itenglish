@@ -97,7 +97,7 @@ function back(d,i){
   if(b.pairs)h+="<div><h3>"+(d.id==="pr.g"?"Fragen aus dem Fachgespräch":d.id==="ko.e"?"Muster im E-Mail-Trainer":"Das kannst du sagen")+"</h3>"+pairs(b.pairs)+"</div>";
   if(b.facts)h+='<div><h3>'+(d.id==="gr.c"?"Bauplan":"Das Wichtigste")+'</h3><ul class="f" lang="en">'+b.facts.map(function(x){return "<li>"+cd(x)+"</li>";}).join("")+"</ul></div>";
   if(b.ex)h+='<div><h3>Beispiele</h3><ul lang="en">'+b.ex.map(function(x){return "<li>"+mk(x)+"</li>";}).join("")+"</ul></div>";
-  if(b.rw)h+='<div><h3>Richtig und falsch</h3><ul lang="en">'+b.rw.map(function(x){return "<li>"+esc(x[0])+"<br><s>"+esc(x[1])+"</s></li>";}).join("")+"</ul></div>";
+  if(b.rw)h+='<div><h3>Lieber so, nicht so</h3><ul lang="en">'+b.rw.map(function(x){return "<li>"+esc(x[0])+"<br><s>"+esc(x[1])+"</s></li>";}).join("")+"</ul></div>";
   if(b.facts_de)h+="<div><h3>Achtung, typischer Fehler</h3><p>"+cd(b.facts_de[0])+"</p></div>";
   if(d.l==="de")h+="<div><h3>Mach die Probe</h3><p>Sag oder schreib jetzt zwei englische Sätze dazu. Klappt das ohne Hilfe, kannst du es.</p></div>";
   var ai="Ich lerne IT-Englisch (Niveau A2–B1). Mein Lernziel: \""+line(d,i)+"\" Erkläre mir kurz, was ich dafür wissen und sagen können muss, zuerst auf Englisch und danach auf Deutsch. Nenne ein Beispiel aus dem IT-Alltag und stelle mir am Ende drei kurze Fragen, mit denen ich mich selbst prüfen kann.";

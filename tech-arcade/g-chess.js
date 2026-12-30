@@ -48,7 +48,7 @@ function quizNext(g){const s=g.s;if(!s.bag.length){const f=s.pool.l.filter(q=>!S
   const o=shuf(q.o.map((t,i)=>({en:t,de:t,r:i===q.a})));g.opts=o;g.ok=o.findIndex(x=>x.r);Object.assign(g,{res:null,lock:0,slip:false,read:0,then:null});
   showQ(g);$('qh').textContent=q.t;$('q').textContent=q.q;$('q').lang='en';$('q').className='long';$('ans').lang='en';g.def.ask(g)}
 function told(g,good){const w=g.w;if(w.s!=='quiz')return;delete store.hit[keyOf(w)];save();
-  $('last').innerHTML=`<p><b class="${good?'ok':'no'}">${good?'Richtig':'Merken'}</b> <strong lang="en">${esc(w.de)}</strong></p><p lang="en">${esc(w.en)}</p>${w.ex?`<p lang="en">${esc(w.ex)}</p>`:''}<p class="ln"><a href="${esc(duckQ(w.en,w.de))}" target="_blank" rel="noopener">Mehr Infos bei Duck.ai</a><a href="${esc(YT(w.top))}" target="_blank" rel="noopener">YouTube</a></p>`}
+  $('last').innerHTML=`<p><b class="${good?'ok':'no'}">${good?'Richtig':'Merken'}</b> <strong lang="en">${esc(w.de)}</strong></p><p lang="en">${(window.GWCQ||String)(esc(w.en))}</p>${w.ex?`<p lang="en">${esc(w.ex)}</p>`:''}<p class="ln"><a href="${esc(duckQ(w.en,w.de))}" target="_blank" rel="noopener">Mehr Infos bei Duck.ai</a><a href="${esc(YT(w.top))}" target="_blank" rel="noopener">YouTube</a></p>`}
 
 /* ---------- settings below the question ---------- */
 const css=document.createElement('style');css.textContent=`#pick .chL{display:none}#pick:has(~ #play:not([hidden])[data-g=schach]) .chL{display:grid}#pick:has(~ #play:not([hidden])[data-g=schach]) label:has(#sDiff){display:none}
@@ -94,7 +94,7 @@ const D={id:'schach',n:'Schach dem Virus',cat:'Brett & Duell',d:'Echtes Schach, 
   if(s.ch)g.say('Schach!','#ffd27a');return false},
  /* two players on one device: no personal record */
  fin(g,won,text){const id=this.id,b=store.best[id],q=g.missed.filter(w=>w.s==='quiz').length;g.finish(won,text);if(two(g)){if(b===undefined)delete store.best[id];else store.best[id]=b;save();const p=$('over').querySelector('.pts');if(p){p.nextElementSibling.remove();p.textContent=g.right+' richtige Antworten zusammen'}}
-  if(q){const u=$('over').querySelector('ul');if(u){u.previousElementSibling.textContent='Diese Fragen noch einmal ansehen';u.innerHTML=[...new Set(g.missed)].slice(-5).map(w=>`<li lang="en">${esc(w.en)}<br><b>${esc(w.de)}</b></li>`).join('');u.style.cssText='display:grid;gap:8px;text-align:left;font-size:15px'}}},
+  if(q){const u=$('over').querySelector('ul');if(u){u.previousElementSibling.textContent='Diese Fragen noch einmal ansehen';u.innerHTML=[...new Set(g.missed)].slice(-5).map(w=>`<li lang="en">${(window.GWCQ||String)(esc(w.en))}<br><b>${esc(w.de)}</b></li>`).join('');u.style.cssText='display:grid;gap:8px;text-align:left;font-size:15px'}}},
  mine(g,m){const s=g.s;if(!two(g)){s.hist.push({st:X.copy(s.st),keys:[...s.keys],n:s.n,lost:s.lost.map(l=>[...l]),cap:s.cap,lm:s.lm,log:s.log});if(s.hist.length>30)s.hist.shift()}
   const w=!s.st.t;if(w)s.n++;this.play(g,m,()=>this.turn(g))},
  turn(g){const s=g.s;if(this.over(g))return;if(two(g)||!s.st.t)return g.next();this.bot(g)},

@@ -17,6 +17,9 @@ TODAY = datetime.date.today()
 MON = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
 NQ, NT = 5, 12                       # Übungsfragen und Fachbegriffe pro Seite
 e = lambda s: html.escape(str(s), quote=True)
+NOTE = {"ZQ-ITIL": "ITIL (Version 5) ist Anfang 2026 erschienen und baut auf ITIL 4 auf. Die sieben Grundprinzipien und die vier Dimensionen gelten weiter, du lernst hier also nichts Falsches. Neue Prüfungen zu ITIL 4 soll es nach aktuellem Plan bis Ende 2027 geben (Stand: Dezember 2026). Frag deinen Bildungsträger, welche Version du ablegst."}
+def cq(h):     # Frage mit Programmcode: erste Zeile = Frage, Rest = Codeblock (wie GWCQ in gwlook.js)
+    a, n, b = h.partition("\n"); return h if not n else a+'<code class="gwcq">'+b+"</code>" if re.search(r"[(=:{;]", b) else h.replace("\n", "<br>")
 read = lambda p: (ROOT/p).read_text(encoding="utf-8")
 load = lambda p: json.loads(read(p))
 
@@ -158,7 +161,7 @@ def topic(t, prev, nxt):
     if qs:
         b += f'<section><h2 class="sec">Teste dein Wissen</h2><p class="hint">{len(qs)} von {len(questions(t))} Fragen zu diesem Thema. Überlege zuerst und öffne dann die Lösung. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><ol class="qs">'
         for q in qs:
-            b += f'<li><p class="q" lang="en">{e(q["q"]).replace(chr(10),"<br>")}</p><ul class="op" lang="en">'+"".join(f'<li><b>{"ABCDEF"[i]}</b> {e(o)}</li>' for i, o in enumerate(q["o"]))+f'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>{"ABCDEF"[q["a"]]}</b> {e(q["o"][q["a"]])}'+(f'<br><span>{e(q["e"])}</span>' if q.get("e") else "")+'</p></details></li>'
+            b += f'<li><p class="q" lang="en">{cq(e(q["q"]))}</p><ul class="op" lang="en">'+"".join(f'<li><b>{"ABCDEF"[i]}</b> {e(o)}</li>' for i, o in enumerate(q["o"]))+f'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>{"ABCDEF"[q["a"]]}</b> {e(q["o"][q["a"]])}'+(f'<br><span>{e(q["e"])}</span>' if q.get("e") else "")+'</p></details></li>'
         b += '</ol></section>\n'
     b += f'<section><h2 class="sec">Weiter üben im Gateway</h2><div class="mat"><a class="btn key" href="gateway/#{lf.lower()}">{lf} im Themenpool öffnen</a><a class="btn" href="gateway/#tests">Tests</a><a class="btn" href="gateway/#arbeitsblatt">Arbeitsblätter</a><a class="btn" href="gateway/#lexicon">Vokabeltrainer</a><a class="btn" href="gateway/#tipptrainer">Tipptrainer</a></div></section>\n'
     b += '<nav class="pn" aria-label="Weitere Themen dieses Lernfelds">'+(f'<a href="{prev["url"]}" rel="prev"><small>← Vorheriges Thema</small><span lang="en">{e(prev["t"])}</span></a>' if prev else "<i></i>")+(f'<a href="{nxt["url"]}" rel="next"><small>Nächstes Thema →</small><span lang="en">{e(nxt["t"])}</span></a>' if nxt else "")+'</nav>'
@@ -172,7 +175,7 @@ for lf, ts in BY.items():
     for i, t in enumerate(ts): topic(t, ts[i-1] if i else None, ts[i+1] if i+1 < len(ts) else None)
     b = ""
     if lf in FEAT:
-        f = FEAT[lf]["de"]; b += f'<section><h2 class="sec">Darum geht es</h2><p>{e(f["a"])}</p><ul>'+"".join(f"<li>{e(x)}</li>" for x in f["l"])+f'</ul><p class="hint">{e(f["s"])}</p></section>\n'
+        f = FEAT[lf]["de"]; b += f'<section><h2 class="sec">Darum geht es</h2><p>{e(f["a"])}</p><ul>'+"".join(f"<li>{e(x)}</li>" for x in f["l"])+f'</ul><p class="hint">{e(f["s"])}</p>'+(f'<p class="hint"><b>Hinweis:</b> {e(NOTE[lf])}</p>' if lf in NOTE else "")+'</section>\n'
     for s in SUBS:
         it = [t for t in ts if t["s"] == s]
         if it: b += f'<section><h2 class="sec">{SUBS[s]}</h2><ol class="tl" lang="en">'+"".join(f'<li value="{t["n"]}"><a href="{t["url"]}">{e(t["t"])}</a></li>' for t in it)+'</ol></section>\n'

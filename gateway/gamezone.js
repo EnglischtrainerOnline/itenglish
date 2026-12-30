@@ -542,7 +542,7 @@ function exHtml(x){
 function paintClue(){
   var ov=$("gzOv");if(!ov||!cur)return;
   var x=cur.x,h='<button type="button" class="btn gz-exit gz-exit-ov" id="gzExitOv" aria-label="Spiel verlassen und zur Spielhalle zurückkehren">✕ Spiel verlassen</button><div class="gz-card"><div class="gz-meta"><span>'+esc(cur.c.name)+'</span><span class="gz-pts">'+cur.pts+' Punkte</span>'+(cur.dd?'<span class="gz-dd">Daily Double: doppelte Punkte</span>':'')+(S.time>0?'<span>'+esc(S.teams[cur.start].name)+' ist dran</span>':'')+(S.time>0&&(!cur.rev||cur.over)?'<span class="gz-time'+(cur.left<=10?' low':'')+'" id="gzT">'+(cur.over?"Zeit!":fmt(cur.left))+'</span>':'')+'</div>'+
-   '<p class="gz-q'+(x.o?' sm':'')+'" lang="en">'+esc(x.q)+'</p>'+(x.o?'<div class="gz-opts" lang="en">'+x.o.map(function(o,k){return '<div class="gz-opt1'+(cur.rev?(k===x.ai?' ok':' dim'):'')+'"><b>'+"ABCD".charAt(k)+'</b><span>'+esc(o)+'</span></div>';}).join("")+'</div>':'');
+   '<p class="gz-q'+(x.o?' sm':'')+'" lang="en">'+(window.GWCQ||String)(esc(x.q))+'</p>'+(x.o?'<div class="gz-opts" lang="en">'+x.o.map(function(o,k){return '<div class="gz-opt1'+(cur.rev?(k===x.ai?' ok':' dim'):'')+'"><b>'+"ABCD".charAt(k)+'</b><span>'+esc(o)+'</span></div>';}).join("")+'</div>':'');
   if(cur.hint&&!cur.rev)h+='<p class="hint" style="font-size:16px">Hinweis: '+esc(x.h||autoHint(x.a))+'</p>';
   if(!cur.rev){
     h+='<div class="xrow">'+(S.mode==="selbst"?'<button type="button" class="btn" id="gzHint">Hinweis zeigen</button>':'')+'<button type="button" class="btn key" id="gzRev">Antwort zeigen (Leertaste)</button><button type="button" class="btn" id="gzBack">Zurück zum Board</button></div>';
@@ -615,7 +615,7 @@ function sofaNext(){
   /* Kategorie zu Ende: weiter zur nächsten Kategorie (nach der letzten wieder zur ersten) */
   if(!SFQ.length){var cs=sofaCats();if(!cs.length)return null;SFI=(SFI+1)%cs.length;var cc=cs[SFI];SFQ=cc.clues.map(function(x){return {c:cc,x:x};});}
   var o=SFQ.shift();if(!o)return null;var c=o.c,x=o.x,mc=x.o&&x.o.length>1&&typeof x.ai==="number";
-  var card={tag:c.name+" · "+c.lf,q:esc(x.q)};
+  var card={tag:c.name+" · "+c.lf,q:(window.GWCQ||String)(esc(x.q))};
   if(mc){card.task="Welche Antwort ist richtig?";card.opts=x.o.map(function(t,i){return {label:t,ok:i===x.ai};});card.ex=x.e?esc(x.e):"";}
   else{card.task="Wie lautet die Antwort?";card.taskA="Hier ist die <b>Antwort</b>.";card.ex='<b>'+esc(x.a)+'</b>';}
   return card;

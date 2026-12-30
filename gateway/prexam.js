@@ -468,7 +468,7 @@ function paintExam(keep){
   var h='<div class="px-top"><span class="px-badge px-tag">Prüfung · '+esc(R.name)+'</span><span class="px-badge">Frage '+(R.i+1)+' von '+n+'</span><span class="px-clock'+(R.left<=300?" px-low":"")+'" id="pxClock" title="Verbleibende Zeit">'+mmss(R.left)+'</span>'
    +'<div class="px-tools">'+fullBtn()+'<button type="button" class="px-btn px-warn" data-act="submit">Prüfung abgeben</button></div></div>'
    +'<div class="px-bar" aria-hidden="true"><i style="width:'+(done/n*100)+'%"></i></div>'
-   +'<div class="px-q"><p class="px-qt">'+esc(it.ref.q.q)+'</p>'+optsHtml(it,R.ans[R.i],false,!R.strict)+'</div>'
+   +'<div class="px-q"><p class="px-qt">'+(window.GWCQ||String)(esc(it.ref.q.q))+'</p>'+optsHtml(it,R.ans[R.i],false,!R.strict)+'</div>'
    +'<div class="px-nav"><button type="button" class="px-btn" data-act="prev"'+(R.i?"":" disabled")+'>← Zurück</button>'
    +'<button type="button" class="px-btn" data-act="flag" aria-pressed="'+(R.flag[R.i]?"true":"false")+'">'+(R.flag[R.i]?"★ Markiert":"☆ Markieren")+'</button><span class="px-sp"></span>'
    +(R.i<n-1?'<button type="button" class="px-btn px-go" data-act="next">Weiter →</button>':'<button type="button" class="px-btn px-go" data-act="submit">Prüfung abgeben</button>')+'</div>';
@@ -502,7 +502,7 @@ function paintResult(){
    +'<div class="px-nav">'+(L.wrong.length?'<button type="button" class="px-btn px-go" data-act="trainWrong">'+L.wrong.length+(L.wrong.length===1?" Fehler":" Fehler")+' jetzt trainieren</button>':'')+'<button type="button" class="px-btn" data-act="exam">Neue Prüfung</button><button type="button" class="px-btn" data-act="home">Zur Übersicht</button></div>'
    +'<h3 class="px-h3">Alle Fragen mit Lösung</h3><div class="px-seg" data-rev><button type="button" data-v="0" aria-pressed="'+(!L.only)+'">Alle ('+L.n+')</button><button type="button" data-v="1" aria-pressed="'+(!!L.only)+'">Nur Fehler ('+L.wrong.length+')</button></div>';
   L.items.forEach(function(it,k){ var q=it.ref.q, a=L.ans[k], good=a===q.a; if(L.only&&good) return;
-    h+='<details class="px-rev'+(good?"":" px-wrong")+'" data-k="'+k+'"><summary><i>'+(good?"✔":"✘")+'</i><span>'+(k+1)+'. '+esc(q.q)+'</span></summary><div class="px-revin"><p style="margin-bottom:8px">'+esc(it.ref.lf.replace(/^X-/,""))+' · '+esc(it.ref.topic)+'</p><ul>'
+    h+='<details class="px-rev'+(good?"":" px-wrong")+'" data-k="'+k+'"><summary><i>'+(good?"✔":"✘")+'</i><span>'+(k+1)+'. '+(window.GWCQ||String)(esc(q.q))+'</span></summary><div class="px-revin"><p style="margin-bottom:8px">'+esc(it.ref.lf.replace(/^X-/,""))+' · '+esc(it.ref.topic)+'</p><ul>'
      +it.perm.map(function(oi,j){ return '<li class="'+(oi===q.a?"px-ok":oi===a?"px-no":"")+'">'+LETTERS[j]+') '+esc(q.o[oi])+(oi===q.a?" ✔":"")+(oi===a&&oi!==q.a?" (deine Antwort)":"")+'</li>'; }).join("")+'</ul>'
      +(a<0?'<p>Nicht beantwortet.</p>':'')+(q.e?'<p>'+esc(q.e)+'</p>':'')+'<div class="px-revinfo"></div></div></details>'; });
   room("result",{name:L.name,pct:pct,ok:L.ok,n:L.n}); L.sel=null; el.stage.innerHTML=h; paintIbox();
@@ -529,7 +529,7 @@ function paintTrain(){
   var h='<div class="px-top"><span class="px-badge px-tag">'+title+'</span><span class="px-badge">Frage '+(R.i+1)+' von '+n+'</span><span class="px-badge">'+esc(it.ref.lf.replace(/^X-/,""))+' · '+esc(it.ref.topic)+'</span>'
    +'<div class="px-tools">'+fullBtn()+'<button type="button" class="px-btn" data-act="home">Beenden</button></div></div>'
    +'<div class="px-bar" aria-hidden="true"><i style="width:'+((R.i+(R.answered?1:0))/n*100)+'%"></i></div>'
-   +'<div class="px-q'+(R.answered?(good?" px-good":" px-bad"):"")+'"><p class="px-qt">'+esc(q.q)+'</p>'+optsHtml(it,R.chosen,R.answered)+'</div>';
+   +'<div class="px-q'+(R.answered?(good?" px-good":" px-bad"):"")+'"><p class="px-qt">'+(window.GWCQ||String)(esc(q.q))+'</p>'+optsHtml(it,R.chosen,R.answered)+'</div>';
   if(R.answered){
     h+='<div class="px-fb'+(good?"":" px-bad")+'" role="status"><b class="px-v">'+(good?"Richtig!":"Leider falsch.")+'</b> '+(good?"":'Richtig ist: <b>'+esc(q.o[q.a])+'</b>')+(q.e?'<p>'+esc(q.e)+'</p>':'')+'<p class="px-next">'+nextText(it.ref)+'</p></div>'
      +'<div class="px-nav"><button type="button" class="px-link" data-act="report"'+(R.flagged?" disabled":"")+'>'+(R.flagged?"Danke, die Frage ist gemeldet.":"Diese Frage ist unklar oder falsch")+'</button><span class="px-sp"></span><button type="button" class="px-btn px-go" data-act="tnext">'+(R.i<n-1?"Weiter →":"Runde beenden")+'</button></div>'
@@ -580,7 +580,7 @@ function sofaNext(){
   }
   SQ.shown=false; paintIbox();
   var r=SQ.q.pop(), q=r.q, p=perm(), gi=window.GWInfo&&window.GWInfo.sofaFill&&!/^X-/.test(r.lf)?window.GWInfo:null;
-  return {tag:r.lf.replace(/^X-/,"")+" · "+r.topic,task:"Welche Antwort ist richtig?",q:esc(q.q),opts:p.map(function(oi){ return {label:q.o[oi],ok:oi===q.a}; }),
+  return {tag:r.lf.replace(/^X-/,"")+" · "+r.topic,task:"Welche Antwort ist richtig?",q:(window.GWCQ||String)(esc(q.q)),opts:p.map(function(oi){ return {label:q.o[oi],ok:oi===q.a}; }),
     ex:isFull?function(){ if(SQ&&!SQ.shown){ SQ.shown=true; showInfo(el.ibox,r); } return q.e?esc(q.e):""; }:gi?function(){ setTimeout(function(){ try{ gi.sofaFill(el.stage,q,r.lf,r.topic); }catch(e){} },0); return (q.e?esc(q.e):"")+gi.sofaSlot(); }:(q.e?esc(q.e):"")};
 }
 

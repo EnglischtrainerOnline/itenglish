@@ -95,6 +95,9 @@ main:".gs-page>header .top{align-items:flex-end}@media(min-width:1001px){.gs-pag
 gen:"body:is(.built,.solo) :is(.gwl-tv,.gwl-fl){display:none}body:is(.built,.solo) .gwl-hd{min-height:0!important}@media(min-width:1001px) and (max-width:1190px){.gt-top .gwl-tv{width:372px;top:30px;right:14px}}"
 };
 css+=PC[part]||"";
+/* Questions with program code: first line = question, further lines = code block. Takes escaped text (30 Dec 2026). */
+css+="code.gwcq{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:.55em 0 .25em;padding:10px 12px;border-left:3px solid var(--gwm,#FFA53D);border-radius:8px;background:rgba(127,155,175,.15);color:inherit;font:500 clamp(12.5px,3.35vw,16px)/1.55 ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;letter-spacing:0;text-align:left;text-transform:none}";
+window.GWCQ=function(h){ h=String(h); var i=h.indexOf("\n"); return i<0||!/[(=:{;]/.test(h.slice(i))?h:h.slice(0,i)+'<code class="gwcq">'+h.slice(i+1)+"</code>"; };
 var st=D.createElement("style"); st.id="gwlCss"; st.dataset.nt="1"; st.textContent=css; D.head.appendChild(st);
 
 /* ---- put pictures into the monitor ---- */

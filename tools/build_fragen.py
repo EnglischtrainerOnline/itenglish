@@ -23,7 +23,7 @@ for f in sorted((ROOT/"tools/fragen").glob("*.txt")):
                 cur["p"].append(x)
             if len(set(cur["p"])) != len(cur["p"]): bad("Frage doppelt")
         elif l[:2] == "N ":
-            p = [x.strip() for x in l[2:].split("|")]
+            p = [x.strip() for x in l[2:].split("|")]; p[0] = p[0].replace("↵", "\n")   # ↵ im Text = neue Codezeile, Einrückung mit Leerzeichen
             if len(p) != 6 or len(set(x.lower() for x in p[1:5])) != 4: bad("Frage braucht 6 Teile und 4 verschiedene Antworten"); continue
             a = int(hashlib.md5((p[0]+(p[1] if sub else "")).encode()).hexdigest(), 16) % 4; o = p[2:5]; o.insert(a, p[1]); cur["n"].append([p[0], o, a, p[5]]); new += 1
         elif l[:2] == "A ":

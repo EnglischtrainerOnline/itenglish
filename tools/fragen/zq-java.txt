@@ -4,7 +4,7 @@ P 1.0 1.1 1.2 1.4 1.5 1.12 2.0 2.1 2.4 2.5 2.10 1.17 1.20 2.2
 N You program a parking garage. Which one is a good class?|Car|red|park|fast|A thing with its own data and behavior.
 N In the class Car, what is "color"?|an attribute|a method|a constructor|a package|It stores data of the car.
 N In the class Car, what is "park()"?|a method|an attribute|a class|a comment|It describes what a car can do.
-N What is the output? (↵ = new line) class Car { int doors = 4; } ↵ Car a = new Car(); ↵ a.doors = 2; ↵ System.out.println(a.doors);|2|4|6|0|The value of this object was changed.
+N What is the output?↵class Car { int doors = 4; }↵Car a = new Car();↵a.doors = 2;↵System.out.println(a.doors);|2|4|6|0|The value of this object was changed.
 N Two objects: Car a = new Car(); Car b = new Car(); a.doors = 2. What is b.doors if the class sets 4?|4|2|0|6|Each object has its own attributes.
 N How do you call the method start() of the object car?|car.start();|start.car();|Car->start();|call car start;|Object, dot, method name, parentheses.
 A Beschreib eine Klasse Car mit zwei Attributen und einer Methode und erzeuge ein Objekt.|I would like to write a small program for a parking garage. I need a class called "Car". A class is a plan for objects. It has two attributes: the license plate, which is a String, and the number of doors, which is an int. It also has a method called "park". This method prints a message, for example "The car is parked." Now I create an object. I write: Car, first car, equals new Car, and then two parentheses. The keyword "new" creates the object in memory. I set the license plate with a dot: firstCar dot plate. Then I call the method: firstCar dot park. If I need a second car, I create a second object from the same class. Each object has its own values.
@@ -13,18 +13,18 @@ P 3.0 3.1 3.2 3.3 3.4 4.0 4.1 4.11 4.21 5.0 5.1 5.3 5.13 5.14
 N "Nobody can set the balance directly." Which idea is this?|encapsulation|inheritance|polymorphism|compilation|The data is protected.
 N "A manager is an employee with extra rights." Which idea fits?|inheritance|encapsulation|overloading|an exception|An is-a relationship.
 N "print() works for a report, a photo and a ticket, each in its own way." Which idea is this?|polymorphism|encapsulation|garbage collection|a constructor|One call, different behavior.
-N What is the output? (↵ = new line) class Pet { String say() { return "..."; } } ↵ class Cat extends Pet { String say() { return "Meow"; } } ↵ Pet p = new Cat(); ↵ System.out.println(p.say());|Meow|...|Pet|Cat|The real object is a Cat.
+N What is the output?↵class Pet {↵    String say() { return "..."; }↵}↵class Cat extends Pet {↵    String say() { return "Meow"; }↵}↵Pet p = new Cat();↵System.out.println(p.say());|Meow|...|Pet|Cat|The real object is a Cat.
 N Which design protects the attribute age best?|private int age with a setter that checks it|public int age without a setter|public int age with a comment for other people|static int age for all people|Wrong values are rejected.
 N You write class Truck extends Car. What does Truck get without any extra code?|the methods of Car|nothing|a new main method|the comments of Car|It inherits them.
 A Erkläre Kapselung, Vererbung und Polymorphie am Beispiel von Mitarbeitern.|I'll explain the three ideas with an example from an office. The first idea is encapsulation. In the class "Employee", the salary is private. Nobody can change it directly from outside. There is a setter, and it checks the value. A negative salary isn't possible. The second idea is inheritance. A manager is an employee with some extra tasks. So the class "Manager" extends "Employee". It gets the name and the salary for free, and I only write the new parts. The third idea is polymorphism. Both classes have a method called "getBonus", but the managers calculate it in a different way. I have one list with all the employees. I go through the list and call "getBonus". Java looks at the real object and chooses the right method.
 @zq-java.0~2
 P 2.11 2.12 2.16 7.19 7.13 8.0 8.1 8.10 8.11 8.12 8.16 8.24 8.44 8.17
-N What is the output? (↵ = new line) int sum = 0; ↵ for (int i = 1; i <= 3; i++) { sum += i; } ↵ System.out.println(sum);|6|3|10|123|1 + 2 + 3
-N What is the output? (↵ = new line) int t = 35; ↵ if (t > 30) { System.out.println("hot"); } else { System.out.println("ok"); }|hot|ok|35|hot ok|35 is greater than 30.
-N What is the output? (↵ = new line) int n = 10; ↵ while (n > 5) { n -= 2; } ↵ System.out.println(n);|4|5|6|0|10, 8, 6, 4: then it stops.
-N What is the output? (↵ = new line) for (String s : List.of("a", "b")) { System.out.print(s); }|ab|a|[a, b]|s|The loop goes through all the elements.
+N What is the output?↵int sum = 0;↵for (int i = 1; i <= 3; i++) { sum += i; }↵System.out.println(sum);|6|3|10|123|1 + 2 + 3
+N What is the output?↵int t = 35;↵if (t > 30) {↵    System.out.println("hot");↵} else {↵    System.out.println("ok");↵}|hot|ok|35|hot ok|35 is greater than 30.
+N What is the output?↵int n = 10;↵while (n > 5) { n -= 2; }↵System.out.println(n);|4|5|6|0|10, 8, 6, 4: then it stops.
+N What is the output?↵for (String s : List.of("a", "b")) {↵    System.out.print(s);↵}|ab|a|[a, b]|s|The loop goes through all the elements.
 N Which loop fits "ask until the PIN is correct"?|while|for from 1 to 10|for-each over a list|no loop|The number of rounds is unknown.
-N What is the output? (↵ = new line) List<Integer> l = new ArrayList<>(); ↵ for (int i = 0; i < 3; i++) { l.add(i * 2); } ↵ System.out.println(l);|[0, 2, 4]|[0, 1, 2]|[2, 4, 6]|[1, 2, 3]|i is 0, 1 and 2.
+N What is the output?↵List<Integer> l = new ArrayList<>();↵for (int i = 0; i < 3; i++) { l.add(i * 2); }↵System.out.println(l);|[0, 2, 4]|[0, 1, 2]|[2, 4, 6]|[1, 2, 3]|i is 0, 1 and 2.
 A Beschreib ein Programm, das Temperaturen in einer Liste prüft.|My program checks the temperatures in our server room. First, I create a list: List of Integer, temps, equals new ArrayList. A sensor adds a value every hour. In the evening, there are 24 numbers in the list. Then I use a for-each loop: for int t, colon, temps. That means: do this for each value t in the list. Inside the loop, there is a condition. If t is greater than 30, the program prints "too hot" and increases a counter by one. After the loop, I print the counter. So I know how often it was too hot. I use a list and not an array, because a list can grow. If I didn't know when to stop, for example when I ask for a PIN, I would use a while loop.
 @zq-java.0~3
 P 1.0 1.1 1.4 1.10 1.21 1.26 1.42 2.0 2.1 2.3 2.6 1.43 1.44 1.46
@@ -46,8 +46,8 @@ N What do overriding and polymorphism have to do with each other?|Overriding mak
 A Vergleiche Schnittstelle und abstrakte Klasse am Beispiel von Zahlungsarten.|We are building an online shop with several payment methods. What do they have in common? Every method must be able to pay. So I write an interface called "Payment". It has only one method: pay, with an amount. The interface is like a contract. It doesn't say how it works. The classes "CardPayment" and "VoucherPayment" implement it. Now I notice that both classes print the same receipt. I don't want to write this code twice. So I create an abstract class. It contains the finished method "printReceipt" and the abstract method "pay". Nobody can create an object from it, because it isn't complete. The subclasses fill the gap. My rule is: for a contract, I use an interface. For shared code, I use an abstract class.
 @zq-java.0~5
 P 7.0 7.1 7.2 7.3 7.6 7.13 7.16 7.20 8.0 8.3 8.14 8.15 8.25 8.26
-N What is the output? (↵ = new line) List<String> l = List.of("a"); ↵ try { System.out.println(l.get(3)); } catch (IndexOutOfBoundsException e) { System.out.println("no element"); }|no element|a|null|3|The list has only one element.
-N What is the output? (↵ = new line) Map<String, Integer> m = new HashMap<>(); ↵ m.put("pen", 3); ↵ m.put("pen", 5); ↵ System.out.println(m.get("pen"));|5|3|8|null|The key exists only once.
+N What is the output?↵List<String> l = List.of("a");↵try {↵    System.out.println(l.get(3));↵} catch (IndexOutOfBoundsException e) {↵    System.out.println("no element");↵}|no element|a|null|3|The list has only one element.
+N What is the output?↵Map<String, Integer> m = new HashMap<>();↵m.put("pen", 3);↵m.put("pen", 5);↵System.out.println(m.get("pen"));|5|3|8|null|The key exists only once.
 N What does a program do after a caught exception?|It goes on after the catch block.|It always stops.|It starts again from the very top.|It deletes the list.|The error has been handled.
 N A user types "ten" as a number. What do you do?|catch the exception and ask again|let the program crash immediately|change the word to 0|delete the user|Friendly and safe.
 N You look up a key that does not exist in a HashMap. What do you get?|null|an empty map|0|a compile error|Check for null before you use the value.
@@ -73,8 +73,8 @@ N Class Student, objects Ann and Ben. What do Ann and Ben have in common?|the sa
 A Erkläre den Unterschied zwischen Klasse und Objekt mit dem Vergleich Bauplan und Haus.|A class is like the plan of a house. The architect draws it once. It says that the house has a door, four windows and a color. But you can't live in a plan. An object is a real house. The builders can build five houses from the same plan. All of them have a door and four windows, but one is white, and another one is yellow. If I paint my house green, my neighbor's house doesn't change. In Java, it is the same. The class "Student" says that every student has a name and a number. Then I create two objects, Ann and Ben. They have the same attributes, but the values are different. The class name starts with a capital letter. The variables for the objects start with a small letter.
 @zq-java.1~1
 P 1.4 1.5 1.6 1.7 1.8 1.9 1.10 1.11 1.45 1.38 1.39 1.40 4.7 4.8
-N What is the output? (↵ = new line) class Lamp { boolean on; Lamp() { on = true; } } ↵ System.out.println(new Lamp().on);|true|false|on|null|The constructor sets the value.
-N What is the output? (↵ = new line) class Box { Box() { System.out.print("new "); } } ↵ new Box(); ↵ new Box();|new new|new|Box Box|nothing|It runs once for each object.
+N What is the output?↵class Lamp {↵    boolean on;↵    Lamp() { on = true; }↵}↵System.out.println(new Lamp().on);|true|false|on|null|The constructor sets the value.
+N What is the output?↵class Box {↵    Box() { System.out.print("new "); }↵}↵new Box();↵new Box();|new new|new|Box Box|nothing|It runs once for each object.
 N class Book { Book(String t) { … } } What is wrong with new Book()?|The title is missing.|The semicolon is wrong.|Book must be lowercase.|Nothing is wrong.|This class has no constructor without parameters.
 N Which line is a constructor of the class User?|User(String name) { … }|void User(String name) { … }|String getName() { … }|user = new String();|Same name as the class, no return type.
 N Why is a constructor with parameters useful?|No object starts without its important data.|The program needs much less electricity now.|The class gets a much shorter name.|The object lives longer.|For example, no user without a name.
@@ -102,16 +102,16 @@ A Nenne drei Attribute und drei Methoden einer Klasse Printer und ihre Datentype
 P 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 2.10 2.27 2.28 2.46 2.47 2.36
 N int add(int a, int b): What is the return type?|int|add|a|void|It stands in front of the name.
 N int add(int a, int b): How many parameters are there?|2|1|3|0|a and b
-N What is the output? (↵ = new line) static int twice(int n) { return n * 2; } ↵ System.out.println(twice(twice(3)));|12|6|9|33|First 6, then 12.
+N What is the output?↵static int twice(int n) { return n * 2; }↵System.out.println(twice(twice(3)));|12|6|9|33|First 6, then 12.
 N void hello() has the line return "Hi"; What happens?|a compile error|it returns "Hi"|it prints "Hi"|it returns null|void methods return no value.
 N Which method checks an age and returns yes or no?|boolean isAdult(int age)|void isAdult(int age)|int isAdult()|String age()|yes or no: boolean
-N What is the output? (↵ = new line) static String tag(String s) { return "[" + s + "]"; } ↵ System.out.println(tag("ok"));|[ok]|ok|[s]|tag(ok)|The text is put in brackets.
+N What is the output?↵static String tag(String s) {↵    return "[" + s + "]";↵}↵System.out.println(tag("ok"));|[ok]|ok|[s]|tag(ok)|The text is put in brackets.
 A Erkläre die Teile der Methode int add(int a, int b).|This is the head of a method. I will explain it from left to right. The first word is "int". This is the return type. It tells us that the method gives back a whole number. The second word is "add". That is the name of the method. In the parentheses, there are two parameters: int a and int b. They are like empty boxes for two numbers. After the head, there is the body in curly brackets. Here, it has only one line: return a plus b. When I call the method with three and four, these values are the arguments. They go into the boxes, and the method returns seven. If a method returns nothing, I write "void". For example, "void printReport". If I forget the return statement in an int method, the compiler shows an error.
 @zq-java.2~2
 P 1.14 1.23 2.6 2.19 2.20 2.37 2.39 2.40 2.41 2.42 2.44 2.45 3.23 3.24
-N What is the output? (↵ = new line) String s = "java"; ↵ System.out.println(s.toUpperCase().length());|4|JAVA|5|8|First JAVA, then its length.
+N What is the output?↵String s = "java";↵System.out.println(s.toUpperCase().length());|4|JAVA|5|8|First JAVA, then its length.
 N What do you call before the dot?|the object|the method|the parameter|the package only|object.method()
-N What is the output? (↵ = new line) StringBuilder b = new StringBuilder("a"); ↵ b.append("b").append("c"); ↵ System.out.println(b);|abc|a|bc|a b c|Two calls, one after the other.
+N What is the output?↵StringBuilder b = new StringBuilder("a");↵b.append("b").append("c");↵System.out.println(b);|abc|a|bc|a b c|Two calls, one after the other.
 N lamp.switchOn; What is missing?|the parentheses|the word new|a second dot|the return type|lamp.switchOn();
 N account.deposit(50): How do you read it?|Call deposit on the account with 50.|Create a new account with 50 methods.|Delete 50 accounts.|Compare the account with 50.|The argument is 50.
 N The method getName() returns the name, but you see nothing on the screen. Why?|The value was not printed.|The name is too short.|The object is asleep.|The monitor is off.|Use System.out.println(user.getName()).
@@ -129,7 +129,7 @@ A Erkläre mit dem Vergleich eines Geldautomaten, warum eine Klasse ihre Attribu
 P 3.3 3.4 3.5 3.6 3.7 3.11 3.12 3.13 3.14 3.29 3.40 3.42 2.35 2.36
 N Which pair of headers fits the private attribute String email?|String getEmail() and void setEmail(String e)|void getEmail() and String setEmail()|String email() and also void email String()|int getEmail() and int setEmail()|The getter returns, the setter receives.
 N An ID must never change after the start. What do you leave out?|the setter|the getter|the constructor|the class|You can read it but not change it.
-N What is the output? (↵ = new line) class T { private int c = 20; int getC() { return c; } void setC(int x) { c = x; } } ↵ T t = new T(); ↵ t.setC(25); ↵ System.out.println(t.getC());|25|20|45|0|The setter changed the value.
+N What is the output?↵class T {↵    private int c = 20;↵    int getC() { return c; }↵    void setC(int x) { c = x; }↵}↵T t = new T();↵t.setC(25);↵System.out.println(t.getC());|25|20|45|0|The setter changed the value.
 N The method calculateHash() is only used inside the class. Which modifier fits?|private|public|protected|static public|Helpers can be hidden, too.
 N Does every private attribute need a getter and a setter?|No, only if others need them.|Yes, always both.|Yes, or Java stops.|No, getters are always forbidden.|Offer as little as possible.
 N Complete: "The getter ___ the value, and the setter changes it."|returns|deletes|forgets|sends off|"To return" a value.
@@ -137,7 +137,7 @@ A Beschreib die Rollen von private, public, Getter und Setter am Beispiel email.
 @zq-java.3~2
 P 3.8 3.9 3.28 3.30 3.33 3.35 3.43 3.46 7.38 7.40 3.4 3.6 3.19 3.20
 N Which check fits a setter for the month?|1 to 12|0 to 100|1 to 31|any number|A year has twelve months.
-N What is the output? (↵ = new line) class V { private int vol = 5; void setVol(int v) { if (v >= 0 && v <= 10) vol = v; } int getVol() { return vol; } } ↵ V r = new V(); ↵ r.setVol(50); ↵ System.out.println(r.getVol());|5|50|10|0|50 is not allowed, so the old value stays.
+N What is the output?↵class V {↵    private int vol = 5;↵    void setVol(int v) {↵        if (v >= 0 && v <= 10) vol = v;↵    }↵    int getVol() { return vol; }↵}↵V r = new V();↵r.setVol(50);↵System.out.println(r.getVol());|5|50|10|0|50 is not allowed, so the old value stays.
 N The same class V: After r.setVol(8), what does r.getVol() return?|8|5|10|0|8 is between 0 and 10.
 N The setter ignores a wrong value without a message. What is better?|throw an exception with a clear text|print a smiley|change the value to 1,000|close the program every single night|The caller notices the mistake.
 N Which check is useful in setEmail?|the text contains an @|the text is blue|the text has 100 words|the text is a number|A simple first test.
@@ -158,22 +158,22 @@ N Which header is right for a class Bus that inherits from Vehicle?|class Bus ex
 N The superclass has only the constructor Vehicle(int speed). What must the constructor of Bus do?|call super with a number|call this without a number|call main|nothing|The parent needs its value.
 N Where does super(…) usually stand in a constructor?|at the start|at the end|in a loop|outside the class|The parent part is prepared first.
 N What does super.print() do?|It calls the version of the superclass.|It prints the whole text in capital letters.|It prints twice.|It creates a superclass.|Useful if you want to add something.
-N What is the output? (↵ = new line) class A { void p() { System.out.print("A"); } } ↵ class B extends A { void p() { super.p(); System.out.print("B"); } } ↵ new B().p();|AB|B|A|BA|First the parent version, then B.
+N What is the output?↵class A {↵    void p() { System.out.print("A"); }↵}↵class B extends A {↵    void p() {↵        super.p();↵        System.out.print("B");↵    }↵}↵new B().p();|AB|B|A|BA|First the parent version, then B.
 N You write final class Token. What happens with class MyToken extends Token?|a compile error|it works normally|Token is deleted|MyToken becomes final, too|A final class has no subclasses.
 A Beschreib, was extends und super in der Klasse Bus machen.|The class "Bus" is a special kind of "Vehicle". In the first line, I write: class Bus extends Vehicle. The keyword "extends" creates the inheritance. From now on, a bus has everything that a vehicle has. Now the constructor. The superclass needs a speed. So in the constructor of "Bus", I write: super, 80. This calls the constructor of "Vehicle" and gives it the speed. After that, I set the number of seats. I can also use "super" in a method. Both classes have a method called "print". In the class "Bus", I write super dot print first. This prints the speed. Then I add one line for the seats. So I can use the old version again, and I don't have to copy it. A class can extend only one other class. And if a class is final, nobody can extend it.
 @zq-java.4~2
 P 4.11 4.12 4.13 4.14 4.18 4.19 4.36 4.37 4.41 4.46 5.14 5.18 6.33 2.8
-N What is the output? (↵ = new line) class E { int bonus() { return 100; } } ↵ class M extends E { @Override int bonus() { return 500; } } ↵ System.out.println(new M().bonus());|500|100|600|400|M has its own version.
+N What is the output?↵class E {↵    int bonus() { return 100; }↵}↵class M extends E {↵    @Override int bonus() { return 500; }↵}↵System.out.println(new M().bonus());|500|100|600|400|M has its own version.
 N You write @Override above tostring(). What does the compiler say?|There is no such method in the superclass.|Everything is fine.|The class is much too large for this one line.|The method is private.|The right name is toString().
 N Why do many classes override toString()?|to get a readable text|to save memory|to delete the object|to hide the class|Otherwise, you see a class name and a number.
-N What is the output? (↵ = new line) class U { String n = "Ann"; public String toString() { return "User " + n; } } ↵ System.out.println(new U());|User Ann|Ann|U|User n|println uses toString().
+N What is the output?↵class U {↵    String n = "Ann";↵    public String toString() {↵        return "User " + n;↵    }↵}↵System.out.println(new U());|User Ann|Ann|U|User n|println uses toString().
 N print(int x) and print(String s) are in the same class. What is this?|overloading|overriding|inheritance|an error|Same name, different parameters.
 N When is overriding useful?|when a subclass must behave differently|when two classes are the same|when a class has no methods or attributes|when the program is too short|For example, another way to calculate.
 A Erkläre am Beispiel der Methode bonus(), wann und warum man eine Methode überschreibt.|In our program, every employee gets a bonus. The class "Employee" has a method called "bonus", and it returns 100. For most people, that's fine. But managers get a different bonus. The class "Manager" extends "Employee", and it inherits the method. But I don't want to use the old version. So I write the method again in the class "Manager", with the same name and the same parameters, but it returns 500. This is called overriding. Above the method, I write "at Override". Then the compiler checks if there really is such a method in the superclass. If I make a typo, it tells me. Please don't mix it up with overloading. Overloading means that there are two methods with the same name but different parameters in one class.
 @zq-java.5~0
 P 5.0 5.13 5.14 5.15 5.16 5.17 5.18 5.19 5.33 5.39 5.42 5.43 4.28 4.29
 N You press "print" for a PDF, a photo and an email. What is the same?|the command|the result|the paper size|the code inside|One command, different behavior.
-N What is the output? (↵ = new line) interface Msg { String send(); } ↵ class Mail implements Msg { public String send() { return "mail"; } } ↵ class Sms implements Msg { public String send() { return "sms"; } } ↵ for (Msg m : List.of(new Mail(), new Sms())) System.out.print(m.send() + " ");|mail sms|mail mail|sms sms|Msg Msg|Each object uses its own version.
+N What is the output?↵interface Msg { String send(); }↵class Mail implements Msg {↵    public String send() { return "mail"; }↵}↵class Sms implements Msg {↵    public String send() { return "sms"; }↵}↵for (Msg m : List.of(new Mail(), new Sms())) System.out.print(m.send() + " ");|mail sms|mail mail|sms sms|Msg Msg|Each object uses its own version.
 N You add a new class Chat to the messages. What must change in the loop?|nothing|the whole loop|the name of the loop|the first two classes|The loop only knows the interface.
 N Without polymorphism, you would need many …|if statements.|comments.|monitors.|semicolons only.|if it is a mail …, if it is an SMS …
 N Who decides which version of a method runs?|the real object|the name of the variable|the file name|the first line of the program|At runtime.
@@ -201,7 +201,7 @@ A Erkläre, wie eine Klasse Pdf die Schnittstelle Exporter implementiert.|I have
 P 6.0 6.1 6.3 6.4 6.5 6.6 6.7 6.8 6.9 6.10 6.36 6.39 6.43 6.46
 N Which line is an abstract method?|abstract double area();|double area() { }|abstract double area() { return 1; }|void area;|No body, only a semicolon.
 N A form has text and empty fields. What is like the abstract method?|an empty field|the printed text|the paper|the pen|Somebody must fill it in.
-N What is the output? (↵ = new line) abstract class D { abstract int legs(); String info() { return legs() + " legs"; } } ↵ class Dog extends D { int legs() { return 4; } } ↵ System.out.println(new Dog().info());|4 legs|legs legs|0 legs|legs() legs|info() uses the version of Dog.
+N What is the output?↵abstract class D {↵    abstract int legs();↵    String info() { return legs() + " legs"; }↵}↵class Dog extends D {↵    int legs() { return 4; }↵}↵System.out.println(new Dog().info());|4 legs|legs legs|0 legs|legs() legs|info() uses the version of Dog.
 N A class has one abstract method and is not declared abstract. What happens?|a compile error|it works|the method is ignored|the method gets a body|The class must be abstract, too.
 N Can an abstract class have only finished methods?|Yes, it is allowed.|No, it needs at least three abstract ones.|No, that is a crime.|Yes, but it must be private.|You just can't create an object from it.
 N Which class is "concrete"?|one that you can use with new|one that is made of stone|one without methods|one with an abstract method|All the methods have a body.
@@ -235,9 +235,9 @@ N Why is an exception better than returning −1 for an error?|You can't overloo
 A Erkläre, was eine Exception ist und warum Java sie verwendet.|An exception is a signal that something has gone wrong while the program is running. For example, the program wants to open a file, but somebody has deleted it. Or a user types letters where we need a number. Java stops the normal flow and creates an exception object. It contains the type of the problem and a message. If somebody catches it, the program can react. If nobody catches it, the program ends, and we see a stack trace. In older languages, a method often returned minus one if there was an error. That was dangerous, because you could easily forget to check it. An exception can't be overlooked. There are two kinds. For checked exceptions, such as IOException, the compiler forces me to do something. Unchecked exceptions, such as NullPointerException, are usually mistakes in my own code.
 @zq-java.7~1
 P 7.1 7.2 7.3 7.19 7.20 7.21 7.24 7.25 7.26 7.28 7.35 7.37 7.44 7.49
-N What is the output? (↵ = new line) try { System.out.print("1"); int x = 5 / 0; System.out.print("2"); } catch (ArithmeticException e) { System.out.print("3"); } ↵ System.out.print("4");|134|1234|13|14|After the error, "2" is skipped.
-N What is the output? (↵ = new line) try { System.out.print("A"); } finally { System.out.print("C"); }|AC|A|C|CA|finally also runs without an error.
-N What is the output? (↵ = new line) try { Object o = null; o.toString(); } catch (NullPointerException e) { System.out.print("null!"); } finally { System.out.print(" end"); }|null! end|null!|end|null|First catch, then finally.
+N What is the output?↵try {↵    System.out.print("1");↵    int x = 5 / 0;↵    System.out.print("2");↵} catch (ArithmeticException e) {↵    System.out.print("3");↵}↵System.out.print("4");|134|1234|13|14|After the error, "2" is skipped.
+N What is the output?↵try {↵    System.out.print("A");↵} finally {↵    System.out.print("C");↵}|AC|A|C|CA|finally also runs without an error.
+N What is the output?↵try {↵    Object o = null;↵    o.toString();↵} catch (NullPointerException e) {↵    System.out.print("null!");↵} finally {↵    System.out.print(" end");↵}|null! end|null!|end|null|First catch, then finally.
 N Your catch block catches ArithmeticException, but a NullPointerException happens. What does it do?|It does not react.|It catches it anyway.|It changes the type.|It repairs the null.|The types must match.
 N Where do you put code that must run in any case, such as closing a connection?|in finally|in the first catch|in a comment|in the constructor|Or use try-with-resources.
 N What belongs in a good catch block?|a useful message or a solution|nothing|the whole program once again|a second main method|An empty block hides the problem.
@@ -256,9 +256,9 @@ P 8.1 8.2 8.3 8.4 8.5 8.7 8.8 8.9 8.13 8.17 8.20 8.22 8.23 8.41
 N You save the steps of a recipe in the right order. What fits?|a List|a Set|a Map|a boolean|The order is important.
 N You want to know which different cities your customers live in. What fits?|a Set|a List|a Queue|a String|No duplicates.
 N You look up the price of a product by its number. What fits?|a Map|a Set|a List|a Stack|Key: number. Value: price.
-N What is the output? (↵ = new line) Set<String> s = new TreeSet<>(List.of("c", "a", "b")); ↵ System.out.println(s);|[a, b, c]|[c, a, b]|[c, b, a]|abc|A TreeSet is sorted.
+N What is the output?↵Set<String> s = new TreeSet<>(List.of("c", "a", "b"));↵System.out.println(s);|[a, b, c]|[c, a, b]|[c, b, a]|abc|A TreeSet is sorted.
 N Print jobs should be printed in the order in which they arrive. What fits?|a Queue|a Set|a Map|a Stack|First in, first out.
-N What is the output? (↵ = new line) List<String> l = new ArrayList<>(List.of("x", "x")); ↵ System.out.println(l.size() + " " + new HashSet<>(l).size());|2 1|2 2|1 1|1 2|The list keeps both, the set only one.
+N What is the output?↵List<String> l = new ArrayList<>(List.of("x", "x"));↵System.out.println(l.size() + " " + new HashSet<>(l).size());|2 1|2 2|1 1|1 2|The list keeps both, the set only one.
 A Nenne List, Set und Map und sag mit je einem Beispiel, wann du sie verwendest.|There are three main types of collections. The first one is the List. It keeps the order, and it can contain the same element twice. I use it for the steps of a recipe or for the songs in a playlist. I can get an element by its position. The second one is the Set. It doesn't allow duplicates. If I want to know which cities our customers live in, I put all the cities into a set. "Vienna" appears only once, even if 500 customers live there. The third one is the Map. It stores pairs of keys and values. I use it when I want to look something up quickly. The key is the product number, and the value is the price. For each of them, there are different classes. The most common ones are ArrayList, HashSet and HashMap.
 @zq-java.8~1
 P 8.26 8.27 8.28 8.29 8.12 8.18 8.42 8.24 8.10 8.37 8.0 8.19 8.31 8.43
@@ -271,7 +271,7 @@ N With List<String>, what do you not need when you read an element?|a cast|an in
 A Erkläre, was Generics sind und warum sie helfen, mit dem Vergleich beschrifteter Kisten.|Imagine that you are moving to a new apartment. You have ten boxes. If there is no label, you have to open each one to see what is inside. If the label says "glasses", you know it at once, and nobody puts a hammer in it. Generics are like labels for collections. I write: List, and then "String" in angle brackets. That means that this list may only contain strings. If I try to add a number, the compiler shows an error. That is good, because I find the mistake before the program is running. When I read an element, I know that it is a string, so I don't need a cast. For a map, there are two types: one for the key and one for the value. There is one small thing: I can't write "int" in the brackets. I have to use "Integer" with a capital I.
 @zq-java.8~2
 P 8.5 8.9 8.10 8.33 8.34 8.35 8.38 8.39 8.40 8.45 8.25 8.30 8.36 8.44
-N What is the output? (↵ = new line) Map<String, Integer> m = new TreeMap<>(); ↵ for (String w : List.of("b", "a", "b")) { m.put(w, m.getOrDefault(w, 0) + 1); } ↵ System.out.println(m);|{a=1, b=2}|{b=2, a=1}|{a=1, b=1}|[a, b, b]|It counts the words. A TreeMap sorts the keys.
+N What is the output?↵Map<String, Integer> m = new TreeMap<>();↵for (String w : List.of("b", "a", "b")) {↵    m.put(w, m.getOrDefault(w, 0) + 1);↵}↵System.out.println(m);|{a=1, b=2}|{b=2, a=1}|{a=1, b=1}|[a, b, b]|It counts the words. A TreeMap sorts the keys.
 N A list has 100,000 entries, and you search by ID all day. What do you recommend?|a HashMap with the ID as the key|a longer list|a loop inside another loop|a second list|Fast access by key.
 N Your colleague asks for a disadvantage of a HashMap. What do you say?|It does not keep the order.|It can't find anything.|It allows only ten entries.|It has no disadvantages at all.|Use LinkedHashMap or TreeMap if the order matters.
 N The list has only seven days of the week. Is a HashMap worth it for speed?|No, a simple list is fine.|Yes, seven is a lot.|Yes, lists are forbidden.|No, days can't be stored.|Keep it simple.

@@ -56,7 +56,7 @@ function draw(){
     '<div class="sl-top"><b>Frage '+G.n+' von '+N+'</b><span>für <strong>'+C.num(PTS[G.n-1])+' Punkte</strong></span>'+(G.sec?'<span class="sl-time" id="slTime" aria-hidden="true">'+G.sec+'</span>':'')+'</div>'+
     (G.sec?'<div class="sl-tb"><i id="slBar"></i></div>':'')+
     '<p class="sl-topic">'+e(x.lf+" · "+x.topic)+'</p>'+
-    '<h3 class="sl-q" id="slQ" tabindex="-1">'+e(x.q)+'</h3>'+
+    '<h3 class="sl-q" id="slQ" tabindex="-1">'+(window.GWCQ||String)(e(x.q))+'</h3>'+
     '<div class="sl-ans">'+x.o.map(function(t,i){return '<button type="button" class="sl-a" data-i="'+i+'"><b>'+L.charAt(i)+'</b><span>'+e(t)+'</span></button>';}).join("")+'</div>'+
     '<div class="sl-msg" id="slMsg" role="status" aria-live="polite"></div>'+
     '<div class="sl-row" id="slRow"><button type="button" class="qs-btn pri big" id="slLock" disabled>Antwort einloggen</button></div>'+
@@ -132,7 +132,7 @@ function finish(pts,lvl,how){
     how==="quit"?"Du bist nach "+lvl+" richtigen Antworten ausgestiegen und nimmst deine Punkte mit.":
     lvl+" von "+N+" Fragen richtig."+(pts?" Dank der Sicherheitsstufe behältst du "+C.num(pts)+" Punkte.":" Die erste Sicherheitsstufe liegt bei Frage 5.");
   C.stage.innerHTML='<div class="sl-end"><h3>'+t+'</h3><div class="sl-big">'+C.num(pts)+' Punkte</div><p>'+p+'</p><p>'+e(C.label)+'</p>'+
-    (how==="quit"?'<div class="sl-sol"><p><b>Die Frage wäre gewesen:</b> '+e(x.q)+'</p><p><b>Richtig:</b> '+e(x.o[x.a])+'</p>'+(x.e?'<p>'+e(x.e)+'</p>':'')+'</div>':'')+
+    (how==="quit"?'<div class="sl-sol"><p><b>Die Frage wäre gewesen:</b> '+(window.GWCQ||String)(e(x.q))+'</p><p><b>Richtig:</b> '+e(x.o[x.a])+'</p>'+(x.e?'<p>'+e(x.e)+'</p>':'')+'</div>':'')+
     '<div class="sl-row"><button type="button" class="qs-btn pri big" id="slAgain">Nochmal spielen</button><button type="button" class="qs-btn big" id="slSetup">Andere Themen wählen</button><a class="qs-btn big" href="#quizzone">Zu den Quizshows</a></div></div>';
   if(how==="top")C.confetti();
   G.state="end";

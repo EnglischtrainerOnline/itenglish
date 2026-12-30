@@ -259,7 +259,7 @@ function sofaNext(){
     }
   }
   var x=SF.q.shift();if(!x)return null;x=mix(x);
-  return {tag:x.lf+" · "+x.topic,task:"Welche Antwort ist richtig?",q:esc(x.q),opts:x.o.map(function(t,i){return {label:t,ok:i===x.a};}),ex:x.e?esc(x.e):""};
+  return {tag:x.lf+" · "+x.topic,task:"Welche Antwort ist richtig?",q:(window.GWCQ||String)(esc(x.q)),opts:x.o.map(function(t,i){return {label:t,ok:i===x.a};}),ex:x.e?esc(x.e):""};
 }
 function sofaGo(){
   if(!window.GWSofa||!cur)return;
