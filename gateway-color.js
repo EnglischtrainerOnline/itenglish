@@ -1,5 +1,5 @@
 /* Gateway-Farbe: Farbwähler für das ganze IT English Gateway. Gleiche Datei in allen Teilen; im <head> laden, vor allen anderen Skripten (nach TITLE-RELOAD:EARLY).
-   Knopf mit Palette neben dem Popcorn-Symbol auf jeder Seite. Der Knopf "Farben" auf der Startseite (COLOR-SWITCHER) nutzt denselben Speicher und bleibt im Gleichschritt.
+   Kleiner Knopf „Farbe“ mit Palette oben auf jeder Seite, in der Zeile „Zuletzt aktualisiert“ (nicht mehr im Menü, Wunsch von Kip, 31.12.2026); ohne solche Zeile oben rechts unter dem Menü. Der Knopf "Farben" auf der Startseite (COLOR-SWITCHER) nutzt denselben Speicher und bleibt im Gleichschritt.
    Umgefärbt wird mit lesson-themes.js (Farbschemas, gtSet1). Diese Datei merkt sich die Wahl unter gwColor ({c:Farbschema,d:Design,t:Zeit}), auch nach einem Klick auf den Seitentitel,
    und gibt sie über die Links an die anderen Gateway-Teile weiter (#seite-gcol-schema-gdes-design-zeit; die neuere Wahl gilt). claude.ai lässt nach dem # nur Buchstaben, Ziffern und Bindestriche durch, deshalb kein ?, = oder Punkt. Auch Farben aus der Timer-Leiste gelten so überall.
    Teilen (nicht auf claude.ai): Farbe und Design stehen in der Adresse (?farbe=cherry&design=pacman#golf, farbe=standard = normaler Look). Wer so einen Link öffnet, sieht denselben Look; er gilt vor der eigenen Wahl.
@@ -66,14 +66,14 @@ document.addEventListener("keydown",function(e){ if(e.key==="Enter") link(e); },
 
 var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=
 'html.gwc-w body{opacity:0!important}'+
-'@media(max-width:720px){nav .gameTab.gwcTab{right:calc(max(16px,env(safe-area-inset-right)) + 54px)!important}nav.gnav .brand,nav.site .brand{padding-right:118px!important}}@media(max-width:420px){nav.gnav .brand,nav.site .brand{font-size:15px!important}}'+
+'@media(max-width:720px){nav.gnav .brand,nav.site .brand{padding-right:64px!important}}@media(max-width:420px){nav.gnav .brand,nav.site .brand{font-size:15px!important}}'+
 /* Menue in allen Teilen gleich: Hoehe, Kursinfos-Knopf, am Handy umbrechen, Reiter verdecken das Menue nicht */
 'nav.gnav .in{padding-top:0!important;padding-bottom:0!important;min-height:68px}nav.gnav .gameTab{margin-top:0!important}nav.gnav li.kurs .nlwrap{background:#2f353d}nav.gnav li.kurs .nlwrap:hover{background:#3d444e}nav.gnav li.kurs .nlwrap :is(a.nl,.nl-caret){color:var(--lt-text)}'+
 '@media(min-width:721px) and (max-width:1190px){nav.gnav .in{gap:4px 12px}nav.gnav ul>li>.nl{padding:0 10px!important}nav.gnav .nlwrap a.nl{padding:0 0 0 10px!important}nav.gnav .nl-caret{width:24px!important;padding:0 6px 0 0!important}}'+
 '@media(min-width:721px) and (max-width:899px){nav.gnav .gameTab{height:42px!important;border-radius:0 0 18px 18px!important}nav.gnav .gameTab svg{margin-top:0!important}}'+
 '@media(max-width:720px){nav.gnav .in{padding-top:4px!important;padding-bottom:6px!important;min-height:56px}nav.gnav ul{flex-wrap:wrap!important;overflow:visible!important;border-radius:16px!important}nav.gnav ul>li>.nl{border-radius:0!important}:is(nav.site,nav.gnav) .gameTab{height:42px!important;border-radius:0 0 18px 18px!important}:is(nav.site,nav.gnav) .gameTab svg{margin-top:0!important}}'+
 /* mittlere Breiten: beide Reiter oben rechts festhalten, damit sie nicht allein in die nächste Zeile rutschen */
-'@media(min-width:721px) and (max-width:1190px){nav.gnav .gameTab{position:absolute;right:78px;top:0;margin:0}nav.gnav .gameTab.gwcTab{right:24px}}@media(min-width:900px) and (max-width:1190px){nav.gnav .in{padding-right:140px}}'+
+'@media(min-width:721px) and (max-width:1190px){nav.gnav .gameTab{position:absolute;right:24px;top:0;margin:0}}@media(min-width:900px) and (max-width:1190px){nav.gnav .in{padding-right:86px}}'+
 '@media(min-width:721px) and (max-width:1130px){nav.site ul a.nl{padding:0 10px!important}nav.site .nlwrap a.nl{padding:0 0 0 10px!important}nav.site .nl-caret{width:24px!important;padding:0 6px 0 0!important}}'+
 '.gwcP{position:fixed;z-index:100002;width:min(430px,calc(100vw - 16px));overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:14px;border:1px solid var(--th-a,#00B2CA);border-radius:16px;background:#0A0F14;color:#fff;color-scheme:dark;text-align:left;font:400 15px/1.4 Outfit,system-ui,sans-serif;letter-spacing:normal;text-transform:none;box-shadow:0 24px 60px #000b}.gwcP[hidden]{display:none}.gwcP *{box-sizing:border-box}'+
 '.gwcP h2{margin:0 0 2px;font:600 18px/1.3 Outfit,system-ui,sans-serif;color:#fff;letter-spacing:normal;text-transform:none}.gwcP p{margin:0 0 12px;font-size:14px;color:#b9c9d4}.gwcG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'+
@@ -82,7 +82,11 @@ var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=
 '.gwcL{grid-template-columns:repeat(2,minmax(0,1fr))}.gwcM{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:14px 0 8px;padding-top:14px;border-top:1px solid #243443}.gwcM button{padding:0 16px}.gwcP :focus-visible{outline:3px solid #fff;outline-offset:2px}'+
 '.gwShrP{display:inline-flex;align-items:center;min-height:36px;margin:14px 0 0 10px;padding:6px 16px;border:1px solid var(--th-a,#00B2CA);border-radius:999px;background:transparent;color:inherit;font:600 14px/1.4 Outfit,system-ui,sans-serif;cursor:pointer;vertical-align:bottom}#lobby .gwShrP{min-height:36px;margin-top:0;border-radius:999px;background:transparent}.gwShrP:hover,#lobby .gwShrP:hover{background:var(--th-a,#00B2CA);color:#04121a}@media(max-width:720px){.gwShrP,#lobby .gwShrP{margin-left:0}}.gwShrP:focus-visible{outline:3px solid #fff;outline-offset:2px}@media print{.gwShr{display:none!important}}'+
 '.gwsw .gwsw-menu a.gwsw-item.gwsw-now{--gn:var(--th-a,#00B2CA)!important}.gwsw .gwsw-now .gwsw-dot{background:var(--th-a,#00B2CA)!important}'+
-'@media(max-width:380px){.gwcG{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.gwcP,.gwcTab{display:none!important}}';
+/* Knopf „Farbe“ in der Zeile „Zuletzt aktualisiert“: klein und in der Schriftfarbe der Zeile; die Tippfläche ist größer als das Sichtbare */
+'.gwcIn{all:unset;box-sizing:border-box;position:relative;display:inline-flex;align-items:center;gap:5px;margin:-4px 0 -4px 12px;padding:4px 2px;vertical-align:middle;white-space:nowrap;font:inherit;font-weight:500;letter-spacing:normal;text-transform:none;line-height:1.2;color:inherit;opacity:.72;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}.gwcIn::before{content:"";position:absolute;inset:-10px -8px}'+
+'.gwcIn svg{flex:none;width:1.15em;height:1.15em;min-width:16px;min-height:16px}.gwcIn i{flex:none;width:.6em;height:.6em;min-width:8px;min-height:8px;border-radius:50%;background:var(--th-a,#00B2CA);box-shadow:0 0 0 1px rgba(127,127,127,.55)}.gwcIn:hover,.gwcIn[aria-expanded=true]{opacity:1}.gwcIn:hover span,.gwcIn[aria-expanded=true] span{text-decoration:underline;text-underline-offset:3px}.gwcIn:focus-visible{opacity:1;outline:2px solid currentColor;outline-offset:3px}'+
+'.gwcIn.gwcFl{position:absolute;z-index:40;right:max(14px,env(safe-area-inset-right));margin:0;padding:6px 10px;font:500 13px/1.2 Outfit,system-ui,sans-serif;color:#b9c9d4;background:rgba(10,15,20,.72);border:1px solid #33485a;border-radius:999px}@media(max-width:420px){.gwcIn{margin-left:8px}.gwcIn:not(.gwcFl) span{display:none}}'+
+'@media(max-width:380px){.gwcG{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.gwcP,.gwcIn{display:none!important}}';
 document.head.appendChild(st);
 var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1.1 1.7-2.3-.6-1.5.3-2.7 1.9-2.7H18a3 3 0 0 0 3-3.2C20.7 7.3 16.8 3 12 3z"/><circle cx="7.5" cy="11.5" r=".9"/><circle cx="10.5" cy="7.5" r=".9"/><circle cx="15" cy="8" r=".9"/></svg>';
 var tab,box,from;
@@ -102,7 +106,7 @@ function build(){
 function open(b){ if(!box) build(); from=b; var s=box.querySelector("select"),T=window.GWThemes; if(T&&!s.options.length){ var G=[]; T.colors.forEach(function(x){ if(x.set&&G.indexOf(x.set)<0) G.push(x.set); }); s.innerHTML='<option value="">Alle '+(T.colors.length-1)+' Farben: Gruppe wählen</option>'+G.map(function(g){ g=g.replace(/&/g,"&amp;"); return "<option>"+g+"</option>"; }).join(""); }
   [].forEach.call(document.querySelectorAll("nav .submenu"),function(m){ m.hidden=true; }); [].forEach.call(document.querySelectorAll("nav [aria-expanded=true]"),function(x){ x.setAttribute("aria-expanded","false"); }); [].forEach.call(document.querySelectorAll("nav details[open]"),function(d){ d.open=false; });
   box.hidden=false; if(tab) tab.setAttribute("aria-expanded","true"); mark(); place(); }
-function place(){ if(!box||box.hidden) return; var r=from.getBoundingClientRect(),W=R.clientWidth,H=window.innerHeight,top=Math.min(r.bottom+8,H-260); if(top<8) top=8; box.style.top=top+"px"; box.style.maxHeight=(H-top-12)+"px"; box.style.left=Math.max(8,Math.min(r.right-box.offsetWidth,W-box.offsetWidth-8))+"px"; }
+function place(){ if(!box||box.hidden) return; var r=from.getBoundingClientRect(),W=R.clientWidth,H=window.innerHeight,top=Math.min(r.bottom+8,H-260); if(top<8) top=8; box.style.top=top+"px"; box.style.maxHeight=(H-top-12)+"px"; box.style.left=Math.max(8,Math.min(r.left-6,W-box.offsetWidth-8))+"px"; }
 function close(back){ if(!box||box.hidden) return; box.hidden=true; if(tab) tab.setAttribute("aria-expanded","false"); if(back&&from) from.focus(); }
 function flip(e){ if(box&&!box.hidden) close(); else { open(e.currentTarget); if(!e.detail) box.querySelector("button").focus(); } }
 /* Knopf "Teilen" bei den Spielen: kopiert den Link zum Spiel samt Farbe und Design */
@@ -114,13 +118,22 @@ function shareBtn(ref,cls,after){ if(!ref||ref.parentNode.querySelector(".gwShr"
   ref.parentNode.insertBefore(b,after?ref.nextSibling:ref); }
 function shareAll(){ if(!WEB) return; shareBtn(document.querySelector("#play>header #bFull,#game .tools #bFull,header .tools #bFull"),"",false); shareBtn(document.querySelector("#lobby .gw-upd"),"gwShrP",true);
   GAMES.forEach(function(g){ shareBtn(document.querySelector("#page-"+g+">header .upd"),"gwShrP",true); }); }
+/* Knopf oben auf der Seite: in die sichtbare Zeile „Zuletzt aktualisiert“ (.upd im Haupt-Gateway, sonst .gw-upd). Jede Seite des Haupt-Gateways hat ihre eigene Zeile, deshalb zieht der Knopf beim Seitenwechsel um.
+   Gibt es oben keine solche Zeile, steht er klein rechts unter dem Menü; ist das Menü ausgeblendet (Spiel, Vollbild), gibt es ihn dort nicht. */
+function seen(e){ return !!(e&&e.isConnected&&e.getClientRects().length); }
+function home(){ var L=document.querySelectorAll(".upd,.gw-upd"),i,r; for(i=0;i<L.length;i++){ if(L[i].closest(".gwcP,dialog,[aria-hidden=true]")||!seen(L[i])) continue; r=L[i].getBoundingClientRect(); if(r.top+window.pageYOffset<1400) return L[i]; } return null; }
+function settle(){ if(!document.body) return; if(seen(document.getElementById("gwcol"))){ if(tab&&tab.parentNode){ close(); tab.remove(); } return; } /* Startseite: dort steht oben schon der Knopf „Farben“ */ var h=home();
+  if(!tab){ tab=document.createElement("button"); tab.type="button"; tab.className="gwcIn"; tab.lang="de"; tab.innerHTML=IC+'<span>Farbe</span><i></i>'; tab.setAttribute("aria-expanded","false"); tab.setAttribute("aria-haspopup","true"); tab.addEventListener("click",flip); }
+  if(h){ if(tab.parentNode!==h){ close(); tab.classList.remove("gwcFl"); tab.style.top=""; h.appendChild(tab); } }
+  else { var n=document.querySelector("nav.site,nav.gnav"); if(seen(n)){ if(tab.parentNode!==document.body||!tab.classList.contains("gwcFl")){ close(); tab.classList.add("gwcFl"); document.body.appendChild(tab); } var r=n.getBoundingClientRect(),y=Math.round(r.bottom+window.pageYOffset+10)+"px"; if(tab.style.top!==y) tab.style.top=y; } else if(tab.parentNode){ close(); tab.remove(); } }
+  mark(); }
+var due=0; function soon(){ if(!due) due=setTimeout(function(){ due=0; settle(); },120); }
 function init(){
-  shareAll();
-  var g=document.querySelector("nav .gameTab:not(.gwcTab)");
-  if(g&&!tab){ tab=document.createElement("button"); tab.type="button"; tab.className="gameTab gwcTab"; tab.innerHTML=IC; tab.setAttribute("aria-expanded","false"); tab.setAttribute("aria-haspopup","true"); g.parentNode.insertBefore(tab,g.nextSibling); tab.addEventListener("click",flip); }
-  mark();
+  shareAll(); settle();
+  window.addEventListener("hashchange",soon); window.addEventListener("load",soon); window.addEventListener("resize",soon); document.addEventListener("fullscreenchange",soon);
+  if(window.MutationObserver) new MutationObserver(function(m){ for(var i=0;i<m.length;i++){ var t=m[i].target; if(!(tab&&(t===tab||tab.contains(t)))&&!(box&&box.contains(t))){ soon(); return; } } }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class","style"]});
 }
-document.addEventListener("pointerdown",function(e){ if(box&&!box.hidden&&!box.contains(e.target)&&!(e.target.closest&&e.target.closest(".gwcTab"))) close(); },true);
+document.addEventListener("pointerdown",function(e){ if(box&&!box.hidden&&!box.contains(e.target)&&!(e.target.closest&&e.target.closest(".gwcIn"))) close(); },true);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(true); });
 window.addEventListener("resize",place); window.addEventListener("hashchange",function(){ close(); });
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
