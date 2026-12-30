@@ -48,3 +48,31 @@
 .bown{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:0 0 22px;padding:12px 16px;border:1px dashed var(--accent);border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
 .bown[hidden]{display:none}.bown b{font:500 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em}.bown small{color:var(--muted);font-size:14px;flex-basis:100%}
 @media print{.bown{display:none}}
+
+/* Bild zum Beitrag: so groß wie das Hauptbild der Startseite (560 px, auf dem Handy fast die ganze Breite), gezeichnet von blog/bild.js in den Farben des Gateways */
+.bpic{margin:0 0 26px;width:min(560px,100%)}
+.bpic svg{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:22px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px color-mix(in srgb,var(--accent) 18%,transparent);background:var(--surface)}
+@media(max-width:860px){.bpic{width:min(92vw,100%)}}
+@media print{.bpic{width:9cm}.bpic svg{box-shadow:none}}
+/* Beitrag selbst erstellen */
+.bgs{margin:0 0 26px;padding:16px 18px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--surface2),var(--surface) 60%)}
+.bgs h2.sec{margin-top:0}
+.bgf{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end}
+.bgf label{display:grid;gap:5px;font:500 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em;min-width:0;flex:1 1 220px;max-width:100%}
+.bgf label[hidden]{display:none}
+.bgf select{min-height:46px;max-width:100%;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:500 16px var(--body);text-transform:none;letter-spacing:0}
+.bgf select:hover,.bgf select:focus{border-color:var(--accent)}
+.bgb{display:flex;flex-wrap:wrap;gap:10px}
+.btitle{margin:0 0 18px;font:700 clamp(24px,4vw,34px)/1.18 var(--display);color:var(--accent);text-wrap:balance;overflow-wrap:anywhere}
+.btitle:focus,.btitle:focus-visible{outline:0}
+#bout{margin-top:6px}
+.bmine{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bmine li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.bmine a{flex:1 1 240px;color:var(--text);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.bmine small{font:500 13px var(--mono);color:var(--muted)}
+.bmine button{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--surface2);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.bmine button:hover{border-color:var(--accent)}
+.bact button[disabled]{opacity:.6;cursor:default}
+#bmore{margin:16px 0 0 22px}
+button.btn{cursor:pointer;font-family:inherit}
+@media print{.bgs,.bact,#bmine,#bmore{display:none}}

@@ -42,6 +42,7 @@ His request arrives as a brief (JSON). Notes in it may be dictated: read them fo
 - `minutes`: reading time, about 130 words per minute for learners.
 - `html`: only these elements: p, h2, h3, ul, ol, li, b, i, em, strong, code, pre, blockquote, a, br, table (thead, tbody, tr, th, td), mark, details/summary, span. No h1, no images, no style, no class, no script. `lang="de"` is allowed on a span or p for German words inside an English text. Start with a paragraph, not with a heading.
 - `vocab`, `quiz`, `talk`, `links`, `sources`: only the ones the brief asks for (`extras`). Leave the others out.
+- Picture: every entry gets one picture automatically, drawn by `blog/bild.js` in the style of the Gateway's main picture. You may add `"icons": ["router", "lock", "key"]` (3 to 6 names, the most typical first) so that its symbols fit the topic; the possible names are the keys of `IC` in `blog/bild.js`. Without `icons` the symbols are chosen from the title and tags.
 
 ## Language and level
 - English text is American English. Level from the brief: A1–A2 = very short sentences, present tense, the 1,000 most common words plus the technical terms; A2–B1 = short clear sentences, one idea per sentence, technical terms explained when they first appear; B1–B2 = natural professional English; C1–C2 = no limits.

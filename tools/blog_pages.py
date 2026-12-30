@@ -2,9 +2,12 @@
 """Blog des Gateways: blog/ (Übersicht), blog/<name>/ (ein Beitrag), blog/studio/ (Werkzeug des Trainers).
 Quelle ist eine Datei pro Beitrag: blog/posts/<name>.json. Die fertigen Seiten nie von Hand ändern.
 Wird von tools/build_topics.py aufgerufen. Format und Regeln eines Beitrags: tools/blog/RULES.md.
+Jeder Beitrag bekommt ein Bild im Stil des Gateway-Hauptbilds, gezeichnet von blog/bild.js (läuft hier über node, im Browser für selbst erstellte Beiträge).
+blog/neu/ = Beitrag selbst erstellen (blog/gen/gen.js, ohne KI); die Listen für seine Auswahlfelder schreibt diese Datei nach blog/gen/index.json.
+Automatische Beiträge (dreimal täglich): tools/blog/AUTO.md und tools/blog/auto.py.
 
 Von Hand prüfen:  python3 tools/blog_pages.py check [blog/posts/<name>.json ...]   (ohne Datei: alle Beiträge)"""
-import datetime, html, json, pathlib, re, sys
+import datetime, html, json, pathlib, re, subprocess, sys
 from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = lambda s: html.escape(str(s), quote=True)
@@ -19,10 +22,22 @@ CATS = {
 }
 LEVELS = ("A1–A2", "A2–B1", "B1–B2", "C1–C2")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-RESERVED = {"studio", "posts", "index", "alle"}
+RESERVED = {"studio", "posts", "index", "alle", "neu", "gen"}
 TAGS = {"p", "h2", "h3", "ul", "ol", "li", "b", "strong", "i", "em", "code", "pre", "blockquote", "a", "br", "table", "thead", "tbody", "tr", "th", "td", "span", "mark", "details", "summary"}
 VOID = {"br"}
 ATTR = {"a": {"href"}, "span": {"lang"}, "p": {"lang"}, "li": {"lang"}, "blockquote": {"lang"}, "td": {"lang"}, "th": {"scope"}, "code": {"lang"}, "pre": {"lang"}}
+
+_I = []
+def icons():
+    """Namen der Symbole, die blog/bild.js zeichnen kann"""
+    if not _I: _I.extend(x for x in re.findall(r"^([a-z]+):\"M", (ROOT/"blog/bild.js").read_text(encoding="utf-8"), re.M) if x not in ("braces", "prompt", "carets", "tag", "dots", "equals", "hash"))
+    return _I
+def pictures(items):
+    """items: [{slug, text, cat, icons, seed, alt}] -> {slug: SVG}"""
+    js = "const B=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const o={};for(const x of JSON.parse(s))o[x.slug]=B.svg(x);process.stdout.write(JSON.stringify(o))})"
+    r = subprocess.run(["node", "-e", js, str(ROOT/"blog/bild.js")], input=json.dumps(items), capture_output=True, text=True)
+    if r.returncode: sys.exit("Blog: blog/bild.js could not draw the pictures (node is needed): "+r.stderr.strip()[-400:])
+    return json.loads(r.stdout)
 
 def good_link(u, extern=None):
     """Innerhalb des Gateways: Adresse ab dem Hauptordner (gateway/#grammar, thema/lf3/…/). Andere Websites: https://…"""
@@ -90,7 +105,7 @@ def check(name, d, lfs=None):
         return v
     if not isinstance(d, dict): return ["the file must hold one JSON object"]
     if not SLUG.fullmatch(name) or len(name) > 70 or name in RESERVED: E.append("file name: lowercase letters, digits and hyphens only, at most 70 characters")
-    extra = set(d)-{"title", "date", "updated", "status", "category", "lf", "level", "lang", "teaser", "minutes", "tags", "html", "vocab", "quiz", "talk", "links", "sources"}
+    extra = set(d)-{"title", "date", "updated", "status", "category", "lf", "level", "lang", "teaser", "minutes", "tags", "html", "vocab", "quiz", "talk", "links", "sources", "icons", "auto", "ref"}
     if extra: E.append("unknown fields: "+", ".join(sorted(extra)))
     need("title", str, 8, 90); need("teaser", str, 40, 230)
     for k in ("date", "updated"):
@@ -106,6 +121,9 @@ def check(name, d, lfs=None):
     if lf and lfs is not None and lf not in lfs: E.append(f"lf: {lf!r} is not a Lernfeld of the Themenpool (examples: LF3, LF10a, ZQ-ITIL). Leave it empty if none fits.")
     m = need("minutes", int)
     if m is not None and not 1 <= m <= 30: E.append("minutes: 1 to 30")
+    for t in need("icons", list, 0, 6, opt=True) or []:
+        if t not in icons(): E.append(f"icons: {t!r} is not a symbol of blog/bild.js. Possible: "+", ".join(icons())); break
+    for k in ("auto", "ref"): need(k, str, 3, 80, opt=True)
     for t in need("tags", list, 0, 6, opt=True) or []:
         if not isinstance(t, str) or not 2 <= len(t) <= 30: E.append("tags: short words")
     src = need("html", str, 300, 30000)
@@ -154,6 +172,7 @@ def build(c):
         s = s.replace('<meta property="og:type"', head, 1).replace('<header class="page"', cur, 1)
         return s.replace('<script src="lesson-themes.js">', js+'<script src="lesson-themes.js">', 1) if js else s
     pages = {}
+    PIC = pictures([dict(slug=s, text=d["title"]+" "+" ".join(d.get("tags") or []), cat=d["category"], icons=d.get("icons") or [], seed=s, alt=f"Bild zum Beitrag „{d['title']}“: Kapuzenfigur mit Laptop, umgeben von Symbolen zum Thema") for s, d in live])
     # ---------- ein Beitrag ----------
     for i, (s, d) in enumerate(live):
         u = f"blog/{s}/"; day = datetime.date.fromisoformat(d["date"]); cat = CATS[d["category"]]
@@ -161,7 +180,7 @@ def build(c):
         meta = f'<p class="bmeta"><time datetime="{d["date"]}">{datum(day)}</time><a href="blog/#{d["category"]}">{e(cat)}</a>'
         if d.get("lf"): meta += f'<a href="{c["lfurl"].get(d["lf"], "gateway/#pool")}">{e(d["lf"])}: {e(c["lfs"][d["lf"]])}</a>'
         meta += f'<span>Niveau {d["level"]}</span><span>{d["minutes"]} Min. Lesezeit</span>'+(f'<span>Text auf Englisch</span>' if d["lang"] == "en" else "")+'</p>\n'
-        b = f'<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/#{s}">Revise this entry</a><a class="btn" href="blog/studio/">+ New blog entry</a></p>\n'+meta+f'<article class="post" lang="{d["lang"]}">{text}</article>\n'
+        b = f'<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/#{s}">Revise this entry</a><a class="btn" href="blog/studio/">+ New blog entry</a></p>\n'+meta+f'<figure class="bpic">{PIC[s]}</figure>\n<article class="post" lang="{d["lang"]}">{text}</article>\n'
         if d.get("vocab"): b += sec("Wortschatz aus diesem Beitrag", c["voc"](d["vocab"]))
         if d.get("quiz"): b += sec("Hast du es verstanden?", c["quiz"]([(q["q"], q["o"], q["a"], q.get("e", "")) for q in d["quiz"]]), "Überlege zuerst und öffne dann die Lösung.")
         if d.get("talk"): b += sec("Zum Sprechen im Kurs", '<ol class="talk" lang="en">'+"".join(f"<li>{e(t)}</li>" for t in d["talk"])+'</ol>', "Fragen für das Gespräch mit einer Partnerin, einem Partner oder in der Gruppe.")
@@ -178,22 +197,45 @@ def build(c):
         pages[u+"index.html"] = shell(c["page"](u, d["title"]+" | Blog | IT English", d["teaser"], "gateway", f"BLOG · {cat}", d["title"], e(d["teaser"]), cr, b, ld, d["lang"]), '<script src="blog/blog.js"></script>\n').replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     # ---------- Übersicht ----------
     used = [k for k in CATS if any(d["category"] == k for _, d in live)]
+    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Bild, Wortschatz, Quiz und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
     b = '<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/">+ New blog entry</a><a class="btn" href="blog/studio/#entries">Drafts and all entries</a><small>Only you see this bar, on devices where your voice editor is set up.</small></p>\n'
+    b += GEN
     if live:
         b += '<nav class="bf" aria-label="Beiträge filtern"><button type="button" class="on" data-cat="" aria-pressed="true">Alle <small>'+str(len(live))+'</small></button>'+"".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></button>' for k in used)+'</nav>\n'
-        b += '<ul class="bl" id="bl">'+"".join(card(s, d, "bp first" if i == 0 else "bp") for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n'
+        b += '<ul class="bl" id="bl">'+"".join(card(s, d, "bp first" if i == 0 else "bp") for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n<section id="bmine"></section>\n'
     else: b += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
     b += '<section><h2 class="sec">Worum geht es hier?</h2><p class="hint">Im Blog findest du kurze Texte zu den Lernfeldern, zu Grammatik und Wortschatz, Anleitungen, Recherchen, Lerntipps und Neues aus dem Gateway und aus Virtlantis. Die meisten Beiträge sind auf Englisch, damit du beim Lesen gleich übst. Zu vielen gibt es Wortschatz, Fragen mit Lösung und Links zu passenden Übungen.</p><div class="mat"><a class="btn" href="gateway/#pool">Themenpool</a><a class="btn" href="tech-news/">IT-Nachrichten</a><a class="btn" href="gateway/#lesetrainer">Lesetrainer</a></div></section>\n'
     desc = "Kurze Texte zum Lesen und Lernen: Lernfelder, Grammatik, Wortschatz, Anleitungen, Recherchen und Neues aus dem IT English Learning Gateway."
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "Blog", "name": "Blog des IT English Learning Gateway", "description": desc, "url": SITE+"blog/", "inLanguage": ["de", "en"], "blogPost": [{"@type": "BlogPosting", "headline": d["title"], "url": f"{SITE}blog/{s}/", "datePublished": d["date"]} for s, d in live[:20]]}, c["crumbs_ld"]([HOME, BLOG])]}
-    pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/blog.js"></script>\n')
+    pages["blog/index.html"] = shell(c["toolpage"]("blog/", "Blog: IT-Englisch lesen und lernen | IT English Learning Gateway", desc, "gateway", f"BLOG · {len(live)} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog", "Lesestoff für IT-Englisch: Lernfelder, Sprache, Anleitungen und Neues aus dem Gateway", [HOME], b, ld), '<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
+    # ---------- Beitrag selbst erstellen ----------
+    nb = GEN.replace("<section", '<section id="bgs"', 1)+'<div id="bout" aria-live="polite"></div>\n<section id="bmine"></section>\n<noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>\n<section><h2 class="sec">Gut zu wissen</h2><p class="hint">Diese Beiträge entstehen automatisch aus dem Lernmaterial des Gateways: Fachbegriffe mit Erklärungen, Übungsfragen, Mustersätze. Es schreibt keine KI mit, deshalb sind sie sofort fertig und kosten nichts. Die ausführlichen Beiträge in der <a href="blog/">Blog-Übersicht</a> schreibt der Trainer mit Claude.</p></section>\n'
+    ndesc = "Blogbeitrag selbst erstellen: Lernfeld und Thema, Recherche-Thema, Grammatik oder Gateway-Seite wählen und sofort einen Beitrag mit Bild, Wortschatz und Quiz lesen."
+    pages["blog/neu/index.html"] = shell(c["toolpage"]("blog/neu/", "Blogbeitrag selbst erstellen | IT English Learning Gateway", ndesc, "gateway", "BLOG · Selbst erstellen", "Beitrag erstellen", "Thema wählen und sofort lesen: mit Bild, Wortschatz, Quiz und Gesprächsfragen", [HOME, BLOG], nb, {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Beitrag erstellen", "blog/neu/")])}), '<script src="blog/bild.js"></script>\n<script src="blog/gen/gen.js"></script>\n<script src="blog/blog.js"></script>\n')
     # ---------- Studio (nur für den Trainer; ohne seinen GitHub-Schlüssel kann die Seite nichts) ----------
     s = c["toolpage"]("blog/studio/", "Blog-Studio | IT English Learning Gateway", "Werkzeug des Trainers für Blogbeiträge.", "gateway", "BLOG · Studio", "Blog-Studio", "Only for the owner of the Gateway: write, revise and publish blog entries with Claude", [HOME, BLOG], '<div id="studio"><p class="hint">Loading …</p></div><noscript><p>This page needs JavaScript.</p></noscript>', {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Studio", "blog/studio/")])})
     pages["blog/studio/index.html"] = shell(s, '<script src="blog/studio/studio.js"></script>\n').replace('<link rel="stylesheet" href="blog/blog.css">', '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="blog/blog.css">\n<link rel="stylesheet" href="blog/studio/studio.css">', 1)
     # ---------- Listen ----------
     alle = [dict(slug=s, **{k: d.get(k, "") for k in ("title", "date", "status", "category", "lf", "level", "lang")}) for s, d in sorted(P, key=lambda x: (x[1]["date"], x[0]), reverse=True)]
     feed = {"version": "https://jsonfeed.org/version/1.1", "title": "Blog des IT English Learning Gateway", "home_page_url": SITE+"blog/", "feed_url": SITE+"blog/feed.json", "language": "de", "items": [{"id": f"{SITE}blog/{s}/", "url": f"{SITE}blog/{s}/", "title": d["title"], "summary": d["teaser"], "date_published": d["date"]+"T08:00:00+01:00", "language": d["lang"], "tags": [CATS[d["category"]]]+(d.get("tags") or [])} for s, d in live[:30]]}
-    files = {"blog/alle.json": json.dumps(alle, ensure_ascii=False, indent=0)+"\n", "blog/feed.json": json.dumps(feed, ensure_ascii=False, indent=1)+"\n"}
+    # ---------- Listen für die Auswahlfelder von blog/neu/ (Lernfelder und Recherche-Themen kommen aus gateway/dialogthemen/index.json) ----------
+    g = (ROOT/"gateway/p-grammar.js").read_text(encoding="utf-8")
+    U = json.loads(re.search(r"var U=(\[\[.*?\]\]);", g, re.S).group(1)); LVC = re.search(r'LVC="(\d+)"', g).group(1); BK = json.loads(re.search(r"var BK=(\[\[.*?\]\]);", g).group(1))
+    lv = lambda n: LEVELS[min(3, int(LVC[n-1])//2)] if n <= len(LVC) else "A2–B1"     # LVN im Gateway hat acht Stufen, der Blog vier
+    tp = {t["route"]: t for t in c["tp"]}
+    def first(h, sec_): m = re.search(r'<h2 class="sec">'+sec_+r'</h2>(?:<p class="hint">.*?</p>)?<(p|ol)>(.*?)</\1>', h, re.S); return m.group(2) if m else ""
+    txt = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+    SKIP = {"Startseite", "Kursinfos", "Willkommen", "Notizen", "Zusammenfassungen", "Durchsagen", "Vom Trainer", "Rangliste", "Impressum", "Blog", "Datenschutz", "Discord", "Alle Übungen"}
+    W = []
+    for l in re.search(r'PAGES = """(.*?)"""', (ROOT/"tools/build_search.py").read_text(encoding="utf-8"), re.S).group(1).strip().splitlines():
+        n, u, dsc, _ = l.split("|")
+        if n in SKIP or not u: continue
+        t = tp.get(u.split("#")[1]) if u.startswith("gateway/#") else None
+        W.append([re.sub(r"[^a-z0-9]+", "-", u.replace("gateway/#", "").lower()).strip("-"), n, dsc, u, txt(first(t["body"], "Was du hier übst")) if t else "", [txt(x) for x in re.findall(r"<li>(.*?)</li>", first(t["body"], "So funktioniert es"))] if t else [], f'uebungen/{t["slug"]}/' if t else ""])
+    assert len({w[0] for w in W}) == len(W)
+    urls = {lf: {t["s"][0]+str(t["n"]): t["url"] for t in ts} for lf, ts in c["by"].items()}
+    gen = {"g": [[u[0], u[1], lv(u[0]), u[2] or (u[4] if len(u) > 4 else "")] for u in U], "gk": BK, "w": W, "u": urls}
+    files = {"blog/gen/index.json": json.dumps(gen, ensure_ascii=False, separators=(",", ":"))+"\n", "blog/alle.json": json.dumps(alle, ensure_ascii=False, indent=0)+"\n", "blog/feed.json": json.dumps(feed, ensure_ascii=False, indent=1)+"\n"}
     return pages, files, live
 
 if __name__ == "__main__":

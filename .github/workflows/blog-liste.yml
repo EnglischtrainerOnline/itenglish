@@ -1,0 +1,31 @@
+# Blog: holt stündlich die Liste der selbst erstellten, veröffentlichten Beiträge (tools/blog/liste.py) nach blog/gen/liste.json.
+# Solange in blog/gen/gen.js kein SERVER eingetragen ist, tut dieser Lauf nichts.
+name: "Blog: Liste der selbst erstellten Beiträge"
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: blog-liste
+  cancel-in-progress: false
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 tools/blog/liste.py
+      - name: Publish if the list changed
+        run: |
+          if git diff --quiet -- blog/gen/liste.json; then exit 0; fi
+          git config user.name "Blog"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Blog: Liste der selbst erstellten Beiträge" blog/gen/liste.json
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+          # A push made by a workflow does not start the website build
+          gh api "repos/${{ github.repository }}/pages/builds" -X POST || true

@@ -76,6 +76,7 @@ Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual 
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
 Impressum|gateway/#impressum|Angaben zum Betreiber|
 Blog|blog/|Kurze Texte zum Lesen: Lernfelder, Sprache, Anleitungen, Neues|blog beiträge artikel posts lesen reading news neuigkeiten texte
+Beitrag erstellen|blog/neu/|Blogbeitrag zu einem Thema sofort selbst erstellen, mit Bild und Quiz|blog generator beitrag erstellen eigener post selbst schreiben artikel
 Datenschutz|gateway/#datenschutz|Datenschutzerklärung|privacy dsgvo"""
 main = read("gateway/index.html")
 def const(n): return json.JSONDecoder().raw_decode(re.search(r"^const %s = (.*)$" % n, main, re.M).group(1))[0]

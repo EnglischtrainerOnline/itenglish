@@ -211,7 +211,7 @@ PAGES["lernziele/fragen/index.html"] = toolpage("lernziele/fragen/", "Fragen zu 
 
 # ---------- Blog: blog/, blog/<name>/, blog/studio/ (Inhalt in blog/posts/*.json, Aufbau in tools/blog_pages.py) ----------
 import blog_pages
-BP, BFILES, BLIVE = blog_pages.build(dict(SITE=SITE, page=page, toolpage=toolpage, crumbs_ld=crumbs_ld, lfs={lf: lfname(lf) for lf in BY}, lfurl={lf: f"thema/{lf.lower()}/" for lf in BY}, voc=tool_pages.voc, quiz=tool_pages.quiz, sec=tool_pages.sec))
+BP, BFILES, BLIVE = blog_pages.build(dict(SITE=SITE, page=page, toolpage=toolpage, crumbs_ld=crumbs_ld, lfs={lf: lfname(lf) for lf in BY}, lfurl={lf: f"thema/{lf.lower()}/" for lf in BY}, voc=tool_pages.voc, quiz=tool_pages.quiz, sec=tool_pages.sec, by=BY, tp=TP))
 PAGES.update(BP)
 
 # ---------- Menü und Menü-CSS aus kurse/index.html (dort ändern, dann neu bauen) ----------
