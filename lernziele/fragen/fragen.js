@@ -5,9 +5,9 @@
 var B=document.getElementById("fr"),N=10,DATA=null,run=0;
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function cd(x){return esc(x).replace(/`([^`]+)`/g,"<code>$1</code>");}
-function nl(x){return esc(x).replace(/\n/g,"<br>");}
+function nl(x){return cd(x).replace(/\n/g,"<br>");}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
-function item(q){return '<li><p class="q" lang="en">'+nl(q[0])+'</p><ul class="op" lang="en">'+q[1].map(function(o,i){return "<li><b>"+"ABCDEF"[i]+"</b> "+esc(o)+"</li>";}).join("")+'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>'+"ABCDEF"[q[2]]+"</b> "+esc(q[1][q[2]])+(q[3]?"<br><span>"+esc(q[3])+"</span>":"")+"</p></details></li>";}
+function item(q){return '<li><p class="q" lang="en">'+nl(q[0])+'</p><ul class="op" lang="en">'+q[1].map(function(o,i){return "<li><b>"+"ABCDEF"[i]+"</b> "+cd(o)+"</li>";}).join("")+'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>'+"ABCDEF"[q[2]]+"</b> "+cd(q[1][q[2]])+(q[3]?"<br><span>"+cd(q[3])+"</span>":"")+"</p></details></li>";}
 function conv(x){return [x.q,x.o,x.a,x.e];}
 function fail(t){B.innerHTML="<p>"+t+'</p><p><a class="btn key" href="lernziele/">Zu den Lernzielen</a></p>';}
 function show(){
