@@ -1737,7 +1737,7 @@ INIT.einstufung=function(){
       var nx=RECO[!lvl?"A1":/^C/.test(lvl)?"C":lvl],wk=Object.keys(ar).filter(function(k){return ar[k].c<ar[k].n;}).sort(function(a,b){return ar[a].c/ar[a].n-ar[b].c/ar[b].n;}).slice(0,2);
       var cd=function(u,b,t){return '<a class="xlk" href="'+u+'"><b>'+b+'</b><br>'+t+'</a>';};
       h+='</div><h2 class="sec">Nächste Schritte</h2><p>Passend zu '+(lvl?'deinem Niveau '+lvl:'deinem Ergebnis')+':</p><div class="xlinks">'
-        +cd('#heute','Heute: dein Plan für 15 Minuten','Wiederholen, ein Thema und Sprechen. Dein Niveau ist schon eingestellt.')
+        +cd('#heute','Mikrolernen: dein Plan für 15 Minuten','Wiederholen, ein Thema und Sprechen. Dein Niveau ist schon eingestellt.')
         +cd('#lexicon?lf='+nx.lf,'Wortschatz: '+nx.lf,'Vokabelquiz: '+esc(nx.w))
         +cd('../thema/'+nx.lf.toLowerCase()+'/','Lernfeld: '+nx.lf,esc(nx.n))
         +cd('#dialoge?'+nx.d[0],'Dialog: '+esc(nx.d[1]),'Ein Gespräch auf Niveau '+nx.d[2])

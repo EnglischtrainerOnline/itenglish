@@ -596,7 +596,7 @@ function init(){
     askLf(); built=true; loading=false; build(); if(window.GWDue&&window.GWDue.asked(ROUTE)) startDue();
   }).catch(function(){ loading=false; root.innerHTML='<p class="empty">Das Vokabelquiz konnte nicht geladen werden. Bitte Seite neu laden.</p>'; });
 }
-/* Link von „Heute“ und vom Einstufungstest: #lexicon?lf=LF4 */
+/* Link von „Mikrolernen“ und vom Einstufungstest: #lexicon?lf=LF4 */
 function askLf(){ var m=/^#lexicon\?lf=([\w-]+)$/.exec(location.hash); if(!m) return false; try{ history.replaceState(null,"","#lexicon"); }catch(e){} S.cat=catN[m[1]]?"c:"+m[1]:"all"; return true; }
 function checkRoute(){ if(location.hash.slice(1).split("?")[0]===ROUTE){ if(built){ if(askLf()) settingsChanged(); if(window.GWDue&&window.GWDue.asked(ROUTE)) startDue(); } else init(); } }
 window.addEventListener("hashchange",checkRoute);

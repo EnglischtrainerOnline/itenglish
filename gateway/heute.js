@@ -1,4 +1,4 @@
-/* Heute (#heute, Container #htApp): drei Schritte für 15 Minuten: Wiederholen, ein Thema, Sprechen (28.12.2026).
+/* Mikrolernen (früher „Heute“, Adresse bleibt #heute, Container #htApp): drei Schritte für 15 Minuten: Wiederholen, ein Thema, Sprechen (28.12.2026).
    Der Plan hängt nur von Datum, Niveau, Lernfeld und den Würfeln ab, er bleibt also den ganzen Tag gleich. Niveau: eigene Wahl, sonst Ergebnis des Einstufungstests (tsRes1), sonst A2.
    Themen: dialogthemen/index.json (alle Themenpool-Themen). Aufnahmen: hoeren.json. Fälliges: merke.js.
    Speicher: htSet1 {lv, lf, d:{Tag, t, s} = heute gewürfelt}, htDay1 {Tag: Bitmaske der erledigten Schritte 1|2|4}. */

@@ -60,7 +60,7 @@ function box(t,ok,cls){
   if(n) return '<div class="gwm"><p><b>Heute fällig: '+nf(n)+" "+(n===1?T.one:T.many)+'</b>Kurz wiederholen, damit du '+(n===1?"es":"sie")+' behältst. Eine Runde hat höchstens '+ROUND+'.</p><button type="button" class="'+(cls||"btn key")+'" data-act="due">Jetzt wiederholen</button></div>';
   x=next(t); return x?'<div class="gwm ok"><p><b>Heute ist nichts mehr fällig.</b>Nächste Wiederholung '+inDays(x.in)+": "+nf(x.n)+" "+(x.n===1?T.one:T.many)+".</p></div>":"";
 }
-/* Kommt jemand über „Jetzt wiederholen“ von der Seite Heute (#lexicon?wdh)? Nur einmal melden, damit ein Neuladen keine Runde startet. */
+/* Kommt jemand über „Jetzt wiederholen“ von der Seite Mikrolernen (#lexicon?wdh)? Nur einmal melden, damit ein Neuladen keine Runde startet. */
 function asked(route){ var h=location.hash.slice(1); if(h!==route+"?wdh") return false; try{ history.replaceState(null,"","#"+route); }catch(e){} return true; }
 window.GWDue={hit:hit,set:set,list:list,next:next,all:all,box:box,asked:asked,today:today,inDays:inDays,step:function(t,id){ return (+data(t)[id]||0)%10; },ROUND:ROUND,TOOLS:TOOLS};
 })();

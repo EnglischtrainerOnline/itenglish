@@ -50,7 +50,7 @@ var APPS={
     {id:"ho",name:"Hörtrainer",keys:[["hoProg1","max"],["hoSet1","set"],["due-ho","max"]]},
     {id:"pl",name:"Praxislabor",keys:[["plProg1","max"],["plSet1","set"]]},
     {id:"tm",name:"Terminal",keys:[["tmProg1","max"],["tmSet1","set"]]},
-    {id:"ht",name:"Heute (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
+    {id:"ht",name:"Mikrolernen (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
     {id:"bl",name:"Blog (Übungen zu den Beiträgen)",keys:[["blogProg1","max"]]},
     {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]}
   ]}
@@ -272,7 +272,7 @@ function mount(box){
   function out(){
     panel.hidden=false;
     panel.innerHTML='<label for="gwpT'+n+'">Dein Fortschritts-Code</label><textarea id="gwpT'+n+'" readonly rows="4" aria-describedby="gwpH'+n+'"></textarea>'
-      +'<ol id="gwpH'+n+'"><li><b>Code kopieren</b> und an dich selbst schicken, zum Beispiel per E-Mail, Messenger oder Notiz-App.</li><li>Auf dem anderen Gerät die Seite „Heute“ oder ein Quiz öffnen und auf <b>Fortschritt laden (Code)</b> tippen.</li><li>Code einfügen und laden. Du machst dort weiter, wo du hier aufgehört hast.</li></ol>'
+      +'<ol id="gwpH'+n+'"><li><b>Code kopieren</b> und an dich selbst schicken, zum Beispiel per E-Mail, Messenger oder Notiz-App.</li><li>Auf dem anderen Gerät die Seite „Mikrolernen“ oder ein Quiz öffnen und auf <b>Fortschritt laden (Code)</b> tippen.</li><li>Code einfügen und laden. Du machst dort weiter, wo du hier aufgehört hast.</li></ol>'
       +'<div class="gwp-row"><button type="button" class="gwp-b key" data-a="copy">Code kopieren</button><button type="button" class="gwp-b" data-a="close">Schließen</button><span class="gwp-msg" role="status" aria-live="polite"></span></div>';
     var ta=panel.querySelector("textarea"); ta.value="Der Code wird erstellt …";
     makeCode().then(function(r){

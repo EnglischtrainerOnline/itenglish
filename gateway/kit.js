@@ -1,4 +1,4 @@
-/* Gemeinsame Bausteine der Seiten Heute, Hörtrainer, Praxislabor und Prompt-Generator (28.12.2026). Alle Klassen beginnen mit "nk-". */
+/* Gemeinsame Bausteine der Seiten Mikrolernen (#heute), Hörtrainer, Praxislabor und Prompt-Generator (28.12.2026). Alle Klassen beginnen mit "nk-". */
 (function(){
 "use strict";
 if(window.GWKit) return;
