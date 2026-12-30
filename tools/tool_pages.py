@@ -62,7 +62,7 @@ def build(load, read):
         "Prüfung simulieren, Lernfelder trainieren und Fehler wiederholen",
         sec("Was du hier übst", f"<p>Der Prüfungstrainer verbindet Fachwissen und IT-Englisch. Du übst mit über {n(nq//1000*1000)} Multiple-Choice-Fragen, sortiert nach Lernfeldern. Die Fragen sind selbst erstellt und keine offiziellen IHK-Prüfungsfragen.</p>")
         + steps(["Prüfung simulieren: mit Zeitlimit und Note am Ende.", "Lernfelder trainieren: Du siehst nach jeder Frage sofort die Lösung.", "Fehler wiederholen: Schwierige Fragen kommen nach 3, 7 und 21 Tagen zurück, bis sie sitzen."])
-        + sec("Sechs Beispielfragen", quiz([(q["q"], q["o"], q["a"], q.get("e", "")) for q in pick]), "Überlege zuerst und öffne dann die Lösung.")
+        + sec("Sechs Beispielfragen", quiz([(q["q"], q["o"], q["a"], q.get("e", "")) for q in pick]), "Wähle eine Antwort und sammle Punkte.")
         + sec("Mehr als Multiple Choice", "<p>Zum Prüfungstrainer gehören auch ganze Fälle mit offenen Aufgaben und ein Training für die mündliche Prüfung.</p>"),
         ["fallpruefung", "muendliche-pruefung", "praxislabor"])
 

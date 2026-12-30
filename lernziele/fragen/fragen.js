@@ -1,4 +1,6 @@
 /* Fragen zu einer Lernziel-Karte. Adresse: lernziele/fragen/#lf1.1~0 = Stapel lf1.1, Karte 0.
+   Seit 31.12.2026 als Quizspiel mit Punkten statt „Lösung zeigen“: das Spiel der Quiz-Seite (quiz/quiz.js, GWQuizGen.play), in Runden zu je N Fragen.
+   Punkte: wie im Quiz (10 je richtige Antwort plus Serienbonus), gespeichert in qgProg1; je Runde zählt das beste Ergebnis (qgProg1.b["z-<Stapel>~<Karte>-<Runde>"]).
    Themenkarten (Stapel .k .e .h): alle Fragen des Themas aus gateway/q-*.json. Andere Karten: lernziele/fragen/<bereich>.json, Grammatik: je Stapel, z. B. gr.t.json (gebaut von tools/build_fragen.py). */
 (function(){
 "use strict";
@@ -7,7 +9,7 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function cd(x){return esc(x).replace(/`([^`]+)`/g,"<code>$1</code>");}
 function nl(x){return (window.GWCQ||String)(cd(x)).replace(/\n/g,"<br>");}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
-function item(q){return '<li><p class="q" lang="en">'+nl(q[0])+'</p><ul class="op" lang="en">'+q[1].map(function(o,i){return "<li><b>"+"ABCDEF"[i]+"</b> "+cd(o)+"</li>";}).join("")+'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>'+"ABCDEF"[q[2]]+"</b> "+cd(q[1][q[2]])+(q[3]?"<br><span>"+cd(q[3])+"</span>":"")+"</p></details></li>";}
+function item(q){return {q:nl(q[0]),o:q[1].map(cd),a:q[2],e:q[3]?cd(q[3]):"",h:1};}
 function conv(x){return [x.q,x.o,x.a,x.e];}
 function fail(t){B.innerHTML="<p>"+t+'</p><p><a class="btn key" href="lernziele/">Zu den Lernzielen</a></p>';}
 function show(){
@@ -28,12 +30,17 @@ function show(){
         qs=x.p.map(function(p){var a=/^([eh]?)(\d+)\.(\d+)$/.exec(p);return conv(T[P[a[1]]+a[2]][+a[3]]);}).concat(x.n);
         task="<p>"+esc(x.t[0])+'</p><details><summary>Musterantwort zeigen</summary><p lang="en">'+esc(x.t[1])+"</p></details>";}
       var one=/^Ich /.test(t)?t:/^know /.test(t)?"I "+t+".":"I can "+t+".";
-      B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+cd(t):cd(one))+'</p><p class="hint">'+esc((g.c||g.t)+" · "+d.t)+" · "+qs.length+' Fragen. Eigene Übungsfragen'+(g.c||m[1]==="pr"?', keine offiziellen IHK-Prüfungsfragen':'')+'.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p><ol class="qs"></ol><p><button type="button" class="btn key" id="frM"></button></p><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
-      var ol=B.querySelector(".qs"),more=document.getElementById("frM"),n=0;
-      function add(f){var from=n;n=Math.min(qs.length,n+N);ol.insertAdjacentHTML("beforeend",qs.slice(from,n).map(item).join(""));
-        more.parentNode.hidden=n>=qs.length;more.textContent="Weitere "+Math.min(N,qs.length-n)+" Fragen ("+n+" von "+qs.length+")";
-        if(f){var x=ol.children[from].querySelector(".q");x.tabIndex=-1;x.focus();}}
-      more.onclick=function(){add(1);};add();
+      var Q=window.GWQuizGen,R=Math.ceil(qs.length/N),list=qs.map(item),plain=(S?t:one).replace(/`/g,""),key="z-"+id+"~"+i+"-",cur=0;
+      if(!Q)throw 1;
+      B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+cd(t):cd(one))+'</p><p class="hint">'+esc((g.c||g.t)+" · "+d.t)+" · "+qs.length+" Fragen"+(R>1?" in "+R+" Runden":"")+'. Wähle eine Antwort und sammle Punkte: '+Q.PT+' je richtige Antwort, ab der '+Q.BFROM+'. richtigen in Folge '+Q.BONUS+' Punkte Serienbonus. Eigene Übungsfragen'+(g.c||m[1]==="pr"?', keine offiziellen IHK-Prüfungsfragen':'')+'.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p>'+(R>1?'<div class="qg-rounds" id="frR" role="group" aria-label="Runde wählen"></div>':'')+'<div id="frQ"></div><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
+      var box=document.getElementById("frQ"),rd=document.getElementById("frR");
+      function chips(){if(!rd)return;var h="";for(var r=0;r<R;r++){var b=Q.best(key+r),to=Math.min(qs.length,r*N+N);h+='<button type="button" class="btn" data-r="'+r+'" aria-pressed="'+(r===cur)+'">Fragen '+(r*N+1)+"–"+to+(b?' <small>✓ '+b+" Punkte</small>":"")+"</button>";}rd.innerHTML=h;}
+      function set(r){var from=r*N,part=list.slice(from,from+N),left=qs.length-from-part.length;
+        return {title:plain,kick:(g.c||g.t)+" · "+d.t+(R>1?" · Fragen "+(from+1)+"–"+(from+part.length)+" von "+qs.length:""),en:!/^Ich /.test(t),qs:Q.make(part),id:key+r,fix:true,more:[],
+          emb:{close:function(){location.href=back;},again:function(){return set(r);},done:chips,next:left>0?["Nächste "+Math.min(N,left)+" Fragen",function(){go(r+1,1);}]:null,back:["Zur Karte und einschätzen",back]}};}
+      function go(r,f){cur=r;chips();Q.play(box,set(r));if(f){box.scrollIntoView({block:"start"});try{document.getElementById("qgTitle").focus({preventScroll:true});}catch(e){}}}
+      if(rd)rd.onclick=function(e){var b=e.target.closest("[data-r]");if(b)go(+b.getAttribute("data-r"),1);};
+      go(0);
       document.title=(S?t:one).replace(/`/g,"")+" | Fragen zum Lernziel";
     });
   }).catch(function(e){if(me===run)fail(e?"Die Fragen konnten nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.":"Zu dieser Karte gibt es noch keine Fragen.");});

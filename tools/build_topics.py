@@ -99,6 +99,7 @@ def youtube(s): return "https://www.youtube.com/results?hl=en&gl=US&search_query
 
 def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
     up = "../"*url.count("/")
+    qz = '<ol class="qs">' in body and '<ul class="op"' in body and 'class="bq"' not in body     # Fragenliste mit Antworten zur Wahl: wird durch quiz/quiz.js zum Quizspiel mit Punkten (Blog: eigenes Spiel, blog/punkte.js)
     cr = '<span aria-hidden="true">›</span>'.join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in crumbs)
     ldj = json.dumps(ld, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
     return f'''<!DOCTYPE html>
@@ -121,7 +122,7 @@ def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{ICON}">
-<link rel="stylesheet" href="thema/thema.css">
+<link rel="stylesheet" href="thema/thema.css">{'\n<link rel="stylesheet" href="quiz/quiz.css">' if qz else ""}
 <script src="discord-config.js"></script><script src="discord.js" data-part="thema"></script><script src="suche.js"></script><script src="gateway-color.js"></script><script src="gwlook.js" data-part="gen"></script>
 <script type="application/ld+json">{ldj}</script>
 </head>
@@ -140,7 +141,7 @@ def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
 {body}
 </main>
 <footer><div class="w"><a href="gateway/#pool">Themenpool</a><a href="thema/">Alle Themen nach Lernfeld</a><a href="gateway/#impressum">Impressum</a><a href="gateway/#datenschutz">Datenschutz</a></div></footer>
-<script src="thema/thema.js"></script>
+<script src="thema/thema.js"></script>{'\n<script src="quiz/quiz.js"></script>' if qz else ""}
 <script src="lesson-themes.js"></script>
 <script src="lesson-timer.js"></script>
 </body>
@@ -160,7 +161,7 @@ def topic(t, prev, nxt):
     if tm:
         b += '<section><h2 class="sec">Wichtige Fachbegriffe</h2><dl class="voc">'+"".join(f'<div><dt lang="en">{e(a)}</dt><dd>{e(d)}</dd></div>' for a, d in tm)+'</dl></section>\n'
     if qs:
-        b += f'<section><h2 class="sec">Teste dein Wissen</h2><p class="hint">{len(qs)} von {len(questions(t))} Fragen zu diesem Thema. Überlege zuerst und öffne dann die Lösung. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><ol class="qs">'
+        b += f'<section><h2 class="sec">Teste dein Wissen</h2><p class="hint">{len(qs)} von {len(questions(t))} Fragen zu diesem Thema. Wähle eine Antwort und sammle Punkte: 10 je richtige Antwort, ab der dritten richtigen in Folge 5 Punkte Serienbonus. Eigene Übungsfragen, keine offiziellen IHK-Prüfungsfragen.</p><ol class="qs">'
         for q in qs:
             b += f'<li><p class="q" lang="en">{cq(e(q["q"]))}</p><ul class="op" lang="en">'+"".join(f'<li><b>{"ABCDEF"[i]}</b> {e(o)}</li>' for i, o in enumerate(q["o"]))+f'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>{"ABCDEF"[q["a"]]}</b> {e(q["o"][q["a"]])}'+(f'<br><span>{e(q["e"])}</span>' if q.get("e") else "")+'</p></details></li>'
         b += '</ol></section>\n'
@@ -207,7 +208,7 @@ b = '<section><h2 class="sec">Alle Übungen</h2><ul class="lfl">'+"".join(f'<li>
 PAGES["uebungen/index.html"] = toolpage("uebungen/", "IT-Englisch üben: kostenlose Übungen für Fachinformatiker/innen | IT English", "Kostenlose Übungen für IT-Englisch: Hörverstehen, Dialoge, Vokabeln, Grammatik, E-Mails, Kommandozeile und Prüfungstraining für Fachinformatiker/innen.", "gateway", f"ÜBUNGEN · {len(TP)} Übungen", "IT-Englisch üben", "Hören, sprechen, schreiben und für die Prüfung trainieren", [HOME], b, {"@context":"https://schema.org",**crumbs_ld([HOME,("Übungen","uebungen/")])})
 
 # ---------- lernziele/fragen/: Fragen zu einer Lernziel-Karte (Inhalt lädt lernziele/fragen/fragen.js, Fragen aus tools/fragen/*.txt und gateway/q-*.json) ----------
-PAGES["lernziele/fragen/index.html"] = toolpage("lernziele/fragen/", "Fragen zu deinem Lernziel | IT English Learning Gateway", "Übungsfragen mit Lösungen zu den Lernzielen für IT-Englisch.", "lernziele", "FRAGEN · Lernziele", "Fragen zum Lernziel", "Überlege zuerst, öffne dann die Lösung und schätze dich danach auf der Karte ein", [("Lernziele","lernziele/")], '<div id="fr" aria-live="polite"><p>Die Fragen werden geladen …</p></div><noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>', {"@context":"https://schema.org",**crumbs_ld([("Lernziele","lernziele/"),("Fragen","lernziele/fragen/")])}).replace('<meta property="og:type"','<meta name="robots" content="noindex,follow">\n<meta property="og:type"',1).replace('<script src="lesson-themes.js">','<script src="lernziele/fragen/fragen.js"></script>\n<script src="lesson-themes.js">',1)
+PAGES["lernziele/fragen/index.html"] = toolpage("lernziele/fragen/", "Fragen zu deinem Lernziel | IT English Learning Gateway", "Übungsfragen mit Lösungen zu den Lernzielen für IT-Englisch.", "lernziele", "FRAGEN · Lernziele", "Fragen zum Lernziel", "Beantworte die Fragen, sammle Punkte und schätze dich danach auf der Karte ein", [("Lernziele","lernziele/")], '<div id="fr" aria-live="polite"><p>Die Fragen werden geladen …</p></div><noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>', {"@context":"https://schema.org",**crumbs_ld([("Lernziele","lernziele/"),("Fragen","lernziele/fragen/")])}).replace('<meta property="og:type"','<meta name="robots" content="noindex,follow">\n<meta property="og:type"',1).replace('<link rel="stylesheet" href="thema/thema.css">','<link rel="stylesheet" href="thema/thema.css">\n<link rel="stylesheet" href="quiz/quiz.css">',1).replace('<script src="lesson-themes.js">','<script src="quiz/quiz.js"></script>\n<script src="lernziele/fragen/fragen.js"></script>\n<script src="lesson-themes.js">',1)
 
 # ---------- quiz/: Multiple-Choice-Quiz zu jedem Thema selbst erstellen (quiz/quiz.js, Fragen aus gateway/q-*.json, research-quiz.json, grammar-ws.json, spot-quiz.json, history-quiz.json) ----------
 QB = '<section id="qgSetup" class="qg-setup"><h2 class="sec">Quiz erstellen</h2><p class="hint">Wähle Rubrik und Thema: Das Quiz ist sofort fertig. Für jede richtige Antwort gibt es 10 Punkte, ab der dritten richtigen Antwort in Folge 5 Punkte Serienbonus. Kostenlos und ohne Anmeldung.</p><div id="qgForm"><p class="hint">Die Themen werden geladen …</p></div><button type="button" class="btn" id="qgMore">Anderes Quiz erstellen</button></section>\n<div id="qgOut"></div>\n<section id="qgMine"></section>\n<noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>\n'
