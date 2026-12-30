@@ -12,7 +12,7 @@
    Gespeichert wird in qsSet1 (Einstellungen) und qsRec1 (Bestenlisten je Show); beide stehen in progress.js (Werkzeug "qs"). */
 (function(){
 "use strict";
-var FILES={ladder:["qs-ladder.js"]};
+var FILES={ladder:["qs-ladder.js"],tycoon:["qs-tycoon.js"],gipfel:["qs-climb.js","qs-tycoon.js"]};   /* IT-Tycoon und Gipfelsturm: allein oder live mit Spielcode */
 [["qs-risk.js","cash root bet vault swap backup"],["qs-buzz.js","ping sprint overclock packet timeout reboot"],["qs-team.js","redblue hex tug oneall relay chain penalty"],
  ["qs-rank.js","top5 rank hilo closest timeline price"],["qs-words.js","spin letters atoz acronym colloc falsefriend spelling"],["qs-guess.js","forbidden whoami pixel twenty emoji sound"],
  ["qs-bluff.js","bluff twotruths phish fact code"],["qs-solve.js","helpdesk escape odd connect pitch final"]].forEach(function(g){g[1].split(" ").forEach(function(id){FILES[id]=["qs-data.js","qs-kit.js",g[0]];});});

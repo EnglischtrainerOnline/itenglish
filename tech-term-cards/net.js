@@ -42,7 +42,7 @@ async function seal(key,kind,cid,o){const iv=crypto.getRandomValues(new Uint8Arr
 async function unseal(key,b){try{return JSON.parse(dec.decode(await S.decrypt({name:'AES-GCM',iv:b.slice(9,21)},key,b.slice(21))))}catch(e){return null}}
 const once=()=>{const s=new Set();return i=>{if(!i||s.has(i))return false;s.add(i);if(s.size>400)s.delete(s.values().next().value);return true}};
 /* ---- direct way (PeerJS), loaded only when needed ---- */
-let lib;const peerLib=()=>lib=lib||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=()=>ok(root.Peer||root.peerjs.Peer);s.onerror=()=>{lib=null;no()};document.head.append(s)});
+let lib;const peerLib=()=>lib=lib||new Promise((ok,no)=>{const s=document.createElement('script');s.src=(root.TC_BASE||'')+'peerjs.min.js';s.onload=()=>ok(root.Peer||root.peerjs.Peer);s.onerror=()=>{lib=null;no()};document.head.append(s)});
 const peer=async id=>{const P=await peerLib();return new P(id,{debug:0,...(TEST.peer||{})})};
 const u8=d=>d instanceof Uint8Array?d:new Uint8Array(d);
 /* ---- ticker in a worker: browsers slow down timers of background tabs, and the table's owner often has the video call in front ---- */

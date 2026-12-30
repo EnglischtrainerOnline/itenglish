@@ -33,6 +33,8 @@ var QSHELVES=[
 /* Die Spielshows 2 bis 50 (h:"#qs-…") liegen in qs-risk.js bis qs-solve.js, siehe quizshows.js */
 var GAMES=[
   {s:"show",q:"q-team",t:"IT-Jeopardy",h:"#jeopardy",d:"Quizshow für 2 bis 6 Teams, mit oder ohne Trainer",c:["#2A56E8","#101F70"],a:"jeopardy"},
+  {q:"q-team",t:"Gipfelsturm",h:"#qs-gipfel",d:"Antworten geben Energie zum Klettern: 12 Welten, allein oder live mit Spielcode",c:["#5FD4E4","#123A5C"],a:"s_gipfel"},
+  {q:"q-risk",t:"IT-Tycoon",h:"#qs-tycoon",d:"Verdienen, im Shop aufrüsten, gewinnen: allein oder live mit Spielcode",c:["#F5B84B","#5A3A08"],a:"s_tycoon"},
   {q:"q-risk",t:"Serverleiter",h:"#qs-ladder",d:"15 Fragen, drei Joker: Wie hoch kletterst du?",c:["#2FA36B","#0C3D2A"],a:"ladder"},
   {q:"q-risk",t:"Sichern oder Absturz",h:"#qs-cash",d:"Verdoppeln oder sichern, bevor der Kurs abstürzt",c:["#FF8A5B","#6B2412"],a:"s_cash"},
   {q:"q-risk",t:"Root-Zugriff",h:"#qs-root",d:"Fünf Stufen bis zum Root, jeder Fehler wirft zurück",c:["#2FA36B","#0A3322"],a:"s_root"},
@@ -114,6 +116,8 @@ var ART={
     for(i=0;i<5;i++){var y=154-i*29,top=i===4,on=i<3;s+=R(78,y,84,23,top?"#FFD45C":on?"#EFFBF5":"#1C3A2E",4)+C(89,y+11.5,4,top?"#7A4A08":on?"#1F9D6B":"#3F6B59")+T(128,y+17,14,w[i],top||on?"#0A4631":"#7FB59E");}
     return s+L("M40 176V60M32 72l8-12l8 12","#FFD45C",6)+P("M200 30l5 11l12 1l-9 8l3 12l-11-6l-11 6l3-12l-9-8l12-1z","#FFD45C");
   },
+  s_gipfel:function(){return P("M0 180L60 96l34 40l40-86l46 70l28-34l32 94z","#0E2C47")+P("M134 50l14 30l-12-6l-10 10l-8-14z","#FFF")+R(40,150,56,12,"#EFFBFF",4)+R(96,118,50,12,"#EFFBFF",4)+R(150,88,54,12,"#EFFBFF",4)+R(160,58,24,26,"#FFD45C",8)+R(165,65,14,8,"#0B1620",3)+L("M198 88V52","#FFF",3)+P("M198 52l20 8l-20 8z","#3DDC97")+T(46,52,24,"⚡","#FFD45C");},
+  s_tycoon:function(){var s="",i;for(i=0;i<4;i++)s+=R(30+i*30,150-i*24,22,24+i*24,i<3?"#FFE9B8":"#FFF",4);return s+C(176,84,44,"#FFD45C")+C(176,84,33,"none",' stroke="#7A4A08" stroke-width="4"')+T(176,97,36,"Cr","#7A4A08")+L("M26 60l38 30l30-22l40 34","#FFF",6);},
   /* Spielshows 2 bis 50 */
   s_cash:function(){return L("M24 168C90 160 130 140 168 62","#FFE28A",10)+L("M24 176H216","#FFF",4,' opacity=".5"')+'<g transform="rotate(28 176 48)">'+P("M176 10c16 14 18 40 12 58h-24c-6-18-4-44 12-58z","#FFF")+C(176,40,7,"#3C86C9")+P("M164 58l-12 18l14-4zM188 58l12 18l-14-4z","#D8503F")+P("M170 70h12l-6 22z","#FFD45C")+'</g>'+T(62,60,30,"x2","#FFF");},
   s_root:function(){var s="",i;for(i=0;i<5;i++){var o=i<3;s+=R(18+i*42,150-i*27,36,30+i*27,o?"#5CF29A":"#0A2A1C",6)+C(36+i*42,166,5,o?"#0A3322":"#2F6B4E");}return s+L("M184 38v-12a14 14 0 0 1 28 0v12","#FFD45C",7,' transform="translate(6 -4)"')+T(72,44,26,"root #","#5CF29A");},
