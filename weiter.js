@@ -10,7 +10,7 @@
 "use strict";
 if(window.GWWeiter) return;
 var D=document, calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-var SEL=["#vqNext","#sqNext","#rqNext","#hqNext","#pqNext","#lqNext","#tnNext","#fhNext","#lwN","#gN","#gxNext","#slNext",".qs-btn[data-next]",
+var SEL=["#qgNext","#vqNext","#sqNext","#rqNext","#hqNext","#pqNext","#lqNext","#tnNext","#fhNext","#lwN","#gN","#gxNext","#slNext",".qs-btn[data-next]",
   /* seit 30.12.2026 überall, wo Punkte gesammelt werden: Satzbau, Hörtrainer, Praxislabor, Schreibtrainer (Übungen), Prüfungstrainer (Training), IT-Karten, IT-Duell */
   '.snc-go[data-a="next"]','.nk-b[data-a="next"]','.nk-b[data-a="exnext"]','.px-go[data-act="tnext"]'];
 /* 30.12.2026, Kips Wunsch: in der Spielhalle kein Buzzer. IT-Karten ('button.go[data-do="again"]') und IT-Duell ('#fOv button[data-a="on"]') sind deshalb wieder normale Knöpfe. */

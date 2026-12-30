@@ -52,6 +52,7 @@ var APPS={
     {id:"tm",name:"Terminal",keys:[["tmProg1","max"],["tmSet1","set"]]},
     {id:"ht",name:"Mikrolernen (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
     {id:"bl",name:"Blog (Übungen zu den Beiträgen)",keys:[["blogProg1","max"]]},
+    {id:"qg",name:"Quiz (selbst erstellt)",keys:[["qgProg1","max"],["qgSet1","set"]]},
     {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]}
   ]}
 };
