@@ -62,28 +62,13 @@ body::before {
   content: "";
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 55% 50% at 78% 38%, rgba(0,178,202,.20), transparent 70%),
-    radial-gradient(circle, rgba(0,178,202,.17) 1px, transparent 1.4px) 0 0 / 30px 30px;
+    radial-gradient(ellipse 55% 50% at 78% 38%, rgba(0,178,202,.20), transparent 70%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
   pointer-events: none;
 }
-/* Punkte im Hintergrund: eine zweite, etwas größere Punktlage blendet sehr langsam ein und aus */
+/* Punktmuster entfernt (30.12.2026): Der Hintergrund ist das Mainboard-Layout aus gwlook.js (.gwl-wp). */
 body { isolation: isolate; }
-body::after {
-  content: "";
-  position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(circle, rgba(0,190,215,.35) 1.3px, transparent 1.9px) 0 0 / 30px 30px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
-  pointer-events: none;
-  opacity: .3;
-}
-@media (prefers-reduced-motion: no-preference) {
-  body::after { animation: dotpulse 6s ease-in-out infinite alternate; }
-}
-@keyframes dotpulse { from { opacity: 0; } to { opacity: 1; } }
-@media print { body::after { display: none; } }
 .page {
   position: relative;
   max-width: 1120px;
