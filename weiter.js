@@ -4,13 +4,17 @@
    Eine Datei für alle Teile, geladen von suche.js. Alle Klassen beginnen mit "wt-".
    - Knöpfe im Seitentext: Auswahl in SEL eintragen (Quizshows: am Text erkannt, siehe TXT) (oder GWWeiter.add("…")), der Rest geht von selbst. Der Knopf selbst bleibt, wie er ist (id, Klick, Text).
    - Spiele ohne Knopf (Spielhalle): GWWeiter.gate(host,{go,label,sound}) legt den Buzzer unten in die Spielfläche; Enter drückt ihn. Anschluss: tech-arcade/buzzer.js.
-   - Kein Buzzer bei „Ergebnis …“ (letzte Frage) und nie in Prüfungen und Tests. Mit „Bewegung reduzieren“ gibt es keine Walzen und kein Warten.
+   - Keine Walzen bei „Ergebnis …“ und „Runde beenden“ (letzte Frage). Nicht in Prüfungssimulationen (Prüfungstrainer: Prüfung, Test-Generator: Prüfungsmodus, Einstufungstest). Mit „Bewegung reduzieren“ gibt es keine Walzen und kein Warten.
    - Ton nur, wenn das Spiel seinen Ton eingeschaltet hat. Speicher: gwWeiter1 {j: Jackpots}. */
 (function(){
 "use strict";
 if(window.GWWeiter) return;
 var D=document, calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
-var SEL=["#vqNext","#sqNext","#rqNext","#hqNext","#pqNext","#lqNext","#tnNext","#fhNext","#lwN","#gN","#gxNext","#slNext",".qs-btn[data-next]"];
+var SEL=["#vqNext","#sqNext","#rqNext","#hqNext","#pqNext","#lqNext","#tnNext","#fhNext","#lwN","#gN","#gxNext","#slNext",".qs-btn[data-next]",
+  /* seit 30.12.2026 überall, wo Punkte gesammelt werden: Satzbau, Hörtrainer, Praxislabor, Schreibtrainer (Übungen), Prüfungstrainer (Training), IT-Karten, IT-Duell */
+  '.snc-go[data-a="next"]','.nk-b[data-a="next"]','.nk-b[data-a="exnext"]','.px-go[data-act="tnext"]','button.go[data-do="again"]','#fOv button[data-a="on"]'];
+/* Knöpfe mit Bedingung: [Auswahl, Prüfung]. Test-Generator online nur im Lernmodus (Rückmeldung nach jeder Frage), nicht im Prüfungsmodus. */
+var FN=[['.vt-act button.gw[data-act="next"]',function(b){ var p=b.closest(".vt-act"), f=p&&p.previousElementSibling; while(f&&!(f.classList&&f.classList.contains("vt-fb"))) f=f.previousElementSibling; return !!f&&!/^Antwort gespeichert/.test((f.textContent||"").trim()); }]];
 /* Knöpfe, die nur am Text zu erkennen sind (Quizshows): [Auswahl, Text]. „Weiter spielen“, „Weiter riskieren“ und Ähnliches sind Entscheidungen und bleiben normale Knöpfe. */
 var TXT=[["#qsApp button.qs-btn",/^(Weiter|Nächste (Frage|Runde|Aufgabe)|Nächste[rs] [A-ZÄÖÜ][A-Za-zäöüß-]*)( →)?$/]];
 var SYM=["\uD83D\uDCBE","\uD83D\uDD12","\u26A1","\u2601\uFE0F","\uD83D\uDC1E","\uD83D\uDDA5\uFE0F"];
@@ -51,7 +55,7 @@ function tone(f,d,type,v,at){ try{ AC=AC||new (window.AudioContext||window.webki
 function loud(b){ try{ if(b._wtSnd) return !!b._wtSnd(); if(W.sound) return !!W.sound(b); var s=D.querySelector('[data-act="sound"][aria-pressed="true"]'); return !!(s&&s.offsetParent); }catch(e){ return false; } }
 
 /* ---------- Knopf ---------- */
-function last(b){ return /Ergebnis/i.test(b.textContent||""); }
+function last(b){ return /Ergebnis|Runde beenden/i.test(b.textContent||""); }
 function dress(b){
   if(!b||b.tagName!=="BUTTON"||b.querySelector(".wt-d")) return b;
   var l=D.createElement("span"); l.className="wt-l"; while(b.firstChild) l.appendChild(b.firstChild);
@@ -62,6 +66,7 @@ function dress(b){
   return b;
 }
 function scan(){ var l; try{ l=D.querySelectorAll(SEL.join(",")); }catch(e){ return; } for(var i=0;i<l.length;i++) dress(l[i]);
+  FN.forEach(function(t){ var m=D.querySelectorAll(t[0]); for(var k=0;k<m.length;k++) if(!m[k].querySelector(".wt-d")){ try{ if(t[1](m[k])) dress(m[k]); }catch(e){} } });
   TXT.forEach(function(t){ var m=D.querySelectorAll(t[0]); for(var k=0;k<m.length;k++) if(!m[k].querySelector(".wt-d")&&t[1].test((m[k].textContent||"").trim())) dress(m[k]); }); }
 var due=0;
 function later(){ if(due) return; due=1; (window.requestAnimationFrame||setTimeout)(function(){ due=0; scan(); }); }
