@@ -1584,3 +1584,974 @@ transaction error logging|Recording errors of transactions.
 database backup recovery|Bringing a database back from a backup.
 database transaction logging|The database writing every change to a log first, for recovery.
 transaction commit durability|Committed changes being safely on disk.
+HTTP protocol fundamentals|The basics of the Hypertext Transfer Protocol, by which clients send requests and servers answer.
+HTTP request message|The message a client sends: start line, headers and an optional body.
+HTTP response message|The message a server sends back: status line, headers and an optional body.
+HTTP message structure|The build of an HTTP message: first line, headers, empty line, body.
+request start-line format|The first line of a request: method, target and version, such as GET /index.html HTTP/1.1.
+response status-line format|The first line of an answer: version, status code and text, such as HTTP/1.1 200 OK.
+HTTP method semantics|The agreed meaning of each HTTP method.
+GET request method|The method that reads a resource without changing anything.
+POST request method|The method that sends data to be processed, usually to create something.
+PUT request method|The method that replaces a resource completely.
+PATCH request method|The method that changes part of a resource.
+DELETE request method|The method that deletes a resource.
+HEAD request method|The method that fetches only the headers.
+OPTIONS request method|The method that asks which methods a resource allows.
+HTTP request URL|The address a request goes to.
+URI resource identifiers|Strings that name a resource; a URL is a URI that also says where it is.
+Host request header|The header that names the server the request is meant for.
+Accept request header|The header in which the client names the formats it understands.
+Referer request header|The header with the address of the page the request came from.
+Origin request header|The header with scheme, host and port of the calling page, used for CORS.
+ETag response header|The header with a version mark of the resource.
+Location response header|The header with the address of a new resource or a redirect target.
+Set-Cookie header|The response header with which a server stores a cookie in the browser.
+Cookie request header|The header with which the browser sends its cookies back.
+Content-Length header|The header with the size of the body in bytes.
+Content-Encoding header|The header that names the compression of the body, such as gzip.
+Accept-Encoding header|The header in which the client names the compressions it understands.
+HTTP request body|The data part of a request.
+HTTP response body|The data part of an answer.
+HTML response content|An answer whose body is an HTML page.
+XML response content|An answer whose body is XML.
+multipart/form-data encoding|The form encoding that sends each field as its own part, needed for file uploads.
+URL encoded forms|Form data sent as name=value pairs joined by &, the default encoding.
+MIME media types|Names for kinds of content, such as text/html or application/json.
+UTF-8 character encoding|The usual encoding of text on the web.
+informational status responses|The 1xx answers.
+successful HTTP responses|The 2xx answers.
+redirection status responses|The 3xx answers.
+200 OK response|The answer that the request worked.
+201 Created response|The answer that a new resource was created.
+301 Moved Permanently|The answer that the resource has a new address for good.
+302 Found redirect|The answer that the resource is at another address for now.
+304 Not Modified|The answer that the cached copy is still current.
+401 Unauthorized response|The answer that a valid login is missing.
+403 Forbidden response|The answer that the user is known but not allowed.
+409 Conflict response|The answer that the request clashes with the present state.
+422 Unprocessable Content|The answer that the request is well formed but its content is not valid.
+502 Bad Gateway|The answer of a gateway that got an invalid answer from the server behind it.
+504 Gateway Timeout|The answer of a gateway that got no answer in time from the server behind it.
+HTTP request timeouts|The times after which a request is given up.
+HTTP retry strategies|Plans for sending a failed request again.
+idempotent HTTP methods|Methods that have the same effect whether sent once or several times: GET, PUT, DELETE, HEAD.
+HTTP connection reuse|Using one connection for several requests.
+persistent HTTP connections|Connections that stay open after a request.
+HTTP/1.1 protocol|The HTTP version of 1997 with text messages and persistent connections.
+HTTP/3 protocol|The HTTP version that runs over QUIC and UDP.
+TLS HTTPS encryption|The TLS encryption that turns HTTP into HTTPS.
+JavaScript async requests|Requests sent from JavaScript in the background.
+CORS request handling|The browser and server dealing with requests to another origin.
+preflight OPTIONS requests|OPTIONS requests the browser sends first to ask whether a cross-origin request is allowed.
+HTTP caching rules|The rules on when an answer may be stored and reused.
+conditional HTTP requests|Requests carried out only if a condition such as If-None-Match holds.
+HTTP debugging tools|Tools for looking at HTTP traffic.
+curl HTTP requests|Requests sent with the command-line tool curl.
+Postman API requests|Requests sent with the tool Postman.
+HTTP redirect handling|Following answers that point to another address.
+request header parsing|Reading the headers of a request.
+response content decoding|Unpacking and decoding the body of an answer.
+HTTP message framing|Marking where a message ends, by Content-Length or chunked transfer.
+HTTP keepalive configuration|The settings for how long connections stay open.
+REST architectural style|An architecture style for web interfaces built on resources, HTTP methods and statelessness.
+representational state transfer|The full name of REST, described by Roy Fielding in 2000.
+resource-oriented architecture|An architecture built around resources with their own addresses.
+REST resource modeling|Deciding which things an API offers as resources.
+resource identification|Giving every resource its own address.
+resource URI design|Planning the addresses of resources.
+endpoint naming conventions|Rules for naming endpoints, such as plural nouns.
+API endpoint paths|The paths of the addresses of an API.
+URL path parameters|Changeable parts of the path, such as the id in /users/{id}.
+query string parameters|The name=value pairs after the question mark.
+resource collection endpoints|Addresses that stand for a whole list, such as /users.
+individual resource endpoints|Addresses that stand for one item, such as /users/42.
+nested resource endpoints|Addresses of resources under another, such as /users/42/orders.
+HTTP GET method|The method for reading.
+HTTP POST method|The method for creating or processing.
+HTTP PUT method|The method for replacing.
+HTTP PATCH method|The method for changing in part.
+HTTP DELETE method|The method for deleting.
+HTTP HEAD method|The method for fetching only headers.
+HTTP OPTIONS method|The method for asking what is allowed.
+CRUD endpoint mapping|Matching create, read, update and delete with endpoints and methods.
+create resource requests|Requests that create a resource.
+retrieve resource requests|Requests that read a resource.
+update resource requests|Requests that change a resource.
+delete resource requests|Requests that delete a resource.
+partial resource updates|Changes to some fields of a resource, with PATCH.
+full resource replacement|Replacing a whole resource, with PUT.
+stateless API communication|Every request carrying all the server needs, with no session kept on the server.
+client-server separation|The REST rule that client and server develop independently.
+uniform interface constraint|The REST rule that all resources are used in the same way.
+cacheable API responses|Answers marked so that they may be cached.
+layered system constraint|The REST rule that a client need not know whether it talks to the server or to something in between.
+hypermedia API links|Links in an answer that tell the client what it can do next.
+HATEOAS principles|The REST idea that answers carry the links to the possible next actions.
+JSON resource representations|Resources shown as JSON.
+XML API representations|Resources shown as XML.
+content negotiation headers|The headers Accept and Content-Type, by which client and server agree on a format.
+202 Accepted response|The answer that the request was taken but is not finished yet.
+500 Server Error|The answer of an unexpected error in the server.
+API request validation|Checking the requests an API gets.
+request payload schemas|Descriptions of the data a request must carry.
+response payload schemas|Descriptions of the data an answer carries.
+API error response format|The agreed form of error answers.
+problem details JSON|The standard JSON form for error answers, with type, title, status and detail (RFC 9457).
+filtering API results|Narrowing results with query parameters.
+sorting API results|Ordering results with a query parameter.
+search endpoint design|Planning an endpoint for searching.
+API versioning strategies|Plans for offering several versions of an API.
+URI based versioning|Putting the version into the path, such as /v1/.
+header based versioning|Passing the version in a header.
+backward API compatibility|A new API version still working with old clients.
+API deprecation notices|Notices that part of an API will be removed.
+API endpoint documentation|The description of the endpoints.
+API authentication methods|The ways of proving identity to an API.
+Bearer token authentication|Sending a token in the header Authorization: Bearer.
+rate limiting policies|Rules on how many requests are allowed per time.
+throttling API requests|Slowing or refusing requests above a limit.
+CORS API configuration|Setting which origins may call an API from the browser.
+HTTPS API transport|Carrying API traffic over HTTPS.
+API gateway routing|A gateway passing requests to the right service.
+API monitoring metrics|The numbers watched for an API, such as error rate and delay.
+request correlation identifiers|IDs that follow one request through all services.
+distributed tracing headers|Headers such as traceparent that carry the trace ID from service to service.
+integration API testing|Testing an API together with what it depends on.
+Postman API collections|Saved groups of requests in Postman.
+curl endpoint testing|Testing endpoints with curl.
+REST client libraries|Libraries for calling REST interfaces.
+API response caching|Storing API answers for reuse.
+conditional update requests|Updates carried out only if the resource is unchanged, with If-Match.
+retry backoff policies|Rules for waiting longer before each new try.
+API design consistency|An API following the same rules everywhere.
+REST maturity model|Richardson's model of four levels, from plain HTTP calls up to hypermedia.
+JSON fundamentals|The basics of the text format JSON.
+JavaScript Object Notation|The full name of JSON, a light text format for data.
+JSON syntax rules|The writing rules of JSON, such as double quotation marks and no trailing commas.
+JSON data types|The six types of JSON: string, number, boolean, null, object and array.
+JSON strings|Text values in double quotation marks.
+JSON numbers|Numbers, written without quotation marks.
+JSON booleans|The values true and false.
+nested JSON arrays|Lists inside lists in JSON.
+JSON string escaping|Writing special characters in strings with a backslash.
+Unicode JSON text|JSON text holding any Unicode character.
+UTF-8 JSON encoding|JSON stored and sent in UTF-8.
+JSON deserialization|Turning JSON text into objects.
+JSON.stringify() method|The JavaScript method that turns a value into JSON text.
+JSON.parse() method|The JavaScript method that turns JSON text into a value.
+JSON validation|Checking that JSON is well formed and fits its schema.
+required JSON properties|Properties a JSON object must have.
+optional JSON properties|Properties a JSON object may leave out.
+JSON field constraints|Limits on the values of fields.
+JSON enum values|The fixed values a field may take.
+JSON array constraints|Limits on lists, such as smallest and largest number of entries.
+JSON number ranges|The allowed smallest and largest numbers.
+JSON string patterns|Regular expressions that strings must match.
+JSON null handling|Dealing with the value null and with missing fields.
+JSON date formats|The ways dates are written in JSON, usually as ISO 8601 strings.
+JSON timestamps|Points in time in JSON, such as "2026-12-30T10:15:00Z".
+JSON property naming conventions|Rules for naming properties.
+camelCase properties|Names written like firstName.
+snake_case properties|Names written like first_name.
+JSON request bodies|JSON data in the body of a request.
+JSON response bodies|JSON data in the body of an answer.
+application/json media type|The media type of JSON.
+HTTP content negotiation|Client and server agreeing on the format through headers.
+REST API documentation|The documentation of a REST interface.
+API documentation purpose|What an API documentation is for.
+API documentation audience|Who an API documentation is written for.
+API reference guides|Lookup guides to an API.
+resource endpoint descriptions|Descriptions of the endpoints of resources.
+HTTP method descriptions|Descriptions of what each method does on an endpoint.
+GET endpoint examples|Sample requests that read.
+POST endpoint examples|Sample requests that create.
+PUT endpoint examples|Sample requests that replace.
+PATCH endpoint examples|Sample requests that change in part.
+DELETE endpoint examples|Sample requests that delete.
+request header documentation|The description of the request headers.
+request body examples|Sample request bodies.
+response body examples|Sample response bodies.
+HTTP status documentation|The description of the status codes an endpoint returns.
+success response examples|Sample answers for success.
+error response examples|Sample answers for errors.
+API authentication documentation|The description of how to log in to an API.
+Bearer token examples|Samples of sending a bearer token.
+API key documentation|The description of how API keys are used.
+OAuth scope descriptions|Descriptions of what each OAuth scope allows.
+pagination documentation|The description of paging.
+filtering query documentation|The description of the filter parameters.
+sorting query documentation|The description of the sorting parameters.
+API versioning documentation|The description of the versions.
+OpenAPI paths|The part of an OpenAPI file that lists the endpoints.
+OpenAPI operations|The methods described for each path in an OpenAPI file.
+OpenAPI components|The part of an OpenAPI file with reusable definitions.
+OpenAPI schemas|The data descriptions in an OpenAPI file.
+OpenAPI parameters|The descriptions of path, query and header parameters in an OpenAPI file.
+OpenAPI requestBody|The description of the request body in an OpenAPI file.
+OpenAPI responses|The descriptions of the possible answers in an OpenAPI file.
+Swagger Editor|A browser editor for writing OpenAPI files with a live preview.
+curl request examples|Sample requests written as curl commands.
+code sample generation|Creating code samples automatically from an API description.
+SDK usage examples|Samples of using a software development kit.
+mock API servers|Servers that give canned answers from an API description.
+API usage tutorials|Step-by-step lessons on using an API.
+API documentation review checklist|A list of points for checking an API documentation.
+interactive API documentation|Documentation in which requests can be tried out.
+secure coding principles|The ground rules of writing code that is hard to attack.
+untrusted user input|Data from outside that must be checked before it is used.
+trust boundary identification|Finding the lines at which data passes from an untrusted to a trusted area.
+allowlist validation|Accepting only what is on a list of allowed values or forms.
+denylist limitations|The weakness of only blocking known bad input: new variants slip through.
+input type checking|Checking that input has the expected type.
+data format validation|Checking that data has the expected form.
+string length limits|Upper and lower limits for the length of text.
+numeric range checks|Checks that a number lies within its limits.
+date range checks|Checks that a date lies within its limits.
+URL format validation|Checking that a text is a valid web address.
+file type validation|Checking the kind of an uploaded file.
+file size validation|Checking the size of an uploaded file.
+upload content inspection|Looking into an uploaded file to see what it really is.
+MIME type validation|Checking the stated media type of a file.
+file extension spoofing|Giving a file a harmless-looking ending to hide what it is.
+filename sanitization|Cleaning a file name of dangerous characters.
+path traversal prevention|Keeping input such as ../ from reaching files outside the allowed folder.
+canonical path validation|Resolving a path fully and then checking that it lies in the allowed folder.
+input normalization|Bringing input into one standard form before checking it.
+Unicode normalization|Bringing Unicode text into one standard form, such as NFC.
+character encoding safety|Handling character encodings so that no check can be slipped past.
+contextual output escaping|Escaping data differently for HTML, attributes, JavaScript and URLs.
+HTML output encoding|Turning characters such as < and & into entities before output.
+JavaScript string escaping|Escaping data that is put into a JavaScript string.
+URL encoding|Writing special characters in a URL as percent codes, such as %20 for a space.
+SQL parameter binding|Passing values to a query separately from the SQL text.
+prepared SQL statements|Queries with placeholders that the database compiles first and fills with values later.
+DOM-based XSS|Cross-site scripting that arises in the browser when a script puts untrusted data into the page.
+reflected XSS|Cross-site scripting in which input from the request comes straight back in the answer.
+stored XSS|Cross-site scripting in which harmful input is saved on the server and shown to other users.
+HTML sanitization|Removing dangerous tags and attributes from HTML.
+safe DOM insertion|Putting text into the page so that it cannot become code.
+CSP directives|The rules of a Content Security Policy, such as script-src.
+SameSite cookie settings|The cookie setting that limits sending along with requests from other sites.
+session management security|Protecting sessions, for example with random IDs and expiry.
+session fixation prevention|Giving a new session ID at login so that a planted one is useless.
+authentication input handling|Dealing safely with login input.
+authorization checks|Checks on the server of whether a user may do an action.
+object-level authorization|Checking for every single object whether this user may access it.
+insecure direct references|Reaching objects by an ID in the request without a rights check.
+IDOR prevention|Preventing insecure direct object references by checking ownership on the server.
+security error handling|Handling errors so that they reveal nothing and fail safely.
+safe error messages|Error messages that give no inner details away.
+exception information disclosure|Error details giving attackers information.
+stack trace exposure|A stack trace being shown to users.
+logging sensitive data|Writing secrets or personal data into logs, which must be avoided.
+password salt generation methods|Ways of creating a random value per password before hashing.
+cryptographic library usage|Using tested crypto libraries instead of own inventions.
+TLS transport encryption|Encrypting data on the way with TLS.
+HTTP security headers|Response headers that harden the browser, such as CSP and HSTS.
+cookie Secure attribute|The cookie attribute that allows sending only over HTTPS.
+cookie HttpOnly attribute|The cookie attribute that hides the cookie from JavaScript.
+CORS configuration security|Setting CORS so that only trusted origins get access.
+XXE prevention|Switching off external entities in XML parsers.
+deserialization security|Reading serialized data safely.
+unsafe deserialization|Turning untrusted data into objects, which can run an attacker's code.
+command injection prevention|Keeping input from becoming part of a system command.
+shell argument validation|Checking values before they are passed to a command line.
+third-party package security|The security of libraries from others.
+secure configuration defaults|Default settings that are safe.
+fail-closed behavior|Refusing access when a check fails or is unavailable.
+defense-in-depth security|Several layers of protection, so that one failing is not enough.
+OWASP Top Ten|OWASP's list of the ten most critical security risks of web applications.
+OWASP ASVS|OWASP's Application Security Verification Standard, a catalog of security requirements.
+security code reviews|Reading code for security faults.
+fuzz testing inputs|Feeding a program masses of random or malformed input to find faults.
+negative security tests|Tests that check forbidden actions are refused.
+security regression tests|Tests that keep fixed holes from coming back.
+secure development lifecycle|A development process with security steps in every phase.
+secure coding guidelines|Written rules for safe code.
+application injection vulnerabilities|Weak points in which input is run as part of a command or query.
+untrusted input handling|Dealing with input from outside.
+SQL query construction|Putting an SQL query together.
+unsafe SQL concatenation|Building a query by joining strings with user input.
+dynamic SQL risks|The dangers of SQL put together at run time.
+bound query parameters|Values tied to placeholders of a query.
+parameter binding syntax|The way placeholders are written, such as ? or :name.
+database query placeholders|The stand-ins in a query for values passed separately.
+database driver protections|The protections a driver offers, such as parameter binding.
+ORM parameterization|An ORM passing values as parameters by itself.
+raw SQL hazards|The dangers of SQL written by hand in an ORM project.
+stored procedure safety|Stored procedures being safe only if they do not build SQL from strings themselves.
+database least privilege|Giving the application's database account only the rights it needs.
+database account permissions|The rights of a database account.
+query input validation|Checking input before it goes into a query.
+allowlisted column names|Column names accepted only from a fixed list.
+allowlisted sorting fields|Sort fields accepted only from a fixed list.
+dynamic identifier validation|Checking table and column names that cannot be bound as parameters.
+SQL error information|Details in database errors that help attackers.
+database error messages|The error texts of a database.
+blind SQL injection|SQL injection in which the attacker sees no data and learns only from the application's behavior.
+error-based SQL injection|SQL injection that reads data out of error messages.
+union based SQL injection|SQL injection that adds a second query's result to the answer.
+time based injection|Blind injection that learns from how long the answer takes.
+boolean based injection|Blind injection that learns from whether the page changes.
+second order SQL injection|Injection in which stored input is used unsafely in a later query.
+SQL query monitoring|Watching the queries a database gets.
+injection vulnerability testing|Testing one's own application for injection holes.
+SQL injection payload detection|Recognizing input that tries an injection.
+injection test cases|Test cases that check injection is not possible.
+WAF rule limitations|The limits of a web application firewall, which cannot replace safe code.
+OWASP injection guidance|OWASP's advice on preventing injection.
+XSS vulnerability types|The kinds of cross-site scripting: stored, reflected and DOM-based.
+DOM based XSS|Cross-site scripting that arises in the browser's own script.
+cross-site scripting prevention|Keeping untrusted data from running as script in the page.
+HTML context encoding|Escaping data that is put between HTML tags.
+attribute context encoding|Escaping data that is put into an attribute value.
+JavaScript context encoding|Escaping data that is put into script code.
+URL context encoding|Escaping data that is put into a URL.
+CSS context encoding|Escaping data that is put into styles.
+context sensitive escaping|Choosing the escaping by the place the data is put.
+DOM sanitization|Cleaning HTML before it is put into the page.
+safe HTML rendering|Showing HTML so that it cannot run script.
+innerHTML security risks|The danger that untrusted text set with innerHTML is read as markup.
+insertAdjacentHTML risks|The same danger with insertAdjacentHTML.
+document.write risks|The danger of writing untrusted text into the page with document.write.
+DOM injection sinks|The functions and properties through which text can become code in the browser.
+unsafe eval usage|Running text as code with eval, which is dangerous with untrusted data.
+script execution contexts|The places in a page where text is run as script.
+untrusted HTML content|HTML from outside.
+template autoescaping|A template engine escaping all output by default.
+safe templating engines|Template engines that escape by default.
+frontend framework escaping|Frameworks escaping the values they show by default.
+React JSX escaping|React escaping values in JSX by default.
+Vue template escaping|Vue escaping values in templates by default.
+Angular sanitization|Angular cleaning values by context by default.
+dangerouslySetInnerHTML risks|The danger of React's way of setting raw HTML, which switches the escaping off.
+DOMPurify sanitization|Cleaning HTML with the library DOMPurify.
+CSP script directives|The CSP rules on where scripts may come from.
+script nonce values|Random values that mark allowed inline scripts for one response.
+script hash values|Hashes in the policy that allow exactly these inline scripts.
+CSP reporting|The browser reporting breaks of the policy to the server.
+Trusted Types API|A browser interface that lets only checked values reach dangerous DOM functions.
+trusted HTML policies|Trusted Types rules that produce cleaned HTML.
+cookie SameSite attribute|The cookie attribute that limits cross-site sending.
+session theft risks|The danger of someone stealing a session.
+browser same origin|The browser rule that scripts may read only data of their own origin.
+cross-origin script restrictions|The limits on what scripts may do with other origins.
+XSS output encoding|Escaping output to prevent cross-site scripting.
+XSS filter bypasses|Ways around simple filters, the reason to rely on escaping by context instead.
+URL scheme validation|Allowing only safe schemes such as https in links.
+javascript URL risks|The danger of links that begin with javascript: and run code.
+event handler injection|Untrusted data ending up in an attribute such as onclick.
+inline script restrictions|A policy forbidding script written directly in the page.
+dependency script integrity|Making sure scripts loaded from others are unchanged.
+Subresource Integrity|A hash in the script or link tag by which the browser checks a loaded file (SRI).
+security regression testing|Testing that old security holes stay closed.
+static security analysis|Tools searching the source code for security faults (SAST).
+dynamic security testing|Tools testing the running application from outside (DAST).
+penetration testing scope|The agreed limits of an authorized attack test.
+OWASP XSS prevention|OWASP's advice on preventing cross-site scripting.
+secure coding review|A review of code for security.
+vulnerability remediation tracking|Following weak points until they are fixed.
+defense in depth controls|Protective measures in several layers.
+stored procedure injection|Injection through a stored procedure that builds SQL from strings.
+credential security fundamentals|The basics of protecting login data.
+user authentication credentials|What users prove their identity with, such as passwords.
+password security practices|Good ways of handling passwords.
+credential lifecycle management|Managing login data from issue through renewal to removal.
+credential exposure risks|The dangers of login data becoming known.
+credential access policies|Rules on who may use which login data.
+credential security controls|Measures that protect login data.
+credential protection strategies|Plans for protecting login data.
+password salting techniques|Adding a random value to each password before hashing, so that equal passwords give different hashes.
+adaptive password hashing|Hashing that can be made slower as computers get faster, such as bcrypt and Argon2.
+bcrypt password hashing|Hashing passwords with bcrypt, a slow method with built-in salt.
+password hash verification|Checking a typed password against the stored hash.
+secrets management fundamentals|The basics of storing and giving out passwords, keys and tokens safely.
+application secret storage|Where an application keeps its secrets.
+centralized secrets management|Managing all secrets in one protected system.
+secrets vault architecture|The build of a secure store for secrets.
+HashiCorp Vault integration|Linking an application with the secrets store Vault.
+cloud secrets managers|The secrets stores of cloud providers.
+secrets access auditing|Recording who read which secret.
+secrets inventory management|Keeping a list of all secrets.
+secrets ownership policies|Rules on who is responsible for which secret.
+API key protection|Protecting API keys.
+API key expiration|API keys running out after a set time.
+API key revocation|Declaring an API key invalid.
+API key leakage|An API key becoming known to outsiders.
+API key monitoring|Watching how API keys are used.
+API key scopes|What an API key is allowed to do.
+API key inventory|The list of all API keys.
+access token security|Protecting access tokens.
+refresh token protection|Protecting the long-lived tokens that fetch new access tokens.
+token expiration policies|Rules on how long tokens are valid.
+token revocation mechanisms|The ways of declaring tokens invalid.
+token storage options|The places a token can be kept, each with its risks.
+token scope restrictions|Limits on what a token allows.
+short-lived access tokens|Access tokens that are valid only for minutes.
+bearer token risks|The danger that anyone who holds a bearer token can use it.
+OAuth token handling|Dealing with the tokens of OAuth.
+JWT signing keys|The keys with which JSON Web Tokens are signed.
+environment variable secrets|Secrets passed to a program through environment variables.
+configuration file security|Protecting settings files.
+hardcoded secret detection|Finding secrets written directly into the code.
+source code scanning|Searching source code automatically for problems.
+repository secret scanning|Searching a repository for committed secrets.
+Git history secrets|Secrets that still sit in old commits.
+secrets in commits|Secrets that were committed by mistake.
+secrets in logs|Secrets that ended up in log files.
+secrets in backups|Secrets that sit in backups.
+secrets in containers|Secrets baked into container images.
+key management systems|Systems that create, store and rotate encryption keys (KMS).
+encryption key rotation|Replacing encryption keys regularly.
+private key permissions|The file rights that keep a private key readable only by its owner.
+TLS private keys|The secret keys that belong to TLS certificates.
+certificate private keys|The secret keys that belong to certificates.
+service account credentials|The login data of accounts for programs.
+machine identity management|Managing the identities of machines and services.
+workload identity federation|Letting a workload prove its identity to a cloud without a stored long-lived key.
+temporary security credentials|Login data that is valid only for a short time.
+administrative credential protection|Special protection for administrator logins.
+credential access reviews|Regular checks of who has which login data.
+CI/CD secret handling|Dealing with secrets in build and deployment pipelines.
+pipeline credential security|Protecting the login data a pipeline uses.
+build system credentials|The login data of the build system.
+deployment secret injection|Handing secrets to an application at deployment instead of storing them in the code.
+Kubernetes Secrets management|Managing Kubernetes Secret objects, which are only base64-encoded unless encryption is switched on.
+infrastructure secret variables|Secret variables in infrastructure code.
+automated credential rotation|Replacing login data automatically.
+secret injection patterns|Proven ways of handing secrets to applications.
+secret masking techniques|Ways of hiding secrets in logs and outputs.
+credential incident response|Reacting when login data has leaked.
+compromised credential detection|Noticing that login data is in the wrong hands.
+credential leak remediation|Cleaning up after a leak: revoke, replace, check for misuse.
+emergency secret rotation|Replacing secrets at once after a leak.
+audit log analysis|Studying the records of who did what.
+secret exposure reporting|Reporting that a secret became known.
+credential security testing|Testing how well login data is protected.
+software test case|A described check with input, steps and expected result (Testfall).
+test case objectives|What a test case is meant to show.
+test case template|A ready form for writing test cases.
+test case structure|The parts of a test case: ID, precondition, steps, data, expected result.
+test case review|Others checking a test case.
+test case maintenance|Keeping test cases up to date.
+test input data|The data a test puts in.
+input preconditions|What must hold for the input before the test.
+test setup steps|The steps that prepare a test.
+test execution environment|The system on which tests run.
+test execution order|The order in which tests run.
+test case dependencies|Test cases that need others to have run first.
+test execution evidence|Proof that a test ran and what it showed.
+expected response messages|The messages the system should give.
+expected status codes|The status codes the system should return.
+expected database changes|The changes that should be in the database afterwards.
+expected user interface|How the interface should look afterwards.
+expected error handling|How the system should react to an error.
+expected timing behavior|How fast the system should react.
+expected data formatting|The form the data should have.
+observed system behavior|What the system really did.
+actual output values|The values that really came out.
+actual response messages|The messages the system really gave.
+actual status codes|The status codes really returned.
+actual database changes|The changes really found in the database.
+actual interface behavior|How the interface really behaved.
+actual error handling|How the system really reacted to the error.
+actual execution time|How long it really took.
+actual data formatting|The form the data really had.
+expected-versus-actual comparison|Comparing what should happen with what did happen (Soll-Ist-Vergleich).
+result comparison methods|Ways of comparing results.
+test result mismatch|Expected and actual result not agreeing.
+output difference analysis|Studying how the output differs from the expected one.
+test result verification|Checking a test result.
+actual-versus-expected results|The real results set against the expected ones.
+test assertion failure|A check in a test not holding.
+result deviation reporting|Reporting where results differ.
+expected outcome definition|Fixing in advance what should come out (Soll-Ergebnis).
+observed outcome recording|Writing down what really came out (Ist-Ergebnis).
+test pass/fail criteria|The conditions under which a test counts as passed or failed.
+test failure conditions|The conditions under which a test fails.
+test execution status|The state of a test: passed, failed, blocked or skipped.
+passed test cases|Test cases whose actual result matched the expected one.
+failed test cases|Test cases whose actual result did not match.
+blocked test cases|Test cases that could not run because something else failed.
+skipped test cases|Test cases left out on purpose.
+test acceptance criteria|The conditions under which testing counts as successful.
+valid input scenarios|Cases with input that is allowed.
+invalid input scenarios|Cases with input that is not allowed.
+normal workflow testing|Testing the usual path.
+alternative workflow testing|Testing other valid paths.
+error path testing|Testing the paths for errors.
+exception scenario testing|Testing unusual cases.
+user journey testing|Testing a whole path of a user.
+defect reporting workflow|The steps of reporting a fault.
+defect severity levels|The steps of how serious a fault is.
+defect priority levels|The steps of how soon a fault must be fixed.
+defect evidence collection|Gathering proof of a fault, such as logs and screenshots.
+reproducible test failures|Failures that happen again every time.
+defect resolution verification|Checking that a fault is really fixed.
+failed assertion investigation|Finding out why a check failed.
+manual test execution|Running tests by hand.
+automated test execution|Running tests by software.
+test automation scripts|Scripts that run tests.
+automated test assertions|Checks in automated tests.
+unit test expectations|What unit tests expect.
+integration test outcomes|The results of integration tests.
+regression test results|The results of the repeat tests.
+API response assertions|Checks on the answers of an API.
+database test assertions|Checks on the state of the database.
+UI test assertions|Checks on the interface.
+test execution logs|The records of test runs.
+test results dashboard|A screen with the test results.
+test coverage mapping|Recording which requirements which tests cover.
+test result screenshots|Pictures of the screen as proof of a result.
+test evidence retention|Keeping proof of tests for a set time.
+test case versioning|Keeping versions of test cases.
+peer test review feedback|Feedback from colleagues on tests.
+quality assurance reporting|Reports of quality assurance.
+equivalence partitioning basics|The basics of dividing inputs into groups the program should treat alike, and testing one value per group.
+equivalence class testing|Testing with one representative value from each equivalence class (Äquivalenzklassen).
+input domain partitioning|Dividing all possible inputs into groups.
+valid equivalence classes|Groups of inputs the program should accept.
+invalid equivalence classes|Groups of inputs the program should refuse.
+equivalence class identification|Finding the equivalence classes.
+equivalence partition selection|Choosing which classes to test.
+input category grouping|Putting inputs into categories.
+partition coverage criteria|The demand that every class is tested at least once.
+boundary condition testing|Testing at the edges of ranges, where faults are most common (Grenzwertanalyse).
+lower boundary values|The values at the lower edge of a range.
+upper boundary values|The values at the upper edge of a range.
+minimum valid value|The smallest value still allowed.
+maximum valid value|The largest value still allowed.
+just below minimum|The value directly under the smallest allowed one.
+just above maximum|The value directly over the largest allowed one.
+boundary test selection|Choosing the boundary values to test.
+boundary coverage criteria|The demand that every boundary is tested.
+integer input ranges|Ranges of whole numbers.
+numeric validation limits|The limits numbers are checked against.
+inclusive range boundaries|Limits that belong to the range, as in 1 to 10 including both.
+exclusive range boundaries|Limits that do not belong to the range.
+zero boundary testing|Testing with zero.
+negative number boundaries|Testing at the edge to negative numbers.
+positive number boundaries|Testing at the edge of positive numbers.
+decimal precision limits|Limits on the number of decimal places.
+floating-point boundary values|Edge values of floating-point numbers, such as very small differences.
+numeric overflow testing|Testing with numbers too big for their type.
+string length boundaries|The edges of the allowed text length.
+minimum string length|The shortest text allowed.
+maximum string length|The longest text allowed.
+empty string testing|Testing with text of length zero.
+single character input|Input of one character.
+overlong string input|Input longer than allowed.
+whitespace boundary cases|Edge cases with spaces, such as only spaces.
+Unicode length handling|Dealing with the fact that characters can take several bytes or code units.
+character count validation|Checking the number of characters.
+truncated input detection|Noticing that input was cut off.
+date range boundaries|The edges of an allowed date range.
+minimum allowed date|The earliest date allowed.
+maximum allowed date|The latest date allowed.
+leap year boundaries|Edge cases around 29 February.
+month end transitions|Edge cases at the change of month.
+year end transitions|Edge cases at the change of year.
+time interval boundaries|The edges of a time span.
+timestamp precision limits|How exact a stored time is.
+timezone boundary cases|Edge cases with time zones and daylight saving time.
+date validation testing|Testing the check of dates.
+empty array handling|Dealing with an empty list.
+single element arrays|Lists with one entry.
+maximum collection size|The largest allowed size of a collection.
+index out of bounds|Reaching for a position that does not exist in an array.
+list length limits|Limits on the length of a list.
+array capacity testing|Testing the limits of what an array holds.
+pagination boundary values|Edge values of paging, such as page 0 or the last page.
+page size limits|The smallest and largest allowed page size.
+valid input partitions|Groups of valid input.
+invalid input partitions|Groups of invalid input.
+missing value partitions|The group of cases in which a value is missing.
+null input handling|Dealing with input that is null.
+unsupported data types|Data types the system does not accept.
+malformed input categories|Kinds of badly formed input.
+duplicate input categories|Kinds of input that appear twice.
+special character partitions|Groups of input with special characters.
+format validation classes|Classes of input by form, such as valid and invalid e-mail addresses.
+input constraint violations|Input that breaks a rule.
+two value boundaries|Boundary testing with two values per boundary: the boundary and its nearest neighbor outside.
+three value boundaries|Boundary testing with three values per boundary: just below, on and just above.
+boundary testing techniques|Methods of testing at boundaries.
+robust boundary testing|Boundary testing that also uses values just outside the valid range.
+nominal boundary testing|Boundary testing that stays inside the valid range.
+boundary value combinations|Combining the boundary values of several inputs.
+multiple condition boundaries|Boundaries of several conditions together.
+independent input boundaries|Boundaries of inputs that do not affect each other.
+boundary defect detection|Finding faults at boundaries, such as off-by-one errors.
+boundary test optimization|Getting by with fewer boundary tests.
+equivalence class examples|Examples of equivalence classes, such as ages under 18, 18 to 65 and over 65.
+registration age limits|Age limits for signing up, a classic test example.
+password length limits|Limits on the length of a password, a classic test example.
+discount threshold testing|Testing at the amounts from which a discount holds.
+shipping weight bands|Weight classes for delivery costs, a classic test example.
+exam score ranges|Ranges of points for grades, a classic test example.
+temperature sensor limits|The limits of a temperature sensor, a classic test example.
+file upload limits|Limits on the size of uploads.
+database field limits|Limits on the length of database fields.
+API parameter ranges|The allowed ranges of API parameters.
+test design efficiency|Finding many faults with few tests.
+redundant test reduction|Removing tests that check the same thing.
+partition coverage assessment|Judging how many classes were tested.
+boundary coverage assessment|Judging how many boundaries were tested.
+test case selection|Choosing the test cases.
+risk-based testing|Testing most where the risk is highest.
+requirement boundary analysis|Finding the boundaries in the requirements.
+boundary defect reporting|Reporting faults found at boundaries.
+equivalence testing limitations|The limits of the method, such as missing faults from combinations of inputs.
+unit testing fundamentals|The basics of testing the smallest parts of a program alone.
+unit test purpose|What unit tests are for: finding faults early and guarding changes.
+isolated component testing|Testing a component cut off from everything else.
+individual function testing|Testing single functions.
+method behavior verification|Checking that a method behaves as it should.
+unit test fixtures|The fixed starting state prepared for unit tests.
+test isolation techniques|Ways of keeping tests independent of each other and of outside systems.
+unit test frameworks|Frameworks for writing and running unit tests, such as JUnit, pytest and Jest.
+unit testing benefits|The gains of unit tests.
+mock object testing|Testing with imitations that also check how they were called.
+stub implementation behavior|Stand-ins that return fixed answers.
+fake service components|Simplified working stand-ins, such as an in-memory database.
+mock interaction verification|Checking that the expected calls reached the mock.
+test spy usage|Using stand-ins that record how they were called.
+isolating external dependencies|Cutting off database, network and the like in tests.
+deterministic unit tests|Unit tests that give the same result every time.
+unit test maintenance|Keeping unit tests up to date.
+integration testing fundamentals|The basics of testing parts together (Integrationstest).
+component interaction testing|Testing how components work together.
+module integration testing|Testing modules together.
+interface contract testing|Testing that both sides of an interface keep the agreement.
+service integration testing|Testing services together.
+API integration tests|Tests of an API together with what lies behind it.
+integration test environments|The systems on which integration tests run.
+integration test fixtures|The prepared state for integration tests.
+integration failure detection|Finding faults in the working together of parts.
+incremental integration testing|Adding and testing parts one after the other.
+top-down integration testing|Integrating from the top level down, with stubs for the lower parts.
+bottom-up integration testing|Integrating from the lowest parts up, with drivers that call them.
+sandwich integration testing|Integrating from the top and the bottom at once.
+big-bang integration testing|Putting all parts together at once and testing then.
+integration test sequencing|The order of integration tests.
+test driver components|Helper code that calls the part under test.
+test stub components|Helper code that stands in for parts the tested part calls.
+interface compatibility checks|Checks that interfaces fit together.
+data flow verification|Checking that data passes correctly between parts.
+system testing fundamentals|The basics of testing the complete system against its requirements (Systemtest).
+complete system testing|Testing the whole system.
+functional system testing|Testing what the whole system does.
+nonfunctional system testing|Testing qualities of the whole system, such as speed.
+system requirement verification|Checking that the system meets its requirements.
+system test scenarios|The cases played through in the system test.
+production like environments|Test systems built like the live one.
+system configuration testing|Testing with different settings.
+system test reporting|Reporting on the system test.
+performance system testing|Testing the speed of the whole system.
+stress testing thresholds|The loads at which a system is tested beyond its limits.
+security system testing|Testing the security of the whole system.
+recovery testing procedures|The steps of testing the return after a failure.
+installation testing processes|Testing that the software can be installed.
+compatibility system testing|Testing with different browsers, devices and systems.
+reliability testing metrics|Numbers from tests of dependability.
+accessibility testing criteria|The points by which accessibility is tested.
+acceptance testing fundamentals|The basics of the customer checking whether the system meets what was agreed (Abnahmetest).
+business requirement validation|Checking that the business requirements are met.
+stakeholder acceptance testing|Acceptance tests by the people concerned.
+acceptance test scenarios|The cases played through at acceptance.
+acceptance test environment|The system on which acceptance tests run.
+acceptance decision process|The steps of deciding on acceptance.
+acceptance sign-off records|The written record of acceptance (Abnahmeprotokoll).
+alpha testing phases|Tests by internal users at the maker's site.
+beta testing feedback|Feedback from outside users who test before the release.
+operational acceptance testing|Testing whether the system is ready to be operated: backup, monitoring, recovery.
+contract acceptance testing|Testing against what the contract demands.
+regulatory acceptance testing|Testing against what laws demand.
+business process acceptance|Accepting that the system supports the business processes.
+acceptance defect handling|Dealing with faults found at acceptance.
+testing level differences|The differences between unit, integration, system and acceptance tests.
+test scope comparison|Comparing what each test level covers.
+test execution responsibilities|Who runs which tests.
+developer testing responsibilities|What developers test, mainly unit and integration tests.
+QA testing responsibilities|What testers test, mainly system tests.
+user testing responsibilities|What users test: acceptance.
+test pyramid structure|The picture of many unit tests at the bottom, fewer integration tests and few end-to-end tests at the top.
+test strategy planning|Planning how testing is done overall.
+test entry criteria|The conditions for starting a test phase.
+test exit criteria|The conditions for ending a test phase.
+requirements traceability mapping|Recording which test covers which requirement.
+risk based test selection|Choosing tests by risk.
+test results evaluation|Judging the test results.
+defect lifecycle tracking|Following a fault from report to closing.
+test coverage assessment|Judging how much the tests cover.
+automated testing levels|The test levels that are automated.
+continuous integration tests|Tests that run automatically on every change.
+code coverage fundamentals|The basics of measuring how much of the code the tests run (Testabdeckung).
+coverage measurement purpose|What measuring coverage is for: finding code no test touches.
+coverage reporting tools|Tools that report coverage.
+automated coverage collection|Collecting coverage data automatically during test runs.
+coverage metrics interpretation|Reading coverage numbers correctly.
+coverage threshold policies|Rules on the lowest coverage allowed, such as 80 %.
+coverage trend monitoring|Watching how coverage develops.
+coverage dashboard reporting|Showing coverage on a screen.
+coverage quality limitations|The limit that covered code is not the same as well-tested code.
+coverage improvement planning|Planning how to raise coverage where it matters.
+statement coverage measurement|Measuring the share of statements run at least once (Anweisungsüberdeckung).
+line coverage metrics|The share of lines run.
+branch coverage measurement|Measuring the share of branches taken, both the true and the false side (Zweigüberdeckung).
+decision coverage criteria|The demand that every decision was once true and once false.
+condition coverage measurement|Measuring whether every single condition in a decision was once true and once false.
+path coverage analysis|Studying the share of all possible paths through the code that were run.
+function coverage metrics|The share of functions called.
+method coverage metrics|The share of methods called.
+instruction coverage metrics|The share of bytecode instructions run, as JaCoCo counts them.
+modified condition coverage|Showing that each condition alone can change the outcome of a decision (MC/DC).
+covered code sections|The parts of the code the tests ran.
+uncovered code paths|The paths no test ran.
+unreachable code analysis|Finding code that can never run.
+dead code identification|Finding code that is never used.
+exception path coverage|Coverage of the code that handles exceptions.
+error handling coverage|Coverage of the error handling.
+boundary condition coverage|Coverage of the cases at the limits.
+loop execution coverage|Coverage of loops running zero times, once and many times.
+conditional branch coverage|Coverage of both sides of a condition.
+multiple condition testing|Testing all combinations of the conditions in a decision.
+coverage instrumentation methods|Ways of adding counters to code to measure coverage.
+source code instrumentation|Adding the counters to the source code.
+bytecode instrumentation methods|Adding the counters to the compiled bytecode.
+runtime coverage collection|Collecting coverage while the program runs.
+test execution traces|Records of what ran during a test.
+coverage report generation|Creating the coverage report.
+HTML coverage reports|Coverage reports as web pages that mark every line.
+coverage data merging|Joining coverage data from several runs.
+coverage report filtering|Leaving parts out of the report.
+excluded generated code|Leaving automatically generated code out of the measurement.
+TDD development cycle|The round of test-driven development: test, code, clean up.
+red-green-refactor cycle|Write a failing test (red), make it pass (green), then clean up (refactor).
+failing test first|Writing the test before the code, so that it fails at first.
+passing minimal implementation|Writing just enough code to make the test pass.
+refactoring working code|Cleaning up code that works, guarded by the tests.
+small development increments|Developing in small steps.
+test-first development|Writing tests before the code.
+acceptance test-driven development|Writing acceptance tests with the customer before building (ATDD).
+writing test assertions|Writing the checks of a test.
+test case naming|Giving tests names that say what they check.
+single responsibility tests|Tests that check one thing each.
+independent test cases|Tests that do not depend on each other.
+repeatable test execution|Tests that can be run again and again with the same result.
+fast feedback loops|Getting results quickly.
+deterministic test behavior|Tests behaving the same every time.
+maintainable test suites|Collections of tests that are easy to keep up.
+clear failure messages|Messages that say plainly what failed.
+meaningful test expectations|Checks that test something that matters.
+TDD unit testing|Unit testing as done in TDD.
+TDD design feedback|What writing tests first tells about the design.
+TDD refactoring safety|The safety tests give when refactoring.
+TDD dependency management|Handling dependencies in TDD, usually by injection.
+TDD test isolation|Keeping TDD tests independent.
+TDD code modularity|The modular code TDD leads to.
+TDD interface design|Designing interfaces from the view of the test that uses them.
+TDD legacy code|Bringing TDD to old code without tests.
+TDD adoption challenges|The difficulties of introducing TDD.
+TDD development benefits|The gains of TDD.
+mutation testing basics|The basics of changing the code slightly on purpose to see whether the tests notice.
+mutation testing score|The share of mutants the tests found.
+surviving code mutants|Changed versions of the code the tests did not notice.
+killed code mutants|Changed versions of the code that made a test fail.
+test suite effectiveness|How well a collection of tests finds faults.
+mutation testing tools|Tools for mutation testing, such as PIT for Java and Stryker.
+assertion quality assessment|Judging how good the checks in tests are.
+coverage versus correctness|The difference: code having been run by a test, and code being proved right.
+false confidence risks|The danger of trusting high coverage too much.
+testing quality indicators|Signs of how good testing is.
+continuous integration coverage|Measuring coverage in the CI pipeline.
+coverage pipeline integration|Building coverage measurement into the pipeline.
+pull request coverage|The coverage of the lines a pull request changes.
+coverage change comparison|Comparing coverage before and after a change.
+repository coverage badges|Small pictures in the README that show the coverage.
+team coverage targets|The coverage a team aims at.
+coverage regression alerts|Alarms when coverage drops.
+coverage data visualization|Showing coverage in pictures.
+coverage report artifacts|Coverage reports saved by the pipeline.
+coverage review practices|Ways of looking at coverage in reviews.
+JUnit coverage tools|Coverage tools used with JUnit.
+JaCoCo coverage reports|Reports of the Java coverage tool JaCoCo.
+pytest coverage plugin|pytest-cov, which measures coverage during pytest runs.
+coverage.py command line|The command-line tool of the Python coverage library, with coverage run and coverage report.
+Istanbul JavaScript coverage|The JavaScript coverage tool Istanbul, with its command nyc.
+Jest coverage reports|The coverage reports of the test framework Jest.
+C# coverage tools|Coverage tools for C#, such as Coverlet.
+IDE coverage integration|Coverage shown inside the IDE.
+SonarQube coverage analysis|SonarQube showing and judging coverage data.
+test coverage examples|Examples of coverage.
+regression testing fundamentals|The basics of testing again after a change to see that nothing old broke (Regressionstest).
+regression testing purpose|What regression tests are for.
+software change verification|Checking that a change did what it should and no more.
+existing functionality protection|Guarding what already works.
+regression defect detection|Finding faults a change brought into old functions.
+regression test planning|Planning the repeat tests.
+regression testing scope|What the repeat tests cover.
+regression risk assessment|Judging where a change could break something.
+regression testing frequency|How often repeat tests run.
+regression testing benefits|The gains of repeat tests.
+full regression testing|Running all tests again.
+partial regression testing|Running only the tests of the areas touched.
+selective regression testing|Choosing the tests a change could affect.
+corrective regression testing|Running the existing tests unchanged because the specification did not change.
+progressive regression testing|Running changed and new tests because the specification changed.
+smoke versus regression testing|The difference: a quick check that the main functions run at all, and a thorough check that nothing old broke.
+sanity versus regression|The difference: a narrow quick check of one fix, and a broad check of old functions.
+regression testing strategies|Plans for repeat testing.
+regression test prioritization|Running the most important repeat tests first.
+regression test selection|Choosing which repeat tests to run.
+manual regression testing|Repeat tests done by hand.
+repeatable automated checks|Automatic checks that can be run again and again.
+automated test scripts|Scripts that run tests.
+test automation frameworks|Frameworks for automated tests.
+test automation architecture|The build of a test automation solution.
+reusable test components|Test parts that are used again.
+automation script maintenance|Keeping test scripts up to date.
+automation result reporting|Reporting the results of automated tests.
+unit regression tests|Repeat tests on the unit level.
+system regression tests|Repeat tests on the system level.
+API regression tests|Repeat tests of an API.
+UI regression tests|Repeat tests of the interface.
+database regression tests|Repeat tests of the database.
+mobile regression testing|Repeat tests of mobile apps.
+cross-browser regression testing|Repeat tests in several browsers.
+continuous integration testing|Tests that run in the CI pipeline.
+continuous delivery testing|Tests that guard automatic delivery.
+automated pipeline checks|Checks the pipeline runs by itself.
+pull request testing|Tests that run on every pull request.
+scheduled regression runs|Repeat tests that run at planned times.
+nightly regression suites|Collections of repeat tests that run every night.
+build verification tests|Quick tests that show a new build is usable at all.
+deployment validation tests|Tests that show a deployment worked.
+release candidate testing|Testing the version meant for release.
+automated failure notifications|Automatic messages about failed tests.
+test case automation|Turning test cases into automated tests.
+test environment provisioning|Setting up test systems.
+test fixture management|Managing the prepared states for tests.
+test cleanup automation|Cleaning up after tests automatically.
+test execution scheduling|Planning when tests run.
+parallel test execution|Running tests at the same time.
+test suite orchestration|Steering the runs of test collections.
+test result comparison|Comparing test results.
+flaky test detection|Finding tests that sometimes pass and sometimes fail without a change in the code.
+unstable test investigation|Finding out why a test is unreliable.
+timing-dependent test failures|Failures that depend on how fast something happens.
+test environment failures|Failures caused by the test system, not the code.
+test failure triage|Sorting failed tests by cause and urgency.
+test retry policies|Rules for running a failed test again.
+test isolation practices|Ways of keeping tests independent.
+reliable test automation|Automated tests that can be trusted.
+test stability metrics|Numbers on how stable tests are.
+Selenium browser automation|Steering a browser by program with Selenium.
+Playwright test automation|Automated browser tests with Playwright.
+Cypress regression testing|Repeat tests with Cypress.
+JUnit regression tests|Repeat tests written with JUnit.
+pytest regression suites|Collections of repeat tests written with pytest.
+Jest automated testing|Automated tests with Jest.
+Postman collection testing|Running the saved requests of a Postman collection as tests.
+Newman command execution|Running Postman collections from the command line with Newman.
+GitHub Actions testing|Running tests with GitHub's automation service.
+Jenkins test pipelines|Test pipelines on the automation server Jenkins.
+screenshot comparison testing|Testing by comparing screenshots with stored ones.
+visual baseline images|The stored reference pictures.
+image difference detection|Finding the differences between two pictures.
+layout regression checks|Checks that the layout did not change by mistake.
+responsive design regression|Unwanted changes of the layout at certain screen sizes.
+visual change approval|A person approving an intended visual change as the new reference.
+pixel comparison thresholds|The share of differing pixels that is still accepted.
+accessibility regression checks|Checks that accessibility did not get worse.
+snapshot testing limitations|The limits of snapshot tests, such as being approved without thought.
+test suite optimization|Making a collection of tests faster and leaner.
+critical workflow prioritization|Putting the most important work flows first.
+test automation ROI|What test automation brings for what it costs.
+test execution duration|How long tests take.
+test maintenance costs|What keeping tests up to date costs.
+regression defect reporting|Reporting faults found by repeat tests.
+automation coverage gaps|Areas no automated test covers.
+regression testing documentation|The written record of the repeat tests.
+syntax error detection|Finding breaks of the writing rules of a language.
+runtime error causes|The causes of errors that occur while a program runs.
+compile-time compilation errors|Errors the compiler reports before the program runs.
+type mismatch errors|Errors because a value has the wrong type.
+input validation errors|Errors because input is not valid.
+configuration error diagnosis|Finding faults in settings.
+dependency resolution errors|Errors because packages cannot be found or do not fit together.
+exception handling fundamentals|The basics of catching and dealing with errors at run time (Ausnahmebehandlung).
+exception handling mechanisms|The language means for exceptions: throw, try, catch, finally.
+try-catch exception blocks|Blocks that try code and catch the exceptions it throws.
+finally block execution|The finally block running in every case, with or without an exception.
+exception propagation rules|An exception travelling up the call stack until something catches it.
+catching specific exceptions|Catching only the kinds of exception one can handle.
+unhandled exception consequences|What happens when nothing catches an exception: the program or request ends.
+exception hierarchy design|Planning the tree of exception classes.
+exception message clarity|Exception messages saying clearly what went wrong.
+error versus exception|The difference: in Java, an error is a serious problem a program should not try to catch, an exception one it can handle.
+fault versus failure|The difference: a fault is the defect in the code, a failure the wrong behavior it causes.
+recoverable error handling|Dealing with errors after which the program can go on.
+fatal error conditions|Errors after which the program cannot go on.
+expected exception scenarios|Cases in which an exception is foreseen, such as a missing file.
+unexpected exception scenarios|Cases nobody foresaw.
+graceful failure behavior|Failing in a controlled way, with a clear message and no damage.
+error recovery procedures|The steps of getting back to normal after an error.
+debugging process steps|The steps of debugging: reproduce, isolate, find the cause, fix, retest.
+reproduce software errors|To make an error happen again on purpose.
+isolate faulty components|To narrow down which part is at fault.
+identify root causes|To find the real cause, not just the symptom.
+form debugging hypotheses|To make a guess about the cause that can be tested.
+verify debugging assumptions|To check whether what one assumed is true.
+apply corrective changes|To make the change that fixes the fault.
+retest corrected behavior|To test again after the fix.
+document debugging findings|To write down what was found.
+prevent recurring failures|To make sure a failure does not come back, for example with a new test.
+interactive debugger tools|Tools that stop a running program and let you look inside.
+breakpoint placement strategies|Plans for where to set breakpoints.
+conditional breakpoint usage|Using breakpoints that stop only when a condition holds.
+step into execution|Going into the function the next line calls.
+step over execution|Running the next line without going into its function.
+step-out debugger execution|Running to the end of the present function.
+variable value inspection|Looking at the values of variables.
+watch expression monitoring|Having the debugger show chosen expressions all the time.
+debugger session configuration|The settings of a debugging session.
+stack trace interpretation|Reading the list of calls that led to an error, from the top down.
+exception stack frames|The single entries of a stack trace, one per call.
+source line identification|Finding the line of code from a stack trace.
+nested exception causes|Exceptions that carry the exception that caused them ("Caused by").
+traceback error messages|Python's error reports with the chain of calls.
+exception origin tracking|Finding where an exception first arose.
+call sequence reconstruction|Working out the order of calls.
+thread stack inspection|Looking at the call stacks of all threads.
+asynchronous stack traces|Stack traces across asynchronous calls.
+stack overflow diagnosis|Finding out why the call stack ran full, usually endless recursion.
+logging error details|Writing the details of errors to the log.
+structured error logging|Logging errors in a fixed form such as JSON.
+application log analysis|Studying the logs of an application.
+error correlation identifiers|IDs that tie the log entries of one request together.
+exception log aggregation|Collecting and grouping the exceptions of all servers.
+log retention policies|Rules on how long logs are kept.
+centralized log monitoring|Watching the logs of all systems in one place.
+common debugging techniques|Usual ways of finding faults.
+binary search debugging|Halving the search area again and again, as with git bisect.
+integration failure diagnosis|Finding out why parts fail together.
+race condition debugging|Finding faults that depend on timing between threads.
+memory leak debugging|Finding out why memory use keeps growing.
+performance bottleneck diagnosis|Finding what makes a program slow.
+defensive programming practices|Writing code that expects wrong input and faults.
+fail fast validation|Checking early and stopping at once when something is wrong.
+fallback behavior design|Planning what the system does when the normal way fails.
+retry handling policies|Rules for trying again.
+backoff retry strategies|Plans for waiting longer before each new try.
+resource cleanup guarantees|Making sure resources are freed in every case, with finally, using or with.
+Java exception handling|Exceptions in Java, with checked and unchecked exceptions.
+JavaScript error objects|The Error objects of JavaScript, with name, message and stack.
+C# exception handling|Exceptions in C#, with try, catch, finally and using.
+SQL error diagnostics|Reading the error codes and messages of a database.
+HTTP error responses|HTTP answers with a 4xx or 5xx status code.
+IDE debugging features|The debugging functions of an IDE.
+production debugging safeguards|Protections for debugging on the live system, such as no secrets in logs.
+postmortem root-cause analysis|Studying after an incident what really caused it, without blaming people.
+debugging documentation standards|Rules for writing down debugging work.
