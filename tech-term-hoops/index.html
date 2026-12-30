@@ -576,7 +576,8 @@ function lose(t){
   clock=clockMax();pill(t+' Noch '+lives+(lives===1?' Ball':' Bälle'),2.4);
 }
 /* Weiter-Buzzer (../weiter.js): nach einer richtigen Antwort steht das Spiel, bis der Buzzer gedrückt ist. Nicht im Sofa-Modus. */
-let wt=null;function wtNext(f){if(!window.GWWeiter||sofa)return f();if(wt)return;wt=GWWeiter.gate($('box'),{sound:()=>store.snd,busy:()=>mode!=='play',go(){wt=null;if(mode==='play'||mode==='pause')f()}})}
+/* WT=false (30.12.2026, Kips Wunsch): kein Buzzer nach jeder Frage, das nächste Wort kommt wieder von selbst. true = Buzzer wieder an. */
+const WT=false;let wt=null;function wtNext(f){if(!WT||!window.GWWeiter||sofa)return f();if(wt)return;wt=GWWeiter.gate($('box'),{sound:()=>store.snd,busy:()=>mode!=='play',go(){wt=null;if(mode==='play'||mode==='pause')f()}})}
 function step(dt){
   if(sofa){if(sofa.hold)return;sofaTick(dt)}
   if(wt){if(mode==='play'||mode==='pause')return;wt.close();wt=null}

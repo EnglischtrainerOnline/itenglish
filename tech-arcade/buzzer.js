@@ -6,7 +6,10 @@
    IT-Duell: Der Knopf „Weiter kämpfen“ nach der Frage ist der Buzzer (Auswahl in ../weiter.js).
    Nicht dabei, weil es keinen Schritt zur nächsten Frage gibt: Tauziehen (Tempo-Duell), Begriffsregen, Memory, Kreuzworträtsel, Wortsuche, Stimmt's?, Tipp-Rennen, Meteor-Tippen, Helpdesk-Hektik. */
 {
-const SKIP={tau:1,regen:1},WORD={akku:1.5,code:1.5,salat:1.5,satz:1.5,patch:1.3};
+/* 30.12.2026, Kips Wunsch: kein Buzzer, wo die nächste Frage früher von selbst kam (er war dort ein zusätzlicher Halt nach jeder Frage).
+   ON = Spiele, die den Buzzer trotzdem bekommen (id:1). Leer = in der Spielhalle wartet kein Spiel; die nächste Frage kommt wieder von selbst.
+   Knöpfe, die es schon vorher gab (IT-Duell „Weiter kämpfen“, IT-Karten „Nächste Runde“), bleiben Buzzer (../weiter.js). */
+const ON={},WORD={akku:1.5,code:1.5,salat:1.5,satz:1.5,patch:1.3};
 let G=null;
 const back=()=>{const i=ME.def&&ME.def.dom?$('dom').querySelector('input'):cv;if(i)try{i.focus({preventScroll:true})}catch(e){}};
 const shut=()=>{if(G){G.gate.close();G=null}};
@@ -16,7 +19,7 @@ function wait(g,f,label){
   const gate=GWWeiter.gate($('stage'),{label,sound:()=>store.snd,busy:()=>ME.pause||ME.hold,go(){G=null;if(g.over||ME.g!==g)return;g.lock=lk>1e8?0:lk;g.then=th;g.keys={};back();f()}});
   G={g,gate};
 }
-const mk=makeG;makeG=function(def,W,H,demo){const g=mk(def,W,H,demo);if(demo||SKIP[def.id])return g;
+const mk=makeG;makeG=function(def,W,H,demo){const g=mk(def,W,H,demo);if(demo||!ON[def.id])return g;
   /* g.next is a property with its own getter, so games that replace g.next in init (Stapelspeicher, Schach dem Virus) wait for the buzzer too.
      A game that keeps the old function and calls it inside its own (Schach) passes straight through: only the outermost call waits. */
   let inner=g.next,pass=false;

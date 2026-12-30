@@ -12,7 +12,8 @@ if(window.GWWeiter) return;
 var D=document, calm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 var SEL=["#vqNext","#sqNext","#rqNext","#hqNext","#pqNext","#lqNext","#tnNext","#fhNext","#lwN","#gN","#gxNext","#slNext",".qs-btn[data-next]",
   /* seit 30.12.2026 überall, wo Punkte gesammelt werden: Satzbau, Hörtrainer, Praxislabor, Schreibtrainer (Übungen), Prüfungstrainer (Training), IT-Karten, IT-Duell */
-  '.snc-go[data-a="next"]','.nk-b[data-a="next"]','.nk-b[data-a="exnext"]','.px-go[data-act="tnext"]','button.go[data-do="again"]','#fOv button[data-a="on"]'];
+  '.snc-go[data-a="next"]','.nk-b[data-a="next"]','.nk-b[data-a="exnext"]','.px-go[data-act="tnext"]'];
+/* 30.12.2026, Kips Wunsch: in der Spielhalle kein Buzzer. IT-Karten ('button.go[data-do="again"]') und IT-Duell ('#fOv button[data-a="on"]') sind deshalb wieder normale Knöpfe. */
 /* Knöpfe mit Bedingung: [Auswahl, Prüfung]. Test-Generator online nur im Lernmodus (Rückmeldung nach jeder Frage), nicht im Prüfungsmodus. */
 var FN=[['.vt-act button.gw[data-act="next"]',function(b){ var p=b.closest(".vt-act"), f=p&&p.previousElementSibling; while(f&&!(f.classList&&f.classList.contains("vt-fb"))) f=f.previousElementSibling; return !!f&&!/^Antwort gespeichert/.test((f.textContent||"").trim()); }]];
 /* Knöpfe, die nur am Text zu erkennen sind (Quizshows): [Auswahl, Text]. „Weiter spielen“, „Weiter riskieren“ und Ähnliches sind Entscheidungen und bleiben normale Knöpfe. */
