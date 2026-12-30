@@ -4,7 +4,7 @@
    window.GWMini:
      open({title, sub, url(t,i), back(t,i), t, i})  url liefert die Adresse des Players ab Sekunde t in Teil i; back spielt dort auf der Leinwand weiter
      close(), isOpen()
-     track(iframe, basis)  liest Sekunde und Teil aus einem YouTube-Player mit enablejsapi=1: {time(), index(), stop()}
+     track(iframe, basis, ab)  liest Sekunde und Teil aus einem YouTube-Player mit enablejsapi=1 und springt an die Sekunde ab: {time(), index(), stop()}
    Die Datei gehört in lazy.js zur Seite edutainment und muss vor p-edutainment.js stehen. */
 (function(){
 "use strict";
@@ -17,8 +17,14 @@ function vw(){ return document.documentElement.clientWidth||window.innerWidth; }
 function vh(){ return window.innerHeight; }
 
 /* ---------- Sekunde und Teil aus dem YouTube-Player ---------- */
-function track(f,base){
-  var d={t:0,i:0,ok:false}, n=0, iv=0;
+function track(f,base,from){
+  var d={t:0,i:0,ok:false}, n=0, iv=0, want=from>5?from-2:0, tries=0, lastTry=0;
+  /* YouTube beachtet start= in der Adresse nicht immer (live gemessen): deshalb zusätzlich an die Stelle springen, sobald der Player meldet */
+  function seek(){
+    if(!want) return; if(d.t>=want-3||tries>=5){ want=0; return; }
+    var now=Date.now(); if(now-lastTry<1500) return; lastTry=now; tries++;
+    try{ f.contentWindow.postMessage(JSON.stringify({event:"command",func:"seekTo",args:[want,true]}),YT); }catch(e){}
+  }
   function ping(){ if(d.ok||++n>40){ clearInterval(iv); return; } try{ f.contentWindow.postMessage('{"event":"listening","id":"gw","channel":"widget"}',YT); }catch(e){} }
   function on(e){
     if(e.origin!==YT||!f.contentWindow||e.source!==f.contentWindow) return;
@@ -26,10 +32,11 @@ function track(f,base){
     var i=m&&m.info; if(!i) return; d.ok=true;
     if(typeof i.currentTime==="number") d.t=i.currentTime;
     if(typeof i.playlistIndex==="number"&&i.playlistIndex>=0){ if(i.playlistIndex!==d.i&&typeof i.currentTime!=="number") d.t=0; d.i=i.playlistIndex; }
+    if(typeof i.currentTime==="number") seek();
   }
   f.addEventListener("load",function(){ clearInterval(iv); n=0; iv=setInterval(ping,500); ping(); });
   window.addEventListener("message",on);
-  return {time:function(){ return d.t; }, index:function(){ return (base||0)+d.i; }, stop:function(){ clearInterval(iv); window.removeEventListener("message",on); }};
+  return {time:function(){ return want?Math.max(want,d.t):d.t; }, index:function(){ return (base||0)+d.i; }, stop:function(){ clearInterval(iv); window.removeEventListener("message",on); }};
 }
 
 /* ---------- Aussehen ---------- */
@@ -152,7 +159,7 @@ function open(j){
   frame=document.createElement("iframe"); frame.title="Mini-Player: "+(j.title||"Film");
   frame.allow="autoplay; fullscreen; encrypted-media; picture-in-picture"; frame.allowFullscreen=true;
   frame.referrerPolicy="strict-origin-when-cross-origin";           /* YouTube verlangt die Herkunft der Seite (sonst Fehler 153) */
-  tr=track(frame,j.i||0); frame.src=j.url(j.t||0,j.i||0);
+  tr=track(frame,j.i||0,j.t||0); frame.src=j.url(j.t||0,j.i||0);
   body.appendChild(frame);
   el.hidden=false; if(mode!=="normal") setMode("normal"); fit();
 }

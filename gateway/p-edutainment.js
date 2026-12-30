@@ -283,7 +283,7 @@
     frame.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";
     frame.allowFullscreen=true;
     frame.referrerPolicy="strict-origin-when-cross-origin"; /* YouTube verlangt die Herkunft der Seite (sonst Fehler 153) */
-    tr=GWMini.track(frame,i||0);
+    tr=GWMini.track(frame,i||0,t||0);
     frame.src=embedUrl(v,t,i);
     scr.insertBefore(frame,cv.nextSibling);
     openCurtains(); ST="film"; pt=0; sync();
