@@ -19,7 +19,7 @@ var COL=[[0,178,202],[0,122,178],[110,228,240],[61,220,151],[255,200,87]];
 var calm=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches);
 var root,cv,g,W=0,H=0,FH=0,S=1,q=1,raf=0,last=0,t=0,open=false,idle=0,slow=0,lock=null;
 var disc=null,logo=null,dots=null,spots=[],conf=[],bits=[],cell=20,crowd=[[],[]],extra=[],R=0,cx=0,cy=0;
-var CZ={src:"gateway-label.webp",msg:"MUSIKECKE * ",name:"Party-Modus: Schallplatte vor einer Party-Szene",end:"Party beenden"},
+var CZ={src:"gateway-label-silber.webp",msg:"MUSIKECKE * ",name:"Party-Modus: Schallplatte vor einer Party-Szene",end:"Party beenden"},
     BT={src:"gateway-break.webp",msg:"BREAK TIME! * ",name:"Break Time: Schallplatte vor einer Party-Szene",end:"Pause beenden",id:"break-party"},
     QT={src:"gateway-quiz.webp",msg:"QUIZ TIME! * ",name:"Quiz Time: Quizstudio mit Frage und vier Antworten",end:"Quiz beenden",id:"quiz-time",ch:"?ABCD",quiz:true},LV=[BT,QT],V=CZ,O=CZ,ALL=[[CZ,"Musikecke"],[BT,"Break Time"],[QT,"Quiz Time"]],sw=null;
 var PI=Math.PI,TAU=PI*2,sin=Math.sin,cos=Math.cos;
