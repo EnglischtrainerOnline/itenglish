@@ -165,20 +165,6 @@ h1 span { display: block; font-weight: 300; color: var(--cyan); letter-spacing: 
   background: var(--surface);
 }
 
-.pic-sw { margin-top: 14px; }
-.pic-sw .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.pic-sw .cap { margin: 0; text-align: center; line-height: 1.3; font-size: 1rem; color: var(--text); }
-.pic-sw .cap b { font-weight: 600; }
-.pic-sw .cap span { display: block; font-family: var(--mono); font-size: .8rem; color: var(--muted); }
-.pic-sw button { flex: none; padding: 0; cursor: pointer; color: var(--cyan); background: var(--surface); border: 1px solid var(--line); transition: border-color .15s, opacity .15s; }
-.pic-sw .ar { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
-.pic-sw .ar svg { width: 20px; height: 20px; }
-.pic-sw .roll { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: 12px auto 0; padding: 0 18px 0 14px; border-radius: 999px; font-family: inherit; font-size: .95rem; font-weight: 600; line-height: 1; }
-.pic-sw .roll svg { width: 24px; height: 24px; }
-@media (prefers-reduced-motion: no-preference) { .pic-sw .roll.go svg { animation: cvroll .55s cubic-bezier(.2,.8,.3,1); } }
-@keyframes cvroll { from { transform: rotate(0) scale(1); } 45% { transform: rotate(230deg) scale(1.25); } to { transform: rotate(360deg) scale(1); } }
-.pic-sw button:hover { border-color: var(--cyan); opacity: 1; }
-.pic-sw button:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
 
 footer {
   margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center;
@@ -587,71 +573,7 @@ l[(i+(down?1:l.length-1))%l.length].focus();
     </div>
 
     <figure class="pic">
-      <img id="coverPic" fetchpriority="high" width="1254" height="1254" alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole">
-      <!-- COVER-SWITCHER: arrows and dice are shown; the hidden buttons are the picture list; to add a picture, add a button with data-id, data-src, data-name and data-alt (bright pictures also data-pre). Any picture is recoloured to the page's colour scheme automatically -->
-      <div class="pic-sw" id="coverSw" role="group" aria-label="Titelbild wechseln">
-        <div class="nav">
-        <button type="button" class="ar" data-step="-1" aria-label="Vorheriges Bild" title="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <p class="cap" aria-live="polite"><b id="coverName">Original</b><span id="coverNo">1 / 8</span></p>
-        <button type="button" class="ar" data-step="1" aria-label="Nächstes Bild" title="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-        <button type="button" class="roll" id="coverRoll" aria-label="Würfeln: zufälliges Bild zeigen" title="Zufälliges Bild zeigen"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"></g></svg>Würfeln</button>
-        <div class="ths" hidden>
-        <button type="button" class="th" data-id="papier" data-src="cover-papier.webp" data-name="Original" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole" aria-pressed="true" aria-label="Bild 1: Original" title="Original"></button>
-        <button type="button" class="th" data-id="schnitt" data-src="cover-schnitt.webp" data-name="Scherenschnitt" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, in wenigen flachen Tonstufen" aria-pressed="false" aria-label="Bild 2: Scherenschnitt" title="Scherenschnitt"></button>
-        <button type="button" class="th" data-id="neon" data-src="cover-neon.webp" data-name="Neon" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, als leuchtende Umrisslinien" aria-pressed="false" aria-label="Bild 3: Neon" title="Neon"></button>
-        <button type="button" class="th" data-id="blaupause" data-src="cover-blaupause.webp" data-name="Blaupause" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, als technische Zeichnung auf Rasterpapier" aria-pressed="false" aria-label="Bild 4: Blaupause" title="Blaupause"></button>
-        <button type="button" class="th" data-id="pixel" data-src="cover-pixel.webp" data-name="Pixel" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, aus groben Pixeln" aria-pressed="false" aria-label="Bild 5: Pixel" title="Pixel"></button>
-        <button type="button" class="th" data-id="raster" data-src="cover-raster.webp" data-name="Raster" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, aus Rasterpunkten" aria-pressed="false" aria-label="Bild 6: Raster" title="Raster"></button>
-        <button type="button" class="th" data-id="monitor" data-src="cover-monitor.webp" data-name="Monitor" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, wie auf einem alten Röhrenbildschirm" aria-pressed="false" aria-label="Bild 7: Monitor" title="Monitor"></button>
-        <button type="button" class="th" data-id="stoerung" data-src="cover-stoerung.webp" data-name="Signalstörung" data-alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole, in verschobene Streifen zerlegt" aria-pressed="false" aria-label="Bild 8: Signalstörung" title="Signalstörung"></button>
-        </div>
-      </div>
-      <script>
-      (function(){
-        var pic=document.getElementById('coverPic'), sw=document.getElementById('coverSw'), KEY='cvLast'; /* last picture shown; not named xxSet1, so a click on the page title keeps it and also moves on */
-        var th=[].slice.call(sw.querySelectorAll('.th')), cur=0;
-        /* small copy (cover-NAME-800.webp) where 800 pixels are enough: phones and ordinary screens. If a new picture has no small copy, the full one is used. */
-        var small=(pic.getBoundingClientRect().width||600)*Math.min(2,window.devicePixelRatio||1)<=860, full={};
-        function file(b){ var f=b.dataset.src; return small&&!full[f]?f.replace(/\.webp$/,'-800.webp'):f; }
-        pic.addEventListener('error',function(){ var f=th[cur].dataset.src; if(!full[f]){ full[f]=1; pic.src=f; } });
-        function show(i,now){
-          cur=(i+th.length)%th.length;
-          var b=th[cur];
-          if(pic.getAttribute('src')!==file(b)){
-            var im=new Image(), put=function(){ if(th[cur]===b){ pic.src=file(b); pic.alt=b.dataset.alt; pic.style.setProperty('--pre',b.dataset.pre||'brightness(1)'); } };
-            if(now) put(); else { im.onload=put; im.onerror=function(){ full[b.dataset.src]=1; put(); }; im.src=file(b); }
-          }
-          document.getElementById('coverName').textContent=b.dataset.name;
-          document.getElementById('coverNo').textContent=(cur+1)+' / '+th.length;
-          th.forEach(function(x,n){ x.setAttribute('aria-pressed', n===cur?'true':'false'); });
-          deck=deck.filter(function(x){ return x!==b.dataset.id; });
-          try{ localStorage.setItem(KEY,b.dataset.id); localStorage.setItem('cvDeck',deck.join(' ')); }catch(e){}
-        }
-        /* COVER-SHUFFLE: random picture for the dice and for every page load. cvDeck = pictures still to come in this round, so each one appears once before any repeats */
-        var deck=[], roll=document.getElementById('coverRoll'), face=0;
-        function draw(last){
-          var ids=th.map(function(x){ return x.dataset.id; });
-          deck=deck.filter(function(x){ return ids.indexOf(x)>-1&&x!==last; });
-          if(!deck.length) deck=ids.filter(function(x){ return x!==last; });
-          return ids.indexOf(deck[Math.floor(Math.random()*deck.length)]);
-        }
-        function pips(){ /* a new number of dots with every roll */
-          var P=['','11','0022','001122','00022022','0002112022','000102202122'], n;
-          do{ n=1+Math.floor(Math.random()*6); }while(n===face); face=n;
-          roll.querySelector('g').innerHTML=P[n].match(/../g).map(function(p){ return '<circle cx="'+(7+5*p[0])+'" cy="'+(7+5*p[1])+'" r="1.8"/>'; }).join('');
-        }
-        roll.addEventListener('animationend',function(){ roll.classList.remove('go'); });
-        sw.addEventListener('click',function(e){
-          var b=e.target.closest('button'); if(!b) return;
-          if(b===roll){ pips(); roll.classList.remove('go'); void roll.offsetWidth; roll.classList.add('go'); show(draw(th[cur].dataset.id)); return; }
-          show(b.dataset.step ? cur+Number(b.dataset.step) : th.indexOf(b));
-        });
-        var last=null;
-        try{ last=localStorage.getItem(KEY); deck=(localStorage.getItem('cvDeck')||'').split(' '); }catch(e){}
-        pips(); show(draw(last),true);
-      })();
-      </script>
+      <img id="coverPic" src="cover-papier-800.webp" srcset="cover-papier-800.webp 800w, cover-papier.webp 1254w" sizes="(max-width: 860px) 92vw, 560px" fetchpriority="high" width="1254" height="1254" alt="Drei Kapuzenfiguren mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken, darunter fünf IT-Symbole">
       <script>
       /* COVER-TINT: recolours every title picture to the page's current colours.
          Reads --bg, --cyan (accent) and --text from the page, so any scheme that changes these is followed at once.
