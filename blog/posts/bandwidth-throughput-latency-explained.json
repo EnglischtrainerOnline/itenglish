@@ -1,0 +1,112 @@
+{
+ "title": "Bandwidth, Throughput and Latency: Why a Fast Line Can Feel Slow",
+ "date": "2026-12-30",
+ "status": "published",
+ "category": "lernfeld",
+ "lf": "LF3",
+ "level": "A2–B1",
+ "lang": "en",
+ "teaser": "Drei Wörter, die in fast jedem Gespräch über Netzwerke fallen und oft verwechselt werden. Dieser Beitrag erklärt den Unterschied mit einem einfachen Bild.",
+ "minutes": 4,
+ "tags": [
+  "Netzwerk",
+  "bandwidth",
+  "latency",
+  "LF3"
+ ],
+ "html": "<p>A customer calls the help desk. “We pay for a 500 megabit line, but our video calls freeze all the time!” The line is fast on paper. So what is wrong? To answer this question, a technician needs three words: <b>bandwidth</b>, <b>throughput</b> and <b>latency</b>.</p><h2>Think of a road</h2><p>Imagine a road between two cities.</p><ul><li><b>Bandwidth</b> is the number of lanes. A road with six lanes <i>can</i> carry more cars than a road with two lanes. Bandwidth is the maximum amount of data that a connection can carry per second. It is measured in megabits per second (Mbit/s).</li><li><b>Throughput</b> is the number of cars that really arrive per hour. If there is an accident or road work, fewer cars arrive, even on a wide road. Throughput is the amount of data that actually gets through.</li><li><b>Latency</b> is the travel time for one car. A long road means a long trip, even when the road is empty. Latency is the delay between sending data and receiving it. It is measured in milliseconds (ms).</li></ul><p>There is a fourth word: <b>packet loss</b>. Some cars never arrive at all. In a network, lost packets must be sent again, or the information is simply missing.</p><h2>Back to the customer</h2><p>A video call does not need much bandwidth. It needs low latency and almost no packet loss, because the picture and the sound must arrive at once. A weak Wi-Fi signal, an old cable or an overloaded router can cause delays and lost packets. The expensive line cannot fix that.</p><p>A large download is different. A delay of 80 milliseconds is no problem there. For a download, throughput is what counts.</p><h2>How technicians check it</h2><p>One of the first tools is <code>ping</code>. It sends small test packets and shows the delay and the loss:</p><pre><code>ping 192.168.1.1\nReply from 192.168.1.1: bytes=32 time=2ms TTL=64\nReply from 192.168.1.1: bytes=32 time=148ms TTL=64\nRequest timed out.</code></pre><p>The first reply is fast. The second one is slow, and the third packet is lost. This connection has a problem, and it is probably not the bandwidth.</p><h2>Useful sentences for a support call</h2><ul><li>The bandwidth is fine, but the latency is too high.</li><li>We are losing about five percent of the packets.</li><li>The throughput drops in the afternoon, when everybody is online.</li><li>Could you connect the laptop with a cable, please? Then we can rule out the Wi-Fi.</li></ul>",
+ "vocab": [
+  [
+   "bandwidth",
+   "die Bandbreite"
+  ],
+  [
+   "throughput",
+   "der Durchsatz"
+  ],
+  [
+   "latency / delay",
+   "die Latenz / die Verzögerung"
+  ],
+  [
+   "packet loss",
+   "der Paketverlust"
+  ],
+  [
+   "to carry data",
+   "Daten übertragen"
+  ],
+  [
+   "to measure in milliseconds",
+   "in Millisekunden messen"
+  ],
+  [
+   "a weak Wi-Fi signal",
+   "ein schwaches WLAN-Signal"
+  ],
+  [
+   "an overloaded router",
+   "ein überlasteter Router"
+  ],
+  [
+   "to rule something out",
+   "etwas ausschließen"
+  ],
+  [
+   "on paper",
+   "auf dem Papier / theoretisch"
+  ]
+ ],
+ "quiz": [
+  {
+   "q": "Which word describes the maximum amount of data a connection can carry per second?",
+   "o": [
+    "latency",
+    "bandwidth",
+    "packet loss"
+   ],
+   "a": 1,
+   "e": "Bandwidth is the capacity, like the number of lanes on a road."
+  },
+  {
+   "q": "Which problem is the most serious for a video call?",
+   "o": [
+    "high latency and packet loss",
+    "a bandwidth of only 100 Mbit/s",
+    "a download that takes two minutes"
+   ],
+   "a": 0,
+   "e": "Picture and sound must arrive at once, so delays and lost packets are noticed immediately."
+  },
+  {
+   "q": "What does the line “Request timed out.” in a ping test mean?",
+   "o": [
+    "The connection is very fast.",
+    "The bandwidth is too high.",
+    "No reply came back for this packet."
+   ],
+   "a": 2,
+   "e": "The test packet or its reply was lost on the way."
+  }
+ ],
+ "talk": [
+  "Why can a fast Internet line still feel slow at home or in an office?",
+  "Which online activities need low latency, and which ones simply need a lot of bandwidth?",
+  "How could a support technician explain latency to a customer without technical words?",
+  "What could a company do when the network gets slow every afternoon?"
+ ],
+ "links": [
+  {
+   "t": "Thema im Themenpool: Bandwidth, Throughput, Latency and Packet Loss",
+   "u": "thema/lf3/bandwidth-throughput-latency-and-packet-loss/"
+  },
+  {
+   "t": "Praxislabor: ping selbst ausprobieren",
+   "u": "gateway/#praxislabor"
+  },
+  {
+   "t": "Dialogtrainer",
+   "u": "gateway/#dialoge"
+  }
+ ]
+}

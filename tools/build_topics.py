@@ -6,6 +6,7 @@ Aufruf:  python3 tools/build_topics.py          schreibt die Seiten
 
 Quellen (nie die fertigen Seiten in thema/ von Hand ändern):
   gateway/topics.json, gateway/q-*.json, gateway/lexicon.json, Titel der Lernfelder aus gateway/index.html, Menü aus kurse/index.html
+  Blog: blog/posts/*.json (tools/blog_pages.py baut daraus blog/, blog/<name>/, blog/alle.json und blog/feed.json)
 Das Datum "Zuletzt aktualisiert" einer Seite ändert sich nur, wenn sich ihr Inhalt ändert.
 Umzug auf eine eigene Adresse: SITE unten ändern und neu bauen."""
 import json, re, sys, math, html, datetime, pathlib, collections, unicodedata
@@ -208,6 +209,11 @@ PAGES["uebungen/index.html"] = toolpage("uebungen/", "IT-Englisch üben: kostenl
 # ---------- lernziele/fragen/: Fragen zu einer Lernziel-Karte (Inhalt lädt lernziele/fragen/fragen.js, Fragen aus tools/fragen/*.txt und gateway/q-*.json) ----------
 PAGES["lernziele/fragen/index.html"] = toolpage("lernziele/fragen/", "Fragen zu deinem Lernziel | IT English Learning Gateway", "Übungsfragen mit Lösungen zu den Lernzielen für IT-Englisch.", "lernziele", "FRAGEN · Lernziele", "Fragen zum Lernziel", "Überlege zuerst, öffne dann die Lösung und schätze dich danach auf der Karte ein", [("Lernziele","lernziele/")], '<div id="fr" aria-live="polite"><p>Die Fragen werden geladen …</p></div><noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>', {"@context":"https://schema.org",**crumbs_ld([("Lernziele","lernziele/"),("Fragen","lernziele/fragen/")])}).replace('<meta property="og:type"','<meta name="robots" content="noindex,follow">\n<meta property="og:type"',1).replace('<script src="lesson-themes.js">','<script src="lernziele/fragen/fragen.js"></script>\n<script src="lesson-themes.js">',1)
 
+# ---------- Blog: blog/, blog/<name>/, blog/studio/ (Inhalt in blog/posts/*.json, Aufbau in tools/blog_pages.py) ----------
+import blog_pages
+BP, BFILES, BLIVE = blog_pages.build(dict(SITE=SITE, page=page, toolpage=toolpage, crumbs_ld=crumbs_ld, lfs={lf: lfname(lf) for lf in BY}, lfurl={lf: f"thema/{lf.lower()}/" for lf in BY}, voc=tool_pages.voc, quiz=tool_pages.quiz, sec=tool_pages.sec))
+PAGES.update(BP)
+
 # ---------- Menü und Menü-CSS aus kurse/index.html (dort ändern, dann neu bauen) ----------
 k = read("kurse/index.html")
 nav = re.search(r'<nav class="gnav".*?</nav>', k, re.S).group(0).replace('href="../','href="').replace('nlwrap on"','nlwrap"').replace(' aria-current="page"','')
@@ -217,6 +223,7 @@ js = [x for x in js if "submenu" in x or ".gnav details" in x or "TITLE-RELOAD:B
 assert len(js) == 3, len(js)
 OUT = {"thema/menu.js": "/* Automatisch gebaut von tools/build_topics.py aus kurse/index.html. Nicht von Hand ändern. */\ndocument.getElementById(\"gwNav\").outerHTML="+json.dumps(nav, ensure_ascii=False).replace("</","<\\/")+";\n"+"\n".join(js)+"\n"}
 css = re.search(r"/\* GATEWAY-MENU-CSS.*?/\* /GATEWAY-MENU-CSS \*/", k, re.S).group(0)
+OUT.update(BFILES)
 OUT["thema/thema.css"] = "/* Automatisch gebaut von tools/build_topics.py: Aussehen aus tools/thema.css, Menü aus kurse/index.html */\n"+read("tools/thema.css")+css+"\n"
 
 # ---------- schreiben, Datum nur bei Änderung ----------
@@ -230,13 +237,13 @@ for p, s in PAGES.items():
 PARTS = ["","gateway/","kurse/","live-captioner/","roadmap-generator/","spickzettel-generator/","tech-arcade/","tech-news/","tech-term-hoops/","tech-term-maze/","tech-term-cards/","lernziele/"]
 def partdate(p):
     m = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)"', read(p+"index.html")); return max(m) if m else None
-OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items() if not p.startswith("lernziele/"))+"</urlset>\n"
+OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items() if not p.startswith(("lernziele/","blog/studio/")))+"</urlset>\n"
 for p, s in OUT.items():
     f = ROOT/p
     if not f.exists() or f.read_text(encoding="utf-8") != s:
         stale.append(p)
         if not CHECK: f.parent.mkdir(parents=True, exist_ok=True); f.write_text(s, encoding="utf-8")
-gone = [str(f.relative_to(ROOT)) for d in ("thema","uebungen") for f in (ROOT/d).rglob("index.html") if str(f.relative_to(ROOT)) not in OUT]
+gone = [str(f.relative_to(ROOT)) for d in ("thema","uebungen","blog") for f in (ROOT/d).rglob("index.html") if str(f.relative_to(ROOT)) not in OUT]
 if not CHECK:
     for g in gone: (ROOT/g).unlink()
 print(f"{len(PAGES)} Seiten, {len(stale)} {'veraltet' if CHECK else 'geschrieben'}, {len(gone)} überzählig; mit Fachbegriffen: {sum(1 for x in TERMS.values() if x)}, mit Fragen: {sum(1 for t in TOPICS if questions(t))} von {len(TOPICS)}")

@@ -75,6 +75,7 @@ Kino|gateway/#edutainment|Tech-Dokus, Netflix-Tipps und YouTube-Kanäle|film mov
 Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
 Impressum|gateway/#impressum|Angaben zum Betreiber|
+Blog|blog/|Kurze Texte zum Lesen: Lernfelder, Sprache, Anleitungen, Neues|blog beiträge artikel posts lesen reading news neuigkeiten texte
 Datenschutz|gateway/#datenschutz|Datenschutzerklärung|privacy dsgvo"""
 main = read("gateway/index.html")
 def const(n): return json.JSONDecoder().raw_decode(re.search(r"^const %s = (.*)$" % n, main, re.M).group(1))[0]
@@ -96,6 +97,9 @@ sys.argv = keep
 URL = {}
 for f in (ROOT/"thema").glob("*/*/index.html"):
     s = f.read_text(encoding="utf-8"); m = re.search(r'<p class="kick">(\S+) · (\w+) (\d+)</p>', s); URL[(m[1], {"Kernthema":"core","Zusatzthema":"extra","Computergeschichte":"history"}[m[2]], int(m[3]))] = str(f.parent.relative_to(ROOT))+"/"
+sys.path.insert(0, str(ROOT/"tools")); sys.dont_write_bytecode = True; import blog_pages
+for b, d in blog_pages.posts():
+    if d.get("status") == "published": add("s", d["title"], "Blog · "+blog_pages.CATS[d["category"]]+(" · "+d["lf"] if d.get("lf") else ""), f"blog/{b}/", "blog beitrag "+" ".join(d.get("tags") or []))
 for f in sorted((ROOT/"thema").glob("*/index.html")):
     m = re.search(r"<title>([^:<|]+): ([^|<]+?) \|", f.read_text(encoding="utf-8")); add("s", html.unescape(m[1]+": "+m[2]), "Alle Themen dieses Bereichs", f"thema/{f.parent.name}/", "lernfeld themen")
 for t in load("gateway/topics.json"): add("t", t["t"], f"{t['lf']} · {M[t['lf']]}", URL[(t["lf"], t["s"], t["n"])], f"{t['lf']}|{t['s']}|{t['n']}", quiz=(t.get("g") or "").replace("https://www.gimkit.com/view/", ""))
