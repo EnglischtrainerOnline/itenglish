@@ -381,9 +381,25 @@ function quizList(){
       var o=opt(t,p), d=[], pool=TN.filter(function(x){ return x.id!==t.id; }), i; o.q=q; o.by=0;
       while(d.length<3){ i=Math.floor(Math.random()*pool.length); d.push(pool.splice(i,1)[0].n); }
       L.push({tag:"Which tense is this?"+(p?" (passive)":""),q:text(build(K,o),q==="q"?"?":"."),sent:true,o:[t.n].concat(d),a:0,k:"zt|"+t.id+"|"+q+"|"+(p?"p":"a"),e:t.n+": "+t.u,de:true}); }); }); });
+  /* Modalverben (31.12.2026): Aussage mit Lücke + Bedeutung auf Deutsch -> welches Modalverb? Falsche Antworten nie aus derselben Bedeutungsgruppe (GRP), damit nur eine Antwort passt.
+     Ohne shall (als Aussage unüblich); have to nur im Aktiv. Kennung "zt|mod|<Modalverb>|a/p". */
+  var GRP={can:1,could:1,may:1,might:1,must:2,"have to":2,should:3,"ought to":3,would:1};   /* would zählt zur Gruppe von could/might: „unter einer Bedingung“ passt sonst auch auf could */
+  MODS.forEach(function(m){ if(m.m==="shall") return; [false,true].forEach(function(p){ if(p&&m.m==="have to") return;
+    var r=build(K,{a:m.m,t:"B",T:"today",q:"pos",pas:p,by:0}), gap=m.m==="ought to"?"ought":m.m, hit=false, d=[], i;
+    var parts=r.map(function(x){ if(!hit&&x[0]==="v"){ hit=true; return m.m==="have to"?x[1].replace(/^have to/,"______"):m.m==="ought to"?"______":x[1]===gap?"______":x[1]; } return m.m==="ought to"&&x[0]==="v"?x[1].replace(/^to /,""):x[1]; });
+    if(parts.indexOf("______")<0&&!/______/.test(parts.join(" "))) return;
+    var pool=MODS.filter(function(x){ return x.m!=="shall"&&GRP[x.m]!==GRP[m.m]&&!(p&&x.m==="have to"); });
+    while(d.length<3&&pool.length){ i=Math.floor(Math.random()*pool.length); d.push(pool.splice(i,1)[0].m); }
+    if(d.length<3) return;
+    L.push({tag:"Which modal verb fits? "+m.u+(p?" (passive)":""),q:cap(parts.join(" "))+".",sent:true,o:[m.m].concat(d),a:0,k:"zt|mod|"+m.m+"|"+(p?"p":"a"),e:m.m+": "+m.u+(m.tip?" · "+m.tip:""),de:true}); }); });
+  /* If-Sätze: ganzer Satz -> welcher If-Satz? Bejaht und verneint, Aktiv und Passiv. Kennung "zt|if|<Name>|pos/neg|a/p". */
+  IFS.forEach(function(c){ ["pos","neg"].forEach(function(q){ [false,true].forEach(function(p){
+    var r=build(K,{a:c.a,t:c.t,T:c.T,q:q,pas:p,by:0}), d=[], pool=IFS.filter(function(x){ return x!==c; }), i;
+    while(d.length<3){ i=Math.floor(Math.random()*pool.length); d.push(pool.splice(i,1)[0].n); }
+    L.push({tag:"Which conditional is this?"+(p?" (passive)":""),q:c.i[q==="neg"?1:0]+", "+r.map(function(x){ return x[1]; }).join(" ")+".",sent:true,o:[c.n].concat(d),a:0,k:"zt|if|"+c.n+"|"+q+"|"+(p?"p":"a"),e:c.n+": "+c.f+" · "+c.u,de:true}); }); }); });
   return L;
 }
-var qzBar=window.GWBox&&$("ztQuiz")?window.GWBox.bar($("ztQuiz"),"Quiz: Zeitform erkennen",function(){ return K?{title:"I "+K.v+" "+K.o,kick:"Zeitentafel · Zeitform erkennen",en:true,list:quizList(),id:"zt-formen",pk:"ztProg1"}:null; },"Formen"):null;
+var qzBar=window.GWBox&&$("ztQuiz")?window.GWBox.bar($("ztQuiz"),"Quiz: Zeitformen, Modalverben, If-Sätze",function(){ return K?{title:"I "+K.v+" "+K.o,kick:"Zeitentafel · Formen erkennen",en:true,list:quizList(),id:"zt-formen",pk:"ztProg1"}:null; },"Formen"):null;
 function pick(list,title,i){ L=list; TITLE=title||""; K=L[i||0]; paint(); }
 function lf(id,i){ var g=LFB.filter(function(x){ return x[0]===id; })[0]; $("ztLf").value=id; $("ztRs").value=""; pick(g[2].map(combo),g[0]+": "+g[1],i); }
 function rs(n,i){ var g=RSB[n]; $("ztRs").value=String(n); $("ztLf").value=""; pick(g[1].map(combo),g[0],i); }
