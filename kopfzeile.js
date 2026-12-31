@@ -1,69 +1,34 @@
-/* Kopfzeile unter der Adress- und Suchleiste, auf jeder Seite: „Farben“ und „Gateways“ rechts (Wunsch von Kip, 31.12.2026). Website, Lebenslauf, LinkedIn stehen nur auf der Startseite.
-   NICHT VON HAND ÄNDERN: Diese Datei entsteht aus der Startseite (index.html) mit  python3 tools/build_kopfzeile.py
-   Die Startseite hat die Zeile fest im Text; alle anderen Seiten bekommen sie hier. Geladen von suche.js. Doku: Projektnotiz kopfzeile-notes.md */
+/* Kompakter Kopf auf jeder Seite (Wunsch von Kip, 31.12.2026): neben dem Namen im Menü stehen zwei runde Knöpfe, die Lupe (zeigt die Adress- und Suchleiste) und „Gateways“.
+   NICHT VON HAND ÄNDERN: Diese Datei entsteht mit  python3 tools/build_kopfzeile.py  (Gateway-Liste aus index.html, Block GATEWAY-SWITCHER).
+   Die Startseite hat die Knöpfe fest im Text; alle anderen Seiten bekommen sie hier. Geladen von suche.js. Doku: Projektnotizen kopfzeile-notes.md und startseite-kompakt-notes.md */
 (function(){
 "use strict";
-var D=document;
+var D=document, H=D.documentElement;
 if(window.GWKopf) return; window.GWKopf=1;
 try{ if(window.top!==window.self) return; }catch(e){ return; }
 if(/[?&]embed=/.test(location.search)) return;
-var HTML="<div class=\"gwkI\"><div class=\"gwkR\"><div class=\"gwtools\"><div class=\"gwcol\" id=\"gwcol\"><details><summary aria-label=\"Farben der Seite wählen\"><i aria-hidden=\"true\"><\/i><span>Farben<\/span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/><\/svg><\/summary>\n<div class=\"gwcol-m\"><p class=\"gwcol-now\" aria-live=\"polite\">Aktuell: <b>Standard<\/b><\/p><select aria-label=\"Farbgruppe\"><option value=\"\">Auswahl<\/option><\/select><div class=\"gwcol-g\" role=\"group\" aria-label=\"Farbschemas\"><\/div><div class=\"gwcol-f\"><button type=\"button\" data-a=\"dice\">Zufall<\/button><button type=\"button\" data-a=\"std\">Standard<\/button><\/div><\/div><\/details><\/div><div class=\"gwsw gwsw--right\" data-gwsw=\"it\"><\/div><\/div><\/div><\/div>";
-var CSS=".gwkR { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }\n.gwkR b { color: var(--text); font-weight: 500; }\n.gwkR .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); margin-right: 8px; box-shadow: 0 0 10px var(--cyan); }\n.gwtools{display:flex;align-items:center;gap:8px;margin-left:auto}\n.gwcol{position:relative;flex:none;z-index:41;text-transform:none;letter-spacing:0;font:500 14px/1.3 var(--display,system-ui,sans-serif);color:var(--text)}\n.gwcol summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap;transition:border-color .2s}\n.gwcol summary::-webkit-details-marker{display:none}\n.gwcol summary i{width:16px;height:16px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--cyan)}\n.gwcol summary svg{width:14px;height:14px;transition:transform .2s}\n.gwcol details[open] summary svg{transform:rotate(180deg)}\n.gwcol summary:hover,.gwcol details[open] summary{border-color:var(--cyan)}\n.gwcol :focus-visible{outline:2px solid var(--text);outline-offset:2px}\n.gwcol .gwcol-m{position:absolute;right:0;top:calc(100% + 8px);box-sizing:border-box;width:356px;max-width:calc(100vw - 16px);padding:14px;background:var(--surface);border:1px solid var(--cyan);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.6)}\n.gwcol .gwcol-now{margin:0 0 10px;font-size:14px;color:var(--muted)}\n.gwcol .gwcol-now b{color:var(--text);font-weight:600}\n.gwcol select,.gwcol .gwcol-f button{font:500 14px/1.3 inherit;font-family:inherit;min-height:40px;box-sizing:border-box;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px;cursor:pointer}\n.gwcol select{width:100%}\n.gwcol select option{background:#111923;color:#E8F0F5}\n.gwcol .gwcol-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0;max-height:min(312px,48vh);overflow-y:auto}\n.gwcol .gwcol-g button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:8px 2px;font:500 12px/1.2 var(--display,system-ui,sans-serif);color:var(--text);background:none;border:1px solid transparent;border-radius:10px;cursor:pointer;overflow-wrap:anywhere}\n.gwcol .gwcol-g button:focus-visible{outline-offset:-2px}\n.gwcol .gwcol-g i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--k1) 50%,var(--k2) 50%)}\n.gwcol .gwcol-g button:hover{background:rgba(255,255,255,.07)}\n.gwcol .gwcol-g button[aria-pressed=\"true\"]{border-color:var(--cyan);background:rgba(255,255,255,.07)}\n.gwcol .gwcol-f{display:flex;gap:8px}\n.gwcol .gwcol-f button{flex:1}\n.gwcol select:hover,.gwcol .gwcol-f button:hover{border-color:var(--cyan)}\n@media(prefers-reduced-motion:reduce){.gwcol summary,.gwcol summary svg{transition:none}}\n@media print{.gwcol{display:none}}\n";
-var row;
+var HTML="<button type=\"button\" class=\"kUb\" aria-expanded=\"false\" aria-label=\"Suche öffnen\" title=\"Suche öffnen (im Gateway: Strg+K)\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-3.600-3.600\"/><\/svg><\/button><div class=\"gwsw gwsw--right\" data-gwsw=\"it\"><\/div>";
+var CSS="nav .kU{--ka:var(--th-a,var(--accent,#00B2CA));--line:#243443;--surface:#111923;--text:#E8F0F5;--muted:#93A8B8;--cyan:var(--ka);--accent:var(--ka);--display:Outfit,'Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;display:inline-flex;align-items:center;gap:6px;flex:none;margin:0;padding:0;font:500 14px/1.3 var(--display);letter-spacing:0;text-transform:none;text-align:left;color:var(--text);color-scheme:dark}nav .kU *{box-sizing:border-box}nav .kU svg{fill:none}nav .kU .kUb,nav .kU .gwsw summary{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:0;min-height:0;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);box-shadow:none;font:inherit;cursor:pointer;transition:color .2s,border-color .2s}nav .kU .kUb svg,nav .kU .gwsw summary svg{width:18px;height:18px;margin:0}nav .kU .kUb:hover,nav .kU .kUb[aria-expanded=true],nav .kU .gwsw summary:hover,nav .kU .gwsw details[open] summary{color:var(--ka);border-color:var(--ka);background:var(--surface)}nav .kU .kUb:focus-visible{outline:2px solid var(--text);outline-offset:2px}nav .kU .gwsw{margin:0;z-index:61}nav .kU .gwsw summary>span,nav .kU .gwsw .gwsw-chev{display:none}nav .kU .gwsw .gwsw-menu{left:0;right:auto;max-height:calc(100vh - 110px);overflow:hidden auto}nav .kU .gwsw .gwsw-menu .gwsw-item{white-space:normal}html.gwKk:not(.gwKs) .gwaB{display:none!important}@media(max-width:720px){nav .kU{gap:4px}nav .kU .kUb,nav .kU .gwsw summary{width:34px;height:34px}html.gwKk :is(nav.gnav,nav.site) .brand{padding-right:0!important;white-space:normal!important;line-height:1.15!important}html.gwKk :is(nav.gnav,nav.site) .brand span{display:block}}body.playing nav .kU{display:none}@media print{nav .kU{display:none!important}}";
+var box;
 function build(nav){
-  if(D.querySelector(".bar .gwtools")||D.getElementById("gwcol")) return; /* Startseite: Zeile steht schon da */
-  var st=D.createElement("style"); st.dataset.nt="1"; st.textContent=CSS+
-  /* Die Zeile bringt ihre Farben und Schriften selbst mit (die Teile nennen ihre Farben verschieden); Akzent = Farbe des Gateways */
-  ".gwkB{--bg:#070d14;--surface:#0e1722;--line:#1f3040;--text:#e8f1f5;--muted:#92a8b8;--cyan:var(--th-a,#00B2CA);--accent:var(--cyan);--display:Outfit,'Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;position:relative;z-index:8;margin:0;padding:24px 0 0;color:var(--text);color-scheme:dark;line-height:1.55;text-align:left;-webkit-font-smoothing:antialiased}"+
-  ".gwkB.gwkO{z-index:19}.gwkB[hidden]{display:none!important}.gwkB *{box-sizing:border-box}.gwkB svg{fill:none}.gwkB a,.gwkB b,.gwkB span,.gwkB p{margin:0}"+
-  ".gwkI{max-width:1180px;margin:0 auto;padding:0 24px}"+
-  /* Regeln der Seite für .ico, Links und Fettschrift fernhalten: Die Zeile soll überall genau wie auf der Startseite aussehen */
-  ".gwkR .ico,.gwkR a.li,.gwkR a.site,.gwkR .eto b{width:auto;height:auto;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;font-weight:500;line-height:inherit;text-shadow:none;transform:none}.gwkR .ico::before,.gwkR .ico::after,.gwkR a.site::before,.gwkR a.site::after,.gwkR a.li::before{content:none}.gwkR .eto{margin:0;box-shadow:none}"+
-  ".gwkB .gwsw summary,.gwkB .gwcol summary{margin:0;font:inherit;color:var(--text)}.gwkB .gwcol button,.gwkB .gwcol select{margin:0;width:auto;letter-spacing:0;text-transform:none;box-shadow:none}.gwkB .gwcol select{width:100%}"+
-  "body.playing .gwkB{display:none}@media(max-width:720px){.gwkB{padding-top:14px}.gwkI{padding:0 12px!important}}@media print{.gwkB{display:none!important}}";
-  D.head.appendChild(st);
-  row=D.createElement("div"); row.className="gwkB"; row.lang="de"; row.innerHTML=HTML;
-  var bar=D.querySelector(".gwaB"); nav.parentNode.insertBefore(row,(bar&&bar.parentNode===nav.parentNode?bar:nav).nextSibling);
-  /* gleiche Breite und Ränder wie das Menü */
-  try{ var w=nav.querySelector(".in,.wrap"), cs=w&&getComputedStyle(w), I=row.firstChild; if(cs){ if(cs.maxWidth!=="none") I.style.maxWidth=cs.maxWidth; I.style.paddingLeft=cs.paddingLeft; I.style.paddingRight=cs.paddingLeft; } }catch(e){}
-  /* offenes Menü („Farben“, „Gateways“) liegt über dem Inhalt der Seite, aber unter den Menüs der oberen Leiste (dort z-index 20) */
-  row.addEventListener("toggle",function(){ row.classList.toggle("gwkO",!!row.querySelector("details[open]")); },true);
-  function fs(){ row.hidden=!!D.fullscreenElement; } D.addEventListener("fullscreenchange",fs); fs();
-  /* „Farben“ (aus index.html, COLOR-SWITCHER) */
-  try{
-(function(){
-  var PICK=['Cherry','Tangerine','Sunshine','Lime','Jade','Cobalt','Lavender','Orchid','Flamingo','Latte','Silver'];
-  var root=document.getElementById('gwcol'),d=root.querySelector('details'),s=d.querySelector('summary'),m=root.querySelector('.gwcol-m'),sel=root.querySelector('select'),grid=root.querySelector('.gwcol-g'),now=root.querySelector('.gwcol-now b'),ready=false;
-  function T(){ return window.GWThemes; }
-  function css(c){ return typeof c==='string'?c:T().css(c); }
-  function cur(){ var c=T().cur().col; return T().colors.filter(function(x){ return x.id&&x.col===c; })[0]||null; }
-  function mark(){
-    if(!T()) return; var c=cur(),id=c?c.id:'';
-    now.textContent=c?c.name:(T().cur().base?'Standard':'wie Design \u201e'+T().cur().name+'\u201c');
-    [].forEach.call(grid.children,function(b){ b.setAttribute('aria-pressed',String(b.dataset.c===id&&(id!==''||!!T().cur().base))); });
+  if(D.getElementById("kU")||H.classList.contains("gwK")) return; /* Startseite: Knöpfe stehen schon da */
+  var brand=nav.querySelector(".brand"); if(!brand) return;
+  var st=D.createElement("style"); st.dataset.nt="1"; st.textContent=CSS; D.head.appendChild(st);
+  H.classList.add("gwKk");
+  box=D.createElement("span"); box.className="kU"; box.id="kU"; box.lang="de"; box.innerHTML=HTML;
+  brand.parentNode.insertBefore(box,brand.nextSibling);
+  var sw=box.querySelector(".gwsw"); if(sw) sw.classList.remove("gwsw--right");
+  /* Lupe: Adress- und Suchleiste (adressleiste.js) zeigen und wieder ausblenden; ohne die Leiste öffnet die Suche im Gateway */
+  var b=box.querySelector(".kUb");
+  function bar(on){
+    var a=D.querySelector(".gwaB");
+    if(!a){ if(on&&window.GWSuche) window.GWSuche.open(); return; }
+    H.classList.toggle("gwKs",on); b.setAttribute("aria-expanded",on?"true":"false"); b.setAttribute("aria-label",on?"Suche schließen":"Suche öffnen");
+    if(on){ window.scrollTo(0,0); var i=a.querySelector("input"); if(i) setTimeout(function(){ try{ i.focus(); }catch(e){} },40); }
   }
-  function tile(id,name,a,b){ var x=document.createElement('button'),i=document.createElement('i'),t=document.createElement('span'); x.type='button'; x.dataset.c=id; i.setAttribute('aria-hidden','true'); i.style.setProperty('--k1',a); i.style.setProperty('--k2',b); t.textContent=name; x.appendChild(i); x.appendChild(t); grid.appendChild(x); }
-  function fill(){
-    var g=sel.value,L=g?T().colors.filter(function(x){ return x.id&&x.set===g; }):PICK.map(function(n){ return T().colors.filter(function(x){ return x.name===n; })[0]; }).filter(Boolean);
-    grid.innerHTML=''; grid.scrollTop=0;
-    if(!g) tile('','Standard',css(T().base.col[0]),css(T().base.col[3]));
-    L.forEach(function(x){ tile(x.id,x.name,css(x.col[0]),css(x.col[4])); }); mark();
-  }
-  function init(){ if(ready) return true; if(!T()) return false; ready=true; var seen={}; T().colors.forEach(function(x){ if(x.id&&!seen[x.set]){ seen[x.set]=1; var o=document.createElement('option'); o.value=o.textContent=x.set; sel.appendChild(o); } }); fill(); return true; }
-  function place(){ m.style.transform=''; var r=m.getBoundingClientRect(),W=document.documentElement.clientWidth,dx=0; if(r.right>W-8) dx=W-8-r.right; if(r.left+dx<8) dx=8-r.left; if(dx) m.style.transform='translateX('+dx+'px)'; }
-  function open(){ if(!d.open) return; if(!init()) setTimeout(open,150); place(); }
-  d.addEventListener('toggle',open);
-  window.addEventListener('resize',function(){ if(d.open) place(); });
-  sel.addEventListener('change',function(){ if(ready) fill(); });
-  m.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||!T()) return;
-    if(b.dataset.a==='dice'){ var c=cur(),L=T().colors.filter(function(x){ return x.id&&x!==c&&(!sel.value||x.set===sel.value); }); T().setColors(L[Math.random()*L.length|0].id); }
-    else if(b.dataset.a==='std'||b.dataset.c==='') T().reset();
-    else T().setColors(b.dataset.c); });
-  window.addEventListener('gt:change',mark);
-  document.addEventListener('click',function(e){ if(d.open&&!root.contains(e.target)) d.open=false; });
-  root.addEventListener('keydown',function(e){ if(e.key==='Escape'&&d.open){ d.open=false; s.focus(); } });
-})();
-  }catch(e){ var c=D.getElementById("gwcol"); if(c) c.hidden=true; }
+  b.addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); bar(!H.classList.contains("gwKs")); });
+  /* Esc im leeren Feld blendet die Leiste wieder aus */
+  D.addEventListener("keydown",function(e){ var x=e.target; if(e.key==="Escape"&&H.classList.contains("gwKs")&&x&&x.closest&&x.closest(".gwaB")&&!(x.value||"").trim()){ bar(false); b.focus(); } },true);
   /* „Gateways“ (aus index.html, GATEWAY-SWITCHER) */
   try{
 (function(){
@@ -163,8 +128,9 @@ if(i<0){(down?l[0]:l[l.length-1]).focus();return;}
 l[(i+(down?1:l.length-1))%l.length].focus();
 });
 })();
+  var su=box.querySelector(".gwsw summary"); if(su) su.title="Gateway wechseln";
   }catch(e){}
 }
-function init(){ if(row) return; var nav=D.querySelector("nav.site,nav.gnav"); if(nav) build(nav); }
+function init(){ if(box) return; var nav=D.querySelector("nav.site,nav.gnav"); if(nav) build(nav); }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",init); else init();
 })();

@@ -36,7 +36,9 @@ var RAHMEN=true;
   if(bars){
     var RD=innerWidth>720?[59,64,74]:innerWidth>520?[55,94,84]:[55,130,136], R=RD, K="gwRahmen1", M={};
     try{ M=JSON.parse(localStorage.getItem(K)||"{}")||{}; var c=M[innerWidth]; if(c&&c.length===3) R=[c[0]||RD[0],c[1]||RD[1],c[2]||RD[2]]; }catch(e){ M={}; }
-    var a=R[0], k=start?0:R[1], p=R[2];
+    /* Kompakter Kopf (31.12.2026): Adress- und Suchleiste und die frühere Zeile darunter brauchen keinen Platz mehr; die Leiste erscheint erst nach einem Klick auf die Lupe (kopfzeile.js). Frei gehalten wird nur noch die Punktezeile. */
+    var a=0, k=0, p=R[2];
+    if(!start){ H.classList.add("gwKk"); css+="html.gwKk:not(.gwKs) .gwaB{display:none!important}"; }
     H.classList.add("gwRs");
     /* Platzhalter .gwRh direkt hinter dem Menü (ein echtes Element, damit keine Außenabstände zusammenfallen). Die drei Zeilen setzen sich davor; er schrumpft um ihre Höhe. */
     css+=".gwRh{display:none}html.gwRs .gwRh{display:block;height:"+(a+k+(start?0:p))+"px}html.gwRs .gwaB + .gwRh{height:"+(k+(start?0:p))+"px}html.gwRs .gwkB + .gwRh,html.gwRs .gsp[hidden] + .gwRh{height:"+p+"px}"+
@@ -47,7 +49,7 @@ var RAHMEN=true;
     var done=function(){
       if(H.classList.contains("gwRp")) return; H.classList.add("gwRp");
       try{ var A=D.querySelector(".gwaB"), Kz=D.querySelector(".gwkB"), P=D.querySelector(".gsp"), v=[A?A.offsetHeight:0,Kz?Kz.offsetHeight:0,P&&!P.hidden?P.offsetHeight:0], o=M[innerWidth]||RD;
-        if(v[0]){ M[innerWidth]=[v[0],v[1]||o[1],v[2]||o[2]]; var ks=Object.keys(M); if(ks.length>12) delete M[ks[0]]; localStorage.setItem(K,JSON.stringify(M)); } }catch(e){}
+        if(v[2]){ M[innerWidth]=[v[0]||o[0],v[1]||o[1],v[2]]; var ks=Object.keys(M); if(ks.length>12) delete M[ks[0]]; localStorage.setItem(K,JSON.stringify(M)); } }catch(e){}
     };
     window.addEventListener("gwseite",function(){ setTimeout(done,60); });
     setTimeout(done,6000); setTimeout(function(){ H.classList.remove("gwRs"); var h=D.querySelector(".gwRh"); if(h) h.remove(); },9000);
@@ -225,7 +227,7 @@ window.addEventListener("click",function(e){
 },true);
 /* Adress- und Suchleiste unter dem Menü jeder Seite (adressleiste.js) */
 try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=false; D.head.appendChild(al); }catch(e){}
-/* Kopfzeile darunter, auf jeder Seite Farben, Gateways (Website, Lebenslauf, LinkedIn nur auf der Startseite; kopfzeile.js, entsteht aus index.html) */
+/* Kompakter Kopf: Lupe und „Gateways“ neben dem Namen im Menü, auf jeder Seite außer der Startseite (dort fest im Text). Website, Lebenslauf, LinkedIn nur auf der Startseite; „Farben“ am Reiter unten. kopfzeile.js entsteht mit tools/build_kopfzeile.py */
 try{ var kz=D.createElement("script"); kz.src=BASE+"kopfzeile.js"; kz.async=false; D.head.appendChild(kz); }catch(e){}
 /* Mini-Player: Fenster für Video oder Website, auf jeder Seite von Anfang an offen, bis es geschlossen wird (miniplayer.js) */
 try{ var mp=D.createElement("script"); mp.src=BASE+"miniplayer.js"; mp.async=false; D.head.appendChild(mp); }catch(e){}
