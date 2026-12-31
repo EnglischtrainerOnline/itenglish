@@ -106,6 +106,7 @@ for lf, ts in B["BY"].items():
 order = list(SHELF.values()); index["l"].sort(key=lambda x: order.index(x[2]))
 
 rq, info, rows = load("gateway/research-quiz.json"), load("gateway/research-info.json")["d"], []
+rq["q"] = [r for r in rq["q"] if not r[1].startswith("Which term means: ")]   # Begriffs-Fragen (build_recherche_begriffe.py) zählen hier nicht: die Gespräche bleiben bei den Inhaltsfragen
 P = [p for p in dict.fromkeys(sum(B["LEX"].values(), [])) if len(p[0]) > 2 and p[0].lower() != p[1].lower()]
 for i, t in enumerate(rq["t"]):
     raw = [r for r in rq["q"] if r[0] == i]
