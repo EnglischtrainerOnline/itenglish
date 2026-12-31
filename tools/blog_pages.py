@@ -7,6 +7,9 @@ Jeder Beitrag ist zweisprachiges Lernmaterial (Wunsch von Kip, 30.12.2026): Engl
 key (wichtige Sätze mit einer [Lücke], englisch und deutsch), talk_de. blog/punkte.js macht daraus Übungen mit Punkten (Wörter zuordnen, Lückentext, Satzbau, Quiz), die für die Rangliste zählen.
 blog/neu/ = Beitrag selbst erstellen (blog/gen/gen.js, ohne KI); die Listen für seine Auswahlfelder schreibt diese Datei nach blog/gen/index.json.
 Automatische Beiträge (dreimal täglich): tools/blog/AUTO.md und tools/blog/auto.py.
+JEDER BEITRAG NUR EINMAL (Wunsch von Kip, 31.12.2026): clash() und dupes() lassen keinen zweiten Beitrag mit demselben Thema (Feld "ref"), demselben Titel, demselben Text
+oder derselben automatischen Zeit ("auto") zu, auch nicht als Entwurf. Geprüft bei "check", beim Bau der Seiten, im Blog-Studio (tools/blog/run.py) und bei den automatischen Beiträgen.
+Selbst erstellte Beiträge (blog/gen/gen.js): genau einer pro Thema, und keiner zu einem Thema, das schon einen Beitrag in der Bibliothek hat (Liste "x" in blog/gen/index.json).
 
 Von Hand prüfen:  python3 tools/blog_pages.py check [blog/posts/<name>.json ...]   (ohne Datei: alle Beiträge)"""
 import datetime, html, json, pathlib, re, subprocess, sys
@@ -23,6 +26,8 @@ CATS = {
     "virtlantis": "Virtlantis", "gateway": "Neues im Gateway", "kurs": "Aus dem Kurs",
 }
 LEVELS = ("A1–A2", "A2–B1", "B1–B2", "C1–C2")
+# Titel der selbst erstellten Beiträge (Vorlagen TT, TR, TG und "Gateway-Tipp" in blog/gen/gen.js): ein geschriebener Beitrag darf nicht so heißen, sonst gäbe es einen Titel zweimal. Mit gen.js zusammen ändern.
+OWN = re.compile(r"(: Key Ideas in Plain English| Explained in Five Questions|: What a Beginner Should Know|: A Short Research Briefing|: Facts, Terms and Questions|: Model Sentences and a Quick Test|: Examples, Typical Mistakes and a Test)$|^(A Quick Guide to |Understanding .+ in Five Questions$|Grammar in Action: |Gateway-Tipp: )", re.I)
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 RESERVED = {"studio", "posts", "index", "alle", "neu", "gen", "bibliothek"}
 TAGS = {"p", "h2", "h3", "ul", "ol", "li", "b", "strong", "i", "em", "code", "pre", "blockquote", "a", "br", "table", "thead", "tbody", "tr", "th", "td", "span", "mark", "details", "summary"}
@@ -121,6 +126,7 @@ def check(name, d, lfs=None):
     extra = set(d)-{"title", "date", "updated", "status", "category", "lf", "level", "lang", "teaser", "minutes", "tags", "html", "vocab", "quiz", "talk", "links", "sources", "icons", "auto", "ref", "html_de", "key", "talk_de"}
     if extra: E.append("unknown fields: "+", ".join(sorted(extra)))
     need("title", str, 8, 90); need("teaser", str, 40, 230)
+    if isinstance(d.get("title"), str) and OWN.search(d["title"].strip()): E.append("title: this wording is reserved for the entries that visitors build themselves on blog/neu/ (blog/gen/gen.js, lists TT, TR, TG), so that no title exists twice. Write a different title.")
     for k in ("date", "updated"):
         v = need(k, str, 10, 10, opt=k == "updated")
         if v:
@@ -137,6 +143,7 @@ def check(name, d, lfs=None):
     for t in need("icons", list, 0, 6, opt=True) or []:
         if t not in icons(): E.append(f"icons: {t!r} is not a symbol of blog/bild.js. Possible: "+", ".join(icons())); break
     for k in ("auto", "ref"): need(k, str, 3, 80, opt=True)
+    if isinstance(d.get("ref"), str) and d["ref"] not in topics(): E.append(f"ref: {d['ref']!r} is no topic of the Gateway. Forms: t:LF3|core|19 (Themenpool topic, see gateway/dialogthemen/index.json), r:<name> (research topic), g:<number> (grammar unit), w:<name> (Gateway page, see \"w\" in blog/gen/index.json). Leave the field out if the entry is not the entry for exactly one such topic.")
     for t in need("tags", list, 0, 6, opt=True) or []:
         if not isinstance(t, str) or not 2 <= len(t) <= 30: E.append("tags: short words")
     src = need("html", str, 300, 30000)
@@ -170,6 +177,41 @@ def check(name, d, lfs=None):
             if not good_link(l["u"], ext): E.append(f"{k}: {l['u']!r} "+("must be a full https:// address" if ext else "must be an existing address inside the Gateway, written from the main folder, like gateway/#grammar or thema/"))
     return E
 
+_T = []
+def topics():
+    """Alle Themen, zu denen es genau einen Beitrag geben darf, in der Schreibweise des Feldes "ref": {ref: Name des Themas}"""
+    if not _T:
+        D = json.loads((ROOT/"gateway/dialogthemen/index.json").read_text(encoding="utf-8")); G = json.loads((ROOT/"blog/gen/index.json").read_text(encoding="utf-8"))
+        t = {f"t:{l[0]}|{x[0]}|{x[1]}": f"{l[0]}: {x[2]}" for l in D["l"] for x in l[3]}
+        t.update({f"r:{r[2]}": r[0] for r in D["r"]}); t.update({f"g:{g[0]}": f"Unit {g[0]}: {g[1]}" for g in G["g"]}); t.update({f"w:{w[0]}": w[1] for w in G["w"]})
+        _T.append(t)
+    return _T[0]
+def code(ref):
+    """ref eines Beitrags -> Thema in der Schreibweise der selbst erstellten Beiträge (blog/gen/gen.js): t:LF3|core|19 -> t-lf3-c19, g:12 -> g-12"""
+    if ref[0] == "t": lf, k, n = ref[2:].split("|"); return f"t-{lf.lower()}-{k[0]}{n}"
+    return ref[0]+"-"+ref[2:]
+def same(v): return re.sub(r"[\W_]+", "", str(v).casefold())
+def marks(d):
+    """Woran ein Beitrag wiedererkannt wird: Thema, automatische Zeit, Titel, Text"""
+    m = {"topic (ref)": d.get("ref") or "", "automatic time (auto)": d.get("auto") or "", "title": same(d.get("title") or "")}
+    m["text"] = same(body(d["html"])[2]) if isinstance(d.get("html"), str) else ""
+    return m
+def clash(name, d, others=None):
+    """Jeder Beitrag nur einmal: Fehler, wenn es Thema, Titel, Text oder automatische Zeit von d schon in einem ANDEREN Beitrag gibt (Entwürfe zählen mit)"""
+    E, m = [], marks(d)
+    for s, o in (posts() if others is None else others):
+        if s == name or not isinstance(o, dict): continue
+        mo = marks(o)
+        for k in m:
+            if m[k] and m[k] == mo[k]:
+                E.append(f"not unique: the entry blog/posts/{s}.json ({o.get('title')!r}) already has the same {k}"+(f" {d['ref']!r} = {topics().get(d['ref'], '?')}" if k.startswith("topic") else "")+". Every entry may exist only once: "+("choose another topic, or revise the existing entry." if k.startswith("topic") else "write a different title." if k == "title" else "write a different text." if k == "text" else "this time already has its entry."))
+    return E
+def dupes(P):
+    """Alle Doppelten in der Liste P = [(name, beitrag)]"""
+    out = []
+    for i, (s, d) in enumerate(P): out += [f"blog/posts/{s}.json: {x}" for x in clash(s, d, P[:i])]
+    return out
+
 def posts():
     out = []
     for f in sorted((ROOT/"blog/posts").glob("*.json")):
@@ -192,6 +234,7 @@ def build(c):
         err = check(s, d, c["lfs"])
         if err: bad.append(f"blog/posts/{s}.json: "+"; ".join(err)); continue
         P.append((s, d))
+    bad += dupes(P)
     if bad: sys.exit("Blog: \n  "+"\n  ".join(bad))
     live = sorted((x for x in P if x[1]["status"] == "published"), key=lambda x: (x[1]["date"], x[0]), reverse=True)
     head = '<link rel="stylesheet" href="blog/blog.css">\n<link rel="alternate" type="application/feed+json" title="Blog des IT English Learning Gateway" href="blog/feed.json">\n<meta property="og:type"'
@@ -227,7 +270,7 @@ def build(c):
         pages[u+"index.html"] = shell(c["page"](u, d["title"]+" | Blog | IT English", d["teaser"], "gateway", f"BLOG · {cat}", d["title"], e(d["teaser"]), cr, b, ld, d["lang"]), '<script src="blog/punkte.js"></script>\n<script src="blog/blog.js"></script>\n').replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     # ---------- Übersicht ----------
     used = [k for k in CATS if any(d["category"] == k for _, d in live)]
-    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Übungen, Punkten und Gesprächsfragen. Kostenlos und ohne Anmeldung.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
+    GEN = '<section class="bgs"><h2 class="sec">Eigenen Beitrag erstellen</h2><p class="hint">Wähle eine Rubrik und ein Thema. Der Beitrag ist sofort fertig, mit Übungen, Punkten und Gesprächsfragen. Kostenlos und ohne Anmeldung. Jeden Beitrag gibt es nur einmal: Steht zu einem Thema schon einer im Blog, kommst du direkt dorthin.</p><div id="bgen"><p class="hint">Die Themen werden geladen …</p></div></section>\n'
     b = '<p class="bown" id="bown" hidden><b>Trainer</b><a class="btn key" href="blog/studio/">+ New blog entry</a><a class="btn" href="blog/studio/#entries">Drafts and all entries</a><small>Only you see this bar, on devices where your voice editor is set up.</small></p>\n'
     mini = lambda s, cls="": f'<svg{cls} viewBox="0 0 24 24" aria-hidden="true"><path d="{SYM[s]}"/></svg>'
     n_ = lambda n: f"{n:,}".replace(",", ".")
@@ -286,7 +329,8 @@ def build(c):
         W.append([re.sub(r"[^a-z0-9]+", "-", u.replace("gateway/#", "").lower()).strip("-"), n, dsc, u, txt(first(t["body"], "Was du hier übst")) if t else "", [txt(x) for x in re.findall(r"<li>(.*?)</li>", first(t["body"], "So funktioniert es"))] if t else [], f'uebungen/{t["slug"]}/' if t else ""])
     assert len({w[0] for w in W}) == len(W)
     urls = {lf: {t["s"][0]+str(t["n"]): t["url"] for t in ts} for lf, ts in c["by"].items()}
-    gen = {"g": [[u[0], u[1], lv(u[0]), u[2] or (u[4] if len(u) > 4 else "")] for u in U], "gk": BK, "w": W, "u": urls}
+    # "x": Themen, die schon einen Beitrag in der Bibliothek haben -> sein Name. blog/gen/gen.js erstellt zu diesen Themen keinen selbst gebauten Beitrag mehr, sondern zeigt auf diesen.
+    gen = {"g": [[u[0], u[1], lv(u[0]), u[2] or (u[4] if len(u) > 4 else "")] for u in U], "gk": BK, "w": W, "u": urls, "x": {code(d["ref"]): s for s, d in sorted(live, key=lambda x: x[0]) if d.get("ref")}}
     files = {"blog/gen/index.json": json.dumps(gen, ensure_ascii=False, separators=(",", ":"))+"\n", "blog/alle.json": json.dumps(alle, ensure_ascii=False, indent=0)+"\n", "blog/feed.json": json.dumps(feed, ensure_ascii=False, indent=1)+"\n"}
     return pages, files, live
 
@@ -297,5 +341,5 @@ if __name__ == "__main__":
     for f in names:
         try: d = json.loads(f.read_text(encoding="utf-8"))
         except Exception as x: print(f"{f}: not valid JSON: {x}"); n += 1; continue
-        for x in check(f.stem, d): print(f"{f.name}: {x}"); n += 1
+        for x in check(f.stem, d)+(clash(f.stem, d) if isinstance(d, dict) else []): print(f"{f.name}: {x}"); n += 1
     print("Everything is fine." if not n else f"{n} problem(s). Repair them and check again."); sys.exit(1 if n else 0)

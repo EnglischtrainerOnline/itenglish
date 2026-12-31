@@ -106,8 +106,10 @@ var G=window.GWBlogGen;
 if(list&&G) fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){
   if(!L||!L.length) return;
   return G.base().then(function(B){
+    var once={};   /* jeder Beitrag nur einmal: ein Eintrag je Thema, und keiner zu einem Thema, das schon einen Beitrag in der Bibliothek hat (B.X) */
     L.forEach(function(x){
-      var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||!/^\d{4}-\d\d-\d\d$/.test(x[1])) return;
+      var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||!/^\d{4}-\d\d-\d\d$/.test(x[1])||B.X[p.t]||once[p.t]) return;
+      once[p.t]=1; x=[p.c,x[1]];
       var li=D.createElement("li"), e=G.esc; li.className="bp"; li.setAttribute("data-cat",h.cat); li.setAttribute("data-date",x[1]); li.setAttribute("data-seed",x[0]); li.setAttribute("data-pt",h.title);
       li.innerHTML='<a href="blog/neu/#'+e(x[0])+'"><span class="bm"><time datetime="'+x[1]+'">'+G.datum(x[1])+'</time><b>'+e(G.KIND[p.k][1])+'</b>'+(h.lf?'<i>'+e(h.lf)+'</i>':'')+'<i>'+h.level+'</i><i>selbst erstellt</i></span><strong lang="'+h.lang+'">'+e(h.title)+'</strong><span class="bt">'+e(h.teaser)+'</span></a>';
       var at=null; [].some.call(list.children,function(o){ var t=o.querySelector("time"), d=o.getAttribute("data-date")||(t&&t.getAttribute("datetime"))||""; if(d<x[1]){ at=o; return true; } });
@@ -130,8 +132,10 @@ if(num){
     if(!L||!L.length) return;
     return load("blog/bild.js").then(function(){ return load("blog/gen/gen.js"); }).then(function(){ return window.GWBlogGen.base(); }).then(function(B){
       var G=window.GWBlogGen, box=D.getElementById("lb-selbst"), ul=box&&box.querySelector("ul"), n=0; if(!ul) return;
+      var once={};
       L.slice().sort(function(a,b){ return a[1]<b[1]?1:a[1]>b[1]?-1:0; }).forEach(function(x){
-        var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h) return;
+        var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||B.X[p.t]||once[p.t]) return;
+        once[p.t]=1; x=[p.c,x[1]];
         var li=D.createElement("li"); li.innerHTML='<a href="blog/neu/#'+G.esc(x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+window.GWBild.path(window.GWBild.pick({text:h.title,cat:h.cat})[0])+'"/></svg>'+(h.lf?'<i>'+G.esc(h.lf)+'</i>':'')+'<span lang="'+h.lang+'">'+G.esc(h.title)+'</span></a>';
         ul.appendChild(li); n++;
       });

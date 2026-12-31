@@ -89,7 +89,7 @@ def publish():
         elif MODE == "delete": site = d["status"] == "published"; post(slug).unlink(); title = d["title"]; d = None
         else: answer("failed", "Unknown request."); return
     if d is not None:
-        err = blog_pages.check(slug, d)
+        err = blog_pages.check(slug, d)+blog_pages.clash(slug, d)      # clash: every entry may exist only once (same topic "ref", title or text as another entry, drafts included)
         if err: git("checkout", "--", POSTS, ok=True); answer("failed", "Not saved, because the entry has problems:\n"+"\n".join(err[:10])+"\nSend it again, or revise it."); return
         write(slug, d); title = d["title"]
     (ROOT/"blog/stand.json").write_text(json.dumps({"rid": RID})+"\n")

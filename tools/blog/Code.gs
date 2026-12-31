@@ -1,5 +1,6 @@
 /* Blog des IT English Learning Gateway: öffentliche Liste der selbst erstellten Beiträge.
-   Gespeichert wird nur der Code eines Beitrags (Rubrik, Thema, Zufallszahl) und der Tag, nichts über die Person.
+   Gespeichert wird nur der Code eines Beitrags (Rubrik, Thema, vier feste Zeichen) und der Tag, nichts über die Person.
+   Jeder Beitrag nur einmal: zu jedem Thema nimmt die Liste genau einen Eintrag an, nicht nur einen pro Tag.
    Einrichten (einmal, etwa 3 Minuten):
      1. Neue Google-Tabelle anlegen, Name z. B. "Blog IT English Gateway". Erweiterungen > Apps Script.
      2. Den ganzen Inhalt dieser Datei einfügen (alles andere löschen), speichern.
@@ -9,7 +10,7 @@
    Moderation in der Tabelle: x in Spalte "Ausblenden" blendet einen Beitrag aus, Zeile löschen entfernt ihn.
    Ausschalten: SERVER in gen.js wieder leeren. */
 var MAXDAY = 40;     // höchstens so viele neue Beiträge pro Tag, gegen Überflutung
-var KEEP = 600;      // ältere Zeilen werden gelöscht
+var KEEP = 3000;     // ältere Zeilen werden gelöscht (mehr Zeilen, als es Themen gibt: so bleibt jedes Thema nur einmal in der Liste)
 var RE = /^(t-[a-z0-9-]{2,12}-[ceh]\d{1,3}|g-\d{1,3}|r-[a-z0-9-]{2,70}|w-[a-z0-9-]{2,70})-[a-z0-9]{4}$/;
 
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -33,8 +34,8 @@ function doPost(e) {
     var s = sheet(), rows = s.getDataRange().getValues(), today = Utilities.formatDate(new Date(), "Europe/Vienna", "yyyy-MM-dd"), n = 0, topic = c.replace(/-[a-z0-9]{4}$/, "");
     for (var i = 1; i < rows.length; i++) {
       var r = String(rows[i][0]);
-      if (r === c) return out({ ok: true, dup: true });
-      if (day(rows[i][1]) === today) { n++; if (r.replace(/-[a-z0-9]{4}$/, "") === topic) return out({ ok: true, dup: true }); }   // dasselbe Thema nur einmal pro Tag
+      if (r === c || r.replace(/-[a-z0-9]{4}$/, "") === topic) return out({ ok: true, dup: true });   // jedes Thema nur einmal, egal an welchem Tag
+      if (day(rows[i][1]) === today) n++;
     }
     if (n >= MAXDAY) return out({ ok: false, why: "limit" });
     s.appendRow([c, today, ""]);

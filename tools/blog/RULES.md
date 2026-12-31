@@ -6,6 +6,11 @@ The owner, Kip, is an English trainer. On the page `blog/studio/` he describes a
 
 His request arrives as a brief (JSON). Notes in it may be dictated: read them for their meaning ("learn field" = Lernfeld, "team pool" = Themenpool).
 
+**Every entry exists only once (Kip's decision, 31 Dec 2026).** No second entry on a topic that already has one, no title twice, no text twice. `python3 tools/blog_pages.py check` and the workflow refuse such an entry, drafts included.
+- Before you write, read the titles in `blog/alle.json` (all entries, drafts too). If one of them already teaches what the brief asks for, write no entry: answer with `QUESTION:` in `.blog-summary.md`, name the existing entry and ask whether he wants it revised or a clearly different angle.
+- If the entry is THE entry for exactly one Themenpool topic, research topic, grammar unit or Gateway page, add the field `ref` so that this topic is taken: `"ref": "t:LF3|core|19"` (Lernfeld, `core`/`extra`/`history`, number of the topic as in `gateway/dialogthemen/index.json`, list `l`), `"r:<name>"` (third value of a research topic in the same file, list `r`), `"g:<number>"` (grammar unit, list `g` in `blog/gen/index.json`), `"w:<name>"` (Gateway page, list `w` there). Look into `blog/posts/` first: if another entry has this `ref`, the topic is taken. Leave `ref` out for entries that fit no single topic.
+- revise: never change `ref` or `auto`, and keep the title unless he asks for a new one.
+
 ## What you do
 - **write**: create exactly ONE new file, `blog/posts/<name>.json`. Change nothing else.
 - **revise**: change only the file `blog/posts/<slug>.json` named in the request, as he asks and as little as possible. Keep its file name, `date` and `status`.
