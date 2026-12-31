@@ -178,6 +178,8 @@ window.addEventListener("click",function(e){
 },true);
 /* Adress- und Suchleiste unter dem Menü jeder Seite (adressleiste.js) */
 try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=false; D.head.appendChild(al); }catch(e){}
+/* Zufallsseite: Reiter mit Misch-Symbol neben dem Popcorn-Reiter im Menü jeder Seite (zufall.js) */
+try{ var zf=D.createElement("script"); zf.src=BASE+"zufall.js"; zf.async=false; D.head.appendChild(zf); }catch(e){}
 /* „Fehler melden“ im Fuß jeder Seite */
 try{ var ml=D.createElement("script"); ml.src=BASE+"melden.js"; ml.defer=true; D.head.appendChild(ml); }catch(e){}
 /* Weiter-Buzzer für die nächste Frage in allen Spielen und Quizzen (weiter.js) */
