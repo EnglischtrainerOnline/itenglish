@@ -224,7 +224,7 @@ function start(D,hot){
   if(!document.fullscreenEnabled)$("full").hidden=true;
   $("prev").onclick=function(){move(-1);};$("next").onclick=function(){move(1);};
   $("rate").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b){if(e.detail)b.blur();mark(+b.dataset.r);}});
-  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(SF.on&&!SF.paused)sfPause();if(l.className==="qz"&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,ds=decks();
+  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(SF.on&&!SF.paused)sfPause();if(l.className==="qz"&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b){if(e.target.closest(".bk")&&!e.target.closest("summary,input,select,textarea,label")&&!String(window.getSelection?getSelection():""))turn();return;}var a=b.dataset.a,ds=decks();
     if(a==="flip")turn();else if(a==="say")speak();
     else if(a==="nd")go(S.g,ds[ds.findIndex(function(d){return d.id===S.d;})+1].id);
     else if(a==="ng")go(DATA.groups[DATA.groups.findIndex(function(g){return g.id===S.g;})+1].id);
