@@ -55,6 +55,8 @@ var APPS={
     {id:"qg",name:"Quiz (selbst erstellt)",keys:[["qgProg1","max"],["qgSet1","set"]]},
     {id:"rm",name:"Redemittel (Quiz)",keys:[["rmProg1","max"]]},
     {id:"ko",name:"Kollokationen (Quiz)",keys:[["koProg1","max"]]},
+    {id:"ki",name:"Kino (Wortschatz-Quiz)",keys:[["kiProg1","max"]]},
+    {id:"lr",name:"Lesetrainer (Quiz zur Wortliste)",keys:[["lrProg1","max"]]},
     {id:"em",name:"E-Mail-Trainer (Übungen)",keys:[["emProg1","max"]]},
     {id:"zt",name:"Zeitentafel (Quiz)",keys:[["ztProg1","max"]]},
     {id:"pg",name:"Prompt-Generator (Quiz)",keys:[["pgProg1","max"]]},

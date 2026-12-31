@@ -439,6 +439,12 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
   /* Zufällige Doku im Rampenlicht: bei jedem Laden der Seite neu */
   (function(){var docs=[];IT.forEach(function(it,i){if(film(i))docs.push(i);});if(docs.length)cur=docs[Math.floor(Math.random()*docs.length)];})();
   describe(); chips(); render(); sync();
+  /* Wortschatz-Quiz mit Punkten (31.12.2026, quizbox.js): deutscher Ausdruck -> welcher englische? Alle Ausdrücke aus VOC. Punkte: kiProg1 (Rangliste "ki" = Kino), Kennung "ki|englischer Ausdruck". */
+  (function(){ var h=$("edQuiz"); if(!h||!window.GWBox) return; var P=[];
+    CATS.forEach(function(c){ (VOC[c[0]]||[]).forEach(function(s){ var a=s.split(" = "); if(a.length===2) P.push([a[0],a[1],c[1]]); }); });
+    function list(){ return P.map(function(x){ var d=P.filter(function(y){ return y!==x; }).sort(function(){ return Math.random()-.5; }).slice(0,3).map(function(y){ return esc(y[0]); });
+      return {h:1,k:"ki|"+x[0],tag:x[2],q:'<span lang="de">Wie sagst du das auf Englisch?<br><b>'+esc(x[1])+'</b></span>',o:[esc(x[0])].concat(d),a:0,de:true,e:esc(x[0]+" = "+x[1])}; }); }
+    window.GWBox.bar(h,"Wortschatz-Quiz mit Punkten",function(){ return {title:"Kino: Wortschatz zu den Filmen",kick:"Kino",list:list(),id:"ki-wortschatz",pk:"kiProg1"}; },"Ausdrücke"); })();
   raf=requestAnimationFrame(function(n){last=n;loop(n);});
   fromMini();
 })();

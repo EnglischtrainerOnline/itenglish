@@ -20,11 +20,11 @@ var PAGES={
   lexicon:"quizbox gamescenes infoblock extras vocabquiz", recherche:"quizbox gamescenes infoblock extras rquiz", computergeschichte:"quizbox gamescenes extras histquiz",
   pruefung:"quizbox infoblock examroom feedback fallpruefung englischtext fachgespraech vortrag prexam",
   email:"quizbox extras", lernpfad:"quizbox extras", tutorials:"quizbox extras", gaming:"quizbox extras", techclouds:"quizbox extras", phrasen:"quizbox extras", notes:"quizbox extras",
-  chillzone:PARTY, vocabviz:SCREEN+" vocabviz", vorleser:"source-upload textsource vorleser", schreibtrainer:"kit schreibregeln schreibtrainer", lesetrainer:"infoblock source-upload textsource lesetrainer", dialoge:"ink dialogthemen dialogtrainer", durchsagen:PARTY+" announce",
+  chillzone:PARTY, vocabviz:SCREEN+" vocabviz", vorleser:"source-upload textsource vorleser", schreibtrainer:"kit schreibregeln schreibtrainer", lesetrainer:"quizbox infoblock source-upload textsource lesetrainer", dialoge:"ink dialogthemen dialogtrainer", durchsagen:PARTY+" announce",
   heute:"kit heute", hoertrainer:"kit hoertrainer", praxislabor:"kit praxislabor", terminal:"kit terminal", "prompt-generator":"quizbox source-upload kit promptgen",
   "virtual-world":"virtualworld", discord:"discordpage",
   /* p-… = Liste oder Werkzeug einer einzelnen Seite, früher in index.html */
-  grammar:"quizbox p-grammar", aufgaben:"p-aufgaben", selbstlernen:"p-selbstlernen", edutainment:"p-edutainment", lerntools:"p-lerntools", lerntipps:"p-lerntools", prompts:"p-prompts", zusammenfassungen:"p-zusammenfassungen"
+  grammar:"quizbox p-grammar", aufgaben:"p-aufgaben", selbstlernen:"p-selbstlernen", edutainment:"quizbox p-edutainment", lerntools:"p-lerntools", lerntipps:"p-lerntools", prompts:"p-prompts", zusammenfassungen:"p-zusammenfassungen"
 };
 var ALIAS={vokabeln:"lexicon",folien:"praesentationen",kursfolien:"praesentationen",trainerprompts:"prompts",virtlantis:"virtual-world",slurl:"virtual-world"};
 ["break-time","break-party","quiz-time","quiz-poster","lunch-time","presentation-time","self-study-time","test-time","good-morning","good-evening"].forEach(function(h){ ALIAS[h]="durchsagen"; });

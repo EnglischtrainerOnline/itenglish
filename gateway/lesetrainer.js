@@ -156,7 +156,7 @@ root.innerHTML=
 +'<div class="lr-c lr-rd" hidden><div class="lr-hd"><div><h2 id="lrTitle" lang="en" tabindex="-1"></h2><p class="lr-mut lr-tip">Klicke ein Wort an: Die Übersetzung erscheint sofort. Für einen Ausdruck markierst du mehrere Wörter mit der Maus oder dem Finger.</p></div><div class="lr-row"><button type="button" class="lr-b lr-i" data-a="fless" aria-label="Schrift kleiner">A−</button><button type="button" class="lr-b lr-i" data-a="fmore" aria-label="Schrift größer">A+</button><button type="button" class="lr-b lr-ed" data-a="edit">Bearbeiten</button><button type="button" class="lr-b lr-ed" data-a="new">Anderer Text</button><button type="button" class="lr-b" data-a="full" id="lrFullB"></button></div></div>'
 +'<div class="lr-gr"><div class="lr-tx" id="lrTx" lang="en" tabindex="0" role="region" aria-label="Text. Mit den Pfeiltasten von Wort zu Wort, mit Enter übersetzen, mit Umschalt und Pfeil mehrere Wörter wählen."></div>'
 +'<div class="lr-sd"><div class="lr-k" id="lrCard" tabindex="-1" aria-live="polite"></div><div class="lr-k" id="lrRound"></div></div></div></div>'
-+'<div class="lr-c lr-sv" id="lrSave"></div>';
++'<div class="lr-c lr-sv" id="lrSave"></div><div id="lrQuiz"></div>';
 var src=$(".lr-src"),rd=$(".lr-rd"),ta=$("#lrText"),fi=$("#lrFile"),url=$("#lrUrl"),msg=$("#lrMsg"),tx=$("#lrTx"),card=$("#lrCard"),drop=$(".lr-drop");
 function say(t,err){ msg.textContent=t||""; msg.classList.toggle("err",!!err); }
 
@@ -260,6 +260,18 @@ function lists(){ exAll(); if(document.activeElement&&document.activeElement.dat
   +'<div class="lr-row"><button type="button" class="lr-b" data-a="wipe">'+(wiping?"Wirklich alles löschen?":"Dokument leeren")+"</button></div>";
   $("#lrSvMsg").classList.toggle("err",!!svMsg[1]); s.querySelector(".lr-paper").scrollTop=top; }
 var lastAll=W.length;
+/* Quiz mit Punkten zur eigenen Wortliste (31.12.2026, quizbox.js): englisches Wort -> welche deutsche Übersetzung? Ab 4 Einträgen mit Übersetzung.
+   Punkte: lrProg1 (Rangliste "lr" = Lesetrainer). Kennung je englischem Wort ("lr|wort"): Jedes Wort zählt einmal, auch wenn es später noch einmal gespeichert wird. */
+function quizBar(){ var h=$("#lrQuiz"); if(!h||!window.GWBox) return; var L=[],seen={};
+  W.forEach(function(e){ var k=low(orig(e)); if(e.wait||!e.d||seen[k]) return; seen[k]=1; L.push(e); });
+  if(L.length<4){ h.innerHTML=""; return; }
+  function list(){ var out=[]; L.forEach(function(e){ var d=[],u={}; u[low(e.d)]=1;
+      L.slice().sort(function(){ return Math.random()-.5; }).forEach(function(x){ var k=low(x.d); if(d.length<3&&!u[k]&&x!==e){ u[k]=1; d.push(esc(x.d)); } });
+      if(d.length===3) out.push({h:1,k:"lr|"+low(orig(e)),q:'<span lang="de">Was bedeutet das auf Deutsch?</span><br><b lang="en">'+esc(orig(e))+'</b>',o:[esc(e.d)].concat(d),a:0,de:true,e:esc(orig(e)+" = "+e.d)}); });
+    return out; }
+  if(!list().length){ h.innerHTML=""; return; }
+  window.GWBox.bar(h,"Quiz zu meiner Wortliste",function(){ return {title:"Meine Wortliste",kick:"Lesetrainer",list:list(),id:"lr-wortliste",pk:"lrProg1"}; },"Einträge"); }
+var lists0=lists; lists=function(){ var r=lists0.apply(this,arguments); try{ quizBar(); }catch(e){} return r; };
 /* gibt es Wörter aus mehreren Texten, während einer geöffnet ist? */
 function several(){ return !!doc&&!rd.hidden&&W.some(function(e){ return e.k===doc.k; })&&W.some(function(e){ return e.k!==doc.k; }); }
 var lt=0,wiping=false,svMsg=["",0]; function later(){ clearTimeout(lt); lt=setTimeout(lists,400); }
