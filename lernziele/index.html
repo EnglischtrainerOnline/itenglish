@@ -239,6 +239,7 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 #stack.last::before{display:none}
 #card{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
 #card.b{transform:rotateY(180deg)}
+#card.tw{animation:lzTw .45s cubic-bezier(.3,.7,.3,1)}@keyframes lzTw{50%{translate:0 -10px;scale:1.03}}
 #card.out{transition:transform .22s ease-in,opacity .22s;opacity:0}
 .face{position:absolute;inset:0;border-radius:18px;background:#fbfdfd;color:#0c1b22;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
 .face.bk{transform:rotateY(180deg)}
@@ -293,7 +294,7 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 <section id="desk" aria-label="Kartenstapel"><div class="wrap">
 <ul id="chap" aria-label="Kapitel"></ul>
 <div id="play">
-<div id="info"><span id="pos" role="status">Karten werden geladen …</span><button type="button" id="rnd" title="20 zufällige Karten aus allen Bereichen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Zufallsmix</button><button type="button" id="mix" aria-pressed="false" title="Karten dieses Stapels mischen">Mischen</button><button type="button" id="sofa" aria-pressed="false" title="Die Karten laufen von selbst: 12 Sekunden Vorderseite, 12 Sekunden Rückseite, ohne Einschätzung. Für je 5 Minuten gibt es 10 Punkte"><span aria-hidden="true">🛋</span> Sofa-Modus</button><button type="button" id="full">Vollbild</button></div>
+<div id="info"><span id="pos" role="status">Karten werden geladen …</span><button type="button" id="rnd" title="20 zufällige Karten aus allen Bereichen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Zufallsmix</button><button type="button" id="mix" aria-pressed="false" title="Karten dieses Stapels mischen">Mischen</button><button type="button" id="sofa" aria-pressed="false" title="Die Karten laufen von selbst: 12 Sekunden Vorderseite, 12 Sekunden Rückseite, ohne Einschätzung. Für je 5 Minuten gibt es 10 Punkte"><span aria-hidden="true">🛋</span> Sofa-Modus</button><button type="button" id="ton" aria-pressed="true" title="Leises Geräusch beim Umdrehen der Karte ein- oder ausschalten">🔊 Ton an</button><button type="button" id="full">Vollbild</button></div>
 <div id="stack"><div id="card"></div></div>
 <div id="rate">
 <button type="button" class="nv p" id="prev" aria-label="Vorherige Karte">←</button>

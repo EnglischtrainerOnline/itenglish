@@ -141,7 +141,22 @@ function mark(r){
   var c=$("card");busy=1;var x=[0,-60,0,60][r];c.style.transform="translate("+x+"%,"+(r===2?70:46)+"%) rotate("+x/6+"deg)"+(flip?" rotateY(180deg)":"");c.classList.add("out");
   setTimeout(function(){busy=0;c.style.cssText="transition:none";at++;show();void c.offsetWidth;c.style.cssText="";},matchMedia("(prefers-reduced-motion:reduce)").matches?0:220);
 }
-function turn(){if(!Q[at])return;flip=!flip;$("card").classList.toggle("b",flip);}
+/* Umdrehen: Karte hebt sich kurz, dazu ein leises Papiergeräusch (im Browser erzeugt, keine Datei). Ton aus: lzTon {off:1} */
+var AC=null,TON=!get("lzTon",{}).off;
+function tonBtn(){var b=$("ton");if(!b)return;b.setAttribute("aria-pressed",String(TON));b.textContent=TON?"🔊 Ton an":"🔇 Ton aus";}
+function swish(){if(!TON)return;try{
+  var A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=AC||new A();if(AC.state==="suspended")AC.resume();
+  var t=AC.currentTime+.01,n=Math.floor(AC.sampleRate*.2),bf=AC.createBuffer(1,n,AC.sampleRate),d=bf.getChannelData(0),i;
+  for(i=0;i<n;i++)d[i]=Math.random()*2-1;
+  var src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=bf;f.type="bandpass";f.Q.value=.9;
+  f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(3400,t+.18);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+.2);
+  src.connect(f);f.connect(g);g.connect(AC.destination);src.start(t);src.stop(t+.21);
+  var o=AC.createOscillator(),og=AC.createGain(),t2=t+.3;o.type="sine";o.frequency.setValueAtTime(190,t2);o.frequency.exponentialRampToValueAtTime(95,t2+.09);
+  og.gain.setValueAtTime(.0001,t2);og.gain.exponentialRampToValueAtTime(.09,t2+.008);og.gain.exponentialRampToValueAtTime(.0001,t2+.12);
+  o.connect(og);og.connect(AC.destination);o.start(t2);o.stop(t2+.13);
+}catch(e){}}
+function turn(){if(!Q[at])return;flip=!flip;var c=$("card");c.classList.toggle("b",flip);c.classList.remove("tw");void c.offsetWidth;c.classList.add("tw");swish();}
 function speak(){var q=Q[at];if(!q)return;var d=DK[q[0]],s=say(d,q[1]),u=new SpeechSynthesisUtterance((s[0]+" "+s[1]).trim());u.lang=d.l==="de"?"de-DE":"en-US";u.rate=.92;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 
 /* ---- Sofa-Modus: Karten laufen von selbst (Zeiten wie in ../gateway/sofa.js) ---- */
@@ -218,6 +233,7 @@ function start(D,hot){
   $("chap").onclick=function(e){var b=e.target.closest("button");if(b)go(S.g,b.dataset.d);};
   $("rnd").onclick=function(){go("zufall");};
   $("mix").onclick=function(){S.mix=S.mix?0:1;build(S.mix?null:Q[at]);};
+  tonBtn();$("ton").onclick=function(){TON=!TON;put("lzTon",{off:TON?0:1});tonBtn();if(TON)swish();};
   $("sofa").onclick=function(){if(SF.on)sfOff();else sfOn();};$("sfP").onclick=sfPause;$("sfX").onclick=sfOff;
   $("full").onclick=function(){var x=$("desk");try{var p=document.fullscreenElement?document.exitFullscreen():x.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}};
   document.addEventListener("fullscreenchange",function(){$("full").textContent=document.fullscreenElement?"Vollbild beenden":"Vollbild";});
