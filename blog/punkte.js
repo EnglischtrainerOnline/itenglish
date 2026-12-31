@@ -29,6 +29,7 @@ function btn(cls,html){ var b=el("button",cls,html); b.type="button"; return b; 
 
 /* ---------- ein Beitrag: Stand der Stationen ---------- */
 function DN(){ return window.GWDone; }
+var ALL=[];   /* alle Stationen dieser Seite, für die Zeile „gelöst / offen“ (seitenpunkte.js) */
 function Entry(id){ this.id=id; this.st=[]; this.max=0; }
 Entry.prototype.key=function(k,a,b){ var d=DN(); return d?d.id("bl "+this.id+" "+k+" "+a,b):""; };
 function gone(key){ var d=DN(); return !!d&&!!key&&d.has(key); }
@@ -38,7 +39,7 @@ Entry.prototype.track=function(k,n,box){
     run:function(){ return run; }, reset:function(){ run=0; },
     touch:function(){ var o=get(); if(o.m[E.id]!==E.max){ o.m[E.id]=E.max; put(o); } },
     hit:function(key){ run++; var o=get(), d=DN(), more; if(d&&key){ more=d.add(key); if(more) o[k][E.id]=Math.min(n,(+o[k][E.id]||0)+1); } else { more=run>(+o[k][E.id]||0); if(more) o[k][E.id]=run; } o.m[E.id]=E.max; put(o); return more; }};
-  E.st.push(T); E.max+=n*PT[k]; return T;
+  E.st.push(T); ALL.push(T); E.max+=n*PT[k]; return T;
 };
 /* Kasten am Ende einer Station */
 /* Meilensteine (meilensteine/meilen.js): Jede Übung, die bis zum Ende gemacht ist, steht in gwDone1 als "b-<Beitrag>/<v|g|s|q>": [Tag, richtig, möglich].
@@ -274,7 +275,9 @@ function list(){
     i.className="bq-m"+(seen&&b>=n?" ok":""); i.textContent=seen?(b>=n?"✓ ":"")+b+" von "+n+" Punkten":"bis zu "+n+" Punkte";
   });
 }
-window.GWBlogPunkte={init:init,sum:sum};
+/* Aufgaben dieser Seite: {done: gelöst, n: alle}; für seitenpunkte.js */
+function page(){ var d=0, n=0; ALL.forEach(function(T){ n+=T.n; d+=T.best(); }); return {done:d,n:n}; }
+window.GWBlogPunkte={init:init,sum:sum,page:page};
 function start(){ init(D); list(); }
 start();   /* sofort, damit das Beitragsrad (blog/blog.js, wird danach geladen) die Punkte-Zeichen der Liste schon mitnimmt */
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start);

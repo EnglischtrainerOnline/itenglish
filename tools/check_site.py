@@ -152,6 +152,11 @@ if r.returncode: bad("Topic dialogues out of date", (r.stdout+r.stderr).strip().
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_vorleser.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Vorleser texts out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_vorleser.py")
 
+# 7c Punkte auf jeder Seite (seitenpunkte.js): punkte/ muss zu den Fragensammlungen passen, suche.js muss die Datei laden
+r = subprocess.run(["node", str(ROOT/"tools/build_punkte.mjs"), "--check"], capture_output=True, text=True, cwd=str(ROOT))
+if r.returncode: bad("Points on every page out of date", ((r.stdout+r.stderr).strip().splitlines() or ["?"])[-1]+" → run node tools/build_punkte.mjs")
+if 'BASE+"seitenpunkte.js"' not in rd("suche.js"): bad("Points on every page", "suche.js no longer loads seitenpunkte.js, so the pages have no row with solved and open questions")
+
 # 8 Browser
 def browser():
     from playwright.sync_api import sync_playwright

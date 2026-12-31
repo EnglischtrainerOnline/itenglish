@@ -184,6 +184,8 @@ try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=f
 try{ var kz=D.createElement("script"); kz.src=BASE+"kopfzeile.js"; kz.async=false; D.head.appendChild(kz); }catch(e){}
 /* Mini-Player: Fenster für Video oder Website, auf jeder Seite von Anfang an offen, bis es geschlossen wird (miniplayer.js) */
 try{ var mp=D.createElement("script"); mp.src=BASE+"miniplayer.js"; mp.async=false; D.head.appendChild(mp); }catch(e){}
+/* Punkte auf jeder Seite: Zeile „Fragen zu dieser Seite: x gelöst, y offen“ mit Knopf zum Punktesammeln unter der Kopfzeile (seitenpunkte.js, Daten in punkte/) */
+try{ var sp=D.createElement("script"); sp.src=BASE+"seitenpunkte.js"; sp.async=false; D.head.appendChild(sp); }catch(e){}
 /* Zufallsseite: Reiter mit Misch-Symbol neben dem Popcorn-Reiter im Menü jeder Seite (zufall.js) */
 try{ var zf=D.createElement("script"); zf.src=BASE+"zufall.js"; zf.async=false; D.head.appendChild(zf); }catch(e){}
 /* „Fehler melden“ im Fuß jeder Seite */
