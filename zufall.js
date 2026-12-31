@@ -2,7 +2,8 @@
    Ein Klick öffnet eine zufällige Gateway-Seite im selben Tab. Geladen von suche.js, also auf jeder Seite; keine Seite braucht eine Änderung.
    Woher die Seiten kommen: suche.json (gebaut von tools/build_search.py), wird erst beim ersten Klick geladen. Neue Seiten, Themen, Blogbeiträge und Spiele
    sind damit von selbst dabei. Vier Töpfe mit festen Anteilen (WEIGHT), damit die vielen Blogbeiträge und Themen die Werkzeuge nicht verdrängen:
-     seite = Seiten & Werkzeuge, thema = Themenseiten und Lernfeld-Übersichten, blog = Blogbeiträge, spiel = Spiele & Quizshows.
+     seite = Seiten & Werkzeuge, thema = Themenseiten und Lernfeld-Übersichten, blog = Blogbeiträge,
+     spiel = alle Spiele und Quiz: jedes Spiel der Spielhalle, jede Quizshow, die Einzelspiele und die Seiten mit eigenem Quiz (PLAY).
    Nicht dabei: SKIP (Startseite, Impressum, Datenschutz, Durchsagen), die offene Seite und die letzten 30 Zufallsseiten dieses Tabs.
    Lädt suche.json nicht (offline, langsam): Ziel aus den Links des Menüs.
    Platz im Menü: der Reiter nutzt die Regeln für zwei Reiter aus suche.js (Klassen gwsTab und gws2). Kein Reiter in einem Frame oder mit ?embed= (dort steht die Lupe an dieser Stelle). */
@@ -10,7 +11,9 @@
 "use strict";
 if(window.GWZufall) return;
 var D=document, BASE=D.currentScript.src.replace(/zufall\.js.*$/,""), KEY="gwZufall", KEEP=30, WAIT=2500;
-var WEIGHT={seite:40,thema:25,blog:20,spiel:15};
+var WEIGHT={seite:30,thema:20,blog:15,spiel:35};
+/* Seiten, die selbst ein Spiel oder ein Quiz sind: zählen zum Topf spiel (zusammen mit allen Spielen der Spielhalle und allen Quizshows aus suche.json, Gruppe g) */
+var PLAY=/^(tech-term-(maze|hoops|cards)\/|tech-arcade\/#stapel|quiz\/|gateway\/#(einstufung|pruefung|tests|fehler|lexicon|recherche|linking|phrasal|satzbau|tensetrainer|tipptrainer|computergeschichte))$/;
 var SKIP=/^$|#(impressum|datenschutz|durchsagen)$/;
 try{ if(/[?&]embed=/.test(location.search)||window.top!==window.self) return; }catch(e){ return; }
 var tab=null, pools=null, wait=null, busy=false;
@@ -22,7 +25,7 @@ function sort(list){
   var p={seite:[],thema:[],blog:[],spiel:[]}, had={};
   list.forEach(function(x){
     var g=x[0], u=x[3]; if(typeof u!=="string"||/^https?:/.test(u)||had[u]) return;
-    var k=g==="t"||/^thema\//.test(u)?"thema":g==="g"?"spiel":g==="s"?(/^blog\/[^\/#]+\/$/.test(u)&&!/^blog\/(bibliothek|neu)\/$/.test(u)?"blog":"seite"):"";
+    var k=g==="t"||/^thema\//.test(u)?"thema":g==="g"||PLAY.test(u)?"spiel":g==="s"?(/^blog\/[^\/#]+\/$/.test(u)&&!/^blog\/(bibliothek|neu)\/$/.test(u)?"blog":"seite"):"";
     if(!k||SKIP.test(u)) return; had[u]=1; p[k].push(u);
   });
   return p;
