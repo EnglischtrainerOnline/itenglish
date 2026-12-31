@@ -53,6 +53,15 @@ var css=
 +"@media(max-width:1000px){.gwl-tv{position:relative;top:auto;right:auto;width:min(100% - 32px,520px);margin:14px auto 16px}.gwl-hd.gwl-has{padding-top:0!important}}"
 +"@media(max-width:480px){.gwl-tv{padding:9px 9px 22px;border-radius:20px 20px 16px 16px}.gwl-tv i{bottom:7px}.gwl-ch{bottom:3px!important}}"
 +"@media print{.gwl-tv,.gwl-fl{display:none!important}h1::after{display:none!important}nav.site,nav.gnav{background-image:none!important}}"
+/* 8 compact page header (31 Dec 2026, step 3 of the redesign, Kip: "more compact and straightforward"): the tool of a page should start as high as possible.
+   a) The intro text under the title (p.sub, p.disc) shows two lines; if it is longer, a button "Mehr lesen" opens the rest (clamp() below). Nothing is removed from the text.
+      Wide screens with the monitor beside the text: six lines, because the monitor sets the height of the header there anyway and what follows must not slide under it.
+   b) Phones: the monitor above the title is smaller (it was as wide as the screen). Larger screens: unchanged. */
++".gwl-hd .gwl-cl{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;padding-top:0!important;padding-bottom:0!important}.gwl-hd .gwl-cl[data-gp]{margin-top:var(--gwlt)!important;margin-bottom:var(--gwlb)!important}"
++".gwl-more{display:flex;width:max-content;align-items:center;min-height:30px;margin:2px 0 0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--gwa);font:600 14px/1.4 Outfit,'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.gwl-more[hidden]{display:none}.gwl-more:hover{filter:brightness(1.2)}.gwl-more:focus-visible{outline:2px solid currentColor;outline-offset:3px}"
++"@media(min-width:1001px){.gwl-hd.gwl-has .gwl-cl{-webkit-line-clamp:6;line-clamp:6}}"
++"@media(max-width:720px){.gwl-tv{width:min(64%,250px);margin:12px auto 8px}}"
++"@media print{.gwl-hd .gwl-cl{display:block!important;-webkit-line-clamp:none;line-clamp:none;overflow:visible}.gwl-more{display:none!important}}"
 ;
 var SELS;
 function sel(x){ return SELS.split(",").map(function(s){ return s+x; }).join(","); }
@@ -118,7 +127,22 @@ var st=D.createElement("style"); st.id="gwlCss"; st.dataset.nt="1"; st.textConte
 /* ---- put pictures into the monitor ---- */
 var ORD="start pool course aufgaben selbstlernen willkommen notes zusammenfassungen praesentationen durchsagen lerntools lerntipps tests arbeitsblatt mindmap road spick prompt recherche praesentieren email pruefung kurse news prompts computergeschichte gaming tutorials sprache grammar fehler lexicon phrasal phrasen linking lernpfad techclouds tipptrainer tensetrainer satzbau vocabviz einstufung chillzone edutainment gamezone quizzone show jeopardy virtual-world arcade maze hoops penalty impressum datenschutz caption discord vorleser lesetrainer dialoge zeitentafel heute hoertrainer praxislabor prompt-generator schreibtrainer terminal unterhaltung".split(" ");
 function tv(svg,id){ if(!svg||svg.closest(".gwl-tv")) return; var b=D.createElement("div"),s=D.createElement("div"),i=ORD.indexOf(id)+1; b.className="gwl-tv"; s.className="gwl-s"; b.setAttribute("aria-hidden","true"); svg.parentNode.insertBefore(b,svg); s.appendChild(svg); b.appendChild(s); b.insertAdjacentHTML("beforeend",'<i class="gwl-ch">CH '+(i<10?"0":"")+(i||99)+'</i><i class="gwl-led"></i>'); var h=b.closest(".page>header,header.page"); if(h) head(h,true); return b; }
-function head(h,has){ if(!h) return; h.classList.add("gwl-hd"); if(has) h.classList.add("gwl-has"); if(!h.querySelector(".gwl-fl")) h.insertAdjacentHTML("beforeend",'<div class="gwl-fl" aria-hidden="true"></div>'); }
+function head(h,has){ if(!h) return; h.classList.add("gwl-hd"); if(has) h.classList.add("gwl-has"); if(!h.querySelector(".gwl-fl")) h.insertAdjacentHTML("beforeend",'<div class="gwl-fl" aria-hidden="true"></div>'); clamp(h); }
+/* 8a intro text: two lines, the rest behind "Mehr lesen". The button appears only while the text is really cut (checked whenever the text gets a new size: page shown, window resized). */
+var RO=window.ResizeObserver?new ResizeObserver(function(l){ l.forEach(function(e){ fit(e.target); }); }):null;
+function fit(p){ var b=p._gwlB; if(!b) return; if(p.classList.contains("gwl-cl")) b.hidden=!(p.scrollHeight>p.clientHeight+2); }
+function clamp(h){ try{
+  var p=h.querySelector("p.sub,p.disc"); if(!p||p._gwlB||!RO||p.closest("dialog")) return;
+  var b=D.createElement("button"); b.type="button"; b.className="gwl-more"; b.lang="de"; b.hidden=true; b.textContent="Mehr lesen"; b.setAttribute("aria-expanded","false");
+  if(!p.id) p.id="gwlI"+(++clamp.n); b.setAttribute("aria-controls",p.id);
+  /* a cut text may have no padding above or below (the next line would show in it); the same space is kept as margin, so nothing below moves */
+  var cs=getComputedStyle(p), pt=parseFloat(cs.paddingTop)||0, pb=parseFloat(cs.paddingBottom)||0;
+  if(pt||pb){ p.style.setProperty("--gwlt",((parseFloat(cs.marginTop)||0)+pt)+"px"); p.style.setProperty("--gwlb",((parseFloat(cs.marginBottom)||0)+pb)+"px"); p.setAttribute("data-gp","1"); }
+  p._gwlB=b; p.classList.add("gwl-cl"); p.parentNode.insertBefore(b,p.nextSibling);
+  b.addEventListener("click",function(){ var open=p.classList.toggle("gwl-cl")===false; b.textContent=open?"Weniger":"Mehr lesen"; b.setAttribute("aria-expanded",open?"true":"false"); });
+  RO.observe(p); fit(p);
+}catch(e){} }
+clamp.n=0;
 function scene(h,id){ if(h.querySelector(".gwl-tv")) return; h.insertAdjacentHTML("afterbegin",'<svg class="gwl-v" viewBox="0 0 568 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+V[id]()+'</svg>'); tv(h.querySelector(".gwl-v"),id); }
 function look(){ [].forEach.call(D.querySelectorAll(".page"),function(p){ if(p.hidden||p.id.slice(0,5)!=="page-") return; var id=p.id.slice(5),h=p.querySelector("header"); if(!h) return; if(V[id]) scene(h,id); head(h,!!h.querySelector(".gwl-tv,.pt-sc")); }); }
 function start(){
