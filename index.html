@@ -653,7 +653,19 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       @media (max-width:400px){.bzs .bz b{font-size:.54rem;letter-spacing:.02em;padding-left:.02em}}
       @media (min-width:861px){.bzs{position:relative;flex-direction:column;align-items:center;gap:6px}.bzs .bz svg{width:clamp(84px,7.4vw,100px);height:clamp(84px,7.4vw,100px)}
         .bzx{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;z-index:1}
-        .hero .copy p.lede{padding-right:clamp(104px,9.6vw,128px)}}
+        .hero .copy p.lede{padding-right:clamp(104px,9.6vw,128px)}
+        /* SYMBOL-MITTE (Kip, 31 Dec 2026): the symbol column stands on the middle line of the page, exactly above the four bottom tabs (they are centred on 50%).
+           The text column therefore ends half a symbol width right of the middle, and the main picture is pushed to the right: on wide screens the hero
+           reaches up to 72 px into the right margin (--ex), so the picture keeps its size. --zw = width of one symbol (drawing + 2 x 6 px padding). */
+        .hero{--zw:calc(clamp(84px,7.4vw,100px) + 12px);--ex:clamp(0px,calc((100vw - 1120px)/2 - 24px),72px);margin-right:calc(-1*var(--ex));grid-template-columns:calc((100% - var(--ex))/2 + var(--zw)/2) minmax(0,1fr)}
+        .bzs{margin-left:auto}
+        /* Nothing in the text column may run under the symbols (pill, button, links): the column keeps a free strip on the right, only the title row reaches into it.
+           min-height: the column of five must end inside the hero. */
+        .hero .copy{--zs:calc(var(--zw) + 14px);padding-right:var(--zs);min-height:calc(5*var(--zw) + 118px)}
+        .hero .copy .ht{margin-right:calc(-1*var(--zs))}
+        .hero .copy p.lede{padding-right:0}}
+      /* Phones: the row of five is centred too */
+      @media (max-width:720px){.bzs{width:100%;justify-content:center}}
       @media print{.bz svg{filter:none}}
       </style>
       <div class="ht">
