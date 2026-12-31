@@ -2,7 +2,8 @@
    Eingabe = Suchbegriff: Enter oder der Knopf links sucht im Web (DuckDuckGo) im Such-Tab. Das ist EIN zweiter Tab mit festem Namen (WEBTAB): Jede weitere Suche landet im selben Tab, es entstehen nicht immer neue.
    Geht nur ohne "noopener" (sonst findet der Browser den Tab nicht wieder), wie beim Duck.ai-Tab in suche.js. Die Liste bietet außerdem die Suche im Gateway und Wikipedia (im Gateway-Browser).
    Die Lupe links in der Leiste öffnet die Suche im Gateway (suche.js, auch Strg+K). Sie stand bis 31.12.2026 als Reiter im Menü.
-   Eingabe = Adresse: Die Website öffnet im Gateway-Browser, einem Fenster über der Seite. Adressen des Gateways öffnen im selben Tab.
+   Eingabe = Adresse: Die Website oder das YouTube-Video öffnet im Mini-Player (miniplayer.js), einem kleinen Fenster, das über der Seite schwebt und offen bleibt. Adressen des Gateways öffnen im selben Tab.
+   Der Knopf mit dem Fenster-Symbol rechts im Feld öffnet und schließt den Mini-Player. Der frühere Gateway-Browser (Fenster über der ganzen Seite) ist nur noch Ersatz, falls miniplayer.js fehlt.
    Viele Websites verbieten die Anzeige in fremden Seiten. Bekannte stehen in NOFRAME und öffnen gleich in einem neuen Tab; bei allen anderen steht im Browser der Knopf „Neuer Tab“.
    Neue Website, die sich nicht einbetten lässt: Domain in NOFRAME ergänzen. Es wird nichts gespeichert, was jemand eingibt. Doku: Projektnotiz adressleiste-notes.md */
 (function(){
@@ -79,6 +80,7 @@ function buildWin(){
   win.addEventListener("close",function(){ frame.removeAttribute("src"); frame.src="about:blank"; if(inp) inp.focus(); });
 }
 function show(u,push){
+  if(window.GWMini&&GWMini.show){ GWMini.show(u); say(""); return; }
   if(!win) buildWin(); if(!win.showModal) { tab(u,"Dein Browser kann das Fenster nicht zeigen."); return; }
   if(push){ hist=hist.slice(0,pos+1); hist.push(u); pos=hist.length-1; }
   var y=tube(u); adr.value=u; newtab.href=u;
@@ -90,10 +92,10 @@ function show(u,push){
 /* ---------- Leiste ---------- */
 function options(raw){
   var u=asUrl(raw), o=[]; if(!raw) return o;
-  if(u) o.push({k:"u",t:"Adresse öffnen",d:host(u)+(BASE&&u.indexOf(BASE)===0?" · Gateway":tube(u)?" · Video im Gateway-Browser":blocked(u)?" · neuer Tab ↗":" · im Gateway-Browser"),u:u});
+  if(u) o.push({k:"u",t:"Adresse öffnen",d:host(u)+(BASE&&u.indexOf(BASE)===0?" · Gateway":tube(u)?" · Video im Mini-Player":blocked(u)?" · neuer Tab ↗":" · im Mini-Player"),u:u});
   var g={k:"g",t:"Im Gateway suchen",d:"Seiten, Themen, Fachbegriffe, Grammatik"}, w={k:"w",t:"Im Web suchen",d:"DuckDuckGo · Such-Tab ↗"};
   if(u) o.push(g,w); else o.push(w,g);
-  if(!u) o.push({k:"p",t:"Wikipedia (English)",d:"im Gateway-Browser"});
+  if(!u) o.push({k:"p",t:"Wikipedia (English)",d:"im Mini-Player"});
   return o;
 }
 function draw(){
@@ -112,6 +114,7 @@ function build(nav){
   /* Zwei Funktionen in einer Leiste (Wunsch von Kip, 31.12.2026): links im Web suchen (DuckDuckGo, Such-Tab), rechts im Gateway suchen. Enter = links. */
   bar.innerHTML='<div class="gwaI"><form class="gwaF" autocomplete="off"><button type="submit" class="gwaD" title="Im Web suchen mit DuckDuckGo (Enter). Eine Adresse wird geöffnet." aria-label="Im Web suchen mit DuckDuckGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.9 2.6 15.1 0 18M12 3c-2.6 2.9-2.6 15.1 0 18"/></svg><span class="gwaL">DuckDuckGo</span><span class="gwaK">Web</span></button>'+
     '<input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gwaList" aria-label="Suchbegriff oder Adresse: links im Web suchen, rechts im Gateway" placeholder="Suchbegriff: links im Web, rechts im Gateway" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">'+
+    '<button type="button" class="gwaP" title="Mini-Player: Video oder Website in einem kleinen Fenster" aria-label="Mini-Player öffnen oder schließen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor"/></svg></button>'+
     '<button type="button" class="gwaG" title="Im Gateway suchen (Strg+K)" aria-label="Im Gateway suchen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span>IT English</span></button></form><ul class="gwaS" id="gwaList" role="listbox" aria-label="Was möchtest du tun?" hidden></ul><p class="gwaM" role="status" hidden></p></div>';
   nav.parentNode.insertBefore(bar,nav.nextSibling);
   inp=bar.querySelector("input"); list=bar.querySelector(".gwaS"); msg=bar.querySelector(".gwaM");
@@ -120,6 +123,11 @@ function build(nav){
   bar.querySelector("form").addEventListener("submit",function(e){ e.preventDefault(); if(act>-1) pick(act); else { var raw=inp.value; list.hidden=true; inp.setAttribute("aria-expanded","false"); go(raw); } });
   /* Lupe: Suche im Gateway, mit dem Begriff aus dem Feld; leeres Feld = Themen A–Z */
   bar.querySelector(".gwaG").addEventListener("click",function(){ list.hidden=true; inp.setAttribute("aria-expanded","false"); act=-1; if(window.GWSuche) GWSuche.open(inp.value.trim()); });
+  /* Mini-Player öffnen oder schließen; der Knopf zeigt, ob das Fenster offen ist */
+  var mp=bar.querySelector(".gwaP");
+  function mpSet(){ mp.setAttribute("aria-pressed",String(!!(window.GWMini&&GWMini.isOpen()))); }
+  mp.addEventListener("click",function(){ if(window.GWMini&&GWMini.toggle) GWMini.toggle(); mpSet(); });
+  D.addEventListener("gw:mini",mpSet); mpSet();
   inp.addEventListener("input",function(){ act=-1; say(""); draw(); });
   inp.addEventListener("focus",draw);
   inp.addEventListener("blur",function(){ setTimeout(function(){ if(D.activeElement!==inp){ list.hidden=true; inp.setAttribute("aria-expanded","false"); } },150); });
@@ -136,6 +144,7 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".gwaI{position:relative;box-sizing:border-box;max-width:1180px;margin:0 auto;padding:0 24px}.gwaF{display:flex;align-items:center;gap:8px;height:42px;margin:0;padding:0 5px;border:1px solid #33485a;border-radius:999px;background:#0A0F14}.gwaF:focus-within{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}.gwaF svg{flex:none;width:20px;height:20px;color:var(--a)}"+
 ".gwaB input,.gwaW input{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 16px/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:normal;box-shadow:none;-webkit-appearance:none;appearance:none}.gwaB input::placeholder{color:#8298a8;font-family:Outfit,system-ui,sans-serif}"+
 ".gwaF .gwaD,.gwaF .gwaG{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;height:32px;margin:0;padding:0 14px;border:0;border-radius:999px;background:var(--a);color:#031E24;font:600 15px/1 Outfit,system-ui,sans-serif;letter-spacing:normal;text-transform:none;white-space:nowrap;cursor:pointer;box-shadow:none}.gwaF .gwaD:hover,.gwaF .gwaG:hover{filter:brightness(1.12)}.gwaF .gwaD svg,.gwaF .gwaG svg{width:18px;height:18px;color:inherit}.gwaF .gwaK{display:none}"+
+".gwaF .gwaP{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:1px solid #33485a;border-radius:50%;background:none;color:#93A8B8;cursor:pointer;box-shadow:none}.gwaF .gwaP svg{width:18px;height:18px;color:inherit}.gwaF .gwaP:hover{border-color:var(--a);color:var(--a)}.gwaF .gwaP[aria-pressed=true]{border-color:var(--a);color:var(--a);background:color-mix(in srgb,var(--a) 16%,transparent)}"+
 ".gwaS{position:absolute;left:24px;right:24px;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;border:1px solid var(--a);border-radius:16px;background:#0A0F14;box-shadow:0 18px 50px #000b}.gwaS li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;padding:10px 12px;border-radius:10px;cursor:pointer}.gwaS li:hover,.gwaS li[aria-selected=true]{background:#17232F}.gwaS b{font-weight:600;color:#fff;overflow-wrap:anywhere}.gwaS q{quotes:'„' '“';font-weight:500;color:var(--a)}.gwaS span{margin-left:auto;font-size:14px;color:#93A8B8}"+
 ".gwaM{margin:8px 4px 0;font-size:15px;color:#b9c9d4}.gwaM[hidden],.gwaS[hidden]{display:none}.gwaM a,.gwaH a{color:var(--a);font-weight:600}"+
 ".gwaW{--a:var(--gwa,var(--th-a,#00B2CA));position:fixed;inset:0;width:min(1500px,96vw);max-width:100vw;height:92dvh;max-height:100dvh;margin:auto;padding:0;border:1px solid var(--a);border-radius:16px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:500 15px/1.35 Outfit,system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.gwaW[open]{display:flex;flex-direction:column}.gwaW::backdrop{background:rgba(3,7,11,.78)}"+
@@ -143,11 +152,11 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".gwaAf{flex:1;min-width:0;height:40px;margin:0;padding:0 14px;border:1px solid #33485a;border-radius:999px;background:#060A0E}.gwaAf:focus-within{border-color:var(--a)}.gwaW input{font-size:15px}.gwaN{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 14px;border:1px solid #33485a;border-radius:999px;color:#E8F0F5;font-weight:600;text-decoration:none;white-space:nowrap}.gwaN:hover{border-color:var(--a)}"+
 ".gwaLd{flex:none;height:3px;background:linear-gradient(90deg,transparent,var(--a),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:gwaLd 1.1s linear infinite}.gwaLd[hidden]{display:block;visibility:hidden;animation:none}@keyframes gwaLd{from{background-position:-40% 0}to{background-position:140% 0}}"+
 ".gwaH{flex:none;margin:0;padding:6px 14px 8px;font-size:14px;color:#93A8B8;border-bottom:1px solid #1b2936}.gwaW iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}.gwaB :focus-visible,.gwaW :focus-visible{outline:2px solid #fff;outline-offset:2px}.gwaB input:focus-visible,.gwaW input:focus-visible{outline:0}"+
-"@media(max-width:600px){.gwaF{gap:6px}.gwaF .gwaD,.gwaF .gwaG{padding:0 10px;gap:5px;font-size:14px}.gwaF .gwaL{display:none}.gwaF .gwaK{display:inline}.gwaB input::placeholder{font-size:14px}}@media(max-width:380px){.gwaF .gwaD svg,.gwaF .gwaG svg{display:none}}"+
+"@media(max-width:600px){.gwaF{gap:6px}.gwaF .gwaD,.gwaF .gwaG{padding:0 10px;gap:5px;font-size:14px}.gwaF .gwaL{display:none}.gwaF .gwaK{display:inline}.gwaB input::placeholder{font-size:14px}}@media(max-width:380px){.gwaF .gwaD svg,.gwaF .gwaG svg{display:none}.gwaF .gwaP svg{display:block}}"+
 "@media(max-width:720px){.gwaB{padding:6px 0}.gwaI{padding:0 12px!important}.gwaS{left:12px;right:12px}.gwaS span{margin-left:0;flex-basis:100%}.gwaW{width:100vw;height:100dvh;border:0;border-radius:0}.gwaN{padding:0 10px;font-size:0}.gwaN::after{content:'↗';font-size:20px}.gwaTb{gap:2px;padding-left:4px}.gwaTb button{width:36px}}"+
 "@media(prefers-reduced-motion:reduce){.gwaLd{animation:none}}@media print{.gwaB,.gwaW{display:none!important}}";
 D.head.appendChild(css);
 function init(){ if(bar) return; var nav=D.querySelector("nav.site,nav.gnav"); if(nav) build(nav); }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",init); else init();
-window.GWAdresse={open:function(u){ var a=asUrl(u); if(a) visit(a); },asUrl:asUrl,blocked:blocked};
+window.GWAdresse={open:function(u){ var a=asUrl(u); if(a) visit(a); },asUrl:asUrl,blocked:blocked,search:search};
 })();

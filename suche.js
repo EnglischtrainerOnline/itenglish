@@ -180,7 +180,7 @@ window.addEventListener("click",function(e){
 },true);
 /* Adress- und Suchleiste unter dem Menü jeder Seite (adressleiste.js) */
 try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=false; D.head.appendChild(al); }catch(e){}
-/* Mini-Player des Kinos: bleibt auf jeder Seite sichtbar, bis er geschlossen wird (miniplayer.js) */
+/* Mini-Player: Fenster für Video oder Website, auf jeder Seite von Anfang an offen, bis es geschlossen wird (miniplayer.js) */
 try{ var mp=D.createElement("script"); mp.src=BASE+"miniplayer.js"; mp.async=false; D.head.appendChild(mp); }catch(e){}
 /* Zufallsseite: Reiter mit Misch-Symbol neben dem Popcorn-Reiter im Menü jeder Seite (zufall.js) */
 try{ var zf=D.createElement("script"); zf.src=BASE+"zufall.js"; zf.async=false; D.head.appendChild(zf); }catch(e){}

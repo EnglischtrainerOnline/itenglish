@@ -276,7 +276,7 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
   var frame=null, tr=null;
   function stopFilm(){ if(tr){tr.stop();tr=null;} if(frame){frame.remove();frame=null;ST="idle";pt=0;} }
   function playFilm(v,t,i){
-    stopFilm(); GWMini.close();   /* nie zwei Filme gleichzeitig */
+    stopFilm(); GWMini.stop();   /* nie zwei Filme gleichzeitig: ein Video im Mini-Player endet, das Fenster bleibt offen */
     frame=document.createElement("iframe");
     frame.title=kind(v)+": "+IT[cur][1];
     frame.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";

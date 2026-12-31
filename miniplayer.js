@@ -6,8 +6,16 @@
    steht im Tab-Speicher (sessionStorage gwMiniNow: Titel, Video, Sekunde, Teil, minimiert, pausiert). Beim Seitenwechsel
    lädt der Browser die neue Seite, deshalb wird der Player dort an derselben Sekunde neu geladen. Erlaubt der Browser den
    Start mit Ton nicht von selbst, spielt der Film beim ersten Klick oder Tastendruck auf der Seite weiter.
+   Wunsch von Kip, 31.12.2026 (zweiter Schritt): Das Fenster ist auf jeder Seite VON ANFANG AN OFFEN und bleibt offen, bis jemand es selbst
+   schließt (X); dann bleibt es zu, auch nach dem Neuladen (gwMini1: o=false). Wieder öffnen: Knopf mit dem Fenster-Symbol in der
+   Adress- und Suchleiste (adressleiste.js) oder „Mini-Player“ im Kino. Ohne Inhalt zeigt es eine Startseite mit Kacheln.
+   Inhalt: Film aus dem Kino, irgendein YouTube-Video (Link ins Adressfeld) oder eine Website (ersetzt den früheren Gateway-Browser).
+   Auch die Website steht im Tab-Speicher (gwMiniNow: web) und wird auf der nächsten Seite wieder geladen.
    window.GWMini:
-     open({title, sub, ids, t, i})  ids = YouTube-IDs der Teile mit Komma, t = Sekunde, i = Teil
+     open({title, sub, ids, t, i})  ids = YouTube-IDs der Teile mit Komma, t = Sekunde, i = Teil  (Film aus dem Kino)
+     show(adresse)   Website oder YouTube-Video zeigen (öffnet das Fenster)
+     toggle()        öffnen oder schließen (wie X: bleibt dann zu)
+     stop()          Video beenden, das Fenster bleibt offen mit der Startseite (Kino: nie zwei Filme gleichzeitig)
      close(), isOpen()
      url(ids, t, i, auto)  Adresse des Players ab Sekunde t in Teil i
      track(iframe, basis, ab, warten)  liest Sekunde, Teil und Zustand aus einem YouTube-Player mit enablejsapi=1 und springt an die Sekunde ab: {time(), index(), state(), play(), stop()}
@@ -15,11 +23,18 @@
 (function(){
 "use strict";
 if(window.GWMini) return;
-var YT="https://www.youtube-nocookie.com", KEY="gwMini1", NOW="gwMiniNow", BACK="gwMiniBack", PAD=8, MINW=240, BARW=320, MAXAGE=6*36e5;
+var YT="https://www.youtube-nocookie.com", KEY="gwMini1", NOW="gwMiniNow", BACK="gwMiniBack", PAD=8, MINW=260, BARW=320, MAXAGE=6*36e5;
+var D=document, TOPWIN=true;
+try{ if(window.top!==window.self) TOPWIN=false; }catch(e){ TOPWIN=false; }
+if(/[?&]embed=/.test(location.search)) TOPWIN=false;
 var BASE=(document.currentScript&&document.currentScript.src||"").replace(/miniplayer\.js.*$/,"");
-var el=null, body=null, ttl=null, sub=null, bMin=null, bMax=null, frame=null, tr=null, job=null, paused=false, timer=0, hint=0, hinted=false;
-var S={x:null,y:null,w:400}, mode="normal";
-try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&typeof o.w==="number"){ S.w=o.w; if(typeof o.x==="number"&&typeof o.y==="number"){ S.x=o.x; S.y=o.y; } } }catch(e){}
+var el=null, body=null, ttl=null, sub=null, bMin=null, bMax=null, bBack=null, frame=null, tr=null, job=null, paused=false, timer=0, hint=0, hinted=false;
+var adr=null, note=null, home=null, bPrev=null, bNext=null, bTab=null, hist=[], pos=-1, web="";
+/* S: x, y, w = Lage und Breite · o = offen (false nur nach dem Schließen von Hand) · m = "min", wenn minimiert */
+var S={x:null,y:null,w:400,o:true,m:""}, mode="normal", FRESH=true;
+try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&typeof o.w==="number"){ S.w=o.w; if(typeof o.x==="number"&&typeof o.y==="number"){ S.x=o.x; S.y=o.y; } if("o" in o){ FRESH=false; S.o=o.o!==false; S.m=o.m==="min"?"min":""; } } }catch(e){}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function host(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function vw(){ return document.documentElement.clientWidth||window.innerWidth; }
 function vh(){ return window.innerHeight; }
@@ -57,7 +72,7 @@ function track(f,base,from,hold){
 
 /* ---------- Aussehen ---------- */
 var CSS=
-"#gwMini{position:fixed;z-index:9500;left:0;top:0;margin:0;padding:0;display:flex;flex-direction:column;box-sizing:border-box;max-width:calc(100vw - 16px);border:1px solid var(--line,#243443);border-radius:12px;overflow:hidden;background:var(--surface,#111923);color:var(--text,#E8F0F5);font:500 14px/1.3 var(--body,Outfit,system-ui,sans-serif);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,178,202,.12)}"+
+"#gwMini,#gwMini *{box-sizing:border-box}#gwMini{position:fixed;z-index:9500;left:0;top:0;margin:0;padding:0;display:flex;flex-direction:column;text-align:left;letter-spacing:normal;text-transform:none;color-scheme:dark;max-width:calc(100vw - 16px);border:1px solid var(--line,#243443);border-radius:12px;overflow:hidden;background:var(--surface,#111923);color:var(--text,#E8F0F5);font:500 14px/1.3 var(--body,Outfit,system-ui,sans-serif);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(0,178,202,.12)}"+
 "#gwMini[hidden]{display:none}"+
 "#gwMini .gm-bar{display:flex;align-items:center;gap:2px;min-height:40px;padding:0 4px 0 0;background:var(--surface2,#17232F);border-bottom:1px solid var(--line,#243443)}"+
 "#gwMini .gm-grip{flex:1;min-width:0;display:flex;align-items:center;gap:9px;align-self:stretch;padding:0 6px 0 11px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:11px 0 0 0;outline-offset:-2px}"+
@@ -66,11 +81,29 @@ var CSS=
 "#gwMini .gm-tx{min-width:0;display:flex;flex-direction:column}"+
 "#gwMini .gm-ti{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:600 13.5px/1.25 var(--display,Outfit,system-ui,sans-serif)}"+
 "#gwMini .gm-su{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;color:var(--muted,#93A8B8)}"+
-"#gwMini .gm-bar button{flex:none;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted,#93A8B8);cursor:pointer;display:grid;place-items:center}"+
+"#gwMini .gm-bar button[hidden]{display:none}#gwMini .gm-bar button{flex:none;width:32px;height:32px;margin:0;padding:0;border:0;box-shadow:none;border-radius:8px;background:transparent;color:var(--muted,#93A8B8);cursor:pointer;display:grid;place-items:center}"+
 "#gwMini .gm-bar button:hover,#gwMini .gm-bar button:focus-visible{background:rgba(0,178,202,.14);color:var(--accent,#00B2CA)}"+
 "#gwMini .gm-bar button.gm-x:hover,#gwMini .gm-bar button.gm-x:focus-visible{background:rgba(255,90,100,.16);color:#ff7b86}"+
 "#gwMini .gm-bar svg{width:16px;height:16px}"+
-"#gwMini .gm-body{position:relative;aspect-ratio:16/9;background:#000}"+
+"#gwMini .gm-nav{display:flex;align-items:center;gap:2px;min-height:38px;padding:3px 4px;background:var(--surface,#111923);border-bottom:1px solid var(--line,#243443)}"+
+"#gwMini .gm-nav button,#gwMini .gm-nav a{flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--muted,#93A8B8);cursor:pointer;display:grid;place-items:center;text-decoration:none;box-shadow:none}"+
+"#gwMini .gm-nav button:hover:not(:disabled),#gwMini .gm-nav button:focus-visible,#gwMini .gm-nav a:hover,#gwMini .gm-nav a:focus-visible{background:rgba(0,178,202,.14);color:var(--accent,#00B2CA)}"+
+"#gwMini .gm-nav button:disabled{opacity:.35;cursor:default}#gwMini .gm-nav a[hidden]{display:none}"+
+"#gwMini .gm-nav svg{width:16px;height:16px}"+
+"#gwMini .gm-nav form{flex:1;min-width:0;height:30px;margin:0 3px;padding:0 11px;border:1px solid var(--line,#33485a);border-radius:999px;background:#0A0F14;display:flex}"+
+"#gwMini .gm-nav form:focus-within{border-color:var(--accent,#00B2CA)}"+
+"#gwMini .gm-nav input{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 13.5px/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:normal;box-shadow:none;-webkit-appearance:none;appearance:none}"+
+"#gwMini .gm-nav input::placeholder{color:#8298a8;font-family:Outfit,system-ui,sans-serif}"+
+"#gwMini .gm-note{margin:0;padding:4px 11px 5px;font-size:12px;line-height:1.3;color:var(--muted,#93A8B8);background:var(--surface,#111923);border-bottom:1px solid var(--line,#243443)}#gwMini .gm-note[hidden]{display:none}"+
+"#gwMini .gm-note a,#gwMini .gm-home a{color:var(--accent,#00B2CA);font-weight:600}"+
+"#gwMini .gm-body{position:relative;aspect-ratio:4/3;background:#0A0F14}#gwMini.vid .gm-body{aspect-ratio:16/9;background:#000}#gwMini.web .gm-body iframe{background:#fff}"+
+"#gwMini .gm-home{position:absolute;inset:0;overflow:auto;padding:14px 14px 18px;font-size:14px;line-height:1.4}#gwMini .gm-home[hidden]{display:none}"+
+"#gwMini .gm-home h2{margin:0 0 5px;font:700 17px/1.2 var(--display,Outfit,system-ui,sans-serif);color:var(--text,#E8F0F5)}#gwMini .gm-home p{margin:0 0 10px;color:var(--muted,#93A8B8)}#gwMini .gm-home p b{color:var(--text,#E8F0F5);font-weight:600}"+
+"#gwMini .gm-tiles{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px}#gwMini .gm-tiles button,#gwMini .gm-tiles a{display:inline-flex;align-items:center;min-height:34px;margin:0;padding:0 12px;border:1px solid var(--line,#33485a);border-radius:999px;background:var(--surface2,#17232F);color:var(--text,#E8F0F5);font:600 13.5px/1 var(--body,Outfit,system-ui,sans-serif);text-decoration:none;cursor:pointer;box-shadow:none;letter-spacing:normal;text-transform:none;width:auto}"+
+"#gwMini .gm-tiles button:hover,#gwMini .gm-tiles a:hover,#gwMini .gm-tiles button:focus-visible,#gwMini .gm-tiles a:focus-visible{border-color:var(--accent,#00B2CA);color:var(--accent,#00B2CA)}"+
+"#gwMini .gm-home .gm-sm{font-size:12.5px;margin:0}"+
+"#gwMini.min .gm-nav,#gwMini.min .gm-note{display:none}"+
+"#gwMini :focus-visible{outline:2px solid #fff;outline-offset:1px}#gwMini input:focus-visible{outline:0}"+
 "#gwMini .gm-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}"+
 "#gwMini.drag .gm-body iframe{pointer-events:none}"+
 "#gwMini .gm-size{position:absolute;right:0;bottom:0;width:14px;height:14px;padding:0;border:0;background:linear-gradient(135deg,transparent 0 55%,rgba(255,255,255,.55) 55% 62%,transparent 62% 74%,rgba(255,255,255,.55) 74% 81%,transparent 81%);cursor:nwse-resize;touch-action:none;opacity:.7}"+
@@ -88,7 +121,8 @@ var ICON={
   min:'<path d="M6 18h12"/>',
   max:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
   rest:'<rect x="5" y="9" width="10" height="10" rx="2"/><path d="M9 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/>',
-  x:'<path d="M6 6l12 12M18 6L6 18"/>'
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  prev:'<path d="M15 5l-7 7 7 7"/>', next:'<path d="M9 5l7 7-7 7"/>', home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/>', tab:'<path d="M14 5h5v5M19 5l-8 8"/><path d="M10 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4"/>'
 };
 function svg(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>'; }
 function btn(cls,label,icon){ var b=document.createElement("button"); b.type="button"; b.className=cls; b.innerHTML=svg(icon); b.title=label; b.setAttribute("aria-label",label); return b; }
@@ -101,20 +135,42 @@ function build(){
   grip.setAttribute("aria-label","Mini-Player verschieben: ziehen oder Pfeiltasten"); grip.title="Ziehen zum Verschieben · Doppelklick: maximieren";
   grip.innerHTML='<span class="gm-dots" aria-hidden="true"></span><span class="gm-tx"><span class="gm-ti"></span><span class="gm-su"></span></span>';
   ttl=grip.querySelector(".gm-ti"); sub=grip.querySelector(".gm-su");
-  var bBack=btn("gm-back","Zurück auf die Leinwand im Kino","back");
+  bBack=btn("gm-back","Zurück auf die Leinwand im Kino","back"); bBack.hidden=true;
   bMin=btn("gm-min","Minimieren","min"); bMax=btn("gm-max","Maximieren","max");
   var bX=btn("gm-x","Mini-Player schließen","x");
   bar.appendChild(grip); bar.appendChild(bBack); bar.appendChild(bMin); bar.appendChild(bMax); bar.appendChild(bX);
   body=document.createElement("div"); body.className="gm-body";
   var size=document.createElement("button"); size.type="button"; size.className="gm-size"; size.title="Größe ändern"; size.setAttribute("aria-label","Größe ändern: ziehen oder Pfeiltasten links und rechts");
-  el.appendChild(bar); el.appendChild(body); el.appendChild(size);
+  /* zweite Zeile: zurück, vor, Startseite, Adresse, neuer Tab */
+  var nav=document.createElement("div"); nav.className="gm-nav";
+  bPrev=btn("gm-prev","Zurück","prev"); bNext=btn("gm-next","Vorwärts","next"); var bHome=btn("gm-hm","Startseite des Mini-Players","home");
+  var f=document.createElement("form"); f.autocomplete="off";
+  f.innerHTML='<input type="text" inputmode="url" aria-label="YouTube-Link, Adresse oder Suchbegriff" placeholder="YouTube-Link oder Adresse" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">';
+  adr=f.firstChild;
+  bTab=document.createElement("a"); bTab.className="gm-tab"; bTab.target="_blank"; bTab.rel="noopener noreferrer"; bTab.innerHTML=svg("tab"); bTab.title="In neuem Tab öffnen"; bTab.setAttribute("aria-label","In neuem Tab öffnen"); bTab.hidden=true;
+  nav.appendChild(bPrev); nav.appendChild(bNext); nav.appendChild(bHome); nav.appendChild(f); nav.appendChild(bTab);
+  note=document.createElement("p"); note.className="gm-note"; note.hidden=true; note.setAttribute("role","status");
+  home=document.createElement("div"); home.className="gm-home";
+  home.innerHTML='<h2>Video oder Website</h2><p>Füge oben einen <b>YouTube-Link</b> oder eine <b>Adresse</b> ein und drücke Enter. Das Fenster bleibt beim Lernen offen, bis du es schließt.</p>'+
+    '<div class="gm-tiles">'+SITES.map(function(x,i){ return '<button type="button" data-s="'+i+'">'+esc(x[0])+'</button>'; }).join("")+(BASE?'<a href="'+esc(BASE)+'gateway/#edutainment">Kino: Filme</a>':"")+'</div>'+
+    '<p class="gm-sm">Viele Websites lassen sich nicht in ein Fenster einbetten. Sie öffnen in einem neuen Tab.</p>';
+  body.appendChild(home);
+  el.appendChild(bar); el.appendChild(nav); el.appendChild(note); el.appendChild(body); el.appendChild(size);
   document.body.appendChild(el);
 
-  bX.addEventListener("click",close);
+  f.addEventListener("submit",function(e){ e.preventDefault(); go(adr.value); });
+  bPrev.addEventListener("click",function(){ if(pos>0){ pos--; load(hist[pos]); } });
+  bNext.addEventListener("click",function(){ if(pos<hist.length-1){ pos++; load(hist[pos]); } });
+  bHome.addEventListener("click",function(){ clear(); });
+  home.addEventListener("click",function(e){ var b=e.target.closest("button[data-s]"); if(b) show(SITES[+b.dataset.s][1]); });
+  /* Tasten im Adressfeld gehören nicht den Spielen der Seite */
+  ["keydown","keyup","keypress"].forEach(function(n){ adr.addEventListener(n,function(e){ if(!((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==="k")&&!(e.key==="Escape"&&mode==="max")) e.stopPropagation(); }); });
+
+  bX.addEventListener("click",function(){ close(); });
   bMin.addEventListener("click",function(){ setMode(mode==="min"?"normal":"min"); });
   bMax.addEventListener("click",function(){ setMode(mode==="max"?"normal":"max"); });
   bBack.addEventListener("click",function(){
-    var j=job, t=tr?tr.time():0, i=tr?tr.index():0; close(); if(!j) return;
+    var j=job, t=tr?tr.time():0, i=tr?tr.index():0; clear(); if(!j) return;
     try{ sessionStorage.setItem(BACK,JSON.stringify({ids:j.ids,t:t,i:i})); }catch(e){}
     if(window.GWKino&&window.GWKino.back){ window.GWKino.back(); return; }        /* Kino ist schon geladen */
     if(document.getElementById("page-edutainment")) location.hash="#edutainment";  /* Hauptteil: lazy.js lädt das Kino, es liest gwMiniBack */
@@ -147,23 +203,29 @@ function build(){
   window.addEventListener("resize",function(){ if(el.hidden) return; fit(); });
 }
 /* ---------- Der laufende Film bleibt über Seitenwechsel erhalten ---------- */
-function read(){ try{ var o=JSON.parse(sessionStorage.getItem(NOW)||"null"); if(o&&o.ids&&Date.now()-(o.at||0)<MAXAGE) return o; }catch(e){} return null; }
+function read(){ try{ var o=JSON.parse(sessionStorage.getItem(NOW)||"null"); if(o&&(o.ids||typeof o.web==="string"&&/^https:\/\//.test(o.web))&&Date.now()-(o.at||0)<MAXAGE) return o; }catch(e){} return null; }
 function forget(){ try{ sessionStorage.removeItem(NOW); }catch(e){} }
 function remember(){
   if(!job||!tr||!el||el.hidden) return;
   var s=tr.state(); if(s===2) paused=true; else if(s===1||s===3) paused=false;
   if(s===1&&(hint||hinted)){ clearTimeout(hint); hint=0; hinted=false; sub.textContent=job.sub||""; sub.hidden=!job.sub; }
-  try{ sessionStorage.setItem(NOW,JSON.stringify({title:job.title,sub:job.sub,ids:job.ids,t:Math.floor(tr.time()),i:tr.index(),min:mode==="min",p:paused,at:Date.now()})); }catch(e){}
+  try{ sessionStorage.setItem(NOW,JSON.stringify({title:job.title,sub:job.sub,ids:job.ids,k:job.k,t:Math.floor(tr.time()),i:tr.index(),min:mode==="min",p:paused,at:Date.now()})); }catch(e){}
 }
 /* Start mit Ton vom Browser noch nicht erlaubt: der erste Klick oder Tastendruck auf der Seite spielt weiter */
 function nudge(){ if(!tr||paused) return; var s=tr.state(); if(s===undefined||s===-1||s===5) tr.play(); }
+/* Von Anfang an offen (Wunsch von Kip, 31.12.2026): auf jeder Seite, außer jemand hat das Fenster selbst geschlossen.
+   Ohne Film und ohne Website zeigt es die Startseite. Auf schmalen Bildschirmen beim allerersten Mal nur die Kopfleiste. */
 function resume(){
-  if(window.top!==window.self||/[?&]embed=/.test(location.search)) return;
-  var o=read(); if(!o){ if(el&&!el.hidden){ drop_(); el.hidden=true; } return; }
-  open({title:o.title,sub:o.sub,ids:o.ids,t:o.t,i:o.i},{paused:!!o.p,min:!!o.min,hold:true});
+  if(!TOPWIN) return;
+  var o=read();
+  if(!S.o&&!(o&&o.ids)){ if(el&&!el.hidden){ drop_(); el.hidden=true; flag(); } return; }
+  if(o&&o.ids){ open({title:o.title,sub:o.sub,ids:o.ids,k:o.k,t:o.t,i:o.i},{paused:!!o.p,min:!!o.min,hold:true}); return; }
+  if(!el) build();
+  if(o&&o.web){ hist=[o.web]; pos=0; site(o.web); } else clear();
+  el.hidden=false; fit(); if(S.m==="min"||FRESH&&vw()<=600) setMode("min"); flag();
 }
 /* Breite: höchstens so breit und hoch, dass das Fenster ganz sichtbar bleibt */
-function maxW(){ return Math.max(MINW,Math.min(vw()-2*PAD,(vh()-2*PAD-42)*16/9)); }
+function maxW(){ var v=el.classList.contains("vid"); return Math.max(MINW,Math.min(vw()-2*PAD,(vh()-2*PAD-(note&&!note.hidden?110:84))*(v?16/9:4/3))); }
 function width(w){ S.w=Math.round(Math.max(MINW,Math.min(maxW(),w))); el.style.width=S.w+"px"; var r=el.getBoundingClientRect(); place(r.left,r.top); }
 function place(x,y){
   var r=el.getBoundingClientRect();
@@ -184,7 +246,8 @@ function setMode(m){
   bMin.innerHTML=svg(m==="min"?"rest":"min"); var l=m==="min"?"Wiederherstellen":"Minimieren"; bMin.title=l; bMin.setAttribute("aria-label",l);
   bMax.innerHTML=svg(m==="max"?"rest":"max"); l=m==="max"?"Verkleinern":"Maximieren"; bMax.title=l; bMax.setAttribute("aria-label",l);
   if(m==="max") return;
-  if(was==="max"){ fit(); remember(); return; }
+  S.m=m==="min"?"min":"";
+  if(was==="max"){ fit(); remember(); save(); return; }
   el.style.width=(m==="min"?Math.min(BARW,S.w):Math.min(S.w,maxW()))+"px";
   var b=el.getBoundingClientRect();
   place(a.left+(right?a.width-b.width:0),a.top+(low?a.height-b.height:0)); save();
@@ -193,21 +256,75 @@ function setMode(m){
 function open(j,o){
   o=o||{};
   if(!el) build();
-  drop_(); job=j; paused=!!o.paused;
-  ttl.textContent=j.title||"Film"; sub.textContent=j.sub||""; sub.hidden=!j.sub;
+  drop_(); web=""; job=j; paused=!!o.paused; if(j.k===undefined) j.k=1;   /* k=1: Film aus dem Kino (mit „Zurück auf die Leinwand“), k=0: anderes YouTube-Video */
+  var id=String(j.ids).split(",")[j.i||0]||String(j.ids).split(",")[0], u="https://www.youtube.com/watch?v="+id;
+  kind("yt"); head(j.title||"Film",j.sub||""); adr.value=u; bTab.href=u; bTab.hidden=false; bBack.hidden=!j.k; say(""); navState();
   frame=document.createElement("iframe"); frame.title="Mini-Player: "+(j.title||"Film");
   frame.allow="autoplay; fullscreen; encrypted-media; picture-in-picture"; frame.allowFullscreen=true;
   frame.referrerPolicy="strict-origin-when-cross-origin";           /* YouTube verlangt die Herkunft der Seite (sonst Fehler 153) */
   tr=track(frame,j.i||0,j.t||0,!!o.hold); frame.src=url(j.ids,j.t||0,j.i||0,!paused);
   body.appendChild(frame);
-  el.hidden=false; if(mode!=="normal") setMode("normal"); fit(); if(o.min) setMode("min");
+  el.hidden=false; S.o=true; if(mode!=="normal") setMode("normal"); fit(); if(o.min) setMode("min"); save(); flag();
   if(o.hold&&!paused) hint=setTimeout(function(){ hint=0; if(!tr) return; var s=tr.state(); if(s===1||s===3) return; hinted=true; sub.textContent="Zum Weiterschauen einmal klicken"; sub.hidden=false; },3500);
   remember(); timer=setInterval(remember,1000);
 }
 function drop_(){ clearInterval(timer); timer=0; clearTimeout(hint); hint=0; hinted=false; if(tr){ tr.stop(); tr=null; } if(frame){ frame.remove(); frame=null; } job=null; }
-/* Schließen von Hand (X, Zurück auf die Leinwand, neuer Film auf der Leinwand): erst dann ist der Film vergessen */
-function close(){ forget(); if(!el||el.hidden) return; drop_(); el.hidden=true; }
-window.GWMini={open:open, close:close, isOpen:function(){ return !!(el&&!el.hidden); }, track:track, url:url};
+/* ---------- Startseite, Website, Adressfeld ---------- */
+var SITES=[["Wikipedia","https://en.wikipedia.org/wiki/Main_Page"],["Simple Wikipedia","https://simple.wikipedia.org/wiki/Main_Page"],["Wiktionary","https://en.wiktionary.org/wiki/Wiktionary:Main_Page"],["Python-Doku","https://docs.python.org/3/tutorial/"]];
+function tubeId(u){ var m=String(u).match(/^https?:\/\/(?:www\.|m\.|music\.)?(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/); return m?m[1]:""; }
+function tubeStart(u){ var m=String(u).match(/[?&#](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)?s?(?:&|$)/); return m?(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0):0; }
+function kind(k){ el.classList.toggle("vid",k==="yt"); el.classList.toggle("web",k==="web"); home.hidden=k!==""; }
+function head(t,s){ ttl.textContent=t; sub.textContent=s||""; sub.hidden=!s; }
+function navState(){ bPrev.disabled=pos<1; bNext.disabled=pos>=hist.length-1; }
+function say(h){ note.innerHTML=h||""; note.hidden=!h; }   /* danach fit(), wenn das Fenster offen ist: die Höhe ändert sich */
+function flag(){ try{ D.dispatchEvent(new CustomEvent("gw:mini",{detail:{open:!!(el&&!el.hidden)}})); }catch(e){} }
+/* Startseite des Mini-Players: Video oder Website ist damit beendet und vergessen */
+function clear(){ drop_(); forget(); web=""; kind(""); head("Mini-Player","Video oder Website"); adr.value=""; bTab.hidden=true; bBack.hidden=true; say(""); navState(); if(!el.hidden) fit(); }
+/* Website im Rahmen, abgeschottet wie früher im Gateway-Browser: Sie kann den Gateway-Tab nicht wegbewegen */
+function site(u){
+  drop_(); web=u;
+  try{ sessionStorage.setItem(NOW,JSON.stringify({web:u,at:Date.now()})); }catch(e){}
+  kind("web"); head(host(u),"Website"); adr.value=u; bTab.href=u; bTab.hidden=false; bBack.hidden=true; navState();
+  say('Bleibt die Seite leer? Dann lässt sie sich nicht einbetten. <a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">In neuem Tab öffnen ↗</a>');
+  frame=document.createElement("iframe"); frame.title="Mini-Player: "+host(u);
+  frame.referrerPolicy="strict-origin-when-cross-origin";
+  frame.setAttribute("sandbox","allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation");
+  frame.allow="fullscreen; encrypted-media; picture-in-picture"; frame.src=u;
+  body.appendChild(frame);
+}
+/* eine Adresse laden (ohne Verlauf): Gateway im selben Tab, YouTube als Video, alles andere als Website */
+function load(u){
+  if(BASE&&u.indexOf(BASE)===0){ location.href=u; return; }
+  var id=tubeId(u);
+  if(id){ open({title:"YouTube-Video",sub:"YouTube",ids:id,k:0,t:tubeStart(u),i:0}); return; }
+  site(u); el.hidden=false; S.o=true; if(mode==="min") setMode("normal"); fit(); save(); flag();
+}
+function show(u){
+  if(!el) build();
+  u=String(u).replace(/^http:\/\//i,"https://");
+  var A=window.GWAdresse, own=BASE&&u.indexOf(BASE)===0;
+  if(!own&&!tubeId(u)&&A&&A.blocked(u)){ reopen(); if(mode==="min") setMode("normal"); say(esc(host(u))+' lässt sich nicht einbetten. <a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">In neuem Tab öffnen ↗</a>'); fit(); return; }
+  if(!own){ hist=hist.slice(0,pos+1); hist.push(u); pos=hist.length-1; }
+  load(u);
+}
+/* Eingabe im Adressfeld: Adresse öffnen, sonst im Web suchen (Such-Tab der Leiste) */
+function go(raw){
+  raw=String(raw).trim(); if(!raw) return;
+  var A=window.GWAdresse, u=A?A.asUrl(raw):/^https?:\/\/\S+$/i.test(raw)?raw:"";
+  if(u){ show(u); return; }
+  if(A&&A.search){ A.search(raw); say("Die Websuche läuft im Such-Tab (DuckDuckGo). Suchmaschinen lassen sich nicht einbetten."); fit(); }
+}
+function reopen(){
+  if(!el) build();
+  if(el.hidden){ if(!job&&!frame){ var o=read(); if(o&&o.web){ hist=[o.web]; pos=0; site(o.web); } else clear(); } el.hidden=false; fit(); if(S.m==="min"&&mode!=="min") setMode("min"); }
+  S.o=true; save(); flag();
+}
+function toggle(){ if(el&&!el.hidden) close(); else reopen(); }
+/* Video beenden, Fenster bleibt offen (neuer Film auf der Leinwand im Kino) */
+function stop(){ if(el&&job) clear(); }
+/* Schließen von Hand (X): Film oder Website sind vergessen, und das Fenster bleibt zu, bis es wieder geöffnet wird */
+function close(){ forget(); if(!el||el.hidden) return; drop_(); web=""; el.hidden=true; S.o=false; save(); flag(); }
+window.GWMini={open:open, show:show, toggle:toggle, stop:stop, close:close, isOpen:function(){ return !!(el&&!el.hidden); }, track:track, url:url};
 document.addEventListener("pointerdown",nudge,true); document.addEventListener("keydown",nudge,true);
 window.addEventListener("pagehide",remember);
 document.addEventListener("visibilitychange",function(){ if(document.hidden) remember(); });
