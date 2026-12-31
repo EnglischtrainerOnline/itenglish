@@ -9,6 +9,8 @@
      ref    Vergleichstabelle [englisch, deutsch, Linux, PowerShell, macOS], say Sprechaufgaben nach der letzten Aufgabe
    Speicher: tmProg1 {v:1, d:{Aufgaben-ID: 1}} (IDs: l… Linux, p… PowerShell, m… macOS), tmSet1 {s: zuletzt gewählte Kommandozeile}. Dateien der Übungsrechner werden nicht gespeichert.
    Aufbau: zuerst die Befehle (lex, run, POSIX-Befehle in PX, PowerShell in PS), danach die Seite. Neuer Befehl: Funktion in PX oder PS, Kurztext in MAN oder HELP.
+   Programme zum Nachinstallieren (31.12.2026, Linux und macOS): PROG und PG; mit eigenem Bildschirm (cmatrix, sl, htop, asciiquarium): SCREENS im Seitenteil.
+   Ausgabearten im Protokoll: 0 Text, 1 Eingabe, 2 Hinweis, 3 Fehler, 4 gelöst, 5 fertiges HTML (bunte Ausgabe), 6 Zeichenbild ohne Umbruch.
    Prüfen ohne Browser: node tools/test_terminal.mjs */
 (function(){
 "use strict";
@@ -107,7 +109,7 @@ function run(st,line){
         if(w){ code=1; R.out.push([3,c.ps?"out-file : "+(w==="isdir"?"Access to the path '"+show(st,segs(st,cm.to))+"' is denied.":"Could not find a part of the path '"+show(st,segs(st,cm.to))+"'."):c.sh==="zsh"?"zsh: "+(w==="isdir"?"is a directory: ":"no such file or directory: ")+cm.to:"bash: "+cm.to+": "+(w==="isdir"?"Is a directory":"No such file or directory")]); }
         stdin=""; items=null; }
       else if(j<pl.c.length-1){ stdin=res.o?res.o+"\n":""; items=res.items||null; }
-      else if(res.o) R.out.push([0,res.o]);
+      else { if(res.o) R.out.push(res.html?[5,res.html,res.o]:res.art?[6,res.o]:[0,res.o]); if(res.app&&!R.clear) R.app=res.app; }
       res.h.forEach(function(x){ R.out.push([2,x]); });
     });
   });
@@ -264,10 +266,10 @@ var PX={
   env:function(X){ return ["USER","HOME","PWD","SHELL","LANG","PATH"].map(function(k){ return k+"="+envv(X.st,k); }).join("\n"); },
   clear:function(X){ X.clear=true; },
   history:function(X){ return X.st.hist.map(function(h,i){ return pad(i+1,5)+"  "+h; }).join("\n"); },
-  which:function(X){ var o=[]; X.ar.forEach(function(n){ if(known(X.st,n)||own(PX,n)||X.st.pk[n]) o.push(n==="cd"||n==="history"||n==="echo"||n==="pwd"?n+": shell built-in command":(X.st.pk[n]&&X.st.id==="mac"?"/opt/homebrew/bin/":"/usr/bin/")+n); else { X.code=1; if(X.st.c.sh==="zsh") o.push(n+" not found"); } }); return o.join("\n"); },
-  man:function(X){ var n=X.ar[0], m; if(!n){ X.err("What manual page do you want?\nFor example, try 'man ls'."); return; } m=known(X.st,n)&&MAN[n]; if(!m){ X.err("No manual entry for "+n); return; }
+  which:function(X){ var o=[]; X.ar.forEach(function(n){ if(known(X.st,n)||own(PX,n)||X.st.pk[n]||has(X.st,n)) o.push(n==="cd"||n==="history"||n==="echo"||n==="pwd"?n+": shell built-in command":((X.st.pk[n]||has(X.st,n))&&X.st.id==="mac"?"/opt/homebrew/bin/":/^(sl|cowsay|cowthink|fortune|lolcat)$/.test(n)&&has(X.st,n)?"/usr/games/":"/usr/bin/")+n); else { X.code=1; if(X.st.c.sh==="zsh") o.push(n+" not found"); } }); return o.join("\n"); },
+  man:function(X){ var n=X.ar[0], m; if(!n){ X.err("What manual page do you want?\nFor example, try 'man ls'."); return; } m=known(X.st,n)&&MAN[n]||has(X.st,n)&&[PROG[n].d,PROG[n].u,PROG[n].o]; if(!m){ X.err("No manual entry for "+n); return; }
     return "NAME\n       "+n+" - "+m[0]+"\n\nSYNOPSIS\n       "+m[1]+(m[2].length?"\n\n"+(m[2][0][0].charAt(0)==="-"||/^\d|^[+a]/.test(m[2][0][0])?"OPTIONS":"EXAMPLES")+"\n"+m[2].map(function(o){ return "       "+o[0]+"\n              "+o[1]; }).join("\n"):""); },
-  help:function(X){ return "Commands in this practice terminal (type man COMMAND for details):\n\n"+Object.keys(MAN).filter(function(n){ return known(X.st,n); }).sort().map(function(n){ return "  "+padr(n,16)+MAN[n][0]; }).join("\n"); },
+  help:function(X){ return "Commands in this practice terminal (type man COMMAND for details):\n\n"+Object.keys(MAN).filter(function(n){ return known(X.st,n); }).sort().map(function(n){ return "  "+padr(n,16)+MAN[n][0]; }).join("\n")+"\n\nExtra programs (install first: "+(X.st.id==="mac"?"brew install NAME":"sudo apt install NAME")+"):\n\n"+PROGS.filter(function(n){ return n!=="cowthink"; }).map(function(n){ return "  "+padr(n,16)+PROG[n].d+(has(X.st,n)?"":"  (not installed)"); }).join("\n"); },
   df:function(X){ var l=X.st.id==="linux", h=X.fl.h||X.fl.H; return l?(h?"Filesystem      Size  Used Avail Use% Mounted on\n/dev/sda2        98G   41G   53G  44% /\ntmpfs           3.9G     0  3.9G   0% /dev/shm\n/dev/sda1       511M  6.1M  505M   2% /boot/efi":"Filesystem     1K-blocks     Used Available Use% Mounted on\n/dev/sda2      102626232 42871520  54495344  44% /\ntmpfs            4038568        0   4038568   0% /dev/shm\n/dev/sda1         523248     6220    517028   2% /boot/efi"):(h?"Filesystem        Size    Used   Avail Capacity  Mounted on\n/dev/disk3s1s1   460Gi    11Gi   270Gi     4%    /\n/dev/disk3s5     460Gi   175Gi   270Gi    40%    /System/Volumes/Data":"Filesystem     512-blocks      Used Available Capacity  Mounted on\n/dev/disk3s1s1  965595304  23068672 566231040     4%    /\n/dev/disk3s5    965595304 367001600 566231040    40%    /System/Volumes/Data"); },
   du:function(X){ var st=X.st, t=X.ar.length?X.ar:["."], o=[]; t.forEach(function(p){ var r=get(st,p), k=0; if(!r){ X.err("du: cannot access '"+p+"': No such file or directory"); return; } walk(st,r.p,function(n){ k+=n.d?4:Math.max(4,Math.ceil(n.t.length/4096)*4); }); o.push((X.fl.h?k+"K":k)+"\t"+p); }); return o.join("\n"); },
   free:function(X){ return X.fl.h?"               total        used        free      shared  buff/cache   available\nMem:           7.7Gi       2.1Gi       3.9Gi       212Mi       1.7Gi       5.2Gi\nSwap:          2.0Gi          0B       2.0Gi":"               total        used        free      shared  buff/cache   available\nMem:         8077136     2214320     4093412      217344     1769404     5459816\nSwap:        2097148           0     2097148"; },
@@ -298,7 +300,10 @@ var PX={
     if(v==="upgrade") return "Reading package lists... Done\nBuilding dependency tree... Done\nCalculating upgrade... Done\nThe following packages will be upgraded:\n  curl libcurl4 openssl\n3 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.\nSetting up openssl ...\nSetting up libcurl4 ...\nSetting up curl ...";
     if(v==="autoremove") return "Reading package lists... Done\n0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.";
     if(!p){ X.err("E: No packages were named. Example: sudo apt "+v+" htop"); return; }
-    if(v==="install"){ if(st.pk[p]) return "Reading package lists... Done\n"+p+" is already the newest version.\n0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded."; st.pk[p]=1; return "Reading package lists... Done\nBuilding dependency tree... Done\nThe following NEW packages will be installed:\n  "+p+"\n0 upgraded, 1 newly installed, 0 to remove and 3 not upgraded.\nUnpacking "+p+" ...\nSetting up "+p+" ..."; }
+    if(v==="install"){ var want=a.slice(1).filter(function(x,i,l){ return l.indexOf(x)===i; }), add=want.filter(function(x){ return !st.pk[x]; }), run=add.map(progOf).filter(Boolean);
+      add.forEach(function(x){ st.pk[x]=1; });
+      if(run.length) X.hint("Fertig. Starte "+(run.length>1?"die Programme jetzt mit: "+run.join(", "):"das Programm jetzt mit: "+run[0])+(run.length===1&&(PROG[run[0]].o.length||/^(cowsay|figlet)$/.test(run[0]))?" (Hilfe: man "+run[0]+")":""));
+      return "Reading package lists... Done\n"+(add.length?"Building dependency tree... Done\n":"")+want.filter(function(x){ return add.indexOf(x)<0; }).map(function(x){ return x+" is already the newest version.\n"; }).join("")+(add.length?"The following NEW packages will be installed:\n  "+add.join(" ")+"\n":"")+"0 upgraded, "+add.length+" newly installed, 0 to remove and 3 not upgraded."+add.map(function(x){ return "\nUnpacking "+x+" ..."; }).join("")+add.map(function(x){ return "\nSetting up "+x+" ..."; }).join(""); }
     if(!st.pk[p]) return "Reading package lists... Done\nPackage '"+p+"' is not installed, so not removed\n0 upgraded, 0 newly installed, 0 to remove and 3 not upgraded."; delete st.pk[p]; return "Reading package lists... Done\nThe following packages will be REMOVED:\n  "+p+"\n0 upgraded, 0 newly installed, 1 to remove and 3 not upgraded.\nRemoving "+p+" ...";
   },
   systemctl:function(X){ var st=X.st, v=X.ar[0], n=(X.ar[1]||"").replace(/\.service$/,""), s=st.svc[n];
@@ -321,7 +326,7 @@ var PX={
   brew:function(X){ var st=X.st, v=X.ar[0], p=X.ar[1];
     if(X.sudo){ X.err("Error: Running Homebrew as root is extremely dangerous and no longer supported."); return; }
     if(v==="list"||v==="ls") return Object.keys(st.pk).sort().join("\n"); if(v==="update") return "==> Updating Homebrew...\nAlready up-to-date."; if(v==="upgrade") return ""; if(v==="search") return p||"";
-    if(v==="install"&&p){ if(st.pk[p]){ return "Warning: "+p+" is already installed and up-to-date."; } st.pk[p]=1; return "==> Fetching "+p+"\n==> Downloading "+p+"\n==> Pouring "+p+"\n🍺  /opt/homebrew/Cellar/"+p+": installed"; }
+    if(v==="install"&&p){ if(st.pk[p]){ return "Warning: "+p+" is already installed and up-to-date."; } st.pk[p]=1; if(progOf(p)) X.hint("Fertig. Starte das Programm jetzt mit: "+progOf(p)); return "==> Fetching "+p+"\n==> Downloading "+p+"\n==> Pouring "+p+"\n🍺  /opt/homebrew/Cellar/"+p+": installed"; }
     if((v==="uninstall"||v==="remove")&&p){ if(!st.pk[p]){ X.err("Error: No such keg: /opt/homebrew/Cellar/"+p); return; } delete st.pk[p]; return "Uninstalling /opt/homebrew/Cellar/"+p+"..."; }
     X.err("Example usage:\n  brew search TEXT\n  brew install FORMULA\n  brew update\n  brew list\n  brew uninstall FORMULA"); },
   softwareupdate:function(X){ var a=X.a.join(" "); if(/(^| )(-l|--list)\b/.test(a)) return "Software Update Tool\n\nFinding available software\nNo new software available."; if(/(^| )(-i|--install)\b/.test(a)) return "Software Update Tool\n\nFinding available software\nNo updates are available."; X.err("usage: softwareupdate <cmd> [<args> ...]\n\n\t-l | --list\t\tList all appliable updates\n\t-i | --install\t\tInstall"); }
@@ -353,11 +358,85 @@ function script(X,r,p,direct){
   if(direct&&!r.n.x){ X.err(c.sh==="zsh"?"zsh: permission denied: "+p:"bash: "+p+": Permission denied"); X.hint("Die Datei ist noch nicht ausführbar. Das änderst du mit chmod +x "+p.replace(/^\.\//,"")); return; }
   return lines(r.n.t).map(function(l){ var m=/^\s*echo\s+"?([^"]*)"?\s*$/.exec(l); return m?m[1]:null; }).filter(function(l){ return l!==null; }).join("\n");
 }
+/* ---------- Programme zum Nachinstallieren (31.12.2026) ----------
+   Laufen erst nach sudo apt install NAME (Linux) oder brew install NAME (macOS). PROG: p Paketnamen, b Name bei Homebrew, d Kurztext, u Aufruf.
+   Programme mit eigenem Bildschirm (cmatrix, sl, htop, asciiquarium) geben X.app zurück; die Seite zeigt sie (SCREENS weiter unten).
+   Neues Programm: Eintrag in PROG, Funktion in PG. Mit eigenem Bildschirm zusätzlich ein Eintrag in SCREENS. */
+var PROG={
+  cmatrix:{p:["cmatrix"],d:"show falling characters as in the film The Matrix",u:"cmatrix [-b] [-r] [-C COLOR]",o:[["-b","use bold characters"],["-r","rainbow mode"],["-C COLOR","use this color (default green)"]]},
+  sl:{p:["sl"],d:"show a steam locomotive (a joke for people who mistype ls)",u:"sl",o:[]},
+  htop:{p:["htop"],d:"interactive process viewer",u:"htop",o:[]},
+  asciiquarium:{p:["asciiquarium"],d:"show an aquarium made of text characters",u:"asciiquarium",o:[]},
+  cowsay:{p:["cowsay"],d:"show a cow that says your text",u:"cowsay TEXT",o:[]},
+  cowthink:{p:["cowsay"],d:"show a cow that thinks your text",u:"cowthink TEXT",o:[]},
+  figlet:{p:["figlet"],d:"print text in large letters",u:"figlet TEXT",o:[]},
+  fortune:{p:["fortune-mod","fortune","fortunes"],b:"fortune",d:"print a random saying",u:"fortune",o:[]},
+  lolcat:{p:["lolcat"],d:"print text in rainbow colors",u:"lolcat [FILE]...   or   COMMAND | lolcat",o:[]},
+  neofetch:{p:["neofetch"],d:"show information about the system next to a logo",u:"neofetch",o:[]}
+};
+var PROGS=Object.keys(PROG);
+function has(st,n){ return own(PROG,n)&&PROG[n].p.some(function(p){ return st.pk[p]; }); }
+function progOf(pkg){ return PROGS.filter(function(n){ return PROG[n].p.indexOf(pkg)>-1; })[0]||""; }
+function pkgName(st,n){ return st.id==="mac"&&PROG[n].b||PROG[n].p[0]; }
+function hx(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function wrap(text,w){ var o=[]; String(text).split("\n").forEach(function(par){ var l=""; par.split(/\s+/).filter(Boolean).forEach(function(x){ while(x.length>w){ if(l){ o.push(l); l=""; } o.push(x.slice(0,w)); x=x.slice(w); } if(l&&(l+" "+x).length>w){ o.push(l); l=x; } else l=l?l+" "+x:x; }); o.push(l); }); while(o.length>1&&!o[o.length-1]) o.pop(); return o; }
+function words(X){ return X.a.length?X.a.join(" "):X.inp!=null?X.inp.replace(/\n+$/,""):null; }
+var FIGK="0123456789 !\"#$%&'()*+,-./:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÖÜäöüß", FIG="   ___  \n  / _ \\ \n | | | |\n | |_| |\n  \\___/ \n        \u0001  _ \n / |\n | |\n | |\n |_|\n    \u0001  ____  \n |___ \\ \n   __) |\n  / __/ \n |_____|\n        \u0001  _____ \n |___ / \n   |_ \\ \n  ___) |\n |____/ \n        \u0001  _  _   \n | || |  \n | || |_ \n |__   _|\n    |_|  \n         \u0001  ____  \n | ___| \n |___ \\ \n  ___) |\n |____/ \n        \u0001   __   \n  / /_  \n | '_ \\ \n | (_) |\n  \\___/ \n        \u0001  _____ \n |___  |\n    / / \n   / /  \n  /_/   \n        \u0001   ___  \n  ( _ ) \n  / _ \\ \n | (_) |\n  \\___/ \n        \u0001   ___  \n  / _ \\ \n | (_) |\n  \\__, |\n    /_/ \n        \u0001 $\n $\n $\n $\n $\n $\u0001  _ \n | |\n | |\n |_|\n (_)\n    \u0001  _ _ \n ( | )\n  V V \n   $  \n   $  \n      \u0001    _  _   \n  _| || |_ \n |_  ..  _|\n |_      _|\n   |_||_|  \n           \u0001   _  \n  | | \n / __)\n \\__ \\\n (   /\n  |_| \u0001  _  __\n (_)/ /\n   / / \n  / /_ \n /_/(_)\n       \u0001   ___   \n  ( _ )  \n  / _ \\/\\\n | (_>  <\n  \\___/\\/\n         \u0001  _ \n ( )\n |/ \n  $ \n  $ \n    \u0001   __\n  / /\n | | \n | | \n | | \n  \\_\\\u0001 __  \n \\ \\ \n  | |\n  | |\n  | |\n /_/ \u0001       \n __/\\__\n \\    /\n /_  _\\\n   \\/  \n       \u0001        \n    _   \n  _| |_ \n |_   _|\n   |_|  \n        \u0001    \n    \n    \n  _ \n ( )\n |/ \u0001        \n        \n  _____ \n |_____|\n    $   \n        \u0001    \n    \n    \n  _ \n (_)\n    \u0001     __\n    / /\n   / / \n  / /  \n /_/   \n       \u0001    \n  _ \n (_)\n  _ \n (_)\n    \u0001    \n  _ \n (_)\n  _ \n ( )\n |/ \u0001   __\n  / /\n / / \n \\ \\ \n  \\_\\\n     \u0001        \n  _____ \n |_____|\n |_____|\n    $   \n        \u0001 __  \n \\ \\ \n  \\ \\\n  / /\n /_/ \n     \u0001  ___ \n |__ \\\n   / /\n  |_| \n  (_) \n      \u0001    ____  \n   / __ \\ \n  / / _` |\n | | (_| |\n  \\ \\__,_|\n   \\____/ \u0001     _    \n    / \\   \n   / _ \\  \n  / ___ \\ \n /_/   \\_\\\n          \u0001  ____  \n | __ ) \n |  _ \\ \n | |_) |\n |____/ \n        \u0001   ____ \n  / ___|\n | |    \n | |___ \n  \\____|\n        \u0001  ____  \n |  _ \\ \n | | | |\n | |_| |\n |____/ \n        \u0001  _____ \n | ____|\n |  _|  \n | |___ \n |_____|\n        \u0001  _____ \n |  ___|\n | |_   \n |  _|  \n |_|    \n        \u0001   ____ \n  / ___|\n | |  _ \n | |_| |\n  \\____|\n        \u0001  _   _ \n | | | |\n | |_| |\n |  _  |\n |_| |_|\n        \u0001  ___ \n |_ _|\n  | | \n  | | \n |___|\n      \u0001      _ \n     | |\n  _  | |\n | |_| |\n  \\___/ \n        \u0001  _  __\n | |/ /\n | ' / \n | . \\ \n |_|\\_\\\n       \u0001  _     \n | |    \n | |    \n | |___ \n |_____|\n        \u0001  __  __ \n |  \\/  |\n | |\\/| |\n | |  | |\n |_|  |_|\n         \u0001  _   _ \n | \\ | |\n |  \\| |\n | |\\  |\n |_| \\_|\n        \u0001   ___  \n  / _ \\ \n | | | |\n | |_| |\n  \\___/ \n        \u0001  ____  \n |  _ \\ \n | |_) |\n |  __/ \n |_|    \n        \u0001   ___  \n  / _ \\ \n | | | |\n | |_| |\n  \\__\\_\\\n        \u0001  ____  \n |  _ \\ \n | |_) |\n |  _ < \n |_| \\_\\\n        \u0001  ____  \n / ___| \n \\___ \\ \n  ___) |\n |____/ \n        \u0001  _____ \n |_   _|\n   | |  \n   | |  \n   |_|  \n        \u0001  _   _ \n | | | |\n | | | |\n | |_| |\n  \\___/ \n        \u0001 __     __\n \\ \\   / /\n  \\ \\ / / \n   \\ V /  \n    \\_/   \n          \u0001 __        __\n \\ \\      / /\n  \\ \\ /\\ / / \n   \\ V  V /  \n    \\_/\\_/   \n             \u0001 __  __\n \\ \\/ /\n  \\  / \n  /  \\ \n /_/\\_\\\n       \u0001 __   __\n \\ \\ / /\n  \\ V / \n   | |  \n   |_|  \n        \u0001  _____\n |__  /\n   / / \n  / /_ \n /____|\n       \u0001  __ \n | _|\n | | \n | | \n | | \n |__|\u0001 __    \n \\ \\   \n  \\ \\  \n   \\ \\ \n    \\_\\\n       \u0001  __ \n |_ |\n  | |\n  | |\n  | |\n |__|\u0001  /\\ \n |/\\|\n   $ \n   $ \n   $ \n     \u0001        \n        \n        \n        \n  _____ \n |_____|\u0001  _ \n ( )\n  \\|\n  $ \n  $ \n    \u0001        \n   __ _ \n  / _` |\n | (_| |\n  \\__,_|\n        \u0001  _     \n | |__  \n | '_ \\ \n | |_) |\n |_.__/ \n        \u0001       \n   ___ \n  / __|\n | (__ \n  \\___|\n       \u0001      _ \n   __| |\n  / _` |\n | (_| |\n  \\__,_|\n        \u0001       \n   ___ \n  / _ \\\n |  __/\n  \\___|\n       \u0001   __ \n  / _|\n | |_ \n |  _|\n |_|  \n      \u0001        \n   __ _ \n  / _` |\n | (_| |\n  \\__, |\n  |___/ \u0001  _     \n | |__  \n | '_ \\ \n | | | |\n |_| |_|\n        \u0001  _ \n (_)\n | |\n | |\n |_|\n    \u0001    _ \n   (_)\n   | |\n   | |\n  _/ |\n |__/ \u0001  _    \n | | __\n | |/ /\n |   < \n |_|\\_\\\n       \u0001  _ \n | |\n | |\n | |\n |_|\n    \u0001            \n  _ __ ___  \n | '_ ` _ \\ \n | | | | | |\n |_| |_| |_|\n            \u0001        \n  _ __  \n | '_ \\ \n | | | |\n |_| |_|\n        \u0001        \n   ___  \n  / _ \\ \n | (_) |\n  \\___/ \n        \u0001        \n  _ __  \n | '_ \\ \n | |_) |\n | .__/ \n |_|    \u0001        \n   __ _ \n  / _` |\n | (_| |\n  \\__, |\n     |_|\u0001       \n  _ __ \n | '__|\n | |   \n |_|   \n       \u0001      \n  ___ \n / __|\n \\__ \\\n |___/\n      \u0001  _   \n | |_ \n | __|\n | |_ \n  \\__|\n      \u0001        \n  _   _ \n | | | |\n | |_| |\n  \\__,_|\n        \u0001        \n __   __\n \\ \\ / /\n  \\ V / \n   \\_/  \n        \u0001           \n __      __\n \\ \\ /\\ / /\n  \\ V  V / \n   \\_/\\_/  \n           \u0001       \n __  __\n \\ \\/ /\n  >  < \n /_/\\_\\\n       \u0001        \n  _   _ \n | | | |\n | |_| |\n  \\__, |\n  |___/ \u0001      \n  ____\n |_  /\n  / / \n /___|\n      \u0001    __\n   / /\n  | | \n < <  \n  | | \n   \\_\\\u0001  _ \n | |\n | |\n | |\n | |\n |_|\u0001 __   \n \\ \\  \n  | | \n   > >\n  | | \n /_/  \u0001  /\\/|\n |/\\/ \n   $  \n   $  \n   $  \n      \u0001  _   _ \n (_)_(_)\n   /_\\  \n  / _ \\ \n /_/ \\_\\\n        \u0001  _   _ \n (_)_(_)\n  / _ \\ \n | |_| |\n  \\___/ \n        \u0001  _   _ \n (_) (_)\n | | | |\n | |_| |\n  \\___/ \n        \u0001  _   _ \n (_)_(_)\n  / _` |\n | (_| |\n  \\__,_|\n        \u0001  _   _ \n (_)_(_)\n  / _ \\ \n | (_) |\n  \\___/ \n        \u0001  _   _ \n (_) (_)\n | | | |\n | |_| |\n  \\__,_|\n        \u0001   ___ \n  / _ \\\n | |/ /\n | |\\ \\\n | ||_/\n |_|   ".split("\u0001").map(function(g){ return g.split("\n"); });
+function figLine(s){
+  var rows=["","","","","",""];
+  s.split("").forEach(function(ch){ var g=FIG[FIGK.indexOf(ch)]||FIG[FIGK.indexOf("?")], k=99, i;
+    if(rows[0].length) for(i=0;i<6;i++) k=Math.min(k,/ *$/.exec(rows[i])[0].length+/^ */.exec(g[i])[0].length); else k=0;
+    for(i=0;i<6;i++){ var cut=Math.min(k,/ *$/.exec(rows[i])[0].length); rows[i]=rows[i].slice(0,rows[i].length-cut)+g[i].slice(k-cut); } });
+  return rows.map(function(r){ return r.replace(/\$/g," ").replace(/\s+$/,""); });
+}
+function figlet(text,w){
+  var out=[];
+  String(text).split("\n").forEach(function(par){ var l="";
+    function flush(){ if(l) out=out.concat(figLine(l)); l=""; }
+    par.split(/\s+/).filter(Boolean).forEach(function(x){ var t=l?l+" "+x:x; if(l&&Math.max.apply(null,figLine(t).map(function(r){ return r.length; }))>w){ flush(); l=x; } else l=t; });
+    flush(); });
+  while(out.length>1&&!out[out.length-1]) out.pop();
+  return out.join("\n");
+}
+var FORTUNES=["There are only two hard things in IT: naming things, cache invalidation and off-by-one errors.","It works on my machine. Then we ship your machine.","A backup is only a backup after you have tested the restore.","Have you tried turning it off and on again?","There is no cloud. It is just someone else's computer.","Read the error message. Then read it again, slowly.","Weeks of coding can save you hours of planning.","The best documentation is the one that exists.","A user will always find the one button you did not test.","Never deploy on a Friday afternoon.","If it is not in the ticket, it did not happen.","sudo is not a magic word. It only feels like one.","Good passwords are like good coffee: long and strong.","The network is always guilty until proven innocent.","Today is a good day to update your system.","First make it work. Then make it right. Then make it fast.","Every expert was once a beginner who did not give up.","Ask early. A question costs one minute, a wrong guess costs a day."];
+var COW=["^__^","(oo)\\_______","(__)\\       )\\/\\","    ||----w |","    ||     ||"];
+var LOGO={linux:["            _  ","        ---(_) ","    _/  ---  \\ ","   (_) |   |   ","     \\  --- _/ ","        ---(_) ","               "],mac:["         .:'    ","      __ :'__   ","   .'`__`-'__``.","  :__________.-'","  :_________:   ","   :_________`-;","    `.__.-.__.' "]};
+var PG={
+  cmatrix:function(X){ var c=(X.ar[0]||"green").toLowerCase(), ok="green red blue white yellow cyan magenta".split(" ");
+    if(X.fl.h) return " Usage: cmatrix -[bhr] [-C color]\n -b: Bold characters on\n -h: Print usage and exit\n -r: rainbow mode\n -C [color]: Use this color for matrix (default green)";
+    if(X.fl.C&&ok.indexOf(c)<0){ X.err(" Invalid color selection\n Valid colors are green, red, blue, white, yellow, cyan and magenta."); return; }
+    X.app={n:"cmatrix",color:X.fl.C?c:"green",rainbow:!!X.fl.r,bold:!!(X.fl.b||X.fl.B)}; return ""; },
+  sl:function(X){ X.app={n:"sl"}; return ""; },
+  htop:function(X){ X.app={n:"htop"}; return ""; },
+  asciiquarium:function(X){ X.app={n:"asciiquarium"}; return ""; },
+  cowsay:function(X){ var t=words(X), think=X.n==="cowthink", l, w, o, e;
+    if(!t||!t.trim()){ X.hint("Schreib einen Text dahinter, zum Beispiel: "+X.n+" Hello"); return ""; }
+    l=wrap(t,40); w=Math.max.apply(null,l.map(function(x){ return x.length; }));
+    o=[" "+new Array(w+3).join("_")]; l.forEach(function(x,i){ e=think?"()":l.length===1?"<>":i===0?"/\\":i===l.length-1?"\\/":"||"; o.push(e.charAt(0)+" "+padr(x,w)+" "+e.charAt(1)); }); o.push(" "+new Array(w+3).join("-"));
+    COW.forEach(function(c,i){ o.push((i===0?"        "+(think?"o":"\\")+"   ":i===1?"         "+(think?"o":"\\")+"  ":"            ")+c); });
+    X.art=true; return o.join("\n"); },
+  figlet:function(X){ var t=words(X); if(!t||!t.trim()){ X.hint("Schreib einen Text dahinter, zum Beispiel: figlet Hello"); return ""; } X.art=true; return figlet(t,80); },
+  fortune:function(X){ var st=X.st; st.fz=st.fz==null?Math.floor(Math.random()*FORTUNES.length):(st.fz+1+Math.floor(Math.random()*(FORTUNES.length-1)))%FORTUNES.length; return FORTUNES[st.fz]; },
+  lolcat:function(X){ var st=X.st, parts=[], t;
+    X.ar.forEach(function(p){ var r=get(st,p); if(!r) X.err("lolcat: No such file or directory - "+p); else if(r.n.d) X.err("lolcat: Is a directory - "+p); else parts.push(r.n.t.replace(/\n$/,"")); });
+    if(!X.ar.length){ if(X.inp==null){ X.hint("lolcat färbt Text bunt. Gib eine Datei an oder leite eine Ausgabe weiter, zum Beispiel: figlet Hello | lolcat"); return ""; } parts.push(X.inp.replace(/\n$/,"")); }
+    t=parts.join("\n"); if(!t) return "";
+    X.art=true; X.html=t.split("\n").map(function(l,y){ return l.split("").map(function(ch,x){ return ch===" "?" ":'<span style="color:hsl('+((x*7+y*18+st.hist.length*40)%360)+',95%,68%)">'+hx(ch)+'</span>'; }).join(""); }).join("\n"); return t; },
+  neofetch:function(X){ var st=X.st, c=st.c, l=st.id==="linux", pk=Object.keys(st.pk).length, col=l?"#FF8A5C":"#7CE3A6", pal=["#3B3B3B","#FF6B6B","#7CE35A","#FFD27A","#6FA8FF","#D58CFF","#5CE1E6","#EEEEEC"],
+    info=[[c.user+"@"+c.host],[new Array((c.user+"@"+c.host).length+1).join("-")],["OS",l?"Ubuntu 24.04 LTS x86_64":"macOS 26.2 25C56 arm64"],["Host",l?"IT-Lab Practice PC":"MacBook Pro (practice computer)"],["Kernel",l?"6.8.0-51-generic":"25.2.0"],["Uptime","2 days, 2 hours, 15 mins"],["Packages",l?(1842+pk)+" (dpkg)":(pk+12)+" (brew)"],["Shell",l?"bash 5.2.21":"zsh 5.9"],["Terminal",l?"gnome-terminal":"Apple_Terminal"],["CPU",l?"Intel i5-10400 (12) @ 4.300GHz":"Apple M3"],["Memory",l?"2162MiB / 7887MiB":"9412MiB / 16384MiB"]],
+    logo=LOGO[st.id]||LOGO.linux, n=Math.max(logo.length,info.length+2), plain=[], html=[], i, a, b, e;
+    for(i=0;i<n;i++){ a=logo[i]||padr("",logo[0].length); e=info[i];
+      b=!e?"":e.length===1?e[0]:e[0]+": "+e[1];
+      plain.push((a+"  "+b).replace(/\s+$/,""));
+      html.push('<span style="color:'+col+'">'+hx(a)+'</span>  '+(!e?(i===info.length+1?pal.map(function(p){ return '<span style="background:'+p+'">   </span>'; }).join(""):""):e.length===1?(i===0?'<b style="color:'+col+'">'+hx(c.user)+'</b>@<b style="color:'+col+'">'+hx(c.host)+'</b>':hx(e[0])):'<b style="color:'+col+'">'+hx(e[0])+'</b>: '+hx(e[1]))); }
+    X.art=true; X.html=html.join("\n"); return plain.join("\n").replace(/\s+$/,""); }
+};
+PG.cowthink=PG.cowsay;
 function pexec(st,W,inp){
   var c=st.c, X={st:st,e:[],h:[],code:0,inp:inp,sudo:false,fl:{},lg:{},ar:[],clear:false}, a=[], n, i, o, bad=false;
   X.err=function(m){ X.e.push(m); X.code=X.code||1; }; X.hint=function(m){ X.h.push(m); };
   W.forEach(function(w,i){ var g=!w.q&&i>0&&/[*?]/.test(w.w)?glob(st,w.w):null; if(g&&!g.length&&c.sh==="zsh"&&W[0].w!=="find"){ X.err("zsh: no matches found: "+w.w); bad=true; } if(g&&g.length&&W[0].w!=="find") a=a.concat(g); else a.push(w.w); });
-  function done(){ st.ran.push({n:n||"",fl:X.fl,sudo:X.sudo,code:X.code}); return {o:o==null?"":o,e:X.e,h:X.h,code:X.code,clear:X.clear}; }
+  function done(){ st.ran.push({n:n||"",fl:X.fl,sudo:X.sudo,code:X.code}); return {o:o==null?"":o,e:X.e,h:X.h,code:X.code,clear:X.clear,app:X.app,html:X.html,art:X.art}; }
   if(bad) return done();
   n=a.shift();
   while(n==="sudo"){ X.sudo=true; n=a.shift(); if(n==null){ X.err("usage: sudo COMMAND"); return done(); } if(!st.told.sudo){ st.told.sudo=1; X.hint("In einem echten Terminal fragt sudo jetzt nach deinem Passwort. Im Übungsfenster nicht."); } }
@@ -372,7 +451,12 @@ function pexec(st,W,inp){
     if(X.lg.help&&MAN[n]){ o="Usage: "+MAN[n][1]+"\n"+MAN[n][0].charAt(0).toUpperCase()+MAN[n][0].slice(1)+"."+(MAN[n][2].length?"\n\n"+MAN[n][2].map(function(x){ return "  "+padr(x[0],18)+x[1]; }).join("\n"):""); return done(); }
     o=PX[n](X); if(o!==null) return done();
   }
-  if(st.pk[n]){ X.hint("Das Programm "+n+" ist installiert. Im Übungsfenster startet es aber nicht."); return done(); }
+  if(own(PROG,n)){
+    if(!has(st,n)){ X.code=127; if(c.id==="linux"){ X.err("Command '"+n+"' not found, but can be installed with:\nsudo apt install "+pkgName(st,n)); X.hint("Das Programm "+n+" ist noch nicht installiert. Der Befehl darüber installiert es."); } else { X.err("zsh: command not found: "+n); X.hint("Das Programm "+n+" ist noch nicht installiert. Installier es mit: brew install "+pkgName(st,n)); } return done(); }
+    if(X.lg.help){ o="Usage: "+PROG[n].u+"\n"+PROG[n].d.charAt(0).toUpperCase()+PROG[n].d.slice(1)+"."; return done(); }
+    o=PG[n](X); return done();
+  }
+  if(st.pk[n]){ X.hint("Das Programm "+n+" ist installiert, aber das Übungsfenster kann es nicht nachbauen. Diese Programme laufen hier nach der Installation: "+PROGS.filter(function(x){ return x!=="cowthink"; }).join(", ")+"."); return done(); }
   X.err(c.sh==="zsh"?"zsh: command not found: "+n:n+": command not found"); X.code=127;
   if(own(WIN,n.toLowerCase())) X.hint("„"+n+"“ ist ein Windows-Befehl. Unter "+c.name+" heißt er: "+(n.toLowerCase()==="ipconfig"&&c.id==="mac"?"ifconfig":WIN[n.toLowerCase()]));
   else if(/^[a-z]+-[a-z]+$/i.test(n)&&own(PSN,n.toLowerCase())) X.hint("„"+n+"“ ist ein PowerShell-Cmdlet. Wechsle oben zu PowerShell oder schau in die Vergleichstabelle unter dem Fenster.");
@@ -582,14 +666,14 @@ function prompt(st){ var c=st.c, h=c.home.split("/").filter(Boolean), cw=st.cwd,
 /* complete: Tab-Taste. Rückgabe {v: neue Zeile, l: Liste der Möglichkeiten} */
 function complete(st,v){
   var c=st.c, m=/(\S*)$/.exec(v), w=m[1], head=v.slice(0,v.length-w.length), first=!/\S/.test(head)||/[|;&]\s*$/.test(head), l, pre, i, dir, base, r, sep=c.ps?"\\":"/";
-  if(first&&w.indexOf("/")<0&&w.indexOf("\\")<0){ if(!w) return {v:v,l:[]}; l=(c.ps?PSD.concat(Object.keys(PSA),["ipconfig","ping","hostname","whoami","winget","mkdir"]):Object.keys(MAN).filter(function(n){ return known(st,n); }).concat(["help","sudo"])).filter(function(n){ return n.toLowerCase().indexOf(w.toLowerCase())===0&&(c.ps||n.indexOf(w)===0); }).sort(); }
+  if(first&&w.indexOf("/")<0&&w.indexOf("\\")<0){ if(!w) return {v:v,l:[]}; l=(c.ps?PSD.concat(Object.keys(PSA),["ipconfig","ping","hostname","whoami","winget","mkdir"]):Object.keys(MAN).filter(function(n){ return known(st,n); }).concat(["help","sudo"],PROGS.filter(function(n){ return has(st,n); }))).filter(function(n){ return n.toLowerCase().indexOf(w.toLowerCase())===0&&(c.ps||n.indexOf(w)===0); }).sort(); }
   else { i=Math.max(w.lastIndexOf("/"),c.ps?w.lastIndexOf("\\"):-1); dir=w.slice(0,i+1); base=w.slice(i+1); r=get(st,dir||"."); if(!r||!r.n.d) return {v:v,l:[]};
     l=names(r.n).filter(function(k){ return (c.ci?k.toLowerCase().indexOf(base.toLowerCase()):k.indexOf(base))===0&&(base.charAt(0)==="."||k.charAt(0)!=="."); }).map(function(k){ return dir+(/\s/.test(k)?(c.ps?"'"+k+"'":k.replace(/ /g,"\\ ")):k)+(r.n.d[k].d?sep:""); }); }
   if(!l.length) return {v:v,l:[]}; if(l.length===1) return {v:head+l[0]+(/[\/\\]$/.test(l[0])?"":" "),l:[]};
   pre=l[0]; l.forEach(function(x){ while(x.toLowerCase().indexOf(pre.toLowerCase())!==0) pre=pre.slice(0,-1); });
   return {v:head+(pre.length>w.length?pre:w),l:l.map(function(x){ return x.replace(/[\/\\]$/,"").split(/[\/\\]/).pop()+(/[\/\\]$/.test(x)?sep:""); })};
 }
-var ENGINE={fresh:fresh,run:run,passed:passed,prep:prep,prompt:prompt,complete:complete,CFG:CFG};
+var ENGINE={fresh:fresh,run:run,passed:passed,prep:prep,prompt:prompt,complete:complete,CFG:CFG,PROG:PROG};
 if(typeof module==="object"&&module.exports){ module.exports=ENGINE; return; }
 
 /* ---------- Seite ---------- */
@@ -604,7 +688,7 @@ function count(){ return tasks().filter(solved).length; }
 function cur(){ var s=st(), l=tasks(); return s.pick&&l.filter(function(t){ return t.id===s.pick; })[0]||l.filter(function(t){ return !solved(t); })[0]||null; }
 function boot(id){ var s=fresh(id,D.fs[id]); s.log=[[0,HELLO[id]]]; s.hi=0; s.pick=null; s.fb=null; s.say=function(t){ try{ var u=new SpeechSynthesisUtterance(t); u.lang="en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} }; S[id]=s; var t=curOf(id); if(t) prep(s,t); return s; }
 function curOf(id){ return D.tasks[id].filter(function(t){ return !P.d[t.id]; })[0]||null; }
-function logHtml(){ return st().log.map(function(l){ return l[0]===1?'<div class="tm-in"><b>'+esc(l[1])+'</b>'+esc(l[2])+'</div>':'<div class="'+(l[0]===2?"tm-hint":l[0]===3?"tm-err":l[0]===4?"tm-ok":"")+'"'+(l[0]===2||l[0]===4?' lang="de"':"")+'>'+esc(l[1])+'</div>'; }).join(""); }
+function logHtml(){ return st().log.map(function(l){ return l[0]===5?'<div class="tm-art">'+l[1]+'</div>':l[0]===6?'<div class="tm-art">'+esc(l[1])+'</div>':l[0]===1?'<div class="tm-in"><b>'+esc(l[1])+'</b>'+esc(l[2])+'</div>':'<div class="'+(l[0]===2?"tm-hint":l[0]===3?"tm-err":l[0]===4?"tm-ok":"")+'"'+(l[0]===2||l[0]===4?' lang="de"':"")+'>'+esc(l[1])+'</div>'; }).join(""); }
 function taskHtml(){
   var s=st(), l=tasks(), t=cur(), n=count(), h='<div class="nk-row b"><span>'+(t?'<span class="nk-t">Aufgabe '+(l.indexOf(t)+1)+' von '+l.length+'</span> <span class="nk-t">'+esc(D.groups[t.g])+'</span>':'<span class="nk-t">'+esc(CFG[sh].name)+'</span>')+'</span><span class="nk-ok">'+n+' von '+l.length+' gelöst</span></div><div class="nk-bar" style="margin:10px 0 14px" role="img" aria-label="'+n+' von '+l.length+' Aufgaben gelöst"><i style="width:'+Math.round(n/l.length*100)+'%"></i></div>';
   if(t) h+='<h2 id="tmQ">'+esc(t.t)+(solved(t)?' <span class="nk-ok">gelöst</span>':"")+'</h2><div class="nk-row"><button type="button" class="nk-b" data-a="tip">Tipp</button><button type="button" class="nk-b" data-a="sol">Lösung zeigen</button><button type="button" class="nk-b" data-a="skip">Nächste Aufgabe</button></div>';
@@ -616,7 +700,7 @@ function refHtml(){ var col={linux:2,ps:3,mac:4}; function cell(r,k){ var c=r[co
   return '<div class="tm-tbl"><table><thead><tr><th scope="col">Englisch = Deutsch</th>'+ORDER.map(function(k){ return '<th scope="col"'+(k===sh?' class="on"':"")+'>'+CFG[k].name+'</th>'; }).join("")+'</tr></thead><tbody>'+D.ref.map(function(r){ return '<tr><th scope="row"><span lang="en">'+esc(r[0])+'</span> = '+esc(r[1])+'</th>'+ORDER.map(function(k){ return cell(r,k); }).join("")+'</tr>'; }).join("")+'</tbody></table></div>'; }
 function title(){ var s=st(), c=s.c; return c.ps?"Windows PowerShell":c.id==="mac"?"alex — -zsh — 80×24":prompt(s).replace(/\$ $/,""); }
 function paint(){
-  var s=st();
+  var s=st(); stopApp(true);
   root.innerHTML='<div class="nk tm'+(full?" tm-full":"")+'" data-sh="'+sh+'"><div class="nk-row tm-tabs" role="group" aria-label="Kommandozeile wählen">'+ORDER.map(function(k){ return '<button type="button" class="nk-b" data-a="sh" data-v="'+k+'" aria-pressed="'+(k===sh)+'">'+CFG[k].name+' <small>'+CFG[k].sub+'</small></button>'; }).join("")+'<button type="button" class="nk-b tm-x" data-a="full" aria-label="Vollbild schließen">✕ Vollbild schließen</button></div>'
   +'<div class="nk-p hi" id="tmTask">'+taskHtml()+'</div>'
   +'<div class="tm-win"><div class="tm-bar" aria-hidden="true"><span class="tm-dots"><i></i><i></i><i></i></span><span id="tmTitle">'+esc(title())+'</span><span class="tm-ctl">—  ☐  ✕</span></div>'
@@ -638,16 +722,17 @@ function submit(v){
   if(s.log.length>400) s.log=s.log.slice(-300);
   if(t&&passed(s,t,v)){ P.d[t.id]=1; save(); s.pick=null; s.log.push([4,"✓ Richtig! Aufgabe "+(tasks().indexOf(t)+1)+" ist gelöst."]); s.fb=[1,'<b>Richtig.</b> Sag es auf Englisch: <span lang="en">'+esc(t.e)+'</span>']; n=cur(); start(n,true); }
   else if(t&&v.trim()&&s.fb&&s.fb[0]) s.fb=null;
-  upd();
+  upd(); if(R.app) startApp(R.app);
 }
 function setIn(v){ var i=root.querySelector("#tmIn"); i.value=v; focus(true); try{ i.setSelectionRange(v.length,v.length); }catch(e){} }
 function tabKey(){ var s=st(), i=root.querySelector("#tmIn"), r=complete(s,i.value); if(r.l.length){ s.log.push([1,prompt(s),i.value],[0,r.l.join("  ")]); root.querySelector("#tmLog").innerHTML=logHtml(); scroll(); } setIn(r.v); }
 function hist(d){ var s=st(); s.hi=Math.max(0,Math.min(s.hist.length,s.hi+d)); setIn(s.hist[s.hi]||""); }
-function setFull(on){ full=on; var b=root.querySelector(".tm"); if(b) b.classList.toggle("tm-full",on); document.documentElement.classList.toggle("tm-lock",on); scroll(); if(on) focus(true); }
+function setFull(on){ full=on; var b=root.querySelector(".tm"); if(b) b.classList.toggle("tm-full",on); document.documentElement.classList.toggle("tm-lock",on); scroll(); if(on){ if(APP) APP.el.focus({preventScroll:true}); else focus(true); } }
 function choose(k,keep){ if(!CFG[k]) return; sh=k; K.put("tmSet1",{s:k}); if(!S[k]) boot(k); paint(); if(!keep) K.top(root); focus(); }
 function click(e){
   if(e.target.closest("#tmScr")&&!e.target.closest("button")&&!String(window.getSelection())){ focus(true); return; }
   var b=e.target.closest("[data-a]"), a, s=st(), t=cur(), l, i; if(!b||!root.contains(b)) return; a=b.dataset.a;
+  if(APP&&a!=="full") stopApp(true);
   if(a==="sh"){ if(b.dataset.v!==sh){ if(history.replaceState) history.replaceState(null,"",location.pathname+location.search+"#terminal?"+(b.dataset.v==="ps"?"powershell":b.dataset.v==="mac"?"macos":"linux")); choose(b.dataset.v,full); } }
   else if(a==="tip"){ if(t){ s.fb=[0,"<b>Tipp:</b> "+esc(t.h)]; root.querySelector("#tmTask").innerHTML=taskHtml(); focus(); } }
   else if(a==="sol"){ if(t){ s.fb=[0,'<b>Lösung:</b> <code lang="en">'+esc(t.a)+'</code> Der Befehl steht jetzt in der Kommandozeile. Drück Enter.']; root.querySelector("#tmTask").innerHTML=taskHtml(); setIn(t.a); } }
@@ -659,6 +744,130 @@ function click(e){
   else if(a==="cls"){ s.log=[]; upd(); focus(); }
   else if(a==="reset"){ l=s.pick; boot(sh); st().pick=l; start(cur(),false); st().log.push([2,"Alle Dateien sind wieder wie am Anfang. Deine gelösten Aufgaben bleiben gespeichert."]); upd(); focus(); }
   else if(a==="full") setFull(!full);
+}
+/* ---------- Programme mit eigenem Bildschirm (31.12.2026): cmatrix, sl, htop, asciiquarium ----------
+   Das Programm übernimmt das Terminalfenster (Zeichenraster auf einem canvas), bis q, Strg+C, Esc oder der Knopf „Beenden“ es schließt.
+   SCREENS[name](G, opt) liefert {fps, step(), draw(), auto: endet von selbst, still: Schritte für das Standbild bei reduzierter Bewegung}.
+   G: cols, rows, put(x, y, Text, Farbe, fett, Hintergrund), end(). */
+var APP=null, PAL={green:"#4AF626",red:"#FF5F56",blue:"#5C9DFF",white:"#F2F2F2",yellow:"#FFD75F",cyan:"#5CE1E6",magenta:"#E07BFF"};
+function reduced(){ try{ return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){ return false; } }
+function rnd(n){ return Math.floor(Math.random()*n); }
+var SCREENS={
+  cmatrix:function(G,o){
+    var CH="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+-=<>?/\\|[]{}", KEYS=Object.keys(PAL), cols=[], grid=[];
+    function ch(){ return CH.charAt(rnd(CH.length)); }
+    function init(){ var x, y; cols=[]; grid=[]; for(y=0;y<G.rows;y++) grid.push([]); for(x=0;x<G.cols;x+=2) cols.push({x:x,y:-1,len:0,wait:rnd(G.rows),sp:1+rnd(3),t:0}); }
+    init();
+    return {fps:16,still:60,resize:init,
+      step:function(){ cols.forEach(function(c){ var tail;
+        if(++c.t%c.sp) return;
+        if(c.y<0){ if(--c.wait>0) return; c.y=0; c.len=4+rnd(Math.max(4,G.rows-4)); }
+        else c.y++;
+        if(c.y<G.rows) grid[c.y][c.x]={c:ch(),k:o.rainbow?PAL[KEYS[rnd(KEYS.length)]]:null};
+        tail=c.y-c.len; if(tail>=0&&tail<G.rows) grid[tail][c.x]=null;
+        if(tail>=G.rows){ c.y=-1; c.wait=2+rnd(G.rows); c.sp=1+rnd(3); }
+        else if(rnd(5)===0){ tail=Math.max(0,tail+1); tail+=rnd(Math.max(1,Math.min(c.y,G.rows-1)-tail)); if(grid[tail]&&grid[tail][c.x]) grid[tail][c.x].c=ch(); } }); },
+      draw:function(){ var base=PAL[o.color]||PAL.green; cols.forEach(function(c){ var y, g; for(y=0;y<G.rows;y++){ g=grid[y][c.x]; if(g) G.put(c.x,y,g.c,y===c.y?"#FFFFFF":g.k||base,o.bold||y===c.y); } }); }};
+  },
+  sl:function(G){
+    var TOP=["      ====        ________                ___________ ","  _D _|  |_______/        \\__I_I_____===__|_________| ","   |(_)---  |   H\\________/ |   |        =|___ ___|   ","   /     |  |   H  |  |     |   |         ||_| |_||   ","  |      |  |   H  |__--------------------| [___] |   ","  | ________|___H__/__|_____/[][]~\\_______|       |   ","  |/ |   |-----------I_____I [][] []  D   |=======|__ "],
+      WH=[["__/ =| o |=-~~\\  /~~\\  /~~\\  /~~\\ ____Y___________|__ "," |/-=|___|=    ||    ||    ||    |_____/~\\___/        ","  \\_/      \\O=====O=====O=====O_/      \\_/            "],["__/ =| o |=-~~\\  /~~\\  /~~\\  /~~\\ ____Y___________|__ "," |/-=|___|=O=====O=====O=====O   |_____/~\\___/        ","  \\_/      \\__/  \\__/  \\__/  \\__/      \\_/            "]],
+      SM=[["                 (@@@)","             (    )","          (@@@@)","        (   )"],["                 (   )","             (@@@@)","          (    )","        (@@@)"]],
+      W=56, x=G.cols, n=0;
+    return {fps:24,auto:true,still:0,
+      step:function(){ x-=Math.max(1,Math.round(G.cols/70)); n++; if(x<-W-30) G.end(); },
+      draw:function(){ var y=Math.max(0,Math.floor((G.rows-14)/2)), px=reduced()?Math.max(0,Math.floor((G.cols-W)/2)):x, f=Math.floor(n/4)%2;
+        SM[Math.floor(n/8)%2].forEach(function(l,i){ G.put(px+Math.floor(n/6)%3,y+i,l,"#BDBDBD"); });
+        TOP.concat(WH[f]).forEach(function(l,i){ G.put(px,y+4+i,l,"#F2F2F2"); }); }};
+  },
+  asciiquarium:function(G){
+    var FISH=[[["><>"],["<><"]],[["><(((('>"],["<'))))><"]],[["><{{{*>"],["<*}}}><"]],[["  ___   "," /o  \\/|"," \\___/\\|"],["   ___  ","|\\/  o\\ ","|/\\___/ "]],[[">=>"],["<=<"]],[["  __   ","><_ '> ","  `-'  "],["   __  "," <' _><","  `-'  "]]],
+      COL=["#FFD75F","#FF8A80","#E07BFF","#7CE3A6","#FF9E5C","#F2F2F2","#5C9DFF"], CASTLE=["   T~~  ","  /^\\   "," /___\\  "," |[] |  "," | n |  ","_|_|_|__"], WAVE=["~~~~~~~~~~~~~~~~","^^^^ ^^^  ^^^   ^^^    ^^^^     ","^^^^      ^^^^     ^^^    ^^    ","^^      ^^^^      ^^^    ^^^^^^ "],
+      fish=[], bub=[], weed=[], t=0;
+    function spawn(any){ var k=rnd(FISH.length), d=rnd(2), a=FISH[k][d], w=a[0].length, top=5, room=Math.max(1,G.rows-top-a.length-1);
+      return {a:a,d:d?-1:1,w:w,x:any?rnd(Math.max(1,G.cols)):d?G.cols:-w,y:top+rnd(room),sp:1+rnd(3),c:COL[rnd(COL.length)]}; }
+    function init(){ var i, n=Math.max(3,Math.round(G.cols*G.rows/260)); fish=[]; bub=[]; weed=[]; for(i=0;i<n;i++) fish.push(spawn(true)); for(i=2+rnd(6);i<G.cols-14;i+=9+rnd(14)) weed.push({x:i,h:3+rnd(4),p:rnd(2)}); }
+    init();
+    return {fps:9,still:12,resize:init,
+      step:function(){ t++;
+        fish.forEach(function(f,i){ if(t%f.sp===0) f.x+=f.d; if(rnd(40)===0) bub.push({x:f.d>0?f.x+f.w:f.x,y:f.y,c:"."}); if(f.x>G.cols+1||f.x<-f.w-1) fish[i]=spawn(false); });
+        bub=bub.filter(function(b){ if(t%2===0) b.y--; b.c=b.y<G.rows/2?"O":b.y<G.rows*0.75?"o":"."; return b.y>3; }); },
+      draw:function(){ var i, s;
+        WAVE.forEach(function(w,y){ var o=(Math.floor(t/3)*(y%2?1:-1)+y*5)%w.length; if(o<0) o+=w.length; s=""; while(s.length<G.cols+w.length) s+=w; G.put(0,y,s.slice(o,o+G.cols),y?"#5C9DFF":"#5CE1E6"); });
+        weed.forEach(function(w){ for(i=0;i<w.h;i++) G.put(w.x+((i+w.p+Math.floor(t/5))%2),G.rows-1-i,(i+w.p+Math.floor(t/5))%2?"(":")","#4AF626"); });
+        if(G.cols>30) CASTLE.forEach(function(l,i){ G.put(G.cols-10,G.rows-CASTLE.length+i,l,"#BDBDBD"); });
+        bub.forEach(function(b){ G.put(b.x,b.y,b.c,"#A8E9FF"); });
+        fish.forEach(function(f){ f.a.forEach(function(l,i){ G.put(f.x,f.y+i,l,f.c,true,null,true); }); }); }};
+  },
+  htop:function(G,o){
+    var s=o.st, mac=s.id==="mac", cpu=[7,3,12,2], mem=mac?9.19:2.11, tot=mac?16:7.7, rowsP=[], sec=0, tick=0;
+    function name(p){ return p[2].replace(/^-/,"").split(" ")[0].split("/").pop()+(/ /.test(p[2])&&!/\.app/.test(p[2])?" "+p[2].split(" ").slice(1).join(" "):""); }
+    function roll(){ cpu=cpu.map(function(v){ return Math.max(0.7,Math.min(96,v+(Math.random()-0.5)*9)); }); mem=Math.max(1.2,Math.min(tot-1,mem+(Math.random()-0.5)*0.06));
+      rowsP=s.procs.map(function(p,i){ var busy=/firefox|Safari|Finder/.test(p[2]); return {pid:p[0],u:p[1],c:busy?1.5+Math.random()*6:Math.random()<0.3?Math.random()*0.7:0,m:busy?4.1:/sshd|init|launchd/.test(p[2])?0.2:0.1,n:name(p),v:busy?"2987M":"18.2M",r:busy?"412M":"5.4M"}; }).concat({pid:2411,u:s.c.user,c:0.7+Math.random(),m:0.1,n:"htop",v:"9.1M",r:"4.3M"}).sort(function(a,b){ return b.c-a.c; }); }
+    function meter(x,y,label,frac,txt,w){ var inner=Math.max(4,w-label.length-2), n=Math.round(frac*(inner-txt.length)), bar=""; while(bar.length<n) bar+="|"; G.put(x,y,label,"#5CE1E6",true); G.put(x+label.length,y,"[","#F2F2F2",true); G.put(x+label.length+1,y,padr(bar,inner-txt.length),frac>0.75?"#FF5F56":"#4AF626"); G.put(x+label.length+1+inner-txt.length,y,txt,"#BDBDBD"); G.put(x+label.length+1+inner,y,"]","#F2F2F2",true); }
+    function up(){ var t=2*86400+2*3600+15*60+sec, d=Math.floor(t/86400), h=Math.floor(t%86400/3600), m=Math.floor(t%3600/60); return d+" days, "+two(h)+":"+two(m)+":"+two(t%60); }
+    roll();
+    return {fps:2,still:0,calm:true,
+      step:function(){ tick++; if(tick%2===0) sec++; if(tick%3===0) roll(); },
+      draw:function(){ var wide=G.cols>=74, half=wide?Math.floor(G.cols/2)-2:G.cols-1, y=0, i, hdr, keys, x=0, l;
+        for(i=0;i<(wide?4:2);i++) meter(wide?(i%2)*(half+2):0,wide?Math.floor(i/2):i,"  "+i,cpu[i]/100,cpu[i].toFixed(1)+"%",half);
+        y=2; meter(0,y,"Mem",mem/tot,mem.toFixed(2)+"G/"+tot.toFixed(1)+"G",half); meter(0,y+1,"Swp",0,"0K/2.00G",half);
+        l=["Tasks: "+(rowsP.length+(mac?380:109))+", "+(mac?1240:212)+" thr; 1 running","Load average: 0.08 0.05 0.01","Uptime: "+up()];
+        if(wide) l.forEach(function(t,i){ G.put(half+3,2+i,t.split(": ")[0]+": ","#5CE1E6"); G.put(half+3+t.split(": ")[0].length+2,2+i,t.split(": ")[1],"#F2F2F2",true); });
+        else { G.put(0,4,l[0].slice(0,G.cols),"#5CE1E6"); G.put(0,5,l[2],"#5CE1E6"); }
+        y=wide?6:7;
+        hdr=wide?"    PID USER       PRI  NI  VIRT   RES S  CPU% MEM%   TIME+  Command":"    PID USER      CPU% MEM% Command";
+        G.put(0,y,padr(hdr,G.cols).slice(0,G.cols),"#000000",false,"#4AF626");
+        rowsP.slice(0,Math.max(0,G.rows-y-2)).forEach(function(p,i){ var t=wide?pad(p.pid,7)+" "+padr(p.u,10)+"  20   0 "+pad(p.v,5)+" "+pad(p.r,5)+" "+(i===0?"R":"S")+" "+pad(p.c.toFixed(1),5)+" "+pad(p.m.toFixed(1),4)+"  0:0"+(i%7)+"."+two((p.pid*7+sec)%60)+"  "+p.n:pad(p.pid,7)+" "+padr(p.u,9)+pad(p.c.toFixed(1),5)+" "+pad(p.m.toFixed(1),4)+" "+p.n;
+          if(i===0) G.put(0,y+1,padr(t,G.cols).slice(0,G.cols),"#000000",false,"#5CE1E6"); else { G.put(0,y+1+i,t.slice(0,G.cols),"#F2F2F2"); if(p.u==="root") G.put(8,y+1+i,padr(p.u,wide?10:9),"#BDBDBD"); } });
+        keys=wide?[["F1","Help  "],["F2","Setup "],["F3","Search"],["F4","Filter"],["F5","Tree  "],["F6","SortBy"],["F9","Kill  "],["F10","Quit  "]]:[["F1","Help "],["F9","Kill "],["F10","Quit "]];
+        keys.forEach(function(k){ if(x+k[0].length+k[1].length>G.cols) return; G.put(x,G.rows-1,k[0],"#F2F2F2"); G.put(x+k[0].length,G.rows-1,k[1],"#000000",false,"#5CE1E6"); x+=k[0].length+k[1].length; }); }};
+  }
+};
+var APPTXT={cmatrix:"Zeichen fallen von oben nach unten, wie im Film „Matrix“.",sl:"Eine Dampflok aus Textzeichen fährt von rechts nach links durch das Fenster.",htop:"htop zeigt live die Auslastung von Prozessor und Arbeitsspeicher und die laufenden Prozesse.",asciiquarium:"Ein Aquarium aus Textzeichen: Fische schwimmen durch das Fenster."};
+function stopApp(quiet){
+  if(!APP) return; var a=APP; APP=null;
+  cancelAnimationFrame(a.raf); clearTimeout(a.tm); if(a.ro) a.ro.disconnect(); window.removeEventListener("resize",a.fit);
+  if(a.el.parentNode) a.el.parentNode.removeChild(a.el);
+  var w=root.querySelector(".tm-win"); if(w) w.classList.remove("tm-run");
+  scroll(); if(!quiet) focus(true);
+}
+/* Tasten für das laufende Programm: gelten, solange der Fokus im Terminal oder nirgends liegt */
+function appKey(e){
+  var k=e.key, a=document.activeElement, t=e.target;
+  if(!APP||location.hash.slice(1).split("?")[0]!=="terminal"||a&&a!==document.body&&!root.contains(a)||t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return false;
+  if(k==="q"||k==="Q"||k==="Escape"||k==="F10"||(k==="c"||k==="C")&&e.ctrlKey){ e.preventDefault(); stopApp(); return true; }
+  if(APP.el.contains(t)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&k.length===1&&k!==" ") e.preventDefault();
+  return false;
+}
+function startApp(o){
+  stopApp(true);
+  var win=root.querySelector(".tm-win"), scr=root.querySelector("#tmScr"); if(!win||!scr||!SCREENS[o.n]) return;
+  var cs=getComputedStyle(scr), bg=cs.backgroundColor, fs=parseFloat(cs.fontSize)||14, fam=cs.fontFamily, still=reduced(),
+    el=document.createElement("div"), cv, ctx, G={cols:80,rows:24}, P, A={el:el}, cw=8, lh=18, ox=0, oy=0, dpr=1, last=0;
+  o.st=st();
+  el.className="tm-app"; el.tabIndex=0; el.setAttribute("role","group"); el.setAttribute("aria-label","Programm "+o.n+" läuft. Taste q beendet es.");
+  el.innerHTML='<canvas role="img" aria-label="'+esc(APPTXT[o.n]||o.n)+'"></canvas><div class="tm-appbar" lang="de"><span><b>'+esc(o.n)+'</b> läuft. '+(still&&o.n!=="htop"?"Standbild, weil dein Gerät Bewegungen reduziert. ":"")+'Beenden: Taste <kbd>q</kbd> oder <kbd>Strg</kbd>+<kbd>C</kbd>.</span><button type="button" data-a="quit">Beenden (q)</button></div>';
+  win.classList.add("tm-run"); win.appendChild(el); cv=el.firstChild; ctx=cv.getContext("2d");
+  G.end=function(){ if(APP===A) stopApp(); };
+  G.put=function(x,y,s,color,bold,back,holes){ var i, c; if(y<0||y>=G.rows) return; s=String(s);
+    if(back){ i=Math.max(0,x); c=Math.min(G.cols,x+s.length); if(c>i){ ctx.fillStyle=back; ctx.fillRect(ox+i*cw,oy+y*lh,(c-i)*cw,lh); } }
+    for(i=0;i<s.length;i++){ c=s.charAt(i); if(x+i<0||x+i>=G.cols) continue;
+      if(!back&&(c!==" "||!holes)){ ctx.fillStyle=bg; ctx.fillRect(ox+(x+i)*cw,oy+y*lh,cw+0.6,lh); }
+      if(c===" ") continue;
+      ctx.font=(bold?"700 ":"500 ")+fs+"px "+fam; ctx.fillStyle=color||"#EEEEEC"; ctx.fillText(c,ox+(x+i)*cw,oy+y*lh+lh/2); } };
+  function draw(){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle=bg; ctx.fillRect(0,0,cv.width/dpr,cv.height/dpr); ctx.textBaseline="middle"; P.draw(); }
+  A.fit=function(){ var w=cv.clientWidth, h=cv.clientHeight, c, r; if(!w||!h) return; dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); ctx.font="500 "+fs+"px "+fam; cw=ctx.measureText("M").width||fs*0.6; lh=Math.round(fs*1.32);
+    c=Math.max(20,Math.floor((w-12)/cw)); r=Math.max(8,Math.floor((h-8)/lh)); ox=Math.floor((w-c*cw)/2); oy=Math.floor((h-r*lh)/2);
+    if(c!==G.cols||r!==G.rows||!P){ G.cols=c; G.rows=r; if(!P) P=SCREENS[o.n](G,o); else if(P.resize) P.resize(); if(still&&!P.calm){ for(var i=0;i<(P.still||0);i++) P.step(); } }
+    draw(); };
+  function loop(t){ if(APP!==A) return; A.raf=requestAnimationFrame(loop); if(t-last<1000/P.fps) return; last=t; P.step(); if(APP===A) draw(); }
+  el.addEventListener("click",function(e){ if(e.target.closest("[data-a=quit]")){ e.stopPropagation(); stopApp(); } else el.focus({preventScroll:true}); });
+  APP=A; A.fit();
+  if(window.ResizeObserver){ A.ro=new ResizeObserver(function(){ if(APP===A) A.fit(); }); A.ro.observe(cv); } else window.addEventListener("resize",A.fit);
+  if(!still||P.calm) A.raf=requestAnimationFrame(loop);
+  el.focus({preventScroll:true});
 }
 function route(){ var q=(location.hash.split("?")[1]||"").toLowerCase(), k=q==="powershell"||q==="windows"||q==="ps"?"ps":q==="macos"||q==="mac"||q==="zsh"?"mac":q==="linux"||q==="bash"?"linux":""; if(k&&k!==sh){ choose(k,true); return true; } return false; }
 var CSS="#tmApp .tm-tabs{margin:0 0 16px}#tmApp .tm-tabs small{font-weight:400;opacity:.8}#tmApp .tm-x{display:none;margin-left:auto}"
@@ -677,6 +886,10 @@ var CSS="#tmApp .tm-tabs{margin:0 0 16px}#tmApp .tm-tabs small{font-weight:400;o
 +"#tmApp .tm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px}#tmApp .tm-list button{display:flex;gap:10px;align-items:baseline;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:400 15px/1.4 var(--body);text-align:left;cursor:pointer}#tmApp .tm-list button:hover,#tmApp .tm-list button[aria-current]{border-color:var(--accent)}#tmApp .tm-list button:focus-visible,#tmApp .tm-cmd:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#tmApp .tm-list i{flex:none;min-width:22px;font:600 14px var(--mono,monospace);font-style:normal;color:var(--ok)}"
 +"#tmApp .tm-tbl{overflow-x:auto}#tmApp .tm-tbl table{width:100%;min-width:760px;border-collapse:collapse;font-size:14.5px}#tmApp .tm-tbl th,#tmApp .tm-tbl td{padding:7px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}#tmApp .tm-tbl thead th{border-top:0;font-weight:600;color:var(--muted)}#tmApp .tm-tbl tbody th{font-weight:500}#tmApp .tm-tbl .on{background:var(--surface2)}#tmApp .tm-tbl thead .on{color:var(--accent)}#tmApp .tm-tbl code{color:var(--muted);overflow-wrap:anywhere}"
 +"#tmApp .tm-cmd{padding:3px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--text);font:500 14px/1.4 var(--mono,monospace);text-align:left;overflow-wrap:anywhere;cursor:pointer}#tmApp .tm-cmd:hover{border-color:var(--accent)}"
++"#tmApp .tm-art{white-space:pre;overflow-x:auto;overflow-wrap:normal;line-height:1.25;padding-bottom:2px}#tmApp .tm-art b{color:inherit;font-weight:700}"
++"#tmApp .tm-app{display:flex;flex-direction:column;height:min(52vh,460px);background:#300A24;color:#EEEEEC;outline:0}#tmApp [data-sh=mac] .tm-app{background:#1E1E1E}#tmApp [data-sh=ps] .tm-app{background:#012456}#tmApp .tm-app:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}#tmApp .tm-app canvas{flex:1 1 0;display:block;width:100%;min-height:0;cursor:default}"
++"#tmApp .tm-appbar{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:7px 12px;background:rgba(0,0,0,.45);color:#FFD27A;font:500 13.5px/1.35 var(--body)}#tmApp .tm-appbar b{font-weight:700}#tmApp .tm-appbar kbd{padding:1px 6px;border:1px solid rgba(255,255,255,.4);border-radius:5px;font:600 12.5px var(--mono,monospace);color:#FFFFFF}#tmApp .tm-appbar button{min-height:36px;padding:0 14px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:rgba(255,255,255,.1);color:#FFFFFF;font:600 13.5px var(--body);cursor:pointer}#tmApp .tm-appbar button:hover{background:rgba(255,255,255,.2)}#tmApp .tm-appbar button:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}"
++"#tmApp .tm-run .tm-scr{display:none}#tmApp .tm-full .tm-app{flex:1 1 0;height:auto;min-height:0}"
 +"html.tm-lock{overflow:hidden}#tmApp .tm-full{position:fixed;inset:0;z-index:8000;display:flex;flex-direction:column;margin:0;padding:14px;background:var(--bg);overflow:auto}#tmApp .tm-full .tm-x{display:inline-flex}#tmApp .tm-full .tm-tabs{margin-bottom:10px}#tmApp .tm-full #tmTask{margin-bottom:10px;padding:12px 16px}#tmApp .tm-full #tmTask h2{font-size:19px}#tmApp .tm-full .tm-win{flex:1 1 auto;display:flex;flex-direction:column;min-height:240px}#tmApp .tm-full .tm-scr{flex:1 1 0;height:auto;min-height:0;font-size:16px}#tmApp .tm-full .tm-d,#tmApp .tm-full .tm-note,#tmApp .tm-full .tm-fs{display:none}#tmApp .tm-full .tm-keys{margin:10px 0 0}"
 +"@media (max-width:640px){#tmApp .tm-scr{font-size:13px;padding:10px}#tmApp .tm-tabs .nk-b{flex:1 1 30%;padding:9px 8px;flex-direction:column;gap:0}#tmApp .tm-ctl{display:none}}";
 K.start("terminal",function(){
@@ -690,8 +903,8 @@ K.start("terminal",function(){
       else if(e.key==="ArrowUp"||e.key==="ArrowDown"){ e.preventDefault(); hist(e.key==="ArrowUp"?-1:1); }
       else if(e.key==="l"&&e.ctrlKey){ e.preventDefault(); st().log=[]; upd(); }
       else if(e.key==="c"&&e.ctrlKey&&!String(window.getSelection())&&e.target.selectionStart===e.target.selectionEnd){ e.preventDefault(); st().log.push([1,prompt(st()),e.target.value+"^C"]); e.target.value=""; upd(); } });
-    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&full&&location.hash.slice(1).split("?")[0]==="terminal") setFull(false); });
-    window.addEventListener("hashchange",function(){ if(full&&location.hash.slice(1).split("?")[0]!=="terminal") setFull(false); });
+    document.addEventListener("keydown",function(e){ if(appKey(e)) return; if(e.key==="Escape"&&full&&location.hash.slice(1).split("?")[0]==="terminal") setFull(false); });
+    window.addEventListener("hashchange",function(){ if(APP&&location.hash.slice(1).split("?")[0]!=="terminal") stopApp(true); if(full&&location.hash.slice(1).split("?")[0]!=="terminal") setFull(false); });
     if(!route()) choose(sh,true); }).catch(function(){ root.innerHTML="<p>Das Terminal konnte nicht geladen werden. Bitte lade die Seite neu.</p>"; });
 },function(){ if(D) route(); });
 })();
