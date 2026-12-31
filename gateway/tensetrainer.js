@@ -937,7 +937,7 @@ function onKey(e){
 }
 
 
-/* ---------- Sofa-Modus (gemeinsame Logik in sofa.js): drei Sätze, der fehlende wird nach 20 Sekunden aufgelöst ---------- */
+/* ---------- Sofa-Modus (gemeinsame Logik in sofa.js): drei Sätze, der fehlende wird nach 12 Sekunden aufgelöst ---------- */
 var SOFA=null, SQ=[], SFRESH=true;
 function sofaLines(t,filled){
   return '<div class="gsf-lines">'+FORMS.map(function(f){

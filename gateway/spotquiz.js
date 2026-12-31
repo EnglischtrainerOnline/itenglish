@@ -298,7 +298,7 @@ function paintStart(){
   +'<div class="sq-demo" aria-hidden="true"><div class="sq-opts">'
   +['I work in IT support since three years.','I have worked in IT support for three years.','I am working in IT support for three years ago.','I have worked in IT support since three years.'].map(function(t,i){ return '<span class="sq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Sätze im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="sq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 12 Sekunden Frage, 12 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   sofaStop();
@@ -476,9 +476,9 @@ function onKey(e){
   }
 }
 
-/* ---------- Sofa-Modus: Fragen laufen alle 40 Sekunden von selbst (20 s Frage, 20 s Auflösung), ohne Punkte, bis zum Beenden. Jede Frage der Auswahl kommt einmal, danach folgt das nächste Thema. ---------- */
+/* ---------- Sofa-Modus: Fragen laufen alle 24 Sekunden von selbst (12 s Frage, 12 s Auflösung), ohne Punkte, bis zum Beenden. Jede Frage der Auswahl kommt einmal, danach folgt das nächste Thema. ---------- */
 var SF={on:false,paused:false,tasks:[],i:0,phase:"q",t:0,left:0,iv:0};
-var SF_Q=20, SF_A=20;
+var SF_Q=12, SF_A=12;
 function sofaStop(){ if(SF.iv){ clearInterval(SF.iv); SF.iv=0; } SF.on=false; SF.paused=false; }
 function sofaStart(){
   stopTimer(); R=null; sofaStop(); SF.on=true; SF.paused=false; SF.tasks=[]; SF.i=-1; SF.fresh=true; sofaAdvance();

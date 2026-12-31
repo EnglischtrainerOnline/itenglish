@@ -145,7 +145,7 @@ function turn(){if(!Q[at])return;flip=!flip;$("card").classList.toggle("b",flip)
 function speak(){var q=Q[at];if(!q)return;var d=DK[q[0]],s=say(d,q[1]),u=new SpeechSynthesisUtterance((s[0]+" "+s[1]).trim());u.lang=d.l==="de"?"de-DE":"en-US";u.rate=.92;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 
 /* ---- Sofa-Modus: Karten laufen von selbst (Zeiten wie in ../gateway/sofa.js) ---- */
-var SQ=20,SA=20,SF={on:false,paused:false,phase:"q",t:0,left:0,iv:0,hop:0};
+var SQ=12,SA=12,SF={on:false,paused:false,phase:"q",t:0,left:0,iv:0,hop:0};
 function sfTot(){return (SF.phase==="q"?SQ:SA)*1000;}
 function sfClock(){var tot=sfTot(),left=SF.paused?SF.left:Math.max(0,tot-(Date.now()-SF.t));$("sfBar").style.width=left/tot*100+"%";$("sfSec").textContent=Math.ceil(left/1000);return left;}
 function sfText(){var q=Q[at],w=q&&DK[q[0]].k==="w";$("sfMsg").innerHTML=SF.phase==="q"?(w?"Weißt du genug darüber?":"Kannst du das schon?")+" In <b>"+SQ+" Sekunden</b> dreht sich die Karte um.":"Die Rückseite: Begriffe, Beispiele und Lernmaterial. Danach kommt die nächste Karte.";}

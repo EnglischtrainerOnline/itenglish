@@ -103,7 +103,7 @@ function quiz(box,E){
   choice(box,Q,E.track("q",Q.length,box));
   sofaRow(box,ol,list);
 }
-/* Sofa-Modus (31.12.2026): die Quizfragen des Beitrags laufen von selbst, 20 Sekunden Frage, 20 Sekunden Auflösung. Punkte gibt es nur für die Zeit (10 je 5 Minuten, rangliste.js).
+/* Sofa-Modus (31.12.2026): die Quizfragen des Beitrags laufen von selbst, 12 Sekunden Frage, 12 Sekunden Auflösung. Punkte gibt es nur für die Zeit (10 je 5 Minuten, rangliste.js).
    Dafür wird das Spiel der Quiz-Seite erst beim Klick geladen (quiz/quiz.css, quiz/quiz.js: GWQuizGen.sofa). Ein Beitrag hat kein nächstes Set: nach der letzten Frage beginnt es neu gemischt. */
 var sofaWait=null;
 function sofaNeed(){
@@ -113,7 +113,7 @@ function sofaNeed(){
 }
 function sofaRow(box,ol,list){
   var row=el("div","mat bq-sofa"), b=btn("btn",'<span aria-hidden="true">🛋</span> Sofa-Modus'), note=el("span","bq-sofan"), host=el("div","bq-sofah"), h=D.querySelector("h1");
-  b.title="Die Fragen laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte"; note.setAttribute("role","status");
+  b.title="Die Fragen laufen von selbst: 12 Sekunden Frage, 12 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte"; note.setAttribute("role","status");
   row.appendChild(b); row.appendChild(note); ol.parentNode.insertBefore(row,ol); ol.parentNode.insertBefore(host,ol);
   b.addEventListener("click",function(){
     note.textContent="Der Sofa-Modus wird geladen …";

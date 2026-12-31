@@ -311,7 +311,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
    <p>Im Sofa-Modus läuft das Spiel von selbst. Du schaust zu, überlegst mit und siehst nach jeder Aufgabe die Lösung mit Erklärung.</p>
    <p id="best"></p>
   </div>
-  <div id="sf" hidden><b id="sfT"></b><div class="r"><span id="sfN"></span><select id="sfS" aria-label="Zeit für Aufgabe und Lösung"><option value="10">je 10 s</option><option value="15">je 15 s</option><option value="20">je 20 s</option><option value="30">je 30 s</option></select></div><div id="sfB"><i></i></div></div>
+  <div id="sf" hidden><b id="sfT"></b><div class="r"><span id="sfN"></span><select id="sfS" aria-label="Zeit für Aufgabe und Lösung"><option value="10">je 10 s</option><option value="12">je 12 s</option><option value="15">je 15 s</option><option value="20">je 20 s</option><option value="30">je 30 s</option></select></div><div id="sfB"><i></i></div></div>
   <div id="ask" hidden><small id="qh"></small><div id="q" aria-live="polite"></div><ul id="ans"></ul></div>
   <div id="last" hidden></div>
  </div>
@@ -363,8 +363,8 @@ const $=i=>document.getElementById(i), R=Math.random, ri=n=>R()*n|0;
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=ri(i--);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let store={best:{},hit:{},own:'',set:'LF1',cat:'all',mode:'de',diff:'1',snd:false,say:false,sec:20};
-try{Object.assign(store,JSON.parse(localStorage.getItem('techTermHoops1')||'{}'))}catch(e){}
+let store={best:{},hit:{},own:'',set:'LF1',cat:'all',mode:'de',diff:'1',snd:false,say:false,sec:12};
+try{Object.assign(store,JSON.parse(localStorage.getItem('techTermHoops1')||'{}'));if(!store.s12){store.s12=1;store.sec=12}}catch(e){} // Sofa-Modus: 12 s und 12 s als Vorgabe (31.12.2026), gespeicherte Zeit wird einmal umgestellt
 const save=()=>{try{localStorage.setItem('techTermHoops1',JSON.stringify(store))}catch(e){}};
 
 /* ---------- words ---------- */

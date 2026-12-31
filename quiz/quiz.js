@@ -346,7 +346,7 @@ D.addEventListener("keydown",function(e){
 });
 
 /* ---------- Sofa-Modus: die Fragen laufen von selbst (SQ Sekunden Frage, SA Sekunden Auflösung); Punkte nur für die Zeit (GWSofaBeat) ---------- */
-var SQ=(W.GWSofa&&W.GWSofa.Q)||20, SA=(W.GWSofa&&W.GWSofa.A)||20, SF=null, FORMSET=null;   /* Zeiten wie in gateway/sofa.js; dort nicht geladen: 20 und 20 */
+var SQ=(W.GWSofa&&W.GWSofa.Q)||12, SA=(W.GWSofa&&W.GWSofa.A)||12, SF=null, FORMSET=null;   /* Zeiten wie in gateway/sofa.js; dort nicht geladen: 12 und 12 */
 var SOFATIP="Die Fragen laufen von selbst: "+SQ+" Sekunden Frage, "+SA+" Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte";   /* derselbe Text wie GWSofa.tip in gateway/sofa.js */
 function sofaBtn(id){ return '<button type="button" class="btn qg-sofab"'+(id?' id="'+id+'"':'')+' title="'+SOFATIP+'"><span aria-hidden="true">🛋</span> Sofa-Modus</button>'; }
 function sofaWire(out,S){ var b=$("qgSofa"); if(b) b.onclick=function(){ sofa(out,S,function(){ var E=S.emb; play(out,E&&E.again?E.again():S); }); }; }

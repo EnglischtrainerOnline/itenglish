@@ -7,7 +7,7 @@
    Optionen: host (Element oder Funktion), next, onOff (nach dem Beenden: Startansicht neu zeichnen), card (eigener Rahmen),
    tools (Funktion: eigener Vollbild-Knopf des Spiels als HTML) und isFull (Funktion: Spiel ist im eigenen Vollbild).
    Zeiten ändern: nur die zwei Zahlen in der nächsten Zeile. */
-var Q_SEC=20, A_SEC=20;
+var Q_SEC=12, A_SEC=12;
 /* GWPause: Klick auf einen Duck.ai-Link (irgendwo auf der Seite) hält das laufende Spiel an, bis "Weiter spielen" geklickt wird.
    on(fn): fn wird bei jedem solchen Klick aufgerufen und hält sein Spiel an, falls es gerade läuft.
    note(host,resume,ref): Hinweis mit Knopf am Anfang von host (oder vor ref). clear(host): Hinweis entfernen. */

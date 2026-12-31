@@ -1197,7 +1197,7 @@ function bind(){
 }
 
 
-/* ---------- Sofa-Modus (gemeinsame Logik in sofa.js): Begriff 20 Sekunden, dann Übersetzung und Erklärung ---------- */
+/* ---------- Sofa-Modus (gemeinsame Logik in sofa.js): Begriff 12 Sekunden, dann Übersetzung und Erklärung ---------- */
 var SOFA=null, SQ=[], SFRESH=true, SMOVED=false;
 /* Set zu Ende: mit Thema weiter zum nächsten Thema (am Ende des Lernfelds zum nächsten Lernfeld), ohne Thema zum nächsten Lernfeld. */
 function sofaStep(){
