@@ -295,15 +295,29 @@ def build(c):
         lb += (f'<section class="lbtop"><p class="lbnum"><b id="lbn" data-n="{len(live)}">{n_(len(live))}</b><span>{"Beitrag" if len(live) == 1 else "Beiträge"} in der Bibliothek</span><small>zuletzt ergänzt am <time datetime="{d0["date"]}">{datum(day0)}</time></small></p>'
                f'<a class="lbnew" href="blog/{s0}/"><span class="lbpic">{mini(s0)}</span><span class="lbtx"><em>Neu im Blog</em><span class="bm"><time datetime="{d0["date"]}">{datum(day0)}</time><b>{e(CATS[d0["category"]])}</b>'
                + (f'<i>{e(d0["lf"])}</i>' if d0.get("lf") else "") + f'<i>{d0["level"]}</i><i>{d0["minutes"]} Min.</i></span><strong lang="{d0["lang"]}">{e(d0["title"])}</strong><span class="bt">{e(d0["teaser"])}</span></span></a></section>\n')
+        # Auswahl per Drop-down (Kips Wunsch, 31.12.2026): Rubrik, Lernfeld, Niveau; blog.js blendet alles andere aus und schreibt die Auswahl in die Adresse (blog/bibliothek/#lf2). Ohne JavaScript bleiben die Sprunglinks darunter.
+        nlf = {}; nlv = {}
+        for _, d in live:
+            if d.get("lf"): nlf[d["lf"]] = nlf.get(d["lf"], 0)+1
+            nlv[d["level"]] = nlv.get(d["level"], 0)+1
+        lfo = [k for k in c["lfs"] if k in nlf]+sorted(k for k in nlf if k not in c["lfs"])
+        lb += ('<div class="lbf" id="lbf" hidden><div class="bgf"><label>Rubrik<select id="lbR"><option value="">Alle Rubriken</option>'
+               + "".join(f'<option value="{k}">{e(CATS[k])} ({sum(d["category"] == k for _, d in live)})</option>' for k in used)
+               + '</select></label><label>Lernfeld<select id="lbL"><option value="">Alle Lernfelder</option>'
+               + "".join(f'<option value="{e(k)}">{e(k)}: {e(c["lfs"].get(k, k))} ({nlf[k]})</option>' for k in lfo)
+               + '</select></label><label>Niveau<select id="lbV"><option value="">Alle Niveaus</option>'
+               + "".join(f'<option value="{v}">{v} ({nlv[v]})</option>' for v in LEVELS if v in nlv)
+               + '</select></label></div><p class="lbfs"><span id="lbS" aria-live="polite"></span><button type="button" class="btn" id="lbX" hidden>Auswahl aufheben</button><button type="button" class="btn" id="lbC" hidden>Link zu dieser Auswahl kopieren</button></p></div>\n')
         lb += '<nav class="bf lbj" aria-label="Zur Rubrik springen">'+"".join(f'<a href="blog/bibliothek/#lb-{k}">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></a>' for k in used)+'</nav>\n'
         for k in used:
             row = [(s, d) for s, d in live if d["category"] == k]
             if k == "lernfeld": order = list(c["lfs"]); row.sort(key=lambda x: order.index(x[1]["lf"]) if x[1].get("lf") in order else len(order))   # Lernfeld-Regal in der Reihenfolge des Themenpools, je Lernfeld das Neueste zuerst
             lb += f'<section id="lb-{k}"><h2 class="sec">{e(CATS[k])} <small class="lbc">{len(row)}</small></h2><ul class="lbg">'
-            lb += "".join(f'<li{" class=\"neu\"" if s == s0 else ""}><a href="blog/{s}/">{mini(s)}'+(f'<i>{e(d["lf"])}</i>' if d.get("lf") else "")+("<em>Neu</em>" if s == s0 else "")+f'<span lang="{d["lang"]}">{e(d["title"])}</span></a></li>' for s, d in row)+'</ul></section>\n'
+            lb += "".join(f'<li{" class=\"neu\"" if s == s0 else ""} data-lf="{e(d.get("lf") or "")}" data-lv="{d["level"]}"><a href="blog/{s}/">{mini(s)}'+(f'<i>{e(d["lf"])}</i>' if d.get("lf") else "")+("<em>Neu</em>" if s == s0 else "")+f'<span lang="{d["lang"]}">{e(d["title"])}</span></a></li>' for s, d in row)+'</ul></section>\n'
         lb += '<section id="lb-selbst" hidden><h2 class="sec">Selbst erstellt <small class="lbc"></small></h2><ul class="lbg"></ul></section>\n'
+        lb += '<p class="hint" id="lbE" hidden>Zu dieser Auswahl gibt es noch keinen Beitrag. Wähle etwas anderes oder hebe die Auswahl auf.</p>\n'
     else: lb += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
-    lb += '<section><h2 class="sec">So liest du die Bibliothek</h2><p class="hint">Jedes Symbol ist ein Beitrag. Das Symbol zeigt das Thema, das kleine Schild das Lernfeld. Die Rubrik Lernfeld ist wie der Themenpool geordnet, alle anderen nach Datum. Der neueste Beitrag steht groß oben und ist in seiner Rubrik markiert. Mit jedem neuen Beitrag kommt ein Symbol dazu.</p><div class="mat"><a class="btn key" href="blog/">Zurück zum Blog</a><a class="btn" href="blog/neu/">Eigenen Beitrag erstellen</a><a class="btn" href="gateway/#pool">Themenpool</a></div></section>\n'
+    lb += '<section><h2 class="sec">So liest du die Bibliothek</h2><p class="hint">Jedes Symbol ist ein Beitrag. Das Symbol zeigt das Thema, das kleine Schild das Lernfeld. Die Rubrik Lernfeld ist wie der Themenpool geordnet, alle anderen nach Datum. Der neueste Beitrag steht groß oben und ist in seiner Rubrik markiert. Mit jedem neuen Beitrag kommt ein Symbol dazu. Mit den Auswahllisten oben zeigst du nur eine Rubrik, ein Lernfeld oder ein Niveau; die Adresse der Seite merkt sich die Auswahl, du kannst sie also als Link weitergeben.</p><div class="mat"><a class="btn key" href="blog/">Zurück zum Blog</a><a class="btn" href="blog/neu/">Eigenen Beitrag erstellen</a><a class="btn" href="gateway/#pool">Themenpool</a></div></section>\n'
     ldesc = "Alle Beiträge des Blogs auf einen Blick: ein Symbol pro Beitrag, nach Rubrik geordnet, der neueste Beitrag im Rampenlicht."
     pages["blog/bibliothek/index.html"] = shell(c["toolpage"]("blog/bibliothek/", "Blog-Bibliothek: alle Beiträge auf einen Blick | IT English Learning Gateway", ldesc, "gateway", f"BLOG · Bibliothek · {n_(len(live))} {'Beitrag' if len(live) == 1 else 'Beiträge'}", "Blog-Bibliothek", "Alle Beiträge auf einen Blick: ein Symbol pro Beitrag, nach Rubrik geordnet", [HOME, BLOG], lb, {"@context": "https://schema.org", **c["crumbs_ld"]([HOME, BLOG, ("Bibliothek", "blog/bibliothek/")])}), '<script src="blog/blog.js"></script>\n')
     # ---------- Beitrag selbst erstellen ----------

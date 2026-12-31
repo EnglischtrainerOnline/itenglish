@@ -127,6 +127,46 @@ if(num){
   if(total>1&&window.requestAnimationFrame&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){   /* total kann währenddessen noch wachsen (selbst erstellte Beiträge) */
     var t0=0; requestAnimationFrame(function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/900); num.textContent=zahl(Math.round(total*(1-Math.pow(1-k,3)))); if(k<1) requestAnimationFrame(step); });
   }
+  /* Auswahl per Drop-down: Rubrik, Lernfeld, Niveau. Alles andere wird ausgeblendet (auch der Kasten "Neu im Blog"); die Auswahl steht in der Adresse, z. B. blog/bibliothek/#lf2 oder #grammatik+b1-b2 */
+  var fb=D.getElementById("lbf"), filt=function(){};
+  if(fb){
+    var sR=D.getElementById("lbR"), sL=D.getElementById("lbL"), sV=D.getElementById("lbV"), st=D.getElementById("lbS"), bx=D.getElementById("lbX"), bc=D.getElementById("lbC"), em=D.getElementById("lbE"), top=D.querySelector(".lbtop"), jn=D.querySelector(".lbj");
+    var slug=function(v){ return String(v).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); };
+    var secs=function(){ return [].slice.call(D.querySelectorAll('section[id^="lb-"]')); };
+    var pickOpt=function(sel,part){ for(var i=1;i<sel.options.length;i++) if(slug(sel.options[i].value)===part){ sel.selectedIndex=i; return true; } return false; };
+    var fromHash=function(){
+      sR.selectedIndex=sL.selectedIndex=sV.selectedIndex=0;
+      var h=""; try{ h=decodeURIComponent(location.hash.slice(1)); }catch(e){}
+      h.split("+").forEach(function(p){ p=slug(p.replace(/^lb-/,"")); if(p) pickOpt(sL,p)||pickOpt(sR,p)||pickOpt(sV,p); });
+    };
+    var toHash=function(){
+      var a=[sR.value,sL.value,sV.value].filter(Boolean).map(slug).join("+");
+      try{ history.replaceState(null,"",a?"#"+a:location.pathname+location.search); }catch(e){}
+    };
+    filt=function(){
+      var r=sR.value, l=sL.value, v=sV.value, on=!!(r||l||v), shown=0, all=0;
+      secs().forEach(function(sec){
+        var k=sec.id.slice(3), lis=sec.querySelectorAll(".lbg li"), n=0;
+        for(var i=0;i<lis.length;i++){ var li=lis[i], ok=(!r||k===r)&&(!l||li.getAttribute("data-lf")===l)&&(!v||li.getAttribute("data-lv")===v); li.hidden=!ok; if(ok) n++; }
+        all+=lis.length; shown+=n; sec.hidden=!n;
+        var c=sec.querySelector(".lbc"); if(c) c.textContent=n;
+      });
+      if(top) top.hidden=on;
+      if(em) em.hidden=!!shown;
+      bx.hidden=bc.hidden=!on;
+      var names=[sR,sL,sV].filter(function(s){ return s.value; }).map(function(s){ return s.options[s.selectedIndex].text.replace(/ \(\d+\)$/,""); });
+      st.textContent=on?(zahl(shown)+" von "+zahl(all)+" Beiträgen · "+names.join(" · ")):("Alle "+zahl(all)+" Beiträge. Wähle eine Rubrik, ein Lernfeld oder ein Niveau, um nur diese Beiträge zu sehen.");
+    };
+    [sR,sL,sV].forEach(function(s){ s.addEventListener("change",function(){ toHash(); filt(); }); });
+    bx.addEventListener("click",function(){ sR.selectedIndex=sL.selectedIndex=sV.selectedIndex=0; toHash(); filt(); sR.focus(); });
+    bc.addEventListener("click",function(){
+      var u=location.href, done=function(){ var t=bc.textContent; bc.textContent="Link kopiert"; setTimeout(function(){ bc.textContent=t; },1800); };
+      if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,function(){ window.prompt("Link zu dieser Auswahl:",u); }); else window.prompt("Link zu dieser Auswahl:",u);
+    });
+    window.addEventListener("hashchange",function(){ fromHash(); filt(); });
+    fb.hidden=false; if(jn) jn.hidden=true;
+    fromHash(); filt();
+  }
   var load=function(u){ return new Promise(function(ok,no){ var s=D.createElement("script"); s.src=u; s.onload=ok; s.onerror=no; D.head.appendChild(s); }); };
   fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){
     if(!L||!L.length) return;
@@ -136,13 +176,15 @@ if(num){
       L.slice().sort(function(a,b){ return a[1]<b[1]?1:a[1]>b[1]?-1:0; }).forEach(function(x){
         var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||B.X[p.t]||once[p.t]) return;
         once[p.t]=1; x=[p.c,x[1]];
-        var li=D.createElement("li"); li.innerHTML='<a href="blog/neu/#'+G.esc(x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+window.GWBild.path(window.GWBild.pick({text:h.title,cat:h.cat})[0])+'"/></svg>'+(h.lf?'<i>'+G.esc(h.lf)+'</i>':'')+'<span lang="'+h.lang+'">'+G.esc(h.title)+'</span></a>';
+        var li=D.createElement("li"); li.setAttribute("data-lf",h.lf||""); li.setAttribute("data-lv",h.level||""); li.innerHTML='<a href="blog/neu/#'+G.esc(x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+window.GWBild.path(window.GWBild.pick({text:h.title,cat:h.cat})[0])+'"/></svg>'+(h.lf?'<i>'+G.esc(h.lf)+'</i>':'')+'<span lang="'+h.lang+'">'+G.esc(h.title)+'</span></a>';
         ul.appendChild(li); n++;
       });
       if(!n) return;
       box.hidden=false; box.querySelector(".lbc").textContent=n; total+=n; num.setAttribute("data-n",total); num.textContent=zahl(total);
       var w=num.nextElementSibling; if(w&&total>1) w.textContent="Beiträge in der Bibliothek";
       var j=D.querySelector(".lbj"); if(j){ var a=D.createElement("a"); a.href="blog/bibliothek/#lb-selbst"; a.innerHTML="Selbst erstellt <small>"+n+"</small>"; j.appendChild(a); }
+      var so=D.getElementById("lbR"); if(so){ var o=D.createElement("option"); o.value="selbst"; o.textContent="Selbst erstellt ("+n+")"; so.appendChild(o); if(/(^|[#+])(lb-)?selbst($|\+)/.test(location.hash)) so.value="selbst"; }
+      filt();
     });
   }).catch(function(){});
 }
