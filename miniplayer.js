@@ -9,6 +9,9 @@
    Wunsch von Kip, 31.12.2026 (zweiter Schritt): Das Fenster ist auf jeder Seite VON ANFANG AN OFFEN und bleibt offen, bis jemand es selbst
    schließt (X); dann bleibt es zu, auch nach dem Neuladen (gwMini1: o=false). Wieder öffnen: Knopf mit dem Fenster-Symbol in der
    Adress- und Suchleiste (adressleiste.js) oder „Mini-Player“ im Kino. Ohne Inhalt zeigt es eine Startseite mit Kacheln.
+   Wunsch von Kip, 31.12.2026 (dritter Schritt, kompakte Startseite): Das Fenster startet MINIMIERT (nur die Kopfleiste, unten rechts über den Reitern)
+   und öffnet sich erst, wenn jemand es selbst vergrößert; danach bleibt es so, wie es zuletzt war (gwMini1: m, v=2). Wer es geschlossen hat, sieht es weiter nicht.
+   Ältere gespeicherte Zustände ohne v=2 starten einmal minimiert.
    Inhalt: Film aus dem Kino, irgendein YouTube-Video (Link ins Adressfeld) oder eine Website (ersetzt den früheren Gateway-Browser).
    Auch die Website steht im Tab-Speicher (gwMiniNow: web) und wird auf der nächsten Seite wieder geladen.
    window.GWMini:
@@ -30,9 +33,9 @@ if(/[?&]embed=/.test(location.search)) TOPWIN=false;
 var BASE=(document.currentScript&&document.currentScript.src||"").replace(/miniplayer\.js.*$/,"");
 var el=null, body=null, ttl=null, sub=null, bMin=null, bMax=null, bBack=null, frame=null, tr=null, job=null, paused=false, timer=0, hint=0, hinted=false;
 var adr=null, note=null, home=null, bPrev=null, bNext=null, bTab=null, hist=[], pos=-1, web="";
-/* S: x, y, w = Lage und Breite · o = offen (false nur nach dem Schließen von Hand) · m = "min", wenn minimiert */
-var S={x:null,y:null,w:400,o:true,m:""}, mode="normal", FRESH=true;
-try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&typeof o.w==="number"){ S.w=o.w; if(typeof o.x==="number"&&typeof o.y==="number"){ S.x=o.x; S.y=o.y; } if("o" in o){ FRESH=false; S.o=o.o!==false; S.m=o.m==="min"?"min":""; } } }catch(e){}
+/* S: x, y, w = Lage und Breite · o = offen (false nur nach dem Schließen von Hand) · m = "min", wenn minimiert · v = 2 seit dem Start im minimierten Zustand */
+var S={x:null,y:null,w:400,o:true,m:"",v:2}, mode="normal", FRESH=true;
+try{ var o=JSON.parse(localStorage.getItem(KEY)||"null"); if(o&&typeof o.w==="number"){ S.w=o.w; if(typeof o.x==="number"&&typeof o.y==="number"){ S.x=o.x; S.y=o.y; } if("o" in o){ S.o=o.o!==false; if(o.v===2){ FRESH=false; S.m=o.m==="min"?"min":""; } } } }catch(e){}
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function host(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
@@ -223,7 +226,7 @@ function resume(){
   if(o&&o.ids){ open({title:o.title,sub:o.sub,ids:o.ids,k:o.k,t:o.t,i:o.i},{paused:!!o.p,min:!!o.min,hold:true}); return; }
   if(!el) build();
   if(o&&o.web){ hist=[o.web]; pos=0; site(o.web); } else clear();
-  el.hidden=false; fit(); if(S.m==="min"||FRESH&&vw()<=600) setMode("min"); flag();
+  el.hidden=false; fit(); if(S.m==="min"||FRESH) setMode("min"); flag();
 }
 /* Breite: höchstens so breit und hoch, dass das Fenster ganz sichtbar bleibt */
 function maxW(){ var v=el.classList.contains("vid"); return Math.max(MINW,Math.min(vw()-2*PAD,(vh()-2*PAD-(note&&!note.hidden?110:84))*(v?16/9:4/3))); }
