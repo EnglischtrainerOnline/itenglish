@@ -72,6 +72,7 @@ IT-Karten|tech-term-cards/|Kartenspiel mit IT-Vokabeln für 2 bis 8 Personen|spi
 Stapelspeicher|tech-arcade/#stapel|Fallende Blöcke stapeln und IT-Begriffe lösen|spiel game tetris blocks blöcke abkürzungen acronyms
 IT-Labyrinth|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth tech term maze
 IT-Basketball|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball tech term hoops
+Unterhaltung|gateway/#unterhaltung|Übersicht: Kino, Musikecke, Quizshows, Spielhalle, Spiele und Treffpunkte|edutainment popcorn spaß fun freizeit pause übersicht overview entertainment spiele games filme musik
 Musikecke|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner chill zone
 Kino|gateway/#edutainment|Tech-Dokus, Netflix-Tipps und YouTube-Kanäle|film movie documentary doku edutainment cinema youtube channels kanäle animation animated videos erklärvideos
 Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
