@@ -79,6 +79,7 @@ Impressum|gateway/#impressum|Angaben zum Betreiber|
 Blog|blog/|Kurze Texte zum Lesen: Lernfelder, Sprache, Anleitungen, Neues|blog beiträge artikel posts lesen reading news neuigkeiten texte
 Blog-Bibliothek|blog/bibliothek/|Alle Blogbeiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht|blog bibliothek library alle beiträge übersicht symbole icons archiv neueste
 Beitrag erstellen|blog/neu/|Blogbeitrag zu einem Thema sofort selbst erstellen, mit Bild und Quiz|blog generator beitrag erstellen eigener post selbst schreiben artikel
+Meilensteine|meilensteine/|Abgeschlossene und offene Quiz und Tests auf einen Blick|meilensteine milestones erfolge abgeschlossen offen fortschritt stand geschafft erledigt quiz tests übersicht
 Quiz|quiz/|Multiple-Choice-Quiz zu jedem Thema sofort selbst erstellen und Punkte sammeln|quiz generator quizgenerator multiple choice fragen punkte lernfeld recherche grammatik erstellen selbst test
 Datenschutz|gateway/#datenschutz|Datenschutzerklärung|privacy dsgvo"""
 main = read("gateway/index.html")

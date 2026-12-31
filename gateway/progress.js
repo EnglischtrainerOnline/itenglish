@@ -53,6 +53,7 @@ var APPS={
     {id:"ht",name:"Mikrolernen (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
     {id:"bl",name:"Blog (Übungen zu den Beiträgen)",keys:[["blogProg1","max"]]},
     {id:"qg",name:"Quiz (selbst erstellt)",keys:[["qgProg1","max"],["qgSet1","set"]]},
+    {id:"ms",name:"Meilensteine (abgeschlossene Quiz)",keys:[["gwDone1","max"]]},
     {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]}
   ]}
 };

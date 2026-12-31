@@ -12,6 +12,7 @@
      Blogbeiträge (.bq) haben ihr eigenes Punktespiel (blog/punkte.js) und bleiben unberührt.
    - Fragen zu den Lernzielen (lernziele/fragen/fragen.js) rufen GWQuizGen.play(…) mit festen Fragen auf, in Runden zu je 10.
    Feste Fragen (S.fix): Es zählt das beste Ergebnis je Liste oder Runde (qgProg1.b[S.id]); wer wiederholt, bekommt nur für eine Verbesserung neue Punkte.
+   Meilensteine: Am Ende jeder Runde mit Punkten schreibt finish() die Kennung nach gwDone1 (Seite meilensteine/). Angefangene Runden stehen dort nicht.
    S.emb = {close, again, next:[Text, Funktion], back:[Text, Adresse], done} steuert Knöpfe außerhalb der Quiz-Seite. q.h = Texte sind schon fertiges HTML. */
 (function(){
 "use strict";
@@ -210,10 +211,13 @@ function answer(i,btn){
 }
 function expl(q){ return q.e?'<p class="qg-ex"'+(q.de?' lang="de"':' lang="en"')+'>'+tx(q,q.e)+'</p>':''; }
 function stars(k){ return k>=.9?3:k>=.7?2:k>=.5?1:0; }
+/* Meilensteine (meilensteine/meilen.js): Runde bis zur letzten Frage gespielt. gwDone1 {Kennung: [Tag seit 1.1.1970, richtig (bestes Ergebnis), Fragen]} */
+function milestone(id,ok,n){ try{ var o=ob(JSON.parse(localStorage.getItem("gwDone1")||"null")), a=Array.isArray(o[id])?o[id]:[]; o[id]=[Math.floor(Date.now()/864e5),a[2]===n?Math.max(ok,+a[1]||0):ok,n]; localStorage.setItem("gwDone1",JSON.stringify(o)); }catch(e){} }
 function finish(){
   var S=G.S, E=S.emb, n=G.qs.length, k=G.ok/n, st=stars(k), out=G.out, wrong=[], best=false, max=maxPts(n); G.done=true;
   G.qs.forEach(function(q,i){ if(!G.ans[i].ok) wrong.push(q); });
   if(!G.free){
+    if(S.id) milestone(S.id,G.ok,n);
     var P=load(PK); P.r=(+P.r||0)+1; P.b=ob(P.b); var old=G.fix?G.old:+P.b[S.id]||0; if(G.pts>old){ if(G.pts>(+P.b[S.id]||0)) P.b[S.id]=G.pts; best=old>0; } save(PK,P);
     if(!E){ set.l=(Array.isArray(set.l)?set.l:[]).filter(function(x){ return x&&x.c!==S.code; }); set.l.unshift({c:S.code,t:S.title,k:S.kick,s:G.ok+"/"+n}); set.l=set.l.slice(0,8); keep(); }
   }

@@ -216,6 +216,36 @@ QB += '<section><h2 class="sec">Gut zu wissen</h2><ul><li>Fragen gibt es zu jede
 QD = "Multiple-Choice-Quiz für IT-Englisch sofort selbst erstellen: Lernfeld und Thema, Recherche, Grammatik, häufige Fehler oder Computergeschichte wählen und Punkte sammeln."
 PAGES["quiz/index.html"] = toolpage("quiz/", "Quiz erstellen: Multiple Choice zu jedem Thema | IT English Learning Gateway", QD, "gateway", "QUIZ · Selbst erstellen", "Quiz", "Thema wählen, sofort spielen, Punkte sammeln", [HOME], QB, {"@context":"https://schema.org",**crumbs_ld([HOME,("Quiz","quiz/")])}).replace('<link rel="stylesheet" href="thema/thema.css">','<link rel="stylesheet" href="thema/thema.css">\n<link rel="stylesheet" href="quiz/quiz.css">',1).replace('<script src="lesson-themes.js">','<script src="quiz/quiz.js"></script>\n<script src="lesson-themes.js">',1).replace('<header class="page"','<script>(function(){[].forEach.call(document.querySelectorAll(\'.gnav a.sl[href$="quiz/"],.gnav a.nl[href$="#lerntools"]\'),function(a){a.setAttribute("aria-current","page")})})()</script>\n<header class="page"',1)
 
+# ---------- meilensteine/: Was hast du schon abgeschlossen, was ist noch offen? (meilensteine/meilen.js, Liste aller Quiz und Tests in meilensteine/liste.json) ----------
+# Die Liste nennt alles, was man im Gateway bis zur letzten Frage abschließen kann. Kennungen wie in quiz/quiz.js (t-<lernfeld>-<c|e|h><nr>, g-<unit>, r|f|h-t<nr>, s-<Seite>, z-<Stapel>~<Karte>-<Runde>).
+def _msz():
+    lz, out, per = load("lernziele/lernziele.json"), [], 10          # per = Fragen je Runde (N in lernziele/fragen/fragen.js)
+    for g in lz["groups"]:
+        dd = []
+        for d in g["d"]:
+            if g["id"] != "ko" and d["id"].rsplit(".",1)[-1] in ("k","e","h"): continue      # Themenkarten: zählen beim Quiz zum Thema
+            f = ROOT/f"lernziele/fragen/{g['id'] if g.get('c') else d['id']}.json"
+            x = json.loads(f.read_text(encoding="utf-8")).get(d["id"], {}) if f.exists() else {}
+            r = [min(9, math.ceil((len(x[str(i)]["p"])+len(x[str(i)]["n"]))/per)) if str(i) in x else 0 for i in range(len(d["cards"]))]
+            if any(r): dd.append([d["id"], d["t"], "".join(map(str, r))])
+        if dd: out.append([g["id"], (g.get("c")+": " if g.get("c") else "")+g["t"], dd])
+    return out
+def _mst(f):
+    d = load(f"gateway/{f}.json"); has = {q[0] for q in d["q"]}
+    return [[i, t["t"], t["c"]] for i, t in enumerate(d["t"]) if i in has]
+_gi, _gu = load("blog/gen/index.json"), load("gateway/grammar-ws.json")["u"]
+MS = {"v": 1,
+      "t": [[lf, lfname(lf), [[t["s"][0]+str(t["n"]), t["t"], t["url"].split("/")[2]] for t in ts if questions(t)]] for lf, ts in BY.items() if any(questions(t) for t in ts)],
+      "g": [[x[0], x[1]] for x in _gi["g"] if str(x[0]) in _gu], "gk": [[k[0]+" ("+k[1]+")", k[2], k[3]] for k in _gi["gk"]],
+      "r": _mst("research-quiz"), "f": _mst("spot-quiz"), "h": _mst("history-quiz"),
+      "k": [[c["id"], c.get("title_de") or c["title"], c.get("lernfeld","")] for c in load("kurse/courses/index.json")],
+      "u": [[f"uebungen/{t['slug']}/"+(f"~{n}" if n else ""), t["name"]] for t in TP for n, x in enumerate(t["body"].split('<ol class="qs">')[1:]) if '<ul class="op"' in x.split("</ol>")[0] and "<details" in x.split("</ol>")[0]],
+      "z": _msz()}
+MSB = '<div id="msApp" aria-live="polite"><p class="hint">Deine Meilensteine werden geladen …</p></div>\n<noscript><p>Für diese Seite brauchst du JavaScript.</p></noscript>\n'
+MSB += '<section><h2 class="sec">Gut zu wissen</h2><ul><li>Hier steht nur, was du <b>bis zur letzten Frage</b> beantwortet hast. Ein angefangenes Quiz oder ein abgebrochener Test zählt nicht.</li><li>Es zählt, dass du fertig geworden bist, nicht wie viele Antworten richtig waren. Dein bestes Ergebnis steht dabei.</li><li>Ein Quiz zu einem Thema ist abgeschlossen, wenn du eine ganze Runde dazu gespielt hast: auf der Seite „Quiz“, auf der Themenseite („Teste dein Wissen“) oder bei den Fragen zu den Lernzielen.</li><li>Die Liste liegt nur in deinem Browser. Auf ein anderes Gerät nimmst du sie mit dem Fortschritts-Code mit (zum Beispiel beim Vokabeltrainer: „Fortschritt sichern“).</li><li>Fehlertraining, „Fehler wiederholen“ und Spiele für Gruppen stehen hier nicht.</li></ul><div class="mat"><a class="btn" href="quiz/">Quiz</a><a class="btn" href="gateway/#einstufung">Einstufungstest</a><a class="btn" href="gateway/#pruefung">Prüfungstrainer</a><a class="btn" href="kurse/">Kurse</a><a class="btn" href="blog/">Blog</a><a class="btn" href="lernziele/">Lernziele</a></div></section>\n'
+MSD = "Deine Meilensteine im IT English Learning Gateway: alle Quiz und Tests, die du abgeschlossen hast, und alle, die noch offen sind."
+PAGES["meilensteine/index.html"] = toolpage("meilensteine/", "Meilensteine: abgeschlossene Quiz und Tests | IT English Learning Gateway", MSD, "gateway", "MEILENSTEINE · Dein Stand", "Meilensteine", "Was du abgeschlossen hast und was noch offen ist", [HOME], MSB, {"@context":"https://schema.org",**crumbs_ld([HOME,("Meilensteine","meilensteine/")])}).replace('<meta property="og:type"','<meta name="robots" content="noindex,follow">\n<meta property="og:type"',1).replace('<link rel="stylesheet" href="thema/thema.css">','<link rel="stylesheet" href="thema/thema.css">\n<link rel="stylesheet" href="meilensteine/meilen.css">',1).replace('<script src="lesson-themes.js">','<script src="meilensteine/meilen.js"></script>\n<script src="lesson-themes.js">',1).replace('<header class="page"','<script>(function(){[].forEach.call(document.querySelectorAll(\'.gnav a.sl[href$="meilensteine/"],.gnav a.nl[href$="#sprache"]\'),function(a){a.setAttribute("aria-current","page")})})()</script>\n<header class="page"',1)
+
 # ---------- Blog: blog/, blog/<name>/, blog/studio/ (Inhalt in blog/posts/*.json, Aufbau in tools/blog_pages.py) ----------
 import blog_pages
 BP, BFILES, BLIVE = blog_pages.build(dict(SITE=SITE, page=page, toolpage=toolpage, crumbs_ld=crumbs_ld, lfs={lf: lfname(lf) for lf in BY}, lfurl={lf: f"thema/{lf.lower()}/" for lf in BY}, voc=tool_pages.voc, quiz=tool_pages.quiz, sec=tool_pages.sec, by=BY, tp=TP))
@@ -231,6 +261,7 @@ assert len(js) == 3, len(js)
 OUT = {"thema/menu.js": "/* Automatisch gebaut von tools/build_topics.py aus kurse/index.html. Nicht von Hand ändern. */\ndocument.getElementById(\"gwNav\").outerHTML="+json.dumps(nav, ensure_ascii=False).replace("</","<\\/")+";\n"+"\n".join(js)+"\n"}
 css = re.search(r"/\* GATEWAY-MENU-CSS.*?/\* /GATEWAY-MENU-CSS \*/", k, re.S).group(0)
 OUT.update(BFILES)
+OUT["meilensteine/liste.json"] = json.dumps(MS, ensure_ascii=False, separators=(",",":"))+"\n"
 OUT["thema/thema.css"] = "/* Automatisch gebaut von tools/build_topics.py: Aussehen aus tools/thema.css, Menü aus kurse/index.html */\n"+read("tools/thema.css")+css+"\n"
 
 # ---------- schreiben, Datum nur bei Änderung ----------
@@ -244,7 +275,7 @@ for p, s in PAGES.items():
 PARTS = ["","gateway/","kurse/","live-captioner/","roadmap-generator/","spickzettel-generator/","tech-arcade/","tech-news/","tech-term-hoops/","tech-term-maze/","tech-term-cards/","lernziele/"]
 def partdate(p):
     m = re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)"', read(p+"index.html")); return max(m) if m else None
-OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items() if not p.startswith(("lernziele/","blog/studio/")))+"</urlset>\n"
+OUT["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE}{p}</loc>"+(f"<lastmod>{partdate(p)}</lastmod>" if partdate(p) else "")+"</url>\n" for p in PARTS)+"".join(f"<url><loc>{SITE}{p[:-10]}</loc><lastmod>{d}</lastmod></url>\n" for p, d in dates.items() if not p.startswith(("lernziele/","blog/studio/","meilensteine/")))+"</urlset>\n"
 for p, s in OUT.items():
     f = ROOT/p
     if not f.exists() or f.read_text(encoding="utf-8") != s:

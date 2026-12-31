@@ -29,7 +29,7 @@ function btn(cls,html){ var b=el("button",cls,html); b.type="button"; return b; 
 /* ---------- ein Beitrag: Stand der Stationen ---------- */
 function Entry(id){ this.id=id; this.st=[]; this.max=0; }
 Entry.prototype.track=function(k,n,box){
-  var E=this, run=0, T={k:k,n:n,box:box,
+  var E=this, run=0, T={k:k,n:n,box:box,E:E,
     best:function(){ return Math.min(n,+get()[k][E.id]||0); },
     run:function(){ return run; }, reset:function(){ run=0; },
     touch:function(){ var o=get(); if(o.m[E.id]!==E.max){ o.m[E.id]=E.max; put(o); } },
@@ -37,7 +37,19 @@ Entry.prototype.track=function(k,n,box){
   E.st.push(T); E.max+=n*PT[k]; return T;
 };
 /* Kasten am Ende einer Station */
+/* Meilensteine (meilensteine/meilen.js): Jede Übung, die bis zum Ende gemacht ist, steht in gwDone1 als "b-<Beitrag>/<v|g|s|q>": [Tag, richtig, möglich].
+   Sind alle Übungen eines Beitrags da (auch aus früheren Besuchen), kommt der Beitrag selbst dazu: "b-<Beitrag>". Nur der zählt auf der Seite Meilensteine. */
+function milestone(E,T){
+  try{
+    var o=ob(JSON.parse(localStorage.getItem("gwDone1")||"null")), day=Math.floor(Date.now()/864e5), ok=0, n=0, all=true;
+    o["b-"+E.id+"/"+T.k]=[day,T.best(),T.n];
+    E.st.forEach(function(x){ var a=o["b-"+E.id+"/"+x.k]; if(!Array.isArray(a)) all=false; ok+=x.best(); n+=x.n; });
+    if(all&&n) o["b-"+E.id]=[day,ok,n];
+    localStorage.setItem("gwDone1",JSON.stringify(o));
+  }catch(e){}
+}
 function finish(end,T,what,again){
+  if(T.E) milestone(T.E,T);
   var b=T.best(), n=T.n, p=PT[T.k], t='<p><b>'+T.run()+' von '+n+' '+what+'</b>'+(T.run()===n?" – alles gewusst!":"")+'</p>';
   t+='<p class="hint">'+(b>=n?"Du hast alle "+n*p+" Punkte dieser Übung gesammelt.":"Dein bestes Ergebnis: "+b*p+" von "+n*p+" Punkten. Für jede Verbesserung gibt es neue Punkte.")+(window.GWRang?" Die Punkte zählen auch für die Rangliste (Pokal unten links).":"")+'</p>';
   end.innerHTML=t; var m=el("div","mat"), a=btn("btn",b>=n?"Noch einmal üben":"Noch einmal versuchen"); a.addEventListener("click",again); m.appendChild(a); end.appendChild(m); end.hidden=false;

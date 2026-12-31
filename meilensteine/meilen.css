@@ -1,0 +1,52 @@
+/* Meilensteine (meilensteine/): abgeschlossene und offene Quiz und Tests. Farben aus thema.css (--accent folgt der Gateway-Farbe). */
+#msApp{--gold:#FFD65C}
+.ms-top{margin:6px 0 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center}
+.ms-who{display:flex;align-items:center;gap:16px;min-width:0}
+.ms-who .rl-bot{width:72px;height:72px;flex:none;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.ms-who small{display:block;font:500 14px var(--mono);color:var(--muted)}
+.ms-who b{display:block;font:700 clamp(22px,4vw,30px)/1.15 var(--display);overflow-wrap:anywhere}
+.ms-st{display:flex;flex-wrap:wrap;gap:10px 28px}
+.ms-st b{display:block;font:700 28px/1.1 var(--display);font-variant-numeric:tabular-nums;color:var(--accent)}
+.ms-st div:first-child b{color:var(--ok)}
+.ms-st span{color:var(--muted);font-size:15px}
+.ms-top>.ms-m,.ms-join{grid-column:1/-1}
+.ms-join{margin:0;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;color:var(--muted)}
+.ms-m{display:block;height:8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.ms-m i{display:block;height:100%;border-radius:999px;background:var(--ok)}
+.ms-tabs{display:inline-flex;max-width:100%;margin:26px 0 0;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.ms-tabs button{min-height:48px;margin:0;padding:8px 20px;border:0;background:none;color:var(--text);font:600 16px var(--body);cursor:pointer}
+.ms-tabs button small{margin-left:6px;font:500 14px var(--mono);color:var(--muted)}
+.ms-tabs [aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.ms-tabs [aria-pressed=true] small{color:inherit}
+.ms-body{margin:18px 0 0}
+.ms-body>.hint{margin:0 0 14px}
+.ms-g{margin:26px 0 0}
+.ms-g h3{margin:0 0 10px;font:700 21px/1.25 var(--display)}
+.ms-g h3 small{margin-left:8px;font:500 14px var(--mono);color:var(--muted);white-space:nowrap}
+.ms-l{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 28px}
+.ms-l li{margin:0;border-bottom:1px solid var(--line)}
+.ms-l a{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:9px 0;color:var(--text);text-decoration:none}
+.ms-l i{width:26px;height:26px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--body);font-style:normal}
+.ms-l .ok i{border-color:var(--ok);background:var(--ok);color:#04130d}
+.ms-l b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ms-l small{display:block;margin-top:2px;color:var(--muted);font-size:14.5px;line-height:1.35}
+.ms-l code{font:500 .92em var(--mono)}
+.ms-go{padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-weight:600;font-size:14.5px;white-space:nowrap}
+.ms-l a:hover b{color:var(--accent)}.ms-l a:hover .ms-go{border-color:var(--accent);background:var(--surface2)}
+.ms-d{margin:0 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ms-d>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;min-height:56px;padding:12px 18px;cursor:pointer;list-style:none}
+.ms-d>summary::-webkit-details-marker{display:none}
+.ms-d>summary b{font-weight:700;font-size:18px;line-height:1.3}
+.ms-d>summary b::before{content:"▸";display:inline-block;width:20px;color:var(--accent)}
+.ms-d[open]>summary b::before{content:"▾"}
+.ms-d>summary small{grid-column:1;padding-left:20px;color:var(--muted);font-size:14.5px}
+.ms-d>summary em{grid-column:2;grid-row:1;font:500 14px var(--mono);font-style:normal;color:var(--muted);white-space:nowrap}
+.ms-d>summary .ms-m{grid-column:1/-1;margin-top:8px;height:6px}
+.ms-d>summary:hover b{color:var(--accent)}
+.ms-in{padding:0 18px}.ms-d[open]>.ms-in{padding-bottom:16px}
+.ms-s{background:var(--bg);margin:0 0 8px}
+.ms-s>summary{min-height:48px;padding:9px 14px}.ms-s>summary b{font-size:16.5px;font-weight:600}
+.ms-s .ms-in{padding:0 14px}
+.ms-in>p{margin:14px 0 0}
+.ms-none{padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);max-width:70ch}
+@media(max-width:640px){.ms-top{grid-template-columns:minmax(0,1fr);padding:18px}.ms-tabs{display:flex}.ms-tabs button{flex:1;padding:8px 10px}.ms-go{display:none}.ms-d>summary{padding:12px 14px}.ms-in{padding:0 14px}}
