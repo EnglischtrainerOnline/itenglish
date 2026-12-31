@@ -6,13 +6,16 @@
      r-t<nr>-… / r-c<nr>-…   Recherche-Thema / Bereich (c0 = alle Bereiche); genauso f-… und h-…        g-<unit>-<anzahl>-<zufall>   Grammatik-Unit
    Anzahl und Zufall dürfen in Links fehlen (quiz/#t-lf3-c1): dann 10 Fragen, neu gemischt.
    Punkte: PT je richtige Antwort, ab der BFROM. richtigen Antwort in Folge zusätzlich BONUS. Gespeichert in qgProg1 (p = alle Punkte; zählt für die Rangliste, Zeile qgProg1 in rangliste.js,
-   und reist im Fortschritts-Code, gateway/progress.js). „Fehler wiederholen“ gibt keine Punkte. Der Knopf #qgNext wird durch weiter.js zum Buzzer.
+   und reist im Fortschritts-Code, gateway/progress.js). „Fehler wiederholen“ stellt die falsch beantworteten Fragen noch einmal (noch nicht gelöst, also mit Punkten). Der Knopf #qgNext wird durch weiter.js zum Buzzer.
    Dasselbe Spiel auf anderen Seiten (31.12.2026, statt „Lösung zeigen“):
    - Jede Fragenliste <ol class="qs"> mit <details> (Themenseiten thema/…, Übungsseiten uebungen/…) wird beim Laden zum Spiel: upgrade(). Ohne JavaScript bleibt die Liste mit „Lösung zeigen“.
      Blogbeiträge (.bq) haben ihr eigenes Punktespiel (blog/punkte.js) und bleiben unberührt.
    - Fragen zu den Lernzielen (lernziele/fragen/fragen.js) rufen GWQuizGen.play(…) mit festen Fragen auf, in Runden zu je 10.
-   Feste Fragen (S.fix): Es zählt das beste Ergebnis je Liste oder Runde (qgProg1.b[S.id]); wer wiederholt, bekommt nur für eine Verbesserung neue Punkte.
-   Meilensteine: Am Ende jeder Runde mit Punkten schreibt finish() die Kennung nach gwDone1 (Seite meilensteine/). Angefangene Runden stehen dort nicht.
+   Einmal-Regel (31.12.2026, geloest.js): Jede Frage gibt nur bei der ersten richtigen Antwort Punkte und wird danach nicht mehr gestellt, weder hier noch in einem anderen Werkzeug.
+   Sind alle Fragen einer Auswahl gelöst, zeigt solved() „Alles gelöst!“ mit anderen Themen und „Ohne Punkte wiederholen“. Deshalb bekommt nicht mehr jeder mit demselben Link genau dieselben Fragen.
+   Feste Fragen (S.fix): Liste oder Runde von einer Seite; qgProg1.b[S.id] merkt sich nur noch das beste Ergebnis zur Anzeige.
+   Meilensteine: Am Ende jeder Runde mit Punkten schreibt finish() die Kennung nach gwDone1 (Seite meilensteine/). Angefangene Runden stehen dort nicht. Ist schon alles gelöst, schreibt solved() sie auch.
+   Achtung, zwei verschiedene Speicher: gwDone1 = Meilensteine (abgeschlossene Runden), gwSolved1 = gelöste Fragen (geloest.js, im Code window.GWDone).
    S.emb = {close, again, next:[Text, Funktion], back:[Text, Adresse], done} steuert Knöpfe außerhalb der Quiz-Seite. q.h = Texte sind schon fertiges HTML. */
 (function(){
 "use strict";
@@ -33,6 +36,11 @@ function seed4(){ var s="",c="abcdefghijklmnopqrstuvwxyz0123456789",i; for(i=0;i
 function ob(x){ return x&&typeof x==="object"&&!Array.isArray(x)?x:{}; }
 function load(k){ try{ return ob(JSON.parse(localStorage.getItem(k)||"null")); }catch(e){ return {}; } }
 function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+/* gelöste Fragen: qid = Kennung aus Frage und richtiger Antwort */
+function DN(){ return W.GWDone; }
+function qid(q,right){ var d=DN(); return d?d.id(q,right):""; }
+function isOpen(q){ var d=DN(); return !d||!q.id||!d.has(q.id); }
+function solvedN(list){ var d=DN(); return d?list.filter(function(q){ return d.has(d.id(q.q,q.o[q.a])); }).length:0; }
 var cache={};
 function get(u){ return cache[u]||(cache[u]=fetch(u).then(function(r){ if(!r.ok) throw new Error(u); return r.json(); })); }
 function base(){ return Promise.all([get("gateway/dialogthemen/index.json"),get("blog/gen/index.json")]).then(function(a){ return {L:a[0].l,G:a[1].g,GK:a[1].gk}; }); }
@@ -82,9 +90,11 @@ function source(B,p){
 function build(code){
   var p=parse(code); if(!p) return Promise.reject(new Error("code"));
   return base().then(function(B){ return source(B,p); }).then(function(S){
-    var r=rng("qg"+topicId(p)+p.z), seen={}, qs=mix(S.qs,r).filter(function(q){ var k=q.q+"|"+q.o[0]; if(seen[k]||new Set(q.o).size!==4) return false; seen[k]=1; return true; }).slice(0,p.c);
-    if(!qs.length) throw new Error("code");
-    S.all=S.qs.length; S.qs=qs.map(function(q){ var o=mix(q.o,r); return {q:q.q,o:o,a:o.indexOf(q.o[0]),e:q.e,de:q.de,tag:q.tag,sent:q.sent}; });
+    var r=rng("qg"+topicId(p)+p.z), seen={}, pool=mix(S.qs,r).filter(function(q){ var k=q.q+"|"+q.o[0]; if(seen[k]||new Set(q.o).size!==4) return false; seen[k]=1; q.id=qid(q.q,q.o[0]); return true; });
+    if(!pool.length) throw new Error("code");
+    var left=pool.filter(isOpen), qs=(left.length?left:pool).slice(0,p.c);   /* nur Fragen, die noch nicht gelöst sind; ist alles gelöst, bleibt die Auswahl für „Ohne Punkte wiederholen“ */
+    S.all=pool.length; S.left=left.length; S.solved=!left.length;
+    S.qs=qs.map(function(q){ var o=mix(q.o,r); return {q:q.q,o:o,a:o.indexOf(q.o[0]),e:q.e,de:q.de,tag:q.tag,sent:q.sent,id:q.id}; });
     S.code=code; S.p=p; S.id=topicId(p); return S;
   });
 }
@@ -154,13 +164,14 @@ function qh(q){ return q.h?String(q.q):qhtml(q.q); }
 function maxPts(n){ return n*PT+Math.max(0,n-BFROM+1)*BONUS; }
 function play(out,S,opts){
   opts=opts||{};
-  G={S:S,qs:opts.qs||S.qs,i:0,pts:0,ok:0,streak:0,top:0,bonus:0,ans:[],free:!!opts.free,done:false,out:out,cnt:0};
-  G.fix=!!S.fix&&!G.free; G.old=G.fix?(+ob(load(PK).b)[S.id]||0):0;
+  if(!opts.free&&!opts.qs&&DN()){ var op=S.solved?[]:S.qs.filter(isOpen); if(!op.length){ solved(out,S); return; } S=Object.assign({},S,{qs:op}); }
+  G={S:S,qs:opts.qs||S.qs,i:0,pts:0,ok:0,streak:0,top:0,bonus:0,ans:[],free:!!opts.free,rep:!!opts.rep,sub:!!opts.qs,done:false,out:out,cnt:0};
+  G.fix=!!S.fix&&!G.free;
   var n=G.qs.length, E=S.emb;
-  out.innerHTML='<section class="qg" id="qg" aria-label="Quiz"><div class="qg-top"><div class="qg-ttl"><small>'+esc(S.kick)+(G.free?" · Fehler wiederholen (ohne Punkte)":"")+'</small><b'+(S.en?' lang="en"':'')+' id="qgTitle" tabindex="-1">'+esc(S.title)+'</b></div>'+
+  out.innerHTML='<section class="qg" id="qg" aria-label="Quiz"><div class="qg-top"><div class="qg-ttl"><small>'+esc(S.kick)+(G.free?" · Wiederholung ohne Punkte":G.sub?" · Fehler wiederholen":"")+'</small><b'+(S.en?' lang="en"':'')+' id="qgTitle" tabindex="-1">'+esc(S.title)+'</b></div>'+
     '<div class="qg-tools"><button type="button" id="qgSnd" aria-pressed="'+(set.snd?"true":"false")+'" title="Ton an oder aus" aria-label="Ton"><span aria-hidden="true">'+(set.snd?"🔊":"🔇")+'</span></button>'+
     (D.fullscreenEnabled?'<button type="button" id="qgFull" title="Vollbild" aria-label="Vollbild"><span aria-hidden="true">⛶</span></button>':'')+
-    (S.code?'<button type="button" id="qgLink" title="Link zu diesem Quiz kopieren (alle bekommen dieselben Fragen)" aria-label="Link zu diesem Quiz kopieren"><span aria-hidden="true">🔗</span></button>':'')+
+    (S.code?'<button type="button" id="qgLink" title="Link zu diesem Quiz kopieren" aria-label="Link zu diesem Quiz kopieren"><span aria-hidden="true">🔗</span></button>':'')+
     (!E||E.close?'<button type="button" id="qgX" title="Quiz schließen" aria-label="Quiz schließen"><span aria-hidden="true">✕</span></button>':'')+'</div></div>'+
     '<p class="qg-msg" id="qgMsg" role="status"></p>'+
     '<div class="qg-hud"><span class="qg-pts"><b id="qgPts">0</b> Punkte</span><span class="qg-str" id="qgStr" hidden></span><span class="qg-cnt" id="qgCnt"></span></div>'+
@@ -170,10 +181,26 @@ function play(out,S,opts){
   if($("qgFull")) $("qgFull").onclick=function(){ var e=$("qg"); if(D.fullscreenElement) D.exitFullscreen(); else if(e.requestFullscreen) e.requestFullscreen().catch(function(){}); };
   if($("qgLink")) $("qgLink").onclick=function(){ share($("qgMsg")); };
   if($("qgX")) $("qgX").onclick=function(){ if(D.fullscreenElement) D.exitFullscreen(); G=null; out.innerHTML=""; if(E){ E.close(); return; } if(location.hash.length>1) location.hash=""; var f=$("qgSetup"); if(f){ f.removeAttribute("data-min"); f.scrollIntoView(); } };
-  if(G.fix&&G.old>0) $("qgMsg").textContent="Dein bestes Ergebnis hier: "+G.old+" Punkte. Neue Punkte gibt es, wenn du es übertriffst.";
+  if(!G.free&&DN()&&S.all>S.left) $("qgMsg").textContent="Von "+S.all+" Fragen hast du hier "+(S.all-S.left)+" schon gelöst. Die kommen nicht wieder: Jede Frage gibt nur einmal Punkte.";
   ask();
 }
-function share(msg){ var url=location.href.split("#")[0]+"#"+G.S.code, ok=function(){ msg.textContent="Link kopiert. Wer ihn öffnet, bekommt genau dieselben Fragen: "+url; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok,function(){ msg.textContent=url; }); else msg.textContent=url; }
+/* Alle Fragen dieser Auswahl sind schon richtig beantwortet */
+function solved(out,S){
+  var E=S.emb, T=DN().T, n=S.all||S.qs.length; G=null;
+  if(S.id) milestone(S.id,n,n);   /* alles gelöst = abgeschlossen (Meilensteine) */
+  out.innerHTML='<section class="qg qg-end" id="qg" aria-label="Alles gelöst"><div class="qg-top"><div class="qg-ttl"><small>'+esc(S.kick)+'</small><b'+(S.en?' lang="en"':'')+'>'+esc(S.title)+'</b></div><div class="qg-tools">'+(!E||E.close?'<button type="button" id="qgX" title="Quiz schließen" aria-label="Quiz schließen"><span aria-hidden="true">✕</span></button>':'')+'</div></div>'+
+    '<div class="qg-res"><p class="qg-stars" aria-hidden="true"><span class="on">★</span><span class="on">★</span><span class="on">★</span></p><h2 class="qg-h" id="qgTitle" tabindex="-1">'+T.all+'</h2><p class="qg-big"><b>'+n+'</b> von '+n+' Fragen gelöst</p><p class="hint">'+T.allText+'</p></div>'+
+    '<div class="mat qg-btns">'+(E?(E.next?'<button type="button" class="btn key" id="qgNx">'+esc(E.next[0])+'</button>':'')+(E.back?'<a class="btn'+(E.next?'':' key')+'" href="'+esc(E.back[1])+'">'+esc(E.back[0])+'</a>':'')
+      :'<button type="button" class="btn key" id="qgOther">Anderes Thema</button>')+'<button type="button" class="btn" id="qgRep">'+T.free+'</button></div>'+
+    (S.more&&S.more.length?'<div class="mat qg-more">'+S.more.map(function(l){ var ext=/^https:/.test(l[1]); return '<a class="btn" href="'+esc(l[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(l[0])+'</a>'; }).join("")+'</div>':'')+'</section>';
+  $("qgRep").onclick=function(){ play(out,S,{free:true,rep:true}); try{ $("qgTitle").focus({preventScroll:true}); }catch(e){} };
+  if($("qgNx")) $("qgNx").onclick=function(){ E.next[1](); };
+  if($("qgX")) $("qgX").onclick=function(){ out.innerHTML=""; if(E){ E.close(); return; } other(); };
+  if($("qgOther")) $("qgOther").onclick=other;
+  if(E&&E.done) E.done();
+}
+function other(){ G=null; var o=$("qgOut"); if(o) o.innerHTML=""; if(location.hash.length>1) location.hash=""; var f=$("qgSetup"); if(f){ f.removeAttribute("data-min"); f.scrollIntoView(); } }
+function share(msg){ var url=location.href.split("#")[0]+"#"+G.S.code, ok=function(){ msg.textContent="Link kopiert. Wer ihn öffnet, bekommt ein Quiz zum selben Thema (ohne die Fragen, die schon gelöst sind): "+url; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok,function(){ msg.textContent=url; }); else msg.textContent=url; }
 function ask(){
   var q=G.qs[G.i], n=G.qs.length, card=$("qgCard");
   $("qgCnt").textContent="Frage "+(G.i+1)+" von "+n;
@@ -192,19 +219,19 @@ function answer(i,btn){
   G.ans.push({pick:i,ok:ok});
   if(ok){
     G.ok++; G.streak++; G.top=Math.max(G.top,G.streak);
-    if(!G.free){ gain=PT+(G.streak>=BFROM?BONUS:0); if(G.streak>=BFROM) G.bonus+=BONUS;
-      var st=load(PK), cnt=G.fix?Math.max(0,G.pts+gain-Math.max(G.old,G.pts)):gain;   /* feste Fragen: nur was über dem bisher besten Ergebnis liegt, zählt neu */
-      st.p=(+st.p||0)+cnt; st.ok=(+st.ok||0)+1; G.cnt+=cnt;
+    var first=!G.free&&(!DN()||!q.id||DN().add(q.id));   /* Punkte nur bei der ersten richtigen Antwort auf diese Frage */
+    if(first){ gain=PT+(G.streak>=BFROM?BONUS:0); if(G.streak>=BFROM) G.bonus+=BONUS;
+      var st=load(PK); st.p=(+st.p||0)+gain; st.ok=(+st.ok||0)+1; G.cnt+=gain;
       if(G.fix){ st.b=ob(st.b); if(G.pts+gain>(+st.b[G.S.id]||0)) st.b[G.S.id]=G.pts+gain; }
       save(PK,st); }
     count($("qgPts"),G.pts,G.pts+gain); G.pts+=gain; again($("qgPts").parentNode,"qg-bump");
     btn.classList.add("qg-pop"); burst(host,x,y,G.streak>=BFROM?34:20,G.streak>=BFROM?170:120); if(gain) fly(host,x,y-18,"+"+gain); SND.ok(G.streak);
-    fb.className="qg-fb ok"; fb.innerHTML='<b>'+["Richtig!","Genau!","Stimmt!","Sehr gut!","Treffer!"][G.ok%5]+'</b>'+(gain?' <span class="qg-g">+'+PT+' Punkte'+(gain>PT?' und +'+BONUS+' Serienbonus':'')+'</span>':'')+expl(q);
+    fb.className="qg-fb ok"; fb.innerHTML='<b>'+["Richtig!","Genau!","Stimmt!","Sehr gut!","Treffer!"][G.ok%5]+'</b>'+(gain?' <span class="qg-g">+'+PT+' Punkte'+(gain>PT?' und +'+BONUS+' Serienbonus':'')+'</span>':G.free?'':' <span class="qg-g">'+DN().T.old+'</span>')+expl(q);
   }else{
     G.streak=0; again(card,"qg-shake"); again(card,"qg-flash"); SND.bad(); try{ if(navigator.vibrate&&!RED) navigator.vibrate(120); }catch(e){}
     fb.className="qg-fb no"; fb.innerHTML='<b>Leider falsch.</b> Richtig ist: <span lang="en" class="qg-right">'+tx(q,q.o[q.a])+'</span>'+expl(q);
   }
-  var s=$("qgStr"); if(G.streak>=2){ s.hidden=false; s.textContent="🔥 "+G.streak+" in Folge"+(G.streak>=BFROM&&!G.free?" · Bonus +"+BONUS:""); if(ok) again(s,"qg-bump"); } else s.hidden=true;
+  var s=$("qgStr"); if(G.streak>=2){ s.hidden=false; s.textContent="🔥 "+G.streak+" in Folge"+(G.streak>=BFROM&&gain?" · Bonus +"+BONUS:""); if(ok) again(s,"qg-bump"); } else s.hidden=true;
   $("qgDots").children[G.i].className=ok?"ok":"no";
   var nx=$("qgNext"); nx.hidden=false; try{ nx.focus({preventScroll:true}); }catch(e){}
   if(nx.getBoundingClientRect().bottom>W.innerHeight&&nx.scrollIntoView) nx.scrollIntoView({block:"end",behavior:RED?"auto":"smooth"});
@@ -216,19 +243,19 @@ function milestone(id,ok,n){ try{ var o=ob(JSON.parse(localStorage.getItem("gwDo
 function finish(){
   var S=G.S, E=S.emb, n=G.qs.length, k=G.ok/n, st=stars(k), out=G.out, wrong=[], best=false, max=maxPts(n); G.done=true;
   G.qs.forEach(function(q,i){ if(!G.ans[i].ok) wrong.push(q); });
-  if(!G.free){
+  if(!G.free&&!G.sub){
     if(S.id) milestone(S.id,G.ok,n);
-    var P=load(PK); P.r=(+P.r||0)+1; P.b=ob(P.b); var old=G.fix?G.old:+P.b[S.id]||0; if(G.pts>old){ if(G.pts>(+P.b[S.id]||0)) P.b[S.id]=G.pts; best=old>0; } save(PK,P);
+    var P=load(PK); P.r=(+P.r||0)+1; P.b=ob(P.b); var old=+P.b[S.id]||0; if(G.pts>old){ if(G.pts>(+P.b[S.id]||0)) P.b[S.id]=G.pts; best=old>0; } save(PK,P);
     if(!E){ set.l=(Array.isArray(set.l)?set.l:[]).filter(function(x){ return x&&x.c!==S.code; }); set.l.unshift({c:S.code,t:S.title,k:S.kick,s:G.ok+"/"+n}); set.l=set.l.slice(0,8); keep(); }
   }
   var head=k===1?"Perfekt!":k>=.8?"Stark!":k>=.5?"Gut gemacht!":"Dranbleiben!", text=k===1?"Alle Fragen richtig beantwortet.":k>=.8?"Fast alles richtig.":k>=.5?"Mehr als die Hälfte stimmt. Sieh dir unten die Lösungen an.":"Sieh dir unten die Lösungen an und versuch es gleich noch einmal.";
   var s='<section class="qg qg-end" id="qg" aria-label="Ergebnis"><div class="qg-top"><div class="qg-ttl"><small>'+esc(S.kick)+'</small><b'+(S.en?' lang="en"':'')+'>'+esc(S.title)+'</b></div><div class="qg-tools">'+(!E||E.close?'<button type="button" id="qgX" title="Quiz schließen" aria-label="Quiz schließen"><span aria-hidden="true">✕</span></button>':'')+'</div></div>'+
     '<div class="qg-res"><p class="qg-stars" aria-label="'+st+' von 3 Sternen">'+[0,1,2].map(function(i){ return '<span class="'+(i<st?"on":"")+'" style="animation-delay:'+(i*180+200)+'ms">★</span>'; }).join("")+'</p>'+
     '<h2 class="qg-h" id="qgTitle" tabindex="-1">'+head+'</h2><p class="qg-big"><b>'+G.ok+'</b> von '+n+' richtig</p>'+
-    (G.free?'<p class="hint">Wiederholung ohne Punkte.</p>':'<p class="qg-sum"><b id="qgPts">0</b> Punkte'+(G.bonus?' <small>(davon '+G.bonus+' Serienbonus)</small>':'')+' <small>von '+max+' möglichen</small></p>'+(best?'<p class="qg-best">'+(E?'Neue Bestleistung!':'Neue Bestleistung bei diesem Thema!')+'</p>':'')+(G.fix&&G.old>0?'<p class="hint">'+(G.cnt>0?'Neu für deinen Punktestand: +'+G.cnt+' Punkte (dein bestes Ergebnis hier war '+G.old+').':'Für deinen Punktestand zählt dein bestes Ergebnis hier: '+G.old+' Punkte. Neue Punkte gibt es, wenn du es übertriffst.')+'</p>':''))+
+    (G.free?'<p class="hint">Wiederholung ohne Punkte.</p>':'<p class="qg-sum"><b id="qgPts">0</b> Punkte'+(G.bonus?' <small>(davon '+G.bonus+' Serienbonus)</small>':'')+(G.sub?'':' <small>von '+max+' möglichen</small>')+'</p>'+(best?'<p class="qg-best">'+(E?'Neue Bestleistung!':'Neue Bestleistung bei diesem Thema!')+'</p>':'')+(DN()?'<p class="hint">'+(wrong.length?'Die richtig beantworteten Fragen sind jetzt gelöst und kommen nicht wieder. Mit „Fehler wiederholen“ kannst du die '+(wrong.length===1?'eine offene Frage':wrong.length+' offenen Fragen')+' gleich noch lösen.':'Alle Fragen dieser Runde sind jetzt gelöst und kommen nicht wieder.')+'</p>':''))+
     '<p class="hint">'+text+(G.top>=BFROM?' Längste Serie: '+G.top+' in Folge.':'')+'</p></div>'+
     '<div class="mat qg-btns">'+(wrong.length?'<button type="button" class="btn key" id="qgFix">Fehler wiederholen ('+wrong.length+')</button>':'')+
-      (E?(E.next?'<button type="button" class="btn key" id="qgNx">'+esc(E.next[0])+'</button>':'')+'<button type="button" class="btn'+(wrong.length||E.next?'':' key')+'" id="qgRe">Noch einmal spielen</button>'+(E.back?'<a class="btn" href="'+esc(E.back[1])+'">'+esc(E.back[0])+'</a>':'')
+      (E?(E.next?'<button type="button" class="btn key" id="qgNx">'+esc(E.next[0])+'</button>':'')+(E.back?'<a class="btn" href="'+esc(E.back[1])+'">'+esc(E.back[0])+'</a>':'')
         :'<button type="button" class="btn'+(wrong.length?'':' key')+'" id="qgNew"><span aria-hidden="true">🎲</span> Neue Fragen zum Thema</button><button type="button" class="btn" id="qgLink">Link kopieren</button><button type="button" class="btn" id="qgOther">Anderes Thema</button>')+'</div>'+
     '<p class="qg-msg" id="qgMsg" role="status"></p>'+
     '<details class="qg-rev"'+(wrong.length?" open":"")+'><summary>Alle Fragen und Lösungen</summary><ol>'+G.qs.map(function(q,i){ var a=G.ans[i]; return '<li class="'+(a.ok?"ok":"no")+'"><p class="q" lang="en">'+qh(q)+'</p>'+(a.ok?'':'<p class="mine">Deine Antwort: <span lang="en">'+tx(q,q.o[a.pick])+'</span></p>')+'<p class="right">Richtig: <span lang="en">'+tx(q,q.o[q.a])+'</span></p>'+(q.e?'<p class="ex"'+(q.de?' lang="de"':' lang="en"')+'>'+tx(q,q.e)+'</p>':'')+'</li>'; }).join("")+'</ol></details>'+
@@ -238,9 +265,9 @@ function finish(){
   var host=$("qg"); if($("qgPts")) count($("qgPts"),0,G.pts); SND.end(k>=.5); if(k>=.8) rain(host);
   try{ $("qgTitle").focus({preventScroll:true}); }catch(e){} if(host.getBoundingClientRect().top<0) host.scrollIntoView();
   var p=S.p;
-  if($("qgFix")) $("qgFix").onclick=function(){ play(out,S,{qs:wrong,free:true}); $("qg").scrollIntoView(); };
+  if($("qgFix")) $("qgFix").onclick=function(){ play(out,S,{qs:wrong,free:G.free,rep:G.rep}); $("qg").scrollIntoView(); };   /* noch nicht gelöst, also mit Punkten (außer in einer Wiederholung ohne Punkte) */
   if(E){
-    $("qgRe").onclick=function(){ play(out,E.again?E.again():S); $("qg").scrollIntoView({block:"nearest"}); };
+    if($("qgRe")) $("qgRe").onclick=function(){ play(out,E.again?E.again():S); $("qg").scrollIntoView({block:"nearest"}); };
     if($("qgNx")) $("qgNx").onclick=function(){ E.next[1](); };
     if($("qgX")) $("qgX").onclick=function(){ G=null; out.innerHTML=""; E.close(); };
     if(E.done) E.done();
@@ -260,7 +287,7 @@ D.addEventListener("keydown",function(e){
 /* ---------- zuletzt gespielt ---------- */
 function mine(){
   var box=$("qgMine"), a=Array.isArray(set.l)?set.l:[], P=load(PK); if(!box) return;
-  box.innerHTML=(+P.p?'<h2 class="sec">Dein Punktestand</h2><p class="qg-total"><b>'+(+P.p)+'</b> Punkte in '+(+P.r||0)+' '+((+P.r||0)===1?"Quiz":"Quizzen")+', '+(+P.ok||0)+' richtige Antworten</p>':'')+
+  box.innerHTML=(+P.p?'<h2 class="sec">Dein Punktestand</h2><p class="qg-total"><b>'+(+P.p)+'</b> Punkte in '+(+P.r||0)+' '+((+P.r||0)===1?"Quiz":"Quizzen")+', '+(+P.ok||0)+' richtige Antworten</p>':'')+(DN()&&DN().n()?'<p class="hint">Im ganzen Gateway hast du schon <b>'+DN().n()+'</b> '+(DN().n()===1?'Frage':'Fragen')+' gelöst. '+DN().T.rule+'</p>':'')+
     (a.length?'<h2 class="sec">Zuletzt gespielt</h2><p class="hint">Nur auf diesem Gerät gespeichert. Ein Klick startet dasselbe Quiz noch einmal.</p><ul class="qg-mine">'+a.map(function(x){ return '<li><a href="quiz/#'+esc(x.c)+'">'+esc(x.t)+'</a><small>'+esc(x.k||"")+' · '+esc(x.s||"")+' richtig</small></li>'; }).join("")+'</ul>':'');
 }
 
@@ -285,7 +312,7 @@ function start(){
 function make(list){
   var r=rng("m"+seed4()+Date.now());
   return list.map(function(q){ var stay=new Set(q.o).size!==q.o.length||q.o.some(function(o){ return NOSHUF.test(String(o).replace(/<[^>]+>/g,"")); }), right=q.o[q.a], o=stay?q.o.slice():mix(q.o,r);
-    return {q:q.q,o:o,a:stay?q.a:o.indexOf(right),e:q.e||"",de:q.de,tag:q.tag,h:q.h,sent:q.sent}; });
+    return {q:q.q,o:o,a:stay?q.a:o.indexOf(right),e:q.e||"",de:q.de,tag:q.tag,h:q.h,sent:q.sent,id:qid(q.q,right)}; });
 }
 function best(id){ return +ob(load(PK).b)[id]||0; }
 function fromList(ol){
@@ -309,14 +336,15 @@ function upgrade(){
       more:more?[["Mehr Fragen: "+more.textContent,more.getAttribute("href")]]:[],emb:{close:idle,again:S}}; }
     function idle(){
       var b=best(id); if(cur===idle) cur=null;
-      host.innerHTML='<div class="qg-launch"><button type="button" class="btn key">Quiz starten</button><span>'+list.length+' Fragen · bis zu '+maxPts(list.length)+' Punkte'+(b?' · dein bestes Ergebnis: '+b+' Punkte':'')+'</span></div>';
+      var dn=solvedN(list), lf=list.length-dn;
+      host.innerHTML='<div class="qg-launch"><button type="button" class="btn key">'+(lf?'Quiz starten':'Ohne Punkte wiederholen')+'</button><span>'+list.length+' Fragen'+(DN()?' · '+DN().of(dn,list.length):'')+(lf?' · noch bis zu '+maxPts(lf)+' Punkte':'')+'</span></div>';
       host.firstChild.firstChild.onclick=function(){ go(); try{ $("qgTitle").focus({preventScroll:true}); }catch(e){} };
     }
-    function go(){ if(cur&&cur!==idle) cur(); cur=idle; play(host,S()); }
-    if(cur) idle(); else go();   /* die erste Liste der Seite ist sofort spielbereit, weitere starten per Knopf */
+    function go(){ if(cur&&cur!==idle) cur(); cur=idle; var st=S(); st.all=list.length; st.left=list.length-solvedN(list); play(host,st,st.left?null:{free:true,rep:true}); }
+    if(cur||solvedN(list)===list.length) idle(); else go();   /* die erste Liste der Seite ist sofort spielbereit, weitere starten per Knopf */
   });
 }
-W.GWQuizGen={build:build,parse:parse,play:play,make:make,best:best,maxPts:maxPts,PT:PT,BONUS:BONUS,BFROM:BFROM};
+W.GWQuizGen={build:build,parse:parse,play:play,make:make,best:best,maxPts:maxPts,solvedN:solvedN,PT:PT,BONUS:BONUS,BFROM:BFROM};
 function boot(){ start(); upgrade(); }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",boot); else boot();
 })();

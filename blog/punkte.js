@@ -7,7 +7,8 @@
        g  Lückentext        .bk  > ol.bks (Wort in <b>)  10 Punkte je Satz
        s  Satzbau           .bk  > ol.bks (ohne data-nb) 10 Punkte je Satz
        q  Quiz              .bq  > ol.qs                 10 Punkte je Frage
-     Punkte gibt es nur beim ersten Versuch; je Station zählt das beste Ergebnis, Wiederholen bringt nur für eine Verbesserung neue Punkte.
+     Einmal-Regel (31.12.2026, geloest.js): Jede Aufgabe gibt nur einmal Punkte (erste richtige Antwort beim ersten Versuch) und wird danach nicht mehr gezeigt.
+     Der Stand je Station ist die Zahl der gelösten Aufgaben. Ist alles gelöst, gibt es „Ohne Punkte wiederholen“.
    - Lernpfad: Leiste über dem Text mit Punktestand und Sprung zu jeder Station.
    Speicher: blogProg1 {v,g,s,q: {Beitrag: beste Zahl}, m: {Beitrag: mögliche Punkte}, n: alt (Zahl der Quizfragen)}. Reist im Fortschritts-Code mit (gateway/progress.js)
    und zählt für die Rangliste (Zeile blogProg1 in rangliste.js: dieselben Punktwerte wie PT hier). Beitrag = Name des Ordners; bei selbst erstellten Beiträgen der Code ohne Zufallsteil.
@@ -27,13 +28,16 @@ function mix(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Ma
 function btn(cls,html){ var b=el("button",cls,html); b.type="button"; return b; }
 
 /* ---------- ein Beitrag: Stand der Stationen ---------- */
+function DN(){ return window.GWDone; }
 function Entry(id){ this.id=id; this.st=[]; this.max=0; }
+Entry.prototype.key=function(k,a,b){ var d=DN(); return d?d.id("bl "+this.id+" "+k+" "+a,b):""; };
+function gone(key){ var d=DN(); return !!d&&!!key&&d.has(key); }
 Entry.prototype.track=function(k,n,box){
   var E=this, run=0, T={k:k,n:n,box:box,E:E,
     best:function(){ return Math.min(n,+get()[k][E.id]||0); },
     run:function(){ return run; }, reset:function(){ run=0; },
     touch:function(){ var o=get(); if(o.m[E.id]!==E.max){ o.m[E.id]=E.max; put(o); } },
-    hit:function(){ run++; var o=get(), more=run>(+o[k][E.id]||0); if(more) o[k][E.id]=run; o.m[E.id]=E.max; put(o); return more; }};
+    hit:function(key){ run++; var o=get(), d=DN(), more; if(d&&key){ more=d.add(key); if(more) o[k][E.id]=Math.min(n,(+o[k][E.id]||0)+1); } else { more=run>(+o[k][E.id]||0); if(more) o[k][E.id]=run; } o.m[E.id]=E.max; put(o); return more; }};
   E.st.push(T); E.max+=n*PT[k]; return T;
 };
 /* Kasten am Ende einer Station */
@@ -48,17 +52,21 @@ function milestone(E,T){
     localStorage.setItem("gwDone1",JSON.stringify(o));
   }catch(e){}
 }
-function finish(end,T,what,again){
-  if(T.E) milestone(T.E,T);
-  var b=T.best(), n=T.n, p=PT[T.k], t='<p><b>'+T.run()+' von '+n+' '+what+'</b>'+(T.run()===n?" – alles gewusst!":"")+'</p>';
-  t+='<p class="hint">'+(b>=n?"Du hast alle "+n*p+" Punkte dieser Übung gesammelt.":"Dein bestes Ergebnis: "+b*p+" von "+n*p+" Punkten. Für jede Verbesserung gibt es neue Punkte.")+(window.GWRang?" Die Punkte zählen auch für die Rangliste (Pokal unten links).":"")+'</p>';
-  end.innerHTML=t; var m=el("div","mat"), a=btn("btn",b>=n?"Noch einmal üben":"Noch einmal versuchen"); a.addEventListener("click",again); m.appendChild(a); end.appendChild(m); end.hidden=false;
+/* shown = so viele Aufgaben wurden in diesem Durchgang gestellt (gelöste fehlen); left = so viele sind noch offen; again(free) */
+function finish(end,T,what,again,shown,left){
+  if(T.E&&shown!==0) milestone(T.E,T);   /* shown===0: nur die Anzeige „Alles gelöst“ beim Öffnen, der Meilenstein steht schon */
+  var b=T.best(), n=T.n, p=PT[T.k], d=DN(), t=shown?'<p><b>'+T.run()+' von '+shown+' '+what+'</b>'+(T.run()===shown?" – alles gewusst!":"")+'</p>':'<p><b>Alles gelöst!</b></p>';
+  if(!d){ left=b>=n?0:1; }
+  t+='<p class="hint">'+(!left?"Du hast alle Aufgaben dieser Übung gelöst. Jede Aufgabe gibt nur einmal Punkte.":"Gelöst: "+(n-left)+" von "+n+". Die gelösten Aufgaben kommen nicht wieder, die offenen kannst du noch einmal versuchen (mit Punkten).")+(window.GWRang?" Die Punkte zählen auch für die Rangliste (Pokal unten in der Mitte).":"")+'</p>';
+  end.innerHTML=t; var m=el("div","mat"), a=btn("btn",!left?"Ohne Punkte wiederholen":"Offene Aufgaben noch einmal"); a.addEventListener("click",function(){ again(!left); }); m.appendChild(a); end.appendChild(m); end.hidden=false;
 }
 function endBox(box){ var e=el("div","bq-end"); e.hidden=true; e.setAttribute("role","status"); box.appendChild(e); return e; }
 
 /* ---------- Auswahlfragen: Quiz und Lückentext ---------- */
 function choice(box,Q,T){
-  var done=0, end=endBox(box);
+  var done=0, shown=0, free=false, end=endBox(box);
+  function open(){ return Q.filter(function(q){ return !gone(q.key); }).length; }
+  function lay(){ done=0; shown=0; Q.forEach(function(q){ var hide=!free&&gone(q.key); q.li.hidden=hide; q.done=hide; if(!hide) shown++; }); if(!shown) finish(end,T,"richtig",reset,0,0); }
   Q.forEach(function(q){
     q.fb=el("p","bq-fb"); q.fb.hidden=true; q.fb.setAttribute("role","status"); q.li.appendChild(q.fb);
     q.btn.forEach(function(b,i){ b.addEventListener("click",function(){ answer(q,i); }); });
@@ -67,18 +75,19 @@ function choice(box,Q,T){
     if(q.done) return; q.done=true; done++;
     var ok=i===q.a, more=false;
     q.btn.forEach(function(b,k){ b.disabled=true; if(k===q.a) b.classList.add("ok"); else if(k===i) b.classList.add("no"); });
-    if(ok) more=T.hit(); else T.touch();
+    if(ok) more=free?false:T.hit(q.key); else T.touch();
     q.fb.className="bq-fb "+(ok?"ok":"no");
     q.fb.innerHTML='<b>'+(ok?"Richtig!"+(more?" +"+PT[T.k]+" Punkte":""):"Leider falsch. Richtig ist: "+esc(q.name)+".")+'</b>';
     if(q.ex){ q.fb.appendChild(D.createTextNode(" ")); q.fb.appendChild(q.ex.cloneNode(true)); }
     q.fb.hidden=false; if(q.show) q.show(true);
-    if(done===Q.length) finish(end,T,"richtig",reset);
+    if(done===shown) finish(end,T,"richtig",reset,shown,open());
   }
-  function reset(){
-    T.reset(); done=0; end.hidden=true; end.innerHTML="";
-    Q.forEach(function(q){ q.done=false; q.fb.hidden=true; q.fb.innerHTML=""; if(q.show) q.show(false); q.btn.forEach(function(b){ b.disabled=false; b.classList.remove("ok","no"); }); });
-    Q[0].btn[0].focus(); Q[0].li.scrollIntoView({block:"center"});
+  function reset(fr){
+    free=fr===true; T.reset(); end.hidden=true; end.innerHTML="";
+    Q.forEach(function(q){ q.fb.hidden=true; q.fb.innerHTML=""; if(q.show) q.show(false); q.btn.forEach(function(b){ b.disabled=false; b.classList.remove("ok","no"); }); });
+    lay(); var f=Q.filter(function(q){ return !q.li.hidden; })[0]; if(f){ f.btn[0].focus(); f.li.scrollIntoView({block:"center"}); }
   }
+  lay();
 }
 function quiz(box,E){
   var ol=box.querySelector("ol.qs"); if(!ol) return;
@@ -86,6 +95,7 @@ function quiz(box,E){
     var det=li.querySelector("details"), b=det&&det.querySelector("p b"), a=b?ABC.indexOf(b.textContent.trim()):-1;
     return {li:li,det:det,a:a,name:ABC.charAt(a),ex:det&&det.querySelector("p span"),ops:[].slice.call(li.querySelectorAll(".op>li"))};
   });
+  Q.forEach(function(q){ var p=q.li.querySelector("p"), o=q.ops[q.a]; q.key=E.key("q",p?p.textContent:"",o?o.textContent:""); });
   if(!Q.length||Q.some(function(q){ return q.a<0||q.a>=q.ops.length||!q.det; })) return;   /* unbekannter Aufbau: alte Ansicht mit "Lösung zeigen" lassen */
   Q.forEach(function(q){ q.det.hidden=true; q.btn=q.ops.map(function(o){ var b=btn("bq-o",o.innerHTML); o.textContent=""; o.appendChild(b); return b; }); });
   choice(box,Q,E.track("q",Q.length,box));
@@ -111,7 +121,7 @@ function sentences(box,E){
       if(s.de){ var d=el("p","bk-de"); d.lang="de"; d.textContent=s.de; li.appendChild(d); }
       var ops=mix([s.gap].concat(mix(bank.filter(function(w){ return w!==s.gap; })).slice(0,3))), ul=el("ul","op"); ul.lang="en";
       var bs=ops.map(function(w){ var o=el("li"), b=btn("bq-o",esc(w)); o.appendChild(b); ul.appendChild(o); return b; }); li.appendChild(ul); ol.appendChild(li);
-      return {li:li,btn:bs,a:ops.indexOf(s.gap),name:s.gap,show:function(on){ q.innerHTML=on?s.html.replace(/<b>/,'<b class="bk-b on">'):shown; }};
+      return {li:li,btn:bs,a:ops.indexOf(s.gap),name:s.gap,key:E.key("g",s.en,s.gap),show:function(on){ q.innerHTML=on?s.html.replace(/<b>/,'<b class="bk-b on">'):shown; }};
     });
     gb.appendChild(ol); box.insertBefore(gb,keep); choice(gb,Q,E.track("g",Q.length,gb));
   }
@@ -119,10 +129,13 @@ function sentences(box,E){
 }
 function build(box,keep,B,E){
   var sb=el("div","bk-s"); sb.appendChild(el("h3","bx-h","Satzbau <small>"+PT.s+" Punkte je Satz</small>")); sb.appendChild(el("p","hint","Tippe die Wörter in der richtigen Reihenfolge an. Ein Wort in deinem Satz tippst du an, um es zurückzulegen."));
-  var ol=el("ol","qs"), T=E.track("s",B.length,sb), done=0, end;
-  function make(){
-    ol.innerHTML=""; done=0;
+  var ol=el("ol","qs"), T=E.track("s",B.length,sb), done=0, shown=0, end;
+  function open(){ return B.filter(function(s){ return !gone(E.key("s",s.en,"s")); }).length; }
+  function again(fr){ T.reset(); end.hidden=true; make(fr===true); ol.scrollIntoView({block:"center"}); }
+  function make(free){
+    ol.innerHTML=""; done=0; shown=0;
     B.forEach(function(s){
+      var key=E.key("s",s.en,"s"); if(!free&&gone(key)) return; shown++;
       var li=el("li"), words=s.en.split(" "), order=mix(words.map(function(w,i){ return i; })), tries=0, fin=false;
       if(words.length>1&&order.every(function(x,i){ return x===i; })) order.push(order.shift());
       var d=el("p","q bk-q"); if(s.de){ d.lang="de"; d.textContent=s.de; } else d.textContent="Bilde einen richtigen Satz."; li.appendChild(d);
@@ -132,12 +145,12 @@ function build(box,keep,B,E){
       function close(ok,more){
         fin=true; done++; chk.disabled=clr.disabled=true; sol.hidden=true; line.textContent=s.en; line.classList.add(ok?"ok":"no"); pool.hidden=true;
         fb.className="bq-fb "+(ok?"ok":"no"); fb.innerHTML='<b>'+(ok?"Richtig!"+(more?" +"+PT.s+" Punkte":""):"Das ist die Lösung.")+'</b>'; fb.hidden=false;
-        if(done===B.length) finish(end,T,"beim ersten Prüfen richtig",function(){ T.reset(); end.hidden=true; make(); ol.scrollIntoView({block:"center"}); });
+        if(done===shown) finish(end,T,"beim ersten Prüfen richtig",again,shown,open());
       }
       chk.addEventListener("click",function(){
         if(pool.children.length){ fb.className="bq-fb no"; fb.innerHTML="<b>Es fehlen noch Wörter.</b> Benutze alle Wörter."; fb.hidden=false; return; }
         tries++; var got=[].map.call(line.children,function(c){ return c.textContent; }).join(" ");
-        if(got===s.en){ close(true,tries===1?T.hit():false); return; }
+        if(got===s.en){ close(true,tries===1&&!free?T.hit(key):false); return; }
         T.touch(); fb.className="bq-fb no"; fb.innerHTML="<b>Noch nicht richtig.</b> Stelle die Wörter um und prüfe noch einmal (ohne Punkte), oder sieh dir die Lösung an."; fb.hidden=false; sol.hidden=false;
       });
       clr.addEventListener("click",function(){ chips.forEach(function(c){ pool.appendChild(c); }); fb.hidden=true; });
@@ -145,7 +158,8 @@ function build(box,keep,B,E){
       row.appendChild(chk); row.appendChild(clr); row.appendChild(sol); li.appendChild(line); li.appendChild(pool); li.appendChild(row); li.appendChild(fb); ol.appendChild(li);
     });
   }
-  make(); sb.appendChild(ol); end=endBox(sb); box.insertBefore(sb,keep);
+  sb.appendChild(ol); end=endBox(sb); box.insertBefore(sb,keep); make();
+  if(!shown) finish(end,T,"beim ersten Prüfen richtig",again,0,0);
 }
 
 /* ---------- Wörter zuordnen ---------- */
@@ -156,8 +170,16 @@ function vocab(box,E){
   var keep=el("details","bk-all"); keep.appendChild(el("summary","","Wortliste zum Nachschlagen (Englisch = Deutsch)")); dl.parentNode.insertBefore(keep,dl); keep.appendChild(dl);
   var g=el("div","bv-g"), T=E.track("v",P.length,g), st=el("p","hint bv-s"), grid=el("div","bv-t"), end, rounds, r, miss, sel, left;
   st.setAttribute("role","status"); g.appendChild(el("h3","bx-h","Wörter zuordnen <small>"+PT.v+" Punkte je Paar</small>")); g.appendChild(st); g.appendChild(grid); end=endBox(g); box.insertBefore(g,keep);
-  function start(){
-    var ix=mix(P.map(function(p,i){ return i; })), k=Math.ceil(ix.length/5), size=Math.ceil(ix.length/k); rounds=[]; while(ix.length) rounds.push(ix.splice(0,size));
+  function vkey(i){ return E.key("v",P[i][0],P[i][1]); }
+  function open(){ return P.filter(function(p,i){ return !gone(vkey(i)); }).length; }
+  var free=false, shown=0;
+  function start(fr){
+    free=fr===true;
+    var use=P.map(function(p,i){ return i; }).filter(function(i){ return free||!gone(vkey(i)); });
+    if(!use.length){ grid.innerHTML=""; st.textContent=""; T.reset(); shown=0; finish(end,T,"Paare beim ersten Versuch richtig",start,0,0); return; }
+    if(use.length<3) mix(P.map(function(p,i){ return i; }).filter(function(i){ return use.indexOf(i)<0; })).slice(0,3-use.length).forEach(function(i){ use.push(i); });   /* zu wenige offene Paare: mit gelösten auffüllen (die geben keine Punkte) */
+    shown=use.length;
+    var ix=mix(use), k=Math.ceil(ix.length/5), size=Math.ceil(ix.length/k); rounds=[]; while(ix.length) rounds.push(ix.splice(0,size));
     if(rounds.length>1&&rounds[rounds.length-1].length<2){ var last=rounds.pop(); rounds[rounds.length-1]=rounds[rounds.length-1].concat(last); }
     r=0; miss={}; T.reset(); end.hidden=true; round();
   }
@@ -174,10 +196,10 @@ function vocab(box,E){
     if(!sel||sel.bvS===c.bvS){ if(sel) sel.classList.remove("on"); sel=sel===c?null:c; if(sel) sel.classList.add("on"); return; }
     var o=sel; sel=null; o.classList.remove("on");
     if(o.bvI===c.bvI){
-      var more=false; if(miss[c.bvI]) T.touch(); else more=T.hit();
+      var more=false; if(miss[c.bvI]||free) T.touch(); else more=T.hit(vkey(c.bvI));
       [o,c].forEach(function(x){ x.classList.add("ok"); x.disabled=true; }); left--;
       say("<b class='ok'>Richtig!"+(more?" +"+PT.v+" Punkte":"")+"</b> "+esc(P[c.bvI][0])+" = "+esc(P[c.bvI][1]));
-      if(!left) setTimeout(function(){ if(++r<rounds.length) round(); else { grid.innerHTML=""; st.textContent=""; finish(end,T,"Paare beim ersten Versuch richtig",start); } },900);
+      if(!left) setTimeout(function(){ if(++r<rounds.length) round(); else { grid.innerHTML=""; st.textContent=""; finish(end,T,"Paare beim ersten Versuch richtig",start,shown,open()); } },900);
     } else {
       miss[o.bvI]=miss[c.bvI]=1; T.touch(); [o,c].forEach(function(x){ x.classList.add("no"); setTimeout(function(){ x.classList.remove("no"); },650); });
       say("<b class='no'>Das passt nicht zusammen.</b> Versuche es noch einmal (diese Paare bringen jetzt keine Punkte mehr).");

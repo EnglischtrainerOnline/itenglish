@@ -544,6 +544,10 @@ function fsApply(){
 function fsRequest(){ try{ var rq=app.requestFullscreen||app.webkitRequestFullscreen; if(rq){ var pr=rq.call(app); if(pr&&pr.catch) pr.catch(function(){}); } }catch(e){} }
 function fsChange(){ if(fsEl()===app){ FSNAT=true; return; } if(FS&&FSNAT){ FS=false; FSNAT=false; render(false); } }
 document.addEventListener("fullscreenchange",fsChange); document.addEventListener("webkitfullscreenchange",fsChange);
+/* Gelöste Aufgaben (geloest.js): jede Aufgabe gibt nur einmal Punkte. Das Blatt selbst bleibt vollständig, damit alle mit demselben Link dasselbe Blatt haben und der Zwischenstand passt. */
+function DN(){ return window.GWDone; }
+function wsId(e,i){ return DN().id("ws "+e.type+" "+JSON.stringify(e.items[i]).slice(0,400),e.type==="match"?String(e.items[i][1]):String(e.items[i].ans||"")); }
+function fresh(e,i,k){ if(!DN()||DN().add(wsId(e,i))) return true; LV.old=LV.old||{}; LV.old[k]=1; return false; }
 function pts(){ var t=0; if(LV&&LV.got) Object.keys(LV.got).forEach(function(k){ t+=LV.got[k]|0; }); return t; }
 /* Fortschritt beim Ausfüllen: Text, Balken und ein kleines Signal, wenn alles ausgefüllt ist */
 function progUp(quiet){
@@ -575,17 +579,17 @@ function isRight(e,ei,i){
 }
 function shown(e,ei,i){ var v=given(ei,i); if(v==="") return ""; if(e.type==="gmc"){ var j=parseInt(v,10), o=e.items[i].opts[j]; return o==null?"":L(j)+") "+o; } if(e.type==="match"){ var k=e.order[parseInt(v,10)]; return k==null?"":L(parseInt(v,10))+": "+e.items[k][1]; } return v; }
 function score(){ var t=0,r=0,f=0; DOC.forEach(function(e,ei){ e.items.forEach(function(x,i){ t++; if(isDone(ei,i)){ f++; if(isRight(e,ei,i)) r++; } }); }); return {t:t,r:r,f:f}; }
-function persist(){ if(!LV||!canShare()) return; try{ localStorage.setItem(LKEY,JSON.stringify({c:cfgCode(),name:LV.name,ans:LV.ans,checked:LV.checked,tries:LV.tries,got:LV.got||{},att:LV.att|0,done:LV.done||{},streak:LV.streak|0})); }catch(e){} }
+function persist(){ if(!LV||!canShare()) return; try{ localStorage.setItem(LKEY,JSON.stringify({c:cfgCode(),name:LV.name,ans:LV.ans,checked:LV.checked,tries:LV.tries,got:LV.got||{},att:LV.att|0,done:LV.done||{},streak:LV.streak|0,old:LV.old||{}})); }catch(e){} }
 function startLive(){
   LV={name:"",ans:{},checked:false,tries:0,got:{},att:0,done:{},streak:0};
-  if(canShare()){ try{ var o=JSON.parse(localStorage.getItem(LKEY)||"null"); if(o&&o.c===cfgCode()&&o.ans){ LV={name:String(o.name||""),ans:o.ans,checked:!!o.checked,tries:o.tries|0,got:o.got&&typeof o.got==="object"?o.got:{},att:o.att|0,done:o.done&&typeof o.done==="object"?o.done:{},streak:o.streak|0};
+  if(canShare()){ try{ var o=JSON.parse(localStorage.getItem(LKEY)||"null"); if(o&&o.c===cfgCode()&&o.ans){ LV={name:String(o.name||""),ans:o.ans,checked:!!o.checked,tries:o.tries|0,got:o.got&&typeof o.got==="object"?o.got:{},att:o.att|0,done:o.done&&typeof o.done==="object"?o.done:{},streak:o.streak|0,old:o.old&&typeof o.old==="object"?o.old:{}};
     /* Auswahl-Antworten ohne Wertung (alter Stand) entfernen, damit man sie neu anklicken kann */
     Object.keys(LV.ans).forEach(function(k){ var ei=+k.split(":")[0], e=DOC[ei]; if(!LV.checked&&!LV.done[k]&&e&&(e.type==="match"||e.type==="gmc")) delete LV.ans[k]; }); } }catch(e){} }
 }
 function mark(e,ei,i){
   if(!isDone(ei,i)) return "";
   var ok=isRight(e,ei,i), li=liveItems(e)[i], nw=LV.last===ei+":"+i;
-  return (nw&&ok&&LV.lastq?'<span class="wl-plus" aria-hidden="true">+'+LV.lastq+'</span>':'')+'<span class="wl-res '+(ok?"ok":"bad")+(nw?" new":"")+'" style="--i:'+Math.min(40,ei*8+i)+'">'+(ok?"✓ richtig":(given(ei,i)===""?"✗ keine Antwort":"✗ falsch"))+(ok?"":' · richtig: <b>'+esc(li.want)+'</b>')+'</span>'
+  return (nw&&ok&&LV.lastq?'<span class="wl-plus" aria-hidden="true">+'+LV.lastq+'</span>':'')+'<span class="wl-res '+(ok?"ok":"bad")+(nw?" new":"")+'" style="--i:'+Math.min(40,ei*8+i)+'">'+(ok?"✓ richtig"+(LV.old&&LV.old[ei+":"+i]?" · schon früher gelöst, keine neuen Punkte":""):(given(ei,i)===""?"✗ keine Antwort":"✗ falsch"))+(ok?"":' · richtig: <b>'+esc(li.want)+'</b>')+'</span>'
     +(li.gr?exLink(li.gr):li.tg?'':'<button type="button" class="wl-i" data-info="'+ei+':'+i+'" aria-expanded="false" title="Erklärung zum Begriff" aria-label="Erklärung zu '+esc(li.en)+'">ⓘ Info</button>');
 }
 function fld(ei,i,cls,extra){ var v=given(ei,i), dn=isDone(ei,i), st=dn?(isRight(DOC[ei],ei,i)?" ok":" bad"):""; return '<input type="text" class="wl-in '+cls+st+'" id="wl'+ei+'_'+i+'" data-a="'+ei+':'+i+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" '+extra+(dn?' disabled':'')+'>'+(dn?'':'<button type="button" class="wl-ok" data-ok="'+ei+':'+i+'" aria-label="Antwort '+(i+1)+' bestätigen">OK</button>'); }
@@ -735,10 +739,10 @@ function finish(){
   var nm=document.getElementById("wlName"); if(nm) LV.name=nm.value.trim();
   LV.got=LV.got||{}; LV.done=LV.done||{}; DL={st:"",msg:""};
   var P=prog1(), lv0=level(P.xp).i, add=0;
-  DOC.forEach(function(e,ei){ e.items.forEach(function(x,i){ var k=ei+":"+i; if(!LV.done[k]){ LV.done[k]=1; if(isRight(e,ei,i)&&!LV.got[k]){ LV.got[k]=100; add+=100; } } }); });
+  DOC.forEach(function(e,ei){ e.items.forEach(function(x,i){ var k=ei+":"+i; if(!LV.done[k]){ LV.done[k]=1; if(isRight(e,ei,i)&&!LV.got[k]&&fresh(e,i,k)){ LV.got[k]=100; add+=100; } } }); });
   LV.checked=true; LV.tries=(LV.tries|0)+1; LV.att=(LV.att|0)+1; LV.last=""; LV.lastq=0;
   var sc=score(), perfect=sc.t>0&&sc.r===sc.t, pc=sc.t?Math.round(sc.r/sc.t*100):0;
-  if(perfect&&!LV.got.all){ LV.got.all=250; add+=250; }
+  if(perfect&&!LV.got.all&&!(LV.old&&Object.keys(LV.old).length)){ LV.got.all=250; add+=250; }   /* Bonus nur, wenn alle Aufgaben neu gelöst wurden */
   P.xp+=add; if(LV.att===1) P.n=(P.n|0)+1; if(pc>(P.best|0)) P.best=pc; sv(PKEY,P);
   var lv1=level(P.xp); if(lv1.i>lv0) LV.lvup=lv1.name; LV.gain=pts(); FXNEW=true; persist(); render(false);
   var r=document.getElementById("wlResult"); if(r){ r.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"center"}); try{ r.focus({preventScroll:true}); }catch(e){} }
@@ -755,7 +759,7 @@ function evalItem(k){
   if(given(ei,i)===""){ var f0=document.getElementById("wl"+ei+"_"+i); if(f0) try{ f0.focus(); }catch(x){} return; }
   LV.done=LV.done||{}; LV.got=LV.got||{}; LV.done[k]=1; LV.last=k; LV.lastq=0;
   var ok=isRight(e,ei,i), P=prog1(), lv0=level(P.xp).i, up="";
-  if(ok){ LV.streak=(LV.streak|0)+1; if(!LV.got[k]){ var q=100+10*Math.min(LV.streak-1,10); LV.got[k]=q; LV.lastq=q; P.xp+=q; sv(PKEY,P); } } else LV.streak=0;
+  if(ok){ LV.streak=(LV.streak|0)+1; if(!LV.got[k]&&fresh(e,i,k)){ var q=100+10*Math.min(LV.streak-1,10); LV.got[k]=q; LV.lastq=q; P.xp+=q; sv(PKEY,P); } } else LV.streak=0;
   var lv1=level(P.xp); if(lv1.i>lv0){ up=lv1.name; LV.lvup=up; }
   persist();
   var sc=score(); if(sc.f>=sc.t){ finish(); return; }

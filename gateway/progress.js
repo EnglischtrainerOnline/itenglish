@@ -54,7 +54,8 @@ var APPS={
     {id:"bl",name:"Blog (Übungen zu den Beiträgen)",keys:[["blogProg1","max"]]},
     {id:"qg",name:"Quiz (selbst erstellt)",keys:[["qgProg1","max"],["qgSet1","set"]]},
     {id:"ms",name:"Meilensteine (abgeschlossene Quiz)",keys:[["gwDone1","max"]]},
-    {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]}
+    {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]},
+    {id:"dn",name:"Gelöste Fragen (jede gibt nur einmal Punkte)",keys:[["gwSolved1","union"]]}
   ]}
 };
 /* Seit 28.12.2026 gibt es einen Code für das ganze Gateway: Alle Teile liegen auf derselben Adresse und teilen sich den Speicher.
@@ -208,6 +209,7 @@ function readLegacyTT(c){
   }catch(e){ return {ok:false,why:"cut"}; }
 }
 function applyData(data){
+  if(window.GWDone) window.GWDone.reload();
   var n=0, rl=window.GWRang; if(rl) rl.off=true;   /* übernommene Stände sind keine neuen Ranglistenpunkte */
   TOOLS.forEach(function(t){ t.keys.forEach(function(K){
     if(!Object.prototype.hasOwnProperty.call(data,K[0])) return;
@@ -217,6 +219,7 @@ function applyData(data){
     if(writeKey(K,m)) n++;
   }); });
   if(rl) rl.off=false;
+  if(window.GWDone) window.GWDone.reload();   /* Verzeichnis der gelösten Fragen neu lesen */
   return n;
 }
 function whyText(r){

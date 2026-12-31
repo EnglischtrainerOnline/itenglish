@@ -1,6 +1,6 @@
 /* Fragen zu einer Lernziel-Karte. Adresse: lernziele/fragen/#lf1.1~0 = Stapel lf1.1, Karte 0.
    Seit 31.12.2026 als Quizspiel mit Punkten statt „Lösung zeigen“: das Spiel der Quiz-Seite (quiz/quiz.js, GWQuizGen.play), in Runden zu je N Fragen.
-   Punkte: wie im Quiz (10 je richtige Antwort plus Serienbonus), gespeichert in qgProg1; je Runde zählt das beste Ergebnis (qgProg1.b["z-<Stapel>~<Karte>-<Runde>"]).
+   Punkte: wie im Quiz (10 je richtige Antwort plus Serienbonus), gespeichert in qgProg1. Jede Frage gibt nur einmal Punkte und kommt danach nicht wieder (geloest.js); die Rundenknöpfe zeigen, wie viele Fragen gelöst sind.
    Themenkarten (Stapel .k .e .h): alle Fragen des Themas aus gateway/q-*.json. Andere Karten: lernziele/fragen/<bereich>.json, Grammatik: je Stapel, z. B. gr.t.json (gebaut von tools/build_fragen.py). */
 (function(){
 "use strict";
@@ -34,13 +34,14 @@ function show(){
       if(!Q)throw 1;
       B.innerHTML='<p class="goal" lang="en">'+(S?"<small>I know enough about</small>"+cd(t):cd(one))+'</p><p class="hint">'+esc((g.c||g.t)+" · "+d.t)+" · "+qs.length+" Fragen"+(R>1?" in "+R+" Runden":"")+'. Wähle eine Antwort und sammle Punkte: '+Q.PT+' je richtige Antwort, ab der '+Q.BFROM+'. richtigen in Folge '+Q.BONUS+' Punkte Serienbonus. Eigene Übungsfragen'+(g.c||m[1]==="pr"?', keine offiziellen IHK-Prüfungsfragen':'')+'.</p><p><a class="btn" href="'+back+'">Zurück zur Karte</a></p>'+(R>1?'<div class="qg-rounds" id="frR" role="group" aria-label="Runde wählen"></div>':'')+'<div id="frQ"></div><div class="task"><h2>Und jetzt du</h2>'+task+'</div><section><h2 class="sec">Wie sicher bist du?</h2><p>Geh zurück zur Karte und wähle „Noch nicht“, „Teilweise“ oder „'+(S?"Weiß ich":"Kann ich")+'“.</p><p><a class="btn key" href="'+back+'">Zur Karte und einschätzen</a></p></section>';
       var box=document.getElementById("frQ"),rd=document.getElementById("frR");
-      function chips(){if(!rd)return;var h="";for(var r=0;r<R;r++){var b=Q.best(key+r),to=Math.min(qs.length,r*N+N);h+='<button type="button" class="btn" data-r="'+r+'" aria-pressed="'+(r===cur)+'">Fragen '+(r*N+1)+"–"+to+(b?' <small>✓ '+b+" Punkte</small>":"")+"</button>";}rd.innerHTML=h;}
+      function chips(){if(!rd)return;var h="";for(var r=0;r<R;r++){var to=Math.min(qs.length,r*N+N),dn=Q.solvedN(list.slice(r*N,to));h+='<button type="button" class="btn" data-r="'+r+'" aria-pressed="'+(r===cur)+'">Fragen '+(r*N+1)+"–"+to+(dn?' <small>✓ '+(dn===to-r*N?"gelöst":dn+" von "+(to-r*N))+"</small>":"")+"</button>";}rd.innerHTML=h;}
       function set(r){var from=r*N,part=list.slice(from,from+N),left=qs.length-from-part.length;
-        return {title:plain,kick:(g.c||g.t)+" · "+d.t+(R>1?" · Fragen "+(from+1)+"–"+(from+part.length)+" von "+qs.length:""),en:!/^Ich /.test(t),qs:Q.make(part),id:key+r,fix:true,more:[],
+        return {title:plain,kick:(g.c||g.t)+" · "+d.t+(R>1?" · Fragen "+(from+1)+"–"+(from+part.length)+" von "+qs.length:""),en:!/^Ich /.test(t),qs:Q.make(part),all:part.length,left:part.length-Q.solvedN(part),id:key+r,fix:true,more:[],
           emb:{close:function(){location.href=back;},again:function(){return set(r);},done:chips,next:left>0?["Nächste "+Math.min(N,left)+" Fragen",function(){go(r+1,1);}]:null,back:["Zur Karte und einschätzen",back]}};}
       function go(r,f){cur=r;chips();Q.play(box,set(r));if(f){box.scrollIntoView({block:"start"});try{document.getElementById("qgTitle").focus({preventScroll:true});}catch(e){}}}
       if(rd)rd.onclick=function(e){var b=e.target.closest("[data-r]");if(b)go(+b.getAttribute("data-r"),1);};
-      go(0);
+      var r0=0;for(var rr=0;rr<R;rr++){if(Q.solvedN(list.slice(rr*N,rr*N+N))<list.slice(rr*N,rr*N+N).length){r0=rr;break;}}   /* mit der ersten Runde beginnen, in der noch Fragen offen sind */
+      go(r0);
       document.title=(S?t:one).replace(/`/g,"")+" | Fragen zum Lernziel";
     });
   }).catch(function(e){if(me===run)fail(e?"Die Fragen konnten nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.":"Zu dieser Karte gibt es noch keine Fragen.");});

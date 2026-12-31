@@ -34,6 +34,7 @@ function maskDef(it){ var d=defOf(it); if(!d) return ""; var rx=new RegExp(it.en
 /* baut eine Frage zu einem Begriff. kind: ende (Englisch -> Deutsch), deen (Deutsch -> Englisch), def (Erklärung -> Begriff) */
 function makeQ(it,forced){
   var kinds=S.mode==="mix"?(defOf(it)?["ende","deen","def"]:["ende","deen"]):[S.mode];
+  if(!forced&&!FREE&&DN()){ var ko=openKinds(it); if(ko.length) kinds=ko; }
   var kind=forced||pick(kinds); if(kind==="def"&&!defOf(it)) kind=pick(["ende","deen"]);
   var lang=kind==="ende"?"de":"en", ans=it[lang], seen={}, out=[]; seen[K(ans)]=1;
   var aS=stems(it.en), bS=stems(it.de), def=kind==="def"?K(defOf(it)[0]):"";
@@ -234,8 +235,26 @@ CSS+=CSS2;
 CSS+="#xVQuiz{margin-top:0;margin-bottom:22px}#xVQuiz .vq-term{font:600 clamp(22px,3.6vw,32px)/1.3 var(--mono)}#xVQuiz .vq-def{font-size:clamp(17px,2.5vw,22px);line-height:1.45}#xVQuiz .vq-sofa-q .vq-term{font-size:clamp(26px,4.2vw,40px)}#xVQuiz .vq-sofa-ex p{margin:6px 0 0}#xVQuiz .vq-sofa-ex .vq-k{display:inline-block;min-width:86px;font:600 11.5px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}#xVQuiz .vq-row select.vq-sel{max-width:100%}";
 
 /* ---------- Aufgaben ---------- */
-function makeTasks(n,from){
+/* ---------- Gelöste Fragen (geloest.js): jede Frage gibt nur einmal Punkte und kommt danach nicht wieder. Eine Frage = Begriff + Fragerichtung. ---------- */
+var FREE=false;
+function DN(){ return window.GWDone; }
+function modeKinds(it){ return S.mode==="mix"?(defOf(it)?["ende","deen","def"]:["ende","deen"]):(S.mode==="def"&&!defOf(it)?["ende","deen"]:[S.mode]); }
+function vid(it,kind){ return DN().id("vq "+kind+" "+it.en,it.de); }
+function openKinds(it){ var d=DN(), k=modeKinds(it); return d?k.filter(function(x){ return !d.has(vid(it,x)); }):k; }
+function isDone(it){ return !!DN()&&!openKinds(it).length; }
+function taskId(q){ return vid(q.item,q.kind); }
+function openOf(pool){ return DN()?pool.filter(function(it){ return !isDone(it); }):pool; }
+function selPool(){ return items.filter(function(it){ return inSel(it,S.cat); }); }
+function fresh(q){ var d=DN(); if(R.free) return false; return d?d.add(taskId(q)):true; }
+function doneNote(){ var d=DN(); if(!d) return ""; var t=0, o=0; selPool().forEach(function(it){ t+=modeKinds(it).length; o+=openKinds(it).length; }); return " <b>"+d.of(t-o,t)+"</b> (jeder Begriff zählt je Fragerichtung). "+d.T.rule; }
+function paintSolved(){
+  var T=DN().T; R=null; SC("idle",el.stage);
+  el.stage.innerHTML='<div class="vq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="menu">Anderes Thema wählen ↓</button><button type="button" class="vq-btn" data-act="free">'+T.free+'</button></div></div>';
+  var b=el.stage.querySelector(".vq-go"); try{ if(b) b.focus({preventScroll:true}); }catch(e){}
+}
+function makeTasks(n,from,all){
   var pool=from||items.filter(function(it){ return inSel(it,S.cat); });
+  if(!from&&!all&&!FREE) pool=openOf(pool);
   if(S.mode==="def"&&!from){ var dp=pool.filter(defOf); if(dp.length) pool=dp; }   /* Erklärung -> Begriff: nur Begriffe mit Erklärung, falls vorhanden */
   var keyed=pool.map(function(it){ var r=P.i[it.id]; var k=r?(r[0]-(r[1]-r[0])*0.8):0; return {it:it,k:k+Math.random()*2}; })
     .sort(function(a,b){ return a.k-b.k; });
@@ -317,6 +336,7 @@ function paintSettings(){
   syncSel();
   root.querySelectorAll(".vq-seg").forEach(function(sg){ var k=sg.getAttribute("data-seg"); sg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed",String(S[k])===b.getAttribute("data-v")?"true":"false"); }); });
   el.info.innerHTML="<b>"+selN(S.cat)+" Begriffe</b> in dieser Auswahl"+(S.cat==="all"?"":" ("+esc(catLabel(S.cat))+")")+". Begriffe, die du noch nicht kannst, kommen häufiger dran.";
+  el.info.innerHTML+='<span class="gw-dn">'+doneNote()+'</span>';
 }
 /* Spielwelt über der Frage: gamescenes.js */
 function SC(e,d){ if(window.GWScene) window.GWScene.on("vq",e,d); }
@@ -334,12 +354,14 @@ function paintStart(){
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Begriffe im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="vq-link" data-act="menu">Thema ändern ↓</button></p>'
   +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="start">Runde starten</button><button type="button" class="vq-btn" data-act="sofa" title="Die Begriffe laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="vq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="vq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
-function startRound(tasks){
+function startRound(tasks,free){
   sofaStop();
+  FREE=!!free&&!tasks;
   var t=tasks||makeTasks(S.count);
+  if(!t.length&&!tasks&&!FREE&&DN()&&makeTasks(1,null,true).length){ paintSolved(); return; }
   if(window.GWInfo&&t[0]&&t[0].item) window.GWInfo.warm(t[0].item.cat);
   if(!t.length){ el.stage.innerHTML='<div class="vq-start"><p>Für diese Auswahl gibt es noch keine Fragen. Wähle bitte ein anderes Lernfeld oder Thema.</p></div>'; return; }
-  R={tasks:t,i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,fifty:false,state:"ask",done:false,t0:0,picked:null};
+  R={free:FREE,tasks:t,i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,fifty:false,state:"ask",done:false,t0:0,picked:null};
   SC("start",t.length); paintTask();
 }
 function statHtml(){
@@ -392,14 +414,14 @@ function resolve(i){
   if(ok){
     var f=1-(R.fifty?.3:0);
     if(!R.hints) speed=Math.max(0,Math.round(40*(1-secs/15)));
-    pts=Math.round((100*f+speed)*mult); R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
+    pts=Math.round((100*f+speed)*mult); if(!fresh(q)) pts=0; R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
   } else { R.streak=0; R.miss.push(it); }
   count(it,!!ok);
   var box=el.stage.querySelector("#vqQ"); box.classList.add(ok?"vq-good":"vq-miss"); box.classList.add(ok?"vq-win":"vq-shake");
   box.querySelectorAll(".vq-opt").forEach(function(b,k){ b.disabled=true; var o=q.opts[k]; if(o.ok) b.classList.add("vq-ok"); else if(k===i) b.classList.add("vq-bad"); else b.classList.add("vq-dim"); });
   var hb=box.querySelector("#vqHints"); if(hb) hb.remove();
   var last=R.i+1>=R.tasks.length, ans=q.opts.filter(function(o){ return o.ok; })[0];
-  var fb='<div class="vq-fb'+(ok?"":" vq-bad")+'"><h3>'+(ok?(R.streak>=5?"Starke Serie!":"Richtig!"):timeout?"Zeit abgelaufen":"Nicht ganz")+(ok?' <small>+'+pts+' Punkte'+(mult>1?' · ×'+mult.toFixed(1):'')+(speed?' · Tempo-Bonus '+speed:'')+'</small>':'')+'</h3>'
+  var fb='<div class="vq-fb'+(ok?"":" vq-bad")+'"><h3>'+(ok?(R.streak>=5?"Starke Serie!":"Richtig!"):timeout?"Zeit abgelaufen":"Nicht ganz")+(ok&&!pts?' <small>'+(R.free?'Wiederholung ohne Punkte':'schon gelöst · keine neuen Punkte')+'</small>':ok?' <small>+'+pts+' Punkte'+(mult>1?' · ×'+mult.toFixed(1):'')+(speed?' · Tempo-Bonus '+speed:'')+'</small>':'')+'</h3>'
   +(window.GWInfo?'':infoHtml(it,true))
   +'<p class="vq-next"><button type="button" class="vq-btn vq-go" data-act="next" id="vqNext">'+(last?"Ergebnis ansehen":"Nächste Frage")+'</button> <button type="button" class="vq-link" data-act="flag">Diese Frage ist unklar oder falsch</button></p></div>'
   +(window.GWInfo?'<div id="vqInfo"></div>':'');
@@ -410,7 +432,7 @@ function resolve(i){
   var nb=el.stage.querySelector("#vqNext"); try{ if(nb) nb.focus({preventScroll:true}); }catch(e){}
 }
 function floatPts(pts,mult){
-  if(reduced()) return; var q=el.stage.querySelector("#vqQ"); if(!q) return; var f=document.createElement("div"); f.className="vq-float"; f.innerHTML="+"+pts+(mult>1?"<small>×"+mult.toFixed(1)+"</small>":""); q.style.position="relative"; q.appendChild(f); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },1200);
+  if(!pts||reduced()) return; var q=el.stage.querySelector("#vqQ"); if(!q) return; var f=document.createElement("div"); f.className="vq-float"; f.innerHTML="+"+pts+(mult>1?"<small>×"+mult.toFixed(1)+"</small>":""); q.style.position="relative"; q.appendChild(f); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },1200);
 }
 function refreshStats(solved){
   var s=el.stage.querySelector(".vq-stats"); if(!s) return; var tmp=document.createElement("div"); tmp.innerHTML=statHtml(); s.innerHTML=tmp.firstChild.innerHTML;
@@ -455,6 +477,7 @@ function stars(rec){
 }
 function catRec(c){ var r={ok:0,n:0}; topics.forEach(function(t){ if(t.c===c&&P.c[t.t]){ r.ok+=P.c[t.t].ok; r.n+=P.c[t.t].n; } }); return r; }
 function paintProgress(){
+  if(el.info&&DN()){ var dn=el.info.querySelector(".gw-dn"); if(dn) dn.innerHTML=doneNote(); }
   el.progBox.innerHTML=xpHtml()+'<p class="vq-psub">Gespielte Runden: <b>'+P.rounds+'</b> · Rekord: <b>'+nf(P.best)+'</b> Punkte.</p>';
   function card(val,label,r,total){
     var s=stars(r), pct=r&&r.n?Math.round(r.ok/r.n*100):0;
@@ -479,7 +502,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="start") startRound(); else if(a==="due") startDue();
+  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="due") startDue();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length) startRound(shuffle(m.map(function(x){ return makeQ(x); }).filter(Boolean))); }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
   else if(a==="hintFifty") hintFifty();
@@ -528,7 +551,7 @@ function sofaAdvance(){
       var pre=S.cat.slice(0,2), list=pre==="c:"?cats.slice():topics.map(function(t){ return t.t; }).filter(function(t){ return topN[t]>0; });
       var ix=list.indexOf(S.cat.slice(2)); if(list.length){ S.cat=pre+list[(ix+1)%list.length]; save(SET_KEY,S); paintSettings(); paintProgress(); }
     }
-    SF.fresh=false; SF.tasks=makeTasks(Math.max(1,selN(S.cat))); SF.i=0;
+    SF.fresh=false; SF.tasks=makeTasks(Math.max(1,selN(S.cat)),null,true); SF.i=0;
   }
   SF.phase="q"; SF.t=Date.now(); SF.left=SF_Q*1000; sofaPaint();
 }

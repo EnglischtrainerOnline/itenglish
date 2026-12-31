@@ -193,8 +193,19 @@ function say(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtteran
 var canSay=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
 
 /* ---------- Runde ---------- */
-function start(list){
+/* Gelöste Sätze (geloest.js): jeder Satz gibt nur einmal Punkte und kommt danach nicht wieder (außer bei „Ohne Punkte wiederholen“) */
+function DN(){ return window.GWDone; }
+function sid(it){ return DN().id("sc",solText(it)); }
+function seedDone(){ var d=DN(); if(!d||P.dn) return; ALL.forEach(function(it){ if(P.q[it.id]) d.add(sid(it)); }); P.dn=1; save("scProg1",P); }
+function allSolved(){ G={list:[],i:0,pts:0,streak:0,res:[],dev:[0],end:true,solved:true}; draw(); }
+function drawSolved(){
+  var T=DN().T;
+  app.innerHTML='<div class="snc-end"><h3>'+T.all+'</h3><p>'+T.allText+'</p><div class="snc-act"><button type="button" class="snc-b snc-go" data-a="free">'+T.free+'</button></div></div>'+barHtml();
+  cards();
+}
+function start(list,free){
   clearT(); var p=list||pool(S.th); if(!p.length){ S.th="all"; p=ALL; }
+  if(!list&&!free&&DN()){ seedDone(); var op=p.filter(function(x){ return !DN().has(sid(x)); }); if(!op.length){ allSolved(); return; } p=op; }
   if(!list){ var neu=shuf(p.filter(function(x){ return !P.q[x.id]; })), alt=shuf(p.filter(function(x){ return P.q[x.id]; })); p=neu.concat(alt).slice(0,S.n); }
   G={list:p,i:0,pts:0,streak:0,res:[],dev:shuf(DEV.map(function(_,i){ return i; })),end:false};
   setup(); draw();
@@ -280,8 +291,9 @@ function check(){
   var w=words(), b=prefix(w);
   if(b.n===w.length){
     var p=worth(), first=!L.tries&&!L.hints; G.streak=first?G.streak+1:0; p=Math.round(p*(1+Math.min(10,Math.max(0,G.streak-1))*.1));
+    if(DN()&&!DN().add(sid(L.it))) p=0;
     G.pts+=p; P.xp+=p; P.bs=Math.max(P.bs,G.streak); if(first&&L.it.rule!=="own") P.q[L.it.id]=1; save("scProg1",P);
-    G.res[G.i]={ok:true,first:first}; L.done=true; L.order=L.it.ord[b.k]; L.msg={ok:true,t:first?["Strom fließt! Beim ersten Versuch.","Perfekt verkabelt!","Volltreffer, alles leuchtet!"][G.i%3]+" +"+p:"Es läuft! +"+p};
+    G.res[G.i]={ok:true,first:first}; L.done=true; L.order=L.it.ord[b.k]; L.msg={ok:true,t:first?["Strom fließt! Beim ersten Versuch.","Perfekt verkabelt!","Volltreffer, alles leuchtet!"][G.i%3]+(p?" +"+p:" (schon gelöst, keine neuen Punkte)"):"Es läuft!"+(p?" +"+p:" (schon gelöst, keine neuen Punkte)")};
     light(w.length,function(){ draw(); beep(SFX.ok); confetti(); tell("Richtig. "+solText(L.it,L.order)); toFb(); });
   }else{
     L.tries++; G.streak=0;
@@ -307,6 +319,7 @@ function hint(){
 function show(){ var L=live, used={}; L.line=L.acc[0].map(function(w){ for(var i=0;i<L.tiles.length;i++) if(!used[i]&&L.tiles[i].t===w){ used[i]=1; return i; } }); L.tray=[]; L.done=true; L.shown=true; L.order=L.it.ord[0]; G.streak=0; G.res[G.i]={ok:false}; L.msg={ok:true,t:"So gehört der Satz zusammen"}; L.lit=L.line.length; draw(); toFb(); }
 function next(){ clearT(); try{ if(canSay) speechSynthesis.cancel(); }catch(e){} if(G.i>=G.list.length-1){ G.end=true; draw(); beep(SFX.end); } else { G.i++; setup(); draw(); } if(full) root.scrollTop=0; else { var t=root.getBoundingClientRect().top; if(t<0) window.scrollBy(0,t-(innerWidth<760?150:76)); } }
 function drawEnd(){
+  if(G.solved) return drawSolved();
   var ok=G.res.filter(function(x){ return x.ok; }).length, n=G.list.length, miss=G.list.filter(function(_,i){ return !G.res[i].first; }), q=ok/n;
   app.innerHTML='<div class="snc-end"><div class="snc-party" aria-hidden="true">'+G.list.map(function(_,i){ return dev(dv(i),G.res[i].ok?"on":""); }).join("")+'</div><h3>'+ok+' von '+n+' Geräten laufen</h3><p>'+(q===1&&!miss.length?"Fehlerfreie Schicht! Der Serverraum tanzt.":q===1?"Alle Geräte sind wach. Schaffst du es beim nächsten Mal ohne Hilfe?":q>=.7?"Starke Schicht. Die meisten Geräte sind wach.":"Einige Geräte schlafen noch. Weck sie in der nächsten Runde.")+' <b>'+G.pts+' Punkte</b> in dieser Runde, '+P.xp+' insgesamt: '+esc(level())+'.</p>'
   +(miss.length?'<ul class="snc-miss">'+miss.map(function(it){ return '<li><span lang="en">'+esc(solText(it))+'</span><small>'+esc(it.de)+'</small></li>'; }).join("")+'</ul>':"")
@@ -355,7 +368,7 @@ document.addEventListener("click",function(e){
   if(a==="check") check(); else if(a==="hint") hint(); else if(a==="show") show(); else if(a==="next") next();
   else if(a==="clear"){ live.line.slice().forEach(back); move("Alle Teile zurückgelegt"); }
   else if(a==="say") say(solText(live.it,live.order)); else if(a==="full") setFull(!full);
-  else if(a==="new") start(); else if(a==="again") start(G.list.filter(function(_,i){ return !G.res[i].first; }));
+  else if(a==="free") start(null,true); else if(a==="new") start(); else if(a==="again") start(G.list.filter(function(_,i){ return !G.res[i].first; }));
   else if(a==="snd"){ S.snd=!S.snd; save("scSet1",S); var b=app.querySelector('[data-a="snd"]'); b.innerHTML=IC.snd+(S.snd?"Ton an":"Ton aus"); b.setAttribute("aria-pressed",S.snd); beep(SFX.ok); }
   else if(a==="sofa") sofaStart(); else if(a==="own") saveOwn();
   else if(a.indexOf("r:")===0){ S.th=a.slice(2); save("scSet1",S); start(); window.scrollTo({top:root.getBoundingClientRect().top+pageYOffset-76,behavior:still?"auto":"smooth"}); }

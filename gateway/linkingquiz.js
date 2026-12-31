@@ -236,8 +236,24 @@ function setFull(on){
 /* ---------- Aufgaben ---------- */
 function lvOk(it){ if(S.lvl==="all") return true; var l=it.x[3]; if(S.lvl==="A") return l.charAt(0)==="A"; return l!=="B2"; }
 function catItems(c){ return items.filter(function(it){ return (c==="all"||it.lf===c)&&(S.cat==="all"||it.g===S.cat)&&lvOk(it); }); }
-function makeTasks(n,from){
+/* ---------- Gelöste Fragen (geloest.js): jede Frage gibt nur einmal Punkte und kommt danach nicht wieder ---------- */
+var FREE=false;
+function DN(){ return window.GWDone; }
+function qid(it){ var d=DN(); return d.id(it.x[2],it.x[0]); }
+function isDone(it){ return !!DN()&&DN().has(qid(it)); }
+function taskId(q){ return qid(q.item); }
+function openOf(pool){ return DN()?pool.filter(function(it){ return !isDone(it); }):pool; }
+function selPool(){ return catItems(S.lf); }
+function fresh(q){ var d=DN(); if(R.free) return false; return d?d.add(taskId(q)):true; }
+function doneNote(){ var d=DN(); if(!d) return ""; var p=selPool(); return " <b>"+d.of(p.length-openOf(p).length,p.length,"Sätze")+".</b> "+d.T.rule; }
+function paintSolved(){
+  var T=DN().T; R=null; SC("idle",el.stage);
+  el.stage.innerHTML='<div class="lq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="lq-btn lq-go" data-act="menu">Anderes Thema wählen ↓</button><button type="button" class="lq-btn" data-act="free">'+T.free+'</button></div></div>';
+  var b=el.stage.querySelector(".lq-go"); try{ if(b) b.focus({preventScroll:true}); }catch(e){}
+}
+function makeTasks(n,from,all){
   var pool=from||catItems(S.lf);
+  if(!from&&!all&&!FREE) pool=openOf(pool);
   var keyed=pool.map(function(it){ var r=P.i[it.x[0]]; var k=r?(r[0]-(r[1]-r[0])*0.8):0; return {it:it,k:k+Math.random()*2}; })
     .sort(function(a,b){ return a.k-b.k; }).slice(0,n);
   var out=[]; shuffle(keyed).forEach(function(o){ var q=makeQ(o.it,items); if(q) out.push(q); });
@@ -324,6 +340,7 @@ function paintSettings(){
   root.querySelectorAll(".lq-seg").forEach(function(sg){ var k=sg.getAttribute("data-seg"); sg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed",String(S[k])===b.getAttribute("data-v")?"true":"false"); }); });
   var n=catItems(S.lf).length;
   el.info.innerHTML="<b>"+n+" Sätze</b> in dieser Auswahl"+(S.lf==="all"?"":" ("+esc(lfName(S.lf))+")")+(S.cat==="all"?"":", Funktion: "+esc(S.cat))+". Du siehst einen Satz mit Lücke und wählst aus vier Antworten das Verbindungswort, das grammatisch und inhaltlich passt. Aufgaben, die du noch nicht kannst, kommen häufiger dran.";
+  el.info.innerHTML+='<span class="gw-dn">'+doneNote()+'</span>';
 }
 /* Spielwelt über der Frage: gamescenes.js */
 function SC(e,d){ if(window.GWScene) window.GWScene.on("lq",e,d); }
@@ -341,11 +358,13 @@ function paintStart(){
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.lf))+'</b> · '+n+' Sätze · '+cnt+' Fragen'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="lq-link" data-act="menu">Lernfeld oder Niveau ändern ↓</button></p>'
   +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="lq-btn lq-go" data-act="start">Runde starten</button><button type="button" class="lq-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="lq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="lq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
-function startRound(tasks){
+function startRound(tasks,free){
   if(SOFA) SOFA.stop();
+  FREE=!!free&&!tasks;
   var t=tasks||makeTasks(S.count);
+  if(!t.length&&!tasks&&!FREE&&DN()&&makeTasks(1,null,true).length){ paintSolved(); return; }
   if(!t.length){ el.stage.innerHTML='<div class="lq-start"><p>Für diese Auswahl gibt es noch keine Fragen. Wähle bitte ein anderes Lernfeld, eine andere Funktion oder ein anderes Niveau.</p></div>'; return; }
-  R={tasks:t,i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,tr:false,fifty:false,state:"ask",done:false,t0:0,picked:null};
+  R={free:FREE,tasks:t,i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,tr:false,fifty:false,state:"ask",done:false,t0:0,picked:null};
   SC("start",t.length); paintTask();
 }
 function statHtml(){
@@ -399,7 +418,7 @@ function resolve(i){
   if(ok){
     var base=S.help==="none"?125:100, f=1-(R.tr?.2:0)-(R.fifty?.3:0);
     if(!R.hints) speed=Math.max(0,Math.round(40*(1-secs/12)));
-    pts=Math.round((base*f+speed)*mult); R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
+    pts=Math.round((base*f+speed)*mult); if(!fresh(q)) pts=0; R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
   } else { R.streak=0; R.miss.push(q.item); }
   count(q.item,!!ok);
   var box=el.stage.querySelector("#lqQ"); box.classList.add(ok?"lq-good":"lq-miss"); box.classList.add(ok?"lq-win":"lq-shake");
@@ -409,7 +428,7 @@ function resolve(i){
   var hb=box.querySelector("#lqHints"); if(hb) hb.remove();
   var an=q.item.an, last=R.i+1>=R.tasks.length, ans=q.opts.filter(function(o){ return o.ok; })[0];
   var picked=(!ok&&i>=0)?q.opts[i]:null;
-  var fb='<div class="lq-fb'+(ok?"":" lq-bad")+'"><h3>'+(ok?(R.streak>=5?"Starke Serie!":"Richtig!"):timeout?"Zeit abgelaufen":"Nicht ganz")+(ok?' <small>+'+pts+' Punkte'+(mult>1?' · ×'+mult.toFixed(1):'')+(speed?' · Tempo-Bonus '+speed:'')+'</small>':'')+'</h3>'
+  var fb='<div class="lq-fb'+(ok?"":" lq-bad")+'"><h3>'+(ok?(R.streak>=5?"Starke Serie!":"Richtig!"):timeout?"Zeit abgelaufen":"Nicht ganz")+(ok&&!pts?' <small>'+(R.free?'Wiederholung ohne Punkte':'schon gelöst · keine neuen Punkte')+'</small>':ok?' <small>+'+pts+' Punkte'+(mult>1?' · ×'+mult.toFixed(1):'')+(speed?' · Tempo-Bonus '+speed:'')+'</small>':'')+'</h3>'
   +'<p><span class="lq-k">Verbindungswort</span><b class="lq-m lq-y">'+esc(x[0])+'</b> = '+esc(x[1])+'</p>'
   +'<p><span class="lq-k">In diesem Satz</span><span class="lq-m">'+esc(ans.label)+'</span></p>';
   if(picked) fb+='<p><span class="lq-k">Dein Tipp</span><span class="lq-m lq-x">'+esc(picked.label)+'</span> = '+esc(picked.x[1])+'</p>';
@@ -420,7 +439,7 @@ function resolve(i){
   var nb=el.stage.querySelector("#lqNext"); try{ if(nb) nb.focus({preventScroll:true}); }catch(e){}
 }
 function floatPts(pts,mult){
-  if(reduced()) return; var q=el.stage.querySelector("#lqQ"); if(!q) return; var f=document.createElement("div"); f.className="lq-float"; f.innerHTML="+"+pts+(mult>1?"<small>×"+mult.toFixed(1)+"</small>":""); q.style.position="relative"; q.appendChild(f); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },1200);
+  if(!pts||reduced()) return; var q=el.stage.querySelector("#lqQ"); if(!q) return; var f=document.createElement("div"); f.className="lq-float"; f.innerHTML="+"+pts+(mult>1?"<small>×"+mult.toFixed(1)+"</small>":""); q.style.position="relative"; q.appendChild(f); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },1200);
 }
 function refreshStats(solved){
   var s=el.stage.querySelector(".lq-stats"); if(!s) return; var tmp=document.createElement("div"); tmp.innerHTML=statHtml(); s.innerHTML=tmp.firstChild.innerHTML;
@@ -464,6 +483,7 @@ function stars(rec){
   return rec.n>=20&&a>=.9?3:rec.n>=10&&a>=.8?2:rec.n>=5&&a>=.6?1:0;
 }
 function paintProgress(){
+  if(el.info&&DN()){ var dn=el.info.querySelector(".gw-dn"); if(dn) dn.innerHTML=doneNote(); }
   el.progBox.innerHTML=xpHtml()+'<p class="lq-psub">Gespielte Runden: <b>'+P.rounds+'</b> · Rekord: <b>'+nf(P.best)+'</b> Punkte.</p>';
   function card(c,label){
     var r=P.c[c], s=stars(r), pct=r&&r.n?Math.round(r.ok/r.n*100):0;
@@ -481,7 +501,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="start") startRound(); else if(a==="due") startDue();
+  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="due") startDue();
   else if(a==="sofa") sofaGo();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length){ var t=[]; m.forEach(function(it){ var q=makeQ(it,items); if(q) t.push(q); }); startRound(shuffle(t)); } }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
@@ -522,7 +542,7 @@ function sofaNext(){
   if(!SQ.length){
     /* Set zu Ende: weiter zum nächsten Lernfeld in der Liste (nach dem letzten wieder zum ersten) */
     if(!SFRESH&&S.lf!=="all"){ var i=lfs.indexOf(S.lf); S.lf=lfs[(i+1)%lfs.length]; save(SET_KEY,S); paintSettings(); paintProgress(); }
-    SFRESH=false; SQ=makeTasks(catItems(S.lf).length);
+    SFRESH=false; SQ=makeTasks(catItems(S.lf).length,null,true);
   }
   var q=SQ.shift(); if(!q) return null;
   var x=q.item.x, de=x[4]?'<small>🇩🇪 <b>'+esc(x[4])+'</b></small>':'';

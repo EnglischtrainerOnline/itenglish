@@ -183,9 +183,27 @@ CSS2+="#xSQuiz .sq-sofa-q .sq-qt{font-size:clamp(20px,3.2vw,30px)}#xSQuiz .sq-so
 CSS+=CSS2;
 CSS+="#xSQuiz{margin-top:0;margin-bottom:8px}#xSQuiz .sq-opts,#xSQuiz .sq-demo .sq-opts{grid-template-columns:1fr;margin-top:0}#xSQuiz .sq-opt{font-size:clamp(16px,2.2vw,19px)}#xSQuiz .sq-sofa-q .sq-opt{font-size:clamp(17px,2.4vw,23px)}#xSQuiz .sq-arena.sq-full .sq-opt{font-size:clamp(18px,2.4vw,24px)}#xSQuiz .sq-demo .sq-opt{font-size:15px;min-height:40px}";
 
+/* ---------- Gelöste Fragen (geloest.js): jede Frage gibt nur einmal Punkte und kommt danach nicht wieder ---------- */
+var FREE=false;
+function DN(){ return window.GWDone; }
+function qid(it){ var d=DN(); return d.id("Which sentence is correct?",it.opts[0]); }
+function isDone(it){ return !!DN()&&DN().has(qid(it)); }
+function taskId(q){ return qid(q.item); }
+function openOf(pool){ return DN()?pool.filter(function(it){ return !isDone(it); }):pool; }
+function selPool(){ return items.filter(function(it){ return inSel(it,S.cat); }); }
+function fresh(q){ var d=DN(); if(R.free) return false; return d?d.add(taskId(q)):true; }
+function doneNote(){ var d=DN(); if(!d) return ""; var p=selPool(); return " <b>"+d.of(p.length-openOf(p).length,p.length,"Aufgaben")+".</b> "+d.T.rule; }
+function paintSolved(){
+  var T=DN().T; R=null; SC("idle",el.stage);
+  el.stage.innerHTML='<div class="sq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="menu">Anderes Thema wählen ↓</button><button type="button" class="sq-btn" data-act="free">'+T.free+'</button></div></div>';
+  var b=el.stage.querySelector(".sq-go"); try{ if(b) b.focus({preventScroll:true}); }catch(e){}
+}
+/* einmalig: was in diesem Quiz schon früher richtig beantwortet wurde, gilt als gelöst */
+function seedDone(){ var d=DN(); if(!d||P.dn) return; items.forEach(function(it){ var r=P.i[it.id]; if(r&&r[0]>0) d.add(qid(it)); }); P.dn=1; saveProg(); }
 /* ---------- Aufgaben ---------- */
-function makeTasks(n,from){
+function makeTasks(n,from,all){
   var pool=from||items.filter(function(it){ return inSel(it,S.cat); });
+  if(!from&&!all&&!FREE) pool=openOf(pool);
   var keyed=pool.map(function(it){ var r=P.i[it.id]; var k=r?(r[0]-(r[1]-r[0])*0.8):0; return {it:it,k:k+Math.random()*2}; })
     .sort(function(a,b){ return a.k-b.k; }).slice(0,n);
   return shuffle(keyed).map(function(o){ return makeQ(o.it); });
@@ -199,6 +217,7 @@ function selOpts(){
 
 /* ---------- Oberfläche ---------- */
 function build(){
+  seedDone();
   if(!document.getElementById("sqCss")){ var st=document.createElement("style"); st.id="sqCss"; st.textContent=CSS; document.head.appendChild(st); }
   var co=selOpts();
   function seg(key,opts){ return '<div class="sq-seg" data-seg="'+key+'">'+opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("")+'</div>'; }
@@ -254,6 +273,7 @@ function paintSettings(){
   el.cat.value=S.cat; el.catFs.value=S.cat;
   root.querySelectorAll(".sq-seg").forEach(function(sg){ var k=sg.getAttribute("data-seg"); sg.querySelectorAll("button").forEach(function(b){ b.setAttribute("aria-pressed",String(S[k])===b.getAttribute("data-v")?"true":"false"); }); });
   el.info.innerHTML="<b>"+selN(S.cat)+" Aufgaben</b> in dieser Auswahl"+(S.cat==="all"?"":" ("+esc(catLabel(S.cat))+")")+". Du siehst vier Sätze, nur einer ist richtig formuliert. Danach bekommst du eine kurze Erklärung auf Deutsch. Aufgaben, die du noch nicht kannst, kommen häufiger dran.";
+  el.info.innerHTML+='<span class="gw-dn">'+doneNote()+'</span>';
 }
 /* Spielwelt über der Frage: gamescenes.js */
 function SC(e,d){ if(window.GWScene) window.GWScene.on("sq",e,d); }
@@ -271,11 +291,13 @@ function paintStart(){
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Sätze im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="sq-link" data-act="menu">Thema ändern ↓</button></p>'
   +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button><button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
-function startRound(tasks){
+function startRound(tasks,free){
   sofaStop();
+  FREE=!!free&&!tasks;
   var t=tasks||makeTasks(S.count);
+  if(!t.length&&!tasks&&!FREE&&DN()&&makeTasks(1,null,true).length){ paintSolved(); return; }
   if(!t.length){ el.stage.innerHTML='<div class="sq-start"><p>Für diese Auswahl gibt es noch keine Fragen. Wähle bitte ein anderes Thema.</p></div>'; return; }
-  R={tasks:t,i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,fifty:false,state:"ask",done:false,t0:0,picked:null};
+  R={free:FREE,tasks:t,i:0,score:0,streak:0,best:0,ok:0,miss:[],hints:0,fifty:false,state:"ask",done:false,t0:0,picked:null};
   SC("start",t.length); paintTask();
 }
 function statHtml(){
@@ -328,14 +350,14 @@ function resolve(i){
   if(ok){
     var f=1-(R.fifty?.3:0);
     if(!R.hints) speed=Math.max(0,Math.round(40*(1-secs/15)));
-    pts=Math.round((100*f+speed)*mult); R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
+    pts=Math.round((100*f+speed)*mult); if(!fresh(q)) pts=0; R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
   } else { R.streak=0; R.miss.push(it); }
   count(it,!!ok);
   var box=el.stage.querySelector("#sqQ"); box.classList.add(ok?"sq-good":"sq-miss"); box.classList.add(ok?"sq-win":"sq-shake");
   box.querySelectorAll(".sq-opt").forEach(function(b,k){ b.disabled=true; var o=q.opts[k]; if(o.ok) b.classList.add("sq-ok"); else if(k===i) b.classList.add("sq-bad"); else b.classList.add("sq-dim"); });
   var hb=box.querySelector("#sqHints"); if(hb) hb.remove();
   var last=R.i+1>=R.tasks.length, ans=q.opts.filter(function(o){ return o.ok; })[0];
-  var fb='<div class="sq-fb'+(ok?"":" sq-bad")+'"><h3>'+(ok?(R.streak>=5?"Starke Serie!":"Richtig!"):timeout?"Zeit abgelaufen":"Nicht ganz")+(ok?' <small>+'+pts+' Punkte'+(mult>1?' · ×'+mult.toFixed(1):'')+(speed?' · Tempo-Bonus '+speed:'')+'</small>':'')+'</h3>'
+  var fb='<div class="sq-fb'+(ok?"":" sq-bad")+'"><h3>'+(ok?(R.streak>=5?"Starke Serie!":"Richtig!"):timeout?"Zeit abgelaufen":"Nicht ganz")+(ok&&!pts?' <small>'+(R.free?'Wiederholung ohne Punkte':'schon gelöst · keine neuen Punkte')+'</small>':ok?' <small>+'+pts+' Punkte'+(mult>1?' · ×'+mult.toFixed(1):'')+(speed?' · Tempo-Bonus '+speed:'')+'</small>':'')+'</h3>'
   +'<p><span class="sq-k">Richtiger Satz</span><b class="sq-y">'+esc(ans.label)+'</b></p>'
   +(it.ex?'<p class="sq-ex"><span class="sq-k">Erklärung</span>'+esc(it.ex)+'</p>':'')
   +'<p class="sq-next"><button type="button" class="sq-btn sq-go" data-act="next" id="sqNext">'+(last?"Ergebnis ansehen":"Nächste Frage")+'</button> <button type="button" class="sq-link" data-act="flag">Diese Frage ist unklar oder falsch</button></p></div>';
@@ -345,7 +367,7 @@ function resolve(i){
   var nb=el.stage.querySelector("#sqNext"); try{ if(nb) nb.focus({preventScroll:true}); }catch(e){}
 }
 function floatPts(pts,mult){
-  if(reduced()) return; var q=el.stage.querySelector("#sqQ"); if(!q) return; var f=document.createElement("div"); f.className="sq-float"; f.innerHTML="+"+pts+(mult>1?"<small>×"+mult.toFixed(1)+"</small>":""); q.style.position="relative"; q.appendChild(f); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },1200);
+  if(!pts||reduced()) return; var q=el.stage.querySelector("#sqQ"); if(!q) return; var f=document.createElement("div"); f.className="sq-float"; f.innerHTML="+"+pts+(mult>1?"<small>×"+mult.toFixed(1)+"</small>":""); q.style.position="relative"; q.appendChild(f); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },1200);
 }
 function refreshStats(solved){
   var s=el.stage.querySelector(".sq-stats"); if(!s) return; var tmp=document.createElement("div"); tmp.innerHTML=statHtml(); s.innerHTML=tmp.firstChild.innerHTML;
@@ -390,6 +412,7 @@ function stars(rec){
 }
 function catRec(c){ var r={ok:0,n:0}; topics.forEach(function(t){ if(t.c===c&&P.c[t.t]){ r.ok+=P.c[t.t].ok; r.n+=P.c[t.t].n; } }); return r; }
 function paintProgress(){
+  if(el.info&&DN()){ var dn=el.info.querySelector(".gw-dn"); if(dn) dn.innerHTML=doneNote(); }
   el.progBox.innerHTML=xpHtml()+'<p class="sq-psub">Gespielte Runden: <b>'+P.rounds+'</b> · Rekord: <b>'+nf(P.best)+'</b> Punkte.</p>';
   function card(val,label,r,total){
     var s=stars(r), pct=r&&r.n?Math.round(r.ok/r.n*100):0;
@@ -412,7 +435,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="start") startRound(); else if(a==="due") startDue();
+  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="due") startDue();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length) startRound(shuffle(m.map(makeQ))); }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
   else if(a==="hintFifty") hintFifty();
@@ -461,7 +484,7 @@ function sofaAdvance(){
       var pre=S.cat.slice(0,2), list=pre==="c:"?cats.slice():topics.map(function(t){ return t.t; }).filter(function(t,i,a){ return topN[t]>0&&a.indexOf(t)===i; }).sort(function(a,b){ return a.localeCompare(b); });
       var ix=list.indexOf(S.cat.slice(2)); if(list.length){ S.cat=pre+list[(ix+1)%list.length]; save(SET_KEY,S); paintSettings(); paintProgress(); }
     }
-    SF.fresh=false; SF.tasks=makeTasks(Math.max(1,selN(S.cat))); SF.i=0;
+    SF.fresh=false; SF.tasks=makeTasks(Math.max(1,selN(S.cat)),null,true); SF.i=0;
   }
   SF.phase="q"; SF.t=Date.now(); SF.left=SF_Q*1000; sofaPaint();
 }
@@ -510,7 +533,7 @@ function init(){
     S.sound=!!S.sound;
     var p=load(PROG_KEY);
     if(p&&typeof p==="object"&&p.v===1){
-      P.xp=+p.xp||0; P.best=+p.best||0; P.rounds=+p.rounds||0;
+      P.xp=+p.xp||0; P.best=+p.best||0; P.rounds=+p.rounds||0; P.dn=p.dn?1:0;
       if(p.c&&typeof p.c==="object") Object.keys(p.c).forEach(function(k){ if(topN[k]!=null&&p.c[k]) P.c[k]={ok:+p.c[k].ok||0,n:+p.c[k].n||0}; });
       if(p.i&&typeof p.i==="object") Object.keys(p.i).forEach(function(k){ var a=p.i[k]; if(Array.isArray(a)) P.i[k]=[+a[0]||0,+a[1]||0]; });
       if(Array.isArray(p.fl)) P.fl=p.fl.filter(function(v){ return typeof v==="string"; }).slice(0,200);

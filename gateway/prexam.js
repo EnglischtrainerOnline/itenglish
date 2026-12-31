@@ -64,8 +64,15 @@ function topicsOf(lfId,whole){ var l=LF[lfId]; if(!l) return []; return l.topics
 /* ---------- Stand je Frage: [richtig, falsch]. sicher = öfter richtig als falsch; offen = mindestens so oft falsch wie richtig ---------- */
 function st(tk,qi){ var o=P.q[tk]; return o?o[qi]:null; }
 function state(tk,qi){ var r=st(tk,qi); if(!r) return 0; return r[0]>r[1]?2:1; }   /* 0 neu, 1 offen, 2 sicher */
+/* Gelöste Fragen (geloest.js): P.np zählt die Fragen, die hier zum ersten Mal richtig beantwortet wurden; nur sie geben Ranglistenpunkte (Zeile pxProg1 in rangliste.js).
+   Im Training kommen gelöste Fragen nicht mehr. Prüfungssimulation, Fehlertraining und Wiederholung zeigen sie weiter, ohne neue Punkte. */
+var FREE=false;
+function DN(){ return window.GWDone; }
+function qd(r){ return DN().id(r.q.q,r.q.o[r.q.a]); }
+function solved(r){ var x=st(r.tk,r.qi); return !!(x&&x[0]>0)||(!!DN()&&DN().has(qd(r))); }
 function record(ref,ok){
   var o=P.q[ref.tk]||(P.q[ref.tk]={}), r=o[ref.qi]||(o[ref.qi]=[0,0]);
+  if(ok){ if(DN()?(DN().add(qd(ref))&&!r[0]):!r[0]) P.np=(+P.np||0)+1; else if(DN()) DN().add(qd(ref)); }
   if(ok) r[0]++; else r[1]++;
   P.n++; plan(ref,ok);
 }
@@ -174,6 +181,7 @@ function buildExam(lfs,n){
 function buildTraining(lfs,n,onlyWeak){
   var pool=poolOf(lfs).map(function(r){ var s=state(r.tk,r.qi); return {r:r,s:s,k:(s===1?0:s===0?1:2)+Math.random()*0.9}; });
   if(onlyWeak) pool=pool.filter(function(o){ return o.s===1; });
+  else if(!FREE) pool=pool.filter(function(o){ return !solved(o.r); });
   pool.sort(function(a,b){ return a.k-b.k; });
   var seenQ={}, pick=[], dupQ=window.GWDup?window.GWDup():null;
   for(var i=0;i<pool.length&&pick.length<n;i++){ var sk=sameKey(pool[i].r); if(seenQ[sk]||(dupQ&&dupQ.seen(pool[i].r.q.q,pool[i].r.q.o[pool[i].r.q.a]))) continue; seenQ[sk]=1; pick.push(pool[i]); }
@@ -517,11 +525,19 @@ function startTraining(kind,refs,need){
   loadAll(lfs).then(function(){
     busy=false; if(!onPage()) return;
     if(kind==="due") refs=refs.map(function(x){ return ref(x.lf,x.ti,x.qi); }).filter(Boolean);
-    var items=given?shuffle(refs).map(function(r){ return item(r); }):buildTraining(lfs,kind==="weak"?20:S.tn,kind==="weak");
+    var items=given?shuffle(refs).map(function(r){ return item(r); }):buildTraining(lfs,kind==="weak"?20:S.tn,kind==="weak"), free=FREE; FREE=false;
+    if(!items.length&&kind==="train"&&!free&&DN()&&poolOf(lfs).length){ solvedView(); return; }
     if(!items.length){ paintStart(); return; }
     R={mode:"train",kind:kind,items:items,i:0,ok:0,chosen:-1,answered:false,flagged:false};
     el.arena.classList.add("px-train"); paintTrain(); toTop();
   },failView);
+}
+function solvedView(){
+  var T=DN().T; R=null; el.arena.classList.remove("px-train");
+  el.stage.innerHTML='<div class="px-top"><span class="px-badge px-tag">Training</span><div class="px-tools">'+fullBtn()+'</div></div>'
+   +'<div class="px-score" style="max-width:520px;margin:10px auto"><span class="px-gr">'+T.all+'</span><small>'+T.allText+'</small></div>'
+   +'<div class="px-nav" style="justify-content:center"><button type="button" class="px-btn px-go" data-act="home">Anderes Lernfeld wählen</button><button type="button" class="px-btn" data-act="free">'+T.free+'</button></div>';
+  paintIbox();
 }
 function paintTrain(){
   var it=R.items[R.i], n=R.items.length, q=it.ref.q, good=R.chosen===q.a;
@@ -670,6 +686,7 @@ function onClick(e){
   else if(a==="resume") resumeExam();
   else if(a==="dropRun"){ drop(RUN_KEY); paintStart(); }
   else if(a==="train") startTraining("train");
+  else if(a==="free"){ FREE=true; startTraining("train"); }
   else if(a==="weak") startTraining("weak");
   else if(a==="due") startDue();
   else if(a==="trainWrong"&&LAST) startTraining("refs",LAST.wrong);
@@ -796,7 +813,7 @@ function init(){
     if(S.top&&!LF[S.lf].topics.some(function(t){ return tkey(S.lf,t)===S.top; })) S.top="";
     var p=load(PROG_KEY);
     if(p&&typeof p==="object"&&p.v===1){
-      P.n=+p.n||0;
+      P.n=+p.n||0; P.np=+p.np||0;
       if(p.q&&typeof p.q==="object") Object.keys(p.q).forEach(function(tk){ var o=p.q[tk]; if(!o||typeof o!=="object") return; var c={};
         Object.keys(o).forEach(function(k){ var a=o[k]; if(/^\d{1,3}$/.test(k)&&Array.isArray(a)&&((+a[0]||0)+(+a[1]||0))>0) c[k]=[+a[0]||0,+a[1]||0]; });
         if(Object.keys(c).length) P.q[tk]=c; });

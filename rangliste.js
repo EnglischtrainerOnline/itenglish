@@ -19,20 +19,21 @@ function add(o,f){ var n=0; o=ob(o); Object.keys(o).forEach(function(k){ n+=+f(o
 function xp(o){ return (+o.xp||0)/10; }
 var T={
   vqProg1:["vq",xp],sqProg1:["sq",xp],rqProg1:["rq",xp],hqProg1:["hq",xp],pqProg1:["pq",xp],lqProg1:["lq",xp],scProg1:["sc",xp],tnProg1:["tn",xp],tbProg1:["tb",xp],wsProg1:["ws",xp],
-  gxProg1:["gx",function(o){ return (+o.ok||0)*10; }],
-  fhProg1:["fh",function(o){ return add(o.ok,function(){ return 10; })+(+o.rounds||0)*20; }],
+  gxProg1:["gx",function(o){ return (+o.np||0)*10; }],   /* np = Begriffe, die zum ersten Mal richtig eingesetzt wurden (geloest.js) */
+  fhProg1:["fh",function(o){ return add(o.ok,function(){ return 10; }); }],   /* je erkanntem Fehler einmal; kein Rundenbonus mehr, sonst gäbe Wiederholen Punkte */
   ttProg1:["tt",function(o){ var n=ob(o.n); return ((+n.words||0)+(+n.gaps||0))*8; }],
   dlProg1:["dl",function(o){ return add(o,function(x){ return (+ob(x).s||0)*25; }); }],
   stStat1:["st",function(o){ return add(o,function(x){ return Array.isArray(x)?(+x[1]||0)*10:0; }); }],
   hoProg1:["ho",function(o){ return add(o.b,function(x){ return x/2; }); }],
   plProg1:["pl",function(o){ return add(o.t,function(x){ return x*30; })+add(o.d,function(x){ return x*10; }); }],
   tmProg1:["tm",function(o){ return add(o.d,function(){ return 10; }); }],
-  pxProg1:["px",function(o){ return add(o.q,function(t){ return add(t,function(r){ return Array.isArray(r)?r[0]*10:0; }); }); }],
+  pxProg1:["px",function(o){ return (+o.np||0)*10; }],   /* np = zum ersten Mal richtig beantwortete Fragen (geloest.js): jede Frage zählt nur einmal */
   pxText1:["et",function(o){ return add(o.q,function(x){ return x%10*25; }); }],
   kuProg1:["ku",function(o){ return add(o.c,function(c){ c=ob(c); return add(c.a,function(a){ return Object.keys(ob(a)).length*3; })+(Array.isArray(c.q)?(+c.q[0]||0)*10:0); }); }],
   blogProg1:["bl",function(o){ return add(o.q,function(x){ return x*10; })+add(o.g,function(x){ return x*10; })+add(o.s,function(x){ return x*10; })+add(o.v,function(x){ return x*5; }); }],   /* wie PT in blog/punkte.js */
   qgProg1:["qg",function(o){ return +o.p||0; }],   /* Quiz (quiz/quiz.js): p = alle gesammelten Punkte */
-  tsRes1:["ts",null,function(a,b){ return b.ts!==a.ts?(+b.tot||0)*2:0; }]
+  /* Einstufungstest: Der Test zeigt immer alle 100 Fragen, Punkte gibt es aber nur für eine Verbesserung gegenüber dem besten bisherigen Ergebnis (gwRang2.m) */
+  tsRes1:["ts",null,function(a,b){ if(b.ts===a.ts) return 0; var l=led(), tot=+b.tot||0, old=l.m!=null?+l.m||0:+a.tot||0; if(tot<=old){ if(l.m==null){ l.m=old; put("gwRang2",l); } return 0; } l.m=tot; put("gwRang2",l); return (tot-old)*2; }]
 };
 var NAME={qg:"Quiz",vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",tm:"Terminal",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten",bl:"Blog"};
 
@@ -158,7 +159,7 @@ function paint(){
   dlg.classList.toggle("rl-w",hi===1); dlg.querySelector("#rlH span").textContent=hi===1?"Willkommen in der Spielhalle!":"Rangliste";
   box.innerHTML=hi===1?helloHtml():'<div class="rl-g" role="group" aria-label="Zeitraum"><button type="button" data-k="week" aria-pressed="'+(kind==="week")+'">Diese Woche</button><button type="button" data-k="all" aria-pressed="'+(kind==="all")+'">Gesamt</button></div>'+
     '<p class="rl-m" role="status">'+esc(note||(err?msg(err):""))+'</p>'+
-    '<div class="rl-c"><section>'+(l.length?rowsHtml(l,kind):'<p class="rl-e">'+(TOP.at||err?kind==="week"?"Diese Woche ist noch alles offen. Wer holt sich Platz 1?":"Noch hat niemand Punkte gesammelt.":"Rangliste wird geladen …")+'</p>')+'</section><section class="rl-me">'+meHtml()+'<details><summary>So wird gezählt</summary><p>Eine richtige Antwort bringt ungefähr 10 Punkte, eine Serie etwas mehr. Eine Spielrunde bringt höchstens '+CAP+' Punkte, ein Tag höchstens 5.000. Die Wochenliste beginnt jeden Montag neu.</p></details><p>'+(hi===2?'<button type="button" class="rl-b k" data-a="no">Jetzt spielen</button>':'<a class="rl-b" href="'+BASE+'meilensteine/">Meine Meilensteine</a> <a class="rl-b" href="'+BASE+'tech-arcade/#rangliste">Zur Ehrenhalle</a>')+'</p></section></div>';
+    '<div class="rl-c"><section>'+(l.length?rowsHtml(l,kind):'<p class="rl-e">'+(TOP.at||err?kind==="week"?"Diese Woche ist noch alles offen. Wer holt sich Platz 1?":"Noch hat niemand Punkte gesammelt.":"Rangliste wird geladen …")+'</p>')+'</section><section class="rl-me">'+meHtml()+'<p class="rl-dn">'+(window.GWDone?'Gelöste Fragen im Gateway: <b>'+String(window.GWDone.n()).replace(/\B(?=(\d{3})+(?!\d))/g,".")+'</b>. Ziel: alle Fragen lösen.':'')+'</p><details><summary>So wird gezählt</summary><p><b>Jede Frage gibt nur einmal Punkte:</b> bei der ersten richtigen Antwort. Richtig beantwortete Fragen kommen nicht wieder; so löst du nach und nach alle Fragen des Gateways. Eine richtige Antwort bringt ungefähr 10 Punkte, eine Serie etwas mehr. Eine Spielrunde bringt höchstens '+CAP+' Punkte, ein Tag höchstens 5.000. Die Wochenliste beginnt jeden Montag neu.</p></details><p>'+(hi===2?'<button type="button" class="rl-b k" data-a="no">Jetzt spielen</button>':'<a class="rl-b" href="'+BASE+'meilensteine/">Meine Meilensteine</a> <a class="rl-b" href="'+BASE+'tech-arcade/#rangliste">Zur Ehrenhalle</a>')+'</p></section></div>';
   [].forEach.call(dlg.querySelectorAll("details"),function(d,i){ d.open=!!op[i]; }); box.scrollTop=y;
   if(fp&&(fp=dlg.querySelector(fp))) fp.focus({preventScroll:true});
 }

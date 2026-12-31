@@ -601,7 +601,10 @@ function itemPool(){
   var out=[]; LFS.forEach(function(l){ if(S.lf!=="all"&&S.lf!==l[0]) return; BANK[l[0]].forEach(function(it){ out.push({it:it,lf:l[0]}); }); });
   return out;
 }
-function makeTasks(n){
+/* Gelöste Fragen (geloest.js): eine Frage = der gesuchte Satz. Jede gibt nur einmal Punkte; gelöste Sätze werden möglichst nicht mehr gestellt (all = Sofa-Modus, dort egal). */
+function DN(){ return window.GWDone; }
+function tnId(t){ return DN().id("tn "+t.form,t.ans.text); }
+function makeTasks(n,all){
   var items=shuffle(itemPool()), tp=tensePool(), tq=shuffle(tp.slice()), tasks=[], lastForm="";
   for(var i=0;i<n;i++){
     var x=items[i%items.length]; if(i&&i%items.length===0) shuffle(items);
@@ -609,7 +612,9 @@ function makeTasks(n){
     var tid=tq.pop(), form=S.blank==="rnd"?pick(FORMS):S.blank;
     if(S.blank==="rnd"&&form===lastForm&&Math.random()<.6) form=pick(FORMS.filter(function(f){ return f!==lastForm; }));
     lastForm=form;
-    tasks.push(mkTask(x.it,x.lf,tid,form,pick(TIMES[TBY[tid].b])));
+    var tk=mkTask(x.it,x.lf,tid,form,pick(TIMES[TBY[tid].b])), tries=0;
+    while(!all&&DN()&&DN().has(tnId(tk))&&tries++<30){ x=pick(items); tid=pick(tp); tk=mkTask(x.it,x.lf,tid,form,pick(TIMES[TBY[tid].b])); }
+    tasks.push(tk);
   }
   return tasks;
 }
@@ -808,7 +813,7 @@ function resolve(t,res,raw){
     R.streak++; R.best=Math.max(R.best,R.streak);
     R.ok++; countTask(t,true);
     var mult=Math.min(2,1+(Math.max(1,R.streak)-1)*.1);
-    pts=Math.round((res.cls==="typo"?70:100)*mult*[1,.8,.6,.4][R.hints]*(R.mode==="tiles"?.6:1)/5)*5; R.score+=pts;
+    pts=Math.round((res.cls==="typo"?70:100)*mult*[1,.8,.6,.4][R.hints]*(R.mode==="tiles"?.6:1)/5)*5; if(DN()&&!DN().add(tnId(t))) pts=0; R.score+=pts;
   }
   gap.classList.remove("tn-gap","tn-shake"); gap.classList.add(good?"tn-good":res.cls==="bad"?"tn-miss":"tn-shown"); if(good&&!reduced()) gap.classList.add("tn-win");
   gap.innerHTML='<span class="tn-kind"><i>'+FORM_IC[t.form]+'</i>'+FORM_DE[t.form]+'</span><span class="tn-sent tn-sol">'+esc(t.ans.text)+'</span>';
@@ -833,7 +838,7 @@ function resolve(t,res,raw){
   var bar=el.stage.querySelector(".tn-bar i"); if(bar) bar.style.width=((R.i+1)/R.tasks.length*100)+"%";
   if(good){
     var s1=el.stage.querySelector("#tnS1"); if(s1) s1.classList.add("tn-bump");
-    var fl=document.createElement("div"); fl.className="tn-float"; fl.innerHTML="+"+pts+(R.streak>=3?"<small>SERIE ×"+R.streak+"</small>":""); el.stage.querySelector(".tn-lines").appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },1150);
+    var fl=document.createElement("div"); fl.className="tn-float"; fl.innerHTML=(pts?"+"+pts:"schon gelöst")+(R.streak>=3?"<small>SERIE ×"+R.streak+"</small>":""); el.stage.querySelector(".tn-lines").appendChild(fl); setTimeout(function(){ if(fl.parentNode) fl.parentNode.removeChild(fl); },1150);
     burst(R.streak>=5?70:(R.streak>=3?46:26),gap); beep(R.streak>0&&R.streak%5===0?"fan":"ok");
   }
   var nb=el.stage.querySelector("#tnNext"); try{ nb.focus({preventScroll:true}); }catch(e){}
@@ -934,7 +939,7 @@ function sofaNext(){
   if(!SQ.length){
     /* Set zu Ende: weiter zur nächsten Zeitform in der Liste (nach der letzten wieder zur ersten). Bei den Mischungen bleibt die Auswahl. */
     if(!SFRESH&&TBY[S.tense]){ var ids=TENSES.filter(function(t){ return t.v==="a"; }).concat(TENSES.filter(function(t){ return t.v==="p"; })).map(function(t){ return t.id; }), i=ids.indexOf(S.tense); S.tense=ids[(i+1)%ids.length]; el.tense.value=S.tense; save(SET_KEY,S); paintSettings(); paintSheet(); paintProgress(); }
-    SFRESH=false; SQ=makeTasks(S.lf==="all"?15:itemPool().length);
+    SFRESH=false; SQ=makeTasks(S.lf==="all"?15:itemPool().length,true);
   }
   var t=SQ.shift(); if(!t) return null; var tn=TBY[t.tid];
   return {tag:tn.n+(tn.v==="p"?" · Passiv":" · Aktiv")+" · "+t.lf,

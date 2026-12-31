@@ -110,13 +110,16 @@ INIT.fehler=function(){
     function fhPool(){var pool=[];D.sections.forEach(function(s){s.items.forEach(function(it){if((it.k==="e"||it.k==="n")&&it.w.length&&it.r.length)pool.push(it);});});return pool;}
     function fhKey(it){return hsh(it.head+"|"+it.w[0]);}
     function fhStat(){var pl=fhPool(),n=0;pl.forEach(function(it){if(FP.ok[fhKey(it)])n++;});$("fhStat").textContent=FP.rounds?("Quiz: "+n+" von "+pl.length+" Fehlern erkannt · "+FP.rounds+(FP.rounds===1?" Runde":" Runden")+" · bestes Ergebnis "+FP.best+" / 10"):"";}
-    function quiz(){var pool=fhPool();
+    /* Einmal-Regel (geloest.js): erkannte Fehler kommen nicht wieder und geben kein zweites Mal Punkte; free = Wiederholung ohne Punkte */
+    function quiz(free){var pool=fhPool(),DN=window.GWDone;free=free===true;
       var un=[],kn=[];shuffle(pool).forEach(function(it){(FP.ok[fhKey(it)]?kn:un).push(it);});
-      var Q=shuffle(un.concat(kn).slice(0,10)),i=0,score=0,box=$("fhQuiz");box.hidden=false;box.scrollIntoView({block:"nearest"});
-      function show(){if(i>=Q.length){FP.rounds++;if(score>FP.best)FP.best=score;sset("fhProg1",FP);fhStat();box.innerHTML='<div class="xq"><h3>Ergebnis: '+score+' / '+Q.length+'</h3><p class="hint">Schau dir die Fehler, die du nicht erkannt hast, in der Liste unten nochmal an. In der nächsten Runde kommen zuerst die Fehler, die du noch nicht erkannt hast.</p><button class="btn key" id="fhAgain">Nochmal</button> <button class="btn" id="fhClose">Schließen</button>'+GWP_SLOT("fh")+'</div>';$("fhAgain").onclick=quiz;$("fhClose").onclick=function(){box.hidden=true;};return;}
+      var box=$("fhQuiz");box.hidden=false;box.scrollIntoView({block:"nearest"});
+      if(!un.length&&!free){box.innerHTML='<div class="xq"><h3>'+(DN?DN.T.all:"Alles gelöst!")+'</h3><p class="hint">Du hast alle '+pool.length+' Fehler dieses Quiz schon erkannt. Jede Frage gibt nur einmal Punkte.</p><button class="btn key" id="fhFree">Ohne Punkte wiederholen</button> <button class="btn" id="fhClose">Schließen</button></div>';$("fhFree").onclick=function(){quiz(true);};$("fhClose").onclick=function(){box.hidden=true;};return;}
+      var Q=shuffle((free?kn:un).slice(0,10)),i=0,score=0;
+      function show(){if(i>=Q.length){FP.rounds++;if(score>FP.best)FP.best=score;sset("fhProg1",FP);fhStat();box.innerHTML='<div class="xq"><h3>Ergebnis: '+score+' / '+Q.length+'</h3><p class="hint">Schau dir die Fehler, die du nicht erkannt hast, in der Liste unten nochmal an. In der nächsten Runde kommen nur noch die Fehler, die du noch nicht erkannt hast.'+(free?' Das war eine Wiederholung ohne Punkte.':'')+'</p><button class="btn key" id="fhAgain">Nochmal</button> <button class="btn" id="fhClose">Schließen</button>'+GWP_SLOT("fh")+'</div>';$("fhAgain").onclick=function(){quiz();};$("fhClose").onclick=function(){box.hidden=true;};return;}
         var it=Q[i],opts=shuffle([[it.w[0],false],[it.r[0],true]]);
         box.innerHTML='<div class="xq"><p class="hint">Frage '+(i+1)+' / '+Q.length+' · Welcher Satz ist besser?</p>'+opts.map(function(o,j){return '<button type="button" class="xopt" data-j="'+j+'">'+esc(o[0])+'</button>';}).join("")+'<div id="fhFb" aria-live="polite"></div></div>';
-        box.querySelectorAll(".xopt").forEach(function(b){b.onclick=function(){var ok=opts[+b.dataset.j][1];if(ok){score++;FP.ok[fhKey(it)]=1;sset("fhProg1",FP);}box.querySelectorAll(".xopt").forEach(function(x){x.disabled=true;x.classList.add(opts[+x.dataset.j][1]?"good":"bad");});
+        box.querySelectorAll(".xopt").forEach(function(b){b.onclick=function(){var ok=opts[+b.dataset.j][1];if(ok){score++;if(!free){FP.ok[fhKey(it)]=1;sset("fhProg1",FP);if(DN)DN.add(DN.id("fh "+it.head,it.w[0]));}}box.querySelectorAll(".xopt").forEach(function(x){x.disabled=true;x.classList.add(opts[+x.dataset.j][1]?"good":"bad");});
           $("fhFb").innerHTML='<p>'+(ok?"✅ Richtig. ":"❌ Leider nicht. ")+esc(it.head)+' – '+esc(it.why)+'</p><button class="btn key" id="fhNext">Weiter</button>';$("fhNext").onclick=function(){i++;show();};$("fhNext").focus();};});}
       show();}
     render();fhStat();
@@ -791,7 +794,7 @@ function lxGap(root,LFS,link){
   /* Fortschritt: gxSet1 = Auswahl und Einstellungen, gxProg1 = Ergebnisse und Begriffe zum Wiederholen (w) */
   var GS=sget("gxSet1",null),GP=sget("gxProg1",null);
   if(!GP||typeof GP!=="object")GP={};
-  GP={v:1,rounds:+GP.rounds||0,q:+GP.q||0,ok:+GP.ok||0,best:+GP.best||0,w:Array.isArray(GP.w)?GP.w.filter(function(x){return typeof x==="string";}).slice(-300):[]};
+  GP={v:1,rounds:+GP.rounds||0,q:+GP.q||0,ok:+GP.ok||0,np:+GP.np||0,best:+GP.best||0,w:Array.isArray(GP.w)?GP.w.filter(function(x){return typeof x==="string";}).slice(-300):[]};
   if(GS&&typeof GS==="object"){
     if([10,20,30].indexOf(+GS.n)>-1)S.n=+GS.n;
     if(["mix","en","de"].indexOf(GS.mode)>-1)S.mode=GS.mode;
@@ -883,6 +886,7 @@ function lxGap(root,LFS,link){
     if(a==="none"){S.sel={};reflect();return;}
     if(a==="pick"){$("gxPick").scrollIntoView({block:"start",behavior:"smooth"});return;}
     if(t.id==="gxGo"){start();return;}
+    if(t.id==="gxFree"){start(true);return;}
     if(t.id==="gxMine"){mine();return;}
     if(t.id==="gxSofa"){sofaGo();return;}
     if(t.hasAttribute("data-o")){answer(+t.getAttribute("data-o"));return;}
@@ -952,13 +956,17 @@ function lxGap(root,LFS,link){
     S.last={sel:Object.assign({},S.sel),pool:E};
     qsReady(qs,function(){run(qs,"Meine Fehler");showQ();});
   }
-  function start(){
-    var entries=entriesOf();
+  /* Einmal-Regel (geloest.js): ein Begriff, der hier schon richtig eingesetzt wurde, kommt nicht wieder und gibt kein zweites Mal Punkte (GP.np zählt für die Rangliste). free = Wiederholung ohne Punkte */
+  function gxId(e){return window.GWDone.id("gx",e.ek);}
+  function start(free){
+    var all=entriesOf(),DN=window.GWDone,entries=all;free=free===true;
     if(!entries.length){$("gxMsg").textContent="Bitte wähle zuerst mindestens ein Lernfeld oder Thema.";return;}
-    var qs=build(entries,entries,S.n,S.mode);
-    if(qs.length<4){$("gxMsg").textContent="Für diese Auswahl gibt es zu wenige eindeutige Begriffe. Wähle bitte mehr Lernfelder oder Themen.";return;}
+    if(DN&&!free){entries=all.filter(function(e){return !DN.has(gxId(e));});
+      if(!entries.length){$("gxMsg").innerHTML='<b>'+DN.T.all+'</b> '+DN.T.allText+' <button type="button" class="btn" id="gxFree">'+DN.T.free+'</button>';return;}}
+    var qs=build(entries,all,S.n,S.mode);
+    if(qs.length<Math.min(4,entries.length)||!qs.length){$("gxMsg").textContent="Für diese Auswahl gibt es zu wenige eindeutige Begriffe. Wähle bitte mehr Lernfelder oder Themen.";return;}
     S.last={sel:Object.assign({},S.sel),pool:entries};
-    qsReady(qs,function(){run(qs,"");showQ();});
+    qsReady(qs,function(){run(qs,free?"Wiederholung ohne Punkte":"");S.run.free=free;showQ();});
   }
   function redo(){
     var r=S.run,entries=r.wrong.slice();
@@ -1006,7 +1014,7 @@ function lxGap(root,LFS,link){
   function answer(i){
     var r=S.run;if(!r||r.answered)return;r.answered=true;
     var q=r.qs[r.i],ok=q.opts[i].ok,right=q.opts.filter(function(o){return o.ok;})[0].t;
-    if(ok)r.score++;else r.wrong.push(q.t);SC("ans",!!ok);
+    if(ok){r.score++;if(!r.free&&(!window.GWDone||window.GWDone.add(gxId(q.t)))){GP.np++;saveProg();}}else r.wrong.push(q.t);SC("ans",!!ok);
     var wi=GP.w.indexOf(q.t.ek);if(ok){if(wi>-1)GP.w.splice(wi,1);}else if(wi<0){GP.w.push(q.t.ek);if(GP.w.length>300)GP.w.shift();}
     saveProg();
     [].forEach.call($("gxRun").querySelectorAll(".gx-o"),function(b,j){

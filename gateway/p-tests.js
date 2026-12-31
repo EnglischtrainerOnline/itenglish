@@ -118,7 +118,10 @@
     +'</div>';
 
   /* ---------- set building ---------- */
-  function buildSet(){
+  /* full = alle Fragen der Auswahl in der Reihenfolge dieser Zufallszahl (Online-Test: daraus kommen die ersten S.n noch nicht gelösten, siehe go) */
+  function DN(){ return window.GWDone; }
+  function qd(q){ return DN().id(q.q,q.o[q.a]); }
+  function buildSet(full){
     if(S.mode==="text"&&hasText()) return Promise.resolve(txtSet());
     var at=activeTopics(), ids={};
     at.forEach(function(x){ ids[x.lf]=1; });
@@ -129,7 +132,7 @@
         var f=CACHE[x.lf]; if(!f) return;
         f.topics.forEach(function(t){ if(t.s===x.t.s&&t.n===x.t.n) t.q.forEach(function(q){ if(!q.x) pool.push({q:q,lf:x.lf,t:t}); }); });
       });
-      var r=rng(S.seed), dupQ=window.GWDup(), pick=shuf(pool,r).filter(function(p){ return !dupQ.seen(p.q.q,p.q.o[p.q.a]); }).slice(0,S.n);
+      var r=rng(S.seed), dupQ=window.GWDup(), pick=shuf(pool,r).filter(function(p){ return !dupQ.seen(p.q.q,p.q.o[p.q.a]); }); if(!full) pick=pick.slice(0,S.n);
       return pick.map(function(p,i){
         var ro=rng(S.seed*31+i*7919+1), order=p.q.f?[0,1,2,3]:shuf([0,1,2,3],ro);
         return {q:p.q.q,o:order.map(function(k){return p.q.o[k];}),a:order.indexOf(p.q.a),e:p.q.e,topic:p.lf+" · "+tname(p.t)};
@@ -223,7 +226,7 @@
   function saveRun(){
     if(!R||R.txt||!R.base) return;
     if(R.i>=R.qs.length){ pdel("tbRun1"); return; }
-    pset("tbRun1",{ts:Date.now(),ver:String(IDX.version||""),lfs:R.cfg.lfs,off:R.cfg.off,n:R.cfg.n,seed:R.cfg.seed,fb:S.fb,base:R.sub?R.base:null,tot:R.qs.length,i:R.i,picked:R.picked.slice(0,R.qs.length)});
+    pset("tbRun1",{ts:Date.now(),ver:String(IDX.version||""),lfs:R.cfg.lfs,off:R.cfg.off,n:R.cfg.n,seed:R.cfg.seed,fb:S.fb,base:R.sub?R.base:null,tot:R.qs.length,i:R.i,picked:R.picked.slice(0,R.qs.length),old:Object.keys(R.old||{}).map(Number)});
   }
   function countRun(){
     if(!R||R.counted) return; R.counted=true;
@@ -237,17 +240,18 @@
     var sr=savedRun(); if(!sr){ pdel("tbRun1"); render(false); return; }
     S.lfs={}; sr.lfs.forEach(function(k){ S.lfs[k]=true; }); S.off={}; (Array.isArray(sr.off)?sr.off:[]).forEach(function(k){ S.off[k]=true; });
     S.n=[10,20,30,50].indexOf(sr.n)>=0?sr.n:20; S.seed=sr.seed; S.fb=sr.fb==="exam"?"exam":"learn"; S.goal="online"; S.mode="lf"; DOC=null;
-    buildSet().then(function(set){
+    buildSet(Array.isArray(sr.base)).then(function(set){
       var base=Array.isArray(sr.base)?sr.base.filter(function(i){ return !!set[i]; }):null, qs=base?base.map(function(i){ return set[i]; }):set;
       if(!qs.length||qs.length!==sr.tot){ pdel("tbRun1"); R=null; render(false); return; }
       R={qs:qs,i:Math.max(0,Math.min(sr.i|0,qs.length-1)),ok:0,picked:[],state:"ask",txt:false,cur:-1,cfg:{lfs:sr.lfs,off:onKeys(S.off),n:S.n,seed:S.seed},base:base||qs.map(function(q,i){ return i; }),sub:!!base};
+      R.old={}; if(Array.isArray(sr.old)) sr.old.forEach(function(i){ R.old[i]=1; });
       qs.forEach(function(q,i){ var v=sr.picked[i]; if(typeof v==="number"&&v>=0&&v<q.o.length){ R.picked[i]=v; if(v===q.a) R.ok++; } });
       if(R.picked[R.i]!=null){ R.cur=R.picked[R.i]; R.state="done"; }
       LASTSET=qs; render(); window.scrollTo(0,0);
     }).catch(function(){ app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
   }
   function startOnline(set,base){
-    R={qs:set,i:0,ok:0,picked:[],state:"ask",txt:!!(set[0]&&set[0].tx)};
+    R={qs:set,i:0,ok:0,picked:[],old:{},state:"ask",txt:!!(set[0]&&set[0].tx)};
     if(!R.txt){ R.cfg={lfs:onKeys(S.lfs),off:onKeys(S.off),n:S.n,seed:S.seed}; R.base=base||set.map(function(q,i){ return i; }); R.sub=!!base; }
     LASTSET=set; saveRun(); render();
     if(window.GWInfo&&!R.txt&&set[0]) window.GWInfo.warm(String(set[0].topic||"").split(" · ")[0]);
@@ -261,7 +265,7 @@
   function tally(upto){
     var sc=0, st=0, best=0, last=0, lm=1, ok=0;
     for(var i=0;i<upto&&i<R.qs.length;i++){ var pk=R.picked[i]; if(pk==null) continue;
-      if(pk===R.qs[i].a){ lm=1+0.1*Math.min(st,10); last=Math.round(100*lm); sc+=last; st++; ok++; if(st>best) best=st; } else { st=0; last=0; lm=1; } }
+      if(pk===R.qs[i].a){ lm=1+0.1*Math.min(st,10); last=R.old&&R.old[i]?0:Math.round(100*lm); sc+=last; st++; ok++; if(st>best) best=st; }   /* R.old: Frage war schon gelöst, keine Punkte */ else { st=0; last=0; lm=1; } }
     return {score:sc,streak:st,best:best,last:last,mult:lm,ok:ok};
   }
   function lvBar(){ var lv=level(TP.xp), pc=lv.next?Math.round((TP.xp-lv.from)/(lv.next-lv.from)*100):100;
@@ -314,7 +318,7 @@
   }
   function doPick(i){
     if(!R||R.i>=R.qs.length||R.state==="done") return; var q=R.qs[R.i]; if(!(i>=0&&i<q.o.length)) return;
-    R.cur=i; R.picked[R.i]=i; if(i===q.a) R.ok++; R.state="done"; saveRun(); render(); answerFx();
+    R.cur=i; R.picked[R.i]=i; if(i===q.a){ R.ok++; if(R.free||(DN()&&!DN().add(qd(q)))){ R.old=R.old||{}; R.old[R.i]=1; } } R.state="done"; saveRun(); render(); answerFx();
   }
   function doNext(){
     if(!R||R.state!=="done") return;
@@ -340,7 +344,7 @@
     if(R.state==="done"){
       if(S.fb==="learn"){
         var ok=R.cur===q.a;
-        h+='<div class="vt-fb '+(ok?'ok':'bad')+'" role="status" aria-live="polite"><span class="res">'+(ok?(tally(R.i+1).streak>=5?'✓ Starke Serie!':'✓ Richtig!'):'✗ Leider falsch.')+'</span> '+(ok?(function(){ var tl=tally(R.i+1); return '<span class="tb-pts">+'+tl.last+' Punkte'+(tl.mult>1?' · ×'+tl.mult.toFixed(1):'')+'</span> '; })():'')+''+(ok?'':'Richtig ist: <b>'+L(q.a)+') '+esc(q.o[q.a])+'</b>')+(q.e?'<br><small>'+esc(q.e)+'</small>':'')+'</div>';
+        h+='<div class="vt-fb '+(ok?'ok':'bad')+'" role="status" aria-live="polite"><span class="res">'+(ok?(tally(R.i+1).streak>=5?'✓ Starke Serie!':'✓ Richtig!'):'✗ Leider falsch.')+'</span> '+(ok?(function(){ var tl=tally(R.i+1); return '<span class="tb-pts">'+(tl.last?'+'+tl.last+' Punkte'+(tl.mult>1?' · ×'+tl.mult.toFixed(1):''):R.free?'Wiederholung ohne Punkte':'schon gelöst · keine neuen Punkte')+'</span> '; })():'')+''+(ok?'':'Richtig ist: <b>'+L(q.a)+') '+esc(q.o[q.a])+'</b>')+(q.e?'<br><small>'+esc(q.e)+'</small>':'')+'</div>';
       } else h+='<div class="vt-fb" role="status" aria-live="polite">Antwort gespeichert. Das Ergebnis siehst du am Ende.</div>';
       h+='<div class="vt-act"><button type="button" class="gw" data-act="next" data-focus="1">'+(R.i+1>=tot?'Ergebnis ansehen':'Weiter')+' →</button></div>';
       if(S.fb==="learn"&&!q.tx&&window.GWInfo) h+='<div class="tb-infow"><div id="tbInfo"></div></div>';
@@ -480,10 +484,23 @@
     }
     var f=app.querySelector("[data-focus]"); if(f&&focus!==false){ try{ f.focus({preventScroll:true}); }catch(e){} }
   }
+  var FREE=false;
+  function solved(n){
+    var T=DN().T;
+    app.innerHTML='<div class="tb-end"><div class="tb-stars" aria-hidden="true"><span class="on">★</span><span class="on">★</span><span class="on">★</span></div><p class="vt-score">'+T.all+'</p><p class="hint">'+T.allText+' ('+DN().of(n,n)+')</p></div>'
+      +'<div class="vt-act"><button type="button" class="gw" data-act="setup" data-focus="1">Andere Themen wählen</button><button type="button" class="gw" data-act="free">'+T.free+'</button></div>';
+    window.scrollTo(0,0);
+  }
   function go(){
     if(!S.seed) newSeed();
-    buildSet().then(function(set){
+    var on=S.goal==="online"&&!(S.mode==="text"&&hasText())&&!!DN(), free=FREE; FREE=false;
+    buildSet(on).then(function(set){
       if(!set.length){ render(false); return; }
+      if(on){   /* Online-Test: nur Fragen, die noch nicht gelöst sind */
+        var op=[]; set.forEach(function(q,i){ if(free||!DN().has(qd(q))) op.push(i); }); op=op.slice(0,S.n);
+        if(!op.length){ DOC=null; R=null; solved(set.length); return; }
+        startOnline(op.map(function(i){ return set[i]; }),op); R.free=free; return;
+      }
       if(S.goal==="online"){ DOC=null; startOnline(set); }
       else { DOC={set:set,kind:S.goal,txt:!!(set[0]&&set[0].tx)}; LASTSET=set; render(); window.scrollTo(0,0); }
     }).catch(function(e){ try{ console.error("Tests",e); }catch(x){} app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
@@ -526,6 +543,7 @@
     else if(a==="droprun"){ pdel("tbRun1"); render(false); }
     else if(a==="quit"||a==="setup"){ if(a==="quit"&&R&&!R.txt) pdel("tbRun1"); R=null; DOC=null; render(false); window.scrollTo(0,0); }
     else if(a==="again"){ newSeed(); R=null; go(); }
+    else if(a==="free"){ newSeed(); R=null; FREE=true; go(); }
     else if(a==="retry"){ var wi=[]; R.qs.forEach(function(q,i){ if(R.picked[i]!==q.a) wi.push(i); }); var ob=R.base; startOnline(wi.map(function(i){ return R.qs[i]; }),ob?wi.map(function(i){ return ob[i]; }):null); }
     else if(a==="todoc"){ toDocFromRun(); }
     else if(a==="dl"){ download(); }
