@@ -12,7 +12,6 @@ var GWP_SLOT=function(id){return '<div data-gwp="'+id+'"></div>';};
 function J(f){return fetch(f,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(f);return r.json();});}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function docUrl(id){return "https://docs.google.com/document/d/"+id+"/edit";}
-function quizUrl(k){if(!k)return"";return k.indexOf("d:")===0?"https://docs.google.com/forms/d/"+k.slice(2)+"/viewform":"https://docs.google.com/forms/d/e/"+k+"/viewform";}
 function ext(h,t){return '<a class="btn" href="'+esc(h)+'" target="_blank" rel="noopener">'+t+' ↗</a>';}
 function seg(id,opts,cur){return '<div class="seg" id="'+id+'" role="group">'+opts.map(function(o){return '<button type="button" data-v="'+esc(o[0])+'" aria-pressed="'+(o[0]===cur)+'">'+esc(o[1])+'</button>';}).join("")+'</div>';}
 function bindSeg(id,fn){var s=$(id);if(!s)return;s.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;s.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});fn(b.getAttribute("data-v"));});}
@@ -137,7 +136,7 @@ INIT.phrasal=function(){
     searchBox("pvQ","Phrasal Verb suchen, z. B. back up, log in, Ausfall …")+
     catPanel()+
     '<div class="xrow"><button type="button" class="btn key" id="pvCards">Karteikarten üben</button><span class="hint" id="pvCnt"></span></div><div id="pvFlash" hidden></div><div id="pvList" class="xgrid"></div>'+
-    '<h2 class="sec">Übungen in der Grammatik-Sammlung</h2><div class="xlinks">'+lk.map(function(u){return '<div class="xlk"><b>Unit '+("00"+u.n).slice(-3)+'</b> '+esc(u.t)+'<br>'+ext(docUrl(u.doc),"Dokument")+(u.q?' '+ext(quizUrl(u.q),"Quiz"):'')+'</div>';}).join("")+'</div>';
+    '<h2 class="sec">Übungen in der Grammatik-Sammlung</h2><div class="xlinks">'+lk.map(function(u){return '<div class="xlk"><b>Unit '+("00"+u.n).slice(-3)+'</b> '+esc(u.t)+'<br>'+ext(docUrl(u.doc),"Dokument")+' <a class="btn" href="../quiz/#g-'+u.n+'" title="Quiz hier im Gateway: 10 Punkte je richtiger Antwort">Punkte-Quiz</a>'+'</div>';}).join("")+'</div>';
     function catPanel(){
       pvCss();
       var cnt={};P.forEach(function(x){cnt[x[3]]=(cnt[x[3]]||0)+1;});
@@ -187,7 +186,7 @@ INIT.linking=function(){
       '<div class="pvh">Nach Niveau</div><div class="pvg">'+["A","B","C"].filter(function(l){return lvc[l];}).map(function(l){return chip("lv",l,LV[l],lvc[l]);}).join("")+'</div></details>'+
     '<div class="xrow"><button type="button" class="btn key" id="lwCards">Karteikarten üben</button><button type="button" class="btn" id="lwQuiz">Lückentext üben</button><span class="hint" id="lwCnt"></span></div><div id="lwFlash" hidden></div><div id="lwPr" hidden></div><div id="lwList" class="xgrid"></div></div>'+
     '<div id="lwBuild" hidden></div>'+
-    '<h2 class="sec">Übungen in der Grammatik-Sammlung</h2><div class="xlinks">'+LK.map(function(u){return '<div class="xlk"><b>Unit '+("00"+u.n).slice(-3)+'</b> '+esc(u.t)+'<br>'+ext(docUrl(u.doc),"Dokument")+(u.q?' '+ext(quizUrl(u.q),"Quiz"):'')+'</div>';}).join("")+'</div>';
+    '<h2 class="sec">Übungen in der Grammatik-Sammlung</h2><div class="xlinks">'+LK.map(function(u){return '<div class="xlk"><b>Unit '+("00"+u.n).slice(-3)+'</b> '+esc(u.t)+'<br>'+ext(docUrl(u.doc),"Dokument")+' <a class="btn" href="../quiz/#g-'+u.n+'" title="Quiz hier im Gateway: 10 Punkte je richtiger Antwort">Punkte-Quiz</a>'+'</div>';}).join("")+'</div>';
     function syncCat(){var d=$("lwCat");d.querySelectorAll("button.pvc").forEach(function(b){var k=b.getAttribute("data-k"),v=b.getAttribute("data-v");b.setAttribute("aria-pressed",String(k==="*"?(st.c==="*"&&st.lv==="*"):st[k]===v));});
       var n=[];if(st.c!=="*")n.push(st.c);if(st.lv!=="*")n.push(LV[st.lv]);$("lwNow").textContent=n.length?n.join(" · "):"Alle";}
     function list(){return P.filter(function(x){if(st.c!=="*"&&x[5]!==st.c)return false;if(st.lv!=="*"&&x[3].charAt(0)!==st.lv)return false;if(st.q&&norm(x.join(" ")).indexOf(st.q)<0)return false;return true;});}
@@ -386,7 +385,8 @@ INIT.recherche=function(){
     '<h2 class="sec">Themenideen</h2><div class="xchips">'+R.topics.map(function(t){return '<span class="badge">'+esc(t)+'</span>';}).join("")+'</div>'+
     '<p class="hint">Aus deiner Recherche eine Präsentation machen? Ablauf, Tipps, Redemittel und eine Checkliste findest du unter <a href="#praesentieren">Präsentieren</a>.</p>';
     $("rcCopy").onclick=function(){copy(R.prompt,this);};
-    J("research-topics.json").then(function(T){
+    Promise.all([J("research-topics.json"),J("research-quiz.json").catch(function(){return null;})]).then(function(RT){
+      var T=RT[0],QI={};if(RT[1]&&RT[1].t)RT[1].t.forEach(function(x,i){QI[x.t]=i;}); /* Thema -> Nummer im Recherche-Quiz (quiz/#r-t<Nummer>) */
       var KEY="itgw-rech-done",done=new Set(sget(KEY,[])),st={q:"",lv:"*",hide:false};
       var LB={"Deep Research":"Bericht","Facts & Statistics":"Fakten","Keywords":"Begriffe","Opinions":"Meinungen","Questions":"Fragen","Mini-Lesson":"Lektion"}; /* Beschriftung; die Namen in den Daten bleiben englisch */
       var TIP={"Deep Research":"Ausführlicher Recherchebericht","Facts & Statistics":"Fakten und Zahlen","Keywords":"Fachbegriffe zum Thema","Mindmap":"Mindmap zum Thema","Opinions":"Meinungen zum Diskutieren","Questions":"Gesprächsfragen zum Thema","Infographic":"Infografik","Presentation":"Präsentation","Mini-Lesson":"KI-Prompt für eine Lektion zum Thema (kopieren und in ChatGPT, Gemini oder Claude einfügen)"};
@@ -400,6 +400,7 @@ INIT.recherche=function(){
         $("rtCnt").textContent=L.length+" Themen · "+dn+" / "+T.length+" erledigt";$("rtBar").style.width=Math.round(dn/T.length*100)+"%";
         $("rtList").innerHTML=L.map(function(p){var t=p[0],d=done.has(rid(t)),vid="",btns="";
           var have={};t[2].forEach(function(r){if(r[0]==="Videos"){vid=r[1];return;}var k=r[0].replace(/ #\d$/,"");if(!have[k])have[k]=r[1];});
+          if(QI[t[0]]!=null)btns+='<a class="btn key" href="../quiz/#r-t'+QI[t[0]]+'" title="Quiz hier im Gateway: 10 Punkte je richtiger Antwort, jede Frage zählt einmal" aria-label="Punkte-Quiz: '+esc(t[0])+'">Punkte-Quiz</a>';
           ["Deep Research","Facts & Statistics","Keywords","Mindmap","Opinions","Questions","Mini-Lesson"].forEach(function(k){btns+=have[k]?'<a class="btn key" href="'+esc(have[k])+'" target="_blank" rel="noopener" title="'+esc(TIP[k]||k)+'">'+esc(LB[k]||k)+'</a>':'<span class="btn off" aria-disabled="true" title="Material folgt">'+esc(LB[k]||k)+'</span>';if(k==="Deep Research")btns+='<a class="btn key" href="'+esc(dlg(t[0]))+'" title="Gespräch zum Thema üben (Dialogtrainer)" aria-label="Dialog üben: '+esc(t[0])+'">Dialog</a>';});
           return '<div class="row rrow'+(d?' done':'')+'">'+(vid?'<a class="vid" href="'+esc(vid)+'" target="_blank" rel="noopener" title="YouTube-Videos zum Thema" aria-label="YouTube-Videos: '+esc(t[0])+'">'+YT+'</a>':'<span class="gk off" title="Videos folgen">'+YT+'</span>')+
             '<input type="checkbox" data-id="'+esc(rid(t))+'"'+(d?' checked':'')+' aria-label="Erledigt: '+esc(t[0])+'"><span class="num">'+(p[1]+1)+'</span>'+
