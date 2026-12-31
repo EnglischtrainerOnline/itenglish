@@ -149,6 +149,10 @@ h1 span { display: block; font-weight: 300; color: var(--cyan); letter-spacing: 
 /* picture. COVER-TINT: --tint is the filter the script below builds from the current page colours; --pre evens out bright pictures first */
 #coverPic { filter: var(--pre, brightness(1)) var(--tint, brightness(1)); }
 .pic { position: relative; margin: 0; }
+.pic .pl { display: block; border-radius: 22px; cursor: pointer; transition: transform .25s ease; }
+.pic .pl:hover { transform: translateY(-3px); }
+.pic .pl:focus-visible { outline: 3px solid var(--cyan); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .pic .pl { transition: none; } .pic .pl:hover { transform: none; } }
 .pic img {
   position: relative;
   display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover;
@@ -634,7 +638,10 @@ l[(i+(down?1:l.length-1))%l.length].focus();
     </div>
 
     <figure class="pic">
-      <img id="coverPic" src="cover-gateway-800.webp" srcset="cover-gateway-800.webp 800w, cover-gateway.webp 1254w" sizes="(max-width: 860px) 92vw, 560px" fetchpriority="high" width="1254" height="1254" alt="Drei Kapuzenfiguren, zwei mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken">
+      <!-- the main picture is a third way into the blog library (same target as the Blog menu entry and the symbol next to the title) -->
+      <a class="pl" href="blog/" target="_top" lang="de" aria-label="Zur Blog-Bibliothek" title="Zur Blog-Bibliothek">
+        <img id="coverPic" src="cover-gateway-800.webp" srcset="cover-gateway-800.webp 800w, cover-gateway.webp 1254w" sizes="(max-width: 860px) 92vw, 560px" fetchpriority="high" width="1254" height="1254" alt="Drei Kapuzenfiguren, zwei mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken">
+      </a>
       <script>
       /* COVER-TINT: recolours every title picture to the page's current colours.
          Reads --bg, --cyan (accent) and --text from the page, so any scheme that changes these is followed at once.
