@@ -191,10 +191,13 @@ def code(ref):
     if ref[0] == "t": lf, k, n = ref[2:].split("|"); return f"t-{lf.lower()}-{k[0]}{n}"
     return ref[0]+"-"+ref[2:]
 def same(v): return re.sub(r"[\W_]+", "", str(v).casefold())
+_M = {}
 def marks(d):
     """Woran ein Beitrag wiedererkannt wird: Thema, automatische Zeit, Titel, Text"""
     m = {"topic (ref)": d.get("ref") or "", "automatic time (auto)": d.get("auto") or "", "title": same(d.get("title") or "")}
-    m["text"] = same(body(d["html"])[2]) if isinstance(d.get("html"), str) else ""
+    h = d.get("html")
+    if isinstance(h, str) and h not in _M: _M[h] = same(body(h)[2])      # gemerkt: bei Hunderten Beiträgen wird sonst jeder Text für jeden Vergleich neu gelesen
+    m["text"] = _M[h] if isinstance(h, str) else ""
     return m
 def clash(name, d, others=None):
     """Jeder Beitrag nur einmal: Fehler, wenn es Thema, Titel, Text oder automatische Zeit von d schon in einem ANDEREN Beitrag gibt (Entwürfe zählen mit)"""
