@@ -1,5 +1,7 @@
 /* Adress- und Suchleiste unter dem Menü, auf jeder Seite (Wunsch von Kip, 31.12.2026). Eine Datei für alle Teile; geladen von suche.js.
-   Eingabe = Suchbegriff: Treffer im Gateway (öffnet die Suche aus suche.js), Websuche (DuckDuckGo, neuer Tab) oder Wikipedia (im Gateway-Browser).
+   Eingabe = Suchbegriff: Enter oder „Los“ sucht im Web (DuckDuckGo) im Such-Tab. Das ist EIN zweiter Tab mit festem Namen (WEBTAB): Jede weitere Suche landet im selben Tab, es entstehen nicht immer neue.
+   Geht nur ohne "noopener" (sonst findet der Browser den Tab nicht wieder), wie beim Duck.ai-Tab in suche.js. Die Liste bietet außerdem die Suche im Gateway und Wikipedia (im Gateway-Browser).
+   Die Lupe links in der Leiste öffnet die Suche im Gateway (suche.js, auch Strg+K). Sie stand bis 31.12.2026 als Reiter im Menü.
    Eingabe = Adresse: Die Website öffnet im Gateway-Browser, einem Fenster über der Seite. Adressen des Gateways öffnen im selben Tab.
    Viele Websites verbieten die Anzeige in fremden Seiten. Bekannte stehen in NOFRAME und öffnen gleich in einem neuen Tab; bei allen anderen steht im Browser der Knopf „Neuer Tab“.
    Neue Website, die sich nicht einbetten lässt: Domain in NOFRAME ergänzen. Es wird nichts gespeichert, was jemand eingibt. Doku: Projektnotiz adressleiste-notes.md */
@@ -33,6 +35,12 @@ function blocked(u){ var h=host(u); return NOFRAME.some(function(d){ return h===
 function tube(u){ var m=String(u).match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/); return m?"https://www.youtube-nocookie.com/embed/"+m[1]+"?cc_load_policy=1&hl=en":""; }
 function wiki(q){ return "https://en.wikipedia.org/w/index.php?search="+encodeURIComponent(q); }
 function web(q){ return "https://duckduckgo.com/?q="+encodeURIComponent(q); }
+/* Websuche im Such-Tab: derselbe Tab für jede Suche. Ist er geschlossen, öffnet der Browser ihn neu. */
+var WEBTAB="gw-websuche";
+function search(q){
+  var u=web(q), w=null; try{ w=window.open(u,WEBTAB); if(w) w.focus(); }catch(e){}
+  say((w?"Die Websuche läuft im Such-Tab (DuckDuckGo). Jede weitere Suche erscheint im selben Tab.":"Dein Browser hat den Such-Tab nicht geöffnet.")+' <a href="'+esc(u)+'" target="'+WEBTAB+'" rel="opener">Zum Such-Tab ↗</a>');
+}
 function say(h){ clearTimeout(tm); msg.innerHTML=h; msg.hidden=!h; if(h) tm=setTimeout(function(){ msg.hidden=true; msg.innerHTML=""; },12000); }
 function tab(u,why){
   var a=D.createElement("a"); a.href=u; a.target="_blank"; a.rel="noopener"; D.body.appendChild(a); a.click(); a.remove();
@@ -46,11 +54,11 @@ function visit(u,fromWin){
   show(u,true);
 }
 function note(t,u){ var n=win.querySelector(".gwaH"); n.innerHTML=esc(t)+' <a href="'+esc(u)+'" target="_blank" rel="noopener">In neuem Tab öffnen ↗</a>'; }
-/* Eingabe ausführen: Adresse öffnen oder im Gateway suchen */
+/* Eingabe ausführen: Adresse öffnen oder im Web suchen (Such-Tab) */
 function go(raw,fromWin){
   raw=String(raw).trim(); if(!raw) return;
   var u=asUrl(raw); if(u){ visit(u,fromWin); return; }
-  if(window.GWSuche) GWSuche.open(raw);
+  search(raw);
 }
 /* ---------- Gateway-Browser ---------- */
 function buildWin(){
@@ -83,8 +91,8 @@ function show(u,push){
 function options(raw){
   var u=asUrl(raw), o=[]; if(!raw) return o;
   if(u) o.push({k:"u",t:"Adresse öffnen",d:host(u)+(BASE&&u.indexOf(BASE)===0?" · Gateway":tube(u)?" · Video im Gateway-Browser":blocked(u)?" · neuer Tab ↗":" · im Gateway-Browser"),u:u});
-  o.push({k:"g",t:"Im Gateway suchen",d:"Seiten, Themen, Fachbegriffe, Grammatik"});
-  o.push({k:"w",t:"Im Web suchen",d:"DuckDuckGo · neuer Tab ↗"});
+  var g={k:"g",t:"Im Gateway suchen",d:"Seiten, Themen, Fachbegriffe, Grammatik"}, w={k:"w",t:"Im Web suchen",d:"DuckDuckGo · Such-Tab ↗"};
+  if(u) o.push(g,w); else o.push(w,g);
   if(!u) o.push({k:"p",t:"Wikipedia (English)",d:"im Gateway-Browser"});
   return o;
 }
@@ -97,18 +105,20 @@ function draw(){
 function pick(i){
   var o=O[i]||O[0], raw=inp.value.trim(); if(!o) return;
   list.hidden=true; inp.setAttribute("aria-expanded","false"); act=-1;
-  if(o.k==="u") visit(o.u); else if(o.k==="g"){ if(window.GWSuche) GWSuche.open(raw); } else if(o.k==="w") tab(web(raw),"Die Websuche öffnet in einem neuen Tab."); else show(wiki(raw),true);
+  if(o.k==="u") visit(o.u); else if(o.k==="g"){ if(window.GWSuche) GWSuche.open(raw); } else if(o.k==="w") search(raw); else show(wiki(raw),true);
 }
 function build(nav){
   bar=D.createElement("div"); bar.className="gwaB"; bar.lang="de"; bar.setAttribute("role","search"); bar.setAttribute("aria-label","Adresse und Suche");
-  bar.innerHTML='<div class="gwaI"><form class="gwaF" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.9 2.6 15.1 0 18M12 3c-2.6 2.9-2.6 15.1 0 18"/></svg>'+
+  bar.innerHTML='<div class="gwaI"><form class="gwaF" autocomplete="off"><button type="button" class="gwaG" title="Im Gateway suchen (Strg+K)" aria-label="Im Gateway suchen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>'+
     '<input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gwaList" aria-label="Im Gateway oder im Web suchen oder eine Adresse eingeben" placeholder="Suchen oder Adresse eingeben" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">'+
-    '<button type="submit" aria-label="Los">Los</button></form><ul class="gwaS" id="gwaList" role="listbox" aria-label="Was möchtest du tun?" hidden></ul><p class="gwaM" role="status" hidden></p></div>';
+    '<button type="submit" aria-label="Los" title="Im Web suchen oder Adresse öffnen">Los</button></form><ul class="gwaS" id="gwaList" role="listbox" aria-label="Was möchtest du tun?" hidden></ul><p class="gwaM" role="status" hidden></p></div>';
   nav.parentNode.insertBefore(bar,nav.nextSibling);
   inp=bar.querySelector("input"); list=bar.querySelector(".gwaS"); msg=bar.querySelector(".gwaM");
   /* gleiche Breite und Ränder wie das Menü */
   try{ var w=nav.querySelector(".in,.wrap"), cs=w&&getComputedStyle(w), I=bar.firstChild; if(cs){ if(cs.maxWidth!=="none") I.style.maxWidth=cs.maxWidth; I.style.paddingLeft=cs.paddingLeft; I.style.paddingRight=cs.paddingLeft; } }catch(e){}
   bar.querySelector("form").addEventListener("submit",function(e){ e.preventDefault(); if(act>-1) pick(act); else { var raw=inp.value; list.hidden=true; inp.setAttribute("aria-expanded","false"); go(raw); } });
+  /* Lupe: Suche im Gateway, mit dem Begriff aus dem Feld; leeres Feld = Themen A–Z */
+  bar.querySelector(".gwaG").addEventListener("click",function(){ list.hidden=true; inp.setAttribute("aria-expanded","false"); act=-1; if(window.GWSuche) GWSuche.open(inp.value.trim()); });
   inp.addEventListener("input",function(){ act=-1; say(""); draw(); });
   inp.addEventListener("focus",draw);
   inp.addEventListener("blur",function(){ setTimeout(function(){ if(D.activeElement!==inp){ list.hidden=true; inp.setAttribute("aria-expanded","false"); } },150); });
@@ -122,9 +132,9 @@ function build(nav){
 }
 var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".gwaB{--a:var(--gwa,var(--th-a,#00B2CA));position:relative;z-index:9;margin:0;padding:8px 0;background:rgba(8,13,18,.55);border-bottom:1px solid rgba(120,150,170,.16);color:#E8F0F5;color-scheme:dark;font:500 16px/1.3 Outfit,system-ui,sans-serif;letter-spacing:normal;text-align:left;text-transform:none}.gwaB:focus-within{z-index:19}.gwaB[hidden]{display:none!important}.gwaB *,.gwaW *{box-sizing:border-box}"+
-".gwaI{position:relative;box-sizing:border-box;max-width:1180px;margin:0 auto;padding:0 24px}.gwaF{display:flex;align-items:center;gap:8px;height:42px;margin:0;padding:0 5px 0 14px;border:1px solid #33485a;border-radius:999px;background:#0A0F14}.gwaF:focus-within{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}.gwaF svg{flex:none;width:20px;height:20px;color:var(--a)}"+
+".gwaI{position:relative;box-sizing:border-box;max-width:1180px;margin:0 auto;padding:0 24px}.gwaF{display:flex;align-items:center;gap:8px;height:42px;margin:0;padding:0 5px;border:1px solid #33485a;border-radius:999px;background:#0A0F14}.gwaF:focus-within{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}.gwaF svg{flex:none;width:20px;height:20px;color:var(--a)}"+
 ".gwaB input,.gwaW input{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 16px/1.2 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:normal;box-shadow:none;-webkit-appearance:none;appearance:none}.gwaB input::placeholder{color:#8298a8;font-family:Outfit,system-ui,sans-serif}"+
-".gwaF button{flex:none;height:32px;margin:0;padding:0 16px;border:0;border-radius:999px;background:var(--a);color:#031E24;font:600 15px/1 Outfit,system-ui,sans-serif;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none}.gwaF button:hover{filter:brightness(1.1)}"+
+".gwaF .gwaG{flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--a);cursor:pointer;box-shadow:none}.gwaF .gwaG:hover{background:var(--a);color:#031E24}.gwaF .gwaG svg{color:inherit}.gwaF button[type=submit]{flex:none;height:32px;margin:0;padding:0 16px;border:0;border-radius:999px;background:var(--a);color:#031E24;font:600 15px/1 Outfit,system-ui,sans-serif;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none}.gwaF button[type=submit]:hover{filter:brightness(1.1)}"+
 ".gwaS{position:absolute;left:24px;right:24px;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;border:1px solid var(--a);border-radius:16px;background:#0A0F14;box-shadow:0 18px 50px #000b}.gwaS li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0;padding:10px 12px;border-radius:10px;cursor:pointer}.gwaS li:hover,.gwaS li[aria-selected=true]{background:#17232F}.gwaS b{font-weight:600;color:#fff;overflow-wrap:anywhere}.gwaS q{quotes:'„' '“';font-weight:500;color:var(--a)}.gwaS span{margin-left:auto;font-size:14px;color:#93A8B8}"+
 ".gwaM{margin:8px 4px 0;font-size:15px;color:#b9c9d4}.gwaM[hidden],.gwaS[hidden]{display:none}.gwaM a,.gwaH a{color:var(--a);font-weight:600}"+
 ".gwaW{--a:var(--gwa,var(--th-a,#00B2CA));position:fixed;inset:0;width:min(1500px,96vw);max-width:100vw;height:92dvh;max-height:100dvh;margin:auto;padding:0;border:1px solid var(--a);border-radius:16px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:500 15px/1.35 Outfit,system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.gwaW[open]{display:flex;flex-direction:column}.gwaW::backdrop{background:rgba(3,7,11,.78)}"+

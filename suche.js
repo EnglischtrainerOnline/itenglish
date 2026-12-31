@@ -1,4 +1,5 @@
-/* Suche über das ganze Gateway: Lupe im Menü oder Strg+K. Eine Datei für alle Teile (wie discord.js).
+/* Suche über das ganze Gateway: Lupe in der Adress- und Suchleiste unter dem Menü (adressleiste.js, seit 31.12.2026; vorher Reiter im Menü) oder Strg+K.
+   Nur wo es die Leiste nicht gibt (Seite in einem Frame oder mit ?embed=), steht die Lupe weiter als Reiter im Menü (INBAR=false, Klasse gws2 am html-Element). Eine Datei für alle Teile (wie discord.js).
    Daten: suche.json (gebaut von tools/build_search.py), dazu gateway/lexicon.json und gateway/kw.json. Geladen wird erst beim Öffnen der Suche.
    Ein Treffer öffnet die passende Seite im selben Tab und trägt den Begriff dort in das Suchfeld der Seite ein (Felder 5 und 6 eines Eintrags).
    Leeres Suchfeld: alle Themen A–Z zum Anklicken (AZ, aus suche.json; Liste pflegen in tools/search_topics.txt), darunter TIPS.
@@ -9,6 +10,7 @@ if(window.GWSuche) return;
 var D=document, BASE=D.currentScript.src.replace(/suche\.js.*$/,""), KEY="gwSuche";
 var GR=[["s","Seiten & Werkzeuge",5],["t","Themen",6],["v","Fachbegriffe",8],["r","Grammatik",5],["g","Spiele & Quiz",5],["p","Phrasen & Phrasal Verbs",5],["f","Häufige Fehler",4],["e","E-Mails",4],["k","KI-Prompts & Recherche",5],["w","Links zu anderen Websites",5]];
 var TIPS=["Present Perfect","Bewerbung","Prüfung","since"];
+var INBAR=!/[?&]embed=/.test(location.search); try{ if(window.top!==window.self) INBAR=false; }catch(e){ INBAR=false; }
 var L=[], KW=null, WORDS=null, AZ=[], azTop=0, TOUCH=window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches, st={}, dlg,inp,out,bar,tab, only="", more={}, tm=0;
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9+#]+/g," ").trim(); }
@@ -107,11 +109,11 @@ function fill(){
     e.value=j.f; e.dispatchEvent(new Event("input",{bubbles:true})); setTimeout(function(){ var y=e.getBoundingClientRect().top+window.pageYOffset-110; window.scrollTo(0,Math.max(0,y)); },80); },100);
 }
 var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
-"nav .gwsTab{order:9}@media(max-width:720px){:is(nav.site,nav.gnav) .gameTab.gwsTab{right:max(16px,env(safe-area-inset-right))!important}:is(nav.site,nav.gnav) .gameTab:not(.gwsTab){right:calc(max(16px,env(safe-area-inset-right)) + 52px)!important}nav.gnav .brand,nav.site .brand{padding-right:112px!important}}@media(max-width:385px){nav.gnav .brand,nav.site .brand{white-space:normal!important;line-height:1.2!important}nav.gnav .brand span,nav.site .brand span{display:block}}"+
-"@media(min-width:721px) and (max-width:1190px){:is(nav.site,nav.gnav) :is(.in,.wrap){position:relative;gap:4px 12px!important}:is(nav.site,nav.gnav) .gameTab.gameTab{position:absolute;top:0;margin:0}:is(nav.site,nav.gnav) .gameTab.gameTab.gwsTab{right:24px}:is(nav.site,nav.gnav) .gameTab.gameTab:not(.gwsTab){right:76px}}"+
-/* 721-1040: Menue in der zweiten Zeile, darueber: alles in einer Zeile, Platz fuer zwei Reiter (Popcorn, Suche; die Farbwahl steht seit 31.12.2026 oben auf der Seite) */
+"nav .gwsTab{order:9}@media(max-width:720px){:is(nav.site,nav.gnav) .gameTab{right:max(16px,env(safe-area-inset-right))!important}.gws2 :is(nav.site,nav.gnav) .gameTab:not(.gwsTab){right:calc(max(16px,env(safe-area-inset-right)) + 52px)!important}nav.gnav .brand,nav.site .brand{padding-right:60px!important}.gws2 nav.gnav .brand,.gws2 nav.site .brand{padding-right:112px!important}}@media(max-width:385px){.gws2 nav.gnav .brand,.gws2 nav.site .brand{white-space:normal!important;line-height:1.2!important}.gws2 nav.gnav .brand span,.gws2 nav.site .brand span{display:block}}"+
+"@media(min-width:721px) and (max-width:1190px){:is(nav.site,nav.gnav) :is(.in,.wrap){position:relative;gap:4px 12px!important}:is(nav.site,nav.gnav) .gameTab.gameTab{position:absolute;top:0;right:24px;margin:0}.gws2 :is(nav.site,nav.gnav) .gameTab.gameTab:not(.gwsTab){right:76px}}"+
+/* 721-1040: Menue in der zweiten Zeile, darueber: alles in einer Zeile, Platz fuer einen Reiter (Popcorn; die Lupe steht seit 31.12.2026 in der Adressleiste, die Farbwahl oben auf der Seite). Mit gws2 zwei Reiter. */
 "@media(min-width:721px) and (max-width:1040px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:wrap!important;padding-top:4px!important;padding-bottom:4px!important;padding-right:24px!important}:is(nav.site,nav.gnav) .brand{flex:1 0 100%;min-height:40px;display:flex;align-items:center;gap:.28em}:is(nav.site,nav.gnav) ul{margin-left:0!important}:is(nav.site,nav.gnav) .gameTab.gameTab{height:42px!important;border-radius:0 0 18px 18px!important}:is(nav.site,nav.gnav) .gameTab.gameTab svg{margin-top:0!important}}"+
-"@media(min-width:1041px) and (max-width:1190px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:nowrap!important;padding-right:138px!important;min-height:69px!important}}"+
+"@media(min-width:1041px) and (max-width:1190px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:nowrap!important;padding-right:86px!important;min-height:69px!important}.gws2 :is(nav.site,nav.gnav) :is(.in,.wrap){padding-right:138px!important}}"+
 "@media(min-width:1191px){:is(nav.site,nav.gnav) :is(.in,.wrap){flex-wrap:nowrap!important}:is(nav.site,nav.gnav) .gameTab.gameTab{margin-left:-10px}:is(nav.site,nav.gnav) ul a.nl{padding-left:13px!important}:is(nav.site,nav.gnav) ul>li>a.nl{padding-right:13px!important}}"+
 ".gwsD{--a:var(--gwa,#00B2CA);position:fixed;inset:0;width:min(760px,100vw);max-width:100vw;height:min(82vh,860px);max-height:100dvh;margin:7vh auto auto;padding:0;border:1px solid var(--a);border-radius:18px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:400 16px/1.45 Outfit,system-ui,sans-serif;letter-spacing:normal;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.gwsD[open]{display:flex;flex-direction:column}.gwsD::backdrop{background:rgba(3,7,11,.72)}.gwsD *{box-sizing:border-box}"+
 ".gwsT{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-bottom:1px solid #243443;flex:none}.gwsT svg{width:24px;height:24px;flex:none;color:var(--a)}.gwsD input{flex:1;min-width:0;height:48px;margin:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 20px/1.2 Outfit,system-ui,sans-serif;box-shadow:none;-webkit-appearance:none;appearance:none}.gwsD input::placeholder{color:#8298a8}.gwsD input::-webkit-search-cancel-button{display:none}"+
@@ -123,7 +125,8 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".gwsM{margin:8px 0 0!important}.gwsH{margin:16px 0 12px;color:#b9c9d4;font-size:16px}.gwsH b{color:#fff}.gwsC{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.gwsD :focus-visible{outline:2px solid #fff;outline-offset:-2px}.gwsD input:focus-visible{outline:0}@media(max-width:720px){.gwsD{height:100dvh;margin:0;border:0;border-radius:0}.gwsT{padding-left:14px}.gwsO,.gwsG{padding-left:16px;padding-right:16px}}@media print{.gwsD,.gwsTab{display:none!important}}";
 D.head.appendChild(css);
 function init(){
-  var g=D.querySelector("nav.site .in,nav.gnav .in")||D.querySelector("nav .gameTab"); g=D.querySelector("nav .gameTab"); if(!g||D.querySelector(".gwsTab")) return;
+  var g=D.querySelector("nav.site .in,nav.gnav .in")||D.querySelector("nav .gameTab"); g=D.querySelector("nav .gameTab"); if(INBAR&&D.querySelector("nav.site,nav.gnav")){ fill(); return; } if(!g||D.querySelector(".gwsTab")) return;
+  D.documentElement.classList.add("gws2");
   var c=g; tab=D.createElement("button"); tab.type="button"; tab.className="gameTab gwsTab"; tab.title="Suche (Strg+K)"; tab.setAttribute("aria-label","Im Gateway suchen"); tab.setAttribute("aria-haspopup","dialog"); tab.setAttribute("aria-expanded","false");
   tab.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>';
   c.parentNode.insertBefore(tab,c.nextSibling); tab.addEventListener("click",function(){ open(); });
