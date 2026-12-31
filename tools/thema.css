@@ -36,3 +36,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:15px}foote
 .goal{margin:0 0 6px;font:600 clamp(22px,3vw,30px)/1.25 var(--display);max-width:32ch;text-wrap:balance}.goal small{display:block;font-size:.65em;font-weight:500;color:var(--muted)}.btn{cursor:pointer;font-family:inherit}.task{margin:26px 0 0;padding:20px 22px;border-left:4px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0}.task h2{margin:0 0 8px;font:700 22px/1.25 var(--display)}.task p{margin:0 0 8px;max-width:70ch}
 .fq{border-top:1px solid var(--line);padding:6px 0}.pr{white-space:pre-wrap;overflow-wrap:break-word;margin:0;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:15px/1.6 var(--mono)}
 @media print{.gnav,.crumbs,footer,.pn,.gwl-tv{display:none}body{background:#fff;color:#000}}
+/* Aktiver Menüpunkt mit Untermenü: das ganze Feld samt Pfeil ist farbig, wie in den anderen Teilen (.nlwrap.on). Die Seiten hier markieren nur den Link (aria-current). */
+.gnav .nlwrap:has(>a.nl[aria-current=page]),.gnav .nlwrap:has(>a.nl[aria-current=page]):hover{border-color:var(--lt-accent);background:var(--lt-accent);color:var(--lt-ink)}
+.gnav .nlwrap:has(>a.nl[aria-current=page]) a.nl,.gnav .nlwrap:has(>a.nl[aria-current=page]) .nl-caret{background:none;border-color:transparent;color:var(--lt-ink);font-weight:600}
+.gnav ul>li:last-child>.nlwrap:has(>a.nl[aria-current=page]){border-radius:0 999px 999px 0}
