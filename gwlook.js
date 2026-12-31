@@ -11,6 +11,8 @@
 "use strict";
 if(window.GWLook) return;
 var D=document,me=D.currentScript,part=me&&me.getAttribute("data-part")||"main";
+/* Kurse: Platz für den Monitor freihalten, bis er eingebaut ist (kein Sprung beim Laden); nur in der Kursübersicht */
+if(part==="kurse"&&!location.hash){ D.documentElement.classList.add("gwlK0"); addEventListener("hashchange",function(){ D.documentElement.classList.remove("gwlK0"); }); }
 function mix(p,b){ return "color-mix(in srgb,var(--gwa) "+p+"%,"+(b||"var(--gwb)")+")"; }
 var still="@media(prefers-reduced-motion:no-preference)";
 var H=".page>header:not(.x)";
@@ -94,8 +96,8 @@ css+=".gwl-v .a0{fill:"+A(6)+"}.gwl-v .a1{fill:"+A(14)+"}.gwl-v .a2{fill:"+A(27)
 /* ---- parts of the Gateway that are not built like the main one ---- */
 var PC={
 /* Kurse: one menu is enough, heading and update label share the band with the monitor; while a course is open it stays small */
-kurse:"header.top .brand{display:none}.gwl-kh>.hero{max-width:1180px;padding:36px 20px 6px}.gwl-kh>.gw-updw{max-width:1180px;padding:2px 20px 24px}.gwl-kh .hero h1{color:var(--gwa);font-size:clamp(28px,5vw,44px)}@media(min-width:1001px){.gwl-kh{min-height:306px}.gwl-kh .gwl-tv{right:max(20px,calc((100% - 1140px)/2))}.gwl-kh>.hero>*{max-width:min(560px,calc(100% - 484px))}}"
- +".gwl-kh.open{min-height:0}.gwl-kh.open .gwl-tv{display:none}.gwl-kh.open>.hero>*{max-width:none}",
+kurse:"header.top .brand{display:none}.gwl-kh>.hero{max-width:1120px;padding:36px 24px 6px}.gwl-kh>.gw-updw{max-width:1120px;padding:2px 24px 24px}.gwl-kh .hero h1{color:var(--gwa);font-size:clamp(28px,5vw,44px)}@media(min-width:1001px){.gwl-kh{min-height:306px}.gwl-kh .gwl-tv{right:max(24px,calc((100% - 1072px)/2))}.gwl-kh>.hero>*{max-width:min(560px,calc(100% - 484px))}}"
+ +"@media(max-width:720px){.gwl-kh>.hero,.gwl-kh>.gw-updw{padding-left:16px;padding-right:16px}}@media(min-width:1001px){html.gwlK0 :not(.gwl-kh)>#hero{margin-bottom:85px}html.gwlK0 .gwl-kh{min-height:306px!important}}@media(max-width:1000px){html.gwlK0 :not(.gwl-kh)>#hero{margin-top:calc(min(100vw - 32px,520px)*.57 + 30px)}}.gwl-kh.open{min-height:0}.gwl-kh.open .gwl-tv{display:none}.gwl-kh.open>.hero>*{max-width:none}",
 /* IT-Nachrichten: the paper lies in a microfilm reader */
 news:"@media(min-width:760px){.sheet{margin:40px auto 76px!important;border-radius:10px;border:0!important;box-shadow:0 0 0 2px #03070a,0 0 0 16px "+mix(12,"#0c1417")+",0 0 0 17px "+mix(46,"#26343a")+",0 26px 0 0 "+mix(12,"#0c1417")+",0 30px 60px rgba(0,0,0,.6),0 0 70px color-mix(in srgb,var(--gwa) 18%,transparent)!important}.sheet::after{content:'';position:absolute;right:26px;bottom:-15px;width:22px;height:8px;border-radius:2px;background:var(--gwm);box-shadow:0 0 10px var(--gwm)}}.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(180deg,rgba(70,50,10,.05) 0 1px,transparent 1px 3px)}.mast h1{text-shadow:none}",
 /* Spielhalle: neon sign in the two Gateway colours */

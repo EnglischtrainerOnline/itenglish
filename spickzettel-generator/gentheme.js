@@ -74,7 +74,9 @@ var t=P[look]; if(!t) return;
 
 var pr=look==="prompt",ON="body:not(.built):not(.solo)",H=pr?ON+">.gt-top":ON+" header.page";
 function A(v){ return "color-mix(in srgb,var(--accent) "+v+"%,var(--bg))"; }
-var css="body{--w:"+t.w+";--w2:color-mix(in srgb,var(--w) 48%,var(--bg));--wl:color-mix(in srgb,var(--w) 55%,#fff);--k:color-mix(in srgb,var(--w) 8%,transparent)}"
+/* 31 Dec 2026: second colour = Gateway amber on all pages, as in pagethemes.js (W2); the w values in P are kept only as a record. To go back: t.w instead of W2. */
+var W2="var(--gwm,#F7A541)";
+var css="body{--w:"+W2+";--w2:color-mix(in srgb,var(--w) 48%,var(--bg));--wl:color-mix(in srgb,var(--w) 55%,#fff);--k:color-mix(in srgb,var(--w) 5%,transparent)}"
  +ON+"{background:linear-gradient(180deg,color-mix(in srgb,var(--w) 6%,var(--bg)),var(--bg) 1500px) var(--bg)}"
  +ON+" :is(header.page,main,.wrap){--surface:color-mix(in srgb,var(--w) 7%,#111923);--surface2:color-mix(in srgb,var(--w) 11%,#17232F);--panel:color-mix(in srgb,var(--w) 7%,#121c25);--panel2:color-mix(in srgb,var(--w) 11%,#182632);--line:color-mix(in srgb,var(--w) 24%,#243443)}"
  +(pr?".gt-top{position:relative;height:0}"+ON+" .wrap{position:relative}"+ON+" header.top{min-height:262px;justify-content:center}"+ON+" header.top>p:not(.gw-upd){max-width:40ch}"

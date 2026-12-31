@@ -9,6 +9,51 @@
 "use strict";
 if(window.GWSuche) return;
 var D=document, BASE=D.currentScript.src.replace(/suche\.js.*$/,""), KEY="gwSuche";
+/* RAHMEN (31.12.2026, Kips Wunsch: einheitliches Bild und weiche Übergänge von Seite zu Seite). Gilt für alle Teile, weil suche.js auf jeder Seite ohne defer im Kopf steht.
+   1 Platz halten: Adressleiste, Kopfzeile und Punktezeile kommen erst nach dem Laden. Ihr Platz ist ab dem ersten Bild frei, damit der Inhalt nicht mehr nach unten springt.
+     Höhen je Fensterbreite stehen in localStorage gwRahmen1 (nach dem ersten Besuch genau, davor Richtwerte in RD). seitenpunkte.js meldet mit dem Ereignis "gwseite", dass die Punktezeile entschieden ist.
+   2 Übergänge: Wechsel zwischen Seiten blendet weich über (View Transitions, wo der Browser sie kann); im Haupt-Gateway blendet die neue Seite ein. Aus bei "weniger Bewegung".
+   3 Eine Spalte, ein Menü: gleiche Ränder (24 px, am Handy 16 px), gleiche Schriftgrößen und -stärken im Menü aller Teile; kein Verrutschen des Menüs durch fette aktive Einträge.
+   Alle Regeln beginnen mit html.gwR, damit sie die Regeln der einzelnen Teile sicher überstimmen. Abschalten: RAHMEN=false. */
+var RAHMEN=true;
+(function(){
+  if(!RAHMEN) return;
+  var H=D.documentElement, top=true; try{ top=window.top===window.self; }catch(e){ top=false; }
+  var bars=top&&!/[?&]embed=/.test(location.search), start=false; try{ start=location.pathname.replace(/index\.html$/,"")===new URL(BASE).pathname; }catch(e){}
+  H.classList.add("gwR"); if(start) H.classList.add("gwSt");
+  var css="@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}"+
+  "@keyframes gwRin{from{opacity:0}}html.gwR section.page[id^=page-]:not([hidden]){animation:gwRin .22s ease-out}"+
+  "@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html.gwR section.page[id^=page-]:not([hidden]){animation:none}}"+
+  /* Menü: überall gleiche Maße */
+  "html.gwR nav.site .brand{font-size:17.6px}html.gwR :is(nav.site,nav.gnav) .brand span{font-weight:500}html.gwR nav.site a.nl{font-size:14.4px}"+
+  "html.gwR :is(nav.site,nav.gnav) :is(.nl,.nl-caret,.nlwrap.on a.nl,.nlwrap.on .nl-caret,a.nl[aria-current=page]){font-weight:500!important}"+
+  "html.gwR :is(nav.site,nav.gnav) .brand{line-height:1.4!important}html.gwR nav.site .wrap{gap:4px 18px}@media(min-width:1191px){html.gwR nav.site .nl-caret{width:32px;padding:0 8px 0 0}}"+
+  "@media(min-width:721px){html.gwR nav.site .wrap{padding-left:24px;padding-right:24px}}"+
+  "@media(max-width:720px){html.gwR nav.site ul>li>a.nl{padding:0 9px!important}html.gwR nav.site .nlwrap a.nl{padding:0 0 0 9px!important}html.gwR nav.site .nl-caret{width:24px!important;padding:0 6px 0 0!important}}"+
+  "@media(max-width:720px){html.gwR nav.site .wrap{padding-left:16px;padding-right:16px}html.gwR nav.site a.nl{font-size:13.12px}html.gwR :is(.gwaI,.gwkI,.gspI){padding-left:16px!important;padding-right:16px!important}html.gwR .gwaS{left:16px;right:16px}}"+
+  /* Startseite: Punktezeile so breit wie die Zeilen darüber */
+  "html.gwSt .gsp .gspI{max-width:none!important;padding-left:0!important;padding-right:0!important}";
+  if(bars){
+    var RD=innerWidth>720?[59,64,74]:innerWidth>520?[55,94,84]:[55,130,136], R=RD, K="gwRahmen1", M={};
+    try{ M=JSON.parse(localStorage.getItem(K)||"{}")||{}; var c=M[innerWidth]; if(c&&c.length===3) R=[c[0]||RD[0],c[1]||RD[1],c[2]||RD[2]]; }catch(e){ M={}; }
+    var a=R[0], k=start?0:R[1], p=R[2];
+    H.classList.add("gwRs");
+    /* Platzhalter .gwRh direkt hinter dem Menü (ein echtes Element, damit keine Außenabstände zusammenfallen). Die drei Zeilen setzen sich davor; er schrumpft um ihre Höhe. */
+    css+=".gwRh{display:none}html.gwRs .gwRh{display:block;height:"+(a+k+(start?0:p))+"px}html.gwRs .gwaB + .gwRh{height:"+(k+(start?0:p))+"px}html.gwRs .gwkB + .gwRh,html.gwRs .gsp[hidden] + .gwRh{height:"+p+"px}"+
+      "html.gwRs .gsp:not([hidden]) + .gwRh,html.gwRp .gwRh{display:none}"+(start?"html.gwRs:not(.gwRp) .bar:not(:has(+ .gsp:not([hidden]))){margin-bottom:"+p+"px!important}":"")+
+      "@media print{.gwRh{display:none!important}}body.playing .gwRh{display:none!important}";
+    var put=function(){ var n=D.querySelector("nav.site,nav.gnav"); if(!n||!n.parentNode) return false; if(!D.querySelector(".gwRh")){ var h=D.createElement("div"); h.className="gwRh"; h.setAttribute("aria-hidden","true"); n.parentNode.insertBefore(h,n.nextSibling); } return true; };
+    if(!put()) try{ var mo=new MutationObserver(function(){ if(put()) mo.disconnect(); }); mo.observe(H,{childList:true,subtree:true}); D.addEventListener("DOMContentLoaded",function(){ put(); mo.disconnect(); }); }catch(e){}
+    var done=function(){
+      if(H.classList.contains("gwRp")) return; H.classList.add("gwRp");
+      try{ var A=D.querySelector(".gwaB"), Kz=D.querySelector(".gwkB"), P=D.querySelector(".gsp"), v=[A?A.offsetHeight:0,Kz?Kz.offsetHeight:0,P&&!P.hidden?P.offsetHeight:0], o=M[innerWidth]||RD;
+        if(v[0]){ M[innerWidth]=[v[0],v[1]||o[1],v[2]||o[2]]; var ks=Object.keys(M); if(ks.length>12) delete M[ks[0]]; localStorage.setItem(K,JSON.stringify(M)); } }catch(e){}
+    };
+    window.addEventListener("gwseite",function(){ setTimeout(done,60); });
+    setTimeout(done,6000); setTimeout(function(){ H.classList.remove("gwRs"); var h=D.querySelector(".gwRh"); if(h) h.remove(); },9000);
+  }
+  var st=D.createElement("style"); st.dataset.nt="1"; st.id="gwRahmen"; st.textContent=css; D.head.appendChild(st);
+})();
 /* Gelöste Fragen (geloest.js): jede Frage gibt nur einmal Punkte. Muss fertig geladen sein, bevor die Quiz-Dateien der Seite starten, deshalb hier direkt in die Seite geschrieben
    (suche.js steht auf jeder Seite ohne defer im Kopf). Nur wenn die Seite schon fertig ist, wird die Datei nachgeladen. */
 try{ if(!window.GWDone){ if(D.readyState==="loading") D.write('<script src="'+BASE+'geloest.js"><\/script>'); else { var gd=D.createElement("script"); gd.src=BASE+"geloest.js"; gd.async=false; D.head.appendChild(gd); } } }catch(e){}

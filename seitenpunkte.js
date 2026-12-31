@@ -168,7 +168,9 @@ function refresh(force){
   if(!MAP||!place()) return Promise.resolve(null);
   var P=where(), my=++seq; cur=P;
   if(force) try{ sessionStorage.removeItem("gwSeite:"+P.key); }catch(e){}
-  return count(P).then(function(c){ if(my!==seq) return c; if(!c||!c.n){ row.hidden=true; return c; } paint(P,c); return c; },function(){ if(my===seq&&row) row.hidden=true; return null; });
+  /* "gwseite": Die Zeile ist entschieden (da oder nicht da); suche.js (RAHMEN) gibt dann den freigehaltenen Platz auf. */
+  var fertig=function(){ try{ W.dispatchEvent(new Event("gwseite")); }catch(e){} };
+  return count(P).then(function(c){ if(my!==seq) return c; if(!c||!c.n){ row.hidden=true; fertig(); return c; } paint(P,c); fertig(); return c; },function(){ if(my===seq&&row) row.hidden=true; fertig(); return null; });
 }
 function soon(){ clearTimeout(tm); tm=setTimeout(function(){ refresh(); },250); }
 function start(){
@@ -179,7 +181,7 @@ function start(){
     W.addEventListener("hashchange",soon); W.addEventListener("gwdone",soon); D.addEventListener("bqchange",soon);
     W.addEventListener("storage",function(e){ if(e.key==="gwSolved1"||e.key===null) soon(); });
     W.addEventListener("pageshow",function(e){ if(e.persisted) soon(); });
-  },function(){});
+  },function(){ try{ W.dispatchEvent(new Event("gwseite")); }catch(e){} });
 }
 W.GWSeite={count:function(){ return MAP?count(where()):Promise.resolve(null); },refresh:function(){ return refresh(true); }};
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start); else start();
