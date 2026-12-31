@@ -56,7 +56,7 @@ const css=document.createElement('style');css.textContent=`
 [data-g=helpdesk] #dom{background:linear-gradient(#f3c79a 0 60%,#9a5f3c 60%)}[data-g=helpdesk] #dom .st{color:#3d2413}
 #play.dom #dom button:not(.c):not(.wsg button):active{translate:0 2px}
 /* arcade hall */
-#lobby{padding-top:0;max-width:1560px}
+#lobby{padding-top:0;max-width:1120px}
 body:not(.playing){background:radial-gradient(1200px 520px at 50% 60px,#2a1450,#0000 70%),linear-gradient(#0b0a1c,#07131c 900px)}
 #lobby .top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;padding:22px 0 18px;margin:0}#lobby .top>div:first-child{flex:1 1 560px}.topR{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}.topR p.gw-upd{margin:0!important}
 .top h1{font-size:clamp(40px,5.4vw,76px)!important;line-height:1;color:#ff7fb4;text-shadow:0 0 6px #ff4f97,0 0 34px #ff2f86aa}.top h1 span{color:#6ff0ff;text-shadow:0 0 6px #00c8e6,0 0 34px #00b2caaa}

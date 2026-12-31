@@ -207,7 +207,10 @@ button,select,textarea,input{font:inherit;color:inherit}
 #pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px 16px;background:#0b1d29;border-block:1px solid var(--line)}
 #pick label{font-size:13px;color:var(--soft);display:grid;gap:2px}
 @media(max-width:700px){#pick{grid-template-columns:1fr 1fr;gap:6px 8px;padding:8px 12px}}
-#lobby{max-width:1500px;margin:auto;padding:24px 16px 56px}
+/* same column as every other page: 1120 px, side margins 24 px (16 px up to 720 px); see rahmen-notes */
+#lobby{box-sizing:border-box;max-width:1120px;margin:auto;padding:24px 24px 56px}
+#pick{padding-inline:max(24px,calc((100% - 1120px)/2 + 24px))}
+@media(max-width:720px){#lobby{padding-inline:16px}#pick{padding-inline:16px}}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-bottom:16px}
 .top h1{font-size:clamp(34px,5vw,52px)}.top p{margin:4px 0 0;color:var(--soft);max-width:60ch}
 .top>div:first-child{flex:1 1 340px}
@@ -336,7 +339,7 @@ button,select,textarea,input{font:inherit;color:inherit}
 <script src="infokarte.js"></script>
 <script src="pause.js"></script>
 <script src="buzzer.js"></script>
-<script src="juice.js?v=3"></script>
+<script src="juice.js?v=4"></script>
 <script src="halle.js"></script>
 <script>
 /* Gateway menu: same behaviour as on the Startseite */
