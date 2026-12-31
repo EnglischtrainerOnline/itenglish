@@ -37,7 +37,8 @@ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&a
 function host(u){ try{ return new URL(u).hostname.replace(/^www\./,""); }catch(e){ return u; } }
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
 function vw(){ return document.documentElement.clientWidth||window.innerWidth; }
-function vh(){ return window.innerHeight; }
+/* Unten bleibt ein Streifen frei: dort stehen auf jeder Seite die vier Reiter (Timer, Rangliste, Farben, Zufallsquiz) und, wenn offen, die Timer-Leiste. Das Fenster liegt nie darüber (31.12.2026, Kips Wunsch). */
+function vh(){ var b=0; try{ b=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lt-h"))||0; }catch(e){} return window.innerHeight-(window.innerHeight>320?44+b:0); }
 
 /* ---------- Sekunde und Teil aus dem YouTube-Player ---------- */
 function url(ids,t,i,auto){
@@ -200,7 +201,7 @@ function build(){
   function done(e){ if(!z||e.pointerId!==z.id) return; z=null; el.classList.remove("drag"); save(); }
   size.addEventListener("pointerup",done); size.addEventListener("pointercancel",done);
   size.addEventListener("keydown",function(e){ var k={ArrowLeft:-32,ArrowRight:32}[e.key]; if(!k) return; e.preventDefault(); width(el.getBoundingClientRect().width+k); save(); });
-  window.addEventListener("resize",function(){ if(el.hidden) return; fit(); });
+  window.addEventListener("resize",function(){ if(el.hidden) return; fit(); }); window.addEventListener("lt:show",function(){ if(!el.hidden) setTimeout(fit,60); });
 }
 /* ---------- Der laufende Film bleibt über Seitenwechsel erhalten ---------- */
 function read(){ try{ var o=JSON.parse(sessionStorage.getItem(NOW)||"null"); if(o&&(o.ids||typeof o.web==="string"&&/^https:\/\//.test(o.web))&&Date.now()-(o.at||0)<MAXAGE) return o; }catch(e){} return null; }

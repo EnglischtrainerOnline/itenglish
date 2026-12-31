@@ -2,7 +2,7 @@
    Dort sucht quiz.js (lucky) ein zufälliges Thema aus allen Rubriken, das noch offene Fragen hat, zuerst eines, das in der Checkliste (Meilensteine) noch fehlt.
    Gestellt werden nur Fragen, die noch nicht gelöst sind; Punkte, gelöste Fragen und der Haken in der Checkliste entstehen wie bei jedem Quiz.
    Geladen von suche.js. Der Reiter steht rechts neben Timer, Rangliste und Farben (Abstand 54px); mit ihm rückt die ganze Reihe 27px nach links, damit sie in der Mitte bleibt.
-   Nicht da: in einem Frame, mit ?embed=, während eines Spiels (body.playing), solange auf der Quiz-Seite ein Quiz läuft, beim Drucken. Ausschalten: die Zeile mit zufallsquiz.js in suche.js löschen. Nicht verwechseln mit zufall.js (Zufallsseite, Misch-Reiter oben im Menü). */
+   Seit 31.12.2026 (Kips Wunsch) bleiben alle vier Reiter auf jeder Seite stehen, auch während eines Spiels oder Quiz. Nicht da: in einem Frame, mit ?embed=, bei einer Durchsage (.an-full), beim Drucken. Ausschalten: die Zeile mit zufallsquiz.js in suche.js löschen. Nicht verwechseln mit zufall.js (Zufallsseite, Misch-Reiter oben im Menü). */
 (function(){
 "use strict";
 if(window.GWZufallsquiz) return; window.GWZufallsquiz=1;
@@ -18,7 +18,7 @@ st.textContent=
 +"body:has(.lt-tab):not(:has(.rl-tab)) .zq-tab,body:has(.rl-tab):not(:has(.lt-tab)) .zq-tab{left:calc(50% + 58px)}body:has(.lt-tab):has(.rl-tab) .zq-tab{left:calc(50% + 85px)}"
 +"body:not(:has(.gwcB)) .zq-tab{margin-left:-54px}"
 +"body:has(.zq-tab) :is(.lt-tab,.rl-tab,.rl-plus,.gwcB,.zq-tab){translate:-27px 0}"
-+"html:has(.an-full) .zq-tab,body.playing .zq-tab,body:has(#qg:not(.qg-end)) .zq-tab,body:has(.qg-roll) .zq-tab{display:none}"
++"html:has(.an-full) .zq-tab{display:none}"
 +"@media(prefers-reduced-motion:no-preference){.zq-tab svg{animation:zqIdle 9s ease-in-out infinite}.zq-tab:hover svg{animation:zqSpin .5s ease-in-out}.zq-tab.zq-go svg{animation:zqSpin .35s linear infinite}}"
 +"@keyframes zqIdle{0%,86%,100%{transform:none}89%{transform:rotate(-16deg)}93%{transform:rotate(14deg)}97%{transform:rotate(-6deg)}}@keyframes zqSpin{to{transform:rotate(360deg)}}"
 +"@media print{.zq-tab{display:none!important}}";
