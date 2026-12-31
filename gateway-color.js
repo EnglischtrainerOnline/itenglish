@@ -134,3 +134,75 @@ window.addEventListener("resize",place); window.addEventListener("hashchange",fu
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 window.GWColor={get:function(){ return cur; },set:choose,link:function(){ return location.origin+address(true); },favourites:FAV};
 })();
+
+/* Kompakte Menüs mit seitlichen Untermenüs (Wunsch von Kip, 31.12.2026). Gilt in allen Teilen, weil jede Seite diese Datei lädt; das Menü-HTML bleibt, wie es ist (flache Liste mit Trennlinien).
+   Jeder Abschnitt eines Menüs (zwischen zwei Trennlinien) mit mindestens MIN Einträgen und einem Namen in NAMES wird zu einer Zeile, die ihre Einträge seitlich aufklappt.
+   Maus: Zeigen öffnet. Tastatur: Enter oder Pfeil rechts öffnet, Pfeil links oder Esc schließt. Handy oder kein Platz daneben: Die Einträge klappen unter der Zeile auf.
+   Neuer Abschnitt in einem Menü: Namen in NAMES eintragen (Reihenfolge = Abschnitte von oben nach unten, null = Einträge bleiben direkt sichtbar). Ohne Namen bleibt ein Abschnitt flach. */
+(function(){
+"use strict";
+var NAMES={subKurs:[null,null,"Unterlagen"],subTools:["Trainer & Praxis","Generatoren"],subSprache:["Lernweg","Grammatik & Sätze","Wortschatz"],subKI:[null,"Themen-Prompts",null]};
+var MIN=3,TWO=9,HOVER=!!(window.matchMedia&&window.matchMedia("(hover:hover)").matches),done=false;
+var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+var S=":is(nav.gnav,nav.site) .submenu";
+var CSS=
+'nav.gnav .submenu{--gm-a:var(--lt-accent);--gm-s:var(--lt-surface);--gm-s2:var(--lt-surface2);--gm-t:var(--lt-text);--gm-i:var(--lt-ink);--gm-l:var(--lt-line)}nav.site .submenu{--gm-a:var(--accent);--gm-s:var(--surface);--gm-s2:var(--surface2);--gm-t:var(--text);--gm-i:var(--accent-ink);--gm-l:var(--line)}'+
+S+'.gwm{min-width:188px!important;padding:5px!important}'+S+'.gwm:not(.gwm-in){overflow:visible!important}'+S+'.gwm.gwm-in{overflow-y:auto!important;overscroll-behavior:contain;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px)}'+
+S+'.gwm .sdiv{margin:4px 8px!important}'+
+S+'.gwm .gwm-w{position:relative}'+
+S+'.gwm .gwm-g{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:44px;margin:0;padding:0 8px 0 14px;box-sizing:border-box;border:0;border-radius:10px;background:none;color:var(--gm-t);font:inherit;font-weight:500;font-size:14.5px;line-height:1.2;letter-spacing:normal;text-transform:none;text-align:left;white-space:nowrap;cursor:pointer;box-shadow:none;-webkit-tap-highlight-color:transparent}'+
+S+'.gwm .gwm-g svg{flex:none;width:13px;height:13px;opacity:.7}'+
+S+'.gwm .gwm-g:hover,'+S+'.gwm .gwm-w.open>.gwm-g{background:var(--gm-s2);color:var(--gm-a)}'+
+S+'.gwm .gwm-w:has([aria-current=page])>.gwm-g{color:var(--gm-a);font-weight:600}'+
+S+'.gwm .gwm-g:focus-visible{outline:2px solid var(--gm-a);outline-offset:-2px}'+
+S+'.gwm .gwm-f{display:none;position:absolute;left:calc(100% + 3px);top:-6px;z-index:2;min-width:188px;padding:5px;box-sizing:border-box;background:var(--gm-s);border:1px solid var(--gm-a);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.55);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}'+
+S+'.gwm .gwm-w.open>.gwm-f{display:block}'+S+'.gwm .gwm-w.open>.gwm-f.gwm-2{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--gm-n),auto);column-gap:4px}'+
+S+'.gwm .gwm-w.gwm-l>.gwm-f{left:auto;right:calc(100% + 3px)}'+
+/* unter der Zeile aufklappen (Handy, kein Platz daneben) */
+S+'.gwm .gwm-w.gwm-i>.gwm-f{position:static;display:none;min-width:0;max-height:none;overflow:visible;margin:0 0 4px 12px;padding:0 0 0 4px;border:0;border-left:1px solid var(--gm-l);border-radius:0;box-shadow:none;background:none}'+S+'.gwm .gwm-w.gwm-i.open>.gwm-f{display:block}'+
+S+'.gwm .gwm-w.gwm-i.open>.gwm-g svg{transform:rotate(90deg)}'+
+/* mit Maus: niedrigere Zeilen. Auf Touch-Geräten bleiben 44px zum Tippen */
+'@media(hover:hover) and (pointer:fine){'+S+'.gwm a.sl,'+S+'.gwm .gwm-g{min-height:32px!important;font-size:14px!important}'+S+'.gwm a.sl{padding:0 12px!important}'+S+'.gwm .gwm-g{padding:0 6px 0 12px}'+S+'.gwm .sdiv{margin:3px 8px!important}}';
+function build(m){
+  var names=NAMES[m.id]||[],kids=[].slice.call(m.children),secs=[[]],n=0;
+  m.classList.add("gwm");
+  kids.forEach(function(k){ if(k.classList.contains("sdiv")) secs.push([]); else if(k.matches("a.sl")) secs[secs.length-1].push(k); });
+  secs.forEach(function(L,i){ var nm=names[i]; if(!nm||L.length<MIN) return;
+    var w=document.createElement("div"),b=document.createElement("button"),f=document.createElement("div"),id=m.id+"F"+i;
+    w.className="gwm-w"; b.type="button"; b.className="gwm-g"; b.setAttribute("aria-haspopup","true"); b.setAttribute("aria-expanded","false"); b.setAttribute("aria-controls",id); if(m.getAttribute("role")==="menu") b.setAttribute("role","menuitem");
+    b.innerHTML="<span></span>"+ARROW; b.firstChild.textContent=nm;
+    f.className="gwm-f"+(L.length>=TWO?" gwm-2":""); f.id=id; f.setAttribute("role","group"); f.setAttribute("aria-label",nm); f.style.setProperty("--gm-n",Math.ceil(L.length/2));
+    m.insertBefore(w,L[0]); w.appendChild(b); w.appendChild(f); L.forEach(function(a){ f.appendChild(a); });
+    wire(m,w,b,f); n++; });
+  if(n&&window.MutationObserver) new MutationObserver(function(){ if(m.hidden) shut(m); else if(narrow()){ var w=m.querySelector(".gwm-w:has([aria-current=page])"); if(w) show(m,w); } }).observe(m,{attributes:true,attributeFilter:["hidden"]});
+}
+function narrow(){ return document.documentElement.clientWidth<=720; }
+function shut(m,keep){ [].forEach.call(m.querySelectorAll(".gwm-w.open"),function(w){ if(w===keep) return; w.classList.remove("open"); w.firstChild.setAttribute("aria-expanded","false"); }); if(!m.querySelector(".gwm-w.gwm-i.open")) m.classList.remove("gwm-in"); }
+function show(m,w){
+  var b=w.firstChild,f=w.lastChild,W=document.documentElement.clientWidth,H=window.innerHeight,r,need,inl;
+  shut(m,w); w.classList.remove("gwm-l","gwm-i"); m.classList.remove("gwm-in"); f.style.top=""; w.classList.add("open"); b.setAttribute("aria-expanded","true");
+  r=m.getBoundingClientRect(); need=f.offsetWidth+11; inl=narrow();
+  if(!inl&&r.right+need>W){ if(r.left-need>=0) w.classList.add("gwm-l"); else inl=true; }
+  if(inl){ w.classList.add("gwm-i"); m.classList.add("gwm-in"); return; }
+  /* nicht über den unteren oder oberen Rand hinaus */
+  r=f.getBoundingClientRect(); var d=r.bottom-(H-8); if(d>0) f.style.top=(-6-Math.min(d,Math.max(0,r.top-8)))+"px";
+}
+function wire(m,w,b,f){
+  var t=null;
+  function hide(){ clearTimeout(t); if(!w.classList.contains("open")) return; w.classList.remove("open"); b.setAttribute("aria-expanded","false"); if(!m.querySelector(".gwm-w.gwm-i.open")) m.classList.remove("gwm-in"); }
+  if(HOVER){ w.addEventListener("mouseenter",function(){ clearTimeout(t); if(!narrow()&&!w.classList.contains("open")) show(m,w); });
+    w.addEventListener("mouseleave",function(){ if(w.classList.contains("gwm-i")) return; clearTimeout(t); t=setTimeout(hide,220); });
+    /* andere Zeile desselben Menüs: sofort wechseln */
+    m.addEventListener("mouseover",function(e){ var x=e.target.closest&&e.target.closest("a.sl,.gwm-g"); if(x&&!w.contains(x)&&!w.classList.contains("gwm-i")) hide(); }); }
+  b.addEventListener("click",function(e){ e.preventDefault(); e.stopPropagation(); clearTimeout(t); var o=w.classList.contains("open"); if(o&&(w.classList.contains("gwm-i")||!e.detail||!HOVER)) hide(); else if(!o) show(m,w); if(!e.detail&&w.classList.contains("open")){ var a=f.querySelector("a.sl"); if(a) a.focus(); } });
+  b.addEventListener("keydown",function(e){ if(e.key==="ArrowRight"||e.key==="ArrowDown"&&w.classList.contains("gwm-i")){ e.preventDefault(); show(m,w); var a=f.querySelector("a.sl"); if(a) a.focus(); } });
+  f.addEventListener("keydown",function(e){ if(e.key==="Escape"||e.key==="ArrowLeft"){ e.preventDefault(); e.stopPropagation(); hide(); b.focus(); } });
+  w.addEventListener("focusout",function(e){ if(w.classList.contains("gwm-i")) return; if(!e.relatedTarget||!w.contains(e.relatedTarget)){ clearTimeout(t); t=setTimeout(function(){ if(!w.contains(document.activeElement)&&!w.matches(":hover")) hide(); },120); } });
+}
+function init(){ if(done) return; var L=document.querySelectorAll(S); if(!L.length) return; done=true;
+  var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=CSS; document.head.appendChild(st);
+  [].forEach.call(L,build);
+  window.addEventListener("resize",function(){ [].forEach.call(L,function(m){ shut(m); }); }); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+window.addEventListener("load",init);
+})();
