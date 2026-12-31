@@ -54,6 +54,7 @@ var APPS={
     {id:"bl",name:"Blog (Übungen zu den Beiträgen)",keys:[["blogProg1","max"]]},
     {id:"qg",name:"Quiz (selbst erstellt)",keys:[["qgProg1","max"],["qgSet1","set"]]},
     {id:"rm",name:"Redemittel (Quiz)",keys:[["rmProg1","max"]]},
+    {id:"ko",name:"Kollokationen (Quiz)",keys:[["koProg1","max"]]},
     {id:"em",name:"E-Mail-Trainer (Übungen)",keys:[["emProg1","max"]]},
     {id:"zt",name:"Zeitentafel (Quiz)",keys:[["ztProg1","max"]]},
     {id:"pg",name:"Prompt-Generator (Quiz)",keys:[["pgProg1","max"]]},
