@@ -1,0 +1,44 @@
+/* SEITEN-ZAUBER: the animated symbols of the Startseite (book = Blog, controller = Spielhalle) next to the title of their own page.
+   Markup: <div class="zt"><h1>…</h1><span class="bz" aria-hidden="true"><svg>…</svg></span></div>  (controller: class="bz sz")
+   Same drawing and motion as the block BLOG-ZAUBER + SPIELHALLE-ZAUBER in index.html; change both together. Colours follow the colour scheme. */
+.zt{display:flex;align-items:center;gap:clamp(12px,2.4vw,26px)}
+.zt h1{margin-top:0;margin-bottom:0;min-width:0}
+header.page .zt{margin:0 0 8px}
+.zt .bz{--zc:var(--gwa,var(--accent,var(--cyan,var(--cy,#00B2CA))));--zt:var(--text,var(--ink,#E8F0F5));--zb:var(--bg,#0A0F14);flex:none;display:inline-flex;color:var(--zc);line-height:0}
+.zt .bz svg{display:block;width:clamp(72px,8vw,96px);height:clamp(72px,8vw,96px);overflow:visible;filter:drop-shadow(0 0 7px var(--zc))}
+.zt .bz .st{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zt .bz .pg{fill:var(--zb);fill-opacity:.82}
+.zt .bz .ln{stroke-width:1.3;opacity:.7}
+.zt .bz .r1,.zt .bz .r2{fill:none;stroke:currentColor;transform-origin:60px 60px}
+.zt .bz .r1{stroke-width:1;stroke-dasharray:2 7;opacity:.6}
+.zt .bz .r2{stroke-width:1.2;stroke-dasharray:14 6 2 6;opacity:.38}
+.zt .bz .gl{fill:currentColor;opacity:.2;transform-origin:60px 62px}
+.zt .bz .sp path{fill:var(--zt);transform-box:fill-box;transform-origin:center;opacity:0}
+.zt .bz .sp .c path{fill:currentColor}
+.zt .bz .bt{fill:currentColor;stroke:none}
+@media (prefers-reduced-motion:no-preference){
+.zt .bz .r1{animation:ztTurn 26s linear infinite}
+.zt .bz .r2{animation:ztTurn 38s linear infinite reverse}
+.zt .bz .bk{animation:ztBob 4.2s ease-in-out infinite}
+.zt .bz .gl{animation:ztGlow 4.2s ease-in-out infinite}
+.zt .bz .sp path{animation:ztFly 3.6s ease-out infinite}
+.zt .bz .sp g:nth-child(2) path{animation-delay:.6s}
+.zt .bz .sp g:nth-child(3) path{animation-delay:1.3s}
+.zt .bz .sp g:nth-child(4) path{animation-delay:1.9s}
+.zt .bz .sp g:nth-child(5) path{animation-delay:2.5s}
+.zt .bz .sp g:nth-child(6) path{animation-delay:3.1s}
+.zt .bz.sz .r1{animation-direction:reverse}
+.zt .bz.sz .r2{animation-direction:normal}
+.zt .bz.sz .bt{animation:ztBlink 2.4s ease-in-out infinite}
+.zt .bz.sz .bt:nth-of-type(2){animation-delay:.6s}
+.zt .bz.sz .bt:nth-of-type(3){animation-delay:1.2s}
+.zt .bz.sz .bt:nth-of-type(4){animation-delay:1.8s}
+}
+@media (prefers-reduced-motion:reduce){.zt .bz .sp path{opacity:.9}}
+@keyframes ztTurn{to{transform:rotate(360deg)}}
+@keyframes ztBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ztGlow{0%,100%{opacity:.14;transform:scale(.9)}50%{opacity:.32;transform:scale(1.08)}}
+@keyframes ztFly{0%{opacity:0;transform:translateY(16px) scale(.2) rotate(0)}25%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translateY(-22px) scale(1.15) rotate(90deg)}}
+@keyframes ztBlink{0%,100%{opacity:.45}50%{opacity:1}}
+@media (max-width:480px){.zt .bz svg{width:64px;height:64px}}
+@media print{.zt .bz{display:none}}
