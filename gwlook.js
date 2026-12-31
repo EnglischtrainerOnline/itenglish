@@ -3,6 +3,7 @@
    1. monitor .gwl-tv (case, scanlines, glass, amber power light, channel number)   2. title in the Gateway colour with an amber cursor
    3. neon line under the menu   4. dark ground with grid floor at the foot of every page header   5. amber marker on section labels
    6. wallpaper: soft motherboard layout behind all pages (WP)
+   7. beach wallpaper for quizzes in fullscreen: strand.js, fetched only when something goes fullscreen (see the end of this file)
    What makes a page unique (picture, second colour, skins) stays in pagethemes.js, gentheme.js, cyberlib.js, press.js, podium.js ...
    New page: scene in pagethemes.js (frame comes by itself) or one entry in V below ("page id": function returning SVG, 568 x 300).
    Colours: --gwa = Gateway colour (follows the colour switcher), --gwm = amber, stays. Appearance only; without this file the pages still work. */
@@ -121,5 +122,9 @@ function start(){
   else if(part==="gen"){ head(D.querySelector("header.page"),true); }
 }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start); else start();
+/* 7 beach wallpaper (31 Dec 2026): strand.js draws it and decides which views count as a quiz. It is fetched once, the first time anything on the page goes fullscreen. */
+var sand=0;
+function beach(){ if(sand||!(D.fullscreenElement||D.webkitFullscreenElement||D.querySelector('[class*="-full"]'))) return; sand=1; var x=D.createElement("script"); x.src=me&&me.src?new URL("strand.js",me.src).href:"strand.js"; x.onerror=function(){ sand=0; }; D.head.appendChild(x); }
+D.addEventListener("fullscreenchange",beach); D.addEventListener("webkitfullscreenchange",beach); D.addEventListener("click",function(){ if(!sand) setTimeout(beach,80); },true);
 window.GWLook={tv:tv,head:head,pages:V};
 })();
