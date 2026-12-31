@@ -168,7 +168,7 @@ function paint(){
   var G=model(), T=who(G), y=W.pageYOffset, ae=D.activeElement, fk=ae&&A.contains(ae)?ae.id==="msOnly"?"msOnly":(ae.closest("details")||ae).getAttribute("data-key")||ae.getAttribute("data-v"):"";
   if(!view) view="todo";
   A.innerHTML=T.h+'<div class="ms-tabs" role="group" aria-label="Ansicht"><button type="button" data-v="todo" aria-pressed="'+(view==="todo")+'">Checkliste <small>'+nf(T.ok)+' / '+nf(T.n)+'</small></button><button type="button" data-v="done" aria-pressed="'+(view==="done")+'">Abgeschlossen <small>'+nf(T.ok)+'</small></button></div>'+
-    '<div class="ms-body">'+(view==="done"?doneHtml(G):'<p class="hint">Deine Checkliste für das ganze Gateway: Tippe eine Gruppe an. Ein Haken heißt erledigt, jeder Eintrag führt direkt dorthin.</p><p class="ms-only"><label><input type="checkbox" id="msOnly"'+(only?" checked":"")+'> Nur Offenes zeigen</label></p>'+todoHtml(G))+'</div>';
+    '<div class="ms-body">'+(view==="done"?doneHtml(G):'<p class="hint">Deine Checkliste für das ganze Gateway: Tippe eine Gruppe an. Ein Haken heißt erledigt, jeder Eintrag führt direkt dorthin.</p><p class="ms-only"><label><input type="checkbox" id="msOnly"'+(only?" checked":"")+'> Nur Offenes zeigen</label> <a class="btn" href="quiz/#zufall" title="Ein zufälliges Thema, nur mit Fragen, die du noch nicht gelöst hast"><span aria-hidden="true">🎲</span> Zufallsquiz aus dem, was noch offen ist</a></p>'+todoHtml(G))+'</div>';
   if(fk==="msOnly"){ var c=D.getElementById("msOnly"); if(c) c.focus({preventScroll:true}); } else if(fk){ var f=A.querySelector('[data-v="'+fk+'"]')||A.querySelector('details[data-key="'+fk+'"]>summary'); if(f) f.focus({preventScroll:true}); }
   W.scrollTo(0,y);
 }

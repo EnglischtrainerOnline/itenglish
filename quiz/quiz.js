@@ -16,6 +16,8 @@
    Feste Fragen (S.fix): Liste oder Runde von einer Seite; qgProg1.b[S.id] merkt sich nur noch das beste Ergebnis zur Anzeige.
    Meilensteine: Am Ende jeder Runde mit Punkten schreibt finish() die Kennung nach gwDone1 (Seite meilensteine/). Angefangene Runden stehen dort nicht. Ist schon alles gelöst, schreibt solved() sie auch.
    Achtung, zwei verschiedene Speicher: gwDone1 = Meilensteine (abgeschlossene Runden), gwSolved1 = gelöste Fragen (geloest.js, im Code window.GWDone).
+   Zufallsquiz (31.12.2026): quiz/#zufall sucht mit lucky() ein zufälliges einzelnes Thema aus allen Rubriken, das noch offene Fragen hat (zuerst eines, das auf der Seite Meilensteine noch nicht abgehakt ist),
+   und startet es sofort. Es ist ein ganz normales Themen-Quiz: Punkte, gelöste Fragen und der Haken in der Checkliste (gwDone1) entstehen wie sonst. Einstieg auf jeder Seite: Würfel-Reiter unten (zufallsquiz.js).
    S.emb = {close, again, next:[Text, Funktion], back:[Text, Adresse], done} steuert Knöpfe außerhalb der Quiz-Seite. q.h = Texte sind schon fertiges HTML. */
 (function(){
 "use strict";
@@ -99,6 +101,31 @@ function build(code){
   });
 }
 
+/* ---------- Zufallsquiz: ein zufälliges Thema mit offenen Fragen ---------- */
+var LK="qgLucky";   /* sessionStorage: Code des laufenden Zufallsquiz, damit Ergebnis und Neuladen wissen, dass es eines ist */
+function isLucky(code){ try{ return !!code&&sessionStorage.getItem(LK)===code; }catch(e){ return false; } }
+function doneMap(){ try{ return ob(JSON.parse(localStorage.getItem("gwDone1")||"null")); }catch(e){ return {}; } }
+function lucky(B){
+  var n=NS.indexOf(+set.n)>=0?+set.n:10, done=doneMap(), tries=0, last=null;
+  /* Rubrik nach Größe: Lernfeld-Themen am häufigsten, dann Grammatik, Computergeschichte, Recherche, Häufige Fehler */
+  function kind(){ var r=Math.random(); return r<.55?"t":r<.77?"g":r<.87?"h":r<.96?"r":"f"; }
+  function pick(){
+    var k=kind();
+    if(k==="t"){ var l=B.L[Math.floor(Math.random()*B.L.length)], t=l[3][Math.floor(Math.random()*l[3].length)]; return Promise.resolve("t-"+l[0].toLowerCase()+"-"+t[0].charAt(0)+t[1]); }
+    if(k==="g") return Promise.resolve("g-"+B.G[Math.floor(Math.random()*B.G.length)][0]);
+    return get(FILE[k]).then(function(M){ return k+"-t"+Math.floor(Math.random()*M.t.length); });
+  }
+  function round(){
+    tries++;
+    return pick().then(function(id){
+      if(tries<=10&&done[id]) return round();              /* zuerst Themen, die in der Checkliste noch offen sind */
+      var code=id+"-"+n+"-"+seed4();
+      return build(code).then(function(S){ last=last||code; if(S.left>0) return code; if(tries<24) return round(); return null; },function(e){ if(tries<24) return round(); throw e; });
+    });
+  }
+  return round();
+}
+
 /* ---------- Auswahl ---------- */
 function opt(v,t,sel){ return '<option value="'+esc(v)+'"'+(sel?" selected":"")+'>'+esc(t)+'</option>'; }
 function groups(list,key,name,val,txt){ var g=[],m={}; list.forEach(function(x){ var k=key(x); if(!m[k]){ m[k]=[]; g.push(k); } m[k].push(x); }); return g.map(function(k){ return '<optgroup label="'+esc(name(k))+'">'+m[k].map(function(x){ return opt(val(x),txt(x)); }).join("")+'</optgroup>'; }).join(""); }
@@ -111,7 +138,7 @@ function form(box,B,go){
     '<label data-k="rfh">Thema<select id="qgM"></select></label>'+
     '<label data-k="g">Grammatik-Thema<select id="qgG">'+groups(B.G,function(x){ for(var i=0;i<B.GK.length;i++) if(x[0]>=B.GK[i][2]&&x[0]<=B.GK[i][3]) return i; return 0; },function(i){ return B.GK[i][0]+" ("+B.GK[i][1]+")"; },function(x){ return x[0]; },function(x){ return x[0]+". "+x[1]; })+'</select></label>'+
     '<label class="qgf-n">Fragen<select id="qgN">'+NS.map(function(n){ return opt(n,n+" Fragen",n===(+set.n||10)); }).join("")+'</select></label>'+
-    '<div class="qgf-b"><button type="button" class="btn key" id="qgGo">Quiz starten</button><button type="button" class="btn" id="qgRnd" title="Zufälliges Thema aus dieser Rubrik"><span aria-hidden="true">🎲</span> Zufall</button></div></div>';
+    '<div class="qgf-b"><button type="button" class="btn key" id="qgGo">Quiz starten</button><button type="button" class="btn" id="qgRnd" title="Zufälliges Thema aus dieser Rubrik"><span aria-hidden="true">🎲</span> Zufall</button><a class="btn qg-lucky" href="quiz/#zufall" title="Zufälliges Thema aus allen Rubriken, nur mit Fragen, die du noch nicht gelöst hast"><span aria-hidden="true">🎲🎲</span> Zufallsquiz aus allem</a></div></div>';
   var M=null;
   function topics(){ var l=B.L.filter(function(x){ return x[0]===$("qgL").value; })[0]; $("qgT").innerHTML=opt("all","Alle Themen (gemischt)")+groups(l[3],function(x){ return x[0]; },function(k){ return SUB[k]||k; },function(x){ return x[0].charAt(0)+x[1]; },function(x){ return x[2]; }); }
   function sub(){ if(!M) return; var c=+$("qgC").value, C=cats(M); $("qgM").innerHTML=opt("c"+c,c?"Alle Themen in diesem Bereich (gemischt)":"Alle Themen (gemischt)")+M.t.map(function(t,i){ return c&&t.c!==C[c-1]?"":opt("t"+i,t.t); }).join(""); }
@@ -191,7 +218,7 @@ function solved(out,S){
   out.innerHTML='<section class="qg qg-end" id="qg" aria-label="Alles gelöst"><div class="qg-top"><div class="qg-ttl"><small>'+esc(S.kick)+'</small><b'+(S.en?' lang="en"':'')+'>'+esc(S.title)+'</b></div><div class="qg-tools">'+(!E||E.close?'<button type="button" id="qgX" title="Quiz schließen" aria-label="Quiz schließen"><span aria-hidden="true">✕</span></button>':'')+'</div></div>'+
     '<div class="qg-res"><p class="qg-stars" aria-hidden="true"><span class="on">★</span><span class="on">★</span><span class="on">★</span></p><h2 class="qg-h" id="qgTitle" tabindex="-1">'+T.all+'</h2><p class="qg-big"><b>'+n+'</b> von '+n+' Fragen gelöst</p><p class="hint">'+T.allText+'</p></div>'+
     '<div class="mat qg-btns">'+(E?(E.next?'<button type="button" class="btn key" id="qgNx">'+esc(E.next[0])+'</button>':'')+(E.back?'<a class="btn'+(E.next?'':' key')+'" href="'+esc(E.back[1])+'">'+esc(E.back[0])+'</a>':'')
-      :'<button type="button" class="btn key" id="qgOther">Anderes Thema</button>')+'<button type="button" class="btn" id="qgRep">'+T.free+'</button></div>'+
+      :'<a class="btn key" href="quiz/#zufall"><span aria-hidden="true">🎲</span> Zufallsquiz mit offenen Fragen</a><button type="button" class="btn" id="qgOther">Anderes Thema</button>')+'<button type="button" class="btn" id="qgRep">'+T.free+'</button></div>'+
     (S.more&&S.more.length?'<div class="mat qg-more">'+S.more.map(function(l){ var ext=/^https:/.test(l[1]); return '<a class="btn" href="'+esc(l[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(l[0])+'</a>'; }).join("")+'</div>':'')+'</section>';
   $("qgRep").onclick=function(){ play(out,S,{free:true,rep:true}); try{ $("qgTitle").focus({preventScroll:true}); }catch(e){} };
   if($("qgNx")) $("qgNx").onclick=function(){ E.next[1](); };
@@ -253,10 +280,11 @@ function finish(){
     '<div class="qg-res"><p class="qg-stars" aria-label="'+st+' von 3 Sternen">'+[0,1,2].map(function(i){ return '<span class="'+(i<st?"on":"")+'" style="animation-delay:'+(i*180+200)+'ms">★</span>'; }).join("")+'</p>'+
     '<h2 class="qg-h" id="qgTitle" tabindex="-1">'+head+'</h2><p class="qg-big"><b>'+G.ok+'</b> von '+n+' richtig</p>'+
     (G.free?'<p class="hint">Wiederholung ohne Punkte.</p>':'<p class="qg-sum"><b id="qgPts">0</b> Punkte'+(G.bonus?' <small>(davon '+G.bonus+' Serienbonus)</small>':'')+(G.sub?'':' <small>von '+max+' möglichen</small>')+'</p>'+(best?'<p class="qg-best">'+(E?'Neue Bestleistung!':'Neue Bestleistung bei diesem Thema!')+'</p>':'')+(DN()?'<p class="hint">'+(wrong.length?'Die richtig beantworteten Fragen sind jetzt gelöst und kommen nicht wieder. Mit „Fehler wiederholen“ kannst du die '+(wrong.length===1?'eine offene Frage':wrong.length+' offenen Fragen')+' gleich noch lösen.':'Alle Fragen dieser Runde sind jetzt gelöst und kommen nicht wieder.')+'</p>':''))+
+    (S.lucky&&!G.free&&!G.sub?'<p class="hint">Dieses Thema ist jetzt in deiner Checkliste abgehakt (Meilensteine). Die Punkte zählen für die Rangliste.</p>':'')+
     '<p class="hint">'+text+(G.top>=BFROM?' Längste Serie: '+G.top+' in Folge.':'')+'</p></div>'+
     '<div class="mat qg-btns">'+(wrong.length?'<button type="button" class="btn key" id="qgFix">Fehler wiederholen ('+wrong.length+')</button>':'')+
       (E?(E.next?'<button type="button" class="btn key" id="qgNx">'+esc(E.next[0])+'</button>':'')+(E.back?'<a class="btn" href="'+esc(E.back[1])+'">'+esc(E.back[0])+'</a>':'')
-        :'<button type="button" class="btn'+(wrong.length?'':' key')+'" id="qgNew"><span aria-hidden="true">🎲</span> Neue Fragen zum Thema</button><button type="button" class="btn" id="qgLink">Link kopieren</button><button type="button" class="btn" id="qgOther">Anderes Thema</button>')+'</div>'+
+        :(S.lucky?'<a class="btn'+(wrong.length?'':' key')+'" href="quiz/#zufall"><span aria-hidden="true">🎲</span> Noch ein Zufallsquiz</a><a class="btn" href="meilensteine/">Meine Checkliste</a>':'')+'<button type="button" class="btn'+(wrong.length||S.lucky?'':' key')+'" id="qgNew"><span aria-hidden="true">🎲</span> Neue Fragen zum Thema</button><button type="button" class="btn" id="qgLink">Link kopieren</button><button type="button" class="btn" id="qgOther">Anderes Thema</button>')+'</div>'+
     '<p class="qg-msg" id="qgMsg" role="status"></p>'+
     '<details class="qg-rev"'+(wrong.length?" open":"")+'><summary>Alle Fragen und Lösungen</summary><ol>'+G.qs.map(function(q,i){ var a=G.ans[i]; return '<li class="'+(a.ok?"ok":"no")+'"><p class="q" lang="en">'+qh(q)+'</p>'+(a.ok?'':'<p class="mine">Deine Antwort: <span lang="en">'+tx(q,q.o[a.pick])+'</span></p>')+'<p class="right">Richtig: <span lang="en">'+tx(q,q.o[q.a])+'</span></p>'+(q.e?'<p class="ex"'+(q.de?' lang="de"':' lang="en"')+'>'+tx(q,q.e)+'</p>':'')+'</li>'; }).join("")+'</ol></details>'+
     (S.more&&S.more.length?'<div class="mat qg-more">'+S.more.map(function(l){ var ext=/^https:/.test(l[1]); return '<a class="btn" href="'+esc(l[1])+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(l[0])+'</a>'; }).join("")+'</div>':'')+'</section>';
@@ -299,9 +327,20 @@ function start(){
     var more=$("qgMore"); if(more) more.onclick=function(){ setup.removeAttribute("data-min"); };
     function show(){
       var code=location.hash.slice(1); mine(); if(!code){ if(G){ G=null; out.innerHTML=""; } setup.removeAttribute("data-min"); return; }
+      if(code==="zufall"){
+        if(G){ G=null; } out.innerHTML='<p class="hint qg-roll"><span aria-hidden="true">🎲</span> Ein Zufallsquiz wird gewürfelt …</p>'; setup.setAttribute("data-min","1");
+        lucky(B).then(function(c){
+          if(location.hash.slice(1)!=="zufall") return;
+          if(!c){ setup.removeAttribute("data-min"); out.innerHTML='<p class="hint">Der Würfel hat gerade kein Thema mit offenen Fragen gefunden. Vielleicht hast du schon fast alles gelöst? Würfle noch einmal oder wähle oben ein Thema.</p><p><a class="btn key" href="quiz/#zufall" id="qgRoll">🎲 Noch einmal würfeln</a> <a class="btn" href="meilensteine/">Meine Checkliste</a></p>'; $("qgRoll").onclick=function(e){ e.preventDefault(); show(); }; return; }
+          try{ sessionStorage.setItem(LK,c); }catch(e){}
+          try{ history.replaceState(null,"",location.href.split("#")[0]+"#"+c); }catch(e){ location.hash=c; return; }
+          show();
+        }).catch(function(){ setup.removeAttribute("data-min"); out.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Prüfe die Verbindung und versuch es noch einmal.</p>'; });
+        return;
+      }
       var p=parse(code); if(p&&!p.z){ try{ history.replaceState(null,"",location.href.split("#")[0]+"#"+codeOf(p,seed4())); }catch(e){} code=location.hash.slice(1); }
       out.innerHTML='<p class="hint">Das Quiz wird zusammengestellt …</p>';
-      build(code).then(function(S){ f.set(S.p); setup.setAttribute("data-min","1"); play(out,S); D.title=S.title+" | Quiz | IT English"; var q=$("qg"); if(q&&W.scrollTo) W.scrollTo(0,Math.max(0,q.getBoundingClientRect().top+W.pageYOffset-84)); })
+      build(code).then(function(S){ if(isLucky(code)){ S.lucky=true; S.kick="🎲 Zufallsquiz · "+S.kick; } f.set(S.p); setup.setAttribute("data-min","1"); play(out,S); D.title=S.title+" | Quiz | IT English"; var q=$("qg"); if(q&&W.scrollTo) W.scrollTo(0,Math.max(0,q.getBoundingClientRect().top+W.pageYOffset-84)); })
         .catch(function(e){ G=null; setup.removeAttribute("data-min"); out.innerHTML='<p class="hint">'+(e&&e.message==="code"?'Dieses Quiz gibt es nicht (mehr). Wähle oben ein Thema und starte ein neues.':'Die Fragen konnten nicht geladen werden. Prüfe die Verbindung und versuch es noch einmal.')+'</p>'; });
     }
     addEventListener("hashchange",show); show();
