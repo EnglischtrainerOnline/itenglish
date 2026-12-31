@@ -560,7 +560,7 @@ l[(i+(down?1:l.length-1))%l.length].focus();
   <section class="hero">
     <div class="copy">
       <p class="eyebrow">Startseite</p>
-      <!-- BLOG-ZAUBER + SPIELHALLE-ZAUBER: animated ways into the blog and the Spielhalle, to the right of the title -->
+      <!-- BLOG-ZAUBER + SPIELHALLE-ZAUBER + GRAMMATIK-ZAUBER + LERNZIELE-ZAUBER: animated ways into the blog, the Spielhalle, the Grammatik page and the Lernziele, to the right of the title -->
       <style>
       .ht{display:flex;align-items:center;gap:clamp(16px,3vw,36px);margin-top:14px}
       .ht h1{margin-top:0;min-width:0}
@@ -614,8 +614,32 @@ l[(i+(down?1:l.length-1))%l.length].focus();
         .bz.sz .bt:nth-of-type(4){animation-delay:1.8s}
       }
       @keyframes bzBlink{0%,100%{opacity:.45}50%{opacity:1}}
-      @media (max-width:720px){.ht{flex-wrap:wrap}}
-      @media (min-width:861px){.bzs{flex-direction:column;align-items:center;gap:6px}.bzs .bz svg{width:clamp(84px,7.4vw,100px);height:clamp(84px,7.4vw,100px)}}
+      /* GRAMMATIK-ZAUBER + LERNZIELE-ZAUBER: speech bubble with pencil, target with arrow (four symbols in two rows of two) */
+      .bz .pn,.bz .pf{transform-box:fill-box}
+      .bz .pn{transform-origin:0% 100%}
+      .bz .pf{transform-origin:0% 100%}
+      @media (prefers-reduced-motion:no-preference){
+        .bz.gz{animation-delay:.38s}
+        .bz.lz{animation-delay:.5s}
+        .bz.gz .r1{animation-direction:normal}
+        .bz.gz .r2{animation-direction:reverse}
+        .bz.gz .bk,.bz.gz .gl{animation-delay:-1s}
+        .bz.lz .bk,.bz.lz .gl{animation-delay:-3.1s}
+        .bz.gz .pn{animation:bzWrite 2.8s ease-in-out infinite}
+        .bz.lz .pf{animation:bzHit 3.2s ease-in-out infinite}
+        .bz.lz .bt{animation-duration:3.2s}
+      }
+      @keyframes bzWrite{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-5px,-1px) rotate(-3deg)}50%{transform:translate(-1px,0) rotate(2deg)}75%{transform:translate(-6px,1px) rotate(-2deg)}}
+      @keyframes bzHit{0%,100%{transform:translate(0,0)}8%{transform:translate(1.5px,-1.3px)}16%{transform:translate(-.6px,.5px)}24%{transform:translate(0,0)}}
+      /* The two new symbols hang below Blog and Spielhalle, in the free space right of the intro text (Kip, 31 Dec 2026).
+         Up to 860 px all four stand in one block: two rows of two next to the title, one row of four below it up to 720 px. */
+      .bzx{display:contents}
+      @media (max-width:860px){.bzs{display:grid;grid-template-columns:auto auto;justify-items:center}.bzs .bz svg{width:clamp(76px,17vw,104px);height:clamp(76px,17vw,104px)}}
+      @media (max-width:720px){.ht{flex-wrap:wrap}.bzs{grid-template-columns:repeat(4,auto)}}
+      @media (max-width:480px){.bzs{gap:0}.bzs .bz{padding:2px 2px 6px}.bzs .bz svg{width:clamp(64px,19.5vw,84px);height:clamp(64px,19.5vw,84px)}.bzs .bz b{font-size:.62rem;letter-spacing:.04em;padding-left:.04em}}
+      @media (min-width:861px){.bzs{position:relative;flex-direction:column;align-items:center;gap:6px}.bzs .bz svg{width:clamp(84px,7.4vw,100px);height:clamp(84px,7.4vw,100px)}
+        .bzx{display:flex;flex-direction:column;align-items:center;gap:6px;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;z-index:1}
+        .hero .copy p.lede{padding-right:clamp(104px,9.6vw,128px)}}
       @media print{.bz svg{filter:none}}
       </style>
       <div class="ht">
@@ -668,6 +692,57 @@ l[(i+(down?1:l.length-1))%l.length].focus();
             </svg>
             <b>Spielhalle</b>
           </a>
+          <div class="bzx">
+          <a class="bz sz gz" href="gateway/#grammar" target="_top" lang="de" aria-label="Zur Grammatik" title="Zur Grammatik">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="r2" cx="60" cy="60" r="54"/>
+              <circle class="r1" cx="60" cy="60" r="46"/>
+              <ellipse class="gl" cx="60" cy="56" rx="30" ry="26"/>
+              <g class="bk">
+                <path class="st pg" d="M30 60h44a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H46l-10 9v-9h-6a8 8 0 0 1-8-8V68a8 8 0 0 1 8-8z"/>
+                <path class="st ln" d="M32 70h30M32 77h36M32 84h20"/>
+                <g class="pn">
+                  <path class="st pg" d="M76 90l1.600-7.900L97 59.400l6 5.200L83.600 87.300z"/>
+                  <path class="st ln" d="M93.700 63.200l6 5.200M77.600 82.100l6 5.200"/>
+                </g>
+              </g>
+              <g class="sp">
+                <g transform="translate(60 40)"><path d="M0-9 2.200-2.200 9 0 2.200 2.200 0 9-2.200 2.200-9 0-2.200-2.200z"/></g>
+                <g class="c" transform="translate(40 46)"><path d="M0-5 1.300-1.300 5 0 1.300 1.300 0 5-1.300 1.300-5 0-1.300-1.300z"/></g>
+                <g transform="translate(81 44)"><path d="M0-6 1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500z"/></g>
+                <g class="c" transform="translate(70 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
+                <g transform="translate(48 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
+                <g class="c" transform="translate(92 58)"><path d="M0-3.500.900-.900 3.500 0 .900.900 0 3.500-.900.900-3.500 0-.900-.900z"/></g>
+              </g>
+            </svg>
+            <b>Grammatik</b>
+          </a>
+          <a class="bz sz lz" href="lernziele/" target="_top" lang="de" aria-label="Zu den Lernzielen" title="Zu den Lernzielen">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="r2" cx="60" cy="60" r="54"/>
+              <circle class="r1" cx="60" cy="60" r="46"/>
+              <ellipse class="gl" cx="60" cy="56" rx="30" ry="26"/>
+              <g class="bk">
+                <circle class="st pg" cx="54" cy="80" r="22"/>
+                <circle class="st ln" cx="54" cy="80" r="14"/>
+                <circle class="bt" cx="54" cy="80" r="5.500"/>
+                <g class="pf">
+                  <path class="st" d="M56 78l38-32"/>
+                  <path class="st" d="M94 46l7-1M94 46l1-7M88.500 50.600l7-1M88.500 50.600l1-7"/>
+                </g>
+              </g>
+              <g class="sp">
+                <g transform="translate(60 40)"><path d="M0-9 2.200-2.200 9 0 2.200 2.200 0 9-2.200 2.200-9 0-2.200-2.200z"/></g>
+                <g class="c" transform="translate(81 46)"><path d="M0-5 1.300-1.300 5 0 1.300 1.300 0 5-1.300 1.300-5 0-1.300-1.300z"/></g>
+                <g transform="translate(39 44)"><path d="M0-6 1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500z"/></g>
+                <g class="c" transform="translate(50 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
+                <g transform="translate(72 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
+                <g class="c" transform="translate(28 58)"><path d="M0-3.500.900-.900 3.500 0 .900.900 0 3.500-.900.900-3.500 0-.900-.900z"/></g>
+              </g>
+            </svg>
+            <b>Lernziele</b>
+          </a>
+          </div>
         </div>
       </div>
       <p class="lede" lang="de">Technisches Englisch für <strong>Fachinformatiker/innen</strong>. Baue deinen IT-Wortschatz nach Lernfeldern auf, übe das Sprechen über Technik und bereite dich auf den Berufsalltag und deine Prüfungen vor.</p>
