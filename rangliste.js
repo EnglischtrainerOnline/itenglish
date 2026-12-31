@@ -17,6 +17,7 @@ var D=document, BASE=D.currentScript.src.replace(/rangliste\.js.*$/,""), CAP=150
 function ob(o){ return o&&typeof o==="object"?o:{}; }
 function add(o,f){ var n=0; o=ob(o); Object.keys(o).forEach(function(k){ n+=+f(o[k])||0; }); return n; }
 function xp(o){ return (+o.xp||0)/10; }
+function pp(o){ return +o.p||0; }
 var T={
   vqProg1:["vq",xp],sqProg1:["sq",xp],rqProg1:["rq",xp],hqProg1:["hq",xp],pqProg1:["pq",xp],lqProg1:["lq",xp],scProg1:["sc",xp],tnProg1:["tn",xp],tbProg1:["tb",xp],wsProg1:["ws",xp],
   gxProg1:["gx",function(o){ return (+o.np||0)*10; }],   /* np = Begriffe, die zum ersten Mal richtig eingesetzt wurden (geloest.js) */
@@ -32,10 +33,13 @@ var T={
   kuProg1:["ku",function(o){ return add(o.c,function(c){ c=ob(c); return add(c.a,function(a){ return Object.keys(ob(a)).length*3; })+(Array.isArray(c.q)?(+c.q[0]||0)*10:0); }); }],
   blogProg1:["bl",function(o){ return add(o.q,function(x){ return x*10; })+add(o.g,function(x){ return x*10; })+add(o.s,function(x){ return x*10; })+add(o.v,function(x){ return x*5; }); }],   /* wie PT in blog/punkte.js */
   qgProg1:["qg",function(o){ return +o.p||0; }],   /* Quiz (quiz/quiz.js): p = alle gesammelten Punkte */
+  /* seit 31.12.2026 auch mit Punkten: p = gesammelte Punkte, jede Aufgabe zählt einmal (geloest.js). gr, rm, zt, mp, pg spielen das Quiz in einem Fenster (gateway/quizbox.js);
+     em = Übungen im E-Mail-Trainer; fp = selbst geprüfte Rechen- und Auswahlaufgaben der Fallprüfung. Selbst bewertete Antworten zählen weiterhin nicht. */
+  grProg1:["gr",pp],rmProg1:["rm",pp],emProg1:["em",pp],ztProg1:["zt",pp],fpProg1:["fp",pp],mpProg1:["mp",pp],pgProg1:["pg",pp],
   /* Einstufungstest: Der Test zeigt immer alle 100 Fragen, Punkte gibt es aber nur für eine Verbesserung gegenüber dem besten bisherigen Ergebnis (gwRang2.m) */
   tsRes1:["ts",null,function(a,b){ if(b.ts===a.ts) return 0; var l=led(), tot=+b.tot||0, old=l.m!=null?+l.m||0:+a.tot||0; if(tot<=old){ if(l.m==null){ l.m=old; put("gwRang2",l); } return 0; } l.m=tot; put("gwRang2",l); return (tot-old)*2; }]
 };
-var NAME={qg:"Quiz",vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",tm:"Terminal",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten",bl:"Blog"};
+var NAME={qg:"Quiz",vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",tm:"Terminal",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten",bl:"Blog",gr:"Grammatik",rm:"Redemittel",em:"E-Mail-Trainer",zt:"Zeitentafel",fp:"Fallprüfung",mp:"Mündliche Prüfung",pg:"Prompt-Generator"};
 
 /* ---------- Fantasienamen: nur aus diesen Listen, damit niemand seinen echten Namen zeigt. Dieselben Listen prüft der Server (Code.gs). ---------- */
 var A="Bit Byte Cache Chip Cloud Code Cyber Daten Funk Giga Hyper Kabel Kernel Krypto Laser Logik Matrix Mega Modem Nano Neon Ping Pixel Plasma Proxy Quanten Retro Robo Router Script Server Signal Socket Switch Tera Token Turbo Vektor".split(" "), Z="Adler Biber Dachs Delfin Drache Einhorn Eule Falke Fuchs Gecko Greif Hai Igel Koala Kobold Komet Krake Lama Luchs Marder Ninja Orakel Otter Panda Phönix Pilot Pinguin Pirat Puma Rabe Ritter Robbe Tiger Titan Uhu Wal Wolf Yeti Zebra".split(" "), PICK=null;

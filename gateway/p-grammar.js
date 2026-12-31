@@ -66,12 +66,26 @@ function jump(n){
       var d=done.has(u[0]), qu=quizUrl(u[3]);
       return '<div class="grow'+(d?' done':'')+'"><a class="vid" href="'+esc(yt(u[1]))+'" target="_blank" rel="noopener" title="Deutsche Erklärvideos bei YouTube suchen" aria-label="YouTube-Videos suchen: Unit '+pad(u[0])+'">'+YT_ICON+'</a>'+(GK[u[0]-1]?'<a class="gk" href="https://www.gimkit.com/view/'+GK[u[0]-1]+'" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz: Unit '+pad(u[0])+'">'+GK_ICON+'</a>':'<span class="gk off" role="img" title="Gimkit-Quiz folgt" aria-label="Gimkit-Quiz folgt">'+GK_ICON+'</span>')+'<input type="checkbox" data-n="'+u[0]+'" '+(d?'checked':'')+' aria-label="Erledigt: Unit '+pad(u[0])+'">'+
         '<span class="num">'+pad(u[0])+'</span><span class="ttl" lang="en">'+hl(u[1],q)+'</span>'+
-        '<span class="acts"><a class="btn key" href="'+esc(exUrl(u))+'" target="_blank" rel="noopener noreferrer" title="'+EX_TIP+'">Erklärung</a>'+(u[2]?'<a class="btn key" href="'+esc(docUrl(u[2]))+'" target="_blank" rel="noopener" title="Grammatik-Dokument">Dokument</a>':'<span class="btn off" title="Das Übungsdokument wird noch gebaut">Übung folgt</span>')+
+        '<span class="acts"><button type="button" class="btn key gpq" data-pq="'+u[0]+'" title="Quiz hier im Gateway: 10 Punkte je richtiger Antwort, jede Frage zählt einmal">'+pqLabel(u[0])+'</button><a class="btn key" href="'+esc(exUrl(u))+'" target="_blank" rel="noopener noreferrer" title="'+EX_TIP+'">Erklärung</a>'+(u[2]?'<a class="btn key" href="'+esc(docUrl(u[2]))+'" target="_blank" rel="noopener" title="Grammatik-Dokument">Dokument</a>':'<span class="btn off" title="Das Übungsdokument wird noch gebaut">Übung folgt</span>')+
         (qu?'<a class="btn key" href="'+esc(qu)+'" target="_blank" rel="noopener" title="Übungsquiz">Quiz</a>':'<span class="btn off" title="Das Quiz wird noch gebaut">Quiz folgt</span>')+(u[4]?'<a class="btn key" href="'+esc(docUrl(u[4]))+'" target="_blank" rel="noopener" title="Fertiger KI-Prompt für eine zweisprachige Lektion (Google-Dokument)">Prompt</a>':'<span class="btn off" title="Zu dieser Unit gibt es keinen Prompt">Kein Prompt</span>')+'</span></div>';
     }).join("") : '<div class="empty">Keine Units gefunden.</div>';
     var withQ=U.filter(function(u){return u[3];}).length;
     $("gstat").textContent = done.size+" von "+U.length+" erledigt · "+withQ+" Quizzes online";
   }
+  /* Punkte-Quiz (31.12.2026): das Spiel der Quiz-Seite in einem Fenster (quizbox.js), Fragen aus grammar-ws.json, dieselben wie auf quiz/#g-<unit>.
+     Punkte: grProg1 (Rangliste: Werkzeug "gr" = Grammatik). Jede Frage zählt einmal (geloest.js). Nach dem ersten Laden zeigt der Knopf „✓“, wenn eine Unit ganz gelöst ist. */
+  var PQ=null, PQW=null;
+  function pqFull(y){ var a=String(y[1]).split(" / "), i=0; return String(y[0]).replace(/_{3,}/g,function(){ return a[Math.min(i++,a.length-1)]; }); }
+  function pqList(n){ var seen={}; return ((PQ&&PQ.u[n])||[]).filter(function(y){ var k=y[0]+"|"+y[1]; if(seen[k]||new Set(y.slice(1,5)).size!==4) return false; seen[k]=1; return true; }).map(function(y){ var spot=typeof y[0]==="number", gap=!spot&&y[0].indexOf("___")>=0; return {q:spot?"Which sentence is correct?":y[0],o:y.slice(1,5),a:0,e:gap?pqFull(y):"",sent:gap}; }); }
+  function pqLabel(n){ if(!PQ||!window.GWBox) return "Punkte-Quiz"; var l=pqList(n), c=window.GWBox.count(l); return c.n&&c.done>=c.n?"✓ Punkte-Quiz":"Punkte-Quiz"; }
+  function pqLoad(){ return PQW||(PQW=fetch("grammar-ws.json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){ PQ=d; return d; },function(e){ PQW=null; throw e; })); }
+  function pqMarks(){ Array.prototype.forEach.call($("glist").querySelectorAll("[data-pq]"),function(b){ b.textContent=pqLabel(+b.dataset.pq); }); }
+  $("glist").addEventListener("click",function(e){
+    var b=e.target.closest("[data-pq]"); if(!b||!window.GWBox) return; var n=+b.dataset.pq, u=U[n-1]; b.disabled=true;
+    pqLoad().then(function(){ b.disabled=false; var l=pqList(n); if(!l.length){ b.textContent="Quiz folgt"; return; }
+      window.GWBox.open({title:u[1],kick:"Grammatik · Unit "+pad(n)+" · "+(lvOf(n)||""),en:true,list:l,id:"g-"+n,pk:"grProg1",done:pqMarks,more:[["Erklärung zu dieser Unit",exUrl(u)]]}); pqMarks();
+    },function(){ b.disabled=false; b.textContent="Nicht geladen"; setTimeout(function(){ b.textContent="Punkte-Quiz"; },2500); });
+  });
   /* Wiederholen (merke.js): Eine abgehakte Unit kommt nach 3, 7 und 21 Tagen zurück. „Sitzt“ = nächste Stufe, „Noch unsicher“ = morgen wieder. */
   var dueAll=false;
   function paintDue(){

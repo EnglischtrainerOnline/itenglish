@@ -18,7 +18,9 @@
    Achtung, zwei verschiedene Speicher: gwDone1 = Meilensteine (abgeschlossene Runden), gwSolved1 = gelöste Fragen (geloest.js, im Code window.GWDone).
    Zufallsquiz (31.12.2026): quiz/#zufall sucht mit lucky() ein zufälliges einzelnes Thema aus allen Rubriken, das noch offene Fragen hat (zuerst eines, das auf der Seite Meilensteine noch nicht abgehakt ist),
    und startet es sofort. Es ist ein ganz normales Themen-Quiz: Punkte, gelöste Fragen und der Haken in der Checkliste (gwDone1) entstehen wie sonst. Einstieg auf jeder Seite: Würfel-Reiter unten (zufallsquiz.js).
-   S.emb = {close, again, next:[Text, Funktion], back:[Text, Adresse], done} steuert Knöpfe außerhalb der Quiz-Seite. q.h = Texte sind schon fertiges HTML. */
+   S.emb = {close, again, next:[Text, Funktion], back:[Text, Adresse], done} steuert Knöpfe außerhalb der Quiz-Seite. q.h = Texte sind schon fertiges HTML.
+   S.pk = eigener Speicherschlüssel für die Punkte (31.12.2026): Werkzeuge im Gateway (Grammatik, Redemittel, Zeitentafel, Mündliche Prüfung, Prompt-Generator) öffnen dasselbe Spiel
+   über gateway/quizbox.js in einem Fenster und sammeln ihre Punkte unter ihrem eigenen Namen (Zeilen grProg1, rmProg1 … in rangliste.js). */
 (function(){
 "use strict";
 var D=document, W=window, PK="qgProg1", SK="qgSet1", PT=10, BONUS=5, BFROM=3, NS=[5,10,15,20];
@@ -248,9 +250,9 @@ function answer(i,btn){
     G.ok++; G.streak++; G.top=Math.max(G.top,G.streak);
     var first=!G.free&&(!DN()||!q.id||DN().add(q.id));   /* Punkte nur bei der ersten richtigen Antwort auf diese Frage */
     if(first){ gain=PT+(G.streak>=BFROM?BONUS:0); if(G.streak>=BFROM) G.bonus+=BONUS;
-      var st=load(PK); st.p=(+st.p||0)+gain; st.ok=(+st.ok||0)+1; G.cnt+=gain;
+      var pk=G.S.pk||PK, st=load(pk); st.p=(+st.p||0)+gain; st.ok=(+st.ok||0)+1; G.cnt+=gain;   /* S.pk: eigener Punktestand eines Werkzeugs (gateway/quizbox.js), sonst der des Quiz */
       if(G.fix){ st.b=ob(st.b); if(G.pts+gain>(+st.b[G.S.id]||0)) st.b[G.S.id]=G.pts+gain; }
-      save(PK,st); }
+      save(pk,st); }
     count($("qgPts"),G.pts,G.pts+gain); G.pts+=gain; again($("qgPts").parentNode,"qg-bump");
     btn.classList.add("qg-pop"); burst(host,x,y,G.streak>=BFROM?34:20,G.streak>=BFROM?170:120); if(gain) fly(host,x,y-18,"+"+gain); SND.ok(G.streak);
     fb.className="qg-fb ok"; fb.innerHTML='<b>'+["Richtig!","Genau!","Stimmt!","Sehr gut!","Treffer!"][G.ok%5]+'</b>'+(gain?' <span class="qg-g">+'+PT+' Punkte'+(gain>PT?' und +'+BONUS+' Serienbonus':'')+'</span>':G.free?'':' <span class="qg-g">'+DN().T.old+'</span>')+expl(q);
@@ -272,7 +274,7 @@ function finish(){
   G.qs.forEach(function(q,i){ if(!G.ans[i].ok) wrong.push(q); });
   if(!G.free&&!G.sub){
     if(S.id) milestone(S.id,G.ok,n);
-    var P=load(PK); P.r=(+P.r||0)+1; P.b=ob(P.b); var old=+P.b[S.id]||0; if(G.pts>old){ if(G.pts>(+P.b[S.id]||0)) P.b[S.id]=G.pts; best=old>0; } save(PK,P);
+    var pk=S.pk||PK, P=load(pk); P.r=(+P.r||0)+1; P.b=ob(P.b); var old=+P.b[S.id]||0; if(G.pts>old){ if(G.pts>(+P.b[S.id]||0)) P.b[S.id]=G.pts; best=old>0; } save(pk,P);
     if(!E){ set.l=(Array.isArray(set.l)?set.l:[]).filter(function(x){ return x&&x.c!==S.code; }); set.l.unshift({c:S.code,t:S.title,k:S.kick,s:G.ok+"/"+n}); set.l=set.l.slice(0,8); keep(); }
   }
   var head=k===1?"Perfekt!":k>=.8?"Stark!":k>=.5?"Gut gemacht!":"Dranbleiben!", text=k===1?"Alle Fragen richtig beantwortet.":k>=.8?"Fast alles richtig.":k>=.5?"Mehr als die Hälfte stimmt. Sieh dir unten die Lösungen an.":"Sieh dir unten die Lösungen an und versuch es gleich noch einmal.";

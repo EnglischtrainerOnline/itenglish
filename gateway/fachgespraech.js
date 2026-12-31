@@ -94,7 +94,8 @@ function create(api){
     if(c.own) h+='<label class="fg-title">Titel deines Projekts (freiwillig, bleibt in diesem Browser)<input class="fp-in" data-fgt maxlength="120" autocomplete="off" value="'+esc(S.t)+'"></label>';
     h+='<div class="px-f"><span class="px-lab" id="fgLen">Umfang</span><div class="px-seg" role="group" aria-labelledby="fgLen">'+[["5","5 Fragen · etwa 15 Min."],["all","Alle "+s.n+" Fragen"]].map(function(o){ return '<button type="button" data-fgn="'+o[0]+'" aria-pressed="'+(S.n===o[0]?"true":"false")+'">'+o[1]+'</button>'; }).join("")+'</div></div>'
      +'<div class="fg-opt">'+(MIC?'<label><input type="checkbox" data-fgr'+(S.rec?" checked":"")+'><span>Meine Antwort aufnehmen und danach anhören. Die Aufnahme bleibt auf deinem Gerät und wird nicht gespeichert.</span></label>':'<span class="px-info">Dieser Browser kann nicht aufnehmen. Üben geht trotzdem.</span>')+'</div>'
-     +'<div class="fp-row">'+btn("start",s.due?"Fachgespräch üben ("+s.due+" fällig)":"Fachgespräch üben",1)+'</div></div>';
+     +'<div class="fp-row">'+btn("start",s.due?"Fachgespräch üben ("+s.due+" fällig)":"Fachgespräch üben",1)+'</div>'
+     +(window.GWBox?'<div class="fp-row" style="align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:14px">'+btn("quiz","Redemittel-Quiz mit Punkten")+'<span class="px-info" style="margin:0">Deutsch → Englisch: Sätze für Fachgespräch und Präsentation. 10 Punkte je richtiger Antwort, jede Phrase zählt einmal.</span></div>':'')+'</div>';
     return h;
   }
   function open(id,fn){ if(busy) return; busy=true; api.loading("Das Projekt wird geladen …");
@@ -142,7 +143,7 @@ function create(api){
     var t=e.target, b=t.closest("[data-fgc]"); if(b&&!R){ S.id=b.getAttribute("data-fgc"); set2(); redraw(b,'[data-fgc="'+S.id+'"]'); return true; }
     b=t.closest("[data-fgn]"); if(b&&!R){ S.n=b.getAttribute("data-fgn"); set2(); redraw(b,'[data-fgn="'+S.n+'"]'); return true; }
     b=t.closest("[data-fg]"); if(!b||b.disabled) return !!t.closest(".fg-opt,.fg-k,.fg-title"); var a=b.getAttribute("data-fg");
-    if(a==="start"){ start(); return true; } if(!R) return true;
+    if(a==="start"){ start(); return true; } if(a==="quiz"){ if(!R) quiz(b); return true; } if(!R) return true;
     if(a==="de"){ keep(); S.de=S.de?0:1; set2(); paint(); var d=stage.querySelector('[data-fg="de"]'); if(d) d.focus({preventScroll:true}); }
     else if(a==="tip"){ keep(); R.tip=1; paint(); }
     else if(a==="talk") talk(); else if(a==="fin") fin(); else if(a==="next") next();
@@ -157,6 +158,19 @@ function create(api){
     if(t.hasAttribute("data-fgt")){ S.t=t.value.slice(0,120); try{ localStorage.setItem(KEY3,S.t); }catch(x){} return true; }
     if(t.hasAttribute("data-fgk")){ if(R) R.k[t.getAttribute("data-fgk")]=t.checked?1:0; return true; }
     return t.classList.contains("fg-text"); }
+  /* Redemittel-Quiz mit Punkten (31.12.2026, quizbox.js): deutsche Wendung -> welche englische? Aus den Redemitteln aller Projekte (Feld p) und der Projektpräsentation (vortrag/inhalt.json).
+     Selbst bewertete Antworten im Fachgespräch geben weiterhin keine Punkte. Punkte: mpProg1 (Rangliste: "mp" = Mündliche Prüfung), Kennung je Wendung ("mp|englische Wendung"). */
+  var QZ=null;
+  function quizLoad(){ return QZ||(QZ=Promise.all(LIST.map(function(x){ return DATA[x.id]||fetch("fachgespraech/"+encodeURIComponent(x.id)+".json").then(function(r){ if(!r.ok) throw 0; return r.json(); }); })
+      .concat([fetch("vortrag/inhalt.json").then(function(r){ return r.ok?r.json():{parts:[]}; },function(){ return {parts:[]}; })])).then(function(all){
+        var P=[], seen={}, add=function(p,src){ var k=String(p[0]).toLowerCase(); if(p[0]&&p[1]&&!seen[k]){ seen[k]=1; P.push([p[0],p[1],src]); } };
+        all.forEach(function(d){ (d.q||[]).forEach(function(x){ (x.p||[]).forEach(function(p){ add(p,"Fachgespräch"); }); }); (d.parts||[]).forEach(function(x){ (x.p||[]).forEach(function(p){ add(p,"Projektpräsentation · "+x.t[1]); }); }); });
+        return P; },function(e){ QZ=null; throw e; })); }
+  function near(a,b){ var x=a.toLowerCase().split(/[^a-z']+/).filter(Boolean), y=b.toLowerCase().split(/[^a-z']+/).filter(Boolean), n=0; x.forEach(function(w){ if(y.indexOf(w)>=0) n++; }); return n/Math.max(1,Math.min(x.length,y.length))>0.6; }
+  function quiz(b){ b.disabled=true; quizLoad().then(function(P){ b.disabled=false; var L=[];
+      P.forEach(function(p){ var d=[], pool=P.filter(function(x){ return x!==p&&x[1]!==p[1]&&!near(x[0],p[0]); }), i; while(d.length<3&&pool.length){ i=Math.floor(Math.random()*pool.length); d.push(pool.splice(i,1)[0][0]); }
+        if(d.length===3) L.push({h:1,k:"mp|"+p[0],q:'<span lang="de">Wie sagst du das auf Englisch?<br><b>'+esc(p[1])+'</b></span>',o:[esc(p[0])].concat(d.map(esc)),a:0,de:true,e:esc(p[2])}); });
+      window.GWBox.open({title:"Redemittel für die mündliche Prüfung",kick:"Mündliche Prüfung · Fachgespräch und Projektpräsentation",list:L,id:"mp-redemittel",pk:"mpProg1"}); },function(){ b.disabled=false; api.fail(); }); }
   var ready=fetch("fachgespraech/index.json",{cache:"no-cache"}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ LIST=d&&Array.isArray(d.list)?d.list:[]; },function(){});
   function dueAll(){ fresh(); var n=LIST.reduce(function(a,c){ return a+stat(c).due; },0); return n?n+" fällig":""; }
   return {ready:ready,html:html,note:dueAll,on:function(){ return !!R; },leave:leave,save:function(){},click:click,input:input};

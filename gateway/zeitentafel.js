@@ -353,7 +353,7 @@ root.innerHTML=
 '<div class="zt-combo" id="ztCombo" aria-live="polite"></div>'+
 '<div class="zt-bar" id="ztBar"><div class="zt-seg" role="group" aria-label="Satzart"><button type="button" data-k="q" data-v="pos">Aussage</button><button type="button" data-k="q" data-v="neg">Verneinung</button><button type="button" data-k="q" data-v="q">Frage</button></div><div class="zt-seg" role="group" aria-label="Aktiv oder Passiv"><button type="button" data-k="voice" data-v="both">Aktiv + Passiv</button><button type="button" data-k="voice" data-v="act">Aktiv</button><button type="button" data-k="voice" data-v="pas">Passiv</button></div>'+
 '<button type="button" class="zt-t" data-t="de">Deutsch</button><button type="button" class="zt-t" data-t="by" lang="en">by me</button><button type="button" class="zt-t" data-t="plan">Bauplan</button><button type="button" class="zt-t" data-t="hide">Verben verdecken</button><button type="button" class="zt-t" id="ztCopy">Text kopieren</button>'+(window.ZT_PRINT===false?"":'<button type="button" class="zt-t" id="ztPrint">Drucken / PDF</button>')+(FS?'<button type="button" class="zt-t" id="ztFull">Vollbild</button>':"")+"</div>"+
-'<div id="ztBoard" class="zt-board"></div>';
+'<div id="ztQuiz"></div><div id="ztBoard" class="zt-board"></div>';
 var $=function(i){ return document.getElementById(i); };
 function board(){
   K.stat=STAT.indexOf(K.v)>=0;
@@ -370,7 +370,20 @@ function comboBar(){
   $("ztCombo").innerHTML=(TITLE?'<p class="zt-ttl">'+esc(TITLE)+"</p>":"")+h;
 }
 function bar(){ [].forEach.call($("ztBar").querySelectorAll("[data-k]"),function(b){ b.setAttribute("aria-pressed",S[b.dataset.k]===b.dataset.v); }); [].forEach.call($("ztBar").querySelectorAll("[data-t]"),function(b){ b.setAttribute("aria-pressed",!!S[b.dataset.t]); }); }
-function paint(){ if(SAY) speechSynthesis.cancel(); comboBar(); bar(); board(); }
+function paint(){ if(SAY) speechSynthesis.cancel(); comboBar(); bar(); board(); if(qzBar) qzBar(); }
+/* Quiz mit Punkten (31.12.2026, quizbox.js): Satz aus der Tafel -> welche Zeitform? Alle 14 Zeitformen als Aussage, Verneinung und Frage, im Aktiv und (wo üblich) im Passiv,
+   immer mit dem Verb und Nomen, die gerade gewählt sind. Kennung je Zeitform, Satzart und Aktiv/Passiv: Mit einem anderen Thema zählt dieselbe Form nicht noch einmal.
+   Punkte: ztProg1 (Rangliste: "zt" = Zeitentafel). */
+function quizList(){
+  if(!K) return []; var L=[];
+  TN.forEach(function(t){ if(K.stat&&/G/.test(t.t||"")) return;
+    ["pos","neg","q"].forEach(function(q){ [false,true].forEach(function(p){ if(p&&t.rare) return;
+      var o=opt(t,p), d=[], pool=TN.filter(function(x){ return x.id!==t.id; }), i; o.q=q; o.by=0;
+      while(d.length<3){ i=Math.floor(Math.random()*pool.length); d.push(pool.splice(i,1)[0].n); }
+      L.push({tag:"Which tense is this?"+(p?" (passive)":""),q:text(build(K,o),q==="q"?"?":"."),sent:true,o:[t.n].concat(d),a:0,k:"zt|"+t.id+"|"+q+"|"+(p?"p":"a"),e:t.n+": "+t.u,de:true}); }); }); });
+  return L;
+}
+var qzBar=window.GWBox&&$("ztQuiz")?window.GWBox.bar($("ztQuiz"),"Quiz: Zeitform erkennen",function(){ return K?{title:"I "+K.v+" "+K.o,kick:"Zeitentafel · Zeitform erkennen",en:true,list:quizList(),id:"zt-formen",pk:"ztProg1"}:null; },"Formen"):null;
 function pick(list,title,i){ L=list; TITLE=title||""; K=L[i||0]; paint(); }
 function lf(id,i){ var g=LFB.filter(function(x){ return x[0]===id; })[0]; $("ztLf").value=id; $("ztRs").value=""; pick(g[2].map(combo),g[0]+": "+g[1],i); }
 function rs(n,i){ var g=RSB[n]; $("ztRs").value=String(n); $("ztLf").value=""; pick(g[1].map(combo),g[0],i); }

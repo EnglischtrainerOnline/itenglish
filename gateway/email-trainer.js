@@ -98,25 +98,33 @@ INIT.emailReal=function(){
         '<h2 class="sec">Kurzer Prompt: neue IT-E-Mail mit Wortschatz</h2><p class="hint">Ersetze die Angaben in eckigen Klammern. Prüfe Übersetzung und Fachbegriffe immer selbst.</p><pre class="xpre" id="emP">'+esc(P)+'</pre><button class="btn key" id="emPc">Prompt kopieren</button><p class="hint">Mehr Prompts findest du in der <a href="#prompts">Prompt-Bibliothek</a>.</p>';
       $("emPc").onclick=function(){copy(P,this);};}
     /* ---- Üben ---- */
+    /* Punkte (31.12.2026): 10 je erste richtige Antwort in Übung 1 und 2, 30 für eine E-Mail in der richtigen Reihenfolge beim ersten Versuch dieser E-Mail.
+       Jede Aufgabe zählt einmal (geloest.js) und kommt danach nicht wieder, bis alles gelöst ist. Stand: emProg1 {p: Punkte, ok: gelöste Aufgaben} (Rangliste: "em" = E-Mail-Trainer). */
+    var DN=window.GWDone;
+    function emId(k){return DN?DN.id(k,""):"";}
+    function emOpen(l,f){return DN?l.filter(function(x){return !DN.has(emId(f(x)));}):l;}
+    function emWin(k,n){if(!DN||!DN.add(emId(k)))return 0;var o=sget("emProg1",{});o.p=(+o.p||0)+n;o.ok=(+o.ok||0)+1;sset("emProg1",o);return n;}
+    function emLine(l,f){return DN?'<p class="hint">'+DN.of(l.length-emOpen(l,f).length,l.length,"Aufgaben")+' · Jede Aufgabe gibt einmal Punkte.</p>':'';}
+    function emEnd(sc,n,pt,free,id){return '<div class="xq"><h3>Ergebnis: '+sc+' / '+n+(pt?' · +'+pt+' Punkte':'')+'</h3>'+(free?'<p class="hint">Wiederholung ohne Punkte: Diese Aufgaben hast du alle schon gelöst.</p>':'')+'<button class="btn key" id="'+id+'">'+(free?'Ohne Punkte wiederholen':'Weiter üben')+'</button></div>';}
     function practice(b){b.innerHTML='<h2 class="sec">1 · Lückentext</h2><div id="emGap"></div><h2 class="sec">2 · Wortschatz im Kontext</h2><div id="emCtx"></div><h2 class="sec">3 · E-Mail in die richtige Reihenfolge bringen</h2><div id="emOrd"></div>';gap();ctx();ord();}
-    function gap(){var Q=shuffle(D.gaps).slice(0,8),i=0,sc=0,g=$("emGap");
-      function show(){if(i>=Q.length){g.innerHTML='<div class="xq"><h3>Ergebnis: '+sc+' / '+Q.length+'</h3><button class="btn key" id="gA">Nochmal</button></div>';$("gA").onclick=gap;return;}
+    function gap(){var gk=function(q){return "em|g|"+q[0];},op=emOpen(D.gaps,gk),free=!op.length,Q=shuffle(free?D.gaps:op).slice(0,8),i=0,sc=0,pt=0,g=$("emGap");
+      function show(){if(i>=Q.length){g.innerHTML=emEnd(sc,Q.length,pt,!emOpen(D.gaps,gk).length,"gA")+emLine(D.gaps,gk);$("gA").onclick=gap;return;}
         var q=Q[i],o=shuffle(q[1].map(function(t,j){return [t,j===q[2]];}));
-        g.innerHTML='<div class="xq"><p class="hint">'+(i+1)+' / '+Q.length+'</p><p class="xs">'+esc(q[0])+'</p>'+o.map(function(x,j){return '<button type="button" class="xopt" data-j="'+j+'">'+esc(x[0])+'</button>';}).join("")+'<div id="gFb" aria-live="polite"></div></div>';
-        g.querySelectorAll(".xopt").forEach(function(btn){btn.onclick=function(){var good=o[+btn.dataset.j][1];if(good)sc++;g.querySelectorAll(".xopt").forEach(function(x){x.disabled=true;if(o[+x.dataset.j][1])x.classList.add("good");});if(!good)btn.classList.add("bad");$("gFb").innerHTML='<p>'+(good?"✅ ":"❌ ")+esc(q[3])+'</p><button class="btn key" id="gN">Weiter</button>';$("gN").onclick=function(){i++;show();};$("gN").focus();};});}
+        g.innerHTML='<div class="xq"><p class="hint">'+(i+1)+' / '+Q.length+(free?' · Wiederholung ohne Punkte':'')+'</p><p class="xs">'+esc(q[0])+'</p>'+o.map(function(x,j){return '<button type="button" class="xopt" data-j="'+j+'">'+esc(x[0])+'</button>';}).join("")+'<div id="gFb" aria-live="polite"></div></div>';
+        g.querySelectorAll(".xopt").forEach(function(btn){btn.onclick=function(){var good=o[+btn.dataset.j][1],w=good?emWin(gk(q),10):0;if(good)sc++;pt+=w;g.querySelectorAll(".xopt").forEach(function(x){x.disabled=true;if(o[+x.dataset.j][1])x.classList.add("good");});if(!good)btn.classList.add("bad");$("gFb").innerHTML='<p>'+(good?"✅ ":"❌ ")+(w?"<b>+"+w+" Punkte.</b> ":"")+esc(q[3])+'</p><button class="btn key" id="gN">Weiter</button>';$("gN").onclick=function(){i++;show();};$("gN").focus();};});}
       show();}
     function ctxPool(){var P=[];E.forEach(function(m){m.v.forEach(function(v,i){var s=m.sp[i];if(!s)return;var a=m.en.lastIndexOf("\n",s[0])+1,z=m.en.indexOf("\n",s[1]);if(z<0)z=m.en.length;var ln=m.en.slice(a,z),off=s[0]-a;
         var sa=0,sz=ln.length,r=/[.!?]\s/g,x;while((x=r.exec(ln))){if(x.index+1<=off)sa=x.index+2;else{sz=x.index+1;break;}}
         var sent=ln.slice(sa,sz);if(sent.length<28||sent.length>200)return;var ans=m.en.slice(s[0],s[1]);var bl=sent.slice(0,off-sa)+"_____"+sent.slice(s[1]-a-sa);
         P.push({s:bl,a:ans,de:v[1],c:m.c,w:ans.split(/\s+/).length});});});return P;}
     var CP=null;
-    function ctx(){if(!CP)CP=ctxPool();var Q=shuffle(CP).slice(0,8),i=0,sc=0,g=$("emCtx");
-      function show(){if(i>=Q.length){g.innerHTML='<div class="xq"><h3>Ergebnis: '+sc+' / '+Q.length+'</h3><button class="btn key" id="cA">Nochmal</button></div>';$("cA").onclick=ctx;return;}
+    function ctx(){if(!CP)CP=ctxPool();var ck=function(q){return "em|c|"+q.s+"|"+q.a;},op=emOpen(CP,ck),free=!op.length,Q=shuffle(free?CP:op).slice(0,8),i=0,sc=0,pt=0,g=$("emCtx");
+      function show(){if(i>=Q.length){g.innerHTML=emEnd(sc,Q.length,pt,!emOpen(CP,ck).length,"cA")+emLine(CP,ck);$("cA").onclick=ctx;return;}
         var q=Q[i],al=q.a.toLowerCase(),pool=CP.filter(function(p){return p.a.toLowerCase()!==al&&p.c===q.c&&Math.abs(p.w-q.w)<=1;});if(pool.length<3)pool=CP.filter(function(p){return p.a.toLowerCase()!==al&&Math.abs(p.w-q.w)<=1;});
         var seen={},d=[];shuffle(pool).forEach(function(p){var k=p.a.toLowerCase();if(!seen[k]&&d.length<3){seen[k]=1;d.push(p.a);}});
         var o=shuffle(d.concat([q.a]));
-        g.innerHTML='<div class="xq"><p class="hint">'+(i+1)+' / '+Q.length+' · Welche Wendung passt in die Lücke?</p><p class="xs">'+esc(q.s)+'</p>'+o.map(function(w){return '<button type="button" class="xopt" data-w="'+esc(w)+'">'+esc(w)+'</button>';}).join("")+'<div id="cFb" aria-live="polite"></div></div>';
-        g.querySelectorAll(".xopt").forEach(function(btn){btn.onclick=function(){var good=btn.dataset.w===q.a;if(good)sc++;g.querySelectorAll(".xopt").forEach(function(x){x.disabled=true;if(x.dataset.w===q.a)x.classList.add("good");});if(!good)btn.classList.add("bad");$("cFb").innerHTML='<p>'+(good?"✅ Richtig. ":"❌ Richtig wäre: <b>"+esc(q.a)+"</b>. ")+'Bedeutung: '+esc(q.de)+'</p><button class="btn key" id="cN">Weiter</button>';$("cN").onclick=function(){i++;show();};$("cN").focus();};});}
+        g.innerHTML='<div class="xq"><p class="hint">'+(i+1)+' / '+Q.length+' · Welche Wendung passt in die Lücke?'+(free?' · Wiederholung ohne Punkte':'')+'</p><p class="xs">'+esc(q.s)+'</p>'+o.map(function(w){return '<button type="button" class="xopt" data-w="'+esc(w)+'">'+esc(w)+'</button>';}).join("")+'<div id="cFb" aria-live="polite"></div></div>';
+        g.querySelectorAll(".xopt").forEach(function(btn){btn.onclick=function(){var good=btn.dataset.w===q.a,w=good?emWin(ck(q),10):0;if(good)sc++;pt+=w;g.querySelectorAll(".xopt").forEach(function(x){x.disabled=true;if(x.dataset.w===q.a)x.classList.add("good");});if(!good)btn.classList.add("bad");$("cFb").innerHTML='<p>'+(good?"✅ Richtig. "+(w?"<b>+"+w+" Punkte.</b> ":""):"❌ Richtig wäre: <b>"+esc(q.a)+"</b>. ")+'Bedeutung: '+esc(q.de)+'</p><button class="btn key" id="cN">Weiter</button>';$("cN").onclick=function(){i++;show();};$("cN").focus();};});}
       show();}
     function parts(m){var P=["Subject: "+m.s],lines=m.en.split("\n"),cl=/^(kind|best|warm|yours|sincerely|best wishes|regards)/i;
       for(var i=0;i<lines.length;i++){var ln=lines[i];
@@ -125,10 +133,10 @@ INIT.emailReal=function(){
         if(P.length>1&&(/^(–|\d+\.|\d+ x )/.test(ln)||/^[A-Z][A-Za-z\- ]{1,20}: /.test(ln)&&/(:|\n)/.test(last)&&(last.slice(-1)===":"||/\n(–|\d+\.|\d+ x |[A-Z][A-Za-z\- ]{1,20}: )/.test(last)))){P[P.length-1]=last+"\n"+ln;}
         else P.push(ln);}
       return P;}
-    function ord(){var pool=E.filter(function(m){return parts(m).length<=9;});var pick=pool[Math.floor(Math.random()*pool.length)],o=$("emOrd");
-      var corr=parts(pick),items=shuffle(corr.map(function(t,j){return {t:t,j:j};})),sel=[];
-      function r(){o.innerHTML='<div class="xq"><p class="hint">'+esc(pick.t)+' · '+esc(pick.l)+' · Tippe die Teile in der richtigen Reihenfolge an.</p><div class="xpick">'+sel.map(function(p,k){return '<div class="xp">'+(k+1)+'. '+esc(p.t).replace(/\n/g,"<br>")+'</div>';}).join("")+'</div><div class="xpool">'+items.filter(function(x){return sel.indexOf(x)<0;}).map(function(x){return '<button type="button" class="xopt" data-j="'+x.j+'">'+esc(x.t).replace(/\n/g,"<br>")+'</button>';}).join("")+'</div><div class="xrow"><button class="btn" id="oU">Zurück</button><button class="btn" id="oN">Andere E-Mail</button></div><div id="oFb" aria-live="polite"></div></div>';
-        o.querySelectorAll(".xpool .xopt").forEach(function(bt){bt.onclick=function(){sel.push(items.filter(function(x){return x.j===+bt.dataset.j;})[0]);r();if(sel.length===corr.length){var okAll=sel.every(function(p,k){return p.j===k;});$("oFb").innerHTML=okAll?'<p>✅ Perfekt! So ist die E-Mail aufgebaut.</p>':'<p>❌ Noch nicht ganz. Typische Reihenfolge: Betreff → Anrede → Grund → Details → Bitte → Dank → Gruß. <button class="btn" id="oR">Neu versuchen</button></p>';var rr=$("oR");if(rr)rr.onclick=function(){sel=[];r();};}};});
+    function ord(){var ok=function(m){return "em|o|"+m.id;},all=E.filter(function(m){return parts(m).length<=9;}),op=emOpen(all,ok),pool=op.length?op:all;var pick=pool[Math.floor(Math.random()*pool.length)],o=$("emOrd");
+      var corr=parts(pick),items=shuffle(corr.map(function(t,j){return {t:t,j:j};})),sel=[],tried=false;
+      function r(){o.innerHTML='<div class="xq"><p class="hint">'+esc(pick.t)+' · '+esc(pick.l)+' · Tippe die Teile in der richtigen Reihenfolge an. 30 Punkte, wenn es beim ersten Versuch stimmt.</p><div class="xpick">'+sel.map(function(p,k){return '<div class="xp">'+(k+1)+'. '+esc(p.t).replace(/\n/g,"<br>")+'</div>';}).join("")+'</div><div class="xpool">'+items.filter(function(x){return sel.indexOf(x)<0;}).map(function(x){return '<button type="button" class="xopt" data-j="'+x.j+'">'+esc(x.t).replace(/\n/g,"<br>")+'</button>';}).join("")+'</div><div class="xrow"><button class="btn" id="oU">Zurück</button><button class="btn" id="oN">Andere E-Mail</button></div><div id="oFb" aria-live="polite"></div></div>';
+        o.querySelectorAll(".xpool .xopt").forEach(function(bt){bt.onclick=function(){sel.push(items.filter(function(x){return x.j===+bt.dataset.j;})[0]);r();if(sel.length===corr.length){var okAll=sel.every(function(p,k){return p.j===k;}),w=okAll&&!tried?emWin(ok(pick),30):0;if(!okAll)tried=true;$("oFb").innerHTML=okAll?'<p>✅ Perfekt! So ist die E-Mail aufgebaut.'+(w?' <b>+'+w+' Punkte.</b>':'')+'</p>'+emLine(all,ok):'<p>❌ Noch nicht ganz. Typische Reihenfolge: Betreff → Anrede → Grund → Details → Bitte → Dank → Gruß. <button class="btn" id="oR">Neu versuchen</button></p>';var rr=$("oR");if(rr)rr.onclick=function(){sel=[];r();};}};});
         $("oU").onclick=function(){sel.pop();r();};$("oN").onclick=ord;}
       r();}
 /* ---- Schreibpanel: "Jetzt du schreibst" (Aufgabe, Hilfen, Selbstcheck, Duck.ai) ---- */

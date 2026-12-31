@@ -43,7 +43,7 @@ var CSS=""
 +X+".fp-c small{display:block;font-size:14.5px;color:var(--muted);overflow-wrap:anywhere}"
 +X+".fp-pts{display:flex;gap:4px}"+X+".fp-pts button{min-width:44px;height:44px;padding:0 8px;border:1px solid #85877D;border-radius:3px;background:#fff;color:var(--text);font:600 15.5px var(--mono);cursor:pointer}"+X+".fp-pts button:hover{border-color:var(--accent)}"
 +X+".fp-pts button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}"
-+X+".fp-msg{margin:12px 0 0;font-size:15.5px;color:#B3261E}"+X+".fp-msg:empty{display:none}"
++X+".fp-msg{margin:12px 0 0;font-size:15.5px;color:#B3261E}"+X+".fp-msg:empty{display:none}"+X+".fp-won{margin:12px 0 0;font-size:15.5px;font-weight:600;color:#1B6E3C}"
 +X+".fp-terms{columns:2;column-gap:32px;margin:0;padding:0;list-style:none;font-size:16px}"+X+".fp-terms li{break-inside:avoid;padding:4px 0}"
 +X+".fp-gh{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-g h4{margin:10px 0 6px;font:600 15px var(--display);color:var(--muted)}"
 +X+".fp-solo{border-top:1px solid #A9ABA1;margin-top:6px;padding-top:14px}"+X+".fp-solo h3{margin:0 0 4px;font:600 17px var(--display);color:var(--text)}"+X+".fp-solo .fp-tabs{margin:12px 0 0}"+X+".fp-solo .fp-tab{display:flex;flex-direction:column;gap:3px;padding:10px 12px}"+X+".fp-solo .fp-tab span{font:500 14.5px/1.35 var(--body)}"+X+".fp-solo .fp-tab small{margin-top:auto}"
@@ -157,7 +157,15 @@ function create(api){
     go(k); save(); paint(); api.toTop(); }); }
   function again(){ C.tasks[R.t].items.forEach(function(i){ delete R.a[i.id]; delete R.m[i.id]; delete R.h[i.id]; }); setPh("work"); save(); paint(); api.toTop(); }
   function leave(){ if(!R) return; save(); R=null; C=null; }
-  function handIn(){ setPh("mark"); if(!R.pr) R.t=0; ask=false; preMark(); save(); paint(); api.toTop(); }
+  /* Punkte (31.12.2026): Rechen- und Auswahlaufgaben (num, sel) prüft das Werkzeug selbst. Für jedes richtig gelöste Feld gibt es beim Abgeben einmal 10 Punkte (geloest.js, Kennung fp|Fall|Teilaufgabe|Feld).
+     Offene Textaufgaben bewerten die Lernenden selbst und geben deshalb weiterhin keine Punkte. Stand: fpProg1 {p, ok} (Rangliste: "fp" = Fallprüfung). */
+  var gain=0;
+  function award(){ var d=window.GWDone, n=0; if(!d) return 0;
+    items().forEach(function(o){ if(R.pr&&o.k!==R.t) return; var i=o.i, a=R.a[i.id]; if(i.type==="text") return; crits(i).forEach(function(f,k){ if(right(i,f,a&&a[k])&&d.add(d.id("fp|"+C.id+"|"+i.id+"|"+k,""))) n++; }); });
+    if(n) try{ var p=JSON.parse(localStorage.getItem("fpProg1")||"null"); if(!p||typeof p!=="object") p={}; p.p=(+p.p||0)+n*10; p.ok=(+p.ok||0)+n; localStorage.setItem("fpProg1",JSON.stringify(p)); }catch(e){}
+    return n*10; }
+  function ptsNote(){ return gain&&R.ph==="mark"?'<p class="fp-won" role="status">+'+gain+' Punkte für richtig gelöste Rechen- und Auswahlaufgaben. Jedes Feld zählt einmal; Textaufgaben bewertest du selbst, sie geben keine Punkte.</p>':''; }
+  function handIn(){ setPh("mark"); if(!R.pr) R.t=0; ask=false; preMark(); gain=award(); save(); paint(); api.toTop(); }
 
   /* ---------- Zeichnen ---------- */
   function material(m){
@@ -222,9 +230,9 @@ function create(api){
     } else h=R.pr?soloResult():result()+tabs();
     h+='<h2 class="fp-h">Aufgabe '+(R.t+1)+': '+both(T.t)+'</h2>';
     T.items.forEach(function(i){ h+='<section class="fp-item">'+prompt(i)+'<div class="fp-body">'+(i.mat||[]).map(material).join("")+(R.ph==="work"?inputs(i)+tips(i):review(i))+'</div></section>'; });
-    if(R.pr) h+='<div class="px-nav">'+btn("fpHome","Zur Übersicht")+'<span class="px-sp"></span>'+(R.ph==="work"?btn("fpAsk","Fertig: Lösung ansehen",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):last?"":btn("fpNext","Aufgabe "+(R.t+2)+" →",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>';
+    if(R.pr) h+='<div class="px-nav">'+btn("fpHome","Zur Übersicht")+'<span class="px-sp"></span>'+(R.ph==="work"?btn("fpAsk","Fertig: Lösung ansehen",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):last?"":btn("fpNext","Aufgabe "+(R.t+2)+" →",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>'+ptsNote();
     else h+='<div class="px-nav">'+(R.t?btn("fpPrev","← Aufgabe "+R.t):"")+'<span class="px-sp"></span>'
-     +(!last?btn("fpNext","Aufgabe "+(R.t+2)+" →",1):R.ph==="work"?btn("fpAsk","Prüfung abgeben",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):btn("fpHome","Zur Übersicht",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>';
+     +(!last?btn("fpNext","Aufgabe "+(R.t+2)+" →",1):R.ph==="work"?btn("fpAsk","Prüfung abgeben",1):R.ph==="mark"?btn("fpDone","Ergebnis anzeigen",1):btn("fpHome","Zur Übersicht",1))+'</div><p class="fp-msg" role="alert">'+esc(msg)+'</p>'+ptsNote();
     if(R.ph==="work"&&ask){ var o=items().filter(function(x){ return (!R.pr||x.k===R.t)&&!filled(x.i); }).length;
       h+='<div class="px-confirm" role="alertdialog" aria-label="Abgeben"><p><b>'+(R.pr?"Lösung ansehen?":"Prüfung wirklich abgeben?")+'</b> '+(o?o+(o===1?" Teilaufgabe ist":" Teilaufgaben sind")+' noch leer. ':'Alle Teilaufgaben sind bearbeitet. ')+'Danach siehst du die Lösungen und kannst deine Antworten nicht mehr ändern.</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+btn("fpYes",R.pr?"Ja, Lösung ansehen":"Ja, abgeben",1)+btn("fpNo","Weiter bearbeiten")+'</div></div>'; }
     if(R.ph==="work") h+='<p class="px-keys">Deine Antworten werden laufend in diesem Browser gespeichert. Du kannst jederzeit aufhören und später weitermachen.</p>';

@@ -4,26 +4,27 @@
    - Wechsel in der Seite: Der hashchange wird kurz angehalten, die Seite sofort gezeigt, die Dateien werden der Reihe nach geladen,
      danach läuft der hashchange normal weiter. Jede Datei wird nur einmal geladen.
    Neues Werkzeug: Datei in ORDER eintragen (Reihenfolge = Ladereihenfolge) und bei ihrer Seite in PAGES nennen.
-   Nutzt ein Werkzeug ein anderes (z. B. window.GWTense), gehören beide zur Seite. tools/check_site.py prüft das mit. */
+   Nutzt ein Werkzeug ein anderes (z. B. window.GWTense), gehören beide zur Seite. tools/check_site.py prüft das mit.
+   quizbox.js (Punkte-Quiz als Fenster, 31.12.2026) gehört deshalb zu jeder Seite, die extras.js, p-grammar.js, zeitentafel.js, fachgespraech.js oder promptgen.js lädt. */
 (function(){
 "use strict";
-var ORDER=["p-grammar.js","gamescenes.js","press.js","worksheet.js","infoblock.js","extras.js","source-upload.js","textgen.js","markmap.js","mindmap.js","itee-topics.js","podium.js","minipraes.js","gamezone.js","gameshelf.js","quizshows.js","tipparena.js","tipptrainer.js","tensetrainer.js","zeitentafel.js","sentencecircuit.js","phrasalquiz.js","rquiz.js","linkingquiz.js","spotquiz.js","vocabquiz.js","histquiz.js","examroom.js","feedback.js","fallpruefung.js","englischtext.js","fachgespraech.js","vortrag.js","prexam.js","kit.js","heute.js","hoertrainer.js","praxislabor.js","terminal.js","promptgen.js","p-aufgaben.js","p-selbstlernen.js","miniplayer.js","p-edutainment.js","p-lerntools.js","p-prompts.js","p-tests.js","p-fehler.js","p-zusammenfassungen.js","motive.js","nachtfahrt.js","screensaver.js","psfx.js","vocabviz.js","textsource.js","vorleser.js","schreibregeln.js","schreibtrainer.js","lesetrainer.js","ink.js","dialogthemen.js","dialogtrainer.js","party-words.js","party.js","announce.js","virtualworld.js","discordpage.js"];
+var ORDER=["quizbox.js","p-grammar.js","gamescenes.js","press.js","worksheet.js","infoblock.js","extras.js","source-upload.js","textgen.js","markmap.js","mindmap.js","itee-topics.js","podium.js","minipraes.js","gamezone.js","gameshelf.js","quizshows.js","tipparena.js","tipptrainer.js","tensetrainer.js","zeitentafel.js","sentencecircuit.js","phrasalquiz.js","rquiz.js","linkingquiz.js","spotquiz.js","vocabquiz.js","histquiz.js","examroom.js","feedback.js","fallpruefung.js","englischtext.js","fachgespraech.js","vortrag.js","prexam.js","kit.js","heute.js","hoertrainer.js","praxislabor.js","terminal.js","promptgen.js","p-aufgaben.js","p-selbstlernen.js","miniplayer.js","p-edutainment.js","p-lerntools.js","p-prompts.js","p-tests.js","p-fehler.js","p-zusammenfassungen.js","motive.js","nachtfahrt.js","screensaver.js","psfx.js","vocabviz.js","textsource.js","vorleser.js","schreibregeln.js","schreibtrainer.js","lesetrainer.js","ink.js","dialogthemen.js","dialogtrainer.js","party-words.js","party.js","announce.js","virtualworld.js","discordpage.js"];
 var VER={"tensetrainer.js":"?v=20261228b"};
-var SHEET="p-grammar press worksheet infoblock source-upload textgen tensetrainer", SCREEN="p-grammar motive nachtfahrt screensaver", PARTY=SCREEN+" psfx party-words party";
+var SHEET="quizbox p-grammar press worksheet infoblock source-upload textgen tensetrainer", SCREEN="quizbox p-grammar motive nachtfahrt screensaver", PARTY=SCREEN+" psfx party-words party";
 var PAGES={
   arbeitsblatt:SHEET, tests:SHEET+" gamescenes p-tests", einstufung:SHEET+" gamescenes extras",
-  praesentationen:"itee-topics", praesentieren:"extras source-upload podium minipraes", mindmap:"source-upload markmap mindmap",
-  gamezone:"gameshelf", quizzone:"gameshelf", show:"quizshows", jeopardy:"p-grammar gamescenes gamezone",
-  tipptrainer:"p-grammar tensetrainer tipparena tipptrainer", tensetrainer:"gamescenes tensetrainer", zeitentafel:"zeitentafel", satzbau:"sentencecircuit",
-  phrasal:"gamescenes extras phrasalquiz", linking:"gamescenes extras linkingquiz", fehler:"gamescenes extras spotquiz p-fehler",
-  lexicon:"gamescenes infoblock extras vocabquiz", recherche:"gamescenes infoblock extras rquiz", computergeschichte:"gamescenes extras histquiz",
-  pruefung:"infoblock examroom feedback fallpruefung englischtext fachgespraech vortrag prexam",
-  email:"extras", lernpfad:"extras", tutorials:"extras", gaming:"extras", techclouds:"extras", phrasen:"extras", notes:"extras",
+  praesentationen:"itee-topics", praesentieren:"quizbox extras source-upload podium minipraes", mindmap:"source-upload markmap mindmap",
+  gamezone:"gameshelf", quizzone:"gameshelf", show:"quizshows", jeopardy:"quizbox p-grammar gamescenes gamezone",
+  tipptrainer:"quizbox p-grammar tensetrainer tipparena tipptrainer", tensetrainer:"gamescenes tensetrainer", zeitentafel:"quizbox zeitentafel", satzbau:"sentencecircuit",
+  phrasal:"quizbox gamescenes extras phrasalquiz", linking:"quizbox gamescenes extras linkingquiz", fehler:"quizbox gamescenes extras spotquiz p-fehler",
+  lexicon:"quizbox gamescenes infoblock extras vocabquiz", recherche:"quizbox gamescenes infoblock extras rquiz", computergeschichte:"quizbox gamescenes extras histquiz",
+  pruefung:"quizbox infoblock examroom feedback fallpruefung englischtext fachgespraech vortrag prexam",
+  email:"quizbox extras", lernpfad:"quizbox extras", tutorials:"quizbox extras", gaming:"quizbox extras", techclouds:"quizbox extras", phrasen:"quizbox extras", notes:"quizbox extras",
   chillzone:PARTY, vocabviz:SCREEN+" vocabviz", vorleser:"source-upload textsource vorleser", schreibtrainer:"kit schreibregeln schreibtrainer", lesetrainer:"infoblock source-upload textsource lesetrainer", dialoge:"ink dialogthemen dialogtrainer", durchsagen:PARTY+" announce",
-  heute:"kit heute", hoertrainer:"kit hoertrainer", praxislabor:"kit praxislabor", terminal:"kit terminal", "prompt-generator":"source-upload kit promptgen",
+  heute:"kit heute", hoertrainer:"kit hoertrainer", praxislabor:"kit praxislabor", terminal:"kit terminal", "prompt-generator":"quizbox source-upload kit promptgen",
   "virtual-world":"virtualworld", discord:"discordpage",
   /* p-… = Liste oder Werkzeug einer einzelnen Seite, früher in index.html */
-  grammar:"p-grammar", aufgaben:"p-aufgaben", selbstlernen:"p-selbstlernen", edutainment:"miniplayer p-edutainment", lerntools:"p-lerntools", lerntipps:"p-lerntools", prompts:"p-prompts", zusammenfassungen:"p-zusammenfassungen"
+  grammar:"quizbox p-grammar", aufgaben:"p-aufgaben", selbstlernen:"p-selbstlernen", edutainment:"miniplayer p-edutainment", lerntools:"p-lerntools", lerntipps:"p-lerntools", prompts:"p-prompts", zusammenfassungen:"p-zusammenfassungen"
 };
 var ALIAS={vokabeln:"lexicon",folien:"praesentationen",kursfolien:"praesentationen",trainerprompts:"prompts",virtlantis:"virtual-world",slurl:"virtual-world"};
 ["break-time","break-party","quiz-time","quiz-poster","lunch-time","presentation-time","self-study-time","test-time","good-morning","good-evening"].forEach(function(h){ ALIAS[h]="durchsagen"; });

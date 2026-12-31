@@ -25,7 +25,17 @@ def build(load, read):
     H, X, C = load("gateway/hoeren.json")["list"], load("gateway/praxis.json"), load("gateway/faelle/index.json")["list"]
     n = lambda x: f"{x:,}".replace(",", ".")
     T = []
-    def add(slug, name, route, title, desc, sub, body, see): T.append(dict(slug=slug, name=name, route=route, title=title, desc=desc, sub=sub, body=body, see=see))
+    # Punkte (31.12.2026): diese sieben Werkzeuge hatten keine; jetzt sammelt man auch dort Punkte für Rangliste und Meilensteine. Text je Seite, erscheint als eigener Abschnitt.
+    PTS = {"grammatik": "Zu jeder Unit gibt es das „Punkte-Quiz“: Du wählst die richtige Form oder den richtigen Satz. Jede richtige Antwort bringt 10 Punkte, ab drei richtigen in Folge gibt es einen Serienbonus.",
+        "redemittel": "Zu jedem Thema gibt es ein Quiz: Du siehst den deutschen Satz und wählst die passende englische Phrase. Jede richtige Antwort bringt 10 Punkte.",
+        "e-mail-trainer": "Im Reiter „Üben“ sammelst du Punkte: 10 für jede richtige Lücke und Wendung, 30 für eine E-Mail, die du beim ersten Versuch in die richtige Reihenfolge bringst.",
+        "zeitentafel": "Im Quiz „Zeitform erkennen“ siehst du einen Satz aus der Tafel und wählst die richtige Zeitform. Jede richtige Antwort bringt 10 Punkte.",
+        "fallpruefung": "Rechen- und Auswahlaufgaben prüft das Werkzeug selbst: Für jedes richtige Feld bekommst du beim Abgeben 10 Punkte. Textaufgaben bewertest du selbst, sie geben keine Punkte.",
+        "muendliche-pruefung": "Im Redemittel-Quiz wählst du zu einem deutschen Satz die englische Wendung für Fachgespräch und Präsentation. Jede richtige Antwort bringt 10 Punkte. Deine gesprochenen Antworten bewertest du selbst, sie geben keine Punkte.",
+        "prompt-generator": "Im Quiz unter dem Generator siehst du eine Zeile aus einem englischen Prompt und entscheidest, welcher Baustein das ist: Rolle, Aufgabe, Zielgruppe, Format und mehr. Jede richtige Antwort bringt 10 Punkte."}
+    def add(slug, name, route, title, desc, sub, body, see):
+        if slug in PTS: body += sec("Punkte sammeln", f"<p>{e(PTS[slug])} Jede Aufgabe zählt nur einmal. Die Punkte gelten für die Rangliste und für deine Meilensteine.</p>")
+        T.append(dict(slug=slug, name=name, route=route, title=title, desc=desc, sub=sub, body=body, see=see))
 
     # ---------- Hörtrainer ----------
     v = next(x for x in H if x["id"] == "v1")

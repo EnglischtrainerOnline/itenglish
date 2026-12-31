@@ -550,7 +550,17 @@ INIT.phrasen=function(){
     var total=0;T.forEach(function(t){t.g.forEach(function(g){total+=g.p.length;});});
     root.innerHTML=searchBox("pbQ","Phrase suchen, z. B. call back, deadline, Termin, Entschuldigung …")+
       '<div class="pb-top">'+seg("pbDe",[["1","Mit Deutsch"],["0","Deutsch verdecken"]],st.de?"1":"0")+'<span class="hint" id="pbCnt" role="status" style="margin:0"></span></div>'+
-      '<div class="pb-chips" id="pbChips" role="group" aria-label="Thema wählen"></div><div id="pbList"></div>';
+      '<div class="pb-chips" id="pbChips" role="group" aria-label="Thema wählen"></div><div id="pbQuiz"></div><div id="pbList"></div>';
+    /* Quiz mit Punkten (31.12.2026, quizbox.js): deutscher Satz -> welche englische Phrase? Falsche Antworten sind andere Phrasen desselben Themas.
+       Punkte: rmProg1 (Rangliste: "rm" = Redemittel). Kennung je Phrase ("rm|englische Phrase"), jede Phrase zählt einmal. */
+    function qz(ti){var L=[];T.forEach(function(t,i){if(ti!=null&&ti!==i)return;var own=[];t.g.forEach(function(g){g.p.forEach(function(p){own.push(p);});});
+      t.g.forEach(function(g){g.p.forEach(function(p){var seen={},d=[];seen[norm(p[0])]=1;
+        shuffle(own.filter(function(x){return g.p.indexOf(x)<0;})).concat(shuffle(own)).forEach(function(x){var k=norm(x[0]);if(d.length<3&&!seen[k]&&norm(x[1])!==norm(p[1])){seen[k]=1;d.push(x[0]);}});
+        if(d.length<3)return;
+        L.push({h:1,k:"rm|"+p[0],tag:t.e,q:'<span lang="de">Wie sagst du das auf Englisch?<br><b>'+esc(p[1])+'</b></span>',o:[esc(p[0])].concat(d.map(esc)),a:0,de:true,e:esc(t.t+" · "+g.h)});});});});
+      return L;}
+    function qzOf(ti){var t=ti==null?null:T[ti];return {title:t?t.t:"Redemittel: alle Themen gemischt",kick:"Redemittel"+(t?" · "+t.e:""),list:qz(ti),id:"rm-"+(t?t.id:"alle"),pk:"rmProg1",done:function(){if(qzBar)qzBar();}};}
+    var qzBar=window.GWBox?window.GWBox.bar($("pbQuiz"),"Quiz mit Punkten starten",function(){var i=-1;T.forEach(function(t,k){if(t.id===st.t)i=k;});return qzOf(i<0?null:i);},"Phrasen"):null;
     function hl(x){var e=esc(x);if(!st.q)return e;var i=norm(x).indexOf(st.q);if(i<0)return e;return esc(x.slice(0,i))+"<mark>"+esc(x.slice(i,i+st.q.length))+"</mark>"+esc(x.slice(i+st.q.length));}
     function chips(){$("pbChips").innerHTML='<button type="button" class="pb-chip" data-t="*" aria-pressed="'+(st.t==="*")+'">Alle Themen</button>'+T.map(function(t){return '<button type="button" class="pb-chip" data-t="'+esc(t.id)+'" aria-pressed="'+(st.t===t.id)+'">'+esc(t.t)+'</button>';}).join("");}
     function draw(){var shown=0,h="";
@@ -560,16 +570,17 @@ INIT.phrasen=function(){
             rows+='<div class="pb-row"><div class="pb-en"><span lang="en">'+hl(p[0])+'</span><span class="pb-de">'+(vis?hl(p[1]):'<button type="button" data-show="'+id+'">Deutsch zeigen</button>')+'</span></div><div class="pb-act">'+(canSay?'<button type="button" class="btn" data-say="'+id+'" title="Auf Englisch anhören" aria-label="Anhören: '+esc(p[0])+'">Anhören</button>':'')+'<button type="button" class="btn" data-cp="'+id+'" title="Englische Phrase kopieren">Kopieren</button></div></div>';});
           if(rows)body+='<h3>'+esc(g.h)+'</h3>'+rows;});
         if(!cnt)return;shown+=cnt;
-        h+='<section class="pb-card" id="pb-'+esc(t.id)+'"><h2>'+esc(t.t)+'<span lang="en">'+esc(t.e)+'</span></h2><p>'+esc(t.d)+'</p>'+body+'<div class="pb-foot"><button type="button" class="btn key" data-all="'+ti+'">Alle Phrasen dieses Themas kopieren (Englisch = Deutsch)</button>'+(t.id==="email"?'<a class="btn" href="#email">Zum E-Mail-Trainer →</a>':'')+(t.id==="praesentieren"?'<a class="btn" href="#praesentieren">Zur Seite Präsentieren →</a>':'')+'</div></section>';});
+        h+='<section class="pb-card" id="pb-'+esc(t.id)+'"><h2>'+esc(t.t)+'<span lang="en">'+esc(t.e)+'</span></h2><p>'+esc(t.d)+'</p>'+body+'<div class="pb-foot">'+(window.GWBox?'<button type="button" class="btn key" data-quiz="'+ti+'">Quiz zu diesem Thema (mit Punkten)</button>':'')+'<button type="button" class="btn" data-all="'+ti+'">Alle Phrasen dieses Themas kopieren (Englisch = Deutsch)</button>'+(t.id==="email"?'<a class="btn" href="#email">Zum E-Mail-Trainer →</a>':'')+(t.id==="praesentieren"?'<a class="btn" href="#praesentieren">Zur Seite Präsentieren →</a>':'')+'</div></section>';});
       $("pbList").innerHTML=h||'<p class="empty">Keine Treffer. Versuche ein anderes Wort oder wähle „Alle Themen“.</p>';
       $("pbCnt").textContent=shown+" von "+total+" Phrasen · "+T.length+" Themen";}
     function get(id){var a=id.split(".");return T[+a[0]].g[+a[1]].p[+a[2]];}
     $("pbQ").addEventListener("input",function(e){st.q=norm(e.target.value.trim());draw();});
-    $("pbChips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.t=b.dataset.t;chips();draw();var nb=$("pbChips").querySelector('[data-t="'+st.t+'"]');if(nb)nb.focus();});
+    $("pbChips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.t=b.dataset.t;chips();draw();if(qzBar)qzBar();var nb=$("pbChips").querySelector('[data-t="'+st.t+'"]');if(nb)nb.focus();});
     bindSeg("pbDe",function(v){st.de=v==="1";st.open={};sset(KEY,{de:st.de?1:0});draw();});
     $("pbList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
       if(d.show){st.open[d.show]=1;var sp=b.parentNode;sp.textContent=get(d.show)[1];}
       else if(d.cp){copy(get(d.cp)[0],b);}
+      else if(d.quiz!==undefined&&window.GWBox){window.GWBox.open(qzOf(+d.quiz));}
       else if(d.all!==undefined){var t=T[+d.all],L=[];t.g.forEach(function(g){g.p.forEach(function(p){L.push(p[0]+" = "+p[1]);});});copy(L.join("\n"),b);}
       else if(d.say&&canSay){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(get(d.say)[0].replace(/\s*\.\.\.\s*$/,""));u.lang="en-US";u.rate=.92;window.speechSynthesis.speak(u);}catch(x){}}});
     chips();draw();
