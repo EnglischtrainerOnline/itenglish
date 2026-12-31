@@ -67,6 +67,13 @@ function game(tool,n,id,score){
   earn(tool,Math.min(CAP,n)); if(me()) later();
 }
 
+/* Für das Profil (meilensteine/meilen.js): Punkte je Werkzeug auf diesem Gerät, aus dem Konto und aus den gespeicherten Ständen. {Kürzel: Punkte}; fehlt ein Kürzel, wurde das Werkzeug hier noch nicht benutzt. */
+function tools(){
+  var l=get("gwRang2"), o={}, t=ob(l.t); Object.keys(t).forEach(function(k){ if(+t[k]>0) o[k]=+t[k]; });
+  Object.keys(T).forEach(function(k){ var n=0, s=get(k); try{ n=T[k][1]?T[k][1](s):+s.ts?1:0; }catch(e){} if(n>0) o[T[k][0]]=Math.max(o[T[k][0]]||0,Math.round(n)); });
+  return o;
+}
+
 /* ---------- Server ---------- */
 var TOP=get("gwRangT"), busy=false, tm=0, lastSend=0, err="";
 /* Einmal nachfragen, wenn gerade viele gleichzeitig schreiben */
@@ -206,7 +213,7 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 "@media(max-width:720px){.rl-d{height:100dvh;border:0;border-radius:0}.rl-c{grid-template-columns:minmax(0,1fr)}.rl-o{padding:14px 16px 24px}.rl-c:has(form) .rl-me{order:-1}}@media print{.rl-tab,.rl-d,.rl-plus,.rl-ask{display:none!important}}";
 D.head.appendChild(css);
 
-var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
+var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,tools:tools,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
 D.documentElement.classList.add("rl-on");
 /* Room for the tabs at the end of the page (same block in lesson-timer.js and rangliste.js; the first one loaded wins).
    The clock tab and the trophy tab stand at the bottom centre. At the very end of a page they must not lie on footer links or text.
