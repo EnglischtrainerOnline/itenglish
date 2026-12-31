@@ -374,7 +374,7 @@ function fresh(q){ var d=DN(); if(R.free) return false; return d?d.add(taskId(q)
 function doneNote(){ var d=DN(); if(!d) return ""; var p=selPool(); return " <b>"+d.of(p.length-openOf(p).length,p.length,"Sätze")+".</b> "+d.T.rule; }
 function paintSolved(){
   var T=DN().T; R=null; SC("idle",el.stage);
-  el.stage.innerHTML='<div class="pq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="pq-btn pq-go" data-act="menu">Anderes Thema wählen ↓</button><button type="button" class="pq-btn" data-act="free">'+T.free+'</button></div></div>';
+  el.stage.innerHTML='<div class="pq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="pq-btn pq-go" data-act="menu">Anderes Thema wählen ↓</button>'+RB()+'<button type="button" class="pq-btn" data-act="free">'+T.free+'</button></div></div>';
   var b=el.stage.querySelector(".pq-go"); try{ if(b) b.focus({preventScroll:true}); }catch(e){}
 }
 function makeTasks(n,from,all){
@@ -409,7 +409,7 @@ function build(){
   +'<button type="button" class="pq-fsexit" data-act="fulloff"><span aria-hidden="true">✕</span> Vollbild beenden <kbd>Esc</kbd></button>'
   +'<button type="button" class="pq-fshint" data-act="fullon"><span aria-hidden="true">⛶</span> Tipp: Wechsle in den Vollbildmodus. Dort hast du mehr Platz und kannst dich ganz auf die Sätze konzentrieren.</button>'
   +'<div class="pq-stage" id="pqStage" aria-live="polite"></div>'
-  +'<div class="pq-fsbar"><label for="pqCatFs">Lernfeld / Thema</label><select class="pq-sel pq-mini" id="pqCatFs">'+co+'</select><span id="pqFsNote" aria-live="polite"></span></div></div>'
+  +'<div class="pq-fsbar"><label for="pqCatFs">Lernfeld / Thema</label><select class="pq-sel pq-mini" id="pqCatFs">'+co+'</select>'+RB(1)+'<span id="pqFsNote" aria-live="polite"></span></div></div>'
   +'<div class="pq-card" id="pqSetCard" style="scroll-margin-top:84px"><h3 class="pq-h3" style="margin-top:0">Lernfeld oder Thema wählen</h3><div class="pq-set">'
   +  '<div class="pq-row"><div class="pq-f"><label class="pq-lab" for="pqCat">Worauf soll sich das Spiel konzentrieren?</label><select class="pq-sel pq-main" id="pqCat">'+co+'</select></div></div>'
   +  '<div class="pq-row">'
@@ -435,6 +435,15 @@ function build(){
   document.addEventListener("fullscreenchange",function(){ if(isFull&&!document.fullscreenElement) setFull(false); });
   window.addEventListener("hashchange",function(){ if(location.hash.slice(1).split("?")[0]!==ROUTE){ if(isFull) setFull(false); stopTimer(); } });
   paintSettings(); paintStart(); paintProgress();
+}
+/* Würfel (wuerfel.js): zufällige Auswahl, bevorzugt mit offenen Fragen. In einer laufenden Runde werden die restlichen Fragen getauscht, sonst startet sofort eine Runde. */
+function RB(m){ return window.GWRoll?window.GWRoll.btn({cls:m?"":"pq-btn",mini:!!m,label:"Zufallsthema",title:"Würfeln: zufälliges Thema, in dem noch Fragen offen sind"}):""; }
+function roll(b){
+  var G=window.GWRoll; if(!G) return;
+  var v=G.pick("pq",G.vals(el.cat,function(v){ return v==="all"; }),S.cat,function(v){ return openOf(catItems(v)).length>0; }); if(v==null) return;
+  S.cat=v; G.spin(b);
+  if(R&&!R.done&&!(sofaOn())){ liveChange(); return; }
+  el.cat.value=S.cat; settingsChanged(); if(!(sofaOn())) startRound();
 }
 function settingsChanged(){
   save(SET_KEY,S); paintSettings(); paintProgress();
@@ -475,7 +484,7 @@ function paintStart(){
   +'<div class="pq-demo" aria-hidden="true"><div class="pq-sent">Please <span class="pq-gap">____</span> the server before you move it.</div><div class="pq-opts">'
   +['turn up','log out','plug in','turn off'].map(function(t,i){ return '<span class="pq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Phrasal Verbs · '+cnt+' Fragen'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="pq-link" data-act="menu">Lernfeld oder Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="pq-btn pq-go" data-act="start">Runde starten</button><button type="button" class="pq-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="pq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="pq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="pq-btn pq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="pq-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="pq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="pq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   if(SOFA) SOFA.stop();
@@ -587,7 +596,7 @@ function finish(){
   if(R.miss.length){
     h+='<h3 class="pq-h3">Noch einmal ansehen</h3><ul class="pq-again">'+R.miss.map(function(it){ var a=it.an; return '<li><b>'+esc(it.x[0])+' = '+esc(it.x[1])+'</b>'+esc(a.pre+a.a+a.mid+a.b+a.post)+'</li>'; }).join("")+'</ul>';
   }
-  h+='<div class="pq-acts">'+(R.miss.length?'<button type="button" class="pq-btn pq-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="pq-btn'+(R.miss.length?"":" pq-go")+'" data-act="start">Neue Runde</button><button type="button" class="pq-btn" data-act="menu">Lernfeld wechseln</button></div></div>';
+  h+='<div class="pq-acts">'+(R.miss.length?'<button type="button" class="pq-btn pq-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="pq-btn'+(R.miss.length?"":" pq-go")+'" data-act="start">Neue Runde</button>'+RB()+'<button type="button" class="pq-btn" data-act="menu">Lernfeld wechseln</button></div></div>';
   el.stage.innerHTML=h;
   if(acc>=.8){ burst(120); beep("fan"); }
   paintProgress();
@@ -621,7 +630,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="due") startDue();
+  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="roll") roll(b); else if(a==="due") startDue();
   else if(a==="sofa") sofaGo();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length){ var t=[]; m.forEach(function(it){ var q=makeQ(it,items); if(q) t.push(q); }); startRound(shuffle(t)); } }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));

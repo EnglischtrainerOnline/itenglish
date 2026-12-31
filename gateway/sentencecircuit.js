@@ -255,7 +255,7 @@ function barHtml(){
   return '<div class="snc-bar"><label class="gr" for="sncTh">Satzbau-Regel oder Lernfeld<select id="sncTh" data-s="th">'+o("all","Alles gemischt ("+ALL.length+" Sätze)")+(ow?o("own","Eigene Sätze ("+ow+")"):"")+GRP.map(function(g){ return '<optgroup label="'+g[1]+'">'+o("g:"+g[0],g[2]+" gemischt")+inGrp(g[0]).map(function(x){ return o(x[0],x[1]); }).join("")+'</optgroup>'; }).join("")+'<optgroup label="Lernfelder">'+LFS.map(function(x){ return o(x,x+": "+LFN[x]); }).join("")+'</optgroup></select></label>'
   +'<label for="sncM">Bauteile<select id="sncM" data-s="m"><option value="c"'+(S.m==="c"?" selected":"")+'>Wortgruppen (leichter)</option><option value="w"'+(S.m==="w"?" selected":"")+'>Einzelne Wörter</option></select></label>'
   +'<label for="sncN">Runde<select id="sncN" data-s="n">'+[5,10,15].map(function(n){ return '<option value="'+n+'"'+(+S.n===n?" selected":"")+'>'+n+' Sätze</option>'; }).join("")+'</select></label>'
-  +'<button type="button" class="snc-b" data-a="snd" aria-pressed="'+S.snd+'">'+IC.snd+(S.snd?"Ton an":"Ton aus")+'</button><button type="button" class="snc-b" data-a="sofa">🛋 Sofa-Modus</button></div>';
+  +'<button type="button" class="snc-b" data-a="snd" aria-pressed="'+S.snd+'">'+IC.snd+(S.snd?"Ton an":"Ton aus")+'</button><button type="button" class="snc-b" data-a="sofa">🛋 Sofa-Modus</button>'+(window.GWRoll?window.GWRoll.btn({cls:"snc-b",attr:"data-a",label:"Zufall",title:"Würfeln: zufällige Satzbau-Regel oder zufälliges Lernfeld mit offenen Sätzen"}):"")+'</div>';
 }
 var app;
 function draw(){
@@ -371,6 +371,8 @@ document.addEventListener("click",function(e){
   else if(a==="free") start(null,true); else if(a==="new") start(); else if(a==="again") start(G.list.filter(function(_,i){ return !G.res[i].first; }));
   else if(a==="snd"){ S.snd=!S.snd; save("scSet1",S); var b=app.querySelector('[data-a="snd"]'); b.innerHTML=IC.snd+(S.snd?"Ton an":"Ton aus"); b.setAttribute("aria-pressed",S.snd); beep(SFX.ok); }
   else if(a==="sofa") sofaStart(); else if(a==="own") saveOwn();
+  /* Würfel (wuerfel.js): zufällige Regel oder zufälliges Lernfeld, bevorzugt mit Sätzen, die noch nicht gelöst sind */
+  else if(a==="roll"){ var GR=window.GWRoll, rv=GR&&GR.pick("sc",themes().filter(function(t){ return pool(t).length>0; }),S.th,function(t){ var d=DN(); return !d||pool(t).some(function(x){ return !d.has(sid(x)); }); }); if(rv!=null){ S.th=rv; save("scSet1",S); clearT(); start(); } }
   else if(a.indexOf("r:")===0){ S.th=a.slice(2); save("scSet1",S); start(); window.scrollTo({top:root.getBoundingClientRect().top+pageYOffset-76,behavior:still?"auto":"smooth"}); }
 });
 root.addEventListener("change",function(e){ var k=e.target.dataset&&e.target.dataset.s; if(!k) return; S[k]=k==="n"?+e.target.value:e.target.value; save("scSet1",S); clearT(); start(); var s=document.getElementById(e.target.id); if(s) s.focus({preventScroll:true}); });

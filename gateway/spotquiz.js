@@ -195,7 +195,7 @@ function fresh(q){ var d=DN(); if(R.free) return false; return d?d.add(taskId(q)
 function doneNote(){ var d=DN(); if(!d) return ""; var p=selPool(); return " <b>"+d.of(p.length-openOf(p).length,p.length,"Aufgaben")+".</b> "+d.T.rule; }
 function paintSolved(){
   var T=DN().T; R=null; SC("idle",el.stage);
-  el.stage.innerHTML='<div class="sq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="menu">Anderes Thema wählen ↓</button><button type="button" class="sq-btn" data-act="free">'+T.free+'</button></div></div>';
+  el.stage.innerHTML='<div class="sq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="menu">Anderes Thema wählen ↓</button>'+RB()+'<button type="button" class="sq-btn" data-act="free">'+T.free+'</button></div></div>';
   var b=el.stage.querySelector(".sq-go"); try{ if(b) b.focus({preventScroll:true}); }catch(e){}
 }
 /* einmalig: was in diesem Quiz schon früher richtig beantwortet wurde, gilt als gelöst */
@@ -226,7 +226,7 @@ function build(){
   +'<button type="button" class="sq-fsexit" data-act="fulloff"><span aria-hidden="true">✕</span> Vollbild beenden <kbd>Esc</kbd></button>'
   +'<button type="button" class="sq-fshint" data-act="fullon"><span aria-hidden="true">⛶</span> Tipp: Wechsle in den Vollbildmodus für mehr Platz und Konzentration.</button>'
   +'<div class="sq-stage" id="sqStage" aria-live="polite"></div>'
-  +'<div class="sq-fsbar"><label for="sqCatFs">Thema</label><select class="sq-sel sq-mini" id="sqCatFs">'+co+'</select><span id="sqFsNote" aria-live="polite"></span></div></div>'
+  +'<div class="sq-fsbar"><label for="sqCatFs">Thema</label><select class="sq-sel sq-mini" id="sqCatFs">'+co+'</select>'+RB(1)+'<span id="sqFsNote" aria-live="polite"></span></div></div>'
   +'<div class="sq-card" id="sqSetCard" style="scroll-margin-top:84px"><h3 class="sq-h3" style="margin-top:0">Thema wählen</h3><div class="sq-set">'
   +  '<div class="sq-row"><div class="sq-f"><label class="sq-lab" for="sqCat">Was möchtest du üben?</label><select class="sq-sel sq-main" id="sqCat">'+co+'</select></div></div>'
   +  '<div class="sq-row">'
@@ -251,6 +251,15 @@ function build(){
   document.addEventListener("fullscreenchange",function(){ if(isFull&&!document.fullscreenElement) setFull(false); });
   window.addEventListener("hashchange",function(){ if(location.hash.slice(1).split("?")[0]!==ROUTE){ if(isFull) setFull(false); stopTimer(); if(SF.on) sofaOff(); } });
   paintSettings(); paintStart(); paintProgress();
+}
+/* Würfel (wuerfel.js): zufällige Auswahl, bevorzugt mit offenen Fragen. In einer laufenden Runde werden die restlichen Fragen getauscht, sonst startet sofort eine Runde. */
+function RB(m){ return window.GWRoll?window.GWRoll.btn({cls:m?"":"sq-btn",mini:!!m,label:"Zufallsthema",title:"Würfeln: zufälliges Thema, in dem noch Fragen offen sind"}):""; }
+function roll(b){
+  var G=window.GWRoll; if(!G) return;
+  var v=G.pick("sq",G.vals(el.cat,function(v){ return v==="all"; }),S.cat,function(v){ return openOf(items.filter(function(it){ return inSel(it,v); })).length>0; }); if(v==null) return;
+  S.cat=v; G.spin(b);
+  if(R&&!R.done&&!(SF.on)){ liveChange(); return; }
+  el.cat.value=S.cat; settingsChanged(); if(!(SF.on)) startRound();
 }
 function settingsChanged(){
   save(SET_KEY,S); paintSettings(); paintProgress();
@@ -289,7 +298,7 @@ function paintStart(){
   +'<div class="sq-demo" aria-hidden="true"><div class="sq-opts">'
   +['I work in IT support since three years.','I have worked in IT support for three years.','I am working in IT support for three years ago.','I have worked in IT support since three years.'].map(function(t,i){ return '<span class="sq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Sätze im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="sq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button><button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   sofaStop();
@@ -396,7 +405,7 @@ function finish(){
   if(R.miss.length){
     h+='<h3 class="sq-h3">Noch einmal ansehen</h3><ul class="sq-again">'+R.miss.map(function(it){ return '<li><b>✔ '+esc(it.opts[0])+'</b>'+esc(it.ex)+' · '+esc(it.topic)+'</li>'; }).join("")+'</ul>';
   }
-  h+='<div class="sq-acts">'+(R.miss.length?'<button type="button" class="sq-btn sq-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="sq-btn'+(R.miss.length?"":" sq-go")+'" data-act="start">Neue Runde</button><button type="button" class="sq-btn" data-act="menu">Thema wechseln</button></div></div>';
+  h+='<div class="sq-acts">'+(R.miss.length?'<button type="button" class="sq-btn sq-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="sq-btn'+(R.miss.length?"":" sq-go")+'" data-act="start">Neue Runde</button>'+RB()+'<button type="button" class="sq-btn" data-act="menu">Thema wechseln</button></div></div>';
   el.stage.innerHTML=h;
   if(acc>=.8){ burst(120); beep("fan"); }
   paintProgress();
@@ -435,7 +444,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="due") startDue();
+  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="roll") roll(b); else if(a==="due") startDue();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length) startRound(shuffle(m.map(makeQ))); }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
   else if(a==="hintFifty") hintFifty();

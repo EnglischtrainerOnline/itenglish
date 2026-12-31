@@ -831,7 +831,7 @@ function lxGap(root,LFS,link){
     '<div class="gx-opts">'+["network cable","subnet mask","access right","data backup"].map(function(t,i){return '<span class="gx-o"><span class="gx-k">'+"ABCD".charAt(i)+'</span><span class="gx-t">'+t+'</span></span>';}).join("")+'</div></div>'+
     '<p class="gx-sel" id="gxSel" role="status" aria-live="polite"></p>'+
     '<p style="margin:2px 0 0"><button type="button" class="gx-lnk" data-act="pick">Lernfelder oder Themen ändern ↓</button></p>'+
-    '<div class="xrow" style="margin-top:10px"><button type="button" class="btn key" id="gxGo">Übung starten</button><button type="button" class="btn" id="gxMine" hidden>Meine Fehler üben</button><button type="button" class="btn" id="gxSofa" title="'+esc((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="btn" data-gxfull="t" aria-pressed="false">Vollbild</button></div>'+
+    '<div class="xrow" style="margin-top:10px"><button type="button" class="btn key" id="gxGo">Übung starten</button>'+(window.GWRoll?window.GWRoll.btn({cls:"btn",id:"gxRoll",label:"Zufälliges Lernfeld",title:"Würfeln: Übung mit einem zufälligen Lernfeld"}):"")+'<button type="button" class="btn" id="gxMine" hidden>Meine Fehler üben</button><button type="button" class="btn" id="gxSofa" title="'+esc((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="btn" data-gxfull="t" aria-pressed="false">Vollbild</button></div>'+
     '<p class="gx-msg" id="gxMsg" role="status" aria-live="polite"></p><p class="gx-msg" id="gxStat" role="status"></p></div>'+
     '<p class="gx-lab" id="gxPick" style="scroll-margin-top:84px">1 · Lernfelder wählen <small>(optional)</small></p><div class="gx-chips" id="gxLfs">'+
     LFS.map(function(l,li){return '<button type="button" class="gx-chip" data-li="'+li+'" aria-pressed="false" title="'+esc(full(l))+'"><b>'+esc(l.id)+'</b><i>'+l.n+'</i></button>';}).join("")+'</div>'+
@@ -897,6 +897,8 @@ function lxGap(root,LFS,link){
     if(a==="none"){S.sel={};reflect();return;}
     if(a==="pick"){$("gxPick").scrollIntoView({block:"start",behavior:"smooth"});return;}
     if(t.id==="gxGo"){start();return;}
+    /* Würfel (wuerfel.js): ein zufälliges Lernfeld mit allen seinen Themen wählen und sofort starten */
+    if(t.id==="gxRoll"){var rc=[];for(var rk in S.sel)if(S.sel[rk])rc.push(+rk.split(":")[0]);var rl=window.GWRoll.pick("gx",LFS.map(function(l,li){return li;}).filter(function(li){return LFS[li].cats.length>0;}),rc.length&&rc.every(function(x){return x===rc[0];})?rc[0]:-1);if(rl==null)return;S.sel={};LFS[rl].cats.forEach(function(c,ci){S.sel[rl+":"+ci]=1;});reflect();start();return;}
     if(t.id==="gxFree"){start(true);return;}
     if(t.id==="gxMine"){mine();return;}
     if(t.id==="gxSofa"){sofaGo();return;}

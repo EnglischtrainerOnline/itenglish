@@ -249,7 +249,7 @@ function fresh(q){ var d=DN(); if(R.free) return false; return d?d.add(taskId(q)
 function doneNote(){ var d=DN(); if(!d) return ""; var t=0, o=0; selPool().forEach(function(it){ t+=modeKinds(it).length; o+=openKinds(it).length; }); return " <b>"+d.of(t-o,t)+"</b> (jeder Begriff zählt je Fragerichtung). "+d.T.rule; }
 function paintSolved(){
   var T=DN().T; R=null; SC("idle",el.stage);
-  el.stage.innerHTML='<div class="vq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="menu">Anderes Thema wählen ↓</button><button type="button" class="vq-btn" data-act="free">'+T.free+'</button></div></div>';
+  el.stage.innerHTML='<div class="vq-start"><h2>Alles <span>gelöst!</span></h2><p>'+T.allText+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="menu">Anderes Thema wählen ↓</button>'+RB()+'<button type="button" class="vq-btn" data-act="free">'+T.free+'</button></div></div>';
   var b=el.stage.querySelector(".vq-go"); try{ if(b) b.focus({preventScroll:true}); }catch(e){}
 }
 function makeTasks(n,from,all){
@@ -282,7 +282,7 @@ function build(){
   +'<button type="button" class="vq-fsexit" data-act="fulloff"><span aria-hidden="true">✕</span> Vollbild beenden <kbd>Esc</kbd></button>'
   +'<button type="button" class="vq-fshint" data-act="fullon"><span aria-hidden="true">⛶</span> Tipp: Wechsle in den Vollbildmodus für mehr Platz und Konzentration.</button>'
   +'<div class="vq-stage" id="vqStage" aria-live="polite"></div>'
-  +'<div class="vq-fsbar"><label for="vqLfFs">Lernfeld</label><select class="vq-sel vq-mini" id="vqLfFs">'+lfOpts()+'</select><select class="vq-sel vq-mini" id="vqTopicFs" aria-label="Thema"></select><span id="vqFsNote" aria-live="polite"></span></div></div>'
+  +'<div class="vq-fsbar"><label for="vqLfFs">Lernfeld</label><select class="vq-sel vq-mini" id="vqLfFs">'+lfOpts()+'</select><select class="vq-sel vq-mini" id="vqTopicFs" aria-label="Thema"></select>'+RB(1)+'<span id="vqFsNote" aria-live="polite"></span></div></div>'
   +'<div class="vq-card" id="vqSetCard" style="scroll-margin-top:84px"><h3 class="vq-h3" style="margin-top:0">Lernfeld und Thema wählen</h3><div class="vq-set">'
   +  '<div class="vq-row"><div class="vq-f"><label class="vq-lab" for="vqLf">Lernfeld</label><select class="vq-sel vq-main" id="vqLf">'+lfOpts()+'</select></div><div class="vq-f"><label class="vq-lab" for="vqTopic">Thema</label><select class="vq-sel vq-main" id="vqTopic"></select></div></div>'
   +  '<div class="vq-row"><div class="vq-f"><span class="vq-lab">Was wird abgefragt?</span>'+seg("mode",[["mix","Gemischt"],["ende","Englisch → Deutsch"],["deen","Deutsch → Englisch"],["def","Erklärung → Begriff"]])+'</div></div>'
@@ -314,6 +314,15 @@ function build(){
   document.addEventListener("fullscreenchange",function(){ if(isFull&&!document.fullscreenElement) setFull(false); });
   window.addEventListener("hashchange",function(){ if(location.hash.slice(1).split("?")[0]!==ROUTE){ if(isFull) setFull(false); stopTimer(); if(SF.on) sofaOff(); } });
   paintSettings(); paintStart(); paintProgress();
+}
+/* Würfel (wuerfel.js): zufällige Auswahl, bevorzugt mit offenen Fragen. In einer laufenden Runde werden die restlichen Fragen getauscht, sonst startet sofort eine Runde. */
+function RB(m){ return window.GWRoll?window.GWRoll.btn({cls:m?"":"vq-btn",mini:!!m,label:"Zufallsthema",title:"Würfeln: zufälliges Thema, in dem noch Fragen offen sind"}):""; }
+function roll(b){
+  var G=window.GWRoll; if(!G) return;
+  var v=G.pick("vq",cats.map(function(c){ return "c:"+c; }).concat(topics.map(function(t){ return "t:"+t.t; })),S.cat,function(v){ return openOf(items.filter(function(it){ return inSel(it,v); })).length>0; }); if(v==null) return;
+  S.cat=v; G.spin(b);
+  if(R&&!R.done&&!(SF.on)){ liveChange(); return; }
+  settingsChanged(); if(!(SF.on)) startRound();
 }
 function settingsChanged(){
   save(SET_KEY,S); paintSettings(); paintProgress();
@@ -352,7 +361,7 @@ function paintStart(){
   +'<div class="vq-demo" aria-hidden="true"><div class="vq-qt"><span class="vq-term">subnet mask</span></div><div class="vq-opts">'
   +['Netzwerkkabel','Subnetzmaske','Zugriffsrecht','Datensicherung'].map(function(t,i){ return '<span class="vq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Begriffe im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="vq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="start">Runde starten</button><button type="button" class="vq-btn" data-act="sofa" title="Die Begriffe laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="vq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="vq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="vq-btn" data-act="sofa" title="Die Begriffe laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="vq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="vq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   sofaStop();
@@ -461,7 +470,7 @@ function finish(){
   if(R.miss.length){
     h+='<h3 class="vq-h3">Noch einmal ansehen</h3><ul class="vq-again">'+R.miss.map(function(it){ return '<li><b>'+esc(it.en)+' = '+esc(it.de)+'</b>'+esc(it.topic)+'</li>'; }).join("")+'</ul>';
   }
-  h+='<div class="vq-acts">'+(R.miss.length?'<button type="button" class="vq-btn vq-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="vq-btn'+(R.miss.length?"":" vq-go")+'" data-act="start">Neue Runde</button><button type="button" class="vq-btn" data-act="menu">Thema wechseln</button></div></div>';
+  h+='<div class="vq-acts">'+(R.miss.length?'<button type="button" class="vq-btn vq-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="vq-btn'+(R.miss.length?"":" vq-go")+'" data-act="start">Neue Runde</button>'+RB()+'<button type="button" class="vq-btn" data-act="menu">Thema wechseln</button></div></div>';
   el.stage.innerHTML=h;
   if(acc>=.8){ burst(120); beep("fan"); }
   paintProgress();
@@ -502,7 +511,7 @@ function saveProg(){ save(PROG_KEY,P); }
 function onArenaClick(e){
   var f=e.target.closest("[data-full]"); if(f){ setFull(!isFull); return; }
   var b=e.target.closest("[data-act]"); if(!b) return; var a=b.getAttribute("data-act");
-  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="due") startDue();
+  if(a==="free") startRound(null,true); else if(a==="start") startRound(); else if(a==="roll") roll(b); else if(a==="due") startDue();
   else if(a==="retry"){ var m=R&&R.miss.slice(); if(m&&m.length) startRound(shuffle(m.map(function(x){ return makeQ(x); }).filter(Boolean))); }
   else if(a==="opt") resolve(parseInt(b.getAttribute("data-i"),10));
   else if(a==="hintFifty") hintFifty();

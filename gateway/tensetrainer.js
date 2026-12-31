@@ -649,7 +649,7 @@ function build(){
   var lfo='<option value="all">Alle Lernfelder gemischt</option>'+LFS.map(function(l){ return '<option value="'+l[0]+'">'+esc(l[0]+" · "+l[1])+'</option>'; }).join("");
   function seg(key,opts){ return '<div class="tn-seg" data-seg="'+key+'">'+opts.map(function(o){ return '<button type="button" data-v="'+o[0]+'">'+o[1]+'</button>'; }).join("")+'</div>'; }
   root.innerHTML=''
-  +'<div class="tn-arena" id="tnArena"><canvas class="tn-fx" aria-hidden="true"></canvas><button type="button" class="tn-fsexit" data-act="fulloff"><span aria-hidden="true">✕</span> Vollbild beenden <kbd>Esc</kbd></button><button type="button" class="tn-fshint" data-act="fullon"><span aria-hidden="true">⛶</span> Tipp: Wechsle in den Vollbildmodus. Dort hast du mehr Platz und kannst dich ganz auf die Sätze konzentrieren.</button><div class="tn-stage" id="tnStage"></div><div class="tn-fsbar"><label for="tnTenseFs">Zeitform</label><select class="tn-sel tn-mini" id="tnTenseFs">'+opt+'</select><label for="tnLfFs">Lernfeld</label><select class="tn-sel tn-mini" id="tnLfFs">'+lfo+'</select><span class="tn-fsnote" id="tnFsNote" aria-live="polite"></span></div></div>'
+  +'<div class="tn-arena" id="tnArena"><canvas class="tn-fx" aria-hidden="true"></canvas><button type="button" class="tn-fsexit" data-act="fulloff"><span aria-hidden="true">✕</span> Vollbild beenden <kbd>Esc</kbd></button><button type="button" class="tn-fshint" data-act="fullon"><span aria-hidden="true">⛶</span> Tipp: Wechsle in den Vollbildmodus. Dort hast du mehr Platz und kannst dich ganz auf die Sätze konzentrieren.</button><div class="tn-stage" id="tnStage"></div><div class="tn-fsbar"><label for="tnTenseFs">Zeitform</label><select class="tn-sel tn-mini" id="tnTenseFs">'+opt+'</select><label for="tnLfFs">Lernfeld</label><select class="tn-sel tn-mini" id="tnLfFs">'+lfo+'</select>'+RB(1)+'<span class="tn-fsnote" id="tnFsNote" aria-live="polite"></span></div></div>'
   +'<div class="tn-card" id="tnSetCard" style="margin-top:16px;scroll-margin-top:84px"><h3 class="tn-h3" style="margin-top:0">Einstellungen: Zeitform und Lernfeld</h3><div class="tn-set">'
   +  '<div class="tn-row">'
   +    '<div class="tn-f"><label class="tn-lab" for="tnTense">Zeitform wählen</label><select class="tn-sel tn-main" id="tnTense">'+opt+'</select></div>'
@@ -682,6 +682,15 @@ function build(){
   document.addEventListener("fullscreenchange",function(){ if(isFull&&!document.fullscreenElement) setFull(false); });
   window.addEventListener("hashchange",function(){ if(isFull&&location.hash.slice(1).split("?")[0]!==ROUTE) setFull(false); });
   paintSettings(); paintStart(); paintProgress(); paintSheet();
+}
+/* Würfel (wuerfel.js): zufällige Auswahl, bevorzugt mit offenen Fragen. In einer laufenden Runde werden die restlichen Fragen getauscht, sonst startet sofort eine Runde. */
+function RB(m){ return window.GWRoll?window.GWRoll.btn({cls:m?"":"tn-btn",mini:!!m,label:"Zufällige Zeitform",title:"Würfeln: eine zufällige Zeitform üben"}):""; }
+function roll(b){
+  var G=window.GWRoll; if(!G) return;
+  var v=G.pick("tn",G.vals(el.tense,function(v){ return /^mix/.test(v); }),S.tense,function(v){ return true; }); if(v==null) return;
+  S.tense=v; G.spin(b);
+  if(R&&!R.done&&!(sofaOn())){ liveChange(); return; }
+  el.tense.value=S.tense; settingsChanged(); if(!(sofaOn())) startRound();
 }
 function settingsChanged(){
   save(SET_KEY,S); paintSettings(); paintSheet(); paintProgress();
@@ -720,7 +729,7 @@ function paintStart(){
   +'<p>Du siehst drei zusammengehörige Sätze: <b>Frage</b>, <b>positiver Satz</b> und <b>negativer Satz</b>. Einer fehlt. Ergänze ihn in der richtigen Zeitform, sammle Punkte und baue eine Serie auf. Wenn du nicht weiterkommst, helfen dir <b>drei Tipps</b>, oder du lässt dir die <b>Lösung zeigen</b>. Keine Lust zu tippen? Im <b>Sofa-Modus</b> laufen die Sätze von selbst. Unsicher bei der Zeitform? Lies vor dem Start die <b>Erklärung</b> (Englisch und Deutsch, mit Beispielen aus dem IT-Alltag).</p>'
   +'<div class="tn-demo" aria-label="Beispiel">'+demoLines(demo,"neg")+'</div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(name)+'</b> · '+(S.lf==="all"?"alle Lernfelder":esc(S.lf))+' · '+S.count+' Sätze<br><button type="button" class="tn-link" data-act="menu">Zeitform oder Lernfeld ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="tn-btn tn-go" data-act="start">Runde starten</button>'+(TBY[S.tense]?exLink(S.tense,"tn-btn tn-exb tn-exs","📖 Erklärung lesen"):'')+'<button type="button" class="tn-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div>'
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="tn-btn tn-go" data-act="start">Runde starten</button>'+RB()+''+(TBY[S.tense]?exLink(S.tense,"tn-btn tn-exb tn-exs","📖 Erklärung lesen"):'')+'<button type="button" class="tn-btn" data-act="sofa" title="'+((window.GWSofa&&window.GWSofa.tip)||"")+'">🛋 Sofa-Modus</button><button type="button" class="tn-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="tn-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div>'
   +(TBY[S.tense]?'':'<details class="tn-exmix"><summary>📖 Vor dem Start: Erklärung zu einer Zeitform lesen</summary><div>'+tensePool().map(function(id){ return exLink(id,"tn-btn",esc(tenseLabel(id))); }).join("")+'</div></details>')+'</div>';
 }
 function startRound(tasks){
@@ -862,7 +871,7 @@ function finish(){
   if(R.miss.length){
     h+='<h3 class="tn-h3">Noch einmal ansehen</h3><ul class="tn-again">'+R.miss.map(function(m){ return '<li>'+esc(tenseLabel(m.task.tid))+' · '+FORM_DE[m.task.form]+'<b>'+esc(m.task.ans.text)+'</b>'+(String(m.raw).trim()?'Deine Antwort: <em>'+esc(String(m.raw).trim())+'</em>':'Lösung angezeigt')+'</li>'; }).join("")+'</ul>';
   }
-  h+='<div class="tn-acts">'+(R.miss.length?'<button type="button" class="tn-btn tn-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="tn-btn'+(R.miss.length?"":" tn-go")+'" data-act="start">Neue Runde</button><button type="button" class="tn-btn" data-act="menu">Zeitform wechseln</button></div></div>';
+  h+='<div class="tn-acts">'+(R.miss.length?'<button type="button" class="tn-btn tn-go" data-act="retry">Fehler wiederholen</button>':'')+'<button type="button" class="tn-btn'+(R.miss.length?"":" tn-go")+'" data-act="start">Neue Runde</button>'+RB()+'<button type="button" class="tn-btn" data-act="menu">Zeitform wechseln</button></div></div>';
   el.stage.innerHTML=h;
   if(acc>=.8){ burst(120); beep("fan"); }
   paintProgress();
@@ -905,6 +914,7 @@ function onArenaClick(e){
   if(b.hasAttribute("data-un")){ if(R&&R.state==="ask"){ R.built.splice(parseInt(b.getAttribute("data-un"),10),1); paintTiles(R.tasks[R.i]); } return; }
   var a=b.getAttribute("data-act");
   if(a==="start") startRound();
+  else if(a==="roll") roll(b);
   else if(a==="sofa") sofaGo();
   else if(a==="check") submit();
   else if(a==="hint") showHint();

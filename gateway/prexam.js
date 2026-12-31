@@ -391,7 +391,7 @@ function paintStart(){
    +  '<div class="px-f"><label class="px-lab" for="pxLf">Lernfeld</label><select class="px-sel" id="pxLf">'+lfOptions()+'</select></div>'
    +  '<div class="px-f"><label class="px-lab" for="pxTop">Thema</label><select class="px-sel" id="pxTop"'+(S.lf?"":" disabled")+'>'+topOptions()+'</select></div>'
    +  '<div class="px-f"><span class="px-lab">Fragen pro Runde</span>'+seg("tn",[["10","10"],["20","20"],["30","30"]])+'</div>'
-   +  '<button type="button" class="px-btn px-go" data-act="train"'+(none?" disabled":"")+'>Training starten</button></div>'
+   +  '<button type="button" class="px-btn px-go" data-act="train"'+(none?" disabled":"")+'>Training starten</button>'+(window.GWRoll&&!none&&profLfs().length>1?window.GWRoll.btn({cls:"px-btn",label:"Zufälliges Lernfeld",title:"Würfeln: Training mit einem zufälligen Lernfeld dieser Prüfung"}):"")+'</div>'
    +'<div class="px-mode"><h2>Fehlertraining</h2><p>'+(weak?'<b style="color:var(--text)">'+nf(weak)+'</b> '+(weak===1?"Frage ist":"Fragen sind")+' in dieser Auswahl noch offen. Eine Frage gilt als sicher, wenn du sie öfter richtig als falsch beantwortet hast.':'In dieser Auswahl ist keine Frage offen. Fragen, die du falsch beantwortest, landen automatisch hier.')+'</p>'
    +  '<button type="button" class="px-btn px-go" data-act="weak"'+(weak&&!none?"":" disabled")+'>Meine Fehler üben</button>'
    +  '<button type="button" class="px-btn" data-act="sofa"'+(none?" disabled":"")+' title="'+esc(window.GWSofa?window.GWSofa.tip:"")+'">🛋 Sofa-Modus</button>'
@@ -686,6 +686,8 @@ function onClick(e){
   else if(a==="resume") resumeExam();
   else if(a==="dropRun"){ drop(RUN_KEY); paintStart(); }
   else if(a==="train") startTraining("train");
+  /* Würfel (wuerfel.js): Training mit einem zufälligen Lernfeld des gewählten Prüfungsprofils */
+  else if(a==="roll"){ var rv=window.GWRoll&&window.GWRoll.pick("px",profLfs(),S.lf); if(rv!=null){ S.lf=rv; S.top=""; saveSet(); startTraining("train"); } }
   else if(a==="free"){ FREE=true; startTraining("train"); }
   else if(a==="weak") startTraining("weak");
   else if(a==="due") startDue();

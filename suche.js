@@ -12,6 +12,8 @@ var D=document, BASE=D.currentScript.src.replace(/suche\.js.*$/,""), KEY="gwSuch
 /* Gelöste Fragen (geloest.js): jede Frage gibt nur einmal Punkte. Muss fertig geladen sein, bevor die Quiz-Dateien der Seite starten, deshalb hier direkt in die Seite geschrieben
    (suche.js steht auf jeder Seite ohne defer im Kopf). Nur wenn die Seite schon fertig ist, wird die Datei nachgeladen. */
 try{ if(!window.GWDone){ if(D.readyState==="loading") D.write('<script src="'+BASE+'geloest.js"><\/script>'); else { var gd=D.createElement("script"); gd.src=BASE+"geloest.js"; gd.async=false; D.head.appendChild(gd); } } }catch(e){}
+/* Würfel in jedem Quiz (wuerfel.js): liefert den Würfel-Knopf, den die Quiz-Dateien beim Aufbau einsetzen. Deshalb wie geloest.js vor ihnen geladen. */
+try{ if(!window.GWRoll){ if(D.readyState==="loading") D.write('<script src="'+BASE+'wuerfel.js"><\/script>'); else { var gw=D.createElement("script"); gw.src=BASE+"wuerfel.js"; gw.async=false; D.head.appendChild(gw); } } }catch(e){}
 var GR=[["s","Seiten & Werkzeuge",5],["t","Themen",6],["v","Fachbegriffe",8],["r","Grammatik",5],["g","Spiele & Quiz",5],["p","Phrasen & Phrasal Verbs",5],["f","Häufige Fehler",4],["e","E-Mails",4],["k","KI-Prompts & Recherche",5],["w","Links zu anderen Websites",5]];
 var TIPS=["Present Perfect","Bewerbung","Prüfung","since"];
 var INBAR=!/[?&]embed=/.test(location.search); try{ if(window.top!==window.self) INBAR=false; }catch(e){ INBAR=false; }
@@ -153,7 +155,7 @@ if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",later); else 
 window.GWSuche={open:open};
 /* Schneller laden: sw.js behält geladene Dateien auf dem Gerät (Erklärung dort). OFF=true schaltet es auf allen Geräten wieder ab.
    NEXT = was als Nächstes gebraucht wird. Es wird erst geladen, wenn die offene Seite fertig ist, und nicht im Datensparmodus oder bei langsamer Verbindung. */
-var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","merke.js","melden.js","geloest.js","zufallsquiz.js","rangliste.js","weiter.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
+var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","merke.js","melden.js","geloest.js","wuerfel.js","zufallsquiz.js","rangliste.js","weiter.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
 var SW=navigator.serviceWorker, NET=navigator.connection||{}, SLOW=!!NET.saveData||/2g|3g/.test(NET.effectiveType||"");
 function warm(list){ if(SW&&!OFF&&list.length) SW.ready.then(function(r){ if(r.active) r.active.postMessage({warm:list}); }); }
 function speed(){

@@ -212,7 +212,7 @@ function setup(msg){
       '<label class="qs-f">Thema<select id="qsT"'+(src.lf==="*"?" disabled":"")+'>'+topicOpts(src)+'</select></label>')+
       (d.opts?d.opts(s):"")+
     '</div></div>'+
-    '<div class="qs-go"><button type="button" class="qs-btn pri big" id="qsStart">Show starten</button>'+(window.GWSofa?'<button type="button" class="qs-btn big" id="qsSofaBtn">🛋 Sofa-Modus</button>':'')+'</div>'+
+    '<div class="qs-go"><button type="button" class="qs-btn pri big" id="qsStart">Show starten</button>'+(window.GWRoll&&d.src!=="own"?window.GWRoll.btn({cls:"qs-btn big",id:"qsRoll",label:"Zufälliges Lernfeld",title:"Würfeln: Show mit einem zufälligen Lernfeld starten"}):"")+(window.GWSofa?'<button type="button" class="qs-btn big" id="qsSofaBtn">🛋 Sofa-Modus</button>':'')+'</div>'+
     recHtml(d.id,d.unit||function(n){return String(n);})+
     '<div data-gwp="qs"></div>';
 }
@@ -322,6 +322,8 @@ function wire(){
     else if(t.id==="qsFull")full(!isFull());
     else if(t.id==="qsX"){if(isFull())full(false);if($("qsStart"))location.hash="quizzone";else{setup();try{root.scrollIntoView({block:"start"});}catch(x){}}}
     else if(t.id==="qsStart")begin();
+    /* Würfel (wuerfel.js): zufälliges Lernfeld wählen (alle Themen darin) und die Show sofort starten */
+    else if(t.id==="qsRoll"){var ra=$("qsLf"),rv=ra&&window.GWRoll.pick("qs",window.GWRoll.vals(ra,function(v){return v==="*";}),ra.value);if(rv==null)return;ra.value=rv;ra.dispatchEvent(new Event("change",{bubbles:true}));begin();}
     else if(t.id==="qsSofaBtn")sofaGo();
   });
   document.addEventListener("change",function(e){
