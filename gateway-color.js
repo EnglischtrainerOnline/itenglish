@@ -138,14 +138,19 @@ window.GWColor={get:function(){ return cur; },set:choose,link:function(){ return
 /* Kompakte Menüs mit seitlichen Untermenüs (Wunsch von Kip, 31.12.2026). Gilt in allen Teilen, weil jede Seite diese Datei lädt; das Menü-HTML bleibt, wie es ist (flache Liste mit Trennlinien).
    Jeder Abschnitt eines Menüs (zwischen zwei Trennlinien) mit mindestens MIN Einträgen und einem Namen in NAMES wird zu einer Zeile, die ihre Einträge seitlich aufklappt.
    Maus: Zeigen öffnet. Tastatur: Enter oder Pfeil rechts öffnet, Pfeil links oder Esc schließt. Handy oder kein Platz daneben: Die Einträge klappen unter der Zeile auf.
-   Neuer Abschnitt in einem Menü: Namen in NAMES eintragen (Reihenfolge = Abschnitte von oben nach unten, null = Einträge bleiben direkt sichtbar). Ohne Namen bleibt ein Abschnitt flach. */
+   Neuer Abschnitt in einem Menü: Namen in NAMES eintragen (Reihenfolge = Abschnitte von oben nach unten, null = Einträge bleiben direkt sichtbar). Ohne Namen bleibt ein Abschnitt flach.
+   REGEL (Wunsch von Kip, 31.12.2026): Das Popcorn-Menü (#subEdu) klappt IMMER nach unten auf und NIE zur Seite: eine Spalte, keine seitlichen Untermenüs, keine zwei Spalten.
+   Es steht in VERT und bekommt deshalb nie Gruppen, auch wenn jemand es in NAMES einträgt. Wird die Liste länger als der Bildschirm, rollt sie nach unten. */
 (function(){
 "use strict";
 var NAMES={subKurs:[null,null,"Unterlagen"],subTools:["Trainer & Praxis","Generatoren"],subSprache:["Lernweg","Grammatik & Sätze","Wortschatz"],subKI:[null,"Themen-Prompts",null]};
+var VERT={subEdu:1};
 var MIN=3,TWO=9,HOVER=!!(window.matchMedia&&window.matchMedia("(hover:hover)").matches),done=false;
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 var S=":is(nav.gnav,nav.site) .submenu";
 var CSS=
+/* Popcorn-Menü: immer eine Spalte nach unten */
+':is(nav.gnav,nav.site) #subEdu.submenu:not([hidden]){display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;columns:auto!important;column-count:auto!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;max-height:calc(100vh - 84px)!important;max-height:calc(100dvh - 84px)!important}:is(nav.gnav,nav.site) #subEdu.submenu>a.sl{flex:none!important;width:auto!important;float:none!important}'+
 'nav.gnav .submenu{--gm-a:var(--lt-accent);--gm-s:var(--lt-surface);--gm-s2:var(--lt-surface2);--gm-t:var(--lt-text);--gm-i:var(--lt-ink);--gm-l:var(--lt-line)}nav.site .submenu{--gm-a:var(--accent);--gm-s:var(--surface);--gm-s2:var(--surface2);--gm-t:var(--text);--gm-i:var(--accent-ink);--gm-l:var(--line)}'+
 S+'.gwm{min-width:188px!important;padding:5px!important}'+S+'.gwm:not(.gwm-in){overflow:visible!important}'+S+'.gwm.gwm-in{overflow-y:auto!important;overscroll-behavior:contain;max-height:calc(100vh - 112px);max-height:calc(100dvh - 112px)}'+
 S+'.gwm .sdiv{margin:4px 8px!important}'+
@@ -164,7 +169,7 @@ S+'.gwm .gwm-w.gwm-i.open>.gwm-g svg{transform:rotate(90deg)}'+
 /* mit Maus: niedrigere Zeilen. Auf Touch-Geräten bleiben 44px zum Tippen */
 '@media(hover:hover) and (pointer:fine){'+S+'.gwm a.sl,'+S+'.gwm .gwm-g{min-height:32px!important;font-size:14px!important}'+S+'.gwm a.sl{padding:0 12px!important}'+S+'.gwm .gwm-g{padding:0 6px 0 12px}'+S+'.gwm .sdiv{margin:3px 8px!important}}';
 function build(m){
-  var names=NAMES[m.id]||[],kids=[].slice.call(m.children),secs=[[]],n=0;
+  var names=VERT[m.id]?[]:NAMES[m.id]||[],kids=[].slice.call(m.children),secs=[[]],n=0;
   m.classList.add("gwm");
   kids.forEach(function(k){ if(k.classList.contains("sdiv")) secs.push([]); else if(k.matches("a.sl")) secs[secs.length-1].push(k); });
   secs.forEach(function(L,i){ var nm=names[i]; if(!nm||L.length<MIN) return;
