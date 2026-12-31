@@ -619,8 +619,8 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       .bz .pn{transform-origin:0% 100%}
       .bz .pf{transform-origin:0% 100%}
       @media (prefers-reduced-motion:no-preference){
-        .bz.gz{animation-delay:.38s}
-        .bz.lz{animation-delay:.5s}
+        .bz.gz{animation-delay:.26s}
+        .bz.lz{animation-delay:.38s}
         .bz.gz .r1{animation-direction:normal}
         .bz.gz .r2{animation-direction:reverse}
         .bz.gz .bk,.bz.gz .gl{animation-delay:-1s}
@@ -633,7 +633,8 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       /* QUIZ-ZAUBER: quiz card with question mark and blinking show lights, fifth symbol below Lernziele (Kip, 31 Dec 2026) */
       .bz .qm{transform-box:fill-box;transform-origin:50% 100%}
       @media (prefers-reduced-motion:no-preference){
-        .bz.qz{animation-delay:.62s}
+        .bz.qz{animation-delay:.5s}
+        .bzx>.bz:last-child{animation-delay:.62s}
         .bz.qz .r1{animation-direction:normal}
         .bz.qz .r2{animation-direction:reverse}
         .bz.qz .bk,.bz.qz .gl{animation-delay:-1.6s}
@@ -641,11 +642,12 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       }
       @keyframes bzAsk{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-9deg) scale(1.06)}40%{transform:rotate(8deg) scale(1.06)}60%{transform:rotate(-4deg) scale(1)}80%{transform:rotate(0) scale(1)}}
       @keyframes bzHit{0%,100%{transform:translate(0,0)}8%{transform:translate(1.5px,-1.3px)}16%{transform:translate(-.6px,.5px)}24%{transform:translate(0,0)}}
-      /* The two new symbols hang below Blog and Spielhalle, in the free space right of the intro text (Kip, 31 Dec 2026).
-         Up to 860 px all five stand in one block: two rows of two plus Quizze centred below, next to the title; one row of five below the title up to 720 px. */
+      /* ORDER (Kip, 31 Dec 2026): alphabetical, Blog, Grammatik, Lernziele, Quizze, Spielhalle. Keep it alphabetical when a symbol is added.
+         The lower three hang below Blog and Grammatik, in the free space right of the intro text (Kip, 31 Dec 2026).
+         Up to 860 px all five stand in one block: two rows of two plus the last one (Spielhalle) centred below, next to the title; one row of five below the title up to 720 px. */
       .bzx{display:contents}
       @media (max-width:860px){.bzs{display:grid;grid-template-columns:auto auto;justify-items:center}.bzs .bz svg{width:clamp(76px,17vw,104px);height:clamp(76px,17vw,104px)}}
-      @media (min-width:721px) and (max-width:860px){.bzs .bz.qz{grid-column:1/-1}}
+      @media (min-width:721px) and (max-width:860px){.bzx>.bz:last-child{grid-column:1/-1}}
       @media (max-width:720px){.ht{flex-wrap:wrap}.bzs{grid-template-columns:repeat(5,auto)}.bzs .bz svg{width:clamp(76px,15vw,104px);height:clamp(76px,15vw,104px)}}
       @media (max-width:480px){.bzs{gap:0}.bzs .bz{padding:2px 2px 6px}.bzs .bz svg{width:clamp(50px,calc((100vw - 54px)/5),84px);height:clamp(50px,calc((100vw - 54px)/5),84px)}.bzs .bz b{font-size:.62rem;letter-spacing:.04em;padding-left:.04em}}
       @media (max-width:400px){.bzs .bz b{font-size:.54rem;letter-spacing:.02em;padding-left:.02em}}
@@ -679,32 +681,6 @@ l[(i+(down?1:l.length-1))%l.length].focus();
             </svg>
             <b>Blog</b>
           </a>
-          <a class="bz sz" href="tech-arcade/" target="_top" lang="de" aria-label="Zur Spielhalle" title="Zur Spielhalle">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <circle class="r2" cx="60" cy="60" r="54"/>
-              <circle class="r1" cx="60" cy="60" r="46"/>
-              <ellipse class="gl" cx="60" cy="56" rx="30" ry="26"/>
-              <g class="bk">
-                <path class="st pg" d="M40 62h40c10 0 16 7 18 18l2 10c1.500 8-8 11-13 5l-7-9H40l-7 9c-5 6-14.500 3-13-5l2-10c2-11 8-18 18-18z"/>
-                <path class="st" d="M42 68v12M36 74h12"/>
-                <path class="st ln" d="M56 70h8M56 76h8"/>
-                <circle class="bt" cx="78" cy="68" r="2.800"/>
-                <circle class="bt" cx="84" cy="74" r="2.800"/>
-                <circle class="bt" cx="78" cy="80" r="2.800"/>
-                <circle class="bt" cx="72" cy="74" r="2.800"/>
-              </g>
-              <g class="sp">
-                <g transform="translate(60 40)"><path d="M0-9 2.200-2.200 9 0 2.200 2.200 0 9-2.200 2.200-9 0-2.200-2.200z"/></g>
-                <g class="c" transform="translate(81 46)"><path d="M0-5 1.300-1.300 5 0 1.300 1.300 0 5-1.300 1.300-5 0-1.300-1.300z"/></g>
-                <g transform="translate(39 44)"><path d="M0-6 1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500z"/></g>
-                <g class="c" transform="translate(50 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
-                <g transform="translate(72 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
-                <g class="c" transform="translate(28 58)"><path d="M0-3.500.900-.900 3.500 0 .900.900 0 3.500-.900.900-3.500 0-.900-.900z"/></g>
-              </g>
-            </svg>
-            <b>Spielhalle</b>
-          </a>
-          <div class="bzx">
           <a class="bz sz gz" href="gateway/#grammar" target="_top" lang="de" aria-label="Zur Grammatik" title="Zur Grammatik">
             <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
               <circle class="r2" cx="60" cy="60" r="54"/>
@@ -729,6 +705,7 @@ l[(i+(down?1:l.length-1))%l.length].focus();
             </svg>
             <b>Grammatik</b>
           </a>
+          <div class="bzx">
           <a class="bz sz lz" href="lernziele/" target="_top" lang="de" aria-label="Zu den Lernzielen" title="Zu den Lernzielen">
             <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
               <circle class="r2" cx="60" cy="60" r="54"/>
@@ -780,6 +757,31 @@ l[(i+(down?1:l.length-1))%l.length].focus();
               </g>
             </svg>
             <b>Quizze</b>
+          </a>
+          <a class="bz sz" href="tech-arcade/" target="_top" lang="de" aria-label="Zur Spielhalle" title="Zur Spielhalle">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle class="r2" cx="60" cy="60" r="54"/>
+              <circle class="r1" cx="60" cy="60" r="46"/>
+              <ellipse class="gl" cx="60" cy="56" rx="30" ry="26"/>
+              <g class="bk">
+                <path class="st pg" d="M40 62h40c10 0 16 7 18 18l2 10c1.500 8-8 11-13 5l-7-9H40l-7 9c-5 6-14.500 3-13-5l2-10c2-11 8-18 18-18z"/>
+                <path class="st" d="M42 68v12M36 74h12"/>
+                <path class="st ln" d="M56 70h8M56 76h8"/>
+                <circle class="bt" cx="78" cy="68" r="2.800"/>
+                <circle class="bt" cx="84" cy="74" r="2.800"/>
+                <circle class="bt" cx="78" cy="80" r="2.800"/>
+                <circle class="bt" cx="72" cy="74" r="2.800"/>
+              </g>
+              <g class="sp">
+                <g transform="translate(60 40)"><path d="M0-9 2.200-2.200 9 0 2.200 2.200 0 9-2.200 2.200-9 0-2.200-2.200z"/></g>
+                <g class="c" transform="translate(81 46)"><path d="M0-5 1.300-1.300 5 0 1.300 1.300 0 5-1.300 1.300-5 0-1.300-1.300z"/></g>
+                <g transform="translate(39 44)"><path d="M0-6 1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500z"/></g>
+                <g class="c" transform="translate(50 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
+                <g transform="translate(72 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g>
+                <g class="c" transform="translate(28 58)"><path d="M0-3.500.900-.900 3.500 0 .900.900 0 3.500-.900.900-3.500 0-.900-.900z"/></g>
+              </g>
+            </svg>
+            <b>Spielhalle</b>
           </a>
           </div>
         </div>
