@@ -1,4 +1,4 @@
-/* Gateway-Leader auf der Startseite (31.12.2026): die Besten der Rangliste direkt unter dem Titelbild.
+/* Gateway-Leader auf der Startseite (31.12.2026): die Besten der Rangliste am Ende der Seite (zuerst direkt unter dem Titelbild, am selben Tag nach unten verschoben).
    Der Aufbau greift das Titelbild auf: drei Kapuzenfiguren (Platz 1 bis 3, das Gesicht ist der Pixel-Roboter aus dem Namen)
    und darunter fünf runde Scheiben (Platz 4 bis 8; freie Plätze zeigen die fünf IT-Symbole des Bildes).
    Daten und Mitmachen: rangliste.js (window.GWRang). Ohne Rangliste (kein Server eingetragen) bleibt alles unsichtbar.
@@ -6,7 +6,7 @@
    Farben kommen nur aus --cyan, --bg, --surface, --line, --text, --muted, folgen also jedem Farbschema. Klassen beginnen mit "ld-". */
 (function(){
 "use strict";
-var D=document, hero=D.querySelector("section.hero"); if(!hero||D.getElementById("leader")) return;
+var D=document, hero=D.querySelector("section.clouds")||D.querySelector("section.hero"); if(!hero||D.getElementById("leader")) return;   /* Platz: ganz unten, nach den Lernfeld-Wolken und vor Hinweis und Feedback (Kips Wunsch, 31.12.2026) */
 var CSS=
 "#leader{--a:var(--cyan,#00b2ca);--p1:color-mix(in srgb,var(--a) 62%,var(--bg));--p2:color-mix(in srgb,var(--a) 40%,var(--bg));--p3:color-mix(in srgb,var(--a) 22%,var(--bg));--p4:color-mix(in srgb,var(--a) 11%,var(--bg));"+
 "position:relative;isolation:isolate;overflow:hidden;margin-top:64px;padding:30px 34px 28px;border:1px solid color-mix(in srgb,var(--a) 55%,transparent);border-radius:22px;background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 50px color-mix(in srgb,var(--a) 14%,transparent);scroll-margin-top:90px}"+
