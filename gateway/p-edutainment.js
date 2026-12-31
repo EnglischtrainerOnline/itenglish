@@ -140,10 +140,7 @@
   function kind(v){return v[2]===1?"Trailer":v[2]===2?"Ausschnitte":"Film";}
   function pageUrl(v){return "https://www.youtube.com/watch?v="+v[0].split(",")[0];}
   /* t = Sekunde, i = Teil: so läuft ein Film beim Wechsel zwischen Leinwand und Mini-Player an derselben Stelle weiter. enablejsapi: der Player meldet seine Sekunde (GWMini.track). */
-  function embedUrl(v,t,i){
-    var a=v[0].split(","); i=Math.min(a.length-1,Math.max(0,i||0)); a=a.slice(i); t=Math.floor(t||0);
-    return "https://www.youtube-nocookie.com/embed/"+a[0]+"?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&hl=de&cc_load_policy=1&cc_lang_pref=en&enablejsapi=1&origin="+encodeURIComponent(location.origin)+(t>5?"&start="+(t-2):"")+(a.length>1?"&playlist="+a.join(","):"");
-  }
+  function embedUrl(v,t,i){ return GWMini.url(v[0],t,i); }
   var catLabel={}; CATS.forEach(function(c){catLabel[c[0]]=c[1];});
   var state={src:"",cat:"",q:""}, cur=0, ST="idle", pt=0, rt=3, opened=false, DUR=14, last=0, raf=0, shown=false;
   var $=function(id){return document.getElementById(id);};
@@ -290,20 +287,28 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
     scr.insertBefore(frame,cv.nextSibling);
     openCurtains(); ST="film"; pt=0; sync();
   }
-  /* Mini-Player: der Film zieht von der Leinwand in ein kleines Fenster, das auf allen Seiten des Gateways sichtbar bleibt (miniplayer.js) */
+  /* Mini-Player: der Film zieht von der Leinwand in ein kleines Fenster, das auf allen Seiten des Gateways sichtbar bleibt, bis es geschlossen wird (miniplayer.js im Hauptordner, geladen von suche.js) */
   function toMini(){
     var n=cur, v=film(n); if(!v) return;
     var t=frame&&tr?tr.time():0, i=frame&&tr?tr.index():0;
     fsOff(); stopFilm(); sync();
-    GWMini.open({title:IT[n][1], sub:kind(v)+" · "+v[1]+" Min. · YouTube", t:t, i:i,
-      url:function(t,i){return embedUrl(v,t,i);},
-      back:function(t,i){
-        var go=function(){ select(n,false); playFilm(v,t,i); if(scr.scrollIntoView) scr.scrollIntoView({behavior:"auto",block:"center"}); };
-        if(!root.hidden){ go(); return; }
-        var h=function(){ window.removeEventListener("hashchange",h); setTimeout(go,80); };
-        window.addEventListener("hashchange",h); location.hash="#edutainment";
-      }});
+    GWMini.open({title:IT[n][1], sub:kind(v)+" · "+v[1]+" Min. · YouTube", ids:v[0], t:t, i:i});
   }
+  /* „Zurück auf die Leinwand“ im Mini-Player, auch von einer anderen Seite oder einem anderen Teil des Gateways aus:
+     miniplayer.js legt Film, Sekunde und Teil in gwMiniBack ab. */
+  function fromMini(){
+    var o=null; try{ o=JSON.parse(sessionStorage.getItem("gwMiniBack")||"null"); sessionStorage.removeItem("gwMiniBack"); }catch(e){}
+    if(!o||!o.ids) return;
+    var n=-1, v=null; for(var k=0;k<IT.length;k++){ var f=film(k); if(f&&f[0]===o.ids){ n=k; v=f; break; } }
+    if(n<0) return;
+    var tries=0, go=function(){
+      if(!window.GWMini||root.hidden){ if(++tries<100) setTimeout(go,60); return; }
+      select(n,false); playFilm(v,o.t,o.i); if(scr.scrollIntoView) scr.scrollIntoView({behavior:"auto",block:"center"});
+    };
+    if(root.hidden&&location.hash!=="#edutainment") location.hash="#edutainment";
+    setTimeout(go,80);
+  }
+  window.GWKino={back:fromMini};
   $("edMini").addEventListener("click",toMini);
   /* Vollbild: Leinwand samt Player; wo der Browser das nicht kann (iPhone), füllt sie das Fenster */
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
@@ -435,4 +440,5 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
   (function(){var docs=[];IT.forEach(function(it,i){if(film(i))docs.push(i);});if(docs.length)cur=docs[Math.floor(Math.random()*docs.length)];})();
   describe(); chips(); render(); sync();
   raf=requestAnimationFrame(function(n){last=n;loop(n);});
+  fromMini();
 })();
