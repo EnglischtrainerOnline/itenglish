@@ -1,6 +1,6 @@
 /* Lernziele: Kartenstapel zur Selbsteinschätzung. Karten: lernziele.json.
    Einschätzung je Karte: 0 offen, 1 noch nicht, 2 teilweise, 3 sicher. Speicher: lzR1 {Stapel:"0123…"}, lzS1 Einstellungen, due-lz Wiederholungstermine (../merke.js). Code zum Mitnehmen: ../gateway/progress.js.
-   Direkte Links: #lf4 (Bereich), #lf4-3 (Kapitel 3), #lf4-k (Kernthemen), #lf4-3~1 (zweite Karte in Kapitel 3). */
+   Direkte Links: #lf4 (Bereich), #lf4-3 (Kapitel 3), #lf4-k (Kernthemen), #lf4-3~1 (zweite Karte in Kapitel 3), #zufall (Zufallsmix). */
 (function(){
 "use strict";
 var BASE="../",$=function(i){return document.getElementById(i);};
@@ -22,8 +22,13 @@ function meter(c){var n=c[0]+c[1]+c[2]+c[3]||1;return [3,2,1].map(function(r){re
 function nm(g){return (g.c?g.c+" · ":"")+g.t+(g.x?" ("+g.x+")":"");}
 
 /* ---- Bereiche mit zusammengestellten Stapeln ---- */
+/* Zufallsmix (#zufall): ZN Karten aus allen Bereichen, bei jedem Öffnen neu gezogen; Kartenart und „Zeigen“ gelten schon beim Ziehen */
+var ZN=20;
 function virt(id){
   if(id==="schnell")return {id:id,c:"",t:"Schnellcheck: alle Lernfelder",d:[{id:"schnell.1",t:"Drei Hauptziele je Lernfeld",refs:[].concat.apply([],DATA.groups.filter(function(g){return g.a==="ba"||g.a==="lf";}).map(function(g){return [0,1,2].map(function(i){return [g.id+".0",i];});}))}]};
+  if(id==="zufall"){var p=[];DATA.groups.forEach(function(g){g.d.forEach(function(d){if(S.k&&(d.k||"k")!==S.k)return;all(d).forEach(function(q){if(S.f===""||S.f.indexOf(String(rate(q[0],q[1])))>=0)p.push(q);});});});
+    for(var i=0,n=Math.min(ZN,p.length);i<n;i++){var j=i+Math.floor(Math.random()*(p.length-i)),t=p[i];p[i]=p[j];p[j]=t;}
+    return {id:id,c:"",t:"Zufallsmix: alle Bereiche",d:[{id:"zufall.1",t:ZN+" zufällige Karten aus allen Bereichen",refs:p.slice(0,ZN)}]};}
   if(id==="heute")return {id:id,c:"",t:"Heute wiederholen",d:[{id:"heute.1",t:"Heute fällige Karten",refs:dueRefs().slice(0,20)}]};
   if(id==="luecken"){var ds=[];DATA.areas.forEach(function(a){var r=[];DATA.groups.forEach(function(g){if(g.a===a[0])g.d.forEach(function(d){all(d).forEach(function(q){var v=rate(q[0],q[1]);if(v===1||v===2)r.push(q);});});});if(r.length)ds.push({id:"luecken."+a[0],t:a[1],refs:r});});
     return {id:id,c:"",t:"Meine Lücken",d:ds.length?ds:[{id:"luecken.0",t:"Noch keine Lücken markiert",refs:[]}]};}
@@ -39,7 +44,7 @@ function decks(){return grp().d.filter(function(d){return !S.k||d.refs||(d.k||"k
 
 /* ---- Auswahl ---- */
 function fillG(){
-  $("selG").innerHTML='<optgroup label="Schnell starten"><option value="schnell">Schnellcheck: alle Lernfelder</option><option value="heute">Heute wiederholen</option><option value="luecken">Meine Lücken</option></optgroup>'+DATA.areas.map(function(a){return '<optgroup label="'+esc(a[1])+'">'+DATA.groups.filter(function(g){return g.a===a[0];}).map(function(g){return '<option value="'+g.id+'">'+esc(nm(g))+'</option>';}).join("")+'</optgroup>';}).join("");
+  $("selG").innerHTML='<optgroup label="Schnell starten"><option value="schnell">Schnellcheck: alle Lernfelder</option><option value="zufall">Zufallsmix: alle Bereiche</option><option value="heute">Heute wiederholen</option><option value="luecken">Meine Lücken</option></optgroup>'+DATA.areas.map(function(a){return '<optgroup label="'+esc(a[1])+'">'+DATA.groups.filter(function(g){return g.a===a[0];}).map(function(g){return '<option value="'+g.id+'">'+esc(nm(g))+'</option>';}).join("")+'</optgroup>';}).join("");
 }
 function fillD(){
   var ds=decks(),g=grp();
@@ -69,10 +74,10 @@ function build(keep){
 function go(g,d,keep){S.g=g;S.d=d||"";cur=null;var x=grp();if(S.k&&!x.d.some(function(e){return e.refs||(e.k||"k")===S.k;}))S.k="";
   if(d&&S.k){var e=x.d.find(function(e){return e.id===d;});if(e&&!e.refs&&(e.k||"k")!==S.k)S.k="";}
   fillD();build(keep);hash();}
-function hash(){var h="#"+(S.d?S.d.replace(".","-"):S.g);if(/^#(luecken|schnell|heute)-/.test(h))h="#"+S.g;if(location.hash!==h){try{history.replaceState(null,"",h);}catch(e){}}}
+function hash(){var h="#"+(S.d?S.d.replace(".","-"):S.g);if(/^#(luecken|schnell|heute|zufall)-/.test(h))h="#"+S.g;if(location.hash!==h){try{history.replaceState(null,"",h);}catch(e){}}}
 function fromHash(){var h=location.hash.slice(1).toLowerCase();if(!h)return false;
   var m=/^(.+)~(\d+)$/.exec(h);if(m){var c=m[1].replace(/-(?=[^-]*$)/,".");if(DK[c]&&DK[c].cards&&+m[2]<DK[c].cards.length){S.f=$("selF").value="";S.k="";go(DK[c].g,c,[c,+m[2]]);return true;}return false;}
-  if(h==="heute"||h==="schnell"||h==="luecken"){go(h);return true;}
+  if(h==="heute"||h==="schnell"||h==="luecken"||h==="zufall"){go(h);return true;}
   if(GR[h]){go(h);return true;}
   var i=h.lastIndexOf("-"),d=h.slice(0,i)+"."+h.slice(i+1);if(DK[d]){go(DK[d].g,d);return true;}
   return false;}
@@ -122,8 +127,8 @@ function side(){
 }
 function finish(){
   var c=cnt(Q),ds=decks(),k=ds.findIndex(function(d){return d.id===S.d;}),nx=S.d&&ds[k+1],G=DATA.groups,gi=G.findIndex(function(g){return g.id===S.g;}),ng=!nx&&gi>=0&&G[gi+1],gap=c[1]+c[2];
-  var msg=!Q.length?(S.g==="heute"?"Heute ist keine Karte fällig. Karten kommen nach deiner Einschätzung zurück: noch nicht = morgen, teilweise = in 3 Tagen, sicher = nach 7 und 21 Tagen.":S.g==="luecken"&&S.f===""?"Du hast noch keine Karte mit „Noch nicht“ oder „Teilweise“ markiert.":"Mit dieser Einstellung gibt es hier keine Karten. Stell „Zeigen“ auf „Alle Karten“."):c[3]+" sicher, "+c[2]+" teilweise, "+c[1]+" noch nicht"+(c[0]?", "+c[0]+" noch offen":"")+".";
-  $("card").innerHTML='<div class="face end"><h2>'+(Q.length?"Stapel durchgesehen":"Keine Karten")+"</h2>"+(Q.length?'<div class="meter">'+meter(c)+"</div>":"")+"<p>"+msg+"</p><div>"+(nx?'<button type="button" class="go" data-a="nd">Weiter: '+esc(dn(nx))+"</button>":ng?'<button type="button" class="go" data-a="ng">Weiter: '+esc(ng.c||ng.t)+"</button>":"")+(gap&&S.g!=="luecken"&&S.g!=="heute"?'<button type="button" data-a="gap">Lücken wiederholen ('+gap+")</button>":"")+(Q.length?'<button type="button" data-a="again">Noch einmal von vorn</button>':'<button type="button" data-a="allc">Alle Karten zeigen</button>')+"</div></div>";
+  var msg=!Q.length?(S.g==="heute"?"Heute ist keine Karte fällig. Karten kommen nach deiner Einschätzung zurück: noch nicht = morgen, teilweise = in 3 Tagen, sicher = nach 7 und 21 Tagen.":S.g==="zufall"?"Mit dieser Einstellung gibt es keine Karten für den Zufallsmix. Stell „Zeigen“ auf „Alle Karten“.":S.g==="luecken"&&S.f===""?"Du hast noch keine Karte mit „Noch nicht“ oder „Teilweise“ markiert.":"Mit dieser Einstellung gibt es hier keine Karten. Stell „Zeigen“ auf „Alle Karten“."):c[3]+" sicher, "+c[2]+" teilweise, "+c[1]+" noch nicht"+(c[0]?", "+c[0]+" noch offen":"")+".";
+  $("card").innerHTML='<div class="face end"><h2>'+(Q.length?"Stapel durchgesehen":"Keine Karten")+"</h2>"+(Q.length?'<div class="meter">'+meter(c)+"</div>":"")+"<p>"+msg+"</p><div>"+(nx?'<button type="button" class="go" data-a="nd">Weiter: '+esc(dn(nx))+"</button>":ng?'<button type="button" class="go" data-a="ng">Weiter: '+esc(ng.c||ng.t)+"</button>":S.g==="zufall"&&Q.length?'<button type="button" class="go" data-a="rnd">Neue Zufallskarten</button>':"")+(gap&&S.g!=="luecken"&&S.g!=="heute"?'<button type="button" data-a="gap">Lücken wiederholen ('+gap+")</button>":"")+(Q.length?'<button type="button" data-a="again">Noch einmal von vorn</button>':'<button type="button" data-a="allc">Alle Karten zeigen</button>')+"</div></div>";
 }
 function move(n){if(busy)return;at=Math.max(0,Math.min(Q.length,at+n));show();}
 function mark(r){
@@ -163,9 +168,10 @@ function start(D,hot){
   if(!fromHash()){fillD();build(hot&&hot.q);}
   $("selG").onchange=function(){go(this.value);};
   $("selD").onchange=function(){go(S.g,this.value);};
-  $("selF").onchange=function(){S.f=this.value;build();};
-  $("segK").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;S.k=b.dataset.k;fillD();build();};
+  $("selF").onchange=function(){S.f=this.value;if(S.g==="zufall")cur=null;build();};
+  $("segK").onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;S.k=b.dataset.k;if(S.g==="zufall")cur=null;fillD();build();};
   $("chap").onclick=function(e){var b=e.target.closest("button");if(b)go(S.g,b.dataset.d);};
+  $("rnd").onclick=function(){go("zufall");};
   $("mix").onclick=function(){S.mix=S.mix?0:1;build(S.mix?null:Q[at]);};
   $("full").onclick=function(){var x=$("desk");try{var p=document.fullscreenElement?document.exitFullscreen():x.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}};
   document.addEventListener("fullscreenchange",function(){$("full").textContent=document.fullscreenElement?"Vollbild beenden":"Vollbild";});
@@ -178,7 +184,8 @@ function start(D,hot){
     else if(a==="ng")go(DATA.groups[DATA.groups.findIndex(function(g){return g.id===S.g;})+1].id);
     else if(a==="gap"){Q=Q.filter(function(q){var v=rate(q[0],q[1]);return v===1||v===2;});at=0;show();}
     else if(a==="again"){at=0;show();}
-    else if(a==="allc"){S.f=$("selF").value="";S.k="";if(S.g==="luecken"||S.g==="heute")go("lf1");else{fillD();build();}}};
+    else if(a==="rnd")go("zufall");
+    else if(a==="allc"){S.f=$("selF").value="";S.k="";if(S.g==="luecken"||S.g==="heute")go("lf1");else if(S.g==="zufall")go("zufall");else{fillD();build();}}};
   document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,nav"))return;var k=e.key;
     if((k===" "||k==="Enter")&&!e.target.closest("button,a,summary")){e.preventDefault();turn();}
     else if(k==="1"||k==="2"||k==="3")mark(+k);else if(k==="ArrowRight")move(1);else if(k==="ArrowLeft")move(-1);});
