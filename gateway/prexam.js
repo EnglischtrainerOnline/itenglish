@@ -763,7 +763,7 @@ function build(){
   +'<li><b>Heute fällig:</b> Beantwortete Fragen kommen in wachsenden Abständen wieder. Nach einem Fehler schon am nächsten Tag, danach nach 3, 7 und 21 Tagen, wenn du richtig antwortest. Das gilt für alle Fragen aus Training und Prüfungssimulation.</li>'
   +'<li><b>Alle Lernfelder:</b> Jede Übungsart gibt es für alle Lernfelder im Themenpool: gemeinsam (Auswahl „Alle Lernfelder im Themenpool“), als Prüfungsprofil oder einzeln.</li>'
   +'<li><b>Mehr üben:</b> Einzelne Themen als Test oder Arbeitsblatt findest du unter <a href="#tests">Tests</a>, Fachbegriffe im <a href="#lexicon">Vokabeltrainer</a>.</li></ul>'
-  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-30">30. Dezember 2026</time></b></p></div>';
+  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-31">31. Dezember 2026</time></b></p></div>';
   el.arena=root.querySelector("#pxArena"); el.stage=root.querySelector("#pxStage"); el.ready=root.querySelector("#pxReady"); el.lfFs=root.querySelector("#pxLfFs"); el.ibox=root.querySelector("#pxIbox"); el.topFs=root.querySelector("#pxTopFs");
   el.arena.addEventListener("click",onClick); el.stage.addEventListener("toggle",onToggle,true); el.arena.addEventListener("change",onChange); el.ready.addEventListener("click",onReadyClick);
   if(window.GWExamRoom) try{ window.GWExamRoom.build(el.arena,el.stage); }catch(e){}

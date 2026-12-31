@@ -229,7 +229,7 @@ var NOTES='<div class="ws-notes"><div data-gwp="ws"></div><h2 class="sec">Gut zu
   +'<p class="sub"><b>Grammatik:</b> Im selben Feld findest du alle Grammatikthemen der Seite <a href="#grammar">Grammatik</a> einzeln, mit Nummer, Titel und Stufe; die Suche findet sie nach Begriff oder Nummer. Zu jedem Thema gibt es Multiple-Choice-Aufgaben mit IT-Wortschatz; viele davon lassen sich auch als Lückensatz mit Auswahl üben. Du kannst nur Grammatik, nur Wortschatz oder beides zusammen in ein Arbeitsblatt nehmen. Nach dem Prüfen führt „Erklärung“ zu einer kurzen Erklärung des jeweiligen Themas.</p>'
   +'<p class="sub"><b>Für Gruppen:</b> Über „Link zum Teilen“ bekommen alle genau dasselbe Arbeitsblatt in der LIVE-Version. Am Ende speichert jede Person mit „Meine Arbeit speichern“ eine eigene Datei mit Namen, Antworten und Ergebnis auf dem eigenen Computer. Es werden keine Daten übertragen.</p>'
   +'<p class="disc"><b>Tipp:</b> Zum Üben mit Punkten und Levels nutze den <a href="#lexicon">Vokabeltrainer</a>. Arbeitsblätter mit Multiple-Choice-Fragen zu IT-Inhalten findest du unter <a href="#tests">Tests</a>.</p>'
-  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-30">30. Dezember 2026</time></b></p></div>';
+  +'<p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-31">31. Dezember 2026</time></b></p></div>';
 
 /* ---------- Aufgaben bauen ---------- */
 function pickGap(en){
