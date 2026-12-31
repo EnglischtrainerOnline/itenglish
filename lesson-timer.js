@@ -152,7 +152,7 @@ if(!window.GWTabGap) window.GWTabGap=(function(){
     var bs=getComputedStyle(B), block=/^(block|flow-root)$/.test(bs.display);
     if(block){ var z=B.lastElementChild; while(z&&z!==gap&&(!z.offsetWidth||/^(fixed|absolute)$/.test(getComputedStyle(z).position))) z=z.previousElementSibling; if(z!==gap) B.appendChild(gap); }   /* keep it the last block of the page */
     else if(gap.parentNode) gap.remove();
-    var tabs=[].filter.call(D.querySelectorAll(".lt-tab,.rl-tab"),function(e){ return e.offsetWidth; }), need=0;
+    var tabs=[].filter.call(D.querySelectorAll(".lt-tab,.rl-tab,.gwcB"),function(e){ return e.offsetWidth; }), need=0;
     if(tabs.length){
       var x0=1e9, x1=0, h=0; tabs.forEach(function(e){ var r=e.getBoundingClientRect(); x0=Math.min(x0,r.left-6); x1=Math.max(x1,r.right+6); h=Math.max(h,r.height+6); });
       var sy=window.pageYOffset||R.scrollTop||0, H=R.scrollHeight, P=(parseFloat(bs.paddingBottom)||0)+(block?gap.offsetHeight:0), top=H-P-h, low=0, rg=D.createRange();
@@ -160,7 +160,7 @@ if(!window.GWTabGap) window.GWTabGap=(function(){
       (function walk(p,clip){
         for(var n=p.firstChild;n;n=n.nextSibling){
           if(n.nodeType===3){ if(/\S/.test(n.nodeValue)){ rg.selectNodeContents(n); var q=rg.getClientRects(); for(var i=0;i<q.length;i++) hit(q[i],clip); } continue; }
-          if(n.nodeType!==1||n===gap||/^(SCRIPT|STYLE|DIALOG|TEMPLATE|NOSCRIPT)$/.test(n.tagName)||n.classList.contains("lt")||n.classList.contains("rl-tab")) continue;
+          if(n.nodeType!==1||n===gap||/^(SCRIPT|STYLE|DIALOG|TEMPLATE|NOSCRIPT)$/.test(n.tagName)||n.classList.contains("lt")||n.classList.contains("rl-tab")||n.classList.contains("gwcB")) continue;
           var r=n.getBoundingClientRect(), s;
           if(!r.width&&!r.height){ if(getComputedStyle(n).display==="contents") walk(n,clip); continue; }
           if(r.bottom+sy<=top) continue;
