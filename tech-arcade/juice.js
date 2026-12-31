@@ -135,7 +135,7 @@ const re0=results;results=function(g,won,text){re0(g,won,text);const all=g.right
 
 /* ---------- arcade hall ---------- */
 $('lobby').querySelector('h1').innerHTML='Spiel<span>halle</span>';
-const top=$('lobby').querySelector('.top');tr=top.appendChild(Object.assign(document.createElement('div'),{className:'topR'}));tr.append(top.querySelector('.gw-upd'),$('bRnd'));
+const top=$('lobby').querySelector('.top');tr=top.appendChild(Object.assign(document.createElement('div'),{className:'topR'}));tr.append(top.querySelector('.gw-upd'),...[$('bMs')].filter(Boolean),$('bRnd'));
 top.insertAdjacentHTML('afterend',`<section id="hl" aria-labelledby="hlK"><a id="show" href="#" tabindex="-1" aria-hidden="true"><canvas width="960" height="540"></canvas></a>
  <div><div class="hlh"><p class="hk" id="hlK">Spiel-Highlight</p><button type="button" class="dice" title="Würfeln: zufällig das nächste Spiel zeigen" aria-label="Würfeln: zufällig das nächste Spiel zeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Würfeln</span></button></div>
  <div class="tx"><div class="in"><p class="cat"></p><h2></h2><p class="ds"></p><p class="hw"></p></div></div><div class="ac"><a class="play" href="#">Jetzt spielen</a><span class="rec"></span></div></div></section>`);
