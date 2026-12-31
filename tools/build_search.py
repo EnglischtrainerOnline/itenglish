@@ -2,7 +2,8 @@
 """Baut suche.json für die Gateway-Suche (suche.js) aus den vorhandenen Daten.
 Aufruf: python3 tools/build_search.py   |   --check meldet nur, ob die Datei veraltet ist (tools/check_site.py)
 Neue Gateway-Seite: eine Zeile in PAGES (Titel | Adresse | Beschreibung | weitere Suchwörter).
-Themen A–Z (Auswahl unter dem leeren Suchfeld): tools/search_topics.txt; --topics zeigt Themen, die dort kein Begriff abdeckt.
+Suchmenü (Auswahl unter dem leeren Suchfeld): Begriffe A–Z in tools/search_topics.txt, eigene Listen (Prüfung, Grammatik …) in tools/search_menu.txt,
+alle anderen Bereiche (Seiten, Lernfelder, Grammatik-Units, Spiele, Prompts …) entstehen aus den Daten selbst: MENU weiter unten. --topics zeigt Themen, die kein A–Z-Begriff abdeckt.
 Fachbegriffe und Themen-Stichwörter lädt suche.js direkt aus gateway/lexicon.json und gateway/kw.json."""
 import html, json, re, sys, glob, pathlib, runpy, io, contextlib, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -117,7 +118,7 @@ for s in load("gateway/phrases.json"):
 for c in load("gateway/linking.json"):
     for i in c["i"]: add("p", i[0], i[1], "gateway/#linking", "linking word verbindungswort", "lwQ", i[0])
 for s in load("gateway/fehler.json")["sections"]:
-    for i in s["items"]: add("f", i["head"], re.sub(r"<[^>]+>","",i.get("why",""))[:110], "gateway/#fehler", "fehler mistake", "fhQ", i["head"])
+    for i in s["items"]: add("f", i["head"], re.sub(r"<[^>]+>","",i.get("why",""))[:110], "gateway/#fehler", "fehler mistake "+s["title"], "fhQ", i["head"])
 for m in load("gateway/email-models.json"): add("e", m["t"], m["td"] + " · " + m["c"] + " · " + m["l"], "gateway/#email", "email e-mail brief letter " + m["s"], "emQ", m["t"])
 for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Minikurs"),("computer-history-prompts","chQ","computergeschichte","Computergeschichte"),("gaming-prompts","gmQ","gaming","Videospiele")):
     for p in load(f"gateway/{f}.json"): add("k", p["t"], f"{n} · {p['c']}", "gateway/#"+h, "prompt", b, p["t"])
@@ -128,19 +129,58 @@ K = json.loads(re.sub(r",\s*\]$", "]", re.search(r"var KAN=(\[.*?\n  \]);", read
 for k in K: add("w", k[2], "YouTube-Kanal · "+k[3], f"https://www.youtube.com/@{k[1]}/videos", "youtube kanal channel animation video")
 bad = [x for x in I if len(x[1]) > 220 or "\n" in x[1]]
 assert not bad, bad[:2]
-# Themen A–Z: jeder Begriff muss am Anfang eines Wortes in einem Thementitel stehen, damit die Auswahl sicher Themen findet
+# Suchmenü. Jeder Begriff muss etwas finden: am Wortanfang in einem Titel, einer Beschreibung, den Suchwörtern oder einem Fachbegriff (so sucht auch suche.js).
 def norm(s): return re.sub(r"[^a-z0-9+#]+", " ", "".join(c for c in unicodedata.normalize("NFD", s.lower()) if not "\u0300" <= c <= "\u036f").replace("ß", "ss")).strip()
 def hits(w, t): return all(" "+x in t for x in norm(w).split())
-AZ = [w.strip() for l in read("tools/search_topics.txt").splitlines() if not l.startswith("#") for w in l.split(",") if w.strip()]
+def words(f):
+    for l in read(f).splitlines():
+        if l.startswith("##"): yield [x.strip() for x in l[2:].split("|")]
+        elif not l.startswith("#"):
+            for w in l.split(","):
+                if w.strip(): yield w.strip()
+AZ = [w for w in words("tools/search_topics.txt") if isinstance(w, str)]
 TN = [(x, " "+norm(x[1])+" ") for x in I if x[0] == "t"]
-dup = sorted({w for w in AZ if AZ.count(w) > 1}); none = [w for w in AZ if not any(hits(w, t) for _, t in TN)]
-assert not dup and not none, f"search_topics.txt: doppelt {dup}, ohne Treffer im Themenpool {none}"
+ALL = [" "+norm(" ".join(str(v) for v in x[:3])+" "+(x[4] if len(x) > 4 and x[0] != "t" else ""))+" " for x in I]
+ALL += [" "+norm(t[0]+" "+t[1]+" "+c["c"])+" " for l in load("gateway/lexicon.json")["lfs"] for c in l["cats"] for t in c["t"]]
+def found(w): return any(hits(w, t) for t in ALL)
+dup = sorted({w for w in AZ if AZ.count(w) > 1}); none = [w for w in AZ if not found(w)]
+assert not dup and not none, f"search_topics.txt: doppelt {dup}, ohne Treffer im Gateway {none}"
 AZ.sort(key=lambda w: (norm(w), w))
+# Bereiche des Suchmenüs in der Reihenfolge der Anzeige: [Kennung, kurzer Name für die Sprungleiste, Überschrift, feste Begriffe, Gruppe, Adresse].
+# Feste Begriffe stehen zuerst; mit Gruppe und Adresse hängt suche.js alle Titel dieser Einträge alphabetisch an. "az" = Begriffe A–Z.
+OWN, cur = {}, None
+for w in words("tools/search_menu.txt"):
+    if isinstance(w, list): cur = OWN.setdefault(w[0], [])
+    else: cur.append(w)
+LFN = [x[1].replace(": ", " ", 1) for x in I if x[0] == "s" and x[3].startswith("thema/")]; LFN.sort(key=lambda t: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", ("0" if t.startswith("LF") and t[2] != "-" else "1")+t.split()[0])])
+MENU = [["seiten", "Seiten", "Seiten & Werkzeuge", sorted((l.split("|")[0] for l in PAGES.splitlines()), key=norm)],
+ ["lf", "Lernfelder", "Lernfelder & Module", LFN],
+ ["exam", "Prüfung", "Prüfung, Ausbildung & Beruf", OWN.pop("exam")],
+ ["az"],
+ ["gram", "Grammatik", "Grammatik: das Wichtigste", OWN.pop("gram")],
+ ["units", "Grammatik-Units", "Grammatik: alle Units", [], "r", "gateway/#grammar"],
+ ["lernen", "Lernen", "Englisch lernen & üben", OWN.pop("lernen")],
+ ["rede", "Redemittel", "Redemittel nach Situation", [s["t"] for s in load("gateway/phrases.json")]],
+ ["link", "Verbindungswörter", "Verbindungswörter", [], "p", "gateway/#linking"],
+ ["pv", "Partikelverben", "Partikelverben (Phrasal Verbs)", [], "p", "gateway/#phrasal"],
+ ["fehler", "Fehler", "Häufige Fehler", [s["title"] for s in load("gateway/fehler.json")["sections"]]],
+ ["mail", "E-Mails", "E-Mails & Geschäftsbriefe", sorted({m["c"] for m in load("gateway/email-models.json")}, key=norm), "e", "gateway/#email"],
+ ["spiele", "Spiele", "Spiele & Quizshows", [], "g", ""],
+ ["kurs", "Minikurse", "Minikurse (KI-Prompts zu IT-Themen)", [], "k", "gateway/#tutorials"],
+ ["recherche", "Recherche", "Recherche-Themen", [], "k", "gateway/#recherche"],
+ ["historie", "Geschichte", "Computergeschichte", [], "k", "gateway/#computergeschichte"],
+ ["games", "Videospiele", "Videospiele", [], "k", "gateway/#gaming"],
+ ["links", "Links", "Lernhilfen: Links nach Bereich", sorted((c["name"] for c in load("gateway/lerntools.json")["tools"]), key=norm)]]
+assert not OWN, f"search_menu.txt: unbekannter Bereich {list(OWN)}"
+for m in MENU:
+    if len(m) > 3:
+        dup = sorted({w for w in m[3] if m[3].count(w) > 1}); none = [w for w in m[3] if not found(w)]
+        assert not dup and not none, f"Suchmenü {m[0]}: doppelt {dup}, ohne Treffer im Gateway {none}"
 if "--topics" in sys.argv:
     for x, t in TN:
         if not any(hits(w, t) for w in AZ): print(x[4], x[1])
-    print(len(AZ), "Begriffe"); sys.exit()
-new = '{"a":'+json.dumps(AZ, ensure_ascii=False, separators=(",", ":"))+',\n"i":[\n'+",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in I)+"\n]}\n"
+    print(len(AZ), "Begriffe A–Z,", sum(len(m[3]) for m in MENU if len(m) > 3), "feste Begriffe in", len(MENU)-1, "Bereichen"); sys.exit()
+new = '{"a":'+json.dumps(AZ, ensure_ascii=False, separators=(",", ":"))+',\n"m":'+json.dumps(MENU, ensure_ascii=False, separators=(",", ":"))+',\n"i":[\n'+",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in I)+"\n]}\n"
 f = ROOT/"suche.json"; old = f.read_text(encoding="utf-8") if f.exists() else ""
 import collections; print(len(I), "Einträge", dict(collections.Counter(x[0] for x in I)), "veraltet" if old != new else "aktuell")
 if "--check" in sys.argv:

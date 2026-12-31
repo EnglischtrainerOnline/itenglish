@@ -2,7 +2,8 @@
    Nur wo es die Leiste nicht gibt (Seite in einem Frame oder mit ?embed=), steht die Lupe weiter als Reiter im Menü (INBAR=false, Klasse gws2 am html-Element). Eine Datei für alle Teile (wie discord.js).
    Daten: suche.json (gebaut von tools/build_search.py), dazu gateway/lexicon.json und gateway/kw.json. Geladen wird erst beim Öffnen der Suche.
    Ein Treffer öffnet die passende Seite im selben Tab und trägt den Begriff dort in das Suchfeld der Seite ein (Felder 5 und 6 eines Eintrags).
-   Leeres Suchfeld: alle Themen A–Z zum Anklicken (AZ, aus suche.json; Liste pflegen in tools/search_topics.txt), darunter TIPS.
+   Leeres Suchfeld: das Suchmenü zum Anklicken (seit 31.12.2026): Bereiche aus suche.json (MENU: Seiten, Lernfelder, Prüfung, Grammatik, Spiele, Prompts …) und mittendrin die Begriffe A–Z (AZ).
+   Listen pflegen in tools/search_topics.txt (A–Z) und tools/search_menu.txt; die Bereiche selbst stehen in MENU in tools/build_search.py. Große Bereiche zeigen zuerst CAP Begriffe und einen Knopf „Alle … zeigen“.
    Neue Gruppe: eine Zeile in GR. Es wird nichts gespeichert oder übertragen, was jemand eingibt. */
 (function(){
 "use strict";
@@ -14,7 +15,7 @@ try{ if(!window.GWDone){ if(D.readyState==="loading") D.write('<script src="'+BA
 var GR=[["s","Seiten & Werkzeuge",5],["t","Themen",6],["v","Fachbegriffe",8],["r","Grammatik",5],["g","Spiele & Quiz",5],["p","Phrasen & Phrasal Verbs",5],["f","Häufige Fehler",4],["e","E-Mails",4],["k","KI-Prompts & Recherche",5],["w","Links zu anderen Websites",5]];
 var TIPS=["Present Perfect","Bewerbung","Prüfung","since"];
 var INBAR=!/[?&]embed=/.test(location.search); try{ if(window.top!==window.self) INBAR=false; }catch(e){ INBAR=false; }
-var L=[], KW=null, WORDS=null, AZ=[], azTop=0, TOUCH=window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches, st={}, dlg,inp,out,bar,tab, only="", more={}, tm=0;
+var L=[], KW=null, WORDS=null, AZ=[], MENU=[], CAP=120, full={}, azTop=0, TOUCH=window.matchMedia&&matchMedia("(hover:none) and (pointer:coarse)").matches, st={}, dlg,inp,out,bar,tab, only="", more={}, tm=0;
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ß/g,"ss").replace(/[^a-z0-9+#]+/g," ").trim(); }
 function entry(x){ return {g:x[0],t:x[1],d:x[2]||"",u:x[3],b:x[5]||"",f:x[6]||"",q:x[7]||"",k:x[0]==="t"?x[4]:"",n:" "+norm(x[1])+" ",m:" "+norm((x[2]||"")+" "+(x[0]==="t"?"":x[4]||""))+" "}; }
@@ -22,7 +23,7 @@ function get(u){ return fetch(BASE+u).then(function(r){ if(!r.ok) throw new Erro
 function load(){
   if(st.a) return;
   st.a=1; st.err=0;
-  get("suche.json").then(function(d){ L=d.i.map(entry).concat(L); AZ=d.a||[]; st.a=2; run(); },function(){ st.a=0; st.err=1; run(); });
+  get("suche.json").then(function(d){ L=d.i.map(entry).concat(L); AZ=d.a||[]; MENU=d.m||[]; st.a=2; run(); },function(){ st.a=0; st.err=1; run(); });
   if(!st.b){ st.b=1; get("gateway/lexicon.json").then(function(d){ var s={},o=[]; d.lfs.forEach(function(l){ l.cats.forEach(function(c){ c.t.forEach(function(t){ var k=t[0]+"|"+t[1]; if(s[k]){ if(s[k].lf.indexOf(l.id)<0) s[k].lf.push(l.id); return; } var e=entry(["v",t[0],t[1],"gateway/#lexicon?tab=liste","","lxQ",t[0]]); e.lf=[l.id]; e.m+=norm(c.c)+" "; s[k]=e; o.push(e); }); }); }); L=L.concat(o); st.b=2; run(); },function(){ st.b=0; }); }
   if(!KW) get("gateway/kw.json").then(function(d){ KW=d; run(); },function(){});
 }
@@ -47,16 +48,26 @@ function row(e,T){
   var x=/^https?:/.test(e.u), d=e.d+(e.lf?" · "+e.lf.join(", "):"")+(e.c?" · Begriff kommt in den Übungsfragen vor":"");
   return '<li><a class="gwsR" href="'+esc(href(e.u))+'"'+(x?' target="_blank" rel="noopener"':'')+(e.b?' data-b="'+esc(e.b)+'" data-f="'+esc(e.f)+'"':'')+'><b>'+mark(e.t,T)+(x?' <i aria-hidden="true">↗</i>':'')+'</b>'+(d?'<span>'+mark(d,T)+'</span>':'')+'</a>'+(e.q?'<a class="gwsQ" href="https://www.gimkit.com/view/'+esc(e.q)+'" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz: '+esc(e.t)+'">'+GK+'</a>':'')+'</li>';
 }
-var BACK='<button type="button" data-az>← Themen A–Z</button>';
+var BACK='<button type="button" data-az>← Suchmenü</button>';
 function duck(q){ return '<a class="gwsB" href="https://duck.ai/?q='+encodeURIComponent('Erkläre den Begriff "'+q+'" kurz und verständlich auf dem Sprachniveau A2–B1. Gib die Erklärung zuerst auf Englisch (English) und danach auf Deutsch.')+'" target="_blank" rel="noopener">Duck.ai fragen ↗</a>'; }
 function chips(a){ return '<div class="gwsC">'+a.map(function(t){ return '<button type="button" data-t="'+esc(t)+'">'+esc(t)+'</button>'; }).join("")+'</div>'; }
-/* Startansicht: Buchstabenleiste und alle Themen A–Z */
+/* Startansicht = Suchmenü: Sprungleiste (Bereiche, Buchstaben), dann alle Bereiche und die Begriffe A–Z */
+function terms(m){
+  var a=(m[3]||[]).slice(), seen={}, b=[]; a.forEach(function(t){ seen[t]=1; });
+  if(m[4]){ L.forEach(function(e){ if(e.g===m[4]&&e.u.indexOf(m[5])===0&&!seen[e.t]){ seen[e.t]=1; b.push(e.t); } }); b.sort(function(x,y){ return x.localeCompare(y,"en",{sensitivity:"base",numeric:true}); }); }
+  return a.concat(b);
+}
+function area(m,a){ var cut=a.length>CAP+20&&!full[m[0]]; return '<h3 tabindex="-1">'+esc(m[2])+' <small>'+a.length+'</small></h3>'+chips(cut?a.slice(0,CAP):a)+(cut?'<button type="button" class="gwsM" data-all="'+m[0]+'">Alle '+a.length+' zeigen</button>':''); }
 function start(){
   if(AZ.length&&out.querySelector(".gwsA")) return;
-  var g={}, k=[]; AZ.forEach(function(t){ var c=norm(t).charAt(0).toUpperCase(); if(/\d/.test(c)) c="0–9"; if(!g[c]){ g[c]=[]; k.push(c); } g[c].push(t); });
-  bar.innerHTML=k.length?'<div class="gwsL" role="group" aria-label="Zum Buchstaben springen">'+k.map(function(c){ return '<button type="button" data-l="'+c+'" aria-label="Themen mit '+c+'">'+c+'</button>'; }).join("")+'</div>':"";
+  var g={}, k=[], J=[], h="", n=AZ.length; AZ.forEach(function(t){ var c=norm(t).charAt(0).toUpperCase(); if(/\d/.test(c)) c="0–9"; if(!g[c]){ g[c]=[]; k.push(c); } g[c].push(t); });
+  if(k.length) (MENU.length?MENU:[["az"]]).forEach(function(m){
+    if(m[0]==="az"){ J.push(["az","A–Z"]); h+='<section class="gwsA gwsK" data-s="az"><h3 tabindex="-1">Begriffe A–Z <small>'+AZ.length+'</small></h3></section>'+k.map(function(c){ return '<section class="gwsA" data-s="'+c+'"><h3 tabindex="-1">'+c+'</h3>'+chips(g[c])+'</section>'; }).join(""); return; }
+    var a=terms(m); if(!a.length) return; n+=a.length; J.push([m[0],m[1]]); h+='<section class="gwsA gwsK" data-s="'+m[0]+'">'+area(m,a)+'</section>';
+  });
+  bar.innerHTML=k.length?'<div class="gwsS"><div class="gwsJ" role="group" aria-label="Zum Bereich springen">'+J.map(function(j){ return '<button type="button" data-l="'+j[0]+'">'+esc(j[1])+'</button>'; }).join("")+'</div><div class="gwsL" role="group" aria-label="Zum Buchstaben springen">'+k.map(function(c){ return '<button type="button" data-l="'+c+'" aria-label="Begriffe mit '+c+'">'+c+'</button>'; }).join("")+'</div></div>':"";
   out.setAttribute("aria-live","off");
-  out.innerHTML='<p class="gwsH">Wähle ein Thema oder gib einen Begriff ein, auf Englisch oder Deutsch.</p>'+(k.length?k.map(function(c){ return '<section class="gwsA" data-s="'+c+'"><h3 tabindex="-1">'+c+'</h3>'+chips(g[c])+'</section>'; }).join("")+'<section><h3>Weitere Beispiele</h3>':st.a===1?'<p class="gwsH">Themen werden geladen …</p><section>':'<section>')+chips(TIPS)+'</section>';
+  out.innerHTML=k.length?'<p class="gwsH">Wähle einen Begriff oder gib selbst einen ein, auf Englisch oder Deutsch. Hier stehen <b>'+n.toLocaleString("de-DE")+'</b> Suchbegriffe aus dem ganzen Gateway: nach Bereichen und von A bis Z.</p>'+h:'<p class="gwsH">Gib einen Begriff ein, auf Englisch oder Deutsch.</p>'+(st.a===1?'<p class="gwsH">Suchbegriffe werden geladen …</p>':'')+'<section>'+chips(TIPS)+'</section>';
   out.scrollTop=azTop;
 }
 function run(){
@@ -96,7 +107,7 @@ function build(){
     var b=e.target.closest("button"), a=e.target.closest("a.gwsR");
     if(b){ if(b.dataset.t){ azTop=out.scrollTop; only=""; more={}; inp.value=b.dataset.t; run(); out.scrollTop=0; if(TOUCH) out.focus(); else inp.focus(); }
       else if("az" in b.dataset){ clearTimeout(tm); inp.value=""; only=""; more={}; run(); if(TOUCH) out.focus(); else inp.focus(); }
-      else if(b.dataset.l){ var S=out.querySelector('[data-s="'+b.dataset.l+'"]'); out.scrollTop+=S.getBoundingClientRect().top-out.getBoundingClientRect().top; S.firstChild.focus({preventScroll:true}); } else if(b.dataset.g!=null){ only=b.dataset.g; more={}; run(); out.scrollTop=0; var p=bar.querySelector('[data-g="'+only+'"]'); if(p) p.focus(); } else if(b.dataset.m){ var g=b.dataset.m, k=out.querySelectorAll(".gwsR").length; more[g]=(more[g]||(only?30:GR.filter(function(x){ return x[0]===g; })[0][2]))+30; run(); } else if("again" in b.dataset){ load(); run(); } return; }
+      else if(b.dataset.l){ var S=out.querySelector('[data-s="'+b.dataset.l+'"]'); out.scrollTop+=S.getBoundingClientRect().top-out.getBoundingClientRect().top; S.firstChild.focus({preventScroll:true}); } else if(b.dataset.all){ var M=MENU.filter(function(m){ return m[0]===b.dataset.all; })[0], Q=b.closest("section"); if(M&&Q){ full[M[0]]=1; Q.innerHTML=area(M,terms(M)); Q.firstChild.focus({preventScroll:true}); } } else if(b.dataset.g!=null){ only=b.dataset.g; more={}; run(); out.scrollTop=0; var p=bar.querySelector('[data-g="'+only+'"]'); if(p) p.focus(); } else if(b.dataset.m){ var g=b.dataset.m, k=out.querySelectorAll(".gwsR").length; more[g]=(more[g]||(only?30:GR.filter(function(x){ return x[0]===g; })[0][2]))+30; run(); } else if("again" in b.dataset){ load(); run(); } return; }
     if(!a||a.target==="_blank") return;
     try{ if(a.dataset.b) sessionStorage.setItem(KEY,JSON.stringify({b:a.dataset.b,f:a.dataset.f,x:Date.now()})); else sessionStorage.removeItem(KEY); }catch(x){}
     if(e.ctrlKey||e.metaKey||e.shiftKey) return;
@@ -122,6 +133,7 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".gwsT{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-bottom:1px solid #243443;flex:none}.gwsT svg{width:24px;height:24px;flex:none;color:var(--a)}.gwsD input{flex:1;min-width:0;height:48px;margin:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 20px/1.2 Outfit,system-ui,sans-serif;box-shadow:none;-webkit-appearance:none;appearance:none}.gwsD input::placeholder{color:#8298a8}.gwsD input::-webkit-search-cancel-button{display:none}"+
 ".gwsD button{margin:0;font-family:inherit;letter-spacing:normal;text-transform:none;cursor:pointer;box-shadow:none}.gwsX{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#b9c9d4;font-size:30px;line-height:1}.gwsX:hover{background:#17232F;color:#fff}"+
 ".gwsG{display:flex;gap:8px;flex:none;overflow-x:auto;padding:10px 18px;scrollbar-width:thin}.gwsG:empty{display:none}.gwsG button,.gwsC button,.gwsB,.gwsM{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #33485a;border-radius:999px;background:#111923;color:#E8F0F5;font-size:15px;font-weight:500;white-space:nowrap;text-decoration:none}.gwsD :is(.gwsG button,.gwsC button,.gwsB,.gwsM):hover{border-color:var(--a)}.gwsG small{font-size:13px;color:#93A8B8}.gwsG [aria-pressed=true]{background:var(--a);border-color:var(--a);color:#031E24;font-weight:600}.gwsG [aria-pressed=true] small{color:inherit}"+
+".gwsS{flex:1 1 100%;min-width:0;display:grid;gap:8px}.gwsJ{display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}.gwsD .gwsJ button{min-height:36px;padding:0 12px;border-color:var(--a)}.gwsK{margin-top:22px!important;padding-top:14px;border-top:1px solid #243443}.gwsD .gwsK>h3{font-size:19px;color:#fff}.gwsD h3 small{font-size:13px;font-weight:500;color:#93A8B8}.gwsD .gwsA .gwsC button{max-width:100%;padding:7px 14px;white-space:normal;text-align:left;line-height:1.25}@media(max-width:720px){.gwsL{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}.gwsD .gwsL button{flex:none}}"+
 ".gwsL{display:flex;flex-wrap:wrap;gap:4px;width:100%}.gwsD .gwsL button{justify-content:center;min-width:36px;min-height:36px;padding:0 6px;border-radius:9px}.gwsA .gwsC{margin-top:4px}.gwsD .gwsO:focus,.gwsD h3:focus{outline:0}"+
 ".gwsO{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 18px 22px}.gwsO section{margin:14px 0 0}.gwsD h3{margin:0 0 4px;padding:0;border:0;background:none;font:600 16px/1.4 Outfit,system-ui,sans-serif;color:var(--a);letter-spacing:normal;text-transform:none}.gwsO ul{margin:0;padding:0;list-style:none}.gwsO li{display:flex;align-items:center;gap:8px;margin:0;border-top:1px solid #1b2936}"+
 ".gwsR{flex:1;min-width:0;display:block;margin:0 -10px;padding:9px 10px;border-radius:10px;color:#E8F0F5;text-decoration:none}.gwsR:hover,.gwsR:focus{background:#17232F}.gwsR b{display:block;font-weight:600;font-size:17px;overflow-wrap:anywhere}.gwsR b i{font-style:normal;color:#93A8B8;font-weight:400}.gwsR span{display:block;font-size:15px;color:#a5b7c4;overflow-wrap:anywhere}.gwsD mark{background:none;color:var(--a)}.gwsQ{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:var(--a)}.gwsQ:hover{background:#17232F}.gwsQ svg{width:24px;height:24px}"+
