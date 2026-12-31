@@ -6,7 +6,7 @@
        v  Wörter zuordnen   .bv  > dl.voc                5 Punkte je Paar
        g  Lückentext        .bk  > ol.bks (Wort in <b>)  10 Punkte je Satz
        s  Satzbau           .bk  > ol.bks (ohne data-nb) 10 Punkte je Satz
-       q  Quiz              .bq  > ol.qs                 10 Punkte je Frage
+       q  Quiz              .bq  > ol.qs                 10 Punkte je Frage (mit Knopf „Sofa-Modus“: sofaRow)
      Einmal-Regel (31.12.2026, geloest.js): Jede Aufgabe gibt nur einmal Punkte (erste richtige Antwort beim ersten Versuch) und wird danach nicht mehr gezeigt.
      Der Stand je Station ist die Zahl der gelösten Aufgaben. Ist alles gelöst, gibt es „Ohne Punkte wiederholen“.
    - Lernpfad: Leiste über dem Text mit Punktestand und Sprung zu jeder Station.
@@ -98,8 +98,32 @@ function quiz(box,E){
   });
   Q.forEach(function(q){ var p=q.li.querySelector("p"), o=q.ops[q.a]; q.key=E.key("q",p?p.textContent:"",o?o.textContent:""); });
   if(!Q.length||Q.some(function(q){ return q.a<0||q.a>=q.ops.length||!q.det; })) return;   /* unbekannter Aufbau: alte Ansicht mit "Lösung zeigen" lassen */
+  var list=Q.map(function(q){ var p=q.li.querySelector("p"); return {q:p?p.innerHTML:"",o:q.ops.map(function(o){ var c=o.cloneNode(true), f=c.firstElementChild; if(f&&f.tagName==="B") c.removeChild(f); return c.innerHTML.trim(); }),a:q.a,e:q.ex?q.ex.innerHTML:"",h:1}; });
   Q.forEach(function(q){ q.det.hidden=true; q.btn=q.ops.map(function(o){ var b=btn("bq-o",o.innerHTML); o.textContent=""; o.appendChild(b); return b; }); });
   choice(box,Q,E.track("q",Q.length,box));
+  sofaRow(box,ol,list);
+}
+/* Sofa-Modus (31.12.2026): die Quizfragen des Beitrags laufen von selbst, 20 Sekunden Frage, 20 Sekunden Auflösung. Punkte gibt es nur für die Zeit (10 je 5 Minuten, rangliste.js).
+   Dafür wird das Spiel der Quiz-Seite erst beim Klick geladen (quiz/quiz.css, quiz/quiz.js: GWQuizGen.sofa). Ein Beitrag hat kein nächstes Set: nach der letzten Frage beginnt es neu gemischt. */
+var sofaWait=null;
+function sofaNeed(){
+  if(window.GWQuizGen&&window.GWQuizGen.sofa) return Promise.resolve(); if(sofaWait) return sofaWait;
+  if(!D.querySelector('link[href*="quiz/quiz.css"]')){ var l=D.createElement("link"); l.rel="stylesheet"; l.href="quiz/quiz.css"; D.head.appendChild(l); }
+  return sofaWait=new Promise(function(ok,no){ var x=D.createElement("script"); x.src="quiz/quiz.js"; x.onload=function(){ ok(); }; x.onerror=function(){ sofaWait=null; if(x.parentNode) x.parentNode.removeChild(x); no(); }; D.body.appendChild(x); });
+}
+function sofaRow(box,ol,list){
+  var row=el("div","mat bq-sofa"), b=btn("btn",'<span aria-hidden="true">🛋</span> Sofa-Modus'), note=el("span","bq-sofan"), host=el("div","bq-sofah"), h=D.querySelector("h1");
+  b.title="Die Fragen laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte"; note.setAttribute("role","status");
+  row.appendChild(b); row.appendChild(note); ol.parentNode.insertBefore(row,ol); ol.parentNode.insertBefore(host,ol);
+  b.addEventListener("click",function(){
+    note.textContent="Der Sofa-Modus wird geladen …";
+    sofaNeed().then(function(){
+      var G=window.GWQuizGen, end=box.querySelector(".bq-end"), was=end?end.hidden:true; note.textContent="";
+      ol.hidden=true; row.hidden=true; if(end) end.hidden=true;
+      G.sofa(host,{title:h?h.textContent:D.title,kick:"Blog · Quiz · "+list.length+" Fragen",en:!!h&&h.lang==="en",qs:G.make(list)},function(){ host.innerHTML=""; ol.hidden=false; row.hidden=false; if(end) end.hidden=was; });
+      host.scrollIntoView({block:"nearest"});
+    },function(){ note.textContent="Der Sofa-Modus konnte nicht geladen werden. Prüfe die Verbindung und versuch es noch einmal."; });
+  });
 }
 
 /* ---------- Wichtige Sätze: Lückentext und Satzbau ---------- */

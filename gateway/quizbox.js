@@ -41,7 +41,7 @@ function run(O){
   var Q=window.GWQuizGen, d=window.GWDone, out=dlg.firstChild, n=O.n||10;
   var all=Q.make(O.list); all.forEach(function(q,i){ if(O.list[i].k&&d) q.id=d.id(O.list[i].k,""); });
   var left=all.filter(function(q){ return !d||!q.id||!d.has(q.id); }), qs=mix(left.length?left:all).slice(0,n);
-  var S={title:O.title,kick:O.kick||"Quiz",en:!!O.en,qs:qs,id:O.id,pk:O.pk,fix:true,all:all.length,left:left.length,solved:!left.length,more:O.more||[],
+  var S={title:O.title,kick:O.kick||"Quiz",en:!!O.en,qs:qs,id:O.id,pk:O.pk,fix:true,all:all.length,left:left.length,solved:!left.length,more:O.more||[],sofaList:function(){ return all; },sofaKick:(O.kick||"Quiz")+" · alle "+all.length+" Fragen",   /* Sofa-Modus (Knopf im Spiel): alle Fragen dieses Werkzeugs; Punkte nur für die Zeit */
     emb:{close:function(){ dlg.close(); },next:left.length>qs.length?["Nächste Fragen",function(){ run(O); try{ D.getElementById("qgTitle").focus({preventScroll:true}); }catch(e){} }]:null,done:function(){ if(O.done) try{ O.done(); }catch(e){} }}};
   Q.play(out,S); dlg.scrollTop=0;
 }

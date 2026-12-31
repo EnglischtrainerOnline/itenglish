@@ -277,20 +277,34 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 @media(max-width:900px){#bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#desk>.wrap{grid-template-columns:minmax(0,1fr)}#chap{display:none}}
 @media(max-width:560px){#stack{height:clamp(400px,62vh,520px)}#info{gap:6px 8px}#info button{padding:2px 8px}#rnd svg{display:none}.bk .ln{gap:6px;padding:8px 12px}.bk .ln a{padding:4px 10px;font-size:14px}#card .bk .ln button{padding:4px 12px;font-size:14px}#keys{display:none}#rate{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#rate .nv{min-height:44px;grid-row:2}#rate .nv.p{grid-column:1}#rate .nv.n{grid-column:3}#rate [data-r]{font-size:15px;min-height:58px;padding:4px;grid-template-columns:auto;justify-items:center}#rate svg{width:20px;height:20px}#bar{gap:10px}#lz .seg button{padding:6px 4px;flex:1;font-size:15px}#top p{font-size:15px}#top p span{display:none}#stack{height:clamp(300px,46vh,420px)}#top{padding-top:14px;padding-bottom:8px}#desk>.wrap{padding-top:12px}}
 #desk:fullscreen{overflow:auto;display:grid;align-content:center}
+/* Sofa-Modus: statt der drei Einschätzungen läuft die Zeit */
+#sofa[aria-pressed=true]{background:var(--cy)!important;border-color:var(--cy)!important;color:#03202a}
+#sfBox,#keysS{display:none}#keysS{margin:0;font-size:14px;color:var(--soft)}#keysS kbd{border:1px solid var(--line);border-radius:5px;padding:1px 7px;font-size:13px;color:var(--ink)}
+#desk.sofa #rate [data-r],#desk.sofa #keys{display:none}#desk.sofa #keysS{display:block}
+#desk.sofa #sfBox{display:grid;gap:8px;grid-column:2/5;align-content:center;padding:8px 14px;border:2px solid var(--cy);border-radius:12px;background:color-mix(in srgb,var(--cy) 12%,var(--deep))}
+#sfMsg{margin:0;font-size:16px;line-height:1.3;color:var(--soft)}#sfMsg b{color:var(--ink)}
+.sfr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.sfb{flex:1 1 120px;min-width:80px;height:8px;border-radius:99px;background:var(--deep);border:1px solid var(--line);overflow:hidden}
+.sfb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cy),var(--ok))}#desk.paused .sfb i{background:var(--mid)}
+.sfs{font-size:15px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}.sfs b{color:var(--ink)}
+#rate #sfBox button{min-height:44px;font-size:15px;border-radius:10px;padding:4px 14px}
+@media(max-width:560px){#desk.sofa #sfBox{grid-column:1/-1;grid-row:1}#sfMsg{font-size:15px}}
 </style>
 <section id="desk" aria-label="Kartenstapel"><div class="wrap">
 <ul id="chap" aria-label="Kapitel"></ul>
 <div id="play">
-<div id="info"><span id="pos" role="status">Karten werden geladen …</span><button type="button" id="rnd" title="20 zufällige Karten aus allen Bereichen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Zufallsmix</button><button type="button" id="mix" aria-pressed="false" title="Karten dieses Stapels mischen">Mischen</button><button type="button" id="full">Vollbild</button></div>
+<div id="info"><span id="pos" role="status">Karten werden geladen …</span><button type="button" id="rnd" title="20 zufällige Karten aus allen Bereichen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Zufallsmix</button><button type="button" id="mix" aria-pressed="false" title="Karten dieses Stapels mischen">Mischen</button><button type="button" id="sofa" aria-pressed="false" title="Die Karten laufen von selbst: 20 Sekunden Vorderseite, 20 Sekunden Rückseite, ohne Einschätzung. Für je 5 Minuten gibt es 10 Punkte"><span aria-hidden="true">🛋</span> Sofa-Modus</button><button type="button" id="full">Vollbild</button></div>
 <div id="stack"><div id="card"></div></div>
 <div id="rate">
 <button type="button" class="nv p" id="prev" aria-label="Vorherige Karte">←</button>
 <button type="button" data-r="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Noch nicht</span></button>
 <button type="button" data-r="2" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3-6 6-6 9-2s6 4 9-2"/></svg><span>Teilweise</span></button>
 <button type="button" data-r="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span id="okT">Kann ich</span></button>
+<div id="sfBox"><p id="sfMsg" role="status"></p><div class="sfr"><span class="sfb" aria-hidden="true"><i id="sfBar"></i></span><span class="sfs"><b id="sfSec">20</b> s</span><button type="button" id="sfP" aria-pressed="false">Pause</button><button type="button" id="sfX" class="go">Sofa-Modus beenden</button></div></div>
 <button type="button" class="nv n" id="next" aria-label="Nächste Karte, ohne Einschätzung">→</button>
 </div>
 <p id="keys"><kbd>Leertaste</kbd> umdrehen &nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> einschätzen &nbsp; <kbd>←</kbd> <kbd>→</kbd> blättern</p>
+<p id="keysS">Sofa-Modus: Du musst nichts anklicken, deine Einschätzungen bleiben, wie sie sind. Für je 5 Minuten gibt es 10 Punkte. &nbsp; <kbd>Leertaste</kbd> anhalten &nbsp; <kbd>←</kbd> <kbd>→</kbd> blättern &nbsp; <kbd>Esc</kbd> beenden</p>
 </div></div></section>
 <style>
 #mine{padding-top:34px;padding-bottom:30px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px}

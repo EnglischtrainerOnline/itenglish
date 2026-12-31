@@ -1,5 +1,7 @@
 /* Lernziele: Kartenstapel zur Selbsteinschätzung. Karten: lernziele.json.
    Einschätzung je Karte: 0 offen, 1 noch nicht, 2 teilweise, 3 sicher. Speicher: lzR1 {Stapel:"0123…"}, lzS1 Einstellungen, due-lz Wiederholungstermine (../merke.js). Code zum Mitnehmen: ../gateway/progress.js.
+   Sofa-Modus (31.12.2026, Knopf #sofa): Die Karten laufen von selbst, SQ Sekunden Vorderseite, SA Sekunden Rückseite, ohne Einschätzung; an den Karten wird nichts gespeichert. Punkte gibt es nur für die Zeit (10 je 5 Minuten: window.GWSofaBeat in ../rangliste.js).
+   Nichts im Kreis: nach der letzten Karte kommt das nächste Kapitel, danach der nächste Bereich (sfNext); der Zufallsmix zieht neue Karten. Auswahl, Pfeile und Mischen gehen weiter.
    Direkte Links: #lf4 (Bereich), #lf4-3 (Kapitel 3), #lf4-k (Kernthemen), #lf4-3~1 (zweite Karte in Kapitel 3), #zufall (Zufallsmix). */
 (function(){
 "use strict";
@@ -111,11 +113,12 @@ function back(d,i){
 function show(){
   var c=$("card"),q=Q[at];flip=false;c.className="";
   $("stack").classList.toggle("last",at>=Q.length-1);
-  if(!q){finish();side();return;}
+  if(!q){finish();side();if(SF.on)setTimeout(sfEnd,0);return;}
   var d=DK[q[0]],i=q[1],g=GR[d.g],s=say(d,i),r=rate(q[0],i),n=note(d,i),L=s[1].length;
   c.innerHTML='<div class="face fr" data-a="flip"><div class="where"><b>'+esc(g.c||g.t)+"</b><span>"+esc(d.t)+(n?" · "+esc(n):"")+"</span>"+(r?'<em class="r'+r+'">'+["","Noch nicht","Teilweise",d.k==="w"?"Weiß ich":"Kann ich"][r]+"</em>":"")+'</div><p class="say'+(L>95?" long":"")+'" lang="'+(d.l||"en")+'">'+(s[0]?"<small>"+esc(s[0])+"</small>":"")+cd(s[1])+'</p><div class="ft"><span></span>'+("speechSynthesis" in window?'<button type="button" data-a="say">Vorlesen</button>':"")+'<button type="button" data-a="flip">Umdrehen</button></div></div><div class="face bk">'+back(d,i)+"</div>";
   $("okT").textContent=d.k==="w"?"Weiß ich":"Kann ich";
   side();
+  if(SF.on)sfCard();
 }
 function side(){
   var q=Q[at],r=q?rate(q[0],q[1]):0;
@@ -132,7 +135,7 @@ function finish(){
 }
 function move(n){if(busy)return;at=Math.max(0,Math.min(Q.length,at+n));show();}
 function mark(r){
-  var q=Q[at];if(!q||busy)return;var old=rate(q[0],q[1]);
+  var q=Q[at];if(!q||busy||SF.on)return;var old=rate(q[0],q[1]);
   if(old===r&&S.g!=="heute"){setRate(q[0],q[1],0);plan(q,0);show();mine();return;}
   setRate(q[0],q[1],r);plan(q,r);mine();
   var c=$("card");busy=1;var x=[0,-60,0,60][r];c.style.transform="translate("+x+"%,"+(r===2?70:46)+"%) rotate("+x/6+"deg)"+(flip?" rotateY(180deg)":"");c.classList.add("out");
@@ -140,6 +143,48 @@ function mark(r){
 }
 function turn(){if(!Q[at])return;flip=!flip;$("card").classList.toggle("b",flip);}
 function speak(){var q=Q[at];if(!q)return;var d=DK[q[0]],s=say(d,q[1]),u=new SpeechSynthesisUtterance((s[0]+" "+s[1]).trim());u.lang=d.l==="de"?"de-DE":"en-US";u.rate=.92;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+
+/* ---- Sofa-Modus: Karten laufen von selbst (Zeiten wie in ../gateway/sofa.js) ---- */
+var SQ=20,SA=20,SF={on:false,paused:false,phase:"q",t:0,left:0,iv:0,hop:0};
+function sfTot(){return (SF.phase==="q"?SQ:SA)*1000;}
+function sfClock(){var tot=sfTot(),left=SF.paused?SF.left:Math.max(0,tot-(Date.now()-SF.t));$("sfBar").style.width=left/tot*100+"%";$("sfSec").textContent=Math.ceil(left/1000);return left;}
+function sfText(){var q=Q[at],w=q&&DK[q[0]].k==="w";$("sfMsg").innerHTML=SF.phase==="q"?(w?"Weißt du genug darüber?":"Kannst du das schon?")+" In <b>"+SQ+" Sekunden</b> dreht sich die Karte um.":"Die Rückseite: Begriffe, Beispiele und Lernmaterial. Danach kommt die nächste Karte.";}
+function sfCard(){SF.hop=0;SF.phase="q";SF.t=Date.now();if(SF.paused)SF.left=SQ*1000;sfText();sfClock();}
+function sfTick(){
+  if(!SF.on||SF.paused||busy||!Q[at])return;
+  if(window.GWSofaBeat)window.GWSofaBeat();   /* Punkte für die Zeit: rangliste.js */
+  if(sfClock()>0)return;
+  if(SF.phase==="q"){SF.phase="a";SF.t=Date.now();if(!flip)turn();sfText();sfClock();}
+  else{at++;show();}
+}
+/* Stapel zu Ende: nächstes Kapitel, dann nächster Bereich; nach dem letzten Bereich wieder der erste. Schnellcheck, Heute und Lücken haben kein nächstes Set und beginnen von vorn. */
+function sfEnd(){
+  if(!SF.on||Q[at])return;
+  var ds=decks(),k=ds.findIndex(function(d){return d.id===S.d;}),G=DATA.groups,gi=G.findIndex(function(g){return g.id===S.g;});
+  if(++SF.hop>G.length+3){sfOff();return;}   /* mit dieser Einstellung (Kartenart, Zeigen) gibt es nirgends Karten */
+  if(S.g==="zufall"){cur=null;go("zufall");}
+  else if(gi<0){if(!Q.length){sfOff();return;}at=0;show();return;}
+  else if(S.d&&k>=0&&ds[k+1])go(S.g,ds[k+1].id);
+  else go(G[(gi+1)%G.length].id);
+  if(SF.on&&at&&Q[at]){at=0;show();}   /* im Sofa-Modus beginnt jeder neue Stapel bei der ersten Karte, nicht bei der ersten offenen */
+}
+function sfPause(){
+  if(!SF.on)return;
+  if(SF.paused){SF.paused=false;SF.t=Date.now()-(sfTot()-SF.left);}else{SF.paused=true;SF.left=Math.max(0,sfTot()-(Date.now()-SF.t));}
+  $("sfP").textContent=SF.paused?"Weiter":"Pause";$("sfP").setAttribute("aria-pressed",String(SF.paused));$("desk").classList.toggle("paused",SF.paused);
+}
+function sfOn(){
+  if(SF.on)return;SF.on=true;SF.paused=false;SF.hop=0;
+  $("desk").classList.add("sofa");$("desk").classList.remove("paused");$("sofa").setAttribute("aria-pressed","true");$("sofa").lastChild.textContent=" Sofa-Modus beenden";$("sfP").textContent="Pause";$("sfP").setAttribute("aria-pressed","false");
+  if(!Q[at])at=0;
+  SF.iv=SF.iv||setInterval(sfTick,250);
+  show();   /* leerer Stapel: sfEnd sucht den nächsten */
+}
+function sfOff(){
+  if(!SF.on)return;SF.on=false;SF.paused=false;clearInterval(SF.iv);SF.iv=0;
+  $("desk").classList.remove("sofa","paused");$("sofa").setAttribute("aria-pressed","false");$("sofa").lastChild.textContent=" Sofa-Modus";
+  show();
+}
 
 /* ---- Mein Stand und Lücken ---- */
 function mine(){
@@ -173,12 +218,13 @@ function start(D,hot){
   $("chap").onclick=function(e){var b=e.target.closest("button");if(b)go(S.g,b.dataset.d);};
   $("rnd").onclick=function(){go("zufall");};
   $("mix").onclick=function(){S.mix=S.mix?0:1;build(S.mix?null:Q[at]);};
+  $("sofa").onclick=function(){if(SF.on)sfOff();else sfOn();};$("sfP").onclick=sfPause;$("sfX").onclick=sfOff;
   $("full").onclick=function(){var x=$("desk");try{var p=document.fullscreenElement?document.exitFullscreen():x.requestFullscreen();if(p&&p.catch)p.catch(function(){});}catch(e){}};
   document.addEventListener("fullscreenchange",function(){$("full").textContent=document.fullscreenElement?"Vollbild beenden":"Vollbild";});
   if(!document.fullscreenEnabled)$("full").hidden=true;
   $("prev").onclick=function(){move(-1);};$("next").onclick=function(){move(1);};
   $("rate").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b){if(e.detail)b.blur();mark(+b.dataset.r);}});
-  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(l.className==="qz"&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,ds=decks();
+  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(SF.on&&!SF.paused)sfPause();if(l.className==="qz"&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,ds=decks();
     if(a==="flip")turn();else if(a==="say")speak();
     else if(a==="nd")go(S.g,ds[ds.findIndex(function(d){return d.id===S.d;})+1].id);
     else if(a==="ng")go(DATA.groups[DATA.groups.findIndex(function(g){return g.id===S.g;})+1].id);
@@ -187,13 +233,15 @@ function start(D,hot){
     else if(a==="rnd")go("zufall");
     else if(a==="allc"){S.f=$("selF").value="";S.k="";if(S.g==="luecken"||S.g==="heute")go("lf1");else if(S.g==="zufall")go("zufall");else{fillD();build();}}};
   document.addEventListener("keydown",function(e){if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest("input,textarea,select,nav"))return;var k=e.key;
+    if(SF.on&&k==="Escape"){if(!document.fullscreenElement)sfOff();return;}
+    if(SF.on&&k===" "&&!e.target.closest("button,a,summary")){e.preventDefault();sfPause();return;}
     if((k===" "||k==="Enter")&&!e.target.closest("button,a,summary")){e.preventDefault();turn();}
     else if(k==="1"||k==="2"||k==="3")mark(+k);else if(k==="ArrowRight")move(1);else if(k==="ArrowLeft")move(-1);});
   $("stand").onclick=function(e){var b=e.target.closest("[data-g]");if(b){go(b.dataset.g);up();}};
   $("gaps").onclick=function(e){var b=e.target.closest("[data-q]");if(!b)return;var q=b.dataset.q.split("|");S.f=$("selF").value="";go(DK[q[0]].g,q[0],[q[0],+q[1]]);up();};
   $("gapGo").onclick=function(){S.f=$("selF").value="";S.k="";go("luecken");up();};
   $("gapCp").onclick=function(){copy("Meine Lücken (Lernziele, IT English Learning Gateway)\n"+gapList().map(function(e){return "\n"+(e.g.c||e.g.t)+" · "+e.d.t+"\n"+e.q.map(function(q){return (rate(q[0],q[1])===1?"[noch nicht] ":"[teilweise] ")+line(e.d,q[1]);}).join("\n");}).join("\n"),this);};
-  $("reload").onclick=function(e){e.preventDefault();try{localStorage.removeItem("lzS1");history.replaceState(null,"",location.pathname+location.search);}catch(x){}S={g:"lf1",d:"",k:"",f:"",mix:0};cur=null;$("selF").value="";fillD();build();hash();};
+  $("reload").onclick=function(e){e.preventDefault();sfOff();try{localStorage.removeItem("lzS1");history.replaceState(null,"",location.pathname+location.search);}catch(x){}S={g:"lf1",d:"",k:"",f:"",mix:0};cur=null;$("selF").value="";fillD();build();hash();};
   addEventListener("hashchange",fromHash);
   try{self.claude&&claude.hot&&claude.hot.snapshot(function(){return {R:R,S:S,q:Q[at]};});}catch(e){}
 }

@@ -1,6 +1,7 @@
 /* Fragen zu einer Lernziel-Karte. Adresse: lernziele/fragen/#lf1.1~0 = Stapel lf1.1, Karte 0.
    Seit 31.12.2026 als Quizspiel mit Punkten statt „Lösung zeigen“: das Spiel der Quiz-Seite (quiz/quiz.js, GWQuizGen.play), in Runden zu je N Fragen.
    Punkte: wie im Quiz (10 je richtige Antwort plus Serienbonus), gespeichert in qgProg1. Jede Frage gibt nur einmal Punkte und kommt danach nicht wieder (geloest.js); die Rundenknöpfe zeigen, wie viele Fragen gelöst sind.
+   Sofa-Modus (31.12.2026, Knopf im Spiel): alle Fragen der Karte laufen von selbst, danach geht die Seite zur nächsten Karte (after) und der Sofa-Modus läuft dort weiter (sessionStorage frSofa).
    Themenkarten (Stapel .k .e .h): alle Fragen des Themas aus gateway/q-*.json. Andere Karten: lernziele/fragen/<bereich>.json, Grammatik: je Stapel, z. B. gr.t.json (gebaut von tools/build_fragen.py). */
 (function(){
 "use strict";
@@ -11,6 +12,12 @@ function nl(x){return (window.GWCQ||String)(cd(x)).replace(/\n/g,"<br>");}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
 function item(q){return {q:nl(q[0]),o:q[1].map(cd),a:q[2],e:q[3]?cd(q[3]):"",h:1};}
 function conv(x){return [x.q,x.o,x.a,x.e];}
+/* Sofa-Modus: Karte nach dieser (nächste Karte im Stapel, dann der nächste Stapel, dann der nächste Bereich; nach der letzten wieder die erste) */
+function after(D,g,d,i){
+  if(i+1<d.cards.length)return d.id+"~"+(i+1);
+  var ds=[];D.groups.forEach(function(x){x.d.forEach(function(y){if(y.cards&&y.cards.length)ds.push(y.id);});});
+  var k=ds.indexOf(d.id);return k<0||ds.length<2?(d.cards.length>1?d.id+"~0":""):ds[(k+1)%ds.length]+"~0";
+}
 function fail(t){B.innerHTML="<p>"+t+'</p><p><a class="btn key" href="lernziele/">Zu den Lernzielen</a></p>';}
 function show(){
   var m=/^#([a-z0-9-]+)\.([a-z0-9]+)~(\d+)$/.exec(location.hash),me=++run;
@@ -37,11 +44,14 @@ function show(){
       function chips(){if(!rd)return;var h="";for(var r=0;r<R;r++){var to=Math.min(qs.length,r*N+N),dn=Q.solvedN(list.slice(r*N,to));h+='<button type="button" class="btn" data-r="'+r+'" aria-pressed="'+(r===cur)+'">Fragen '+(r*N+1)+"–"+to+(dn?' <small>✓ '+(dn===to-r*N?"gelöst":dn+" von "+(to-r*N))+"</small>":"")+"</button>";}rd.innerHTML=h;}
       function set(r){var from=r*N,part=list.slice(from,from+N),left=qs.length-from-part.length;
         return {title:plain,kick:(g.c||g.t)+" · "+d.t+(R>1?" · Fragen "+(from+1)+"–"+(from+part.length)+" von "+qs.length:""),en:!/^Ich /.test(t),qs:Q.make(part),all:part.length,left:part.length-Q.solvedN(part),id:key+r,fix:true,more:[],
+          sofaList:function(){return Q.make(list);},sofaKick:(g.c||g.t)+" · "+d.t+" · alle "+qs.length+" Fragen",sofaNext:function(){var n=after(D,g,d,i);if(!n)return null;try{sessionStorage.setItem("frSofa","1");}catch(e){return null;}location.hash="#"+n;return false;},
           emb:{close:function(){location.href=back;},again:function(){return set(r);},done:chips,next:left>0?["Nächste "+Math.min(N,left)+" Fragen",function(){go(r+1,1);}]:null,back:["Zur Karte und einschätzen",back]}};}
       function go(r,f){cur=r;chips();Q.play(box,set(r));if(f){box.scrollIntoView({block:"start"});try{document.getElementById("qgTitle").focus({preventScroll:true});}catch(e){}}}
       if(rd)rd.onclick=function(e){var b=e.target.closest("[data-r]");if(b)go(+b.getAttribute("data-r"),1);};
       var r0=0;for(var rr=0;rr<R;rr++){if(Q.solvedN(list.slice(rr*N,rr*N+N))<list.slice(rr*N,rr*N+N).length){r0=rr;break;}}   /* mit der ersten Runde beginnen, in der noch Fragen offen sind */
+      var auto=0;try{auto=sessionStorage.getItem("frSofa")==="1";sessionStorage.removeItem("frSofa");}catch(e){}
       go(r0);
+      if(auto&&Q.sofa){Q.sofa(box,set(r0));setTimeout(function(){box.scrollIntoView({block:"start"});},0);}   /* Sofa-Modus lief auf der Karte davor: hier gleich weiter */
       document.title=(S?t:one).replace(/`/g,"")+" | Fragen zum Lernziel";
     });
   }).catch(function(e){if(me===run)fail(e?"Die Fragen konnten nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.":"Zu dieser Karte gibt es noch keine Fragen.");});
