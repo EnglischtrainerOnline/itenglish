@@ -1,7 +1,8 @@
 /* Lesson task timer: a bar docked to the bottom of the window. Same file in every Gateway artifact.
-   Hidden until the mouse reaches the bottom edge of the window or the clock tab (bottom centre, rising from the bottom edge like the
-   menu tabs hang from the top edge; next to it the trophy tab of rangliste.js); it goes away again when the
-   mouse leaves it. The tick box "Fixieren" locks it so that it always shows. On touch screens a tap on the clock tab opens it, a tap elsewhere closes it.
+   Hidden until the clock tab is clicked or tapped (bottom centre, rising from the bottom edge like the
+   menu tabs hang from the top edge; next to it the trophy tab of rangliste.js). Moving the mouse over the tab or the bottom edge
+   does NOT open it. Once open it goes away again when the mouse leaves it, or with a click or tap elsewhere.
+   The tick box "Fixieren" locks it so that it always shows.
    Both tabs are 40px high so that they end below the page footers; in the corners they lay over the footer links in narrow windows.
    The time is kept in localStorage (ltRun1) and shared by all windows of the same page address. The lock is kept per window
    (sessionStorage ltPin1); a new window starts with the last choice (localStorage ltPin1).
@@ -39,7 +40,7 @@ var css=document.createElement("style"); css.dataset.nt="1"; css.textContent=
 '.lt-t,.lt-g{text-shadow:0 0 6px #0A0F14,0 0 3px #0A0F14}.lt-msg{display:none;margin-right:0;font-weight:600;font-size:clamp(18px,3vw,34px)}.lt-end .lt-msg{display:block}.lt-end:before{height:100%;background:color-mix(in srgb,var(--la) 55%,#0A0F14);animation:ltF 1.2s ease-in-out 8;opacity:.3;transform:none}@keyframes ltF{50%{opacity:.75}}'+
 '.lt-c{display:flex;flex:1 1 0;min-width:min(100%,640px);flex-wrap:wrap;align-items:center;gap:6px 10px;transition:opacity .3s}.lt-g{display:flex;flex:1 1 auto;align-items:center;gap:4px;font-size:14px;color:#e6eff4}.lt-g>span{flex:none;padding:3px 7px;border-radius:7px;background:#0A0F14a6}'+
 'button.lt-b.lt-b{flex:1 1 44px;min-width:44px;min-height:44px;margin:0;padding:0 8px;border-radius:10px;border:1px solid #2E4456;background:color-mix(in srgb,var(--la) 9%,#121b25);text-shadow:none;color:#fff;font:600 16px/1 var(--ltf);cursor:pointer;touch-action:manipulation}button.lt-b.lt-b:hover{border-color:var(--la)}button.lt-b.lt-b.go{min-width:76px;border-color:var(--la);box-shadow:inset 0 0 0 1px var(--la)}.lt :focus-visible,.lt-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}'+
-'.lt-zone{position:fixed;left:0;right:0;bottom:0;height:14px;z-index:99994;clip-path:polygon(0 0,calc(50% - 58px) 0,calc(50% - 58px) 100%,calc(50% + 58px) 100%,calc(50% + 58px) 0,100% 0,100% 100%,0 100%)}@media(hover:none){.lt-zone{display:none}}.lt-bar.lt-in{box-shadow:0 -8px 28px #0009;animation:ltIn .18s ease-out}@keyframes ltIn{from{transform:translateY(100%)}}'+
+'.lt-bar.lt-in{box-shadow:0 -8px 28px #0009;animation:ltIn .18s ease-out}@keyframes ltIn{from{transform:translateY(100%)}}'+
 '.lt-pin{flex:1 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;border-radius:10px;border:1px solid #2E4456;background:color-mix(in srgb,var(--la) 9%,#121b25);text-shadow:none;color:#fff;font:600 15px/1 var(--ltf);cursor:pointer;white-space:nowrap}.lt-pin:hover,.lt-pin:has(:checked){border-color:var(--la)}.lt-pin input{appearance:auto;flex:none;width:20px;height:20px;margin:0;accent-color:var(--la);cursor:pointer}'+
 '.lt-pin svg{display:none;width:18px;height:18px;flex:none}@media(min-width:1100px) and (max-width:1420px){.lt-pin{padding:0 5px;gap:3px}.lt-pin span{display:none}.lt-pin svg{display:block}}'+
 '.lt-pill{position:fixed;inset:auto auto 14px 14px;z-index:99996;margin:0;padding:4px 14px;border:1.5px solid var(--la);border-radius:12px;background:#0A0F14e6;font-weight:700;font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;pointer-events:none}.lt-pill.lt-end{color:var(--la)}'+
@@ -64,7 +65,6 @@ var bar=el("section","lt-bar",'<input class="lt-t" id="ltTime" type="text" input
  '<div class="lt-g"><button type="button" class="lt-b go" data-a="go"></button>'+btn("reset","↺","Zurücksetzen")+'<label class="lt-pin" title="Angehakt: Die Leiste bleibt immer sichtbar. Ohne Haken erscheint sie nur, wenn die Maus am unteren Rand ist."><input type="checkbox" id="ltPin" aria-label="Leiste fixieren: immer sichtbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Fixieren</span></label></div></div>');
 bar.setAttribute("aria-label","Timer");
 var pill=el("div","lt-pill"); pill.hidden=true;
-var zone=el("div","lt-zone"); zone.setAttribute("aria-hidden","true");
 var PIN=bar.querySelector("#ltPin");
 var T=bar.querySelector(".lt-t"), GO=bar.querySelector(".go"), MSG=bar.querySelector(".lt-msg");
 
@@ -94,7 +94,7 @@ function size(){ var on=!bar.hidden; R.classList.toggle("lt-on",on&&shown); R.st
 function fsEl(){ return document.fullscreenElement||document.webkitFullscreenElement; }
 function layer(){
   var f=fsEl(), small=!!f&&f!==R;
-  var vis=shown||peek; tab.hidden=zone.hidden=vis; bar.hidden=!vis; bar.classList.toggle("lt-in",vis&&!shown); PIN.checked=shown; pill.hidden=!(shown&&small);
+  var vis=shown||peek; tab.hidden=vis; bar.hidden=!vis; bar.classList.toggle("lt-in",vis&&!shown); PIN.checked=shown; pill.hidden=!(shown&&small);
   if(pill.showPopover){ try{ if(pill.matches(":popover-open")) pill.hidePopover(); if(!pill.hidden){ pill.popover="manual"; pill.showPopover(); } else pill.removeAttribute("popover"); }catch(e){} }
   size(); if(window.GWTabGap) window.GWTabGap();
 }
@@ -105,10 +105,7 @@ var over=false, held=false, inT=0, outT=0;
 function open(h){ clearTimeout(inT); clearTimeout(outT); if(h) held=true; if(shown||peek) return; peek=true; draw(); layer(); }
 function busy(){ return over||held||bar.contains(document.activeElement)||!!(window.GWThemes&&GWThemes.opened&&GWThemes.opened()); }
 function leave(){ clearTimeout(outT); if(!peek) return; outT=setTimeout(function(){ if(!peek) return; if(busy()){ leave(); return; } peek=false; layer(); },500); }
-[zone,tab].forEach(function(z){
-  z.addEventListener("pointerenter",function(e){ if(e.pointerType==="touch") return; clearTimeout(inT); inT=setTimeout(function(){ open(); leave(); },120); });
-  z.addEventListener("pointerleave",function(){ clearTimeout(inT); });
-});
+/* The bar opens only by a click on the tab (or Enter/Space on it), never by the mouse passing over the tab or the bottom edge (31 Dec 2026). */
 bar.addEventListener("pointerenter",function(e){ if(e.pointerType!=="touch"){ over=true; held=false; } });
 bar.addEventListener("pointerleave",function(){ over=false; leave(); });
 bar.addEventListener("focusout",function(){ if(!over) setTimeout(function(){ if(!bar.contains(document.activeElement)&&document.hasFocus()&&key){ held=false; leave(); } },0); });
@@ -134,7 +131,7 @@ window.addEventListener("storage",function(e){ if(e.key===KEY&&e.newValue){ load
 ["fullscreenchange","webkitfullscreenchange"].forEach(function(n){ document.addEventListener(n,layer); });
 window.addEventListener("resize",size);
 
-document.body.appendChild(zone); document.body.appendChild(tab); document.body.appendChild(bar); document.body.appendChild(pill);
+document.body.appendChild(tab); document.body.appendChild(bar); document.body.appendChild(pill);
 if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
 window.LessonTimer={ size:size, shown:function(){ return shown; }, show:show, set:set, state:function(){ return {running:!!S.end&&S.end>Date.now(),end:S.end,left:left(),set:S.set}; } };
 draw(); layer(); fire("lt:show"); fire("lt:ready");

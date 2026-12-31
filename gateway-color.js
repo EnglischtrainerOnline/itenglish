@@ -87,7 +87,7 @@ var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=
 'body:has(.lt-tab):not(:has(.rl-tab)) .gwcB,body:has(.rl-tab):not(:has(.lt-tab)) .gwcB{left:calc(50% + 4px)}body:has(.lt-tab):has(.rl-tab) .gwcB{left:calc(50% + 31px)}'+
 'body:has(.gwcB):not(:has(.rl-tab)) .lt-tab.lt-tab{left:calc(50% - 50px)}body:has(.gwcB):has(.rl-tab) .lt-tab.lt-tab{left:calc(50% - 77px)}'+
 'body:has(.gwcB):not(:has(.lt-tab)) .rl-tab.rl-tab,body:has(.gwcB):not(:has(.lt-tab)) .rl-plus.rl-plus{left:calc(50% - 50px)}body:has(.gwcB):has(.lt-tab) .rl-tab.rl-tab,body:has(.gwcB):has(.lt-tab) .rl-plus.rl-plus{left:calc(50% - 23px)}'+
-'body:has(.gwcB) .lt-zone{clip-path:polygon(0 0,calc(50% - 85px) 0,calc(50% - 85px) 100%,calc(50% + 85px) 100%,calc(50% + 85px) 0,100% 0,100% 100%,0 100%)}html:has(.an-full) .gwcB,body.playing .gwcB{display:none}'+
+'html:has(.an-full) .gwcB,body.playing .gwcB{display:none}'+
 '@media(max-width:380px){.gwcG{grid-template-columns:repeat(2,minmax(0,1fr))}}@media print{.gwcP,.gwcB{display:none!important}}';
 document.head.appendChild(st);
 var IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.6 0 2.2-1.1 1.7-2.3-.6-1.5.3-2.7 1.9-2.7H18a3 3 0 0 0 3-3.2C20.7 7.3 16.8 3 12 3z"/><circle cx="7.5" cy="11.5" r=".9"/><circle cx="10.5" cy="7.5" r=".9"/><circle cx="15" cy="8" r=".9"/></svg>';
