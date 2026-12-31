@@ -49,7 +49,7 @@ for f in ["sw.js"]+json.loads("["+re.search(r"NEXT=\[(.*?)\]", rd("suche.js")).g
 if len(main.encode()) > 620000: bad("Page too heavy", f"gateway/index.html has {len(main.encode())//1000} KB (limit 620): move page scripts to a file in lazy.js")
 if (ROOT/"kurse/progress.js").exists(): bad("Shared file copied", "kurse/progress.js: the page loads ../gateway/progress.js")
 
-# 2b Kopfzeile (Website, Lebenslauf, LinkedIn, Farben, Gateways): kopfzeile.js muss zur Startseite passen und von suche.js geladen werden
+# 2b Kopfzeile (Farben, Gateways; Website, Lebenslauf, LinkedIn nur auf der Startseite): kopfzeile.js muss zur Startseite passen und von suche.js geladen werden
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_kopfzeile.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Top row", (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr).strip() else "tools/build_kopfzeile.py --check failed")
 if 'BASE+"kopfzeile.js"' not in rd("suche.js"): bad("Top row", "suche.js no longer loads kopfzeile.js, so only the Startseite has the row below the search bar")

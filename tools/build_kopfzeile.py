@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Baut kopfzeile.js aus der Startseite (index.html).
-Die Zeile unter der Adress- und Suchleiste (Website, Lebenslauf, LinkedIn links; „Farben“ und „Gateways“ rechts) steht NUR in index.html.
+Die Zeile unter der Adress- und Suchleiste („Farben“ und „Gateways“ rechts) steht NUR in index.html.
+Website, Lebenslauf und LinkedIn werden NICHT mitkopiert: Sie stehen nur einmal, auf der Startseite (Wunsch von Kip, 31.12.2026, abends).
 Dieses Werkzeug kopiert sie in kopfzeile.js; suche.js lädt die Datei auf jeder anderen Seite. So sieht der Kopf überall gleich aus (Wunsch von Kip, 31.12.2026).
 Nach jeder Änderung an der Zeile in index.html (Links, COLOR-SWITCHER, GATEWAY-SWITCHER, .bar-Regeln):  python3 tools/build_kopfzeile.py
   --check  prüft nur, ob kopfzeile.js aktuell ist (läuft in check_site.py)."""
@@ -12,7 +13,6 @@ def build():
         m = re.findall(pat, t, flags)
         assert len(m) == 1, f"index.html: expected exactly one match for {pat!r}, found {len(m)}"
         return m[0]
-    eto = one(r'<div class="bar">\s*(<span class="eto">.*?</span>)\s*<div class="gwtools">')
     col = one(r'<!-- COLOR-SWITCHER:BEGIN.*?-->(.*?)<!-- COLOR-SWITCHER:END -->')
     sw = one(r'<!-- GATEWAY-SWITCHER:BEGIN.*?-->(.*?)<!-- GATEWAY-SWITCHER:END -->')
     def split(block, n):
@@ -26,11 +26,12 @@ def build():
     # Regeln der Zeile: .bar … -> .gwkR … (in den anderen Teilen heißt manches schon .bar)
     rules = re.findall(r'^\.bar\b[^{\n]*\{[^}]*\}', t, re.M)
     assert len(rules) > 10, "index.html: .bar rules not found"
-    bar = "\n".join(re.sub(r'\.bar\b', '.gwkR', re.sub(r'\s+', ' ', r)) for r in rules)
+    # ohne die Regeln für Website, Lebenslauf, LinkedIn (.eto): Die stehen nur auf der Startseite
+    bar = "\n".join(re.sub(r'\.bar\b', '.gwkR', re.sub(r'\s+', ' ', r)) for r in rules if not re.search(r'\.eto\b|a\.site\b|a\.li\b|\.ico\b', r))
     css = bar + "\n" + ccss.strip() + "\n" + scss.strip()
-    html = '<div class="gwkI"><div class="gwkR">' + eto + '<div class="gwtools">' + chtml + shtml + '</div></div></div>'
+    html = '<div class="gwkI"><div class="gwkR"><div class="gwtools">' + chtml + shtml + '</div></div></div>'
     J = lambda s: json.dumps(s, ensure_ascii=False).replace("</", "<\\/")
-    return f'''/* Kopfzeile unter der Adress- und Suchleiste, auf jeder Seite: Website, Lebenslauf, LinkedIn links; „Farben“ und „Gateways“ rechts (Wunsch von Kip, 31.12.2026).
+    return f'''/* Kopfzeile unter der Adress- und Suchleiste, auf jeder Seite: „Farben“ und „Gateways“ rechts (Wunsch von Kip, 31.12.2026). Website, Lebenslauf, LinkedIn stehen nur auf der Startseite.
    NICHT VON HAND ÄNDERN: Diese Datei entsteht aus der Startseite (index.html) mit  python3 tools/build_kopfzeile.py
    Die Startseite hat die Zeile fest im Text; alle anderen Seiten bekommen sie hier. Geladen von suche.js. Doku: Projektnotiz kopfzeile-notes.md */
 (function(){{
@@ -43,7 +44,7 @@ var HTML={J(html)};
 var CSS={J(css)};
 var row;
 function build(nav){{
-  if(D.querySelector(".bar .eto")||D.getElementById("gwcol")) return; /* Startseite: Zeile steht schon da */
+  if(D.querySelector(".bar .gwtools")||D.getElementById("gwcol")) return; /* Startseite: Zeile steht schon da */
   var st=D.createElement("style"); st.dataset.nt="1"; st.textContent=CSS+
   /* Die Zeile bringt ihre Farben und Schriften selbst mit (die Teile nennen ihre Farben verschieden); Akzent = Farbe des Gateways */
   ".gwkB{{--bg:#070d14;--surface:#0e1722;--line:#1f3040;--text:#e8f1f5;--muted:#92a8b8;--cyan:var(--th-a,#00B2CA);--accent:var(--cyan);--display:Outfit,'Segoe UI',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;position:relative;z-index:8;margin:0;padding:24px 0 0;color:var(--text);color-scheme:dark;line-height:1.55;text-align:left;-webkit-font-smoothing:antialiased}}"+
