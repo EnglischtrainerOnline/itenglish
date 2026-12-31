@@ -2622,7 +2622,7 @@ button.ed-go{background:transparent;cursor:pointer}
 <header><div class="wrap">
   <div class="top"><div>
     <h1><span>Grammatik</span></h1>
-    <p class="sub">Grammatik für IT-Englisch: 439 Units zum Lesen und Üben, 402 davon bereits mit Übungsdokument und Quiz (Gimkit und Formular), alle mit fertigem KI-Prompt und YouTube-Videosuche. Der Knopf „Erklärung“ öffnet bei Duck.ai (kostenlos, ohne Anmeldung) eine kurze Erklärung auf Englisch und Deutsch: wie du das Grammatikthema richtig verwendest, warum es im IT-Beruf nützlich ist, dazu Beispielsätze aus dem IT-Alltag. Hake erledigte Units ab, der Fortschritt bleibt in deinem Browser gespeichert. Eigene Grammatik-Arbeitsblätter aus beliebigen Units erstellst du unter <a href="#arbeitsblatt">Arbeitsblätter</a>.</p>
+    <p class="sub">Grammatik für IT-Englisch: 439 Units zum Lesen und Üben, 402 davon bereits mit Übungsdokument und Quiz (Punkte-Quiz hier im Gateway und Formular), alle mit fertigem KI-Prompt und YouTube-Videosuche. Der Knopf „Erklärung“ öffnet bei Duck.ai (kostenlos, ohne Anmeldung) eine kurze Erklärung auf Englisch und Deutsch: wie du das Grammatikthema richtig verwendest, warum es im IT-Beruf nützlich ist, dazu Beispielsätze aus dem IT-Alltag. Hake erledigte Units ab, der Fortschritt bleibt in deinem Browser gespeichert. Eigene Grammatik-Arbeitsblätter aus beliebigen Units erstellst du unter <a href="#arbeitsblatt">Arbeitsblätter</a>.</p>
     <p class="upd">Zuletzt aktualisiert: <b><time datetime="2026-12-31">31. Dezember 2026</time></b></p>
   </div>
   </div>
@@ -2874,7 +2874,7 @@ function row(t, q, showLF){
   const id = idOf(t), d = done.has(id);
   return `<div class="row${d?' done':''}" data-tid="${esc(id)}">
     <a class="vid" href="${esc(ytSearch(t.t))}" target="_blank" rel="noopener" title="YouTube-Videos zum Thema (englisch)" aria-label="YouTube-Videos suchen: ${esc(t.t)}">${YT_ICON}</a>
-    ${t.g ? `<a class="gk" href="${esc(t.g)}" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz: ${esc(t.t)}">${GK_ICON}</a>` : `<span class="gk off" role="img" title="Gimkit-Quiz folgt" aria-label="Gimkit-Quiz folgt">${GK_ICON}</span>`}
+    <a class="gk" href="../quiz/#t-${esc(t.lf.toLowerCase())}-${t.s.charAt(0)}${t.n}" title="Punkte-Quiz zum Thema: 10 Punkte je richtiger Antwort" aria-label="Punkte-Quiz: ${esc(t.t)}">${GK_ICON}</a>
     <input type="checkbox" data-id="${esc(id)}" ${d?'checked':''} aria-label="Erledigt: ${esc(t.t)}">
     <span class="num">${t.n}</span>
     <span class="ttl" lang="en"><a href="${esc(topicSearch(t.t))}" target="_blank" rel="noopener">${hl(t.t,q)}</a>${showLF?` <span class="badge tag">${t.lf} · ${SUBS[t.s].split(' ').pop()}</span>`:''}</span>
@@ -3083,10 +3083,10 @@ Promise.resolve(DATA).then(d=>{
 <script>
 /* Added: Home stats and Notizen lists.
    Fill NOTIZ_COURSES when the Drive folders are organized. One entry per course group:
-   {name:"Kurs …", current:true, days:[{label:"Tag 1 · 02.12.", notes:"https://docs.google.com/…", quizlet:"https://quizlet.com/…", gimkit:"https://www.gimkit.com/…"}, …]}
+   {name:"Kurs …", current:true, days:[{label:"Tag 1 · 02.12.", notes:"https://docs.google.com/…", quizlet:"https://quizlet.com/…"}, …]}
    Leave a link out and its button shows as "folgt". */
 const NOTIZ_COURSES = [{name:"Aktueller Kurs", current:true, days:[
-  {label:"Tag 21. Dez. 2026", notes:"https://docs.google.com/document/d/1q-gDn4RGUTFJt1lYmnLPH08BCvMFyz4jGhrTD-UCWYs/edit", quizlet:"https://quizlet.com/at/1249845266/it-english-lesson-notes-collocation-21-dec-2026-flash-cards/?i=l6k25&x=1jqt", gimkit:"https://www.gimkit.com/practice/6b292f88473813737babad8d"}
+  {label:"Tag 21. Dez. 2026", notes:"https://docs.google.com/document/d/1q-gDn4RGUTFJt1lYmnLPH08BCvMFyz4jGhrTD-UCWYs/edit", quizlet:"https://quizlet.com/at/1249845266/it-english-lesson-notes-collocation-21-dec-2026-flash-cards/?i=l6k25&x=1jqt"}
 ]}];
 Promise.resolve(DATA).then(d=>{
   const el=document.getElementById("homeStat");
@@ -3097,7 +3097,7 @@ Promise.resolve(DATA).then(d=>{
   const mk=n=>Array.from({length:n},(_,i)=>({label:"Tag "+(i+1)}));
   const list=real?NOTIZ_COURSES:[{name:"Aktueller Kurs",current:true,days:mk(3)},{name:"Früherer Kurs A",days:mk(2)},{name:"Früherer Kurs B",days:mk(2)}];
   const btn=(label,url)=> url ? '<a class="btn key" href="'+esc(url)+'" target="_blank" rel="noopener">'+label+'</a>' : '<span class="btn off" title="Link folgt">'+label+'</span>';
-  const card=(c,open)=>'<details class="course"'+(open?' open':'')+'><summary>'+esc(c.name)+(real?'':' <span class="badge">Vorschau</span>')+'<span class="badge">'+c.days.length+' Tage</span></summary>'+c.days.map(dy=>'<div class="drow"><span class="dl">'+esc(dy.label)+'</span><span class="acts">'+btn("Notizen",dy.notes)+btn("Lernkarteien",dy.quizlet)+(dy.gimkit?'<a class="gk" href="'+esc(dy.gimkit)+'" target="_blank" rel="noopener" title="Gimkit-Quiz" aria-label="Gimkit-Quiz: '+esc(dy.label)+'">'+GK_ICON+'</a>':'<span class="gk off" role="img" title="Gimkit-Quiz folgt" aria-label="Gimkit-Quiz folgt">'+GK_ICON+'</span>')+'</span></div>').join("")+'</details>';
+  const card=(c,open)=>'<details class="course"'+(open?' open':'')+'><summary>'+esc(c.name)+(real?'':' <span class="badge">Vorschau</span>')+'<span class="badge">'+c.days.length+' Tage</span></summary>'+c.days.map(dy=>'<div class="drow"><span class="dl">'+esc(dy.label)+'</span><span class="acts">'+btn("Notizen",dy.notes)+btn("Lernkarteien",dy.quizlet)+'</span></div>').join("")+'</details>';
   const now=list.filter(c=>c.current&&c.days.length), past=list.filter(c=>!c.current);
   const a=document.getElementById("coursesNow"), b=document.getElementById("coursesPast");
   if(a) a.innerHTML=now.length?now.map(c=>card(c,true)).join(""):'<div class="list"><div class="empty">Die Notizen des neuen Kurses erscheinen hier nach dem ersten Unterrichtstag. Die Notizen früherer Kurse findest du unten im Archiv.</div></div>';

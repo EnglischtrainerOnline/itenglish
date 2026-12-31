@@ -726,7 +726,7 @@ function lessonPresets(L){
 
 /* ---------- Lesson views ---------- */
 function relCard(L,keysWanted,title){
-  var names={keywords:'Begriffe',minilesson:'Lektion',questions:'Übungsfragen',gimkit:'Gimkit-Quiz'};
+  var names={keywords:'Begriffe',minilesson:'Lektion',questions:'Übungsfragen',quiz:'Punkte-Quiz'};
   var rows=(L.related||[]).map(function(e){return {e:e,ks:keysWanted.filter(function(k){return e[k];})};}).filter(function(r){return r.ks.length;});
   if(!rows.length)return null;
   var multi=rows.length>1;
@@ -851,7 +851,7 @@ function tUeben(L){
   var f=h('div');
   L.exercises.forEach(function(e,i){f.append(exerciseCard(e,i+1,L.id));});
   f.append(progSlot());
-  f.append(relCard(L,['questions','gimkit'],'Noch mehr üben'));
+  f.append(relCard(L,['questions','quiz'],'Noch mehr üben'));
   f.append(nextTab(L,'sprechen','Sprechen'));
   return f;
 }

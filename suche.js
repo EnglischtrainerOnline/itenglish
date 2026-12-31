@@ -93,7 +93,7 @@ function href(u){ return /^https?:/.test(u)?u:BASE+u; }
 var GK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="2"/><path d="M9 14l2 2 4-4"/></svg>';
 function row(e,T){
   var x=/^https?:/.test(e.u), d=e.d+(e.lf?" · "+e.lf.join(", "):"")+(e.c?" · Begriff kommt in den Übungsfragen vor":"");
-  return '<li><a class="gwsR" href="'+esc(href(e.u))+'"'+(x?' target="_blank" rel="noopener"':'')+(e.b?' data-b="'+esc(e.b)+'" data-f="'+esc(e.f)+'"':'')+'><b>'+mark(e.t,T)+(x?' <i aria-hidden="true">↗</i>':'')+'</b>'+(d?'<span>'+mark(d,T)+'</span>':'')+'</a>'+(e.q?'<a class="gwsQ" href="https://www.gimkit.com/view/'+esc(e.q)+'" target="_blank" rel="noopener" title="Gimkit-Quiz zum Thema" aria-label="Gimkit-Quiz: '+esc(e.t)+'">'+GK+'</a>':'')+'</li>';
+  return '<li><a class="gwsR" href="'+esc(href(e.u))+'"'+(x?' target="_blank" rel="noopener"':'')+(e.b?' data-b="'+esc(e.b)+'" data-f="'+esc(e.f)+'"':'')+'><b>'+mark(e.t,T)+(x?' <i aria-hidden="true">↗</i>':'')+'</b>'+(d?'<span>'+mark(d,T)+'</span>':'')+'</a>'+(e.q?'<a class="gwsQ" href="'+esc(href("quiz/#"+e.q))+'" title="Punkte-Quiz zum Thema" aria-label="Punkte-Quiz: '+esc(e.t)+'">'+GK+'</a>':'')+'</li>';
 }
 var BACK='<button type="button" data-az>← Suchmenü</button>';
 function duck(q){ return '<a class="gwsB" href="https://duck.ai/?q='+encodeURIComponent('Erkläre den Begriff "'+q+'" kurz und verständlich auf dem Sprachniveau A2–B1. Gib die Erklärung zuerst auf Englisch (English) und danach auf Deutsch.')+'" target="_blank" rel="noopener">Duck.ai fragen ↗</a>'; }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft alle Links zu anderen Websites (Google Docs/Drive, YouTube, Gimkit, Lernhilfen ...). Läuft wöchentlich auf GitHub.
+"""Prüft alle Links zu anderen Websites (Google Docs/Drive, YouTube, Lernhilfen ...). Läuft wöchentlich auf GitHub.
 Drive-Dateien: zuerst über das Vorschaubild (Drive selbst sperrt nach etwa 400 Anfragen), erst bei Misserfolg über die Drive-Seite.
 Google: Leitet ein Dokument zur Anmeldung um, ist es nicht öffentlich. YouTube-Videos: über die oEmbed-Auskunft.
 Gemeldet wird nur, was zweimal eindeutig fehlschlägt. Antworten wie 403 oder 429 heißen "nicht prüfbar", nicht "tot".
@@ -18,7 +18,7 @@ def add(u, where):
     found.setdefault(u, []); 
     if where not in found[u]: found[u].append(where)
 for t in json.loads((ROOT/"gateway/topics.json").read_text(encoding="utf-8")):
-    for k, n in (("k","Begriffe"),("m","Lektion"),("q","Fragen"),("r","Lernplan"),("g","Gimkit")):
+    for k, n in (("k","Begriffe"),("m","Lektion"),("q","Fragen"),("r","Lernplan")):
         if t.get(k): add(t[k], f"Themenpool {t['lf']}, {t['s']} {t['n']} {t['t']}: {n}")
 for c in json.loads((ROOT/"gateway/zusammenfassungen.json").read_text(encoding="utf-8")):
     for t, i in c["d"]: add(f"https://docs.google.com/document/d/{i}/edit", f"Zusammenfassungen, Archiv: {t}")
