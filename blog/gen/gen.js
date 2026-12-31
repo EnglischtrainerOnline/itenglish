@@ -172,8 +172,9 @@ function form(box,B,go){
   function any(sel){ var o=sel.options; sel.selectedIndex=Math.floor(Math.random()*o.length); }
   $("bgK").onchange=kind; $("bgL").onchange=topics; topics(); kind();
   $("bgGo").onclick=function(){ go(code()); };
-  $("bgRnd").onclick=function(){ var k=$("bgK").value, i=0; do{ if(k==="t"){ any($("bgL")); topics(); any($("bgT")); } else any($({r:"bgR",g:"bgG",w:"bgW"}[k])); }while(B.X[topic()]&&++i<80); go(code()); };   /* Zufall: nur Themen, die noch keinen Beitrag in der Bibliothek haben */
-  return {set:function(p){ if(!p) return; $("bgK").value=p.k; kind(); if(p.k==="t"){ var l=B.L.filter(function(x){ return x[0].toLowerCase()===p.lf; })[0]; if(l){ $("bgL").value=l[0]; topics(); $("bgT").value=p.sk+p.n; } } else if(p.k==="g") $("bgG").value=p.n; else $({r:"bgR",w:"bgW"}[p.k]).value=p.id; }};
+  function roll(k){ var i=0; if(k&&k!==$("bgK").value){ $("bgK").value=k; kind(); } k=$("bgK").value; do{ if(k==="t"){ any($("bgL")); topics(); any($("bgT")); } else any($({r:"bgR",g:"bgG",w:"bgW"}[k])); }while(B.X[topic()]&&++i<80); return code(); }
+  $("bgRnd").onclick=function(){ go(roll(),true); };   /* Zufall: nur Themen, die noch keinen Beitrag in der Bibliothek haben */
+  return {roll:roll,set:function(p){ if(!p) return; $("bgK").value=p.k; kind(); if(p.k==="t"){ var l=B.L.filter(function(x){ return x[0].toLowerCase()===p.lf; })[0]; if(l){ $("bgL").value=l[0]; topics(); $("bgT").value=p.sk+p.n; } } else if(p.k==="g") $("bgG").value=p.n; else $({r:"bgR",w:"bgW"}[p.k]).value=p.id; }};
 }
 
 /* ---------- Beitrag zeigen (blog/neu/) ---------- */
@@ -214,10 +215,15 @@ function start(){
   var box=D.getElementById("bgen"), out=D.getElementById("bout"), mb=D.getElementById("bmine"); if(!box) return;
   base().then(function(B){
     tidy(B); own.X=B.X;
-    var f=form(box,B,function(code){ if(out){ if(location.hash.slice(1)===code) show(); else location.hash=code; } else location.href="blog/neu/#"+code; });
+    /* Zufallslink (Wunsch von Kip, 31.12.2026, für den Trainer und alle mit dem Link): blog/neu/#zufall zeigt bei jedem Laden einen anderen Beitrag aus der Rubrik Lernfeld (wie der Knopf „Zufall“),
+       #zufall-r|g|w aus Recherche, Grammatik, Gateway, #zufall-alle aus allen vier Rubriken. Die Adresse bleibt stehen, damit Neuladen neu würfelt. */
+    var ZF=/^zufall(?:-([trgw]|alle))?$/, zcode="";
+    var f=form(box,B,function(code,rnd){ if(out){ if(rnd&&ZF.test(location.hash.slice(1))){ zcode=code; show(); } else if(location.hash.slice(1)===code) show(); else location.hash=code; } else location.href="blog/neu/#"+code; });
     function show(){
-      var code=location.hash.slice(1), pc=parse(code); own(mb); if(!out||!code) return;
-      if(pc&&pc.c!==code){ try{ history.replaceState(null,"",location.pathname+location.search+"#"+pc.c); }catch(e){} code=pc.c; }   /* alter Link mit Zufallszeichen: derselbe eine Beitrag dieses Themas */
+      var code=location.hash.slice(1), zf=ZF.exec(code), pc; own(mb); if(!out||!code) return;
+      if(zf){ code=zcode||f.roll(zf[1]==="alle"?"trgw".charAt(Math.floor(Math.random()*4)):zf[1]||"t"); zcode=""; }
+      pc=parse(code);
+      if(!zf&&pc&&pc.c!==code){ try{ history.replaceState(null,"",location.pathname+location.search+"#"+pc.c); }catch(e){} code=pc.c; }   /* alter Link mit Zufallszeichen: derselbe eine Beitrag dieses Themas */
       out.innerHTML='<p class="hint">Der Beitrag wird zusammengestellt …</p>';
       build(code).then(function(d){ f.set(parse(code)); view(out,d,remember(d)); own(mb); var t=out.querySelector(".btitle"); if(t&&W.scrollTo){ try{ t.focus({preventScroll:true}); }catch(e){} W.scrollTo(0,Math.max(0,out.getBoundingClientRect().top+W.pageYOffset-90)); } })
         .catch(function(e){
