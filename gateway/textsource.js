@@ -36,7 +36,7 @@ function words(s){ return (s.match(/[\wÀ-ž'’-]+/g)||[]).length; }
 function titleOf(x){ var l=(paras(x)[0]||"Text").replace(BUL,""); return l.length>70?l.slice(0,68).replace(/\s+\S*$/,"")+" …":l; }
 
 /* ---------- Quellen ---------- */
-var FE={bad_type:"Dieser Dateityp geht hier nicht. Möglich sind PDF, Word (.docx), .txt und .md.",no_images:"In dieser Datei sind nur Bilder, zum Beispiel ein Scan. Kopiere den Text und nutze „Einfügen“.",load_failed:"Die Lesehilfe für diese Datei konnte nicht geladen werden. Prüfe deine Internetverbindung."};
+var FE={bad_type:"Dieser Dateityp geht hier nicht. Möglich sind PDF, Word (.docx), .txt und .md.",ocr_unavailable:"Diese Datei ist ein Scan, und die Texterkennung ist gerade nicht erreichbar. Versuche es später noch einmal oder kopiere den Text und nutze „Einfügen“.",load_failed:"Die Lesehilfe für diese Datei konnte nicht geladen werden. Prüfe deine Internetverbindung."};
 var HELP=" Öffne die Seite selbst, kopiere den Text und nutze „Einfügen“.";
 function err(t){ var e=new Error(t); e.nice=true; return e; }
 function get(u,h){ var c=window.AbortController?new AbortController():null,t=setTimeout(function(){ if(c) c.abort(); },50000); return fetch(u,{credentials:"omit",referrerPolicy:"no-referrer",headers:h||{},signal:c?c.signal:undefined}).then(function(r){ return r.text().then(function(b){ clearTimeout(t); return {s:r.status,b:b}; }); },function(e){ clearTimeout(t); throw e; }); }
