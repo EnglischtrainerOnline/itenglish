@@ -183,7 +183,7 @@ game({id:'regen',n:'Begriffsregen',cat:'Action',clear:true,manual:true,free:true
  swap(){},end(){closeSet();noInfo()},
  raw(g,k){if(k==='i'&&g.s.ph==='play'){togglePause(true);return true}if(k==='e'){nova(g);return true}},
  tap(g,x,y){const s=g.s;if(!s.auto&&s.nova>=1&&dist(x,y,g.W-40,line0(g)-36)<44){nova(g);g.ptr.down=false;return}if(!s.auto){s.a=angle(g,x,y);fire(g)}},
- step(g,dt0){const s=g.s;if(g.over)return;const slow=s.on.slo>0?.45:1,dt=dt0*slow,L=line0(g);
+ step(g,dt0){const s=g.s;if(g.over)return;if(s.ph==='play'&&SET.mode==='sofa'&&!g.demo&&!s.demo&&window.GWSofaBeat)GWSofaBeat();const slow=s.on.slo>0?.45:1,dt=dt0*slow,L=line0(g);
   for(const k in s.on)s.on[k]-=dt0;s.cd-=dt0;s.kick=Math.max(0,s.kick-dt0*7);s.lineL=Math.max(0,s.lineL-dt0*2);
   if(s.auto)auto(g,dt0);else{const px=s.x;s.x=slide(g,s.x,520,dt0,34);let a=0;if(g.ptr.on)a=angle(g,g.ptr.x,Math.min(g.ptr.y,shipY(g)-40));else{let bd=.2;for(const r of s.r){const b=angle(g,r.x,r.y);if(r.y>0&&Math.abs(b)<bd){bd=Math.abs(b);a=b}}}
    s.a+=clamp(a-s.a,-14*dt0,14*dt0);s.tilt=clamp((s.x-px)/Math.max(dt0,.001)/520,-1,1);if(g.keys.fire||g.keys.up||g.ptr.down)fire(g)}

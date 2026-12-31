@@ -284,6 +284,7 @@ function finish(){
     (G.free?'<p class="hint">Wiederholung ohne Punkte.</p>':'<p class="qg-sum"><b id="qgPts">0</b> Punkte'+(G.bonus?' <small>(davon '+G.bonus+' Serienbonus)</small>':'')+(G.sub?'':' <small>von '+max+' möglichen</small>')+'</p>'+(best?'<p class="qg-best">'+(E?'Neue Bestleistung!':'Neue Bestleistung bei diesem Thema!')+'</p>':'')+(DN()?'<p class="hint">'+(wrong.length?'Die richtig beantworteten Fragen sind jetzt gelöst und kommen nicht wieder. Mit „Fehler wiederholen“ kannst du die '+(wrong.length===1?'eine offene Frage':wrong.length+' offenen Fragen')+' gleich noch lösen.':'Alle Fragen dieser Runde sind jetzt gelöst und kommen nicht wieder.')+'</p>':''))+
     (S.lucky&&!G.free&&!G.sub?'<p class="hint">Dieses Thema ist jetzt in deiner Checkliste abgehakt (Meilensteine). Die Punkte zählen für die Rangliste.</p>':'')+
     '<p class="hint">'+text+(G.top>=BFROM?' Längste Serie: '+G.top+' in Folge.':'')+'</p></div>'+
+    (S.lucky&&!E&&!G.free?'<div class="qg-auto" id="qgAuto"><p><span aria-hidden="true">🎲</span> Das nächste Zufallsquiz startet von selbst in <b id="qgAutoN">'+AUTO+'</b> Sekunden.</p><div class="qg-autob" aria-hidden="true"><i id="qgAutoB"></i></div><p class="qg-autok"><button type="button" class="btn key" id="qgAutoGo">Jetzt weiter</button><button type="button" class="btn" id="qgAutoNo">Hier bleiben</button></p></div>':'')+
     '<div class="mat qg-btns">'+(wrong.length?'<button type="button" class="btn key" id="qgFix">Fehler wiederholen ('+wrong.length+')</button>':'')+
       (E?(E.next?'<button type="button" class="btn key" id="qgNx">'+esc(E.next[0])+'</button>':'')+(E.back?'<a class="btn" href="'+esc(E.back[1])+'">'+esc(E.back[0])+'</a>':'')
         :(S.lucky?'<a class="btn'+(wrong.length?'':' key')+'" href="quiz/#zufall"><span aria-hidden="true">🎲</span> Noch ein Zufallsquiz</a><a class="btn" href="meilensteine/">Meine Checkliste</a>':'')+'<button type="button" class="btn'+(wrong.length||S.lucky?'':' key')+'" id="qgNew"><span aria-hidden="true">🎲</span> Neue Fragen zum Thema</button><button type="button" class="btn" id="qgLink">Link kopieren</button><button type="button" class="btn" id="qgOther">Anderes Thema</button>')+'</div>'+
@@ -306,7 +307,26 @@ function finish(){
   $("qgNew").onclick=function(){ location.hash=codeOf(p,seed4()); };
   $("qgLink").onclick=function(){ share($("qgMsg")); };
   $("qgOther").onclick=$("qgX").onclick=function(){ G=null; out.innerHTML=""; location.hash=""; var f=$("qgSetup"); if(f){ f.removeAttribute("data-min"); f.scrollIntoView(); } };
+  if($("qgAuto")) roll(S);
 }
+/* Zufallsquiz läuft weiter (31.12.2026): Nach dem Ergebnis startet nach AUTO Sekunden von selbst das nächste Zufallsquiz.
+   Es bleibt stehen, sobald jemand im Ergebnis etwas anklickt (Lösungen, Fehler wiederholen, Schließen …), „Hier bleiben“ wählt, Esc drückt oder die Seite wechselt. */
+var AUTO=12, RT=0;
+function rollStop(){ if(RT){ clearInterval(RT); RT=0; } var b=$("qgAuto"); if(b&&b.parentNode) b.parentNode.removeChild(b); }
+function roll(S){
+  if(RT) clearInterval(RT);
+  var end=Date.now()+AUTO*1000, game=G, host=$("qg");
+  function go(){ rollStop(); if(location.hash.slice(1)==="zufall") dispatchEvent(new Event("hashchange")); else location.hash="zufall"; }
+  $("qgAutoGo").onclick=function(e){ e.stopPropagation(); go(); };
+  host.addEventListener("click",function(e){ if(RT&&e.target.closest&&e.target.closest("button,a,summary")&&!e.target.closest("#qgAutoGo")) rollStop(); },true);
+  RT=setInterval(function(){
+    if(G!==game||!$("qgAuto")||location.hash.slice(1)!==S.code){ rollStop(); return; }
+    if(D.visibilityState==="hidden"){ end+=250; return; }   /* in einem anderen Tab läuft die Zeit nicht ab */
+    var left=end-Date.now(); $("qgAutoN").textContent=Math.max(0,Math.ceil(left/1000)); $("qgAutoB").style.width=Math.max(0,left/(AUTO*10))+"%";
+    if(left<=0) go();
+  },250);
+}
+D.addEventListener("keydown",function(e){ if(RT&&e.key==="Escape") rollStop(); });
 /* Tasten: 1–4 oder A–D wählen eine Antwort, bei mehr Antworten auch 5, 6, E, F (Enter für „Nächste Frage“ macht der Knopf selbst) */
 D.addEventListener("keydown",function(e){
   if(!G||G.done||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test((e.target&&e.target.tagName)||"")) return;

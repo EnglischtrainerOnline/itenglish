@@ -361,7 +361,7 @@ function paintStart(){
   +'<div class="vq-demo" aria-hidden="true"><div class="vq-qt"><span class="vq-term">subnet mask</span></div><div class="vq-opts">'
   +['Netzwerkkabel','Subnetzmaske','Zugriffsrecht','Datensicherung'].map(function(t,i){ return '<span class="vq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Begriffe im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="vq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="vq-btn" data-act="sofa" title="Die Begriffe laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="vq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="vq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="vq-btn vq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="vq-btn" data-act="sofa" title="Die Begriffe laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte">🛋 Sofa-Modus</button><button type="button" class="vq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="vq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   sofaStop();
@@ -566,6 +566,7 @@ function sofaAdvance(){
 }
 function sofaTick(){
   if(!SF.on||SF.paused) return;
+  if(window.GWSofaBeat) window.GWSofaBeat();   /* Punkte für die Zeit: rangliste.js */
   var tot=(SF.phase==="q"?SF_Q:SF_A)*1000, left=Math.max(0,tot-(Date.now()-SF.t));
   var b=el.stage.querySelector("#vqSfBar"), c=el.stage.querySelector("#vqSfSec");
   if(b) b.style.width=(left/tot*100)+"%"; if(c) c.textContent=Math.ceil(left/1000);

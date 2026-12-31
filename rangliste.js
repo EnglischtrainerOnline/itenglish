@@ -39,7 +39,7 @@ var T={
   /* Einstufungstest: Der Test zeigt immer alle 100 Fragen, Punkte gibt es aber nur für eine Verbesserung gegenüber dem besten bisherigen Ergebnis (gwRang2.m) */
   tsRes1:["ts",null,function(a,b){ if(b.ts===a.ts) return 0; var l=led(), tot=+b.tot||0, old=l.m!=null?+l.m||0:+a.tot||0; if(tot<=old){ if(l.m==null){ l.m=old; put("gwRang2",l); } return 0; } l.m=tot; put("gwRang2",l); return (tot-old)*2; }]
 };
-var NAME={qg:"Quiz",vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",tm:"Terminal",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten",bl:"Blog",gr:"Grammatik",rm:"Redemittel",em:"E-Mail-Trainer",zt:"Zeitentafel",fp:"Fallprüfung",mp:"Mündliche Prüfung",pg:"Prompt-Generator"};
+var NAME={qg:"Quiz",vq:"Vokabelquiz",sq:"Satz-Check",rq:"Recherche-Quiz",hq:"Geschichtsquiz",pq:"Partikelverben",lq:"Verbindungswörter",sc:"Satzbau",tn:"Zeitformen",tb:"Tests",ws:"Arbeitsblätter",gx:"Lückentext",fh:"Häufige Fehler",tt:"Tipptrainer",dl:"Dialogtrainer",st:"Schreibtrainer",ho:"Hörtrainer",pl:"Praxislabor",tm:"Terminal",px:"Prüfungstrainer",et:"Englischtexte",ku:"Kurse",ts:"Einstufungstest",sh:"Spielhalle",qs:"Quizshows",ka:"IT-Karten",bl:"Blog",gr:"Grammatik",rm:"Redemittel",em:"E-Mail-Trainer",zt:"Zeitentafel",fp:"Fallprüfung",mp:"Mündliche Prüfung",pg:"Prompt-Generator",so:"Sofa-Modus"};
 
 /* ---------- Fantasienamen: nur aus diesen Listen, damit niemand seinen echten Namen zeigt. Dieselben Listen prüft der Server (Code.gs). ---------- */
 var A="Bit Byte Cache Chip Cloud Code Cyber Daten Funk Giga Hyper Kabel Kernel Krypto Laser Logik Matrix Mega Modem Nano Neon Ping Pixel Plasma Proxy Quanten Retro Robo Router Script Server Signal Socket Switch Tera Token Turbo Vektor".split(" "), Z="Adler Biber Dachs Delfin Drache Einhorn Eule Falke Fuchs Gecko Greif Hai Igel Koala Kobold Komet Krake Lama Luchs Marder Ninja Orakel Otter Panda Phönix Pilot Pinguin Pirat Puma Rabe Ritter Robbe Tiger Titan Uhu Wal Wolf Yeti Zebra".split(" "), PICK=null;
@@ -214,8 +214,45 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 ".rl-d.rl-w{width:min(560px,100vw);height:fit-content}.rl-w .rl-o{flex:0 1 auto}.rl-hi{margin:0 0 16px;font-size:18px}.rl-w .rl-v .rl-bot{width:96px;height:96px}.rl-w .rl-v b{font-size:30px}.rl-w .rl-m{margin:0 0 10px}.rl-c{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;margin-top:14px;align-items:start}.rl-c section{margin:0;padding:0;border:0;background:none}.rl-l{list-style:none;margin:0;padding:0}.rl-l li{display:grid;grid-template-columns:30px 34px minmax(0,1fr) auto;column-gap:12px;align-items:center;margin:0;padding:8px 10px;border-bottom:1px solid #1b2936}.rl-l i{grid-row:1/3;font:700 18px/1 Outfit,sans-serif;text-align:center;color:#9fb3c0}.rl-l .rl-bot{grid-row:1/3}.rl-l b{font-weight:600;font-size:18px;line-height:1.2;overflow-wrap:anywhere;grid-column:3}.rl-l b small{margin-left:4px;padding:1px 7px;border-radius:99px;background:#ffd65c;color:#1d1503;font-size:13px}.rl-l span{grid-column:3;grid-row:2;color:#9fb3c0;font-size:14px;line-height:1.3}.rl-l em{grid-column:4;grid-row:1/3;font:700 19px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}.rl-l .t1 i,.rl-l .t1 em{color:#ffd65c}.rl-l .t2 i,.rl-l .t2 em{color:#d5e0e8}.rl-l .t3 i,.rl-l .t3 em{color:#f0a468}.rl-l .me{border-radius:10px;background:#2a24104d;box-shadow:inset 0 0 0 1.5px #ffd65c}.rl-e{margin:16px 0;color:#c6d5df;font-size:18px}"+
 ".rl-d .rl-me{padding:16px 18px;border-radius:16px;background:#111923}.rl-me h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:0;border:0;background:none;color:#fff;font:700 21px/1.2 Outfit,system-ui,sans-serif;overflow-wrap:anywhere}.rl-me p{margin:0 0 12px}.rl-me p:last-child{margin:0}.rl-s{color:#a9bbc8;font-size:14.5px;line-height:1.45}.rl-d a:not(.rl-b){color:#5fe3f3}.rl-n{display:flex;flex-wrap:wrap;gap:6px 20px;color:#a9bbc8}.rl-n b{display:block;color:#fff;font-size:24px;line-height:1.1}.rl-v{display:flex;align-items:center;gap:14px;margin:0 0 12px}.rl-v .rl-bot{width:64px;height:64px}.rl-v b{font-size:24px;line-height:1.15;overflow-wrap:anywhere}.rl-p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}.rl-f select{width:100%;height:48px;margin:0;padding:0 10px;border:1px solid #3b5264;border-radius:10px;background:#0A0F14;color:#fff;font:600 17px Outfit,system-ui,sans-serif}.rl-f{margin:0 0 12px}.rl-r{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}"+
 ".rl-me details{margin:0 0 12px;padding:0;border:0;background:none}.rl-me summary{padding:6px 0;color:#d6e3ec;font-weight:600;font-size:15px;cursor:pointer}.rl-t{list-style:none;margin:0;padding:0}.rl-t li{display:flex;justify-content:space-between;gap:12px;margin:0;padding:4px 0;font-size:15px}.rl-d :focus-visible{outline:2px solid #fff;outline-offset:2px}"+
-"@media(max-width:720px){.rl-d{height:100dvh;border:0;border-radius:0}.rl-c{grid-template-columns:minmax(0,1fr)}.rl-o{padding:14px 16px 24px}.rl-c:has(form) .rl-me{order:-1}}@media print{.rl-tab,.rl-d,.rl-plus,.rl-ask{display:none!important}}";
+".rl-sofa{position:fixed;left:12px;bottom:12px;z-index:2147483000;max-width:calc(100vw - 24px);padding:6px 12px;border:1px solid #33485a;border-radius:999px;background:#0A0F14e6;color:#d6e3ec;font:600 14px/1.3 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}.rl-sofa-hit{border-color:#ffd65c;background:#ffd65c;color:#1d1503}"+
+"@media(max-width:720px){.rl-d{height:100dvh;border:0;border-radius:0}.rl-c{grid-template-columns:minmax(0,1fr)}.rl-o{padding:14px 16px 24px}.rl-c:has(form) .rl-me{order:-1}}@media print{.rl-tab,.rl-d,.rl-plus,.rl-ask,.rl-sofa{display:none!important}}";
 D.head.appendChild(css);
+
+/* ---------- Sofa-Modus: Punkte für die Zeit (31.12.2026) ----------
+   Jeder Sofa-Modus (gateway/sofa.js und die eigenen Kopien in rquiz.js, vocabquiz.js, spotquiz.js, histquiz.js, Tech Term Maze, Tech Term Hoops, Begriffsregen)
+   ruft in seinem Takt window.GWSofaBeat() auf, solange er läuft und nicht pausiert ist. Hier wird die Zeit zwischen zwei Takten gezählt, nur im sichtbaren Tab.
+   Je SOFA_MS gibt es SOFA_PT Punkte (Werkzeug "so"), höchstens SOFA_DAY am Tag: Der Modus läuft ohne Zutun, sonst könnte man ihn über Nacht laufen lassen.
+   Speicher gwSofa1 {d Tag, ms angesammelte Zeit zum nächsten Schritt, p Punkte heute}. Die kleine Anzeige unten links (.rl-sofa) zeigt die Zeit bis zu den nächsten Punkten. */
+var SOFA_MS=5*60e3, SOFA_PT=10, SOFA_DAY=120, sfS=null, sfLast=0, sfSave=0, sfEl=null, sfGone=0, sfSay=0, sfTxt="";
+function sfDay(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function sfGet(){ var s=get("gwSofa1"), d=sfDay(); if(s.d!==d) s={d:d,ms:0,p:0}; s.ms=Math.max(0,+s.ms||0); s.p=Math.max(0,+s.p||0); return s; }
+function sfShow(now){
+  var host=D.fullscreenElement||D.webkitFullscreenElement||D.body; if(!host) return;
+  if(!sfEl){ sfEl=D.createElement("div"); sfEl.className="rl-sofa"; sfEl.setAttribute("aria-hidden","true"); }
+  if(sfEl.parentNode!==host) host.appendChild(sfEl);
+  var t, left=Math.max(0,SOFA_MS-sfS.ms), sec=Math.ceil(left/1000);
+  if(now<sfSay) t="🛋 +"+SOFA_PT+" Punkte für "+SOFA_MS/60e3+" Minuten Sofa-Modus";
+  else if(sfS.p>=SOFA_DAY) t="🛋 Heute alle "+SOFA_DAY+" Sofa-Punkte gesammelt";
+  else t="🛋 +"+SOFA_PT+" Punkte in "+Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);
+  if(t!==sfTxt){ sfTxt=t; sfEl.textContent=t; sfEl.classList.toggle("rl-sofa-hit",now<sfSay); }
+  clearTimeout(sfGone); sfGone=setTimeout(function(){ if(sfEl&&sfEl.parentNode) sfEl.parentNode.removeChild(sfEl); sfTxt=""; sfLast=0; if(sfS) put("gwSofa1",sfS); },2500);
+}
+function beat(){
+  if(api.off||D.visibilityState!=="visible"){ sfLast=0; return; }
+  var now=Date.now(), dt=now-sfLast; sfLast=now;
+  if(!sfS||sfS.d!==sfDay()) sfS=sfGet();
+  if(dt>0&&dt<1500&&sfS.p<SOFA_DAY){
+    sfS.ms+=dt;
+    if(sfS.ms>=SOFA_MS){
+      var o=sfGet(); if(o.p>sfS.p) sfS.p=o.p;   /* ein zweiter Tab hat heute schon gesammelt */
+      sfS.ms=0;
+      if(sfS.p<SOFA_DAY){ sfS.p+=SOFA_PT; sfSay=now+6000; put("gwSofa1",sfS); sfSave=now; earn("so",SOFA_PT); }
+    }
+  }
+  if(now-sfSave>10e3){ sfSave=now; put("gwSofa1",sfS); }
+  sfShow(now);
+}
+window.GWSofaBeat=beat;
 
 var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,tools:tools,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
 D.documentElement.classList.add("rl-on");

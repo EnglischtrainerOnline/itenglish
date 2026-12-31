@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 /* Sofa-Modus (gemeinsame Version für alle Quizze und Spiele außer dem Recherche-Quiz, das seine eigene Kopie in rquiz.js hat).
-   Die Karten laufen von selbst: Q_SEC Sekunden Frage, danach A_SEC Sekunden Auflösung, ohne Punkte, bis zum Beenden.
+   Die Karten laufen von selbst: Q_SEC Sekunden Frage, danach A_SEC Sekunden Auflösung, bis zum Beenden. Punkte gibt es nur für die Zeit (10 je 5 Minuten, rangliste.js: GWSofaBeat).
    Jedes Spiel erzeugt mit GWSofa.create({...}) eine eigene Instanz und liefert die Karten über next():
      { tag, task, taskA, q (HTML), qa (HTML oder Funktion, optional: Anzeige in der Auflösung), opts:[{label, ok}] (optional), ex (HTML oder Funktion) }
    Optionen: host (Element oder Funktion), next, onOff (nach dem Beenden: Startansicht neu zeichnen), card (eigener Rahmen),
@@ -118,6 +118,7 @@ function create(cfg){
     if(!st.on) return;
     if(!st.wrap||!st.wrap.isConnected){ stop(); return; }
     if(st.paused) return;
+    if(shown()) { if(window.GWSofaBeat) window.GWSofaBeat(); }   /* Punkte für die Zeit: rangliste.js */
     var tot=total(), left=Math.max(0,tot-(Date.now()-st.t));
     var b=st.wrap.querySelector("[data-gsf-bar]"), c=st.wrap.querySelector("[data-gsf-sec]");
     if(b) b.style.width=(left/tot*100)+"%"; if(c) c.textContent=Math.ceil(left/1000);
@@ -180,5 +181,5 @@ document.addEventListener("webkitfullscreenchange",function(){ ALL.forEach(funct
 
 window.GWSofa={create:create,Q:Q_SEC,A:A_SEC,esc:esc,
   /* fertiger Start-Knopf-Tooltip, damit alle Seiten denselben Text haben */
-  tip:"Die Fragen laufen von selbst: "+Q_SEC+" Sekunden Frage, "+A_SEC+" Sekunden Auflösung, ohne Punkte"};
+  tip:"Die Fragen laufen von selbst: "+Q_SEC+" Sekunden Frage, "+A_SEC+" Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte"};
 })();

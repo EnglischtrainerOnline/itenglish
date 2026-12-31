@@ -347,7 +347,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
    <li>Falscher Korb: Die Serie endet und die Störungen werden kurz schneller. Das Wort kommt später noch einmal. Ein Fehlwurf kostet nur Zeit.</li>
    <li>Nach vier Wörtern gibt es einen Freiwurf: Triff und du bekommst einen Ball dazu.</li>
    <li>Begriffe, die du noch nicht gekonnt hast, kommen zuerst. Nach acht Wörtern beginnt ein neues Level.</li>
-   <li>Sofa-Modus: Das Spiel läuft von selbst, Thema für Thema. Pause mit P oder der Leertaste, Ende mit Esc. Es wird nichts gespeichert.</li></ul></div>
+   <li>Sofa-Modus: Das Spiel läuft von selbst, Thema für Thema. Pause mit P oder der Leertaste, Ende mit Esc. Für je 5 Minuten Zuschauen gibt es 10 Punkte (höchstens 120 am Tag); Treffer und Rekorde werden nicht gespeichert.</li></ul></div>
   <div><h2>Eigene Wörter</h2>
    <label for="own">Eine Zeile pro Wort: english = deutsch</label>
    <textarea id="own" rows="6" placeholder="configure a network adapter = einen Netzwerkadapter konfigurieren"></textarea>
@@ -582,7 +582,7 @@ function lose(t){
 /* WT=false (30.12.2026, Kips Wunsch): kein Buzzer nach jeder Frage, das nächste Wort kommt wieder von selbst. true = Buzzer wieder an. */
 const WT=false;let wt=null;function wtNext(f){if(!WT||!window.GWWeiter||sofa)return f();if(wt)return;wt=GWWeiter.gate($('box'),{sound:()=>store.snd,busy:()=>mode!=='play',go(){wt=null;if(mode==='play'||mode==='pause')f()}})}
 function step(dt){
-  if(sofa){if(sofa.hold)return;sofaTick(dt)}
+  if(sofa){if(sofa.hold)return;if(window.GWSofaBeat)GWSofaBeat();sofaTick(dt)}
   if(wt){if(mode==='play'||mode==='pause')return;wt.close();wt=null}
   if(mode==='pause')return;
   time+=dt;

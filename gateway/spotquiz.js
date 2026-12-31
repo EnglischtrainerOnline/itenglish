@@ -298,7 +298,7 @@ function paintStart(){
   +'<div class="sq-demo" aria-hidden="true"><div class="sq-opts">'
   +['I work in IT support since three years.','I have worked in IT support for three years.','I am working in IT support for three years ago.','I have worked in IT support since three years.'].map(function(t,i){ return '<span class="sq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Sätze im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="sq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung, ohne Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="sq-btn sq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="sq-btn" data-act="sofa" title="Die Sätze laufen von selbst: 20 Sekunden Frage, 20 Sekunden Auflösung. Für je 5 Minuten gibt es 10 Punkte">🛋 Sofa-Modus</button><button type="button" class="sq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="sq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   sofaStop();
@@ -499,6 +499,7 @@ function sofaAdvance(){
 }
 function sofaTick(){
   if(!SF.on||SF.paused) return;
+  if(window.GWSofaBeat) window.GWSofaBeat();   /* Punkte für die Zeit: rangliste.js */
   var tot=(SF.phase==="q"?SF_Q:SF_A)*1000, left=Math.max(0,tot-(Date.now()-SF.t));
   var b=el.stage.querySelector("#sqSfBar"), c=el.stage.querySelector("#sqSfSec");
   if(b) b.style.width=(left/tot*100)+"%"; if(c) c.textContent=Math.ceil(left/1000);

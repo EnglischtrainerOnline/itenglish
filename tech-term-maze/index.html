@@ -341,7 +341,7 @@ label{display:grid;gap:4px;font-weight:600;font-size:15px}
    <li>Steuerung: Pfeiltasten oder WASD, auf dem Smartphone wischen. Pause mit P oder der Leertaste.</li>
    <li>Richtiges Terminal: 100 Punkte, bei einer Serie bis zu 300. Der Schild ist aktiv: Behebe Störungen für Extrapunkte oder lies schon die nächste Aufgabe.</li>
    <li>Falsches Terminal: Die Serie endet und die Störungen werden kurz schneller. Das Wort kommt später noch einmal.</li>
-   <li>Sofa-Modus: Bit spielt von selbst, Thema für Thema. Zuerst hast du Zeit zum Überlegen, dann fährt Bit zur Lösung. Pause mit P oder der Leertaste, Ende mit Esc. Es wird nichts gespeichert.</li>
+   <li>Sofa-Modus: Bit spielt von selbst, Thema für Thema. Zuerst hast du Zeit zum Überlegen, dann fährt Bit zur Lösung. Pause mit P oder der Leertaste, Ende mit Esc. Für je 5 Minuten Zuschauen gibt es 10 Punkte (höchstens 120 am Tag); Treffer und Rekorde werden nicht gespeichert.</li>
    <li>Ein Backup (Diskette) gibt dir ein zusätzliches Leben.</li>
    <li>Begriffe, die du noch nicht gekonnt hast, kommen zuerst.</li>
    <li>Nach acht Wörtern beginnt ein neues Level mit einem neuen Labyrinth.</li></ul></div>
@@ -564,7 +564,7 @@ function hitFoe(){
 /* WT=false (30.12.2026, Kips Wunsch): kein Buzzer nach jeder Frage, das nächste Wort kommt wieder von selbst. true = Buzzer wieder an. */
 const WT=false;let wt=null;function wtNext(f){if(!WT||!window.GWWeiter||sofa)return f();if(wt)return;wt=GWWeiter.gate($('box'),{sound:()=>store.snd,busy:()=>mode!=='play',go(){wt=null;if(mode==='play'||mode==='pause')f()}})}
 function step(dt){
-  if(sofa){if(sofa.hold)return;sofaTick(dt)}
+  if(sofa){if(sofa.hold)return;if(window.GWSofaBeat)GWSofaBeat();sofaTick(dt)}
   if(wt){if(mode==='play'||mode==='pause')return;wt.close();wt=null}
   time+=dt;
   for(const b of bits){b.x+=b.vx*dt;b.y+=b.vy*dt;b.l-=dt}bits=bits.filter(b=>b.l>0);

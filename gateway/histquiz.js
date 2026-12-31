@@ -296,7 +296,7 @@ function paintStart(){
   +'<div class="hq-demo" aria-hidden="true"><div class="hq-qt">What did ENIAC use as its switching elements?</div><div class="hq-opts">'
   +['Vacuum tubes','Transistors','Integrated circuits','Wooden gears'].map(function(t,i){ return '<span class="hq-opt"><kbd>'+LETTERS[i]+'</kbd>'+t+'</span>'; }).join("")+'</div></div>'
   +'<p style="margin-bottom:14px">Gewählt: <b>'+esc(catLabel(S.cat))+'</b> · '+n+' Fragen im Pool · '+cnt+' pro Runde'+(S.timer?' · '+S.timer+' Sekunden pro Frage':'')+'<br><button type="button" class="hq-link" data-act="menu">Thema ändern ↓</button></p>'
-  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="hq-btn hq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="hq-btn" data-act="sofa" title="Die Fragen laufen von selbst, alle 40 Sekunden eine neue">🛋 Sofa-Modus</button><button type="button" class="hq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="hq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
+  +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="hq-btn hq-go" data-act="start">Runde starten</button>'+RB()+'<button type="button" class="hq-btn" data-act="sofa" title="Die Fragen laufen von selbst, alle 40 Sekunden eine neue. Für je 5 Minuten gibt es 10 Punkte">🛋 Sofa-Modus</button><button type="button" class="hq-btn" data-full aria-pressed="'+(isFull?"true":"false")+'">'+(isFull?"Vollbild beenden":"Vollbild")+'</button><button type="button" class="hq-btn" data-act="sound" aria-pressed="'+(S.sound?"true":"false")+'">Ton: '+(S.sound?"an":"aus")+'</button></div></div>';
 }
 function startRound(tasks,free){
   sofaStop();
@@ -498,6 +498,7 @@ function sofaAdvance(){
 }
 function sofaTick(){
   if(!SF.on||SF.paused) return;
+  if(window.GWSofaBeat) window.GWSofaBeat();   /* Punkte für die Zeit: rangliste.js */
   var tot=(SF.phase==="q"?SF_Q:SF_A)*1000, left=Math.max(0,tot-(Date.now()-SF.t));
   var b=el.stage.querySelector("#hqSfBar"), c=el.stage.querySelector("#hqSfSec");
   if(b) b.style.width=(left/tot*100)+"%"; if(c) c.textContent=Math.ceil(left/1000);
