@@ -158,6 +158,8 @@ window.addEventListener("click",function(e){
   if(!u||!/^https:\/\/(www\.)?duck\.ai(?![^\/?#])/i.test(u)) return;
   a.setAttribute("target","gw-duckai"); a.setAttribute("rel","opener"); a.setAttribute("referrerpolicy","no-referrer");
 },true);
+/* Adress- und Suchleiste unter dem Menü jeder Seite (adressleiste.js) */
+try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=false; D.head.appendChild(al); }catch(e){}
 /* „Fehler melden“ im Fuß jeder Seite */
 try{ var ml=D.createElement("script"); ml.src=BASE+"melden.js"; ml.defer=true; D.head.appendChild(ml); }catch(e){}
 /* Weiter-Buzzer für die nächste Frage in allen Spielen und Quizzen (weiter.js) */
