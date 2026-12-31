@@ -195,5 +195,7 @@ try{ var zq=D.createElement("script"); zq.src=BASE+"zufallsquiz.js"; zq.async=fa
 /* Rangliste: früh laden, damit kein gespeicherter Punktestand verpasst wird */
 try{ var rl=D.createElement("script"); rl.src=BASE+"rangliste.js"; rl.async=false; D.head.appendChild(rl); }catch(e){}
 /* Voice editor of the owner (editor.js): only where he set it up, or with ?trainer in the address. Students never load it. */
-try{ if(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault")){ var ed=D.createElement("script"); ed.src=BASE+"editor.js"; D.head.appendChild(ed); } }catch(e){}
+try{ if(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault")){ var ed=D.createElement("script"); ed.src=BASE+"editor.js"; D.head.appendChild(ed);
+  /* Quick blog tool of the owner (blog/quick.js): the "Blog" button above the microphone, same condition, on every page */
+  var bq=D.createElement("script"); bq.src=BASE+"blog/quick.js"; D.head.appendChild(bq); } }catch(e){}
 })();

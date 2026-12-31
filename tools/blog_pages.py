@@ -19,7 +19,7 @@ e = lambda s: html.escape(str(s), quote=True)
 MON = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
 def datum(d): return f"{d.day}. {MON[d.month-1]} {d.year}"
 
-# Kategorien: Schlüssel -> (Name auf der Seite, Beschreibung für das Studio). Auch in blog/studio/studio.js (CATS) ändern.
+# Kategorien: Schlüssel -> (Name auf der Seite, Beschreibung für das Studio). Auch in blog/studio/studio.js und blog/quick.js (CATS) ändern.
 CATS = {
     "lernfeld": "Lernfeld", "recherche": "Recherche", "anleitung": "Anleitung", "grammatik": "Grammatik", "wortschatz": "Wortschatz",
     "lerntipps": "Lerntipps", "pruefung": "Prüfung", "geschichte": "Computergeschichte", "technik": "Technik & Trends",

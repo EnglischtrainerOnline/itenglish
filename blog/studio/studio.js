@@ -3,7 +3,7 @@
    with the owner's own access key, checked by GitHub and again by .github/workflows/blog.yml. The key is the one of the voice editor,
    stored on this device only, encrypted with his password (same vault, so one setup serves both tools).
    Path of a request: this page -> GitHub workflow "Blog" -> Claude writes blog/posts/<name>.json (tools/blog/RULES.md), tools/blog/run.py checks,
-   builds and publishes -> answer in branch "voice-edits". Categories: keep CATS in step with tools/blog_pages.py. */
+   builds and publishes -> answer in branch "voice-edits". Categories: keep CATS in step with tools/blog_pages.py and blog/quick.js (the quick tool on every page). */
 (function(){
 "use strict";
 const D=document, W=window, BASE=D.currentScript.src.replace(/blog\/studio\/studio\.js.*$/,""), OWNER="EnglischtrainerOnline", REPO="itenglish", API="https://api.github.com", R=API+"/repos/"+OWNER+"/"+REPO, FLOW=R+"/actions/workflows/blog.yml";

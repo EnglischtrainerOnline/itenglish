@@ -6,6 +6,10 @@ The owner, Kip, is an English trainer. On the page `blog/studio/` he describes a
 
 His request arrives as a brief (JSON). Notes in it may be dictated: read them for their meaning ("learn field" = Lernfeld, "team pool" = Themenpool).
 
+A brief can also come from the quick blog tool, the "Blog" button he sees on every page of the Gateway (`blog/quick.js`). Two things differ:
+- `category` may be `auto`: then choose the one category from the list below that fits the topic best, and if the topic is exactly one Themenpool topic, set `lf` yourself.
+- `page` names the Gateway page he was on when he asked (`address` from the main folder, and its `title`). Use it only when the topic or the notes point to it ("this page", "this topic", "here", or the topic equals the title): then open that page's file, take your material from it and link it. Otherwise ignore `page`.
+
 **Every entry exists only once (Kip's decision, 31 Dec 2026).** No second entry on a topic that already has one, no title twice, no text twice. `python3 tools/blog_pages.py check` and the workflow refuse such an entry, drafts included.
 - Before you write, read the titles in `blog/alle.json` (all entries, drafts too). If one of them already teaches what the brief asks for, write no entry: answer with `QUESTION:` in `.blog-summary.md`, name the existing entry and ask whether he wants it revised or a clearly different angle.
 - If the entry is THE entry for exactly one Themenpool topic, research topic, grammar unit or Gateway page, add the field `ref` so that this topic is taken: `"ref": "t:LF3|core|19"` (Lernfeld, `core`/`extra`/`history`, number of the topic as in `gateway/dialogthemen/index.json`, list `l`), `"r:<name>"` (third value of a research topic in the same file, list `r`), `"g:<number>"` (grammar unit, list `g` in `blog/gen/index.json`), `"w:<name>"` (Gateway page, list `w` there). Look into `blog/posts/` first: if another entry has this `ref`, the topic is taken. Leave `ref` out for entries that fit no single topic.
