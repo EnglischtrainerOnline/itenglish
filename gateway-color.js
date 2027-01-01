@@ -70,6 +70,9 @@ var st=document.createElement("style"); st.dataset.nt="1"; st.textContent=
 /* Menue in allen Teilen gleich: Hoehe, Kursinfos-Knopf, am Handy umbrechen, Reiter verdecken das Menue nicht */
 'nav.gnav .in{padding-top:0!important;padding-bottom:0!important;min-height:68px}nav.gnav .gameTab{margin-top:0!important}nav.gnav li.kurs .nlwrap{background:#2f353d}nav.gnav li.kurs .nlwrap:hover{background:#3d444e}nav.gnav li.kurs .nlwrap :is(a.nl,.nl-caret){color:var(--lt-text)}'+
 '@media(min-width:721px) and (max-width:1190px){nav.gnav .in{gap:4px 12px}nav.gnav ul>li>.nl{padding:0 10px!important}nav.gnav .nlwrap a.nl{padding:0 0 0 10px!important}nav.gnav .nl-caret{width:24px!important;padding:0 6px 0 0!important}}'+
+/* Sieben Einträge in der Menüleiste (seit 1.1.2027: Erstellen, Kursinfos, Lernweg, Sprache, Themenpool, Üben): schmalere Abstände, damit die Leiste neben Name und Reitern in eine Zeile passt */
+'@media(min-width:721px){:is(nav.gnav,nav.site) ul>li>a.nl{padding:0 9px!important}:is(nav.gnav,nav.site) .nlwrap a.nl{padding:0 0 0 9px!important}:is(nav.gnav,nav.site) .nl-caret{width:22px!important;padding:0 5px 0 0!important}}'+
+'@media(min-width:721px) and (max-width:899px){:is(nav.gnav,nav.site) ul>li>a.nl{padding:0 7px!important;font-size:14px!important}:is(nav.gnav,nav.site) .nlwrap a.nl{padding:0 0 0 7px!important;font-size:14px!important}}'+
 '@media(min-width:721px) and (max-width:899px){nav.gnav .gameTab{height:42px!important;border-radius:0 0 18px 18px!important}nav.gnav .gameTab svg{margin-top:0!important}}'+
 '@media(max-width:720px){nav.gnav .in{padding-top:4px!important;padding-bottom:6px!important;min-height:56px}nav.gnav ul{flex-wrap:wrap!important;overflow:visible!important;border-radius:16px!important}nav.gnav ul>li>.nl{border-radius:0!important}:is(nav.site,nav.gnav) .gameTab{height:42px!important;border-radius:0 0 18px 18px!important}:is(nav.site,nav.gnav) .gameTab svg{margin-top:0!important}}'+
 /* mittlere Breiten: beide Reiter oben rechts festhalten, damit sie nicht allein in die nächste Zeile rutschen */
@@ -143,7 +146,7 @@ window.GWColor={get:function(){ return cur; },set:choose,link:function(){ return
    Es steht in VERT und bekommt deshalb nie Gruppen, auch wenn jemand es in NAMES einträgt. Wird die Liste länger als der Bildschirm, rollt sie nach unten. */
 (function(){
 "use strict";
-var NAMES={subKurs:[null,null,"Unterlagen"],subTools:["Trainer & Praxis","Generatoren"],subSprache:["Lernweg","Grammatik & Sätze","Wortschatz"],subKI:[null,"Themen-Prompts",null]};
+var NAMES={subKurs:[null,null,"Unterlagen"],subTools:["Hören & Sprechen","Lesen & Schreiben","Beruf & Prüfung"],subSprache:["Grammatik","Wortschatz"],subKI:[null,"Themen-Prompts",null]}; /* Reihenfolge der Abschnitte: tools/build_menu.py (MENU) */
 var VERT={subEdu:1};
 var MIN=3,TWO=9,HOVER=!!(window.matchMedia&&window.matchMedia("(hover:hover)").matches),done=false;
 var ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';

@@ -19,6 +19,8 @@ Zusammenfassungen|gateway/#zusammenfassungen|Zusammenfassungen des Unterrichts|l
 Folien|gateway/#folien|Präsentationen zu jedem Lernfeld|slides powerpoint presentation pdf präsentationen
 Durchsagen|gateway/#durchsagen|Poster für den Unterricht, z. B. Break Time|poster announcements break lunch pause
 Lernhilfen|gateway/#lerntools|Über 600 Links zu Tools und Lernseiten|tools apps links lerntools
+Erstellen|gateway/#erstellen|Arbeitsblatt, Test, Quiz, Lernplan, Mindmap, Spickzettel oder Prompt erstellen|generator generatoren erstellen create make
+Lernweg|gateway/#lernweg|Einstieg: Niveau testen, Ziele prüfen, Lernpfad, Mikrolernen|lernweg einstieg start learning journey
 Lerntipps|gateway/#lerntipps|Tipps und Strategien zum Englischlernen|tips learning strategies
 Einstufungstest|gateway/#einstufung|100 Fragen, A1 bis C2|level test placement niveau cefr assessment
 Mikrolernen|gateway/#heute|Lernplan für 15 Minuten: wiederholen, ein Thema, sprechen|microlearning micro learning mikro lernen today daily plan heute fällig wiederholen wiederholung lernplan 15 minuten tagesplan review spaced repetition
