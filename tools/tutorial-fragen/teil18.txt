@@ -1,0 +1,177 @@
+# Tutorials, Teil 18 (Themen 137 bis 144 der Liste)
+
+## Haskell Programming Language
+What kind of language is Haskell? | A purely functional programming language | A markup language for documents | An assembly language for chips | A scripting language for web pages only | Haskell ist eine rein funktionale Programmiersprache.
+After whom is Haskell named? | The logician Haskell Curry | The inventor of the transistor | A city in the United States | A character in a novel | Haskell ist nach dem Logiker Haskell Curry benannt.
+What is the most widely used Haskell compiler called? | GHC | HCC | HJVM | GNU Haskell Basic | Der verbreitetste Haskell-Compiler heißt GHC.
+What does "lazy evaluation" mean in Haskell? | Values are computed only when they are needed | Programs start after a long delay every time | The compiler works only at night | Functions are never executed | In Haskell werden Werte erst berechnet, wenn sie gebraucht werden.
+What does lazy evaluation make possible? | Working with infinite lists | Running without any memory | Writing without functions | Compiling without a compiler | Lazy Evaluation ermöglicht das Arbeiten mit unendlichen Listen.
+How is Haskell typed? | Statically and strongly, with type inference | Not at all | Only at run time | Only with numbers and never with any text | Haskell ist statisch und stark typisiert, mit Typinferenz.
+What does "type inference" mean? | The compiler works out the types by itself | The programmer writes every type twice | The types are checked by the user | The types are stored in a database | Typinferenz: Der Compiler ermittelt die Typen selbst.
+What does the type signature "add :: Int -> Int -> Int" describe? | A function that takes two integers and returns an integer | A list with three integers | A loop that runs three times | A variable that changes three times while the program runs | Die Signatur beschreibt eine Funktion, die zwei Ganzzahlen nimmt und eine Ganzzahl zurückgibt.
+Can a variable be changed after it has been defined in Haskell? | No, values are immutable | Yes, at any time | Yes, but only in loops | Only on Fridays | Nein, Werte sind in Haskell unveränderlich.
+What replaces classic loops in Haskell? | Recursion and higher-order functions | goto statements and labels in the code | Manual counters | Nothing at all | Klassische Schleifen ersetzt Haskell durch Rekursion und Funktionen höherer Ordnung.
+What is "pattern matching"? | Choosing a function branch by the shape of the input | Searching for a picture in a file on a hard disk | Comparing two passwords | Sorting a list by color | Pattern Matching wählt einen Funktionszweig nach der Form der Eingabe.
+What is "currying"? | Treating a function with several arguments as a chain of one-argument functions | Adding spices to the code | Deleting the arguments of a function one after the other until none is left | Running a function in a hurry | Currying behandelt eine Funktion mit mehreren Argumenten als Kette einstelliger Funktionen.
+What does the type "Maybe a" express? | A value that may be present (Just) or absent (Nothing) | A value that is always wrong | A value that changes at random each time it is read | A value without any type | „Maybe a“ drückt einen Wert aus, der da sein kann (Just) oder fehlt (Nothing).
+Which problem of other languages does Maybe help to avoid? | Errors caused by null references | Slow network connections abroad | Full hard disks | Missing semicolons | Maybe hilft, Fehler durch Null-Verweise zu vermeiden.
+What is a "type class"? | A set of functions that a type can implement, such as Eq or Show | A lesson about typing | A class with only one object and no methods that can be called | A folder for source files | Eine Typklasse ist ein Satz von Funktionen, den ein Typ implementieren kann, etwa Eq oder Show.
+How does Haskell separate side effects from pure code? | With the IO type | With comments in the code | With a second compiler | With global variables | Seiteneffekte trennt Haskell mit dem Typ IO von reinem Code.
+What is the "do" notation used for? | Writing sequences of actions, for example in IO, in a readable way | Repeating a block ten times and printing a short message each time | Deleting old modules | Defining new operators only | Mit der do-Notation schreibt man Folgen von Aktionen, etwa in IO, lesbar auf.
+What does the expression map (*2) [1,2,3] produce? | [2,4,6] | [1,2,3] | [3,2,1] | [6] | Der Ausdruck map (*2) [1,2,3] ergibt [2,4,6].
+What are Cabal and Stack? | Build and package tools for Haskell | Data structures for graphs | Editors for Windows | Two Haskell compilers for phones | Cabal und Stack sind Build- und Paketwerkzeuge für Haskell.
+Where is Haskell typically used? | In research, teaching and some finance and compiler projects | In most mobile games | In the BIOS of every PC and in the firmware of printers | In office spreadsheets | Haskell nutzt man typischerweise in Forschung, Lehre sowie einigen Finanz- und Compilerprojekten.
+
+## HBase Database
+What is Apache HBase? | A distributed NoSQL database on top of Hadoop | A relational database for desktops and laptops | A base station for mobile phones | A tool for drawing diagrams | Apache HBase ist eine verteilte NoSQL-Datenbank auf Basis von Hadoop.
+On which Google system is the design of HBase modeled? | Bigtable | Gmail | Chrome OS | AdWords | Vorbild für HBase ist Googles Bigtable.
+Where does HBase store its files? | In HDFS | In the Windows registry | On a floppy disk | In the browser cache | HBase speichert seine Dateien in HDFS.
+What kind of data model does HBase use? | A wide-column model | A model of fixed relations with joins | A pure graph model | A model of flat text files | HBase nutzt ein Wide-Column-Modell.
+What identifies a row in HBase? | The row key | The row color | The file name | The user name | Eine Zeile identifiziert in HBase der Zeilenschlüssel.
+How are the rows of a table stored? | Sorted by row key | In random order | Sorted by file size | Sorted by date of purchase | Die Zeilen liegen nach Zeilenschlüssel sortiert vor.
+What is a "column family"? | A group of columns that is stored together | A family that owns a database and rents it out | A table with one column | A backup of a column | Eine Spaltenfamilie ist eine Gruppe von Spalten, die zusammen gespeichert wird.
+When must column families be defined? | When the table is created | Never | After every query at night | Once a year | Spaltenfamilien legt man beim Erstellen der Tabelle fest.
+What does each cell value carry in addition? | A timestamp as its version | A price tag in euros or dollars | A picture | A password | Jeder Zellwert trägt zusätzlich einen Zeitstempel als Version.
+What is a "region" in HBase? | A contiguous range of rows of a table | A country with a data center in it | A folder on the desktop | A part of the screen | Eine Region ist ein zusammenhängender Bereich von Zeilen einer Tabelle.
+What does a "RegionServer" do? | It serves the reads and writes for its regions | It prints regional maps | It sells licenses in a region | It cools one part of the cluster with fans | Ein RegionServer bedient die Lese- und Schreibzugriffe seiner Regionen.
+What is the task of the HMaster? | Assigning regions and managing the cluster | Storing every single cell | Drawing the user interface | Writing the application code in Java or Python | Der HMaster weist Regionen zu und verwaltet den Cluster.
+Which service does HBase use for coordination? | Apache ZooKeeper | Apache OpenOffice | Apache Ant | Apache FOP | Zur Koordination nutzt HBase Apache ZooKeeper.
+Which command writes a value in the HBase shell? | put | insert into | write-cell | add | In der HBase-Shell schreibt put einen Wert.
+Which command reads a single row in the HBase shell? | get | select one | fetch-row | read | Eine einzelne Zeile liest get.
+Which command reads a range of rows? | scan | list-all | range | browse | Einen Zeilenbereich liest scan.
+What is the "write-ahead log" for? | Recovering changes after a server crash | Writing a diary of the team every evening | Logging in to the shell | Planning future tables | Das Write-Ahead-Log dient der Wiederherstellung von Änderungen nach einem Serverabsturz.
+What is the "MemStore"? | A buffer in memory for new writes | A shop for RAM modules | A table of all the users and roles | A file with passwords | Der MemStore ist ein Puffer im Arbeitsspeicher für neue Schreibvorgänge.
+Why is the design of the row key so important? | It decides how fast data is found and how evenly the load is spread | It decides the color of the table | It decides the price of the license and the length of the contract | It decides the name of the cluster | Der Zeilenschlüssel bestimmt, wie schnell Daten gefunden werden und wie gleichmäßig sich die Last verteilt.
+For which kind of workload is HBase a good fit? | Fast random reads and writes on very large tables | Complex joins across many small tables at once | Editing text documents | Streaming films to viewers | HBase passt zu schnellen wahlfreien Lese- und Schreibzugriffen auf sehr großen Tabellen.
+
+## HDFS (Hadoop Distributed File System)
+What is HDFS? | A file system that spreads files over many machines | A file system for one USB stick | A format for high-definition films on Blu-ray discs | A hard disk with a fast interface | HDFS ist ein Dateisystem, das Dateien über viele Maschinen verteilt.
+For which kind of files is HDFS designed? | For very large files | For many tiny files | For hidden system files | For temporary browser files | HDFS ist für sehr große Dateien ausgelegt.
+Into what does HDFS split a file? | Into blocks | Into letters | Into tables | Into pixels | HDFS teilt eine Datei in Blöcke auf.
+What is the default block size in current versions? | 128 MB | 128 bytes | 4 KB | 128 TB | Die Standardblockgröße beträgt in aktuellen Versionen 128 MB.
+What does the NameNode store? | The metadata: which blocks belong to which file and where they are | The contents of all the files in full, byte by byte, as a backup copy | The passwords of the users | The pictures of the cluster | Der NameNode speichert die Metadaten: welche Blöcke zu welcher Datei gehören und wo sie liegen.
+What do the DataNodes store? | The actual data blocks | Only the file names | The invoices of the cluster | The source code of Hadoop | Die DataNodes speichern die eigentlichen Datenblöcke.
+What is the default replication factor? | Three | One | Ten | Fifty | Der Standard-Replikationsfaktor ist drei.
+What does a replication factor of three mean? | Each block is stored on three different machines | Each file is divided into three parts of equal size | Three users may read a file | Three clusters are needed | Replikationsfaktor drei: Jeder Block liegt auf drei verschiedenen Maschinen.
+What happens when a DataNode fails? | The missing copies are created again on other nodes | All the files are lost | The cluster is switched off | The users must upload everything again by hand | Fällt ein DataNode aus, werden die fehlenden Kopien auf anderen Knoten neu angelegt.
+How does the NameNode notice that a DataNode is alive? | Through regular heartbeat signals | Through a phone call | Through a printed report | Through the color of a lamp only | Der NameNode erkennt lebende DataNodes an regelmäßigen Heartbeat-Signalen.
+What is the access pattern of HDFS? | Write once, read many times | Write many times, read never | Edit in the middle of a file constantly | Read once, then delete | Zugriffsmuster von HDFS: einmal schreiben, oft lesen.
+Why are many small files a problem for HDFS? | Every file uses memory in the NameNode | Small files cannot be read | Small files are always encrypted twice | Small files need three clusters | Viele kleine Dateien belasten HDFS, weil jede Datei Speicher im NameNode belegt.
+What is "rack awareness"? | Copies are placed in different racks to survive the failure of a rack | Servers know the weight of a rack and refuse to work if it is too heavy | Administrators count the racks | Racks are painted in colors | Rack Awareness: Kopien liegen in verschiedenen Racks, um einen Rack-Ausfall zu überstehen.
+Which command lists the files of a directory in HDFS? | hdfs dfs -ls | hdfs show files | hadoop dir /all | dfs list-now | Dateien eines Verzeichnisses listet hdfs dfs -ls auf.
+Which command copies a local file into HDFS? | hdfs dfs -put | hdfs dfs -send-up | hdfs copy-in | hadoop upload | Eine lokale Datei kopiert hdfs dfs -put nach HDFS.
+Which command copies a file from HDFS to the local disk? | hdfs dfs -get | hdfs dfs -bring | hdfs copy-out | hadoop download | Eine Datei aus HDFS holt hdfs dfs -get auf die lokale Platte.
+Why was the NameNode a "single point of failure" in early versions? | Without it, nobody could find the blocks of the files | It stored all the data blocks | It was the only machine with a fan and a power supply | It had no network cable | Ohne NameNode fand niemand mehr die Blöcke der Dateien.
+How is this problem solved today? | With a standby NameNode for high availability | With a larger monitor for the administrator | With fewer DataNodes | With paper backups | Heute löst ein Standby-NameNode das Problem durch Hochverfügbarkeit.
+Is HDFS suitable for fast access to single small records? | No, it is built for large sequential reads | Yes, that is its main purpose | Yes, but only at night | No, because it cannot store data at all | Nein, HDFS ist für große sequenzielle Lesezugriffe gebaut.
+Which systems build on HDFS as storage? | Hive and HBase | Word and Excel | Photoshop and GIMP | Chrome and Firefox | Auf HDFS als Speicher bauen Hive und HBase auf.
+
+## Heap Data Structures
+What is a heap as a data structure? | A tree in which every parent is ordered relative to its children | A pile of unsorted files | A table with two columns | A list of free memory only that the program may use later on | Ein Heap ist ein Baum, in dem jeder Elternknoten zu seinen Kindern geordnet ist.
+What is true of a "max-heap"? | Every parent is greater than or equal to its children | Every parent is smaller than its children in value | All the values are the same | Only the leaves are sorted | Im Max-Heap ist jeder Elternknoten größer oder gleich seinen Kindern.
+What is true of a "min-heap"? | Every parent is smaller than or equal to its children | Every parent is greater than its children in value | The largest value is at the root | The tree has only one node | Im Min-Heap ist jeder Elternknoten kleiner oder gleich seinen Kindern.
+Where is the largest element of a max-heap? | At the root | In the last leaf | In the middle level | Anywhere at random | Das größte Element eines Max-Heaps steht an der Wurzel.
+What shape does a binary heap have? | A complete binary tree | A long chain of single nodes | A ring | A star | Ein binärer Heap hat die Form eines vollständigen Binärbaums.
+In which simple structure is a binary heap usually stored? | In an array | In a hash table | In a linked ring | In a text file | Einen binären Heap speichert man meist in einem Array.
+Where are the children of the node at index i, when counting starts at 0? | At 2i+1 and 2i+2 | At i+1 and i+2 | At i/2 and i/3 | At 3i and 4i | Die Kinder des Knotens i liegen bei 2i+1 und 2i+2.
+Where is the parent of the node at index i, when counting starts at 0? | At (i-1)/2, rounded down | At 2i | At (i+1)*2, rounded up | At i*i | Der Elternknoten von i liegt bei (i-1)/2, abgerundet.
+What happens when an element is inserted? | It is added at the end and moved up until the order is right | It is always placed at the root and the old root is deleted | The whole heap is sorted again | The oldest element is deleted | Beim Einfügen wird das Element ans Ende gesetzt und nach oben verschoben, bis die Ordnung stimmt.
+What is this moving up called? | Sift up (or bubble up) | Shut down (or power off) | Roll back | Log out | Dieses Hochschieben heißt „sift up“ oder „bubble up“.
+How long does inserting into a heap with n elements take? | O(log n) | O(n²) | O(n!) | O(2ⁿ) | Das Einfügen in einen Heap mit n Elementen dauert O(log n).
+How long does reading the largest element of a max-heap take? | O(1) | O(n) | O(n log n) | O(n²) | Das größte Element eines Max-Heaps liest man in O(1).
+What happens when the root is removed? | The last element moves to the root and is sifted down | The heap is deleted | All the leaves are removed and the root stays as it is | Nothing changes | Beim Entfernen der Wurzel rückt das letzte Element an die Wurzel und sinkt nach unten.
+Which abstract data type is usually implemented with a heap? | The priority queue | The stack | The dictionary | The set of strings | Mit einem Heap implementiert man meist die Prioritätswarteschlange.
+What does a priority queue always return first? | The element with the highest priority | The element that arrived first in the queue | The element that arrived last | A random element | Eine Prioritätswarteschlange liefert stets zuerst das Element mit der höchsten Priorität.
+Which sorting algorithm is based on a heap? | Heapsort | Bubble sort | Quicksort | Merge sort | Auf einem Heap beruht der Sortieralgorithmus Heapsort.
+What is the running time of heapsort? | O(n log n) | O(n) | O(log n) | O(1) | Heapsort hat die Laufzeit O(n log n).
+Which shortest-path algorithm typically uses a priority queue? | Dijkstra's algorithm | Binary search in an array | Bubble sort | Linear search | Eine Prioritätswarteschlange nutzt typischerweise Dijkstras Algorithmus.
+Is a heap completely sorted? | No, only the relation between parents and children is guaranteed | Yes, from left to right | Yes, like a sorted array | No, it has no order at all and is just a random collection of values | Nein, garantiert ist nur die Beziehung zwischen Eltern und Kindern.
+What is the difference between the heap data structure and "heap memory"? | They are two different things with the same name | They are exactly the same thing | Heap memory is always a max-heap | The data structure is a kind of RAM in the computer | Die Datenstruktur Heap und der Heap-Speicher sind zwei verschiedene Dinge mit gleichem Namen.
+
+## Hive Data Warehouse
+Which statement lists the tables of a Hive database? | SHOW TABLES | LIST ALL TABLES | PRINT TABLES | DIR TABLES | Die Tabellen einer Hive-Datenbank listet SHOW TABLES auf.
+Which statement shows the columns of a Hive table? | DESCRIBE | COLUMNS OF | LOOK AT | SHOW ME | Die Spalten einer Hive-Tabelle zeigt DESCRIBE.
+Which statement loads a file into a Hive table? | LOAD DATA | PUSH FILE | IMPORT NOW | COPY IN | Eine Datei lädt man mit LOAD DATA in eine Hive-Tabelle.
+What does INSERT OVERWRITE do? | It replaces the existing data of a table or partition | It adds rows and keeps the old ones exactly as they were before | It deletes the table definition | It renames a column | INSERT OVERWRITE ersetzt die vorhandenen Daten einer Tabelle oder Partition.
+What does the statement EXPLAIN show? | The execution plan of a query | The manual of Hive | The errors of yesterday | The users of the cluster | EXPLAIN zeigt den Ausführungsplan einer Abfrage.
+What is "bucketing" in Hive? | Dividing the data into a fixed number of files by the hash of a column | Collecting water in the data center in large buckets under the ceiling | Deleting old partitions | Sorting the tables by name | Bucketing teilt die Daten nach dem Hash einer Spalte in eine feste Zahl von Dateien.
+For what is bucketing useful? | For efficient joins and sampling | For nicer table names and columns | For shorter passwords | For colored reports | Bucketing nützt effizienten Joins und Stichproben.
+What is the default warehouse directory of Hive in HDFS? | /user/hive/warehouse | /home/hive/desktop | /tmp/hive/trash | /etc/hive/tables.txt | Das Standard-Warehouse-Verzeichnis von Hive ist /user/hive/warehouse.
+What is HiveServer2? | The service through which clients send queries to Hive | The second hard disk of the server in the cluster | A backup of the metastore | A game for administrators | HiveServer2 ist der Dienst, über den Clients Abfragen an Hive senden.
+What is Beeline? | A command-line client for HiveServer2 | A network cable for clusters of servers | A tool for drawing lines | A phone line for the support | Beeline ist ein Kommandozeilen-Client für HiveServer2.
+Through which standard interfaces do BI tools connect to Hive? | JDBC and ODBC | HDMI and USB | SMTP and POP3 | VGA and DVI | BI-Werkzeuge verbinden sich über JDBC und ODBC mit Hive.
+Which execution engine replaced MapReduce as the usual choice in newer Hive versions? | Apache Tez | Apache Ant | Apache Derby only | Apache Velocity | In neueren Hive-Versionen ersetzte Apache Tez MapReduce als übliche Engine.
+What is a "SerDe" in Hive? | A component that reads and writes a data format | A server in Germany that stores the backup files | A kind of partition | A user role | Ein SerDe ist eine Komponente, die ein Datenformat liest und schreibt.
+Which complex data types does Hive support? | ARRAY, MAP and STRUCT | PICTURE, SOUND and VIDEO | CIRCLE, LINE and POINT | LETTER, WORD and PAGE | Hive unterstützt die komplexen Typen ARRAY, MAP und STRUCT.
+Why is the ORC format popular for Hive tables? | It is columnar and compresses well | It can be read in a text editor | It stores one value per file | It needs no schema | ORC ist beliebt, weil es spaltenorientiert ist und gut komprimiert.
+What is "dynamic partitioning"? | Hive creates the partitions from the values in the data | The partitions move between servers | The user draws the partitions by hand with the mouse | The partitions change every second | Bei dynamischer Partitionierung legt Hive die Partitionen aus den Werten der Daten an.
+What does the clause LIMIT 10 do? | It returns at most ten rows | It runs the query ten times | It waits ten seconds | It allows ten users | LIMIT 10 liefert höchstens zehn Zeilen.
+What is the "small files problem" in Hive? | Very many tiny files slow down queries and burden the NameNode | Small files are shown too small on the screen of the analyst | Small tables cannot be created | Small queries are forbidden | Sehr viele winzige Dateien bremsen Abfragen und belasten den NameNode.
+What is a "view" in Hive? | A saved query that is used like a table | A window of the Hive shell on the desktop | A picture of the cluster | A copy of all the data | Eine View ist eine gespeicherte Abfrage, die man wie eine Tabelle nutzt.
+In which database does Hive keep its metastore by default in a test setup? | In an embedded Derby database | In a Word document | In the Windows registry only | In a Redis cache | In einer Testinstallation liegt der Metastore standardmäßig in einer eingebetteten Derby-Datenbank.
+
+## HTML Markup Language
+What does HTML stand for? | HyperText Markup Language | High Transfer Mail Link | Home Tool Making Language | Hyper Tabular Main Layer | HTML steht für „HyperText Markup Language“.
+What is HTML used for? | Describing the structure and content of web pages | Styling the colors of web pages and of the fonts | Storing the data of a shop | Running programs on a server | Mit HTML beschreibt man Struktur und Inhalt von Webseiten.
+Is HTML a programming language? | No, it is a markup language | Yes, like Java | Yes, like C++ | No, it is a database table | Nein, HTML ist eine Auszeichnungssprache.
+What is a "tag"? | A keyword in angle brackets, such as <p> | A price label on a page in an online shop | A file on the server | A user of a website | Ein Tag ist ein Schlüsselwort in spitzen Klammern, etwa <p>.
+What is an "element"? | A start tag, its content and an end tag | A folder with pictures | A color in the style sheet of a page | A part of the URL | Ein Element besteht aus Start-Tag, Inhalt und End-Tag.
+How does an end tag differ from a start tag? | It has a slash after the opening bracket | It is written in capital letters only | It has two brackets | It is placed before the content | Ein End-Tag hat einen Schrägstrich nach der öffnenden Klammer.
+What does the first line <!DOCTYPE html> tell the browser? | That the document is an HTML5 document | That the page is encrypted | That the page has no images or videos | That the page is in German | <!DOCTYPE html> sagt dem Browser: Dies ist ein HTML5-Dokument.
+What belongs in the <head> of a page? | Information about the page, such as the title | The visible text of the page for the visitor | The footer of the page | The main picture | In den <head> gehören Angaben über die Seite, etwa der Titel.
+What belongs in the <body>? | The visible content of the page | The name of the server | The passwords of the users | The settings of the browser | In den <body> gehört der sichtbare Inhalt der Seite.
+Which element is the most important heading? | <h1> | <h6> | <head> | <title1> | Die wichtigste Überschrift ist <h1>.
+Which element marks a paragraph? | <p> | <par> | <text> | <pg> | Einen Absatz kennzeichnet <p>.
+Which element creates a link? | <a> | <link-to> | <url> | <go> | Einen Link erzeugt <a>.
+Which attribute of a link holds the target address? | href | src | target-url | goto | Die Zieladresse eines Links steht im Attribut href.
+Which element embeds an image? | <img> | <picture-file> | <photo> | <image-box> | Ein Bild bindet <img> ein.
+What is the attribute "alt" of an image for? | A text alternative for screen readers and missing images | An older version of the picture in a much lower quality | The size of the picture | A second link | Das Attribut „alt“ liefert eine Textalternative für Screenreader und fehlende Bilder.
+Which elements create an unordered list with items? | <ul> and <li> | <list> and <item> | <ol> and <p> | <dl> and <a> | Eine ungeordnete Liste erzeugen <ul> und <li>.
+Which element defines a row in a table? | <tr> | <row> | <td-line> | <tl> | Eine Tabellenzeile definiert <tr>.
+Which element collects input fields that are sent to a server? | <form> | <send> | <input-group> | <post> | Eingabefelder, die an einen Server gesendet werden, fasst <form> zusammen.
+What is an "attribute"? | Extra information in a start tag, written as name="value" | A comment in the source code that browsers do not show | A kind of heading | A file with styles | Ein Attribut ist eine Zusatzangabe im Start-Tag, geschrieben als name="value".
+How is a comment written in HTML? | <!-- comment --> | // comment | /* comment */ | # comment | Einen Kommentar schreibt man in HTML als <!-- comment -->.
+
+## HTML Canvas Graphics
+What is the HTML element <canvas> for? | Drawing graphics with JavaScript | Showing a video file | Collecting form data | Playing background music quietly | Das Element <canvas> dient zum Zeichnen von Grafiken mit JavaScript.
+What does an empty canvas show without a script? | Nothing; it is a blank area | A default picture of a landscape | A loading animation | The logo of the browser | Ein leeres Canvas zeigt ohne Skript nichts; es ist eine leere Fläche.
+Which method gives access to the drawing functions? | getContext("2d") | openCanvas() | startDraw("flat") | getPen() | Zugriff auf die Zeichenfunktionen gibt getContext("2d").
+Where is the point (0, 0) of a canvas? | In the top left corner | In the center | In the bottom right corner | In the bottom left corner | Der Punkt (0, 0) liegt in der oberen linken Ecke.
+In which direction does the y value grow? | Downward | Upward | To the left | Toward the viewer | Der y-Wert wächst nach unten.
+Which method draws a filled rectangle? | fillRect() | drawBox() | paintSquare() | rectangleFull() | Ein gefülltes Rechteck zeichnet fillRect().
+Which method draws only the outline of a rectangle? | strokeRect() | lineRect() | borderBox() | edgeSquare() | Nur den Umriss eines Rechtecks zeichnet strokeRect().
+Which property sets the fill color? | fillStyle | paintColor | innerColor | colorFill | Die Füllfarbe setzt fillStyle.
+Which method starts a new path? | beginPath() | newLine() | startShape() | openPath() | Einen neuen Pfad beginnt beginPath().
+Which methods are used to draw a straight line? | moveTo() and lineTo() | goTo() and drawTo() | from() and until() | start() and end() | Eine gerade Linie zeichnet man mit moveTo() und lineTo().
+Which method makes the outline of a path visible? | stroke() | show() | ink() | trace() | Den Umriss eines Pfads macht stroke() sichtbar.
+Which method is used for circles and arcs? | arc() | circle() | round() | ring() | Für Kreise und Bögen nutzt man arc().
+Which method writes filled text onto the canvas? | fillText() | writeWords() | printText() | textOut() | Gefüllten Text schreibt fillText() auf das Canvas.
+Which method draws an image onto the canvas? | drawImage() | putPicture() | showPhoto() | loadImg() | Ein Bild zeichnet drawImage() auf das Canvas.
+Which method erases a rectangular area? | clearRect() | wipeBox() | deleteArea() | eraseSquare() | Einen rechteckigen Bereich löscht clearRect().
+Which browser function is recommended for smooth animations? | requestAnimationFrame() | setAnimationLoop() | repeatForever() | animateNow() | Für flüssige Animationen empfiehlt sich requestAnimationFrame().
+How does an animation on a canvas work in principle? | The area is cleared and drawn again for every frame | The browser moves the shapes by itself over time | The canvas plays a video file | The shapes are HTML elements that move | Prinzip der Animation: Für jedes Bild wird die Fläche gelöscht und neu gezeichnet.
+What kind of graphics does a canvas hold? | Pixel graphics | Vector objects in the DOM | Text only | 3D models only | Ein Canvas enthält Pixelgrafik.
+How does SVG differ from canvas? | SVG shapes are elements in the DOM; canvas shapes are only pixels | SVG is only for sound and music; canvas is only for text in forms | SVG cannot be scaled | SVG needs no browser | SVG-Formen sind Elemente im DOM; Canvas-Formen sind nur Pixel.
+Why must a canvas have alternative content for accessibility? | Screen readers cannot read what is drawn as pixels | Canvas is always invisible | Browsers block canvas by default | Drawings are deleted after a minute by the browser | Screenreader können als Pixel Gezeichnetes nicht lesen.
+
+## HTML5 Development
+What is HTML5? | The current generation of the HTML standard | The fifth website of a company or a school | A database version | A web browser | HTML5 ist die aktuelle Generation des HTML-Standards.
+What are "semantic elements"? | Elements whose names describe the meaning of their content | Elements that have no meaning | Elements that only change colors and fonts on the screen | Elements for the server only | Semantische Elemente beschreiben mit ihrem Namen die Bedeutung ihres Inhalts.
+Which of these are semantic elements of HTML5? | <header>, <nav>, <main> and <footer> | <div>, <span>, <b>, <i>, <u> and <s> | <font>, <center> and <big> | <frame> and <frameset> | Semantische HTML5-Elemente sind <header>, <nav>, <main> und <footer>.
+Which element contains the main navigation links? | <nav> | <menu-links> | <go> | <path> | Die Hauptnavigation steht in <nav>.
+Which element marks self-contained content such as a blog post? | <article> | <story> | <post> | <text-block> | In sich geschlossenen Inhalt wie einen Blogbeitrag kennzeichnet <article>.
+Who benefits from semantic elements? | Screen readers and search engines | Only the graphics card and monitor | Only the printer | Nobody at all | Von semantischen Elementen profitieren Screenreader und Suchmaschinen.
+Which element plays video without a plug-in? | <video> | <movie> | <flash> | <film-player> | Video ohne Plug-in spielt <video> ab.
+Which plug-in did HTML5 video and audio largely replace? | Adobe Flash | Adobe Reader | Java Runtime only | WinZip | HTML5-Video und -Audio ersetzten weitgehend Adobe Flash.
+Which element plays sound files? | <audio> | <sound> | <music> | <mp3> | Tondateien spielt <audio> ab.
+Which input type shows a date picker in many browsers? | type="date" | type="calendar" | type="day" | type="when" | Eine Datumsauswahl zeigt in vielen Browsern type="date".
+Which input type checks roughly whether an e-mail address was entered? | type="email" | type="mailbox" | type="at" | type="address" | Grob prüft type="email", ob eine E-Mail-Adresse eingegeben wurde.
+Which attribute makes a form field mandatory? | required | must | needed | important | Ein Pflichtfeld erzeugt das Attribut required.
+Which attribute shows a hint inside an empty input field? | placeholder | hint-text | preview | shadow | Einen Hinweis im leeren Eingabefeld zeigt placeholder.
+What is "localStorage"? | A store in the browser that keeps data after the browser is closed | A hard disk in the office | A folder on the web server | A cookie that is sent with every request to the server and back | localStorage ist ein Speicher im Browser, der Daten auch nach dem Schließen behält.
+How does "sessionStorage" differ from localStorage? | Its data is removed when the tab is closed | Its data is stored on the server | Its data never disappears | Its data is visible to all websites at once | Die Daten von sessionStorage verschwinden, wenn der Tab geschlossen wird.
+What does the Geolocation API provide, with the user's permission? | The position of the device | The address of the server | The name of the user | The language of the page | Mit Erlaubnis des Nutzers liefert die Geolocation-API die Position des Geräts.
+What is the viewport meta tag used for? | Making the page fit the width of mobile screens | Showing the page in 3D | Hiding the page from search engines such as Google | Changing the language of the page | Das Viewport-Meta-Tag passt die Seite an die Breite mobiler Bildschirme an.
+Which attribute of <script> loads a script without blocking the parsing of the page? | defer | later | wait | slow | Ein Skript lädt das Attribut defer, ohne das Parsen der Seite zu blockieren.
+What are "data-*" attributes for? | Storing custom data on an element | Loading a database | Encrypting the page | Setting the date of the page | Mit data-*-Attributen speichert man eigene Daten an einem Element.
+What does a "web worker" do? | It runs JavaScript in the background without freezing the page | It repairs web servers | It designs web pages | It answers customer e-mails for the owner of an online shop | Ein Web Worker führt JavaScript im Hintergrund aus, ohne die Seite einzufrieren.
