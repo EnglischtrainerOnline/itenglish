@@ -39,7 +39,7 @@ for f in (ROOT/"gateway/faelle").glob("*.json"):
 for t in json.loads(rd("gateway/englischtexte.json"))["list"]: feedback("englischtexte.json "+t["id"], [t]+t["q"])
 
 # 2 Gemeinsame Dateien gibt es nur einmal, im Hauptordner (sonst lädt der Browser sie in jedem Teil neu)
-for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js", "merke.js", "miniplayer.js", "adressleiste.js", "melden.js", "geloest.js", "wuerfel.js", "zufallsquiz.js", "rangliste.js", "weiter.js", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"]:
+for n in ["gateway-color.js", "gwlook.js", "lesson-themes.js", "lesson-timer.js", "merke.js", "adressleiste.js", "melden.js", "geloest.js", "wuerfel.js", "zufallsquiz.js", "rangliste.js", "weiter.js", "fonts/outfit-latin-500-normal.woff2", "fonts/outfit-latin-600-normal.woff2", "fonts/outfit-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2"]:
     if not (ROOT/n).exists(): bad("Shared file missing", n)
     for p in PARTS[1:]:
         if (ROOT/p/n).exists(): bad("Shared file copied", f"{p}{n}: keep only the one in the main folder and link to ../{n}")

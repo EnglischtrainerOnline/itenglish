@@ -139,8 +139,8 @@
   function film(i){var it=IT[i];return it[0]==="d"?V[it[3].slice(D.length).replace("/","")]||null:null;}
   function kind(v){return v[2]===1?"Trailer":v[2]===2?"Ausschnitte":"Film";}
   function pageUrl(v){return "https://www.youtube.com/watch?v="+v[0].split(",")[0];}
-  /* t = Sekunde, i = Teil: so läuft ein Film beim Wechsel zwischen Leinwand und Mini-Player an derselben Stelle weiter. enablejsapi: der Player meldet seine Sekunde (GWMini.track). */
-  function embedUrl(v,t,i){ return GWMini.url(v[0],t,i); }
+  /* Adresse des Players; mehrere Teile müssen alle in playlist stehen, sonst beginnt YouTube mit Teil 2. (Der Mini-Player wurde am 1.1.2027 entfernt.) */
+  function embedUrl(v){ var a=v[0].split(","); return "https://www.youtube-nocookie.com/embed/"+a[0]+"?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&hl=de&cc_load_policy=1&cc_lang_pref=en"+(a.length>1?"&playlist="+a.join(","):""); }
   var catLabel={}; CATS.forEach(function(c){catLabel[c[0]]=c[1];});
   var state={src:"",cat:"",q:""}, cur=0, ST="idle", pt=0, rt=3, opened=false, DUR=14, last=0, raf=0, shown=false;
   var $=function(id){return document.getElementById(id);};
@@ -258,7 +258,6 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
     var showOv=(ST==="idle"); if(ov.hidden===showOv) ov.hidden=!showOv;
     var showW=!isF&&pt>=12.4&&ST!=="idle"; if(watch.hidden===showW) watch.hidden=!showW;
     if(seek.hidden!==isF){seek.hidden=isF;$("edTime").hidden=isF;}
-    if($("edMini").hidden===isF) $("edMini").hidden=!isF;
     seek.value=String(Math.round(Math.max(0,pt)*100));
     $("edTime").textContent=mmss(Math.max(0,pt))+" / "+mmss(DUR);
   }
@@ -273,43 +272,19 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
     cv.setAttribute("aria-label","Leinwand: "+it[1]);
   }
   /* ---------- Film im Player ---------- */
-  var frame=null, tr=null;
-  function stopFilm(){ if(tr){tr.stop();tr=null;} if(frame){frame.remove();frame=null;ST="idle";pt=0;} }
-  function playFilm(v,t,i){
-    stopFilm(); GWMini.stop();   /* nie zwei Filme gleichzeitig: ein Video im Mini-Player endet, das Fenster bleibt offen */
+  var frame=null;
+  function stopFilm(){ if(frame){frame.remove();frame=null;ST="idle";pt=0;} }
+  function playFilm(v){
+    stopFilm();
     frame=document.createElement("iframe");
     frame.title=kind(v)+": "+IT[cur][1];
     frame.allow="autoplay; fullscreen; encrypted-media; picture-in-picture";
     frame.allowFullscreen=true;
     frame.referrerPolicy="strict-origin-when-cross-origin"; /* YouTube verlangt die Herkunft der Seite (sonst Fehler 153) */
-    tr=GWMini.track(frame,i||0,t||0);
-    frame.src=embedUrl(v,t,i);
+    frame.src=embedUrl(v);
     scr.insertBefore(frame,cv.nextSibling);
     openCurtains(); ST="film"; pt=0; sync();
   }
-  /* Mini-Player: der Film zieht von der Leinwand in ein kleines Fenster, das auf allen Seiten des Gateways sichtbar bleibt, bis es geschlossen wird (miniplayer.js im Hauptordner, geladen von suche.js) */
-  function toMini(){
-    var n=cur, v=film(n); if(!v) return;
-    var t=frame&&tr?tr.time():0, i=frame&&tr?tr.index():0;
-    fsOff(); stopFilm(); sync();
-    GWMini.open({title:IT[n][1], sub:kind(v)+" · "+v[1]+" Min. · YouTube", ids:v[0], t:t, i:i});
-  }
-  /* „Zurück auf die Leinwand“ im Mini-Player, auch von einer anderen Seite oder einem anderen Teil des Gateways aus:
-     miniplayer.js legt Film, Sekunde und Teil in gwMiniBack ab. */
-  function fromMini(){
-    var o=null; try{ o=JSON.parse(sessionStorage.getItem("gwMiniBack")||"null"); sessionStorage.removeItem("gwMiniBack"); }catch(e){}
-    if(!o||!o.ids) return;
-    var n=-1, v=null; for(var k=0;k<IT.length;k++){ var f=film(k); if(f&&f[0]===o.ids){ n=k; v=f; break; } }
-    if(n<0) return;
-    var tries=0, go=function(){
-      if(!window.GWMini||root.hidden){ if(++tries<100) setTimeout(go,60); return; }
-      select(n,false); playFilm(v,o.t,o.i); if(scr.scrollIntoView) scr.scrollIntoView({behavior:"auto",block:"center"});
-    };
-    if(root.hidden&&location.hash!=="#edutainment") location.hash="#edutainment";
-    setTimeout(go,80);
-  }
-  window.GWKino={back:fromMini};
-  $("edMini").addEventListener("click",toMini);
   /* Vollbild: Leinwand samt Player; wo der Browser das nicht kann (iPhone), füllt sie das Fenster */
   function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
   function fsWin(on){scr.classList.toggle("fs",on);scr.classList.toggle("fswin",on);document.documentElement.style.overflow=on?"hidden":"";}
@@ -347,7 +322,7 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
   function loop(now){
     raf=requestAnimationFrame(loop);
     var dt=Math.min(.1,(now-last)/1000); last=now;
-    if(root.hidden){ if(frame) toMini(); return; } /* Seite verlassen: Der Film läuft im Mini-Player weiter */
+    if(root.hidden){ if(frame){ fsOff(); stopFilm(); sync(); } return; } /* Seite verlassen: Der Film endet */
     if(ST==="film"||!visible()) return;
     if(ST!=="paused"&&!reduce) rt+=dt;
     if(ST==="playing"){ pt+=dt; if(pt>=DUR){pt=DUR;ST="ended";} }
@@ -446,5 +421,4 @@ function fitText(txt,font,maxW){var s=96;ctx.font=font.replace("{s}",s);while(ct
       return {h:1,k:"ki|"+x[0],tag:x[2],q:'<span lang="de">Wie sagst du das auf Englisch?<br><b>'+esc(x[1])+'</b></span>',o:[esc(x[0])].concat(d),a:0,de:true,e:esc(x[0]+" = "+x[1])}; }); }
     window.GWBox.bar(h,"Wortschatz-Quiz mit Punkten",function(){ return {title:"Kino: Wortschatz zu den Filmen",kick:"Kino",list:list(),id:"ki-wortschatz",pk:"kiProg1"}; },"Ausdrücke"); })();
   raf=requestAnimationFrame(function(n){last=n;loop(n);});
-  fromMini();
 })();

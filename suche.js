@@ -229,8 +229,8 @@ window.addEventListener("click",function(e){
 try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=false; D.head.appendChild(al); }catch(e){}
 /* Kompakter Kopf: Lupe und „Gateways“ neben dem Namen im Menü, auf jeder Seite außer der Startseite (dort fest im Text). Website, Lebenslauf, LinkedIn nur auf der Startseite; „Farben“ am Reiter unten. kopfzeile.js entsteht mit tools/build_kopfzeile.py */
 try{ var kz=D.createElement("script"); kz.src=BASE+"kopfzeile.js"; kz.async=false; D.head.appendChild(kz); }catch(e){}
-/* Mini-Player: Fenster für Video oder Website, auf jeder Seite von Anfang an offen, bis es geschlossen wird (miniplayer.js) */
-try{ var mp=D.createElement("script"); mp.src=BASE+"miniplayer.js"; mp.async=false; D.head.appendChild(mp); }catch(e){}
+/* Mini-Player entfernt (Wunsch von Kip, 1.1.2027): miniplayer.js gibt es nicht mehr. Was er im Browser gemerkt hatte, wird gelöscht. */
+try{ localStorage.removeItem("gwMini1"); sessionStorage.removeItem("gwMiniNow"); sessionStorage.removeItem("gwMiniBack"); }catch(e){}
 /* Punkte auf jeder Seite: Zeile „Fragen zu dieser Seite: x gelöst, y offen“ mit Knopf zum Punktesammeln unter der Kopfzeile (seitenpunkte.js, Daten in punkte/) */
 try{ var sp=D.createElement("script"); sp.src=BASE+"seitenpunkte.js"; sp.async=false; D.head.appendChild(sp); }catch(e){}
 /* Zufallsseite: Reiter mit Misch-Symbol neben dem Popcorn-Reiter im Menü jeder Seite (zufall.js) */
