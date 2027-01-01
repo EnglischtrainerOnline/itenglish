@@ -448,6 +448,8 @@ INIT.gaming=function(){
   var root=$("xGaming");
   J("gaming-prompts.json").then(function(T){
     var KEY="itgw-gaming-done",done=new Set(sget(KEY,[])),st={q:"",c:"*",hide:false,o:-1};
+    var QN={};   /* Spiele mit Punkte-Quiz (gaming-quiz.json, Quiz-Rubrik v): Name -> Nummer im Quiz. Die Datei wächst; Spiele ohne Fragen bekommen keinen Knopf. */
+    function qz(t){return QN[t.t]==null?"":'<a class="btn" href="../quiz/#v-t'+QN[t.t]+'" title="Punkte-Quiz zu diesem Spiel: 20 Fragen, 10 Punkte je richtiger Antwort">Punkte-Quiz</a>';}
     var cats=[];T.forEach(function(t){if(cats.indexOf(t.c)<0)cats.push(t.c);});cats.sort(function(a,b){return a.localeCompare(b,"de");});
     root.innerHTML='<h2 class="sec">Alle Spiele</h2>'+searchBox("gmQ","Spiel suchen, z. B. Minecraft, Valheim, Dota …")+
     '<div class="filters"><label class="hint" style="margin:0">Kategorie <select id="gmCat" style="margin-left:6px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px"><option value="*">Alle Kategorien</option>'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join("")+'</select></label><span class="hint" id="gmCnt" role="status" style="margin:0"></span></div><div class="bar" style="margin:12px 0 16px" aria-hidden="true"><i id="gmBar"></i></div><div class="list" id="gmList"></div>';
@@ -461,12 +463,13 @@ INIT.gaming=function(){
       $("gmCnt").textContent=L.length+" Spiele · "+dn+" / "+T.length+" erledigt";$("gmBar").style.width=Math.round(dn/T.length*100)+"%";
       $("gmList").innerHTML=L.map(function(p){var t=p[0],d=done.has(t.d);
         return '<div class="row rrow'+(d?' done':'')+'"><a class="vid" href="'+esc(yt(t.t))+'" target="_blank" rel="noopener" title="Gameplay auf Englisch bei YouTube suchen" aria-label="YouTube-Videos suchen: '+esc(t.t)+'">'+window.ITGW_YT+'</a><input type="checkbox" data-id="'+esc(t.d)+'"'+(d?' checked':'')+' aria-label="Erledigt: '+esc(t.t)+'"><span class="num">'+(p[1]+1)+'</span>'+
-        '<span class="ttl" lang="en"><button type="button" class="chT" data-open="'+p[1]+'" aria-expanded="'+(st.o===p[1])+'" title="Alle Optionen zu diesem Spiel anzeigen">'+esc(t.t)+'<i aria-hidden="true">▾</i></button> <span class="badge tag">'+esc(t.c)+'</span></span><span class="acts"><a class="btn" href="'+esc(web(t.t)+'&iax=images&ia=images')+'" target="_blank" rel="noopener" title="Bilder zum Spiel suchen (DuckDuckGo)">Bilder</a><a class="btn key" href="'+esc(docUrl(t.d))+'" target="_blank" rel="noopener" title="Lektions-Prompt als Google-Dokument öffnen">Lektion ↗</a><a class="btn" href="'+esc(tut(t.t))+'" target="_blank" rel="noopener" title="Tutorials zum Spiel suchen (DuckDuckGo)">Suche</a></span></div>'+(st.o===p[1]?detail(t):'');}).join("")||'<p class="empty">Keine Treffer.</p>';}
+        '<span class="ttl" lang="en"><button type="button" class="chT" data-open="'+p[1]+'" aria-expanded="'+(st.o===p[1])+'" title="Alle Optionen zu diesem Spiel anzeigen">'+esc(t.t)+'<i aria-hidden="true">▾</i></button> <span class="badge tag">'+esc(t.c)+'</span></span><span class="acts">'+qz(t)+'<a class="btn" href="'+esc(web(t.t)+'&iax=images&ia=images')+'" target="_blank" rel="noopener" title="Bilder zum Spiel suchen (DuckDuckGo)">Bilder</a><a class="btn key" href="'+esc(docUrl(t.d))+'" target="_blank" rel="noopener" title="Lektions-Prompt als Google-Dokument öffnen">Lektion ↗</a><a class="btn" href="'+esc(tut(t.t))+'" target="_blank" rel="noopener" title="Tutorials zum Spiel suchen (DuckDuckGo)">Suche</a></span></div>'+(st.o===p[1]?detail(t):'');}).join("")||'<p class="empty">Keine Treffer.</p>';}
     $("gmList").addEventListener("click",function(ev){var b=ev.target.closest("button.chT");if(!b)return;var i=+b.dataset.open;st.o=st.o===i?-1:i;draw();var nb=$("gmList").querySelector('.chT[data-open="'+i+'"]');if(nb)nb.focus();});
     $("gmQ").addEventListener("input",function(e){st.q=norm(e.target.value.trim());draw();});
     $("gmCat").addEventListener("change",function(e){st.c=e.target.value;draw();});
     $("gmList").addEventListener("change",function(e){var k=e.target.getAttribute("data-id");if(!k)return;if(e.target.checked)done.add(k);else done.delete(k);sset(KEY,Array.from(done));draw();});
     draw();
+    J("gaming-quiz.json").then(function(d){d.t.forEach(function(x,i){QN[x.t]=i;});draw();}).catch(function(){});
   }).catch(function(){root.innerHTML='<p class="empty">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';});
 };
 

@@ -58,8 +58,8 @@ function model(){
     return {t:x[0]+": "+x[1],items:x[2].map(function(y){ return {t:y[1],en:1,href:"quiz/#t-"+lf+"-"+y[0],r:topic(lf,y[0],y[2])}; })}; })});
   G.push({id:"g",t:"Grammatik-Quiz",hint:"Ein Quiz je Grammatik-Thema",subs:L.gk.map(function(k){
     return {t:k[0],items:L.g.filter(function(x){ return x[0]>=k[1]&&x[0]<=k[2]; }).map(function(x){ return {t:x[0]+". "+x[1],en:1,href:"quiz/#g-"+x[0],r:quiz("g-"+x[0])}; })}; })});
-  [["r","Recherche-Quiz","Ein Quiz je Recherche-Thema"],["f","Quiz zu häufigen Fehlern","Finde den richtigen Satz"],["h","Quiz zur Computergeschichte","Ein Quiz je Thema"]].forEach(function(k){
-    G.push({id:k[0],t:k[1],hint:k[2],subs:split(L[k[0]],function(x){ return x[2]; }).map(function(c){
+  [["r","Recherche-Quiz","Ein Quiz je Recherche-Thema"],["f","Quiz zu häufigen Fehlern","Finde den richtigen Satz"],["h","Quiz zur Computergeschichte","Ein Quiz je Thema"],["v","Quiz zu Videospielen","Ein Quiz je Spiel"]].forEach(function(k){
+    G.push({id:k[0],t:k[1],hint:k[2],subs:split(L[k[0]]||[],function(x){ return x[2]; }).map(function(c){
       return {t:c[0],items:c[1].map(function(x){ return {t:x[1],en:k[0]!=="f",href:"quiz/#"+k[0]+"-t"+x[0],r:quiz(k[0]+"-t"+x[0])}; })}; })});
   });
   G.push({id:"k",t:"Kurse: Abschlussquiz",hint:"Das Quiz am Ende jedes Kurses",subs:[{t:"",items:L.k.map(function(x){ var q=ob(ku[x[0]]).q;
