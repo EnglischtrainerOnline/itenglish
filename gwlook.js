@@ -62,6 +62,13 @@ var css=
 +"@media(min-width:1001px){.gwl-hd.gwl-has .gwl-cl{-webkit-line-clamp:6;line-clamp:6}}"
 +"@media(max-width:720px){.gwl-tv{width:min(64%,250px);margin:12px auto 8px}}"
 +"@media print{.gwl-hd .gwl-cl{display:block!important;-webkit-line-clamp:none;line-clamp:none;overflow:visible}.gwl-more{display:none!important}}"
+/* 9 highlighted item (.ftip: "Hervorgehobenes Grammatikthema", Lerntipp, Lernhilfe, Fehler, Prompt, Thema) starts short (1 Jan 2027, Kip: compact pages, the tool as high as possible).
+   Shown at first: heading row with the dice, title, the first short text (or the wrong/right pair), the buttons. Examples, "Warum …" lists and the task open with "Mehr zeigen" (tip() below).
+   Kip's wish of 20 Dec 2026 stays: the random item is still at the top of its page and the dice still shows the next one. */
++".ftip.gwl-fc{padding-top:16px;padding-bottom:14px}.ftip.gwl-fc>h3,.ftip.gwl-fc>ul,.ftip.gwl-fc>.fgo,.ftip.gwl-fc>.fex,.ftip.gwl-fc>h3~.fd,.ftip.gwl-fc>.cl-fbook{display:none!important}"
++".ftip.gwl-fc>.ft{margin:6px 0 10px}.ftip.gwl-fc>.fd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin:-4px 0 0}.ftip.gwl-fc>.fact{margin-top:12px}"
++".ftip .gwl-fm{display:flex;width:max-content;align-items:center;min-height:32px;margin:10px 0 0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--gwa);font:600 14px/1.4 Outfit,'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ftip .gwl-fm:hover{filter:brightness(1.2)}.ftip .gwl-fm:focus-visible{outline:2px solid currentColor;outline-offset:3px}"
++"@media print{.ftip .gwl-fm{display:none!important}.ftip.gwl-fc>*{display:revert!important}}"
 ;
 var SELS;
 function sel(x){ return SELS.split(",").map(function(s){ return s+x; }).join(","); }
@@ -143,6 +150,19 @@ function clamp(h){ try{
   RO.observe(p); fit(p);
 }catch(e){} }
 clamp.n=0;
+/* 9 highlighted item: short at first, "Mehr zeigen" opens it. The box is rebuilt by the dice, so every new box is set up again; whether it is open is remembered per place (id of the surrounding element) until the page is left. */
+var TIP={};
+function tip(f){ try{
+  if(f._gwlT||!f.querySelector(":scope>.ft")) return; f._gwlT=1;
+  if(!f.querySelector(":scope>h3,:scope>ul,:scope>.fex,:scope>.fgo")) return;
+  var k=(f.parentNode&&f.parentNode.id)||"x", b=D.createElement("button"); b.type="button"; b.className="gwl-fm"; b.lang="de";
+  var set=function(open){ f.classList.toggle("gwl-fc",!open); b.textContent=open?"Weniger zeigen":"Mehr zeigen"; b.setAttribute("aria-expanded",open?"true":"false"); TIP[k]=open; };
+  b.addEventListener("click",function(){ set(f.classList.contains("gwl-fc")); });
+  f.appendChild(b); set(!!TIP[k]);
+}catch(e){} }
+function tips(r){ try{ if(r.matches&&r.matches(".ftip")) tip(r); var l=r.querySelectorAll?r.querySelectorAll(".ftip"):[]; for(var i=0;i<l.length;i++) tip(l[i]); }catch(e){} }
+function tipsGo(){ tips(D.body); new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++) if(a[j].nodeType===1) tips(a[j]); } }).observe(D.body,{childList:true,subtree:true}); }
+if(window.MutationObserver){ if(D.body&&D.readyState!=="loading") tipsGo(); else D.addEventListener("DOMContentLoaded",tipsGo); }
 function scene(h,id){ if(h.querySelector(".gwl-tv")) return; h.insertAdjacentHTML("afterbegin",'<svg class="gwl-v" viewBox="0 0 568 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+V[id]()+'</svg>'); tv(h.querySelector(".gwl-v"),id); }
 function look(){ [].forEach.call(D.querySelectorAll(".page"),function(p){ if(p.hidden||p.id.slice(0,5)!=="page-") return; var id=p.id.slice(5),h=p.querySelector("header"); if(!h) return; if(V[id]) scene(h,id); head(h,!!h.querySelector(".gwl-tv,.pt-sc")); }); }
 function start(){
