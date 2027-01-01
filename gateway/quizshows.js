@@ -160,6 +160,10 @@ var CSS='#qsApp{position:relative;scroll-margin-top:76px;border-radius:22px;padd
 '.qs-panel{margin:0 0 14px;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}'+
 '.qs-panel h3{margin:0 0 10px;font:600 18px/1.25 var(--display)}'+
 '.qs-panel p{margin:0 0 8px;color:var(--muted);font-size:15px}.qs-panel p:last-child{margin-bottom:0}'+
+'.qs-sw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px 10px;align-items:end;margin:-6px 0 14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}'+
+'.qs-sw .qs-f{font-size:12.5px;min-width:0}.qs-sw .qs-f select{min-height:38px;padding:5px 8px;font-size:14.5px;margin-top:3px;text-overflow:ellipsis}'+
+'.qs-sw .qs-btn{min-height:38px;white-space:nowrap}.qs-sw .qs-btn:not(:disabled){border-color:var(--k);color:var(--k)}.qs-sw-m{grid-column:1/-1;font:400 13px var(--body);color:var(--muted)}.qs-sw-m:empty{display:none}'+
+'@media (max-width:640px){.qs-sw{grid-template-columns:minmax(0,1fr)}}'+
 '.qs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}'+
 '.qs-f{display:block;font:500 14px var(--body);color:var(--muted)}'+
 '.qs-f select,.qs-f input{display:block;width:100%;margin-top:5px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:400 16px var(--body)}'+
@@ -223,17 +227,49 @@ function begin(){
   loadFor(d).then(function(qs){
     if(cur!==d||!shown())return;
     if(d.src!=="own"&&qs.length<(d.need||10)){setup("Für diese Auswahl gibt es zu wenige Fragen. Wähle bitte ein anderes Thema oder ein ganzes Lernfeld.");return;}
-    stopAll();
-    root.innerHTML=hero(false,true)+'<div id="qsStage"></div>';
-    ctx={stage:$("qsStage"),label:qs.label||"",loadQ:function(){return loadSource({lf:"*",t:""});},opt:opt,esc:esc,num:num,shuffle:shuffle,mix:mix,sfx:sfx,confetti:confetti,reduced:reduced,duck:duck,
-      record:function(pts,lvl,name){record(d.id,pts,lvl,name);},again:begin2,setup:function(){setup();},alive:function(){return cur===d&&shown()&&!!$("qsStage");}};
-    d.start(ctx,qs,opt);
+    play(d,opt,qs);
     try{root.scrollIntoView({block:"start"});}catch(e){}
   });
 }
+/* Runde aufbauen. Über der Bühne steht die Themenleiste (swBar): Lernfeld und Thema lassen sich auch während der Show wechseln. */
+function play(d,opt,qs){
+  stopAll();
+  var fs=isFull();
+  root.innerHTML=hero(false,true)+swBar(d,opt)+'<div id="qsStage"></div>';
+  if(fs){var fb=$("qsFull");if(fb){fb.textContent="Vollbild beenden";fb.setAttribute("aria-pressed",true);}}
+  PLAY={opt:opt};
+  ctx={stage:$("qsStage"),label:qs.label||"",loadQ:function(){return loadSource({lf:"*",t:""});},opt:opt,esc:esc,num:num,shuffle:shuffle,mix:mix,sfx:sfx,confetti:confetti,reduced:reduced,duck:duck,
+    record:function(pts,lvl,name){record(d.id,pts,lvl,name);},again:begin2,setup:function(){setup();},alive:function(){return cur===d&&shown()&&!!$("qsStage");}};
+  d.start(ctx,qs,opt);
+}
+/* Themenleiste in der laufenden Show (1.1.2027, Kips Wunsch: Lernfeld und Thema immer wechselbar).
+   Nicht bei Shows mit eigenen Aufgaben (src "own": sie haben keine Lernfeld-Inhalte) und nicht im Live-Spiel mit Spielcode (alle Geräte brauchen dieselben Fragen).
+   Die Auswahl hat dieselben ids wie im Startbild (qsLf, qsT), deshalb lesen loadFor() und readSrc() sie unverändert. Ein Wechsel startet eine neue Runde mit denselben Einstellungen. */
+function swBar(d,opt){
+  if(d.src==="own"||(opt&&opt.mode&&opt.mode!=="solo"))return "";
+  var w=d.src==="words"?wsrcNow():null,src=srcNow();
+  if(src.lf!=="*"&&!lfOf(src.lf))src={lf:"*",t:""};
+  return '<div class="qs-sw" id="qsSw" role="group" aria-label="Thema wechseln">'+(w?
+    '<label class="qs-f">Lernfeld<select id="qsLf"><option value="*">Alle Lernfelder gemischt</option>'+WGS.map(function(g){var l=lexOf(g);return l?'<option value="'+g+'"'+(g===w.g?" selected":"")+'>'+esc(g+" · "+l.name)+'</option>':"";}).join("")+'</select></label>'+
+    '<label class="qs-f">Thema<select id="qsT"'+(w.g==="*"?" disabled":"")+'>'+catOpts(w)+'</select></label>':
+    '<label class="qs-f">Lernfeld<select id="qsLf"><option value="*">Alle Lernfelder gemischt</option>'+(QI||[]).map(function(l){return '<option value="'+esc(l.id)+'"'+(l.id===src.lf?" selected":"")+'>'+esc(l.id+" · "+l.name)+'</option>';}).join("")+'</select></label>'+
+    '<label class="qs-f">Thema<select id="qsT"'+(src.lf==="*"?" disabled":"")+'>'+topicOpts(src)+'</select></label>')+
+    '<button type="button" class="qs-btn" id="qsSwGo" disabled title="Neue Runde mit dieser Auswahl starten">Thema wechseln</button>'+
+    '<span class="qs-sw-m" id="qsSwM" role="status" aria-live="polite"></span></div>';
+}
+function swGo(){
+  var d=cur,b=$("qsSwGo"),m=$("qsSwM");if(!d||!PLAY||!b)return;
+  var opt=PLAY.opt;b.disabled=true;if(m)m.textContent="Fragen werden geladen …";
+  loadFor(d).then(function(qs){
+    if(cur!==d||!shown()||!$("qsSw"))return;
+    if(qs.length<(d.need||10)){if(m)m.textContent="Für diese Auswahl gibt es zu wenige Fragen. Wähle bitte ein anderes Thema oder das ganze Lernfeld.";return;}
+    play(d,opt,qs);
+  },function(){if(m)m.textContent="Die Fragen konnten nicht geladen werden. Bitte noch einmal versuchen.";b.disabled=false;});
+}
 /* "Nochmal spielen": gleiche Auswahl, neue Fragen */
 function begin2(){setup();begin();}
-function stopAll(){if(cur&&cur.stop){try{cur.stop();}catch(e){}}if(SOFA){try{SOFA.stop&&SOFA.stop();}catch(e){}}ctx=null;}
+var PLAY=null;
+function stopAll(){PLAY=null;if(cur&&cur.stop){try{cur.stop();}catch(e){}}if(SOFA){try{SOFA.stop&&SOFA.stop();}catch(e){}}ctx=null;}
 function shown(){var p=$("page-show");return !!(p&&!p.hidden);}
 
 /* ---------- Sofa-Modus: Thema für Thema, danach das nächste Lernfeld (kein Wiederholen desselben Satzes) ---------- */
@@ -322,12 +358,15 @@ function wire(){
     else if(t.id==="qsFull")full(!isFull());
     else if(t.id==="qsX"){if(isFull())full(false);if($("qsStart"))location.hash="quizzone";else{setup();try{root.scrollIntoView({block:"start"});}catch(x){}}}
     else if(t.id==="qsStart")begin();
+    else if(t.id==="qsSwGo")swGo();
     /* Würfel (wuerfel.js): zufälliges Lernfeld wählen (alle Themen darin) und die Show sofort starten */
     else if(t.id==="qsRoll"){var ra=$("qsLf"),rv=ra&&window.GWRoll.pick("qs",window.GWRoll.vals(ra,function(v){return v==="*";}),ra.value);if(rv==null)return;ra.value=rv;ra.dispatchEvent(new Event("change",{bubbles:true}));begin();}
     else if(t.id==="qsSofaBtn")sofaGo();
   });
   document.addEventListener("change",function(e){
-    if(!root||!e.target||e.target.id!=="qsLf")return;
+    if(!root||!e.target||(e.target.id!=="qsLf"&&e.target.id!=="qsT"))return;
+    var go=$("qsSwGo"),gm=$("qsSwM");if(go){go.disabled=false;if(gm)gm.textContent="„Thema wechseln“ startet eine neue Runde.";}
+    if(e.target.id!=="qsLf")return;
     var t=$("qsT"),src={lf:e.target.value,t:""};
     if(cur&&cur.src==="words"){if(t){t.disabled=src.lf==="*";t.innerHTML=catOpts({g:src.lf,t:""});}return;}
     if(t){t.disabled=src.lf==="*";t.innerHTML=topicOpts(src);}

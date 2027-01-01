@@ -208,6 +208,7 @@ function play(out,S,opts){
   out.innerHTML='<section class="qg" id="qg" aria-label="Quiz"><div class="qg-top"><div class="qg-ttl"><small>'+esc(S.kick)+(G.free?" · Wiederholung ohne Punkte":G.sub?" · Fehler wiederholen":"")+'</small><b'+(S.en?' lang="en"':'')+' id="qgTitle" tabindex="-1">'+esc(S.title)+'</b></div>'+
     '<div class="qg-tools"><button type="button" id="qgSnd" aria-pressed="'+(set.snd?"true":"false")+'" title="Ton an oder aus" aria-label="Ton"><span aria-hidden="true">'+(set.snd?"🔊":"🔇")+'</span></button>'+
     '<button type="button" id="qgSofa" class="qg-tx qg-ic" title="Sofa-Modus: '+SOFATIP+'" aria-label="Sofa-Modus"><span aria-hidden="true">🛋</span><span class="qg-tl">Sofa-Modus</span></button>'+
+    (!E&&$("qgSetup")?'<button type="button" id="qgTopic" class="qg-tx qg-ic" title="Anderes Thema wählen: Rubrik, Lernfeld und Thema wechseln" aria-label="Thema wechseln"><span aria-hidden="true">🔀</span><span class="qg-tl">Thema wechseln</span></button>':'')+
     (D.fullscreenEnabled?'<button type="button" id="qgFull" title="Vollbild" aria-label="Vollbild"><span aria-hidden="true">⛶</span></button>':'')+
     (S.code?'<button type="button" id="qgLink" title="Link zu diesem Quiz kopieren" aria-label="Link zu diesem Quiz kopieren"><span aria-hidden="true">🔗</span></button>':'')+
     (!E||E.close?'<button type="button" id="qgX" title="Quiz schließen" aria-label="Quiz schließen"><span aria-hidden="true">✕</span></button>':'')+'</div></div>'+
@@ -219,6 +220,8 @@ function play(out,S,opts){
   if($("qgFull")) $("qgFull").onclick=function(){ var e=$("qg"); if(D.fullscreenElement) D.exitFullscreen(); else if(e.requestFullscreen) e.requestFullscreen().catch(function(){}); };
   if($("qgLink")) $("qgLink").onclick=function(){ share($("qgMsg")); };
   sofaWire(out,S);
+  /* Thema wechseln (1.1.2027): die Auswahl über dem Quiz wieder aufklappen, auch aus dem Vollbild; das laufende Quiz bleibt stehen, bis ein neues gestartet wird */
+  if($("qgTopic")) $("qgTopic").onclick=function(){ if(D.fullscreenElement) D.exitFullscreen(); var f=$("qgSetup"); if(!f) return; f.removeAttribute("data-min"); try{ f.scrollIntoView({block:"start"}); }catch(e){ f.scrollIntoView(); } var k=$("qgK"); if(k){ try{ k.focus({preventScroll:true}); }catch(e){} } };
   if($("qgX")) $("qgX").onclick=function(){ if(D.fullscreenElement) D.exitFullscreen(); G=null; out.innerHTML=""; if(E){ E.close(); return; } if(location.hash.length>1) location.hash=""; var f=$("qgSetup"); if(f){ f.removeAttribute("data-min"); f.scrollIntoView(); } };
   if(!G.free&&DN()&&S.all>S.left) $("qgMsg").textContent="Von "+S.all+" Fragen hast du hier "+(S.all-S.left)+" schon gelöst. Die kommen nicht wieder: Jede Frage gibt nur einmal Punkte.";
   ask();
