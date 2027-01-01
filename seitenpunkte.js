@@ -16,8 +16,8 @@ if(window.GWSeite) return;
 var D=document, W=window, BASE=(D.currentScript&&D.currentScript.src||"").replace(/seitenpunkte\.js.*$/,"");
 try{ if(W.top!==W.self||/[?&]embed=/.test(location.search)) return; }catch(e){ return; }
 var ROOT=""; try{ ROOT=new URL(BASE).pathname; }catch(e){}
-var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",g:"gateway/grammar-ws.json",v:"gateway/gaming-quiz.json"};
-var NAME={t:"Lernfeld",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele"};
+var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",g:"gateway/grammar-ws.json",v:"gateway/gaming-quiz.json",w:"gateway/tutorial-quiz.json"};
+var NAME={t:"Lernfeld",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele",w:"Tutorials"};
 var cache={}, MAP=null, row=null, cur=null, seq=0, tm=0;
 function get(u,text){ return cache[u]||(cache[u]=fetch(BASE+u).then(function(r){ if(!r.ok) throw new Error(u); return text?r.text():r.json(); }).catch(function(e){ delete cache[u]; throw e; })); }
 function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
@@ -30,7 +30,7 @@ function fromCode(code){
   var m=/^t-([a-z0-9-]{2,12}?)-(all|[ceh]\d{1,3})(?:-|$)/.exec(code), lf;
   if(m){ lf=lfOf(m[1]); return lf?["t:"+lf+":"+(m[2]==="all"?"*":m[2])]:null; }
   m=/^g-(\d{1,3})(?:-|$)/.exec(code); if(m) return ["g:"+m[1]];
-  m=/^([rhfv])-([tc])(\d{1,3})(?:-|$)/.exec(code); if(m) return [m[1]+":"+(m[2]==="t"?m[3]:"*")];
+  m=/^([rhfvw])-([tc])(\d{1,3})(?:-|$)/.exec(code); if(m) return [m[1]+":"+(m[2]==="t"?m[3]:"*")];
   return null;
 }
 function where(){
@@ -56,7 +56,7 @@ function where(){
 function chunks(s){ var a=[], i; for(i=0;i+7<=s.length;i+=7) a.push(s.substr(i,7)); return a; }
 /* Stück -> Promise [[Stück eines einzelnen Themas, [Kennungen]], …] */
 function parts(s){
-  var m=/^([tgrhfv]):(.+)$/.exec(s), b, k, lf, i;
+  var m=/^([tgrhfvw]):(.+)$/.exec(s), b, k, lf, i;
   if(!m) return Promise.resolve([]);
   b=m[1]; k=m[2];
   if(b==="t"){ i=k.lastIndexOf(":"); lf=k.slice(0,i); k=k.slice(i+1);
@@ -83,7 +83,7 @@ var NOSHUF=/\b(of the above|of these answers|of the options)\b|^(both|neither) [
 function gapFull(x){ var a=String(x[1]).split(" / "), i=0; return String(x[0]).replace(/_{3,}/g,function(){ return a[Math.min(i++,a.length-1)]; }); }
 function uniq(list){ var seen={}; return list.filter(function(q){ var k=q.q+"|"+q.o[q.a]; if(seen[k]||new Set(q.o).size!==4) return false; seen[k]=1; return true; }); }
 function questions(s){
-  var m=/^([tgrhfv]):(.+)$/.exec(s), b=m[1], k=m[2], i, lf;
+  var m=/^([tgrhfvw]):(.+)$/.exec(s), b=m[1], k=m[2], i, lf;
   if(b==="t"){ i=k.lastIndexOf(":"); lf=k.slice(0,i); k=k.slice(i+1);
     return get("gateway/q-"+lf+".json").then(function(Q){
       var t=Q.topics.filter(function(y){ return y.s.charAt(0)===k.charAt(0)&&y.n===+k.slice(1); })[0]; if(!t) throw new Error(s);
@@ -103,7 +103,7 @@ function questions(s){
 }
 function onQuiz(){ return location.pathname.replace(/index\.html$/,"")===ROOT+"quiz/"; }
 /* Stück eines Themas -> Code der Seite Quiz (quiz/#t-lf1-c3, #g-12, #r-t5) */
-function code(s){ var m=/^([tgrhfv]):(.+)$/.exec(s), k=m[2], i=k.lastIndexOf(":"); return m[1]==="t"?"t-"+k.slice(0,i).toLowerCase()+"-"+k.slice(i+1):m[1]==="g"?"g-"+k:m[1]+"-t"+k; }
+function code(s){ var m=/^([tgrhfvw]):(.+)$/.exec(s), k=m[2], i=k.lastIndexOf(":"); return m[1]==="t"?"t-"+k.slice(0,i).toLowerCase()+"-"+k.slice(i+1):m[1]==="g"?"g-"+k:m[1]+"-t"+k; }
 function box(){
   if(W.GWBox) return Promise.resolve();
   return cache.box||(cache.box=new Promise(function(ok,no){ var s=D.createElement("script"); s.src=BASE+"gateway/quizbox.js"; s.onload=function(){ ok(); }; s.onerror=function(){ delete cache.box; s.remove(); no(new Error("quizbox")); }; D.body.appendChild(s); }));

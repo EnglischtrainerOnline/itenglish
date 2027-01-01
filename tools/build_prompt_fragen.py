@@ -2,7 +2,7 @@
 """Quizfragen zu den Prompt-Seiten „Videospiele“ und „Tutorials“ (Kip, 31.12.2026: 20 Fragen je Thema).
 
   spiele     tools/spiele-fragen/*.txt     + gateway/gaming-prompts.json    -> gateway/gaming-quiz.json     (Quiz-Rubrik v, quiz/#v-t<nr>)
-  tutorials  tools/tutorial-fragen/*.txt   + gateway/tutorial-prompts.json  -> gateway/tutorial-quiz.json   (Quiz-Rubrik w, quiz/#w-t<nr>; noch nicht eingebaut)
+  tutorials  tools/tutorial-fragen/*.txt   + gateway/tutorial-prompts.json  -> gateway/tutorial-quiz.json   (Quiz-Rubrik w, quiz/#w-t<nr>; eingebaut am 1.1.2027)
 
 Format der Ausgabe wie history-quiz.json: {v,t:[{t,c}],q:[[Themenindex,Frage,richtig,falsch,falsch,falsch,Erklärung]]}.
 Textdateien:  "## Thema" (Name genau wie in der Prompt-Liste), dann N Zeilen  Frage | richtig | falsch | falsch | falsch | Erklärung auf Deutsch

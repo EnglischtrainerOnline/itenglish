@@ -419,6 +419,8 @@ INIT.tutorials=function(){
   var root=$("xTut");
   J("tutorial-prompts.json").then(function(T){
     var KEY="itgw-tut-done",done=new Set(sget(KEY,[])),st={q:"",c:"*",hide:false,o:-1};
+    var QN={};   /* Themen mit Punkte-Quiz (tutorial-quiz.json, Quiz-Rubrik w): Name -> Nummer im Quiz. Die Datei wächst; Themen ohne Fragen bekommen keinen Knopf. */
+    function qz(t){return QN[t.t]==null?"":'<a class="btn" href="../quiz/#w-t'+QN[t.t]+'" title="Punkte-Quiz zu diesem Thema: 20 Fragen, 10 Punkte je richtiger Antwort">Punkte-Quiz</a>';}
     var cats=[];T.forEach(function(t){if(cats.indexOf(t.c)<0)cats.push(t.c);});cats.sort(function(a,b){return a.localeCompare(b,"de");});
     root.innerHTML='<h2 class="sec">Alle Themen</h2>'+searchBox("tuQ","Thema suchen, z. B. Python, Docker, SQL, TLS …")+
     '<div class="filters"><label class="hint" style="margin:0">Kategorie <select id="tuCat" style="margin-left:6px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px"><option value="*">Alle Kategorien</option>'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join("")+'</select></label><span class="hint" id="tuCnt" role="status" style="margin:0"></span></div><div class="bar" style="margin:12px 0 16px" aria-hidden="true"><i id="tuBar"></i></div><div class="list" id="tuList"></div>';
@@ -434,12 +436,13 @@ INIT.tutorials=function(){
       $("tuCnt").textContent=L.length+" Themen · "+dn+" / "+T.length+" erledigt";$("tuBar").style.width=Math.round(dn/T.length*100)+"%";
       $("tuList").innerHTML=L.map(function(p){var t=p[0],d=done.has(t.d);
         return '<div class="row rrow'+(d?' done':'')+'"><a class="vid" href="'+esc(yt(t.t))+'" target="_blank" rel="noopener" title="Englischsprachige Tutorial-Videos bei YouTube suchen" aria-label="YouTube-Videos suchen: '+esc(t.t)+'">'+window.ITGW_YT+'</a><input type="checkbox" data-id="'+esc(t.d)+'"'+(d?' checked':'')+' aria-label="Erledigt: '+esc(t.t)+'"><span class="num">'+(p[1]+1)+'</span>'+
-        '<span class="ttl" lang="en"><button type="button" class="chT" data-open="'+p[1]+'" aria-expanded="'+(st.o===p[1])+'" title="Alle Optionen zu diesem Thema anzeigen">'+esc(t.t)+'<i aria-hidden="true">▾</i></button> <span class="badge tag">'+esc(t.c)+'</span></span><span class="acts"><a class="btn key" href="'+esc(docUrl(t.d))+'" target="_blank" rel="noopener" title="Minikurs-Prompt als Google-Dokument öffnen">Minikurs ↗</a><a class="btn" href="'+esc(site(t))+'" target="_blank" rel="noopener" title="Passendes englisches Tutorial auf '+esc(siteOf(t))+' suchen">'+(DL[t.t]?'Website':'Suche')+'</a></span></div>'+(st.o===p[1]?detail(t):'');}).join("")||'<p class="empty">Keine Treffer.</p>';}
+        '<span class="ttl" lang="en"><button type="button" class="chT" data-open="'+p[1]+'" aria-expanded="'+(st.o===p[1])+'" title="Alle Optionen zu diesem Thema anzeigen">'+esc(t.t)+'<i aria-hidden="true">▾</i></button> <span class="badge tag">'+esc(t.c)+'</span></span><span class="acts">'+qz(t)+'<a class="btn key" href="'+esc(docUrl(t.d))+'" target="_blank" rel="noopener" title="Minikurs-Prompt als Google-Dokument öffnen">Minikurs ↗</a><a class="btn" href="'+esc(site(t))+'" target="_blank" rel="noopener" title="Passendes englisches Tutorial auf '+esc(siteOf(t))+' suchen">'+(DL[t.t]?'Website':'Suche')+'</a></span></div>'+(st.o===p[1]?detail(t):'');}).join("")||'<p class="empty">Keine Treffer.</p>';}
     $("tuList").addEventListener("click",function(ev){var b=ev.target.closest("button.chT");if(!b)return;var i=+b.dataset.open;st.o=st.o===i?-1:i;draw();var nb=$("tuList").querySelector('.chT[data-open="'+i+'"]');if(nb)nb.focus();});
     $("tuQ").addEventListener("input",function(e){st.q=norm(e.target.value.trim());draw();});
     $("tuCat").addEventListener("change",function(e){st.c=e.target.value;draw();});
     $("tuList").addEventListener("change",function(e){var k=e.target.getAttribute("data-id");if(!k)return;if(e.target.checked)done.add(k);else done.delete(k);sset(KEY,Array.from(done));draw();});
     draw();
+    J("tutorial-quiz.json").then(function(d){d.t.forEach(function(x,i){QN[x.t]=i;});draw();}).catch(function(){});
   }).catch(function(){root.innerHTML='<p class="empty">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';});
 };
 
