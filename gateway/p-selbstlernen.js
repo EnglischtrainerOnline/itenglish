@@ -35,7 +35,7 @@
         rows.forEach(function(r){
           var k=key(i,r), w=mk("div","drow"+(done[k]?" done":"")), cb=document.createElement("input"), lb=mk("label","dl");
           cb.type="checkbox"; cb.checked=!!done[k];
-          cb.addEventListener("change",function(){ if(cb.checked) done[k]=1; else delete done[k]; save(); render(); });
+          cb.addEventListener("change",function(){ if(cb.checked){ done[k]=1; if(window.GWAkt) window.GWAkt.add("sl-"+k,5,"Selbstlernaufgabe erledigt",{g:"task",max:30}); } else delete done[k]; save(); render(); });
           lb.style.cssText="display:flex;gap:10px;align-items:center"; lb.appendChild(cb); lb.appendChild(mk("span","t",r[0]));
           w.appendChild(lb); w.appendChild(mk("span","badge",r[2]+" Min.")); w.appendChild(mk("span","dd",r[1]));
           var ls=mk("div"); ls.style.cssText="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px"; r[3].forEach(function(l){ ls.appendChild(chip(l)); }); w.appendChild(ls);

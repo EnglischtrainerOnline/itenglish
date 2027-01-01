@@ -775,7 +775,7 @@ function startRec(){
     }
     setStatus('idle');updateMic();
   };
-  try{r.start()}catch(e){rec=null;wantOn=false;msg('err','Die Aufnahme konnte nicht gestartet werden: '+e.message);updateMic();return}
+  try{r.start();if(window.GWAkt) window.GWAkt.add("lc-"+window.GWAkt.day(),10,"Sprechen geübt");}catch(e){rec=null;wantOn=false;msg('err','Die Aufnahme konnte nicht gestartet werden: '+e.message);updateMic();return}
   setStatus('wait');
   permTimer=setTimeout(function(){if(statusState==='wait')setStatus('wait','Bitte Mikrofon-Zugriff erlauben …')},400);
 }

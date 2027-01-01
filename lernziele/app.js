@@ -11,7 +11,7 @@ function esc(x){return String(x).replace(/[&<>"']/g,function(c){return {"&":"&am
 function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
 function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function rate(d,i){return +((R[d]||"").charAt(i)||0);}
-function setRate(d,i,v){var a=(R[d]||"").padEnd(DK[d].cards.length,"0").split("");a[i]=String(v);a=a.join("").replace(/0+$/,"");if(a)R[d]=a;else delete R[d];put("lzR1",R);}
+function setRate(d,i,v){var a=(R[d]||"").padEnd(DK[d].cards.length,"0").split("");a[i]=String(v);a=a.join("").replace(/0+$/,"");if(a)R[d]=a;else delete R[d];put("lzR1",R);if(v>0&&window.GWAkt)window.GWAkt.add("lz-"+d+"-"+i,2,"Lernziel eingeschätzt",{g:"lz",max:20});}   /* Aktivitäts-Punkte: je Karte einmal, höchstens 20 am Tag */
 function txt(d,i){var c=d.cards[i];return typeof c==="string"?c:c[0];}
 function note(d,i){var c=d.cards[i];return typeof c==="string"?"":c[1]||"";}
 /* Satz auf der Karte: [Anfang, Text] */

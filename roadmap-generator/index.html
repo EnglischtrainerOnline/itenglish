@@ -1083,12 +1083,12 @@ $('copyFull').addEventListener('click',function(){copyWith(PROMPT_FULL);});
 $('copyShort').addEventListener('click',function(){copyWith(PROMPT_SHORT);});
 $('topic').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();copyWith(PROMPT_FULL);}});
 $('src').addEventListener('paste',function(){setTimeout(function(){if(/ROADMAP:/i.test($('src').value)){$('build').click();}},60);});
-$('example').addEventListener('click',function(){$('src').value=EXAMPLE;$('build').click();});
+$('example').addEventListener('click',function(){$('src').value=EXAMPLE;window.__rmEx=1;$('build').click();window.__rmEx=0;});
 $('clear').addEventListener('click',function(){$('src').value='';say($('buildMsg'),'');store('gw-roadmap-last','');document.body.classList.remove('built');$('newrm').hidden=true;});
 $('build').addEventListener('click',function(){
   var v=$('src').value;if(!v.trim()){say($('buildMsg'),'Bitte füge zuerst die Antwort der KI ein.','err');return;}
   if(!JsPDF){say($('buildMsg'),'Die PDF-Bibliothek konnte nicht geladen werden. Bitte lade die Seite neu.','err');return;}
-  try{var rm=build(v);store('gw-roadmap-last',v.length<200000?v:'');
+  try{var rm=build(v);store('gw-roadmap-last',v.length<200000?v:'');if(!window.__rmEx&&rm.count>=8){if(window.GWAkt) window.GWAkt.add("rd-"+window.GWAkt.day(),20,"Roadmap erstellt");}   /* Aktivitäts-Punkte: einmal am Tag, nicht für das Beispiel */
     say($('buildMsg'),'Fertig: '+rm.sections.length+' Abschnitte, '+rm.count+' Begriffe.','ok');
     $('result').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){say($('buildMsg'),e.message,'err');}

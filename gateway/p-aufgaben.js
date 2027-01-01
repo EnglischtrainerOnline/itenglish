@@ -110,7 +110,7 @@
         n+=rows.length;
         var d=mk("details","course"); d.dataset.i=i; if(s||(first?i===0:openSet[i])) d.open=true;
         var sm=mk("summary"); sm.appendChild(document.createTextNode((i+1)+". "+g[0])); var dn=g[1].filter(function(r){ return done[key(i,r)]; }).length; sm.appendChild(mk("span","badge",dn+" von "+g[1].length+" erledigt")); d.appendChild(sm);
-        rows.forEach(function(r){ var k=key(i,r), w=mk("div","drow"+(done[k]?" done":"")), cb=document.createElement("input"), lb=mk("label","dl"); cb.type="checkbox"; cb.checked=!!done[k]; cb.addEventListener("change",function(){ if(cb.checked) done[k]=1; else delete done[k]; save(); render(); }); lb.style.cssText="display:flex;gap:10px;align-items:center"; lb.appendChild(cb); lb.appendChild(mk("span","t",r[0])); w.appendChild(lb); w.appendChild(mk("span","dd",r[1])); d.appendChild(w); });
+        rows.forEach(function(r){ var k=key(i,r), w=mk("div","drow"+(done[k]?" done":"")), cb=document.createElement("input"), lb=mk("label","dl"); cb.type="checkbox"; cb.checked=!!done[k]; cb.addEventListener("change",function(){ if(cb.checked){ done[k]=1; if(window.GWAkt) window.GWAkt.add("ga-"+k,5,"Gruppenaufgabe erledigt",{g:"task",max:30}); } else delete done[k]; save(); render(); }); lb.style.cssText="display:flex;gap:10px;align-items:center"; lb.appendChild(cb); lb.appendChild(mk("span","t",r[0])); w.appendChild(lb); w.appendChild(mk("span","dd",r[1])); d.appendChild(w); });
         app.appendChild(d);
       });
       if(!n) app.appendChild(mk("p","empty","Keine Aufgabe gefunden."));

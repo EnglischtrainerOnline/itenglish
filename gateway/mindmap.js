@@ -276,9 +276,9 @@ function init(){
   if(window.SourceUpload)window.SourceUpload.mount($("mmSrc"),{lang:"de",maxChars:18000,onChange:function(r){st.src=r;refresh();}});
   refresh();
   function err(t){var m=$("mmMsg");m.textContent=t;m.style.color="#FF7A8A";}
-  function make(t){try{$("mmMsg").textContent="";start(t);}catch(e){if(!e.own)throw e;err(e.message);}}
+  function make(t,demo){try{$("mmMsg").textContent="";start(t);if(!demo&&String(t).trim().length>80&&window.GWAkt)window.GWAkt.add("mm-"+window.GWAkt.day(),20,"Mindmap erstellt");}catch(e){if(!e.own)throw e;err(e.message);}}   /* Aktivitäts-Punkte: einmal am Tag, nicht für das Beispiel */
   $("mmBuild").addEventListener("click",function(){make($("mmIn").value);});
-  $("mmDemo").addEventListener("click",function(){make(EXAMPLE);});
+  $("mmDemo").addEventListener("click",function(){make(EXAMPLE,true);});
   $("mmIn").addEventListener("paste",function(){setTimeout(function(){make($("mmIn").value);},30);});
   $("mmIn").addEventListener("input",function(){$("mmMsg").textContent="";});
   if(location.hash===HASH&&ss()&&ss()!==EXAMPLE)$("mmIn").value=ss();

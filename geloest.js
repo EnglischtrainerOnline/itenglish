@@ -52,5 +52,46 @@ var T={
   old:"Schon früher gelöst: keine neuen Punkte.",
   rule:"Jede Frage gibt nur einmal Punkte. Richtig beantwortete Fragen kommen nicht wieder."
 };
+/* ---------- Aktivitäts-Punkte (1.1.2027, Kips Wunsch: Punkte überall dort, wo es noch keine gab) ----------
+   Für alles, was keine Frage mit richtiger Antwort ist: einen Tagesschritt abhaken, einen Spickzettel erstellen, ein Lernmaterial öffnen, eine Lernziel-Karte einschätzen.
+   GWAkt.add(id, Punkte, Text, {g: Gruppe, max: Punkte je Tag in dieser Gruppe}) = true, wenn es Punkte gab. Jede id zählt ein einziges Mal; was täglich zählen soll, bekommt den Tag in die id (GWAkt.day()).
+   Speicher akProg1 {p: Punkte, d: {id:1}, g: {Tag, Gruppe: Punkte heute}}; Rangliste: Werkzeug "ak" = "Aktivitäten" (rangliste.js), Fortschritts-Code: gateway/progress.js.
+   Bewusst klein gehalten (2 bis 30 Punkte, Tagesgrenzen), weil vieles davon selbst bestätigt ist: Fragen beantworten soll mehr zählen.
+   Allgemeine Regel "Material öffnen": ein Klick auf einen Link zu Lernmaterial außerhalb des Gateways (Dokument, Video, Lernkartei, Duck.ai …) im Inhalt einer Seite gibt LINK_PT Punkte,
+   jeder Link einmal, höchstens LINK_DAY am Tag. Menü, Kopf- und Fußzeile, Fenster und Mail-Links zählen nicht. Abschalten für einen Bereich: Attribut data-noakt an einem Elternelement. */
+var AK="akProg1", LINK_PT=2, LINK_DAY=30, akEl=null, akTm=0;
+function akDay(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function akGet(){ var o=null; try{ o=JSON.parse(localStorage.getItem(AK)||"null"); }catch(e){} if(!o||typeof o!=="object"||Array.isArray(o)) o={}; o.p=+o.p||0; if(!o.d||typeof o.d!=="object") o.d={}; if(!o.g||typeof o.g!=="object"||o.g.t!==akDay()) o.g={t:akDay()}; return o; }
+function akSay(n,text){
+  try{
+    if(!akEl){ akEl=document.createElement("div"); akEl.className="gw-akt"; akEl.setAttribute("role","status"); akEl.style.cssText="position:fixed;left:50%;bottom:74px;transform:translateX(-50%);z-index:9500;max-width:min(92vw,420px);padding:8px 16px;border-radius:18px;background:#0b1720f2;border:1px solid var(--accent,#00B2CA);color:#e8f0f5;font:600 14px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px #0009;pointer-events:none;transition:opacity .3s;text-align:center"; }
+    akEl.innerHTML='<b style="color:var(--accent,#00B2CA)">+'+n+' Punkte</b>'+(text?' · '+String(text).replace(/&/g,"&amp;").replace(/</g,"&lt;"):'');
+    (document.fullscreenElement||document.body).appendChild(akEl); akEl.style.opacity="1";
+    clearTimeout(akTm); akTm=setTimeout(function(){ if(akEl) akEl.style.opacity="0"; },2600);
+  }catch(e){}
+}
+function akAdd(aid,pts,text,opt){
+  aid=String(aid||""); pts=Math.round(+pts||0); if(!aid||!(pts>0)) return false;
+  if(aid.length>28) aid=aid.slice(0,aid.indexOf("-")+1||3)+akHash(aid);   /* lange Kennungen (Aufgabentitel) kurz halten */
+  var o=akGet(), g=opt&&opt.g, mx=opt&&+opt.max||0;
+  if(o.d[aid]) return false;
+  if(g&&mx){ var used=+o.g[g]||0; if(used>=mx) return false; pts=Math.min(pts,mx-used); o.g[g]=used+pts; }
+  o.d[aid]=1; o.p+=pts;
+  try{ localStorage.setItem(AK,JSON.stringify(o)); }catch(e){ return false; }
+  akSay(pts,text); try{ window.dispatchEvent(new CustomEvent("gwakt",{detail:{id:aid,p:pts}})); }catch(e){}
+  return true;
+}
+function akHash(s){ var h=2166136261,i; for(i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }
+if(typeof document!=="undefined") document.addEventListener("click",function(e){   /* typeof: tools/build_punkte.mjs lädt diese Datei ohne Seite */
+  try{
+    var a=e.target&&e.target.closest&&e.target.closest("a[href]"); if(!a||e.button>0) return;
+    var u=a.href||""; if(!/^https?:/i.test(u)) return;
+    var h=a.hostname.replace(/^www\./,"");
+    if(h===location.hostname.replace(/^www\./,"")||/(^|\.)englischtraineronline\.(com|github\.io)$/.test(h)||/linkedin\.com$|github\.com$|claude\.ai$|creativecommons\.org$/.test(h)) return;
+    if(a.closest("nav,header,footer,dialog,[role=dialog],[role=menu],[data-noakt],.gnav,.site,.rl-dlg,.gw-bar")) return;
+    akAdd("l-"+akHash(u.split("#")[0]),LINK_PT,"Lernmaterial geöffnet",{g:"link",max:LINK_DAY});
+  }catch(x){}
+},true);
+window.GWAkt={add:akAdd,day:akDay,has:function(aid){ aid=String(aid); if(aid.length>28) aid=aid.slice(0,aid.indexOf("-")+1||3)+akHash(aid); return !!akGet().d[aid]; },points:function(){ return akGet().p; }};
 window.GWDone={id:id,has:has,add:add,open:open,n:function(){ return all().size; },reload:reload,of:of,T:T,KEY:KEY};
 })();

@@ -597,6 +597,7 @@ function exitGame(force){
 }
 function finish(){
   stopTimer();S.done=true;sdel(GSK);
+  if((S.jh||[]).length>=5){if(window.GWAkt) window.GWAkt.add("jp-"+window.GWAkt.day(),30,"IT-Jeopardy gespielt");}   /* Aktivitäts-Punkte: einmal am Tag, ab fünf gespielten Feldern */
   var r=S.teams.slice().sort(function(a,b){return b.score-a.score;});
   var best=r[0].score,winners=r.filter(function(t){return t.score===best;});
   root.innerHTML=hero()+'<div class="xq gz-panel"><p class="hint" style="margin:0">Spiel beendet</p><div class="gz-win">'+(winners.length>1?'Unentschieden: '+winners.map(function(t){return esc(t.name);}).join(", ").replace(/, ([^,]*)$/," und $1"):'Gewonnen hat: '+esc(winners[0].name))+'</div><div class="gz-rank">'+r.map(function(t){return '<div><span>'+esc(t.name)+memHtml(t)+'</span><span>'+t.score+'</span></div>';}).join("")+'</div>'+

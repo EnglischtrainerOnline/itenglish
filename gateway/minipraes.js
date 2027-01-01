@@ -221,7 +221,7 @@ function init(){
     try{o.focus();o.select();o.setSelectionRange(0,o.value.length);var r=document.execCommand("copy");o.blur();d.open=was;return r;}catch(e){d.open=was;return false;}
   }
   function manual(){var d=$("mpOut").closest("details");d.open=true;$("mpOut").focus();$("mpOut").select();msg("Der Prompt ist unten markiert. Kopiere ihn mit Strg+C (am Handy: lange tippen, „Kopieren“).",true);}
-  function ok(){var t=$("mpTopic").value.trim()||(st.src&&st.src.text);msg(t?"Kopiert ✓ Jetzt in dein KI-Tool einfügen.":"Kopiert. Ersetze noch [HIER DEIN THEMA EINFÜGEN] durch dein Thema.");}
+  function ok(){var t=$("mpTopic").value.trim()||(st.src&&st.src.text);if(t&&window.GWAkt)window.GWAkt.add("mp-"+window.GWAkt.day(),10,"Präsentation vorbereitet");msg(t?"Kopiert ✓ Jetzt in dein KI-Tool einfügen.":"Kopiert. Ersetze noch [HIER DEIN THEMA EINFÜGEN] durch dein Thema.");}
   $("mpCopy").addEventListener("click",function(){
     refresh();var p=$("mpOut").value;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(ok,function(){if(legacy())ok();else manual();});return;}}catch(e){}

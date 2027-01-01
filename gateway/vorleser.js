@@ -160,7 +160,7 @@ function one(my){ var s=voiceText(S[doc.i].s),cs=chunks(s),k=0,t0=Date.now(); if
       if(v&&!bad[v.voiceURI]){ bad[v.voiceURI]=1; if(chosen(sl)){ fillVoices(); run(); return; } } bad={}; stop(); note("Die Stimme hat nicht geantwortet. Wähle eine andere Stimme oder prüfe deine Internetverbindung."); };
     one.u=u;                                             /* Verweis halten, sonst verliert Chrome onend */
     guard=setTimeout(function(){ if(!done&&my===tok){ try{ SS.cancel(); }catch(e){} setTimeout(end,120); } },6000+t.length*170/set.r);
-    try{ if(SS.paused) SS.resume(); SS.speak(u); }catch(e){ end(); } })(); }
+    try{ if(SS.paused) SS.resume(); SS.speak(u); if(window.GWAkt) window.GWAkt.add("vl-"+window.GWAkt.day(),10,"Text angehört"); }catch(e){ end(); } })(); }
 function fin(my,ms){ if(my!==tok) return; mark(); rep++;
   var more=rep<set.w,pause=set.m==="sprechen"&&ms?Math.max(1800,ms*1.25+600):more?700:/[.!?:…]/.test(S[doc.i].s)?260:380;
   function nx(){ if(my!==tok) return; clearInterval(tick); if(more){ run(); return; } if(doc.i>=S.length-1){ on=false; rep=0; doc.i=0; store(); draw(); pos.textContent="Fertig!"; return; } rep=0; shown=-1; doc.i++; if(doc.i%5===0) store(); run(); }

@@ -1691,6 +1691,7 @@ function build(fromExample) {
   try { d = C.parse(raw); } catch (e) { msg(m, 'Das konnte nicht gelesen werden. Bitte die ganze Antwort der KI einfügen.', 'err'); return; }
   if (!d.sections.length && !d.title) { msg(m, 'Das sieht nicht nach einem Spickzettel aus. Kopiere die komplette Antwort aus dem Codeblock der KI.', 'err'); return; }
   doc = d; lastCheck = C.check(d);
+  if (!fromExample && d.sections.length >= 3) { if(window.GWAkt) window.GWAkt.add("sz-"+window.GWAkt.day(),20,"Spickzettel erstellt"); }   /* Aktivitäts-Punkte: einmal am Tag, nicht für das Beispiel */
   renderResult();
   msg(m, lastCheck.warnings.length ? 'Fertig, mit ' + lastCheck.warnings.length + ' Hinweis(en) unten.' : 'Fertig. Dein Spickzettel ist bereit.', lastCheck.warnings.length ? 'warn' : 'ok');
   $('result').hidden = false;
