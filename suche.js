@@ -34,7 +34,7 @@ var RAHMEN=true;
   /* Startseite: Punktezeile so breit wie die Zeilen darüber */
   "html.gwSt .gsp .gspI{max-width:none!important;padding-left:0!important;padding-right:0!important}";
   if(bars){
-    var RD=innerWidth>720?[59,64,74]:innerWidth>520?[55,94,84]:[55,130,136], R=RD, K="gwRahmen1", M={};
+    var RD=innerWidth>720?[59,64,74]:innerWidth>520?[55,94,62]:[55,130,innerWidth>370?62:94], R=RD, K="gwRahmen1", M={};
     try{ M=JSON.parse(localStorage.getItem(K)||"{}")||{}; var c=M[innerWidth]; if(c&&c.length===3) R=[c[0]||RD[0],c[1]||RD[1],c[2]||RD[2]]; }catch(e){ M={}; }
     /* Kompakter Kopf (31.12.2026): Adress- und Suchleiste und die frühere Zeile darunter brauchen keinen Platz mehr; die Leiste erscheint erst nach einem Klick auf die Lupe (kopfzeile.js). Frei gehalten wird nur noch die Punktezeile. */
     var a=0, k=0, p=R[2];
