@@ -333,7 +333,7 @@
   function runView(){
     var q=R.qs[R.i], tot=R.qs.length, h="";
     if(!FS) h+='<button type="button" class="tb-fshint" data-act="fullon"><span aria-hidden="true">⛶</span> Tipp: Wechsle in den Vollbildmodus für mehr Platz und Konzentration.</button>';
-    h+='<div class="vt-top"><span>Frage <b>'+(R.i+1)+'</b> von '+tot+'</span><div class="vt-bar" aria-hidden="true"><i style="width:'+Math.round(R.i/tot*100)+'%"></i></div><span>'+(S.fb==="learn"?'Lernmodus':'Prüfungsmodus')+'</span>'+'<button type="button" class="btn" data-act="sound" aria-pressed="'+!!S.sound+'">'+(S.sound?'🔊 Ton an':'🔇 Ton aus')+'</button>'+(FS?'':'<button type="button" class="btn" data-act="fullon">⛶ Vollbild</button>')+'<button type="button" class="btn" data-act="quit">Beenden</button></div>';
+    h+='<div class="vt-top"><span>Frage <b>'+(R.i+1)+'</b> von '+tot+'</span><div class="vt-bar" aria-hidden="true"><i style="width:'+Math.round(R.i/tot*100)+'%"></i></div><span>'+(S.fb==="learn"?'Lernmodus':'Prüfungsmodus')+'</span>'+'<button type="button" class="btn" data-act="sound" aria-pressed="'+!!S.sound+'">'+(S.sound?'🔊 Ton an':'🔇 Ton aus')+'</button>'+(FS?'':'<button type="button" class="btn" data-act="fullon">⛶ Vollbild</button>')+'<button type="button" class="btn" data-act="topics" title="Zurück zur Auswahl: andere Lernfelder und Themen wählen">🔀 Themen wechseln</button>'+'<button type="button" class="btn" data-act="quit">Beenden</button></div>';
     h+=statsHtml();
     h+='<div class="vt-card" style="text-align:left"><div class="dir">'+esc(q.topic)+'</div><p class="q" style="font-size:clamp(18px,3.6vw,24px)">'+escq(q.q)+'</p></div>';
     h+='<div class="vt-opts" role="group" aria-label="Antwortmöglichkeiten">'+q.o.map(function(o,i){
@@ -541,7 +541,7 @@
     else if(a==="sound"){ S.sound=!S.sound; saveSet(); render(false); if(S.sound) beep("ok"); }
     else if(a==="resume"){ resumeRun(); }
     else if(a==="droprun"){ pdel("tbRun1"); render(false); }
-    else if(a==="quit"||a==="setup"){ if(a==="quit"&&R&&!R.txt) pdel("tbRun1"); R=null; DOC=null; render(false); window.scrollTo(0,0); }
+    else if(a==="quit"||a==="setup"||a==="topics"){ if(a!=="setup"&&R&&!R.txt) pdel("tbRun1");   /* topics (1.1.2027): wie Beenden, zurück zur Themenauswahl; die gewählten Lernfelder bleiben markiert */ R=null; DOC=null; render(false); window.scrollTo(0,0); }
     else if(a==="again"){ newSeed(); R=null; go(); }
     else if(a==="free"){ newSeed(); R=null; FREE=true; go(); }
     else if(a==="retry"){ var wi=[]; R.qs.forEach(function(q,i){ if(R.picked[i]!==q.a) wi.push(i); }); var ob=R.base; startOnline(wi.map(function(i){ return R.qs[i]; }),ob?wi.map(function(i){ return ob[i]; }):null); }

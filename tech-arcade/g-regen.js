@@ -96,8 +96,10 @@ function over(g,won=true,text){if(g.over)return;const s=g.s;if(s.auto)g.score=0;
   const b=document.createElement('button');b.textContent='Andere Begriffe';b.onclick=()=>{fresh=true;start()};$('oA').after(b)}
 
 /* ---------- pause card: read up on the term that was shot last (also when it is not complete yet) ---------- */
-const FINGER=matchMedia('(hover:none)').matches,SP=FINGER?'':' <kbd>Leertaste</kbd>';let card=null;const noCard=()=>{if(card)card.remove();card=null},noInfo=()=>{noCard();const b=$('rgI');if(b)b.remove()};
-function infoBtn(){noInfo();const b=document.createElement('button');b.type='button';b.id='rgI';b.title='Spiel anhalten und den letzten Begriff nachlesen (Leertaste)';b.innerHTML='Pause + Info'+SP;b.onclick=()=>togglePause(true);$('stage').appendChild(b)}
+const FINGER=matchMedia('(hover:none)').matches,SP=FINGER?'':' <kbd>Leertaste</kbd>';let card=null;const noCard=()=>{if(card)card.remove();card=null},noInfo=()=>{noCard();['rgI','rgT'].forEach(i=>{const b=$(i);if(b)b.remove()})};
+function infoBtn(){noInfo();const b=document.createElement('button');b.type='button';b.id='rgI';b.title='Spiel anhalten und den letzten Begriff nachlesen (Leertaste)';b.innerHTML='Pause + Info'+SP;b.onclick=()=>togglePause(true);$('stage').appendChild(b);
+  /* Themen wechseln (1.1.2027, Kips Wunsch): aus der laufenden Runde zurück zur Themenauswahl */
+  const t=document.createElement('button');t.type='button';t.id='rgT';t.title='Runde beenden und andere Lernfelder und Themen wählen';t.textContent='Themen wechseln';t.onclick=()=>{fresh=true;$('bRe').click()};$('stage').appendChild(t)}
 function showCard(){noCard();const s=ME.g.s,t=s.last,old=s.log.filter(x=>x!==t).slice(0,4),el=card=document.createElement('div');el.id='rgP';el.setAttribute('role','dialog');el.setAttribute('aria-label','Pause');
   const ext=(u,c,h,l)=>`<a class="${c}" href="${esc(u)}" target="_blank" rel="noopener"${l?' lang="en"':''}>${h}</a>`;
   el.innerHTML=`<div>${t?`<p class="k">Pause. Zuletzt getroffen:</p><h2 lang="en">${esc(t.w)}</h2>${t.de?`<p class="de">${esc(t.de)}</p>`:''}<p class="tp" lang="en">${esc(topicOf(t.k))}</p><div class="ex" lang="en" hidden></div><div class="b">${ext(duck(t.w),'go','Bei Duck.ai nachlesen')}${ext(YT(t.w),'','YouTube')}</div>`:'<h2>Pause</h2><p class="tp">Triff einen Begriff. Danach kannst du ihn hier nachlesen.</p>'}<button type="button">Weiterspielen${SP}</button>
@@ -116,6 +118,7 @@ body:has(#play[data-g=regen]:not([hidden])) #pick>label:not(:last-child){display
 @media(min-width:861px){#play[data-g=regen]{grid-template-columns:minmax(230px,300px) minmax(0,1fr)}}
 [data-g=regen] #ans li{font-size:18px;color:var(--ink)}[data-g=regen] #ans .rgT{font-size:14px;color:var(--soft)}
 .rgH{color:var(--soft);font-size:14px;margin:12px 0 4px!important}.rgL{list-style:none;margin:0;padding:0;display:grid;gap:2px}.rgL a,.rgO a{display:inline-block;padding:3px 0}.rgB{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0!important}
+#rgT{position:absolute;left:12px;top:62px;z-index:2;min-height:36px;font-size:14px;opacity:.9;border-radius:999px;background:#0b1130d9;border-color:#5fe3f3;color:#dffaff;padding:4px 16px}
 #rgI{position:absolute;left:12px;top:12px;z-index:2;min-height:44px;border-radius:999px;background:#0b1130d9;border-color:#5fe3f3;color:#dffaff;padding:4px 16px}
 #rgI kbd,#rgP kbd{font:600 13px/1 Outfit,sans-serif;border:1px solid currentColor;border-bottom-width:3px;border-radius:6px;padding:3px 7px;margin-left:7px;opacity:.85}
 #rgP{position:absolute;inset:0;z-index:6;display:grid;place-items:center;overflow:auto;padding:14px;background:#050b18d9;text-align:center}#rgP>div{width:min(620px,100%);background:#0b1626;border:2px solid var(--k);border-radius:22px;padding:20px 24px 22px}
