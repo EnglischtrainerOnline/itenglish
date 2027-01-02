@@ -29,13 +29,13 @@ What is a "resource" in REST? | Anything that can be named and addressed, such a
 How is a resource identified? | By a URI | By a color | By its file size | By the age of the server | Eine Ressource identifiziert man über eine URI.
 Which of these is a good REST path for all the customers? | /customers | /getAllCustomersNow | /customer_list.php?do=show | /api/run?cmd=customers | Ein guter REST-Pfad für alle Kunden ist /customers.
 Why do REST paths use nouns, not verbs? | The HTTP method already expresses the action | Verbs are too long | Nouns are encrypted | Servers cannot read verbs in a URL path | REST-Pfade nutzen Substantive, weil die HTTP-Methode die Aktion schon ausdrückt.
-Which HTTP method reads a resource? | GET | FETCH | PUT | CONNECT | Eine Ressource liest GET.
-Which HTTP method typically creates a new resource in a collection? | POST | CREATE | HEAD | OPTIONS | Eine neue Ressource in einer Sammlung legt typischerweise POST an.
-Which HTTP method changes only some fields of a resource? | PATCH | CHANGE | TRACE | CONNECT | Nur einige Felder einer Ressource ändert PATCH.
+Which HTTP method reads a resource? | GET | POST | PUT | DELETE | Eine Ressource liest GET.
+Which HTTP method typically creates a new resource in a collection? | POST | GET | HEAD | OPTIONS | Eine neue Ressource in einer Sammlung legt typischerweise POST an.
+Which HTTP method changes only some fields of a resource? | PATCH | GET | TRACE | CONNECT | Nur einige Felder einer Ressource ändert PATCH.
 Which HTTP method tells a REST API to remove a resource? | DELETE | REMOVE | ERASE | DROP | Eine Ressource entfernt DELETE.
 What does "stateless" mean for a REST API? | Every request contains everything that the server needs to process it | The server remembers every client and all its earlier requests for years | The API has no data | The API is in no country | Zustandslos: Jede Anfrage enthält alles, was der Server zu ihrer Verarbeitung braucht.
 What does "idempotent" mean for an HTTP method? | Several identical requests have the same effect as one | The request is always fast | The request can be sent only once per day by each client | The request has no answer | Idempotent: Mehrere gleiche Anfragen haben dieselbe Wirkung wie eine.
-Which of these methods is not idempotent? | POST | HEAD | PUT | OPTIONS | Nicht idempotent ist POST.
+Which of these methods is not idempotent? | POST | GET | PUT | DELETE | Nicht idempotent ist POST.
 Which status code fits a successfully created resource? | 201 Created | 200 OK only | 301 Moved | 404 Not Found | Zu einer erfolgreich angelegten Ressource passt 201 Created.
 Which status code fits a successful request without content in the answer? | 204 No Content | 100 Continue | 302 Found | 500 Error | Zu einer erfolgreichen Anfrage ohne Antwortinhalt passt 204 No Content.
 Which status code tells the client that its request was malformed? | 400 Bad Request | 200 OK | 304 Not Modified | 503 Unavailable | Eine fehlerhafte Anfrage meldet 400 Bad Request.

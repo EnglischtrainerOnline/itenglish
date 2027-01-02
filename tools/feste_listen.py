@@ -1,0 +1,66 @@
+"""Feste Listen (Entscheidung von Kip, 2.1.2027): Stammen richtige und falsche Antwort aus derselben vollständigen Liste (OSI-Schichten, ITIL-Dimensionen, DNS-Einträge ...),
+bleibt die echte Alternative stehen, auch wenn sie anderswo im Thema richtig ist: Das Unterscheiden ist dort die Übung. Benutzt von optionen.py. Neue Liste: hier ergänzen."""
+import re
+# (Name, Muster für die Frage oder "", Muster für beide Antworten) – Groß/klein egal, Antwort ohne the/a am Anfang
+NUM = r"(none|zero|one|two|three|four|five|six|eight|\d+)"
+LISTEN = [
+ ("OSI- und TCP/IP-Schichten", "", r"(layer \d\W+(the )?)?\(?(physical|data link|network|transport|session|presentation|application|internet|link) layer\b.*"),
+ ("PDU", r"\bPDU\b", r"(bit|frame|packet|segment)s?"),
+ ("Protokoll je Schicht", r"at layer \d", r"(ethernet|ip|tcp|udp|http)"),
+ ("DNS-Einträge", r"\brecord\b", r"(a|aaaa|mx|cname|ns|ptr|soa|txt|srv)( record.*)?"),
+ ("ITIL-Dimensionen", "", r"(organizations and people|information and technology|partners and suppliers|value streams and processes)( tools)?"),
+ ("ITIL-Aktivitäten", r"activit", r"(plan|improve|engage|design and transition|obtain and build|deliver and support)\b.*"),
+ ("RAID-Level", "", r"raid \d+\b.*"),
+ ("RAID: Zahl der Festplatten", r"\braid\b", NUM),
+ ("RAID: Kapazität", r"\braid\b", r"\d+ tb"),
+ ("Subnetzmasken", "", r"255\.\d+\.\d+\.\d+"),
+ ("Präfixe", "", r"/\d+"),
+ ("Zahl der Hosts und Subnetze", r"host|subnet|/\d\d network|block size", r"\d+"),
+ ("Netz-, Host- und Broadcastadresse", r"(network|broadcast|host) address (of|in)|assigned to a host", r"\d+\.\d+\.\d+\.\d+"),
+ ("Adressbereiche", r"range", r"\d+\.\d+\.\d+\.\d+ to .*"),
+ ("IPv6-Präfixe", "", r"(2000|fe80|ff00|fc00)::/\d+"),
+ ("IPv6-Adressen", r"ipv6|multicast", r"(::1?|ff02::1)"),
+ ("Ports", r"\bports?\b", r"(tcp )?\d+"),
+ ("HTTP-Methoden", r"method|request", r"(get|post|put|patch|delete)\b.*"),
+ ("HTTP-Statuscodes", r"status|http", r"\d{3}( [a-z ]+)?|\dxx"),
+ ("HTTP-Statuscodes (Namen)", r"what does (the (http )?status code )?\d{3} mean", r".*"),
+ ("Schutzziele", "", r"confidentiality|integrity|availability"),
+ ("Art der Maßnahme", "", r"preventive|detective|corrective"),
+ ("Sicherungsarten", r"backup|wednesday", r"(full|incremental|differential)( backup)?|\d+ gb"),
+ ("Scrum-Rollen", "", r"(product owner|scrum master|developers)\b.*"),
+ ("Scrum-Ereignisse", "", r"(sprint planning|daily scrum|sprint review|(sprint )?retrospective|sprint)"),
+ ("Scrum-Verpflichtungen", "", r"(product goal|sprint goal|definition of done)"),
+ ("Scrum oder Kanban", "", r"scrum|kanban"),
+ ("Marketing-Mix", r"\"P\"", r"product|price|place|promotion"),
+ ("Segmentierung", "", r"(demographic|geographic|behavioral|psychographic)( market)? segmentation"),
+ ("Normalformen", "", r"(first|second|third) normal form"),
+ ("Zugriffsmodifikatoren", "", r"public|private|protected"),
+ ("SQL-Befehle", "", r"select|insert|update|delete"),
+ ("SQL-Klauseln", "", r"where|having|group by|order by"),
+ ("SQL-Joins", "", r"(inner|left|right|full) join"),
+ ("ACID", "", r"atomicity|consistency|isolation|durability"),
+ ("Anomalien", "", r"(insertion|deletion|update) anomaly\b.*"),
+ ("Logik", "", r"(and|or|not|nand|nor|xor)( gate)?"),
+ ("Teststufen", "", r"(unit|integration|system|acceptance|component) test"),
+ ("Cloud-Modelle", "", r"iaas|paas|saas"),
+ ("Java-Sammlungen", "", r"list|set|map|queue|arraylist|linkedlist|hashset|treeset|hashmap"),
+ ("STRIDE", r"stride", r"(spoofing|tampering|repudiation|information disclosure|denial of service|elevation of privilege)\b.*"),
+ ("Programmierparadigmen", "", r"(imperative|declarative|procedural|functional|logic|object-oriented|event-driven) programming"),
+ ("NTFS-Rechte", r"ntfs|effective permission", r"read|modify|full control"),
+ ("IEEE-Standards", "", r"ieee 802\.\S+"),
+ ("WLAN-Generationen", "", r"wi-fi \d"),
+ ("UML-Diagramme", "", r"(uml )?(class|sequence|activity|use-case) diagram"),
+ ("UML: include und extend", r"use case|trigger", r"include|extend"),
+ ("Eisenhower-Matrix", r"eisenhower|which tasks|what do you do with tasks", r"((urgent|important) .*tasks|do them at once|schedule them|delegate them|delete them)"),
+ ("Rechtsformen", "", r"(general partnership|limited partnership|private limited company|stock corporation|civil-law partnership)"),
+ ("MVC", r"mvc", r"(model|view|controller)( part)?"),
+ ("Debugger-Schritte", "", r"step (into|over|out)"),
+ ("Steigt oder fällt", "", r"(it|they|prices usually) (rises?|falls?|increases|decreases)\.?"),
+ ("Gewinn oder Verlust", r"break-even", r".*(loss|profit).*"),
+]
+LISTEN = [(n, re.compile(q, re.I) if q else None, re.compile(a, re.I)) for n, q, a in LISTEN]
+def liste(frage, a, b):
+    """Name der festen Liste, aus der beide Antworten stammen, sonst None"""
+    a, b = (re.sub(r"^(the|an?) ", "", x.strip(), flags=re.I) if len(x) > 2 else x.strip() for x in (a, b))
+    for n, q, m in LISTEN:
+        if (q is None or q.search(frage)) and m.fullmatch(a) and m.fullmatch(b): return n

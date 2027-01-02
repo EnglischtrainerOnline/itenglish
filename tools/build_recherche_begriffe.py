@@ -8,7 +8,7 @@ Das Skript entfernt die alten Begriffs-Fragen und schreibt sie neu; mehrfaches A
   python3 tools/build_recherche_begriffe.py            schreiben
   python3 tools/build_recherche_begriffe.py --check    nur prüfen
 """
-import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from optionen import nah, worte
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from optionen import nah, worte, liste
 import json, re, sys, hashlib, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = "Which term means: "
@@ -47,10 +47,11 @@ for k, v in topics.items():
         text = " ".join(x[1] for x in v) + " " + k
         rest = [(0 if D["t"][idx[o]]["c"] == c else 1, hashlib.md5((k + "|" + t + "|" + x[0]).encode()).hexdigest(), x[0]) for o, w in topics.items() if o != k for x in w
                 if x[0].lower() not in hier and not nah(x[1], d) and not worte(x[0]) & (worte(d) | worte(t)) and not worte(x[0]) & worte(k)]
-        wahl = []
+        # Begriffe aus derselben festen Liste (RAID-Level, IaaS/PaaS/SaaS) bleiben die echten Alternativen, siehe feste_listen.py
+        wahl = [x[0] for x in v if x[0] != t and liste(MARK + d, t, x[0])][:3]
         for _, _, x in sorted(rest):
-            if x.lower() not in {y.lower() for y in wahl}: wahl.append(x)
             if len(wahl) == 3: break
+            if x.lower() not in {y.lower() for y in wahl}: wahl.append(x)
         new.append([idx[k], MARK + d + "?", t] + wahl + [f"{t} = {g}"])
 new.sort(key=lambda q: q[0])
 D["q"] = old + new

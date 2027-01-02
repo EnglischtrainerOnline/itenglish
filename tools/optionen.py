@@ -4,9 +4,10 @@
 Bewusst ausgenommen (Auswahl aus einer festen, kleinen Liste ist dort die Übung): Originaltexte Sicherheitsmeldungen, Befehlshilfen, OWASP.
 Grammatik und Lückensätze: Wo der Unterschied die Übung ist (in/on/at, who/which, is/are), bleiben die echten Alternativen stehen; die Zahl dort ist darum nie 0.
 Nach Änderungen an gateway/q-*.json: in gateway/qindex.json eine neue "version" eintragen, sonst zeigen Test-Generator und Prüfungstrainer alte Fragen.
-Ebenfalls ausgenommen, siehe fest(): Fragen, die ihre Auswahl selbst nennen, wahr/falsch, ja/nein und das Zählen von Zeilen kleiner SQL-Tabellen.
+Ebenfalls ausgenommen: Antworten aus einer festen Liste (feste_listen.py: OSI-Schichten, DNS-Einträge, ITIL-Dimensionen ...), dort bleiben die echten Alternativen. Außerdem, siehe fest(): Fragen, die ihre Auswahl selbst nennen, wahr/falsch, ja/nein und das Zählen von Zeilen kleiner SQL-Tabellen.
 fern() sucht passende falsche Antworten aus anderen Themen; benutzt von build_recherche_begriffe.py, build_kali_fragen.py und build_originale.py."""
 import json, glob, re, sys, collections, hashlib, pathlib
+from feste_listen import liste
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STOP = set("a an the of to in on for and or is are it its that this with by from as at be can you your they their not no one who which what how does do into than more then when so such all only has have has will must may should used using use uses".split())
 def worte(s): return {re.sub(r"(ing|ed|es|s)$", "", w) for w in re.findall(r"[a-z0-9]{3,}", s.lower()) if w not in STOP}
@@ -53,7 +54,7 @@ def bank():
 def fest(q, r, w):
     """Auswahl ist durch die Frage festgelegt: beide Antworten stehen in der Frage, wahr/falsch, ja/nein, 0/1, ein Paar mit both/neither oder Zeilen zählen in einer SQL-Tabelle mit wenigen Zeilen"""
     d = lambda x: bool(re.search(r"(?<!\w)"+re.escape(x.lower())+r"(?!\w)", q.lower()))
-    return lambda x: d(x) and d(r) or {x.lower(), r.lower()} in ({"true", "false"}, {"0 (low)", "1 (high)"}) or any(re.match(r"(both|neither)\b", o.lower()) for o in w) and re.fullmatch(r"\S+( \S+)?", x) is not None or {x.lower(), r.lower()} == {"yes", "no"} or bool(re.search(r"\bTables? \w+ ?(holds|\(|has)|Tables: ", q)) and x.isdigit() and r.isdigit() and max(int(x), int(r)) <= 12
+    return lambda x: bool(liste(q, r, x)) or d(x) and d(r) or {x.lower(), r.lower()} in ({"true", "false"}, {"0 (low)", "1 (high)"}) or any(re.match(r"(both|neither)\b", o.lower()) for o in w) and re.fullmatch(r"\S+( \S+)?", x) is not None or {x.lower(), r.lower()} == {"yes", "no"} or bool(re.search(r"\bTables? \w+ ?(holds|\(|has)|Tables: ", q)) and x.isdigit() and r.isdigit() and max(int(x), int(r)) <= 12
 def treffer(g):
     R = collections.defaultdict(set)
     for i, (q, r, w) in enumerate(g): R[r.lower()].add(i)
