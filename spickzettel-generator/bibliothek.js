@@ -1,12 +1,13 @@
 /* Spickzettel-Bibliothek als Rad zum Drehen (2.1.2027, Kips Wunsch: wie die Blog-Bibliothek).
    Inhalt: alle fertigen Spickzettel zu den Lernzielen (bibliothek.json, gebaut von tools/build_spickzettel.py) und die in diesem Browser selbst erstellten (localStorage gwSzMine, neueste zuerst).
    Adressen: #bib = Bibliothek, #bib-lf3 = Lernfeld, #bib-lf3.2 = Thema, #bib-bereich-gr = Bereich, #bib-mein = selbst erstellt; #mein-<id> zeigt einen eigenen Spickzettel, #lz-… einen fertigen (lernziel.js).
+   #zufall zeigt bei jedem Laden einen anderen fertigen Spickzettel, #zufall-lf3, #zufall-lf3.2, #zufall-bereich-gr nur aus dieser Auswahl.
    Bedienung der Walze wie das Beitragsrad in blog/blog.js: bei Änderungen beide anpassen. */
 (function(){
 "use strict";
 var D=document,$=function(i){return D.getElementById(i);},KEY="gwSzMine",MAX=100,TITLE=D.title;
 var A=$("bibA"),G=$("bibG"),T=$("bibD"),Q=$("bibQ"),N=$("bibN"),box=$("bibW"),bar=$("lzBar");
-var DATA=null,ALL=[],W=null,busy=false;
+var DATA=null,ALL=[],CUR=[],SEEN={},W=null,busy=false,wait=null;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function zahl(n){return String(n).replace(/\B(?=(\d{3})+$)/g,".");}
 function plain(t){return String(t).replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/[*`]/g,"");}
@@ -139,14 +140,14 @@ function fillA(){
 function apply(){
   var a=A.value,g=G.value,d=T.value,q=Q.value.toLowerCase().split(/\s+/).filter(Boolean),me=own();
   var L=(a==="mein"?me:(a||g?[]:me).concat(ALL)).filter(function(x){return (x.own||((!a||x.a===a)&&(!g||x.g===g)&&(!d||x.d===d)))&&q.every(function(w){return x.s.indexOf(w)>=0;});});
-  W.set(L,a==="mein"&&!me.length?"Du hast in diesem Browser noch keinen Spickzettel erstellt. Erstelle unten einen: Er steht danach automatisch hier.":"Kein Spickzettel passt zu deiner Suche. Versuche ein anderes Wort oder wähle „Alle Bereiche“.");
+  CUR=L;W.set(L,a==="mein"&&!me.length?"Du hast in diesem Browser noch keinen Spickzettel erstellt. Erstelle unten einen: Er steht danach automatisch hier.":"Kein Spickzettel passt zu deiner Suche. Versuche ein anderes Wort oder wähle „Alle Bereiche“.");
   var all=ALL.length+me.length;
   N.textContent=(L.length<all?zahl(L.length)+" von "+zahl(all):zahl(all))+" Spickzettel"+(L.length<all?"n":"")+(me.length?" · "+me.length+" von dir erstellt":"");
 }
 function code(){return A.value==="mein"?"-mein":T.value?"-"+T.value:G.value?"-"+G.value:A.value?"-bereich-"+A.value:"";}
 function keepHash(force){var c=code();try{history.replaceState(null,"",c||force?"#bib"+c:location.pathname+location.search);}catch(e){}}
 function fromHash(){
-  var m=/^#bib(?:-(.+))?$/.exec(location.hash);if(!m||!DATA)return;
+  var m=/^#(?:bib|zufall)(?:-(.+))?$/.exec(location.hash);if(!m||!DATA)return;
   var v="";try{v=decodeURIComponent(m[1]||"");}catch(e){}
   if(v===code().slice(1)){apply();return;}
   var b=/^bereich-(.+)$/.exec(v),g=DATA.g.filter(function(g){return g[1]===v||g[4].some(function(d){return d[0]===v;});})[0];
@@ -162,7 +163,23 @@ function load(){
     DATA=j;j.g.forEach(function(g){g[4].forEach(function(d){d[2].forEach(function(t,i){var k=(g[2]||g[3])+" · "+d[1];ALL.push({k:k,t:t,h:"#lz-"+d[0]+"~"+i,d:d[0],n:i,g:g[1],a:g[0],s:(t+" "+k+" "+g[3]).toLowerCase()});});});});
     W=wheel();A.disabled=Q.disabled=false;fillA();fillG();
     if(/^#bib/.test(location.hash)){fromHash();if(!code())apply();jump();}else apply();
-  }).catch(function(){busy=false;N.textContent="";box.innerHTML='<p class="bib-e">Die Bibliothek konnte nicht geladen werden. Prüfe deine Verbindung und <button type="button" class="btn" id="bibR">versuche es noch einmal</button></p>';$("bibR").onclick=load;});
+    if(wait){var f=wait;wait=null;f();}
+  }).catch(function(){busy=false;N.textContent="";box.innerHTML='<p class="bib-e">Die Bibliothek konnte nicht geladen werden. Prüfe deine Verbindung und <button type="button" class="btn" id="bibR">versuche es noch einmal</button></p>';$("bibR").onclick=load;
+    if(wait){bar.innerHTML='<span class="msg err" role="status">Der Spickzettel konnte nicht geladen werden. Prüfe deine Verbindung und klicke noch einmal auf „Zufall“.</span>';}});
+}
+/* ---------- Zufall: ein fertiger Spickzettel aus der aktuellen Auswahl, keiner zweimal, solange es noch andere gibt ---------- */
+function roll(){
+  var L=CUR.filter(function(x){return !x.own;});if(!L.length)L=CUR.length?CUR:ALL;
+  var F=L.filter(function(x){return !SEEN[x.h];});if(!F.length){L.forEach(function(x){delete SEEN[x.h];});F=L.length>1?L.filter(function(x){return x.h!==location.hash;}):L;}
+  var x=F[Math.random()*F.length|0];SEEN[x.h]=1;return x.h;
+}
+function dice(){   /* Adresse #zufall…: sie bleibt stehen, damit Neuladen wieder würfelt */
+  fromHash();var h=roll();window.GWSzBack="#bib"+code();
+  if(/^#lz-/.test(h))window.GWLzShow(h);else enter(h);
+}
+function zufall(){
+  if(!DATA){wait=zufall;load();return;}
+  if(/^#zufall/.test(location.hash))dice();else enter(roll());
 }
 function jump(){var b=$("bib");if(b)b.scrollIntoView({block:"start",behavior:"instant"});}
 function enter(h){keepHash(true);window.GWSzBack=location.hash;location.hash=h;}
@@ -178,6 +195,7 @@ function view(){
     $("bibDel").onclick=function(){sure(this,x.i);};
     window.GWSheet(x.x,{meta:x.m||"Selbst erstellt",it:true,own:true});D.title=x.t+" | Spickzettel";scrollTo(0,0);return;
   }
+  if(/^#zufall/.test(h)){zufall();return;}
   D.title=TITLE;bar.innerHTML="";
   if(h==="#spickzettel"&&D.body.classList.contains("solo"))return;
   load();if(/^#bib/.test(h)&&DATA)jump();
@@ -185,6 +203,8 @@ function view(){
 A.addEventListener("change",function(){fillG();keepHash();apply();});
 G.addEventListener("change",function(){fillD();keepHash();apply();});
 T.addEventListener("change",function(){keepHash();apply();});
+/* Mitlaufender Knopf „Zufall“ wie auf der Blog-Seite (Kips Wunsch, 2.1.2027; Aussehen: .bib-z, im Blog .bgfl) */
+var Z=D.createElement("button");Z.type="button";Z.className="bib-z";Z.title="Zufälligen Spickzettel öffnen";Z.setAttribute("aria-label","Zufall: zufälligen Spickzettel öffnen");Z.innerHTML='<span aria-hidden="true">🎲</span>Zufall';Z.onclick=zufall;D.body.appendChild(Z);
 var qt=0;Q.addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(apply,140);});
 $("bibNew").addEventListener("click",function(e){e.preventDefault();var t=$("eigen");t.scrollIntoView({block:"start"});$("topic").focus({preventScroll:true});});
 /* Klick auf den Seitentitel lädt die Seite neu: dann ist nichts mehr gewählt */

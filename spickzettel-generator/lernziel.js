@@ -10,9 +10,10 @@ function buttons(id,i,n){
   var k="../lernziele/#"+id.replace(".","-")+"~"+i, z=window.GWSzBack;   /* aus der Bibliothek geöffnet (bibliothek.js): „Schließen“ und Esc nehmen den ersten Knopf und führen dorthin zurück */
   bar.innerHTML=(z?link("Zurück zur Bibliothek",z," primary")+link("Lernziel-Karte",k):link("Zurück zur Karte",k," primary")+link("Bibliothek","#bib"))+link("Fragen","../lernziele/fragen/#"+id+"~"+i)+link("← Voriges Lernziel",i>0?"#lz-"+id+"~"+(i-1):"")+link("Nächstes Lernziel →",i+1<n?"#lz-"+id+"~"+(i+1):"")+'<span class="msg" role="status" id="lzMsg"></span>';
 }
-function show(){
-  var m=/^#lz-([a-z0-9-]+\.[a-z0-9]+)~(\d+)$/.exec(location.hash),me=++run;
-  if(!/^#lz-/.test(location.hash))return;
+function show(h){
+  if(typeof h!=="string")h=location.hash;   /* Zufall (bibliothek.js) übergibt den Spickzettel, die Adresse bleibt dann #zufall */
+  var m=/^#lz-([a-z0-9-]+\.[a-z0-9]+)~(\d+)$/.exec(h),me=++run;
+  if(!/^#lz-/.test(h))return;
   document.body.classList.add("solo","lz");
   if(!m||!window.GWSheet){fail();return;}
   var id=m[1],i=+m[2];if(!bar.innerHTML)bar.innerHTML='<span class="msg" role="status">Der Spickzettel wird geladen …</span>';
@@ -26,6 +27,7 @@ function show(){
   }).catch(function(){if(me===run)fail();});
 }
 function fail(){document.getElementById("result").hidden=true;bar.innerHTML=link("Zu den Lernzielen","../lernziele/"," primary")+'<span class="msg err" role="status">Dieser Spickzettel konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.</span>';}
+window.GWLzShow=show;
 addEventListener("hashchange",show);
 if(window.GWSheet)show();else addEventListener("gwsheet",show,{once:true});
 })();

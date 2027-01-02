@@ -341,7 +341,7 @@ body.solo .sheet{max-width:1000px;font-size:16.5px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus();}});});
 })();
 </script>
-<script>/* Spickzettel zu einer Lernziel-Karte (#lz-…): gleich die Spickzettel-Ansicht zeigen, damit nichts springt */if(/^#(lz|mein)-/.test(location.hash))document.body.classList.add("solo","lz");</script>
+<script>/* Spickzettel zu einer Lernziel-Karte (#lz-…): gleich die Spickzettel-Ansicht zeigen, damit nichts springt */if(/^#((lz|mein)-|zufall)/.test(location.hash))document.body.classList.add("solo","lz");</script>
 <header class="page"><div class="wrap">
   <h1 class="pt"><span>Spickzettel</span></h1>
   <p class="disc"><b style="color:var(--text)">Stöbere in den fertigen Spickzetteln oder erstelle einen eigenen zu deinem IT-Thema.</b> Den Text für einen eigenen schreibt eine KI (z. B. ChatGPT oder Duck.ai) für dich. Dieses Tool bereitet die Anfrage vor und macht aus der Antwort einen Spickzettel, in dem jeder Fettbegriff zu einer Erklärung bei Duck.ai führt.</p>
@@ -1763,7 +1763,7 @@ function linkTerms() {
   });
 }
 function soloSync() {
-  if (/^#(lz|mein)-/.test(location.hash)) return;   /* lernziel.js, bibliothek.js */
+  if (/^#((lz|mein)-|zufall)/.test(location.hash)) return;   /* lernziel.js, bibliothek.js */
   if (LZ) { LZ = null; doc = null; document.body.classList.remove('lz'); }
   var on = location.hash === '#spickzettel' && !!doc;
   document.body.classList.toggle('solo', on);

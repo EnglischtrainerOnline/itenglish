@@ -48,3 +48,10 @@
 @media(max-width:480px){.bib-f{grid-template-columns:minmax(0,1fr)}.bib-t .btn{margin-left:0}.bw-a{padding:16px}.bw-i{left:16px;right:16px}.bw-i span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.bw-a{transition:none}}
 @media print{.bib,.bib-h{display:none}}
+/* Mitlaufender Knopf „Zufall“: gleich wie .bgfl in blog/blog.css */
+.bib-z{position:fixed;right:0;top:calc(50% + 139px);z-index:60;display:grid;justify-items:center;gap:4px;min-width:72px;padding:12px 10px;border:2px solid var(--accent);border-right:0;border-radius:16px 0 0 16px;background:var(--surface);color:var(--text);font:600 15px/1.2 var(--body);cursor:pointer;box-shadow:0 8px 26px #0008}
+.bib-z span{font-size:28px;line-height:1}.bib-z:hover,.bib-z:focus-visible{background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
+.bib-z:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+@media(max-width:640px){.bib-z{min-width:48px;padding:9px 5px;font-size:12px;border-radius:12px 0 0 12px}.bib-z span{font-size:22px}}
+html:has(.an-full) .bib-z{display:none}
+@media print{.bib-z{display:none}}
