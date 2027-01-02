@@ -2,6 +2,7 @@
   python3 tools/optionen.py                 zählt je Sammlung die Fragen, die noch dagegen verstoßen
   python3 tools/optionen.py LF5 tutorial    zeigt die betroffenen Fragen dieser Sammlungen (* = anderswo im Thema richtig)
 Bewusst ausgenommen (Auswahl aus einer festen, kleinen Liste ist dort die Übung): Originaltexte Sicherheitsmeldungen, Befehlshilfen, OWASP.
+Ebenfalls ausgenommen, siehe fest(): Fragen, die ihre Auswahl selbst nennen, und wahr/falsch.
 fern() sucht passende falsche Antworten aus anderen Themen; benutzt von build_recherche_begriffe.py, build_kali_fragen.py und build_originale.py."""
 import json, glob, re, sys, collections, hashlib, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -42,11 +43,15 @@ def bank():
         if "spot" in f or "t" not in D: continue
         for i, t in enumerate(D["t"]): B[(pathlib.Path(f).stem[:-5], str(i), t["t"])] = [(q[1], q[2], q[3:6]) for q in D["q"] if q[0] == i]
     return B
+def fest(q, r, w):
+    """Auswahl ist durch die Frage festgelegt: beide Antworten stehen in der Frage, wahr/falsch, 0/1 oder ein Paar mit both/neither"""
+    d = lambda x: bool(re.search(r"(?<!\w)"+re.escape(x.lower())+r"(?!\w)", q.lower()))
+    return lambda x: d(x) and d(r) or {x.lower(), r.lower()} in ({"true", "false"}, {"0 (low)", "1 (high)"}) or any(re.match(r"(both|neither)\b", o.lower()) for o in w) and re.fullmatch(r"\S+", x) is not None
 def treffer(g):
     R = collections.defaultdict(set)
     for i, (q, r, w) in enumerate(g): R[r.lower()].add(i)
     for i, (q, r, w) in enumerate(g):
-        b = [x for x in w if R.get(x.lower(), set())-{i}]
+        z = fest(q, r, w); b = [x for x in w if R.get(x.lower(), set())-{i} and not z(x)]
         if b: yield i, q, r, w, b
 if __name__ == "__main__":
     B = bank(); C = collections.Counter()
