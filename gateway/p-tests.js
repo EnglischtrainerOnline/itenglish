@@ -393,6 +393,7 @@
   }
   function doPick(i){
     if(!R||R.i>=R.qs.length||R.state==="done") return; var q=R.qs[R.i]; if(!(i>=0&&i<q.o.length)) return;
+    if(window.GWWort) GWWort.note(R.qs,q.q,q.o[q.a]);
     R.cur=i; R.picked[R.i]=i; if(i===q.a){ R.ok++; if(R.free||(DN()&&!DN().add(qd(q)))){ R.old=R.old||{}; R.old[R.i]=1; } } R.state="done"; saveRun(); render(); answerFx();
   }
   function doNext(){

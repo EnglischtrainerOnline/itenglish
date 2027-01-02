@@ -177,7 +177,7 @@ function next(){
   if(S.touched) try{ $("jkQ").focus({preventScroll:true}); }catch(e){}
 }
 function answer(i){
-  if(S.st!=="ask"||R.on) return; S.touched=1; var I=S.i, q=I.q, ok=i===I.a, d=W.GWDone, neu=ok&&!S.free&&(!d||d.add(q.id)), pts=0, h;
+  if(S.st!=="ask"||R.on) return; S.touched=1; if(W.GWWort) W.GWWort.note(S.T,S.i.q.q,S.i.q.o[S.i.q.a]); var I=S.i, q=I.q, ok=i===I.a, d=W.GWDone, neu=ok&&!S.free&&(!d||d.add(q.id)), pts=0, h;
   if(ok){ S.streak++; SND.ok(S.streak); if(neu){ pts=PT+(S.streak>=BFROM?BONUS:0); P.p+=pts; P.n++; P.m=P.m.map(function(x){ return x+1; }); P.o=1; save(); } }
   else{ S.streak=0; SND.no(); if(!S.free) S.q.splice(Math.min(S.q.length,4+rnd(3)),0,q); }
   h='<div class="jk-res '+(ok?"ok":"no")+'"><p class="jk-rt"><b>'+(ok?["Richtig!","Stimmt!","Genau!","Super!"][rnd(4)]:"Noch nicht")+"</b>"+(pts?"<span>+"+pts+" Punkte"+(pts>PT?" · Serie "+S.streak:"")+"</span>":ok?"":"<span>Die Frage kommt noch einmal.</span>")+'</p><p class="jk-rq" lang="en">'+qt(q.q)+"</p>"+

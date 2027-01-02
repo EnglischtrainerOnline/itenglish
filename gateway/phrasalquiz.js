@@ -642,6 +642,7 @@ function resolve(i){
   if(!R||R.state!=="ask") return; stopTimer();
   var q=R.tasks[R.i], x=q.item.x, ok=i>=0&&q.opts[i]&&q.opts[i].ok, timeout=i<0, secs=(Date.now()-R.t0)/1000;
   R.state="fb"; R.picked=i;
+  if(window.GWWort) GWWort.note(R,x[2],x[0]);
   var pts=0, mult=1+0.1*Math.min(R.streak,10), speed=0;
   if(ok){
     var base=S.help==="none"?125:100, f=1-(R.tr?.2:0)-(R.fifty?.3:0);

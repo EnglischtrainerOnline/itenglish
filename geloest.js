@@ -113,5 +113,40 @@ if(typeof document!=="undefined") document.addEventListener("click",function(e){
   }catch(x){}
 },true);
 window.GWAkt={add:akAdd,day:akDay,has:function(aid){ aid=String(aid); if(aid.length>28) aid=aid.slice(0,aid.indexOf("-")+1||3)+akHash(aid); return !!akGet().d[aid]; },points:function(){ return akGet().p; }};
+/* ---------- Wörter aus dem letzten Quiz (2.1.2027, Wunsch von Kip) ----------
+   Auf der Startseite ziehen sie als blasse Wolken unten durch das Hauptbild (index.html, Skript WORTWOLKEN).
+   Einbau in einem Quiz, beim Auswerten jeder Antwort (richtig oder falsch):  GWWort.note(Runde, Fragetext, richtige Antwort).
+   Runde = irgendein Objekt, das je Runde neu ist: Ein anderes Objekt heißt neues Quiz, dann beginnt die Liste von vorn.
+   Speicher: gwWort1 {t: Zeit, w: [höchstens 14 Wörter, das neueste zuletzt]}. Nur in diesem Browser; reist nicht im Fortschritts-Code mit. */
+var WK="gwWort1", WN=14, wRun=null, wList=[];
+var WSTOP=new Set(("a an the and or but nor so yet if then than that this these those there here it its they them their he him his she her hers we us our you your i me my mine who whom whose which what when where why how is are was were be been being am do does did done doing have has had having can could will would shall should may might must not no yes none true false all any both each every some many much more most less least few several other others another such same own only just also very too quite rather even still already again ever never always often usually sometimes of for to in on at by with from into onto over under up down out off about after before between during through without within against because while until since although though unless whether as like per via "+
+  "one two three four five six seven eight nine ten first second third last next new old good better best bad worse worst big small large long short high low great little whole entire single different similar possible important certain special "+
+  "make makes made making get gets got getting give gives gave given take takes took taken use uses used using go goes went gone come comes came put puts keep keeps kept let lets need needs needed want wants wanted help helps helped show shows showed shown say says said tell tells told ask asks asked know knows knew known think thinks thought see sees saw seen look looks looked find finds found work works worked working called mean means happen happens happened become becomes became start starts started stop stops stopped "+
+  "people person someone somebody anyone everyone nobody something anything everything nothing thing things way ways kind kinds type types part parts place places time times year years month months week weeks day days today number numbers example examples reason reasons sentence sentences correct wrong question answer answers following describe describes describing statement word words phrase please usually really mainly especially exactly directly together instead around across along almost enough please").split(" "));
+function wClean(x){ return String(x==null?"":x).replace(/<[^>]*>/g," ").replace(/&nbsp;|&#160;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;|&#34;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&amp;/g,"&").replace(/_{2,}/g," ").replace(/\s*\([^)]*\)/g,"").replace(/\s+/g," ").trim(); }
+/* kurze Antwort (bis drei Wörter) = sie selbst; sonst das auffälligste Fachwort der Antwort, notfalls aus der Frage */
+function wPick(q,a){
+  a=wClean(a).replace(/^(?:an?|the|to) /i,"").replace(/[.!?;:,]+$/,"");
+  var p=a.split(" "), link=/^(?:of|for|to|in|on|up|out|off|down|with|and)$/i;
+  if(a.length>2&&a.length<=24&&p.length<=3&&/[A-Za-z]{2}/.test(a)&&(p.length===1?!WSTOP.has(a.toLowerCase()):!WSTOP.has(p[0].toLowerCase())&&p.every(function(w,i){ return !WSTOP.has(w.toLowerCase())||(i>0&&link.test(w)); }))) return [a];
+  function terms(s){
+    var m=wClean(s).match(/[A-Za-z][A-Za-z0-9+#]*(?:[-\/][A-Za-z0-9]+)*/g)||[];
+    return m.filter(function(w){ return w.length<=20&&!/ly$/.test(w)&&!WSTOP.has(w.toLowerCase())&&(/[A-Z].*[A-Z]/.test(w)||w.length>=6); })
+      .sort(function(x,y){ return (/[A-Z].*[A-Z]/.test(y)?20:y.length)-(/[A-Z].*[A-Z]/.test(x)?20:x.length); });
+  }
+  var t=terms(a); if(!t.length) t=terms(q);
+  return t.slice(0,1);
+}
+function wNote(run,q,a){
+  try{
+    var w=wPick(q,a); if(!w.length) return;
+    if(run!==wRun||!run){ wRun=run; wList=[]; }
+    w.forEach(function(x){ var l=x.toLowerCase(); wList=wList.filter(function(y){ return y.toLowerCase()!==l; }); wList.push(x); });
+    wList=wList.slice(-WN);
+    localStorage.setItem(WK,JSON.stringify({t:Date.now(),w:wList}));
+  }catch(e){}
+}
+function wGet(){ try{ var o=JSON.parse(localStorage.getItem(WK)||"null"); return o&&Array.isArray(o.w)?o.w.filter(function(x){ return typeof x==="string"&&x&&x.length<=24; }).slice(-WN):[]; }catch(e){ return []; } }
+window.GWWort={note:wNote,list:wGet,pick:wPick,KEY:WK};
 window.GWDone={id:id,has:has,add:add,open:open,n:function(){ return all().size; },reload:reload,of:of,T:T,KEY:KEY};
 })();

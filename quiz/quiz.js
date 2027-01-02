@@ -268,7 +268,7 @@ function ask(){
 function answer(i,btn){
   var q=G.qs[G.i], ok=i===q.a, host=$("qg"), card=$("qgCard"), hr=host.getBoundingClientRect(), br=btn.getBoundingClientRect(), x=br.left-hr.left+Math.min(br.width/2,150), y=br.top-hr.top+br.height/2, gain=0, fb=$("qgFb");
   [].forEach.call(card.querySelectorAll(".qg-o"),function(b,k){ b.disabled=true; if(k===q.a) b.classList.add("ok"); else if(k===i) b.classList.add("no"); else b.classList.add("off"); });
-  G.ans.push({pick:i,ok:ok});
+  G.ans.push({pick:i,ok:ok}); if(W.GWWort) W.GWWort.note(G,q.q,q.o[q.a]);   /* Wörter für das Startbild (geloest.js) */
   if(ok){
     G.ok++; G.streak++; G.top=Math.max(G.top,G.streak);
     var first=!G.free&&(!DN()||!q.id||DN().add(q.id));   /* Punkte nur bei der ersten richtigen Antwort auf diese Frage */

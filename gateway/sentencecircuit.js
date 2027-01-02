@@ -291,6 +291,7 @@ function check(){
   var w=words(), b=prefix(w);
   if(b.n===w.length){
     var p=worth(), first=!L.tries&&!L.hints; G.streak=first?G.streak+1:0; p=Math.round(p*(1+Math.min(10,Math.max(0,G.streak-1))*.1));
+    if(window.GWWort) GWWort.note(G,"",solText(L.it));
     if(DN()&&!DN().add(sid(L.it))) p=0;
     G.pts+=p; P.xp+=p; P.bs=Math.max(P.bs,G.streak); if(first&&L.it.rule!=="own") P.q[L.it.id]=1; save("scProg1",P);
     G.res[G.i]={ok:true,first:first}; L.done=true; L.order=L.it.ord[b.k]; L.msg={ok:true,t:first?["Strom fließt! Beim ersten Versuch.","Perfekt verkabelt!","Volltreffer, alles leuchtet!"][G.i%3]+(p?" +"+p:" (schon gelöst, keine neuen Punkte)"):"Es läuft!"+(p?" +"+p:" (schon gelöst, keine neuen Punkte)")};

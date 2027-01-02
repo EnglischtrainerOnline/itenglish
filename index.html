@@ -335,6 +335,18 @@ html.gwK .enter.alt:hover{background:var(--cyan);border-color:var(--cyan)}
 .k-n + .k-q{margin-top:4px}
 html.gwK .pic img{border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 html.gwK .pic .pl{border-radius:18px}
+/* words from the last quiz as faint clouds at the foot of the picture (script WORTWOLKEN) */
+.pic .pl{position:relative}
+.ww{position:absolute;inset:auto 0 0 0;height:24%;overflow:hidden;border-radius:0 0 18px 18px;pointer-events:none;container-type:inline-size}
+.ww span{position:absolute;padding:.5em 1.1em;white-space:nowrap;font:500 clamp(10px,3.7cqw,17px)/1.2 Outfit,system-ui,sans-serif;letter-spacing:.04em;color:color-mix(in srgb,var(--text) 72%,transparent);text-shadow:0 0 7px color-mix(in srgb,var(--text) 55%,transparent);background:radial-gradient(closest-side,color-mix(in srgb,var(--cyan) 26%,transparent),transparent);opacity:0}
+/* two rows on the plain front hill; c and d take short words only, so that nothing overlaps */
+.ww .ww-a{left:1%;bottom:29%}.ww .ww-b{right:1%;bottom:1%}.ww .ww-c{right:3%;bottom:29%}.ww .ww-d{left:4%;bottom:1%}
+.ww .on{animation:wwDrift 10.8s ease-in-out infinite}
+.ww .ww-b.on,.ww .ww-c.on{animation-name:wwBack}
+@keyframes wwDrift{0%,100%{opacity:0}45%,60%{opacity:.6}0%{transform:translateX(-7px)}100%{transform:translateX(9px)}}
+@keyframes wwBack{0%,100%{opacity:0}45%,60%{opacity:.6}0%{transform:translateX(7px)}100%{transform:translateX(-9px)}}
+@media (prefers-reduced-motion:reduce){.ww span{opacity:.42}}
+@media print{.ww{display:none}}
 /* section heads */
 .k-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 .k-hd h2{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
@@ -709,7 +721,37 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       <!-- the main picture opens the tech news page, tech-news/ (Kip, 31 Dec 2026; before: blog/bibliothek/) -->
       <a class="pl" href="tech-news/" target="_top" lang="de" aria-label="Zu den IT-Nachrichten" title="Zu den IT-Nachrichten">
         <img id="coverPic" src="cover-gateway-800.webp" srcset="cover-gateway-800.webp 800w, cover-gateway.webp 1254w" sizes="(max-width: 860px) 92vw, 560px" fetchpriority="high" width="1254" height="1254" alt="Drei Kapuzenfiguren, zwei mit Code-Zeichen als Gesichtern, die mittlere mit Laptop, vor Kreisen und Wolken">
+        <span class="ww" id="ww" aria-hidden="true"></span>
       </a>
+      <script>
+      /* WORTWOLKEN (Kip, 2 Jan 2027): words from the student's last quiz drift through the foot of the main picture like faint clouds.
+         The words come from GWWort.list() (geloest.js; every quiz notes them while it is played). No quiz yet: nothing is shown.
+         Decoration only: no clicks, hidden from screen readers, takes no space. Reduced motion: still words. */
+      (function(){
+        var box=document.getElementById('ww'), key='', words=[], n=0, tm=[];
+        var still=matchMedia('(prefers-reduced-motion:reduce)');
+        function mix(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+        function next(s){
+          var on=[].map.call(box.children,function(e){ return e===s?'':e.textContent; }), i;
+          for(i=0;i<words.length;i++){ var w=words[n++%words.length]; if(on.indexOf(w)<0&&(w.length<=12||/ww-[ab]/.test(s.className))) return w; }
+          return '';
+        }
+        function build(){
+          var l=window.GWWort?GWWort.list():[], k=l.join('|')+still.matches; if(k===key) return; key=k;
+          tm.forEach(clearTimeout); tm=[]; box.textContent=''; words=mix(l); n=0;
+          ['a','b','c','d'].slice(0,words.length).forEach(function(c,i){
+            var s=document.createElement('span'); s.className='ww-'+c; s.lang='en'; box.appendChild(s);
+            if(still.matches){ s.textContent=next(s); return; }
+            s.addEventListener('animationiteration',function(){ s.textContent=next(s); });
+            tm.push(setTimeout(function(){ s.textContent=next(s); s.classList.add('on'); },1200+i*2700));
+          });
+        }
+        if(document.readyState==='complete') build(); else window.addEventListener('load',build);
+        window.addEventListener('pageshow',function(e){ if(e.persisted) build(); });
+        window.addEventListener('storage',function(e){ if(e.key==='gwWort1'||e.key===null) build(); });
+        if(still.addEventListener) still.addEventListener('change',build);
+      })();
+      </script>
       <script>
       /* COVER-TINT: recolours every title picture to the page's current colours.
          Reads --bg, --cyan (accent) and --text from the page, so any scheme that changes these is followed at once.

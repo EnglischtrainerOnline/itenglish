@@ -71,6 +71,7 @@ function DN(){ return window.GWDone; }
 function qd(r){ return DN().id(r.q.q,r.q.o[r.q.a]); }
 function solved(r){ var x=st(r.tk,r.qi); return !!(x&&x[0]>0)||(!!DN()&&DN().has(qd(r))); }
 function record(ref,ok){
+  if(window.GWWort) GWWort.note(R,ref.q.q,ref.q.o[ref.q.a]);
   var o=P.q[ref.tk]||(P.q[ref.tk]={}), r=o[ref.qi]||(o[ref.qi]=[0,0]);
   if(ok){ if(DN()?(DN().add(qd(ref))&&!r[0]):!r[0]) P.np=(+P.np||0)+1; else if(DN()) DN().add(qd(ref)); }
   if(ok) r[0]++; else r[1]++;
