@@ -1,0 +1,40 @@
+# Statuscode | Name | Bedeutung (einfaches Englisch) | Situation | Erklärung auf Deutsch.   Je Zeile zwei Fragen. Namen nach RFC 9110.
+## Erfolg und Weiterleitung (1xx, 2xx, 3xx)
+100 | Continue | The client can go on and send the rest of the request | A program wants to upload a big file and first asks if it may go on. The server says yes. | Der Client darf den Rest der Anfrage senden.
+101 | Switching Protocols | The server agrees to change to another protocol | A chat page changes from HTTP to a WebSocket connection. | Der Server wechselt auf ein anderes Protokoll, zum Beispiel WebSocket.
+200 | OK | The request worked and the answer contains the result | A browser asks for a page and gets it without any problem. | Alles hat geklappt, die Antwort enthält das Ergebnis.
+201 | Created | The request worked and something new now exists | An app sends the data of a new customer, and the server saves a new record. | Auf dem Server wurde etwas Neues angelegt.
+202 | Accepted | The server has taken the job but has not finished it yet | A user orders a large report. The server will prepare it in the next ten minutes. | Der Auftrag ist angenommen, aber noch nicht erledigt.
+204 | No Content | The request worked, but there is nothing to send back | An app deletes a record. It works, and the answer has an empty body. | Erfolgreich, aber die Antwort hat keinen Inhalt.
+206 | Partial Content | The server sends only the requested part of a file | A video player asks only for the next few seconds of a film. | Der Server schickt nur den angeforderten Teil.
+301 | Moved Permanently | The page has a new address for good | A company has changed its domain forever and sends visitors to the new one. | Die Seite ist dauerhaft umgezogen; Lesezeichen sollte man ändern.
+302 | Found | The page is at a different address for now | During an event, the start page sends visitors to a special page for one day. | Die Seite liegt vorübergehend unter einer anderen Adresse.
+304 | Not Modified | Nothing has changed, so the saved copy can be used | A browser asks if its saved copy of a logo is still up to date. It is. | Die Kopie im Cache ist noch aktuell und wird nicht neu geladen.
+307 | Temporary Redirect | Repeat the same request with the same method at another address for now | An app sends a form with POST. For today it must send the same POST to another server. | Vorübergehende Umleitung; die Methode (zum Beispiel POST) bleibt gleich.
+308 | Permanent Redirect | From now on, send the same request with the same method to the new address | An API has moved for good, and POST requests must stay POST requests. | Dauerhafte Umleitung; die Methode bleibt gleich.
+## Fehler auf der Seite des Clients (4xx)
+400 | Bad Request | The server cannot understand the request because it is wrong | An app sends broken JSON with a missing bracket. | Die Anfrage ist fehlerhaft aufgebaut.
+401 | Unauthorized | The user has to log in first | Somebody opens a protected page without logging in. | Es fehlt eine gültige Anmeldung (trotz des Namens geht es um die Anmeldung, nicht um Rechte).
+403 | Forbidden | The server understands the request but does not allow it | A trainee is logged in but has no permission for the salary folder. | Der Zugriff ist verboten, auch wenn die Person angemeldet ist.
+404 | Not Found | The server cannot find anything at this address | A visitor makes a typing mistake in the address of a page. | Unter dieser Adresse gibt es nichts.
+405 | Method Not Allowed | The address exists, but not for this method, for example DELETE | An app sends DELETE to an address that only accepts GET. | Die Methode ist für diese Adresse nicht erlaubt.
+406 | Not Acceptable | The server cannot answer in a format that the client accepts | A program accepts only XML, but the server can only send JSON. | Der Server kann kein Format liefern, das der Client akzeptiert.
+408 | Request Timeout | The client took too long to send its request | A phone with a bad connection starts a request but never finishes it. | Der Client hat seine Anfrage nicht rechtzeitig fertig geschickt.
+409 | Conflict | The request does not fit the present state of the data | Two people edit the same record, and the second save meets a newer version. | Die Anfrage passt nicht zum aktuellen Stand der Daten.
+410 | Gone | The page was there once and has been removed for good | A shop has deleted an old product page on purpose and it will never return. | Die Seite wurde absichtlich und dauerhaft entfernt.
+413 | Content Too Large | The data in the request is bigger than the server allows | A user uploads a 500 MB video, but the limit is 20 MB. | Die gesendeten Daten sind zu groß.
+414 | URI Too Long | The address in the request is longer than the server accepts | A script puts thousands of characters into the address line. | Die Adresse ist zu lang.
+415 | Unsupported Media Type | The server does not accept the format of the data that was sent | An API needs JSON, but the client sends a picture. | Das Format der gesendeten Daten wird nicht unterstützt.
+422 | Unprocessable Content | The format is correct, but the values make no sense to the server | The JSON is fine, but the start date is later than the end date. | Die Form stimmt, der Inhalt ist aber nicht verarbeitbar.
+429 | Too Many Requests | The client has sent too much in a short time and must wait | A script asks an API 1,000 times in one minute. | Zu viele Anfragen in kurzer Zeit (Rate Limit).
+451 | Unavailable For Legal Reasons | The content is blocked because of the law | A court has ordered that a page must not be shown in one country. | Der Inhalt ist aus rechtlichen Gründen gesperrt.
+## Fehler auf der Seite des Servers (5xx)
+500 | Internal Server Error | Something unexpected went wrong on the server | A bug in the server program stops every request to one page. | Allgemeiner, unerwarteter Fehler auf dem Server.
+501 | Not Implemented | The server does not know how to do this kind of request at all | A very simple server receives a method that it has never learned. | Der Server beherrscht diese Funktion nicht.
+502 | Bad Gateway | A server in the middle got an invalid answer from the server behind it | The load balancer works, but the web server behind it sends nonsense. | Der vermittelnde Server bekam eine ungültige Antwort vom Server dahinter.
+503 | Service Unavailable | The server cannot answer now but should be back later | A shop is down for maintenance from 2 to 3 a.m. | Der Dienst ist vorübergehend nicht verfügbar, zum Beispiel wegen Wartung oder Überlastung.
+504 | Gateway Timeout | A server in the middle waited too long for the server behind it | The proxy is fine, but the database server behind it does not answer in time. | Der vermittelnde Server hat zu lange auf den Server dahinter gewartet.
+505 | HTTP Version Not Supported | The server does not support the HTTP version of the request | A test tool uses a version of HTTP that the old server cannot speak. | Die HTTP-Version der Anfrage wird nicht unterstützt.
+507 | Insufficient Storage | The server has no room left to save the data | A file upload stops because the disk of the server is full. | Auf dem Server fehlt Speicherplatz.
+508 | Loop Detected | The server stopped because the request went round in a circle | Two linked folders point to each other, and the server notices it. | Der Server hat eine Endlosschleife erkannt.
+511 | Network Authentication Required | The user must log in to the network before going online | In a hotel, guests must accept the Wi-Fi terms first. | Zuerst ist eine Anmeldung im Netzwerk nötig, zum Beispiel im Hotel-WLAN.

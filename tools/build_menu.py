@@ -33,7 +33,7 @@ MENU = [
    [("Vom Trainer", "#trainerprompts")]]),
  ("Üben", "subTools", "#lerntools", [
    [("Dialogtrainer", "#dialoge"), ("Hörtrainer", "#hoertrainer"), ("Live-Untertitel", "live-captioner/"), ("Nachsprechen", "#vocabviz"), ("Vorleser", "#vorleser")],
-   [("E-Mail-Trainer", "#email"), ("IT-Nachrichten", "tech-news/"), ("Lesetrainer", "#lesetrainer"), ("Schreibtrainer", "#schreibtrainer")],
+   [("E-Mail-Trainer", "#email"), ("IT-Nachrichten", "tech-news/"), ("Lesetrainer", "#lesetrainer"), ("Originaltexte", "#originale"), ("Schreibtrainer", "#schreibtrainer")],
    [("Präsentieren", "#praesentieren"), ("Praxislabor", "#praxislabor"), ("Prüfungstrainer", "#pruefung"), ("Recherche", "#recherche"), ("Terminal", "#terminal")]]),
 ]
 EDU = [("Kino", "#edutainment"), ("Meilensteine", "meilensteine/"), ("Musikecke", "#chillzone"), ("Quizshows", "#quizzone"), ("Spielhalle", "tech-arcade/"), ("Virtlantis", "#virtual-world")]

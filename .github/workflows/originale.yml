@@ -1,0 +1,38 @@
+# Seite „Originaltexte“ (gateway/#originale): holt jede Woche die neuen Sicherheitsmeldungen der CISA (KEV, CC0) und macht daraus neue Fragen mit Punkten (2.1.2027).
+name: Originaltexte
+on:
+  schedule:
+    - cron: "41 3 * * 2"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: originale
+jobs:
+  originale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: holen, bauen, veröffentlichen
+        run: |
+          # Jeder Versuch beginnt beim neuesten Stand und baut alles neu, damit punkte/ nie in Konflikt gerät.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            python3 tools/build_originale.py --kev
+            git add -A gateway/originale gateway/original-quiz.json
+            git diff --cached --quiet && { echo "Keine neuen Meldungen"; exit 0; }
+            python3 tools/build_topics.py && python3 tools/build_search.py
+            git add -A
+            git commit -m "Originaltexte: neue Sicherheitsmeldungen und Fragen"
+            # Ein Push aus einem Workflow startet den Aufbau der Website nicht, deshalb am Ende pages/builds
+            git push origin HEAD:main && { gh api "repos/${{ github.repository }}/pages/builds" -X POST || true; exit 0; }
+            sleep 10
+          done; exit 1

@@ -156,6 +156,9 @@ if r.returncode: bad("Topic dialogues out of date", (r.stdout+r.stderr).strip().
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_phrasen.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Phrases per topic out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_phrasen.py")
 
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_originale.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Originaltexte out of date", ((r.stdout+r.stderr).strip().splitlines() or ["?"])[-1]+" → run python3 tools/build_originale.py")
+
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_vorleser.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Vorleser texts out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_vorleser.py")
 

@@ -127,6 +127,10 @@ dialoge:{w:"#9DB2FF",f:"Outfit",bg:"radial-gradient(circle,var(--k) 0 3px,transp
   return R(0,0,800,300,"w0")+glow(500,150,270,"w",.6)+bub(262,96,190,84,"w3",1)+ln(282,118,150)+ln(282,137,120)+ln(282,156,136)
   +[[64,"gr","M668 64l8 8 15-17"],[150,"am","M680 138v14M680 160v.5"],[236,"ro","M672 228l16 16M688 228l-16 16"]].map(function(q){ return L("M456 138C500 138 496 "+q[0]+" 536 "+q[0],"sW",4,.85)+R(536,q[0]-29,176,58,"a2",16)+R(552,q[0]-12,92,7,"lt",3,.8)+R(552,q[0]+5,68,7,"lt",3,.5)+C(680,q[0],18,q[1])+L(q[2],"sK",4.5); }).join("")
   +G("translate(312 236) scale(.72)",L("M-44 34V4a44 44 0 0 1 88 0V34","sW",9)+R(-58,14,24,48,"a4",10)+R(34,14,24,48,"a4",10)+L("M46 62q0 24-34 24","sW",6)+C(6,86,8,"w3")); }},
+originale:{w:"#7FD1A6",f:"Outfit",bg:"repeating-linear-gradient(0deg,transparent 0 27px,var(--k) 27px 28px)",
+ css:"$ .og-g a{border-left:3px solid var(--w2)}$ .og-g a:hover{border-left-color:var(--accent)}$ .og-c h2{color:var(--wl)}",
+ sc:function(){ function doc(x,y,r,h,c,k){ return G("translate("+x+" "+y+") rotate("+r+")",R(-78,-104,156,208,"pp",6)+R(-78,-104,156,34,c,6)+T(0,-80,h,20,"dk","middle","ca")+many(6,function(i){ return R(-60,-54+i*24,i%3===2?70:118-(i%2)*18,7,"sd",3,.4); })+R(-62,-58+k*24,92,15,"w3",4,.8)); }
+  return R(0,0,800,300,"a0")+stars(24,9,110)+glow(520,160,280,"a",.5)+doc(366,172,-9,"CVE",  "w2",1)+doc(678,172,9,"MAN","a3",3)+doc(522,160,0,"404","w2",2)+R(250,284,540,6,"a2",3); }},
 lesetrainer:{w:"#7FD1A6",f:"Outfit",bg:"repeating-linear-gradient(0deg,transparent 0 33px,var(--k) 33px 34px)",
  css:"$ .lr-c{border-color:var(--w2)}$ .lr-c h2{color:var(--wl)}",
  sc:function(){ function ln(y,w,h){ return R(300,y,w,7,"sd",3,.4)+(h?R(300+h[0],y-7,h[1],20,"w3",4,.85):""); }

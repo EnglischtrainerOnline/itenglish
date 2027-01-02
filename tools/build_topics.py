@@ -237,7 +237,7 @@ _gi, _gu = load("blog/gen/index.json"), load("gateway/grammar-ws.json")["u"]
 MS = {"v": 1,
       "t": [[lf, lfname(lf), [[t["s"][0]+str(t["n"]), t["t"], t["url"].split("/")[2]] for t in ts if questions(t)]] for lf, ts in BY.items() if any(questions(t) for t in ts)],
       "g": [[x[0], x[1]] for x in _gi["g"] if str(x[0]) in _gu], "gk": [[k[0]+" ("+k[1]+")", k[2], k[3]] for k in _gi["gk"]],
-      "r": _mst("research-quiz"), "f": _mst("spot-quiz"), "h": _mst("history-quiz"), "v": _mst("gaming-quiz"), "w": _mst("tutorial-quiz"), "x": _mst("rfc-quiz"),
+      "r": _mst("research-quiz"), "f": _mst("spot-quiz"), "h": _mst("history-quiz"), "v": _mst("gaming-quiz"), "w": _mst("tutorial-quiz"), "x": _mst("rfc-quiz"), "o": _mst("original-quiz"),
       "k": [[c["id"], c.get("title_de") or c["title"], c.get("lernfeld","")] for c in load("kurse/courses/index.json")],
       "u": [[f"uebungen/{t['slug']}/"+(f"~{n}" if n else ""), t["name"]] for t in TP for n, x in enumerate(t["body"].split('<ol class="qs">')[1:]) if '<ul class="op"' in x.split("</ol>")[0] and "<details" in x.split("</ol>")[0]],
       "z": _msz()}
