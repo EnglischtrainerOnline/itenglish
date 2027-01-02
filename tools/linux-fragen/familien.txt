@@ -1,0 +1,127 @@
+# Reihenfolge der Spalten: deb ¦ rh ¦ suse ¦ arch ¦ alp ¦ gen; „(Text)“ = Hinweis statt Befehl, „–“ = gibt es dort nicht
+M* refreshes the package list ¦ aktualisiert die Paketliste ¦ sudo apt update ¦ sudo dnf makecache ¦ sudo zypper refresh ¦ (immer zusammen mit dem Update: pacman -Syu) ¦ apk update ¦ emaint -a sync
+M* updates all installed packages ¦ aktualisiert alle installierten Pakete ¦ sudo apt upgrade ¦ sudo dnf upgrade ¦ sudo zypper update ¦ sudo pacman -Syu ¦ apk upgrade ¦ emerge -avuDN @world
+M* installs a package ¦ installiert ein Paket ¦ sudo apt install htop ¦ sudo dnf install htop ¦ sudo zypper install htop ¦ sudo pacman -S htop ¦ apk add htop ¦ emerge --ask sys-process/htop
+M* removes a package ¦ entfernt ein Paket ¦ sudo apt remove htop ¦ sudo dnf remove htop ¦ sudo zypper remove htop ¦ sudo pacman -R htop ¦ apk del htop ¦ emerge --ask --depclean sys-process/htop
+M* searches the repositories for a package ¦ sucht in den Paketquellen nach einem Paket ¦ apt search htop ¦ dnf search htop ¦ zypper search htop ¦ pacman -Ss htop ¦ apk search htop ¦ emerge --search htop
+M* shows details about a package ¦ zeigt Details zu einem Paket ¦ apt show htop ¦ dnf info htop ¦ zypper info htop ¦ pacman -Si htop ¦ apk info -a htop ¦ equery meta sys-process/htop
+M* lists all installed packages ¦ listet alle installierten Pakete auf ¦ apt list --installed ¦ dnf list --installed ¦ zypper search --installed-only ¦ pacman -Q ¦ apk list --installed ¦ qlist -I
+M lists the available updates ¦ listet die verfügbaren Aktualisierungen auf ¦ apt list --upgradable ¦ dnf check-update ¦ zypper list-updates ¦ checkupdates ¦ apk list --upgradable ¦ emerge -puDN @world
+M* lists the files of an installed package ¦ listet die Dateien eines installierten Pakets auf ¦ dpkg -L htop ¦ rpm -ql htop ¦ rpm -ql htop ¦ pacman -Ql htop ¦ apk info -L htop ¦ equery files sys-process/htop
+M* finds out which package a file belongs to ¦ findet heraus, zu welchem Paket eine Datei gehört ¦ dpkg -S /usr/bin/ssh ¦ rpm -qf /usr/bin/ssh ¦ rpm -qf /usr/bin/ssh ¦ pacman -Qo /usr/bin/ssh ¦ apk info --who-owns /usr/bin/ssh ¦ equery belongs /usr/bin/ssh
+M deletes downloaded package files ¦ löscht heruntergeladene Paketdateien ¦ sudo apt clean ¦ sudo dnf clean all ¦ sudo zypper clean ¦ sudo pacman -Sc ¦ apk cache clean ¦ eclean-dist
+M finds the package for a missing command ¦ findet das Paket zu einem fehlenden Befehl ¦ apt-file search bin/htop ¦ dnf provides '*/bin/htop' ¦ cnf htop ¦ pacman -F htop ¦ apk search cmd:htop ¦ e-file htop
+M installs a package file from the local disk ¦ installiert eine Paketdatei von der eigenen Festplatte ¦ sudo apt install ./app.deb ¦ sudo dnf install ./app.rpm ¦ sudo zypper install ./app.rpm ¦ sudo pacman -U ./app.pkg.tar.zst ¦ apk add --allow-untrusted ./app.apk ¦ –
+M installs a package again ¦ installiert ein Paket noch einmal ¦ sudo apt install --reinstall htop ¦ sudo dnf reinstall htop ¦ sudo zypper install --force htop ¦ sudo pacman -S htop ¦ apk fix --reinstall htop ¦ emerge --ask --oneshot sys-process/htop
+M removes a package with its settings ¦ entfernt ein Paket mitsamt seinen Einstellungen ¦ sudo apt purge htop ¦ (geänderte Dateien bleiben als .rpmsave liegen) ¦ (geänderte Dateien bleiben als .rpmsave liegen) ¦ sudo pacman -Rns htop ¦ apk del --purge htop ¦ (Einstellungen in /etc bleiben liegen)
+M lists packages nobody needs anymore ¦ listet Pakete auf, die niemand mehr braucht ¦ apt-get --dry-run autoremove ¦ dnf repoquery --unneeded ¦ zypper packages --unneeded ¦ pacman -Qdt ¦ (wird beim Entfernen automatisch aufgeräumt) ¦ emerge --pretend --depclean
+M removes packages nobody needs anymore ¦ entfernt Pakete, die niemand mehr braucht ¦ sudo apt autoremove ¦ sudo dnf autoremove ¦ (beim Entfernen: sudo zypper remove --clean-deps NAME) ¦ sudo pacman -Rns $(pacman -Qdtq) ¦ (wird beim Entfernen automatisch aufgeräumt) ¦ emerge --ask --depclean
+M shows the configured repositories ¦ zeigt die eingerichteten Paketquellen ¦ apt policy ¦ dnf repolist ¦ zypper repos ¦ cat /etc/pacman.conf ¦ cat /etc/apk/repositories ¦ emerge --info
+M keeps a package at its current version ¦ hält ein Paket auf der jetzigen Version fest ¦ sudo apt-mark hold htop ¦ sudo dnf versionlock add htop ¦ sudo zypper addlock htop ¦ (IgnorePkg in /etc/pacman.conf) ¦ (Version in /etc/apk/world festlegen) ¦ (Eintrag in /etc/portage/package.mask)
+M shows what was installed and when ¦ zeigt, was wann installiert wurde ¦ less /var/log/apt/history.log ¦ dnf history list ¦ less /var/log/zypp/history ¦ less /var/log/pacman.log ¦ – ¦ qlop -m
+M moves the system to a new release ¦ hebt das System auf eine neue Ausgabe ¦ sudo do-release-upgrade ¦ sudo dnf system-upgrade download --releasever=45 ¦ sudo zypper --releasever=16.1 dup ¦ (Rolling Release: nicht nötig) ¦ apk upgrade --available ¦ (Rolling Release: nicht nötig)
+M* starts a service now ¦ startet einen Dienst jetzt ¦ sudo systemctl start nginx ¦ sudo systemctl start nginx ¦ sudo systemctl start nginx ¦ sudo systemctl start nginx ¦ rc-service nginx start ¦ rc-service nginx start
+M* starts a service at every boot ¦ startet einen Dienst bei jedem Systemstart ¦ sudo systemctl enable nginx ¦ sudo systemctl enable nginx ¦ sudo systemctl enable nginx ¦ sudo systemctl enable nginx ¦ rc-update add nginx default ¦ rc-update add nginx default
+M* shows whether a service is running ¦ zeigt, ob ein Dienst läuft ¦ systemctl status nginx ¦ systemctl status nginx ¦ systemctl status nginx ¦ systemctl status nginx ¦ rc-service nginx status ¦ rc-service nginx status
+M opens the system log ¦ öffnet das Systemprotokoll ¦ journalctl -e ¦ journalctl -e ¦ journalctl -e ¦ journalctl -e ¦ less /var/log/messages ¦ less /var/log/messages
+M gives a user administrator rights ¦ gibt einem Benutzer Administratorrechte ¦ sudo usermod -aG sudo anna ¦ sudo usermod -aG wheel anna ¦ sudo usermod -aG wheel anna ¦ sudo usermod -aG wheel anna ¦ adduser anna wheel ¦ usermod -aG wheel anna
+M opens the firewall for web traffic ¦ öffnet die Firewall für Webverkehr ¦ sudo ufw allow 80/tcp ¦ sudo firewall-cmd --permanent --add-service=http ¦ sudo firewall-cmd --permanent --add-service=http ¦ (Werkzeug frei wählbar, z. B. ufw oder nftables) ¦ (Werkzeug frei wählbar, z. B. awall oder nftables) ¦ (Werkzeug frei wählbar, z. B. nftables)
+M installs the Apache web server ¦ installiert den Webserver Apache ¦ sudo apt install apache2 ¦ sudo dnf install httpd ¦ sudo zypper install apache2 ¦ sudo pacman -S apache ¦ apk add apache2 ¦ emerge --ask www-servers/apache
+M installs the basic tools for compiling software ¦ installiert die Grundwerkzeuge zum Kompilieren ¦ sudo apt install build-essential ¦ sudo dnf install gcc gcc-c++ make ¦ sudo zypper install -t pattern devel_basis ¦ sudo pacman -S base-devel ¦ apk add build-base ¦ (gehört zur Grundausstattung)
+# Weitere Befehle nur für eine Familie
+X deb
+C sudo apt full-upgrade ¦ updates everything and may remove packages that are in the way ¦ aktualisiert alles und darf dafür störende Pakete entfernen
+C sudo dpkg -i app.deb ¦ installs a .deb file without solving dependencies ¦ installiert eine .deb-Datei, ohne Abhängigkeiten aufzulösen
+C sudo apt --fix-broken install ¦ repairs missing dependencies ¦ repariert fehlende Abhängigkeiten
+C sudo dpkg --configure -a ¦ finishes an interrupted installation ¦ bringt eine abgebrochene Installation zu Ende
+C sudo dpkg-reconfigure tzdata ¦ asks the setup questions of a package again ¦ stellt die Einrichtungsfragen eines Pakets noch einmal
+C apt policy htop ¦ shows the installed and the available version ¦ zeigt die installierte und die verfügbare Version
+C sudo add-apt-repository ppa:name/ppa ¦ adds a private package archive in Ubuntu ¦ fügt in Ubuntu ein privates Paketarchiv hinzu ¦ Nur aus vertrauenswürdiger Quelle.
+C sudo ufw enable ¦ turns on the simple firewall ¦ schaltet die einfache Firewall ein ¦ Über SSH vorher sudo ufw allow ssh eingeben, sonst sperrt man sich aus.
+C sudo ufw status verbose ¦ shows the rules of the simple firewall ¦ zeigt die Regeln der einfachen Firewall
+C snap list ¦ lists the installed snap apps in Ubuntu ¦ listet die installierten Snap-Programme in Ubuntu auf
+C sudo snap install code --classic ¦ installs a snap app without a sandbox ¦ installiert ein Snap-Programm ohne Sandbox
+C sudo netplan apply ¦ activates a changed network configuration on Ubuntu Server ¦ aktiviert eine geänderte Netzwerkkonfiguration auf Ubuntu Server
+C sudo adduser anna ¦ creates a user account step by step with questions ¦ legt ein Benutzerkonto Schritt für Schritt mit Fragen an
+C sudo aa-status ¦ shows which programs AppArmor protects ¦ zeigt, welche Programme AppArmor schützt
+C sudo update-alternatives --config editor ¦ chooses the default program for a task ¦ wählt das Standardprogramm für eine Aufgabe
+X rh
+C sudo dnf history undo last ¦ takes back the last package action ¦ macht die letzte Paketaktion rückgängig
+C sudo dnf upgrade --security ¦ installs only security updates ¦ installiert nur Sicherheitsaktualisierungen
+C dnf group list ¦ lists the package groups ¦ listet die Paketgruppen auf
+C rpm -qa ¦ lists all packages in the RPM database ¦ listet alle Pakete der RPM-Datenbank auf
+C rpm -V openssh-server ¦ checks whether files of a package were changed ¦ prüft, ob Dateien eines Pakets verändert wurden
+C sudo dnf install epel-release ¦ adds extra packages for Rocky Linux and AlmaLinux ¦ ergänzt Zusatzpakete für Rocky Linux und AlmaLinux ¦ Bei RHEL selbst läuft die Einrichtung anders, siehe EPEL-Dokumentation.
+C sudo subscription-manager register ¦ registers a RHEL system with Red Hat ¦ registriert ein RHEL-System bei Red Hat
+C getenforce ¦ shows whether SELinux is active ¦ zeigt, ob SELinux aktiv ist
+C! sudo setenforce 0 ¦ lets SELinux only warn until the next restart ¦ lässt SELinux bis zum Neustart nur warnen ¦ Nur zur Fehlersuche, danach sudo setenforce 1.
+C ls -Z /var/www/html ¦ shows the SELinux labels of files ¦ zeigt die SELinux-Kennzeichnungen von Dateien
+C sudo restorecon -Rv /var/www/html ¦ restores the correct SELinux labels ¦ stellt die richtigen SELinux-Kennzeichnungen wieder her
+C sudo firewall-cmd --list-all ¦ shows all rules of the active firewall zone ¦ zeigt alle Regeln der aktiven Firewallzone
+C sudo firewall-cmd --reload ¦ activates permanent firewall rules ¦ aktiviert dauerhafte Firewallregeln
+C sudo dnf system-upgrade reboot ¦ starts the prepared release upgrade of Fedora ¦ startet das vorbereitete Versions-Upgrade von Fedora
+X suse
+C sudo zypper dup ¦ updates openSUSE Tumbleweed to the newest snapshot ¦ bringt openSUSE Tumbleweed auf den neuesten Stand ¦ In Tumbleweed der normale Weg für Updates; in Leap nur beim Wechsel auf eine neue Version.
+C sudo zypper patch ¦ installs the official patches ¦ installiert die offiziellen Patches
+C zypper list-patches ¦ lists the patches that are still needed ¦ listet die noch nötigen Patches auf
+C zypper search --type pattern ¦ lists ready-made software collections ¦ listet fertige Software-Sammlungen auf
+C zypper ps -s ¦ shows programs that still use old, deleted files ¦ zeigt Programme, die noch alte, gelöschte Dateien benutzen
+C sudo zypper addrepo https://example.com/repo name ¦ adds a software source ¦ fügt eine Paketquelle hinzu ¦ Nur aus vertrauenswürdiger Quelle.
+C sudo zypper removerepo name ¦ deletes a software source ¦ löscht eine Paketquelle
+C sudo zypper verify ¦ checks the dependencies of all packages ¦ prüft die Abhängigkeiten aller Pakete
+C zypper search --provides --match-exact sh ¦ finds packages that provide a certain feature ¦ findet Pakete, die eine bestimmte Funktion bereitstellen
+C sudo snapper list ¦ lists the snapshots of the system ¦ listet die Snapshots des Systems auf ¦ Auf Systemen mit Btrfs.
+C sudo snapper create --description "before update" ¦ saves the current state of the system ¦ sichert den aktuellen Zustand des Systems ¦ Auf Systemen mit Btrfs.
+C! sudo snapper rollback ¦ goes back to an earlier state of the system ¦ kehrt zu einem früheren Zustand des Systems zurück ¦ Danach neu starten.
+X arch
+C sudo pacman -Rs htop ¦ removes a package and dependencies that only it needed ¦ entfernt ein Paket und Abhängigkeiten, die nur dieses brauchte
+C pacman -Qi htop ¦ shows details of an installed package ¦ zeigt Details eines installierten Pakets
+C pacman -Qe ¦ lists only the packages you installed yourself ¦ listet nur die selbst installierten Pakete auf
+C pacman -Qm ¦ lists packages from outside the official repositories ¦ listet Pakete auf, die nicht aus den offiziellen Quellen stammen
+C pacman -Qk ¦ checks whether package files are missing ¦ prüft, ob Dateien von Paketen fehlen
+C sudo pacman -Fy ¦ updates the database of file names ¦ aktualisiert die Datenbank der Dateinamen
+C sudo paccache -r ¦ keeps only the last three versions of each package ¦ behält nur die letzten drei Versionen jedes Pakets ¦ Aus dem Paket pacman-contrib.
+C sudo pacdiff ¦ helps to merge new configuration files ¦ hilft beim Zusammenführen neuer Konfigurationsdateien ¦ Aus dem Paket pacman-contrib.
+C git clone https://aur.archlinux.org/yay.git ¦ downloads a build recipe from the AUR ¦ lädt ein Baurezept aus dem AUR herunter ¦ Rezepte aus dem AUR immer erst lesen.
+C makepkg -si ¦ builds a package from a recipe and installs it ¦ baut ein Paket aus einem Rezept und installiert es ¦ Nie als root ausführen.
+C sudo mkinitcpio -P ¦ builds the boot images again ¦ erstellt die Startabbilder neu
+C sudo pacman -S archlinux-keyring ¦ updates the keys that check packages ¦ aktualisiert die Schlüssel zum Prüfen der Pakete
+X alp
+C setup-alpine ¦ starts the guided installation of Alpine ¦ startet die geführte Installation von Alpine
+C apk add --no-cache curl ¦ installs a package without saving the index ¦ installiert ein Paket, ohne den Index zu speichern ¦ Üblich in Dockerfiles, damit das Image klein bleibt.
+C apk info ¦ lists the names of all installed packages ¦ listet die Namen aller installierten Pakete auf
+C cat /etc/apk/world ¦ shows the packages you asked for ¦ zeigt die ausdrücklich gewünschten Pakete
+C apk policy htop ¦ shows where a package comes from ¦ zeigt, woher ein Paket stammt
+C apk add bash ¦ installs Bash, because Alpine uses a smaller shell ¦ installiert Bash, denn Alpine nutzt eine kleinere Shell
+C rc-status ¦ lists the services of the current runlevel ¦ listet die Dienste des aktuellen Runlevels auf
+C rc-update del nginx ¦ stops a service from starting at boot ¦ verhindert, dass ein Dienst beim Systemstart startet
+C doas apk upgrade ¦ runs one command as root with a small sudo alternative ¦ führt einen Befehl mit einer kleinen sudo-Alternative als root aus
+C busybox --list ¦ lists the small tools inside BusyBox ¦ listet die kleinen Werkzeuge in BusyBox auf
+C lbu commit ¦ saves changes when the system runs from memory ¦ sichert Änderungen, wenn das System aus dem Arbeitsspeicher läuft
+X gen
+C emerge-webrsync ¦ downloads a complete snapshot of the package tree ¦ lädt einen vollständigen Snapshot des Paketbaums herunter
+C emerge --pretend --verbose www-servers/nginx ¦ shows what would be built and with which options ¦ zeigt, was mit welchen Optionen gebaut würde
+C dispatch-conf ¦ compares and merges new configuration files ¦ vergleicht und übernimmt neue Konfigurationsdateien
+C eselect profile list ¦ lists the system profiles ¦ listet die Systemprofile auf
+C eselect news read ¦ shows important news about updates ¦ zeigt wichtige Nachrichten zu Aktualisierungen
+C eselect kernel list ¦ lists the installed kernel sources ¦ listet die installierten Kernelquellen auf
+C equery uses www-servers/nginx ¦ shows the USE flags of a package ¦ zeigt die USE-Flags eines Pakets
+C equery depends dev-libs/openssl ¦ shows which packages need another package ¦ zeigt, welche Pakete ein anderes brauchen
+C emerge @preserved-rebuild ¦ builds packages again that use old libraries ¦ baut Pakete neu, die alte Bibliotheken benutzen
+C nano /etc/portage/make.conf ¦ opens the central build settings ¦ öffnet die zentralen Baueinstellungen
+C rc-update show ¦ shows which services start in which runlevel ¦ zeigt, welche Dienste in welchem Runlevel starten ¦ Nur mit OpenRC.
+X ind
+C sudo xbps-install -Su ¦ updates a Void Linux system ¦ aktualisiert ein Void-Linux-System ¦ Void Linux
+C sudo xbps-install htop ¦ installs a package in Void Linux ¦ installiert ein Paket in Void Linux ¦ Void Linux
+C sudo xbps-remove htop ¦ removes a package in Void Linux ¦ entfernt ein Paket in Void Linux ¦ Void Linux
+C xbps-query -Rs htop ¦ searches the Void Linux repositories ¦ durchsucht die Paketquellen von Void Linux ¦ Void Linux
+C sudo sv status sshd ¦ shows a service under runit ¦ zeigt einen Dienst unter runit ¦ Void Linux
+C sudo nano /etc/nixos/configuration.nix ¦ opens the file that describes the whole NixOS system ¦ öffnet die Datei, die das ganze NixOS-System beschreibt ¦ NixOS
+C sudo nixos-rebuild switch ¦ builds and activates the described NixOS system ¦ baut und aktiviert das beschriebene NixOS-System ¦ NixOS
+C sudo nixos-rebuild switch --rollback ¦ goes back to the previous NixOS system ¦ kehrt zum vorherigen NixOS-System zurück ¦ NixOS
+C nix-shell -p htop ¦ opens a shell with a package, without installing it ¦ öffnet eine Shell mit einem Paket, ohne es zu installieren ¦ NixOS
+C! sudo nix-collect-garbage -d ¦ deletes old system versions and unused packages ¦ löscht alte Systemversionen und ungenutzte Pakete ¦ NixOS. Danach ist kein Rückschritt auf alte Versionen mehr möglich.
+C slackpkg update ¦ refreshes the package list in Slackware ¦ aktualisiert die Paketliste in Slackware ¦ Slackware, als root
+C slackpkg upgrade-all ¦ updates all Slackware packages ¦ aktualisiert alle Slackware-Pakete ¦ Slackware, als root
+C slackpkg install htop ¦ installs an official Slackware package ¦ installiert ein offizielles Slackware-Paket ¦ Slackware, als root
+C removepkg htop ¦ removes a package in Slackware ¦ entfernt ein Paket in Slackware ¦ Slackware, als root

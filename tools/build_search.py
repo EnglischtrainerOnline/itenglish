@@ -71,6 +71,7 @@ Prompts|gateway/#prompts|Fertige KI-Prompts für jedes Thema|ki ai chatgpt claud
 Vom Trainer|gateway/#trainerprompts|Prompts des Trainers|ki ai trainer-prompts
 Minikurse|gateway/#tutorials|KI-Prompts zu IT-Themen|ki ai tutorials w3schools tutorial-prompts mini-course
 Kali Linux|gateway/#kali|Sicherheitswerkzeuge auf Englisch verstehen und erklären, mit Quiz|kali linux tools werkzeuge security penetration test pentest ethical hacking sicherheitstest schwachstelle vulnerability nmap wireshark forensics forensik osint blue team red team bericht report
+Linux|gateway/#linux|Familien, Distributionen und eine große Befehlsbibliothek, mit Quiz|linux distribution distro distributionen ubuntu debian fedora red hat rhel rocky alma suse opensuse arch alpine gentoo mint befehle commands command line kommandozeile shell bash terminal apt dnf zypper pacman apk emerge systemctl paketverwaltung package manager
 RFC-Index|gateway/#rfc|Internetstandards verstehen und nachschlagen, mit Quiz|rfc request for comments ietf internet standard protokoll protocol specification must should may
 Videospiele|gateway/#gaming|KI-Prompts zu Spielen|games ki ai gaming-prompts
 Computergeschichte|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte computergeschichte-prompts
@@ -143,6 +144,9 @@ for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Minikurs"),("computer-
     for p in load(f"gateway/{f}.json"): add("k", p["t"], f"{n} · {p['c']}", "gateway/#"+h, "prompt", b, p["t"])
 for i, t in enumerate(load("gateway/rfc-themen.json")["t"]): add("k", t["t"], "RFC-Index · "+t["c"], f"gateway/#rfc?t={i}", "rfc "+" ".join(str(k[0]) for k in t["k"]))
 for i, t in enumerate(load("gateway/kali-themen.json")["t"]): add("k", t["t"], "Kali Linux · "+t["c"], f"gateway/#kali?t={i}", "kali linux "+" ".join(w[0] for w in t["w"]))
+_lx = load("gateway/linux-daten.json")
+for i, t in enumerate(_lx["t"]): add("k", t["t"], "Linux · "+t["c"], f"gateway/#linux?t={i}", "linux distro befehle commands")
+for d in _lx["d"]: add("k", d["n"], "Linux-Distribution · "+d["z"], "gateway/#linux?distros="+d["n"].replace(" ", "%20"), "linux distro distribution "+d["b"]) if d["n"] != "Kali Linux" else None
 for r in load("gateway/research-topics.json"): add("k", r[0], "Recherche-Thema", "gateway/#recherche", "research", "rtQ", r[0])
 for c in load("gateway/lerntools.json")["tools"]:
     for l in c["links"]: add("w", l[0], c["name"], l[1], l[2] if len(l) > 2 else "")

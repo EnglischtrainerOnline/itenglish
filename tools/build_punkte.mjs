@@ -30,7 +30,7 @@ const id=box.window.GWDone.id;
 
 const NOSHUF=/\b(of the above|of these answers|of the options)\b|^(both|neither) [A-D]\b/i;
 /* ---------- Fragensammlungen lesen: BANK[Sammlung][Schlüssel] = {t: Titel, ids: [...]} ---------- */
-const BANK={t:{},g:{},r:{},h:{},f:{},v:{},w:{},x:{},o:{},y:{},l:{}}, LFS=[];
+const BANK={t:{},g:{},r:{},h:{},f:{},v:{},w:{},x:{},o:{},y:{},i:{},l:{}}, LFS=[];
 function take(list){ const seen=new Set(), out=[]; for(const [q,o] of list){ if(new Set(o).size!==4) continue; const k=q+"|"+o[0]; if(seen.has(k)) continue; seen.add(k); out.push(id(q,o[0])); } return out; }
 for(const f of fs.readdirSync("gateway").filter(f=>/^q-.+\.json$/.test(f)).sort()){
   const d=J("gateway/"+f); LFS.push(d.lf);
@@ -44,7 +44,7 @@ for(const lf of J("gateway/niveau/index.json").lfs) for(const t of J("gateway/ni
   BANK.t[lf+":"+t.s.charAt(0)+t.n+t.v]={t:t.t,ids:take(t.q.map(q=>[q.q,[q.o[q.a]].concat(q.o.filter((_,i)=>i!==q.a))]))};
 { const G=J("gateway/grammar-ws.json").u, T=J("blog/gen/index.json").g;
   for(const x of T){ const it=G[x[0]]; if(!it) continue; BANK.g[x[0]]={t:x[1],ids:take(it.map(y=>[typeof y[0]==="number"?"Which sentence is correct?":y[0],y.slice(1,5)]))}; } }
-for(const [k,f] of [["r","research"],["h","history"],["f","spot"],["v","gaming"],["w","tutorial"],["x","rfc"],["o","original"],["y","kali"]]){
+for(const [k,f] of [["r","research"],["h","history"],["f","spot"],["v","gaming"],["w","tutorial"],["x","rfc"],["o","original"],["y","kali"],["i","linux"]]){
   const M=J("gateway/"+f+"-quiz.json");
   M.t.forEach((t,i)=>{ BANK[k][i]={t:t.t+" ["+t.c+"]",ids:take(M.q.filter(q=>q[0]===i).map(q=>k==="f"?["Which sentence is correct?",q.slice(1,5)]:[q[1],q.slice(2,6)]))}; });
 }
@@ -90,6 +90,7 @@ const SEITEN={
   "gateway/#rfc":["x:*"],
   "gateway/#originale":["o:*"],
   "gateway/#kali":["y:*"],
+  "gateway/#linux":["i:*"],
   "gateway/#gaming":["v:*",["r",/\[Games & virtuelle Welten\]/],["h",/\[Spiele & Interactive Fiction\]|\[Spieleentwickler\]/],["t",/Game/]],
   "gateway/#virtual-world":[["t",/Virtual Reality|Metaverse|Virtual Worlds/]],
   "gateway/#discord":[["t",/Remote Collaboration Tools|Office, Hybrid, and Remote Work|Secure Messaging/],["r",/Social Networks/]],
@@ -146,7 +147,7 @@ function resolve(key,deep){
 }
 function idsOf(s){
   if(s==="*") return null;
-  const m=/^([tgrhfvwxoyl]):(.+)$/.exec(s), b=m[1], k=m[2];
+  const m=/^([tgrhfvwxoyli]):(.+)$/.exec(s), b=m[1], k=m[2];
   if(k==="*") return Object.values(BANK[b]).flatMap(x=>x.ids);
   if(b==="t"&&/:\*$/.test(k)) return Object.keys(BANK.t).filter(y=>y.indexOf(k.slice(0,-1))===0).flatMap(y=>BANK.t[y].ids);
   if(!BANK[b][k]) throw new Error("unbekannt: "+s); return BANK[b][k].ids;
@@ -158,7 +159,7 @@ for(const key of Object.keys(SEITEN)){
   if(sl.indexOf("*")<0){
     const n=new Set(sl.flatMap(idsOf)).size;
     if(n<MIN) throw new Error(key+": nur "+n+" Fragen");
-    if(LISTE) console.log(key.padEnd(34)+String(n).padStart(6)+"  "+sl.map(s=>{ const m=/^([tgrhfvwxoyl]):(.+)$/.exec(s); return BANK[m[1]][m[2]]?BANK[m[1]][m[2]].t:s; }).join(" | ").slice(0,230));
+    if(LISTE) console.log(key.padEnd(34)+String(n).padStart(6)+"  "+sl.map(s=>{ const m=/^([tgrhfvwxoyli]):(.+)$/.exec(s); return BANK[m[1]][m[2]]?BANK[m[1]][m[2]].t:s; }).join(" | ").slice(0,230));
   }
 }
 
@@ -167,7 +168,7 @@ if(!CHECK) fs.mkdirSync("punkte",{recursive:true});
 const all=new Set();
 function dump(name,keys,cut){ const o={}; for(const k of keys){ o[cut(k)]=BANK[name.charAt(0)][k].ids.join(""); BANK[name.charAt(0)][k].ids.forEach(x=>all.add(x)); } w("punkte/"+name+".json",JSON.stringify(o)); }
 for(const lf of LFS) dump("t-"+lf,Object.keys(BANK.t).filter(k=>k.indexOf(lf+":")===0),k=>k.slice(lf.length+1));
-for(const b of ["g","r","h","f","v","w","x","o","y"]) dump(b,Object.keys(BANK[b]),k=>k);
+for(const b of ["g","r","h","f","v","w","x","o","y","i"]) dump(b,Object.keys(BANK[b]),k=>k);
 w("punkte/l.json",JSON.stringify(Object.fromEntries(Object.entries(BANK.l).map(([k,x])=>[k,x.ids.join("")]))));
 w("punkte/alle.txt",[...all].join(""));
 w("punkte/seiten.json",JSON.stringify({v:2,n:all.size,lfs:LFS,p:P}));
@@ -190,4 +191,4 @@ w("punkte/seiten.json",JSON.stringify({v:2,n:all.size,lfs:LFS,p:P}));
   if(!CHECK) console.log("Quizze mit Punkten: "+n);
 }
 if(CHECK){ if(alt){ console.log("punkte/ is out of date ("+alt+" files)"); process.exit(1); } console.log("punkte/ is up to date"); process.exit(0); }
-console.log("punkte/: "+Object.keys(P).length+" Seiten, "+all.size+" Fragen im Gateway, "+(LFS.length+7)+" Dateien");
+console.log("punkte/: "+Object.keys(P).length+" Seiten, "+all.size+" Fragen im Gateway, "+(LFS.length+8)+" Dateien");

@@ -1,0 +1,275 @@
+## Help and Shell Basics ¦ Hilfe & Shell
+C* man ls ¦ opens the manual page of a command ¦ öffnet die Handbuchseite eines Befehls
+C* ls --help ¦ prints a short help text for a command ¦ zeigt einen kurzen Hilfetext zu einem Befehl
+C* history ¦ lists the commands typed before ¦ listet die zuletzt eingegebenen Befehle auf
+C* clear ¦ clears the terminal window ¦ leert das Terminalfenster
+C* echo "Hello" ¦ prints a line of text ¦ gibt eine Textzeile aus
+C which python3 ¦ shows where a program is stored ¦ zeigt, wo ein Programm gespeichert ist
+C* ls -l > list.txt ¦ writes the output of a command into a file and replaces its old content ¦ schreibt die Ausgabe eines Befehls in eine Datei und ersetzt den alten Inhalt
+C echo "done" >> log.txt ¦ adds a line to the end of a file ¦ hängt eine Zeile an das Ende einer Datei an
+C* ls | less ¦ sends the output of one command to another command ¦ leitet die Ausgabe eines Befehls an einen anderen weiter
+C alias ll='ls -la' ¦ creates a short name for a long command ¦ legt einen Kurznamen für einen langen Befehl an
+C apropos network ¦ searches the manual pages for a keyword ¦ durchsucht die Handbuchseiten nach einem Stichwort
+C type cd ¦ tells you whether a command is built in, an alias, or a program ¦ sagt, ob ein Befehl eingebaut, ein Alias oder ein Programm ist
+C echo $PATH ¦ shows the folders in which the shell looks for programs ¦ zeigt die Ordner, in denen die Shell nach Programmen sucht
+C export LANG=en_US.UTF-8 ¦ sets an environment variable for this session ¦ setzt eine Umgebungsvariable für diese Sitzung
+C make && ./app ¦ runs the second command only if the first one was successful ¦ führt den zweiten Befehl nur aus, wenn der erste erfolgreich war
+C command 2> errors.txt ¦ writes only the error messages into a file ¦ schreibt nur die Fehlermeldungen in eine Datei
+C sudo !! ¦ repeats the last command with administrator rights ¦ wiederholt den letzten Befehl mit Administratorrechten
+C exit ¦ closes the shell ¦ beendet die Shell
+## Files and Directories ¦ Dateien & Ordner
+C* pwd ¦ shows the current directory ¦ zeigt das aktuelle Verzeichnis
+C* ls -la ¦ lists all files with details, including hidden ones ¦ listet alle Dateien mit Details auf, auch versteckte
+C* cd /var/log ¦ changes to another directory ¦ wechselt in ein anderes Verzeichnis
+C* mkdir projects ¦ creates a new directory ¦ erstellt ein neues Verzeichnis
+C* cp report.txt backup/ ¦ copies a file into a folder ¦ kopiert eine Datei in einen Ordner
+C* mv old.txt new.txt ¦ renames or moves a file ¦ benennt eine Datei um oder verschiebt sie
+C* rm old.txt ¦ deletes a file without a recycle bin ¦ löscht eine Datei ohne Papierkorb
+C* touch notes.txt ¦ creates an empty file ¦ erstellt eine leere Datei
+C ln -s /var/www site ¦ creates a symbolic link ¦ legt einen symbolischen Link an
+C file photo.jpg ¦ identifies the type of a file ¦ erkennt den Typ einer Datei
+C cd .. ¦ goes up one level ¦ geht eine Ebene nach oben
+C cd - ¦ goes back to the previous directory ¦ geht ins vorherige Verzeichnis zurück
+C mkdir -p a/b/c ¦ creates a directory and all missing parent directories ¦ erstellt ein Verzeichnis samt allen fehlenden übergeordneten
+C cp -r photos/ backup/ ¦ copies a directory with everything in it ¦ kopiert ein Verzeichnis mit allem, was darin ist
+C rmdir empty ¦ deletes an empty directory ¦ löscht ein leeres Verzeichnis
+C! rm -r old-project/ ¦ deletes a directory with everything in it ¦ löscht ein Verzeichnis mit allem, was darin ist ¦ Vorher mit ls prüfen, was im Ordner liegt. Es gibt keinen Papierkorb.
+C rm -i *.log ¦ asks before it deletes each file ¦ fragt vor dem Löschen jeder Datei nach
+C tree -L 2 ¦ draws the folder structure two levels deep ¦ zeichnet die Ordnerstruktur zwei Ebenen tief ¦ Muss oft erst installiert werden.
+C stat notes.txt ¦ shows size, rights, and time stamps of a file ¦ zeigt Größe, Rechte und Zeitstempel einer Datei
+C basename /etc/hosts ¦ prints only the file name of a path ¦ gibt nur den Dateinamen eines Pfades aus
+C realpath notes.txt ¦ prints the full path of a file ¦ gibt den vollständigen Pfad einer Datei aus
+## Reading and Editing Text ¦ Text lesen & bearbeiten
+C* cat notes.txt ¦ prints a whole text file on the screen ¦ gibt eine ganze Textdatei auf dem Bildschirm aus
+C* less big.log ¦ opens a long file for scrolling and searching ¦ öffnet eine lange Datei zum Blättern und Suchen
+C* head -n 20 big.log ¦ prints the first 20 lines ¦ gibt die ersten 20 Zeilen aus
+C* tail -n 20 big.log ¦ prints the last 20 lines ¦ gibt die letzten 20 Zeilen aus
+C* nano notes.txt ¦ opens a simple text editor for beginners ¦ öffnet einen einfachen Texteditor für Einsteiger
+C* vim notes.txt ¦ opens an editor with several modes ¦ öffnet einen Editor mit mehreren Modi
+C wc -l users.csv ¦ counts the lines in a file ¦ zählt die Zeilen in einer Datei
+C sort names.txt ¦ puts the lines in alphabetical order ¦ sortiert die Zeilen alphabetisch
+C diff old.conf new.conf ¦ compares two versions of a text ¦ vergleicht zwei Fassungen eines Textes
+C sed 's/old/new/g' text.txt ¦ replaces one word with another in the output ¦ ersetzt in der Ausgabe ein Wort durch ein anderes
+C* tail -f /var/log/syslog ¦ follows a log file live ¦ verfolgt eine Logdatei live ¦ Auf Systemen ohne diese Datei: journalctl -f
+C! sed -i 's/old/new/g' text.txt ¦ replaces a word directly in the file ¦ ersetzt ein Wort direkt in der Datei ¦ Ändert die Datei sofort. Vorher eine Kopie anlegen.
+C sort names.txt | uniq -c ¦ counts how often each line appears ¦ zählt, wie oft jede Zeile vorkommt
+C cut -d ';' -f 2 users.csv ¦ prints only the second column ¦ gibt nur die zweite Spalte aus
+C awk '{print $1}' access.log ¦ prints the first word of every line ¦ gibt das erste Wort jeder Zeile aus
+C tr 'a-z' 'A-Z' < notes.txt ¦ changes small letters to capital letters ¦ wandelt Kleinbuchstaben in Großbuchstaben um
+C echo "text" | tee file.txt ¦ shows text on the screen and saves it in a file ¦ zeigt Text auf dem Bildschirm und speichert ihn in einer Datei
+C column -t -s ';' users.csv ¦ shows a CSV file as a neat table ¦ zeigt eine CSV-Datei als übersichtliche Tabelle
+C nl script.sh ¦ prints a file with line numbers ¦ gibt eine Datei mit Zeilennummern aus
+## Searching ¦ Suchen
+C* grep "error" app.log ¦ finds every line with a certain word ¦ findet jede Zeile mit einem bestimmten Wort
+C* grep -i "error" app.log ¦ ignores upper and lower case in a search ¦ ignoriert bei der Suche Groß- und Kleinschreibung
+C* grep -r "password" /etc ¦ looks for a word in all files of a directory tree ¦ sucht ein Wort in allen Dateien eines Verzeichnisbaums
+C* find . -name "*.pdf" ¦ looks for files by name ¦ sucht Dateien nach dem Namen
+C find /var -size +100M ¦ looks for files larger than 100 megabytes ¦ sucht Dateien, die größer als 100 Megabyte sind
+C find . -mtime -7 ¦ looks for files changed in the last seven days ¦ sucht Dateien, die in den letzten sieben Tagen geändert wurden
+C locate hosts ¦ searches a prepared index of file names very quickly ¦ durchsucht sehr schnell ein vorbereitetes Verzeichnis der Dateinamen ¦ Muss oft erst installiert werden (plocate).
+C grep -v "INFO" app.log ¦ hides all lines with a certain word ¦ blendet alle Zeilen mit einem bestimmten Wort aus
+C grep -c "error" app.log ¦ tells you how many lines match ¦ sagt, wie viele Zeilen passen
+C whereis ssh ¦ locates the program, its source, and its manual page ¦ findet das Programm, seinen Quelltext und seine Handbuchseite
+C grep -n "error" app.log ¦ shows the line number of every match ¦ zeigt die Zeilennummer jedes Treffers
+C grep -E "error|warning" app.log ¦ finds lines with one of two words ¦ findet Zeilen mit einem von zwei Wörtern
+C find . -type d -empty ¦ looks for empty directories ¦ sucht leere Verzeichnisse
+C find . -name "*.sh" -exec chmod +x {} \; ¦ runs a command for every file it finds ¦ führt für jede gefundene Datei einen Befehl aus
+C sudo updatedb ¦ updates the index for locate ¦ aktualisiert das Verzeichnis für locate
+## Permissions and Ownership ¦ Rechte & Besitzer
+C* chmod +x script.sh ¦ makes a file executable ¦ macht eine Datei ausführbar
+C* chmod 644 page.html ¦ lets the owner write and everybody else only read ¦ erlaubt dem Besitzer das Schreiben und allen anderen nur das Lesen
+C* chmod 600 id_ed25519 ¦ makes a file private for its owner ¦ macht eine Datei nur für ihren Besitzer zugänglich
+C* sudo chown anna report.txt ¦ gives a file to a new owner ¦ überträgt eine Datei an einen neuen Besitzer
+C sudo chgrp sales plan.ods ¦ changes the group of a file ¦ ändert die Gruppe einer Datei
+C umask ¦ shows which rights are removed from new files ¦ zeigt, welche Rechte neuen Dateien entzogen werden
+C* sudo cat /etc/shadow ¦ runs one command with administrator rights ¦ führt einen Befehl mit Administratorrechten aus
+C getfacl shared/ ¦ shows extra access rules for single users ¦ zeigt zusätzliche Zugriffsregeln für einzelne Benutzer
+C setfacl -m u:anna:rw plan.ods ¦ gives one extra person access to a file ¦ gibt einer weiteren Person Zugriff auf eine Datei
+C sudo visudo ¦ edits the sudo rules and checks the syntax ¦ bearbeitet die sudo-Regeln und prüft die Syntax
+C chmod 755 backup.sh ¦ lets everybody run a script and only the owner change it ¦ erlaubt allen das Ausführen eines Skripts und nur dem Besitzer das Ändern
+C chmod u+w,o-r notes.txt ¦ adds one right and takes another one away ¦ vergibt ein Recht und entzieht ein anderes
+C! sudo chown -R www-data: /var/www ¦ changes the owner of a whole directory tree ¦ ändert den Besitzer eines ganzen Verzeichnisbaums ¦ Den Pfad genau prüfen: Ein falscher Pfad kann das System beschädigen.
+C sudo -l ¦ lists what a person may do with sudo ¦ listet auf, was eine Person mit sudo tun darf
+C sudo -i ¦ opens a shell with administrator rights ¦ öffnet eine Shell mit Administratorrechten
+## Users and Groups ¦ Benutzer & Gruppen
+C* whoami ¦ shows the name of the current user ¦ zeigt den Namen des aktuellen Benutzers
+C* id ¦ shows the user ID and all groups of a person ¦ zeigt die Benutzer-ID und alle Gruppen einer Person
+C* sudo useradd -m anna ¦ creates a user account with a home directory ¦ legt ein Benutzerkonto mit Home-Verzeichnis an
+C* passwd ¦ changes your own password ¦ ändert das eigene Passwort
+C* sudo usermod -aG sales anna ¦ adds an employee to a group ¦ fügt eine Mitarbeiterin zu einer Gruppe hinzu
+C sudo groupadd sales ¦ creates a new group ¦ legt eine neue Gruppe an
+C! sudo userdel -r anna ¦ deletes an account and its home directory ¦ löscht ein Konto samt Home-Verzeichnis ¦ Die Daten sind danach weg. Vorher sichern.
+C who ¦ shows who is logged in at the moment ¦ zeigt, wer gerade angemeldet ist
+C last ¦ lists the latest logins ¦ listet die letzten Anmeldungen auf ¦ Fehlt auf einigen neuen Systemen oder muss nachinstalliert werden.
+C sudo passwd -l anna ¦ locks a password login without deleting the account ¦ sperrt die Anmeldung mit Passwort, ohne das Konto zu löschen
+C groups anna ¦ lists the groups of a person ¦ listet die Gruppen einer Person auf
+C su - anna ¦ switches to another user account ¦ wechselt in ein anderes Benutzerkonto
+C getent passwd anna ¦ shows the account entry of a person ¦ zeigt den Kontoeintrag einer Person
+C sudo chage -l anna ¦ shows when a password expires ¦ zeigt, wann ein Passwort abläuft
+C sudo gpasswd -d anna sales ¦ removes an employee from a group ¦ entfernt eine Mitarbeiterin aus einer Gruppe
+C w ¦ shows who is logged in and what they are doing ¦ zeigt, wer angemeldet ist und was die Personen tun
+## Processes and Jobs ¦ Prozesse & Jobs
+C* ps aux ¦ lists all running processes ¦ listet alle laufenden Prozesse auf
+C* top ¦ shows processor and memory use live ¦ zeigt Prozessor- und Speicherauslastung live
+C* kill 2305 ¦ asks a process to end ¦ fordert einen Prozess auf, sich zu beenden
+C* pgrep firefox ¦ finds the process ID of a program ¦ findet die Prozess-ID eines Programms
+C! kill -9 2305 ¦ forces a process to stop at once ¦ beendet einen Prozess sofort und mit Zwang ¦ Nur wenn kill ohne -9 nicht hilft: Ungespeicherte Daten gehen verloren.
+C* pkill firefox ¦ ends a program by its name ¦ beendet ein Programm über seinen Namen
+C sleep 600 & ¦ starts a command in the background ¦ startet einen Befehl im Hintergrund
+C jobs ¦ lists the background jobs of this shell ¦ listet die Hintergrundjobs dieser Shell auf
+C fg ¦ brings a job back to the foreground ¦ holt einen Job in den Vordergrund zurück
+C nohup ./backup.sh & ¦ keeps a script running after you log out ¦ lässt ein Skript nach dem Abmelden weiterlaufen
+C htop ¦ shows running programs in a colorful, interactive list ¦ zeigt laufende Programme in einer bunten, interaktiven Liste ¦ Muss oft erst installiert werden.
+C bg ¦ continues a stopped job in the background ¦ setzt einen angehaltenen Job im Hintergrund fort
+C pstree -p ¦ shows which process started which ¦ zeigt, welcher Prozess welchen gestartet hat
+C nice -n 10 ./backup.sh ¦ starts a script with a lower priority ¦ startet ein Skript mit niedrigerer Priorität
+C sudo renice -n 5 -p 2305 ¦ changes the priority of a running process ¦ ändert die Priorität eines laufenden Prozesses
+C sudo lsof -i :80 ¦ shows which program uses port 80 ¦ zeigt, welches Programm den Port 80 benutzt
+C watch -n 5 free -h ¦ repeats a command every five seconds ¦ wiederholt einen Befehl alle fünf Sekunden
+C time ./backup.sh ¦ measures how long a command takes ¦ misst, wie lange ein Befehl dauert
+## System and Hardware Information ¦ System & Hardware
+C* cat /etc/os-release ¦ shows the name and version of the distribution ¦ zeigt Name und Version der Distribution
+C* uname -r ¦ shows the version of the kernel ¦ zeigt die Version des Kernels
+C* uptime ¦ tells you how long the computer has been running ¦ sagt, wie lange der Computer schon läuft
+C* free -h ¦ shows how much memory is free ¦ zeigt, wie viel Arbeitsspeicher frei ist
+C* lscpu ¦ shows details about the processor ¦ zeigt Details zum Prozessor
+C lsusb ¦ lists the connected USB devices ¦ listet die angeschlossenen USB-Geräte auf
+C lspci ¦ lists graphics, network, and other PCI devices ¦ listet Grafik-, Netzwerk- und andere PCI-Geräte auf
+C* hostname ¦ shows the name of the computer ¦ zeigt den Namen des Computers
+C date ¦ shows the current date and time ¦ zeigt das aktuelle Datum und die Uhrzeit
+C sudo dmesg ¦ shows messages from the kernel ¦ zeigt Meldungen des Kernels
+C hostnamectl ¦ shows computer name, system, and kernel together ¦ zeigt Computername, System und Kernel zusammen
+C sudo hostnamectl set-hostname web01 ¦ gives the computer a new name ¦ gibt dem Computer einen neuen Namen
+C timedatectl ¦ shows the time zone and whether the clock is synchronized ¦ zeigt die Zeitzone und ob die Uhr synchronisiert ist
+C sudo dmidecode -t memory ¦ shows which memory modules are installed ¦ zeigt, welche Speichermodule eingebaut sind
+C lsmod ¦ lists the loaded kernel modules ¦ listet die geladenen Kernelmodule auf
+C sensors ¦ shows temperatures and fan speeds ¦ zeigt Temperaturen und Lüfterdrehzahlen ¦ Aus dem Paket lm-sensors (je nach Familie lm_sensors).
+C sudo reboot ¦ restarts the computer ¦ startet den Computer neu
+C sudo shutdown -h now ¦ turns the computer off immediately ¦ schaltet den Computer sofort aus
+C sudo shutdown -r +10 ¦ restarts the computer in ten minutes ¦ startet den Computer in zehn Minuten neu
+## Services and Logs (systemd) ¦ Dienste & Protokolle
+C* systemctl status ssh ¦ shows whether a service is running ¦ zeigt, ob ein Dienst läuft ¦ Der Dienst heißt bei Debian und Ubuntu ssh, sonst meist sshd.
+C* sudo systemctl start nginx ¦ starts a service now ¦ startet einen Dienst jetzt
+C* sudo systemctl stop nginx ¦ stops a service now ¦ stoppt einen Dienst jetzt
+C* sudo systemctl restart nginx ¦ stops a service and starts it again ¦ stoppt einen Dienst und startet ihn wieder
+C* sudo systemctl enable nginx ¦ starts a service automatically at every boot ¦ startet einen Dienst bei jedem Systemstart automatisch
+C sudo systemctl disable nginx ¦ turns off the automatic start of a service ¦ schaltet den automatischen Start eines Dienstes ab
+C systemctl --failed ¦ lists services with problems ¦ listet Dienste mit Problemen auf
+C* journalctl -u nginx ¦ shows the log entries of one service ¦ zeigt die Protokolleinträge eines Dienstes
+C journalctl -b ¦ shows all log entries since the last boot ¦ zeigt alle Protokolleinträge seit dem letzten Systemstart
+C journalctl -f ¦ follows the system log live ¦ verfolgt das Systemprotokoll live
+C sudo systemctl reload nginx ¦ loads a new configuration without stopping the service ¦ lädt eine neue Konfiguration, ohne den Dienst zu stoppen
+C sudo systemctl enable --now nginx ¦ enables a service and starts it in one step ¦ aktiviert einen Dienst und startet ihn in einem Schritt
+C systemctl list-units --type=service ¦ lists the active services ¦ listet die aktiven Dienste auf
+C journalctl -p err --since today ¦ shows only the errors of today ¦ zeigt nur die Fehler von heute
+C sudo systemctl daemon-reload ¦ reads changed service files again ¦ liest geänderte Dienstdateien neu ein
+C systemd-analyze blame ¦ shows which services slow down the boot ¦ zeigt, welche Dienste den Systemstart bremsen
+C journalctl --disk-usage ¦ shows how much space the logs take up ¦ zeigt, wie viel Platz die Protokolle belegen
+C logger "Backup finished" ¦ writes your own message into the system log ¦ schreibt eine eigene Meldung ins Systemprotokoll
+## Networking ¦ Netzwerk
+C* ip addr ¦ shows the IP addresses of this computer ¦ zeigt die IP-Adressen dieses Computers
+C* ping -c 4 example.com ¦ tests whether another computer answers ¦ prüft, ob ein anderer Computer antwortet
+C* ip route ¦ shows the default gateway ¦ zeigt das Standardgateway
+C* ss -tuln ¦ lists the open ports of this computer ¦ listet die offenen Ports dieses Computers auf
+C* dig example.com ¦ asks a DNS server for an address ¦ fragt einen DNS-Server nach einer Adresse ¦ Paketname je nach Familie, z. B. dnsutils oder bind-utils.
+C traceroute example.com ¦ shows the route of packets through the network ¦ zeigt den Weg der Pakete durch das Netzwerk
+C nmcli device status ¦ shows whether the network cards are connected ¦ zeigt, ob die Netzwerkkarten verbunden sind ¦ Nur auf Systemen mit NetworkManager.
+C nmcli device wifi list ¦ lists the Wi-Fi networks nearby ¦ listet die WLANs in der Nähe auf ¦ Nur auf Systemen mit NetworkManager.
+C cat /etc/resolv.conf ¦ shows which DNS server is used ¦ zeigt, welcher DNS-Server benutzt wird
+C ip neigh ¦ shows the MAC addresses of nearby computers ¦ zeigt die MAC-Adressen benachbarter Computer
+C ip link ¦ shows the network interfaces and their state ¦ zeigt die Netzwerkschnittstellen und ihren Zustand
+C sudo ip link set eth0 down ¦ turns a network interface off ¦ schaltet eine Netzwerkschnittstelle ab ¦ Über SSH sperrt man sich damit aus.
+C host example.com ¦ translates a name into an IP address ¦ übersetzt einen Namen in eine IP-Adresse
+C resolvectl status ¦ shows the DNS settings of every connection ¦ zeigt die DNS-Einstellungen jeder Verbindung ¦ Nur auf Systemen mit systemd-resolved.
+C nc -zv 192.0.2.10 22 ¦ tests whether one port can be reached ¦ prüft, ob ein Port erreichbar ist
+C sudo tcpdump -i eth0 port 53 ¦ records DNS packets on one interface ¦ zeichnet DNS-Pakete auf einer Schnittstelle auf ¦ Nur im eigenen Netz oder mit Erlaubnis.
+C sudo nft list ruleset ¦ shows all firewall rules of the kernel ¦ zeigt alle Firewallregeln des Kernels
+C cat /etc/hosts ¦ shows the fixed names stored on this computer ¦ zeigt die fest eingetragenen Namen dieses Computers
+## Remote Access and Transfer ¦ Fernzugriff & Übertragung
+C* ssh anna@192.0.2.10 ¦ opens a secure session on another computer ¦ öffnet eine sichere Sitzung auf einem anderen Computer
+C* ssh-keygen -t ed25519 ¦ creates a pair of keys for secure logins ¦ erzeugt ein Schlüsselpaar für sichere Anmeldungen
+C* ssh-copy-id anna@192.0.2.10 ¦ installs your public key on a server ¦ hinterlegt den eigenen öffentlichen Schlüssel auf einem Server
+C* scp report.pdf anna@192.0.2.10:/tmp/ ¦ sends a single file to a server over SSH ¦ schickt eine einzelne Datei über SSH an einen Server
+C* rsync -av photos/ anna@192.0.2.10:photos/ ¦ transfers only new and changed files ¦ überträgt nur neue und geänderte Dateien
+C* wget https://example.com/file.zip ¦ downloads a file from the web ¦ lädt eine Datei aus dem Web herunter
+C curl -I https://example.com ¦ shows only the response headers of a website ¦ zeigt nur die Antwort-Header einer Website
+C sftp anna@192.0.2.10 ¦ opens an interactive file transfer session ¦ öffnet eine interaktive Sitzung zur Dateiübertragung
+C tmux ¦ keeps a session alive when the connection breaks ¦ hält eine Sitzung am Leben, wenn die Verbindung abbricht
+C ssh -p 2222 anna@192.0.2.10 ¦ connects to a server on a different port ¦ verbindet sich über einen anderen Port mit einem Server
+C curl -O https://example.com/file.zip ¦ saves a download under its original name ¦ speichert einen Download unter seinem ursprünglichen Namen
+C! rsync -av --delete data/ backup/ ¦ makes an exact mirror and deletes extra files in the target ¦ erstellt ein genaues Spiegelbild und löscht Überzähliges im Ziel ¦ Erst mit --dry-run testen.
+C rsync -av --dry-run data/ backup/ ¦ shows what would be copied without copying it ¦ zeigt, was kopiert würde, ohne es zu kopieren
+C tmux attach ¦ returns to a saved session ¦ kehrt in eine gespeicherte Sitzung zurück
+C ssh -L 8080:localhost:80 anna@192.0.2.10 ¦ forwards a local port through a secure tunnel ¦ leitet einen lokalen Port durch einen sicheren Tunnel
+C git clone https://example.com/app.git ¦ downloads a project with its history ¦ lädt ein Projekt samt Verlauf herunter
+## Disks and File Systems ¦ Datenträger & Dateisysteme
+C* df -h ¦ shows the free space on all mounted file systems ¦ zeigt den freien Platz auf allen eingehängten Dateisystemen
+C* du -sh photos/ ¦ shows how big a folder is ¦ zeigt, wie groß ein Ordner ist
+C* lsblk ¦ lists disks and partitions as a tree ¦ listet Laufwerke und Partitionen als Baum auf
+C* sudo mount /dev/sdb1 /mnt ¦ attaches a partition to a folder ¦ hängt eine Partition in einen Ordner ein
+C* sudo umount /mnt ¦ detaches a drive safely ¦ hängt ein Laufwerk sicher aus
+C sudo fdisk -l ¦ prints the partition tables of all disks ¦ gibt die Partitionstabellen aller Laufwerke aus
+C sudo blkid ¦ shows the UUID of every partition ¦ zeigt die UUID jeder Partition
+C! sudo mkfs.ext4 /dev/sdb1 ¦ creates a new, empty file system ¦ legt ein neues, leeres Dateisystem an ¦ Löscht alles auf der Partition. Gerätenamen vorher mit lsblk prüfen.
+C cat /etc/fstab ¦ shows which drives are mounted at boot ¦ zeigt, welche Laufwerke beim Systemstart eingehängt werden
+C sudo fsck /dev/sdb1 ¦ checks and repairs a file system ¦ prüft und repariert ein Dateisystem ¦ Nur bei ausgehängten Laufwerken.
+C df -i ¦ shows how many inodes are free ¦ zeigt, wie viele Inodes frei sind
+C du -h --max-depth=1 /var ¦ shows the size of each subfolder ¦ zeigt die Größe jedes Unterordners
+C findmnt ¦ shows all mounted file systems as a tree ¦ zeigt alle eingehängten Dateisysteme als Baum
+C! sudo dd if=linux.iso of=/dev/sdX bs=4M status=progress ¦ writes an image file to a USB stick ¦ schreibt eine Abbilddatei auf einen USB-Stick ¦ Überschreibt das Ziel komplett. Ein falscher Gerätename löscht die falsche Festplatte.
+C sudo swapon --show ¦ shows the active swap space ¦ zeigt den aktiven Auslagerungsspeicher
+C sudo smartctl -H /dev/sda ¦ checks the health of a drive ¦ prüft den Gesundheitszustand eines Laufwerks ¦ Aus dem Paket smartmontools.
+C sudo lvs ¦ lists the logical volumes of LVM ¦ listet die logischen Volumes von LVM auf
+C cat /proc/mdstat ¦ shows the state of a software RAID ¦ zeigt den Zustand eines Software-RAIDs
+C sync ¦ writes all waiting data to the disks ¦ schreibt alle wartenden Daten auf die Laufwerke
+## Archives and Checksums ¦ Archive & Prüfsummen
+C* tar -czf backup.tar.gz photos/ ¦ packs a folder into a compressed tar archive ¦ packt einen Ordner in ein komprimiertes tar-Archiv
+C* tar -xzf backup.tar.gz ¦ unpacks a compressed tar archive ¦ entpackt ein komprimiertes tar-Archiv
+C* tar -tf backup.tar.gz ¦ lists the contents of a tar archive without unpacking it ¦ listet den Inhalt eines tar-Archivs auf, ohne es zu entpacken
+C* zip -r photos.zip photos/ ¦ creates a zip file that Windows can open ¦ erstellt eine ZIP-Datei, die Windows öffnen kann
+C* unzip photos.zip ¦ unpacks a zip file ¦ entpackt eine ZIP-Datei
+C gzip big.log ¦ compresses one file and replaces the original ¦ komprimiert eine Datei und ersetzt das Original
+C gunzip big.log.gz ¦ turns a .gz file back into the original ¦ macht aus einer .gz-Datei wieder das Original
+C zcat big.log.gz ¦ prints a compressed text without unpacking it ¦ gibt einen komprimierten Text aus, ohne ihn zu entpacken
+C* sha256sum linux.iso ¦ calculates a checksum to verify a download ¦ berechnet eine Prüfsumme, um einen Download zu prüfen
+C split -b 1G big.iso part_ ¦ cuts a large file into smaller parts ¦ teilt eine große Datei in kleinere Stücke
+C tar -xzf backup.tar.gz -C /tmp ¦ unpacks an archive into another folder ¦ entpackt ein Archiv in einen anderen Ordner
+C tar -cJf backup.tar.xz photos/ ¦ packs a folder with stronger compression ¦ packt einen Ordner mit stärkerer Komprimierung
+C unzip -l photos.zip ¦ lists the contents of a zip file ¦ listet den Inhalt einer ZIP-Datei auf
+C zgrep "error" big.log.gz ¦ searches inside a compressed log file ¦ sucht in einer komprimierten Logdatei
+C sha256sum -c SHA256SUMS ¦ checks files against a list of checksums ¦ vergleicht Dateien mit einer Liste von Prüfsummen
+C gpg --verify file.sig file.iso ¦ checks the digital signature of a file ¦ prüft die digitale Signatur einer Datei
+C xz big.log ¦ makes a file very small, but slowly ¦ macht eine Datei sehr klein, aber langsam
+## Automation and Scripts ¦ Automatisieren & Skripte
+C* crontab -e ¦ edits your list of scheduled jobs ¦ bearbeitet die eigene Liste geplanter Aufgaben
+C* crontab -l ¦ shows your scheduled jobs ¦ zeigt die eigenen geplanten Aufgaben
+C* bash script.sh ¦ runs a script with Bash ¦ führt ein Skript mit Bash aus
+C* ./script.sh ¦ runs an executable script in the current folder ¦ startet ein ausführbares Skript im aktuellen Ordner
+C bash -n script.sh ¦ checks a script for syntax errors without running it ¦ prüft ein Skript auf Syntaxfehler, ohne es auszuführen
+C bash -x script.sh ¦ prints every command of a script while it runs ¦ gibt jeden Befehl eines Skripts während der Ausführung aus
+C systemctl list-timers ¦ lists all timers and their next start ¦ listet alle Timer mit ihrem nächsten Start auf
+C echo $? ¦ shows whether the last command was successful ¦ zeigt, ob der letzte Befehl erfolgreich war ¦ 0 bedeutet Erfolg, jede andere Zahl einen Fehler.
+C read -p "Name: " name ¦ asks the user for input and stores the answer ¦ fragt nach einer Eingabe und speichert die Antwort
+C for f in *.txt; do echo "$f"; done ¦ repeats an action for every text file ¦ wiederholt eine Aktion für jede Textdatei
+C echo "./backup.sh" | at 22:00 ¦ runs a job once at a certain time ¦ führt eine Aufgabe einmalig zu einer bestimmten Zeit aus ¦ Das Paket at muss oft erst installiert werden.
+C source ~/.bashrc ¦ loads changed shell settings at once ¦ lädt geänderte Shell-Einstellungen sofort
+C today=$(date +%F) ¦ stores the output of a command in a variable ¦ speichert die Ausgabe eines Befehls in einer Variable
+C if [ -f notes.txt ]; then echo "found"; fi ¦ does something only if a file exists ¦ tut etwas nur, wenn eine Datei vorhanden ist
+C while read -r line; do echo "$line"; done < names.txt ¦ reads a file line by line ¦ liest eine Datei Zeile für Zeile
+C cat hosts.txt | xargs -n 1 ping -c 1 ¦ passes every line of a list to another command ¦ übergibt jede Zeile einer Liste an einen anderen Befehl
+## Containers ¦ Container
+C* podman ps ¦ lists the running containers ¦ listet die laufenden Container auf ¦ Mit Docker genauso: docker statt podman.
+C* podman ps -a ¦ lists all containers, including stopped ones ¦ listet alle Container auf, auch gestoppte
+C* podman pull docker.io/library/nginx ¦ downloads a container image ¦ lädt ein Container-Image herunter
+C* podman run -d -p 8080:80 --name web nginx ¦ starts a container in the background and publishes a port ¦ startet einen Container im Hintergrund und gibt einen Port frei
+C* podman stop web ¦ stops a container by name ¦ stoppt einen Container über seinen Namen
+C* podman logs web ¦ shows the output of a container ¦ zeigt die Ausgabe eines Containers
+C* podman exec -it web sh ¦ opens a shell inside a running container ¦ öffnet eine Shell in einem laufenden Container
+C podman images ¦ lists the images stored on this computer ¦ listet die auf diesem Computer gespeicherten Images auf
+C podman rm web ¦ deletes a stopped container ¦ löscht einen gestoppten Container
+C podman build -t my-app . ¦ builds an image from a recipe file ¦ baut ein Image aus einer Rezeptdatei
+C podman rmi nginx ¦ deletes an image ¦ löscht ein Image
+C podman inspect web ¦ shows all technical details of a container ¦ zeigt alle technischen Details eines Containers
+C podman volume ls ¦ lists the storage volumes for containers ¦ listet die Speicher-Volumes für Container auf
+C podman stats ¦ shows the live resource use of containers ¦ zeigt den Ressourcenverbrauch der Container live
+C! podman system prune ¦ deletes everything that is not in use ¦ löscht alles, was nicht benutzt wird ¦ Gestoppte Container sind danach weg.

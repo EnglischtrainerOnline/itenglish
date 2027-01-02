@@ -14,8 +14,8 @@
 "use strict";
 if(window.GWQuizNeu) return;
 var D=document, W=window, BASE=(D.currentScript&&D.currentScript.src||"").replace(/quizneu\.js.*$/,""), KEY="gwQuizMine", SET="gwQuizSet1", MAX=500, NS=[5,10,15,20];
-var NAME={t:"Lernfelder",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele",w:"Tutorials",x:"RFC-Index",o:"Originaltexte",y:"Kali Linux",l:"Wortlisten"};
-var FILE={r:"research",h:"history",f:"spot",v:"gaming",w:"tutorial",x:"rfc",o:"original",y:"kali"};
+var NAME={t:"Lernfelder",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele",w:"Tutorials",x:"RFC-Index",o:"Originaltexte",y:"Kali Linux",i:"Linux",l:"Wortlisten"};
+var FILE={r:"research",h:"history",f:"spot",v:"gaming",w:"tutorial",x:"rfc",o:"original",y:"kali",i:"linux"};
 var ART={g:"Gemischt (neue Fragen)",d:"Erklärung → Begriff",e:"Begriff → Erklärung",s:"Lückensätze",u:"Deutsch → Englisch",a:"Antwort → passende Frage",x:"Erklärung → passende Frage",w:"Falschen Satz finden",r:"Richtigen Satz finden",m:"Vorhandene Fragen neu gemischt"};
 var ARTEN={t:["d","e","s","u","a"],g:["w","r"],f:["w"],l:[]}, BANK=["a","x"];
 function arten(b){ return ARTEN[b]||BANK; }
@@ -105,7 +105,7 @@ function alte(s){
     return {title:t.t,kick:NAME[b]+" · "+t.c,L:M.q.filter(function(q){ return q[0]===+k; }).map(function(q){ return {spot:f,q:f?"Which sentence is correct?":q[1],o:f?q.slice(1,5):q.slice(2,6),e:q[f?5:6]||"",de:true}; })}; });
 }
 /* Code -> Quiz. Alles hängt nur am Code, nie am Lernstand: Ein Link zeigt allen dieselben Fragen. */
-function parse(c){ var m=/^([tgrhfvwxoyl])-([A-Za-z0-9-]{1,14})~([gdesuaxwrm])~(\d{1,2})~([a-z0-9]{4})$/.exec(c), k; if(!m) return null; k=m[2]; if(m[1]==="t") k=k.replace(/-([ceh]\d{1,3})$/,":$1"); return {s:m[1]+":"+k,b:m[1],art:m[3],n:Math.max(3,Math.min(20,+m[4])),z:m[5]}; }
+function parse(c){ var m=/^([tgrhfvwxoyli])-([A-Za-z0-9-]{1,14})~([gdesuaxwrm])~(\d{1,2})~([a-z0-9]{4})$/.exec(c), k; if(!m) return null; k=m[2]; if(m[1]==="t") k=k.replace(/-([ceh]\d{1,3})$/,":$1"); return {s:m[1]+":"+k,b:m[1],art:m[3],n:Math.max(3,Math.min(20,+m[4])),z:m[5]}; }
 function codeOf(s,art,n,z){ return s.charAt(0)+"-"+s.slice(2).replace(":","-")+"~"+art+"~"+n+"~"+(z||seed()); }
 function uniq(L){ var h={}; return L.filter(function(q){ var k=q.k||q.q+"|"+q.o[0]; if(h[k]||new Set(q.o).size!==4) return false; h[k]=1; return true; }); }
 function build(code){

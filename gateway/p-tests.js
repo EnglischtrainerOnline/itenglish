@@ -148,7 +148,7 @@
      S.mix = Buchstaben der erlaubten Bereiche (ZA) oder "" = gewöhnlicher Test. Themen und Fragen hängen nur von S.mix, S.n und S.seed ab: gleicher Link = gleicher Test.
      Etwa jedes zweite Thema ist ein Lernfeld-Thema (Gruppe 1). Die anderen Bereiche liefert quizneu.js (topics, stock). */
   var ZA=[["L","Lernfelder LF1–LF12b",/^LF\d+[ab]?$/],["F","Fit-Kurse (Grundlagen)",/^LF-F/],["I","IT-Systemmanagement",/^ITSM/],["B","Büromanagement",/^BM-/],["Z","Zusatzqualifikationen",/^ZQ-/],
-    ["g","Grammatik"],["f","Häufige Fehler"],["l","Wortlisten"],["r","Recherche"],["h","Computergeschichte"],["w","Tutorials"],["v","Videospiele"],["x","RFC-Index"],["o","Originaltexte"],["y","Kali Linux"]];
+    ["g","Grammatik"],["f","Häufige Fehler"],["l","Wortlisten"],["r","Recherche"],["h","Computergeschichte"],["w","Tutorials"],["v","Videospiele"],["x","RFC-Index"],["o","Originaltexte"],["y","Kali Linux"],["i","Linux"]];
   var ZOFF={}, ROLL=false, QN=null;
   function zaOn(){ return ZA.filter(function(a){ return !ZOFF[a[0]]; }).map(function(a){ return a[0]; }).join(""); }
   function zaName(k){ for(var i=0;i<ZA.length;i++) if(ZA[i][0]===k) return ZA[i][1]; return k; }
