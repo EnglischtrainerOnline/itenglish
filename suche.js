@@ -246,7 +246,7 @@ if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",later); else 
 window.GWSuche={open:open};
 /* Schneller laden: sw.js behält geladene Dateien auf dem Gerät (Erklärung dort). OFF=true schaltet es auf allen Geräten wieder ab.
    NEXT = was als Nächstes gebraucht wird. Es wird erst geladen, wenn die offene Seite fertig ist, und nicht im Datensparmodus oder bei langsamer Verbindung. */
-var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","merke.js","melden.js","geloest.js","wuerfel.js","zufallsquiz.js","rangliste.js","weiter.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
+var OFF=false, NEXT=["gateway/","gateway/lazy.js","gateway/sofa.js","merke.js","melden.js","geloest.js","wuerfel.js","zufallsquiz.js","reiter.js","rangliste.js","weiter.js","gateway/progress.js","gateway/pagethemes.js","gateway/cyberlib.js","gateway/gameclose.js","gateway/topics.json"];
 var SW=navigator.serviceWorker, NET=navigator.connection||{}, SLOW=!!NET.saveData||/2g|3g/.test(NET.effectiveType||"");
 function warm(list){ if(SW&&!OFF&&list.length) SW.ready.then(function(r){ if(r.active) r.active.postMessage({warm:list}); }); }
 function speed(){
@@ -283,7 +283,9 @@ try{ var sp=D.createElement("script"); sp.src=BASE+"seitenpunkte.js"; sp.async=f
 try{ var ml=D.createElement("script"); ml.src=BASE+"melden.js"; ml.defer=true; D.head.appendChild(ml); }catch(e){}
 /* Weiter-Buzzer für die nächste Frage in allen Spielen und Quizzen (weiter.js) */
 try{ var wt=D.createElement("script"); wt.src=BASE+"weiter.js"; wt.async=false; D.head.appendChild(wt); }catch(e){}
-/* Zufallsquiz: Würfel-Reiter unten auf jeder Seite (zufallsquiz.js) */
+/* Leiste rechts in der Mitte: Timer, Rangliste, Farben, Zufallsquiz (reiter.js) */
+try{ var re=D.createElement("script"); re.src=BASE+"reiter.js"; re.async=false; D.head.appendChild(re); }catch(e){}
+/* Zufallsquiz: Würfel-Reiter rechts auf jeder Seite (zufallsquiz.js) */
 try{ var zq=D.createElement("script"); zq.src=BASE+"zufallsquiz.js"; zq.async=false; D.head.appendChild(zq); }catch(e){}
 /* Rangliste: früh laden, damit kein gespeicherter Punktestand verpasst wird */
 try{ var rl=D.createElement("script"); rl.src=BASE+"rangliste.js"; rl.async=false; D.head.appendChild(rl); }catch(e){}

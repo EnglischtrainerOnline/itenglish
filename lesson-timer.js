@@ -1,9 +1,8 @@
 /* Lesson task timer: a bar docked to the bottom of the window. Same file in every Gateway artifact.
-   Hidden until the clock tab is clicked or tapped (bottom centre, rising from the bottom edge like the
-   menu tabs hang from the top edge; next to it the trophy tab of rangliste.js). Moving the mouse over the tab or the bottom edge
+   Hidden until the clock tab is clicked or tapped (right edge, middle of the window, first of the four tabs; see reiter.js).
+   Moving the mouse over the tab or the bottom edge
    does NOT open it. Once open it goes away again when the mouse leaves it, or with a click or tap elsewhere.
    The tick box "Fixieren" locks it so that it always shows.
-   Both tabs are 40px high so that they end below the page footers; in the corners they lay over the footer links in narrow windows.
    The time is kept in localStorage (ltRun1) and shared by all windows of the same page address. The lock is kept per window
    (sessionStorage ltPin1); a new window starts with the last choice (localStorage ltPin1).
    --lt-h on <html> = height of the bar while it is visible. Class lt-on = locked: only then the page, posters and frames make room for it;
@@ -32,7 +31,7 @@ if(!acc){ var ic=document.querySelector('link[rel~=icon]'), m=ic&&decodeURICompo
 var css=document.createElement("style"); css.dataset.nt="1"; css.textContent=
 '@font-face{font-family:"Lesson Timer";font-weight:400 600;font-display:swap;src:url('+DIR+'lesson-timer-600.woff2) format("woff2")}@font-face{font-family:"Lesson Timer";font-weight:700;font-display:swap;src:url('+DIR+'lesson-timer-700.woff2) format("woff2")}'+
 '.lt{--la:'+acc+';--ltf:"Lesson Timer",Outfit,system-ui,sans-serif;font-family:var(--ltf);font-style:normal;letter-spacing:normal;text-transform:none;line-height:1.4;color:#fff;color-scheme:dark;box-sizing:border-box}.lt *{box-sizing:border-box;letter-spacing:normal;text-transform:none}.lt[hidden]{display:none!important}'+
-'.lt-tab{position:fixed;left:calc(50% - 50px);bottom:0;z-index:45;width:46px;height:calc(40px + env(safe-area-inset-bottom));margin:0;padding:0 0 env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;border-radius:14px 14px 0 0;border:2px solid #fff;border-bottom:0;background:var(--la);color:#0b1118;cursor:pointer;box-shadow:0 0 0 2px #0b1118,0 -3px 12px #000c,0 -8px 26px color-mix(in srgb,var(--la) 60%,transparent)}.lt-tab:hover{filter:brightness(1.14) saturate(1.1)}.lt-tab svg{width:27px;height:27px;stroke-width:2.2}body:not(:has(.rl-tab)) .lt-tab{left:calc(50% - 23px)}'+
+'.lt-tab{position:fixed;right:0;top:calc(50% - 127px);z-index:45;width:calc(46px + env(safe-area-inset-right));height:46px;margin:0;padding:0 env(safe-area-inset-right) 0 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:14px 0 0 14px;border:2px solid #fff;border-right:0;background:var(--la);color:#0b1118;cursor:pointer;box-shadow:0 0 0 2px #0b1118,-3px 0 12px #000a,-6px 0 22px color-mix(in srgb,var(--la) 45%,transparent)}.lt-tab:hover{filter:brightness(1.14) saturate(1.1)}.lt-tab svg{width:27px;height:27px;stroke-width:2.2}'+
 '.lt-bar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:99995;width:100%;max-width:none;height:auto;margin:0;border:0;border-top:2px solid var(--la);background:color-mix(in srgb,var(--la) 16%,#0A0F14);padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;overflow:hidden}'+
 '.lt-bar:before{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--la);transform-origin:0 0;transform:scaleX(var(--p,1));pointer-events:none}'+
 '.lt-bar>*{position:relative}'+
@@ -45,7 +44,7 @@ var css=document.createElement("style"); css.dataset.nt="1"; css.textContent=
 '.lt-pin svg{display:none;width:18px;height:18px;flex:none}@media(min-width:1100px) and (max-width:1420px){.lt-pin{padding:0 5px;gap:3px}.lt-pin span{display:none}.lt-pin svg{display:block}}'+
 '.lt-pill{position:fixed;inset:auto auto 14px 14px;z-index:99996;margin:0;padding:4px 14px;border:1.5px solid var(--la);border-radius:12px;background:#0A0F14e6;font-weight:700;font-size:28px;line-height:1.25;font-variant-numeric:tabular-nums;pointer-events:none}.lt-pill.lt-end{color:var(--la)}'+
 /* the page makes room for the bar */
-'body{padding-bottom:var(--tab-pad,0px)}html.lt-on body{padding-bottom:calc(var(--lt-h) + var(--tab-pad,0px))}html.lt-on #f{height:calc(100vh - var(--lt-h))!important;height:calc(100dvh - var(--lt-h))!important}html.lt-on body:has(>#f){padding-bottom:0}'+
+'html.lt-on body{padding-bottom:var(--lt-h)}html.lt-on #f{height:calc(100vh - var(--lt-h))!important;height:calc(100dvh - var(--lt-h))!important}html.lt-on body:has(>#f){padding-bottom:0}'+
 'html.lt-on .toTopBtn{bottom:calc(var(--lt-h) + 14px)}html.lt-on .an-full{bottom:var(--lt-h)}'+
 /* a poster is open: no round button, and the bar shows only the time while the mouse rests */
 'html:has(.an-full) .lt-tab{display:none}html:has(.an-full.idle) .lt-c:not(:focus-within):not(:hover){opacity:0}html:has(.an-full.idle) .lt-bar:not(:hover){cursor:none}'+
@@ -62,7 +61,7 @@ var bar=el("section","lt-bar",'<input class="lt-t" id="ltTime" type="text" input
  '<div class="lt-g" role="group" aria-label="Minuten">'+btn("-60","−","1 Minute weniger")+'<span>Min.</span>'+btn("60","+","1 Minute mehr")+'</div>'+
  '<div class="lt-g" role="group" aria-label="Sekunden">'+btn("-10","−","10 Sekunden weniger")+'<span>10 Sek.</span>'+btn("10","+","10 Sekunden mehr")+'</div>'+
  '<div class="lt-g">'+[5,10,15,20,30].map(function(n){ return btn("s"+n,n,"Auf "+n+" Minuten stellen"); }).join("")+'</div>'+
- '<div class="lt-g"><button type="button" class="lt-b go" data-a="go"></button>'+btn("reset","↺","Zurücksetzen")+'<label class="lt-pin" title="Angehakt: Die Leiste bleibt immer sichtbar. Ohne Haken erscheint sie nur, wenn die Maus am unteren Rand ist."><input type="checkbox" id="ltPin" aria-label="Leiste fixieren: immer sichtbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Fixieren</span></label></div></div>');
+ '<div class="lt-g"><button type="button" class="lt-b go" data-a="go"></button>'+btn("reset","↺","Zurücksetzen")+'<label class="lt-pin" title="Angehakt: Die Leiste bleibt immer sichtbar. Ohne Haken verschwindet sie wieder, sobald du sie nicht mehr benutzt."><input type="checkbox" id="ltPin" aria-label="Leiste fixieren: immer sichtbar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Fixieren</span></label></div></div>');
 bar.setAttribute("aria-label","Timer");
 var pill=el("div","lt-pill"); pill.hidden=true;
 var PIN=bar.querySelector("#ltPin");
@@ -96,7 +95,7 @@ function layer(){
   var f=fsEl(), small=!!f&&f!==R;
   var vis=shown||peek; tab.hidden=vis; bar.hidden=!vis; bar.classList.toggle("lt-in",vis&&!shown); PIN.checked=shown; pill.hidden=!(shown&&small);
   if(pill.showPopover){ try{ if(pill.matches(":popover-open")) pill.hidePopover(); if(!pill.hidden){ pill.popover="manual"; pill.showPopover(); } else pill.removeAttribute("popover"); }catch(e){} }
-  size(); if(window.GWTabGap) window.GWTabGap();
+  size();
 }
 function show(v){ shown=!!v; if(shown) peek=held=false; else if(over) peek=true; try{ sessionStorage.setItem(VIS,shown?"1":"0"); localStorage.setItem(VIS,shown?"1":"0"); }catch(e){} draw(); layer(); fire("lt:show"); }
 
@@ -135,50 +134,6 @@ document.body.appendChild(tab); document.body.appendChild(bar); document.body.ap
 if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
 window.LessonTimer={ size:size, shown:function(){ return shown; }, show:show, set:set, state:function(){ return {running:!!S.end&&S.end>Date.now(),end:S.end,left:left(),set:S.set}; } };
 draw(); layer(); fire("lt:show"); fire("lt:ready");
-/* Room for the tabs at the end of the page (same block in lesson-timer.js and rangliste.js; the first one loaded wins).
-   The clock tab and the trophy tab stand at the bottom centre. At the very end of a page they must not lie on footer links or text.
-   fit() looks only at what reaches into the last few pixels of the page under the tabs. If something does, the page ends up to about 46px
-   lower: an empty block (.gw-tabgap, height --tab-gap) at the end of <body>, or bottom padding (--tab-pad) where <body> is a flex or grid box.
-   Pages that already have enough room under their footer get 0. */
-if(!window.GWTabGap) window.GWTabGap=(function(){
-  var D=document, R=D.documentElement, cur="", t=0, lastS=0, gap=D.createElement("div");
-  gap.className="gw-tabgap"; gap.setAttribute("aria-hidden","true");
-  var st=D.createElement("style"); st.dataset.nt="1"; st.textContent=".gw-tabgap{height:var(--tab-gap,0px);margin:0;padding:0;border:0;pointer-events:none}@media print{.gw-tabgap{display:none}}"; D.head.appendChild(st);
-  function fit(){
-    var B=D.body; if(!B) return;
-    var bs=getComputedStyle(B), block=/^(block|flow-root)$/.test(bs.display);
-    if(block){ var z=B.lastElementChild; while(z&&z!==gap&&(!z.offsetWidth||/^(fixed|absolute)$/.test(getComputedStyle(z).position))) z=z.previousElementSibling; if(z!==gap) B.appendChild(gap); }   /* keep it the last block of the page */
-    else if(gap.parentNode) gap.remove();
-    var tabs=[].filter.call(D.querySelectorAll(".lt-tab,.rl-tab,.gwcB,.zq-tab,.gg-tab"),function(e){ return e.offsetWidth; }), need=0;
-    if(tabs.length){
-      var x0=1e9, x1=0, h=0; tabs.forEach(function(e){ var r=e.getBoundingClientRect(); x0=Math.min(x0,r.left-6); x1=Math.max(x1,r.right+6); h=Math.max(h,r.height+6); });
-      var sy=window.pageYOffset||R.scrollTop||0, H=R.scrollHeight, P=(parseFloat(bs.paddingBottom)||0)+(block?gap.offsetHeight:0), top=H-P-h, low=0, rg=D.createRange();
-      var hit=function(r,clip){ var b=Math.min(r.bottom+sy,clip); if(r.width&&r.right>x0&&r.left<x1&&b>top) low=Math.max(low,b); };
-      (function walk(p,clip){
-        for(var n=p.firstChild;n;n=n.nextSibling){
-          if(n.nodeType===3){ if(/\S/.test(n.nodeValue)){ rg.selectNodeContents(n); var q=rg.getClientRects(); for(var i=0;i<q.length;i++) hit(q[i],clip); } continue; }
-          if(n.nodeType!==1||n===gap||/^(SCRIPT|STYLE|DIALOG|TEMPLATE|NOSCRIPT)$/.test(n.tagName)||n.classList.contains("lt")||n.classList.contains("rl-tab")||n.classList.contains("gwcB")) continue;
-          var r=n.getBoundingClientRect(), s;
-          if(!r.width&&!r.height){ if(getComputedStyle(n).display==="contents") walk(n,clip); continue; }
-          if(r.bottom+sy<=top) continue;
-          s=getComputedStyle(n); if(s.position==="fixed"||s.position==="sticky"||s.visibility==="hidden"||+s.opacity===0) continue;
-          if(n.matches("a,button,input,select,textarea,img,svg,canvas,video,iframe")) hit(r,clip);
-          else walk(n,s.overflowY==="visible"?clip:Math.min(clip,r.bottom+sy));
-        }
-      })(B,H-P);
-      if(low) need=Math.max(0,Math.min(Math.ceil(h),Math.ceil(h-(H-P-low))));
-    }
-    var k=(block?"g":"p")+need;
-    if(k!==cur){ cur=k; R.style.setProperty("--tab-gap",(block?need:0)+"px"); R.style.setProperty("--tab-pad",(block?0:need)+"px"); }
-  }
-  function soon(){ clearTimeout(t); t=setTimeout(fit,90); }
-  function run(){ soon(); [500,1600,4000].forEach(function(ms){ setTimeout(fit,ms); }); }
-  window.addEventListener("load",run); window.addEventListener("hashchange",run); window.addEventListener("resize",soon); window.addEventListener("lt:show",soon);
-  window.addEventListener("scroll",function(){ var n=Date.now(); if(n-lastS<400||R.scrollHeight-(window.pageYOffset||R.scrollTop||0)-window.innerHeight>400) return; lastS=n; soon(); },{passive:true});
-  run();
-  return soon;
-})();
-window.GWTabGap();
 if(!window.GWThemes&&!document.querySelector('script[src*="lesson-themes"]')){ var ls=document.createElement("script"); ls.src=DIR+"lesson-themes.js"; document.body.appendChild(ls); }
 setInterval(function(){ if(shown||peek) draw(); },200);
 })();

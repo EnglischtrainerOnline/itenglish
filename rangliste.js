@@ -134,7 +134,7 @@ function robot(name){
   return '<svg class="rl-bot" viewBox="-.5 -.5 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="'+c+'" d="'+s+'"/><path fill="#04101a" d="M2 3h2v'+e*.75+'h-2zM5 3h2v'+e*.75+'h-2z'+m+'"/><path fill="#fff" d="M2.4 3h.7v.7h-.7zM5.4 3h.7v.7h-.7z"/></svg>';
 }
 
-/* ---------- Reiter unten in der Mitte (neben dem Timer-Reiter), Punkte-Blase, Einladung ---------- */
+/* ---------- Reiter rechts in der Mitte (unter dem Timer-Reiter, siehe reiter.js), Punkte-Blase, Einladung ---------- */
 var tab=null, CUP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.5H3.8c0 3 1.2 4.8 3.6 5.2M17 5.5h3.2c0 3-1.2 4.8-3.6 5.2M12 14v3.5M8.5 20.5h7M9.5 17.5h5v3h-5z"/></svg>';
 function badge(){ if(!tab) return; var r=rank(list("week")), b=tab.querySelector("b"); b.textContent=r?r+".":""; b.hidden=!r; tab.setAttribute("aria-label","Rangliste"+(r?", du bist diese Woche auf Platz "+r:"")); }
 var sumUp=0, ut=0;
@@ -212,10 +212,10 @@ function see(){ var s=get("gwRangS"); s.see=1; put("gwRangS",s); }
 function open(){ if(!dlg) build(); if(dlg.open||!dlg.showModal) return; if(D.fullscreenElement&&D.exitFullscreen) D.exitFullscreen(); see(); window.dispatchEvent(new CustomEvent("gwrang:open")); paint(); dlg.showModal(); load(); }
 
 var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
-".rl-tab{--a:var(--gwa,var(--accent,#00B2CA));position:fixed;left:calc(50% + 4px);bottom:var(--lt-h,0px);z-index:45;width:46px;height:calc(40px + env(safe-area-inset-bottom));margin:0;padding:0 0 env(safe-area-inset-bottom);display:flex;align-items:center;justify-content:center;border-radius:14px 14px 0 0;border:2px solid #fff;border-bottom:0;background:var(--th-a,#00B2CA);color:#0b1118;cursor:pointer;box-shadow:0 0 0 2px #0b1118,0 -3px 12px #000c,0 -8px 26px color-mix(in srgb,var(--th-a,#00B2CA) 60%,transparent)}.rl-tab:hover{filter:brightness(1.14) saturate(1.1)}.rl-tab svg{width:27px;height:27px;stroke-width:2.2}.rl-tab b{position:absolute;right:-9px;top:-11px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#0b1118;color:var(--th-a,#00B2CA);box-shadow:0 0 0 2px var(--th-a,#00B2CA);font:700 13px/22px Outfit,system-ui,sans-serif;text-align:center}.rl-tab b[hidden]{display:none}.rl-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}"+
-"html:has(.an-full) .rl-tab{display:none}body:not(:has(.lt-tab)) :is(.rl-tab,.rl-plus){left:calc(50% - 23px)}@media(max-width:860px){body.playing .rl-plus{display:none}}"+
-".rl-plus{position:fixed;left:calc(50% + 4px);bottom:calc(env(safe-area-inset-bottom) + var(--lt-h,0px) + 56px);z-index:46;padding:7px 14px;border-radius:999px;background:#ffd65c;color:#1d1503;font:700 16px/1.2 Outfit,system-ui,sans-serif;pointer-events:none;white-space:nowrap}@media(prefers-reduced-motion:no-preference){.rl-plus{animation:rlUp .35s ease-out}}@keyframes rlUp{from{transform:translateY(16px);opacity:0}}"+
-"body{padding-bottom:var(--tab-pad,0px)}.rl-ask{position:fixed;left:max(16px,calc(50% - 170px));bottom:calc(env(safe-area-inset-bottom) + 58px + var(--lt-h,0px));z-index:46;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1.5px solid #ffd65c;border-radius:16px;background:#111923;color:#E8F0F5;font:400 16px/1.45 Outfit,system-ui,sans-serif;box-shadow:0 18px 50px #000b}.rl-ask p{margin:0 0 12px}.rl-ask button+button.rl-b.rl-b{margin-left:8px}"+
+".rl-tab{--a:var(--gwa,var(--accent,#00B2CA));position:fixed;right:0;top:calc(50% - 75px);z-index:45;width:calc(46px + env(safe-area-inset-right));height:46px;margin:0;padding:0 env(safe-area-inset-right) 0 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:14px 0 0 14px;border:2px solid #fff;border-right:0;background:var(--th-a,#00B2CA);color:#0b1118;cursor:pointer;box-shadow:0 0 0 2px #0b1118,-3px 0 12px #000a,-6px 0 22px color-mix(in srgb,var(--th-a,#00B2CA) 45%,transparent)}.rl-tab:hover{filter:brightness(1.14) saturate(1.1)}.rl-tab svg{width:27px;height:27px;stroke-width:2.2}.rl-tab b{position:absolute;left:-11px;top:-9px;min-width:22px;height:22px;padding:0 5px;box-sizing:border-box;border-radius:11px;background:#0b1118;color:var(--th-a,#00B2CA);box-shadow:0 0 0 2px var(--th-a,#00B2CA);font:700 13px/22px Outfit,system-ui,sans-serif;text-align:center}.rl-tab b[hidden]{display:none}.rl-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}"+
+"html:has(.an-full) .rl-tab{display:none}@media(max-width:860px){body.playing .rl-plus{display:none}}"+
+".rl-plus{position:fixed;right:calc(60px + env(safe-area-inset-right));top:calc(50% - 68px);z-index:46;padding:7px 14px;border-radius:999px;background:#ffd65c;color:#1d1503;font:700 16px/1.2 Outfit,system-ui,sans-serif;pointer-events:none;white-space:nowrap}@media(prefers-reduced-motion:no-preference){.rl-plus{animation:rlUp .35s ease-out}}@keyframes rlUp{from{transform:translateX(16px);opacity:0}}"+
+"html .rl-ask{position:fixed;left:max(16px,calc(50% - 170px));bottom:calc(env(safe-area-inset-bottom) + 16px + var(--lt-h,0px));z-index:46;width:min(340px,calc(100vw - 32px));box-sizing:border-box;padding:16px;border:1.5px solid #ffd65c;border-radius:16px;background:#111923;color:#E8F0F5;font:400 16px/1.45 Outfit,system-ui,sans-serif;box-shadow:0 18px 50px #000b}.rl-ask p{margin:0 0 12px}.rl-ask button+button.rl-b.rl-b{margin-left:8px}"+
 ".rl-b.rl-b{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:8px 16px;border:1px solid #33485a;border-radius:10px;background:#17232F;color:#E8F0F5;font:600 15px/1.2 Outfit,system-ui,sans-serif;text-decoration:none;cursor:pointer}.rl-b.rl-b:hover{border-color:#ffd65c}.rl-b.rl-b.k{border-color:#ffd65c;background:#ffd65c;color:#1d1503}.rl-b:disabled{opacity:.6}"+
 ".rl-bot{display:block;width:34px;height:34px;flex:none}"+
 ".rl-d{position:fixed;inset:0;width:min(900px,100vw);max-width:100vw;height:min(84vh,780px);max-height:100dvh;margin:auto;padding:0;border:1.5px solid #ffd65c;border-radius:20px;background:#0A0F14;color:#E8F0F5;color-scheme:dark;font:400 16px/1.5 Outfit,system-ui,sans-serif;text-align:left;overflow:hidden;box-shadow:0 30px 80px #000c}.rl-d[open]{display:flex;flex-direction:column}.rl-d::backdrop{background:rgba(3,7,11,.74)}.rl-d *{box-sizing:border-box;letter-spacing:normal;text-transform:none}"+
@@ -266,51 +266,8 @@ window.GWSofaBeat=beat;
 
 var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,mine:mine,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,tools:tools,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
 D.documentElement.classList.add("rl-on");
-/* Room for the tabs at the end of the page (same block in lesson-timer.js and rangliste.js; the first one loaded wins).
-   The clock tab and the trophy tab stand at the bottom centre. At the very end of a page they must not lie on footer links or text.
-   fit() looks only at what reaches into the last few pixels of the page under the tabs. If something does, the page ends up to about 46px
-   lower: an empty block (.gw-tabgap, height --tab-gap) at the end of <body>, or bottom padding (--tab-pad) where <body> is a flex or grid box.
-   Pages that already have enough room under their footer get 0. */
-if(!window.GWTabGap) window.GWTabGap=(function(){
-  var D=document, R=D.documentElement, cur="", t=0, lastS=0, gap=D.createElement("div");
-  gap.className="gw-tabgap"; gap.setAttribute("aria-hidden","true");
-  var st=D.createElement("style"); st.dataset.nt="1"; st.textContent=".gw-tabgap{height:var(--tab-gap,0px);margin:0;padding:0;border:0;pointer-events:none}@media print{.gw-tabgap{display:none}}"; D.head.appendChild(st);
-  function fit(){
-    var B=D.body; if(!B) return;
-    var bs=getComputedStyle(B), block=/^(block|flow-root)$/.test(bs.display);
-    if(block){ var z=B.lastElementChild; while(z&&z!==gap&&(!z.offsetWidth||/^(fixed|absolute)$/.test(getComputedStyle(z).position))) z=z.previousElementSibling; if(z!==gap) B.appendChild(gap); }   /* keep it the last block of the page */
-    else if(gap.parentNode) gap.remove();
-    var tabs=[].filter.call(D.querySelectorAll(".lt-tab,.rl-tab,.gwcB,.zq-tab,.gg-tab"),function(e){ return e.offsetWidth; }), need=0;
-    if(tabs.length){
-      var x0=1e9, x1=0, h=0; tabs.forEach(function(e){ var r=e.getBoundingClientRect(); x0=Math.min(x0,r.left-6); x1=Math.max(x1,r.right+6); h=Math.max(h,r.height+6); });
-      var sy=window.pageYOffset||R.scrollTop||0, H=R.scrollHeight, P=(parseFloat(bs.paddingBottom)||0)+(block?gap.offsetHeight:0), top=H-P-h, low=0, rg=D.createRange();
-      var hit=function(r,clip){ var b=Math.min(r.bottom+sy,clip); if(r.width&&r.right>x0&&r.left<x1&&b>top) low=Math.max(low,b); };
-      (function walk(p,clip){
-        for(var n=p.firstChild;n;n=n.nextSibling){
-          if(n.nodeType===3){ if(/\S/.test(n.nodeValue)){ rg.selectNodeContents(n); var q=rg.getClientRects(); for(var i=0;i<q.length;i++) hit(q[i],clip); } continue; }
-          if(n.nodeType!==1||n===gap||/^(SCRIPT|STYLE|DIALOG|TEMPLATE|NOSCRIPT)$/.test(n.tagName)||n.classList.contains("lt")||n.classList.contains("rl-tab")||n.classList.contains("gwcB")) continue;
-          var r=n.getBoundingClientRect(), s;
-          if(!r.width&&!r.height){ if(getComputedStyle(n).display==="contents") walk(n,clip); continue; }
-          if(r.bottom+sy<=top) continue;
-          s=getComputedStyle(n); if(s.position==="fixed"||s.position==="sticky"||s.visibility==="hidden"||+s.opacity===0) continue;
-          if(n.matches("a,button,input,select,textarea,img,svg,canvas,video,iframe")) hit(r,clip);
-          else walk(n,s.overflowY==="visible"?clip:Math.min(clip,r.bottom+sy));
-        }
-      })(B,H-P);
-      if(low) need=Math.max(0,Math.min(Math.ceil(h),Math.ceil(h-(H-P-low))));
-    }
-    var k=(block?"g":"p")+need;
-    if(k!==cur){ cur=k; R.style.setProperty("--tab-gap",(block?need:0)+"px"); R.style.setProperty("--tab-pad",(block?0:need)+"px"); }
-  }
-  function soon(){ clearTimeout(t); t=setTimeout(fit,90); }
-  function run(){ soon(); [500,1600,4000].forEach(function(ms){ setTimeout(fit,ms); }); }
-  window.addEventListener("load",run); window.addEventListener("hashchange",run); window.addEventListener("resize",soon); window.addEventListener("lt:show",soon);
-  window.addEventListener("scroll",function(){ var n=Date.now(); if(n-lastS<400||R.scrollHeight-(window.pageYOffset||R.scrollTop||0)-window.innerHeight>400) return; lastS=n; soon(); },{passive:true});
-  run();
-  return soon;
-})();
 function init(){
-  tab=D.createElement("button"); tab.type="button"; tab.className="rl-tab"; tab.title="Rangliste"; tab.setAttribute("aria-haspopup","dialog"); tab.innerHTML=CUP+"<b hidden></b>"; tab.onclick=open; D.body.appendChild(tab); badge(); window.GWTabGap();
+  tab=D.createElement("button"); tab.type="button"; tab.className="rl-tab"; tab.title="Rangliste"; tab.setAttribute("aria-haspopup","dialog"); tab.innerHTML=CUP+"<b hidden></b>"; tab.onclick=open; D.body.appendChild(tab); badge();
   if(me()) { if(open_(led())) later(); else load(); }
   window.dispatchEvent(new CustomEvent("gwrang"));
 }

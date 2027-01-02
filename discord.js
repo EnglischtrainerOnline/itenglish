@@ -1,6 +1,6 @@
 /* Discord im ganzen IT English Gateway. Eine Datei für alle Teile (liegt im Hauptordner), geladen nach discord-config.js.
    Macht: Eintrag "Discord" im Popcorn-Menü, Knopf "Mit der Gruppe besprechen" unter der Überschrift jeder Seite, Dialog mit fertiger englischer Nachricht an die Gruppe,
-   für Discord und Second Life (2.1.2027, Kips Wunsch: überall, dauerhaft, immer für die Gruppe). Reiter "Gruppe" unten in der Mitte auf jeder Seite (.gg-tab, rechts neben dem Würfel; mit ihm rückt die Reihe 54px statt 27px nach links).
+   für Discord und Second Life (2.1.2027, Kips Wunsch: überall, dauerhaft, immer für die Gruppe). Reiter "Gruppe" rechts in der Mitte auf jeder Seite (.gg-tab, unter dem Würfel; Plätze: siehe reiter.js).
    Sichtbar nur, wenn in discord-config.js ein Einladungslink steht, oder in der Vorschau (gateway/#discord?vorschau, gilt für dieses Browserfenster).
    Elemente mit der Klasse dc-only erscheinen ebenfalls erst dann. Die Seite #discord selbst: gateway/discordpage.js.
    Neue Gateway-Seite: eine Zeile in CTX (Kanal, Sprachkanal, Nachricht). Fehlt sie, gilt DEF. */
@@ -87,12 +87,11 @@ var css=D.createElement("style"); css.dataset.nt="1"; css.textContent=
 '.dc-ch{display:inline-flex;align-items:center;gap:7px;min-height:40px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--dcl);border-radius:10px;background:var(--dc2);color:var(--dct);font:600 15px/1.3 Outfit,system-ui,sans-serif;text-decoration:none}a.dc-ch:hover{border-color:var(--dca);color:var(--dca)}'+
 '.dc-ci{color:var(--dca);font-weight:700;display:inline-flex}.dc-ci svg{width:18px;height:18px}.dc-no{opacity:.72;cursor:not-allowed}.dc-dlg .dc-s{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--dcl);font-size:14px}.dc-dlg .dc-s a{color:var(--dca);text-decoration:underline}'+
 '.dc-way{margin:0 0 4px}.dc-way [aria-pressed=true]{border-color:var(--dca);color:var(--dca)}'+
-'.gg-tab{--m:var(--th-a,#00B2CA);position:fixed;left:calc(50% + 85px);bottom:var(--lt-h,0px);z-index:45;width:46px;height:calc(40px + env(safe-area-inset-bottom));margin:0;padding:0 0 env(safe-area-inset-bottom);box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:14px 14px 0 0;border:2px solid #fff;border-bottom:0;background:var(--m);color:#0b1118;cursor:pointer;box-shadow:0 0 0 2px #0b1118,0 -3px 12px #000c,0 -8px 26px color-mix(in srgb,var(--m) 60%,transparent);-webkit-tap-highlight-color:transparent}'+
+'.gg-tab{--m:var(--th-a,#00B2CA);position:fixed;right:0;top:calc(50% + 81px);z-index:45;width:calc(46px + env(safe-area-inset-right));height:46px;margin:0;padding:0 env(safe-area-inset-right) 0 0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:14px 0 0 14px;border:2px solid #fff;border-right:0;background:var(--m);color:#0b1118;cursor:pointer;box-shadow:0 0 0 2px #0b1118,-3px 0 12px #000a,-6px 0 22px color-mix(in srgb,var(--m) 45%,transparent);-webkit-tap-highlight-color:transparent}'+
 '.gg-tab:hover,.gg-tab:focus-visible{filter:brightness(1.14) saturate(1.1)}.gg-tab:focus-visible{outline:2px solid #fff;outline-offset:2px}.gg-tab svg{display:block;width:27px;height:27px;stroke-width:2.2}'+
-'.gg-tab b{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:var(--m);color:#0b1118;font:700 14px/1.2 Outfit,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}.gg-tab:hover b,.gg-tab:focus-visible b{opacity:1}'+
-'body:has(.lt-tab):not(:has(.rl-tab)) .gg-tab,body:has(.rl-tab):not(:has(.lt-tab)) .gg-tab{left:calc(50% + 112px)}body:has(.lt-tab):has(.rl-tab) .gg-tab{left:calc(50% + 139px)}body:not(:has(.gwcB)) .gg-tab{margin-left:-54px}'+
-'body:has(.gg-tab):has(.zq-tab) :is(.lt-tab,.rl-tab,.rl-plus,.gwcB,.zq-tab,.gg-tab){translate:-54px 0}html:has(.an-full) .gg-tab{display:none}'+
-'@media(max-width:440px){body:has(.gg-tab) .toTopBtn{bottom:calc(var(--lt-h,0px) + 56px)!important}}@media print{.gg-tab{display:none!important}}'+
+'.gg-tab b{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:6px 12px;border-radius:999px;background:var(--m);color:#0b1118;font:700 14px/1.2 Outfit,system-ui,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}.gg-tab:hover b,.gg-tab:focus-visible b{opacity:1}'+
+'html:has(.an-full) .gg-tab{display:none}'+
+'@media print{.gg-tab{display:none!important}}'+
 '.dc-v :focus-visible,.dc-chip:focus-visible{outline:2px solid var(--dct);outline-offset:2px}'+
 '@media(max-width:560px){.dc-chip{margin-left:0;display:flex;width:max-content}.dc-dlg{padding:18px 16px}}@media print{.dc-chip{display:none!important}}';
 (D.head||R).appendChild(css);
@@ -142,14 +141,13 @@ function chips(){
   if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord|nachricht)$/.test(id)&&!u.parentNode.querySelector(".dc-chip")) u.insertAdjacentElement("afterend",chip()); });
   else if(!/^(start|hoops|maze)$/.test(part)){ var u=D.querySelector(".gw-upd,.upd"); if(u&&!D.querySelector(".dc-chip")) { var k=chip(); if(part==="arcade") k.style.margin="0"; u.insertAdjacentElement("afterend",k); } }
 }
-/* Reiter unten, auf jeder Seite; nicht in einem Frame und nicht mit ?embed= (wie zufallsquiz.js) */
+/* Reiter rechts in der Mitte, auf jeder Seite; nicht in einem Frame und nicht mit ?embed= (wie zufallsquiz.js) */
 var GRP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2"/><path d="M6.2 19.5c.5-3.4 2.7-5.3 5.8-5.3s5.3 1.9 5.8 5.3"/><circle cx="4.9" cy="8.2" r="2"/><circle cx="19.1" cy="8.2" r="2"/><path d="M1.8 15.6c.3-1.9 1.3-3.1 3-3.4M22.2 15.6c-.3-1.9-1.3-3.1-3-3.4"/></svg>';
 function tab(){
   try{ if(window.top!==window.self||/[?&]embed=/.test(location.search)) return; }catch(e){ return; }
   if(!D.body||D.querySelector(".gg-tab")) return;
   var b=D.createElement("button"); b.type="button"; b.className="gg-tab"; b.lang="de"; b.title="Gruppe: auf Discord und in Second Life schreiben und sprechen"; b.setAttribute("aria-label",b.title); b.setAttribute("aria-haspopup","dialog");
   b.innerHTML=GRP+"<b>Gruppe</b>"; b.addEventListener("click",function(){ open(); }); D.body.appendChild(b);
-  if(window.GWTabGap) try{ window.GWTabGap(); }catch(e){}
 }
 function start(){ if(!on) return; menu(); chips(); tab(); }
 window.GWDiscord={chips:chips,sl:SL,on:on,name:sn,chans:chans,widget:wid,preview:prev,invite:inv,guild:gid,daily:!!C.daily,CH:CH,ICON:ICON,MIC:MIC,open:open,copy:copy,link:link,join:join,meet:meet,homeName:home&&C.homeName||"",label:label,esc:esc,end:function(){ try{ sessionStorage.removeItem("dcPrev"); }catch(e){} location.hash="discord"; location.reload(); }};
