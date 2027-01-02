@@ -1,4 +1,4 @@
-/* Wortlisten (2.1.2027): die 100, 250, 500, 1000 häufigsten Wörter für IT, Business und Alltag, nach Wortart, dazu je Lernfeld (LF1 bis LF12b) und sechs Extra-Listen.
+/* Wortlisten (2.1.2027): die 100, 250, 500, 1000 häufigsten Wörter für IT, Business und Alltag, nach Wortart, dazu je Lernfeld (LF1 bis LF12b) und Modul (LF-F, ITSM, BM, ZQ) und sechs Extra-Listen.
    Baut sich in #xWortlisten auf. Daten: wortlisten.json, gebaut von tools/build_wortlisten.py aus tools/wortlisten/*.txt (Wörter dort ändern, nicht im JSON).
    Adresse: #wortlisten?b=lernfeld&lf=LF3&w=alle|nomen|verben|adjektive|abk&n=50|100|250   oder   #wortlisten?b=it|business|allgemein|extra & w=nomen|verben|adjektive|adverbien|alle (bei extra: abk|ff|uv|zb|nv|kern) & n=100|250|500|1000
    Punkte: wlProg1 (Rangliste "wl"), Quiz im Fenster (quizbox.js). Kennung einer Frage: wl|Richtung|Wortart|Wort|Deutsch. Steht ein Wort in zwei Bereichen mit derselben Bedeutung, zählt es einmal.
@@ -9,7 +9,8 @@ var root=document.getElementById("xWortlisten"); if(!root||root.dataset.on) retu
 var KS="wlSet1", D=null, own=function(o,k){ return Object.prototype.hasOwnProperty.call(o,k); };
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function $(i){ return document.getElementById(i); }
-var B=[["it","IT","i"],["business","Business","b"],["allgemein","Allgemein","g"],["lernfeld","Lernfeld","f"],["extra","Extra-Listen","x"]],
+var GR=[["Lernfelder",/^LF\d/],["Basismodule",/^LF-F/],["IT-Systemmanagement",/^ITSM/],["Büromanagement",/^BM/],["Zusatzqualifikationen",/^ZQ/]];
+var B=[["it","IT","i"],["business","Business","b"],["allgemein","Allgemein","g"],["lernfeld","Lernfelder & Module","f"],["extra","Extra-Listen","x"]],
     W=[["nomen","Nomen","N"],["verben","Verben","V"],["adjektive","Adjektive","A"],["adverbien","Adverbien","D"],["alle","Alle Wortarten","X"]],
     LW=[["alle","Alle Wortarten","X"],["nomen","Nomen","N"],["verben","Verben","V"],["adjektive","Adjektive","A"],["abk","Abkürzungen","K"]],
     N=[100,250,500,1000], LN=[50,100,250], ART={N:"Nomen",V:"Verb",A:"Adjektiv",D:"Adverb"},
@@ -22,8 +23,8 @@ var B=[["it","IT","i"],["business","Business","b"],["allgemein","Allgemein","g"]
 var S={b:"it",w:"nomen",n:100,x:"kern",f:"LF1",v:"alle",m:50,d:"ed",c:"",o:0};
 try{ var o0=JSON.parse(localStorage.getItem(KS)||"{}"); if(o0&&typeof o0==="object") Object.keys(S).forEach(function(k){ if(typeof o0[k]===typeof S[k]) S[k]=o0[k]; }); }catch(e){}
 function inl(l,k){ return l.some(function(q){ return q[0]===k; }); }
-function fix(){ if(!inl(B,S.b)) S.b="it"; if(!inl(W,S.w)) S.w="nomen"; if(N.indexOf(S.n)<0) S.n=100; if(XK.indexOf(S.x)<0) S.x="kern"; if(!inl(LW,S.v)) S.v="alle"; if(LN.indexOf(S.m)<0) S.m=50; if(D&&!own(D.f,S.f)) S.f="LF1"; if(S.d!=="de") S.d="ed"; if(S.c!=="de"&&S.c!=="en") S.c=""; }
-function fromHash(){ var h=location.hash.slice(1).split("?"); if(h[0]!=="wortlisten"||!h[1]) return false; var p=new URLSearchParams(h[1]),b=p.get("b"),w=p.get("w"); if(b) S.b=b; if(w){ if(S.b==="extra") S.x=w; else if(S.b==="lernfeld") S.v=w; else S.w=w; } if(p.get("lf")) S.f="LF"+p.get("lf").replace(/^lf/i,"").toLowerCase(); if(p.get("n")){ if(S.b==="lernfeld") S.m=+p.get("n"); else S.n=+p.get("n"); } return true; }
+function fix(){ if(!inl(B,S.b)) S.b="it"; if(!inl(W,S.w)) S.w="nomen"; if(N.indexOf(S.n)<0) S.n=100; if(XK.indexOf(S.x)<0) S.x="kern"; if(!inl(LW,S.v)) S.v="alle"; if(LN.indexOf(S.m)<0) S.m=50; if(D){ var k0=String(S.f).toLowerCase(); S.f=Object.keys(D.f).filter(function(k){ return k.toLowerCase()===k0; })[0]||"LF1"; } if(S.d!=="de") S.d="ed"; if(S.c!=="de"&&S.c!=="en") S.c=""; }
+function fromHash(){ var h=location.hash.slice(1).split("?"); if(h[0]!=="wortlisten"||!h[1]) return false; var p=new URLSearchParams(h[1]),b=p.get("b"),w=p.get("w"); if(b) S.b=b; if(w){ if(S.b==="extra") S.x=w; else if(S.b==="lernfeld") S.v=w; else S.w=w; } if(p.get("lf")) S.f=p.get("lf"); if(p.get("n")){ if(S.b==="lernfeld") S.m=+p.get("n"); else S.n=+p.get("n"); } return true; }
 fromHash(); fix();
 function save(){ try{ localStorage.setItem(KS,JSON.stringify(S)); }catch(e){} }
 var q="", lim=250, st=document.createElement("style"); st.textContent=
@@ -63,6 +64,7 @@ var memo={};
 function abkE(a,e){ e.w=e.say=a[0]; e.s=a[1]; e.d=a[2]; e.p="abk"; }
 /* Liste eines Lernfelds: Wortart oder alle zusammen (X: Verweise wie N12) */
 function lfList(){ var F=D.f[S.f],t=LW.filter(function(w){ return w[0]===S.v; })[0][2]; return t==="X"?F.X.split(" ").map(function(r){ return [r.charAt(0),F[r.charAt(0)][+r.slice(1)]]; }):F[t].map(function(l){ return [t,l]; }); }
+function was(){ return /^LF\d/.test(S.f)?"Lernfeld":"Modul"; }
 function lf(){ return S.b==="lernfeld"; }
 function sizes(){ var m=max(),l=(lf()?LN:N).filter(function(n){ return n<m; }); return l.concat(m); }
 function size(){ return Math.min(lf()?S.m:S.n,max()); }
@@ -94,15 +96,17 @@ function uvWrong(w){ var a=w.split(" – "),b=a[0],p=a[1],r=a[2],ed=/e$/.test(b)
 function ask(t,w,s){ return '<span lang="de">'+t+'</span><br><b lang="en">'+esc(w)+"</b>"+(s?' <small>('+esc(s)+")</small>":""); }
 /* Abkürzungen in einer Lernfeld-Liste: falsche Antworten aus der ganzen Abkürzungsliste */
 var AP=null; function abkPool(){ return AP||(AP=D.x.abk.map(function(l){ var e={}; abkE(l.split("|"),e); return e; })); }
+/* gemischte Lernfeld-Liste: falsche Antworten aus der ganzen Liste derselben Wortart */
+var PP={}; function posPool(p){ var k=S.f+p; return PP[k]||(PP[k]=D.f[S.f][p].map(function(l){ var a=l.split("|"); return {w:a[0],d:a[1],p:p}; })); }
 function questions(){ var l=part(), all=lf()||l.length<12?full():l, out=[];
-  l.forEach(function(e,i){ var o,r,qq,de=true,dir=S.d,x=S.b==="extra"?S.x:e.p==="abk"?"abk":"",pool=all,at=i; if(x==="abk"&&lf()){ pool=abkPool(); at=pool.map(function(c){ return c.w; }).indexOf(e.w); }
+  l.forEach(function(e,i){ var o,r,qq,de=true,dir=S.d,x=S.b==="extra"?S.x:e.p==="abk"?"abk":"",pool=all,at=i; if(x==="abk"&&lf()){ pool=abkPool(); at=pool.map(function(c){ return c.w; }).indexOf(e.w); } else if(lf()){ pool=posPool(e.p); at=pool.map(function(c){ return c.w; }).indexOf(e.w); }
     if(x==="uv"){ dir="ed"; r=e.w; o=uvWrong(e.w); qq='<span lang="de">Welche Formen sind richtig? ('+esc(e.d)+')</span><br><b lang="en">to '+esc(e.w.split(" – ")[0])+"</b>"; }
     else if(x==="abk"){ r=S.d==="de"?e.w:e.s; o=wrong(pool,at,function(c){ return S.d==="de"?c.w:c.s; },3); qq=S.d==="de"?'<span lang="de">Welche Abkürzung passt?</span><br><b lang="de">'+esc(e.d)+"</b>":ask("Wofür steht die Abkürzung?",e.w); }
     else if(x==="ff"){ dir="ed"; var no=String(e.ds).replace(/^nicht: /,"").replace(/ = .*$/,""); r=e.d; o=[no].concat(wrong(all,i,function(c){ return c.d; },2)); qq=ask("Was bedeutet das wirklich?",e.w); }
     else if(x==="zb"){ dir="ed"; r=e.a; o=[e.b].concat(wrong(all,i,function(c){ return c.a; },2)); qq=ask("Was bedeutet das in der IT?",e.w,e.s); }
     else if(x==="nv"){ dir="ed"; var f=function(c){ return c.d+" · "+c.ds; }; r=f(e); o=wrong(all,i,f,3); qq=ask("Was bedeutet das als Nomen und als Verb?",e.w); }
-    else if(S.d==="de"){ r=e.w; o=wrong(all,i,function(c){ return c.w; },3); qq='<span lang="de">Wie heißt das auf Englisch?'+(ART[e.p]?" ("+ART[e.p]+")":"")+'</span><br><b lang="de">'+esc(e.d)+"</b>"; }
-    else { r=e.d; o=wrong(all,i,function(c){ return c.d; },3); qq=ask("Was bedeutet das auf Deutsch?",e.w,ART[e.p]); }
+    else if(S.d==="de"){ r=e.w; o=wrong(pool,at,function(c){ return c.w; },3); qq='<span lang="de">Wie heißt das auf Englisch?'+(ART[e.p]?" ("+ART[e.p]+")":"")+'</span><br><b lang="de">'+esc(e.d)+"</b>"; }
+    else { r=e.d; o=wrong(pool,at,function(c){ return c.d; },3); qq=ask("Was bedeutet das auf Deutsch?",e.w,ART[e.p]); }
     if(!r||o.length<3) return; out.push({h:1,k:"wl|"+dir+e.k,q:qq,o:[r].concat(o).map(esc),a:0,de:de,e:esc(e.w+(x==="abk"?" = "+e.s:"")+" = "+e.d+(e.ds?" · "+e.ds:""))}); });
   return out; }
 var QL=null; function ql(){ var k=[S.b,S.b==="extra"?S.x:lf()?S.f+S.v+S.m:S.w,S.n,S.d].join(); if(!QL||QL.k!==k) QL={k:k,l:questions()}; return QL.l; }
@@ -110,24 +114,24 @@ function done(e){ var d=window.GWDone; return !!d&&(d.has(d.id("wl|ed"+e.k,""))|
 
 /* ---------- Anzeige ---------- */
 function build(){
-  root.innerHTML='<div class="wl-pick"><div class="wl-r" role="group" aria-label="Bereich" id="wlB"></div><div class="wl-r" id="wlF"><b>Lernfeld</b><select id="wlFs" aria-label="Lernfeld wählen"></select></div><div class="wl-r" role="group" aria-label="Wortart" id="wlW"></div><div class="wl-r" role="group" aria-label="Umfang" id="wlN"></div></div>'+
+  root.innerHTML='<div class="wl-pick"><div class="wl-r" role="group" aria-label="Bereich" id="wlB"></div><div class="wl-r" id="wlF"><b>Auswahl</b><select id="wlFs" aria-label="Lernfeld oder Modul wählen"></select></div><div class="wl-r" role="group" aria-label="Wortart" id="wlW"></div><div class="wl-r" role="group" aria-label="Umfang" id="wlN"></div></div>'+
     '<div class="wl-hd"><h2 id="wlT" tabindex="-1"></h2><p id="wlC"></p><div class="wl-bar" id="wlP" role="img"><i></i></div></div>'+
     '<div class="wl-quiz"><div id="wlQ"></div><div class="wl-r" role="group" aria-label="Richtung im Quiz" id="wlD"></div></div>'+
     '<div class="wl-tools"><input type="search" id="wlS" placeholder="Wort suchen, Englisch oder Deutsch" aria-label="In dieser Liste suchen" autocomplete="off" spellcheck="false"><button type="button" class="wl-b" data-c="de">Deutsch verdecken</button><button type="button" class="wl-b" data-c="en">Englisch verdecken</button><button type="button" class="wl-b" data-open="1">Nur offene</button></div>'+
     '<div class="wl-tools" style="margin:0 0 4px"><b style="font-weight:600">Liste speichern:</b><button type="button" class="wl-b" data-sv="docx">Word</button><button type="button" class="wl-b" data-sv="pdf">PDF</button><button type="button" class="wl-b" data-sv="csv">Excel (CSV)</button><button type="button" class="wl-b" data-sv="copy">Für Quizlet kopieren</button><button type="button" class="wl-b" data-sv="link">Link kopieren</button></div><p class="wl-msg" id="wlMsg" role="status"></p>'+
     '<ol class="wl-list" id="wlL"></ol><button type="button" class="wl-b wl-more" id="wlM"></button>'+
     '<div class="wl-dice"><button type="button" class="wl-b" data-dice="1">'+I.dice+'Zufallswort</button><p id="wlZ" aria-live="polite"></p></div>'+
-    '<details class="wl-info"><summary>Woher kommen diese Listen?</summary><p><b>IT und Business:</b> gezählt in den englischen Texten dieses Gateways (rund '+num(D.n.it)+" Wörter zu IT-Themen und "+num(D.n.bu)+' Wörter zu Büro und Wirtschaft). Aufgenommen sind Wörter, die dort im Vergleich zum allgemeinen Englisch oft genug vorkommen. Andere Textsammlungen würden eine etwas andere Reihenfolge ergeben.</p><p><b>Lernfeld:</b> gezählt in den Fragen und Erklärungen zu diesem Lernfeld. Weit oben stehen Wörter, die dort oft vorkommen und deutlich häufiger sind als in den anderen Lernfeldern. Wörter wie data oder system, die überall vorkommen, findest du unter IT.</p><p><b>Allgemein:</b> Häufigkeiten aus der freien Sammlung wordfreq (Robyn Speer, CC BY-SA 4.0), nach Wortarten aufgeteilt mit dem Brown-Korpus. Unpassende Wörter sind ausgelassen.</p><p>Die Übersetzung nennt die üblichste Bedeutung im gewählten Bereich: table ist in der IT eine Tabelle, im Alltag ein Tisch. Manche Beispielsätze stammen von Tatoeba.org (CC BY 2.0 FR).</p></details>';
+    '<details class="wl-info"><summary>Woher kommen diese Listen?</summary><p><b>IT und Business:</b> gezählt in den englischen Texten dieses Gateways (rund '+num(D.n.it)+" Wörter zu IT-Themen und "+num(D.n.bu)+' Wörter zu Büro und Wirtschaft). Aufgenommen sind Wörter, die dort im Vergleich zum allgemeinen Englisch oft genug vorkommen. Andere Textsammlungen würden eine etwas andere Reihenfolge ergeben.</p><p><b>Lernfelder und Module:</b> gezählt in den Fragen und Erklärungen zu diesem Lernfeld oder Modul. Die Texte zu den Modulen sind kürzer, deshalb auch die Listen. Weit oben stehen Wörter, die dort oft vorkommen und deutlich häufiger sind als in den anderen. Wörter wie data oder system, die überall vorkommen, findest du unter IT.</p><p><b>Allgemein:</b> Häufigkeiten aus der freien Sammlung wordfreq (Robyn Speer, CC BY-SA 4.0), nach Wortarten aufgeteilt mit dem Brown-Korpus. Unpassende Wörter sind ausgelassen.</p><p>Die Übersetzung nennt die üblichste Bedeutung im gewählten Bereich: table ist in der IT eine Tabelle, im Alltag ein Tisch. Manche Beispielsätze stammen von Tatoeba.org (CC BY 2.0 FR).</p></details>';
   draw(); rnd(); }
 function num(n){ return (Math.round(n/10000)*10000).toLocaleString("de-DE"); }
 function draw(){ var ex=S.b==="extra"; fix(); lim=250;
   $("wlB").innerHTML="<b>Bereich</b>"+B.map(function(b){ return btn("b",b[0],b[1],S.b===b[0]); }).join("");
   $("wlW").innerHTML="<b>"+(ex?"Liste":"Wortart")+"</b>"+(ex?XK.map(function(k){ return btn("x",k,X[k][0],S.x===k); }):lf()?LW.map(function(w){ return btn("v",w[0],w[1],S.v===w[0]); }):W.map(function(w){ return btn("w",w[0],w[1],S.w===w[0]); })).join("");
-  $("wlF").hidden=!lf(); if(lf()) $("wlFs").innerHTML=Object.keys(D.f).map(function(k){ return '<option value="'+k+'"'+(k===S.f?" selected":"")+">"+k+" · "+esc(D.f[k].n)+"</option>"; }).join("");
+  $("wlF").hidden=!lf(); if(lf()) $("wlFs").innerHTML=GR.map(function(g){ return '<optgroup label="'+g[0]+'">'+Object.keys(D.f).filter(function(k){ return g[1].test(k); }).map(function(k){ return '<option value="'+k+'"'+(k===S.f?" selected":"")+">"+k+" · "+esc(D.f[k].n)+"</option>"; }).join("")+"</optgroup>"; }).join("");
   $("wlN").hidden=ex; if(!ex){ var z=size(); $("wlN").innerHTML="<b>Umfang</b>"+sizes().map(function(n){ return btn("n",n,n.toLocaleString("de-DE"),z===n); }).join(""); }
   $("wlD").hidden=ex&&S.x!=="kern"&&S.x!=="abk"; $("wlD").innerHTML=btn("d","ed","Englisch → Deutsch",S.d==="ed")+btn("d","de","Deutsch → Englisch",S.d==="de");
   $("wlT").textContent=name(); var c=ex||lf()?null:D.c[ix()+wa()[2]], v=c&&c[N.indexOf(size())];
-  $("wlC").textContent=ex?X[S.x][1]:lf()?D.f[S.f].n+". Oben stehen die Wörter, die in diesem Lernfeld besonders oft vorkommen und typisch dafür sind.":v?"Mit diesen "+size().toLocaleString("de-DE")+" Wörtern kennst du etwa "+v+" % aller "+(S.w==="alle"?"Nomen, Verben, Adjektive und Adverbien":wa()[1])+" in den "+(S.b==="it"?"IT":"Business")+"-Texten des Gateways.":"Das häufigste Wort steht oben.";
+  $("wlC").textContent=ex?X[S.x][1]:lf()?D.f[S.f].n+". Oben stehen die Wörter, die in diesem "+was()+" besonders oft vorkommen und typisch dafür sind.":v?"Mit diesen "+size().toLocaleString("de-DE")+" Wörtern kennst du etwa "+v+" % aller "+(S.w==="alle"?"Nomen, Verben, Adjektive und Adverbien":wa()[1])+" in den "+(S.b==="it"?"IT":"Business")+"-Texten des Gateways.":"Das häufigste Wort steht oben.";
   if(lf()) $("wlC").insertAdjacentHTML("beforeend",' <a href="#'+S.f.toLowerCase()+'">Themen in '+S.f+" ansehen →</a>");
   bar=window.GWBox?window.GWBox.bar($("wlQ"),"Quiz mit Punkten starten",function(){ return {title:name(),kick:"Wortlisten",list:ql(),id:"wl-"+(ex?S.x:lf()?S.f+"-"+S.v+"-"+size():S.b+"-"+S.w+"-"+size()),pk:"wlProg1",done:prog}; },"Wörter"):null;
   list(); save(); }
@@ -148,7 +152,7 @@ function stem(d){ d=fold(d).replace(/^(sich|etw\.|zu) /,"").split(" ")[0]; var x
 var XB={};
 function example(e){ var w=e.w.toLowerCase(),b=bucket(w.split(" ")[0]); if(!XB[b]) XB[b]=fetch("ex/"+b+".json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(x){ delete XB[b]; throw x; });
   return XB[b].then(function(o){ var l=own(o,w)?o[w]:[],s=e.d.replace(/\([^)]*\)/g,"").split(/[,;]/).map(function(x){ return stem(x.trim()); }).filter(Boolean); return l.filter(function(x){ var t=" "+fold(x[1]); return s.some(function(y){ return t.indexOf((y.length<5?" ":"")+y)>=0; }); })[0]||null; }); }
-function duck(e){ return "https://duck.ai/?q="+encodeURIComponent("Erkläre das englische Wort \""+e.w+"\""+(ART[e.p]?" ("+ART[e.p]+")":"")+" in der Bedeutung \""+e.d+"\""+(lf()?" im Lernfeld „"+D.f[S.f].n+"“ der IT-Ausbildung":S.b==="it"?" im IT-Kontext":S.b==="business"?" im Business-Kontext":"")+" kurz auf dem Sprachniveau A2–B1, zuerst auf Englisch, dann auf Deutsch. Nenne drei typische Kollokationen und zwei Beispielsätze mit Übersetzung."); }
+function duck(e){ return "https://duck.ai/?q="+encodeURIComponent("Erkläre das englische Wort \""+e.w+"\""+(ART[e.p]?" ("+ART[e.p]+")":"")+" in der Bedeutung \""+e.d+"\""+(lf()?" im "+was()+" „"+D.f[S.f].n+"“ der IT-Ausbildung":S.b==="it"?" im IT-Kontext":S.b==="business"?" im Business-Kontext":"")+" kurz auf dem Sprachniveau A2–B1, zuerst auf Englisch, dann auf Deutsch. Nenne drei typische Kollokationen und zwei Beispielsätze mit Übersetzung."); }
 
 /* ---------- Speichern ---------- */
 function msg(t){ $("wlMsg").textContent=t; }

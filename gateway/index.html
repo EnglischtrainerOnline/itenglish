@@ -2265,7 +2265,7 @@ button.ed-go{background:transparent;cursor:pointer}
 <header><div class="wrap">
   <div class="top"><div>
     <h1><span>Wortlisten</span></h1>
-    <p class="sub">Die 100, 250, 500 oder 1.000 häufigsten englischen Wörter für IT, Business und Alltag, geordnet nach Nomen, Verben, Adjektiven und Adverbien, und die wichtigsten Wörter zu jedem Lernfeld. Mit Übersetzung, Aussprache, Beispielsatz und Quiz. Dazu Extra-Listen: Abkürzungen, falsche Freunde, unregelmäßige Verben und mehr.</p>
+    <p class="sub">Die 100, 250, 500 oder 1.000 häufigsten englischen Wörter für IT, Business und Alltag, geordnet nach Nomen, Verben, Adjektiven und Adverbien, und die wichtigsten Wörter zu jedem Lernfeld und Modul. Mit Übersetzung, Aussprache, Beispielsatz und Quiz. Dazu Extra-Listen: Abkürzungen, falsche Freunde, unregelmäßige Verben und mehr.</p>
     <p class="upd">Zuletzt aktualisiert: <b><time datetime="2027-01-02">2. Januar 2027</time></b></p>
   </div>
   </div>
@@ -3011,8 +3011,8 @@ function courseBlock(lf){
   if(!u && !fb) return '';
   return `<div class="pres"><span class="lbl">${u?'Kurs':'Folien'}</span>${u?`<a class="btn key" href="${esc(u)}" target="_top" title="Interaktiver Kurs mit Übungen und KI-Hilfe">Kurs öffnen</a>`:''}${fb}${u?`<span style="color:var(--muted);font-size:14px">10 Lektionen mit Wortschatz, Dialogen, Übungen und KI-Fragen</span>`:''}</div>`;
 }
-/* Wortliste zu LF1 bis LF12b (Seite Wortlisten, 2.1.2027) */
-function wordBlock(lf){ return /^LF\d+[ab]?$/.test(lf)?`<div class="pres"><span class="lbl">Wortliste</span><a class="btn key" href="#wortlisten?b=lernfeld&amp;lf=${lf}&amp;w=alle&amp;n=50" title="Die wichtigsten Wörter in ${lf} mit Übersetzung, Aussprache und Quiz">Wichtige Wörter in ${lf}</a><span style="color:var(--muted);font-size:14px">50 bis 250 Wörter mit Übersetzung und Punkte-Quiz</span></div>`:''; }
+/* Wortliste zu jedem Lernfeld und Modul (Seite Wortlisten, 2.1.2027) */
+function wordBlock(lf){ return `<div class="pres"><span class="lbl">Wortliste</span><a class="btn key" href="#wortlisten?b=lernfeld&amp;lf=${SRC(lf)}&amp;w=alle&amp;n=50" title="Die wichtigsten Wörter in ${SRC(lf)} mit Übersetzung, Aussprache und Quiz">Wichtige Wörter in ${SRC(lf)}</a><span style="color:var(--muted);font-size:14px">${/^LF\d/.test(SRC(lf))?"50 bis 250":"50 bis 100"} Wörter mit Übersetzung und Punkte-Quiz</span></div>`; }
 /* Themenpool as a cyber library (cyberlib.js): one bookcase per group, one book per Lernfeld */
 const SHELF = {BASIS:"Basismodule", ALL:"Lernfelder", FIAE:"3. Jahr: Anwendungsentwicklung", FISI:"3. Jahr: Systemintegration", ITSM:"IT-Systemmanagement", BUERO:"Büromanagement", ZQ:"Zusatzqualifikationen"};
 function tile(lf){

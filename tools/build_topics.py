@@ -151,7 +151,7 @@ def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
 def crumbs_ld(l): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u if u.startswith("http") else SITE+u} for i,(n,u) in enumerate(l)]}
 def lfname(lf): return DE.get(lf) or META[lf]
 PAGES = collections.OrderedDict()
-WL = load("gateway/wortlisten.json")["f"]   # Wortlisten je Lernfeld (LF1 bis LF12b): tools/build_wortlisten.py zuerst
+WL = load("gateway/wortlisten.json")["f"]   # Wortlisten je Lernfeld und Modul: tools/build_wortlisten.py zuerst
 wl = lambda lf: f"gateway/#wortlisten?b=lernfeld&amp;lf={lf}&amp;w=alle&amp;n=50"
 
 def topic(t, prev, nxt):

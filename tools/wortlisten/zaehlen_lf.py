@@ -4,6 +4,7 @@ Nur nötig, wenn neue Wörter in nomen/verben/adjektive/adverbien.txt dazukommen
 import json,re,collections,pathlib,sys,spacy
 H=pathlib.Path(__file__).resolve().parent; G=H.parents[1]/"gateway"
 LF=["LF1","LF2","LF3","LF4","LF5","LF6","LF7","LF8","LF9","LF10a","LF11a","LF12a","LF10b","LF11b","LF12b"]
+LF+=sorted((f.name[2:-5] for f in G.glob("q-*.json") if f.name[2:-5] not in LF),key=lambda x:[int(y) if y.isdigit() else y for y in re.split(r"(\d+)",x)])   # Module: LF-F, ITSM, BM, ZQ (Spalten ab der 16.)
 DE=re.compile(r"[äöüßÄÖÜ]|\b(der|die|das|und|ist|eine|einen|ein|nicht|wird|mit|für|von|werden|im|zum|zur|sich|auf|bei|du|es|dem|den|wenn|nur|alle|oder|sind|als|nach|wie)\b")
 REN={("datum","N"):"data",("good","N"):"goods",("saving","N"):"savings",("earning","N"):"earnings",("receivable","N"):"receivables",("logistic","N"):"logistics",("statistic","N"):"statistics"}
 VAR={"instal":"install","fulfil":"fulfill","phishe":"phish","refactore":"refactor","overclocke":"overclock","fibre":"fiber","colour":"color","centre":"center"}
@@ -23,7 +24,9 @@ def norm(w,p):
 def texts(k):
     for t in json.load(open(G/f"q-{k}.json",encoding="utf-8"))["topics"]:
         for q in t["q"]: yield q["q"]; yield from q["o"]; yield q.get("e") or ""
-    for v in json.load(open(G/f"lexplus-{k}.json",encoding="utf-8"))["d"].values(): yield v[0]
+    f=G/f"lexplus-{k}.json"
+    if f.exists():
+        for v in json.load(open(f,encoding="utf-8"))["d"].values(): yield v[0]
 nlp=spacy.load("en_core_web_sm",disable=["parser","ner"]); C={}; tot={}; O=collections.Counter(); OL=collections.defaultdict(collections.Counter)
 for i,k in enumerate(LF):
     n=0
@@ -41,7 +44,7 @@ for i,k in enumerate(LF):
 if "--offen" in sys.argv:
     for (p,w),c in O.most_common(): 
         m=OL[p,w].most_common(1)[0]
-        if m[1]>=12 and len(w)>2: print(p,w,c,m[0],m[1])
+        if m[1]>=(12 if m[0] in LF[:15] else 4) and len(w)>2: print(p,w,c,m[0],m[1])
 with open(H/"haeufigkeit-lf.tsv","w",encoding="utf-8") as o:
     o.write("#\t"+json.dumps({"lf":LF,"n":tot})+"\n")
     for (p,w),v in sorted(C.items()): o.write(f"{p}\t{w}\t"+"\t".join(map(str,v))+"\n")

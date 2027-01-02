@@ -65,20 +65,24 @@ for k, v in {**out, **x}.items():
 LZ = {"N":250,"V":100,"A":50,"K":60}; LX = 250
 LO = {"N":OHNE["N"]|{"word","translation","participle","infinitive","noun","adjective","grammar","bell","lane","apple","spring"},"V":{"mean","translate","lie","found","account","amount"},"A":{"correct","wrong","apt","well","such","german","english","foreign","same","most","enough"},"K":{"ID","HR","CEO"}}
 AB = {a[0]: a for a in (l.split("|") for l in x["abk"])}
-Z = open(D/"haeufigkeit-lf.tsv", encoding="utf-8").read().splitlines(); HL = json.loads(Z[0].split("\t", 1)[1]); nl = [HL["n"][k] for k in HL["lf"]]; lfd = {}
+Z = open(D/"haeufigkeit-lf.tsv", encoding="utf-8").read().splitlines(); HL = json.loads(Z[0].split("\t", 1)[1]); nl = [HL["n"][k] for k in HL["lf"]]; lfd = {}; NLF = 15
+# Spalten ab der 16.: Module (LF-F, ITSM, BM, ZQ). Ihre Texte sind kürzer, deshalb kürzere Listen; Vergleich mit allen Lernfeldern und Modulen zusammen.
+MZ = {"N":100,"V":50,"A":25,"K":40}; MB = lambda k: k[:2] == "BM" or k in ("LF1","LF-F1","LF-F2","LF-F3","ITSM8","ITSM10","ITSM11","ITSM12","ITSM13","ZQ-SAP")
+FEHL = {("N","window"):("LF2","LF10b","ZQ-WIN11","ZQ-SRV","ZQ-WINSRV"), ("V","get"):("ZQ-WINSRV",), ("K","IT"):("ZQ-SQL",)}   # dort nur Produktname, Befehl oder Beispieldaten
 ZC = {(a[0], a[1]): [int(v) for v in a[2:]] for a in (l.split("\t") for l in Z[1:])}
-NAME = {l["id"]: l["name"] for l in json.load(open(R.parent/"gateway/lexicon.json", encoding="utf-8"))["lfs"]}
+NAME = {**json.JSONDecoder().raw_decode((I := open(R.parent/"gateway/index.html", encoding="utf-8").read())[I.index('const META = {"titles": ')+len('const META = {"titles": '):])[0], **{l["id"]: l["name"] for l in json.load(open(R.parent/"gateway/lexicon.json", encoding="utf-8"))["lfs"]}}
 for i, k in enumerate(HL["lf"]):
+    mod = i >= NLF; cols = slice(None) if mod else slice(NLF); ziel, xz = (MZ, 100) if mod else (LZ, LX)
     W = {q: [] for q in LZ}
     for (q, w), v in ZC.items():
-        if q not in W or w in LO[q] or (w == "window" and k in ("LF2","LF10b")) or v[i] < (4 if q == "K" else 6) or (q == "K" and w not in AB) or (q != "K" and (q, w) not in T): continue
-        t = (v[i]/nl[i])/(sum(v)/sum(nl))
-        if t >= 1.2: W[q].append((-v[i]*t, w))
+        if q not in W or w in LO[q] or k in FEHL.get((q, w), ()) or v[i] < ((2 if q == "K" else 3) if mod else 4 if q == "K" else 6) or (q == "K" and w not in AB) or (q != "K" and (q, w) not in T): continue
+        t = (v[i]/nl[i])/(sum(v[cols])/sum(nl[cols]))
+        if t >= 1.2: W[q].append((-v[i]*(min(t, 8) if mod else t), w))
     o = {"n": NAME[k]}; alle = []
     for q in W:
-        W[q] = sorted(W[q])[:LZ[q]]; alle += [(c, q+str(j)) for j, (c, _) in enumerate(W[q])]
-        o[q] = ["|".join(AB[w]) if q == "K" else T[q, w][0]+"|"+T[q, w][1]["b" if k == "LF1" else "i"] for _, w in W[q]]
-    o["X"] = " ".join(r for _, r in sorted(alle)[:LX]); lfd[k] = o
+        W[q] = sorted(W[q])[:ziel[q]]; alle += [(c, q+str(j)) for j, (c, _) in enumerate(W[q])]
+        o[q] = ["|".join(AB[w]) if q == "K" else T[q, w][0]+"|"+T[q, w][1]["b" if MB(k) else "i"] for _, w in W[q]]
+    o["X"] = " ".join(r for _, r in sorted(alle)[:xz]); lfd[k] = o
     print(k, {q: len(o[q]) for q in LZ}, [o[r[0]][int(r[1:])].split("|")[0] for r in o["X"].split()[:45]])
 js = json.dumps({"v":1, "n":{"it":H["it"],"bu":H["bu"]}, "l":out, "c":cov, "x":x, "f":lfd}, ensure_ascii=False, separators=(",", ":"))
 if "--check" in sys.argv:
