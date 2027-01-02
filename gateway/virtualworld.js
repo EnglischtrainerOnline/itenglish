@@ -110,7 +110,7 @@ function start(){
   root.innerHTML='<div class="vw-main"><div class="vw-map">'+map()+'</div><div class="vw-pan" id="vwPan" aria-live="polite"></div></div>'+
   '<h2 class="t">Alle Ziele</h2><input class="vw-find" id="vwFind" type="search" autocomplete="off" placeholder="Ziel suchen, z. B. Sandbox" aria-label="Ziel suchen"><div class="vw-list" id="vwList">'+list("")+'</div>'+
   '<h2 class="t">Dein erster Besuch</h2><ol class="vw-steps"><li><h3>1. Konto anlegen</h3><p>Das Basiskonto bei Second Life ist kostenlos.</p><a href="https://join.secondlife.com/" target="_blank" rel="noopener">Konto erstellen</a></li><li><h3>2. Viewer installieren</h3><p>Der Viewer ist das Programm für die virtuelle Welt und läuft am besten am PC oder Mac. Zur Wahl stehen der offizielle Second Life Viewer und Firestorm.</p><a href="https://secondlife.com/downloads" target="_blank" rel="noopener">Zu den Downloads</a></li><li><h3>3. Teleportieren</h3><p>Wähle oben ein Ziel und klicke auf „Teleport“. Bist du noch nicht eingeloggt, meldest du dich zuerst im Viewer an.</p></li></ol>'+
-  '<p class="vw-note"><b>Ab 18 Jahren.</b> Virtlantis ist eine Community für Erwachsene. Second Life ist ein externes Angebot von Linden Lab mit eigenen Nutzungsbedingungen. Der Besuch ist freiwillig.</p>';
+  '<p class="vw-note"><b>Ab 18 Jahren.</b> Virtlantis ist eine Community für Erwachsene. Sie gehört nicht zu Linden Lab: Die Firma betreibt nur Second Life, mit eigenen Nutzungsbedingungen. Der Besuch ist freiwillig.</p>';
   var info=Z.filter(function(d){ return d.n==="Info Point"; })[0]; select((info||Z[0]).i);
 }
 root.addEventListener("click",function(e){

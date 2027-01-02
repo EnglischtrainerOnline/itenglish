@@ -188,8 +188,10 @@ NAME = re.compile(r"(?i:second(?:\s|[_-]|&nbsp;|%20)*life)(?!://)|\bSLurls?\b|\b
 for f in subprocess.run(["git", "ls-files", "-z"], capture_output=True, text=True, cwd=str(ROOT)).stdout.split("\0"):
     if not f.endswith((".html", ".js", ".json", ".txt", ".md", ".xml")) or f in ("gateway/sl-ziele.txt", "gateway/virtualworld.js") or not (ROOT/f).exists(): continue
     for n, z in enumerate(rd(f).split("\n"), 1):
-        if f == "gateway/index.html": z = z.replace('<p class="sub">Prim Man bringt dich nach Second Life.', "")
+        if f == "gateway/index.html": z = z.replace('in der virtuellen Welt Second Life, und Prim Man', "")
         m = NAME.search(z)
+        y = re.search(r"Virtlantis[^.]{0,120}(?<!late )(?<!Ende )(?<!since )\b2006\b|Virtlantis(?! Lab)[^.\"]{0,60}Linden", z)
+        if y and f != "tools/check_site.py" and "betreibt" not in y[0]: bad("Virtlantis", f"{f}:{n}: the community dates from late 2006 and is not the platform: …{y[0]}…")
         if m: bad("Platform name", f"{f}:{n}: write „Virtlantis“: …{z[max(0, m.start()-30):m.end()+30]}…")
 
 # 8 Browser
