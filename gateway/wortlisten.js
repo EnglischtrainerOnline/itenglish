@@ -1,6 +1,6 @@
-/* Wortlisten (2.1.2027): die 100, 250, 500, 1000 häufigsten Wörter für IT, Business und Alltag, nach Wortart, dazu sechs Extra-Listen.
+/* Wortlisten (2.1.2027): die 100, 250, 500, 1000 häufigsten Wörter für IT, Business und Alltag, nach Wortart, dazu je Lernfeld (LF1 bis LF12b) und sechs Extra-Listen.
    Baut sich in #xWortlisten auf. Daten: wortlisten.json, gebaut von tools/build_wortlisten.py aus tools/wortlisten/*.txt (Wörter dort ändern, nicht im JSON).
-   Adresse: #wortlisten?b=it|business|allgemein|extra & w=nomen|verben|adjektive|adverbien|alle (bei extra: abk|ff|uv|zb|nv|kern) & n=100|250|500|1000
+   Adresse: #wortlisten?b=lernfeld&lf=LF3&w=alle|nomen|verben|adjektive|abk&n=50|100|250   oder   #wortlisten?b=it|business|allgemein|extra & w=nomen|verben|adjektive|adverbien|alle (bei extra: abk|ff|uv|zb|nv|kern) & n=100|250|500|1000
    Punkte: wlProg1 (Rangliste "wl"), Quiz im Fenster (quizbox.js). Kennung einer Frage: wl|Richtung|Wortart|Wort|Deutsch. Steht ein Wort in zwei Bereichen mit derselben Bedeutung, zählt es einmal.
    Einstellungen: wlSet1. Beispielsätze: ex/xx.json wie im Lesetrainer. Alle Klassen beginnen mit "wl-". */
 (function(){
@@ -9,27 +9,29 @@ var root=document.getElementById("xWortlisten"); if(!root||root.dataset.on) retu
 var KS="wlSet1", D=null, own=function(o,k){ return Object.prototype.hasOwnProperty.call(o,k); };
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function $(i){ return document.getElementById(i); }
-var B=[["it","IT","i"],["business","Business","b"],["allgemein","Allgemein","g"],["extra","Extra-Listen","x"]],
+var B=[["it","IT","i"],["business","Business","b"],["allgemein","Allgemein","g"],["lernfeld","Lernfeld","f"],["extra","Extra-Listen","x"]],
     W=[["nomen","Nomen","N"],["verben","Verben","V"],["adjektive","Adjektive","A"],["adverbien","Adverbien","D"],["alle","Alle Wortarten","X"]],
-    N=[100,250,500,1000], ART={N:"Nomen",V:"Verb",A:"Adjektiv",D:"Adverb"},
+    LW=[["alle","Alle Wortarten","X"],["nomen","Nomen","N"],["verben","Verben","V"],["adjektive","Adjektive","A"],["abk","Abkürzungen","K"]],
+    N=[100,250,500,1000], LN=[50,100,250], ART={N:"Nomen",V:"Verb",A:"Adjektiv",D:"Adverb"},
     X={abk:["Abkürzungen","IT- und Büro-Abkürzungen mit englischer Langform und deutscher Erklärung."],
        ff:["Falsche Freunde","Englische Wörter, die wie ein deutsches Wort aussehen, aber etwas anderes bedeuten."],
        kern:["Kernwortschatz","Diese Wörter stehen in allen drei Bereichen: IT, Business und Allgemein. Wer hier anfängt, hat überall etwas davon."],
        nv:["Nomen und Verb","Ein Wort, zwei Wortarten: the update und to update. Sortiert nach Häufigkeit in IT-Texten."],
        uv:["Unregelmäßige Verben","Infinitive, Past Simple und Past Participle in der amerikanischen Form."],
        zb:["Zwei Bedeutungen","Im Alltag bedeutet das Wort etwas anderes als in der IT."]}, XK=["abk","ff","kern","nv","uv","zb"];
-var S={b:"it",w:"nomen",n:100,x:"kern",d:"ed",c:"",o:0};
+var S={b:"it",w:"nomen",n:100,x:"kern",f:"LF1",v:"alle",m:50,d:"ed",c:"",o:0};
 try{ var o0=JSON.parse(localStorage.getItem(KS)||"{}"); if(o0&&typeof o0==="object") Object.keys(S).forEach(function(k){ if(typeof o0[k]===typeof S[k]) S[k]=o0[k]; }); }catch(e){}
 function inl(l,k){ return l.some(function(q){ return q[0]===k; }); }
-function fix(){ if(!inl(B,S.b)) S.b="it"; if(!inl(W,S.w)) S.w="nomen"; if(N.indexOf(S.n)<0) S.n=100; if(XK.indexOf(S.x)<0) S.x="kern"; if(S.d!=="de") S.d="ed"; if(S.c!=="de"&&S.c!=="en") S.c=""; }
-function fromHash(){ var h=location.hash.slice(1).split("?"); if(h[0]!=="wortlisten"||!h[1]) return false; var p=new URLSearchParams(h[1]),b=p.get("b"),w=p.get("w"); if(b) S.b=b; if(w){ if(S.b==="extra") S.x=w; else S.w=w; } if(p.get("n")) S.n=+p.get("n"); return true; }
+function fix(){ if(!inl(B,S.b)) S.b="it"; if(!inl(W,S.w)) S.w="nomen"; if(N.indexOf(S.n)<0) S.n=100; if(XK.indexOf(S.x)<0) S.x="kern"; if(!inl(LW,S.v)) S.v="alle"; if(LN.indexOf(S.m)<0) S.m=50; if(D&&!own(D.f,S.f)) S.f="LF1"; if(S.d!=="de") S.d="ed"; if(S.c!=="de"&&S.c!=="en") S.c=""; }
+function fromHash(){ var h=location.hash.slice(1).split("?"); if(h[0]!=="wortlisten"||!h[1]) return false; var p=new URLSearchParams(h[1]),b=p.get("b"),w=p.get("w"); if(b) S.b=b; if(w){ if(S.b==="extra") S.x=w; else if(S.b==="lernfeld") S.v=w; else S.w=w; } if(p.get("lf")) S.f="LF"+p.get("lf").replace(/^lf/i,"").toLowerCase(); if(p.get("n")){ if(S.b==="lernfeld") S.m=+p.get("n"); else S.n=+p.get("n"); } return true; }
 fromHash(); fix();
 function save(){ try{ localStorage.setItem(KS,JSON.stringify(S)); }catch(e){} }
 var q="", lim=250, st=document.createElement("style"); st.textContent=
 ".wl{color:var(--text)}.wl *{box-sizing:border-box}.wl [hidden]{display:none!important}.wl h2{margin:0;font-size:clamp(21px,2.6vw,27px);line-height:1.25}"+
-".wl-pick{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}"+
+".wl-pick{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}"+
 ".wl-r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wl-r>b{flex:0 0 86px;font-size:14px;font-weight:500;color:var(--muted)}"+
 ".wl button,.wl input{font:inherit;color:inherit}.wl-o,.wl-b{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15.5px!important;cursor:pointer}"+
+".wl select{min-height:44px;flex:1 1 260px;max-width:620px;min-width:0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;font:inherit;font-size:16px}"+
 ".wl-o[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)!important;font-weight:700!important}.wl-o:hover,.wl-b:hover{border-color:var(--accent)}.wl-b[aria-pressed=true]{border-color:var(--accent);color:var(--accent)!important}.wl-o:disabled{opacity:.38;cursor:default}"+
 ".wl-hd{display:grid;gap:8px;margin:22px 0 14px}.wl-hd p{margin:0;color:var(--muted);font-size:15.5px;max-width:78ch}"+
 ".wl-bar{height:8px;border-radius:9px;background:var(--surface);border:1px solid var(--line);overflow:hidden;max-width:560px}.wl-bar i{display:block;height:100%;background:var(--accent)}"+
@@ -58,7 +60,14 @@ root.className="wl"; root.innerHTML='<p class="wl-msg" role="status">Die Wortlis
 function ix(){ return B.filter(function(b){ return b[0]===S.b; })[0][2]; }
 function wa(){ return W.filter(function(w){ return w[0]===S.w; })[0]; }
 var memo={};
-function full(){ var k=S.b==="extra"?"x"+S.x:ix()+wa()[2]; if(memo[k]) return memo[k];
+function abkE(a,e){ e.w=e.say=a[0]; e.s=a[1]; e.d=a[2]; e.p="abk"; }
+/* Liste eines Lernfelds: Wortart oder alle zusammen (X: Verweise wie N12) */
+function lfList(){ var F=D.f[S.f],t=LW.filter(function(w){ return w[0]===S.v; })[0][2]; return t==="X"?F.X.split(" ").map(function(r){ return [r.charAt(0),F[r.charAt(0)][+r.slice(1)]]; }):F[t].map(function(l){ return [t,l]; }); }
+function lf(){ return S.b==="lernfeld"; }
+function sizes(){ var m=max(),l=(lf()?LN:N).filter(function(n){ return n<m; }); return l.concat(m); }
+function size(){ return Math.min(lf()?S.m:S.n,max()); }
+function full(){ var k=lf()?"f"+S.f+S.v:S.b==="extra"?"x"+S.x:ix()+wa()[2]; if(memo[k]) return memo[k];
+  if(lf()) return memo[k]=lfList().map(function(q,i){ var a=q[1].split("|"),e={i:i+1,w:a[0],d:a[1],p:q[0],say:a[0]}; if(q[0]==="K") abkE(a,e); else if(S.v==="alle") e.s=ART[q[0]]; e.k="|"+e.p+"|"+e.w.toLowerCase()+"|"+e.d.toLowerCase(); return e; });
   return memo[k]=(S.b==="extra"?D.x[S.x]:D.l[k]).map(function(l,i){ var a=l.split("|"),e={i:i+1,w:a[0],d:a[1],p:S.b==="extra"?S.x:wa()[2],say:a[0]};
     if(S.b!=="extra"){ if(e.p==="X"){ e.p=a[2]; e.s=ART[a[2]]; } }
     else if(S.x==="kern"){ e.p=a[2]||"kern"; e.s=ART[a[2]]||"Nomen und Verb"; }   /* gleiche Kennung wie in der IT-Liste: zählt nur einmal */
@@ -69,8 +78,8 @@ function full(){ var k=S.b==="extra"?"x"+S.x:ix()+wa()[2]; if(memo[k]) return me
     else if(S.x==="zb"){ e.s=a[0].replace(/^.*\((.*)\)$/,"$1"); e.w=e.say=a[0].replace(/ \(.*$/,""); e.d="in der IT: "+a[2]; e.ds="im Alltag: "+a[1]; e.a=a[2]; e.b=a[1]; }
     e.k="|"+e.p+"|"+e.w.toLowerCase()+"|"+e.d.toLowerCase(); return e; }); }
 function max(){ return full().length; }
-function part(){ return S.b==="extra"?full():full().slice(0,S.n); }
-function name(){ return S.b==="extra"?X[S.x][0]:"Die "+Math.min(S.n,max()).toLocaleString("de-DE")+" häufigsten "+({i:"IT-",b:"Business-",g:"allgemeinen "}[ix()])+(S.w==="alle"?(S.b==="allgemein"?"Wörter":"Wörter"):wa()[1]); }
+function part(){ return S.b==="extra"?full():full().slice(0,size()); }
+function name(){ return S.b==="extra"?X[S.x][0]:lf()?S.f+": "+size()+" wichtige "+(S.v==="alle"?"Wörter":LW.filter(function(w){ return w[0]===S.v; })[0][1]):"Die "+size().toLocaleString("de-DE")+" häufigsten "+({i:"IT-",b:"Business-",g:"allgemeinen "}[ix()])+(S.w==="alle"?(S.b==="allgemein"?"Wörter":"Wörter"):wa()[1]); }
 
 /* ---------- Quizfragen ---------- */
 function parts(d){ return d.replace(/\([^)]*\)/g,"").toLowerCase().split(/[,;]/).map(function(x){ return x.trim(); }).filter(Boolean); }
@@ -83,10 +92,12 @@ var UVX={get:[1],show:[1],forget:[1],shrink:[5],sink:[5],wake:[0],cost:[0],hang:
 function uvWrong(w){ var a=w.split(" – "),b=a[0],p=a[1],r=a[2],ed=/e$/.test(b)?b+"d":/^(.*[^aeiou])?[^aeiou][aeiou][bdgmnpt]$/.test(b)&&!/begin/.test(b)?b+b.slice(-1)+"ed":/[^aeiou]y$/.test(b)?b.slice(0,-1)+"ied":b+"ed";
   return [[ed,ed],[p,p],[r,p],[p,ed],[ed,r],[r,r]].map(function(x,i){ return (UVX[b]||[]).indexOf(i)>=0?null:b+" – "+x[0]+" – "+x[1]; }).filter(function(x,i,l){ return x&&x!==w&&l.indexOf(x)===i; }).slice(0,3); }
 function ask(t,w,s){ return '<span lang="de">'+t+'</span><br><b lang="en">'+esc(w)+"</b>"+(s?' <small>('+esc(s)+")</small>":""); }
-function questions(){ var l=part(), all=l.length<12?full():l, out=[], x=S.b==="extra"?S.x:"";
-  l.forEach(function(e,i){ var o,r,qq,de=true,dir=S.d;
+/* Abkürzungen in einer Lernfeld-Liste: falsche Antworten aus der ganzen Abkürzungsliste */
+var AP=null; function abkPool(){ return AP||(AP=D.x.abk.map(function(l){ var e={}; abkE(l.split("|"),e); return e; })); }
+function questions(){ var l=part(), all=lf()||l.length<12?full():l, out=[];
+  l.forEach(function(e,i){ var o,r,qq,de=true,dir=S.d,x=S.b==="extra"?S.x:e.p==="abk"?"abk":"",pool=all,at=i; if(x==="abk"&&lf()){ pool=abkPool(); at=pool.map(function(c){ return c.w; }).indexOf(e.w); }
     if(x==="uv"){ dir="ed"; r=e.w; o=uvWrong(e.w); qq='<span lang="de">Welche Formen sind richtig? ('+esc(e.d)+')</span><br><b lang="en">to '+esc(e.w.split(" – ")[0])+"</b>"; }
-    else if(x==="abk"){ r=S.d==="de"?e.w:e.s; o=wrong(all,i,function(c){ return S.d==="de"?c.w:c.s; },3); qq=S.d==="de"?'<span lang="de">Welche Abkürzung passt?</span><br><b lang="de">'+esc(e.d)+"</b>":ask("Wofür steht die Abkürzung?",e.w); }
+    else if(x==="abk"){ r=S.d==="de"?e.w:e.s; o=wrong(pool,at,function(c){ return S.d==="de"?c.w:c.s; },3); qq=S.d==="de"?'<span lang="de">Welche Abkürzung passt?</span><br><b lang="de">'+esc(e.d)+"</b>":ask("Wofür steht die Abkürzung?",e.w); }
     else if(x==="ff"){ dir="ed"; var no=String(e.ds).replace(/^nicht: /,"").replace(/ = .*$/,""); r=e.d; o=[no].concat(wrong(all,i,function(c){ return c.d; },2)); qq=ask("Was bedeutet das wirklich?",e.w); }
     else if(x==="zb"){ dir="ed"; r=e.a; o=[e.b].concat(wrong(all,i,function(c){ return c.a; },2)); qq=ask("Was bedeutet das in der IT?",e.w,e.s); }
     else if(x==="nv"){ dir="ed"; var f=function(c){ return c.d+" · "+c.ds; }; r=f(e); o=wrong(all,i,f,3); qq=ask("Was bedeutet das als Nomen und als Verb?",e.w); }
@@ -94,29 +105,30 @@ function questions(){ var l=part(), all=l.length<12?full():l, out=[], x=S.b==="e
     else { r=e.d; o=wrong(all,i,function(c){ return c.d; },3); qq=ask("Was bedeutet das auf Deutsch?",e.w,ART[e.p]); }
     if(!r||o.length<3) return; out.push({h:1,k:"wl|"+dir+e.k,q:qq,o:[r].concat(o).map(esc),a:0,de:de,e:esc(e.w+(x==="abk"?" = "+e.s:"")+" = "+e.d+(e.ds?" · "+e.ds:""))}); });
   return out; }
-var QL=null; function ql(){ var k=[S.b,S.b==="extra"?S.x:S.w,S.n,S.d].join(); if(!QL||QL.k!==k) QL={k:k,l:questions()}; return QL.l; }
+var QL=null; function ql(){ var k=[S.b,S.b==="extra"?S.x:lf()?S.f+S.v+S.m:S.w,S.n,S.d].join(); if(!QL||QL.k!==k) QL={k:k,l:questions()}; return QL.l; }
 function done(e){ var d=window.GWDone; return !!d&&(d.has(d.id("wl|ed"+e.k,""))||d.has(d.id("wl|de"+e.k,""))); }
 
 /* ---------- Anzeige ---------- */
 function build(){
-  root.innerHTML='<div class="wl-pick"><div class="wl-r" role="group" aria-label="Bereich" id="wlB"></div><div class="wl-r" role="group" aria-label="Wortart" id="wlW"></div><div class="wl-r" role="group" aria-label="Umfang" id="wlN"></div></div>'+
+  root.innerHTML='<div class="wl-pick"><div class="wl-r" role="group" aria-label="Bereich" id="wlB"></div><div class="wl-r" id="wlF"><b>Lernfeld</b><select id="wlFs" aria-label="Lernfeld wählen"></select></div><div class="wl-r" role="group" aria-label="Wortart" id="wlW"></div><div class="wl-r" role="group" aria-label="Umfang" id="wlN"></div></div>'+
     '<div class="wl-hd"><h2 id="wlT" tabindex="-1"></h2><p id="wlC"></p><div class="wl-bar" id="wlP" role="img"><i></i></div></div>'+
     '<div class="wl-quiz"><div id="wlQ"></div><div class="wl-r" role="group" aria-label="Richtung im Quiz" id="wlD"></div></div>'+
     '<div class="wl-tools"><input type="search" id="wlS" placeholder="Wort suchen, Englisch oder Deutsch" aria-label="In dieser Liste suchen" autocomplete="off" spellcheck="false"><button type="button" class="wl-b" data-c="de">Deutsch verdecken</button><button type="button" class="wl-b" data-c="en">Englisch verdecken</button><button type="button" class="wl-b" data-open="1">Nur offene</button></div>'+
     '<div class="wl-tools" style="margin:0 0 4px"><b style="font-weight:600">Liste speichern:</b><button type="button" class="wl-b" data-sv="docx">Word</button><button type="button" class="wl-b" data-sv="pdf">PDF</button><button type="button" class="wl-b" data-sv="csv">Excel (CSV)</button><button type="button" class="wl-b" data-sv="copy">Für Quizlet kopieren</button><button type="button" class="wl-b" data-sv="link">Link kopieren</button></div><p class="wl-msg" id="wlMsg" role="status"></p>'+
     '<ol class="wl-list" id="wlL"></ol><button type="button" class="wl-b wl-more" id="wlM"></button>'+
     '<div class="wl-dice"><button type="button" class="wl-b" data-dice="1">'+I.dice+'Zufallswort</button><p id="wlZ" aria-live="polite"></p></div>'+
-    '<details class="wl-info"><summary>Woher kommen diese Listen?</summary><p><b>IT und Business:</b> gezählt in den englischen Texten dieses Gateways (rund '+num(D.n.it)+" Wörter zu IT-Themen und "+num(D.n.bu)+' Wörter zu Büro und Wirtschaft). Aufgenommen sind Wörter, die dort im Vergleich zum allgemeinen Englisch oft genug vorkommen. Andere Textsammlungen würden eine etwas andere Reihenfolge ergeben.</p><p><b>Allgemein:</b> Häufigkeiten aus der freien Sammlung wordfreq (Robyn Speer, CC BY-SA 4.0), nach Wortarten aufgeteilt mit dem Brown-Korpus. Unpassende Wörter sind ausgelassen.</p><p>Die Übersetzung nennt die üblichste Bedeutung im gewählten Bereich: table ist in der IT eine Tabelle, im Alltag ein Tisch. Manche Beispielsätze stammen von Tatoeba.org (CC BY 2.0 FR).</p></details>';
+    '<details class="wl-info"><summary>Woher kommen diese Listen?</summary><p><b>IT und Business:</b> gezählt in den englischen Texten dieses Gateways (rund '+num(D.n.it)+" Wörter zu IT-Themen und "+num(D.n.bu)+' Wörter zu Büro und Wirtschaft). Aufgenommen sind Wörter, die dort im Vergleich zum allgemeinen Englisch oft genug vorkommen. Andere Textsammlungen würden eine etwas andere Reihenfolge ergeben.</p><p><b>Lernfeld:</b> gezählt in den Fragen und Erklärungen zu diesem Lernfeld. Weit oben stehen Wörter, die dort oft vorkommen und deutlich häufiger sind als in den anderen Lernfeldern. Wörter wie data oder system, die überall vorkommen, findest du unter IT.</p><p><b>Allgemein:</b> Häufigkeiten aus der freien Sammlung wordfreq (Robyn Speer, CC BY-SA 4.0), nach Wortarten aufgeteilt mit dem Brown-Korpus. Unpassende Wörter sind ausgelassen.</p><p>Die Übersetzung nennt die üblichste Bedeutung im gewählten Bereich: table ist in der IT eine Tabelle, im Alltag ein Tisch. Manche Beispielsätze stammen von Tatoeba.org (CC BY 2.0 FR).</p></details>';
   draw(); rnd(); }
 function num(n){ return (Math.round(n/10000)*10000).toLocaleString("de-DE"); }
 function draw(){ var ex=S.b==="extra"; fix(); lim=250;
   $("wlB").innerHTML="<b>Bereich</b>"+B.map(function(b){ return btn("b",b[0],b[1],S.b===b[0]); }).join("");
-  $("wlW").innerHTML="<b>"+(ex?"Liste":"Wortart")+"</b>"+(ex?XK.map(function(k){ return btn("x",k,X[k][0],S.x===k); }):W.map(function(w){ return btn("w",w[0],w[1],S.w===w[0]); })).join("");
-  var m=max(); $("wlN").hidden=ex; if(!ex){ while(S.n>m) S.n=N[N.indexOf(S.n)-1]; $("wlN").innerHTML="<b>Umfang</b>"+N.filter(function(n){ return n<=m; }).map(function(n){ return btn("n",n,n.toLocaleString("de-DE"),S.n===n); }).join(""); }
+  $("wlW").innerHTML="<b>"+(ex?"Liste":"Wortart")+"</b>"+(ex?XK.map(function(k){ return btn("x",k,X[k][0],S.x===k); }):lf()?LW.map(function(w){ return btn("v",w[0],w[1],S.v===w[0]); }):W.map(function(w){ return btn("w",w[0],w[1],S.w===w[0]); })).join("");
+  $("wlF").hidden=!lf(); if(lf()) $("wlFs").innerHTML=Object.keys(D.f).map(function(k){ return '<option value="'+k+'"'+(k===S.f?" selected":"")+">"+k+" · "+esc(D.f[k].n)+"</option>"; }).join("");
+  $("wlN").hidden=ex; if(!ex){ var z=size(); $("wlN").innerHTML="<b>Umfang</b>"+sizes().map(function(n){ return btn("n",n,n.toLocaleString("de-DE"),z===n); }).join(""); }
   $("wlD").hidden=ex&&S.x!=="kern"&&S.x!=="abk"; $("wlD").innerHTML=btn("d","ed","Englisch → Deutsch",S.d==="ed")+btn("d","de","Deutsch → Englisch",S.d==="de");
-  $("wlT").textContent=name(); var c=ex?null:D.c[ix()+wa()[2]], v=c&&c[N.indexOf(S.n)];
-  $("wlC").textContent=ex?X[S.x][1]:v?"Mit diesen "+S.n.toLocaleString("de-DE")+" Wörtern kennst du etwa "+v+" % aller "+(S.w==="alle"?"Nomen, Verben, Adjektive und Adverbien":wa()[1])+" in den "+(S.b==="it"?"IT":"Business")+"-Texten des Gateways.":"Das häufigste Wort steht oben.";
-  bar=window.GWBox?window.GWBox.bar($("wlQ"),"Quiz mit Punkten starten",function(){ return {title:name(),kick:"Wortlisten",list:ql(),id:"wl-"+(ex?S.x:S.b+"-"+S.w+"-"+S.n),pk:"wlProg1",done:prog}; },"Wörter"):null;
+  $("wlT").textContent=name(); var c=ex||lf()?null:D.c[ix()+wa()[2]], v=c&&c[N.indexOf(size())];
+  $("wlC").textContent=ex?X[S.x][1]:lf()?D.f[S.f].n+". Oben stehen die Wörter, die in diesem Lernfeld besonders oft vorkommen und typisch dafür sind.":v?"Mit diesen "+size().toLocaleString("de-DE")+" Wörtern kennst du etwa "+v+" % aller "+(S.w==="alle"?"Nomen, Verben, Adjektive und Adverbien":wa()[1])+" in den "+(S.b==="it"?"IT":"Business")+"-Texten des Gateways.":"Das häufigste Wort steht oben.";
+  bar=window.GWBox?window.GWBox.bar($("wlQ"),"Quiz mit Punkten starten",function(){ return {title:name(),kick:"Wortlisten",list:ql(),id:"wl-"+(ex?S.x:lf()?S.f+"-"+S.v+"-"+size():S.b+"-"+S.w+"-"+size()),pk:"wlProg1",done:prog}; },"Wörter"):null;
   list(); save(); }
 var bar=null;
 function prog(){ var l=ql(),c=window.GWBox?window.GWBox.count(l):{n:1,done:0},p=$("wlP"); p.firstChild.style.width=(c.n?100*c.done/c.n:0)+"%"; p.setAttribute("aria-label",c.done+" von "+c.n+" gelöst"); rows(); }
@@ -124,7 +136,7 @@ function shown(){ var t=q.toLowerCase().trim(); return part().filter(function(e)
 function list(){ [].forEach.call(root.querySelectorAll("[data-c]"),function(b){ b.setAttribute("aria-pressed",String(S.c===b.dataset.c)); }); root.querySelector("[data-open]").setAttribute("aria-pressed",String(!!S.o)); prog(); }
 function rows(){ var l=shown(),L=$("wlL"); L.classList.toggle("wl-wide",S.b==="extra"&&(S.x==="nv"||S.x==="zb"||S.x==="ff"||S.x==="uv"));
   L.innerHTML=l.slice(0,lim).map(function(e){ var en='<b lang="en">'+esc(e.w)+(e.s?"<small>"+esc(e.s)+"</small>":"")+"</b>",de='<span lang="de">'+esc(e.d)+(e.ds?"<small>"+esc(e.ds)+"</small>":"")+"</span>",cov='<button type="button" class="wl-cov">zeigen</button>',ok=done(e);
-    return '<li class="wl-i'+(ok?" ok":"")+'" data-i="'+(e.i-1)+'"><div class="wl-l"><span class="wl-no">'+(ok?'✓<span style="position:absolute;clip-path:inset(50%)"> gelöst,</span> ':"")+e.i+'</span><div class="wl-t">'+(S.c==="en"?cov:en)+(S.c==="de"?cov:de)+'</div><div class="wl-ac">'+(canSay?'<button type="button" data-say="1" aria-label="'+esc(e.w)+' anhören" title="Anhören">'+I.say+"</button>":"")+(S.b==="extra"&&S.x!=="kern"?"":'<button type="button" data-ex="1" aria-expanded="false" aria-label="Beispielsatz zu '+esc(e.w)+'" title="Beispielsatz">'+I.ex+"</button>")+"</div></div></li>"; }).join("")||'<li class="wl-i">'+(q?"Kein Treffer in dieser Liste.":"Alles gelöst! Wähle den nächsten Umfang oder einen anderen Bereich.")+"</li>";
+    return '<li class="wl-i'+(ok?" ok":"")+'" data-i="'+(e.i-1)+'"><div class="wl-l"><span class="wl-no">'+(ok?'✓<span style="position:absolute;clip-path:inset(50%)"> gelöst,</span> ':"")+e.i+'</span><div class="wl-t">'+(S.c==="en"?cov:en)+(S.c==="de"?cov:de)+'</div><div class="wl-ac">'+(canSay?'<button type="button" data-say="1" aria-label="'+esc(e.w)+' anhören" title="Anhören">'+I.say+"</button>":"")+((S.b==="extra"&&S.x!=="kern")||e.p==="abk"?"":'<button type="button" data-ex="1" aria-expanded="false" aria-label="Beispielsatz zu '+esc(e.w)+'" title="Beispielsatz">'+I.ex+"</button>")+"</div></div></li>"; }).join("")||'<li class="wl-i">'+(q?"Kein Treffer in dieser Liste.":"Alles gelöst! Wähle den nächsten Umfang oder einen anderen Bereich.")+"</li>";
   var m=$("wlM"); m.hidden=l.length<=lim; m.textContent="Weitere Wörter zeigen ("+(l.length-lim)+")"; }
 function rnd(){ var l=part(),e=l[Math.floor(Math.random()*l.length)]; $("wlZ").innerHTML='<b lang="en">'+esc(e.w)+"</b>"+(e.s?" ("+esc(e.s)+")":"")+" = "+esc(e.d)+(e.ds?" · "+esc(e.ds):""); }
 
@@ -135,15 +147,15 @@ function stem(d){ d=fold(d).replace(/^(sich|etw\.|zu) /,"").split(" ")[0]; var x
 var XB={};
 function example(e){ var w=e.w.toLowerCase(),b=bucket(w.split(" ")[0]); if(!XB[b]) XB[b]=fetch("ex/"+b+".json").then(function(r){ if(!r.ok) throw 0; return r.json(); }).catch(function(x){ delete XB[b]; throw x; });
   return XB[b].then(function(o){ var l=own(o,w)?o[w]:[],s=e.d.replace(/\([^)]*\)/g,"").split(/[,;]/).map(function(x){ return stem(x.trim()); }).filter(Boolean); return l.filter(function(x){ var t=" "+fold(x[1]); return s.some(function(y){ return t.indexOf((y.length<5?" ":"")+y)>=0; }); })[0]||null; }); }
-function duck(e){ return "https://duck.ai/?q="+encodeURIComponent("Erkläre das englische Wort \""+e.w+"\""+(ART[e.p]?" ("+ART[e.p]+")":"")+" in der Bedeutung \""+e.d+"\""+(S.b==="it"?" im IT-Kontext":S.b==="business"?" im Business-Kontext":"")+" kurz auf dem Sprachniveau A2–B1, zuerst auf Englisch, dann auf Deutsch. Nenne drei typische Kollokationen und zwei Beispielsätze mit Übersetzung."); }
+function duck(e){ return "https://duck.ai/?q="+encodeURIComponent("Erkläre das englische Wort \""+e.w+"\""+(ART[e.p]?" ("+ART[e.p]+")":"")+" in der Bedeutung \""+e.d+"\""+(lf()?" im Lernfeld „"+D.f[S.f].n+"“ der IT-Ausbildung":S.b==="it"?" im IT-Kontext":S.b==="business"?" im Business-Kontext":"")+" kurz auf dem Sprachniveau A2–B1, zuerst auf Englisch, dann auf Deutsch. Nenne drei typische Kollokationen und zwei Beispielsätze mit Übersetzung."); }
 
 /* ---------- Speichern ---------- */
 function msg(t){ $("wlMsg").textContent=t; }
 function clip(t){ var a=document.createElement("textarea"),f=document.activeElement,ok=false; a.value=t; a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{ ok=document.execCommand("copy"); }catch(e){} a.remove(); if(f&&f.focus) f.focus({preventScroll:true}); if(ok||!navigator.clipboard) return Promise.resolve(ok); return navigator.clipboard.writeText(t).then(function(){ return true; },function(){ return false; }); }
 function enT(e){ return e.w+(e.s?" ("+e.s+")":""); } function deT(e){ return e.d+(e.ds?" · "+e.ds:""); }
-function link(){ return location.href.split("#")[0]+"#wortlisten?b="+S.b+"&w="+(S.b==="extra"?S.x:S.w+"&n="+S.n); }
+function link(){ return location.href.split("#")[0]+"#wortlisten?b="+S.b+(lf()?"&lf="+S.f+"&w="+S.v+"&n="+size():"&w="+(S.b==="extra"?S.x:S.w+"&n="+size())); }
 function act(){ try{ if(window.GWAkt) window.GWAkt.add("wl-"+window.GWAkt.day(),20,"Wortliste gespeichert"); }catch(e){} }   /* einmal am Tag */
-function sv(k){ var l=part(),t=name(),fn="Wortliste-"+(S.b==="extra"?S.x:S.b+"-"+S.w+"-"+S.n);
+function sv(k){ var l=part(),t=name(),fn="Wortliste-"+(S.b==="extra"?S.x:lf()?S.f+"-"+S.v+"-"+size():S.b+"-"+S.w+"-"+size());
   if(k==="link") return void clip(link()).then(function(ok){ msg(ok?"Link kopiert. Er öffnet genau diese Liste.":link()); });
   act(); if(k==="copy") return void clip(l.map(function(e){ return enT(e)+"\t"+deT(e); }).join("\n")).then(function(ok){ msg(ok?"Kopiert. Füge die Liste bei Quizlet unter „Importieren“ ein.":"Kopieren ist hier nicht möglich. Nutze Excel (CSV)."); });
   if(k==="csv"){ var c="\uFEFF"+[["Nr.","Englisch","Deutsch"]].concat(l.map(function(e){ return [e.i,enT(e),deT(e)]; })).map(function(r){ return r.map(function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; }).join(";"); }).join("\r\n"),a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"})); a.download=fn+".csv"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); },1500); return msg("Gespeichert: "+fn+".csv"); }
@@ -153,8 +165,8 @@ function sv(k){ var l=part(),t=name(),fn="Wortliste-"+(S.b==="extra"?S.x:S.b+"-"
 /* ---------- Bedienung ---------- */
 function again(sel){ var b=root.querySelector(sel); if(b) b.focus({preventScroll:true}); }
 root.addEventListener("click",function(ev){ var b=ev.target.closest("button"); if(!b||!D) return; var d=b.dataset;
-  if(d.b){ S.b=d.b; draw(); rnd(); return again('[data-b="'+d.b+'"]'); } if(d.w){ S.w=d.w; draw(); rnd(); return again('[data-w="'+d.w+'"]'); } if(d.x){ S.x=d.x; draw(); rnd(); return again('[data-x="'+d.x+'"]'); }
-  if(d.n){ S.n=+d.n; draw(); return again('[data-n="'+d.n+'"]'); } if(d.d){ S.d=d.d; draw(); return again('[data-d="'+d.d+'"]'); }
+  if(d.b){ S.b=d.b; draw(); rnd(); return again('[data-b="'+d.b+'"]'); } if(d.w){ S.w=d.w; draw(); rnd(); return again('[data-w="'+d.w+'"]'); } if(d.v){ S.v=d.v; draw(); rnd(); return again('[data-v="'+d.v+'"]'); } if(d.x){ S.x=d.x; draw(); rnd(); return again('[data-x="'+d.x+'"]'); }
+  if(d.n){ var z=+d.n, l=lf()?LN:N; if(l.indexOf(z)<0) z=l[l.length-1]; if(lf()) S.m=z; else S.n=z; draw(); return again('[data-n="'+d.n+'"]'); } if(d.d){ S.d=d.d; draw(); return again('[data-d="'+d.d+'"]'); }
   if(d.c){ S.c=S.c===d.c?"":d.c; save(); return list(); } if(d.open){ S.o=S.o?0:1; save(); return list(); } if(d.dice) return rnd(); if(d.sv) return sv(d.sv);
   if(b.id==="wlM"){ var k=lim; lim+=500; rows(); var nx=$("wlL").children[k]; if(nx){ nx.tabIndex=-1; nx.focus({preventScroll:true}); } return; }
   var li=b.closest("[data-i]"); if(!li) return; var e=full()[+li.dataset.i];
@@ -163,6 +175,7 @@ root.addEventListener("click",function(ev){ var b=ev.target.closest("button"); i
   if(d.ex){ var old=li.querySelector(".wl-ex"); if(old){ old.remove(); b.setAttribute("aria-expanded","false"); return; } b.setAttribute("aria-expanded","true"); var x=document.createElement("div"); x.className="wl-ex"; x.innerHTML="<p>…</p>"; li.appendChild(x);
     var foot='<p><a href="'+esc(duck(e))+'" target="_blank" rel="noopener">Mehr Infos bei Duck.ai ↗</a></p>';
     example(e).then(function(r){ x.innerHTML=(r?'<p lang="en"><b>'+esc(r[0])+'</b></p><p lang="de"><i>'+esc(r[1])+"</i></p>"+(r[2]?"<p><small>Tatoeba.org "+esc(r[2])+", CC BY 2.0 FR</small></p>":""):"<p>Zu dieser Bedeutung gibt es noch keinen Beispielsatz.</p>")+foot; },function(){ x.innerHTML="<p>Der Beispielsatz konnte nicht geladen werden.</p>"+foot; }); } });
+root.addEventListener("change",function(ev){ if(ev.target.id==="wlFs"){ S.f=ev.target.value; draw(); rnd(); } });
 var t0=0; root.addEventListener("input",function(ev){ if(ev.target.id!=="wlS") return; clearTimeout(t0); t0=setTimeout(function(){ q=ev.target.value; lim=250; rows(); },140); });
 window.addEventListener("hashchange",function(){ if(D&&fromHash()){ draw(); rnd(); } });
 function load(){ fetch("wortlisten.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ D=j; build(); }).catch(function(){ root.innerHTML='<p class="wl-msg" role="status">Die Wortlisten konnten nicht geladen werden. Prüfe die Verbindung.</p><button type="button" class="wl-b">Nochmal versuchen</button>'; root.querySelector("button").onclick=load; }); }

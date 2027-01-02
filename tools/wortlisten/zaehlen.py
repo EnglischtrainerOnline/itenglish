@@ -70,7 +70,7 @@ for w in top_n_list('en',30000):
             G[p][l]+=f*c[p]/n
 from wordfreq import word_frequency,zipf_frequency as Z
 P={'N':'NOUN','V':'VERB','A':'ADJ','D':'ADV'}
-VAR={'centre':'center','labour':'labor','theatre':'theater','defence':'defense','offence':'offense','colour':'color','neighbour':'neighbor','honour':'honor','rumour':'rumor','fibre':'fiber','instalment':'installment','fulfil':'fulfill','enquire':'inquire','afterwards':'afterward'}
+VAR={'centre':'center','labour':'labor','theatre':'theater','defence':'defense','offence':'offense','colour':'color','neighbour':'neighbor','honour':'honor','rumour':'rumor','fibre':'fiber','instalment':'installment','fulfil':'fulfill','instal':'install','phishe':'phish','refactore':'refactor','overclocke':'overclock','enquire':'inquire','afterwards':'afterward'}
 D=str(pathlib.Path(__file__).parent)+'/'
 T={}
 for p,n in {'N':'nomen','V':'verben','A':'adjektive','D':'adverbien'}.items():

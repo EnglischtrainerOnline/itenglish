@@ -4,13 +4,14 @@ Quellen in tools/wortlisten/: nomen, verben, adjektive, adverbien (Englisch=Deut
   abk.txt (Kürzel=Englisch=Deutsch), falsche-freunde.txt, unregelmaessige-verben.txt.
 Aufruf: python3 tools/build_wortlisten.py   |   --check meldet nur, ob die Datei veraltet ist.
 Auswahl: Für IT und Business kommen nur Wörter in die Liste, die dort im Verhältnis zum allgemeinen Englisch oft genug sind (Grenze r je Liste so hoch wie möglich, bis die Liste voll ist).
-Reihenfolge immer nach Häufigkeit. Ausgabe: l = {"iN":["server|Server",…],…}, c = Abdeckung in % je Stufe, x = Extra-Listen."""
+Reihenfolge immer nach Häufigkeit. Ausgabe: l = {"iN":["server|Server",…],…}, c = Abdeckung in % je Stufe, x = Extra-Listen,
+  f = Lernfelder {LF3:{n:Name, N,V,A,K: Listen, X: "N0 V0 K1 …" = alle zusammen in ihrer Reihenfolge}} aus haeufigkeit-lf.tsv (zaehlen_lf.py)."""
 import json, pathlib, re, sys
 R = pathlib.Path(__file__).resolve().parent; D = R/"wortlisten"; OUT = R.parent/"gateway/wortlisten.json"
 F = {"N":"nomen","V":"verben","A":"adjektive","D":"adverbien"}
 ZIEL = {"N":1000,"V":500,"A":500,"D":250}; STUFEN = (100,250,500,1000)
 # Häufig nur durch falsche Wortart-Erkennung oder in Prüfungsfragen: nicht in IT/Business
-OHNE = {"N":{"means","will","yesterday","mean","being","self","matter","phrase","sentence"},"V":{"mean","found","account","amount","lie","spell","fire"},"A":{"just","own","apt","well","alone","cross"},"D":{"sort"}}
+OHNE = {"N":{"means","will","yesterday","mean","being","self","matter","phrase","sentence","verb"},"V":{"mean","found","account","amount","lie","spell","fire"},"A":{"just","own","apt","well","alone","cross"},"D":{"sort"}}
 rows = lambda n: [l.rstrip("\n") for l in open(D/n, encoding="utf-8") if "=" in l]
 T = {}
 for p, n in F.items():
@@ -60,7 +61,26 @@ x["kern"] = [w+"|"+"; ".join(d for d, _ in v)+"|"+(v[0][1] if len(v) == 1 else "
 for k, v in x.items(): print(k, len(v), v[:4])
 for k, v in {**out, **x}.items():
     w = [l.split("|")[0]+(l.split("|")[2] if k[-1] == "X" else "") for l in v]; assert len(w) == len(set(w)), (k, [a for a in w if w.count(a) > 1][:5])
-js = json.dumps({"v":1, "n":{"it":H["it"],"bu":H["bu"]}, "l":out, "c":cov, "x":x}, ensure_ascii=False, separators=(",", ":"))
+# Lernfelder: Wörter, die dort häufig UND typisch sind (Anteil im Lernfeld mindestens 1,2-mal so hoch wie im Durchschnitt aller Lernfelder). Reihenfolge: Treffer mal Verhältnis.
+LZ = {"N":250,"V":100,"A":50,"K":60}; LX = 250
+LO = {"N":OHNE["N"]|{"word","translation","participle","infinitive","noun","adjective","grammar","bell","lane","apple","spring"},"V":{"mean","translate","lie","found","account","amount"},"A":{"correct","wrong","apt","well","such","german","english","foreign","same","most","enough"},"K":{"ID","HR","CEO"}}
+AB = {a[0]: a for a in (l.split("|") for l in x["abk"])}
+Z = open(D/"haeufigkeit-lf.tsv", encoding="utf-8").read().splitlines(); HL = json.loads(Z[0].split("\t", 1)[1]); nl = [HL["n"][k] for k in HL["lf"]]; lfd = {}
+ZC = {(a[0], a[1]): [int(v) for v in a[2:]] for a in (l.split("\t") for l in Z[1:])}
+NAME = {l["id"]: l["name"] for l in json.load(open(R.parent/"gateway/lexicon.json", encoding="utf-8"))["lfs"]}
+for i, k in enumerate(HL["lf"]):
+    W = {q: [] for q in LZ}
+    for (q, w), v in ZC.items():
+        if q not in W or w in LO[q] or (w == "window" and k in ("LF2","LF10b")) or v[i] < (4 if q == "K" else 6) or (q == "K" and w not in AB) or (q != "K" and (q, w) not in T): continue
+        t = (v[i]/nl[i])/(sum(v)/sum(nl))
+        if t >= 1.2: W[q].append((-v[i]*t, w))
+    o = {"n": NAME[k]}; alle = []
+    for q in W:
+        W[q] = sorted(W[q])[:LZ[q]]; alle += [(c, q+str(j)) for j, (c, _) in enumerate(W[q])]
+        o[q] = ["|".join(AB[w]) if q == "K" else T[q, w][0]+"|"+T[q, w][1]["b" if k == "LF1" else "i"] for _, w in W[q]]
+    o["X"] = " ".join(r for _, r in sorted(alle)[:LX]); lfd[k] = o
+    print(k, {q: len(o[q]) for q in LZ}, [o[r[0]][int(r[1:])].split("|")[0] for r in o["X"].split()[:45]])
+js = json.dumps({"v":1, "n":{"it":H["it"],"bu":H["bu"]}, "l":out, "c":cov, "x":x, "f":lfd}, ensure_ascii=False, separators=(",", ":"))
 if "--check" in sys.argv:
     if not OUT.exists() or OUT.read_text(encoding="utf-8") != js: print("wortlisten.json nicht aktuell → python3 tools/build_wortlisten.py"); sys.exit(1)
 else: OUT.write_text(js, encoding="utf-8")
