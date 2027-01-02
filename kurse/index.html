@@ -467,6 +467,7 @@ function go(v,t){
 function showChooser(){
   course=null;courseId='';view='';
   $('#layout').classList.add('nosid');
+  var hk=$('#hero .kick'); if(!hk||hk.textContent!=='Kurse') /* steht sonst schon so in der Seite: nicht neu bauen, damit nichts springt */
   $('#hero').replaceChildren(h('p',{class:'kick',text:'Kurse'}),h('h1',{text:'Wähle einen Kurs'}),h('p',{class:'sub',text:'Fertige Kurse zu den Lernfeldern. Jeder Kurs hat Lektionen mit Wortschatz, Dialogen, Übungen und KI-Hilfe.'}));
   document.title='Kurse | IT English Learning Gateway';
   var g=h('div',{class:'cgrid'});

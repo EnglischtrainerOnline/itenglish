@@ -78,8 +78,8 @@ var css=
  +"html header.page:has(.crumbs)>.w{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;padding-right:508px}html header.page:has(.crumbs)>.w>*{flex:0 0 100%;max-width:100%}html header.page:has(.crumbs)>.w>:is(.gw-upd,.dc-v,.btn){flex:0 1 auto}html header.page:has(.crumbs)>.w>.gwl-tv{max-width:none}"
  +"html header.page .crumbs{flex:0 1 auto!important;min-width:0;flex-wrap:nowrap;height:24px;margin:-28px 0 4px;overflow:hidden;white-space:nowrap;font-size:14px}html header.page .crumbs a{min-height:24px}html header.page .crumbs+.kick{flex:1 1 0!important;min-width:0;height:24px;margin:-28px 0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;line-height:24px}}"
 +"@media(max-width:1000px){html header.page:has(.crumbs){padding-top:0!important}html header.page:has(.crumbs)>.w{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}html header.page:has(.crumbs)>.w>*{flex:0 0 100%;max-width:100%}html header.page:has(.crumbs)>.w>:is(.gw-upd,.dc-v,.btn){flex:0 1 auto}html header.page:has(.crumbs)>.w>.gwl-tv{flex:none}"
- +"html header.page:has(.crumbs)>.w::after{content:'';order:7;flex:0 0 100%;height:0}html header.page>.w>.crumbs{order:8;flex:0 1 auto!important;margin:8px 0 0;font-size:14px}html header.page>.w>.crumbs+.kick{order:9;flex:1 1 auto!important;margin:8px 0 0;font-size:13px}html header.page:has(.crumbs):not(:has(.gwl-tv))>.w{padding-top:329px}}"
-+"@media(max-width:720px){html header.page .zt{height:34px;margin-bottom:8px}html header.page .zt h1{margin:0!important}html header.page:has(.crumbs):not(:has(.gwl-tv))>.w{padding-top:calc((min(64vw,250px) - 18px)*.528 + 51px)}}"
+ +"html header.page>.w>.crumbs{order:8;flex:0 1 auto!important;margin:8px 0 0;font-size:14px}html header.page>.w>.crumbs+.kick{order:9;flex:1 1 auto!important;margin:8px 0 0;font-size:13px}html header.page:has(.crumbs):not(:has(.gwl-tv))>.w{padding-top:329px}}"
++"@media(max-width:720px){html header.page:has(.crumbs)>.w::after{content:'';order:7;flex:0 0 100%;height:0}html header.page .zt{height:34px;margin-bottom:8px}html header.page .zt h1{margin:0!important}html header.page:has(.crumbs):not(:has(.gwl-tv))>.w{padding-top:calc((min(64vw,250px) - 18px)*.528 + 51px)}}"
 ;
 var SELS;
 function sel(x){ return SELS.split(",").map(function(s){ return s+x; }).join(","); }
@@ -176,18 +176,25 @@ function tip(f){ try{
   f.appendChild(b); set(!!TIP[k]);
 }catch(e){} }
 function tips(r){ try{ if(r.matches&&r.matches(".ftip")) tip(r); var l=r.querySelectorAll?r.querySelectorAll(".ftip"):[]; for(var i=0;i<l.length;i++) tip(l[i]); }catch(e){} }
-function tipsGo(){ tips(D.body); new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++) if(a[j].nodeType===1) tips(a[j]); } }).observe(D.body,{childList:true,subtree:true}); }
+var tg=false;
+function tipsGo(){ if(tg) return; tg=true; tips(D.body); new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++) if(a[j].nodeType===1) tips(a[j]); } }).observe(D.body,{childList:true,subtree:true}); }
 if(window.MutationObserver){ if(D.body&&D.readyState!=="loading") tipsGo(); else D.addEventListener("DOMContentLoaded",tipsGo); }
 function scene(h,id){ if(h.querySelector(".gwl-tv")) return; h.insertAdjacentHTML("afterbegin",'<svg class="gwl-v" viewBox="0 0 568 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+V[id]()+'</svg>'); tv(h.querySelector(".gwl-v"),id); }
 function look(){ [].forEach.call(D.querySelectorAll(".page"),function(p){ if(p.hidden||p.id.slice(0,5)!=="page-") return; var id=p.id.slice(5),h=p.querySelector("header"); if(!h) return; if(V[id]) scene(h,id); head(h,!!h.querySelector(".gwl-tv,.pt-sc")); }); }
+/* Seitenkopf der Teile außerhalb des Haupt-Gateways: einmal, so früh wie möglich (GWSoon in suche.js), damit er nach dem ersten Bild nicht mehr wächst */
+var kd=false;
+function kopf(){ if(kd) return; kd=true;
+  if(part==="kurse"){ var q=D.getElementById("hero"); if(q){ var a=q.closest(".gwl-kh"); scene(a,"kurse"); head(a); var kk=function(){ var t=q.querySelector(".kick"); var o=!!t&&t.textContent!=="Kurse"; a.classList.toggle("open",o); D.documentElement.classList.toggle("gwlKo",o); }; new MutationObserver(kk).observe(q,{childList:true}); } }
+  else head(D.querySelector("header.page"),true); }
+if(window.GWSoon&&(part==="gen"||part==="kurse")) GWSoon(part==="gen"?"header.page":".gwl-kh",kopf);
 function start(){
   D.head.appendChild(st); /* after the page's own styles */
   if(D.body&&!D.querySelector(".gwl-wp")) D.body.insertAdjacentHTML("afterbegin",'<i class="gwl-wp" aria-hidden="true"></i>');
   if(part==="main"){ look(); var mo=new MutationObserver(look); [].forEach.call(D.querySelectorAll(".page"),function(p){ mo.observe(p,{attributes:true,attributeFilter:["hidden"]}); }); }
-  else if(part==="kurse"){ var q=D.getElementById("hero"); if(q){ var a=q.closest(".gwl-kh"); scene(a,"kurse"); head(a); var kk=function(){ var t=q.querySelector(".kick"); var o=!!t&&t.textContent!=="Kurse"; a.classList.toggle("open",o); D.documentElement.classList.toggle("gwlKo",o); }; new MutationObserver(kk).observe(q,{childList:true}); } }
+  else if(part==="kurse") kopf();
   else if(part==="start"){ var z=D.querySelector(".hero"); if(z) z.insertAdjacentHTML("afterend",'<div class="gwl-band" aria-hidden="true"><div class="gwl-fl"></div></div>'); }
-  else if(part==="gen"){ head(D.querySelector("header.page"),true); }
+  else if(part==="gen") kopf();
 }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start); else start();
-window.GWLook={tv:tv,head:head,pages:V,look:look};
+window.GWLook={tv:tv,head:head,pages:V,look:function(){ look(); if(window.MutationObserver) tipsGo(); }};
 })();

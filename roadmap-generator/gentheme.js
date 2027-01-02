@@ -104,5 +104,5 @@ function start(){
   function frame(){ h.querySelector(".gt-sc").setAttribute("viewBox",window.GWLook||mq.matches?"232 0 568 300":"0 0 800 300"); }
   frame(); if(mq.addEventListener) mq.addEventListener("change",frame);
 }
-if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+if(!pr&&window.GWSoon) GWSoon("header.page",start); else if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
 })();

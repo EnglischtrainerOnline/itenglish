@@ -281,7 +281,7 @@ def build(c):
     n_ = lambda n: f"{n:,}".replace(",", ".")
     if live:
         b += '<h2 class="sec">Bibliothek</h2>\n'
-        b += '<nav class="bf" aria-label="Beiträge filtern"><button type="button" class="on" data-cat="" aria-pressed="true">Alle <small>'+str(len(live))+'</small></button>'+"".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></button>' for k in used)+'</nav>\n'
+        b += '<p class="bq-sum" id="bqSum"></p><nav class="bf" aria-label="Beiträge filtern"><button type="button" class="on" data-cat="" aria-pressed="true">Alle <small>'+str(len(live))+'</small></button>'+"".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></button>' for k in used)+'</nav>\n'
         b += '<ul class="bl" id="bl" data-s="'+SIG+'">'+"".join(card(s, d, "bp first" if i == 0 else "bp", True) for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n'
         b += f'<a class="blib" href="blog/bibliothek/"><span class="blibi">'+"".join(mini(s) for s, _ in live[:9])+f'</span><span class="blibt"><b>Ganze Bibliothek</b><small>Alle <span id="blibn">{n_(len(live))}</span> Beiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht</small></span><i aria-hidden="true">›</i></a>\n'
     else: b += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'

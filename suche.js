@@ -60,12 +60,43 @@ var RAHMEN=true;
   }
   var st=D.createElement("style"); st.dataset.nt="1"; st.id="gwRahmen"; st.textContent=css; D.head.appendChild(st);
 })();
+/* PLATZ (2.1.2027, Kips Wunsch: auch weiter unten soll nichts nachrücken). Kästen, die ein Skript erst nach dem Öffnen füllt, haben ihren Platz von Anfang an: id:[Höhe ab 1001 px, 721-1000 px, bis 720 px Fensterbreite], höchstens eine Bildschirmhöhe.
+   Sobald der Inhalt so hoch ist (spätestens 10 Sekunden nach dem Zeigen), gibt frei() den Platz wieder ab, damit später kürzere Inhalte keine Lücke lassen.
+   Neues Werkzeug mit leerem Kasten: eine Zeile hier (gemessene Höhe, gerundet). Hinweis: nicht für Kästen, die leer bleiben dürfen. Abschalten: PLATZ=null. */
+var PLATZ={anApp:[655,759,1074],bqSum:[68,89,131],cats:[96,96,200],chFeat:[277,275,431],coursesNow:[101,101,172],czRec:[769,601,385],dcApp:[1200,1200,1200],dlApp:[880,1200,1200],edCats:[62,62,164],edGrid:[1200,1200,1200],edKCats:[62,62,198],edKan:[1200,1200,1200],edOv:[585,453,182],edQuiz:[40,40,91],fFeat:[309,307,398],gFeat:[277,275,340],glist:[1200,1200,1200],grid:[1200,1200,1200],gzShelves:[1115,1200,1200],halleP:[404,404,603],hlP:[500,534,724],hoApp:[1132,1200,1200],htApp:[1200,1200,1200],layout:[1200,1200,1200],lbApp:[974,953,1200],lrApp:[673,673,733],ltApp:[1200,1200,1200],ltFeat:[252,275,295],ltpApp:[1200,1200,1200],msApp:[1200,1200,1200],pgApp:[1200,1200,1200],plApp:[1200,1200,1200],presApp:[1200,1200,1200],psApp:[785,781,1128],qgForm:[172,256,536],qzShelves:[1200,1200,1200],selfApp:[1200,1200,1200],stApp:[1197,1200,1200],taskApp:[934,934,1200],tbApp:[1200,1200,1200],tmApp:[922,922,1167],vlApp:[984,984,1185],vvApp:[865,753,1200],vwApp:[1200,1200,1200],wsApp:[1200,1200,1200],xArchiv:[1200,1200,1200],xCH:[1200,1200,1200],xClouds:[1200,1200,1200],xEmail:[1200,1200,1200],xExam:[1200,1200,1200],xFehler:[1200,1200,1200],xGame:[1200,1200,1200],xGaming:[1200,1200,1200],xHQuiz:[1200,1200,1200],xLQuiz:[1200,1200,1200],xLinking:[1200,1200,1200],xMind:[1067,1067,1200],xMiniPraes:[1200,1200,1200],xPQuiz:[1200,1200,1200],xPfad:[1200,1200,1200],xPhr:[1200,1200,1200],xPhrasal:[1200,1200,1200],xPraes:[1200,1200,1200],xRQuiz:[1200,1200,1200],xRech:[1200,1200,1200],xSQuiz:[1200,1200,1200],xSatzbau:[669,781,1200],xTense:[1200,1200,1200],xTest:[925,1063,1200],xTipp:[1200,1200,1200],xTut:[1200,1200,1200],xVQuiz:[1200,1200,1200],xZeitentafel:[1200,1200,1200],zsArchiv:[1054,1054,1104]};
+(function(){
+  if(!PLATZ||!RAHMEN) return; window.GWPlatz=PLATZ;
+  var i=innerWidth>1000?0:innerWidth>720?1:2, css="", ids=Object.keys(PLATZ), seen={};
+  ids.forEach(function(k){ css+="html.gwR #"+k+"{min-height:min("+PLATZ[k][i]+"px,100vh)}"; });
+  css+="body:not(:has(.page:not([hidden]))) #sitefoot{visibility:hidden}"; /* Haupt-Gateway: Fuß erst zeigen, wenn die Seite feststeht */
+  css+="html.gwR #qzPick[hidden]{display:block!important;visibility:hidden;box-sizing:border-box;min-height:87px}"+
+    /* Blogbeitrag: Lernweg und Sprachwahl setzt blog/punkte.js über den Text */
+    "html.gwR:not(.gwF0) .bmeta:has(+article.post){margin-bottom:"+[280,280,498][i]+"px!important}";
+  var st=D.createElement("style"); st.dataset.nt="1"; st.id="gwPlatz"; st.textContent="@media screen{"+css+"}"; D.head.appendChild(st);
+  function frei(){
+    var now=Date.now();
+    ids=ids.filter(function(k){
+      var e=D.getElementById(k); if(!e||!e.offsetParent) return true;
+      seen[k]=seen[k]||now; var h=e.offsetHeight; e.style.minHeight="0px"; if(e.offsetHeight>=h-1||now-seen[k]>10000) return false;
+      e.style.minHeight=""; return true;
+    });
+    if(!ids.some(function(k){ return D.getElementById(k); })){ clearInterval(iv); }
+  }
+  var iv; window.addEventListener("load",function(){ setTimeout(function(){ D.documentElement.classList.add("gwF0"); },6000); iv=setInterval(frei,700); });
+})();
 /* GWNav(f): ruft f(nav) auf, sobald das Menü vollständig in der Seite steht (mit Popcorn-Reiter; auf Themenseiten und im Blog baut es thema/menu.js). Das ist vor dem ersten Bild, deshalb verschiebt ein hier eingesetzter Knopf nichts mehr. */
 window.GWNav=function(f){
   var ok=false, mo=null, go=function(end){ if(ok) return; var n=D.querySelector("nav.site,nav.gnav"); if(!n||!end&&!(n.querySelector(".gameTab")&&n.nextElementSibling)) return; ok=true; if(mo) mo.disconnect(); f(n); };
   go(D.readyState!=="loading"); if(ok) return;
   try{ mo=new MutationObserver(function(){ go(false); }); mo.observe(D.documentElement,{childList:true,subtree:true}); }catch(e){}
   D.addEventListener("DOMContentLoaded",function(){ go(true); });
+};
+/* GWSoon(Auswahl, f): ruft f(Element) auf, sobald das Element vollständig gelesen ist (das nächste steht schon da), also vor dem ersten Bild; spätestens wenn die Seite fertig gelesen ist. */
+window.GWSoon=function(q,f){
+  var ok=false, mo=null, go=function(end){ if(ok) return; var e=D.querySelector(q); if(!e||!end&&!e.nextElementSibling) return; ok=true; if(mo) mo.disconnect(); f(e); };
+  go(D.readyState!=="loading"); if(ok) return;
+  mo=new MutationObserver(function(){ go(false); }); mo.observe(D.documentElement,{childList:true,subtree:true});
+  D.addEventListener("DOMContentLoaded",function(){ go(true); mo.disconnect(); });
 };
 function soon(f){ try{ if(D.readyState==="loading") D.write('<script src="'+BASE+f+'"><\/script>'); else { var s=D.createElement("script"); s.src=BASE+f; s.async=false; D.head.appendChild(s); } }catch(e){} }
 soon("kopfzeile.js"); soon("zufall.js");

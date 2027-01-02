@@ -220,6 +220,7 @@ button,select,textarea,input{font:inherit;color:inherit}
 /* in der Lobby steht die Auswahl unter dem Titel (2.1.2027: Titel auf jeder Seite an derselben Stelle); im Spiel zieht lobby.js sie als Band über das Spiel */
 html #lobby{padding-top:0}html #lobby .top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;margin:0;padding:36px 0 18px}html #lobby .top>div:first-child{flex:1 1 560px}html #lobby .top .zt{height:50px}html #lobby .topR{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}html #lobby .topR p.gw-upd{margin:0!important}html #lobby .top h1{font-size:clamp(28px,5vw,44px)!important;line-height:1.1!important}
 @media(max-width:720px){html #lobby .top{padding-top:22px}html #lobby .top .zt{height:34px}}
+#halleP,#hlP{margin:0 0 26px}#halleP>#halle,#hlP>#hl{margin:0!important}
 #lobby>#pick{padding:12px 14px;margin:0 0 22px;border:1px solid var(--line);border-radius:14px}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-bottom:16px}
 .top h1{font-size:clamp(34px,5vw,52px)}.top p{margin:4px 0 0;color:var(--soft);max-width:60ch}
@@ -234,6 +235,7 @@ html #lobby{padding-top:0}html #lobby .top{display:flex;flex-wrap:wrap;gap:14px 
 #grid em{position:absolute;right:8px;top:8px;background:#04101ae0;color:#ffe28a;font:700 14px/1 Outfit,sans-serif;border-radius:8px;padding:6px 8px}
 @media(max-width:560px){#grid{grid-template-columns:1fr 1fr;gap:10px}#grid b{font-size:16px;padding:8px 10px 2px}#grid span{font-size:13px;padding:0 10px 10px}}
 </style>
+<link rel="stylesheet" href="juice.css">
 <main id="lobby">
  <div class="top"><div><link rel="stylesheet" href="../zauber.css"><div class="zt"><h1>Spiel<span>halle</span></h1><span class="bz sz" aria-hidden="true"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="r2" cx="60" cy="60" r="54"/><circle class="r1" cx="60" cy="60" r="46"/><ellipse class="gl" cx="60" cy="56" rx="30" ry="26"/><g class="bk"><path class="st pg" d="M40 62h40c10 0 16 7 18 18l2 10c1.500 8-8 11-13 5l-7-9H40l-7 9c-5 6-14.500 3-13-5l2-10c2-11 8-18 18-18z"/><path class="st" d="M42 68v12M36 74h12"/><path class="st ln" d="M56 70h8M56 76h8"/><circle class="bt" cx="78" cy="68" r="2.800"/><circle class="bt" cx="84" cy="74" r="2.800"/><circle class="bt" cx="78" cy="80" r="2.800"/><circle class="bt" cx="72" cy="74" r="2.800"/></g><g class="sp"><g transform="translate(60 40)"><path d="M0-9 2.200-2.200 9 0 2.200 2.200 0 9-2.200 2.200-9 0-2.200-2.200z"/></g><g class="c" transform="translate(81 46)"><path d="M0-5 1.300-1.300 5 0 1.300 1.300 0 5-1.300 1.300-5 0-1.300-1.300z"/></g><g transform="translate(39 44)"><path d="M0-6 1.500-1.500 6 0 1.500 1.500 0 6-1.500 1.500-6 0-1.500-1.500z"/></g><g class="c" transform="translate(50 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g><g transform="translate(72 30)"><path d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1z"/></g><g class="c" transform="translate(28 58)"><path d="M0-3.500.900-.900 3.500 0 .900.900 0 3.500-.900.900-3.500 0-.900-.900z"/></g></g></svg></span></div><p>57 Spiele, ein Wortschatz: Wähle dein Lernfeld und dann dein Spiel. Jedes Spiel funktioniert mit jedem Thema.</p></div><div class="topR"><style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:14px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}.top p.gw-upd{margin:12px 0 0;color:#92a8b8;max-width:100%}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2027-01-02">2. Januar 2027</time></b></p><a class="msL" id="bMs" href="../meilensteine/" target="_top" title="Meilensteine: Was du schon abgeschlossen hast und was noch offen ist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Meine Meilensteine</a><button class="go" id="bRnd">Überrasch mich</button></div></div>
 <div id="pick">
@@ -242,6 +244,9 @@ html #lobby{padding-top:0}html #lobby .top{display:flex;flex-wrap:wrap;gap:14px 
  <label>Aufgabe (Fragespiele)<select id="sMode"><option value="de">Deutsch → Englisch</option><option value="en">Englisch → Deutsch</option><option value="def">Erklärung → Begriff</option><option value="gap">Lückensatz → Begriff</option></select></label>
  <label>Tempo<select id="sDiff"><option value="0">Ruhig</option><option value="1">Normal</option><option value="2">Schnell</option></select></label>
 </div>
+ <!-- feste Plätze für Ehrenhalle (halle.js) und Spiel-Highlight (juice.js); Höhen: PLATZ in suche.js -->
+ <div id="halleP"></div>
+ <div id="hlP"></div>
  <div class="fil" id="cats"></div><style>#cats:empty{min-height:44px}#grid:empty{min-height:100vh}@media(max-width:720px){#cats:empty{min-height:200px}}</style>
  <ul id="grid"></ul>
  <p id="none" hidden>Kein Spiel gefunden.</p>
@@ -350,7 +355,7 @@ html #lobby{padding-top:0}html #lobby .top{display:flex;flex-wrap:wrap;gap:14px 
 <script src="infokarte.js"></script>
 <script src="pause.js"></script>
 <script src="buzzer.js"></script>
-<script src="juice.js?v=5"></script>
+<script src="juice.js?v=6"></script>
 <script src="halle.js"></script>
 <script>
 /* Gateway menu: same behaviour as on the Startseite */
