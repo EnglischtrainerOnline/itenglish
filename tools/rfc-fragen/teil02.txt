@@ -20,6 +20,12 @@ K 5424 | The Syslog Protocol | how devices send their log messages to a server |
 K 1350 | The TFTP Protocol (Revision 2) | how very simple file transfer without a login works | wie sehr einfache Dateiübertragung ohne Anmeldung funktioniert
 K 6762 | Multicast DNS | how devices in a small network find names without a DNS server | wie Geräte in einem kleinen Netz Namen ohne DNS-Server finden
 K 6763 | DNS-Based Service Discovery | how a computer finds services, such as a printer, in the network | wie ein Computer Dienste wie einen Drucker im Netz findet
+W 862 | Echo Protocol
+W 863 | Discard Protocol
+W 864 | Character Generator Protocol
+W 865 | Quote of the Day Protocol
+W 1288 | The Finger User Information Protocol
+W 6887 | Port Control Protocol (PCP)
 Q What is the correct order of the four DHCP messages when a client gets a new address? | Discover, Offer, Request, Acknowledge | Request, Discover, Acknowledge, Offer | Offer, Discover, Acknowledge, Request | Acknowledge, Request, Offer, Discover | Merkwort DORA: Discover, Offer, Request, Acknowledge.
 Q What is a DHCP lease? | The right to use an address for a limited time | The price a customer pays for the DHCP server | The cable between the client and the server | The password for the settings of the router | Lease = zeitlich begrenzte Zuteilung einer Adresse.
 Q Which ports does DHCP for IPv4 use? | UDP 67 and 68 | TCP 80 and 443 | TCP 20 and 21 | UDP 161 and 162 | Server: UDP 67, Client: UDP 68.
@@ -53,7 +59,13 @@ K 8484 | DNS Queries over HTTPS (DoH) | how DNS questions are hidden inside norm
 K 2782 | A DNS Record for the Location of Services (SRV) | how DNS can say which server offers a certain service | wie DNS angeben kann, welcher Server einen bestimmten Dienst anbietet
 K 5936 | DNS Zone Transfer Protocol (AXFR) | how a second name server gets a complete copy of a zone | wie ein zweiter Nameserver eine vollständige Kopie einer Zone bekommt
 K 8659 | DNS CAA Resource Record | how a domain owner says which authority may issue certificates | wie ein Domaininhaber festlegt, welche Stelle Zertifikate ausstellen darf
-Q Which DNS record type points from a name to an IPv4 address? | A | MX | TXT | NS | A = IPv4-Adresse.
+W 2136 | Dynamic Updates in the Domain Name System
+W 2308 | Negative Caching of DNS Queries
+W 1996 | DNS NOTIFY
+W 7873 | Domain Name System (DNS) Cookies
+W 9156 | DNS Query Name Minimisation
+W 2181 | Clarifications to the DNS Specification
+Q Which DNS record type points from a name to an IPv4 address? | A | SOA | TXT | NS | A = IPv4-Adresse.
 Q Which DNS record type names the mail server of a domain? | MX | AAAA | PTR | SOA | MX = Mail Exchange.
 Q What does a CNAME record contain? | Another name for the same target | The password of the domain owner | The address of a mail server only | The date when a domain was sold | CNAME ist ein Alias: Ein Name verweist auf einen anderen Namen.
 Q Which port do normal DNS questions use? | 53 | 21 | 80 | 389 | DNS nutzt Port 53, meist über UDP, bei Bedarf auch TCP.
@@ -86,6 +98,12 @@ K 3986 | Uniform Resource Identifier (URI): Generic Syntax | which parts a web a
 K 6455 | The WebSocket Protocol | how a browser and a server can talk in both directions all the time | wie Browser und Server dauerhaft in beide Richtungen kommunizieren
 K 9457 | Problem Details for HTTP APIs | how an API can describe an error in a standard format | wie eine API einen Fehler in einem einheitlichen Format beschreiben kann
 K 9309 | Robots Exclusion Protocol | how the file robots.txt tells search engines what to leave out | wie die Datei robots.txt Suchmaschinen mitteilt, was sie auslassen sollen
+W 5789 | PATCH Method for HTTP
+W 8288 | Web Linking
+W 7578 | Returning Values from Forms: multipart/form-data
+W 6570 | URI Template
+W 9218 | Extensible Prioritization Scheme for HTTP
+W 7239 | Forwarded HTTP Extension
 Q Which status code means that the page was not found? | 404 | 200 | 301 | 500 | 404 Not Found.
 Q To which group do status codes such as 500 and 503 belong? | Server errors | Client errors | Redirects | Success | 5xx = Serverfehler, 4xx = Fehler auf der Seite des Clients.
 Q What does the status code 301 tell the browser? | The page has moved permanently to a new address | The page needs a user name and a password first | The page is empty because the server has an error | The page was sent completely and without problems | 301 Moved Permanently = dauerhafte Weiterleitung.
@@ -119,6 +137,12 @@ K 6376 | DomainKeys Identified Mail (DKIM) | how a mail server signs outgoing me
 K 9989 | DMARC | what a receiver should do when the sender check fails | was ein Empfänger tun soll, wenn die Absenderprüfung fehlschlägt
 K 8314 | Use of TLS for Email Submission and Access | why mail programs should always use an encrypted connection | warum Mailprogramme immer eine verschlüsselte Verbindung nutzen sollen
 K 2142 | Mailbox Names for Common Services | which standard addresses, such as postmaster or abuse, a domain should have | welche Standardadressen wie postmaster oder abuse eine Domain haben soll
+W 5228 | Sieve: An Email Filtering Language
+W 3464 | Format for Delivery Status Notifications
+W 8058 | One-Click Functionality for List Email Headers
+W 3834 | Automatic Responses to Electronic Mail
+W 2919 | List-Id
+W 4155 | The application/mbox Media Type
 Q Which protocol transports an e-mail from one mail server to another? | SMTP | IMAP | POP3 | HTTP | SMTP versendet und transportiert Mails.
 Q Why is IMAP practical for people with a laptop and a smartphone? | All devices see the same mailbox on the server | All messages are deleted after they have been read | All messages are printed on paper automatically | All devices must be in the same room to work | Bei IMAP liegen die Mails auf dem Server, alle Geräte zeigen denselben Stand.
 Q What does MIME make possible in e-mails? | Attachments and special characters | Free calls to other countries | Faster processors in servers | Longer battery life on phones | MIME beschreibt Anhänge, Zeichensätze und mehrteilige Nachrichten.
@@ -152,6 +176,12 @@ K 3411 | An Architecture for SNMP Management Frameworks | how the modern version
 K 6241 | Network Configuration Protocol (NETCONF) | how programs change the configuration of network devices | wie Programme die Konfiguration von Netzwerkgeräten ändern
 K 7950 | The YANG 1.1 Data Modeling Language | in which language the settings of network devices are modeled | in welcher Sprache die Einstellungen von Netzwerkgeräten modelliert werden
 K 7011 | IP Flow Information Export (IPFIX) | how devices report which traffic flows through the network | wie Geräte melden, welche Datenströme durch das Netz fließen
+W 7301 | TLS Application-Layer Protocol Negotiation Extension
+W 9147 | DTLS Protocol Version 1.3
+W 2986 | PKCS #10: Certification Request Syntax
+W 5705 | Keying Material Exporters for TLS
+W 7292 | PKCS #12: Personal Information Exchange Syntax
+W 8879 | TLS Certificate Compression
 Q Why is Telnet not safe on a public network? | It sends everything, including passwords, in clear text | It works only when two people are logged in together | It deletes the files on the server after each login | It needs a cable that is too long for most offices | Telnet überträgt alles unverschlüsselt.
 Q Which port does SSH normally use? | 22 | 23 | 80 | 161 | SSH: 22, Telnet: 23.
 Q What does a user keep secret when logging in to SSH with a key pair? | The private key | The public key | The host name | The port number | Der private Schlüssel bleibt geheim, der öffentliche liegt auf dem Server.
@@ -185,6 +215,12 @@ K 8555 | Automatic Certificate Management Environment (ACME) | how servers get a
 K 6797 | HTTP Strict Transport Security (HSTS) | how a website makes browsers use only HTTPS | wie eine Website Browser dazu bringt, nur HTTPS zu verwenden
 K 9525 | Service Identity in TLS | how a client compares the server name with the certificate | wie ein Client den Servernamen mit dem Zertifikat vergleicht
 K 9162 | Certificate Transparency Version 2.0 | how public logs help to discover wrong certificates | wie öffentliche Logs helfen, falsche Zertifikate zu entdecken
+W 5869 | HMAC-based Key Derivation Function (HKDF)
+W 2104 | HMAC: Keyed-Hashing for Message Authentication
+W 8032 | Edwards-Curve Digital Signature Algorithm (EdDSA)
+W 6979 | Deterministic Usage of DSA and ECDSA
+W 4493 | The AES-CMAC Algorithm
+W 4086 | Randomness Requirements for Security
 Q What is the correct relationship between SSL and TLS? | TLS is the successor of SSL | SSL is the successor of TLS | TLS and SSL are two browsers | SSL is a part of the hardware | TLS ist der Nachfolger von SSL. Viele sagen noch „SSL“, meinen aber TLS.
 Q What does a certificate connect with each other? | A public key and an identity, such as a domain name | A private key and the home address of a customer | A user name and the favorite color of the user | A computer and the person who has repaired it | Ein Zertifikat bindet einen öffentlichen Schlüssel an eine Identität.
 Q Who signs the certificate of a public website? | A certificate authority (CA) | The manufacturer of the keyboard | The visitors of the website | The local electricity company | Eine Zertifizierungsstelle (CA) signiert das Zertifikat.
@@ -218,6 +254,12 @@ K 6234 | US Secure Hash Algorithms | how hash functions such as SHA-256 are calc
 K 6151 | Updated Security Considerations for MD5 | why MD5 is no longer good enough for signatures | warum MD5 für Signaturen nicht mehr gut genug ist
 K 9106 | Argon2 | how passwords can be stored in a way that is hard to crack | wie sich Passwörter so speichern lassen, dass sie schwer zu knacken sind
 K 9580 | OpenPGP | how people can encrypt and sign e-mails and files themselves | wie man E-Mails und Dateien selbst verschlüsseln und signieren kann
+W 7662 | OAuth 2.0 Token Introspection
+W 7009 | OAuth 2.0 Token Revocation
+W 7591 | OAuth 2.0 Dynamic Client Registration Protocol
+W 8693 | OAuth 2.0 Token Exchange
+W 7643 | SCIM: Core Schema
+W 7616 | HTTP Digest Access Authentication
 Q What is the main purpose of a VPN for an employee at home? | A protected connection to the company network | A faster processor in the private computer | A free subscription to films and TV series | A larger hard disk for the private photos | Ein VPN schützt die Verbindung ins Firmennetz.
 Q Which mode of IPsec is typical between two company sites? | Tunnel mode | Sleep mode | Dark mode | Safe mode | Im Tunnelmodus wird das ganze ursprüngliche IP-Paket geschützt.
 Q What is the special property of a cryptographic hash function? | It is easy to calculate but practically impossible to reverse | It is different every time for exactly the same input data | It is always longer than the file that it was made from | It is a way to compress a file and to unpack it later | Eine Hashfunktion ist eine Einwegfunktion: gleicher Input, gleicher Hash, kein Weg zurück.
@@ -251,6 +293,12 @@ K 4511 | Lightweight Directory Access Protocol (LDAP) | how programs search a di
 K 4120 | The Kerberos Network Authentication Service | how login with tickets works in a Windows domain | wie die Anmeldung mit Tickets in einer Windows-Domäne funktioniert
 K 3748 | Extensible Authentication Protocol (EAP) | which framework for many login methods is used in company Wi-Fi | welcher Rahmen für viele Anmeldeverfahren im Firmen-WLAN genutzt wird
 K 7617 | The 'Basic' HTTP Authentication Scheme | how the simplest login window of a browser sends name and password | wie das einfachste Anmeldefenster eines Browsers Name und Passwort sendet
+W 4254 | The SSH Connection Protocol
+W 4716 | The SSH Public Key File Format
+W 4255 | Using DNS to Securely Publish SSH Key Fingerprints
+W 2428 | FTP Extensions for IPv6 and NATs
+W 5277 | NETCONF Event Notifications
+W 1184 | Telnet Linemode Option
 Q Which question does authorization answer? | What is this user allowed to do? | Who is this user, and is that true? | When was this user born? | Where did this user study? | Autorisierung = Was darf jemand? Authentifizierung = Wer ist jemand?
 Q What is the main idea of OAuth 2.0? | An app gets a limited token and not the user's password | An app gets the user's password and stores it for later | An app gets access to everything on the user's computer | An app gets a new user name from the provider each day | OAuth gibt ein begrenztes Zugriffstoken weiter, nicht das Passwort.
 Q What is "two-factor authentication"? | Two different kinds of proof, such as password and phone | Two passwords that are typed one after the other | Two people who share one account in the company | Two computers that are switched on at the same time | Zwei verschiedene Arten von Nachweis, z. B. Wissen (Passwort) und Besitz (Smartphone).
@@ -284,6 +332,12 @@ K 4732 | Internet Denial-of-Service Considerations | which different kinds of ov
 K 7258 | Pervasive Monitoring Is an Attack | why the IETF sees mass surveillance as an attack | warum die IETF Massenüberwachung als Angriff ansieht
 K 6973 | Privacy Considerations for Internet Protocols | how protocol designers should think about privacy | wie Entwickler von Protokollen den Datenschutz mitdenken sollen
 K 9424 | Indicators of Compromise (IoCs) | which traces show that a system has been attacked | welche Spuren zeigen, dass ein System angegriffen wurde
+W 6901 | JSON Pointer
+W 6902 | JSON Patch
+W 8949 | Concise Binary Object Representation (CBOR)
+W 6350 | vCard Format Specification
+W 7763 | The text/markdown Media Type
+W 2397 | The "data" URL scheme
 Q What does a DDoS attack try to do? | Overload a service so that real users cannot reach it | Repair a service that has been slow for many weeks | Copy the design of a website for another company | Improve the search results of a small online shop | DDoS = Distributed Denial of Service: Überlastung durch sehr viele Anfragen.
 Q Which three goals does the "CIA triad" name? | Confidentiality, integrity, availability | Control, Internet, administration | Computers, information, applications | Cost, innovation, automation | Vertraulichkeit, Integrität, Verfügbarkeit.
 Q What does "IP spoofing" mean? | Sending packets with a false source address | Buying a large number of IP addresses | Changing the IP address once every day | Reading an IP address aloud on the phone | Beim IP-Spoofing wird die Absenderadresse gefälscht.
@@ -317,6 +371,12 @@ K 6838 | Media Type Specifications and Registration | how types such as image/pn
 K 1952 | GZIP File Format | how files with the ending .gz are built | wie Dateien mit der Endung .gz aufgebaut sind
 K 7946 | The GeoJSON Format | how places and areas on a map are described in JSON | wie Orte und Flächen auf einer Karte in JSON beschrieben werden
 K 9512 | YAML Media Type | which official type name files in YAML have on the web | welchen offiziellen Typnamen YAML-Dateien im Web haben
+W 4733 | RTP Payload for DTMF Digits
+W 6120 | XMPP: Core
+W 7826 | Real-Time Streaming Protocol Version 2.0
+W 6086 | SIP INFO Method
+W 3323 | A Privacy Mechanism for SIP
+W 7641 | Observing Resources in CoAP
 Q Which line is valid JSON? | {"name": "Anna"} | {name: 'Anna'} | <name>Anna</name> | name = Anna | In JSON stehen Namen und Texte in doppelten Anführungszeichen.
 Q Which brackets does JSON use for a list of values? | [ ] | ( ) | { } | < > | Arrays stehen in eckigen, Objekte in geschweiften Klammern.
 Q Which encoding must JSON use when systems exchange it with each other? | UTF-8 | ASCII only | Morse code | Base64 only | Zwischen Systemen muss JSON in UTF-8 kodiert sein.
@@ -350,6 +410,12 @@ K 6716 | Definition of the Opus Audio Codec | how speech and music are compresse
 K 3711 | The Secure Real-time Transport Protocol (SRTP) | how sound and picture of a call are encrypted | wie Ton und Bild eines Gesprächs verschlüsselt werden
 K 7252 | The Constrained Application Protocol (CoAP) | how tiny sensors talk to each other in a way similar to HTTP | wie winzige Sensoren ähnlich wie bei HTTP miteinander kommunizieren
 K 5545 | iCalendar | how appointments are saved so that different calendars can read them | wie Termine gespeichert werden, damit verschiedene Kalender sie lesen können
+W 4948 | Report from the IAB Workshop on Unwanted Traffic
+W 6274 | Security Assessment of the Internet Protocol Version 4
+W 5927 | ICMP Attacks against TCP
+W 6169 | Security Concerns with IP Tunneling
+W 8900 | IP Fragmentation Considered Fragile
+W 5782 | DNS Blacklists and Whitelists
 Q What is the main job of SIP in Internet telephony? | Setting up and ending calls | Carrying the voice itself | Charging the phone battery | Printing the phone bill | SIP ist für die Signalisierung zuständig, die Sprache läuft über RTP.
 Q Why do voice and video usually run over UDP? | Repeated old data would come too late to be useful | Pictures and voices are too small for a TCP packet | TCP connections are not allowed in private homes | UDP improves the quality of a bad microphone | Verspätete Wiederholungen nützen nichts. Ein kleiner Verlust stört weniger als eine lange Verzögerung.
 Q What does "latency" mean in a video call? | The delay between sending and receiving | The size of the computer screen | The number of people who join the call | The volume of the loudspeaker | Latenz = Verzögerung.
@@ -383,6 +449,12 @@ K 1925 | The Twelve Networking Truths | which humorous truths every network engi
 K 2795 | The Infinite Monkey Protocol Suite | how endless monkeys with typewriters could be organized | wie man unendlich viele Affen mit Schreibmaschinen organisieren könnte
 K 5841 | TCP Option to Denote Packet Mood | how a TCP packet could show that it is happy or sad | wie ein TCP-Paket zeigen könnte, dass es fröhlich oder traurig ist
 K 9564 | Faster Than Light Speed Protocol (FLIP) | how a packet could arrive before it was sent | wie ein Paket ankommen könnte, bevor es gesendet wurde
+W 968 | Twas the Night Before Start-up
+W 3751 | Omniscience Protocol Requirements
+W 3251 | Electricity over IP
+W 2550 | Y10K and Beyond
+W 4824 | IP Datagrams over the Semaphore Flag Signaling System
+W 8565 | Hypertext Jeopardy Protocol
 Q On which date are the joke RFCs normally published? | April 1 | December 24 | October 31 | January 1 | Am 1. April, dem April Fools' Day.
 Q What is an "avian carrier" in RFC 1149? | A bird that carries messages | A truck with a large antenna | A fast airplane for the mail | A new kind of network cable | avian = Vogel-; gemeint ist die Brieftaube (carrier pigeon).
 Q Which answer does a teapot give when it is asked to brew coffee under the coffee protocol? | 418 I'm a teapot | 200 Coffee is ready | 404 Cup not found | 500 Too much sugar | Der Scherzcode 418 ist bis heute in vielen Programmen zu finden.

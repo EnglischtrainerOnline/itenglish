@@ -4,6 +4,7 @@
                                ->  gateway/rfc-quiz.json   (Quiz-Rubrik x, quiz/#x-t<nr>; Format wie history-quiz.json)
 Textdateien:  ## Thema | Bereich | Lernfelder      E englische Einführung      D dieselbe auf Deutsch      V english = Deutsch (6)      S Sprechaufgabe (3)
   K Nummer | Kurztitel | how/what/why … (Nebensatz) | wie/was/warum … (10 wichtige RFCs)
+  W Nummer | Kurztitel (6 aktuelle RFCs, die nur als falsche Antworten dienen; Regel von Kip, 2.1.2027: Was irgendwo richtig ist, ist nie eine falsche Antwort, und veraltete Nummern sind nie Antworten zum Ablenken)
   Q Frage | richtig | falsch | falsch | falsch | Erklärung auf Deutsch (10 Fragen)
 Aus jeder K-Zeile wird eine Frage „Which RFC do you open to find out …?“; zusammen 20 Fragen je Thema.
 Neue Themen nur hinten anhängen: die Nummer eines Themas steht in Links und in den Meilensteinen.
@@ -24,7 +25,7 @@ for f in sorted((ROOT/"tools/rfc-fragen").glob("*.txt")):
         l = l.strip(); w = f"{f.name}:{n}"
         if not l: continue
         k, x = l.split(" ", 1); p = [y.strip() for y in x.split(" | ")]
-        if k == "##": T.append({"t": p[0], "c": p[1], "lf": p[2], "v": [], "s": [], "k": [], "q": []}); continue
+        if k == "##": T.append({"t": p[0], "c": p[1], "lf": p[2], "v": [], "s": [], "k": [], "w": [], "q": []}); continue
         t = T[-1]
         if k in "ED": t[k.lower()] = x
         elif k == "V":
@@ -37,6 +38,11 @@ for f in sorted((ROOT/"tools/rfc-fragen").glob("*.txt")):
             if z not in IDX: err.append(f"{w}: RFC {z} steht nicht im Verzeichnis")
             elif len(IDX[z]) > 4 and IDX[z][4] and z not in ALT: print(f"Achtung {w}: RFC {z} ist ersetzt durch {IDX[z][4]}")
             t["k"].append([z] + p[1:])
+        elif k == "W":
+            z = int(p[0])
+            if len(p) != 2 or z not in IDX: err.append(f"{w}: RFC {z} steht nicht im Verzeichnis oder Zeile falsch")
+            elif IDX[z][3] == "H" or len(IDX[z]) > 4 and IDX[z][4]: print(f"Achtung {w}: RFC {z} (falsche Antwort) ist nicht mehr aktuell, bitte ersetzen")
+            t["w"].append([z, p[1]])
         elif k == "Q":
             if len(p) != 6 or not all(p): err.append(f"{w}: Zeile braucht 6 Teile (hat {len(p)})"); continue
             if len({y.lower() for y in p[1:5]}) != 4: err.append(f"{w}: Antworten nicht verschieden")
@@ -45,17 +51,22 @@ for f in sorted((ROOT/"tools/rfc-fragen").glob("*.txt")):
         else: err.append(f"{w}: unbekannte Zeile")
 Q, nums = [], {}
 for i, t in enumerate(T):
-    if (len(t["v"]), len(t["s"]), len(t["k"]), len(t["q"])) != (6, 3, 10, 10) or "e" not in t or "d" not in t: err.append(f"{t['t']}: Anzahl der Zeilen stimmt nicht")
+    if (len(t["v"]), len(t["s"]), len(t["k"]), len(t["w"]), len(t["q"])) != (6, 3, 10, 6, 10) or "e" not in t or "d" not in t: err.append(f"{t['t']}: Anzahl der Zeilen stimmt nicht")
     name = lambda k: f"RFC {k[0]}: {k[1]}"
     for k in t["k"]:
         if k[0] in nums: err.append(f"RFC {k[0]} doppelt: {nums[k[0]]} / {t['t']}")
         nums[k[0]] = t["t"]
-        wrong = random.Random(f"rfc{k[0]}").sample([y for y in t["k"] if y is not k], 3); d = IDX[k[0]][2] if k[0] in IDX else 190001
+        wrong = random.Random(f"rfc{k[0]}").sample(t["w"], 3); d = IDX[k[0]][2] if k[0] in IDX else 190001
         t["q"].append([f"Which RFC do you open to find out {k[2]}?", name(k)] + [name(y) for y in wrong] + [f"RFC {k[0]} ({MON[d%100-1]} {d//100}) erklärt, {k[3]}."])
     for p in t["q"]:
         s = (p[0].lower(), p[1].lower())
         if s in seen: err.append(f"Frage mit derselben richtigen Antwort gibt es schon ({seen[s]}): {p[0]}")
         seen[s] = t["t"]; Q.append([i] + p)
+for t in T:
+    for y in t["w"]:
+        if y[0] in nums: err.append(f"{t['t']}: RFC {y[0]} ist falsche Antwort, aber bei „{nums[y[0]]}“ eine richtige")
+    R = {p[1].lower() for p in t["q"]}
+    err += [f"{t['t']}: „{x}“ ist hier falsch, aber bei einer anderen Frage des Themas richtig: {p[0]}" for p in t["q"] for x in p[2:5] if x.lower() in R]
 if err: sys.exit("\n".join(err))
 js = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
 OUT = {"gateway/rfc-themen.json": js({"v": 1, "t": [{y: t[y] for y in ("t", "c", "lf", "e", "d", "k", "v", "s")} for t in T]}),
