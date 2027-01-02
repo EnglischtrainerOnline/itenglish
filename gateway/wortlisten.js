@@ -168,6 +168,7 @@ root.addEventListener("click",function(ev){ var b=ev.target.closest("button"); i
     example(e).then(function(r){ x.innerHTML=(r?'<p lang="en"><b>'+esc(r[0])+'</b></p><p lang="de"><i>'+esc(r[1])+"</i></p>"+(r[2]?"<p><small>Tatoeba.org "+esc(r[2])+", CC BY 2.0 FR</small></p>":""):"<p>Zu dieser Bedeutung gibt es noch keinen Beispielsatz.</p>")+foot; },function(){ x.innerHTML="<p>Der Beispielsatz konnte nicht geladen werden.</p>"+foot; }); } });
 root.addEventListener("change",function(ev){ if(ev.target.id==="wlFs"){ S.f=ev.target.value; draw(); rnd(); } });
 var t0=0; root.addEventListener("input",function(ev){ if(ev.target.id!=="wlS") return; clearTimeout(t0); t0=setTimeout(function(){ q=ev.target.value; lim=250; rows(); },140); });
+var t1=0; window.addEventListener("gwdone",function(){ clearTimeout(t1); t1=setTimeout(function(){ if(D&&bar&&!root.closest("[hidden]")){ bar(); prog(); } },60); });   /* auch wenn eine Frage über „Punkte sammeln“ oben gelöst wird */
 window.addEventListener("hashchange",function(){ if(D&&fromHash()){ draw(); rnd(); } });
 function load(){ var js=function(u){ return fetch(u,{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }; Promise.all([js("wortlisten.json"),js("wortlisten-quiz.json")]).then(function(j){ D=j[0]; prepQ(j[1]); build(); }).catch(function(){ root.innerHTML='<p class="wl-msg" role="status">Die Wortlisten konnten nicht geladen werden. Prüfe die Verbindung.</p><button type="button" class="wl-b">Nochmal versuchen</button>'; root.querySelector("button").onclick=load; }); }
 load();

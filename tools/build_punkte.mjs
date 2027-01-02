@@ -6,7 +6,7 @@
    Was entsteht:
      punkte/seiten.json   {v, n: Fragen im ganzen Gateway, lfs: Lernfelder, p: {Seite: [Stücke]}}
      punkte/t-<LF>.json   {c1: "Kennungen …", e3: …}   je Thema die Kennungen aller Fragen, 7 Zeichen je Frage, ohne Trennzeichen
-     punkte/g.json, r.json, h.json, f.json   dasselbe je Grammatik-Unit, Recherche-Thema, Geschichtsthema, Fehler-Thema
+     punkte/g.json, r.json, h.json, f.json, l.json   dasselbe je Grammatik-Unit, Recherche-Thema, Geschichtsthema, Fehler-Thema, Lernfeld im Wortlisten-Quiz
      punkte/neu.json      {n: Quizze mit Punkten, f: Fragen im ganzen Gateway, d: {Tag: n am Ende des Tages}} für die Zeile „Quizze mit Punkten“ auf der Startseite (2.1.2027, Kips Wunsch).
                           Ein Quiz = ein Thema mit Fragen in den Sammlungen oben, eine Lernziele-Karte mit Fragen (lernziele/fragen/), ein Thema mit Phrasen-Quiz (gateway/phrasen/) oder ein veröffentlichter Blogbeitrag mit Quiz. Der Tag gilt für Wien.
                           Aus d rechnet index.html „+x neu“ (höchstens die letzten sieben Tage). Ein neuer Tag kommt nur dazu, wenn sich n ändert.
@@ -30,7 +30,7 @@ const id=box.window.GWDone.id;
 
 const NOSHUF=/\b(of the above|of these answers|of the options)\b|^(both|neither) [A-D]\b/i;
 /* ---------- Fragensammlungen lesen: BANK[Sammlung][Schlüssel] = {t: Titel, ids: [...]} ---------- */
-const BANK={t:{},g:{},r:{},h:{},f:{},v:{},w:{},x:{},o:{},y:{}}, LFS=[];
+const BANK={t:{},g:{},r:{},h:{},f:{},v:{},w:{},x:{},o:{},y:{},l:{}}, LFS=[];
 function take(list){ const seen=new Set(), out=[]; for(const [q,o] of list){ if(new Set(o).size!==4) continue; const k=q+"|"+o[0]; if(seen.has(k)) continue; seen.add(k); out.push(id(q,o[0])); } return out; }
 for(const f of fs.readdirSync("gateway").filter(f=>/^q-.+\.json$/.test(f)).sort()){
   const d=J("gateway/"+f); LFS.push(d.lf);
@@ -48,6 +48,9 @@ for(const [k,f] of [["r","research"],["h","history"],["f","spot"],["v","gaming"]
   const M=J("gateway/"+f+"-quiz.json");
   M.t.forEach((t,i)=>{ BANK[k][i]={t:t.t+" ["+t.c+"]",ids:take(M.q.filter(q=>q[0]===i).map(q=>k==="f"?["Which sentence is correct?",q.slice(1,5)]:[q[1],q.slice(2,6)]))}; });
 }
+
+/* Quiz der Seite Wortlisten (B2–C1, nur Kollokationen), je Lernfeld und Modul; Kennung wie in gateway/wortlisten.js. Zählt nur auf dieser Seite, nicht bei „Fragen im ganzen Gateway“ (das Zufallsquiz kennt diese Fragen nicht). */
+{ const M=J("gateway/wortlisten-quiz.json"); for(const k of Object.keys(M.s)) BANK.l[k]={t:k,ids:M.s[k].map(i=>id("wk|"+M.q[i][1].toLowerCase(),""))}; }
 
 /* ---------- Welche Seite bekommt welche Fragen ----------
    Schlüssel = Adresse ab dem Hauptordner; Seiten im Haupt-Gateway: "gateway/#<Seite>" (Name wie in GWPages.route).
@@ -103,7 +106,7 @@ const SEITEN={
   "gateway/#phrasen":[["t",/Small Talk|Giving and Receiving Feedback|Asking Employers Smart Questions|Constructive Feedback/]],
   "gateway/#phrasal":[["g",/Phrasal/]],
   "gateway/#linking":[["g",/And, But, Or, So|Although|Connecting Ideas|Conjunctions/]],
-  "gateway/#wortlisten":[["t",/Terminology|IT Workplace Vocabulary/]],
+  "gateway/#wortlisten":["l:*"],
   "gateway/#lexicon":[["t",/Terminology/]],
   "gateway/#lernpfad":[["g",/^(Am \/ Is \/ Are|Have Got|There Is|This, That|A \/ An|Plural)/]],
   "gateway/#tipptrainer":[["r",/Computer Peripherals|Hardware Essentials/],["t",/Keyboard Access/]],
@@ -143,7 +146,7 @@ function resolve(key,deep){
 }
 function idsOf(s){
   if(s==="*") return null;
-  const m=/^([tgrhfvwxoy]):(.+)$/.exec(s), b=m[1], k=m[2];
+  const m=/^([tgrhfvwxoyl]):(.+)$/.exec(s), b=m[1], k=m[2];
   if(k==="*") return Object.values(BANK[b]).flatMap(x=>x.ids);
   if(b==="t"&&/:\*$/.test(k)) return Object.keys(BANK.t).filter(y=>y.indexOf(k.slice(0,-1))===0).flatMap(y=>BANK.t[y].ids);
   if(!BANK[b][k]) throw new Error("unbekannt: "+s); return BANK[b][k].ids;
@@ -155,7 +158,7 @@ for(const key of Object.keys(SEITEN)){
   if(sl.indexOf("*")<0){
     const n=new Set(sl.flatMap(idsOf)).size;
     if(n<MIN) throw new Error(key+": nur "+n+" Fragen");
-    if(LISTE) console.log(key.padEnd(34)+String(n).padStart(6)+"  "+sl.map(s=>{ const m=/^([tgrhfvwxoy]):(.+)$/.exec(s); return BANK[m[1]][m[2]]?BANK[m[1]][m[2]].t:s; }).join(" | ").slice(0,230));
+    if(LISTE) console.log(key.padEnd(34)+String(n).padStart(6)+"  "+sl.map(s=>{ const m=/^([tgrhfvwxoyl]):(.+)$/.exec(s); return BANK[m[1]][m[2]]?BANK[m[1]][m[2]].t:s; }).join(" | ").slice(0,230));
   }
 }
 
@@ -165,10 +168,11 @@ const all=new Set();
 function dump(name,keys,cut){ const o={}; for(const k of keys){ o[cut(k)]=BANK[name.charAt(0)][k].ids.join(""); BANK[name.charAt(0)][k].ids.forEach(x=>all.add(x)); } w("punkte/"+name+".json",JSON.stringify(o)); }
 for(const lf of LFS) dump("t-"+lf,Object.keys(BANK.t).filter(k=>k.indexOf(lf+":")===0),k=>k.slice(lf.length+1));
 for(const b of ["g","r","h","f","v","w","x","o","y"]) dump(b,Object.keys(BANK[b]),k=>k);
+w("punkte/l.json",JSON.stringify(Object.fromEntries(Object.entries(BANK.l).map(([k,x])=>[k,x.ids.join("")]))));
 w("punkte/alle.txt",[...all].join(""));
-w("punkte/seiten.json",JSON.stringify({v:1,n:all.size,lfs:LFS,p:P}));
+w("punkte/seiten.json",JSON.stringify({v:2,n:all.size,lfs:LFS,p:P}));
 { let n=0;
-  for(const b of Object.values(BANK)) for(const x of Object.values(b)) if(x.ids.length) n++;
+  for(const b of Object.keys(BANK)) if(b!=="l") for(const x of Object.values(BANK[b])) if(x.ids.length) n++;   /* l: wird unten je Wortliste gezählt */
   for(const f of fs.readdirSync("lernziele/fragen").filter(f=>f.endsWith(".json"))) for(const deck of Object.values(J("lernziele/fragen/"+f))) n+=Object.keys(deck).length;
   for(const f of fs.readdirSync("blog/posts").filter(f=>f.endsWith(".json"))){ const p=J("blog/posts/"+f); if(p.status==="published"&&p.quiz&&p.quiz.length) n++; }
   for(const a of J("gateway/phrasen/index.json").a) n+=a[4].filter(t=>t[2]).length;   /* Phrasen-Quiz je Thema (Seite Redemittel, tools/build_phrasen.py) */
@@ -186,4 +190,4 @@ w("punkte/seiten.json",JSON.stringify({v:1,n:all.size,lfs:LFS,p:P}));
   if(!CHECK) console.log("Quizze mit Punkten: "+n);
 }
 if(CHECK){ if(alt){ console.log("punkte/ is out of date ("+alt+" files)"); process.exit(1); } console.log("punkte/ is up to date"); process.exit(0); }
-console.log("punkte/: "+Object.keys(P).length+" Seiten, "+all.size+" Fragen im Gateway, "+(LFS.length+6)+" Dateien");
+console.log("punkte/: "+Object.keys(P).length+" Seiten, "+all.size+" Fragen im Gateway, "+(LFS.length+7)+" Dateien");

@@ -16,8 +16,8 @@ if(window.GWSeite) return;
 var D=document, W=window, BASE=(D.currentScript&&D.currentScript.src||"").replace(/seitenpunkte\.js.*$/,"");
 try{ if(W.top!==W.self||/[?&]embed=/.test(location.search)) return; }catch(e){ return; }
 var ROOT=""; try{ ROOT=new URL(BASE).pathname; }catch(e){}
-var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",g:"gateway/grammar-ws.json",v:"gateway/gaming-quiz.json",w:"gateway/tutorial-quiz.json",x:"gateway/rfc-quiz.json",o:"gateway/original-quiz.json",y:"gateway/kali-quiz.json"};
-var NAME={t:"Lernfeld",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele",w:"Tutorials",x:"RFC-Index",o:"Originaltexte",y:"Kali Linux"};
+var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",g:"gateway/grammar-ws.json",v:"gateway/gaming-quiz.json",w:"gateway/tutorial-quiz.json",x:"gateway/rfc-quiz.json",o:"gateway/original-quiz.json",y:"gateway/kali-quiz.json",l:"gateway/wortlisten-quiz.json"};
+var NAME={t:"Lernfeld",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele",w:"Tutorials",x:"RFC-Index",o:"Originaltexte",y:"Kali Linux",l:"Wortlisten"};
 var cache={}, neu=false, MAP=null, row=null, cur=null, seq=0, tm=0;
 function get(u,text){ return cache[u]||(cache[u]=(neu&&/^punkte\//.test(u)?fetch(BASE+u+"?"+MAP.n,{cache:"no-store"}):fetch(BASE+u)).then(function(r){ if(!r.ok) throw new Error(u); return text?r.text():r.json(); }).catch(function(e){ delete cache[u]; throw e; })); }
 function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
@@ -56,7 +56,7 @@ function where(){
 function chunks(s){ var a=[], i; for(i=0;i+7<=s.length;i+=7) a.push(s.substr(i,7)); return a; }
 /* Stück -> Promise [[Stück eines einzelnen Themas, [Kennungen]], …] */
 function parts(s){
-  var m=/^([tgrhfvwxoy]):(.+)$/.exec(s), b, k, lf, i;
+  var m=/^([tgrhfvwxoyl]):(.+)$/.exec(s), b, k, lf, i;
   if(!m) return Promise.resolve([]);
   b=m[1]; k=m[2];
   if(b==="t"){ i=k.lastIndexOf(":"); lf=k.slice(0,i); k=k.slice(i+1);
@@ -83,7 +83,7 @@ var NOSHUF=/\b(of the above|of these answers|of the options)\b|^(both|neither) [
 function gapFull(x){ var a=String(x[1]).split(" / "), i=0; return String(x[0]).replace(/_{3,}/g,function(){ return a[Math.min(i++,a.length-1)]; }); }
 function uniq(list){ var seen={}; return list.filter(function(q){ var k=q.q+"|"+q.o[q.a]; if(seen[k]||new Set(q.o).size!==4) return false; seen[k]=1; return true; }); }
 function questions(s){
-  var m=/^([tgrhfvwxoy]):(.+)$/.exec(s), b=m[1], k=m[2], i, lf;
+  var m=/^([tgrhfvwxoyl]):(.+)$/.exec(s), b=m[1], k=m[2], i, lf;
   if(b==="t"){ i=k.lastIndexOf(":"); lf=k.slice(0,i); k=k.slice(i+1);
     var v=(/[ac]$/.exec(k)||[""])[0], no=parseInt(k.slice(1),10);
     return get("gateway/"+(v?"niveau/":"q-")+lf+".json").then(function(Q){
@@ -96,6 +96,12 @@ function questions(s){
     return {title:x?x[1]:"Grammatik",kick:"Grammatik · Unit "+k+" · Fragen zu dieser Seite",en:true,id:"g-"+k,more:[["Grammatik: alle Units",BASE+"gateway/#grammar"]],
       list:uniq(it.map(function(y){ var spot=typeof y[0]==="number", gap=!spot&&y[0].indexOf("___")>=0; return {q:spot?"Which sentence is correct?":y[0],o:y.slice(1,5),a:0,e:gap?gapFull(y):"",sent:gap}; }))};
   });
+  /* Wortlisten: dieselben Fragen, Kennungen und Punkte wie das Quiz auf der Seite selbst (gateway/wortlisten.js) */
+  if(b==="l") return get(FILE.l).then(function(M){
+    if(!M.s[k]) throw new Error(s);
+    return {title:"Wortlisten: "+k,kick:"Niveau B2–C1 · Fragen zu dieser Seite",id:"wl-"+k,pk:"wlProg1",more:[["Wichtige Wörter in "+k,BASE+"gateway/#wortlisten?b=lernfeld&lf="+k+"&w=alle&n=50"]],
+      list:M.s[k].map(function(i){ var q=M.q[i]; return {h:1,k:"wk|"+q[1].toLowerCase(),q:'<span lang="en">'+esc(q[0])+"</span>",o:q.slice(1,5).map(esc),a:0,de:true,e:'<b lang="en">'+esc(q[1])+"</b> = "+esc(q[5])}; })};
+  });
   return get(FILE[b]).then(function(M){
     var t=M.t[+k], f=b==="f"; if(!t) throw new Error(s);
     return {title:t.t,kick:NAME[b]+" · "+t.c+" · Fragen zu dieser Seite",en:!f,id:b+"-t"+k,more:[],
@@ -104,7 +110,7 @@ function questions(s){
 }
 function onQuiz(){ return location.pathname.replace(/index\.html$/,"")===ROOT+"quiz/"; }
 /* Stück eines Themas -> Code der Seite Quiz (quiz/#t-lf1-c3, #g-12, #r-t5) */
-function code(s){ var m=/^([tgrhfvwxoy]):(.+)$/.exec(s), k=m[2], i=k.lastIndexOf(":"); return m[1]==="t"?"t-"+k.slice(0,i).toLowerCase()+"-"+k.slice(i+1):m[1]==="g"?"g-"+k:m[1]+"-t"+k; }
+function code(s){ var m=/^([tgrhfvwxoyl]):(.+)$/.exec(s), k=m[2], i=k.lastIndexOf(":"); return m[1]==="t"?"t-"+k.slice(0,i).toLowerCase()+"-"+k.slice(i+1):m[1]==="g"?"g-"+k:m[1]+"-t"+k; }
 function box(){
   if(W.GWBox) return Promise.resolve();
   return cache.box||(cache.box=new Promise(function(ok,no){ var s=D.createElement("script"); s.src=BASE+"gateway/quizbox.js"; s.onload=function(){ ok(); }; s.onerror=function(){ delete cache.box; s.remove(); no(new Error("quizbox")); }; D.body.appendChild(s); }));
