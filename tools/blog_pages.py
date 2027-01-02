@@ -343,7 +343,7 @@ def build(c):
     tp = {t["route"]: t for t in c["tp"]}
     def first(h, sec_): m = re.search(r'<h2 class="sec">'+sec_+r'</h2>(?:<p class="hint">.*?</p>)?<(p|ol)>(.*?)</\1>', h, re.S); return m.group(2) if m else ""
     txt = lambda x: html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
-    SKIP = {"Blog-Bibliothek", "Startseite", "Kursinfos", "Willkommen", "Notizen", "Zusammenfassungen", "Durchsagen", "Vom Trainer", "Rangliste", "Impressum", "Blog", "Datenschutz", "Discord", "Alle Übungen"}
+    SKIP = {"Blog-Bibliothek", "Neuigkeiten", "Startseite", "Kursinfos", "Willkommen", "Notizen", "Zusammenfassungen", "Durchsagen", "Vom Trainer", "Rangliste", "Impressum", "Blog", "Datenschutz", "Discord", "Alle Übungen"}
     W = []
     for l in re.search(r'PAGES = """(.*?)"""', (ROOT/"tools/build_search.py").read_text(encoding="utf-8"), re.S).group(1).strip().splitlines():
         n, u, dsc, _ = l.split("|")

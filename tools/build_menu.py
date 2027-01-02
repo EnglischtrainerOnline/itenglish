@@ -18,7 +18,7 @@ MENU = [
    ("Arbeitsblätter", "#arbeitsblatt"), ("Clipkurse", "clipkurse/"), ("Lernpläne", "roadmap-generator/"), ("Mindmaps", "#mindmap"), ("Prompts", "#prompt-generator"),
    ("Quizze", "quiz/"), ("Spickzettel", "spickzettel-generator/"), ("Tests", "#tests")]]),
  ("Kursinfos", "subKurs", "#course", [
-   [("Willkommen", "#willkommen"), ("Blog", "blog/")],
+   [("Willkommen", "#willkommen"), ("Blog", "blog/"), ("Neuigkeiten", "#neues")],
    [("Gruppenaufgaben", "#aufgaben"), ("Selbstlernen", "#selbstlernen")],
    [("Durchsagen", "#durchsagen"), ("Folien", "#folien", "praesentationen"), ("Gruppennachricht", "#nachricht"), ("Notizen", "#notes"), ("Zusammenfassungen", "#zusammenfassungen")]]),
  ("Lernweg", "subWeg", "#lernweg", [[

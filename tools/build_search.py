@@ -12,6 +12,7 @@ PAGES = """Startseite||Einstieg in das Gateway|home cover
 Themenpool|gateway/#pool|Alle Lernfeld-Themen mit Material|lernfelder topics lernfeld topic pool
 Kursinfos|gateway/#course|Infos zum laufenden Kurs|course
 Willkommen|gateway/#willkommen|Ablauf, Pausenzeiten, Kontakt und Feedback|pausen pausenzeiten kontakt feedback trainer brb
+Neuigkeiten|gateway/#neues|Neue Werkzeuge, Spiele und Inhalte auf einen Blick|neu neues neuheiten was ist neu what's new whats new news updates changelog
 Gruppenaufgaben|gateway/#aufgaben|Aufgaben für Gruppen, zum Abhaken|group tasks aufgaben
 Selbstlernen|gateway/#selbstlernen|Aufgaben für 15 bis 30 Minuten allein|self study selbststudium selbstlernaufgaben
 Notizen|gateway/#notes|Unterrichtsnotizen und Kollokationen|lesson notes unterrichtsnotizen karteikarten quizlet

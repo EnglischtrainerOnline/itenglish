@@ -113,6 +113,14 @@ for f in files:
     s2 = re.sub(r"<script(?![^>]*\bsrc=)[^>]*>.*?</script>", "", s, flags=re.S)
     for u in re.findall(r'<(?:a|link|script|img|source|image)\b[^>]*?\s(?:href|src)="([^"]*)"', s2): link(n, base, u)
 
+# 4a Neuigkeiten (gateway/neues.json): Felder vollständig, neueste zuerst, Ziele vorhanden
+nw = json.loads(rd("gateway/neues.json")); nwic = set(re.findall(r"^([a-z]+):'<", rd("gateway/neues.js"), re.M))
+if [e["d"] for e in nw] != sorted((e["d"] for e in nw), reverse=True): bad("News page", "gateway/neues.json: newest entries must come first")
+if len({e["d"]+e["t"] for e in nw}) != len(nw): bad("News page", "gateway/neues.json: an entry is listed twice")
+for e in nw:
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d", e["d"]) or e.get("k") not in ("w", "s", "i", "v") or e.get("i") not in nwic or not e.get("x"): bad("News page", f"gateway/neues.json: {e['t']}: date, kind, icon or text is missing or unknown")
+    link("gateway/index.html", ROOT/"gateway", e["u"] if e["u"][0] == "#" else "../"+e["u"])
+
 # 5 Angaben für Suchmaschinen und Linkvorschau
 for p in PARTS:
     s = rd(p+"index.html"); n = p or "Startseite"
