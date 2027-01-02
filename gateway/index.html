@@ -3011,6 +3011,8 @@ function courseBlock(lf){
   if(!u && !fb) return '';
   return `<div class="pres"><span class="lbl">${u?'Kurs':'Folien'}</span>${u?`<a class="btn key" href="${esc(u)}" target="_top" title="Interaktiver Kurs mit Übungen und KI-Hilfe">Kurs öffnen</a>`:''}${fb}${u?`<span style="color:var(--muted);font-size:14px">10 Lektionen mit Wortschatz, Dialogen, Übungen und KI-Fragen</span>`:''}</div>`;
 }
+/* Wortliste zu LF1 bis LF12b (Seite Wortlisten, 2.1.2027) */
+function wordBlock(lf){ return /^LF\d+[ab]?$/.test(lf)?`<div class="pres"><span class="lbl">Wortliste</span><a class="btn key" href="#wortlisten?b=lernfeld&amp;lf=${lf}&amp;w=alle&amp;n=50" title="Die wichtigsten Wörter in ${lf} mit Übersetzung, Aussprache und Quiz">Wichtige Wörter in ${lf}</a><span style="color:var(--muted);font-size:14px">50 bis 250 Wörter mit Übersetzung und Punkte-Quiz</span></div>`:''; }
 /* Themenpool as a cyber library (cyberlib.js): one bookcase per group, one book per Lernfeld */
 const SHELF = {BASIS:"Basismodule", ALL:"Lernfelder", FIAE:"3. Jahr: Anwendungsentwicklung", FISI:"3. Jahr: Systemintegration", ITSM:"IT-Systemmanagement", BUERO:"Büromanagement", ZQ:"Zusatzqualifikationen"};
 function tile(lf){
@@ -3031,7 +3033,7 @@ function tiles(){
 function lfView(lf){
   const items = T.filter(t=>t.lf===SRC(lf) && passes(t,lf));
   const total = T.filter(t=>t.lf===SRC(lf)).length, p = PATH(lf);
-  let h = `<div class="lfhead" id="${slug(lf)}"><span class="id">${lf}</span><h2>${esc(META.titles[lf])}</h2>${DE[lf]?`<span style="display:block;opacity:.7;font-size:.9em">${esc(DE[lf])}</span>`:''}${GL[p]?`<span class="badge">${GL[p]}</span>`:p!=="ALL"?`<span class="badge">${p}-Weg · 3. Ausbildungsjahr</span>`:''}${TOP}</div>${presBlock(lf)}${courseBlock(lf)}${NOTE[lf]?`<p style="opacity:.75;margin:.5rem 0">${esc(NOTE[lf])}</p>`:''}`;
+  let h = `<div class="lfhead" id="${slug(lf)}"><span class="id">${lf}</span><h2>${esc(META.titles[lf])}</h2>${DE[lf]?`<span style="display:block;opacity:.7;font-size:.9em">${esc(DE[lf])}</span>`:''}${GL[p]?`<span class="badge">${GL[p]}</span>`:p!=="ALL"?`<span class="badge">${p}-Weg · 3. Ausbildungsjahr</span>`:''}${TOP}</div>${presBlock(lf)}${courseBlock(lf)}${wordBlock(lf)}${NOTE[lf]?`<p style="opacity:.75;margin:.5rem 0">${esc(NOTE[lf])}</p>`:''}`;
   if(!items.length) return h+`<div class="list"><div class="empty">Keine Themen mit diesen Filtern. Ändere die Filter oben.</div></div>`;
   Object.keys(SUBS).forEach(s=>{
     const it = items.filter(t=>t.s===s); if(!it.length) return;

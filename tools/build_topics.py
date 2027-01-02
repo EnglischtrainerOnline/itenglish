@@ -151,6 +151,8 @@ def page(url, title, desc, img, kick, h1, sub, crumbs, body, ld, h1lang="en"):
 def crumbs_ld(l): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u if u.startswith("http") else SITE+u} for i,(n,u) in enumerate(l)]}
 def lfname(lf): return DE.get(lf) or META[lf]
 PAGES = collections.OrderedDict()
+WL = load("gateway/wortlisten.json")["f"]   # Wortlisten je Lernfeld (LF1 bis LF12b): tools/build_wortlisten.py zuerst
+wl = lambda lf: f"gateway/#wortlisten?b=lernfeld&amp;lf={lf}&amp;w=alle&amp;n=50"
 
 def topic(t, prev, nxt):
     lf, qs, tm = t["lf"], questions(t)[:NQ], TERMS[id(t)]
@@ -169,7 +171,7 @@ def topic(t, prev, nxt):
     if lf in NIVEAU:
         qc = f"quiz/#t-{lf.lower()}-{t['s'][0]}{t['n']}"
         b += f'<section><h2 class="sec">Auf deinem Niveau üben</h2><p class="hint">Die Fragen oben sind auf A2–B1. Zu diesem Thema gibt es auch je fünf Fragen für Einsteiger und für Fortgeschrittene, mit Punkten.</p><div class="mat"><a class="btn" href="{qc}a-5">Fragen auf A1</a><a class="btn" href="{qc}c-5">Fragen auf C1–C2</a></div></section>\n'
-    b += f'<section><h2 class="sec">Weiter üben im Gateway</h2><div class="mat"><a class="btn key" href="gateway/#{lf.lower()}">{lf} im Themenpool öffnen</a>{f'<a class="btn" href="quiz/#t-{lf.lower()}-{t["s"][0]}{t["n"]}">Quiz zu diesem Thema</a>' if questions(t) else ""}<a class="btn" href="gateway/#tests">Tests</a><a class="btn" href="gateway/#arbeitsblatt">Arbeitsblätter</a><a class="btn" href="gateway/#lexicon">Vokabeltrainer</a><a class="btn" href="gateway/#tipptrainer">Tipptrainer</a></div></section>\n'
+    b += f'<section><h2 class="sec">Weiter üben im Gateway</h2><div class="mat"><a class="btn key" href="gateway/#{lf.lower()}">{lf} im Themenpool öffnen</a>{f'<a class="btn" href="quiz/#t-{lf.lower()}-{t["s"][0]}{t["n"]}">Quiz zu diesem Thema</a>' if questions(t) else ""}<a class="btn" href="gateway/#tests">Tests</a><a class="btn" href="gateway/#arbeitsblatt">Arbeitsblätter</a>{f'<a class="btn" href="{wl(lf)}">Wortliste {lf}</a>' if lf in WL else ""}<a class="btn" href="gateway/#lexicon">Vokabeltrainer</a><a class="btn" href="gateway/#tipptrainer">Tipptrainer</a></div></section>\n'
     b += '<nav class="pn" aria-label="Weitere Themen dieses Lernfelds">'+(f'<a href="{prev["url"]}" rel="prev"><small>← Vorheriges Thema</small><span lang="en">{e(prev["t"])}</span></a>' if prev else "<i></i>")+(f'<a href="{nxt["url"]}" rel="next"><small>Nächstes Thema →</small><span lang="en">{e(nxt["t"])}</span></a>' if nxt else "")+'</nav>'
     cr = [("Themenpool","gateway/#pool"),(f"{lf}: {META[lf]}",f"thema/{lf.lower()}/")]
     parts = ([f"{len(tm)} Fachbegriffe Englisch–Deutsch"] if tm else [])+([f"{len(qs)} Übungsfragen mit Lösung"] if qs else [])+["Gesprächsfragen und Lernmaterial"]
@@ -182,6 +184,9 @@ for lf, ts in BY.items():
     b = ""
     if lf in FEAT:
         f = FEAT[lf]["de"]; b += f'<section><h2 class="sec">Darum geht es</h2><p>{e(f["a"])}</p><ul>'+"".join(f"<li>{e(x)}</li>" for x in f["l"])+f'</ul><p class="hint">{e(f["s"])}</p>'+(f'<p class="hint"><b>Hinweis:</b> {e(NOTE[lf])}</p>' if lf in NOTE else "")+'</section>\n'
+    if lf in WL:
+        w = [WL[lf][r[0]][int(r[1:])].split("|") for r in WL[lf]["X"].split()[:12]]
+        b += f'<section><h2 class="sec">Wichtige Wörter in {lf}</h2><dl class="voc">'+"".join(f'<div><dt lang="en">{e(x[0])}</dt><dd>{e(x[-1])}</dd></div>' for x in w)+f'</dl><div class="mat"><a class="btn key" href="{wl(lf)}">Ganze Wortliste mit Quiz</a></div></section>\n'
     for s in SUBS:
         it = [t for t in ts if t["s"] == s]
         if it: b += f'<section><h2 class="sec">{SUBS[s]}</h2><ol class="tl" lang="en">'+"".join(f'<li value="{t["n"]}"><a href="{t["url"]}">{e(t["t"])}</a></li>' for t in it)+'</ol></section>\n'

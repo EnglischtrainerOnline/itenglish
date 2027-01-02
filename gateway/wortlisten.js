@@ -34,7 +34,7 @@ var q="", lim=250, st=document.createElement("style"); st.textContent=
 ".wl select{min-height:44px;flex:1 1 260px;max-width:620px;min-width:0;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:inherit;font:inherit;font-size:16px}"+
 ".wl-o[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)!important;font-weight:700!important}.wl-o:hover,.wl-b:hover{border-color:var(--accent)}.wl-b[aria-pressed=true]{border-color:var(--accent);color:var(--accent)!important}.wl-o:disabled{opacity:.38;cursor:default}"+
 ".wl-hd{display:grid;gap:8px;margin:22px 0 14px}.wl-hd p{margin:0;color:var(--muted);font-size:15.5px;max-width:78ch}"+
-".wl-bar{height:8px;border-radius:9px;background:var(--surface);border:1px solid var(--line);overflow:hidden;max-width:560px}.wl-bar i{display:block;height:100%;background:var(--accent)}"+
+".wl-hd p a{color:var(--accent);white-space:nowrap}.wl-bar{height:8px;border-radius:9px;background:var(--surface);border:1px solid var(--line);overflow:hidden;max-width:560px}.wl-bar i{display:block;height:100%;background:var(--accent)}"+
 ".wl-quiz{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:14px}.wl-quiz .qb-bar{margin:0}"+
 ".wl-quiz .qb-bar .btn{min-height:46px;padding:8px 20px;border-radius:999px;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)!important;font-weight:700}#wlD .wl-o[aria-pressed=true]{background:var(--bg);color:var(--accent)!important}"+
 ".wl-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.wl-tools input{flex:1 1 220px;min-width:0;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:16px!important}"+
@@ -128,6 +128,7 @@ function draw(){ var ex=S.b==="extra"; fix(); lim=250;
   $("wlD").hidden=ex&&S.x!=="kern"&&S.x!=="abk"; $("wlD").innerHTML=btn("d","ed","Englisch → Deutsch",S.d==="ed")+btn("d","de","Deutsch → Englisch",S.d==="de");
   $("wlT").textContent=name(); var c=ex||lf()?null:D.c[ix()+wa()[2]], v=c&&c[N.indexOf(size())];
   $("wlC").textContent=ex?X[S.x][1]:lf()?D.f[S.f].n+". Oben stehen die Wörter, die in diesem Lernfeld besonders oft vorkommen und typisch dafür sind.":v?"Mit diesen "+size().toLocaleString("de-DE")+" Wörtern kennst du etwa "+v+" % aller "+(S.w==="alle"?"Nomen, Verben, Adjektive und Adverbien":wa()[1])+" in den "+(S.b==="it"?"IT":"Business")+"-Texten des Gateways.":"Das häufigste Wort steht oben.";
+  if(lf()) $("wlC").insertAdjacentHTML("beforeend",' <a href="#'+S.f.toLowerCase()+'">Themen in '+S.f+" ansehen →</a>");
   bar=window.GWBox?window.GWBox.bar($("wlQ"),"Quiz mit Punkten starten",function(){ return {title:name(),kick:"Wortlisten",list:ql(),id:"wl-"+(ex?S.x:lf()?S.f+"-"+S.v+"-"+size():S.b+"-"+S.w+"-"+size()),pk:"wlProg1",done:prog}; },"Wörter"):null;
   list(); save(); }
 var bar=null;
