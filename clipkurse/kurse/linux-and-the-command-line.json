@@ -1,0 +1,3970 @@
+{
+ "title": "Linux and the Command Line",
+ "title_de": "Linux und die Kommandozeile",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF10b",
+ "level": "A2–B1",
+ "teaser": "Ein schwarzer Bildschirm und ein blinkender Cursor: In 44 kurzen Clips lernst du, einen Linux-Server sicher zu bedienen, von der ersten Zeile bis zum eigenen Skript.",
+ "learn": [
+  "sich im Terminal sicher bewegen und Hilfe finden",
+  "Dateien anlegen, lesen, durchsuchen und löschen",
+  "Benutzer und Rechte erklären und ändern",
+  "Dienste, Protokolle und Speicherplatz prüfen",
+  "mit SSH auf einem entfernten Server arbeiten",
+  "kleine Bash-Skripte schreiben und automatisch starten"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Keine Linux-Vorkenntnisse"
+ ],
+ "about": "Lena beginnt als Junior-Administratorin und betreut den Server eines kleinen Fahrradladens. Du lernst mit ihr: zuerst das Terminal, dann Dateien, Rechte, Dienste und SSH. Am Ende schreibst du ein Skript, das jede Nacht eine Sicherung macht. Die Beispiele passen zu Debian und Ubuntu.",
+ "chapters": [
+  {
+   "t": "First Steps",
+   "de": "Erste Schritte",
+   "lessons": [
+    {
+     "id": "linux-is-already-here",
+     "t": "Linux Is Already Here",
+     "de": "Linux ist schon da",
+     "scenes": [
+      {
+       "show": "title: The System You Never See | Where Linux runs",
+       "en": "It is Lena's first day as a junior administrator. She says: I have never used Linux. Her boss smiles. Yes, you have.",
+       "de": "Es ist Lenas erster Tag als Junior-Administratorin. Sie sagt: Ich habe noch nie Linux benutzt. Ihr Chef lächelt. Doch, hast du."
+      },
+      {
+       "show": "hub: *Linux* > Web servers, Android phones, Routers, Cloud, TVs",
+       "en": "Linux runs on most web servers, on many routers and TVs, and inside every Android phone.",
+       "de": "Linux läuft auf den meisten Webservern, auf vielen Routern und Fernsehern und in jedem Android-Handy."
+      },
+      {
+       "show": "list: *Free to use and to change* | Stable for months | Runs well without a screen",
+       "en": "Companies like it because it is free, it is stable, and a server does not even need a screen.",
+       "de": "Firmen mögen es, weil es frei ist, stabil läuft und ein Server nicht einmal einen Bildschirm braucht."
+      },
+      {
+       "show": "flow: Customer > *Linux server* > Bike shop page",
+       "en": "Lena will look after one server. It runs the web page of a small bike shop.",
+       "de": "Lena wird einen Server betreuen. Auf ihm läuft die Webseite eines kleinen Fahrradladens."
+      },
+      {
+       "show": "title: You use it every day",
+       "en": "Remember: you may not see Linux, but you use it almost every time you go online.",
+       "de": "Merk dir: Du siehst Linux vielleicht nicht, aber du benutzt es fast jedes Mal, wenn du online gehst."
+      }
+     ],
+     "terms": [
+      [
+       "look after a server",
+       "einen Server betreuen"
+      ],
+      [
+       "run for months",
+       "monatelang laufen"
+      ],
+      [
+       "free to use",
+       "frei benutzbar"
+      ],
+      [
+       "go online",
+       "online gehen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where do many people use Linux without knowing it?",
+       "o": [
+        "on their Android phone",
+        "in a printed book",
+        "only in museums"
+       ],
+       "a": 0,
+       "e": "Android is built on Linux."
+      },
+      {
+       "q": "Why do companies like Linux on servers?",
+       "o": [
+        "it needs a very large screen at all times",
+        "it is free and stable",
+        "it has the nicest pictures"
+       ],
+       "a": 1,
+       "e": "It can run for months without problems."
+      },
+      {
+       "q": "What does Lena look after?",
+       "o": [
+        "the server of a bike shop",
+        "the phones of her family",
+        "a shop for computer games"
+       ],
+       "a": 0,
+       "e": "The web page of the shop runs on it."
+      }
+     ]
+    },
+    {
+     "id": "one-core-many-flavors",
+     "t": "One Core, Many Flavors",
+     "de": "Ein Kern, viele Varianten",
+     "scenes": [
+      {
+       "show": "title: Ubuntu, Debian, Fedora, Help! | Distributions",
+       "en": "Lena searches for Linux on the internet and finds hundreds of names. Which one is the real Linux?",
+       "de": "Lena sucht im Internet nach Linux und findet Hunderte Namen. Welches ist das echte Linux?"
+      },
+      {
+       "show": "stack: Your programs | *Shell and tools* | Kernel | Hardware",
+       "en": "Strictly speaking, Linux is only the core. It is called the kernel, and it talks to the hardware.",
+       "de": "Genau genommen ist Linux nur der Kern. Er heißt Kernel und spricht mit der Hardware."
+      },
+      {
+       "show": "flow: Kernel + tools + installer > *Distribution*",
+       "en": "A distribution is a complete package: the kernel, many tools, and an installer.",
+       "de": "Eine Distribution ist ein komplettes Paket: der Kernel, viele Werkzeuge und ein Installationsprogramm."
+      },
+      {
+       "show": "vs: *Debian family*: Debian, Ubuntu, Mint; packages with apt | Red Hat family: Fedora, Rocky, RHEL; packages with dnf",
+       "en": "There are big families. Ubuntu belongs to the Debian family. Most commands are the same everywhere.",
+       "de": "Es gibt große Familien. Ubuntu gehört zur Debian-Familie. Die meisten Befehle sind überall gleich."
+      },
+      {
+       "show": "title: Same engine, different cars",
+       "en": "Remember: the kernel is the engine, and a distribution is the whole car.",
+       "de": "Merk dir: Der Kernel ist der Motor, und eine Distribution ist das ganze Auto."
+      }
+     ],
+     "terms": [
+      [
+       "Linux kernel",
+       "der Linux-Kernel"
+      ],
+      [
+       "complete package",
+       "das Komplettpaket"
+      ],
+      [
+       "belong to a family",
+       "zu einer Familie gehören"
+      ],
+      [
+       "talk to the hardware",
+       "mit der Hardware sprechen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the kernel?",
+       "o": [
+        "a program for writing letters",
+        "the company behind Ubuntu",
+        "the core that talks to the hardware"
+       ],
+       "a": 2,
+       "e": "It is the heart of the system."
+      },
+      {
+       "q": "What is a distribution?",
+       "o": [
+        "a list of passwords",
+        "a cable between two servers in a rack",
+        "the kernel with tools and an installer"
+       ],
+       "a": 2,
+       "e": "Ubuntu and Fedora are examples."
+      },
+      {
+       "q": "Which family does Ubuntu belong to?",
+       "o": [
+        "the Windows family",
+        "the Red Hat family",
+        "the Debian family"
+       ],
+       "a": 2,
+       "e": "Both use the apt tool for packages."
+      }
+     ]
+    },
+    {
+     "id": "the-terminal-and-the-shell",
+     "t": "The Terminal and the Shell",
+     "de": "Das Terminal und die Shell",
+     "scenes": [
+      {
+       "show": "title: A Window for Words | Terminal and shell",
+       "en": "Lena opens a program, and there is only a dark window. No icons, no buttons. What now?",
+       "de": "Lena öffnet ein Programm, und da ist nur ein dunkles Fenster. Keine Symbole, keine Knöpfe. Was nun?"
+      },
+      {
+       "show": "vs: *Terminal*: the window; shows the text | *Shell*: the program inside; understands your commands",
+       "en": "There are two parts. The terminal is the window. The shell is the program in it that understands your words.",
+       "de": "Es gibt zwei Teile. Das Terminal ist das Fenster. Die Shell ist das Programm darin, das deine Wörter versteht."
+      },
+      {
+       "show": "code: echo $SHELL\n---\n/bin/bash",
+       "en": "The most common shell is called Bash. This command shows the shell of your account.",
+       "de": "Die häufigste Shell heißt Bash. Dieser Befehl zeigt die Shell deines Kontos."
+      },
+      {
+       "show": "flow: You type > *Shell reads* > Program runs > Text comes back",
+       "en": "You type a line and press Enter. The shell reads it, starts a program, and shows you the answer.",
+       "de": "Du tippst eine Zeile und drückst Enter. Die Shell liest sie, startet ein Programm und zeigt dir die Antwort."
+      },
+      {
+       "show": "title: A conversation in text",
+       "en": "Remember: the terminal is the window, and the shell is your partner in the conversation.",
+       "de": "Merk dir: Das Terminal ist das Fenster, und die Shell ist deine Gesprächspartnerin."
+      }
+     ],
+     "terms": [
+      [
+       "open a terminal",
+       "ein Terminal öffnen"
+      ],
+      [
+       "press Enter",
+       "Enter drücken"
+      ],
+      [
+       "start a program",
+       "ein Programm starten"
+      ],
+      [
+       "understand a command",
+       "einen Befehl verstehen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the shell?",
+       "o": [
+        "the window around the text",
+        "the program that reads your commands",
+        "the cover of a laptop"
+       ],
+       "a": 1,
+       "e": "Bash is the best-known shell."
+      },
+      {
+       "q": "What is the terminal?",
+       "o": [
+        "the window that shows the text",
+        "the hard disk of a large server",
+        "the last command of the day"
+       ],
+       "a": 0,
+       "e": "The shell works inside it."
+      },
+      {
+       "q": "What is Bash?",
+       "o": [
+        "a dangerous virus",
+        "a very common shell",
+        "a type of keyboard"
+       ],
+       "a": 1,
+       "e": "Most Linux systems have it."
+      }
+     ]
+    },
+    {
+     "id": "what-the-prompt-tells-you",
+     "t": "What the Prompt Tells You",
+     "de": "Was der Prompt dir sagt",
+     "scenes": [
+      {
+       "show": "title: The Line That Waits | The prompt",
+       "en": "There is a short line before the cursor. Many beginners do not look at it. But it is full of information.",
+       "de": "Vor dem Cursor steht eine kurze Zeile. Viele Anfänger beachten sie nicht. Aber sie steckt voller Informationen."
+      },
+      {
+       "show": "src: lena@web01:~$",
+       "en": "This line is called the prompt. It says: I am ready, type something.",
+       "de": "Diese Zeile heißt Prompt. Sie sagt: Ich bin bereit, tipp etwas."
+      },
+      {
+       "show": "list: *lena: the user* | web01: the name of the computer | the wave: the current folder, here home | the dollar sign: a normal user",
+       "en": "You see the user, the name of the computer, and the folder. The little wave stands for your home folder.",
+       "de": "Du siehst den Benutzer, den Namen des Computers und den Ordner. Die kleine Welle steht für deinen Benutzerordner."
+      },
+      {
+       "show": "vs: Dollar sign: normal user; few risks | *Hash sign*: root, the administrator; be careful",
+       "en": "Look at the last sign. A dollar means a normal user. A hash means that you are root, and then you should be very careful.",
+       "de": "Achte auf das letzte Zeichen. Ein Dollar steht für einen normalen Benutzer. Eine Raute heißt, du bist root, und dann solltest du sehr vorsichtig sein."
+      },
+      {
+       "show": "title: Look before you type",
+       "en": "Remember: the prompt says who you are, where you are, and how much power you have.",
+       "de": "Merk dir: Der Prompt sagt, wer du bist, wo du bist und wie viel Macht du hast."
+      }
+     ],
+     "terms": [
+      [
+       "normal user",
+       "der normale Benutzer"
+      ],
+      [
+       "name of the computer",
+       "der Name des Computers"
+      ],
+      [
+       "be careful",
+       "vorsichtig sein"
+      ],
+      [
+       "be ready",
+       "bereit sein"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the prompt show?",
+       "o": [
+        "how old the computer is",
+        "who you are and where you are",
+        "how many e-mails are waiting for you"
+       ],
+       "a": 1,
+       "e": "For example the user, the computer, and the folder."
+      },
+      {
+       "q": "What does a hash sign at the end mean?",
+       "o": [
+        "the folder is empty",
+        "you work as root",
+        "you made a mistake"
+       ],
+       "a": 1,
+       "e": "Root can change everything, so be careful."
+      },
+      {
+       "q": "What does the little wave stand for?",
+       "o": [
+        "the sea between two servers",
+        "a bad connection",
+        "your home folder"
+       ],
+       "a": 2,
+       "e": "It is short for the home folder."
+      }
+     ]
+    },
+    {
+     "id": "the-parts-of-a-command",
+     "t": "The Parts of a Command",
+     "de": "Die Teile eines Befehls",
+     "scenes": [
+      {
+       "show": "title: Verb, Adverb, Object | How a command is built",
+       "en": "Commands look strange at first. But they are built like a small sentence.",
+       "de": "Befehle sehen zuerst seltsam aus. Aber sie sind wie ein kleiner Satz gebaut."
+      },
+      {
+       "show": "code: ls -l /etc",
+       "en": "There are three parts: the command, the option, and the argument.",
+       "de": "Es gibt drei Teile: den Befehl, die Option und das Argument."
+      },
+      {
+       "show": "list: *ls: what to do* | -l: how to do it | /etc: with what",
+       "en": "L S says: list. Minus L says: with details. And the last part says: this folder.",
+       "de": "„ls“ sagt: auflisten. „-l“ sagt: mit Einzelheiten. Und der letzte Teil sagt: diesen Ordner."
+      },
+      {
+       "show": "code: ls -l -a\nls -la\nls -l --all",
+       "en": "You can join short options. A long option has two hyphens and is easier to read. These three lines do the same.",
+       "de": "Kurze Optionen kannst du verbinden. Eine lange Option hat zwei Bindestriche und ist leichter zu lesen. Diese drei Zeilen tun dasselbe."
+      },
+      {
+       "show": "talk: Lena: LS does not work! | Max: Linux sees a difference between big and small letters.",
+       "en": "Be careful with capital letters and with spaces. In Linux, a small letter and a capital letter are not the same.",
+       "de": "Achte auf Großbuchstaben und Leerzeichen. In Linux sind kleine und große Buchstaben nicht dasselbe."
+      },
+      {
+       "show": "title: What, how, with what",
+       "en": "Remember: first the command, then the options, then the arguments.",
+       "de": "Merk dir: zuerst der Befehl, dann die Optionen, dann die Argumente."
+      }
+     ],
+     "terms": [
+      [
+       "list a folder",
+       "einen Ordner auflisten"
+      ],
+      [
+       "with more details",
+       "mit mehr Einzelheiten"
+      ],
+      [
+       "capital letter",
+       "der Großbuchstabe"
+      ],
+      [
+       "join two options",
+       "zwei Optionen verbinden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the option in a command say?",
+       "o": [
+        "when the computer was bought",
+        "how to do it",
+        "who wrote the program"
+       ],
+       "a": 1,
+       "e": "For example: with more details."
+      },
+      {
+       "q": "Which line does the same as \"ls -l -a\"?",
+       "o": [
+        "ls -la",
+        "ls -l -b",
+        "ls l a"
+       ],
+       "a": 0,
+       "e": "Short options can be joined."
+      },
+      {
+       "q": "Why does \"LS\" not work?",
+       "o": [
+        "the command is too short for a modern system",
+        "the screen is too dark",
+        "Linux needs small letters here"
+       ],
+       "a": 2,
+       "e": "Big and small letters are different in Linux."
+      }
+     ]
+    },
+    {
+     "id": "help-without-the-internet",
+     "t": "Help Without the Internet",
+     "de": "Hilfe ohne Internet",
+     "scenes": [
+      {
+       "show": "title: The Manual Is Built In | man and --help",
+       "en": "Lena forgets what an option does. Her phone has no signal in the server room. What can she do?",
+       "de": "Lena vergisst, was eine Option bewirkt. Im Serverraum hat ihr Handy kein Netz. Was kann sie tun?"
+      },
+      {
+       "show": "code: man ls\n---\nNAME\n    ls - list directory contents",
+       "en": "Most commands have a manual page. Type man and the name of the command.",
+       "de": "Die meisten Befehle haben eine Handbuchseite. Tippe „man“ und den Namen des Befehls."
+      },
+      {
+       "show": "list: Arrow keys: move | */word: search* | n: next result | q: quit",
+       "en": "Inside the manual, a slash starts a search, and the letter Q closes it. Many beginners do not find the exit!",
+       "de": "Im Handbuch startet ein Schrägstrich eine Suche, und der Buchstabe Q schließt es. Viele Anfänger finden den Ausgang nicht!"
+      },
+      {
+       "show": "code: ls --help",
+       "en": "If you need only a short answer, try dash dash help. It prints a list of options.",
+       "de": "Wenn du nur eine kurze Antwort brauchst, versuch „--help“. Es gibt eine Liste der Optionen aus."
+      },
+      {
+       "show": "title: Ask the system first",
+       "en": "Remember: nobody knows all options. Good administrators know where to look.",
+       "de": "Merk dir: Niemand kennt alle Optionen. Gute Administratoren wissen, wo sie nachsehen."
+      }
+     ],
+     "terms": [
+      [
+       "manual page",
+       "die Handbuchseite"
+      ],
+      [
+       "search for a word",
+       "nach einem Wort suchen"
+      ],
+      [
+       "print a list",
+       "eine Liste ausgeben"
+      ],
+      [
+       "know where to look",
+       "wissen, wo man nachsieht"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "How do you open the manual for ls?",
+       "o": [
+        "man ls",
+        "open ls.pdf",
+        "ls man"
+       ],
+       "a": 0,
+       "e": "First man, then the name of the command."
+      },
+      {
+       "q": "Which key closes a manual page?",
+       "o": [
+        "x",
+        "n",
+        "q"
+       ],
+       "a": 2,
+       "e": "Q stands for quit."
+      },
+      {
+       "q": "What does ls --help give you?",
+       "o": [
+        "a call from the support team",
+        "a new version of the command",
+        "a short list of options"
+       ],
+       "a": 2,
+       "e": "It is faster than the full manual."
+      }
+     ]
+    },
+    {
+     "id": "type-less-do-more",
+     "t": "Type Less, Do More",
+     "de": "Weniger tippen, mehr schaffen",
+     "scenes": [
+      {
+       "show": "title: Ten Fingers Are Not Enough | Tab and history",
+       "en": "Max types very fast. Then Lena sees his secret: he types almost nothing.",
+       "de": "Max tippt sehr schnell. Dann sieht Lena sein Geheimnis: Er tippt fast nichts."
+      },
+      {
+       "show": "flow: cd /var/l > *Tab* > cd /var/log/",
+       "en": "Type the first letters and press the Tab key. The shell completes the name.",
+       "de": "Tippe die ersten Buchstaben und drück die Tabulatortaste. Die Shell ergänzt den Namen."
+      },
+      {
+       "show": "list: *Tab once: complete the name* | Tab twice: show all possible names",
+       "en": "If there are several possible names, press Tab twice. Then you see all of them.",
+       "de": "Gibt es mehrere mögliche Namen, drück zweimal Tab. Dann siehst du alle."
+      },
+      {
+       "show": "list: Arrow up: the last command | *Ctrl+R: search old commands* | Ctrl+C: stop a running command",
+       "en": "The arrow up brings back your last command. Control R searches in old commands. Control C stops a command.",
+       "de": "Der Pfeil nach oben holt deinen letzten Befehl zurück. Strg+R sucht in alten Befehlen. Strg+C stoppt einen Befehl."
+      },
+      {
+       "show": "talk: Lena: So Tab also protects me from typing errors? | Max: Exactly. If Tab finds nothing, the name is wrong.",
+       "en": "Tab is not only fast. It also shows you early that a name is wrong.",
+       "de": "Tab ist nicht nur schnell. Es zeigt dir auch früh, dass ein Name falsch ist."
+      },
+      {
+       "show": "title: Let the shell type for you",
+       "en": "Remember: use Tab all the time. It saves time and prevents mistakes.",
+       "de": "Merk dir: Benutze Tab ständig. Es spart Zeit und verhindert Fehler."
+      }
+     ],
+     "terms": [
+      [
+       "complete a name",
+       "einen Namen ergänzen"
+      ],
+      [
+       "typing error",
+       "der Tippfehler"
+      ],
+      [
+       "stop a command",
+       "einen Befehl stoppen"
+      ],
+      [
+       "prevent mistakes",
+       "Fehler verhindern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the Tab key do?",
+       "o": [
+        "it completes names",
+        "it deletes the line",
+        "it opens a new window next to the old one"
+       ],
+       "a": 0,
+       "e": "The shell fills in the rest."
+      },
+      {
+       "q": "How do you stop a running command?",
+       "o": [
+        "with the space bar",
+        "with a loud voice",
+        "with Ctrl+C"
+       ],
+       "a": 2,
+       "e": "Control C interrupts the program."
+      },
+      {
+       "q": "How do you get your last command back?",
+       "o": [
+        "with the key q",
+        "with the arrow up",
+        "by typing it again very slowly"
+       ],
+       "a": 1,
+       "e": "The shell remembers your commands."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Lern dein Terminal kennen",
+    "steps": [
+     "Öffne ein Terminal, zum Beispiel die Seite „Terminal“ im Gateway oder ein eigenes Linux.",
+     "Lies den Prompt: Wer bist du, wie heißt der Computer, in welchem Ordner bist du?",
+     "Probier ls mit zwei verschiedenen Optionen aus. Benutze dabei Tab und den Pfeil nach oben.",
+     "Erkläre laut auf Englisch die drei Teile eines Befehls an einem Beispiel."
+    ],
+    "phrases": [
+     [
+      "This option shows more details.",
+      "Diese Option zeigt mehr Einzelheiten."
+     ],
+     [
+      "I am logged in as a normal user.",
+      "Ich bin als normaler Benutzer angemeldet."
+     ],
+     [
+      "Let me check the manual page.",
+      "Ich sehe kurz in der Handbuchseite nach."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Files and Folders",
+   "de": "Dateien und Ordner",
+   "lessons": [
+    {
+     "id": "one-tree-for-everything",
+     "t": "One Tree for Everything",
+     "de": "Ein Baum für alles",
+     "scenes": [
+      {
+       "show": "title: Where Is Drive C? | The file system",
+       "en": "Lena comes from Windows. She looks for drive C. In Linux, there is no such thing.",
+       "de": "Lena kommt von Windows. Sie sucht Laufwerk C. In Linux gibt es das nicht."
+      },
+      {
+       "show": "hub: */ (root)* > home, etc, var, tmp, usr",
+       "en": "Everything hangs on one tree. It starts with a slash, the root directory. Even a second disk becomes a branch of this tree.",
+       "de": "Alles hängt an einem Baum. Er beginnt mit einem Schrägstrich, dem Wurzelverzeichnis. Auch eine zweite Festplatte wird ein Ast dieses Baums."
+      },
+      {
+       "show": "list: */home: the files of the users* | /etc: settings | /var/log: log files | /tmp: temporary files",
+       "en": "Some names are important. Home is for users, etc is for settings, and var log is for log files.",
+       "de": "Einige Namen sind wichtig. „home“ ist für Benutzer, „etc“ für Einstellungen und „var/log“ für Protokolldateien."
+      },
+      {
+       "show": "src: /home/lena/notes.txt",
+       "en": "A path is like an address. Read it from left to right: root, home, Lena, notes.",
+       "de": "Ein Pfad ist wie eine Adresse. Lies ihn von links nach rechts: Wurzel, home, Lena, Notizen."
+      },
+      {
+       "show": "title: Everything starts with a slash",
+       "en": "Remember: Linux has one tree, and every file has one place in it.",
+       "de": "Merk dir: Linux hat einen Baum, und jede Datei hat darin ihren Platz."
+      }
+     ],
+     "terms": [
+      [
+       "root directory",
+       "das Wurzelverzeichnis"
+      ],
+      [
+       "temporary file",
+       "die temporäre Datei"
+      ],
+      [
+       "from left to right",
+       "von links nach rechts"
+      ],
+      [
+       "change the settings",
+       "die Einstellungen ändern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where does the Linux file tree start?",
+       "o": [
+        "with a single slash",
+        "in the folder of the first user",
+        "with the letter C"
+       ],
+       "a": 0,
+       "e": "The slash is the root directory."
+      },
+      {
+       "q": "What do you find in /etc?",
+       "o": [
+        "settings",
+        "deleted files",
+        "music"
+       ],
+       "a": 0,
+       "e": "Most configuration files are there."
+      },
+      {
+       "q": "Where are the personal files of the users?",
+       "o": [
+        "in the recycle bin",
+        "in /tmp",
+        "in /home"
+       ],
+       "a": 2,
+       "e": "Every user has a folder there."
+      }
+     ]
+    },
+    {
+     "id": "where-am-i",
+     "t": "Where Am I?",
+     "de": "Wo bin ich?",
+     "scenes": [
+      {
+       "show": "title: Lost in the Tree | pwd, ls, cd",
+       "en": "You are in a building without signs. You need three questions: where am I, what is here, and how do I get there?",
+       "de": "Du bist in einem Gebäude ohne Schilder. Du brauchst drei Fragen: Wo bin ich, was ist hier, und wie komme ich dorthin?"
+      },
+      {
+       "show": "code: pwd\n---\n/home/lena",
+       "en": "P W D stands for print working directory. It answers the first question.",
+       "de": "„pwd“ steht für „print working directory“. Es beantwortet die erste Frage."
+      },
+      {
+       "show": "code: ls\ncd photos\ncd ..",
+       "en": "L S shows what is here. C D goes into a folder. Two dots mean: one level up.",
+       "de": "„ls“ zeigt, was hier ist. „cd“ geht in einen Ordner. Zwei Punkte bedeuten: eine Ebene höher."
+      },
+      {
+       "show": "vs: *Absolute path*: /var/log; starts at the root | *Relative path*: photos/2026; starts here",
+       "en": "A path with a slash at the start always works. It is absolute. A path without it starts where you are now.",
+       "de": "Ein Pfad mit einem Schrägstrich am Anfang funktioniert immer. Er ist absolut. Ein Pfad ohne ihn beginnt dort, wo du gerade bist."
+      },
+      {
+       "show": "code: cd\ncd -",
+       "en": "C D alone brings you home. C D with a hyphen brings you back to the last folder.",
+       "de": "„cd“ allein bringt dich nach Hause. „cd“ mit einem Bindestrich bringt dich zurück in den letzten Ordner."
+      },
+      {
+       "show": "title: Where, what, go",
+       "en": "Remember: P W D tells you where you are, L S shows what is there, and C D takes you somewhere else.",
+       "de": "Merk dir: „pwd“ sagt, wo du bist, „ls“ zeigt, was da ist, und „cd“ bringt dich woandershin."
+      }
+     ],
+     "terms": [
+      [
+       "working directory",
+       "das Arbeitsverzeichnis"
+      ],
+      [
+       "one level up",
+       "eine Ebene höher"
+      ],
+      [
+       "absolute path",
+       "der absolute Pfad"
+      ],
+      [
+       "relative path",
+       "der relative Pfad"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does pwd tell you?",
+       "o": [
+        "the folder where you are",
+        "the power of the battery",
+        "your password"
+       ],
+       "a": 0,
+       "e": "It prints the working directory."
+      },
+      {
+       "q": "What does \"cd ..\" do?",
+       "o": [
+        "it goes one level up",
+        "it copies two files",
+        "it ends the session with the server"
+       ],
+       "a": 0,
+       "e": "The two dots mean the parent folder."
+      },
+      {
+       "q": "How do you recognize an absolute path?",
+       "o": [
+        "it ends with a dot",
+        "it starts with a slash",
+        "it is always very short"
+       ],
+       "a": 1,
+       "e": "It begins at the root of the tree."
+      }
+     ]
+    },
+    {
+     "id": "seeing-the-details",
+     "t": "Seeing the Details",
+     "de": "Die Einzelheiten sehen",
+     "scenes": [
+      {
+       "show": "title: What Is Hiding Here? | ls -l and hidden files",
+       "en": "Lena's home folder looks empty. But Max says: there are ten files in it.",
+       "de": "Lenas Benutzerordner sieht leer aus. Aber Max sagt: Da sind zehn Dateien drin."
+      },
+      {
+       "show": "code: ls -a\n---\n.  ..  .bashrc  .ssh  notes.txt",
+       "en": "Files that start with a dot are hidden. The option A shows them, too.",
+       "de": "Dateien, die mit einem Punkt beginnen, sind versteckt. Die Option „a“ zeigt auch sie."
+      },
+      {
+       "show": "code: ls -lh notes.txt\n---\n-rw-r--r-- 1 lena staff 2.1K Jan  2 notes.txt",
+       "en": "The option L shows a long list. The option H makes the size easy to read: two point one kilobytes.",
+       "de": "Die Option „l“ zeigt eine ausführliche Liste. Die Option „h“ macht die Größe gut lesbar: 2,1 Kilobyte."
+      },
+      {
+       "show": "list: First letter: d for directory, - for file | rw-r--r--: the permissions | lena staff: owner and group | *2.1K: the size*",
+       "en": "From left to right, you see the type, the permissions, the owner, the group, the size, and the date.",
+       "de": "Von links nach rechts siehst du den Typ, die Rechte, den Besitzer, die Gruppe, die Größe und das Datum."
+      },
+      {
+       "show": "title: L for long, A for all",
+       "en": "Remember: L S minus L A is one of the most useful commands of all.",
+       "de": "Merk dir: „ls -la“ ist einer der nützlichsten Befehle überhaupt."
+      }
+     ],
+     "terms": [
+      [
+       "hidden file",
+       "die versteckte Datei"
+      ],
+      [
+       "size of a file",
+       "die Größe einer Datei"
+      ],
+      [
+       "owner and group",
+       "Besitzer und Gruppe"
+      ],
+      [
+       "long list",
+       "die ausführliche Liste"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which files are hidden in Linux?",
+       "o": [
+        "files without a letter in their name",
+        "files that are older than a year",
+        "files that start with a dot"
+       ],
+       "a": 2,
+       "e": "Normal ls does not show them."
+      },
+      {
+       "q": "What does the option -h do with sizes?",
+       "o": [
+        "it cuts them in half",
+        "it hides them",
+        "it makes them easy to read"
+       ],
+       "a": 2,
+       "e": "You see 2.1K, not a long number."
+      },
+      {
+       "q": "What does a d at the start of a line mean?",
+       "o": [
+        "it is a directory",
+        "it is deleted",
+        "it is dangerous"
+       ],
+       "a": 0,
+       "e": "Files have a hyphen there."
+      }
+     ]
+    },
+    {
+     "id": "making-new-things",
+     "t": "Making New Things",
+     "de": "Neues anlegen",
+     "scenes": [
+      {
+       "show": "title: A Place for the Bike Photos | mkdir and touch",
+       "en": "The bike shop sends new photos. Lena needs folders for the year and for each month.",
+       "de": "Der Fahrradladen schickt neue Fotos. Lena braucht Ordner für das Jahr und für jeden Monat."
+      },
+      {
+       "show": "code: mkdir photos",
+       "en": "M K dir stands for make directory. A directory is the Linux word for a folder.",
+       "de": "„mkdir“ steht für „make directory“. „Directory“ ist das Linux-Wort für Ordner."
+      },
+      {
+       "show": "code: mkdir -p photos/2027/january",
+       "en": "With the option P, the command makes all missing folders at once. Without it, you get an error.",
+       "de": "Mit der Option „p“ legt der Befehl alle fehlenden Ordner auf einmal an. Ohne sie bekommst du einen Fehler."
+      },
+      {
+       "show": "code: touch readme.txt\nls\n---\nphotos  readme.txt",
+       "en": "Touch makes an empty file. If the file already exists, only its date changes.",
+       "de": "„touch“ legt eine leere Datei an. Gibt es die Datei schon, ändert sich nur ihr Datum."
+      },
+      {
+       "show": "vs: Difficult name: my new file.txt; needs quotes | *Good name*: my-new-file.txt; no spaces",
+       "en": "Avoid spaces in names. The shell thinks that a space starts a new word.",
+       "de": "Vermeide Leerzeichen in Namen. Die Shell denkt, dass mit einem Leerzeichen ein neues Wort beginnt."
+      },
+      {
+       "show": "title: Folders with mkdir, files with touch",
+       "en": "Remember: choose short names without spaces, and your life will be easier.",
+       "de": "Merk dir: Wähle kurze Namen ohne Leerzeichen, dann wird dein Leben leichter."
+      }
+     ],
+     "terms": [
+      [
+       "make a directory",
+       "ein Verzeichnis anlegen"
+      ],
+      [
+       "empty file",
+       "die leere Datei"
+      ],
+      [
+       "avoid spaces",
+       "Leerzeichen vermeiden"
+      ],
+      [
+       "already exist",
+       "schon existieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does mkdir -p do?",
+       "o": [
+        "it makes all missing folders at once",
+        "it protects a folder with a password",
+        "it prints the folder on paper"
+       ],
+       "a": 0,
+       "e": "You do not need one command for each level."
+      },
+      {
+       "q": "What does touch do with a new name?",
+       "o": [
+        "it turns on the touch screen",
+        "it makes an empty file",
+        "it opens a photo program"
+       ],
+       "a": 1,
+       "e": "If the file exists, only the date changes."
+      },
+      {
+       "q": "Why should you avoid spaces in names?",
+       "o": [
+        "spaces cost a lot of memory",
+        "the shell sees two words",
+        "the customer cannot pronounce them"
+       ],
+       "a": 1,
+       "e": "You would need quotes every time."
+      }
+     ]
+    },
+    {
+     "id": "copy-move-rename",
+     "t": "Copy, Move, Rename",
+     "de": "Kopieren, verschieben, umbenennen",
+     "scenes": [
+      {
+       "show": "title: Before You Change Anything | cp and mv",
+       "en": "Lena must change an important settings file. What is the first thing that a good administrator does?",
+       "de": "Lena muss eine wichtige Einstellungsdatei ändern. Was tut eine gute Administratorin zuerst?"
+      },
+      {
+       "show": "code: cp shop.conf shop.conf.bak",
+       "en": "She makes a copy. C P stands for copy: first the source, then the target.",
+       "de": "Sie macht eine Kopie. „cp“ steht für „copy“: zuerst die Quelle, dann das Ziel."
+      },
+      {
+       "show": "code: cp -r photos backup/",
+       "en": "For a folder, you need the option R. It means recursive: the folder and everything in it.",
+       "de": "Für einen Ordner brauchst du die Option „r“. Sie bedeutet rekursiv: der Ordner und alles darin."
+      },
+      {
+       "show": "code: mv notes.txt documents/\nmv old.txt new.txt",
+       "en": "M V moves a file to another place. It also renames files, because a new name is like a new address.",
+       "de": "„mv“ verschiebt eine Datei an einen anderen Ort. Es benennt auch um, denn ein neuer Name ist wie eine neue Adresse."
+      },
+      {
+       "show": "talk: Lena: There was already a file with this name. Where is it now? | Max: Gone. Use the option -i next time.",
+       "en": "Careful: both commands replace an old file without a question. With the option I, they ask you first.",
+       "de": "Vorsicht: Beide Befehle ersetzen eine alte Datei ohne Rückfrage. Mit der Option „i“ fragen sie dich vorher."
+      },
+      {
+       "show": "title: First from, then to",
+       "en": "Remember: the source comes first, and then the target. And before each change, make a copy.",
+       "de": "Merk dir: Zuerst kommt die Quelle, dann das Ziel. Und vor jeder Änderung machst du eine Kopie."
+      }
+     ],
+     "terms": [
+      [
+       "make a backup copy",
+       "eine Sicherungskopie machen"
+      ],
+      [
+       "source and target",
+       "Quelle und Ziel"
+      ],
+      [
+       "move a file",
+       "eine Datei verschieben"
+      ],
+      [
+       "ask before replacing",
+       "vor dem Ersetzen fragen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What comes first after cp?",
+       "o": [
+        "the target",
+        "the source",
+        "the date"
+       ],
+       "a": 1,
+       "e": "You copy from the source to the target."
+      },
+      {
+       "q": "How do you rename a file?",
+       "o": [
+        "with man",
+        "with mv",
+        "with mkdir"
+       ],
+       "a": 1,
+       "e": "Linux has no special rename step for one file."
+      },
+      {
+       "q": "What does the option -i do?",
+       "o": [
+        "it ignores every mistake that you make",
+        "it installs a program",
+        "it asks before it replaces a file"
+       ],
+       "a": 2,
+       "e": "It stands for interactive."
+      }
+     ]
+    },
+    {
+     "id": "deleting-is-forever",
+     "t": "Deleting Is Forever",
+     "de": "Löschen ist für immer",
+     "scenes": [
+      {
+       "show": "title: There Is No Recycle Bin | rm",
+       "en": "In Windows, a deleted file first goes to the recycle bin. In the Linux terminal, it is simply gone.",
+       "de": "In Windows kommt eine gelöschte Datei zuerst in den Papierkorb. Im Linux-Terminal ist sie einfach weg."
+      },
+      {
+       "show": "code: rm old.txt\nrm -i old.txt\n---\nrm: remove regular file 'old.txt'?",
+       "en": "R M stands for remove. With the option I, it asks you before it deletes.",
+       "de": "„rm“ steht für „remove“. Mit der Option „i“ fragt es dich, bevor es löscht."
+      },
+      {
+       "show": "code: rmdir empty-folder\nrm -r old-photos",
+       "en": "R M dir deletes only empty folders. R M minus R deletes a folder with everything in it.",
+       "de": "„rmdir“ löscht nur leere Ordner. „rm -r“ löscht einen Ordner mit allem, was darin ist."
+      },
+      {
+       "show": "flow: pwd > ls > *Read the line again* > rm",
+       "en": "So use a safe routine. Check where you are, look at the files, read your line again, and only then press Enter.",
+       "de": "Benutze deshalb eine sichere Routine. Prüfe, wo du bist, sieh dir die Dateien an, lies die Zeile noch einmal und drück erst dann Enter."
+      },
+      {
+       "show": "talk: Lena: I found rm -rf on the internet. Should I try it? | Max: Never run a command that you do not understand!",
+       "en": "And never copy a command from the internet if you do not understand it. Especially not as root.",
+       "de": "Und kopiere nie einen Befehl aus dem Internet, den du nicht verstehst. Vor allem nicht als root."
+      },
+      {
+       "show": "title: Think, look, delete",
+       "en": "Remember: with R M, there is no way back. Only a backup can help you.",
+       "de": "Merk dir: Bei „rm“ gibt es keinen Weg zurück. Nur eine Sicherung kann dir helfen."
+      }
+     ],
+     "terms": [
+      [
+       "recycle bin",
+       "der Papierkorb"
+      ],
+      [
+       "remove a file",
+       "eine Datei entfernen"
+      ],
+      [
+       "no way back",
+       "kein Weg zurück"
+      ],
+      [
+       "read it again",
+       "es noch einmal lesen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where does a file go after rm?",
+       "o": [
+        "into the recycle bin",
+        "into the folder /home",
+        "it is gone"
+       ],
+       "a": 2,
+       "e": "The terminal has no recycle bin."
+      },
+      {
+       "q": "What does rm -r delete?",
+       "o": [
+        "only the newest file in the folder",
+        "a folder and everything in it",
+        "only folders that are empty"
+       ],
+       "a": 1,
+       "e": "So check the name twice."
+      },
+      {
+       "q": "What should you do before you delete files?",
+       "o": [
+        "turn the screen off and on",
+        "ask the customer for a new password",
+        "check the folder and read the line again"
+       ],
+       "a": 2,
+       "e": "A few seconds can save your data."
+      }
+     ]
+    },
+    {
+     "id": "one-star-for-many-files",
+     "t": "One Star for Many Files",
+     "de": "Ein Stern für viele Dateien",
+     "scenes": [
+      {
+       "show": "title: Three Hundred Photos, One Line | Wildcards",
+       "en": "Lena must move three hundred pictures. Does she have to type three hundred names?",
+       "de": "Lena muss dreihundert Bilder verschieben. Muss sie dreihundert Namen tippen?"
+      },
+      {
+       "show": "code: mv *.jpg photos/",
+       "en": "No. The star stands for any text. This line moves all files that end in dot J P G.",
+       "de": "Nein. Der Stern steht für beliebigen Text. Diese Zeile verschiebt alle Dateien, die auf „.jpg“ enden."
+      },
+      {
+       "show": "list: The star: any number of characters | *?: exactly one character* | [123]: one of these characters",
+       "en": "A star stands for any number of characters, even none. A question mark stands for exactly one.",
+       "de": "Ein Stern steht für beliebig viele Zeichen, auch für keines. Ein Fragezeichen steht für genau eines."
+      },
+      {
+       "show": "code: ls bike?.jpg\n---\nbike1.jpg  bike2.jpg  bike7.jpg",
+       "en": "Here, bike one and bike two match. Bike twelve does not, because it has two digits.",
+       "de": "Hier passen „bike1“ und „bike2“. „bike12“ passt nicht, denn es hat zwei Ziffern."
+      },
+      {
+       "show": "flow: ls *.tmp > *Check the list* > rm *.tmp",
+       "en": "Test a pattern first with L S. Is the list right? Then use the same pattern with R M.",
+       "de": "Teste ein Muster zuerst mit „ls“. Stimmt die Liste? Dann benutze dasselbe Muster mit „rm“."
+      },
+      {
+       "show": "title: Test it with ls first",
+       "en": "Remember: a star is powerful, so look first and act later.",
+       "de": "Merk dir: Ein Stern ist mächtig, also erst schauen, dann handeln."
+      }
+     ],
+     "terms": [
+      [
+       "any number of characters",
+       "beliebig viele Zeichen"
+      ],
+      [
+       "exactly one character",
+       "genau ein Zeichen"
+      ],
+      [
+       "match a pattern",
+       "zu einem Muster passen"
+      ],
+      [
+       "end in .jpg",
+       "auf .jpg enden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does \"*.jpg\" match?",
+       "o": [
+        "one file with a star in its name",
+        "all names that end in .jpg",
+        "the best photo in the folder"
+       ],
+       "a": 1,
+       "e": "The star stands for any text."
+      },
+      {
+       "q": "What does a question mark stand for?",
+       "o": [
+        "a question to the user",
+        "exactly one character",
+        "as many characters as you like, or none"
+       ],
+       "a": 1,
+       "e": "So bike?.jpg does not match bike12.jpg."
+      },
+      {
+       "q": "How can you test a pattern safely?",
+       "o": [
+        "use it with rm and hope",
+        "use it with ls first",
+        "write it in capital letters"
+       ],
+       "a": 1,
+       "e": "You see which files match, and nothing changes."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Ordnung im Fotoarchiv",
+    "steps": [
+     "Lege mit einem einzigen Befehl die Ordner photos/2027/january an.",
+     "Erzeuge mit touch fünf leere Bilddateien und verschiebe sie alle auf einmal in den neuen Ordner.",
+     "Mach eine Kopie des ganzen Ordners. Lösche dann in der Kopie zwei Dateien, aber prüfe dein Muster vorher mit ls.",
+     "Beschreibe laut auf Englisch jeden Schritt."
+    ],
+    "phrases": [
+     [
+      "First, I check where I am.",
+      "Zuerst prüfe ich, wo ich bin."
+     ],
+     [
+      "I moved all pictures into the new folder.",
+      "Ich habe alle Bilder in den neuen Ordner verschoben."
+     ],
+     [
+      "Before I delete anything, I …",
+      "Bevor ich etwas lösche, …"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Reading and Searching",
+   "de": "Lesen und suchen",
+   "lessons": [
+    {
+     "id": "reading-long-files",
+     "t": "Reading Long Files",
+     "de": "Lange Dateien lesen",
+     "scenes": [
+      {
+       "show": "title: Ten Thousand Lines | cat and less",
+       "en": "Lena opens a log file. Text runs over the screen for half a minute. She has seen nothing.",
+       "de": "Lena öffnet eine Protokolldatei. Eine halbe Minute lang läuft Text über den Bildschirm. Sie hat nichts gesehen."
+      },
+      {
+       "show": "code: cat hosts.txt\n---\n192.0.2.10 web01\n192.0.2.11 db01",
+       "en": "She used cat. Cat prints the whole file at once. That is perfect for short files.",
+       "de": "Sie hat „cat“ benutzt. „cat“ gibt die ganze Datei auf einmal aus. Das ist perfekt für kurze Dateien."
+      },
+      {
+       "show": "code: less /var/log/syslog",
+       "en": "For long files, use less. It shows one page at a time.",
+       "de": "Für lange Dateien nimmst du „less“. Es zeigt immer eine Seite."
+      },
+      {
+       "show": "list: Space: next page | *Capital G: go to the end* | small g: go to the start | q: quit",
+       "en": "The space bar shows the next page. A capital G jumps to the end, and Q quits, just like in the manual.",
+       "de": "Die Leertaste zeigt die nächste Seite. Ein großes G springt ans Ende, und Q beendet, genau wie im Handbuch."
+      },
+      {
+       "show": "title: Short with cat, long with less",
+       "en": "Remember: with less, you can read calmly, even if the file has a million lines.",
+       "de": "Merk dir: Mit „less“ kannst du in Ruhe lesen, auch wenn die Datei eine Million Zeilen hat."
+      }
+     ],
+     "terms": [
+      [
+       "print the whole file",
+       "die ganze Datei ausgeben"
+      ],
+      [
+       "one page at a time",
+       "eine Seite nach der anderen"
+      ],
+      [
+       "jump to the end",
+       "ans Ende springen"
+      ],
+      [
+       "read calmly",
+       "in Ruhe lesen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which command is best for a very long file?",
+       "o": [
+        "touch",
+        "cat",
+        "less"
+       ],
+       "a": 2,
+       "e": "It shows one page at a time."
+      },
+      {
+       "q": "What does cat do?",
+       "o": [
+        "it prints the whole file at once",
+        "it looks for mice in the network",
+        "it cuts the file into two parts"
+       ],
+       "a": 0,
+       "e": "It is good for short files."
+      },
+      {
+       "q": "How do you leave less?",
+       "o": [
+        "with the space bar",
+        "with q",
+        "with a capital G"
+       ],
+       "a": 1,
+       "e": "It is the same key as in the manual."
+      }
+     ]
+    },
+    {
+     "id": "the-beginning-and-the-end",
+     "t": "The Beginning and the End",
+     "de": "Anfang und Ende",
+     "scenes": [
+      {
+       "show": "title: What Just Happened? | head and tail",
+       "en": "A customer calls: I cannot order, right now! Lena does not need the log from last week. She needs the last lines.",
+       "de": "Ein Kunde ruft an: Ich kann nicht bestellen, gerade jetzt! Lena braucht nicht das Protokoll von letzter Woche. Sie braucht die letzten Zeilen."
+      },
+      {
+       "show": "code: tail -n 3 shop.log\n---\n10:41 login ok\n10:42 order started\n10:42 ERROR no connection to db01",
+       "en": "Tail shows the end of a file. Here are the last three lines. And there is the problem.",
+       "de": "„tail“ zeigt das Ende einer Datei. Hier sind die letzten drei Zeilen. Und da ist das Problem."
+      },
+      {
+       "show": "code: tail -f shop.log",
+       "en": "With the option F, tail follows the file. New lines appear live, while the customer tries again. Stop it with control C.",
+       "de": "Mit der Option „f“ folgt „tail“ der Datei. Neue Zeilen erscheinen live, während der Kunde es noch einmal versucht. Mit Strg+C stoppst du es."
+      },
+      {
+       "show": "code: head -n 5 prices.csv",
+       "en": "Head is the opposite. It shows the first lines, for example the titles of a table.",
+       "de": "„head“ ist das Gegenteil. Es zeigt die ersten Zeilen, zum Beispiel die Überschriften einer Tabelle."
+      },
+      {
+       "show": "title: New things are at the end",
+       "en": "Remember: if something is wrong right now, look at the tail of the log.",
+       "de": "Merk dir: Wenn gerade etwas nicht stimmt, sieh dir das Ende des Protokolls an."
+      }
+     ],
+     "terms": [
+      [
+       "the last three lines",
+       "die letzten drei Zeilen"
+      ],
+      [
+       "follow a file live",
+       "einer Datei live folgen"
+      ],
+      [
+       "right now",
+       "gerade jetzt"
+      ],
+      [
+       "title of a table",
+       "die Überschrift einer Tabelle"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does tail show?",
+       "o": [
+        "the last lines of a file",
+        "the first lines of a file",
+        "the longest lines of a file"
+       ],
+       "a": 0,
+       "e": "New log lines are at the end."
+      },
+      {
+       "q": "What is special about tail -f?",
+       "o": [
+        "new lines appear live",
+        "the file is sent by fax",
+        "the lines are sorted by length"
+       ],
+       "a": 0,
+       "e": "F stands for follow."
+      },
+      {
+       "q": "When is head useful?",
+       "o": [
+        "to delete the first line",
+        "to see the titles of a table",
+        "to see the newest error"
+       ],
+       "a": 1,
+       "e": "It shows the start of a file."
+      }
+     ]
+    },
+    {
+     "id": "editing-text-with-nano",
+     "t": "Editing Text with nano",
+     "de": "Text mit nano bearbeiten",
+     "scenes": [
+      {
+       "show": "title: No Mouse, No Word | The editor nano",
+       "en": "The shop is closed next Monday. Lena must change one line in a text file on the server.",
+       "de": "Der Laden hat nächsten Montag geschlossen. Lena muss auf dem Server eine Zeile in einer Textdatei ändern."
+      },
+      {
+       "show": "code: nano opening-hours.txt",
+       "en": "Nano is a small editor in the terminal. You see the text, and you can simply start typing.",
+       "de": "„nano“ ist ein kleiner Editor im Terminal. Du siehst den Text und kannst einfach lostippen."
+      },
+      {
+       "show": "list: *Ctrl+O, then Enter: save* | Ctrl+X: exit | Ctrl+W: search",
+       "en": "The help is at the bottom. Control O saves the file, and control X closes the editor.",
+       "de": "Die Hilfe steht unten. Strg+O speichert die Datei, und Strg+X schließt den Editor."
+      },
+      {
+       "show": "vs: *nano*: easy from the first minute | vim: fast for experts; to leave it, type Esc and then :q!",
+       "en": "You will also meet vim. It is powerful but difficult. If you are trapped in it, press Escape, and type colon, Q, exclamation mark.",
+       "de": "Du wirst auch „vim“ begegnen. Es ist mächtig, aber schwierig. Wenn du darin gefangen bist, drück Escape und tippe Doppelpunkt, q, Ausrufezeichen."
+      },
+      {
+       "show": "title: Save first, then leave",
+       "en": "Remember: for small changes on a server, nano is all you need.",
+       "de": "Merk dir: Für kleine Änderungen auf einem Server reicht „nano“ völlig."
+      }
+     ],
+     "terms": [
+      [
+       "edit a text file",
+       "eine Textdatei bearbeiten"
+      ],
+      [
+       "save the changes",
+       "die Änderungen speichern"
+      ],
+      [
+       "leave the editor",
+       "den Editor verlassen"
+      ],
+      [
+       "at the bottom",
+       "ganz unten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is nano?",
+       "o": [
+        "a very small computer",
+        "a unit for the speed of a network",
+        "a simple text editor"
+       ],
+       "a": 2,
+       "e": "It works in the terminal."
+      },
+      {
+       "q": "How do you save in nano?",
+       "o": [
+        "Escape, two times",
+        "Ctrl+O and Enter",
+        "Ctrl+X without any change"
+       ],
+       "a": 1,
+       "e": "The keys are shown at the bottom."
+      },
+      {
+       "q": "Where do you see the help in nano?",
+       "o": [
+        "on a second screen",
+        "in a letter from the administrator",
+        "at the bottom of the screen"
+       ],
+       "a": 2,
+       "e": "The small hat sign there means Ctrl."
+      }
+     ]
+    },
+    {
+     "id": "finding-words-in-files",
+     "t": "Finding Words in Files",
+     "de": "Wörter in Dateien finden",
+     "scenes": [
+      {
+       "show": "title: The Needle in the Haystack | grep",
+       "en": "The log has forty thousand lines. Lena wants to see only the lines with the word error.",
+       "de": "Das Protokoll hat vierzigtausend Zeilen. Lena will nur die Zeilen mit dem Wort „error“ sehen."
+      },
+      {
+       "show": "code: grep error shop.log\n---\n10:42 error no connection to db01",
+       "en": "Grep searches for a text and prints every line that contains it.",
+       "de": "„grep“ sucht nach einem Text und gibt jede Zeile aus, die ihn enthält."
+      },
+      {
+       "show": "list: *-i: big or small letters* | -n: with line numbers | -r: in all files of a folder | -v: lines without the word",
+       "en": "Four options are very useful. I ignores capital letters, N shows line numbers, R searches whole folders, and V turns the search around.",
+       "de": "Vier Optionen sind sehr nützlich: „i“ ignoriert Großbuchstaben, „n“ zeigt Zeilennummern, „r“ durchsucht ganze Ordner, und „v“ dreht die Suche um."
+      },
+      {
+       "show": "code: grep -rin \"db01\" /etc/shop",
+       "en": "So this line means: look in all files of this folder, ignore capitals, and show me the line numbers.",
+       "de": "Diese Zeile bedeutet also: Such in allen Dateien dieses Ordners, ignoriere Großbuchstaben und zeig mir die Zeilennummern."
+      },
+      {
+       "show": "title: Show me the lines with",
+       "en": "Remember: grep finds text inside files.",
+       "de": "Merk dir: „grep“ findet Text in Dateien."
+      }
+     ],
+     "terms": [
+      [
+       "search inside files",
+       "in Dateien suchen"
+      ],
+      [
+       "line number",
+       "die Zeilennummer"
+      ],
+      [
+       "ignore capital letters",
+       "Großbuchstaben ignorieren"
+      ],
+      [
+       "contain a word",
+       "ein Wort enthalten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does grep print?",
+       "o": [
+        "the name of the author",
+        "every line that contains the text",
+        "the whole file in another color"
+       ],
+       "a": 1,
+       "e": "All other lines are left out."
+      },
+      {
+       "q": "Which option ignores capital letters?",
+       "o": [
+        "-n",
+        "-i",
+        "-v"
+       ],
+       "a": 1,
+       "e": "Then Error, ERROR, and error all match."
+      },
+      {
+       "q": "What does -r add?",
+       "o": [
+        "it repeats the search every hour",
+        "it reads the text aloud",
+        "it searches in all files of a folder"
+       ],
+       "a": 2,
+       "e": "R stands for recursive."
+      }
+     ]
+    },
+    {
+     "id": "finding-lost-files",
+     "t": "Finding Lost Files",
+     "de": "Verlorene Dateien finden",
+     "scenes": [
+      {
+       "show": "title: I Saved It Somewhere | find",
+       "en": "A colleague says: the report is on the server, but I do not know where. Great.",
+       "de": "Ein Kollege sagt: Der Bericht ist auf dem Server, aber ich weiß nicht, wo. Na toll."
+      },
+      {
+       "show": "code: find /home -name \"report*\"\n---\n/home/max/old/report-2026.pdf",
+       "en": "Find looks for files. First you say where, and then you say what. Put the pattern in quotes.",
+       "de": "„find“ sucht Dateien. Zuerst sagst du, wo, und dann, was. Setz das Muster in Anführungszeichen."
+      },
+      {
+       "show": "list: -type d: only directories | *-size +100M: larger than 100 megabytes* | -mtime -2: changed in the last two days",
+       "en": "You can also search by type, by size, or by time. For example: everything that changed in the last two days.",
+       "de": "Du kannst auch nach Typ, Größe oder Zeit suchen. Zum Beispiel alles, was sich in den letzten zwei Tagen geändert hat."
+      },
+      {
+       "show": "vs: *find*: looks at names, sizes, and dates | *grep*: looks at the text inside",
+       "en": "Do not mix them up. Find looks for files, and grep looks into files.",
+       "de": "Verwechsle sie nicht. „find“ sucht nach Dateien, „grep“ schaut in Dateien hinein."
+      },
+      {
+       "show": "title: Where first, then what",
+       "en": "Remember: if you know something about the file, find will find it.",
+       "de": "Merk dir: Wenn du irgendetwas über die Datei weißt, findet „find“ sie."
+      }
+     ],
+     "terms": [
+      [
+       "look for a file",
+       "nach einer Datei suchen"
+      ],
+      [
+       "larger than 100 megabytes",
+       "größer als 100 Megabyte"
+      ],
+      [
+       "in the last two days",
+       "in den letzten zwei Tagen"
+      ],
+      [
+       "mix them up",
+       "sie verwechseln"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does find look for?",
+       "o": [
+        "people in the company",
+        "files with a certain name, size, or date",
+        "words inside a long text"
+       ],
+       "a": 1,
+       "e": "Grep is for the text inside."
+      },
+      {
+       "q": "What comes first after the word find?",
+       "o": [
+        "the place to search",
+        "the size of the file",
+        "the word please"
+       ],
+       "a": 0,
+       "e": "For example: find /home."
+      },
+      {
+       "q": "You need all files over 100 megabytes. What helps?",
+       "o": [
+        "the option -name",
+        "the option -size",
+        "the option -type"
+       ],
+       "a": 1,
+       "e": "You write -size +100M."
+      }
+     ]
+    },
+    {
+     "id": "connecting-commands",
+     "t": "Connecting Commands",
+     "de": "Befehle verbinden",
+     "scenes": [
+      {
+       "show": "title: Small Tools, Big Answers | Pipes and redirection",
+       "en": "The boss asks: how many errors did we have today? Lena could count them by hand. Or she could connect two tools.",
+       "de": "Der Chef fragt: Wie viele Fehler hatten wir heute? Lena könnte sie von Hand zählen. Oder sie könnte zwei Werkzeuge verbinden."
+      },
+      {
+       "show": "code: grep -i error shop.log | wc -l\n---\n17",
+       "en": "The vertical line is a pipe. It gives the output of grep to the next command. W C minus L counts the lines.",
+       "de": "Der senkrechte Strich ist eine Pipe. Er gibt die Ausgabe von „grep“ an den nächsten Befehl. „wc -l“ zählt die Zeilen."
+      },
+      {
+       "show": "code: sort names.txt | uniq -c | sort -rn",
+       "en": "You can connect more than two. This line sorts names, counts the same ones, and shows the most frequent first.",
+       "de": "Du kannst mehr als zwei verbinden. Diese Zeile sortiert Namen, zählt gleiche und zeigt die häufigsten zuerst."
+      },
+      {
+       "show": "vs: *One arrow >*: makes a new file; old content is lost | *Two arrows >>*: adds at the end",
+       "en": "An arrow sends the output into a file. One arrow replaces the file. Two arrows add to it.",
+       "de": "Ein Pfeil schickt die Ausgabe in eine Datei. Ein Pfeil ersetzt die Datei, zwei Pfeile fügen etwas an."
+      },
+      {
+       "show": "code: grep -i error shop.log > errors.txt",
+       "en": "Now Lena saves the errors in a file, and she can send it to the developers.",
+       "de": "Jetzt speichert Lena die Fehler in einer Datei und kann sie den Entwicklern schicken."
+      },
+      {
+       "show": "title: Output becomes input",
+       "en": "Remember: every tool does one thing well, and the pipe makes them a team.",
+       "de": "Merk dir: Jedes Werkzeug kann eine Sache gut, und die Pipe macht sie zu einem Team."
+      }
+     ],
+     "terms": [
+      [
+       "count the lines",
+       "die Zeilen zählen"
+      ],
+      [
+       "most frequent",
+       "am häufigsten"
+      ],
+      [
+       "add to a file",
+       "an eine Datei anfügen"
+      ],
+      [
+       "vertical line",
+       "der senkrechte Strich"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a pipe do?",
+       "o": [
+        "it cleans the hard disk",
+        "it slows a command down a little",
+        "it passes output to the next command"
+       ],
+       "a": 2,
+       "e": "The next command works with this text."
+      },
+      {
+       "q": "What do two arrows do?",
+       "o": [
+        "they add text at the end of a file",
+        "they replace the whole file",
+        "they compare two files"
+       ],
+       "a": 0,
+       "e": "One arrow would delete the old content."
+      },
+      {
+       "q": "What does wc -l count?",
+       "o": [
+        "users",
+        "lines",
+        "minutes"
+       ],
+       "a": 1,
+       "e": "So you can count the results of grep."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Den Fehler finden",
+    "steps": [
+     "Erzeuge eine kleine Protokolldatei mit zehn Zeilen. Drei davon enthalten das Wort „error“ in verschiedenen Schreibweisen.",
+     "Zeig nur die Fehlerzeilen an und zähle sie mit einer Pipe.",
+     "Speichere die Fehlerzeilen in einer neuen Datei und sieh sie dir mit less an.",
+     "Berichte laut auf Englisch: Was hast du gesucht, wie viele Fehler gab es, wo liegt das Ergebnis?"
+    ],
+    "phrases": [
+     [
+      "I searched the log for errors.",
+      "Ich habe das Protokoll nach Fehlern durchsucht."
+     ],
+     [
+      "There were three errors in the last hour.",
+      "Es gab drei Fehler in der letzten Stunde."
+     ],
+     [
+      "I saved the result in a file.",
+      "Ich habe das Ergebnis in einer Datei gespeichert."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Users and Permissions",
+   "de": "Benutzer und Rechte",
+   "lessons": [
+    {
+     "id": "who-is-who",
+     "t": "Who Is Who?",
+     "de": "Wer ist wer?",
+     "scenes": [
+      {
+       "show": "title: One Server, Many People | Users and root",
+       "en": "Lena, Max, and the web server all work on the same machine. How does Linux keep them apart?",
+       "de": "Lena, Max und der Webserver arbeiten alle auf derselben Maschine. Wie hält Linux sie auseinander?"
+      },
+      {
+       "show": "code: whoami\nid\n---\nlena\nuid=1001(lena) gid=1001(lena) groups=1001(lena),27(sudo)",
+       "en": "Everyone has a user account with a name and a number. Who am I shows the name.",
+       "de": "Alle haben ein Benutzerkonto mit einem Namen und einer Nummer. „whoami“ zeigt den Namen."
+      },
+      {
+       "show": "list: *root: may do everything* | lena, max: normal people | www-data: the web server",
+       "en": "There are three kinds: root, normal people, and accounts for programs. The web server also has its own user.",
+       "de": "Es gibt drei Arten: root, normale Menschen und Konten für Programme. Auch der Webserver hat seinen eigenen Benutzer."
+      },
+      {
+       "show": "talk: Lena: Why does a program need a user? | Max: If somebody attacks it, the attacker cannot touch the rest.",
+       "en": "This is for safety. If somebody breaks into the web server, he has only the rights of this small account.",
+       "de": "Das dient der Sicherheit. Wenn jemand in den Webserver einbricht, hat er nur die Rechte dieses kleinen Kontos."
+      },
+      {
+       "show": "title: Root is the boss of the machine",
+       "en": "Remember: every file and every program belongs to a user, and root stands above them all.",
+       "de": "Merk dir: Jede Datei und jedes Programm gehört einem Benutzer, und root steht über allen."
+      }
+     ],
+     "terms": [
+      [
+       "user account",
+       "das Benutzerkonto"
+      ],
+      [
+       "break into a server",
+       "in einen Server einbrechen"
+      ],
+      [
+       "belong to a user",
+       "einem Benutzer gehören"
+      ],
+      [
+       "may do everything",
+       "alles dürfen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Who is root?",
+       "o": [
+        "the user who may do everything",
+        "the first folder of Lena",
+        "the oldest employee in the company"
+       ],
+       "a": 0,
+       "e": "Root is the administrator of the system."
+      },
+      {
+       "q": "Why does the web server have its own account?",
+       "o": [
+        "an attacker then has few rights",
+        "it can then write e-mails to customers",
+        "it needs a birthday"
+       ],
+       "a": 0,
+       "e": "Small accounts limit the damage."
+      },
+      {
+       "q": "What does whoami show?",
+       "o": [
+        "your user name",
+        "your last command",
+        "your home address"
+       ],
+       "a": 0,
+       "e": "It is useful when you work with several accounts."
+      }
+     ]
+    },
+    {
+     "id": "borrowing-power",
+     "t": "Borrowing Power",
+     "de": "Macht ausleihen",
+     "scenes": [
+      {
+       "show": "title: Permission Denied | sudo",
+       "en": "Lena wants to change a system setting. Linux says: permission denied. Should she log in as root?",
+       "de": "Lena will eine Systemeinstellung ändern. Linux sagt: Zugriff verweigert. Soll sie sich als root anmelden?"
+      },
+      {
+       "show": "code: sudo nano /etc/hosts\n---\n[sudo] password for lena:",
+       "en": "Better not. She writes sudo before the command. Then only this one command runs with the power of root.",
+       "de": "Besser nicht. Sie schreibt „sudo“ vor den Befehl. Dann läuft nur dieser eine Befehl mit der Macht von root."
+      },
+      {
+       "show": "list: She uses her own password | *She sees no stars while typing* | The system writes it into a log",
+       "en": "She types her own password. She does not see anything while typing. That is normal.",
+       "de": "Sie tippt ihr eigenes Passwort. Beim Tippen sieht sie nichts. Das ist normal."
+      },
+      {
+       "show": "vs: Always root: every mistake hits the whole system | *sudo*: power for one command; you can see who did what",
+       "en": "Why is this better? One small mistake as root can destroy everything. And with sudo, the log shows who did what.",
+       "de": "Warum ist das besser? Ein kleiner Fehler als root kann alles zerstören. Und mit „sudo“ zeigt das Protokoll, wer was getan hat."
+      },
+      {
+       "show": "title: Only when you need it",
+       "en": "Remember: try it without sudo first. Use sudo only if the task really needs it.",
+       "de": "Merk dir: Versuch es zuerst ohne „sudo“. Benutze es nur, wenn die Aufgabe es wirklich braucht."
+      }
+     ],
+     "terms": [
+      [
+       "permission denied",
+       "Zugriff verweigert"
+      ],
+      [
+       "log in as root",
+       "sich als root anmelden"
+      ],
+      [
+       "run with root rights",
+       "mit root-Rechten laufen"
+      ],
+      [
+       "system setting",
+       "die Systemeinstellung"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does sudo do?",
+       "o": [
+        "it runs one command with more rights",
+        "it repairs a broken command",
+        "it makes you root for the whole day"
+       ],
+       "a": 0,
+       "e": "After that, you are a normal user again."
+      },
+      {
+       "q": "Which password does Lena type after sudo?",
+       "o": [
+        "her own",
+        "the one of root",
+        "the one of the bike shop"
+       ],
+       "a": 0,
+       "e": "Sudo checks if she is allowed to do this."
+      },
+      {
+       "q": "Why is working as root all day a bad idea?",
+       "o": [
+        "one mistake can destroy the whole system",
+        "root has fewer commands",
+        "the screen becomes too bright for your eyes"
+       ],
+       "a": 0,
+       "e": "Nothing stops you when you make a mistake."
+      }
+     ]
+    },
+    {
+     "id": "nine-letters-to-understand",
+     "t": "Nine Letters to Understand",
+     "de": "Neun Buchstaben verstehen",
+     "scenes": [
+      {
+       "show": "title: What Does rwxr-x--- Mean? | Reading permissions",
+       "en": "You have already seen these strange letters. Now we crack the code.",
+       "de": "Diese seltsamen Buchstaben hast du schon gesehen. Jetzt knacken wir den Code."
+      },
+      {
+       "show": "list: *r: read* | w: write, change | x: execute, run",
+       "en": "There are only three letters. R means read, W means write, and X means execute.",
+       "de": "Es gibt nur drei Buchstaben. R heißt lesen, W heißt schreiben, und X heißt ausführen."
+      },
+      {
+       "show": "src: rwx  r-x  ---\nuser group others",
+       "en": "The nine places are three groups of three: for the owner, for the group, and for all others.",
+       "de": "Die neun Stellen sind drei Dreiergruppen: für den Besitzer, für die Gruppe und für alle anderen."
+      },
+      {
+       "show": "code: ls -l backup.sh\n---\n-rwxr-x--- 1 lena admins 812 Jan  2 backup.sh",
+       "en": "So here, Lena may do everything. The group admins may read and run the file. All others may do nothing.",
+       "de": "Hier darf Lena also alles. Die Gruppe „admins“ darf die Datei lesen und ausführen. Alle anderen dürfen nichts."
+      },
+      {
+       "show": "vs: x on a file: you may run it | *x on a folder*: you may go into it",
+       "en": "On a folder, X has a special meaning. It means that you may go in.",
+       "de": "Bei einem Ordner hat X eine besondere Bedeutung: Du darfst hineingehen."
+      },
+      {
+       "show": "title: User, group, others",
+       "en": "Remember: three people, three rights. Read the letters in groups of three.",
+       "de": "Merk dir: drei Personen, drei Rechte. Lies die Buchstaben in Dreiergruppen."
+      }
+     ],
+     "terms": [
+      [
+       "read, write, and execute",
+       "lesen, schreiben und ausführen"
+      ],
+      [
+       "file permissions",
+       "die Dateirechte"
+      ],
+      [
+       "all the others",
+       "alle anderen"
+      ],
+      [
+       "special meaning",
+       "die besondere Bedeutung"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the letter x mean for a file?",
+       "o": [
+        "it is extra large",
+        "you may run it",
+        "you may not touch it"
+       ],
+       "a": 1,
+       "e": "X stands for execute."
+      },
+      {
+       "q": "For whom are the first three letters?",
+       "o": [
+        "everybody in the world",
+        "the owner",
+        "the group"
+       ],
+       "a": 1,
+       "e": "Then come the group and all others."
+      },
+      {
+       "q": "What does x mean for a folder?",
+       "o": [
+        "the folder is closed for everybody",
+        "you may run faster",
+        "you may go into it"
+       ],
+       "a": 2,
+       "e": "Without x, you cannot enter the folder."
+      }
+     ]
+    },
+    {
+     "id": "changing-permissions",
+     "t": "Changing Permissions",
+     "de": "Rechte ändern",
+     "scenes": [
+      {
+       "show": "title: My Script Does Not Start | chmod",
+       "en": "Lena has written a script. She starts it, and Linux says: permission denied. But it is her own file!",
+       "de": "Lena hat ein Skript geschrieben. Sie startet es, und Linux sagt: Zugriff verweigert. Aber es ist ihre eigene Datei!"
+      },
+      {
+       "show": "code: chmod u+x hello.sh",
+       "en": "The X is missing. C H mod changes permissions. U plus X means: give the user the right to run it.",
+       "de": "Das X fehlt. „chmod“ ändert Rechte. „u+x“ bedeutet: Gib dem Besitzer das Recht, sie auszuführen."
+      },
+      {
+       "show": "list: *4: read* | 2: write | 1: execute | 7 = 4 + 2 + 1",
+       "en": "There is also a way with numbers. Read is four, write is two, execute is one. Add them together.",
+       "de": "Es gibt auch einen Weg mit Zahlen. Lesen ist vier, Schreiben zwei, Ausführen eins. Zähl sie zusammen."
+      },
+      {
+       "show": "list: 644: a normal file | 755: a program or a folder | *600: private, only for you*",
+       "en": "Three numbers are very common. Six four four for normal files, seven five five for programs, and six zero zero for secrets.",
+       "de": "Drei Zahlen sind sehr häufig: 644 für normale Dateien, 755 für Programme und 600 für Geheimnisse."
+      },
+      {
+       "show": "talk: Lena: With 777 everything works! | Max: Yes, for every attacker, too.",
+       "en": "Seven seven seven allows everything for everybody. It looks like a quick solution, but it opens the door for attackers.",
+       "de": "777 erlaubt allen alles. Es sieht wie eine schnelle Lösung aus, öffnet aber Angreifern die Tür."
+      },
+      {
+       "show": "title: As little as possible",
+       "en": "Remember: give only the rights that are really needed.",
+       "de": "Merk dir: Gib nur die Rechte, die wirklich nötig sind."
+      }
+     ],
+     "terms": [
+      [
+       "give the right to run",
+       "das Recht zum Ausführen geben"
+      ],
+      [
+       "quick solution",
+       "die schnelle Lösung"
+      ],
+      [
+       "open the door",
+       "die Tür öffnen"
+      ],
+      [
+       "really needed",
+       "wirklich nötig"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does \"chmod u+x\" do?",
+       "o": [
+        "the owner may run the file",
+        "all users may delete the file",
+        "the file gets a new owner"
+       ],
+       "a": 0,
+       "e": "U is the user, and x is execute."
+      },
+      {
+       "q": "Which number fits a private file?",
+       "o": [
+        "755",
+        "777",
+        "600"
+       ],
+       "a": 2,
+       "e": "Only the owner can read and write it."
+      },
+      {
+       "q": "Why is 777 dangerous?",
+       "o": [
+        "the file becomes seven times larger",
+        "the number is hard to remember",
+        "everybody may change the file"
+       ],
+       "a": 2,
+       "e": "Attackers can use it, too."
+      }
+     ]
+    },
+    {
+     "id": "owners-and-groups",
+     "t": "Owners and Groups",
+     "de": "Besitzer und Gruppen",
+     "scenes": [
+      {
+       "show": "title: Whose File Is It? | chown and groups",
+       "en": "Max has left the company. His files are still there, but nobody else can change them.",
+       "de": "Max hat die Firma verlassen. Seine Dateien sind noch da, aber niemand sonst kann sie ändern."
+      },
+      {
+       "show": "code: sudo chown lena report.txt\nsudo chown -R lena:admins /srv/shop",
+       "en": "C H own changes the owner. After the colon comes the group. The capital R means: the whole folder.",
+       "de": "„chown“ ändert den Besitzer. Nach dem Doppelpunkt kommt die Gruppe. Das große R bedeutet: der ganze Ordner."
+      },
+      {
+       "show": "hub: *Group: admins* > Lena, Tom, Aylin",
+       "en": "Groups make life easier. Give the rights to a group, and every member has them.",
+       "de": "Gruppen machen das Leben leichter. Gib die Rechte einer Gruppe, und jedes Mitglied hat sie."
+      },
+      {
+       "show": "code: sudo usermod -aG admins aylin",
+       "en": "This line adds Aylin to the group. Do not forget the small A. Without it, she loses all her other extra groups.",
+       "de": "Diese Zeile nimmt Aylin in die Gruppe auf. Vergiss das kleine „a“ nicht. Ohne es verliert sie alle anderen zusätzlichen Gruppen."
+      },
+      {
+       "show": "talk: Aylin: It still does not work. | Lena: Log out and log in again. Then it will.",
+       "en": "A new group works only after the next login. Many people search for the problem for an hour.",
+       "de": "Eine neue Gruppe wirkt erst nach der nächsten Anmeldung. Viele suchen den Fehler eine Stunde lang."
+      },
+      {
+       "show": "title: Rights for teams, not for persons",
+       "en": "Remember: people come and go, but groups stay.",
+       "de": "Merk dir: Menschen kommen und gehen, Gruppen bleiben."
+      }
+     ],
+     "terms": [
+      [
+       "change the owner",
+       "den Besitzer ändern"
+      ],
+      [
+       "member of a group",
+       "das Mitglied einer Gruppe"
+      ],
+      [
+       "log out and in again",
+       "sich ab- und wieder anmelden"
+      ],
+      [
+       "leave the company",
+       "die Firma verlassen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does chown change?",
+       "o": [
+        "the owner of a file",
+        "the size of a folder",
+        "the color of the prompt"
+       ],
+       "a": 0,
+       "e": "You can change the group at the same time."
+      },
+      {
+       "q": "What is the advantage of groups?",
+       "o": [
+        "every member gets a second computer",
+        "you give rights once for the whole team",
+        "files in a group need less space"
+       ],
+       "a": 1,
+       "e": "New members get the rights at once."
+      },
+      {
+       "q": "When does a new group work for a user?",
+       "o": [
+        "only on Mondays",
+        "after one week",
+        "after the next login"
+       ],
+       "a": 2,
+       "e": "The system reads the groups when you log in."
+      }
+     ]
+    },
+    {
+     "id": "permission-denied-a-checklist",
+     "t": "Permission Denied: A Checklist",
+     "de": "Zugriff verweigert: eine Checkliste",
+     "scenes": [
+      {
+       "show": "title: Do Not Just Type sudo | Solving permission problems",
+       "en": "The website shows an error: the new photo cannot be opened. Lena's first idea is sudo. But wait.",
+       "de": "Die Website zeigt einen Fehler: Das neue Foto kann nicht geöffnet werden. Lenas erste Idee ist „sudo“. Aber warte."
+      },
+      {
+       "show": "flow: Who needs it? > Which file? > *Which right is missing?* > Smallest change",
+       "en": "Good administrators ask four questions. Who needs access, to which file, which right is missing, and what is the smallest change?",
+       "de": "Gute Administratoren stellen vier Fragen: Wer braucht Zugriff, auf welche Datei, welches Recht fehlt, und was ist die kleinste Änderung?"
+      },
+      {
+       "show": "code: ls -l bike9.jpg\n---\n-rw------- 1 lena lena 88K Jan  2 bike9.jpg",
+       "en": "The web server needs the photo. But look: only Lena may read it.",
+       "de": "Der Webserver braucht das Foto. Aber sieh mal: Nur Lena darf es lesen."
+      },
+      {
+       "show": "code: chmod 644 bike9.jpg",
+       "en": "So the smallest change is: others may read. Nothing more.",
+       "de": "Die kleinste Änderung ist also: Andere dürfen lesen. Mehr nicht."
+      },
+      {
+       "show": "list: Is the file all right? | *Are all folders above it open?* | Is it the right user?",
+       "en": "If it still fails, check the folders above. Every folder on the way needs an X for this user.",
+       "de": "Wenn es immer noch nicht geht, prüfe die Ordner darüber. Jeder Ordner auf dem Weg braucht ein X für diesen Benutzer."
+      },
+      {
+       "show": "title: Find the cause, then change one thing",
+       "en": "Remember: a permission error is a question about who may do what.",
+       "de": "Merk dir: Ein Rechtefehler ist eine Frage danach, wer was darf."
+      }
+     ],
+     "terms": [
+      [
+       "need access to a file",
+       "Zugriff auf eine Datei brauchen"
+      ],
+      [
+       "smallest possible change",
+       "die kleinstmögliche Änderung"
+      ],
+      [
+       "on the way to the file",
+       "auf dem Weg zur Datei"
+      ],
+      [
+       "still not work",
+       "immer noch nicht funktionieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the best first step after \"permission denied\"?",
+       "o": [
+        "look at the permissions with ls -l",
+        "set everything to 777",
+        "restart the whole server"
+       ],
+       "a": 0,
+       "e": "You must know which right is missing."
+      },
+      {
+       "q": "Why could the web server not open the photo?",
+       "o": [
+        "the web server was on holiday",
+        "only Lena had the right to read it",
+        "the photo was too beautiful"
+       ],
+       "a": 1,
+       "e": "The group and others had no rights."
+      },
+      {
+       "q": "The file is fine, but it still fails. What should you check?",
+       "o": [
+        "the folders above it",
+        "the color of the photo",
+        "the age of the web server"
+       ],
+       "a": 0,
+       "e": "Every folder on the way needs an x."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Rechte-Detektiv",
+    "steps": [
+     "Lege eine Datei an und sieh dir ihre Rechte mit ls -l an. Schreib sie als Zahl auf.",
+     "Ändere sie so, dass nur du sie lesen und schreiben darfst, und prüfe das Ergebnis.",
+     "Lege ein kleines Skript an und mach es für dich ausführbar.",
+     "Erkläre laut auf Englisch, wer was mit deinen Dateien tun darf."
+    ],
+    "phrases": [
+     [
+      "The owner can read and write this file.",
+      "Der Besitzer darf diese Datei lesen und schreiben."
+     ],
+     [
+      "Other users have no access.",
+      "Andere Benutzer haben keinen Zugriff."
+     ],
+     [
+      "The right to execute is missing.",
+      "Das Recht zum Ausführen fehlt."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Keeping the System Healthy",
+   "de": "Das System gesund halten",
+   "lessons": [
+    {
+     "id": "programs-at-work",
+     "t": "Programs at Work",
+     "de": "Programme bei der Arbeit",
+     "scenes": [
+      {
+       "show": "title: Why Is the Server So Slow? | Processes",
+       "en": "It is ten o'clock. The shop page needs twenty seconds to open. Something is eating all the power.",
+       "de": "Es ist zehn Uhr. Die Seite des Ladens braucht zwanzig Sekunden zum Öffnen. Irgendetwas frisst die ganze Leistung."
+      },
+      {
+       "show": "term: process = der Prozess",
+       "en": "Every running program is a process. Each one has a number, the process ID or PID.",
+       "de": "Jedes laufende Programm ist ein Prozess. Jeder hat eine Nummer, die Prozess-ID oder PID."
+      },
+      {
+       "show": "code: top\n---\n  PID USER     %CPU %MEM COMMAND\n 4182 www-data 98.7  3.1 resize-photos\n  911 mysql     2.0 12.4 mysqld",
+       "en": "Top shows the processes live, with the hungriest one first. Here, a photo program uses almost the whole processor.",
+       "de": "„top“ zeigt die Prozesse live, den hungrigsten zuerst. Hier verbraucht ein Fotoprogramm fast den ganzen Prozessor."
+      },
+      {
+       "show": "code: ps aux | grep resize",
+       "en": "P S shows a list that does not move. With grep, you find one process.",
+       "de": "„ps“ zeigt eine Liste, die sich nicht bewegt. Mit „grep“ findest du einen Prozess."
+      },
+      {
+       "show": "title: Every program has a number",
+       "en": "Remember: if a machine is slow, ask top who is working so hard.",
+       "de": "Merk dir: Wenn eine Maschine langsam ist, frag „top“, wer da so hart arbeitet."
+      }
+     ],
+     "terms": [
+      [
+       "running program",
+       "das laufende Programm"
+      ],
+      [
+       "process ID",
+       "die Prozess-ID"
+      ],
+      [
+       "use the processor",
+       "den Prozessor benutzen"
+      ],
+      [
+       "need twenty seconds",
+       "zwanzig Sekunden brauchen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a process?",
+       "o": [
+        "a broken program",
+        "a plan for the next year",
+        "a running program"
+       ],
+       "a": 2,
+       "e": "Each one has its own number."
+      },
+      {
+       "q": "What does top show?",
+       "o": [
+        "the processes, live and sorted",
+        "the first lines of a file",
+        "the best employees of the month"
+       ],
+       "a": 0,
+       "e": "You see who uses the most power."
+      },
+      {
+       "q": "What is a PID?",
+       "o": [
+        "a password for top",
+        "a part of the processor",
+        "the number of a process"
+       ],
+       "a": 2,
+       "e": "You need it to control a process."
+      }
+     ]
+    },
+    {
+     "id": "please-stop",
+     "t": "Please Stop!",
+     "de": "Bitte aufhören!",
+     "scenes": [
+      {
+       "show": "title: Ask Nicely First | kill",
+       "en": "The photo program will run for hours. Lena decides to stop it. The command has a terrible name: kill.",
+       "de": "Das Fotoprogramm läuft noch stundenlang. Lena beschließt, es zu stoppen. Der Befehl hat einen schrecklichen Namen: „kill“."
+      },
+      {
+       "show": "code: kill 4182",
+       "en": "But kill is polite. It sends a signal: please finish. The program can save its work and then stop.",
+       "de": "Aber „kill“ ist höflich. Es schickt ein Signal: Bitte komm zum Ende. Das Programm kann seine Arbeit speichern und dann aufhören."
+      },
+      {
+       "show": "vs: *kill 4182*: please stop; the program can clean up | kill -9 4182: stop now; data can be lost",
+       "en": "If it does not listen, there is minus nine. It stops the process at once. Use it only as the last step.",
+       "de": "Wenn es nicht hört, gibt es „-9“. Das stoppt den Prozess sofort. Benutze es nur als letzten Schritt."
+      },
+      {
+       "show": "flow: Find the PID > *kill* > Wait ten seconds > kill -9",
+       "en": "So: find the number, ask nicely, wait a moment, and only then use force.",
+       "de": "Also: Finde die Nummer, bitte höflich, warte kurz und wende erst dann Gewalt an."
+      },
+      {
+       "show": "talk: Tom: Who stopped my photo job? | Lena: I did. It blocked the shop. Could you run it at night?",
+       "en": "And talk to your colleagues. Perhaps the process was important to somebody.",
+       "de": "Und sprich mit deinen Kollegen. Vielleicht war der Prozess für jemanden wichtig."
+      },
+      {
+       "show": "title: Politely, then firmly",
+       "en": "Remember: a normal kill is a request, and minus nine is the emergency brake.",
+       "de": "Merk dir: Ein normales „kill“ ist eine Bitte, und „-9“ ist die Notbremse."
+      }
+     ],
+     "terms": [
+      [
+       "stop a process",
+       "einen Prozess stoppen"
+      ],
+      [
+       "ask politely",
+       "höflich bitten"
+      ],
+      [
+       "emergency brake",
+       "die Notbremse"
+      ],
+      [
+       "lose data",
+       "Daten verlieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a normal kill do?",
+       "o": [
+        "it asks the program to stop",
+        "it switches off the server",
+        "it deletes the program from the disk"
+       ],
+       "a": 0,
+       "e": "The program can still save its work."
+      },
+      {
+       "q": "When should you use kill -9?",
+       "o": [
+        "before you start a program",
+        "always, because it is faster",
+        "only when nothing else works"
+       ],
+       "a": 2,
+       "e": "Data can be lost."
+      },
+      {
+       "q": "What should you know before you use kill?",
+       "o": [
+        "what the process does and who needs it",
+        "the birthday of the administrator",
+        "the price of the program"
+       ],
+       "a": 0,
+       "e": "It may be important for a colleague."
+      }
+     ]
+    },
+    {
+     "id": "services-in-the-background",
+     "t": "Services in the Background",
+     "de": "Dienste im Hintergrund",
+     "scenes": [
+      {
+       "show": "title: The Shop Never Sleeps | systemctl",
+       "en": "At night, nobody is logged in. But the web page still works. Who keeps it running?",
+       "de": "Nachts ist niemand angemeldet. Aber die Webseite funktioniert trotzdem. Wer hält sie am Laufen?"
+      },
+      {
+       "show": "term: service = der Dienst",
+       "en": "A service is a program that runs in the background. Most modern systems manage services with systemd.",
+       "de": "Ein Dienst ist ein Programm, das im Hintergrund läuft. Die meisten modernen Systeme verwalten Dienste mit systemd."
+      },
+      {
+       "show": "code: systemctl status nginx\n---\nnginx.service - A high performance web server\n   Active: active (running) since 08:02",
+       "en": "System C T L status shows the health of a service. Active and running is good.",
+       "de": "„systemctl status“ zeigt den Zustand eines Dienstes. „active (running)“ ist gut."
+      },
+      {
+       "show": "list: start, stop: now | *restart: stop and start again* | reload: read new settings | enable: start at every boot",
+       "en": "You can start, stop, and restart a service. Enable means: start it every time the machine starts.",
+       "de": "Du kannst einen Dienst starten, stoppen und neu starten. „enable“ bedeutet: Starte ihn bei jedem Start der Maschine."
+      },
+      {
+       "show": "code: sudo nginx -t\nsudo systemctl reload nginx",
+       "en": "Before a reload, test the new settings. Nginx has its own test. A small typing error could stop the shop.",
+       "de": "Teste die neuen Einstellungen vor dem Neuladen. Nginx hat dafür einen eigenen Test. Ein kleiner Tippfehler könnte den Laden lahmlegen."
+      },
+      {
+       "show": "title: Start is for now, enable is for always",
+       "en": "Remember: after every change, check the status.",
+       "de": "Merk dir: Prüfe nach jeder Änderung den Status."
+      }
+     ],
+     "terms": [
+      [
+       "run in the background",
+       "im Hintergrund laufen"
+      ],
+      [
+       "restart a service",
+       "einen Dienst neu starten"
+      ],
+      [
+       "check the status",
+       "den Status prüfen"
+      ],
+      [
+       "at every boot",
+       "bei jedem Systemstart"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a service?",
+       "o": [
+        "a friendly person at the help desk",
+        "a program that runs in the background",
+        "a file with opening hours"
+       ],
+       "a": 1,
+       "e": "A web server is an example."
+      },
+      {
+       "q": "What does enable do?",
+       "o": [
+        "the service stops at midnight",
+        "the service starts at every boot",
+        "the service runs twice as fast"
+       ],
+       "a": 1,
+       "e": "Start alone works only until the next reboot."
+      },
+      {
+       "q": "What should you do before you reload new settings?",
+       "o": [
+        "send them to all customers",
+        "delete the old log",
+        "test them"
+       ],
+       "a": 2,
+       "e": "A typing error can stop the service."
+      }
+     ]
+    },
+    {
+     "id": "what-the-logs-know",
+     "t": "What the Logs Know",
+     "de": "Was die Protokolle wissen",
+     "scenes": [
+      {
+       "show": "title: The Diary of the Server | journalctl",
+       "en": "The web server did not start this morning. Nobody was there. But somebody wrote everything down.",
+       "de": "Der Webserver ist heute Morgen nicht gestartet. Niemand war da. Aber jemand hat alles aufgeschrieben."
+      },
+      {
+       "show": "code: journalctl -u nginx --since today",
+       "en": "The system keeps a journal. Journal C T L shows it. U means unit: only this service.",
+       "de": "Das System führt ein Journal. „journalctl“ zeigt es an. „u“ steht für „unit“: nur dieser Dienst."
+      },
+      {
+       "show": "code: journalctl -u nginx -n 2\n---\n08:01 nginx: bind() to 0.0.0.0:80 failed\n08:01 nginx: Address already in use",
+       "en": "Look at the last lines. Address already in use means: another program is using this port.",
+       "de": "Sieh dir die letzten Zeilen an. „Address already in use“ bedeutet: Ein anderes Programm benutzt diesen Port schon."
+      },
+      {
+       "show": "list: *When did it start?* | What was the first error? | What changed before it?",
+       "en": "Ask three questions. When did it start, what was the first error, and what changed before it?",
+       "de": "Stell drei Fragen: Wann hat es angefangen, was war der erste Fehler, und was hat sich davor geändert?"
+      },
+      {
+       "show": "code: journalctl -f",
+       "en": "And with F, you can watch the journal live, just like with tail.",
+       "de": "Und mit „f“ kannst du dem Journal live zusehen, genau wie bei „tail“."
+      },
+      {
+       "show": "title: Read before you repair",
+       "en": "Remember: the first error is often the cause. The other errors are only its children.",
+       "de": "Merk dir: Der erste Fehler ist oft die Ursache. Die anderen Fehler sind nur seine Kinder."
+      }
+     ],
+     "terms": [
+      [
+       "keep a journal",
+       "ein Journal führen"
+      ],
+      [
+       "address already in use",
+       "Adresse wird bereits verwendet"
+      ],
+      [
+       "cause of the error",
+       "die Ursache des Fehlers"
+      ],
+      [
+       "write everything down",
+       "alles aufschreiben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does journalctl show?",
+       "o": [
+        "the plan for the next update",
+        "the log of the system",
+        "the news of the day"
+       ],
+       "a": 1,
+       "e": "Services write their messages there."
+      },
+      {
+       "q": "What does \"Address already in use\" mean?",
+       "o": [
+        "another program uses this port",
+        "the web page has too many visitors",
+        "the house number is wrong"
+       ],
+       "a": 0,
+       "e": "Two programs cannot share the port like this."
+      },
+      {
+       "q": "Which error should you look at first?",
+       "o": [
+        "the longest one",
+        "the first one",
+        "the last one"
+       ],
+       "a": 1,
+       "e": "The others often come from it."
+      }
+     ]
+    },
+    {
+     "id": "no-space-left",
+     "t": "No Space Left",
+     "de": "Kein Platz mehr",
+     "scenes": [
+      {
+       "show": "title: The Disk Is Full | df and du",
+       "en": "No space left on device. The database stops, and orders are lost. This happens more often than you think.",
+       "de": "„No space left on device“: Die Datenbank hält an, und Bestellungen gehen verloren. Das passiert öfter, als du denkst."
+      },
+      {
+       "show": "code: df -h\n---\nFilesystem  Size  Used Avail Use% Mounted on\n/dev/sda1    40G   39G  1.0G  98% /",
+       "en": "D F shows how full each disk is. Ninety-eight percent: that is a problem.",
+       "de": "„df“ zeigt, wie voll jede Festplatte ist. 98 Prozent: Das ist ein Problem."
+      },
+      {
+       "show": "code: sudo du -sh /var/*\n---\n1.2G  /var/lib\n 27G  /var/log\n  4M  /var/spool",
+       "en": "D U shows how big folders are. Go deeper step by step. Here, the logs are the problem.",
+       "de": "„du“ zeigt, wie groß Ordner sind. Geh Schritt für Schritt tiefer. Hier sind die Protokolle das Problem."
+      },
+      {
+       "show": "vs: *df*: the whole disk; how much is free? | *du*: single folders; who uses the space?",
+       "en": "D F looks at the disk, and D U looks at the folders. First one, then the other.",
+       "de": "„df“ betrachtet die Festplatte und „du“ die Ordner. Erst das eine, dann das andere."
+      },
+      {
+       "show": "talk: Lena: Can I just delete all the logs? | Tom: Better ask why they are so big. And logrotate cleans up by itself.",
+       "en": "Do not just delete. Ask why the log grows so fast. A tool named logrotate can clean up regularly.",
+       "de": "Lösche nicht einfach. Frag, warum das Protokoll so schnell wächst. Ein Werkzeug namens „logrotate“ kann regelmäßig aufräumen."
+      },
+      {
+       "show": "title: Check it before it is full",
+       "en": "Remember: a warning at eighty percent is better than an emergency at a hundred.",
+       "de": "Merk dir: Eine Warnung bei 80 Prozent ist besser als ein Notfall bei 100."
+      }
+     ],
+     "terms": [
+      [
+       "free disk space",
+       "freier Speicherplatz"
+      ],
+      [
+       "no space left",
+       "kein Platz mehr"
+      ],
+      [
+       "how full the disk is",
+       "wie voll die Festplatte ist"
+      ],
+      [
+       "clean up regularly",
+       "regelmäßig aufräumen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does df -h show?",
+       "o": [
+        "how big one photo is",
+        "how full the disks are",
+        "how many files were deleted today"
+       ],
+       "a": 1,
+       "e": "H makes the numbers easy to read."
+      },
+      {
+       "q": "You want to find the biggest folder. What do you use?",
+       "o": [
+        "pwd",
+        "du",
+        "df"
+       ],
+       "a": 1,
+       "e": "It shows the size of folders."
+      },
+      {
+       "q": "What should you ask before you delete a big log?",
+       "o": [
+        "which color it has",
+        "who bought the disk",
+        "why it grows so fast"
+       ],
+       "a": 2,
+       "e": "Otherwise it is full again next week."
+      }
+     ]
+    },
+    {
+     "id": "installing-software",
+     "t": "Installing Software",
+     "de": "Software installieren",
+     "scenes": [
+      {
+       "show": "title: The App Store Is Older Than You Think | apt",
+       "en": "Lena needs a small tool. In Windows, she would search for a web page and download a file. In Linux, there is a better way.",
+       "de": "Lena braucht ein kleines Werkzeug. In Windows würde sie eine Webseite suchen und eine Datei herunterladen. In Linux gibt es einen besseren Weg."
+      },
+      {
+       "show": "flow: Repository > *apt* > Your server",
+       "en": "A package manager gets software from trusted places. They are called repositories. On Debian and Ubuntu, the tool is apt.",
+       "de": "Ein Paketmanager holt Software von vertrauenswürdigen Orten. Sie heißen Repositorys. Bei Debian und Ubuntu heißt das Werkzeug „apt“."
+      },
+      {
+       "show": "code: sudo apt update\nsudo apt install htop",
+       "en": "Apt update gets the newest lists. Then apt install gets the tool, and everything else that it needs.",
+       "de": "„apt update“ holt die neuesten Listen. Dann holt „apt install“ das Werkzeug und alles, was es sonst noch braucht."
+      },
+      {
+       "show": "vs: *apt update*: only the lists are new | *apt upgrade*: the programs are new",
+       "en": "These two are often confused. Update makes the lists new. Upgrade makes the programs new.",
+       "de": "Diese beiden werden oft verwechselt. „update“ erneuert die Listen. „upgrade“ erneuert die Programme."
+      },
+      {
+       "show": "list: *Install security updates quickly* | Read what apt wants to change | Have a backup before big upgrades",
+       "en": "Security updates are important. But on a server, read first what apt wants to change, and have a backup.",
+       "de": "Sicherheitsupdates sind wichtig. Aber lies auf einem Server zuerst, was „apt“ ändern will, und hab eine Sicherung."
+      },
+      {
+       "show": "title: Trusted places, one command",
+       "en": "Remember: first update, then install or upgrade.",
+       "de": "Merk dir: zuerst „update“, dann „install“ oder „upgrade“."
+      }
+     ],
+     "terms": [
+      [
+       "package manager",
+       "der Paketmanager"
+      ],
+      [
+       "security update",
+       "das Sicherheitsupdate"
+      ],
+      [
+       "trusted place",
+       "der vertrauenswürdige Ort"
+      ],
+      [
+       "install a tool",
+       "ein Werkzeug installieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does apt update do?",
+       "o": [
+        "it gets the newest package lists",
+        "it changes your password",
+        "it installs all new programs"
+       ],
+       "a": 0,
+       "e": "The programs stay the same."
+      },
+      {
+       "q": "Where does apt get its software?",
+       "o": [
+        "from e-mail attachments",
+        "from repositories",
+        "from the computer of a colleague"
+       ],
+       "a": 1,
+       "e": "These are trusted sources."
+      },
+      {
+       "q": "Which command makes the installed programs new?",
+       "o": [
+        "apt upgrade",
+        "apt list",
+        "apt search"
+       ],
+       "a": 0,
+       "e": "Run apt update first."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Gesundheitscheck für einen Server",
+    "steps": [
+     "Prüfe auf einem Linux-System: Wie voll ist die Festplatte, und welcher Prozess braucht am meisten Leistung? Ohne eigenes Linux: Benutze die Beispiele aus den Clips.",
+     "Sieh dir den Status eines Dienstes und seine letzten Protokollzeilen an.",
+     "Notiere drei kurze Sätze für deinen Chef.",
+     "Trag deinen Bericht laut auf Englisch vor, in höchstens einer Minute."
+    ],
+    "phrases": [
+     [
+      "The disk is 80 percent full.",
+      "Die Festplatte ist zu 80 Prozent voll."
+     ],
+     [
+      "All services are running normally.",
+      "Alle Dienste laufen normal."
+     ],
+     [
+      "I recommend cleaning up the log files.",
+      "Ich empfehle, die Protokolldateien aufzuräumen."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "The Server on the Network",
+   "de": "Der Server im Netz",
+   "lessons": [
+    {
+     "id": "can-you-hear-me",
+     "t": "Can You Hear Me?",
+     "de": "Hörst du mich?",
+     "scenes": [
+      {
+       "show": "title: Nobody Can Reach the Shop | ip and ping",
+       "en": "The phone rings: the website is down. Is it the server, the network, or only the customer?",
+       "de": "Das Telefon klingelt: Die Website ist nicht erreichbar. Liegt es am Server, am Netzwerk oder nur am Kunden?"
+      },
+      {
+       "show": "code: ip a\n---\n2: eth0: <UP>\n    inet 192.0.2.10/24",
+       "en": "First, Lena looks at the network address of the server. I P A shows it. And U P means: the connection is on.",
+       "de": "Zuerst sieht sich Lena die Netzwerkadresse des Servers an. „ip a“ zeigt sie. Und „UP“ bedeutet: Die Verbindung ist aktiv."
+      },
+      {
+       "show": "code: ping -c 3 192.0.2.1\n---\n64 bytes from 192.0.2.1: time=0.4 ms",
+       "en": "Ping asks another machine: are you there? The time shows how fast the answer comes.",
+       "de": "„ping“ fragt eine andere Maschine: Bist du da? Die Zeit zeigt, wie schnell die Antwort kommt."
+      },
+      {
+       "show": "flow: Own address > *Router* > Internet address > Name",
+       "en": "Go step by step from near to far: my own address, the router, an address on the internet, and then a name.",
+       "de": "Geh Schritt für Schritt von nah nach fern: meine eigene Adresse, der Router, eine Adresse im Internet und dann ein Name."
+      },
+      {
+       "show": "talk: Lena: The address works, but the name does not. | Tom: Then it is a DNS problem.",
+       "en": "The first step that fails shows you the place of the problem. If only the name fails, it is probably DNS.",
+       "de": "Der erste Schritt, der scheitert, zeigt dir den Ort des Problems. Wenn nur der Name scheitert, liegt es wahrscheinlich am DNS."
+      },
+      {
+       "show": "title: From near to far",
+       "en": "Remember: some machines do not answer a ping on purpose. No answer does not always mean that a machine is dead.",
+       "de": "Merk dir: Manche Maschinen antworten absichtlich nicht auf „ping“. Keine Antwort heißt nicht immer, dass eine Maschine tot ist."
+      }
+     ],
+     "terms": [
+      [
+       "network address",
+       "die Netzwerkadresse"
+      ],
+      [
+       "from near to far",
+       "von nah nach fern"
+      ],
+      [
+       "be down",
+       "nicht erreichbar sein"
+      ],
+      [
+       "on purpose",
+       "absichtlich"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does ping test?",
+       "o": [
+        "if another machine answers",
+        "how loud the server is",
+        "if your password is safe"
+       ],
+       "a": 0,
+       "e": "You also see how long the answer takes."
+      },
+      {
+       "q": "The address works, but the name does not. What is probably wrong?",
+       "o": [
+        "DNS",
+        "the monitor",
+        "the power cable of the server"
+       ],
+       "a": 0,
+       "e": "DNS turns names into addresses."
+      },
+      {
+       "q": "In which order should you test?",
+       "o": [
+        "from old to new",
+        "from far to near",
+        "from near to far"
+       ],
+       "a": 2,
+       "e": "The first failed step shows the place of the problem."
+      }
+     ]
+    },
+    {
+     "id": "doors-into-the-server",
+     "t": "Doors into the Server",
+     "de": "Türen in den Server",
+     "scenes": [
+      {
+       "show": "title: Which Doors Are Open? | Ports and ss",
+       "en": "A server is like a house with many doors. Behind one door is the website, behind another is SSH.",
+       "de": "Ein Server ist wie ein Haus mit vielen Türen. Hinter einer Tür ist die Website, hinter einer anderen SSH."
+      },
+      {
+       "show": "list: 22: SSH | 80: HTTP | *443: HTTPS* | 3306: MySQL database",
+       "en": "Each door has a number, the port. Some numbers are famous, for example 22, 80, and 443.",
+       "de": "Jede Tür hat eine Nummer, den Port. Einige Nummern sind berühmt, zum Beispiel 22, 80 und 443."
+      },
+      {
+       "show": "code: sudo ss -tlnp\n---\nLISTEN 0.0.0.0:443    nginx\nLISTEN 0.0.0.0:22     sshd\nLISTEN 127.0.0.1:3306 mysqld",
+       "en": "S S shows which programs are listening at which door.",
+       "de": "„ss“ zeigt, welche Programme an welcher Tür lauschen."
+      },
+      {
+       "show": "vs: 0.0.0.0: open to the network | *127.0.0.1*: only for the server itself",
+       "en": "Look at the address. 127.0.0.1 means: only the server itself can use it. This is right for the database.",
+       "de": "Achte auf die Adresse. 127.0.0.1 bedeutet: Nur der Server selbst kann sie benutzen. Für die Datenbank ist das richtig."
+      },
+      {
+       "show": "title: Every open door needs a reason",
+       "en": "Remember: know your open ports. If you do not need a service, turn it off.",
+       "de": "Merk dir: Kenne deine offenen Ports. Wenn du einen Dienst nicht brauchst, schalte ihn ab."
+      }
+     ],
+     "terms": [
+      [
+       "open port",
+       "der offene Port"
+      ],
+      [
+       "listen on a port",
+       "an einem Port lauschen"
+      ],
+      [
+       "only for the server itself",
+       "nur für den Server selbst"
+      ],
+      [
+       "turn it off",
+       "es abschalten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a port?",
+       "o": [
+        "a harbor for network cables",
+        "a numbered door for a service",
+        "a copy of a program"
+       ],
+       "a": 1,
+       "e": "For example 443 for HTTPS."
+      },
+      {
+       "q": "What does 127.0.0.1 mean in the list?",
+       "o": [
+        "the service has an error",
+        "everyone on the internet can connect",
+        "only the server itself can connect"
+       ],
+       "a": 2,
+       "e": "This address is the machine itself."
+      },
+      {
+       "q": "What should you do with a service that nobody needs?",
+       "o": [
+        "open a second port for it",
+        "turn it off",
+        "give it a new number every day"
+       ],
+       "a": 1,
+       "e": "Every open port is a possible risk."
+      }
+     ]
+    },
+    {
+     "id": "a-safe-tunnel-ssh",
+     "t": "A Safe Tunnel: SSH",
+     "de": "Ein sicherer Tunnel: SSH",
+     "scenes": [
+      {
+       "show": "title: The Server Is in Frankfurt, Lena Is at Home | SSH",
+       "en": "The server stands in a data center, three hundred kilometers away. How can Lena work on it?",
+       "de": "Der Server steht in einem Rechenzentrum, dreihundert Kilometer entfernt. Wie kann Lena daran arbeiten?"
+      },
+      {
+       "show": "code: ssh lena@192.0.2.10\n---\nlena@web01:~$",
+       "en": "With S S H. She writes her user name, the at sign, and the address. Now every command runs on the server.",
+       "de": "Mit SSH. Sie schreibt ihren Benutzernamen, das @-Zeichen und die Adresse. Jetzt läuft jeder Befehl auf dem Server."
+      },
+      {
+       "show": "flow: Laptop > *Encrypted tunnel* > Server",
+       "en": "The whole connection is encrypted. People on the same network cannot read along.",
+       "de": "Die ganze Verbindung ist verschlüsselt. Andere im selben Netzwerk können nicht mitlesen."
+      },
+      {
+       "show": "src: The authenticity of host 'web01'\ncan't be established.\nAre you sure you want to continue?",
+       "en": "The first time, S S H asks if this is the right server. Do not just type yes. Compare the fingerprint with your documentation.",
+       "de": "Beim ersten Mal fragt SSH, ob das der richtige Server ist. Tippe nicht einfach „yes“. Vergleiche den Fingerabdruck mit deiner Dokumentation."
+      },
+      {
+       "show": "talk: Lena: I have just restarted my laptop. | Tom: No, you have restarted the server. Look at the prompt!",
+       "en": "And always look at the prompt. Am I on my laptop or on the server?",
+       "de": "Und sieh immer auf den Prompt: Bin ich auf meinem Laptop oder auf dem Server?"
+      },
+      {
+       "show": "title: Far away, but safe",
+       "en": "Remember: S S H is your safe way to a remote machine. Type exit to come back.",
+       "de": "Merk dir: SSH ist dein sicherer Weg zu einer entfernten Maschine. Mit „exit“ kommst du zurück."
+      }
+     ],
+     "terms": [
+      [
+       "connect to a server",
+       "sich mit einem Server verbinden"
+      ],
+      [
+       "encrypted connection",
+       "die verschlüsselte Verbindung"
+      ],
+      [
+       "compare the fingerprint",
+       "den Fingerabdruck vergleichen"
+      ],
+      [
+       "three hundred kilometers away",
+       "dreihundert Kilometer entfernt"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is SSH for?",
+       "o": [
+        "sending holiday photos to friends",
+        "working safely on a remote machine",
+        "making a computer quieter"
+       ],
+       "a": 1,
+       "e": "All data are encrypted."
+      },
+      {
+       "q": "What do you write before the at sign?",
+       "o": [
+        "your user name",
+        "the city of the data center",
+        "the name of your laptop"
+       ],
+       "a": 0,
+       "e": "After it comes the address of the server."
+      },
+      {
+       "q": "What should you check when you connect for the first time?",
+       "o": [
+        "the weather in Frankfurt",
+        "the size of your home folder",
+        "the fingerprint of the server"
+       ],
+       "a": 2,
+       "e": "So you know that it is the right machine."
+      }
+     ]
+    },
+    {
+     "id": "keys-instead-of-passwords",
+     "t": "Keys Instead of Passwords",
+     "de": "Schlüssel statt Passwörter",
+     "scenes": [
+      {
+       "show": "title: Five Thousand Attempts a Day | SSH keys",
+       "en": "Lena reads the log. Strangers are trying to guess her password, thousands of times every day.",
+       "de": "Lena liest das Protokoll. Fremde versuchen, ihr Passwort zu erraten, tausendmal am Tag."
+      },
+      {
+       "show": "vs: *Private key*: stays on your laptop; never share it | *Public key*: goes to the server; everyone may see it",
+       "en": "A key pair is much safer. The private key stays with you. The public key goes to the server.",
+       "de": "Ein Schlüsselpaar ist viel sicherer. Der private Schlüssel bleibt bei dir. Der öffentliche kommt auf den Server."
+      },
+      {
+       "show": "code: ssh-keygen -t ed25519",
+       "en": "This command makes the pair. Give the key a passphrase. It protects you if your laptop is stolen.",
+       "de": "Dieser Befehl erzeugt das Paar. Gib dem Schlüssel eine Passphrase. Sie schützt dich, wenn dein Laptop gestohlen wird."
+      },
+      {
+       "show": "code: ssh-copy-id lena@192.0.2.10",
+       "en": "S S H copy I D puts your public key on the server. It is like giving somebody a lock that only your key can open.",
+       "de": "„ssh-copy-id“ bringt deinen öffentlichen Schlüssel auf den Server. Es ist, als gibst du jemandem ein Schloss, das nur dein Schlüssel öffnet."
+      },
+      {
+       "show": "list: *Test the login with the key* | Keep the old window open | Then turn off password login",
+       "en": "Test the new login in a second window. Only when it works, turn off the login with a password.",
+       "de": "Teste die neue Anmeldung in einem zweiten Fenster. Erst wenn sie funktioniert, schalte die Anmeldung mit Passwort ab."
+      },
+      {
+       "show": "title: Private stays private",
+       "en": "Remember: you may give away the public key, but never the private one.",
+       "de": "Merk dir: Den öffentlichen Schlüssel darfst du weitergeben, den privaten nie."
+      }
+     ],
+     "terms": [
+      [
+       "private key",
+       "der private Schlüssel"
+      ],
+      [
+       "public key",
+       "der öffentliche Schlüssel"
+      ],
+      [
+       "guess a password",
+       "ein Passwort erraten"
+      ],
+      [
+       "key pair",
+       "das Schlüsselpaar"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which key goes to the server?",
+       "o": [
+        "the private key",
+        "the key of the server room",
+        "the public key"
+       ],
+       "a": 2,
+       "e": "The private key never leaves your computer."
+      },
+      {
+       "q": "What is a passphrase for?",
+       "o": [
+        "it is a greeting for the server",
+        "it protects the private key",
+        "it makes the connection faster"
+       ],
+       "a": 1,
+       "e": "It helps if somebody steals your laptop."
+      },
+      {
+       "q": "When can you turn off password login?",
+       "o": [
+        "never, it is not possible",
+        "after the login with the key works",
+        "before you create a key"
+       ],
+       "a": 1,
+       "e": "Otherwise you could lock yourself out."
+      }
+     ]
+    },
+    {
+     "id": "files-on-a-journey",
+     "t": "Files on a Journey",
+     "de": "Dateien auf Reisen",
+     "scenes": [
+      {
+       "show": "title: How Do the Photos Get There? | scp and rsync",
+       "en": "Two hundred new bike photos are on Lena's laptop. The website is on the server. She needs a bridge.",
+       "de": "Zweihundert neue Fahrradfotos sind auf Lenas Laptop. Die Website ist auf dem Server. Sie braucht eine Brücke."
+      },
+      {
+       "show": "code: scp bike1.jpg lena@192.0.2.10:/srv/photos/",
+       "en": "S C P copies over S S H. It looks like C P, but one side has a server name and a colon.",
+       "de": "„scp“ kopiert über SSH. Es sieht aus wie „cp“, aber eine Seite hat einen Servernamen und einen Doppelpunkt."
+      },
+      {
+       "show": "code: rsync -av photos/ lena@192.0.2.10:/srv/photos/",
+       "en": "For many files, R sync is better. It sends only what is new or different. The second time, it is very fast.",
+       "de": "Für viele Dateien ist „rsync“ besser. Es schickt nur, was neu oder anders ist. Beim zweiten Mal geht es sehr schnell."
+      },
+      {
+       "show": "vs: With a slash: photos/; only the content | *Without a slash*: photos; the folder itself",
+       "en": "One small sign is important. With a slash at the end of the source, only the content is copied. Without it, the folder, too.",
+       "de": "Ein kleines Zeichen ist wichtig. Mit einem Schrägstrich am Ende der Quelle wird nur der Inhalt kopiert. Ohne ihn auch der Ordner."
+      },
+      {
+       "show": "code: rsync -avn photos/ lena@192.0.2.10:/srv/photos/",
+       "en": "The option N makes a dry run. R sync tells you what it would do, but it does nothing.",
+       "de": "Die Option „n“ macht einen Probelauf. „rsync“ sagt dir, was es tun würde, tut aber nichts."
+      },
+      {
+       "show": "title: One file with scp, many with rsync",
+       "en": "Remember: first a dry run, then the real thing.",
+       "de": "Merk dir: erst ein Probelauf, dann richtig."
+      }
+     ],
+     "terms": [
+      [
+       "copy over SSH",
+       "über SSH kopieren"
+      ],
+      [
+       "dry run",
+       "der Probelauf"
+      ],
+      [
+       "send only what is new",
+       "nur senden, was neu ist"
+      ],
+      [
+       "at the end of the path",
+       "am Ende des Pfads"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the strong point of rsync?",
+       "o": [
+        "it makes photos more beautiful",
+        "it works without any network",
+        "it sends only new or changed files"
+       ],
+       "a": 2,
+       "e": "So the second run is much faster."
+      },
+      {
+       "q": "How do you see that a path is on the server?",
+       "o": [
+        "it ends in .com every time",
+        "there is a name and a colon before it",
+        "it is written in red letters"
+       ],
+       "a": 1,
+       "e": "For example: lena@192.0.2.10:/srv."
+      },
+      {
+       "q": "What does the option -n of rsync do?",
+       "o": [
+        "it only shows what would happen",
+        "it copies everything nine times",
+        "it copies only at night"
+       ],
+       "a": 0,
+       "e": "It is a dry run."
+      }
+     ]
+    },
+    {
+     "id": "a-guard-at-the-door",
+     "t": "A Guard at the Door",
+     "de": "Ein Wächter an der Tür",
+     "scenes": [
+      {
+       "show": "title: Only Invited Guests | Firewall with ufw",
+       "en": "A new program opens port 8080 by mistake. Without a guard, the whole world can come in.",
+       "de": "Ein neues Programm öffnet aus Versehen Port 8080. Ohne Wächter kann die ganze Welt hereinkommen."
+      },
+      {
+       "show": "term: firewall = die Firewall",
+       "en": "A firewall checks every connection. It lets some in, and it stops all the others.",
+       "de": "Eine Firewall prüft jede Verbindung. Sie lässt einige herein und hält alle anderen auf."
+      },
+      {
+       "show": "code: sudo ufw allow OpenSSH\nsudo ufw allow 443/tcp\nsudo ufw enable",
+       "en": "On Ubuntu, there is a simple tool named U F W. First allow S S H and the website. Then turn the firewall on.",
+       "de": "Bei Ubuntu gibt es ein einfaches Werkzeug namens „ufw“. Erlaube zuerst SSH und die Website. Schalte dann die Firewall ein."
+      },
+      {
+       "show": "talk: Lena: I turned on the firewall, and now I am locked out! | Tom: You forgot to allow SSH. Now we need the console.",
+       "en": "The order is important. If you forget S S H, you lock yourself out of your own server.",
+       "de": "Die Reihenfolge ist wichtig. Wenn du SSH vergisst, sperrst du dich aus deinem eigenen Server aus."
+      },
+      {
+       "show": "code: sudo ufw status\n---\n22/tcp   ALLOW  Anywhere\n443/tcp  ALLOW  Anywhere",
+       "en": "Check the list at the end. Only the doors that you need are open.",
+       "de": "Prüfe am Ende die Liste. Nur die Türen, die du brauchst, sind offen."
+      },
+      {
+       "show": "title: Close everything, then open a little",
+       "en": "Remember: allow S S H first, and then close the rest.",
+       "de": "Merk dir: Erlaube zuerst SSH, dann schließ den Rest."
+      }
+     ],
+     "terms": [
+      [
+       "allow a connection",
+       "eine Verbindung erlauben"
+      ],
+      [
+       "lock yourself out",
+       "sich selbst aussperren"
+      ],
+      [
+       "by mistake",
+       "aus Versehen"
+      ],
+      [
+       "stop all the others",
+       "alle anderen aufhalten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a firewall do?",
+       "o": [
+        "it makes the website more colorful",
+        "it decides which connections may come in",
+        "it protects the server from real fire"
+       ],
+       "a": 1,
+       "e": "All other connections are stopped."
+      },
+      {
+       "q": "What should you allow before you turn on the firewall?",
+       "o": [
+        "SSH",
+        "every port from 1 to 9000",
+        "only the printer"
+       ],
+       "a": 0,
+       "e": "Otherwise you cannot reach your server any more."
+      },
+      {
+       "q": "How can you see the rules of ufw?",
+       "o": [
+        "with ufw help me",
+        "with a phone call to the provider",
+        "with ufw status"
+       ],
+       "a": 2,
+       "e": "It lists what is allowed."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Dein Weg zum Server",
+    "steps": [
+     "Zeichne den Weg von deinem Laptop zum Server. Trag Router, Firewall, Port und SSH ein.",
+     "Schreib die Befehle auf, mit denen du dich verbindest, zehn Fotos kopierst und die offenen Ports prüfst.",
+     "Erkläre laut auf Englisch den Unterschied zwischen dem privaten und dem öffentlichen Schlüssel."
+    ],
+    "phrases": [
+     [
+      "I am connected to the server over SSH.",
+      "Ich bin über SSH mit dem Server verbunden."
+     ],
+     [
+      "Port 443 must be open for the website.",
+      "Port 443 muss für die Website offen sein."
+     ],
+     [
+      "Never share your private key.",
+      "Gib deinen privaten Schlüssel niemals weiter."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Scripts That Work for You",
+   "de": "Skripte, die für dich arbeiten",
+   "lessons": [
+    {
+     "id": "your-first-script",
+     "t": "Your First Script",
+     "de": "Dein erstes Skript",
+     "scenes": [
+      {
+       "show": "title: The Same Five Commands Every Morning | Bash scripts",
+       "en": "Every morning, Lena checks the disk, the services, and the log. Always the same commands. Could a file do this?",
+       "de": "Jeden Morgen prüft Lena die Festplatte, die Dienste und das Protokoll. Immer dieselben Befehle. Könnte das eine Datei erledigen?"
+      },
+      {
+       "show": "src: #!/bin/bash\n# morning check for web01\ndf -h /\nsystemctl is-active nginx\ntail -n 5 /var/log/shop.log",
+       "en": "A script is a text file with commands. The first line says which shell should run it.",
+       "de": "Ein Skript ist eine Textdatei mit Befehlen. Die erste Zeile sagt, welche Shell es ausführen soll."
+      },
+      {
+       "show": "code: chmod +x check.sh\n./check.sh",
+       "en": "Make it executable once, and then start it. Dot slash means: the file in this folder.",
+       "de": "Mach es einmal ausführbar und starte es dann. Punkt und Schrägstrich bedeuten: die Datei in diesem Ordner."
+      },
+      {
+       "show": "list: *Lines with # are comments* | The computer ignores them | Your colleagues will thank you",
+       "en": "A line with a hash is a comment. The computer ignores it, but people are glad about it.",
+       "de": "Eine Zeile mit einer Raute ist ein Kommentar. Der Computer ignoriert ihn, aber Menschen freuen sich darüber."
+      },
+      {
+       "show": "title: If you type it three times, write a script",
+       "en": "Remember: a script is a list of commands that never gets tired.",
+       "de": "Merk dir: Ein Skript ist eine Liste von Befehlen, die nie müde wird."
+      }
+     ],
+     "terms": [
+      [
+       "write a script",
+       "ein Skript schreiben"
+      ],
+      [
+       "make it executable",
+       "es ausführbar machen"
+      ],
+      [
+       "morning check",
+       "die Morgenkontrolle"
+      ],
+      [
+       "get tired",
+       "müde werden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a Bash script?",
+       "o": [
+        "a text file with commands",
+        "a film about Linux",
+        "a special kind of keyboard"
+       ],
+       "a": 0,
+       "e": "The shell runs the commands one after the other."
+      },
+      {
+       "q": "What is the first line of a script for?",
+       "o": [
+        "it deletes the old version",
+        "it names the shell that runs it",
+        "it greets the user in two languages"
+       ],
+       "a": 1,
+       "e": "It starts with a hash and an exclamation mark."
+      },
+      {
+       "q": "What does \"./\" mean?",
+       "o": [
+        "the file has ended",
+        "the file is very large",
+        "the file is in this folder"
+       ],
+       "a": 2,
+       "e": "The shell does not look here by itself."
+      }
+     ]
+    },
+    {
+     "id": "boxes-for-values",
+     "t": "Boxes for Values",
+     "de": "Kästen für Werte",
+     "scenes": [
+      {
+       "show": "title: One Script, Many Servers | Variables and input",
+       "en": "The script works for web01. But now there is a second server. Should Lena copy the whole file?",
+       "de": "Das Skript funktioniert für „web01“. Aber jetzt gibt es einen zweiten Server. Soll Lena die ganze Datei kopieren?"
+      },
+      {
+       "show": "src: server=\"web01\"\necho \"Checking $server ...\"",
+       "en": "No, she uses a variable. She saves the name once and uses it with a dollar sign.",
+       "de": "Nein, sie benutzt eine Variable. Sie speichert den Namen einmal und benutzt ihn mit einem Dollarzeichen."
+      },
+      {
+       "show": "vs: Wrong: server = \"web01\"; spaces are not allowed | *Right*: server=\"web01\"; no spaces",
+       "en": "Bash is strict. There must be no spaces around the equal sign.",
+       "de": "Bash ist streng. Um das Gleichheitszeichen dürfen keine Leerzeichen stehen."
+      },
+      {
+       "show": "src: server=\"$1\"\nping -c 1 \"$server\"",
+       "en": "Dollar one is the first word after the name of the script. So you can say at the start which server you mean.",
+       "de": "„$1“ ist das erste Wort nach dem Namen des Skripts. So kannst du beim Start sagen, welchen Server du meinst."
+      },
+      {
+       "show": "code: ./check.sh web02\n---\nChecking web02 ...",
+       "en": "And always put variables in quotes. Then names with spaces do not cause problems.",
+       "de": "Und setz Variablen immer in Anführungszeichen. Dann machen Namen mit Leerzeichen keine Probleme."
+      },
+      {
+       "show": "title: Save it once, use it often",
+       "en": "Remember: no spaces around the equal sign, and quotes around the variable.",
+       "de": "Merk dir: keine Leerzeichen um das Gleichheitszeichen und Anführungszeichen um die Variable."
+      }
+     ],
+     "terms": [
+      [
+       "equal sign",
+       "das Gleichheitszeichen"
+      ],
+      [
+       "second server",
+       "der zweite Server"
+      ],
+      [
+       "cause a problem",
+       "ein Problem verursachen"
+      ],
+      [
+       "not be allowed",
+       "nicht erlaubt sein"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does $1 hold?",
+       "o": [
+        "one dollar",
+        "the first word after the script name",
+        "the number of users on the server"
+       ],
+       "a": 1,
+       "e": "You give it when you start the script."
+      },
+      {
+       "q": "What is right when you save a value in Bash?",
+       "o": [
+        "no spaces around the equal sign",
+        "a dollar sign before the name",
+        "one space on each side of it"
+       ],
+       "a": 0,
+       "e": "Spaces around the equal sign are not allowed."
+      },
+      {
+       "q": "Why do you put quotes around a variable?",
+       "o": [
+        "names with spaces work, too",
+        "the text becomes louder",
+        "Bash counts the letters"
+       ],
+       "a": 0,
+       "e": "Without quotes, one name becomes two words."
+      }
+     ]
+    },
+    {
+     "id": "scripts-that-decide",
+     "t": "Scripts That Decide",
+     "de": "Skripte, die entscheiden",
+     "scenes": [
+      {
+       "show": "title: Is Everything All Right? | if in Bash",
+       "en": "Lena does not want to read numbers every morning. The script should tell her only if there is a problem.",
+       "de": "Lena will nicht jeden Morgen Zahlen lesen. Das Skript soll ihr nur sagen, wenn es ein Problem gibt."
+      },
+      {
+       "show": "src: if systemctl is-active --quiet nginx; then\n  echo \"Web server: OK\"\nelse\n  echo \"Web server is DOWN!\"\nfi",
+       "en": "If checks a command. Did it work? Then the first part runs. If not, the part after else.",
+       "de": "„if“ prüft einen Befehl. Hat er funktioniert? Dann läuft der erste Teil. Wenn nicht, der Teil nach „else“."
+      },
+      {
+       "show": "list: *0: it worked* | any other number: it did not work",
+       "en": "How does the shell know? Every command gives back a number. Zero means success.",
+       "de": "Woher weiß die Shell das? Jeder Befehl gibt eine Zahl zurück. Null bedeutet Erfolg."
+      },
+      {
+       "show": "src: if [ \"$used\" -gt 80 ]; then\n  echo \"Disk is almost full\"\nfi",
+       "en": "With square brackets, you can compare values. G T means greater than. Do not forget the spaces inside the brackets.",
+       "de": "Mit eckigen Klammern kannst du Werte vergleichen. „gt“ bedeutet größer als. Vergiss die Leerzeichen in den Klammern nicht."
+      },
+      {
+       "show": "list: -eq: equal | *-gt: greater than* | -lt: less than | -f: this file exists",
+       "en": "These short words are useful: equal, greater than, less than, and file exists.",
+       "de": "Diese kurzen Wörter sind nützlich: gleich, größer als, kleiner als und Datei existiert."
+      },
+      {
+       "show": "title: If it works, then",
+       "en": "Remember: if asks a question, and the exit code is the answer.",
+       "de": "Merk dir: „if“ stellt eine Frage, und der Rückgabewert ist die Antwort."
+      }
+     ],
+     "terms": [
+      [
+       "almost full",
+       "fast voll"
+      ],
+      [
+       "greater than 80",
+       "größer als 80"
+      ],
+      [
+       "give back a number",
+       "eine Zahl zurückgeben"
+      ],
+      [
+       "square brackets",
+       "eckige Klammern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the number 0 from a command mean?",
+       "o": [
+        "it is still running",
+        "it found nothing",
+        "it worked"
+       ],
+       "a": 2,
+       "e": "Every other number means a problem."
+      },
+      {
+       "q": "What does -gt mean?",
+       "o": [
+        "go to",
+        "greater than",
+        "get ready"
+       ],
+       "a": 1,
+       "e": "You use it to compare numbers."
+      },
+      {
+       "q": "Which word ends an if block in Bash?",
+       "o": [
+        "fi",
+        "end",
+        "stop"
+       ],
+       "a": 0,
+       "e": "It is \"if\" written backwards."
+      }
+     ]
+    },
+    {
+     "id": "again-and-again",
+     "t": "Again and Again",
+     "de": "Immer wieder",
+     "scenes": [
+      {
+       "show": "title: Forty Photos, One Loop | for loops",
+       "en": "Every photo needs a small version for the phone page. Forty photos, forty commands?",
+       "de": "Jedes Foto braucht eine kleine Version für die Handyseite. Vierzig Fotos, vierzig Befehle?"
+      },
+      {
+       "show": "src: for photo in *.jpg; do\n  echo \"Working on $photo\"\ndone",
+       "en": "A for loop takes one file after the other. In each round, the variable photo has a new name.",
+       "de": "Eine „for“-Schleife nimmt eine Datei nach der anderen. In jeder Runde hat die Variable „photo“ einen neuen Namen."
+      },
+      {
+       "show": "src: for photo in *.jpg; do\n  convert \"$photo\" -resize 400 \"small/$photo\"\ndone",
+       "en": "Here, a tool makes each picture smaller and saves it in the folder small.",
+       "de": "Hier verkleinert ein Werkzeug jedes Bild und speichert es im Ordner „small“."
+      },
+      {
+       "show": "src: for server in web01 web02 db01; do\n  ssh \"$server\" uptime\ndone",
+       "en": "It also works with a list of words. This loop asks three servers how long they have been running.",
+       "de": "Es geht auch mit einer Liste von Wörtern. Diese Schleife fragt drei Server, wie lange sie schon laufen."
+      },
+      {
+       "show": "flow: echo first > *Check the output* > Use the real command",
+       "en": "Here is a safe trick. First write echo before the command. You see what would happen. Then remove the echo.",
+       "de": "Hier ist ein sicherer Trick: Schreib zuerst „echo“ vor den Befehl. Du siehst, was passieren würde. Dann nimm das „echo“ weg."
+      },
+      {
+       "show": "title: One after the other",
+       "en": "Remember: do and done are the brackets of a loop.",
+       "de": "Merk dir: „do“ und „done“ sind die Klammern einer Schleife."
+      }
+     ],
+     "terms": [
+      [
+       "in each round",
+       "in jeder Runde"
+      ],
+      [
+       "one after the other",
+       "eins nach dem anderen"
+      ],
+      [
+       "make a picture smaller",
+       "ein Bild verkleinern"
+      ],
+      [
+       "list of words",
+       "eine Liste von Wörtern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What changes in each round of a for loop?",
+       "o": [
+        "the speed of the processor",
+        "the name of the script",
+        "the value of the variable"
+       ],
+       "a": 2,
+       "e": "It takes the next file or word."
+      },
+      {
+       "q": "Which word closes a for loop?",
+       "o": [
+        "stop now",
+        "loop",
+        "done"
+       ],
+       "a": 2,
+       "e": "Do opens the block, and this word closes it."
+      },
+      {
+       "q": "How can you test a loop safely?",
+       "o": [
+        "put echo before the command",
+        "remove the word do",
+        "run it on all servers at once"
+       ],
+       "a": 0,
+       "e": "You see the commands, but nothing changes."
+      }
+     ]
+    },
+    {
+     "id": "while-you-sleep",
+     "t": "While You Sleep",
+     "de": "Während du schläfst",
+     "scenes": [
+      {
+       "show": "title: The Night Shift | cron",
+       "en": "The backup should run at three in the morning. Lena likes her bed. So who starts the script?",
+       "de": "Die Sicherung soll um drei Uhr nachts laufen. Lena mag ihr Bett. Wer startet also das Skript?"
+      },
+      {
+       "show": "code: crontab -e",
+       "en": "Cron does. It is a service that starts commands at fixed times. With this line, you open your plan.",
+       "de": "„cron“ macht das. Es ist ein Dienst, der Befehle zu festen Zeiten startet. Mit dieser Zeile öffnest du deinen Plan."
+      },
+      {
+       "show": "src: 0 3 * * *  /home/lena/backup.sh",
+       "en": "There are five fields: minute, hour, day, month, and weekday. A star means: every. So this is three o'clock, every day.",
+       "de": "Es gibt fünf Felder: Minute, Stunde, Tag, Monat und Wochentag. Ein Stern bedeutet: jeder. Das ist also drei Uhr, jeden Tag."
+      },
+      {
+       "show": "src: 30 7 * * 1     # Mondays at 7:30\n*/10 * * * *   # every ten minutes\n0 3 1 * *      # first day of the month, 3:00",
+       "en": "Here are more examples. Read them slowly from left to right.",
+       "de": "Hier sind weitere Beispiele. Lies sie langsam von links nach rechts."
+      },
+      {
+       "show": "list: Use full paths | *Write the output into a log* | Test the script by hand first",
+       "en": "Cron knows less than your shell. So use full paths, save the output in a log, and test the script by hand.",
+       "de": "„cron“ weiß weniger als deine Shell. Benutze deshalb vollständige Pfade, speichere die Ausgabe in einem Protokoll und teste das Skript von Hand."
+      },
+      {
+       "show": "title: Minute, hour, day, month, weekday",
+       "en": "Remember: cron never forgets, but it also never asks. Test first.",
+       "de": "Merk dir: „cron“ vergisst nie, fragt aber auch nie. Teste zuerst."
+      }
+     ],
+     "terms": [
+      [
+       "at fixed times",
+       "zu festen Zeiten"
+      ],
+      [
+       "every ten minutes",
+       "alle zehn Minuten"
+      ],
+      [
+       "at three in the morning",
+       "um drei Uhr nachts"
+      ],
+      [
+       "night shift",
+       "die Nachtschicht"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is cron for?",
+       "o": [
+        "counting the users of a website",
+        "starting commands at fixed times",
+        "cleaning the keyboard"
+       ],
+       "a": 1,
+       "e": "It works even when nobody is logged in."
+      },
+      {
+       "q": "What does the first field in a cron line mean?",
+       "o": [
+        "the minute",
+        "the name of the user",
+        "the month"
+       ],
+       "a": 0,
+       "e": "Then come hour, day, month, and weekday."
+      },
+      {
+       "q": "What does a star in a field mean?",
+       "o": [
+        "every",
+        "never",
+        "the best time"
+       ],
+       "a": 0,
+       "e": "A star in the day field means every day."
+      }
+     ]
+    },
+    {
+     "id": "the-backup-that-saves-the-day",
+     "t": "The Backup That Saves the Day",
+     "de": "Die Sicherung, die den Tag rettet",
+     "scenes": [
+      {
+       "show": "title: Putting It All Together | A backup script",
+       "en": "It is Lena's last task in this course. Every night, the photos and the settings of the shop must be saved.",
+       "de": "Es ist Lenas letzte Aufgabe in diesem Kurs. Jede Nacht müssen die Fotos und die Einstellungen des Ladens gesichert werden."
+      },
+      {
+       "show": "src: #!/bin/bash\nset -euo pipefail\nday=$(date +%F)\ntarget=\"/backup/shop-$day.tar.gz\"\ntar -czf \"$target\" /srv/photos /etc/shop\necho \"Saved: $target\"",
+       "en": "The script takes the date, packs the folders into one file, and prints a message. The second line stops the script at the first error.",
+       "de": "Das Skript nimmt das Datum, packt die Ordner in eine Datei und gibt eine Meldung aus. Die zweite Zeile stoppt das Skript beim ersten Fehler."
+      },
+      {
+       "show": "src: find /backup -name \"shop-*.tar.gz\" \\\n  -mtime +14 -delete",
+       "en": "Old backups must go, or the disk gets full. This line deletes backups that are older than two weeks. Test it first without delete.",
+       "de": "Alte Sicherungen müssen weg, sonst wird die Festplatte voll. Diese Zeile löscht Sicherungen, die älter als zwei Wochen sind. Teste sie zuerst ohne „-delete“."
+      },
+      {
+       "show": "list: 3 copies of your data | on 2 different media | *1 copy in another place*",
+       "en": "Do not forget the rule three, two, one. At least one copy must be in another place. Fire does not ask.",
+       "de": "Vergiss die Regel 3-2-1 nicht. Mindestens eine Kopie muss an einem anderen Ort sein. Feuer fragt nicht."
+      },
+      {
+       "show": "talk: Boss: Do we have backups? | Lena: Yes. And last week, I restored one. It works.",
+       "en": "And the most important step: try to restore it. A backup that you have never tested is only a hope.",
+       "de": "Und der wichtigste Schritt: Versuch, sie wiederherzustellen. Eine Sicherung, die du nie getestet hast, ist nur eine Hoffnung."
+      },
+      {
+       "show": "title: From the first line to your own tool",
+       "en": "Look back: on the first day, Lena was afraid of a black window. Now the window works for her. And for you, too.",
+       "de": "Schau zurück: Am ersten Tag hatte Lena Angst vor einem schwarzen Fenster. Jetzt arbeitet das Fenster für sie. Und für dich auch."
+      }
+     ],
+     "terms": [
+      [
+       "restore a backup",
+       "eine Sicherung wiederherstellen"
+      ],
+      [
+       "older than two weeks",
+       "älter als zwei Wochen"
+      ],
+      [
+       "pack into one file",
+       "in eine Datei packen"
+      ],
+      [
+       "in another place",
+       "an einem anderen Ort"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why does the script delete old backups?",
+       "o": [
+        "the disk would become full",
+        "old data are not allowed in Europe",
+        "new photos are always better"
+       ],
+       "a": 0,
+       "e": "It keeps the last two weeks."
+      },
+      {
+       "q": "What is the last number in the rule 3-2-1?",
+       "o": [
+        "one password for all users",
+        "one backup in a whole year",
+        "one copy in another place"
+       ],
+       "a": 2,
+       "e": "It helps in case of fire or theft."
+      },
+      {
+       "q": "How do you know that a backup is good?",
+       "o": [
+        "the file has a long name",
+        "nobody has complained so far",
+        "you have restored it as a test"
+       ],
+       "a": 2,
+       "e": "Only a test gives you certainty."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Dein Nachtskript",
+    "steps": [
+     "Schreib ein Skript, das einen Testordner mit dem heutigen Datum im Namen in eine Datei packt.",
+     "Ergänze eine Bedingung: Wenn der Ordner fehlt, soll das Skript eine klare englische Meldung ausgeben.",
+     "Pack die Sicherung an einem anderen Ort wieder aus und prüfe, ob alles da ist.",
+     "Schreib die cron-Zeile für jede Nacht um 2:30 Uhr auf.",
+     "Erkläre einem Kollegen laut auf Englisch, was dein Skript macht und wann es läuft."
+    ],
+    "phrases": [
+     [
+      "The script runs every night at half past two.",
+      "Das Skript läuft jede Nacht um halb drei."
+     ],
+     [
+      "It saves the folder in a compressed file.",
+      "Es speichert den Ordner in einer komprimierten Datei."
+     ],
+     [
+      "I tested the restore last week.",
+      "Ich habe die Wiederherstellung letzte Woche getestet."
+     ]
+    ]
+   }
+  }
+ ]
+}
