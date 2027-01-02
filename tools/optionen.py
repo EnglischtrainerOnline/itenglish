@@ -2,6 +2,8 @@
   python3 tools/optionen.py                 zählt je Sammlung die Fragen, die noch dagegen verstoßen
   python3 tools/optionen.py LF5 tutorial    zeigt die betroffenen Fragen dieser Sammlungen (* = anderswo im Thema richtig)
 Bewusst ausgenommen (Auswahl aus einer festen, kleinen Liste ist dort die Übung): Originaltexte Sicherheitsmeldungen, Befehlshilfen, OWASP.
+Grammatik und Lückensätze: Wo der Unterschied die Übung ist (in/on/at, who/which, is/are), bleiben die echten Alternativen stehen; die Zahl dort ist darum nie 0.
+Nach Änderungen an gateway/q-*.json: in gateway/qindex.json eine neue "version" eintragen, sonst zeigen Test-Generator und Prüfungstrainer alte Fragen.
 Ebenfalls ausgenommen, siehe fest(): Fragen, die ihre Auswahl selbst nennen, wahr/falsch, ja/nein und das Zählen von Zeilen kleiner SQL-Tabellen.
 fern() sucht passende falsche Antworten aus anderen Themen; benutzt von build_recherche_begriffe.py, build_kali_fragen.py und build_originale.py."""
 import json, glob, re, sys, collections, hashlib, pathlib
@@ -42,6 +44,11 @@ def bank():
         D = json.load(open(f, encoding="utf-8"))
         if "spot" in f or "t" not in D: continue
         for i, t in enumerate(D["t"]): B[(pathlib.Path(f).stem[:-5], str(i), t["t"])] = [(q[1], q[2], q[3:6]) for q in D["q"] if q[0] == i]
+    for t in json.load(open(ROOT/"gateway/exam-pool.json", encoding="utf-8"))["sets"]:
+        B[("pruefung", t["id"], t["name"])] = [(q["q"], q["o"][q["a"]], [o for i, o in enumerate(q["o"]) if i != q["a"]]) for q in t["q"]]
+    for n, f in (("grammatik", "grammar-ws"), ("lueckensaetze", "grammar-gaps")):
+        for u, L in json.load(open(ROOT/f"gateway/{f}.json", encoding="utf-8"))["u"].items():
+            B[(n, u, "Unit "+u)] = [(str(x[0]), str(x[1]), [str(o) for o in x[2:5]]) for x in L]
     return B
 def fest(q, r, w):
     """Auswahl ist durch die Frage festgelegt: beide Antworten stehen in der Frage, wahr/falsch, ja/nein, 0/1, ein Paar mit both/neither oder Zeilen zählen in einer SQL-Tabelle mit wenigen Zeilen"""
