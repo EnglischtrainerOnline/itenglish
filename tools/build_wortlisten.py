@@ -98,6 +98,8 @@ for n in ("lernfelder", "zq", "module"):
 assert len({q[1].lower() for q in QZ}) == len(QZ), "Quiz: richtige Antwort doppelt"
 for k, m in teilt.items(): QS[k] += [i for s in m for i in QS[s]]
 assert set(QS) == set(lfd) and all(len(v) >= 10 for v in QS.values()), ("Quiz: zu wenige Fragen", set(QS) ^ set(lfd), [k for k, v in QS.items() if len(v) < 10])
+for k, v in QS.items():   # Regel: eine richtige Antwort ist im selben Lernfeld oder Modul nie eine falsche Option
+    r = {QZ[i][1].lower() for i in v}; x = [(QZ[i][1], o) for i in v for o in QZ[i][2:5] if o.lower() in r]; assert not x, ("Quiz: falsche Option ist dort anderswo richtig", k, x)
 OUTQ = OUT.with_name("wortlisten-quiz.json"); jq = json.dumps({"v":1, "q":QZ, "s":QS}, ensure_ascii=False, separators=(",", ":")); print("Quizfragen", len(QZ), "·", len(jq)//1024, "KB")
 js = json.dumps({"v":1, "n":{"it":H["it"],"bu":H["bu"]}, "l":out, "c":cov, "x":x, "f":lfd}, ensure_ascii=False, separators=(",", ":"))
 if "--check" in sys.argv:
