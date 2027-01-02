@@ -56,6 +56,11 @@ function model(){
   ]}]});
   G.push({id:"t",t:"Quiz zu den Lernfeldern",hint:"Ein Quiz je Thema im Themenpool",subs:L.t.map(function(x){ var lf=x[0].toLowerCase();
     return {t:x[0]+": "+x[1],items:x[2].map(function(y){ return {t:y[1],en:1,href:"quiz/#t-"+lf+"-"+y[0],r:topic(lf,y[0],y[2])}; })}; })});
+  [["a","A1"],["c","C1–C2"]].forEach(function(v){   /* eigene Fragen auf A1 und C1–C2 (gateway/niveau/) */
+    var l=L.t.filter(function(x){ return (L.n||[]).indexOf(x[0])>=0; }); if(!l.length) return;
+    G.push({id:"n"+v[0],t:"Quiz zu den Lernfeldern auf "+v[1],hint:"Fünf Fragen je Thema",subs:l.map(function(x){ var lf=x[0].toLowerCase();
+      return {t:x[0]+": "+x[1],items:x[2].map(function(y){ var id="t-"+lf+"-"+y[0]+v[0]; return {t:y[1],en:1,href:"quiz/#"+id+"-5",r:quiz(id)}; })}; })});
+  });
   G.push({id:"g",t:"Grammatik-Quiz",hint:"Ein Quiz je Grammatik-Thema",subs:L.gk.map(function(k){
     return {t:k[0],items:L.g.filter(function(x){ return x[0]>=k[1]&&x[0]<=k[2]; }).map(function(x){ return {t:x[0]+". "+x[1],en:1,href:"quiz/#g-"+x[0],r:quiz("g-"+x[0])}; })}; })});
   [["r","Recherche-Quiz","Ein Quiz je Recherche-Thema"],["f","Quiz zu häufigen Fehlern","Finde den richtigen Satz"],["h","Quiz zur Computergeschichte","Ein Quiz je Thema"],["v","Quiz zu Videospielen","Ein Quiz je Spiel"],["w","Quiz zu Tutorial-Themen","Ein Quiz je Thema"],["x","Quiz zum RFC-Index","Ein Quiz je Thema"],["o","Quiz zu Originaltexten","Ein Quiz je Thema"],["y","Quiz zu Kali Linux","Ein Quiz je Thema"]].forEach(function(k){

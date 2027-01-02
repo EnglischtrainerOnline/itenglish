@@ -39,6 +39,9 @@ for(const f of fs.readdirSync("gateway").filter(f=>/^q-.+\.json$/.test(f)).sort(
     BANK.t[d.lf+":"+t.s.charAt(0)+t.n]={t:t.t,ids:take(qs)};
   }
 }
+/* A1 und C1–C2 (tools/build_niveau.py): eigene Themen mit den Schlüsseln LF1:c3a und LF1:c3c */
+for(const lf of J("gateway/niveau/index.json").lfs) for(const t of J("gateway/niveau/"+lf+".json").topics)
+  BANK.t[lf+":"+t.s.charAt(0)+t.n+t.v]={t:t.t,ids:take(t.q.map(q=>[q.q,[q.o[q.a]].concat(q.o.filter((_,i)=>i!==q.a))]))};
 { const G=J("gateway/grammar-ws.json").u, T=J("blog/gen/index.json").g;
   for(const x of T){ const it=G[x[0]]; if(!it) continue; BANK.g[x[0]]={t:x[1],ids:take(it.map(y=>[typeof y[0]==="number"?"Which sentence is correct?":y[0],y.slice(1,5)]))}; } }
 for(const [k,f] of [["r","research"],["h","history"],["f","spot"],["v","gaming"],["w","tutorial"],["x","rfc"],["o","original"],["y","kali"]]){

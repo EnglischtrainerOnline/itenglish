@@ -8,6 +8,7 @@
               y Kali Linux (gateway/kali-quiz.json, 2.1.2027: 20 Fragen je Thema, gebaut von tools/build_kali_fragen.py)
    Ein Quiz ist nur ein Code in der Adresse; derselbe Code ergibt überall dasselbe Quiz (gleiche Fragen, gleiche Reihenfolge), z. B. für die ganze Gruppe:
      t-<lernfeld>-<c|e|h><nummer>-<anzahl>-<zufall>   ein Thema          t-<lernfeld>-all-<anzahl>-<zufall>   ganzes Lernfeld gemischt
+     t-<lernfeld>-<c|e|h><nummer>a oder …c   dasselbe Thema auf A1 (a) oder C1–C2 (c), z. B. t-lf1-c3a: eigene Fragen aus gateway/niveau/<LF>.json (2.1.2027, tools/build_niveau.py), nur für Lernfelder in gateway/niveau/index.json
      r-t<nr>-… / r-c<nr>-…   Recherche-Thema / Bereich (c0 = alle Bereiche); genauso f-… und h-…        g-<unit>-<anzahl>-<zufall>   Grammatik-Unit
    Anzahl und Zufall dürfen in Links fehlen (quiz/#t-lf3-c1): dann 10 Fragen, neu gemischt.
    Punkte: PT je richtige Antwort, ab der BFROM. richtigen Antwort in Folge zusätzlich BONUS. Gespeichert in qgProg1 (p = alle Punkte; zählt für die Rangliste, Zeile qgProg1 in rangliste.js,
@@ -57,7 +58,8 @@ function isOpen(q){ var d=DN(); return !d||!q.id||!d.has(q.id); }
 function solvedN(list){ var d=DN(); return d?list.filter(function(q){ return d.has(d.id(q.q,q.o[q.a])); }).length:0; }
 var cache={};
 function get(u){ return cache[u]||(cache[u]=fetch(u).then(function(r){ if(!r.ok) throw new Error(u); return r.json(); })); }
-function base(){ return Promise.all([get("gateway/dialogthemen/index.json"),get("blog/gen/index.json")]).then(function(a){ return {L:a[0].l,G:a[1].g,GK:a[1].gk}; }); }
+var NIV={a:"A1",c:"C1–C2"};
+function base(){ return Promise.all([get("gateway/dialogthemen/index.json"),get("blog/gen/index.json"),get("gateway/niveau/index.json").catch(function(){ return {lfs:[]}; })]).then(function(a){ return {NV:a[2].lfs,L:a[0].l,G:a[1].g,GK:a[1].gk}; }); }
 function cats(M){ var c=[]; M.t.forEach(function(x){ if(c.indexOf(x.c)<0) c.push(x.c); }); return c; }
 var set=load(SK); if(set.snd==null) set.snd=1;
 function keep(){ save(SK,set); }
@@ -65,13 +67,13 @@ function keep(){ save(SK,set); }
 /* ---------- Code lesen und schreiben ---------- */
 function num(n){ n=+n||10; return Math.max(3,Math.min(20,n)); }
 function parse(code){
-  var m=/^t-([a-z0-9-]{2,12}?)-(all|[ceh]\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code);
-  if(m) return {k:"t",lf:m[1],all:m[2]==="all",s:{c:"core",e:"extra",h:"history"}[m[2].charAt(0)],n:+m[2].slice(1),c:num(m[3]),z:m[4]||""};
+  var m=/^t-([a-z0-9-]{2,12}?)-(all|[ceh]\d{1,3}[ac]?)(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code);
+  if(m) return {k:"t",lf:m[1],all:m[2]==="all",s:{c:"core",e:"extra",h:"history"}[m[2].charAt(0)],n:parseInt(m[2].slice(1),10)||0,v:m[2]==="all"?"":(/[ac]$/.exec(m[2])||[""])[0],c:num(m[3]),z:m[4]||""};
   m=/^([rhfvwxoy])-([tc])(\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code); if(m) return {k:m[1],m:m[2],n:+m[3],c:num(m[4]),z:m[5]||""};
   m=/^g-(\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code); if(m) return {k:"g",n:+m[1],c:num(m[2]),z:m[3]||""};
   return null;
 }
-function topicId(p){ return p.k==="t"?"t-"+p.lf+"-"+(p.all?"all":p.s.charAt(0)+p.n):p.k==="g"?"g-"+p.n:p.k+"-"+p.m+p.n; }
+function topicId(p){ return p.k==="t"?"t-"+p.lf+"-"+(p.all?"all":p.s.charAt(0)+p.n+(p.v||"")):p.k==="g"?"g-"+p.n:p.k+"-"+p.m+p.n; }
 function codeOf(p,z){ return topicId(p)+"-"+p.c+"-"+(z||p.z||seed4()); }
 
 /* ---------- Fragen holen: jede Frage = {q, o:[richtig, falsch, falsch, falsch], e, de, tag} ---------- */
@@ -81,10 +83,10 @@ function source(B,p){
   var x, t;
   if(p.k==="t"){
     x=B.L.filter(function(l){ return l[0].toLowerCase()===p.lf; })[0]; if(!x) return Promise.reject(new Error("code"));
-    return get("gateway/q-"+x[0]+".json").then(function(Q){
-      var ts=Q.topics.filter(function(y){ return p.all||(y.s===p.s&&y.n===p.n); }); if(!ts.length) throw new Error("code");
-      var qs=[]; ts.forEach(function(y){ y.q.forEach(function(q){ if(q.o&&q.o.length===4&&!q.o.some(function(o){ return NOSHUF.test(o); })) qs.push({q:q.q,o:[q.o[q.a]].concat(q.o.filter(function(_,i){ return i!==q.a; })),e:q.e||"",tag:p.all?y.t:""}); }); });
-      return {title:p.all?x[1]:ts[0].t,kick:x[0]+" · "+(p.all?"alle Themen gemischt":SUB1[ts[0].s]||"Thema"),en:!p.all,level:"A2–B1",qs:qs,more:[["Thema im Themenpool öffnen","gateway/#"+x[0].toLowerCase()],[x[0]+" im Überblick","thema/"+x[0].toLowerCase()+"/"]]};
+    return get("gateway/"+(p.v?"niveau/":"q-")+x[0]+".json").then(function(Q){
+      var ts=Q.topics.filter(function(y){ return p.all||(y.s===p.s&&y.n===p.n&&(y.v||"")===p.v); }); if(!ts.length) throw new Error("code");
+      var qs=[]; ts.forEach(function(y){ y.q.forEach(function(q){ if(q.o&&q.o.length===4&&!q.o.some(function(o){ return NOSHUF.test(o); })) qs.push({q:q.q,o:[q.o[q.a]].concat(q.o.filter(function(_,i){ return i!==q.a; })),e:q.e||"",de:p.v==="a",tag:p.all?y.t:""}); }); });
+      return {title:p.all?x[1]:ts[0].t,kick:x[0]+" · "+(p.all?"alle Themen gemischt":SUB1[ts[0].s]||"Thema")+(p.v?" · Niveau "+NIV[p.v]:""),en:!p.all,level:NIV[p.v]||"A2–B1",qs:qs,more:[["Thema im Themenpool öffnen","gateway/#"+x[0].toLowerCase()],[x[0]+" im Überblick","thema/"+x[0].toLowerCase()+"/"]]};
     });
   }
   if(p.k==="g") return get("gateway/grammar-ws.json").then(function(G){
@@ -146,28 +148,31 @@ function form(box,B,go,sofaGo){
   box.innerHTML='<div class="qgf"><label>Rubrik<select id="qgK">'+kinds+'</select></label>'+
     '<label data-k="t">Lernfeld<select id="qgL">'+groups(B.L,function(x){ return x[2]; },String,function(x){ return x[0]; },function(x){ return x[0]+": "+x[1]; })+'</select></label>'+
     '<label data-k="t">Thema<select id="qgT"></select></label>'+
+    '<label data-k="t" id="qgVL">Niveau<select id="qgV">'+opt("","A2–B1")+opt("a","A1")+opt("c","C1–C2")+'</select></label>'+
     '<label data-k="rfhvwxoy">Bereich<select id="qgC"></select></label>'+
     '<label data-k="rfhvwxoy">Thema<select id="qgM"></select></label>'+
     '<label data-k="g">Grammatik-Thema<select id="qgG">'+groups(B.G,function(x){ for(var i=0;i<B.GK.length;i++) if(x[0]>=B.GK[i][2]&&x[0]<=B.GK[i][3]) return i; return 0; },function(i){ return B.GK[i][0]+" ("+B.GK[i][1]+")"; },function(x){ return x[0]; },function(x){ return x[0]+". "+x[1]; })+'</select></label>'+
     '<label class="qgf-n">Fragen<select id="qgN">'+NS.map(function(n){ return opt(n,n+" Fragen",n===(+set.n||10)); }).join("")+'</select></label>'+
     '<div class="qgf-b"><button type="button" class="btn key" id="qgGo">Quiz starten</button>'+sofaBtn("qgSofaGo")+'<button type="button" class="btn" id="qgRnd" title="Zufälliges Thema aus dieser Rubrik"><span aria-hidden="true">🎲</span> Zufall</button><a class="btn qg-lucky" href="quiz/#zufall" title="Zufälliges Thema aus allen Rubriken, nur mit Fragen, die du noch nicht gelöst hast"><span aria-hidden="true">🎲🎲</span> Zufallsquiz aus allem</a></div></div>';
   var M=null;
-  function topics(){ var l=B.L.filter(function(x){ return x[0]===$("qgL").value; })[0]; $("qgT").innerHTML=opt("all","Alle Themen (gemischt)")+groups(l[3],function(x){ return x[0]; },function(k){ return SUB[k]||k; },function(x){ return x[0].charAt(0)+x[1]; },function(x){ return x[2]; }); }
+  function topics(){ var l=B.L.filter(function(x){ return x[0]===$("qgL").value; })[0]; $("qgT").innerHTML=opt("all","Alle Themen (gemischt)")+groups(l[3],function(x){ return x[0]; },function(k){ return SUB[k]||k; },function(x){ return x[0].charAt(0)+x[1]; },function(x){ return x[2]; }); level(); }
+  /* Niveau: A1 und C1–C2 gibt es nur für einzelne Themen in Lernfeldern aus gateway/niveau/index.json */
+  function level(){ var ok=$("qgK").value==="t"&&B.NV.indexOf($("qgL").value)>=0&&$("qgT").value!=="all"; $("qgVL").hidden=!ok; if(!ok) $("qgV").value=""; }
   function sub(){ if(!M) return; var c=+$("qgC").value, C=cats(M); $("qgM").innerHTML=opt("c"+c,c?"Alle Themen in diesem Bereich (gemischt)":"Alle Themen (gemischt)")+M.t.map(function(t,i){ return c&&t.c!==C[c-1]?"":opt("t"+i,t.t); }).join(""); }
   function meta(k,then){ M=null; $("qgC").innerHTML=$("qgM").innerHTML=opt("","Wird geladen …"); return get(FILE[k]).then(function(m){ if($("qgK").value!==k) return; M=m; $("qgC").innerHTML=opt(0,"Alle Bereiche (gemischt)")+cats(m).map(function(c,i){ return opt(i+1,c); }).join(""); sub(); if(then) then(); }).catch(function(){ $("qgC").innerHTML=$("qgM").innerHTML=opt("","Nicht geladen. Bitte Seite neu laden."); }); }
-  function kind(then){ var k=$("qgK").value; [].forEach.call(box.querySelectorAll("[data-k]"),function(l){ l.hidden=l.getAttribute("data-k").indexOf(k)<0; }); if(FILE[k]) meta(k,then); else if(then) then(); }
-  function code(){ var k=$("qgK").value, v=k==="t"?"t-"+$("qgL").value.toLowerCase()+"-"+$("qgT").value:k==="g"?"g-"+$("qgG").value:$("qgM").value?k+"-"+$("qgM").value:""; return v?v+"-"+$("qgN").value+"-"+seed4():""; }
+  function kind(then){ var k=$("qgK").value; [].forEach.call(box.querySelectorAll("[data-k]"),function(l){ l.hidden=l.getAttribute("data-k").indexOf(k)<0; }); level(); if(FILE[k]) meta(k,then); else if(then) then(); }
+  function code(){ var k=$("qgK").value, v=k==="t"?"t-"+$("qgL").value.toLowerCase()+"-"+$("qgT").value+$("qgV").value:k==="g"?"g-"+$("qgG").value:$("qgM").value?k+"-"+$("qgM").value:""; return v?v+"-"+$("qgN").value+"-"+seed4():""; }
   function any(sel,from){ var o=sel.options, a=from||0; if(o.length>a) sel.selectedIndex=a+Math.floor(Math.random()*(o.length-a)); }
-  $("qgK").onchange=function(){ kind(); }; $("qgL").onchange=topics; $("qgC").onchange=sub; $("qgN").onchange=function(){ set.n=+$("qgN").value; keep(); };
+  $("qgK").onchange=function(){ kind(); }; $("qgL").onchange=topics; $("qgT").onchange=level; $("qgC").onchange=sub; $("qgN").onchange=function(){ set.n=+$("qgN").value; keep(); };
   if(KIND[set.k]) $("qgK").value=set.k; if(set.lf&&B.L.some(function(x){ return x[0]===set.lf; })) $("qgL").value=set.lf;
   topics(); kind();
   $("qgGo").onclick=function(){ var c=code(); if(c) go(c); };
   $("qgSofaGo").onclick=function(){ var c=code(); if(c&&sofaGo) sofaGo(c); };
-  $("qgRnd").onclick=function(){ var k=$("qgK").value; if(k==="t"){ any($("qgL")); topics(); any($("qgT"),1); } else if(k==="g") any($("qgG")); else{ if(!M) return; $("qgC").value=0; sub(); any($("qgM"),1); } var c=code(); if(c) go(c); };
+  $("qgRnd").onclick=function(){ var k=$("qgK").value; if(k==="t"){ any($("qgL")); topics(); any($("qgT"),1); level(); } else if(k==="g") any($("qgG")); else{ if(!M) return; $("qgC").value=0; sub(); any($("qgM"),1); } var c=code(); if(c) go(c); };
   return {set:function(p){
     if(!p) return; $("qgK").value=p.k; if(NS.indexOf(p.c)>=0) $("qgN").value=p.c;
     kind(function(){ if(FILE[p.k]&&M){ var C=cats(M), t=M.t[p.n]; $("qgC").value=p.m==="c"?p.n:t?C.indexOf(t.c)+1:0; sub(); $("qgM").value=p.m+p.n; } });
-    if(p.k==="t"){ var l=B.L.filter(function(x){ return x[0].toLowerCase()===p.lf; })[0]; if(l){ $("qgL").value=l[0]; topics(); $("qgT").value=p.all?"all":p.s.charAt(0)+p.n; set.lf=l[0]; } } else if(p.k==="g") $("qgG").value=p.n;
+    if(p.k==="t"){ var l=B.L.filter(function(x){ return x[0].toLowerCase()===p.lf; })[0]; if(l){ $("qgL").value=l[0]; topics(); $("qgT").value=p.all?"all":p.s.charAt(0)+p.n; level(); if(!$("qgVL").hidden) $("qgV").value=p.v||""; set.lf=l[0]; } } else if(p.k==="g") $("qgG").value=p.n;
     set.k=p.k; keep();
   }};
 }
@@ -364,6 +369,7 @@ function nextCode(B,p){
     var li=0, l, i; B.L.forEach(function(x,k){ if(x[0].toLowerCase()===p.lf) li=k; }); l=B.L[li];
     if(p.all) return Promise.resolve("t-"+B.L[(li+1)%B.L.length][0].toLowerCase()+"-all");
     for(i=0;i<l[3].length;i++) if(l[3][i][0]===p.s&&l[3][i][1]===p.n) break;
+    if(p.v){ i=(i+1)%l[3].length; return Promise.resolve("t-"+l[0].toLowerCase()+"-"+l[3][i][0].charAt(0)+l[3][i][1]+p.v); }   /* auf A1 und C1–C2 im selben Lernfeld bleiben */
     if(i+1<l[3].length) return Promise.resolve("t-"+l[0].toLowerCase()+"-"+l[3][i+1][0].charAt(0)+l[3][i+1][1]);
     for(i=1;i<=B.L.length;i++){ l=B.L[(li+i)%B.L.length]; if(l[3].length) return Promise.resolve("t-"+l[0].toLowerCase()+"-"+l[3][0][0].charAt(0)+l[3][0][1]); }
     return Promise.resolve(topicId(p));

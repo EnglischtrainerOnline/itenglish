@@ -16,6 +16,7 @@ SITE = "https://englischtraineronline.github.io/itenglish/"
 CHECK = "--check" in sys.argv
 TODAY = datetime.date.today()
 MON = "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split()
+NIVEAU = set(json.loads((pathlib.Path(__file__).resolve().parent.parent/"gateway/niveau/index.json").read_text(encoding="utf-8"))["lfs"])   # Fragen auf A1 und C1–C2: tools/build_niveau.py
 NQ, NT = 5, 12                       # Übungsfragen und Fachbegriffe pro Seite
 e = lambda s: html.escape(str(s), quote=True)
 NOTE = {"ZQ-ITIL": "ITIL (Version 5) ist Anfang 2026 erschienen und baut auf ITIL 4 auf. Die sieben Grundprinzipien und die vier Dimensionen gelten weiter, du lernst hier also nichts Falsches. Neue Prüfungen zu ITIL 4 soll es nach aktuellem Plan bis Ende 2027 geben (Stand: Dezember 2026). Frag deinen Bildungsträger, welche Version du ablegst."}
@@ -165,6 +166,9 @@ def topic(t, prev, nxt):
         for q in qs:
             b += f'<li><p class="q" lang="en">{cq(e(q["q"]))}</p><ul class="op" lang="en">'+"".join(f'<li><b>{"ABCDEF"[i]}</b> {e(o)}</li>' for i, o in enumerate(q["o"]))+f'</ul><details><summary>Lösung zeigen</summary><p lang="en"><b>{"ABCDEF"[q["a"]]}</b> {e(q["o"][q["a"]])}'+(f'<br><span>{e(q["e"])}</span>' if q.get("e") else "")+'</p></details></li>'
         b += '</ol></section>\n'
+    if lf in NIVEAU:
+        qc = f"quiz/#t-{lf.lower()}-{t['s'][0]}{t['n']}"
+        b += f'<section><h2 class="sec">Auf deinem Niveau üben</h2><p class="hint">Die Fragen oben sind auf A2–B1. Zu diesem Thema gibt es auch je fünf Fragen für Einsteiger und für Fortgeschrittene, mit Punkten.</p><div class="mat"><a class="btn" href="{qc}a-5">Fragen auf A1</a><a class="btn" href="{qc}c-5">Fragen auf C1–C2</a></div></section>\n'
     b += f'<section><h2 class="sec">Weiter üben im Gateway</h2><div class="mat"><a class="btn key" href="gateway/#{lf.lower()}">{lf} im Themenpool öffnen</a>{f'<a class="btn" href="quiz/#t-{lf.lower()}-{t["s"][0]}{t["n"]}">Quiz zu diesem Thema</a>' if questions(t) else ""}<a class="btn" href="gateway/#tests">Tests</a><a class="btn" href="gateway/#arbeitsblatt">Arbeitsblätter</a><a class="btn" href="gateway/#lexicon">Vokabeltrainer</a><a class="btn" href="gateway/#tipptrainer">Tipptrainer</a></div></section>\n'
     b += '<nav class="pn" aria-label="Weitere Themen dieses Lernfelds">'+(f'<a href="{prev["url"]}" rel="prev"><small>← Vorheriges Thema</small><span lang="en">{e(prev["t"])}</span></a>' if prev else "<i></i>")+(f'<a href="{nxt["url"]}" rel="next"><small>Nächstes Thema →</small><span lang="en">{e(nxt["t"])}</span></a>' if nxt else "")+'</nav>'
     cr = [("Themenpool","gateway/#pool"),(f"{lf}: {META[lf]}",f"thema/{lf.lower()}/")]
@@ -261,6 +265,7 @@ assert len(js) == 3, len(js)
 OUT = {"thema/menu.js": "/* Automatisch gebaut von tools/build_topics.py aus kurse/index.html. Nicht von Hand ändern. */\ndocument.getElementById(\"gwNav\").outerHTML="+json.dumps(nav, ensure_ascii=False).replace("</","<\\/")+";\n"+"\n".join(js)+"\n"}
 css = re.search(r"/\* GATEWAY-MENU-CSS.*?/\* /GATEWAY-MENU-CSS \*/", k, re.S).group(0)
 OUT.update(BFILES)
+MS["n"] = sorted(NIVEAU)   # Lernfelder mit Fragen auf A1 und C1–C2
 OUT["meilensteine/liste.json"] = json.dumps(MS, ensure_ascii=False, separators=(",",":"))+"\n"
 OUT["thema/thema.css"] = "/* Automatisch gebaut von tools/build_topics.py: Aussehen aus tools/thema.css, Menü aus kurse/index.html */\n"+read("tools/thema.css")+css+"\n"
 

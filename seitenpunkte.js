@@ -1,7 +1,7 @@
 /* Punkte auf jeder Seite (31.12.2026, Kips Wunsch): Jede Seite des Gateways zeigt unter der Kopfzeile, wie viele Fragen zu ihr schon gelöst und wie viele noch offen sind,
    und bietet einen Knopf, mit dem man sofort Punkte sammelt. Eine Datei für alle Teile, geladen von suche.js; keine Seite braucht eine Änderung.
    Welche Fragen zu einer Seite gehören:
-     Themenseite thema/<lf>/<thema>/   die 50 Fragen des Themas          Lernfeld-Seite thema/<lf>/ und gateway/#<lf>   alle Fragen des Lernfelds
+     Themenseite thema/<lf>/<thema>/   die 50 Fragen des Themas, dazu die Fragen auf A1 und C1–C2, falls es sie gibt (Stücke c3a, c3c)          Lernfeld-Seite thema/<lf>/ und gateway/#<lf>   alle Fragen des Lernfelds
      Quiz mit Code (quiz/#t-lf1-c3)    die Fragen dieses Quiz            Blogbeitrag   seine eigenen Übungen (blog/punkte.js, GWBlogPunkte.page)
      alle anderen Seiten               Tabelle SEITEN in tools/build_punkte.mjs -> punkte/seiten.json; Seiten ohne eigenes Thema (Startseite, Themenpool, Quiz …) zählen das ganze Gateway ("*").
    Zahlen: punkte/*.json enthalten je Thema die Kennungen der Fragen (GWDone.id, geloest.js). Gelöst = Kennung steht im Verzeichnis der gelösten Fragen (gwSolved1).
@@ -27,7 +27,7 @@ function DN(){ return W.GWDone; }
 /* ---------- Welche Fragen gehören zu dieser Seite? -> {key, blog} oder {key, sl: [Stücke]} ---------- */
 function lfOf(x){ x=String(x).toLowerCase(); return MAP.lfs.filter(function(l){ return l.toLowerCase()===x; })[0]||""; }
 function fromCode(code){
-  var m=/^t-([a-z0-9-]{2,12}?)-(all|[ceh]\d{1,3})(?:-|$)/.exec(code), lf;
+  var m=/^t-([a-z0-9-]{2,12}?)-(all|[ceh]\d{1,3}[ac]?)(?:-|$)/.exec(code), lf;
   if(m){ lf=lfOf(m[1]); return lf?["t:"+lf+":"+(m[2]==="all"?"*":m[2])]:null; }
   m=/^g-(\d{1,3})(?:-|$)/.exec(code); if(m) return ["g:"+m[1]];
   m=/^([rhfvwxoy])-([tc])(\d{1,3})(?:-|$)/.exec(code); if(m) return [m[1]+":"+(m[2]==="t"?m[3]:"*")];
@@ -45,7 +45,7 @@ function where(){
   m=/^thema\/([^\/]+)\/(?:([^\/]+)\/)?$/.exec(rel);
   if(m){
     lf=lfOf(m[1]);
-    if(lf&&m[2]){ a=D.querySelector('a[href*="quiz/#t-"]'); sl=a&&fromCode(String(a.getAttribute("href")).split("#")[1]||""); if(sl) return {key:rel,sl:sl}; }
+    if(lf&&m[2]){ a=D.querySelector('a[href*="quiz/#t-"]'); sl=a&&fromCode(String(a.getAttribute("href")).split("#")[1]||""); if(sl) return {key:rel,sl:[sl[0],sl[0]+"a",sl[0]+"c"]}; }
     if(lf) return {key:rel,sl:["t:"+lf+":*"]};
   }
   if(/^blog\/[^\/]+\/$/.test(rel)&&!MAP.p[rel]&&D.querySelector(".bv[data-id],.bk[data-id],.bq[data-id]")) return {key:rel,blog:true};
@@ -85,10 +85,11 @@ function uniq(list){ var seen={}; return list.filter(function(q){ var k=q.q+"|"+
 function questions(s){
   var m=/^([tgrhfvwxoy]):(.+)$/.exec(s), b=m[1], k=m[2], i, lf;
   if(b==="t"){ i=k.lastIndexOf(":"); lf=k.slice(0,i); k=k.slice(i+1);
-    return get("gateway/q-"+lf+".json").then(function(Q){
-      var t=Q.topics.filter(function(y){ return y.s.charAt(0)===k.charAt(0)&&y.n===+k.slice(1); })[0]; if(!t) throw new Error(s);
-      return {title:t.t,kick:lf+" · Fragen zu dieser Seite",en:true,id:"t-"+lf.toLowerCase()+"-"+k,more:[["Thema im Themenpool öffnen",BASE+"gateway/#"+lf.toLowerCase()]],
-        list:uniq(t.q.filter(function(q){ return q.o&&q.o.length===4&&!q.o.some(function(o){ return NOSHUF.test(o); }); }).map(function(q){ return {q:q.q,o:q.o,a:q.a,e:q.e||""}; }))};
+    var v=(/[ac]$/.exec(k)||[""])[0], no=parseInt(k.slice(1),10);
+    return get("gateway/"+(v?"niveau/":"q-")+lf+".json").then(function(Q){
+      var t=Q.topics.filter(function(y){ return y.s.charAt(0)===k.charAt(0)&&y.n===no&&(y.v||"")===v; })[0]; if(!t) throw new Error(s);
+      return {title:t.t,kick:lf+(v?" · Niveau "+(v==="a"?"A1":"C1–C2"):"")+" · Fragen zu dieser Seite",en:true,id:"t-"+lf.toLowerCase()+"-"+k,more:[["Thema im Themenpool öffnen",BASE+"gateway/#"+lf.toLowerCase()]],
+        list:uniq(t.q.filter(function(q){ return q.o&&q.o.length===4&&!q.o.some(function(o){ return NOSHUF.test(o); }); }).map(function(q){ return {q:q.q,o:q.o,a:q.a,e:q.e||"",de:v==="a"}; }))};
     }); }
   if(b==="g") return Promise.all([get(FILE.g),get("blog/gen/index.json")]).then(function(a){
     var it=a[0].u[k], x=a[1].g.filter(function(g){ return String(g[0])===k; })[0]; if(!it) throw new Error(s);
