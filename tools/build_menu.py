@@ -15,8 +15,8 @@ HOME = "https://englischtraineronline.github.io/itenglish/"
 # (Name, id des Untermenüs, Ziel des Namens, Abschnitte)
 MENU = [
  ("Erstellen", "subMake", "#erstellen", [[
-   ("Arbeitsblätter", "#arbeitsblatt"), ("Lernpläne", "roadmap-generator/"), ("Mindmaps", "#mindmap"), ("Prompt-Generator", "#prompt-generator"),
-   ("Quiz", "quiz/"), ("Spickzettel", "spickzettel-generator/"), ("Tests", "#tests")]]),
+   ("Arbeitsblätter", "#arbeitsblatt"), ("Lernpläne", "roadmap-generator/"), ("Mindmaps", "#mindmap"), ("Prompts", "#prompt-generator"),
+   ("Quizze", "quiz/"), ("Spickzettel", "spickzettel-generator/"), ("Tests", "#tests")]]),
  ("Kursinfos", "subKurs", "#course", [
    [("Willkommen", "#willkommen"), ("Blog", "blog/")],
    [("Gruppenaufgaben", "#aufgaben"), ("Selbstlernen", "#selbstlernen")],

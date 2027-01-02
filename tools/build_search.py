@@ -42,7 +42,7 @@ Alle Übungen|uebungen/|Übersicht über 16 Übungen mit Beispielen|exercises ü
 Hörtrainer|gateway/#hoertrainer|Support-Gespräche, Sprachnachrichten und Stand-ups mit Fragen|listening comprehension hören hörverstehen voicemail anrufbeantworter mailbox call telefon stand-up daily notizen
 Praxislabor|gateway/#praxislabor|Übungs-Kommandozeile und Ticket-Desk|simulator lab cmd terminal kommandozeile command line ping ipconfig linux windows bash netsh tracert nslookup ticket helpdesk service desk troubleshooting fehlersuche
 Terminal|gateway/#terminal|Linux, PowerShell und macOS: Grundbefehle in drei Übungs-Kommandozeilen|terminal emulator simulator shell bash zsh powershell cmdlet kommandozeile command line cli konsole console linux windows macos mac befehle commands grundbefehle ls cd pwd mkdir cp mv rm grep chmod sudo get-childitem set-location get-content
-Prompt-Generator|gateway/#prompt-generator|Aus deiner Idee wird ein klarer Prompt|prompt ki ai chatgpt gemini claude duck.ai prompt helper
+Prompts|gateway/#prompt-generator|Aus deiner Idee wird ein klarer Prompt|prompt-generator prompt ki ai chatgpt gemini claude duck.ai prompt helper
 Recherche|gateway/#recherche|IT-Themen recherchieren, mit Quiz|research deep research
 IT-Nachrichten|tech-news/|IT-Nachrichten auf Englisch lesen|news reading lesen zeitung gazette tech news
 Live-Untertitel|live-captioner/|Englisch sprechen und live mitlesen|speaking sprechen aussprache untertitel mikrofon captions live-captioner
@@ -89,7 +89,7 @@ Blog|blog/|Kurze Texte zum Lesen: Lernfelder, Sprache, Anleitungen, Neues|blog b
 Blog-Bibliothek|blog/bibliothek/|Alle Blogbeiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht|blog bibliothek library alle beiträge übersicht symbole icons archiv neueste
 Beitrag erstellen|blog/neu/|Blogbeitrag zu einem Thema sofort selbst erstellen, mit Bild und Quiz|blog generator beitrag erstellen eigener post selbst schreiben artikel
 Meilensteine|meilensteine/|Abgeschlossene und offene Quiz und Tests auf einen Blick|meilensteine milestones erfolge abgeschlossen offen fortschritt stand geschafft erledigt quiz tests übersicht
-Quiz|quiz/|Multiple-Choice-Quiz zu jedem Thema sofort selbst erstellen und Punkte sammeln|quiz generator quizgenerator multiple choice fragen punkte lernfeld recherche grammatik erstellen selbst test
+Quizze|quiz/|Multiple-Choice-Quiz zu jedem Thema sofort selbst erstellen und Punkte sammeln|quiz generator quizgenerator multiple choice fragen punkte lernfeld recherche grammatik erstellen selbst test quiz
 Datenschutz|gateway/#datenschutz|Datenschutzerklärung|privacy dsgvo"""
 main = read("gateway/index.html")
 def const(n): return json.JSONDecoder().raw_decode(re.search(r"^const %s = (.*)$" % n, main, re.M).group(1))[0]
@@ -163,7 +163,7 @@ for w in words("tools/search_menu.txt"):
     if isinstance(w, list): cur = OWN.setdefault(w[0], [])
     else: cur.append(w)
 LFN = [x[1].replace(": ", " ", 1) for x in I if x[0] == "s" and x[3].startswith("thema/")]; LFN.sort(key=lambda t: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", ("0" if t.startswith("LF") and t[2] != "-" else "1")+t.split()[0])])
-MENU = [["seiten", "Seiten", "Seiten & Werkzeuge", sorted((l.split("|")[0] for l in PAGES.splitlines()), key=norm)],
+MENU = [["seiten", "Seiten", "Seiten & Werkzeuge", sorted({l.split("|")[0] for l in PAGES.splitlines()}, key=norm)],
  ["lf", "Lernfelder", "Lernfelder & Module", LFN],
  ["exam", "Prüfung", "Prüfung, Ausbildung & Beruf", OWN.pop("exam")],
  ["az"],

@@ -61,7 +61,7 @@ var APPS={
     {id:"em",name:"E-Mail-Trainer (Übungen)",keys:[["emProg1","max"]]},
     {id:"zt",name:"Zeitentafel (Quiz)",keys:[["ztProg1","max"]]},
     {id:"wl",name:"Wortlisten (Quiz)",keys:[["wlProg1","max"],["wlSet1","set"]]},
-    {id:"pg",name:"Prompt-Generator (Quiz)",keys:[["pgProg1","max"]]},
+    {id:"pg",name:"Prompts (Quiz)",keys:[["pgProg1","max"]]},
     {id:"ms",name:"Meilensteine (abgeschlossene Quiz)",keys:[["gwDone1","max"]]},
     {id:"rl",name:"Rangliste (Name)",keys:[["gwRang1","set"]]},
     {id:"dn",name:"Gelöste Fragen (jede gibt nur einmal Punkte)",keys:[["gwSolved1","union"]]}

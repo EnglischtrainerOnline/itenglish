@@ -224,7 +224,7 @@ def build(load, read):
 
     # ---------- Prompt-Generator ----------
     pr = "Du bist eine geduldige Lehrkraft für IT und Englisch.\n\nAufgabe: Erstelle Folgendes: Quiz mit 10 Fragen. Thema: Unterschied zwischen Switch und Router\n\nZielgruppe: für mich, ich mache eine IT-Ausbildung oder Umschulung\n\nSprache: Ergebnis auf Englisch. Niveau: A2–B1, mit kurzen Sätzen und korrekten Fachbegriffen.\n\nFormat: Vier Antworten (A–D) pro Frage, nur eine ist richtig. Der Lösungsschlüssel mit kurzen Erklärungen steht am Ende.\n\nGenauigkeit: Wenn du bei einer Tatsache unsicher bist, sag es. Erfinde keine Quellen oder Zahlen."
-    add("prompt-generator", "Prompt-Generator", "prompt-generator", "Prompt-Generator auf Deutsch: kostenlos und ohne Anmeldung",
+    add("prompt-generator", "Prompts", "prompt-generator", "Prompts auf Deutsch erstellen: kostenlos und ohne Anmeldung",
         "Aus deiner Idee wird ein klarer Prompt für ChatGPT, Claude, Copilot, Gemini oder Duck.ai. Kostenlos, ohne Anmeldung, direkt im Browser.",
         "Aus einer Idee wird ein klarer Prompt für jedes KI-Tool",
         sec("Was das Tool macht", "<p>Du schreibst deine Idee so auf, wie du sie einer Freundin erzählen würdest. Dann wählst du, was herauskommen soll: Lernmaterial, Präsentation, Text, Gespräch, Bild oder Code. Der Prompt entsteht direkt in deinem Browser, ohne KI und ohne Anmeldung.</p>")
