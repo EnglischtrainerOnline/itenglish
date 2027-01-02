@@ -2996,7 +2996,7 @@ function row(t, q, showLF){
   return `<div class="row${d?' done':''}" data-tid="${esc(id)}">
     <a class="vid" href="${esc(ytSearch(t.t))}" target="_blank" rel="noopener" title="YouTube-Videos zum Thema (englisch)" aria-label="YouTube-Videos suchen: ${esc(t.t)}">${YT_ICON}</a>
     <a class="gk" href="../quiz/#t-${esc(t.lf.toLowerCase())}-${t.s.charAt(0)}${t.n}" title="Punkte-Quiz zum Thema: 10 Punkte je richtiger Antwort" aria-label="Punkte-Quiz: ${esc(t.t)}">${GK_ICON}</a>
-    <input type="checkbox" data-id="${esc(id)}" ${d?'checked':''} aria-label="Erledigt: ${esc(t.t)}">
+    <input type="checkbox" data-tk="tp-${esc(id)}" data-tkt="Thema durchgearbeitet" title="Abhaken: einmal 5 Punkte" data-id="${esc(id)}" ${d?'checked':''} aria-label="Erledigt: ${esc(t.t)}">
     <span class="num">${t.n}</span>
     <span class="ttl" lang="en"><a href="${esc(topicSearch(t.t))}" target="_blank" rel="noopener">${hl(t.t,q)}</a>${showLF?` <span class="badge tag">${t.lf} · ${SUBS[t.s].split(' ').pop()}</span>`:''}</span>
     <span class="acts"><a class="btn key" href="#dialoge?${esc(t.lf)}-${t.s}-${t.n}" title="Gespräch zum Thema üben (Dialogtrainer)" aria-label="Dialog üben: ${esc(t.t)}">Dialog</a>${(t.k||t.m||t.q||t.r)?"":'<span style="opacity:.6;font-size:.85em">Material folgt</span>'}${!(t.k||t.m||t.q||t.r)?"":btn("Begriffe",t.k,"100 Fachbegriffe",1)+btn("Lektion",t.m,"Prompt zum Kopieren",1)+btn("Fragen",t.q,"100 Gesprächsfragen",1)+btn("Lernplan",t.r,"Lernpfad (PDF)",1)}</span>

@@ -276,6 +276,12 @@ function path(root,E){
   D.addEventListener("bqchange",paint); paint();
 }
 
+/* Kästchen unter dem Text (2.1.2027, Wunsch von Kip): „gelesen“ bestätigen gibt einmal 5 Punkte (GWTick in geloest.js). Kennung bg-<Beitrag>; die Übersicht zeigt das Häkchen an. */
+function folder(){ var m=/\/blog\/([^\/]+)\/(?:index\.html)?$/.exec(location.pathname); return m&&["neu","bibliothek","studio","gen"].indexOf(m[1])<0?m[1]:""; }
+function readBox(root,id){
+  var art=root.querySelector("article.post"); id=id||folder(); if(!art||!id||!window.GWTick||root.querySelector(".gw-tick")) return;
+  var nx=art.nextElementSibling; (nx&&nx.matches("details.bde")?nx:art).insertAdjacentHTML("afterend",window.GWTick.html("bg-"+id,"Ich habe diesen Beitrag gelesen","Blogbeitrag gelesen"));
+}
 function init(root){
   root=root||D; german(root);
   var ES={}, order=[];
@@ -285,6 +291,7 @@ function init(root){
     try{ if(box.classList.contains("bv")) vocab(box,ES[id]); else if(box.classList.contains("bk")) sentences(box,ES[id]); else quiz(box,ES[id]); }catch(e){}
   });
   order.forEach(function(id){ path(root,ES[id]); });
+  readBox(root,order[0]);
 }
 
 /* Übersicht: Punktestand über der Liste, Zeichen an den Beiträgen */
@@ -296,6 +303,7 @@ function list(){
   [].forEach.call(ul.querySelectorAll("li[data-p]"),function(li){
     var a=li.querySelector("a"), m=li.querySelector(".bm"), id=((a&&a.getAttribute("href"))||"").replace(/^blog\//,"").replace(/\/$/,""), n=+li.getAttribute("data-p")||0; if(!m||!n) return;
     var i=m.querySelector(".bq-m")||m.appendChild(el("i","bq-m")), b=Math.min(n,pts(o,id)), seen=!!max(o,id);
+    var rd=!!window.GWTick&&window.GWTick.has("bg-"+id), g=m.querySelector(".bq-r"); if(rd&&!g) m.appendChild(el("i","bq-r","✓ gelesen")); else if(!rd&&g) m.removeChild(g);
     i.className="bq-m"+(seen&&b>=n?" ok":""); i.textContent=seen?(b>=n?"✓ ":"")+b+" von "+n+" Punkten":"bis zu "+n+" Punkte";
   });
 }

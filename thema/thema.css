@@ -40,6 +40,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:15px}foote
 .gnav .nlwrap:has(>a.nl[aria-current=page]),.gnav .nlwrap:has(>a.nl[aria-current=page]):hover{border-color:var(--lt-accent);background:var(--lt-accent);color:var(--lt-ink)}
 .gnav .nlwrap:has(>a.nl[aria-current=page]) a.nl,.gnav .nlwrap:has(>a.nl[aria-current=page]) .nl-caret{background:none;border-color:transparent;color:var(--lt-ink);font-weight:600}
 .gnav ul>li:last-child>.nlwrap:has(>a.nl[aria-current=page]){border-radius:0 999px 999px 0}
+/* Kästchen „gelesen / durchgearbeitet“ (GWTick in geloest.js): einmal 5 Punkte */
+.gw-tick{display:flex;align-items:center;gap:12px;margin:22px 0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);font-weight:600;cursor:pointer}
+.gw-tick:hover,.gw-tick:focus-within{border-color:var(--accent)}
+.gw-tick input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--ok,#3DDC97);cursor:pointer}
+.gw-tick small{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+@media print{.gw-tick{display:none}}
 /* GATEWAY-MENU-CSS (identisch auf allen Gateway-Seiten) */
 .gnav{--line:#243443;--cyan:#00B2CA;--text:#E8F0F5;--muted:#93A8B8;--surface:#111923;font-family:Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.4;text-align:left}
 .gnav *,.gnav *::before,.gnav *::after{box-sizing:border-box}

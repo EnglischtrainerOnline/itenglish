@@ -57,7 +57,7 @@ var APPS={
     {id:"rm",name:"Redemittel (Quiz)",keys:[["rmProg1","max"]]},
     {id:"ko",name:"Kollokationen (Quiz)",keys:[["koProg1","max"]]},
     {id:"ki",name:"Kino (Wortschatz-Quiz)",keys:[["kiProg1","max"]]},
-    {id:"ak",name:"Aktivitäten (Tagesschritte, Lernmaterial, Lernhilfen)",keys:[["akProg1","max"]]},
+    {id:"ak",name:"Aktivitäten (Häkchen, Tagesschritte, Lernmaterial, Lernhilfen)",keys:[["akProg1","max"],["gwTick1","max"]]},
     {id:"lr",name:"Lesetrainer (Quiz zur Wortliste)",keys:[["lrProg1","max"]]},
     {id:"em",name:"E-Mail-Trainer (Übungen)",keys:[["emProg1","max"]]},
     {id:"zt",name:"Zeitentafel (Quiz)",keys:[["ztProg1","max"]]},

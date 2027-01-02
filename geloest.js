@@ -58,7 +58,7 @@ var T={
    Für alles, was keine Frage mit richtiger Antwort ist: einen Tagesschritt abhaken, einen Spickzettel erstellen, ein Lernmaterial öffnen, eine Lernziel-Karte einschätzen.
    GWAkt.add(id, Punkte, Text, {g: Gruppe, max: Punkte je Tag in dieser Gruppe}) = true, wenn es Punkte gab. Jede id zählt ein einziges Mal; was täglich zählen soll, bekommt den Tag in die id (GWAkt.day()).
    Speicher akProg1 {p: Punkte, d: {id:1}, g: {Tag, Gruppe: Punkte heute}}; Rangliste: Werkzeug "ak" = "Aktivitäten" (rangliste.js), Fortschritts-Code: gateway/progress.js.
-   Bewusst klein gehalten (2 bis 30 Punkte, Tagesgrenzen), weil vieles davon selbst bestätigt ist: Fragen beantworten soll mehr zählen.
+   Bewusst klein gehalten (2 bis 30 Punkte, meist mit Tagesgrenze; Häkchen seit 2.1.2027 ohne, siehe unten), weil vieles davon selbst bestätigt ist: Fragen beantworten soll mehr zählen.
    Allgemeine Regel "Material öffnen": ein Klick auf einen Link zu Lernmaterial außerhalb des Gateways (Dokument, Video, Lernkartei, Duck.ai …) im Inhalt einer Seite gibt LINK_PT Punkte,
    jeder Link einmal, höchstens LINK_DAY am Tag. Menü, Kopf- und Fußzeile, Fenster und Mail-Links zählen nicht. Abschalten für einen Bereich: Attribut data-noakt an einem Elternelement. */
 var AK="akProg1", LINK_PT=2, LINK_DAY=30, akEl=null, akTm=0;
@@ -83,6 +83,24 @@ function akAdd(aid,pts,text,opt){
   akSay(pts,text); try{ window.dispatchEvent(new CustomEvent("gwakt",{detail:{id:aid,p:pts}})); }catch(e){}
   return true;
 }
+/* Häkchen (2.1.2027, Wunsch von Kip): 5 Punkte für jedes Kästchen, mit dem Lernende selbst bestätigen, dass sie etwas gelesen oder durchgearbeitet haben. Vertrauenspunkte: keine Prüfung, kein Tageslimit,
+   aber jedes Kästchen zählt nur einmal (weg und wieder hin gibt nichts). Einbau: am Kästchen  data-tk="<Kürzel>-<Kennung>" , Text der Meldung wahlweise in data-tkt. Der Zuhörer läuft vor dem des Werkzeugs, weil viele Listen sich beim Abhaken neu zeichnen.
+   Kästchen ohne eigenes Werkzeug (Blog, Originaltexte): zusätzlich data-tks, dann steht der Haken in gwTick1 {Kennung: 1}; gezeichnet werden sie mit GWTick.html(...). */
+var TICK_PT=5, TK="gwTick1";
+function tkGet(){ try{ var o=JSON.parse(localStorage.getItem(TK)||"null"); return o&&typeof o==="object"&&!Array.isArray(o)?o:{}; }catch(e){ return {}; } }
+if(typeof document!=="undefined") document.addEventListener("change",function(e){
+  try{
+    var c=e.target, k=c&&c.getAttribute&&c.getAttribute("data-tk"); if(!k||c.type!=="checkbox") return;
+    if(c.hasAttribute("data-tks")){ var o=tkGet(); if(c.checked) o[k]=1; else delete o[k]; localStorage.setItem(TK,JSON.stringify(o)); }
+    if(c.checked) akAdd(k,TICK_PT,c.getAttribute("data-tkt")||"Durchgearbeitet");
+  }catch(x){}
+},true);
+function tkEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+window.GWTick={
+  has:function(k){ return !!tkGet()[k]; },
+  /* on: Zustand aus einem anderen Speicher (Themenseiten: itpool-done); sonst gwTick1 */
+  html:function(k,text,say,on){ var own=on==null; return '<label class="gw-tick"><input type="checkbox" data-tk="'+tkEsc(k)+'"'+(own?' data-tks':'')+' data-tkt="'+tkEsc(say)+'"'+((own?tkGet()[k]:on)?' checked':'')+'><span>'+tkEsc(text)+' <small>einmal 5 Punkte</small></span></label>'; }
+};
 function akHash(s){ var h=2166136261,i; for(i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }
 if(typeof document!=="undefined") document.addEventListener("click",function(e){   /* typeof: tools/build_punkte.mjs lädt diese Datei ohne Seite */
   try{

@@ -10,3 +10,17 @@
   if(tv){ tv.removeAttribute("aria-hidden"); [].forEach.call(tv.children,function(c){ c.setAttribute("aria-hidden","true"); });
     tv.insertAdjacentHTML("beforeend",'<a class="btvl" href="blog/" title="Zur Blog-Hauptseite" aria-label="Zur Blog-Hauptseite"></a>'); }
 })();
+
+/* Kästchen „durchgearbeitet“ auf jeder Themenseite (2.1.2027, Wunsch von Kip): einmal 5 Punkte (GWTick in geloest.js). Es ist dasselbe Häkchen wie in der Liste des Themenpools (itpool-done, Kennung LF-Gruppe-Nummer), also zählt es auch nur einmal. */
+(function(){
+  function go(){
+    var h=document.querySelector("header.page"), pn=document.querySelector("nav.pn"), a=document.querySelector('main a[href*="quiz/#t-"]'), m=a&&/#t-[a-z0-9-]+?-([ceh])(\d+)(?:[ac])?(?:-\d+)?$/.exec(a.getAttribute("href"));
+    if(!h||!m||!/^\/?.*thema\/[^\/]+\/[^\/]+\//.test(location.pathname)||!window.GWTick||document.querySelector(".gw-tick")) return;
+    var id=h.getAttribute("data-tv")+"-"+{c:"core",e:"extra",h:"history"}[m[1]]+"-"+m[2];
+    function get(){ try{ var v=JSON.parse(localStorage.getItem("itpool-done")||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+    var box=GWTick.html("tp-"+id,"Ich habe dieses Thema durchgearbeitet","Thema durchgearbeitet",get().indexOf(id)>-1), main=document.querySelector("main");
+    if(pn) pn.insertAdjacentHTML("beforebegin",box); else main.insertAdjacentHTML("beforeend",box);
+    main.querySelector(".gw-tick input").addEventListener("change",function(){ var l=get().filter(function(x){ return x!==id; }); if(this.checked) l.push(id); try{ localStorage.setItem("itpool-done",JSON.stringify(l)); }catch(e){} });
+  }
+  if(window.GWTick) go(); else addEventListener("load",go);
+})();
