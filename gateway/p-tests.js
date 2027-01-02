@@ -595,7 +595,7 @@
       else { DOC={set:set,kind:S.goal,txt:!!(set[0]&&set[0].tx)}; LASTSET=set; render(); window.scrollTo(0,0); }
     }).catch(function(e){ try{ console.error("Tests",e); }catch(x){} app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
   }
-  function toDocFromRun(){ DOC={set:R.qs,kind:"test",txt:R.txt,nolink:!!(R.cfg&&R.cfg.mix)};   /* ohne die schon gelösten Fragen zusammengestellt: Ein Link ergäbe einen anderen Test */ R=null; render(); window.scrollTo(0,0); }
+  function toDocFromRun(){ DOC={set:R.qs,kind:"test",txt:R.txt,nolink:true};   /* ohne die schon gelösten Fragen zusammengestellt: Ein Link ergäbe einen anderen Test */ R=null; render(); window.scrollTo(0,0); }
   document.addEventListener("keydown",function(e){
     if(!R||DOC||R.i>=R.qs.length||R.state!=="ask"||e.ctrlKey||e.metaKey||e.altKey||app.offsetParent===null) return;
     var tg=e.target; if(tg&&tg.closest&&tg.closest("input,textarea,select,[contenteditable]")) return;
