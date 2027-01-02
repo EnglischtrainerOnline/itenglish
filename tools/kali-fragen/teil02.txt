@@ -1,0 +1,124 @@
+## Wi-Fi, Bluetooth, and Radio | Netzwerk | LF3, LF9, LF11b
+E Wireless networks do not stop at the office wall. Everybody near the building can receive the signal. That is why companies check how far it reaches, which encryption is used, and if there are unknown access points. WEP and the first WPA are out of date. WPA2 with a long password is the minimum, and WPA3 is better.
+D Drahtlose Netze enden nicht an der Bürowand. Jeder in der Nähe des Gebäudes kann das Signal empfangen. Deshalb prüfen Firmen, wie weit es reicht, welche Verschlüsselung verwendet wird und ob es unbekannte Access Points gibt. WEP und das erste WPA sind veraltet. WPA2 mit langem Passwort ist das Minimum, WPA3 ist besser.
+V set up an access point = einen Access Point einrichten
+V choose a strong passphrase = eine starke Passphrase wählen
+V measure the signal strength = die Signalstärke messen
+V disable outdated encryption = veraltete Verschlüsselung deaktivieren
+V separate the guest network = das Gastnetz trennen
+V find a rogue access point = einen unerlaubten Access Point finden
+S Give a customer three tips for a secure Wi-Fi network at home.
+S Explain why a guest network is useful in a small company.
+S Cable or Wi-Fi: which is better for an office? Compare speed, security, and comfort.
+W Kismet | kismet | detects wireless networks and devices by passive listening | erkennt drahtlose Netze und Geräte durch passives Mithören
+W Aircrack-ng | aircrack-ng | is a set of tools for checking the security of Wi-Fi keys | ist eine Werkzeugsammlung zum Prüfen der Sicherheit von WLAN-Schlüsseln
+W Wifite | wifite | automates several Wi-Fi tests with other programs | automatisiert mehrere WLAN-Tests mithilfe anderer Programme
+W Reaver | reaver | tests whether the WPS function of a router is vulnerable | testet, ob die WPS-Funktion eines Routers angreifbar ist
+W Bluelog | bluelog | scans for Bluetooth devices and writes them to a log | sucht nach Bluetooth-Geräten und schreibt sie in ein Protokoll
+W GNU MAC Changer | macchanger | shows or changes the hardware address of a network card | zeigt oder ändert die Hardwareadresse einer Netzwerkkarte
+W Sparrow-wifi | sparrow-wifi | displays nearby Wi-Fi networks and channels in a graphical window | zeigt WLANs und Kanäle in der Umgebung in einer grafischen Oberfläche
+W HackRF software | hackrf | controls a small radio device that can receive and send many frequencies | steuert ein kleines Funkgerät, das viele Frequenzen empfangen und senden kann
+Q Which Wi-Fi encryption should a company switch off because it is out of date? | WEP | WPA2 | WPA3 | AES | WEP gilt seit vielen Jahren als unsicher.
+Q Which advice follows from a successful WPS test? | Switch off WPS on the router | Switch on WPS on all routers | Use a shorter Wi-Fi password | Print the PIN on a poster | WPS mit PIN ist eine bekannte Schwachstelle. Abschalten ist die übliche Empfehlung.
+Q What is a "rogue access point"? | An access point that nobody has approved | An access point with a red status light | An access point for guests with a contract | An access point without any antenna | „rogue“ = nicht genehmigt. Solche Geräte umgehen die Sicherheitsregeln.
+Q What is the SSID of a wireless network? | The name of the network | The password of the network | The price of the router | The speed of the antenna | SSID = service set identifier, der Name des WLANs.
+
+## Web Application Security | Web & Schwachstellen | LF10a, LF11a, LF12a
+E Most attacks on companies use the web, because websites must be open to everybody. Developers therefore test their own applications before the release. Typical problems are missing updates, weak access rules, and user input that is not checked. Good tools find many of these problems, but a human must understand and confirm each result.
+D Viele Angriffe auf Unternehmen laufen über das Web, denn Websites müssen für alle offen sein. Entwickler testen deshalb ihre eigenen Anwendungen vor der Veröffentlichung. Typische Probleme sind fehlende Updates, schwache Zugriffsregeln und ungeprüfte Benutzereingaben. Gute Werkzeuge finden vieles davon, aber ein Mensch muss jedes Ergebnis verstehen und bestätigen.
+V validate user input = Benutzereingaben prüfen
+V test a web application = eine Webanwendung testen
+V intercept a request = eine Anfrage abfangen
+V confirm a finding manually = einen Befund von Hand bestätigen
+V update a plugin = ein Plug-in aktualisieren
+V use a prepared statement = eine vorbereitete Anweisung verwenden
+S Explain in simple words why an application must check user input.
+S Should developers test security themselves, or should another team do it? Give arguments for both.
+S Describe what a proxy does between a browser and a web server.
+W Burp Suite | burpsuite | is a commercial proxy platform with a free edition for testing web applications | ist eine kommerzielle Proxy-Plattform mit Gratisausgabe zum Testen von Webanwendungen
+W ZAP | zaproxy | is an open-source proxy for finding security problems in web applications | ist ein Open-Source-Proxy, der Sicherheitsprobleme in Webanwendungen findet
+W Nikto | nikto | checks web servers for dangerous files and outdated software | prüft Webserver auf gefährliche Dateien und veraltete Software
+W sqlmap | sqlmap | tests automatically for SQL injection problems | testet automatisch auf SQL-Injection-Probleme
+W WPScan | wpscan | checks WordPress sites for vulnerable plugins and themes | prüft WordPress-Seiten auf verwundbare Plug-ins und Themes
+W Gobuster | gobuster | looks for hidden folders, files, and subdomains with a word list | sucht mit einer Wortliste nach versteckten Ordnern, Dateien und Subdomains
+W WAFW00F | wafw00f | recognizes which web application firewall protects a site | erkennt, welche Web Application Firewall eine Seite schützt
+W SSLScan | sslscan | lists the TLS versions and ciphers that a server supports | listet die TLS-Versionen und Verschlüsselungsverfahren auf, die ein Server unterstützt
+Q Which coding technique is the main protection against SQL injection? | Prepared statements with parameters | Longer names for the database tables | A darker background for the login form | Comments in every line of the code | Mit vorbereiteten Anweisungen werden Eingaben nie als SQL-Code ausgeführt.
+Q What is a "proxy" in web testing? | A program between the browser and the server | A person who signs for the web developer | A copy of the website on a printed page | A second monitor for the web developer | Der Proxy sitzt zwischen Browser und Server und macht Anfragen und Antworten sichtbar.
+Q A TLS scan shows that a server still accepts TLS 1.0. What should the report recommend? | Disable it and allow only TLS 1.2 and 1.3 | Keep it, because older versions are stable | Replace TLS with unencrypted HTTP | Use TLS 1.0 only during office hours | TLS 1.0 und 1.1 sind veraltet und gehören abgeschaltet.
+Q What does WAF stand for? | Web application firewall | Wireless access form | Windows account file | Wide area function | Eine WAF filtert Anfragen an eine Webanwendung.
+
+## Vulnerability Scanning and System Checks | Web & Schwachstellen | LF4, LF11b
+E A vulnerability scanner compares systems with a long list of known problems. The result is a report with many lines and a severity for each finding. A scanner can be wrong: a "false positive" is an alarm without a real problem. The work after the scan is more important than the scan itself: check, decide, fix, and test again.
+D Ein Schwachstellenscanner vergleicht Systeme mit einer langen Liste bekannter Probleme. Das Ergebnis ist ein Bericht mit vielen Zeilen und einem Schweregrad je Befund. Ein Scanner kann sich irren: Ein „false positive“ ist ein Alarm ohne echtes Problem. Die Arbeit nach dem Scan ist wichtiger als der Scan selbst: prüfen, entscheiden, beheben, erneut testen.
+V run a vulnerability scan = einen Schwachstellenscan durchführen
+V rate the severity = den Schweregrad bewerten
+V install a security patch = einen Sicherheitspatch installieren
+V rule out a false positive = einen Fehlalarm ausschließen
+V harden a server = einen Server härten
+V repeat the scan afterwards = den Scan danach wiederholen
+S Explain the difference between a vulnerability scan and a penetration test.
+S A report shows 200 findings. How should a small team decide what to fix first?
+S Explain "false positive" with an example from everyday life, such as a smoke alarm.
+W Greenbone (GVM) | gvm | manages regular vulnerability scans of a network with reports | verwaltet regelmäßige Schwachstellenscans eines Netzwerks mit Berichten
+W Lynis | lynis | audits a Linux or Unix system from the inside and gives tips | prüft ein Linux- oder Unix-System von innen und gibt Tipps
+W Nuclei | nuclei | runs checks that are described in template files | führt Prüfungen aus, die in Vorlagendateien beschrieben sind
+W SearchSploit | exploitdb | searches an offline copy of the Exploit Database | durchsucht eine Offline-Kopie der Exploit Database
+W Metasploit Framework | metasploit-framework | verifies with modules whether a weakness can really be used | prüft mit Modulen, ob sich eine Schwachstelle wirklich ausnutzen lässt
+W Syft | syft | creates a list of all software components in a container image | erstellt eine Liste aller Softwarebestandteile in einem Container-Image
+W unix-privesc-check | unix-privesc-check | looks for wrong settings that give local Unix users too many rights | sucht nach falschen Einstellungen, die lokalen Unix-Nutzern zu viele Rechte geben
+W DefectDojo | defectdojo | collects findings from many scanners in one management system | sammelt Befunde vieler Scanner in einem Verwaltungssystem
+Q What does CVSS describe? | The severity of a vulnerability as a score | The speed of a computer as a percentage | The size of a software update in megabytes | The number of users in a company network | CVSS bewertet den Schweregrad von 0 bis 10.
+Q Which finding should normally be fixed first? | A critical one on a server that is open to the Internet | A low one on a test computer without a network | A cosmetic one in the help text of a small tool | A medium one on a device that was thrown away | Schweregrad und Erreichbarkeit zusammen bestimmen die Reihenfolge.
+Q What is an SBOM? | A list of the parts in a software product | A bomb alarm for the company server room | A backup of a boot menu | A special bill for online meetings | SBOM = software bill of materials, eine Stückliste für Software.
+Q What does "hardening" a system mean? | Removing what is not needed and setting it up securely | Putting the computer into a stronger metal housing | Making the system more difficult for users to understand | Buying the most expensive hardware that is available | „hardening“ = härten: unnötige Dienste entfernen und sicher konfigurieren.
+
+## Password Security | Passwörter & Windows | LF4, LF11b
+E Systems should not store passwords, but only hashes. A hash is a fixed-length value that cannot be calculated backward. Auditors test hashes of their own company to find weak passwords. Short words fall in seconds, while long passphrases resist. The lesson for users is simple: long, unique passwords, a password manager, and a second factor.
+D Systeme sollten keine Passwörter speichern, sondern nur Hashes. Ein Hash ist ein Wert fester Länge, der sich nicht zurückrechnen lässt. Prüfer testen Hashes der eigenen Firma, um schwache Passwörter zu finden. Kurze Wörter fallen in Sekunden, lange Passphrasen halten stand. Die Lehre für Nutzer ist einfach: lange, einmalige Passwörter, ein Passwortmanager und ein zweiter Faktor.
+V store a password hash = einen Passwort-Hash speichern
+V use a password manager = einen Passwortmanager verwenden
+V enable two-factor authentication = die Zwei-Faktor-Authentifizierung aktivieren
+V lock an account = ein Konto sperren
+V set a minimum length = eine Mindestlänge festlegen
+V reset a forgotten password = ein vergessenes Passwort zurücksetzen
+S Explain to a user why "Summer2027!" is not a good password.
+S Should companies force users to change passwords every three months? Give an opinion.
+S Describe how two-factor authentication works at login.
+W John the Ripper | john | is a classic program that tests the strength of many kinds of password hashes | ist ein klassisches Programm, das die Stärke vieler Arten von Passwort-Hashes testet
+W Hashcat | hashcat | uses the power of graphics cards to test password hashes | nutzt die Leistung von Grafikkarten, um Passwort-Hashes zu testen
+W Hydra | hydra | tests network logins for weak passwords | testet Netzwerk-Anmeldungen auf schwache Passwörter
+W Crunch | crunch | generates word lists from given characters and lengths | erzeugt Wortlisten aus vorgegebenen Zeichen und Längen
+W CeWL | cewl | makes a word list from the words on a website | erstellt eine Wortliste aus den Wörtern einer Website
+W hashID | hashid | suggests which type of hash a value could be | schlägt vor, um welchen Hash-Typ es sich handeln könnte
+W Ophcrack | ophcrack | checks Windows passwords with rainbow tables | prüft Windows-Passwörter mit Rainbow Tables
+W chntpw | chntpw | resets passwords of local Windows accounts offline | setzt Passwörter lokaler Windows-Konten offline zurück
+Q What is a "salt" in password storage? | A random value added before hashing | A secret password for the administrator | A copy of the password in plain text | A list of the most common passwords | Ein Salt sorgt dafür, dass gleiche Passwörter verschiedene Hashes ergeben.
+Q Which password is the strongest? | violet-kettle-orbit-march-97 | Password123! | qwertz2027 | M1chael | Länge und Zufälligkeit zählen mehr als einzelne Sonderzeichen.
+Q Which protection slows down password guessing at a login page? | A limit for failed attempts | A larger logo on the page | A list of all user names | A shorter user name | Nach mehreren Fehlversuchen wird gesperrt oder gewartet („rate limiting“, „account lockout“).
+Q What is the difference between hashing and encryption? | Encrypted data can be decrypted; a hash is one-way | A hash can be decrypted; encrypted data is one-way | Both can be reversed with the same simple key | Neither of them changes the original data at all | Verschlüsselung ist mit Schlüssel umkehrbar, ein Hash nicht.
+
+## Windows Networks and Active Directory | Passwörter & Windows | LF9, LF10b, LF11b
+E Many companies manage users and computers with Active Directory. Over the years, people get more rights than they need, and old accounts stay active. Security teams look at shares, groups, and permissions to find such paths before others do. The most important rule is "least privilege": everybody gets only the rights that are necessary for the job.
+D Viele Firmen verwalten Benutzer und Computer mit Active Directory. Im Lauf der Jahre bekommen Personen mehr Rechte als nötig, und alte Konten bleiben aktiv. Sicherheitsteams prüfen Freigaben, Gruppen und Berechtigungen, um solche Wege zu finden, bevor es andere tun. Die wichtigste Regel heißt „least privilege“: Alle bekommen nur die Rechte, die sie für ihre Arbeit brauchen.
+V assign user rights = Benutzerrechte zuweisen
+V disable an old account = ein altes Konto deaktivieren
+V share a network folder = einen Netzwerkordner freigeben
+V review group membership = die Gruppenmitgliedschaft überprüfen
+V join a computer to the domain = einen Computer in die Domäne aufnehmen
+V follow the least privilege principle = das Prinzip der geringsten Rechte befolgen
+S Explain the principle of least privilege with an example from an office.
+S An employee leaves the company. What should the IT department do with the account?
+S Describe two problems that can appear when everybody is an administrator.
+W BloodHound | bloodhound | draws permission paths in Active Directory as a graph | zeichnet Berechtigungspfade in Active Directory als Graph
+W enum4linux-ng | enum4linux-ng | reads users, groups, and policies from Windows and Samba systems | liest Benutzer, Gruppen und Richtlinien aus Windows- und Samba-Systemen aus
+W smbclient | samba | opens Windows shares from Linux, similar to an FTP program | öffnet Windows-Freigaben unter Linux, ähnlich wie ein FTP-Programm
+W SMBMap | smbmap | shows which network shares a user may read or write | zeigt, welche Netzwerkfreigaben ein Benutzer lesen oder beschreiben darf
+W NetExec | netexec | checks many Windows computers in a network automatically with one command | prüft viele Windows-Rechner im Netzwerk automatisch mit einem Befehl
+W Evil-WinRM | evil-winrm | opens a remote PowerShell session through Windows Remote Management | öffnet eine entfernte PowerShell-Sitzung über Windows Remote Management
+W Impacket | impacket-scripts | offers Python examples that work with Windows network protocols | bietet Python-Beispiele, die mit Windows-Netzwerkprotokollen arbeiten
+W Responder | responder | shows the risk of old name services such as LLMNR by answering their requests | zeigt das Risiko alter Namensdienste wie LLMNR, indem es deren Anfragen beantwortet
+Q What does "least privilege" mean? | Users get only the rights they really need | Users get all rights during the first week | Only the oldest employee has any rights | Rights are given to the cheapest account | „least privilege“ = Prinzip der geringsten Rechte.
+Q What is a domain controller? | A server that manages logins and users in a domain | A person who registers domain names for the web | A cable between two offices of one company | A remote control for the screens in an office | Der Domänencontroller prüft Anmeldungen und verwaltet Konten.
+Q An audit finds 40 accounts of former employees. What is the best recommendation? | Disable the accounts and check the exit process | Give the accounts to the next new employees | Keep the accounts in case somebody returns | Rename the accounts and use them for tests | Verwaiste Konten sind ein Risiko. Zusätzlich muss der Austrittsprozess verbessert werden.
+Q What is the name of the protocol that Windows uses for shared folders? | SMB | SMTP | SNMP | SSH | SMB = Server Message Block.

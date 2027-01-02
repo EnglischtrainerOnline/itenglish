@@ -5,6 +5,7 @@
               w Tutorials (gateway/tutorial-quiz.json, 1.1.2027: 20 Fragen je Tutorial-Thema, derselbe Builder mit "tutorials"; nur fertige Themen stehen in der Datei)
               x RFC-Index (gateway/rfc-quiz.json, 2.1.2027: 20 Fragen je Thema, gebaut von tools/build_rfc_fragen.py)
               o Originaltexte (gateway/original-quiz.json, 2.1.2027: Sicherheitsmeldungen, Befehle, Fehlermeldungen, Statuscodes, WCAG …, gebaut von tools/build_originale.py)
+              y Kali Linux (gateway/kali-quiz.json, 2.1.2027: 20 Fragen je Thema, gebaut von tools/build_kali_fragen.py)
    Ein Quiz ist nur ein Code in der Adresse; derselbe Code ergibt überall dasselbe Quiz (gleiche Fragen, gleiche Reihenfolge), z. B. für die ganze Gruppe:
      t-<lernfeld>-<c|e|h><nummer>-<anzahl>-<zufall>   ein Thema          t-<lernfeld>-all-<anzahl>-<zufall>   ganzes Lernfeld gemischt
      r-t<nr>-… / r-c<nr>-…   Recherche-Thema / Bereich (c0 = alle Bereiche); genauso f-… und h-…        g-<unit>-<anzahl>-<zufall>   Grammatik-Unit
@@ -33,9 +34,9 @@
 (function(){
 "use strict";
 var D=document, W=window, PK="qgProg1", SK="qgSet1", PT=10, BONUS=5, BFROM=3, NS=[5,10,15,20];
-var KIND={t:"Lernfeld",r:"Recherche",g:"Grammatik",f:"Häufige Fehler",h:"Computergeschichte",v:"Videospiele",w:"Tutorials",x:"RFC-Index",o:"Originaltexte"};
-var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",v:"gateway/gaming-quiz.json",w:"gateway/tutorial-quiz.json",x:"gateway/rfc-quiz.json",o:"gateway/original-quiz.json"};
-var BACK={t:["Themenpool","gateway/#pool"],r:["Recherche","gateway/#recherche"],g:["Grammatik","gateway/#grammar"],f:["Häufige Fehler","gateway/#fehler"],h:["Computergeschichte","gateway/#computergeschichte"],v:["Videospiele","gateway/#gaming"],w:["Tutorials","gateway/#tutorials"],x:["RFC-Index","gateway/#rfc"],o:["Originaltexte","gateway/#originale"]};
+var KIND={t:"Lernfeld",r:"Recherche",g:"Grammatik",f:"Häufige Fehler",h:"Computergeschichte",v:"Videospiele",w:"Tutorials",x:"RFC-Index",o:"Originaltexte",y:"Kali Linux"};
+var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",v:"gateway/gaming-quiz.json",w:"gateway/tutorial-quiz.json",x:"gateway/rfc-quiz.json",o:"gateway/original-quiz.json",y:"gateway/kali-quiz.json"};
+var BACK={t:["Themenpool","gateway/#pool"],r:["Recherche","gateway/#recherche"],g:["Grammatik","gateway/#grammar"],f:["Häufige Fehler","gateway/#fehler"],h:["Computergeschichte","gateway/#computergeschichte"],v:["Videospiele","gateway/#gaming"],w:["Tutorials","gateway/#tutorials"],x:["RFC-Index","gateway/#rfc"],o:["Originaltexte","gateway/#originale"],y:["Kali Linux","gateway/#kali"]};
 var SUB={core:"Kernthemen",extra:"Zusatzthemen",history:"Computergeschichte"}, SUB1={core:"Kernthema",extra:"Zusatzthema",history:"Computergeschichte"};
 var RED=W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function $(i){ return D.getElementById(i); }
@@ -66,7 +67,7 @@ function num(n){ n=+n||10; return Math.max(3,Math.min(20,n)); }
 function parse(code){
   var m=/^t-([a-z0-9-]{2,12}?)-(all|[ceh]\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code);
   if(m) return {k:"t",lf:m[1],all:m[2]==="all",s:{c:"core",e:"extra",h:"history"}[m[2].charAt(0)],n:+m[2].slice(1),c:num(m[3]),z:m[4]||""};
-  m=/^([rhfvwxo])-([tc])(\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code); if(m) return {k:m[1],m:m[2],n:+m[3],c:num(m[4]),z:m[5]||""};
+  m=/^([rhfvwxoy])-([tc])(\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code); if(m) return {k:m[1],m:m[2],n:+m[3],c:num(m[4]),z:m[5]||""};
   m=/^g-(\d{1,3})(?:-(\d{1,2}))?(?:-([a-z0-9]{4}))?$/.exec(code); if(m) return {k:"g",n:+m[1],c:num(m[2]),z:m[3]||""};
   return null;
 }
@@ -119,7 +120,7 @@ function doneMap(){ try{ return ob(JSON.parse(localStorage.getItem("gwDone1")||"
 function lucky(B){
   var n=NS.indexOf(+set.n)>=0?+set.n:10, done=doneMap(), tries=0, last=null;
   /* Rubrik nach Größe: Lernfeld-Themen am häufigsten, dann Grammatik, Computergeschichte, Recherche, Häufige Fehler */
-  function kind(){ var r=Math.random(); return r<.53?"t":r<.55?"o":r<.76?"g":r<.86?"h":r<.92?"r":r<.95?"v":r<.97?"w":r<.98?"x":"f"; }
+  function kind(){ var r=Math.random(); return r<.53?"t":r<.55?"o":r<.76?"g":r<.84?"h":r<.90?"r":r<.93?"v":r<.95?"w":r<.96?"x":r<.98?"y":"f"; }
   function pick(){
     var k=kind();
     if(k==="t"){ var l=B.L[Math.floor(Math.random()*B.L.length)], t=l[3][Math.floor(Math.random()*l[3].length)]; return Promise.resolve("t-"+l[0].toLowerCase()+"-"+t[0].charAt(0)+t[1]); }
@@ -145,8 +146,8 @@ function form(box,B,go,sofaGo){
   box.innerHTML='<div class="qgf"><label>Rubrik<select id="qgK">'+kinds+'</select></label>'+
     '<label data-k="t">Lernfeld<select id="qgL">'+groups(B.L,function(x){ return x[2]; },String,function(x){ return x[0]; },function(x){ return x[0]+": "+x[1]; })+'</select></label>'+
     '<label data-k="t">Thema<select id="qgT"></select></label>'+
-    '<label data-k="rfhvwxo">Bereich<select id="qgC"></select></label>'+
-    '<label data-k="rfhvwxo">Thema<select id="qgM"></select></label>'+
+    '<label data-k="rfhvwxoy">Bereich<select id="qgC"></select></label>'+
+    '<label data-k="rfhvwxoy">Thema<select id="qgM"></select></label>'+
     '<label data-k="g">Grammatik-Thema<select id="qgG">'+groups(B.G,function(x){ for(var i=0;i<B.GK.length;i++) if(x[0]>=B.GK[i][2]&&x[0]<=B.GK[i][3]) return i; return 0; },function(i){ return B.GK[i][0]+" ("+B.GK[i][1]+")"; },function(x){ return x[0]; },function(x){ return x[0]+". "+x[1]; })+'</select></label>'+
     '<label class="qgf-n">Fragen<select id="qgN">'+NS.map(function(n){ return opt(n,n+" Fragen",n===(+set.n||10)); }).join("")+'</select></label>'+
     '<div class="qgf-b"><button type="button" class="btn key" id="qgGo">Quiz starten</button>'+sofaBtn("qgSofaGo")+'<button type="button" class="btn" id="qgRnd" title="Zufälliges Thema aus dieser Rubrik"><span aria-hidden="true">🎲</span> Zufall</button><a class="btn qg-lucky" href="quiz/#zufall" title="Zufälliges Thema aus allen Rubriken, nur mit Fragen, die du noch nicht gelöst hast"><span aria-hidden="true">🎲🎲</span> Zufallsquiz aus allem</a></div></div>';

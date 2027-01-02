@@ -1,0 +1,140 @@
+## Digital Forensics | Forensik & Analyse | LF11b
+E After an incident, experts ask what happened, when, and how. Digital forensics answers these questions with evidence. The first rule is: never work on the original. Experts make an exact copy, an image, and compare hash values. Every step is written down so that other people can follow and trust the result.
+D Nach einem Vorfall fragen Fachleute, was wann und wie passiert ist. Die digitale Forensik beantwortet diese Fragen mit Beweisen. Die erste Regel lautet: nie am Original arbeiten. Man erstellt eine exakte Kopie, ein Image, und vergleicht Hashwerte. Jeder Schritt wird festgehalten, damit andere das Ergebnis nachvollziehen und ihm vertrauen können.
+V secure digital evidence = digitale Beweise sichern
+V create a disk image = ein Festplattenabbild erstellen
+V recover deleted files = gelöschte Dateien wiederherstellen
+V compare hash values = Hashwerte vergleichen
+V document every step = jeden Schritt dokumentieren
+V reconstruct the timeline = den zeitlichen Ablauf rekonstruieren
+S Explain why experts work with a copy and not with the original disk.
+S A file was deleted by mistake. Describe why it can often be recovered, and when it cannot.
+S Describe the first three steps after a laptop with suspicious activity is found.
+W Autopsy | autopsy | gives a browser or graphical view for examining disk images | bietet eine Browser- oder grafische Ansicht zum Untersuchen von Festplattenabbildern
+W The Sleuth Kit | sleuthkit | is a set of command-line programs for examining file systems | ist eine Sammlung von Kommandozeilenprogrammen zum Untersuchen von Dateisystemen
+W Guymager | guymager | makes forensic disk images in a graphical window | erstellt forensische Festplattenabbilder in einer grafischen Oberfläche
+W dc3dd | dc3dd | copies disks on the command line and calculates hashes during the copy | kopiert Datenträger auf der Kommandozeile und berechnet dabei Hashwerte
+W TestDisk | testdisk | repairs partition tables and recovers lost partitions | repariert Partitionstabellen und stellt verlorene Partitionen wieder her
+W PhotoRec | testdisk | recovers lost photos and other files even from damaged file systems | stellt verlorene Fotos und andere Dateien sogar aus beschädigten Dateisystemen wieder her
+W RegRipper | regripper | extracts information from the Windows registry | liest Informationen aus der Windows-Registry aus
+W hashdeep | hashdeep | calculates and compares hash values of whole folders | berechnet und vergleicht Hashwerte ganzer Ordner
+Q What is the "chain of custody"? | A record of who had the evidence and when | A metal chain around a stolen computer | A list of all users with the same password | A network of computers under one control | Die „chain of custody“ belegt lückenlos, wer wann Zugriff auf das Beweismittel hatte.
+Q What does a write blocker do? | It prevents changes to the original disk | It prevents people from writing e-mails | It deletes the disk after the examination | It writes the report for the expert | Ein Write Blocker lässt nur Lesezugriffe zu.
+Q Two hash values of the original and the copy are the same. What does this show? | The copy is identical to the original | The copy is smaller than the original | The original was changed after the copy | The password of both disks is the same | Gleiche Hashwerte belegen, dass die Kopie unverändert ist.
+Q Why can deleted files often be recovered? | The data stays on the disk until it is overwritten | The computer sends every deleted file to the vendor | The screen keeps a picture of every open file | The keyboard saves all letters for one year | Beim Löschen wird oft nur der Eintrag entfernt. Bei SSDs mit TRIM klappt die Wiederherstellung meist nicht.
+
+## Malware and File Analysis | Forensik & Analyse | LF10a, LF11b
+E Sometimes a file looks suspicious, and nobody has the source code. Reverse engineering means finding out how a finished program works. Static analysis looks at a file without starting it. Dynamic analysis starts it in an isolated environment. Most technicians do not do this every day, but they should understand the reports of the experts.
+D Manchmal wirkt eine Datei verdächtig, und niemand hat den Quellcode. „Reverse engineering“ heißt herausfinden, wie ein fertiges Programm funktioniert. Die statische Analyse untersucht eine Datei, ohne sie zu starten. Die dynamische Analyse startet sie in einer isolierten Umgebung. Die meisten Techniker machen das nicht täglich, sollten die Berichte der Fachleute aber verstehen.
+V analyze a suspicious file = eine verdächtige Datei analysieren
+V isolate an infected computer = einen infizierten Computer isolieren
+V run a file in a sandbox = eine Datei in einer Sandbox ausführen
+V read the source code = den Quellcode lesen
+V set a breakpoint = einen Haltepunkt setzen
+V write a detection rule = eine Erkennungsregel schreiben
+S A colleague receives a strange attachment. Describe what the colleague should do.
+S Explain the difference between static and dynamic analysis in simple words.
+S Why should an infected computer be disconnected from the network first?
+W Ghidra | ghidra | is a free reverse engineering suite from the American NSA with a decompiler | ist eine kostenlose Reverse-Engineering-Suite der amerikanischen NSA mit Decompiler
+W radare2 | radare2 | analyzes binary files mainly on the command line | analysiert Binärdateien vor allem auf der Kommandozeile
+W GDB | gdb | is the GNU debugger and stops a running program step by step | ist der GNU-Debugger und hält ein laufendes Programm Schritt für Schritt an
+W YARA | yara | finds files that match rules with typical text or byte patterns | findet Dateien, die zu Regeln mit typischen Text- oder Bytemustern passen
+W Binwalk | binwalk | finds and extracts files inside firmware images | findet und entpackt Dateien in Firmware-Images
+W chkrootkit | chkrootkit | checks a Linux system for signs of a rootkit | prüft ein Linux-System auf Anzeichen eines Rootkits
+W Apktool | apktool | unpacks and rebuilds Android apps | entpackt Android-Apps und baut sie wieder zusammen
+W pdfid | pdfid | counts risky elements in a PDF file, such as JavaScript | zählt riskante Elemente in einer PDF-Datei, zum Beispiel JavaScript
+Q What is a "sandbox" in malware analysis? | An isolated environment for running a file | A box with sand against fire in the office | A folder for files that are not needed | A backup on an external hard disk | In der Sandbox kann eine Datei keinen Schaden am echten System anrichten.
+Q What does a decompiler produce? | Readable code from a finished program | A finished program from readable code | A list of all users of a program | A smaller version of a large picture | Ein Decompiler erzeugt aus Maschinencode wieder lesbaren Code. Der Compiler arbeitet umgekehrt.
+Q What does a rootkit try to do? | Hide itself and keep high rights | Water the plants in the office | Repair a damaged root folder | Install all updates quickly | Ein Rootkit verbirgt sich und sichert sich weitreichende Rechte.
+Q What is static analysis? | Examining a file without running it | Running a file and watching the result | Cleaning a computer with a dry cloth | Measuring electricity in a power cable | Statisch = ohne Ausführen, dynamisch = während der Ausführung.
+
+## Practice Labs and Documentation | Berichten & Verteidigen | LF6, LF11b, LF12b
+E Good testers write all the time. They note the date, the command, and the result, and they take screenshots. Special programs collect these notes and help to create the report. For practice, there are applications that are full of mistakes on purpose. They are perfect for a lab, but they must never be reachable from the Internet.
+D Gute Tester schreiben ständig mit. Sie notieren Datum, Befehl und Ergebnis und machen Screenshots. Spezielle Programme sammeln diese Notizen und helfen beim Bericht. Zum Üben gibt es Anwendungen, die absichtlich voller Fehler sind. Sie sind perfekt fürs Labor, dürfen aber nie aus dem Internet erreichbar sein.
+V take a screenshot = einen Screenshot machen
+V keep a test log = ein Testprotokoll führen
+V share notes with the team = Notizen mit dem Team teilen
+V set up a practice lab = eine Übungsumgebung einrichten
+V export the final report = den Abschlussbericht exportieren
+V practice in a safe environment = in einer sicheren Umgebung üben
+S Describe a practice lab for a beginner. Which systems are in it?
+S Why are notes during the work better than notes afterward? Give two reasons.
+S Learning with mistakes on purpose: explain why this is a good idea in IT training.
+W Dradis | dradis | collects results of a security team and helps to create reports | sammelt Ergebnisse eines Sicherheitsteams und hilft beim Erstellen von Berichten
+W Faraday | python-faraday | is a shared workspace that imports results from many security tools | ist ein gemeinsamer Arbeitsbereich, der Ergebnisse vieler Sicherheitswerkzeuge importiert
+W CherryTree | cherrytree | stores notes in a tree structure with formatted text and code | speichert Notizen in einer Baumstruktur mit formatiertem Text und Code
+W EyeWitness | eyewitness | takes screenshots of many websites and makes an overview | macht Screenshots vieler Websites und erstellt eine Übersicht
+W CutyCapt | cutycapt | saves one web page as an image or a PDF file | speichert eine Webseite als Bild- oder PDF-Datei
+W recordMyDesktop | recordmydesktop | records the screen as a video | nimmt den Bildschirm als Video auf
+W OWASP Juice Shop | juice-shop | is an online shop full of security mistakes for practice | ist ein Onlineshop voller Sicherheitsfehler zum Üben
+W DVWA | dvwa | is a simple PHP training application with security levels from low to impossible | ist eine einfache PHP-Übungsanwendung mit Sicherheitsstufen von „low“ bis „impossible“
+Q An application is "deliberately vulnerable." What does this mean? | It has security mistakes on purpose | It was attacked by mistake last week | It is protected better than others | It is too old to start on a computer | „deliberately“ = absichtlich.
+Q Why must a practice application never be reachable from the Internet? | Strangers could attack it and the host behind it | The application would become too fast for beginners | Students would finish all the exercises too early | The Internet provider charges for every exercise | Absichtliche Schwachstellen sind auch für Fremde ausnutzbar.
+Q Which information belongs in every line of a test log? | The time, the action, and the result | The weather, the lunch, and the mood | The price, the color, and the size | The age, the address, and the hobby | Zeit, Handlung und Ergebnis machen den Test nachvollziehbar.
+Q Which sentence belongs in a professional test log? | 10:15 Port scan of test server finished, 3 open ports. | Did some stuff this morning, it was really cool. | The server is stupid and somebody should fix it. | I think I scanned something, but I am not sure. | Ein Protokoll ist kurz, genau und sachlich.
+
+## Reporting Findings in English | Berichten & Verteidigen | LF6, LF12b
+E The report is the real product of a security test. Managers read the first page, and technicians read the details. A good finding has five parts: title, severity, description, impact, and recommendation. The language is neutral and polite. It does not blame people, and it says clearly what was seen and what is only an assumption.
+D Der Bericht ist das eigentliche Produkt eines Sicherheitstests. Das Management liest die erste Seite, die Technik liest die Details. Ein guter Befund hat fünf Teile: Titel, Schweregrad, Beschreibung, Auswirkung und Empfehlung. Die Sprache ist neutral und höflich. Sie gibt niemandem die Schuld und trennt klar, was beobachtet wurde und was nur eine Annahme ist.
+V summarize the results = die Ergebnisse zusammenfassen
+V describe the impact = die Auswirkung beschreiben
+V recommend a solution = eine Lösung empfehlen
+V set a deadline = eine Frist setzen
+V present the findings = die Befunde vorstellen
+V answer follow-up questions = Rückfragen beantworten
+S Present one finding in one minute: title, severity, impact, recommendation.
+S Explain a technical problem to a manager without any technical terms.
+S A developer is angry about the report. What is a calm and professional answer?
+Q What is an "executive summary"? | A short overview for the management | A list of all commands for technicians | A letter of thanks to the security team | A summary of an employee's working day | Die Zusammenfassung für die Geschäftsleitung steht am Anfang und kommt ohne Technikdetails aus.
+Q What does the "impact" of a finding describe? | What could happen because of the problem | How loud the computer is during the test | Who found the problem and on which day | How many pages the report has in total | „impact“ = Auswirkung, also die möglichen Folgen.
+Q Which sentence is a good recommendation? | We recommend installing the latest security update. | We recommend to installing the last security update. | We recommend you install maybe something newer. | We recommend that somebody is doing the update thing. | Nach „recommend“ steht die -ing-Form oder „that …“.
+Q Which order of severity is correct, from lowest to highest? | low, medium, high, critical | critical, high, medium, low | medium, low, critical, high | high, low, medium, critical | So lauten die üblichen Stufen in Berichten.
+Q Which sentence is neutral and professional? | The server uses an outdated software version. | The lazy administrator forgot the updates again. | The server is a disaster and nobody cares. | The IT team obviously knows nothing about updates. | Befunde beschreiben die Technik, nicht die Schuld von Personen.
+Q Which verb fits: "The attacker could ___ customer data"? | access | success | assess | excess | „access data“ = auf Daten zugreifen. „assess“ heißt bewerten.
+Q What does "mitigation" mean in a report? | A measure that reduces the risk | A person who reads the report | A mistake in the English text | A meeting before the security test | „mitigation“ = Maßnahme, die das Risiko verringert.
+Q What does "proof of concept" mean in a finding? | A harmless demonstration that the problem is real | A signed contract about the price of the test | A complete attack on all the systems of a company | An idea that nobody has ever tried before | Ein „proof of concept“ zeigt auf harmlose Weise, dass das Problem wirklich besteht.
+Q "The issue was resolved." What does this mean? | The problem has been fixed | The problem was found again | The problem is being discussed | The problem was ignored | „resolve an issue“ = ein Problem lösen.
+Q Which sentence shows that something is an assumption? | The server is probably running an old version. | The server is running version 2.4, as shown below. | The scan found three open ports on the server. | The test started at nine and ended at noon. | „probably“ kennzeichnet eine Vermutung.
+Q What does "affected systems" mean in a report? | The systems that have the problem | The systems that fixed the problem | The systems that the testers own | The systems that users like most | „affected“ = betroffen.
+Q Which sentence uses the passive voice, which is common in reports? | Two outdated servers were found during the test. | We have found two outdated servers yesterday. | The testers find two outdated servers every day. | Somebody finds outdated servers in this network. | Passiv: were + past participle („were found“).
+Q Which word is best: "The test was carried ___ on June 3"? | out | over | off | away | „carry out a test“ = einen Test durchführen.
+Q What is a "retest"? | A second test after the problems were fixed | A test that is done by a robot without people | A test that was canceled before it started | A test of the printer before the report | Der Nachtest prüft, ob die Korrekturen wirken.
+Q Why should a report be sent encrypted? | It describes weaknesses that others could use | It is too large to send as a normal file | It contains only very boring information | It must be read on the same day by everyone | Der Bericht ist selbst sensibel: Er zeigt, wo das Unternehmen angreifbar ist.
+Q Which sentence asks politely about a deadline? | Could you tell us when the update will be installed? | When finally will you install this update, please? | You install the update until tomorrow, understood? | Tell me now when the update is coming, okay? | „Could you tell us when …“ ist höflich. In der indirekten Frage steht normale Wortstellung.
+Q "Please install the patch by Friday." When must the work be finished? | On Friday at the latest | On Friday at the earliest | After the weekend only | Every Friday of the month | „by Friday“ = bis spätestens Freitag. „until Friday“ meint eine Dauer.
+Q A finding is rated "informational." What does this mean? | It is useful to know but not a direct risk | It must be fixed in the next ten minutes | It is the most dangerous level of all | It is a mistake in the test contract | „informational“ = Hinweis ohne direktes Risiko.
+Q Which sentence explains a risk to a manager most clearly? | Strangers could read our customer list. | The CVSS vector is AV:N, AC:L, PR:N, UI:N. | Port 445 speaks SMBv1 without any signing. | The TLS handshake offers a weak cipher. | Das Management braucht die Folge in einfachen Worten, keine Fachkürzel.
+Q What is a good first sentence when presenting a report? | Thank you for your time. Let me start with the main results. | You will not like this report, and it is your own fault. | I have no idea where to start, there are so many errors. | Please read all ninety pages before I say anything. | Höflicher Einstieg, dann direkt das Wichtigste.
+
+## From Finding to Fix | Berichten & Verteidigen | LF4, LF9, LF11b
+E A finding is only useful if somebody fixes the problem. For every typical result of a security tool there is a typical answer: update, switch off, restrict, encrypt, or monitor. This topic trains these pairs. It is the part of security work that IT technicians do most often, and that exam questions like to ask about.
+D Ein Befund nützt nur, wenn jemand das Problem behebt. Zu jedem typischen Ergebnis eines Sicherheitswerkzeugs gibt es eine typische Antwort: aktualisieren, abschalten, einschränken, verschlüsseln oder überwachen. Dieses Thema trainiert solche Paare. Diesen Teil der Sicherheitsarbeit erledigen IT-Fachleute am häufigsten, und er ist ein beliebtes Prüfungsthema.
+V switch off a service = einen Dienst abschalten
+V restrict the access = den Zugriff einschränken
+V encrypt the connection = die Verbindung verschlüsseln
+V monitor the log files = die Protokolldateien überwachen
+V segment the network = das Netzwerk segmentieren
+V restore the backup = die Datensicherung wiederherstellen
+S Choose one typical finding and explain the fix to a customer.
+S "We are too small to be attacked." What is a good answer to this statement?
+S Which three security measures should every small company have? Give reasons.
+Q A scan finds Telnet on a switch. What is the best recommendation? | Use SSH instead, because Telnet is not encrypted | Use Telnet only with a very short password | Move the switch to a different server room | Print the configuration and lock it away | Telnet überträgt alles im Klartext. SSH verschlüsselt.
+Q A scan finds an FTP server with customer files. What should replace FTP? | SFTP or another encrypted transfer | A bigger FTP server with more space | A public folder without any login | A fax machine in the next office | FTP überträgt Zugangsdaten und Dateien unverschlüsselt.
+Q A database port is reachable from the Internet. What should be done? | Allow access only from the application server | Publish the port number on the website | Use the default password for easy access | Restart the database server every night | Datenbanken gehören nicht direkt ins Internet, sondern hinter eine Firewall.
+Q A web server shows an old version number with known vulnerabilities. What comes first? | Install the security updates | Hide the version and do nothing else | Buy a second server of the same type | Change the color of the start page | Das Verstecken der Version behebt die Schwachstelle nicht. Nur das Update hilft.
+Q A router still has the password "admin." What is the right step? | Set a strong, unique password | Change the user name to "router" | Put a sticker over the status light | Tell all employees the password | Standardpasswörter sind öffentlich bekannt.
+Q Remote Desktop is open to the whole Internet. Which measure helps most? | Allow it only through a VPN with two factors | Allow it only for users with a fast connection | Allow it only on computers with a large screen | Allow it only after a phone call at night | RDP sollte nie offen im Internet stehen. VPN plus MFA ist die übliche Lösung.
+Q An unknown device appears in the network. Which technical measure controls access to network ports? | IEEE 802.1X | IEEE 1394 | HDMI 2.1 | ISO 9001 | Mit 802.1X müssen sich Geräte anmelden, bevor der Port freigeschaltet wird.
+Q Guests and office computers use the same network. What should be changed? | Put them into separate VLANs | Give both the same IP address | Ask the guests to work faster | Use longer network cables | Trennung durch VLANs verhindert, dass Gäste interne Systeme erreichen.
+Q Employees click on links in phishing e-mails. Which measure fits best? | Regular awareness training | A faster Internet connection | A new logo in all e-mails | A smaller mailbox for all | Gegen Phishing helfen Schulungen zusammen mit technischen Filtern und MFA.
+Q What is the job of an IDS? | It detects suspicious activity and sends an alert | It deletes all e-mails that are older than a year | It gives every employee a new identity card | It increases the speed of the Internet connection | IDS = intrusion detection system. Es erkennt und meldet, blockiert aber nicht selbst.
+Q What can an IPS do that an IDS cannot? | It can block suspicious traffic | It can print reports in color | It can repair broken cables | It can write new applications | IPS = intrusion prevention system. Es greift aktiv ein.
+Q What is the purpose of a SIEM system? | It collects and analyzes log data in one place | It simulates the electricity in a building | It sends invoices to all the customers | It stores the spare parts for old servers | SIEM = security information and event management.
+Q Ransomware has encrypted a server. What helps the company most? | A tested backup that is kept offline | A larger hard disk in the same server | A new keyboard for the administrator | A screenshot of the last working day | Nur eine getrennte, getestete Sicherung bringt die Daten sicher zurück.
+Q A test shows that a laptop disk can be read after the laptop is stolen. What was missing? | Full disk encryption | A screen protector | A second battery | A faster processor | Verschlüsselung, zum Beispiel BitLocker oder LUKS, schützt Daten bei Verlust.
+Q A web form accepts code in a comment field and runs it. Which protection is right? | Check the input and encode the output | Make the comment field a little smaller | Move the form to the bottom of the page | Ask users not to write any code there | Gegen Cross-Site-Scripting helfen Eingabeprüfung und Ausgabekodierung.
+Q Nobody noticed an attack for three weeks. Which measure was probably missing? | Monitoring of the log files | A longer lunch break | A higher office building | Printed user manuals | Ohne Überwachung bleiben Angriffe lange unentdeckt.
+Q A server runs ten services, but only two are needed. What is the best advice? | Switch off the eight unused services | Add ten more services as a distraction | Rename the eight services every week | Run all the services on the same port | Jeder unnötige Dienst vergrößert die Angriffsfläche.
+Q What does "patch management" include? | Planning, testing, and installing updates | Sewing patches on the work clothes | Managing the network patch cables only | Deleting all updates after the installation | Patchmanagement = geplantes Testen und Einspielen von Updates.
+Q What should happen after a fix has been installed? | Test again and document the result | Forget the finding as quickly as possible | Remove the fix after one or two days | Send the old report to all customers | Erst der Nachtest zeigt, ob die Korrektur wirkt.
+Q What does "defense in depth" mean? | Several layers of protection work together | The servers stand deep under the ground | One very strong password protects everything | The security team works only at night | Fällt eine Schutzschicht aus, greift die nächste.

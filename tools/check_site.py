@@ -152,6 +152,8 @@ if h.hexdigest() != d["src"] or set(names) != {f.stem for f in (ROOT/"gateway/di
 
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_rfc_fragen.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("RFC topics or questions out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_rfc_fragen.py")
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_kali_fragen.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Kali Linux topics or questions out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_kali_fragen.py")
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_fragen.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Lernziele questions out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_fragen.py")
 

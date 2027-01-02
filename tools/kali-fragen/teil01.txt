@@ -1,0 +1,173 @@
+## Kali Linux: The Basics | Grundlagen | LF3, LF11b
+E Kali Linux is a free Linux distribution for security testing. It is based on Debian and comes with hundreds of tools for testers, administrators, and forensic experts. The tools are not magic: each one does a small, clear job. Kali is a good place to learn IT English, because menus, help texts, and reports are all in English.
+D Kali Linux ist eine kostenlose Linux-Distribution für Sicherheitstests. Sie basiert auf Debian und bringt Hunderte Werkzeuge für Tester, Administratoren und Forensiker mit. Die Werkzeuge sind keine Zauberei: Jedes erledigt eine kleine, klare Aufgabe. Kali eignet sich gut, um IT-Englisch zu lernen, denn Menüs, Hilfetexte und Berichte sind auf Englisch.
+V set up a virtual machine = eine virtuelle Maschine einrichten
+V update the package list = die Paketliste aktualisieren
+V install a single tool = ein einzelnes Werkzeug installieren
+V take a snapshot = einen Snapshot erstellen
+V change the default password = das Standardpasswort ändern
+V work with administrator rights = mit Administratorrechten arbeiten
+S Explain to a new colleague what Kali Linux is and who works with it.
+S Why is a virtual machine a good place for a first look at Kali? Give two reasons.
+S Should beginners learn general Linux commands first, or start with Kali at once? Give an opinion and a reason.
+Q Which company develops and maintains Kali Linux? | OffSec | Canonical | Red Hat | SUSE | Kali Linux wird von OffSec (früher Offensive Security) entwickelt. Canonical steht hinter Ubuntu.
+Q What was the name of the distribution before Kali Linux? | BackTrack | Knoppix | Mandrake | Slackware | Der Vorgänger von Kali war BackTrack.
+Q How much does a copy of Kali Linux cost? | Nothing, it is free to download | One monthly fee for each user | One yearly fee for each company | Nothing for the first 30 days only | Kali Linux ist kostenlos.
+Q Kali is a "rolling" distribution. What does this mean? | Updates arrive continuously, not only in big versions | It runs only on small, mobile devices with wheels | Old files are deleted again after every restart | It changes the desktop background every single day | Bei einem Rolling Release kommen Aktualisierungen laufend, nicht nur mit großen Versionen.
+Q What is the default user name in the ready-made virtual machines of Kali? | kali | admin | guest | student | Benutzername und Passwort lauten in den fertigen Images „kali“. Das Passwort sollte man sofort ändern.
+Q What should people do with the default password after the first login? | Change it at once | Write it on the screen | Share it with the team | Keep it for all systems | Standardpasswörter sind öffentlich bekannt und müssen sofort geändert werden.
+Q Since version 2020.1, which kind of account does Kali use by default? | A standard user without root rights | A guest account without a password | A root account with all rights | A cloud account from a provider | Seit 2020.1 arbeitet man in Kali standardmäßig nicht mehr als root.
+Q Which word in front of a command gives it administrator rights for that one command? | sudo | echo | grep | cd | „sudo“ führt einen Befehl mit erhöhten Rechten aus.
+Q Which package manager installs software in Kali Linux? | apt | yum | winget | brew | Kali basiert auf Debian und nutzt deshalb apt.
+Q What does the command "sudo apt update" do? | It refreshes the list of available packages | It deletes all packages nobody uses | It installs a new version of the kernel | It restarts the computer immediately | „apt update“ aktualisiert nur die Paketliste. Installiert wird erst mit „apt upgrade“ oder „apt full-upgrade“.
+Q What is a "metapackage" in Kali? | A package that installs a whole group of tools | A package that contains only error messages | A package that removes old user accounts | A package that is too large to download | Ein Metapaket enthält selbst kein Programm, sondern zieht eine ganze Gruppe von Werkzeugen nach.
+Q What is Kali NetHunter? | A Kali edition for mobile devices | A game about fishing nets | A search engine for websites | A cable tester for offices | Kali NetHunter ist die Ausgabe für Mobilgeräte, vor allem Android.
+Q What is the focus of Kali Purple? | Defensive security work | Photo and video editing | Accounting for companies | Music for live concerts | Kali Purple richtet sich an Verteidiger. Rot (Angriff) und Blau (Verteidigung) ergeben Lila.
+Q What does a "live boot" from a USB stick mean? | The system starts without being installed | The system is shown live on the Internet | The installation needs a live helper | The USB stick is deleted at each start | Beim Live-Boot startet das System vom USB-Stick, ohne installiert zu werden.
+Q Why is a snapshot of a virtual machine useful before an experiment? | The old state can be restored quickly | The machine runs twice as fast later | The experiment becomes legal everywhere | The screen has a higher resolution | Mit einem Snapshot kehrt man nach einem Fehler schnell zum alten Zustand zurück.
+Q Where should people download Kali Linux? | From the official website kali.org | From any forum with a fast link | From a colleague's old USB stick | From an advertisement in an e-mail | Nur die offizielle Quelle ist vertrauenswürdig. Manipulierte Images sind ein echtes Risiko.
+Q Why do people compare the checksum after the download? | To see if the file is complete and unchanged | To see if the file is free of charge | To find out how old the computer is | To make the download smaller and faster | Die Prüfsumme zeigt, ob die Datei vollständig und unverändert ist.
+Q What does the sentence "The tool comes preinstalled" mean? | It is already there after the installation | It must be paid for before the installation | It can be installed only by the developer | It was removed before the installation | „preinstalled“ = vorinstalliert, also von Anfang an dabei.
+Q A beginner says, "I have Kali, so I am a hacker." What is the best answer? | Tools do not replace knowledge and permission | Tools replace all knowledge about networks | A new laptop is the only thing still missing | Everyone with Linux is a security expert | Werkzeuge ersetzen weder Fachwissen noch eine Erlaubnis.
+Q Which sentence describes Kali correctly? | It is a collection of tools on a Linux system | It is an antivirus program for Windows only | It is a company that sells firewalls | It is a programming language for hackers | Kali ist ein Linux-System mit einer großen Werkzeugsammlung.
+
+## Permission, Scope, and the Law | Grundlagen | LF4, LF11b
+E A security test starts with a document, not with a tool. The owner of the system must give written permission. The scope says which systems may be tested, when, and how. Without permission, the same action can be a criminal offense. Practice belongs in a lab at home or at school, with systems that were made for it.
+D Ein Sicherheitstest beginnt mit einem Dokument, nicht mit einem Werkzeug. Der Eigentümer des Systems muss schriftlich zustimmen. Der „Scope“ legt fest, welche Systeme wann und wie getestet werden dürfen. Ohne Erlaubnis kann dieselbe Handlung eine Straftat sein. Geübt wird in einer Laborumgebung zu Hause oder in der Schule, mit Systemen, die dafür gemacht sind.
+V give written permission = eine schriftliche Genehmigung erteilen
+V define the test scope = den Testumfang festlegen
+V sign a contract = einen Vertrag unterschreiben
+V break the law = gegen das Gesetz verstoßen
+V report a security problem = ein Sicherheitsproblem melden
+V treat data confidentially = Daten vertraulich behandeln
+S Explain why written permission is more important than good tools.
+S A friend wants to test the school Wi-Fi "just for fun." What is good advice?
+S Describe what a company and a tester should agree on before a security test.
+Q What does the "scope" of a security test describe? | Which systems may be tested, when, and how | How many screens the testers have in the office | Which snacks are ordered for the meeting | How fast the Internet connection must be | Der Scope legt Umfang und Grenzen des Tests fest.
+Q A tester finds a server that is "out of scope." What does this mean? | The server must not be tested | The server must be tested first | The server is switched off | The server is very expensive | „out of scope“ = nicht Teil des Auftrags, also tabu.
+Q What does § 202c of the German Criminal Code (StGB) deal with? | Preparing to spy on or intercept data | Selling used computers without an invoice | Sending too many private e-mails at work | Forgetting a password more than three times | § 202c StGB stellt das Vorbereiten des Ausspähens und Abfangens von Daten unter Strafe.
+Q Which action can be a criminal offense even if nothing is damaged? | Accessing protected data without permission | Reading the manual of a security tool | Updating a private computer at night | Testing a virtual machine in a home lab | Schon der unbefugte Zugang zu geschützten Daten kann strafbar sein. Ein Schaden ist nicht nötig.
+Q Which form of permission is best for a security test? | A signed document from the owner | A friendly smile from a colleague | A short call without any notes | A message from an unknown number | Nur ein schriftlicher, unterschriebener Auftrag gibt beiden Seiten Sicherheit.
+Q What are the "rules of engagement"? | The agreed rules for carrying out the test | The rules for a wedding in the company | The technical rules of the HTTP protocol | The rules for parking in front of the office | „rules of engagement“ = vereinbarte Regeln für die Durchführung des Tests.
+Q What is an NDA? | An agreement to keep information secret | A network device for guests | A new data archive in the cloud | A number for defective adapters | NDA = non-disclosure agreement, eine Verschwiegenheitsvereinbarung.
+Q What does a "white hat" do? | Tests systems with permission to make them safer | Sells stolen data in hidden online shops | Paints server rooms in very light colors | Attacks companies and then asks for money | „White Hats“ arbeiten mit Erlaubnis und wollen Systeme sicherer machen.
+Q What is "responsible disclosure"? | Telling the vendor first and allowing time for a fix | Posting the problem online before the vendor knows | Keeping the problem secret from everybody forever | Selling the information to the highest bidder | Man informiert zuerst den Hersteller und gibt ihm Zeit für eine Korrektur.
+Q What is a "bug bounty" program? | A company pays for reported vulnerabilities | A company sells software with known bugs | A company collects insects in the garden | A company fines users who make mistakes | Bei einem Bug-Bounty-Programm belohnen Firmen gemeldete Schwachstellen nach festen Regeln.
+Q Where may a student practice with security tools without asking anyone else? | In a private lab with the student's own systems | In the network of the nearest library | On the website of a well-known online shop | On the router of a friendly neighbor | Im eigenen Labor mit eigenen Systemen ist Üben erlaubt.
+Q Why should a practice lab be isolated from other networks? | So that tests cannot reach other systems | So that the electricity bill is lower | So that the computers look more modern | So that the lab needs no operating system | Ein isoliertes Netz verhindert, dass Tests versehentlich fremde Systeme treffen.
+Q A tester sees private customer data by accident. What is the right behavior? | Stop, note it, and inform the contact person | Copy everything and take it home | Show it to friends as a warning | Ignore it and say nothing in the report | Personenbezogene Daten nicht weiter ansehen oder kopieren, sondern den Ansprechpartner informieren.
+Q What is an "emergency contact" in a test contract? | The person to call if a system fails | The doctor of the youngest tester | The first user who forgets a password | The seller of the security software | Fällt ein System aus, muss sofort jemand erreichbar sein.
+Q Why are many tests planned for the night or the weekend? | Fewer users are affected if something fails | The tools work only when it is dark | The law does not apply at the weekend | Testers are not paid for night work | Außerhalb der Geschäftszeiten stören Ausfälle weniger Nutzer.
+Q Which sentence asks for permission politely? | Could we have written approval before we start? | We have started, so please sign something now. | Nobody needs approval for such a small test. | Give us all the passwords until this evening. | „Could we have …?“ ist eine höfliche Bitte.
+Q What does "You are not authorized to access this system" mean? | Access is not allowed for this person | The system is not ready for new users | Access is free for everybody today | The system does not know the author | „not authorized“ = nicht berechtigt.
+Q What is the difference between "must not" and "don't have to" in a test contract? | "Must not" forbids; "don't have to" means it is optional | "Must not" is optional; "don't have to" forbids | Both forbid the action in exactly the same way | Both mean that the action is absolutely necessary | „must not“ = nicht dürfen, „don't have to“ = nicht müssen.
+Q What does a "black box" test mean? | The tester gets almost no information first | The tester gets all plans and passwords first | The tester works in a room without windows | The tester checks only black computers | Beim Black-Box-Test kennt der Tester das System vorher kaum. Bei White Box bekommt er alle Informationen.
+Q Who decides whether a system may be tested? | The owner of the system | The developer of the tool | The fastest tester | The visitor of a website | Nur der Eigentümer oder eine berechtigte Person kann zustimmen.
+
+## Reading Tool Help in English | Grundlagen | LF3, LF9
+E Every tool has a help text. It usually shows a short description, the usage line, and a list of options. The language is short and follows fixed patterns. Square brackets mean "optional," and angle brackets mean "put your own value here." People who can read a help text can learn almost any tool without a video.
+D Jedes Werkzeug hat einen Hilfetext. Er zeigt meist eine kurze Beschreibung, die Aufrufzeile („usage“) und eine Liste der Optionen. Die Sprache ist knapp und folgt festen Mustern. Eckige Klammern bedeuten „optional“, spitze Klammern „hier den eigenen Wert einsetzen“. Wer einen Hilfetext lesen kann, kann fast jedes Werkzeug ohne Video lernen.
+V open the manual page = die Handbuchseite öffnen
+V read the help text = den Hilfetext lesen
+V specify an output file = eine Ausgabedatei angeben
+V use the default value = den Standardwert verwenden
+V enable verbose mode = den ausführlichen Modus aktivieren
+V press a key to continue = zum Fortfahren eine Taste drücken
+S Describe what a typical help text shows, from top to bottom.
+S Is it better to read the manual or to watch a video? Give one advantage of each.
+S Explain the words "optional," "required," and "default" with one example each.
+Q Which command opens the manual page of a tool in Linux? | man | open | book | read | „man“ steht für manual, also Handbuch.
+Q Which option shows a short help text in many tools? | --help | --stop | --hello | --hide | „--help“ oder „-h“ zeigt bei vielen Werkzeugen eine Kurzhilfe.
+Q In a help text, what do square brackets [ ] usually mean? | This part is optional | This part is forbidden | This part is out of date | This part is a comment | Eckige Klammern kennzeichnen optionale Teile.
+Q In a help text, what do angle brackets < > usually mean? | Put a real value here | Delete this part first | Type the brackets, too | Repeat the word twice | Spitze Klammern sind Platzhalter. Man ersetzt sie durch einen eigenen Wert und tippt sie nicht mit.
+Q What does the vertical line in "[-a|-b]" mean? | Use one or the other | Use both in any order | Use neither of them | Use the longer one | Der senkrechte Strich bedeutet „oder“.
+Q What do three dots after a word mean in a usage line? | The item can be repeated | The text is not finished | The program is waiting | The item is a secret | „...“ bedeutet: Der Teil darf mehrfach vorkommen.
+Q The help text says "-o <file>  write output to file." What happens with this option? | The results are saved in a file | The file is printed on paper | The file is opened and deleted | The results are sent by e-mail | „write output to file“ = Ausgabe in eine Datei schreiben.
+Q What does "verbose" mean in a help text? | The tool shows more details | The tool works without words | The tool runs in the background | The tool deletes its history | „verbose“ = ausführlich. Das Werkzeug gibt mehr Meldungen aus.
+Q What does "quiet mode" do? | The tool shows fewer messages | The fan of the computer stops | The tool turns off the sound card | The network is switched off | Im „quiet mode“ erscheinen weniger oder keine Meldungen.
+Q "Default: 1000." What does this tell the reader? | The tool uses 1000 if no value is given | The tool fails after 1000 attempts | The value 1000 is a mistake in the text | The tool costs 1000 euros per year | „default“ = Standardwert, der ohne eigene Angabe gilt.
+Q What does "required" mean next to an option? | The option must be used | The option is new | The option is broken | The option can be left out | „required“ = erforderlich. Gegenteil: optional.
+Q What does "deprecated" mean next to an option? | It still exists but should not be used anymore | It was added in the newest version of the tool | It works only for users with root rights | It is the fastest option for large networks | „deprecated“ = veraltet und zum Entfernen vorgesehen.
+Q The tool prints "No such file or directory." What is the most likely reason? | The path or file name is wrong | The hard disk is completely full | The password is much too short | The network cable is not connected | Meist ist der Pfad oder Dateiname falsch geschrieben.
+Q The tool prints "Permission denied." What is the problem? | The user does not have enough rights | The command was already executed | The tool is running much too slowly | The file is larger than expected | „Permission denied“ = Zugriff verweigert, weil Rechte fehlen.
+Q The tool prints "command not found." What should a technician check first? | The spelling and if the tool is installed | The brightness and size of the screen | The temperature in the server room | The name of the computer's owner | Entweder ist der Befehl falsch geschrieben oder das Werkzeug ist nicht installiert.
+Q What does "Press any key to continue" ask the user to do? | Press one key, no matter which | Find a key called "Any" | Press all keys together | Look for the office key | „any key“ = irgendeine Taste.
+Q "Proceed? [Y/n]" Which answer is used if the user only presses Enter? | Yes, because the capital letter is the default | No, because the small letter is the default | Both answers, one after the other | No answer, because Enter is not allowed | Der Großbuchstabe zeigt den Standardwert.
+Q What is an "argument" in the sentence "The command takes one argument"? | A value that is given to the command | A loud discussion between two users | A reason for or against the command | An error that appears after the start | In der IT ist „argument“ ein übergebener Wert, kein Streit.
+Q What does "case-sensitive" mean? | Capital and small letters are different | The laptop needs a soft protective case | The tool works only in special cases | The case of the computer must be closed | „case-sensitive“ = Groß- und Kleinschreibung wird unterschieden.
+Q Which sentence describes a command correctly in English? | This command lists all files in the folder. | This command list all files in the folder. | This command is listing all file in folder. | This command do list all files in folder. | In der 3. Person Singular Present Simple steht ein -s: „lists“.
+
+## Network Discovery | Netzwerk | LF3, LF9, LF11b
+E Administrators must know which devices are in their network. Discovery tools send small requests and wait for answers. The result is a list of hosts, open ports, and services. An open port is like an open door: sometimes it is needed, sometimes somebody forgot to close it. Regular checks of the company's own network help to find unknown devices.
+D Administratoren müssen wissen, welche Geräte in ihrem Netz sind. Werkzeuge zur Netzwerkerkennung schicken kleine Anfragen und warten auf Antworten. Das Ergebnis ist eine Liste von Hosts, offenen Ports und Diensten. Ein offener Port ist wie eine offene Tür: Manchmal wird sie gebraucht, manchmal hat jemand vergessen, sie zu schließen. Regelmäßige Prüfungen des eigenen Netzes helfen, unbekannte Geräte zu finden.
+V scan the company network = das Firmennetz scannen
+V find an unknown device = ein unbekanntes Gerät finden
+V close an unused port = einen ungenutzten Port schließen
+V identify a running service = einen laufenden Dienst erkennen
+V send an echo request = eine Echo-Anfrage senden
+V keep an inventory list = eine Bestandsliste führen
+S Explain what an open port is. Use the picture of a house with doors.
+S Why should a company scan its own network regularly? Give two reasons.
+S A scan shows a device that nobody knows. Describe the next three steps.
+W Nmap | nmap | finds hosts, open ports, and services in a network | findet Hosts, offene Ports und Dienste in einem Netzwerk
+W Zenmap | nmap | shows Nmap scans in a graphical window | zeigt Nmap-Scans in einer grafischen Oberfläche
+W Masscan | masscan | checks ports in very large address ranges at high speed | prüft Ports in sehr großen Adressbereichen mit hoher Geschwindigkeit
+W Netdiscover | netdiscover | watches or sends ARP messages to list live local addresses | beobachtet oder sendet ARP-Nachrichten und listet aktive lokale Adressen auf
+W fping | fping | sends ping requests to many hosts at the same time | sendet Ping-Anfragen an viele Hosts gleichzeitig
+W hping3 | hping3 | builds custom TCP/IP packets, for example to test firewall rules | erzeugt selbst gestaltete TCP/IP-Pakete, zum Beispiel zum Testen von Firewall-Regeln
+W NBTscan | nbtscan | searches a network for NetBIOS name information | durchsucht ein Netzwerk nach NetBIOS-Namensinformationen
+W arpwatch | arpwatch | records pairs of IP and MAC addresses and reports changes | protokolliert Paare aus IP- und MAC-Adressen und meldet Änderungen
+Q A scan report says "22/tcp open ssh." What does this mean? | An SSH service is reachable on TCP port 22 | The SSH password has exactly 22 characters | 22 users are connected through SSH now | The SSH service was closed 22 hours ago | Port 22/TCP ist offen, dort antwortet ein SSH-Dienst.
+Q A scan report says "filtered." What is the most likely reason? | A firewall blocks the requests | The port is open for everybody | The network cable is too long | The host has no IP address | „filtered“ heißt: Es ist nicht feststellbar, ob der Port offen ist, meist wegen einer Firewall.
+Q What does the sentence "Host is up" tell the administrator? | The device answers in the network | The device stands on a high shelf | The device was updated last night | The device is too busy to answer | „up“ = erreichbar, in Betrieb. Gegenteil: „down“.
+Q Why can a very fast scan be a problem? | It can overload devices or the network | It can change the color of the cables | It can delete the scanner's own results | It can make the report too easy to read | Zu viele Anfragen auf einmal können Geräte oder Leitungen überlasten.
+
+## Traffic Analysis | Netzwerk | LF9, LF11b
+E Data travels through a network in small packets. Analysis tools make these packets visible. Technicians use them to answer practical questions: Why is the connection slow? Does the server answer at all? Is the login encrypted? Recording traffic can also show private data, so it is allowed only in one's own network or with permission.
+D Daten wandern in kleinen Paketen durch ein Netzwerk. Analysewerkzeuge machen diese Pakete sichtbar. Techniker beantworten damit praktische Fragen: Warum ist die Verbindung langsam? Antwortet der Server überhaupt? Ist die Anmeldung verschlüsselt? Ein Mitschnitt kann auch private Daten enthalten, deshalb ist er nur im eigenen Netz oder mit Erlaubnis zulässig.
+V capture network traffic = Netzwerkverkehr mitschneiden
+V apply a display filter = einen Anzeigefilter anwenden
+V analyze a packet header = einen Paketkopf analysieren
+V find the cause of a delay = die Ursache einer Verzögerung finden
+V detect unencrypted traffic = unverschlüsselten Datenverkehr erkennen
+V export the captured data = die mitgeschnittenen Daten exportieren
+S Explain the difference between a graphical tool and a command-line tool. When is each one better?
+S A website loads slowly. Describe how packet analysis can help to find the reason.
+S Why is encryption important on public Wi-Fi? Use the words "packet" and "readable."
+W Wireshark | wireshark | shows and filters captured packets in a graphical window | zeigt und filtert mitgeschnittene Pakete in einer grafischen Oberfläche
+W tcpdump | tcpdump | captures packets directly on the command line | schneidet Pakete direkt auf der Kommandozeile mit
+W tcpflow | tcpflow | saves the content of each TCP connection in its own file | speichert den Inhalt jeder TCP-Verbindung in einer eigenen Datei
+W Tcpreplay | tcpreplay | sends recorded traffic again to test network devices | sendet aufgezeichneten Datenverkehr erneut, um Netzwerkgeräte zu testen
+W p0f | p0f | guesses the operating system of a host by passive listening | schätzt das Betriebssystem eines Hosts durch passives Mithören
+W darkstat | darkstat | measures network usage and shows statistics in a web browser | misst die Netzwerknutzung und zeigt Statistiken im Webbrowser
+W Scapy | scapy | lets Python users create, send, and read packets | lässt Python-Nutzer Pakete erstellen, senden und auswerten
+W bettercap | bettercap | combines many modules for testing Wi-Fi, Bluetooth, and Ethernet networks | vereint viele Module zum Testen von WLAN-, Bluetooth- und Ethernet-Netzen
+Q What is a "pcap" file? | A file with captured network packets | A file with photos of a network cabinet | A program that blocks all packets | A price list for network cables | pcap = packet capture, ein Mitschnitt von Netzwerkpaketen.
+Q What is the job of a filter in packet analysis? | It shows only the packets that are needed | It cleans dust from the network card | It makes every packet smaller and faster | It encrypts all packets in the network | Ein Filter blendet alles aus, was gerade nicht gebraucht wird.
+Q In a capture, a password is readable. What was probably missing? | Encryption | Electricity | A monitor | A backup | Ohne Verschlüsselung sind Inhalte im Klartext lesbar.
+Q What does "promiscuous mode" of a network card mean? | The card accepts all packets it can see | The card accepts only its own packets | The card sends no packets to anyone | The card changes its speed all the time | Im „promiscuous mode“ nimmt die Karte auch Pakete an, die nicht an sie gerichtet sind.
+
+## DNS and Public Information | Netzwerk | LF9, LF11b
+E A lot of technical information about a company is public: domain names, mail servers, and the software behind a website. Collecting it is called OSINT, open-source intelligence. Security teams look at their own company from the outside and ask: What can a stranger see? Then they remove old entries and documents that should not be online.
+D Viele technische Informationen über ein Unternehmen sind öffentlich: Domainnamen, Mailserver und die Software hinter einer Website. Das Sammeln nennt man OSINT, „open-source intelligence“. Sicherheitsteams betrachten die eigene Firma von außen und fragen: Was kann ein Fremder sehen? Danach entfernen sie alte Einträge und Dokumente, die nicht online sein sollten.
+V look up a domain name = einen Domainnamen nachschlagen
+V collect public information = öffentliche Informationen sammeln
+V remove an outdated entry = einen veralteten Eintrag entfernen
+V check the mail server record = den Mailserver-Eintrag prüfen
+V reduce the attack surface = die Angriffsfläche verkleinern
+V delete hidden metadata = versteckte Metadaten löschen
+S Explain the term "attack surface" with an example from a small company.
+S Which technical information about a company should be public, and which should not?
+S Old subdomains are often forgotten. Why can this be a risk?
+W DNSRecon | dnsrecon | checks the DNS records of a domain and can test for zone transfers | prüft die DNS-Einträge einer Domain und kann auf Zonentransfers testen
+W theHarvester | theharvester | collects e-mail addresses and subdomains from public sources | sammelt E-Mail-Adressen und Subdomains aus öffentlichen Quellen
+W Amass | amass | maps the external network and subdomains of an organization | kartiert das externe Netz und die Subdomains einer Organisation
+W Recon-ng | recon-ng | offers a modular console for research on the web | bietet eine modulare Konsole für Recherchen im Web
+W Maltego | maltego | draws connections between pieces of information as a graph | zeichnet Verbindungen zwischen Informationen als Graph
+W SpiderFoot | spiderfoot | automates research with a very large number of data sources | automatisiert Recherchen mit sehr vielen Datenquellen
+W WhatWeb | whatweb | recognizes the technologies behind a website | erkennt die Technologien hinter einer Website
+W metagoofil | metagoofil | finds public office documents of a domain through a search engine | findet öffentliche Office-Dokumente einer Domain über eine Suchmaschine
+Q What does the abbreviation OSINT stand for? | Open-source intelligence | Operating system integration | Official server Internet | Online security interview | OSINT = Informationsgewinnung aus öffentlich zugänglichen Quellen.
+Q Which DNS record shows the mail server of a domain? | MX record | A record | TXT record | NS record | MX = mail exchange. Der A-Record nennt die IPv4-Adresse.
+Q Why are zone transfers allowed only between certain DNS servers? | They reveal all entries of a zone at once | They delete all entries of a zone at once | They make the website load more slowly | They cost money for every single entry | Ein offener Zonentransfer verrät die komplette Liste der Einträge.
+Q What can metadata in an office document show? | The author's name and the software used | The salary and the age of the author | The temperature in the author's office | The next document the author will write | Metadaten verraten oft Autor, Software und Datum.
