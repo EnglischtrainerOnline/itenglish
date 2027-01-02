@@ -2,7 +2,7 @@
 (function(){
   var app=document.getElementById("tbApp"); if(!app) return;
   var IDX=null, CACHE={}, R=null, DOC=null, LASTSET=null, applied="";
-  var S={goal:"online", fb:"learn", n:20, lfs:{}, off:{}, seed:0, key:true, expl:true, mode:"lf", txt:null};
+  var S={goal:"online", fb:"learn", n:20, lfs:{}, off:{}, seed:0, key:true, expl:true, mode:"lf", txt:null, mix:""};
   var srcHost=null;
   function hasText(){ return !!(S.txt&&S.txt.text&&window.TextGen); }
   var MCC={k:"",v:[]};
@@ -32,7 +32,10 @@
   }
   var SEC={core:"Kern",extra:"Extra",history:"Geschichte"};
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
-  function escq(x){return (window.GWCQ||String)(esc(x)).replace(/\n/g,'<br>').replace(/ {2,}/g,function(m){return '&nbsp;'.repeat(m.length)})}
+  function escq(x){return bt((window.GWCQ||String)(esc(x))).replace(/\n/g,'<br>').replace(/ {2,}/g,function(m){return '&nbsp;'.repeat(m.length)})}
+  /* `Code` in den Fragen (Originaltexte, Kali, Tutorials): am Bildschirm und im Dokument als Code, in Word und PDF ohne die Zeichen */
+  function bt(h){ return String(h).replace(/`([^`]+)`/g,'<code>$1</code>'); }
+  function nob(x){ return String(x).replace(/`([^`]+)`/g,'$1'); }
   function rng(seed){ var a=seed>>>0; return function(){ a=(a+0x6D2B79F5)>>>0; var t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
   function shuf(a,r){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function tkey(lf,t){ return lf+"|"+t.s+"|"+t.n; }
@@ -60,7 +63,8 @@
     var at=activeTopics(), nq=at.reduce(function(s,x){return s+x.t.c;},0), nl=selLFs().length, h="";
     var tm=S.mode==="text"&&hasText();
     var sr=savedRun();
-    if(sr) h+='<div class="tb-ready"><b>Du hast einen Online-Test angefangen:</b> Frage '+(Math.min(sr.i|0,(sr.tot|0)-1)+1)+' von '+(sr.tot|0)+' ('+esc(sr.lfs.slice(0,6).join(", "))+(sr.lfs.length>6?' …':'')+').<div class="vt-row" style="margin-top:8px"><button type="button" class="gw" data-act="resume">Weitermachen →</button><button type="button" class="btn" data-act="droprun">Verwerfen</button></div></div>';
+    if(sr) h+='<div class="tb-ready"><b>Du hast einen Online-Test angefangen:</b> Frage '+(Math.min(sr.i|0,(sr.tot|0)-1)+1)+' von '+(sr.tot|0)+' ('+(sr.mix?'Zufallstest':esc(sr.lfs.slice(0,6).join(", "))+(sr.lfs.length>6?' …':''))+').<div class="vt-row" style="margin-top:8px"><button type="button" class="gw" data-act="resume">Weitermachen →</button><button type="button" class="btn" data-act="droprun">Verwerfen</button></div></div>';
+    h+=zufallHtml();
     h+='<div class="ws-gen">';
     h+='<button type="button" class="btn ws-reset" data-act="reset" title="Seite neu laden und alles zurücksetzen (dein Spielstand bleibt erhalten)"><span aria-hidden="true">↻</span> Neu starten</button>';
     if(hasText()) h+='<h2 class="sec ws-h">Woher sollen die Fragen kommen?</h2><div class="vt-row">'+[["lf","Lernfeld-Fragen"],["text","Mein Text (automatisch)"]].map(function(x){return '<button type="button" class="vt-seg" data-mode="'+x[0]+'" aria-pressed="'+(S.mode===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
@@ -120,8 +124,9 @@
   /* ---------- set building ---------- */
   /* full = alle Fragen der Auswahl in der Reihenfolge dieser Zufallszahl (Online-Test: daraus kommen die ersten S.n noch nicht gelösten, siehe go) */
   function DN(){ return window.GWDone; }
-  function qd(q){ return DN().id(q.q,q.o[q.a]); }
+  function qd(q){ return q.k?DN().id(q.k,""):DN().id(q.q,q.o[q.a]); }
   function buildSet(full){
+    if(S.mix) return buildMix(full);
     if(S.mode==="text"&&hasText()) return Promise.resolve(txtSet());
     var at=activeTopics(), ids={};
     at.forEach(function(x){ ids[x.lf]=1; });
@@ -138,6 +143,74 @@
         return {q:p.q.q,o:order.map(function(k){return p.q.o[k];}),a:order.indexOf(p.q.a),e:p.q.e,topic:p.lf+" · "+tname(p.t)};
       });
     });
+  }
+  /* ---------- Zufallstest (2.1.2027, Kips Wunsch): Themen und Fragen gewürfelt, aus den Lernfeldern und allen anderen Bereichen des Gateways ----------
+     S.mix = Buchstaben der erlaubten Bereiche (ZA) oder "" = gewöhnlicher Test. Themen und Fragen hängen nur von S.mix, S.n und S.seed ab: gleicher Link = gleicher Test.
+     Etwa jedes zweite Thema ist ein Lernfeld-Thema (Gruppe 1). Die anderen Bereiche liefert quizneu.js (topics, stock). */
+  var ZA=[["L","Lernfelder LF1–LF12b",/^LF\d+[ab]?$/],["F","Fit-Kurse (Grundlagen)",/^LF-F/],["I","IT-Systemmanagement",/^ITSM/],["B","Büromanagement",/^BM-/],["Z","Zusatzqualifikationen",/^ZQ-/],
+    ["g","Grammatik"],["f","Häufige Fehler"],["l","Wortlisten"],["r","Recherche"],["h","Computergeschichte"],["w","Tutorials"],["v","Videospiele"],["x","RFC-Index"],["o","Originaltexte"],["y","Kali Linux"]];
+  var ZOFF={}, ROLL=false, QN=null;
+  function zaOn(){ return ZA.filter(function(a){ return !ZOFF[a[0]]; }).map(function(a){ return a[0]; }).join(""); }
+  function zaName(k){ for(var i=0;i<ZA.length;i++) if(ZA[i][0]===k) return ZA[i][1]; return k; }
+  function isLF(q){ return !!lfById(String(q&&q.topic||"").split(" · ")[0]); }
+  function quizNeu(){
+    if(window.GWQuizNeu) return Promise.resolve(window.GWQuizNeu);
+    return QN||(QN=new Promise(function(ok,no){ var e=document.createElement("script"); e.src="../quizneu.js"; e.onload=function(){ ok(window.GWQuizNeu); }; e.onerror=function(){ QN=null; e.remove(); no(new Error("quizneu")); }; document.body.appendChild(e); }));
+  }
+  function plain(h){ var d=document.createElement("div"); d.innerHTML=h; return d.textContent; }
+  function buildMix(full){
+    var n=S.n, K=n<=10?5:n<=20?8:n<=30?10:12, r=rng(S.seed), T={}, used={}, bag={}, sets=[], sum=0;
+    var G=S.mix.split("").filter(function(k){ return zaName(k)!==k; }), A=G.filter(function(k){ return k<"a"; }), B=G.filter(function(k){ return k>="a"; });
+    app.innerHTML='<p class="hint" role="status">🎲 Der Zufallstest wird gewürfelt …</p>';
+    function draw(key,list){ if(!bag[key]||!bag[key].length) bag[key]=shuf(list,r); return bag[key].pop(); }   /* ohne Zurücklegen: erst alle einmal, dann von vorn */
+    function area(i){
+      if(!A.length||(B.length&&i%2)) return draw("B",B);
+      var o=A.filter(function(k){ return k!=="L"; });
+      return A.indexOf("L")>=0&&(!o.length||r()<.7)?"L":draw("A",o);
+    }
+    function lfsOf(k){ var re=ZA.filter(function(a){ return a[0]===k; })[0][2]; return IDX.lfs.filter(function(l){ return re.test(l.id)&&l.topics.length; }); }
+    function pick(k){
+      var t, key;
+      for(var i=0;i<40;i++){
+        if(k<"a"){ var l=draw("lf"+k,lfsOf(k)); t={lf:l.id,t:l.topics[Math.floor(r()*l.topics.length)]}; key=tkey(l.id,t.t); }
+        else { t=T[k][Math.floor(r()*T[k].length)]; key=t.s; }
+        if(!used[key]){ used[key]=1; return t; }
+      }
+      return null;
+    }
+    function load(t){
+      if(t.lf) return loadLF(t.lf).then(function(d){ var x=d.topics.filter(function(y){ return y.s===t.t.s&&y.n===t.t.n; })[0]; return {name:t.lf+" · "+tname(t.t),L:(x?x.q:[]).filter(function(q){ return !q.x; })}; });
+      return window.GWQuizNeu.stock(t.s).then(function(a){ return {name:zaName(t.b)+" · "+t.t,L:a.L.map(function(q){ return q.h?{k:q.k,q:plain(q.q),o:q.o.map(plain),a:0,e:plain(q.e||"")}:{k:q.k,q:q.q,o:q.o,a:0,e:q.e||""}; }).filter(function(q){ return q.o.length===4; })}; });
+    }
+    function round(no){
+      var ks=[], i; for(i=0;i<K;i++) ks.push(area(no*K+i));
+      var need=ks.filter(function(k,j){ return k>="a"&&!T[k]&&ks.indexOf(k)===j; });
+      return Promise.all(need.map(function(k){ return window.GWQuizNeu.topics(["*"],k).then(function(l){ T[k]=l; }); })).then(function(){
+        return Promise.all(ks.map(pick).filter(Boolean).map(load));
+      }).then(function(l){ l.forEach(function(x){ if(x.L.length){ x.L=shuf(x.L,r); sets.push(x); sum+=x.L.length; } }); return sum<n*2&&no<5?round(no+1):null; });
+    }
+    return (B.length?quizNeu():Promise.resolve()).then(function(){ return round(0); }).then(function(){
+      var dupQ=window.GWDup(), out=[], more=true;   /* reihum eine Frage je Thema, damit schon die ersten S.n Fragen alle Themen enthalten */
+      while(more){ more=false; shuf(sets,r).forEach(function(x){ var q; while((q=x.L.pop())){ if(!dupQ.seen(q.q,q.o[q.a])){ out.push({q:q,t:x.name}); more=true; break; } } }); }
+      if(!full) out=out.slice(0,n);
+      return out.map(function(p,i){ var ro=rng(S.seed*31+i*7919+1), order=p.q.f?[0,1,2,3]:shuf([0,1,2,3],ro), x={q:p.q.q,o:order.map(function(k){ return p.q.o[k]; }),a:order.indexOf(p.q.a),e:p.q.e,topic:p.t}; if(p.q.k) x.k=p.q.k; return x; });
+    });
+  }
+  function zufall(){ S.mix=zaOn(); if(!S.mix) return; S.mode="lf"; S.n=Math.min(50,S.n); saveSet(); R=null; DOC=null; ROLL=true; newSeed(); go(); }
+  /* Kopfzeile im Dokument: beim Zufallstest die Themen selbst, sonst nur die Lernfelder */
+  function themen(set){
+    var o=[], all=set.every(isLF); set.forEach(function(q){ var p=q.topic.split(" · "), x=all||set[0].tx?p[0]:p[0]+": "+(isLF(q)?p.slice(1).join(" · ").replace(/^[^:]*:\s*/,""):p.slice(1).join(" · ")); if(o.indexOf(x)<0) o.push(x); });
+    return o.join(all||set[0].tx?", ":"; ");
+  }
+  function zufallHtml(){
+    var on=zaOn(), k=on.length, n=Math.min(50,S.n);
+    return '<section class="zt" aria-labelledby="ztH"><h2 id="ztH"><span aria-hidden="true">🎲</span> Zufallstest</h2><p>Ein Klick, und du bekommst einen neuen Test mit zufälligen Themen: Lernfelder gemischt mit Grammatik, Recherche, Computergeschichte und mehr.</p>'
+      +'<div class="zt-r"><label>Format<select data-zt="goal">'+[["online","Online üben"],["test","Test (Dokument)"],["sheet","Arbeitsblatt (Dokument)"]].map(function(x){ return '<option value="'+x[0]+'"'+(S.goal===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join("")+'</select></label>'
+      +'<label>Fragen<select data-zt="n">'+[10,20,30,50].map(function(c){ return '<option'+(n===c?' selected':'')+'>'+c+'</option>'; }).join("")+'</select></label>'
+      +'<button type="button" class="gw zt-go" data-act="zufall"'+(k?'':' disabled')+'>🎲 Zufallstest erstellen</button></div>'
+      +'<details class="zt-d"'+(UI.za?' open':'')+'><summary>Bereiche: '+(k===ZA.length?'alle '+k:k+' von '+ZA.length)+'</summary><div class="vt-row"><button type="button" class="btn" data-act="zaall"'+(k===ZA.length?' disabled':'')+'>Alle auswählen</button><button type="button" class="btn" data-act="zanone"'+(k?'':' disabled')+'>✕ Alle abwählen</button></div><div class="vt-chips">'
+      +ZA.map(function(a){ var c=!ZOFF[a[0]]; return '<label class="vt-chip'+(c?' on':'')+'"><input type="checkbox" data-za="'+a[0]+'"'+(c?' checked':'')+'> <span>'+a[1]+'</span></label>'; }).join("")+'</div></details>'
+      +(k?'':'<p class="hint">Wähle mindestens einen Bereich aus.</p>')+'</section>';
   }
   function newSeed(){ S.seed=Math.floor(Math.random()*2000000000)+1; }
 
@@ -168,7 +241,7 @@
     var q=SFQ.shift(); if(!q) return null;
     var gi=window.GWInfo&&!q.tx&&window.GWInfo.sofaFill?window.GWInfo:null, tp=String(q.topic||"").split(" · ");
     if(gi) gi.sofaLoose(app);
-    return {tag:q.topic, task:"Welche Antwort ist richtig?", q:escq(q.q), opts:q.o.map(function(o,i){ return {label:o,ok:i===q.a}; }), ex:gi?function(){ setTimeout(function(){ gi.sofaFill(app,q,tp[0],tp.slice(1).join(" · ").replace(/^[^:]*:\s*/,"")); },0); return (q.e?esc(q.e):"")+gi.sofaSlot(); }:(q.e?esc(q.e):"")};
+    return {tag:q.topic, task:"Welche Antwort ist richtig?", q:escq(q.q), opts:q.o.map(function(o,i){ return {label:o,ok:i===q.a}; }), ex:gi?function(){ setTimeout(function(){ gi.sofaFill(app,q,tp[0],tp.slice(1).join(" · ").replace(/^[^:]*:\s*/,"")); },0); return (q.e?bt(esc(q.e)):"")+gi.sofaSlot(); }:(q.e?bt(esc(q.e)):"")};
   }
   function sofaGo(){
     if(!window.GWSofa) return;
@@ -209,24 +282,25 @@
       if([10,20,30,50].indexOf(o.n)>=0) S.n=o.n;
       if(Array.isArray(o.lfs)) o.lfs.forEach(function(k){ if(lfById(k)) S.lfs[k]=true; });
       if(Array.isArray(o.off)) o.off.slice(0,2000).forEach(function(k){ if(typeof k==="string") S.off[k]=true; });
+      if(typeof o.zoff==="string") o.zoff.split("").forEach(function(k){ if(zaName(k)!==k) ZOFF[k]=true; });
       S.key=o.key!==false; S.expl=o.expl!==false; S.sound=o.sound===true;
     }
     var p=pget("tbProg1");
     if(p&&typeof p==="object"){ TP.rounds=+p.rounds||0; TP.q=+p.q||0; TP.ok=+p.ok||0; TP.xp=Math.max(0,+p.xp||0); TP.bs=Math.max(0,+p.bs||0); TP.top=Math.max(0,+p.top||0); if(p.lf&&typeof p.lf==="object") Object.keys(p.lf).forEach(function(k){ var x=p.lf[k]; if(x&&lfById(k)) TP.lf[k]={n:+x.n||0,ok:+x.ok||0}; }); }
     setReady=true;
   }
-  function saveSet(){ if(!setReady) return; pset("tbSet1",{goal:S.goal,fb:S.fb,n:S.n,lfs:onKeys(S.lfs),off:onKeys(S.off),key:S.key,expl:S.expl,sound:!!S.sound}); }
+  function saveSet(){ if(!setReady) return; pset("tbSet1",{goal:S.goal,fb:S.fb,n:S.n,lfs:onKeys(S.lfs),off:onKeys(S.off),key:S.key,expl:S.expl,sound:!!S.sound,zoff:onKeys(ZOFF).join("")}); }
   function savedRun(){
     var r=pget("tbRun1");
     if(!r||typeof r!=="object"||!Array.isArray(r.lfs)||!Array.isArray(r.picked)||!(r.seed>0)) return null;
     if(String(r.ver||"")!==String(IDX&&IDX.version||"")) return null;
-    if(!r.lfs.length||!r.lfs.every(function(k){ return !!lfById(k); })) return null;
+    if(r.mix?typeof r.mix!=="string":!r.lfs.length||!r.lfs.every(function(k){ return !!lfById(k); })) return null;
     return r;
   }
   function saveRun(){
     if(!R||R.txt||!R.base) return;
     if(R.i>=R.qs.length){ pdel("tbRun1"); return; }
-    pset("tbRun1",{ts:Date.now(),ver:String(IDX.version||""),lfs:R.cfg.lfs,off:R.cfg.off,n:R.cfg.n,seed:R.cfg.seed,fb:S.fb,base:R.sub?R.base:null,tot:R.qs.length,i:R.i,picked:R.picked.slice(0,R.qs.length),old:Object.keys(R.old||{}).map(Number)});
+    pset("tbRun1",{ts:Date.now(),ver:String(IDX.version||""),lfs:R.cfg.lfs,off:R.cfg.off,n:R.cfg.n,seed:R.cfg.seed,mix:R.cfg.mix||"",fb:S.fb,base:R.sub?R.base:null,tot:R.qs.length,i:R.i,picked:R.picked.slice(0,R.qs.length),old:Object.keys(R.old||{}).map(Number)});
   }
   function countRun(){
     if(!R||R.counted) return; R.counted=true;
@@ -238,12 +312,13 @@
   }
   function resumeRun(){
     var sr=savedRun(); if(!sr){ pdel("tbRun1"); render(false); return; }
-    S.lfs={}; sr.lfs.forEach(function(k){ S.lfs[k]=true; }); S.off={}; (Array.isArray(sr.off)?sr.off:[]).forEach(function(k){ S.off[k]=true; });
+    S.mix=sr.mix||"";
+    if(!S.mix){ S.lfs={}; sr.lfs.forEach(function(k){ S.lfs[k]=true; }); S.off={}; } (S.mix?[]:Array.isArray(sr.off)?sr.off:[]).forEach(function(k){ S.off[k]=true; });
     S.n=[10,20,30,50].indexOf(sr.n)>=0?sr.n:20; S.seed=sr.seed; S.fb=sr.fb==="exam"?"exam":"learn"; S.goal="online"; S.mode="lf"; DOC=null;
     buildSet(Array.isArray(sr.base)).then(function(set){
       var base=Array.isArray(sr.base)?sr.base.filter(function(i){ return !!set[i]; }):null, qs=base?base.map(function(i){ return set[i]; }):set;
       if(!qs.length||qs.length!==sr.tot){ pdel("tbRun1"); R=null; render(false); return; }
-      R={qs:qs,i:Math.max(0,Math.min(sr.i|0,qs.length-1)),ok:0,picked:[],state:"ask",txt:false,cur:-1,cfg:{lfs:sr.lfs,off:onKeys(S.off),n:S.n,seed:S.seed},base:base||qs.map(function(q,i){ return i; }),sub:!!base};
+      R={qs:qs,i:Math.max(0,Math.min(sr.i|0,qs.length-1)),ok:0,picked:[],state:"ask",txt:false,cur:-1,cfg:{lfs:sr.lfs,off:onKeys(S.off),n:S.n,seed:S.seed,mix:S.mix},base:base||qs.map(function(q,i){ return i; }),sub:!!base};
       R.old={}; if(Array.isArray(sr.old)) sr.old.forEach(function(i){ R.old[i]=1; });
       qs.forEach(function(q,i){ var v=sr.picked[i]; if(typeof v==="number"&&v>=0&&v<q.o.length){ R.picked[i]=v; if(v===q.a) R.ok++; } });
       if(R.picked[R.i]!=null){ R.cur=R.picked[R.i]; R.state="done"; }
@@ -252,9 +327,9 @@
   }
   function startOnline(set,base){
     R={qs:set,i:0,ok:0,picked:[],old:{},state:"ask",txt:!!(set[0]&&set[0].tx)};
-    if(!R.txt){ R.cfg={lfs:onKeys(S.lfs),off:onKeys(S.off),n:S.n,seed:S.seed}; R.base=base||set.map(function(q,i){ return i; }); R.sub=!!base; }
+    if(!R.txt){ R.cfg={lfs:onKeys(S.lfs),off:onKeys(S.off),n:S.n,seed:S.seed,mix:S.mix}; R.base=base||set.map(function(q,i){ return i; }); R.sub=!!base; }
     LASTSET=set; saveRun(); render();
-    if(window.GWInfo&&!R.txt&&set[0]) window.GWInfo.warm(String(set[0].topic||"").split(" · ")[0]);
+    if(window.GWInfo&&!R.txt&&set[0]&&isLF(set[0])) window.GWInfo.warm(String(set[0].topic||"").split(" · ")[0]);
   }
   function L(i){ return "ABCD".charAt(i); }
   /* ---------- game layer: points, streak, levels, effects (points are always recomputed from the saved answers) ---------- */
@@ -339,15 +414,15 @@
     h+='<div class="vt-opts" role="group" aria-label="Antwortmöglichkeiten">'+q.o.map(function(o,i){
       var cls="vt-opt", dis="";
       if(R.state==="done"){ dis=" disabled"; if(S.fb==="learn"){ if(i===q.a) cls+=" right"; else if(i===R.cur) cls+=" wrong"; } else if(i===R.cur) cls+=" right"; }
-      return '<button type="button" class="'+cls+'" data-pick="'+i+'"'+dis+'><b>'+L(i)+'</b><span>'+esc(o)+'</span></button>';
+      return '<button type="button" class="'+cls+'" data-pick="'+i+'"'+dis+'><b>'+L(i)+'</b><span>'+bt(esc(o))+'</span></button>';
     }).join("")+'</div>';
     if(R.state==="done"){
       if(S.fb==="learn"){
         var ok=R.cur===q.a;
-        h+='<div class="vt-fb '+(ok?'ok':'bad')+'" role="status" aria-live="polite"><span class="res">'+(ok?(tally(R.i+1).streak>=5?'✓ Starke Serie!':'✓ Richtig!'):'✗ Leider falsch.')+'</span> '+(ok?(function(){ var tl=tally(R.i+1); return '<span class="tb-pts">'+(tl.last?'+'+tl.last+' Punkte'+(tl.mult>1?' · ×'+tl.mult.toFixed(1):''):R.free?'Wiederholung ohne Punkte':'schon gelöst · keine neuen Punkte')+'</span> '; })():'')+''+(ok?'':'Richtig ist: <b>'+L(q.a)+') '+esc(q.o[q.a])+'</b>')+(q.e?'<br><small>'+esc(q.e)+'</small>':'')+'</div>';
+        h+='<div class="vt-fb '+(ok?'ok':'bad')+'" role="status" aria-live="polite"><span class="res">'+(ok?(tally(R.i+1).streak>=5?'✓ Starke Serie!':'✓ Richtig!'):'✗ Leider falsch.')+'</span> '+(ok?(function(){ var tl=tally(R.i+1); return '<span class="tb-pts">'+(tl.last?'+'+tl.last+' Punkte'+(tl.mult>1?' · ×'+tl.mult.toFixed(1):''):R.free?'Wiederholung ohne Punkte':'schon gelöst · keine neuen Punkte')+'</span> '; })():'')+''+(ok?'':'Richtig ist: <b>'+L(q.a)+') '+bt(esc(q.o[q.a]))+'</b>')+(q.e?'<br><small>'+bt(esc(q.e))+'</small>':'')+'</div>';
       } else h+='<div class="vt-fb" role="status" aria-live="polite">Antwort gespeichert. Das Ergebnis siehst du am Ende.</div>';
       h+='<div class="vt-act"><button type="button" class="gw" data-act="next" data-focus="1">'+(R.i+1>=tot?'Ergebnis ansehen':'Weiter')+' →</button></div>';
-      if(S.fb==="learn"&&!q.tx&&window.GWInfo) h+='<div class="tb-infow"><div id="tbInfo"></div></div>';
+      if(S.fb==="learn"&&!q.tx&&window.GWInfo&&isLF(q)) h+='<div class="tb-infow"><div id="tbInfo"></div></div>';
     } else h+='<p class="tb-keys">Tastatur: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> oder <kbd>1</kbd>–<kbd>4</kbd> zum Antworten, <kbd>Enter</kbd> für „Weiter“.</p>';
     return h;
   }
@@ -363,9 +438,9 @@
     var order=R.qs.map(function(q,i){return i;}).sort(function(a,b){ var wa=R.picked[a]===R.qs[a].a?1:0, wb=R.picked[b]===R.qs[b].a?1:0; return wa-wb||a-b; });
     h+='<ul class="tb-rev">'+order.map(function(i){
       var q=R.qs[i], p=R.picked[i], ok=p===q.a; if(!ok) wrong++;
-      return '<li class="'+(ok?'ok':'bad')+'"><b>'+(i+1)+'. '+escq(q.q)+'</b><br>'+(ok?'✓ ':'✗ Deine Antwort: '+(p>=0?L(p)+') '+esc(q.o[p]):'keine')+'<br>')+(ok?'':'Richtig: ')+'<b>'+L(q.a)+') '+esc(q.o[q.a])+'</b>'+(q.e?'<small>'+esc(q.e)+'</small>':'')+'<small>'+esc(q.topic)+'</small></li>';
+      return '<li class="'+(ok?'ok':'bad')+'"><b>'+(i+1)+'. '+escq(q.q)+'</b><br>'+(ok?'✓ ':'✗ Deine Antwort: '+(p>=0?L(p)+') '+bt(esc(q.o[p])):'keine')+'<br>')+(ok?'':'Richtig: ')+'<b>'+L(q.a)+') '+bt(esc(q.o[q.a]))+'</b>'+(q.e?'<small>'+bt(esc(q.e))+'</small>':'')+'<small>'+esc(q.topic)+'</small></li>';
     }).join("")+'</ul>';
-    h+='<div class="vt-act">'+(wrong?'<button type="button" class="gw" data-act="retry" data-focus="1">Fehler wiederholen</button>':'')+'<button type="button" class="gw" data-act="again"'+(wrong?'':' data-focus="1"')+'>Neuer Test mit gleichen Einstellungen</button><button type="button" class="gw" data-act="todoc">Diese Fragen als Dokument</button><button type="button" class="gw" data-act="setup">Zur Auswahl</button></div>';
+    h+='<div class="vt-act">'+(wrong?'<button type="button" class="gw" data-act="retry" data-focus="1">Fehler wiederholen</button>':'')+'<button type="button" class="gw" data-act="again"'+(wrong?'':' data-focus="1"')+'>'+(R.cfg&&R.cfg.mix?'🎲 Neuer Zufallstest':'Neuer Test mit gleichen Einstellungen')+'</button><button type="button" class="gw" data-act="todoc">Diese Fragen als Dokument</button><button type="button" class="gw" data-act="setup">Zur Auswahl</button></div>';
     h+='<div data-gwp="tb"></div>';
     return h;
   }
@@ -374,33 +449,34 @@
   var ST={h1:"font-size:20pt;margin:0 0 8pt;font-family:Calibri,Arial,sans-serif",h2:"font-size:13pt;margin:16pt 0 6pt;border-bottom:1px solid #999;padding-bottom:2pt",p:"margin:0 0 4pt",q:"margin:10pt 0 3pt;font-weight:bold",o:"margin:1pt 0 1pt 18pt"};
   function docBody(set,kind){
     var title=kind==="test"?"IT English Test":"IT English Arbeitsblatt";
-    var tl=[]; set.forEach(function(q){ var t=q.topic; if(tl.indexOf(t)<0) tl.push(t); });
-    var lfs=[]; set.forEach(function(q){ var l=q.topic.split(" · ")[0]; if(lfs.indexOf(l)<0) lfs.push(l); });
     var h='<h1 style="'+ST.h1+'">'+title+'</h1>';
-    h+='<p style="'+ST.p+'"><b>Themen:</b> '+esc(lfs.join(", "))+' &nbsp;·&nbsp; '+set.length+' Fragen'+(set[0]&&set[0].tx?'':' &nbsp;·&nbsp; Niveau A2–B1')+'</p>';
+    h+='<p style="'+ST.p+'"><b>Themen:</b> '+esc(themen(set))+' &nbsp;·&nbsp; '+set.length+' Fragen'+(set[0]&&set[0].tx||!set.every(isLF)?'':' &nbsp;·&nbsp; Niveau A2–B1')+'</p>';
     h+='<table style="width:100%;border-collapse:collapse;margin:8pt 0"><tr><td style="padding:6pt 0;width:45%">Name: ______________________</td><td style="padding:6pt 0;width:30%">Datum: ____________</td>'+(kind==="test"?'<td style="padding:6pt 0">Punkte: ____ / '+set.length+'</td>':'<td></td>')+'</tr></table>';
     h+='<p style="'+ST.p+'"><i>'+(kind==="test"?'Wähle bei jeder Frage die eine richtige Antwort (A, B, C oder D).':'Wähle jeweils die richtige Antwort und kreuze sie an. Vergleiche danach mit dem Lösungsblatt.')+'</i></p>';
     set.forEach(function(q,i){
       if(i%10===0) h+='<h2 style="'+ST.h2+'">'+(kind==="test"?'Teil ':'Übung ')+(i/10+1)+' <span style="font-weight:normal;font-size:10pt">(Fragen '+(i+1)+'–'+Math.min(i+10,set.length)+')</span></h2>';
       h+='<p style="'+ST.q+'">'+(i+1)+'. '+escq(q.q)+'</p>';
-      q.o.forEach(function(o,k){ h+='<p style="'+ST.o+'">☐ '+L(k)+') '+esc(o)+'</p>'; });
+      q.o.forEach(function(o,k){ h+='<p style="'+ST.o+'">☐ '+L(k)+') '+bt(esc(o))+'</p>'; });
     });
     if(S.key){
       h+='<div style="page-break-before:always"></div><h1 style="'+ST.h1+'">Lösungsblatt</h1>';
       h+='<table style="border-collapse:collapse;margin:6pt 0 10pt"><tr>'+set.map(function(q,i){ return '<td style="border:1px solid #999;padding:3pt 8pt;text-align:center">'+(i+1)+'<br><b>'+L(q.a)+'</b></td>'+((i+1)%10===0&&i+1<set.length?'</tr><tr>':''); }).join("")+'</tr></table>';
-      if(S.expl) set.forEach(function(q,i){ h+='<p style="'+ST.p+'"><b>'+(i+1)+'. '+L(q.a)+')</b> '+esc(q.o[q.a])+(q.e?' – <i>'+esc(q.e)+'</i>':'')+'</p>'; });
+      if(S.expl) set.forEach(function(q,i){ h+='<p style="'+ST.p+'"><b>'+(i+1)+'. '+L(q.a)+')</b> '+bt(esc(q.o[q.a]))+(q.e?' – <i>'+bt(esc(q.e))+'</i>':'')+'</p>'; });
     }
-    h+='<p style="margin-top:16pt;font-size:9pt;color:#555">'+(set[0]&&set[0].tx?'Automatisch aus einem eigenen Text erstellt. Vor dem Einsatz prüfen. ':'Originale Übungsfragen im IHK-Stil, keine offiziellen IHK-Prüfungsfragen. ')+'IT English Learning Gateway · www.englischtraineronline.com · Lizenz: CC BY-NC 4.0 (Namensnennung, nicht kommerziell), creativecommons.org/licenses/by-nc/4.0/deed.de</p>';
+    h+='<p style="margin-top:16pt;font-size:9pt;color:#555">'+(set[0]&&set[0].tx?'Automatisch aus einem eigenen Text erstellt. Vor dem Einsatz prüfen. ':'Originale Übungsfragen'+(set.every(isLF)?' im IHK-Stil':'')+', keine offiziellen IHK-Prüfungsfragen. ')+'IT English Learning Gateway · www.englischtraineronline.com · Lizenz: CC BY-NC 4.0 (Namensnennung, nicht kommerziell), creativecommons.org/licenses/by-nc/4.0/deed.de</p>';
     return h;
   }
   /* Link zum Teilen: nur ein einfacher Name (#tg-…) kommt bei claude.ai bis zur Seite durch; der frühere Link (#tests?c=…) kam dort nie an */
   function hc(x){ var h=0x811c9dc5; x=unescape(encodeURIComponent(x)); for(var i=0;i<x.length;i++){ h^=x.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } var c=((h>>>0)%60466176).toString(36); while(c.length<5) c="0"+c; return c; }
   function cfgCode(){
+    if(S.mix){ var bits=0; ZA.forEach(function(a,i){ if(S.mix.indexOf(a[0])>=0) bits|=1<<i; }); return "tg-"+S.n+({online:"o",test:"t",sheet:"s"})[S.goal]+(S.fb==="exam"?"x":"l")+(S.key?"k":"")+(S.expl?"e":"")+"-"+(S.seed>>>0).toString(36)+"-z"+bits.toString(36); }
     var full=[], part=[];
     selLFs().forEach(function(l){ var on=l.topics.filter(function(t){return !S.off[tkey(l.id,t)];}); if(on.length===l.topics.length) full.push(hc("L|"+l.id)); else on.forEach(function(t){ part.push(hc(tkey(l.id,t))); }); });
     return "tg-"+S.n+({online:"o",test:"t",sheet:"s"})[S.goal]+(S.fb==="exam"?"x":"l")+(S.key?"k":"")+(S.expl?"e":"")+"-"+(S.seed>>>0).toString(36)+(full.length?"-"+full.join("-"):"")+"-p"+(part.length?"-"+part.join("-"):"");
   }
   function readCode(code){
+    var z=/^tg-(10|20|30|50)([ots])([xl])(k?)(e?)-([0-9a-z]+)-z([0-9a-z]+)$/.exec(code); S.mix="";
+    if(z){ var bits=parseInt(z[7],36); S.mix=ZA.filter(function(a,i){ return bits&(1<<i); }).map(function(a){ return a[0]; }).join(""); S.mode="lf"; S.n=+z[1]; S.goal=({o:"online",t:"test",s:"sheet"})[z[2]]; S.fb=z[3]==="x"?"exam":"learn"; S.key=!!z[4]; S.expl=!!z[5]; S.seed=parseInt(z[6],36)>>>0; return !!S.mix; }
     var m=/^tg-(\d{2,3})([ots])([xl])(k?)(e?)-([0-9a-z]+)((?:-[0-9a-z]{5})*)-p((?:-[0-9a-z]{5})*)$/.exec(code); if(!m) return false;
     var F={}, P={}; m[7].split("-").forEach(function(c){ if(c) F[c]=1; }); m[8].split("-").forEach(function(c){ if(c) P[c]=1; });
     S.lfs={}; S.off={};
@@ -419,10 +495,10 @@
   }
   function docView(){
     var h='<div class="tb-xbar"><span>Dokument-Vorschau</span><button type="button" class="tb-x" data-act="setup" aria-label="Dokument schließen und zurück zum Builder"><b>✕</b> Schließen</button></div>';
-    h+='<div class="vt-act" style="margin-top:20px"><button type="button" class="gw" data-act="dl" data-focus="1">⬇ Word-Datei herunterladen</button><button type="button" class="gw" data-act="dlpdf">⬇ PDF-Datei herunterladen</button><button type="button" class="gw" data-act="reshuffle">Neu mischen</button><button type="button" class="gw" data-act="setup">Zur Auswahl</button></div>';
+    h+='<div class="vt-act" style="margin-top:20px"><button type="button" class="gw" data-act="dl" data-focus="1">⬇ Word-Datei herunterladen</button><button type="button" class="gw" data-act="dlpdf">⬇ PDF-Datei herunterladen</button><button type="button" class="gw" data-act="reshuffle">'+(S.mix?'🎲 Neuer Zufallstest':'Neu mischen')+'</button><button type="button" class="gw" data-act="setup">Zur Auswahl</button></div>';
     h+='<div class="vt-row"><label class="chk"><input type="checkbox" data-opt="key"'+(S.key?' checked':'')+'> Lösungsblatt</label><label class="chk"><input type="checkbox" data-opt="expl"'+(S.expl?' checked':'')+'> Erklärungen</label></div>';
     h+='<p class="hint" id="tbMsg" role="status" aria-live="polite">Button klicken und das Fenster „Speichern“ bestätigen. Die Datei liegt danach in deinem Ordner „Downloads“.</p>';
-    if(!DOC.txt) h+='<p class="vt-lbl">Link zum Teilen (gleicher Test für alle)</p><div class="vt-row"><input class="tb-link" id="tbLink" readonly value="'+esc(cfgLink())+'"><button type="button" class="btn" data-act="copy">Link kopieren</button></div>';
+    if(!DOC.txt&&!DOC.nolink) h+='<p class="vt-lbl">Link zum Teilen (gleicher Test für alle)</p><div class="vt-row"><input class="tb-link" id="tbLink" readonly value="'+esc(cfgLink())+'"><button type="button" class="btn" data-act="copy">Link kopieren</button></div>';
     h+='<div class="tb-doc" id="tbDoc">'+docBody(DOC.set,DOC.kind)+'</div>';
     return h;
   }
@@ -430,21 +506,20 @@
   /* Word und PDF laufen über worksheet.js (GWWorksheet.save): echte .docx- und .pdf-Dateien. .doc und window.print gehen in claude.ai nicht. */
   function docBlocks(set,kind){
     function B(t){ return {t:t,b:1}; }
-    var lfs=[]; set.forEach(function(q){ var l=q.topic.split(" · ")[0]; if(lfs.indexOf(l)<0) lfs.push(l); });
-    var tx=!!(set[0]&&set[0].tx), o=[{k:"h1",r:[kind==="test"?"IT English Test":"IT English Arbeitsblatt"]},{k:"p",r:[B("Themen: "),lfs.join(", ")+"  ·  "+set.length+" Fragen"+(tx?"":"  ·  Niveau A2–B1")]},
+    var tx=!!(set[0]&&set[0].tx), o=[{k:"h1",r:[kind==="test"?"IT English Test":"IT English Arbeitsblatt"]},{k:"p",r:[B("Themen: "),themen(set)+"  ·  "+set.length+" Fragen"+(tx||!set.every(isLF)?"":"  ·  Niveau A2–B1")]},
       {k:"two",l:["Name: ______________________"],r:["Datum: ____________"+(kind==="test"?"     Punkte: ____ / "+set.length:"")]},
       {k:"p",r:[{t:kind==="test"?"Wähle bei jeder Frage die eine richtige Antwort (A, B, C oder D).":"Wähle jeweils die richtige Antwort und kreuze sie an. Vergleiche danach mit dem Lösungsblatt.",i:1}]}];
     set.forEach(function(q,i){
       if(i%10===0) o.push({k:"h2",r:[(kind==="test"?"Teil ":"Übung ")+(i/10+1)+" (Fragen "+(i+1)+"–"+Math.min(i+10,set.length)+")"]});
-      o.push({k:"line",r:[B((i+1)+". "+q.q)]});
-      q.o.forEach(function(x,k){ o.push({k:"small",r:["     ☐ "+L(k)+") "+x]}); });
+      o.push({k:"line",r:[B((i+1)+". "+nob(q.q))]});
+      q.o.forEach(function(x,k){ o.push({k:"small",r:["     ☐ "+L(k)+") "+nob(x)]}); });
     });
     if(S.key){
       o.push({k:"pb"}); o.push({k:"h1",r:["Lösungsblatt"]});
       for(var i=0;i<set.length;i+=10){ var rr=[]; set.slice(i,i+10).forEach(function(q,j){ rr.push((i+j+1)+" "); rr.push(B(L(q.a))); rr.push("      "); }); o.push({k:"p",r:rr}); }
-      if(S.expl) set.forEach(function(q,i){ o.push({k:"p",r:[B((i+1)+". "+L(q.a)+") "),q.o[q.a]].concat(q.e?[{t:" – "+q.e,i:1}]:[])}); });
+      if(S.expl) set.forEach(function(q,i){ o.push({k:"p",r:[B((i+1)+". "+L(q.a)+") "),nob(q.o[q.a])].concat(q.e?[{t:" – "+nob(q.e),i:1}]:[])}); });
     }
-    o.push({k:"foot",r:[(tx?"Automatisch aus einem eigenen Text erstellt. Vor dem Einsatz prüfen. ":"Originale Übungsfragen im IHK-Stil, keine offiziellen IHK-Prüfungsfragen. ")+"IT English Learning Gateway · www.englischtraineronline.com · Lizenz: CC BY-NC 4.0 (Namensnennung, nicht kommerziell), creativecommons.org/licenses/by-nc/4.0/deed.de"]});
+    o.push({k:"foot",r:[(tx?"Automatisch aus einem eigenen Text erstellt. Vor dem Einsatz prüfen. ":"Originale Übungsfragen"+(set.every(isLF)?" im IHK-Stil":"")+", keine offiziellen IHK-Prüfungsfragen. ")+"IT English Learning Gateway · www.englischtraineronline.com · Lizenz: CC BY-NC 4.0 (Namensnennung, nicht kommerziell), creativecommons.org/licenses/by-nc/4.0/deed.de"]});
     return o;
   }
   function download(fmt){
@@ -470,6 +545,7 @@
     var h;
     var setup=!DOC&&!R; if(setup){ ensureHost(); saveSet(); }
     if(srcHost&&srcHost.parentNode===app) app.removeChild(srcHost);
+    var zd=app.querySelector(".zt-d"); if(zd) UI.za=zd.open;
     var pn0=app.querySelector(".ws-dd[open] .ws-panel"), pk0=pn0?pn0.parentNode.getAttribute("data-dd"):"", st0=pn0?pn0.scrollTop:0;
     if(FS&&(!R||DOC)) FS=false;
     if(DOC) h=docView(); else if(!R) h=setupView(); else h=(R.i>=R.qs.length?doneView():runView());
@@ -491,9 +567,23 @@
       +'<div class="vt-act"><button type="button" class="gw" data-act="setup" data-focus="1">Andere Themen wählen</button><button type="button" class="gw" data-act="free">'+T.free+'</button></div>';
     window.scrollTo(0,0);
   }
+  /* Zufallstest online: neu würfeln, bis genug Fragen noch nicht gelöst sind (höchstens 8-mal, dann der beste Wurf) */
+  function rollGo(i,best){
+    return buildSet(true).then(function(set){
+      var op=[]; set.forEach(function(q,j){ if(!DN().has(qd(q))) op.push(j); });
+      if(!best||op.length>best.op.length) best={set:set,op:op,seed:S.seed};
+      if(best.op.length<S.n&&i<7){ newSeed(); return rollGo(i+1,best); }
+      S.seed=best.seed; DOC=null; R=null;
+      if(!best.op.length){ if(best.set.length) solved(best.set.length); else render(false); return; }
+      op=best.op.slice(0,S.n); startOnline(op.map(function(j){ return best.set[j]; }),op); window.scrollTo(0,0);
+      if(window.GWQuizNeu&&window.GWQuizNeu.keep) window.GWQuizNeu.keep("own-test~"+Date.now().toString(36),"Zufallstest");   /* zählt auf der Startseite bei „Quizze mit Punkten“ */
+    }).catch(loadErr);
+  }
+  function loadErr(e){ try{ console.error("Tests",e); }catch(x){} FS=false; fsApply(); app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte prüfe die Verbindung.</p><div class="vt-act"><button type="button" class="gw" data-act="setup">Zur Auswahl</button></div>'; }
   function go(){
     if(!S.seed) newSeed();
-    var on=S.goal==="online"&&!(S.mode==="text"&&hasText())&&!!DN(), free=FREE; FREE=false;
+    var on=S.goal==="online"&&!(S.mode==="text"&&hasText())&&!!DN(), free=FREE, roll=ROLL&&!!S.mix; FREE=false; ROLL=false;
+    if(roll&&on&&!free) return rollGo(0,null);
     buildSet(on).then(function(set){
       if(!set.length){ render(false); return; }
       if(on){   /* Online-Test: nur Fragen, die noch nicht gelöst sind */
@@ -505,7 +595,7 @@
       else { DOC={set:set,kind:S.goal,txt:!!(set[0]&&set[0].tx)}; LASTSET=set; render(); window.scrollTo(0,0); }
     }).catch(function(e){ try{ console.error("Tests",e); }catch(x){} app.innerHTML='<p class="hint">Die Fragen konnten nicht geladen werden. Bitte lade die Seite neu.</p>'; });
   }
-  function toDocFromRun(){ DOC={set:R.qs,kind:"test",txt:R.txt}; R=null; render(); window.scrollTo(0,0); }
+  function toDocFromRun(){ DOC={set:R.qs,kind:"test",txt:R.txt,nolink:!!(R.cfg&&R.cfg.mix)};   /* ohne die schon gelösten Fragen zusammengestellt: Ein Link ergäbe einen anderen Test */ R=null; render(); window.scrollTo(0,0); }
   document.addEventListener("keydown",function(e){
     if(!R||DOC||R.i>=R.qs.length||R.state!=="ask"||e.ctrlKey||e.metaKey||e.altKey||app.offsetParent===null) return;
     var tg=e.target; if(tg&&tg.closest&&tg.closest("input,textarea,select,[contenteditable]")) return;
@@ -531,9 +621,12 @@
     else if(a==="tpnone"){ selLFs().forEach(function(l){ l.topics.forEach(function(x){ S.off[tkey(l.id,x)]=true; }); }); render(false); }
     else if(a==="tpall"){ selLFs().forEach(function(l){ l.topics.forEach(function(x){ delete S.off[tkey(l.id,x)]; }); }); render(false); }
     else if(a==="rand3"){ UI.open=""; S.off={}; S.lfs={}; shuf(IDX.lfs.filter(function(l){return /^LF\d+[ab]?$/.test(l.id);}),Math.random).slice(0,3).forEach(function(l){S.lfs[l.id]=true;}); render(false); }
-    else if(a==="start"){ newSeed(); go(); }
+    else if(a==="zufall"){ zufall(); }
+    else if(a==="zaall"){ ZOFF={}; render(false); }
+    else if(a==="zanone"){ ZA.forEach(function(x){ ZOFF[x[0]]=true; }); render(false); }
+    else if(a==="start"){ S.mix=""; newSeed(); go(); }
     else if(a==="reset"){ /* same fresh start as a click on the page title (TITLE-RELOAD snippet) */ var h1=document.querySelector("#page-tests>header h1"); if(h1&&h1.getAttribute("data-rl")) h1.click(); else { pdel("tbSet1"); location.reload(); } }
-    else if(a==="startfs"){ FS=true; app.classList.add("tb-full"); document.documentElement.style.overflow="hidden"; app.innerHTML='<p class="hint" style="margin:auto;text-align:center">Die Fragen werden geladen …</p>'; fsRequest(); newSeed(); go(); }
+    else if(a==="startfs"){ FS=true; app.classList.add("tb-full"); document.documentElement.style.overflow="hidden"; app.innerHTML='<p class="hint" style="margin:auto;text-align:center">Die Fragen werden geladen …</p>'; fsRequest(); S.mix=""; newSeed(); go(); }
     else if(a==="fullon"){ FS=true; fsRequest(); render(); }
     else if(a==="fulloff"){ FS=false; render(); }
     else if(a==="sofa"){ sofaGo(); }
@@ -542,7 +635,7 @@
     else if(a==="resume"){ resumeRun(); }
     else if(a==="droprun"){ pdel("tbRun1"); render(false); }
     else if(a==="quit"||a==="setup"||a==="topics"){ if(a!=="setup"&&R&&!R.txt) pdel("tbRun1");   /* topics (1.1.2027): wie Beenden, zurück zur Themenauswahl; die gewählten Lernfelder bleiben markiert */ R=null; DOC=null; render(false); window.scrollTo(0,0); }
-    else if(a==="again"){ newSeed(); R=null; go(); }
+    else if(a==="again"){ newSeed(); R=null; ROLL=true; go(); }
     else if(a==="free"){ newSeed(); R=null; FREE=true; go(); }
     else if(a==="retry"){ var wi=[]; R.qs.forEach(function(q,i){ if(R.picked[i]!==q.a) wi.push(i); }); var ob=R.base; startOnline(wi.map(function(i){ return R.qs[i]; }),ob?wi.map(function(i){ return ob[i]; }):null); }
     else if(a==="todoc"){ toDocFromRun(); }
@@ -553,6 +646,8 @@
   });
   app.addEventListener("change",function(e){
     var t=e.target;
+    if(t.dataset.za){ var zk=t.dataset.za; if(t.checked) delete ZOFF[zk]; else ZOFF[zk]=true; render(false); refocus("za",zk); return; }
+    if(t.dataset.zt){ var zt=t.dataset.zt; if(zt==="n") S.n=parseInt(t.value,10); else S.goal=t.value; render(false); var zs=app.querySelector('[data-zt="'+zt+'"]'); if(zs) zs.focus({preventScroll:true}); return; }
     if(t.dataset.lf){ var lid=t.dataset.lf, lob=lfById(lid); S.lfs[lid]=t.checked; /* a Lernfeld ticked by hand starts with no topic chosen; the student picks topics under "Einzelne Themen" */ if(lob) lob.topics.forEach(function(x){ var k=tkey(lid,x); if(t.checked) S.off[k]=true; else delete S.off[k]; }); render(false); refocus("lf",lid); }
     else if(t.dataset.topic){ var tid=t.dataset.topic; if(t.checked) delete S.off[tid]; else S.off[tid]=true; render(false); refocus("topic",tid); }
     else if(t.dataset.opt){ if(t.dataset.opt==="key") S.key=t.checked; else S.expl=t.checked; render(false); }
@@ -567,12 +662,12 @@
   /* ---------- shared link ---------- */
   function applyHash(){
     var h=location.hash.slice(1); if(!IDX) return;
-    if(h.indexOf("tg-")===0){ if(h===applied) return; applied=h; R=null; DOC=null; if(readCode(h)&&Object.keys(S.lfs).length&&S.seed) go(); else render(false); return; }
+    if(h.indexOf("tg-")===0){ if(h===applied) return; applied=h; R=null; DOC=null; if(readCode(h)&&(S.mix||Object.keys(S.lfs).length)&&S.seed) go(); else render(false); return; }
     if(h.indexOf("tests?c=")!==0) return;
     var c=h.slice(8); if(c===applied) return; applied=c;
     try{
       var o=JSON.parse(decodeURIComponent(escape(atob(c.replace(/-/g,"+").replace(/_/g,"/")))));
-      S.lfs={}; (o.l||[]).forEach(function(k){ if(lfById(k)) S.lfs[k]=true; });
+      S.mix=""; S.lfs={}; (o.l||[]).forEach(function(k){ if(lfById(k)) S.lfs[k]=true; });
       S.off={}; (o.x||[]).forEach(function(k){ S.off[k]=true; });
       S.n=[10,20,30,50,100].indexOf(o.n)>=0?o.n:20; S.goal=["online","test","sheet"].indexOf(o.g)>=0?o.g:"online"; S.fb=o.f==="exam"?"exam":"learn";
       S.seed=Math.abs(parseInt(o.s,10))||0; S.key=o.k!==0; S.expl=o.e!==0; R=null; DOC=null;

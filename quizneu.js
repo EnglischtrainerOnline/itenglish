@@ -193,5 +193,5 @@ function open(O){
   dlg.showModal(); q$("#gqnZ").focus({preventScroll:true});
 }
 function start(c){ return build(c).then(function(Q){ return show(Q,function(){ weiter(function(){ return make(Q.p.s,Q.p.art,Q.p.n,function again(){ weiter(function(){ return make(Q.p.s,Q.p.art,Q.p.n,again); }); }); }); }); }); }
-W.GWQuizNeu={open:open,start:start,build:build,topics:topics,arten:arten,codeOf:codeOf,mine:mine};
+W.GWQuizNeu={open:open,start:start,build:build,topics:topics,arten:arten,codeOf:codeOf,mine:mine,keep:keep,stock:alte}   /* keep und stock: Zufallstest auf der Seite Tests (gateway/p-tests.js) */;
 })();
