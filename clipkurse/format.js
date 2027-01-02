@@ -48,7 +48,12 @@ function parseShow(src){
 }
 function words(s){ return (String(s||"").match(/\S+/g)||[]).length; }
 /* Dauer in Sekunden beim Sprechtempo 1 (ungefähr 130 Wörter in der Minute, dazu kurze Pausen) */
-function secs(l){ return (l.scenes||[]).reduce(function(n,s){ return n+Math.max(3,words(s.en)/2.2)+.6; },0); }
+/* Zeiten im Player, in Sekunden: ein Satz (quiet = ohne Stimme, dann zählt die Lesezeit), die Atempause zwischen zwei Sätzen, der ganze Clip.
+   secs(l) ohne Tempo = reine Länge des Textes, für die Prüfung unten; secs(l,TEMPO) = so lange läuft der Clip mit den Standardwerten */
+var TEMPO=.7, GAP=2;
+function time(t,rate,quiet){ return Math.max(1.5,words(t)/(quiet?1.7:2.4)/rate); }
+function breath(rate){ return .5/rate; }
+function secs(l,rate){ return (l.scenes||[]).reduce(function(n,s){ return n+(rate?time(s.en,rate)+Math.max(0,(String(s.en).match(/[.!?](\s|$)/g)||[]).length-1)*breath(rate)+GAP:Math.max(3,words(s.en)/2.2)+.6); },0); }
 function slug(s){ return String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60).replace(/-+$/,""); }
 function str(x){ return typeof x==="string"&&!!x.trim(); }
 function pair(p){ return Array.isArray(p)&&p.length===2&&str(p[0])&&str(p[1]); }
@@ -104,10 +109,10 @@ function check(c){
   if(c.sources!=null&&(!Array.isArray(c.sources)||c.sources.length>12||!c.sources.every(function(s){ return s&&str(s.t)&&/^https:\/\/[^\s"'<>]+$/.test(s.u||""); }))) bad("SOURCE: each source is a title and a full https address");
   return {err:E,warn:W};
 }
-var api={LEVELS:LEVELS,KINDS:KINDS,parseShow:parseShow,checkLesson:checkLesson,check:check,secs:secs,slug:slug,words:words};
+var api={LEVELS:LEVELS,KINDS:KINDS,parseShow:parseShow,checkLesson:checkLesson,check:check,secs:secs,time:time,breath:breath,TEMPO:TEMPO,GAP:GAP,slug:slug,words:words};
 if(typeof module!=="undefined"&&module.exports){ module.exports=api;
   if(require.main===module){ var fs=require("fs"), bad=0, list=process.argv.slice(2), out={};
-    if(list[0]==="--json"){ list.slice(1).forEach(function(f){ var c; try{ c=JSON.parse(fs.readFileSync(f,"utf8")); out[f]=check(c); out[f].secs=(c.chapters||[]).map(function(k){ return (k.lessons||[]).map(function(l){ return Math.round(secs(l)); }); }); }catch(x){ out[f]={err:[String(x.message)],warn:[],secs:[]}; } }); process.stdout.write(JSON.stringify(out)); }
+    if(list[0]==="--json"){ list.slice(1).forEach(function(f){ var c; try{ c=JSON.parse(fs.readFileSync(f,"utf8")); out[f]=check(c); out[f].secs=(c.chapters||[]).map(function(k){ return (k.lessons||[]).map(function(l){ return Math.round(secs(l,TEMPO)); }); }); }catch(x){ out[f]={err:[String(x.message)],warn:[],secs:[]}; } }); process.stdout.write(JSON.stringify(out)); }
     else { list.forEach(function(f){ var r; try{ r=check(JSON.parse(fs.readFileSync(f,"utf8"))); }catch(x){ r={err:["not valid JSON: "+x.message],warn:[]}; } r.err.forEach(function(x){ bad++; console.log(f+": "+x); }); r.warn.forEach(function(x){ console.log(f+": (hint) "+x); }); }); console.log(bad?bad+" problem(s). Repair them and check again.":"Everything is fine."); process.exit(bad?1:0); } } }
 else root.GWClipFormat=api;
 })(typeof window!=="undefined"?window:this);

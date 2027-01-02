@@ -3,7 +3,8 @@
    Seiten: clipkurse/ (Übersicht, fertig im HTML), clipkurse/<name>/ (Kursseite, Lektion als #id). Das Studio zeigt dieselbe Ansicht als Vorschau: GWClip.mount({root, id, course, preview:true}).
    Fragen: Fenster mit dem Quiz des Gateways (gateway/quizbox.js, Schlüssel ckProg1): Punkte, Buzzer, Sofa-Modus, jede Frage gibt nur einmal Punkte.
    Lektion geschafft = Clip bis zum Ende gesehen und alle Fragen gelöst. Kurs geschafft = alle Lektionen; dann gibt es die Teilnahmebestätigung (PNG, entsteht nur im Browser) und den Meilenstein "c-<name>" in gwDone1.
-   Speicher: ckProg1 {p Punkte (quiz.js), w {"kurs/lektion":1} gesehen, t {"kurs/kapitel/schritt":1} Praxisschritte, l {kurs: letzte Lektion}}, ckSet1 {rate, mute, de}. */
+   Speicher: ckProg1 {p Punkte (quiz.js), w {"kurs/lektion":1} gesehen, t {"kurs/kapitel/schritt":1} Praxisschritte, l {kurs: letzte Lektion}}, ckSet1 {tempo, gap, mute, de}.
+   Tempo (2.1.2027, Wunsch von Kip: langsamer, mehr Bedienung): Der Clip läuft Satz für Satz. Pause hält beim Satz an und macht dort weiter. Standard: Tempo F.TEMPO (0,7), F.GAP Sekunden Pause nach jeder Szene; gap 0 = nach jeder Szene anhalten. Zeiten stehen in format.js (time, secs). */
 (function(){
 "use strict";
 var D=document, W=window, F=W.GWClipFormat, K="ckProg1", SK="ckSet1", QB=null, run=0;
@@ -16,7 +17,7 @@ function mark(g,k){ var p=prog(); if(!p[g][k]){ p[g][k]=1; put(K,p); } }
 function mmss(s){ s=Math.max(1,Math.round(s)); return Math.floor(s/60)+":"+("0"+s%60).slice(-2); }
 function mins(s){ return Math.max(1,Math.round(s/60)); }
 function ic(p){ return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>'; }
-var I={play:"M7 4l13 8-13 8z",pause:"M8 5v14M16 5v14",prev:"M15 5l-7 7 7 7",next:"M9 5l7 7-7 7",vol:"M4 9v6h4l5 4V5L8 9zM16.5 8.500a5 5 0 0 1 0 7",mute:"M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6",full:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",ok:"M5 12.500l4.500 4.500L19 7.500",again:"M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"};
+var I={play:"M7 4l13 8-13 8z",pause:"M8 5v14M16 5v14",prev:"M15 5l-7 7 7 7",next:"M9 5l7 7-7 7",vol:"M4 9v6h4l5 4V5L8 9zM16.5 8.500a5 5 0 0 1 0 7",mute:"M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6",full:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",ok:"M5 12.500l4.500 4.500L19 7.500",first:"M6 5v14M19 5l-9 7 9 7",again:"M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500"};
 
 /* ---------- Bühne: eine Zeile Text -> Bild ---------- */
 var NONE=null;
@@ -52,50 +53,86 @@ function voice(){ if(!SY) return null; var v=SY.getVoices().filter(function(x){ 
   function w(x){ return (/en[-_]US/i.test(x.lang)?4:0)+(/natural|google|premium|enhanced|siri/i.test(x.name)?3:0)+(/samantha|aria|jenny|guy/i.test(x.name)?1:0); }
   return v.sort(function(a,b){ return w(b)-w(a); })[0]; }
 if(SY){ try{ VO=voice(); SY.addEventListener&&SY.addEventListener("voiceschanged",function(){ VO=voice(); }); }catch(e){} }
-/* spricht Satz für Satz (lange Texte brechen in manchen Browsern ab); cb genau einmal. Gibt eine Funktion zum Abbrechen zurück */
+/* teilt einen Text in Sätze; sehr kurze Sätze und Punkte in Zahlen (192.0.2.10) bleiben beim Nachbarn */
+function parts(text){ var j=[]; (String(text).match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g)||[String(text)]).forEach(function(p){ if(j.length&&(p.length<24||!/\s$/.test(j[j.length-1]))) j[j.length-1]+=p; else j.push(p); }); return j; }
+/* spricht einen Satz; cb genau einmal und nie früher, als man den Satz lesen kann (manche Browser melden eine Stimme, die nichts sagt). Gibt {stop, ms} zurück */
 function say(text,rate,mute,cb){
-  var off=false, tm=0, est=Math.max(3,F.words(text)/2.2)*1000/rate; function done(){ if(off) return; off=true; clearTimeout(tm); cb(); }
-  if(mute||!SY||!VO) tm=setTimeout(done,est);
+  var off=false, tm=0, quiet=mute||!SY||!VO, est=F.time(text,rate,quiet)*1000, t0=Date.now(), low=F.words(text)/3.6*1000/rate, u;
+  function done(){ if(off) return; off=true; clearTimeout(tm); cb(); }
+  function rest(ms){ clearTimeout(tm); tm=setTimeout(done,Math.max(0,ms-(Date.now()-t0))); }
+  if(quiet) rest(est);
   else {
-    SY.cancel(); var parts=String(text).match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g)||[text], n=0, j=[];
-    parts.forEach(function(p){ if(j.length&&(p.length<24||!/\s$/.test(j[j.length-1]))) j[j.length-1]+=p; else j.push(p); });
-    tm=setTimeout(done,est*2.5+5000);
-    (function next(){ if(off) return; if(n>=j.length){ done(); return; } var u=new SpeechSynthesisUtterance(j[n++].trim()); u.voice=VO; u.lang=VO.lang; u.rate=rate; u.onend=next; u.onerror=function(e){ if(off) return; if(e.error==="not-allowed"){ clearTimeout(tm); tm=setTimeout(done,est); } else if(e.error!=="interrupted"&&e.error!=="canceled") next(); }; W.__ckU=u; SY.speak(u); })();
+    SY.cancel(); rest(est*2.5+5000); u=new SpeechSynthesisUtterance(String(text).trim()); u.voice=VO; u.lang=VO.lang; u.rate=rate;
+    u.onend=function(){ if(!off) rest(low); }; u.onerror=function(e){ if(!off&&e.error!=="interrupted"&&e.error!=="canceled") rest(F.time(text,rate,true)*1000); }; W.__ckU=u; SY.speak(u);
   }
   return {stop:function(){ off=true; clearTimeout(tm); if(SY) try{ SY.cancel(); }catch(e){} },ms:est};
 }
 
 /* ---------- Player ---------- */
+var RT=[.5,.6,.7,.8,.9,1,1.2], GAPS=[[1,"1 Sekunde"],[2,"2 Sekunden"],[4,"4 Sekunden"],[8,"8 Sekunden"],[0,"Anhalten"]];
 function player(el,l,onEnd){
-  var S=Object.assign({rate:1,mute:0,de:1},get(SK)), i=0, on=false, ended=false, cur=null, tm=0, me=++run, RT=[.75,.9,1,1.2], N=l.scenes.length;
+  var S=Object.assign({tempo:F.TEMPO,gap:F.GAP,mute:0,de:1},get(SK)), N=l.scenes.length, PT=l.scenes.map(function(s){ return parts(s.en); }), me=++run;
+  var i=0, k=0, on=false, ended=false, wait=false, begun=false, cur=null, tm=0, t0=0;   /* i Szene, k Satz, wait = Szene fertig gesprochen, die nächste kommt */
+  delete S.rate; if(RT.indexOf(S.tempo)<0) S.tempo=F.TEMPO; if(!GAPS.some(function(g){ return g[0]===S.gap; })) S.gap=F.GAP;
+  function bt(p,icon,name,txt){ return '<button type="button" data-p="'+p+'" aria-label="'+name+'" title="'+name+'">'+(icon?ic(icon):"")+(txt?'<span>'+txt+'</span>':"")+'</button>'; }
   el.innerHTML='<div class="ck-p" tabindex="0" role="group" aria-label="Clip: '+esc(l.t)+'"><div class="ck-stage"><div class="ck-pic"></div><button type="button" class="ck-big" data-p="play" aria-label="Clip starten">'+ic(I.play)+'</button></div>'+
-    '<div class="ck-cap" aria-live="off"><p lang="en"></p><p lang="de"></p></div><div class="ck-seg">'+l.scenes.map(function(s,n){ return '<button type="button" data-s="'+n+'" aria-label="Szene '+(n+1)+' von '+N+'"><i></i></button>'; }).join("")+'</div>'+
-    '<div class="ck-bar"><button type="button" data-p="prev" aria-label="Szene zurück">'+ic(I.prev)+'</button><button type="button" class="ck-pl" data-p="play"></button><button type="button" data-p="next" aria-label="Szene weiter">'+ic(I.next)+'</button><span class="ck-n"></span><button type="button" class="ck-tx" data-p="rate" title="Sprechtempo"></button><button type="button" class="ck-tx" data-p="de" title="Deutsche Untertitel">DE</button><button type="button" data-p="mute"></button><button type="button" data-p="full" aria-label="Vollbild">'+ic(I.full)+'</button></div></div>';
+    '<div class="ck-cap" aria-live="off"><p lang="en"></p><p lang="de"></p></div><div class="ck-seg">'+l.scenes.map(function(s,n){ return '<button type="button" data-s="'+n+'" aria-label="Szene '+(n+1)+' von '+N+'" title="Szene '+(n+1)+'"><i></i></button>'; }).join("")+'</div>'+
+    '<div class="ck-bar">'+bt("first",I.first,"Clip von vorn","Von vorn")+bt("back",I.again,"Satz noch einmal (zweimal tippen: ein Satz zurück)","Satz")+bt("prev",I.prev,"Szene zurück")+'<button type="button" class="ck-pl" data-p="play"></button>'+bt("next",I.next,"Szene weiter")+'<span class="ck-n"></span><button type="button" data-p="mute"></button>'+bt("full",I.full,"Vollbild")+'</div>'+
+    '<div class="ck-bar ck-set"><span class="ck-tempo" role="group" aria-label="Tempo"><span>Tempo</span><button type="button" data-p="slow" aria-label="Langsamer" title="Langsamer">−</button><output></output><button type="button" data-p="fast" aria-label="Schneller" title="Schneller">+</button></span>'+
+    '<label>Pause nach jeder Szene <select>'+GAPS.map(function(g){ return '<option value="'+g[0]+'"'+(g[0]===S.gap?" selected":"")+'>'+g[1]+'</option>'; }).join("")+'</select></label><button type="button" data-p="de" aria-label="Deutsche Untertitel" title="Deutsche Untertitel">DE</button></div></div>';
   var P=el.firstChild, q=function(s){ return P.querySelector(s); }, pic=q(".ck-pic"), caps=P.querySelectorAll(".ck-cap p"), segs=P.querySelectorAll(".ck-seg button");
   function ui(){
-    var b=q(".ck-pl"); b.innerHTML=ic(on?I.pause:ended?I.again:I.play)+'<span>'+(on?"Pause":ended?"Noch einmal":i?"Weiter":"Abspielen")+'</span>';
-    q(".ck-big").hidden=on||i>0||ended; q(".ck-n").textContent=(i+1)+" / "+N; q('[data-p="rate"]').textContent=String(S.rate).replace(".",",")+"×"; q('[data-p="rate"]').setAttribute("aria-label","Sprechtempo "+S.rate);
-    q('[data-p="de"]').setAttribute("aria-pressed",!!S.de); caps[1].hidden=!S.de; var m=q('[data-p="mute"]'); m.innerHTML=ic(S.mute?I.mute:I.vol); m.setAttribute("aria-pressed",!!S.mute); m.setAttribute("aria-label",S.mute?"Stimme einschalten":"Stimme ausschalten");
+    var b=q(".ck-pl"), x=on?"Pause":ended?"Noch einmal":begun?"Weiter":"Abspielen", m=q('[data-p="mute"]'), t=RT.indexOf(S.tempo);
+    b.innerHTML=ic(on?I.pause:ended?I.again:I.play)+'<span>'+x+'</span>'; b.setAttribute("aria-label",x);
+    q(".ck-big").hidden=begun||ended; q(".ck-n").textContent=(i+1)+" / "+N; q(".ck-tempo output").textContent=String(S.tempo).replace(".",",")+"×"; q('[data-p="slow"]').disabled=t===0; q('[data-p="fast"]').disabled=t===RT.length-1;
+    q('[data-p="de"]').setAttribute("aria-pressed",!!S.de); caps[1].hidden=!S.de; m.innerHTML=ic(S.mute?I.mute:I.vol); m.setAttribute("aria-pressed",!!S.mute); m.title=S.mute?"Stimme einschalten":"Stimme ausschalten"; m.setAttribute("aria-label",m.title);
+    [].forEach.call(caps[0].children,function(s,n){ s.className=begun&&!ended&&!wait&&n===k?"now":""; });
   }
-  function show(){ var s=l.scenes[i]; if(pic.dataset.i!==String(i)||on){ pic.dataset.i=i; render(pic,s.show); } caps[0].textContent=s.en; caps[1].textContent=s.de; [].forEach.call(segs,function(b,n){ b.className=n<i||ended?"full":n===i?"now":""; b.firstChild.style.transition="none"; b.firstChild.style.width=n<i||ended?"100%":"0"; }); ui(); }
+  /* Anteil der Szene bis vor Satz n */
+  function part(n){ var a=PT[i].map(F.words), z=a.reduce(function(x,y){ return x+y; },0); return z?a.slice(0,n).reduce(function(x,y){ return x+y; },0)/z*100:0; }
+  function fill(w,ms){ var b=segs[i].firstChild; if(ms){ void b.offsetWidth; b.style.transition="width "+ms+"ms linear"; } else b.style.transition="none"; b.style.width=w+"%"; }
+  function freeze(){ var b=segs[i].firstChild, w=b.getBoundingClientRect().width/(segs[i].getBoundingClientRect().width||1)*100; fill(Math.min(100,w)); }
+  function show(again){
+    var s=l.scenes[i]; if(pic.dataset.i!==String(i)||again){ pic.dataset.i=i; render(pic,s.show); }
+    if(caps[0].dataset.i!==String(i)){ caps[0].dataset.i=i; caps[0].innerHTML=PT[i].map(function(t){ return '<span>'+esc(t.trim())+'</span>'; }).join(" "); caps[1].textContent=s.de; }
+    [].forEach.call(segs,function(b,n){ b.className=n<i||ended?"full":n===i?"now":""; if(n!==i){ b.firstChild.style.transition="none"; b.firstChild.style.width=n<i||ended?"100%":"0"; } }); fill(ended||wait?100:part(k)); ui();
+  }
   function hush(){ clearTimeout(tm); if(cur){ cur.stop(); cur=null; } }
+  function stop(){ if(on){ on=false; freeze(); } hush(); ui(); }
+  function end(){ hush(); on=false; wait=false; ended=true; show(); onEnd(); }
+  function later(f,ms){ tm=setTimeout(function(){ if(on) f(); },ms); }
   function speak(){
-    hush(); show(); if(me!==run||!el.isConnected){ on=false; return; }
-    cur=say(l.scenes[i].en,S.rate,S.mute,function(){ tm=setTimeout(function(){ if(!on) return; if(i<N-1){ i++; speak(); } else { on=false; ended=true; show(); onEnd(); } },500); });
-    var b=segs[i].firstChild; void b.offsetWidth; b.style.transition="width "+cur.ms+"ms linear"; b.style.width="100%";
+    hush(); on=true; begun=true; ended=false; wait=false; if(me!==run||!el.isConnected){ on=false; return; }
+    show(k===0); t0=Date.now();
+    cur=say(PT[i][k],S.tempo,S.mute,function(){
+      cur=null;
+      if(k<PT[i].length-1){ k++; later(speak,F.breath(S.tempo)*1000); return; }
+      if(i===N-1){ later(end,800); return; }
+      wait=true; if(S.gap) later(ahead,S.gap*1000); else on=false; ui();
+    });
+    fill(part(k+1),cur.ms);
   }
-  function toggle(){ if(on){ on=false; hush(); show(); } else { if(ended){ ended=false; i=0; } on=true; speak(); } }
-  function to(n){ if(n<0) n=0; if(n>=N){ if(!ended&&i===N-1){ on=false; hush(); ended=true; show(); onEnd(); } return; } ended=false; i=n; if(on) speak(); else { hush(); show(); } }
+  function ahead(){ i++; k=0; speak(); }
+  function toggle(){ if(on) stop(); else if(ended){ i=k=0; speak(); } else if(wait) ahead(); else speak(); }
+  function to(n){ if(n>=N){ if(!ended&&i===N-1) end(); return; } var go=on; hush(); ended=wait=false; i=Math.max(0,n); k=0; begun=begun||i>0; if(go) speak(); else show(); }
+  /* Satz noch einmal; kurz nach dem Satzanfang: ein Satz zurück */
+  function back(){ if(on&&!wait&&Date.now()-t0<1500){ if(k) k--; else if(i){ i--; k=PT[i].length-1; } } speak(); }
+  function tempo(d){ var n=RT.indexOf(S.tempo)+d; if(n<0||n>=RT.length) return; S.tempo=RT[n]; put(SK,S); if(on&&!wait) speak(); else ui(); }
   P.addEventListener("click",function(e){
     var b=e.target.closest("button"), a; if(!b){ if(e.target.closest(".ck-stage")) toggle(); return; }
     if(b.dataset.s!=null){ to(+b.dataset.s); return; } a=b.dataset.p;
-    if(a==="play") toggle(); else if(a==="prev") to(i-1); else if(a==="next") to(i+1);
+    if(a==="play") toggle(); else if(a==="first"){ i=k=0; speak(); } else if(a==="back") back(); else if(a==="prev") to(i-1); else if(a==="next") to(i+1); else if(a==="slow") tempo(-1); else if(a==="fast") tempo(1);
     else if(a==="full"){ if(D.fullscreenElement) D.exitFullscreen(); else if(P.requestFullscreen) P.requestFullscreen().catch(function(){}); else P.classList.toggle("ck-fs"); }
-    else { if(a==="rate") S.rate=RT[(RT.indexOf(S.rate)+1)%RT.length]; if(a==="mute") S.mute=S.mute?0:1; if(a==="de") S.de=S.de?0:1; put(SK,S); if(a!=="de"&&on) speak(); else ui(); }
+    else { if(a==="mute") S.mute=S.mute?0:1; if(a==="de") S.de=S.de?0:1; put(SK,S); if(a==="mute"&&on&&!wait) speak(); else ui(); }
   });
-  P.addEventListener("keydown",function(e){ if(e.ctrlKey||e.metaKey||e.altKey) return; if(e.key==="ArrowRight"){ e.preventDefault(); to(i+1); } else if(e.key==="ArrowLeft"){ e.preventDefault(); to(i-1); } else if((e.key===" "||e.key==="k")&&e.target===P){ e.preventDefault(); toggle(); } });
+  q("select").addEventListener("change",function(){ S.gap=+this.value; put(SK,S); if(on&&wait){ clearTimeout(tm); if(S.gap) later(ahead,S.gap*1000); else { on=false; ui(); } } });
+  P.addEventListener("keydown",function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="SELECT") return; var x=e.key;
+    if(x==="ArrowRight") to(i+1); else if(x==="ArrowLeft") to(i-1); else if(x==="r"||x==="R") back(); else if(x==="-") tempo(-1); else if(x==="+") tempo(1); else if(x==="Home"){ i=k=0; speak(); } else if((x===" "||x==="k")&&e.target===P) toggle(); else return;
+    e.preventDefault();
+  });
   show();
-  return {stop:function(){ on=false; hush(); },to:function(n){ on=true; ended=false; i=n; speak(); P.scrollIntoView({block:"nearest",behavior:"smooth"}); }};
+  return {stop:stop,to:function(n){ i=n; k=0; speak(); P.scrollIntoView({block:"nearest",behavior:"smooth"}); }};
 }
 W.addEventListener("pagehide",function(){ if(SY) try{ SY.cancel(); }catch(e){} });
 
@@ -107,7 +144,7 @@ function solved(l){ var d=W.GWDone, n=0; (l.quiz||[]).forEach(function(q){ if(d&
 function mount(O){
   var R=O.root, C=O.course, id=O.id, full=O.preview||!O.load, PL=null, now="", U="clipkurse/"+id+"/";
   function all(){ var a=[]; C.chapters.forEach(function(k,ki){ k.lessons.forEach(function(l,li){ a.push({k:k,ki:ki,l:l,li:li}); }); }); return a; }
-  function len(l){ return l.s||F.secs(l); }
+  function len(l){ return l.s||F.secs(l,F.TEMPO); }
   function total(){ return all().reduce(function(n,x){ return n+len(x.l); },0); }
   function seen(l){ return !O.preview&&!!prog().w[id+"/"+l.id]; }
   function ok(l){ return !O.preview&&full&&seen(l)&&solved(l)===l.quiz.length; }
@@ -178,7 +215,7 @@ function mount(O){
     else if(b.dataset.a==="home") open("",true,true);
     else if(b.dataset.a==="quiz") quiz(all().filter(function(y){ return y.l.id===now; })[0]);
     else if(b.dataset.a==="cert"){ t=R.querySelector("#ckName"); if(!t.value.trim()){ t.focus(); return; } paper(C,all().length,t.value.trim()); }
-    else if(b.dataset.say){ if(PL) PL.stop(); say(b.dataset.say,.9,0,function(){}); }
+    else if(b.dataset.say){ if(PL) PL.stop(); say(b.dataset.say,.75,0,function(){}); }
     else if(b.dataset.sc&&PL) PL.to(+b.dataset.sc);
   }
   function onChange(e){ var k=e.target.dataset&&e.target.dataset.t, p; if(!k||O.preview) return; p=prog(); if(e.target.checked) p.t[k]=1; else delete p.t[k]; put(K,p); if(!R.querySelector("input[data-t]:not(:checked)")&&W.GWAkt) W.GWAkt.add("ckt-"+k.replace(/\/\d+$/,""),15,"Praxisaufgabe erledigt",{g:"clipt",max:45}); }
