@@ -131,9 +131,29 @@ function paint(top){
   X.innerHTML='<p class="cs-say" id="csSay" role="status" hidden></p>'+(d?head(d)+[null,s1,s2,s3,s4][step](d):home());
   say(msg[0],msg[1]); busy(); if(d&&step===3&&ed) stages(); if(top) X.scrollIntoView({block:"start"});
 }
+/* ---------- Zufallskurs: ein Klick, fertig ----------
+   random(0) baut den Kurs sofort aus dem Material des Gateways (studio/zufall.js). random(1) würfelt Themen, und Claude schreibt im Hintergrund. Adresse #zufall = random(0) beim Öffnen.
+   gwClipRnd1 {pool, len, pub}. d.rnd = der Kurs, wie er gewürfelt wurde: „Another one“ ersetzt ihn nur, wenn nichts daran geändert wurde. d.auto = nach dem Schreiben gleich veröffentlichen. */
+var RK="gwClipRnd1", LENS=[6,12,20,40,60], RS=Object.assign({pool:"fi",len:0,pub:0},J(LS(RK),{}));
+function rcard(){ return '<section class="cs-card cs-rnd"><h2>One click, one course</h2><p>The dice choose the Lernfelder and topics, mix them and fill everything in: outline, clips, words, questions and practice tasks.</p><div class="cs-row"><button type="button" class="btn key cs-dice" data-a="random">🎲 Create a random course</button><button type="button" class="btn" data-job data-a="randomAI">🎲 Let Claude write a random course</button></div>'+
+  '<p class="hint">The first button is ready at once. It uses the checked explanations of the Gateway and needs no key. Claude writes freer texts and also mixes in grammar and other Gateway topics, but takes longer and needs your access key.</p><details class="cs-in"><summary>Dice settings</summary><div class="cs-grid"><label>Choose from<select data-rs="pool">'+op("fi","Fachinformatiker: LF1 to LF12",RS.pool)+op("all","All Lernfelder and modules",RS.pool)+'</select></label><label>Length<select data-rs="len">'+op(0,"Random: 6, 12 or 20 lessons",RS.len)+LENS.map(function(n){ return op(n,n+" lessons, about "+mins(n)+" minutes",RS.len); }).join("")+'</select></label></div><label class="cs-ck"><input type="checkbox" data-rs="pub"'+(RS.pub?" checked":"")+'><span>Publish it right away <small>without a look at it first, needs your access key</small></span></label></details></section>'; }
+function some(a){ return a[Math.floor(Math.random()*a.length)]; }
+function rlen(){ return +RS.len||some([6,12,20]); }
+function random(ai){
+  var n=rlen(), old=cur(), m=Math.min(6,Math.max(2,Math.round(n/5)+Math.floor(Math.random()*2)));
+  if(ai){ withKey(function(){ var d=add(fresh({size:{6:"s",12:"m",20:"l",40:"xl",60:"xxl"}[n]})), ab=Math.random()<.5?/^LF1[0-2]a$/:/^LF1[0-2]b$/, L=W.GWClipRandom.mix(AREAS[0].s.filter(function(s){ return !ab.test(s.k)&&( RS.pool==="all"||/^LF\d/.test(s.k)); })).slice(0,m), a=[], g=AREAS.filter(function(x){ return x.n==="Grammatik"; })[0], o=some(AREAS.filter(function(x){ return /^(Redemittel|Recherche|Tutorials|Computergeschichte|Häufige Fehler)$/.test(x.n); }).concat([null]));
+      L.forEach(function(s){ var t=some(s.l.filter(function(x){ return x[1]; }))||s.l[0]; a.push([s.k,t[0]]); }); [g,o].forEach(function(x){ if(x){ var s=some(x.s); a.push([s.k,some(s.l)[0]]); } });
+      setPicks(d,a); d.auto=RS.pub?1:0; keep(); show(2); job("write",d,""); }); return; }
+  say("Rolling the dice …");
+  W.GWClipRandom.build({pool:RS.pool,lessons:n,lfs:m,get:function(u){ return fetch(u).then(function(r){ if(!r.ok) throw new Error(u); return r.json(); }); }}).then(function(c){
+    if(old&&old.rnd&&old.rnd===JSON.stringify(old.c)) delete ST.d[ST.cur];
+    var d=fresh({topic:c.title,size:"own",ch:c.chapters.length,le:Math.max.apply(null,c.chapters.map(function(k){ return k.lessons.length; }))}); d.c=c; d.rnd=JSON.stringify(c); add(d); show(4);
+    say("Your course is ready: "+lessons(c).length+" lessons from "+c.lf.split(" + ").join(", ")+"."); if(RS.pub&&!F.check(c).err.length) withKey(function(){ job("publish",d,""); });
+  }).catch(function(){ say("The course could not be created. Check your connection and try again.",1); });
+}
 function home(){
   var k=Object.keys(ST.d).sort(function(a,b){ return ST.d[b].t-ST.d[a].t; });
-  return '<section class="cs-card"><h2>Make a course in four steps</h2><ol class="cs-how"><li><b>Idea.</b> Topics, level, length. You can mix several Lernfelder and other Gateway topics.</li><li><b>Outline.</b> An AI suggests chapters and lessons, or you type them yourself.</li><li><b>Lessons.</b> The AI writes each chapter. You can change every picture, sentence and question.</li><li><b>Preview and publish.</b> Play the course exactly as students will see it, then put it online.</li></ol><div class="cs-row"><button type="button" class="btn key" data-a="new">New course</button><button type="button" class="btn" data-a="load">Open a course file</button><input type="file" id="csFile" accept=".json,application/json" hidden></div></section>'+
+  return rcard()+'<section class="cs-card"><h2>Make a course in four steps</h2><ol class="cs-how"><li><b>Idea.</b> Topics, level, length. You can mix several Lernfelder and other Gateway topics.</li><li><b>Outline.</b> An AI suggests chapters and lessons, or you type them yourself.</li><li><b>Lessons.</b> The AI writes each chapter. You can change every picture, sentence and question.</li><li><b>Preview and publish.</b> Play the course exactly as students will see it, then put it online.</li></ol><div class="cs-row"><button type="button" class="btn key" data-a="new">New course</button><button type="button" class="btn" data-a="load">Open a course file</button><input type="file" id="csFile" accept=".json,application/json" hidden></div></section>'+
     (k.length?'<section class="cs-card"><h2>Drafts on this device</h2><ul class="cs-list">'+k.map(function(i){ var d=ST.d[i], a=lessons(d.c), r=a.filter(function(x){ return ready(x.l); }).length; return '<li><div><b>'+esc(name(d))+'</b><small>'+(a.length?r+" of "+a.length+" lessons ready":"No outline yet")+(d.base?" · changes to a live course":"")+'</small></div><div class="cs-row"><button type="button" class="btn" data-a="open" data-i="'+i+'">Continue</button><button type="button" class="btn" data-a="drop" data-i="'+i+'">Delete draft</button></div></li>'; }).join("")+'</ul></section>':"")+
     '<section class="cs-card"><h2>Courses on the website</h2>'+(live.length?'<ul class="cs-list">'+live.map(function(c){ return '<li><div><b>'+esc(c.title)+'</b><small>'+(c.status==="published"?"Online":"Offline")+' · '+c.n+' lessons · '+esc(c.level)+(c.lf?" · "+esc(c.lf):"")+'</small></div><div class="cs-row"><button type="button" class="btn" data-a="edit" data-s="'+esc(c.slug)+'">Edit</button>'+(c.status==="published"?'<a class="btn" href="clipkurse/'+esc(c.slug)+'/">View</a><button type="button" class="btn" data-job data-a="unpublish" data-s="'+esc(c.slug)+'">Take offline</button>':'<button type="button" class="btn" data-job data-a="delete" data-s="'+esc(c.slug)+'">Delete for good</button>')+'</div></li>'; }).join("")+'</ul>':'<p class="hint">None yet.</p>')+'</section>';
 }
@@ -184,7 +204,7 @@ function s4(d){
   var r=F.check(d.c), a=lessons(d.c), ok=!r.err.length;
   return '<section class="cs-card"><h2>'+(ok?"Ready to publish":"Not finished yet")+'</h2>'+(ok?'<p>'+a.length+' lessons, about '+Math.max(1,Math.round(a.reduce(function(n,x){ return n+F.secs(x.l,F.TEMPO); },0)/60))+' minutes of clips.</p>':'<ul class="cs-errs">'+r.err.slice(0,15).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+(r.err.length>15?'<li>and '+(r.err.length-15)+' more</li>':"")+'</ul>')+
     (r.warn.length?'<details class="cs-in"><summary>'+r.warn.length+(r.warn.length===1?" suggestion":" suggestions")+' (you can publish anyway)</summary><ul class="cs-errs">'+r.warn.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></details>':"")+
-    '<div class="cs-row"><button type="button" class="btn key" data-job data-a="publish"'+(ok?"":" disabled data-off")+'>'+(d.base?"Publish the changes":"Publish on the website")+'</button><button type="button" class="btn" data-a="save">Save as a file</button></div><p class="hint">Publishing needs your access key. Without it, save the course as a file and send it to Claude in a chat: "Publish this Clipkurs on the Gateway."</p></section>'+
+    '<div class="cs-row"><button type="button" class="btn key" data-job data-a="publish"'+(ok?"":" disabled data-off")+'>'+(d.base?"Publish the changes":"Publish on the website")+'</button><button type="button" class="btn" data-a="save">Save as a file</button>'+(d.rnd?'<button type="button" class="btn" data-a="random">🎲 Another random course</button>':"")+'</div><p class="hint">Publishing needs your access key. Without it, save the course as a file and send it to Claude in a chat: "Publish this Clipkurs on the Gateway."</p></section>'+
     (a.some(function(x){ return ready(x.l); })?'<section class="cs-card"><h2>Ask Claude for changes</h2><label>What should change in this course?<textarea id="csRev" rows="3" maxlength="4000" placeholder="e.g. Make chapter 2 easier. Use more examples from a help desk. Add a lesson about passwords."></textarea></label><div class="cs-row"><button type="button" class="btn" data-job data-a="revise">Revise with Claude in the background</button></div></section><section class="cs-card"><h2>Preview</h2><p class="hint">This is what students see. Points and progress are not counted here. Lessons that are not finished stay closed.</p><div id="csPrev" lang="de"></div></section>':"");
 }
 function preview(){ var b=$("#csPrev"), d=cur(); if(b) PV=W.GWClip.mount({root:b,id:"vorschau",course:JSON.parse(JSON.stringify(d.c)),preview:true}); }
@@ -194,7 +214,7 @@ function count(){ var o=parse($("#csOut").value), n=o.chapters.reduce(function(a
 /* ---------- events ---------- */
 X.addEventListener("submit",function(e){ e.preventDefault(); if(e.target.id==="csIdea"){ var d=cur(); if(!d.f.topic.trim()) return; var z=dim(d.f); if(z[0]*z[1]>F.MAXL){ say(lenText(d),1); return; } say(""); show(2); } });
 X.addEventListener("input",function(e){
-  var t=e.target, d=cur(), l=el(); if(!d) return;
+  var t=e.target, d=cur(), l=el(); if(t.dataset.rs){ RS[t.dataset.rs]=t.type==="checkbox"?(t.checked?1:0):t.value; LS(RK,JSON.stringify(RS)); return; } if(!d) return;
   if(t.dataset.pk){ PK[t.dataset.pk]=+t.value; if(t.dataset.pk==="a") PK.s=0; $("#csPk").innerHTML=picker(d); $('[data-pk="'+t.dataset.pk+'"]').focus(); return; }
   if(t.dataset.pick!=null){ var S=AREAS[PK.a].s[PK.s], a=picks(d).filter(function(x){ return !(x[0]===S.k&&x[1]===t.dataset.pick); }); if(t.checked){ if(a.length>=F.MAXT){ t.checked=false; say("A course can mix up to "+F.MAXT+" topics.",1); return; } a.push([S.k,t.dataset.pick]); } setPicks(d,a); repick(); return; }
   if(t.form&&t.form.id==="csIdea"){ var n=t.name; if(n==="level") d.c[n]=t.value; else d.f[n]=t.type==="checkbox"?(t.checked?1:0):t.value; keep(); if(n==="size"){ paint(); $('[name="size"]').focus(); } else { $("#csLen").textContent=lenText(d); if(msg[1]) say(""); } return; }
@@ -212,6 +232,7 @@ function edit(s){ var k=Object.keys(ST.d).filter(function(i){ return ST.d[i].bas
 X.addEventListener("click",function(e){
   var b=e.target.closest("[data-a]"), d=cur(), a, l, i, n, t, o, r; if(!b||b.disabled) return; if(b.closest("#csPrev")) return; a=b.dataset.a;
   if(a==="new"){ add(fresh()); say(""); show(1); }
+  else if(a==="random"||a==="randomAI") random(a==="randomAI");
   else if(a==="home"){ ST.cur=""; ed=null; keep(); LS(KEY,JSON.stringify(ST)); say(""); list(); paint(true); }
   else if(a==="open"){ ST.cur=b.dataset.i; ed=null; d=cur(); say(""); show(!d.c.chapters.length?(d.f.topic?2:1):lessons(d.c).every(function(x){ return ready(x.l); })?4:3); }
   else if(a==="drop"){ if(twice(b,"d"+b.dataset.i)){ delete ST.d[b.dataset.i]; LS(KEY,JSON.stringify(ST)); paint(); } }
@@ -282,7 +303,7 @@ function follow(j){
     if(good&&a.course&&d){ take2(d,a.course); ST.cur=j.id; keep(); show(4); }
     if(good&&j.mode==="publish"&&d){ delete ST.d[j.id]; ST.cur=""; LS(KEY,JSON.stringify(ST)); paint(true); }
     say(a.status==="question"?"Claude asks: "+a.text:a.text||"Something went wrong.",!good&&a.status!=="question"&&a.status!=="nochange");
-    if(good&&a.site) up(j,a.text,0); list(); return true;
+    if(good&&a.site) up(j,a.text,0); list(); if(good&&j.mode==="write"&&d&&d.auto){ delete d.auto; keep(); if(!F.check(d.c).err.length) job("publish",d,""); } return true;
   }
   function up(j,t,i){ fetch("clipkurse/stand.json?"+j.rid+i,{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(x){ return x.rid===j.rid; },function(){ return false; }).then(function(y){ if(msg[0]!==t) return; if(y){ say(t+" The website is updated."+(j.mode==="publish"?" Address: "+new URL("clipkurse/"+j.slug+"/",D.baseURI).href:"")); list(); } else if(i<60) wait(5000).then(function(){ up(j,t,i+1); }); }); }
   round();
@@ -292,7 +313,7 @@ function list(){ return fetch("clipkurse/alle.json",{cache:"no-cache"}).then(fun
 
 /* ---------- start ---------- */
 Promise.all([fetch("clipkurse/studio/regeln.txt",{cache:"no-cache"}).then(function(r){ return r.text(); }),Promise.all(["meilensteine/liste.json","gateway/phrases.json"].map(function(u){ return fetch(u).then(function(r){ return r.json(); }).catch(function(){ return null; }); })),list()]).then(function(a){
-  rules=a[0].trim(); if(a[1][0]) AREAS=buildAreas(a[1][0],a[1][1]); var h=location.hash.slice(1), d; if(h&&h!=="inhalt"){ edit(h); } else if(d=cur()) show(!d.c.chapters.length?(d.f.topic?2:1):3,false); else paint();
+  rules=a[0].trim(); if(a[1][0]) AREAS=buildAreas(a[1][0],a[1][1]); var h=location.hash.slice(1), d; if(h==="zufall"){ history.replaceState(null,"",location.pathname+location.search); paint(); random(0); } else if(h&&h!=="inhalt"){ edit(h); } else if(d=cur()) show(!d.c.chapters.length?(d.f.topic?2:1):3,false); else paint();
   var j=J(SS(JOB),null); if(j&&j.up){ SS(JOB,null); busy(); say("Sending was interrupted, because the page was reloaded. Please tap the button again.",1); } else if(j&&SS(TOK)) follow(j);
 },function(){ X.innerHTML='<p>The Studio could not be loaded. Check your connection and reload the page.</p>'; });
 })();
