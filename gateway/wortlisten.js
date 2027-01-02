@@ -119,7 +119,7 @@ function draw(){ var ex=S.b==="extra"; fix(); lim=250;
   $("wlT").textContent=name(); var c=ex||lf()?null:D.c[ix()+wa()[2]], v=c&&c[N.indexOf(size())];
   $("wlC").textContent=ex?X[S.x][1]:lf()?D.f[S.f].n+". Oben stehen die Wörter, die in diesem "+was()+" besonders oft vorkommen und typisch dafür sind.":v?"Mit diesen "+size().toLocaleString("de-DE")+" Wörtern kennst du etwa "+v+" % aller "+(S.w==="alle"?"Nomen, Verben, Adjektive und Adverbien":wa()[1])+" in den "+(S.b==="it"?"IT":"Business")+"-Texten des Gateways.":"Das häufigste Wort steht oben.";
   if(lf()) $("wlC").insertAdjacentHTML("beforeend",' <a href="#'+S.f.toLowerCase()+'">Themen in '+S.f+" ansehen →</a>");
-  bar=window.GWBox?window.GWBox.bar($("wlQ"),"Quiz mit Punkten starten",function(){ return {title:name(),kick:"Wortlisten · B2–C1",list:ql(),id:"wl-"+(ex?S.x:lf()?S.f:S.b+"-"+S.w+"-"+size()),pk:"wlProg1",done:prog}; },"Fragen"):null;
+  bar=window.GWBox?window.GWBox.bar($("wlQ"),"Quiz mit Punkten starten",function(){ return {title:name(),kick:"Wortlisten · B2–C1",list:ql(),id:"wl-"+(ex?S.x:lf()?S.f:S.b+"-"+S.w+"-"+size()),pk:"wlProg1",report:true,done:prog}; },"Fragen"):null;
   list(); save(); }
 var bar=null;
 function prog(){ solved(); var l=ql(),c=window.GWBox?window.GWBox.count(l):{n:1,done:0},p=$("wlP"); p.firstChild.style.width=(c.n?100*c.done/c.n:0)+"%"; p.setAttribute("aria-label",c.done+" von "+c.n+" gelöst"); rows(); }

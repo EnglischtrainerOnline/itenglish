@@ -284,8 +284,16 @@ function answer(i,btn){
   }
   var s=$("qgStr"); if(G.streak>=2){ s.hidden=false; s.textContent="🔥 "+G.streak+" in Folge"+(G.streak>=BFROM&&gain?" · Bonus +"+BONUS:""); if(ok) again(s,"qg-bump"); } else s.hidden=true;
   $("qgDots").children[G.i].className=ok?"ok":"no";
+  if(G.S.report&&W.GWMelden) reportBtn(i);
   var nx=$("qgNext"); nx.hidden=false; try{ nx.focus({preventScroll:true}); }catch(e){}
   if(nx.getBoundingClientRect().bottom>W.innerHeight&&nx.scrollIntoView) nx.scrollIntoView({block:"end",behavior:RED?"auto":"smooth"});
+}
+/* „Frage melden“ (S.report, bisher nur Wortlisten): schreibt Frage, Antworten, Lösung und eigene Wahl in die Meldung (melden.js). Geschickt wird nur, was man in der E-Mail selbst abschickt. */
+function reportBtn(pick){
+  var act=$("qgNext").parentNode, b=D.createElement("button"), q=G.qs[G.i], ti=G.S.title; b.type="button"; b.className="qg-rep"; b.textContent="Frage melden";
+  b.onclick=function(){ var o=[].map.call(D.querySelectorAll("#qgCard .qg-o"),function(x,k){ return ABC.charAt(k)+") "+x.querySelector("span").textContent.trim()+(k===q.a?"  (Lösung)":"")+(k===pick?"  (meine Antwort)":""); });
+    W.GWMelden.open({t:ti,q:$("qgQ").textContent.trim()+"\n"+o.join("\n")}); };
+  act.insertBefore(b,$("qgNext"));
 }
 function expl(q){ return q.e?'<p class="qg-ex"'+(q.de?' lang="de"':' lang="en"')+'>'+tx(q,q.e)+'</p>':''; }
 function stars(k){ return k>=.9?3:k>=.7?2:k>=.5?1:0; }
