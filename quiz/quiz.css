@@ -11,9 +11,12 @@
 .qg-setup[data-min]{margin-top:10px}.qg-setup[data-min] h2{display:none}
 
 .qg{position:relative;margin:22px 0 0;padding:20px 22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px #0000,0 18px 50px -30px var(--accent);overflow:hidden}
-.qg:fullscreen{margin:0;border:0;border-radius:0;padding:clamp(18px,4vw,56px);background:var(--bg);overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.qg:fullscreen{margin:0;border:0;border-radius:0;padding:clamp(18px,4vw,56px);background:var(--bg);overflow:auto;display:flex;flex-direction:column;justify-content:safe center}
 .qg:fullscreen>*{width:min(100%,980px);margin-left:auto;margin-right:auto}
 .qg:fullscreen .qg-q{font-size:clamp(22px,2.6vw,32px)}.qg:fullscreen .qg-o{font-size:clamp(18px,1.6vw,22px);min-height:72px}
+/* großer Bildschirm: das Quiz wächst mit und füllt ihn aus */
+@media(min-width:1300px) and (min-height:800px){.qg:fullscreen>*{zoom:1.25}}@media(min-width:1800px) and (min-height:950px){.qg:fullscreen>*{zoom:1.5}}@media(min-width:2400px) and (min-height:1300px){.qg:fullscreen>*{zoom:2}}
+@media(min-width:1000px) and (min-height:1400px) and (orientation:portrait){.qg:fullscreen .qg-q{font-size:46px;margin-block:36px}.qg:fullscreen .qg-ops{grid-template-columns:1fr;gap:22px}.qg:fullscreen .qg-o{font-size:32px;min-height:150px;padding-inline:30px}.qg:fullscreen .qg-fb,.qg:fullscreen .qg-fb *{font-size:26px}}
 .qg-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
 .qg-ttl{min-width:0}.qg-ttl small{display:block;font:500 13.5px var(--mono);color:var(--muted)}.qg-ttl b{display:block;font:700 21px/1.25 var(--display);color:var(--accent);overflow-wrap:anywhere}.qg-ttl b:focus{outline:0}
 .qg-tools{display:flex;gap:6px;flex:none}

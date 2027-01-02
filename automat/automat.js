@@ -8,7 +8,7 @@
 (function(){
 "use strict";
 var D=document, W=window, Q=W.GWQuizGen, L=W.GWAutomatLage, PK="jkProg1", SK="jkSet1", host=D.getElementById("jk"); if(!host||!Q||!L) return;
-var BASE="automat/", RED=W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches, MQ=W.matchMedia("(max-width:860px)");
+var BASE="automat/", RED=W.matchMedia&&W.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- Werte zum Einstellen ---------- */
 var PT=10, BONUS=5, BFROM=3;                                            /* wie im Quiz: 10 je Antwort, ab der 3. in Folge +5 */
 var JP=[["Mini",50,1,1/20],["Maxi",150,2,1/60],["Mega",500,5,1/200]];   /* Name, Startwert, Zuwachs je richtiger Antwort, Chance je Drehung */
@@ -51,7 +51,7 @@ function tool(id,txt,ic,tip,press){ return '<button type="button" id="'+id+'" ti
 host.innerHTML='<div class="jk-bar"><div class="jk-th"><small id="jkKick">Jackpot-Automat</small><b id="jkTitle">Wird geladen …</b></div><div class="jk-tools">'+
   tool("jkTopic","Thema wechseln","🔀","Lernfeld oder anderes Thema wählen")+tool("jkDice","Zufall","🎲","Zufällige Themen aus dem ganzen Gateway")+tool("jkAuto","Selbst drehen","↻","Nach jeder richtigen Antwort drehen die Walzen von selbst",set.auto)+
   tool("jkSnd","",set.snd?"🔊":"🔇","Ton an oder aus",set.snd)+(D.fullscreenEnabled?tool("jkFull","","⛶","Vollbild"):"")+'<a href="tech-arcade/" id="jkX" title="Automat schließen, zurück zur Spielhalle" aria-label="Automat schließen"><span aria-hidden="true">✕</span></a></div></div>'+
-  '<div class="jk-room"><div class="jk-stage" id="jkStage"><img class="jk-img" id="jkImg" alt="" decoding="async"><img class="jk-img jk-gold" id="jkGold" alt="" decoding="async"><div class="jk-on" id="jkOn" aria-hidden="true"></div>'+
+  '<div class="jk-room" id="jkRoom"><div class="jk-stage" id="jkStage"><div class="jk-img" id="jkImg" aria-hidden="true"></div><div class="jk-img jk-gold" id="jkGold" aria-hidden="true"></div><div class="jk-on" id="jkOn" aria-hidden="true"></div>'+
   '<div class="jk-scr jk-kopf" id="jkKopf">'+[2,1,0].map(function(i){ return '<div class="jk-j jk-j'+i+'" data-j="'+i+'"><small>'+JP[i][0]+'-Jackpot</small><b id="jkJ'+i+'">0</b><i>Punkte</i></div>'; }).join("")+"</div>"+
   '<canvas class="jk-reel" id="jkReel" role="img" aria-label="Fünf Walzen"></canvas><div class="jk-line" id="jkLine" aria-hidden="true"></div><div class="jk-glass" id="jkGlass" aria-hidden="true"></div>'+
   '<div class="jk-scr jk-frage" id="jkFrage"></div><div class="jk-pan" id="jkLinks"><small>Deine Punkte</small><b id="jkPts">0</b></div><div class="jk-pan" id="jkRechts"><small id="jkRl">Serie</small><b id="jkSer">0</b></div>'+
@@ -59,11 +59,20 @@ host.innerHTML='<div class="jk-bar"><div class="jk-th"><small id="jkKick">Jackpo
   '<div class="jk-pick" id="jkPick" hidden><div class="jk-pk"><div class="jk-ph"><h2>Thema wählen</h2><button type="button" id="jkPx" aria-label="Auswahl schließen">✕</button></div><div id="jkForm"></div></div></div><p class="jk-sr" id="jkSay" role="status"></p>';
 var stage=$("jkStage"), F=$("jkFrage"), B=$("jkBtn"), cv=$("jkReel"), cx=cv.getContext("2d");
 function say(t){ $("jkSay").textContent=t; }
-var mode="";
+/* Der Automat füllt immer den ganzen Platz (Kips Wunsch, 2.1.2027): im Vollbild den Bildschirm, sonst das Fenster unter dem Menü.
+   Quer oder hoch entscheidet die Form des Platzes. Ist er höher als das Bild, wächst nur der Fragen-Bildschirm: CUT = Streifen des Bildes (Prozent oben, unten), der gedehnt wird; alles darunter rutscht um --ex nach unten.
+   Ist er breiter, zeigt .jk-room daneben den unscharfen Raum. */
+var mode="", CUT={q:[56,28],h:[48,24]}, ex=0;
 function place(){
-  var m=MQ.matches?"h":"q", Z=L[m]; if(mode!==m){ mode=m; host.setAttribute("data-m",m); stage.style.aspectRatio=Z.ar[0]+"/"+Z.ar[1]; stage.style.setProperty("--ar",Z.ar[0]/Z.ar[1]); $("jkImg").src=BASE+"bilder/g-"+m+".webp"; $("jkGold").src=BASE+"bilder/g-"+m+"-gold.webp"; $("jkOn").style.backgroundImage='url("'+BASE+"bilder/g-"+m+'-an.webp")';
-    [["jkKopf","kopf"],["jkReel","walzen"],["jkGlass","walzen"],["jkFrage","frage"],["jkLinks","links"],["jkRechts","rechts"],["jkBtn","knopf"],["jkOn","an"],["jkBig","frage"]].forEach(function(x){ var r=Z[x[1]], s=$(x[0]).style; s.left=r[0]+"%"; s.top=r[1]+"%"; s.width=r[2]+"%"; s.height=r[3]+"%"; });
-    var w=Z.walzen, h=w[3]*.36; $("jkLine").style.cssText="left:"+(w[0]-.6)+"%;width:"+(w[2]+1.2)+"%;top:"+(w[1]+w[3]/2-h/2)+"%;height:"+h+"%"; }
+  var full=D.fullscreenElement===host, nav=D.querySelector("nav.gnav,nav.site"), vw=full?host.clientWidth:D.body.getBoundingClientRect().width, nh=!full&&nav&&/sticky|fixed/.test(getComputedStyle(nav).position)?Math.max(0,nav.offsetHeight+(parseFloat(getComputedStyle(nav).top)||0)):0;
+  host.style.setProperty("--vw",vw+"px"); host.style.setProperty("--nh",nh+"px");
+  var bar=host.querySelector(".jk-bar"), vh=Math.max(200,(full?host.clientHeight:W.innerHeight-nh)-bar.offsetHeight), m=vw<560&&vw<W.innerHeight||vw/vh<.8?"h":"q", Z=L[m], ar=Z.ar[0]/Z.ar[1];
+  var w=Math.min(vw,Math.max(vh*ar,m==="q"?720:540)), h=Math.max(vh,w/ar); ex=Math.round(h-w/ar);
+  if(mode!==m){ mode=m; host.setAttribute("data-m",m); var c=CUT[m], k=100/ar;   /* k: Bildhöhe in cqw */
+    [["jkImg",""],["jkGold","-gold"]].forEach(function(x){ var e=$(x[0]).style; e.borderImage='url("'+BASE+"bilder/g-"+m+x[1]+'.webp") '+c[0]+"% 0 "+c[1]+"% 0 fill / "+(c[0]*k/100)+"cqw 0 "+(c[1]*k/100)+"cqw 0 stretch"; }); $("jkOn").style.backgroundImage='url("'+BASE+"bilder/g-"+m+'-an.webp")';
+    [["jkKopf","kopf"],["jkReel","walzen"],["jkGlass","walzen"],["jkFrage","frage",1],["jkLinks","links",2],["jkRechts","rechts",2],["jkBtn","knopf",2],["jkOn","an",2],["jkBig","frage",1]].forEach(function(x){ var r=Z[x[1]], s=$(x[0]).style, t=r[1]*k/100+"cqw", g=r[3]*k/100+"cqw"; s.left=r[0]+"%"; s.width=r[2]+"%"; s.top=x[2]===2?"calc("+t+" + var(--ex))":t; s.height=x[2]===1?"calc("+g+" + var(--ex))":g; });
+    var z=Z.walzen, y=z[3]*.36; $("jkLine").style.cssText="left:"+(z[0]-.6)+"%;width:"+(z[2]+1.2)+"%;top:"+(z[1]+z[3]/2-y/2)*k/100+"cqw;height:"+y*k/100+"cqw"; }
+  stage.style.width=w+"px"; stage.style.height=h+"px"; stage.style.setProperty("--ex",ex+"px"); host.classList.toggle("jk-wide",vw-w>8);
   size(); fit();
 }
 
@@ -143,7 +152,7 @@ function right(l,v){ $("jkRl").textContent=l; $("jkSer").textContent=v; }
 
 /* ---------- Fragen ---------- */
 var S={q:[],i:null,streak:0,st:"load",any:true,T:null,run:0,extra:0,free:false}, FM=null, BB=null;
-function fit(){ F.classList.remove("scroll"); F.style.setProperty("--f",1); var f=1, min=(innerWidth<361?12.5:14)/(parseFloat(getComputedStyle(F).fontSize)||14); while(F.scrollHeight>F.clientHeight+1&&f-.04>=min){ f-=.04; F.style.setProperty("--f",f); } F.classList.toggle("scroll",F.scrollHeight>F.clientHeight+1); }
+function fit(){ F.classList.remove("scroll"); var f=1+Math.min(.5,.5*ex/(F.clientHeight-ex||1)); F.style.setProperty("--f",f); var min=(innerWidth<361?12.5:14)/(parseFloat(getComputedStyle(F).fontSize)/f||14); while(F.scrollHeight>F.clientHeight+1&&f-.04>=min){ f-=.04; F.style.setProperty("--f",f); } F.classList.toggle("scroll",F.scrollHeight>F.clientHeight+1); }
 function paint(h){ F.innerHTML=h; F.scrollTop=0; fit(); }
 function btn(t,on){ $("jkBt").textContent=t; B.disabled=!on; host.classList.toggle("jk-lit",!!on); }
 function head(T){ $("jkKick").textContent=S.free?"Wiederholung ohne Punkte und Drehungen":(S.any?"Zufall · ":"")+T.kick; $("jkTitle").textContent=T.title; $("jkTitle").lang=T.en?"en":"de"; }
@@ -210,7 +219,7 @@ $("jkDice").onclick=function(){ if(busy()||!BB) return; S.touched=1; topic(""); 
 $("jkAuto").onclick=function(){ set.auto=set.auto?0:1; put(SK,set); this.setAttribute("aria-pressed",!!set.auto); if(set.auto&&S.st==="spin") go(); };
 $("jkSnd").onclick=function(){ set.snd=set.snd?0:1; put(SK,set); this.setAttribute("aria-pressed",!!set.snd); this.firstChild.textContent=set.snd?"🔊":"🔇"; if(set.snd) SND.ok(1); };
 if($("jkFull")) $("jkFull").onclick=function(){ if(D.fullscreenElement) D.exitFullscreen(); else host.requestFullscreen().catch(function(){}); };
-if(W.ResizeObserver) new ResizeObserver(place).observe(stage); W.addEventListener("resize",place); D.addEventListener("fullscreenchange",function(){ setTimeout(place,60); });
+if(W.ResizeObserver) { var RO=new ResizeObserver(place), NV=D.querySelector("nav.gnav,nav.site"); RO.observe(host.querySelector(".jk-bar")); RO.observe(D.body); if(NV) RO.observe(NV); } W.addEventListener("resize",place); D.addEventListener("fullscreenchange",function(){ setTimeout(place,60); });
 if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
 place(); hud();
 function boot(){
