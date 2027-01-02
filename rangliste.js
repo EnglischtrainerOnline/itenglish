@@ -280,7 +280,7 @@ if(!window.GWTabGap) window.GWTabGap=(function(){
     var bs=getComputedStyle(B), block=/^(block|flow-root)$/.test(bs.display);
     if(block){ var z=B.lastElementChild; while(z&&z!==gap&&(!z.offsetWidth||/^(fixed|absolute)$/.test(getComputedStyle(z).position))) z=z.previousElementSibling; if(z!==gap) B.appendChild(gap); }   /* keep it the last block of the page */
     else if(gap.parentNode) gap.remove();
-    var tabs=[].filter.call(D.querySelectorAll(".lt-tab,.rl-tab,.gwcB,.zq-tab"),function(e){ return e.offsetWidth; }), need=0;
+    var tabs=[].filter.call(D.querySelectorAll(".lt-tab,.rl-tab,.gwcB,.zq-tab,.gg-tab"),function(e){ return e.offsetWidth; }), need=0;
     if(tabs.length){
       var x0=1e9, x1=0, h=0; tabs.forEach(function(e){ var r=e.getBoundingClientRect(); x0=Math.min(x0,r.left-6); x1=Math.max(x1,r.right+6); h=Math.max(h,r.height+6); });
       var sy=window.pageYOffset||R.scrollTop||0, H=R.scrollHeight, P=(parseFloat(bs.paddingBottom)||0)+(block?gap.offsetHeight:0), top=H-P-h, low=0, rg=D.createRange();
