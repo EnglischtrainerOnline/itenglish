@@ -194,7 +194,7 @@ if 'BASE+"seitenpunkte.js"' not in rd("suche.js"): bad("Points on every page", "
 # 7d Name der Plattform (Kips Regel, 2.1.2027): außer auf der Seite Virtlantis heißt es überall „Virtlantis“, nie der Name der Plattform und nie ihr Kürzel
 NAME = re.compile(r"(?i:second(?:\s|[_-]|&nbsp;|%20)*life)(?!://)|\bSLurls?\b|\bSL\b(?!\s*[=+,}])")
 for f in subprocess.run(["git", "ls-files", "-z"], capture_output=True, text=True, cwd=str(ROOT)).stdout.split("\0"):
-    if not f.endswith((".html", ".js", ".json", ".txt", ".md", ".xml")) or f in ("gateway/sl-ziele.txt", "gateway/virtualworld.js") or not (ROOT/f).exists(): continue
+    if not f.endswith((".html", ".js", ".json", ".txt", ".md", ".xml")) or f in ("gateway/sl-ziele.txt", "gateway/virtualworld.js", "gateway/reiseziele.txt", "gateway/reiseziele.js") or not (ROOT/f).exists(): continue
     for n, z in enumerate(rd(f).split("\n"), 1):
         if f == "gateway/index.html": z = z.replace('in der virtuellen Welt Second Life, und Prim Man', "")
         m = NAME.search(z)

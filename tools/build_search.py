@@ -85,6 +85,7 @@ Unterhaltung|gateway/#unterhaltung|Übersicht: Kino, Musikecke, Quizshows, Spiel
 Musikecke|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner chill zone
 Kino|gateway/#edutainment|Tech-Dokus, Netflix-Tipps und YouTube-Kanäle|film movie documentary doku edutainment cinema youtube channels kanäle animation animated videos erklärvideos
 Virtlantis|gateway/#virtual-world|Gemeinschaft zum Sprachenlernen in einer virtuellen Welt|virtual world
+Reiseziele|gateway/#reiseziele|Reisebüro: Orte in der virtuellen Welt, nach Katalogen sortiert|virtlantis virtual world destinations travel reisebüro reisen teleport ziele orte places
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
 Gruppennachricht|gateway/#nachricht|Der Gruppe über Discord, MS Teams, Virtlantis oder WhatsApp schreiben|ms teams microsoft teams whatsapp group message nachricht senden discord virtlantis gruppe chat announcement
 Impressum|gateway/#impressum|Angaben zum Betreiber|
