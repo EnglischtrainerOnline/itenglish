@@ -13,17 +13,17 @@ Im gewünschten Kanal: Zahnrad (Kanal bearbeiten) > Integrationen > Webhooks > N
 4. Bereitstellen > Neue Bereitstellung > Web-App. Ausführen als: Ich. Zugriff: Jeder. Die Adresse kopieren (endet mit `/exec`).
 5. Die Adresse in `gateway/nachricht.js` bei `var SERVER=""` eintragen. Sie ist nicht geheim.
 
-## 3. Second Life: der Gruppenbote
+## 3. Virtlantis: der Gruppenbote
 1. Ein Objekt auf eigenem Land erstellen (Skripte müssen dort erlaubt sein) und `gruppenbote.lsl` als neues Skript hineinlegen.
 2. Oben `SERVER` (Adresse mit `/exec`) und `SECRET` (`SL_SCHLUESSEL`) eintragen, speichern.
 3. Das Objekt nicht weitergeben und niemandem Bearbeitungsrechte geben: Im Skript steht der Schlüssel.
 
-Die Gruppe berührt das Objekt einmal und wählt „Subscribe“. Danach kommen Nachrichten als Sofortnachricht an, überall in Second Life. Der Besitzer kann auch dort schreiben: `/7 Hello everyone!` geht an Discord und an alle Empfänger.
+Die Gruppe berührt das Objekt einmal und wählt „Subscribe“. Danach kommen Nachrichten als Sofortnachricht an, überall in Virtlantis. Der Besitzer kann auch dort schreiben: `/7 Hello everyone!` geht an Discord und an alle Empfänger.
 
-**Warum nicht in den Gruppenchat?** Ein Skript in Second Life kann nicht in den Gruppenchat schreiben. Das geht nur von Hand oder mit einem bezahlten Bot-Dienst mit eigenem Avatar.
+**Warum nicht in den Gruppenchat?** Ein Skript in Virtlantis kann nicht in den Gruppenchat schreiben. Das geht nur von Hand oder mit einem bezahlten Bot-Dienst mit eigenem Avatar.
 
 ## Gut zu wissen
-- Höchstens 900 Byte je Nachricht (Second Life kürzt bei 1.023), 40 Nachrichten pro Stunde. @everyone löst nichts aus.
+- Höchstens 900 Byte je Nachricht (Virtlantis kürzt bei 1.023), 40 Nachrichten pro Stunde. @everyone löst nichts aus.
 - Der Gruppenbote schaut alle 30 Sekunden nach und braucht 2 Sekunden je Empfänger. Was älter als 6 Stunden ist, liefert er nicht mehr nach.
 - Code in falschen Händen: Funktion `neueCodes` ausführen, dann `SECRET` im Objekt und den Code auf der Seite erneuern. Webhook in falschen Händen: in Discord löschen und neu anlegen.
 - `Code.gs` geändert: im Editor einfügen, Bereitstellen > Bereitstellungen verwalten > Bearbeiten > Neue Version.

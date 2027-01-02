@@ -1,10 +1,10 @@
 /**
  * Gruppennachrichten des IT English Learning Gateway: der kleine Server dazu.
- * Nimmt eine Nachricht des Trainers an, schickt sie über einen Webhook an Discord und hält sie für das Objekt in Second Life bereit.
+ * Nimmt eine Nachricht des Trainers an, schickt sie über einen Webhook an Discord und hält sie für das Objekt in Virtlantis bereit.
  * Anleitung: README.md in diesem Ordner. Geheimes steht nur in den Skripteigenschaften, nie in der Website.
  *   DISCORD_WEBHOOK  Adresse des Webhooks (trägt der Trainer selbst ein)
  *   TRAINER_CODE     Code für die Seite „Gruppennachricht“ (legt einrichten() an)
- *   SL_SCHLUESSEL    Schlüssel für das Objekt in Second Life (legt einrichten() an)
+ *   SL_SCHLUESSEL    Schlüssel für das Objekt in Virtlantis (legt einrichten() an)
  */
 var KEEP = 8, MAX_BYTES = 900, MAX_AGE = 6 * 3600 * 1000, SEP = '\n#~#\n', PER_HOUR = 40;
 
@@ -17,9 +17,9 @@ function doPost(e) {
     return send_(q.t, q.dc === 1, q.sl === 1, String(q.id || ''));
   }));
 }
-/* Für das Objekt in Second Life. LSL folgt der Weiterleitung von Google nur bei GET, deshalb läuft hier alles über die Adresse.
+/* Für das Objekt in Virtlantis. LSL folgt der Weiterleitung von Google nur bei GET, deshalb läuft hier alles über die Adresse.
    ?k=Schlüssel&after=Nummer&c=Empfänger → "GW1|neueste Nummer" und danach die neuen Nachrichten; after=-1 → nur die Nummer.
-   ?k=Schlüssel&say=Text → Nachricht aus Second Life an beide. */
+   ?k=Schlüssel&say=Text → Nachricht aus Virtlantis an beide. */
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (!same_(p.k, prop_('SL_SCHLUESSEL'))) return text_('ERR|key');

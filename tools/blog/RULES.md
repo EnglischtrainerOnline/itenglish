@@ -83,7 +83,7 @@ A brief can also come from the quick blog tool, the "Blog" button he sees on eve
 - grammatik, wortschatz: one point only, every example from IT working life, typical mistakes of German speakers, a short test in `quiz`.
 - pruefung: the Gateway's own practice material only. Never present anything as an official IHK question.
 - geschichte: check names and years.
-- virtlantis: Virtlantis is Kip's free, open learning community in the virtual worlds Second Life and Kitely, founded in 2006. Use only facts from the brief and from the page `gateway/#virtual-world` (search `gateway/` for "Virtlantis"). Invent no events, times, places or people.
+- virtlantis: Virtlantis is Kip's free, open learning community in virtual worlds, founded in 2006. Never write the name of the platform it runs on, also not as an abbreviation (Kip's rule, 2 Jan 2027): always write "Virtlantis". This holds for every category. Use only facts from the brief and from the page `gateway/#virtual-world` (search `gateway/` for "Virtlantis"). Invent no events, times, places or people.
 - gateway: describe only tools and pages that exist; open the files and check what they really do.
 - kurs: never a student's name, photo or anything that identifies a person or a group.
 

@@ -23,7 +23,7 @@ assert.equal(get({k,after:"0"}),"GW1|1"+S+"Hello @everyone\nGrüße"); assert.eq
 assert.equal(post({a:"send",c,t:"ü".repeat(451),sl:1,id:"cccccccc"}).err,"long"); assert.equal(post({a:"send",c,t:"ü".repeat(450),sl:1,id:"dddddddd"}).ok,1);
 assert.equal(post({a:"send",c,t:"  ",sl:1}).err,"empty"); assert.equal(post({a:"send",c,t:"x"}).err,"format");
 for(const [s,w] of [[429,"self"],[403,"self"],[404,"gone"],[500,"fail"],["throw","fail"]]){ code=s; r=post({a:"send",c,t:"x",dc:1,id:"e".repeat(8)+w+(s+"").toLowerCase()}); assert.equal(r.dc,w); assert.equal(!!r.hook,w==="self"); }
-code=429; assert.equal(get({k,say:"from SL"}),"OK|self"); code=200; assert.equal(get({k,say:"from SL"}),"OK|ok");
+code=429; assert.equal(get({k,say:"from Virtlantis"}),"OK|self"); code=200; assert.equal(get({k,say:"from Virtlantis"}),"OK|ok");
 assert(!get({k,say:"a#~#b"}).includes("ERR")); 
 for(let i=0;i<20;i++) post({a:"send",c,t:"n"+i,sl:1}); assert.equal(get({k,after:"1"}).split(S).length-1,8);
 const n=+P.seq,m=JSON.parse(P["m"+n%8]); m.d-=7*36e5; P["m"+n%8]=JSON.stringify(m); assert.equal(get({k,after:String(n-1)}),"GW1|"+n);

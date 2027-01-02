@@ -1,6 +1,6 @@
-// Gruppenbote: brings group messages from the IT English Gateway into Second Life.
+// Gruppenbote: brings group messages from the IT English Gateway into Virtlantis.
 // People touch the object once to subscribe. Every message then reaches them as an instant message, anywhere on the grid.
-// The owner can also write from Second Life:  /7 Hello everyone!  (goes to Discord and to all subscribers)
+// The owner can also write from Virtlantis:  /7 Hello everyone!  (goes to Discord and to all subscribers)
 // Setup: README.md in tools/nachrichten. Keep this script private: it contains your key.
 
 string SERVER = "PASTE THE WEB APP ADDRESS HERE";   // ends with /exec

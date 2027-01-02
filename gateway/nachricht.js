@@ -1,5 +1,5 @@
-/* Gruppennachricht (#nachricht, 2.1.2027): eine Nachricht an die Gruppe über Discord, MS Teams, Second Life oder WhatsApp.
-   1. Für alle: Vorlage wählen, anpassen, kopieren, Discord oder Second Life öffnen, einfügen. Die Seite sendet dabei nichts.
+/* Gruppennachricht (#nachricht, 2.1.2027): eine Nachricht an die Gruppe über Discord, MS Teams, Virtlantis oder WhatsApp.
+   1. Für alle: Vorlage wählen, anpassen, kopieren, Discord oder Virtlantis öffnen, einfügen. Die Seite sendet dabei nichts.
    2. Für den Trainer: direkt senden. Erscheint nur mit der Adresse #nachricht?trainer oder auf einem Gerät mit gespeichertem Code, und nur mit SERVER.
       SERVER = Adresse der Web-App (endet mit /exec), Anleitung: tools/nachrichten/README.md. Leer = nur Teil 1.
    Geheimes (Discord-Webhook, Codes) steht nie hier, sondern in den Skripteigenschaften der Web-App.
@@ -9,7 +9,7 @@
 var SERVER="";
 var MAX=900, KEY="gwNaCode", app=document.getElementById("naApp"), W=window.GWDiscord; if(!app) return;
 var V=[
- ["Treffen in Second Life","Hi everyone! We are meeting in Second Life at [time].\nPlace: Virtlantis, [place].\nAll levels are welcome. See you there!"],
+ ["Treffen in Virtlantis","Hi everyone! We are meeting in Virtlantis at [time].\nPlace: [place].\nAll levels are welcome. See you there!"],
  ["Sprechrunde auf Discord","Hi everyone! We are practicing speaking on Discord at [time].\nTopic: [topic]\nAll levels are welcome. Who would like to join?"],
  ["Treffen in MS Teams","Hi everyone! We are meeting in MS Teams at [time].\nTopic: [topic]\nAll levels are welcome. Who is coming?"],
  ["Unterricht beginnt","Good morning, everyone! Our lesson starts at [time]. See you there!"],
@@ -41,7 +41,7 @@ app.innerHTML='<div class="nk"><h2>1. Nachricht schreiben</h2><p class="nk-mu">W
  '<h2>2. An die Gruppe senden</h2><p class="nk-mu">Jeder Knopf kopiert deine Nachricht gleich mit. Schreib bitte immer an die ganze Gruppe, nicht an einzelne Personen.</p>'+
  '<div class="na-two">'+(W&&W.on?'<section class="nk-p"><h3 style="margin-top:0">Discord</h3><ol><li>Öffne den Kanal'+(W.homeName?' #'+esc(W.homeName):'')+'.</li><li>Füge die Nachricht ein (Strg+V) und drück Enter.</li></ol><p class="nk-mu">Noch nicht Mitglied? '+W.join("Server beitreten","na-join")+'</p><div class="nk-row" data-copy>'+W.meet("nk-b")+'</div></section>':'')+
  (W&&W.aim?'<section class="nk-p"><h3 style="margin-top:0">MS Teams</h3><ol><li>Öffne das Teilen-Fenster von Teams und melde dich an, wenn nötig.</li><li>Wähle den Gruppenchat oder den Kanal deines Kurses und teile die Nachricht.</li></ol><p class="nk-mu">Am besten am Computer mit Chrome oder Edge. Mit einem Gastkonto geht das Fenster nicht: Füge die Nachricht dann in Teams selbst ein (Strg+V).</p><div class="nk-row" data-copy><a class="nk-b" data-ch="teams" href="https://teams.microsoft.com/" target="_blank" rel="noopener noreferrer">In MS Teams teilen ↗</a></div></section>':'')+
- '<section class="nk-p"><h3 style="margin-top:0">Second Life</h3><ol><li>Starte Second Life. Du landest auf Virtlantis.</li><li>Öffne im Viewer die Liste deiner Gruppen und dann den Chat der Virtlantis-Gruppe.</li><li>Füge die Nachricht ein (Strg+V) und drück Enter.</li></ol><p class="nk-mu">Du brauchst ein Konto, den Viewer und die Mitgliedschaft in der Gruppe. Ein anderes Ziel findest du auf der Seite <a href="#virtual-world">Virtlantis</a>.</p><div class="nk-row" data-copy><a class="nk-b" href="'+(W&&W.sl||"secondlife://Virtlantis/128/128/23")+'">Second Life starten</a></div></section>'+
+ '<section class="nk-p"><h3 style="margin-top:0">Virtlantis</h3><ol><li>Starte den Viewer. Du landest auf der Insel Virtlantis.</li><li>Öffne im Viewer die Liste deiner Gruppen und dann den Chat der Virtlantis-Gruppe.</li><li>Füge die Nachricht ein (Strg+V) und drück Enter.</li></ol><p class="nk-mu">Du brauchst ein Konto, den Viewer und die Mitgliedschaft in der Gruppe. Ein anderes Ziel findest du auf der Seite <a href="#virtual-world">Virtlantis</a>.</p><div class="nk-row" data-copy><a class="nk-b" href="'+(W&&W.sl||"secondlife://Virtlantis/128/128/23")+'">Virtlantis starten</a></div></section>'+
  (W&&W.aim?'<section class="nk-p"><h3 style="margin-top:0">WhatsApp</h3><ol><li>Öffne WhatsApp. Am Computer verbindest du WhatsApp Web beim ersten Mal mit deinem Handy.</li><li>Wähle deine Gruppe und sende die Nachricht.</li></ol><p class="nk-mu">In einer WhatsApp-Gruppe sehen alle deine Telefonnummer. Die Teilnahme ist freiwillig.</p><div class="nk-row" data-copy><a class="nk-b" data-ch="whats" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp öffnen ↗</a></div></section>':'')+'</div></div>';
 [].forEach.call(app.querySelectorAll(".na-join"),function(a){ a.removeAttribute("class"); });
 
@@ -52,7 +52,7 @@ function trainer(){
   if(!info){ box.innerHTML='<form class="nk-p hi" id="naLog"><h2>Direkt senden (Trainer)</h2><label for="naCode">Trainer-Code</label><input type="password" id="naCode" autocomplete="current-password" required><label class="na-w"><input type="checkbox" id="naStay">Auf diesem Gerät merken</label><div class="nk-row"><button class="nk-b key">Anmelden</button></div><p class="na-st" id="naSt" role="status"></p></form>'; if(code) login(code,null); return; }
   var s=info.sl; box.innerHTML='<div class="nk-p hi"><h2>Direkt senden (Trainer)</h2>'+
    '<label class="na-w"><input type="checkbox" id="naDc"'+(info.dc?' checked':' disabled')+'>Discord'+(info.dc?'':' (Webhook fehlt noch)')+'</label>'+
-   '<label class="na-w"><input type="checkbox" id="naSl"'+(s<0?'':' checked')+'>Second Life ('+(s<0?'Gruppenbote meldet sich gerade nicht':s===1?'1 Empfänger':s+' Empfänger')+')</label>'+
+   '<label class="na-w"><input type="checkbox" id="naSl"'+(s<0?'':' checked')+'>Virtlantis ('+(s<0?'Gruppenbote meldet sich gerade nicht':s===1?'1 Empfänger':s+' Empfänger')+')</label>'+
    '<div class="nk-row" style="margin-top:10px"><button type="button" class="nk-b key" id="naSend">Senden</button><button type="button" class="nk-b" id="naNo" hidden>Abbrechen</button><button type="button" class="nk-b" id="naOut">Abmelden</button></div><p class="na-st" id="naSt" role="status"></p></div>';
 }
 function call(q){ var a=new AbortController(), t=setTimeout(function(){ a.abort(); },40000); return fetch(SERVER,{method:"POST",body:JSON.stringify(q),signal:a.signal}).then(function(r){ return r.json(); }).finally(function(){ clearTimeout(t); }); }
@@ -62,22 +62,22 @@ function login(c,stay){ say("Wird geprüft …"); call({a:"test",c:c}).then(func
   },function(){ say("Keine Verbindung zum Server. Versuch es bitte noch einmal.",true); }); }
 var ERR={empty:"Die Nachricht ist leer.",long:"Die Nachricht ist zu lang.",many:"Das waren sehr viele Nachrichten in einer Stunde. Bitte warte etwas.",busy:"Der Server ist beschäftigt. Versuch es gleich noch einmal.",code:"Der Code gilt nicht mehr. Melde dich neu an."};
 function ask(y){ var b=el("naSend"); if(!b) return; b.dataset.y=y?"1":""; el("naNo").hidden=!y;
-  b.textContent=y?"Ja, an "+[el("naDc").checked&&"Discord",el("naSl").checked&&"Second Life"].filter(Boolean).join(" und ")+" senden":"Senden"; }
-function check(){ var t=text(); if(!t) return ERR.empty; if(size(t)>MAX) return ERR.long; if(/\[[^\]\n]+\]/.test(t)) return "Ersetze zuerst alles in eckigen Klammern."; if(!el("naDc").checked&&!el("naSl").checked) return "Wähle Discord, Second Life oder beides."; return ""; }
+  b.textContent=y?"Ja, an "+[el("naDc").checked&&"Discord",el("naSl").checked&&"Virtlantis"].filter(Boolean).join(" und ")+" senden":"Senden"; }
+function check(){ var t=text(); if(!t) return ERR.empty; if(size(t)>MAX) return ERR.long; if(/\[[^\]\n]+\]/.test(t)) return "Ersetze zuerst alles in eckigen Klammern."; if(!el("naDc").checked&&!el("naSl").checked) return "Wähle Discord, Virtlantis oder beides."; return ""; }
 function send(){
   var t=text(), dc=el("naDc").checked?1:0, sl=el("naSl").checked?1:0, b=el("naSend"); if(busy) return; busy=true; b.disabled=true; ask(false); say("Wird gesendet …");
   if(!sid) sid=(Date.now().toString(36)+Math.random().toString(36).slice(2,10)).slice(0,18);      /* bleibt bei Abbruch gleich: Der Server sendet nicht doppelt */
   call({a:"send",c:code,t:t,dc:dc,sl:sl,id:sid}).then(function(r){
     if(r.err){ if(r.err!=="server") sid=""; return [ERR[r.err]||"Der Server hat einen Fehler gemeldet. Schau in Discord nach, bevor du noch einmal sendest.",true]; }
     sid=""; if(r.again) return ["Diese Nachricht war schon beim Server. Schau in Discord nach, ob sie angekommen ist.",true];
-    var S=r.sl?"Second Life: unterwegs, kommt in etwa einer Minute an.":"";
+    var S=r.sl?"Virtlantis: unterwegs, kommt in etwa einer Minute an.":"";
     function end(d){ return [[d==="ok"?"Discord: gesendet.":d?"Discord: "+({gone:"Der Webhook gilt nicht mehr. Leg einen neuen an.",none:"Der Webhook fehlt noch."}[d]||"nicht sicher angekommen. Schau im Kanal nach."):"",S].filter(Boolean).join(" "),!!d&&d!=="ok"]; }
     if(r.dc==="self"&&r.hook) return fetch(r.hook+"?wait=true",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:t,username:"IT English Gateway",allowed_mentions:{parse:[]}})}).then(function(x){ return end(x.ok?"ok":"fail"); },function(){ return end("fail"); });
     return end(r.dc);
   },function(){ return ["Keine Antwort vom Server. Du kannst noch einmal auf Senden klicken, die Nachricht geht nicht doppelt hinaus.",true]; })
   .then(function(m){ busy=false; if(el("naSend")) el("naSend").disabled=false; say(m[0],m[1]); });
 }
-function count(){ var n=size(el("naText").value), c=el("naCount"); c.textContent=n+" von "+MAX+" Zeichen"+(n>MAX?". Das ist zu lang für Second Life, bitte kürzen.":""); c.classList.toggle("na-bad",n>MAX); if(W&&W.aim) W.aim(app,text()); }
+function count(){ var n=size(el("naText").value), c=el("naCount"); c.textContent=n+" von "+MAX+" Zeichen"+(n>MAX?". Das ist zu lang für Virtlantis, bitte kürzen.":""); c.classList.toggle("na-bad",n>MAX); if(W&&W.aim) W.aim(app,text()); }
 function copy(b){ var t=text(); if(!t) return; function done(y){ if(!b) return; b.textContent=y?"Kopiert ✓":"Bitte selbst markieren und kopieren"; clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent="Nachricht kopieren"; },2200); }
   function old(){ var a=el("naText"),r=false; a.focus(); a.select(); try{ r=document.execCommand("copy"); }catch(e){} done(r); }
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ done(true); },old); else old(); }

@@ -183,6 +183,15 @@ r = subprocess.run(["node", str(ROOT/"tools/build_punkte.mjs"), "--check"], capt
 if r.returncode: bad("Points on every page out of date", ((r.stdout+r.stderr).strip().splitlines() or ["?"])[-1]+" → run node tools/build_punkte.mjs")
 if 'BASE+"seitenpunkte.js"' not in rd("suche.js"): bad("Points on every page", "suche.js no longer loads seitenpunkte.js, so the pages have no row with solved and open questions")
 
+# 7d Name der Plattform (Kips Regel, 2.1.2027): außer auf der Seite Virtlantis heißt es überall „Virtlantis“, nie der Name der Plattform und nie ihr Kürzel
+NAME = re.compile(r"(?i:second(?:\s|[_-]|&nbsp;|%20)*life)(?!://)|\bSLurls?\b|\bSL\b(?!\s*[=+,}])")
+for f in subprocess.run(["git", "ls-files", "-z"], capture_output=True, text=True, cwd=str(ROOT)).stdout.split("\0"):
+    if not f.endswith((".html", ".js", ".json", ".txt", ".md", ".xml")) or f in ("gateway/sl-ziele.txt", "gateway/virtualworld.js") or not (ROOT/f).exists(): continue
+    for n, z in enumerate(rd(f).split("\n"), 1):
+        if f == "gateway/index.html": z = z.replace('<p class="sub">Prim Man bringt dich nach Second Life.', "")
+        m = NAME.search(z)
+        if m: bad("Platform name", f"{f}:{n}: write „Virtlantis“: …{z[max(0, m.start()-30):m.end()+30]}…")
+
 # 8 Browser
 def browser():
     from playwright.sync_api import sync_playwright

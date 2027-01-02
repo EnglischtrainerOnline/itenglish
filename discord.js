@@ -1,6 +1,6 @@
 /* Discord im ganzen IT English Gateway. Eine Datei für alle Teile (liegt im Hauptordner), geladen nach discord-config.js.
    Macht: Eintrag "Discord" im Popcorn-Menü, Knopf "Mit der Gruppe besprechen" unter der Überschrift jeder Seite, Dialog mit fertiger englischer Nachricht an die Gruppe,
-   für Discord, MS Teams, Second Life und WhatsApp (2.1.2027, Kips Wunsch: überall, dauerhaft, immer für die Gruppe). Reiter "Gruppe" rechts in der Mitte auf jeder Seite (.gg-tab, unter dem Würfel; Plätze: siehe reiter.js).
+   für Discord, MS Teams, Virtlantis und WhatsApp (2.1.2027, Kips Wunsch: überall, dauerhaft, immer für die Gruppe). Reiter "Gruppe" rechts in der Mitte auf jeder Seite (.gg-tab, unter dem Würfel; Plätze: siehe reiter.js).
    Sichtbar nur, wenn in discord-config.js ein Einladungslink steht, oder in der Vorschau (gateway/#discord?vorschau, gilt für dieses Browserfenster).
    Elemente mit der Klasse dc-only erscheinen ebenfalls erst dann. Die Seite #discord selbst: gateway/discordpage.js.
    Neue Gateway-Seite: eine Zeile in CTX (Kanal, Sprachkanal, Nachricht). Fehlt sie, gilt DEF. */
@@ -37,7 +37,7 @@ var M={
  news:"I found this interesting: [title or link]\n\nIt is about [one sentence]. In my opinion, [opinion].\nWhat do other people think?\n{u}",
  goal:"Hi everyone! My learning goal this week is [goal].\nI have already finished [topic], and next I want to work on [next topic].\nWho would like to learn together?\n\n{u}",
  round:"Hi everyone! Let's talk about {p}.\nTime: [time]\nPlace: [Discord or MS Teams]\nWe will speak English for about 15 minutes. All levels are welcome. Who is coming?\n\n{u}",
- meet:"Hi everyone! Let's meet in Second Life and talk about {p}.\nTime: [time]\nPlace: Virtlantis\nWe will speak English for about 15 minutes. All levels are welcome. Who is coming?\n\n{u}",
+ meet:"Hi everyone! Let's meet in Virtlantis and talk about {p}.\nTime: [time]\nWe will speak English for about 15 minutes. All levels are welcome. Who is coming?\n\n{u}",
  idea:"I have an idea for the Gateway: [idea]\nIt would help because [reason].\n\nPage: {u}",
  lesson:"Hi everyone! I have a question about today's lesson: [question]\n\nMy example: [example]\n{u}",
  chill:"I am listening to [title] while I study. What is everyone else listening to?\n\n{u}",
@@ -55,7 +55,7 @@ var CTX={
  thema:["lernfeld","table","topic"],quiz:["lobby","game1","game"],blog:["news","table","news"],uebungen:["exam","table","ask"],meilensteine:["help","study","goal"],discord:["intro","table","round"],nachricht:["intro","table","round"],unterhaltung:["coffee","game1","party"],
  heute:["help","study","goal"],hoertrainer:["lesson","table","speak"],praxislabor:["help","groupa","topic"],terminal:["help","groupa","topic"],"prompt-generator":["lernfeld","table","prompt"],erstellen:["ideas","study","idea"],lernweg:["help","study","goal"]
 };
-/* Start in Second Life: Mitte der Insel Virtlantis. Gilt auch für gateway/nachricht.js */
+/* Startpunkt: Mitte der Insel Virtlantis. Gilt auch für gateway/nachricht.js */
 var SL="secondlife://Virtlantis/128/128/23";
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h12v8H8l-4 3v-3H3z"/><path d="M18 9h3v8h-1v3l-4-3h-5v-1"/></svg>';
@@ -115,7 +115,7 @@ var PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||/Mac/.test(navi
 function teams(t){ var u=ctxId()==="nachricht"?base:pageUrl(); /* auf der Seite Gruppennachricht: Link zur Startseite */ t=t.replace(/\s+$/,""); if(t.slice(-u.length)===u) t=t.slice(0,-u.length).replace(/\s+$/,""); return "https://teams.microsoft.com/share?href="+encodeURIComponent(u)+"&msgText="+encodeURIComponent(t)+"&preview=false"; }
 function whats(t){ return (PHONE?"https://wa.me/?text=":"https://web.whatsapp.com/send?text=")+encodeURIComponent(t); }
 function ways(){ var x=' target="_blank" rel="noopener noreferrer"', d=home||inv;
-  return (d?'<a class="dc-b go" href="'+esc(d)+'"'+x+'><span>Discord ↗<small>'+esc(home?"#"+(C.homeName||"Treffpunkt"):sn)+'</small></span></a>':'')+'<a class="dc-b go" data-ch="teams" href="https://teams.microsoft.com/"'+x+'><span>MS Teams ↗<small>Chat oder Kanal wählen</small></span></a><a class="dc-b go" href="'+SL+'"><span>Second Life<small>Viewer starten</small></span></a><a class="dc-b go" data-ch="whats" href="https://web.whatsapp.com/"'+x+'><span>WhatsApp ↗<small>Gruppe wählen</small></span></a>'; }
+  return (d?'<a class="dc-b go" href="'+esc(d)+'"'+x+'><span>Discord ↗<small>'+esc(home?"#"+(C.homeName||"Treffpunkt"):sn)+'</small></span></a>':'')+'<a class="dc-b go" data-ch="teams" href="https://teams.microsoft.com/"'+x+'><span>MS Teams ↗<small>Chat oder Kanal wählen</small></span></a><a class="dc-b go" href="'+SL+'"><span>Virtlantis<small>Viewer starten</small></span></a><a class="dc-b go" data-ch="whats" href="https://web.whatsapp.com/"'+x+'><span>WhatsApp ↗<small>Gruppe wählen</small></span></a>'; }
 /* schreibt den aktuellen Text in die Links von Teams und WhatsApp innerhalb von r */
 function aim(r,t){ [].forEach.call(r.querySelectorAll("[data-ch]"),function(a){ a.href=(a.getAttribute("data-ch")==="teams"?teams:whats)(t); }); }
 /* o = {title, text, ch, voice, sub} ; ohne Angaben: passend zur aktuellen Seite */
@@ -127,13 +127,13 @@ function open(o){
       else if(e.target.closest("[data-way]")&&dlg._p){ var w=e.target.closest("[data-way]"); [].forEach.call(dlg.querySelectorAll("[data-way]"),function(x){ x.setAttribute("aria-pressed",String(x===w)); }); dlg.querySelector("textarea").value=dlg._p[+w.getAttribute("data-way")][1]; aim(dlg,dlg.querySelector("textarea").value); } });
     dlg.addEventListener("input",function(e){ if(e.target.classList.contains("dc-ta")) aim(dlg,e.target.value); });
     dlg.addEventListener("keydown",function(e){ e.stopPropagation(); }); }
-  var P=o.text?null:[["Zur Seite schreiben",t],["Sprechrunde",M.round],["Treffen in Second Life",M.meet]].map(function(x){ return [x[0],fill(x[1],id)]; });
+  var P=o.text?null:[["Zur Seite schreiben",t],["Sprechrunde",M.round],["Treffen in Virtlantis",M.meet]].map(function(x){ return [x[0],fill(x[1],id)]; });
   dlg.innerHTML='<button type="button" class="dc-x" aria-label="Schließen">×</button><h2 id="dcT">'+esc(o.title||"Mit der Gruppe austauschen")+'</h2><p>'+(o.sub||"Schreib der ganzen Gruppe oder trefft euch zum Sprechen. Die Nachricht passt schon zu dieser Seite.")+'</p>'+
    (P?'<div class="dc-row dc-way" role="group" aria-label="Art der Nachricht">'+P.map(function(x,i){ return '<button type="button" class="dc-b" data-way="'+i+'" aria-pressed="'+(!i)+'">'+x[0]+'</button>'; }).join("")+'</div>':'')+
    '<h3>1. Nachricht anpassen</h3><textarea class="dc-ta" lang="en" spellcheck="false" aria-label="Nachricht an die Gruppe">'+esc(t)+'</textarea>'+
    '<h3>2. In deine Gruppe senden</h3><p style="margin:0 0 10px">Jeder Knopf kopiert die Nachricht. In MS Teams und WhatsApp steht sie meist schon da, du wählst nur noch die Gruppe. Sonst fügst du sie im Gruppenchat ein (Strg+V).</p><div class="dc-go">'+
      ways()+'</div><div class="dc-row">'+(chans?link(k)+link(v):"")+'<button type="button" class="dc-b" data-dc="copy">Nur kopieren</button></div>'+
-   '<p class="dc-s">'+(prev?"<b>Vorschau:</b> Die Kanal-Links funktionieren, sobald der Server verbunden ist. ":"")+'Bitte immer an die ganze Gruppe schreiben, nicht an einzelne Personen. In WhatsApp sieht die Gruppe deine Telefonnummer. Second Life brauchst du am Computer, mit Konto und Viewer.<br>Noch nicht dabei? '+(inv&&(chans||home)?'<a href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">Discord beitreten ↗</a> · ':"")+'<a href="'+base+'gateway/#virtual-world" target="_top">Orte in Second Life</a> · <a href="'+base+'gateway/#nachricht" target="_top">Mehr Vorlagen</a></p>';
+   '<p class="dc-s">'+(prev?"<b>Vorschau:</b> Die Kanal-Links funktionieren, sobald der Server verbunden ist. ":"")+'Bitte immer an die ganze Gruppe schreiben, nicht an einzelne Personen. In WhatsApp sieht die Gruppe deine Telefonnummer. Für Virtlantis brauchst du einen Computer, ein Konto und einen Viewer.<br>Noch nicht dabei? '+(inv&&(chans||home)?'<a href="'+esc(inv)+'" target="_blank" rel="noopener noreferrer">Discord beitreten ↗</a> · ':"")+'<a href="'+base+'gateway/#virtual-world" target="_top">Orte in Virtlantis</a> · <a href="'+base+'gateway/#nachricht" target="_top">Mehr Vorlagen</a></p>';
   aim(dlg,t);
   dlg._p=P;
   [].forEach.call(dlg.querySelectorAll(".dc-s a[target=_top]"),function(a){ a.addEventListener("click",function(){ dlg.close(); }); });
@@ -159,7 +159,7 @@ var GRP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 function tab(){
   try{ if(window.top!==window.self||/[?&]embed=/.test(location.search)) return; }catch(e){ return; }
   if(!D.body||D.querySelector(".gg-tab")) return;
-  var b=D.createElement("button"); b.type="button"; b.className="gg-tab"; b.lang="de"; b.title="Gruppe: über Discord, MS Teams, Second Life oder WhatsApp schreiben und sprechen"; b.setAttribute("aria-label",b.title); b.setAttribute("aria-haspopup","dialog");
+  var b=D.createElement("button"); b.type="button"; b.className="gg-tab"; b.lang="de"; b.title="Gruppe: über Discord, MS Teams, Virtlantis oder WhatsApp schreiben und sprechen"; b.setAttribute("aria-label",b.title); b.setAttribute("aria-haspopup","dialog");
   b.innerHTML=GRP+"<b>Gruppe</b>"; b.addEventListener("click",function(){ open(); }); D.body.appendChild(b);
 }
 function start(){ if(!on) return; menu(); chips(); tab(); }

@@ -83,9 +83,9 @@ IT-Basketball|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball 
 Unterhaltung|gateway/#unterhaltung|Übersicht: Kino, Musikecke, Quizshows, Spielhalle, Spiele und Treffpunkte|edutainment popcorn spaß fun freizeit pause übersicht overview entertainment spiele games filme musik
 Musikecke|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pause youtube bildschirmschoner chill zone
 Kino|gateway/#edutainment|Tech-Dokus, Netflix-Tipps und YouTube-Kanäle|film movie documentary doku edutainment cinema youtube channels kanäle animation animated videos erklärvideos
-Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
+Virtlantis|gateway/#virtual-world|Teleport in die virtuelle Welt|virtual world
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
-Gruppennachricht|gateway/#nachricht|Der Gruppe über Discord, MS Teams, Second Life oder WhatsApp schreiben|ms teams microsoft teams whatsapp group message nachricht senden discord second life gruppe chat announcement
+Gruppennachricht|gateway/#nachricht|Der Gruppe über Discord, MS Teams, Virtlantis oder WhatsApp schreiben|ms teams microsoft teams whatsapp group message nachricht senden discord virtlantis gruppe chat announcement
 Impressum|gateway/#impressum|Angaben zum Betreiber|
 Blog|blog/|Kurze Texte zum Lesen: Lernfelder, Sprache, Anleitungen, Neues|blog beiträge artikel posts lesen reading news neuigkeiten texte
 Blog-Bibliothek|blog/bibliothek/|Alle Blogbeiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht|blog bibliothek library alle beiträge übersicht symbole icons archiv neueste

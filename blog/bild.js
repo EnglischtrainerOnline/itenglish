@@ -128,7 +128,7 @@ var RULES=[
 [/surveillance|camera|facial|face id|biometric/,"eye lock"],
 [/\biot\b|internet of things|sensor|embedded|smart home|industry 4|robot/,"chip wifi robot"],
 [/game|gaming|arcade|spiel/,"gamepad star"],
-[/\bvr\b|augmented|virtual reality|virtual world|metaverse|virtlantis|second life/,"vr globe"],
+[/\bvr\b|augmented|virtual reality|virtual world|metaverse|virtlantis/,"vr globe"],
 [/blockchain|crypto ?currenc|bitcoin/,"link money"],
 [/autonomous|vehicle|drone|car\b/,"car wifi"],
 [/music|audio|sound|podcast|chill|musik|hören|listening/,"music mic"],
