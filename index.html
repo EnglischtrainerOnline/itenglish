@@ -1002,6 +1002,7 @@ function quizze(){
   if(old.length) base=old[old.length-1]; else { base=days[0]; t=new Date(base+"T12:00:00"); }
   t.setDate(t.getDate()+1); from=iso(t);
   try{ own=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); own=Array.isArray(own)?own.filter(function(x){ return x&&/^[trg]-/.test(x.c); }):[]; }catch(e){}
+  try{ var qn=JSON.parse(localStorage.getItem("gwQuizMine")||"[]"); if(Array.isArray(qn)) own=own.concat(qn.filter(function(x){ return x&&x.c; })); }catch(e){}   /* selbst erstellte Quizze (quizneu.js) */
   var plus=NEU.n-NEU.d[base]+own.filter(function(x){ return String(x.d)>=from; }).length;
   D.getElementById("kQn").textContent=f(NEU.n+own.length);
   D.getElementById("kQp").textContent="+"+f(plus);
@@ -1014,7 +1015,7 @@ function holen(){
 }
 holen(); setInterval(holen,60000); D.addEventListener("visibilitychange",holen);
 window.addEventListener("pageshow",function(){ quizze(); holen(); });
-window.addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===null) quizze(); });
+window.addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key==="gwQuizMine"||e.key===null) quizze(); });
 /* numbers: same source as the points row */
 function nums(){
   var g=window.GWSeite; if(!g||!g.count) return;

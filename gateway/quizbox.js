@@ -4,6 +4,7 @@
      list = [{q, o:[…], a: Nummer der richtigen Antwort, e: Erklärung, de: Erklärung ist Deutsch, h: Texte sind fertiges HTML, tag, sent, k}]
      k    = eigene Kennung der Frage (sonst Fragetext + richtige Antwort, wie überall): Fragen mit derselben Kennung zählen als dieselbe Frage.
      id   = Kennung der Runde (bestes Ergebnis, Meilensteine)      pk = Speicherschlüssel der Punkte, z. B. "grProg1" (Zeile in T in rangliste.js, Zeile in gateway/progress.js)
+     next = [Text, Funktion]: eigener Knopf am Ende statt „Nächste Fragen“ (quizneu.js)
      n    = Fragen je Runde (10)                                    done = Funktion, wenn sich der Stand geändert hat oder das Fenster zugeht
      report = false blendet „Frage melden“ nach der Antwort aus (melden.js); sonst ist der Knopf in jedem Quiz da (Kips Wunsch, 2.1.2027)
    Regel wie überall (geloest.js): Jede Frage gibt nur bei der ersten richtigen Antwort Punkte und kommt danach nicht wieder. Ist alles gelöst: „Alles gelöst!“ und „Ohne Punkte wiederholen“.
@@ -12,7 +13,7 @@
 (function(){
 "use strict";
 if(window.GWBox) return;
-var D=document, BASE=(D.currentScript&&D.currentScript.src||"").replace(/gateway\/quizbox\.js.*$/,""), dlg=null, wait=null, cur=null;
+var W0=window, D=document, BASE=(D.currentScript&&D.currentScript.src||"").replace(/gateway\/quizbox\.js.*$/,""), dlg=null, wait=null, cur=null;
 function need(){
   if(window.GWQuizGen) return Promise.resolve(); if(wait) return wait;
   if(!D.querySelector('link[href*="quiz/quiz.css"]')){ var l=D.createElement("link"); l.rel="stylesheet"; l.href=BASE+"quiz/quiz.css"; D.head.appendChild(l); }
@@ -43,7 +44,7 @@ function run(O){
   var all=Q.make(O.list); all.forEach(function(q,i){ if(O.list[i].k&&d) q.id=d.id(O.list[i].k,""); });
   var left=all.filter(function(q){ return !d||!q.id||!d.has(q.id); }), qs=mix(left.length?left:all).slice(0,n);
   var S={title:O.title,kick:O.kick||"Quiz",en:!!O.en,qs:qs,id:O.id,pk:O.pk,fix:true,all:all.length,left:left.length,solved:!left.length,more:O.more||[],report:O.report!==false,sofaList:function(){ return all; },sofaKick:(O.kick||"Quiz")+" · alle "+all.length+" Fragen",   /* Sofa-Modus (Knopf im Spiel): alle Fragen dieses Werkzeugs; Punkte nur für die Zeit */
-    emb:{close:function(){ dlg.close(); },next:left.length>qs.length?["Nächste Fragen",function(){ run(O); try{ D.getElementById("qgTitle").focus({preventScroll:true}); }catch(e){} }]:null,done:function(){ if(O.done) try{ O.done(); }catch(e){} }}};
+    emb:{close:function(){ dlg.close(); },next:O.next?[O.next[0],O.next[1]]:left.length>qs.length?["Nächste Fragen",function(){ run(O); try{ D.getElementById("qgTitle").focus({preventScroll:true}); }catch(e){} }]:null,done:function(){ if(O.done) try{ O.done(); }catch(e){} }}};
   Q.play(out,S); dlg.scrollTop=0;
 }
 function open(O){
@@ -52,10 +53,13 @@ function open(O){
   O.from=D.activeElement; cur=O; dlg.firstChild.innerHTML='<p class="qb-w" role="status">Das Quiz wird geladen …</p>'; if(!dlg.open) dlg.showModal();
   need().then(function(){ if(cur===O) run(O); },function(){ if(cur===O) dlg.firstChild.innerHTML='<p class="qb-w" role="status">Das Quiz konnte nicht geladen werden. Prüfe die Verbindung und versuch es noch einmal.</p><p class="qb-w" style="padding-top:0"><button type="button" class="btn key" onclick="this.closest(\'dialog\').close()">Schließen</button></p>'; });
 }
+/* Quiz-Generator (quizneu.js) mit den eigenen Fragen eines Werkzeugs öffnen */
+function neu(own){ var f=function(){ W0.GWQuizNeu.open({own:own}); }; if(W0.GWQuizNeu) return f(); var s=D.createElement("script"); s.src=BASE+"quizneu.js"; s.onload=f; D.body.appendChild(s); }
 /* Startleiste für eine Seite: Knopf + „x von y Fragen gelöst“. get() liefert die Angaben für open() (oder ein Promise darauf). Rückgabe: Funktion zum Neuzeichnen. */
 function bar(host,label,get,w){
   function paint(){ var O=null; try{ O=get(true); }catch(e){} var has=O&&O.list&&!O.then, c=has?count(O.list):null;
-    host.innerHTML='<div class="qb-bar"><button type="button" class="btn key">'+(c&&c.n&&c.done>=c.n?"Ohne Punkte wiederholen":label)+'</button><span>'+(c?line(O.list,w)+(c.done<c.n?" · 10 Punkte je richtiger Antwort, jede Frage zählt einmal":""):"10 Punkte je richtiger Antwort, jede Frage zählt einmal")+'</span></div>';
+    host.innerHTML='<div class="qb-bar"><button type="button" class="btn key">'+(c&&c.n&&c.done>=c.n?"Ohne Punkte wiederholen":label)+'</button><span>'+(c?line(O.list,w)+(c.done<c.n?" · 10 Punkte je richtiger Antwort, jede Frage zählt einmal":""):"10 Punkte je richtiger Antwort, jede Frage zählt einmal")+'</span><button type="button" class="btn qb-neu" title="Zufallsquiz oder eigenes Quiz aus diesen Inhalten">🎲 Quiz erstellen</button></div>';
+    host.querySelector(".qb-neu").onclick=function(){ neu(function(){ return Promise.resolve(get()).then(function(o){ if(!o) return o; var d=o.done; o.done=function(){ if(d) d(); paint(); }; return o; }); }); };
     host.querySelector("button").onclick=function(){ Promise.resolve(get()).then(function(o){ if(!o) return; var d=o.done; o.done=function(){ if(d) d(); paint(); }; open(o); }); }; }
   paint(); return paint;
 }

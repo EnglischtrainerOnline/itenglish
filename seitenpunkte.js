@@ -145,10 +145,10 @@ var CSS=
 +".gspN b{font:600 16px/1.3 'IBM Plex Mono',ui-monospace,monospace;color:#e8f1f5}.gspN .gspOk b{color:#6FE3A1}.gspN .gspOk{border-color:#1f4a3a}.gspN .gspTo b{color:#FFD65C}"
 +".gspB{min-height:40px;margin:0;padding:7px 18px;border-radius:999px;border:1.5px solid var(--a);background:var(--a);color:var(--accent-ink,#031E24);font:600 15px/1.2 Outfit,'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:none;width:auto}"
 +".gspB:hover{filter:brightness(1.12)}.gspB:focus-visible{outline:2px solid #fff;outline-offset:2px}.gspB[disabled]{opacity:.6;cursor:progress}.gspB.gspFree{background:transparent;color:#e8f1f5}"
-+".gspM{flex-basis:100%;margin:0;font-size:14px;color:#FFB59E}"
++".gspR:has(.gspQ) .gspQ{margin-left:-6px}.gspM{flex-basis:100%;margin:0;font-size:14px;color:#FFB59E}"
 +"body.playing .gsp,:fullscreen .gsp,html:has(.an-full) .gsp{display:none}"
 /* Handy (Wunsch von Kip, 1.1.2027, kompakter Kopf): eine Zeile statt drei. Der Text „Fragen zu dieser Seite“ (.gspT) ist bis 520 px nur noch für Vorleseprogramme da, der Stern bleibt; passt der Knopf nicht mehr daneben, rutscht er rechts in eine zweite Zeile. */
-+"@media(max-width:720px){.gsp{padding-top:10px;font-size:14px}.gspI{padding:0 12px!important}.gspR{gap:6px 8px;padding:7px 8px 7px 12px}.gspN{margin-right:0;gap:6px}.gspB{flex:0 0 auto;margin-left:auto;min-height:36px;padding:6px 13px;font-size:14px}}@media(max-width:520px){.gspT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.gspN span{padding:3px 8px;gap:5px;font-size:13px}.gspN b{font-size:14px}.gspX{display:none}}@media(min-width:371px) and (max-width:520px){.gspR,.gspN{flex-wrap:nowrap}.gspR{gap:6px;padding-left:10px}.gspL svg{width:16px;height:16px}.gspN span{padding:3px 7px;gap:4px}}@media print{.gsp{display:none!important}}";
++"@media(max-width:720px){.gsp{padding-top:10px;font-size:14px}.gspI{padding:0 12px!important}.gspR{gap:6px 8px;padding:7px 8px 7px 12px}.gspN{margin-right:0;gap:6px}.gspB{flex:0 0 auto;margin-left:auto;min-height:36px;padding:6px 13px;font-size:14px}}@media(max-width:520px){.gspT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.gspN span{padding:3px 8px;gap:5px;font-size:13px}.gspN b{font-size:14px}.gspX{display:none}}@media(max-width:520px){.gspB.gspQ{margin-left:0;padding:6px 10px}}@media(min-width:371px) and (max-width:520px){.gspR,.gspN{flex-wrap:nowrap}.gspR{gap:6px;padding-left:10px}.gspL svg{width:16px;height:16px}.gspN span{padding:3px 7px;gap:4px}}@media print{.gsp{display:none!important}}";
 var STAR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z"/></svg>';
 function place(){
   if(!D.body) return false;
@@ -160,6 +160,11 @@ function place(){
   try{ var w=nav.querySelector(".in,.wrap"), cs=w&&getComputedStyle(w), I=row.firstChild; if(cs){ if(cs.maxWidth!=="none") I.style.maxWidth=cs.maxWidth; I.style.paddingLeft=cs.paddingLeft; I.style.paddingRight=cs.paddingLeft; } }catch(e){}
   return true;
 }
+/* Quiz-Generator (quizneu.js, 2.1.2027): neue Quizze zu den Inhalten dieser Seite, zufällig oder selbst zusammengestellt. Seiten ohne eigenes Thema und Blogbeiträge: alle Bereiche. */
+function gen(){ return W.GWQuizNeu?Promise.resolve():cache.gen||(cache.gen=new Promise(function(ok,no){ var s=D.createElement("script"); s.src=BASE+"quizneu.js"; s.onload=function(){ ok(); }; s.onerror=function(){ delete cache.gen; s.remove(); no(new Error("quizneu")); }; D.body.appendChild(s); })); }
+function neuesQuiz(P,b){ b.disabled=true; gen().then(function(){ b.disabled=false; W.GWQuizNeu.open({sl:P.sl||["*"]}); },function(){ b.disabled=false; note("Der Quiz-Generator konnte nicht geladen werden. Prüfe die Verbindung."); }); }
+/* Link zu einem erstellten Quiz: ?neu=Code */
+function neuLink(){ var c=new URLSearchParams(location.search).get("neu"); if(c) gen().then(function(){ return W.GWQuizNeu.start(c); }).catch(function(){ note("Dieses Quiz konnte nicht geöffnet werden. Prüfe den Link."); }); }
 function note(t){ var R=row&&row.querySelector(".gspR"); if(!R) return; var p=R.querySelector(".gspM"); if(!p){ p=D.createElement("p"); p.className="gspM"; p.setAttribute("role","status"); R.appendChild(p); } p.textContent=t; }
 function paint(P,c){
   var R=row.querySelector(".gspR"), all=P.sl&&P.sl.indexOf("*")>-1, left=Math.max(0,c.n-c.done), w=P.blog?"Aufgaben":"Fragen";
@@ -170,6 +175,7 @@ function paint(P,c){
   R.title=left?"10 Punkte je richtiger Antwort. Jede "+(P.blog?"Aufgabe":"Frage")+" gibt nur einmal Punkte.":"Alle "+w+" dieser Seite sind gelöst.";
   var b=R.querySelector("button.gspB"); if(b) b.onclick=function(){ play(P,b); };
   var a=R.querySelector("a.gspB"); if(a&&onQuiz()) a.onclick=function(e){ e.preventDefault(); if(location.hash==="#zufall") W.dispatchEvent(new Event("hashchange")); else location.hash="zufall"; };
+  var n=D.createElement("button"); n.type="button"; n.className="gspB gspFree gspQ"; n.title="Neues Quiz erstellen: zufällig oder selbst zusammengestellt"; n.setAttribute("aria-label","Quiz erstellen"); n.innerHTML='<span aria-hidden="true">🎲</span><span class="gspX">&nbsp;Quiz erstellen</span>'; n.onclick=function(){ neuesQuiz(P,n); }; R.appendChild(n);
   row.hidden=false;
 }
 function refresh(force){
@@ -195,7 +201,7 @@ function look(){
 }
 function start(){
   get("punkte/seiten.json").then(function(m){
-    MAP=m; refresh();
+    MAP=m; refresh().then(neuLink);
     /* Kopfzeile und Adressleiste kommen etwas später: Zeile dann darunter setzen; Blogbeiträge bauen ihre Stationen beim Laden auf */
     [400,1500,4000].forEach(function(t){ setTimeout(function(){ if(place()&&(row.hidden||cur&&cur.blog)) refresh(); },t); });
     setTimeout(look,2500); setInterval(look,60e3); D.addEventListener("visibilitychange",look); W.addEventListener("focus",look);
@@ -204,6 +210,6 @@ function start(){
     W.addEventListener("pageshow",function(e){ if(e.persisted) soon(); });
   },function(){ try{ W.dispatchEvent(new Event("gwseite")); }catch(e){} });
 }
-W.GWSeite={count:function(){ return MAP?count(where()):Promise.resolve(null); },refresh:function(){ return refresh(true); }};
+W.GWSeite={count:function(){ return MAP?count(where()):Promise.resolve(null); },refresh:function(){ return refresh(true); },note:note};
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start); else start();
 })();
