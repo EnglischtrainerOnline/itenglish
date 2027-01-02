@@ -11,6 +11,7 @@ Neue Themen nur hinten anhängen: die Nummer eines Themas steht in Links und in 
   python3 tools/build_kali_fragen.py [--check] [--len]
 Danach: build_topics.py (ruft build_punkte.mjs mit auf), build_search.py."""
 import json, sys, pathlib, random, re
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from optionen import nah, worte
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 seen, err, T = {}, [], []
 for o in ("history", "research", "gaming", "tutorial", "rfc", "original"):
@@ -41,8 +42,9 @@ for i, t in enumerate(T):
     hand += t["q"]
     for k in t["w"]:
         if k[0] in names: err.append(f"{k[0]} doppelt: {names[k[0]]} / {t['t']}")
-        names[k[0]] = t["t"]; o = [y for y in t["w"] if y is not k]; de = f"{k[0]} {k[3]}."
-        a, b = (random.Random(f"kali{k[0]}{z}").sample(o, 3) for z in (1, 2))
+        names[k[0]] = t["t"]; hier = {x[1].lower() for x in t["q"]}; o = [y for z in T if z is not t for y in z["w"] if not nah(y[2], k[2]) and y[0].lower() not in hier]  # falsche Antworten nur aus anderen Themen (Regel von Kip, 2.1.2027)
+        de = f"{k[0]} {k[3]}."
+        a, b = ([y for y in random.Random(f"kali{k[0]}{z}").sample(sorted(o, key=lambda y: abs(len(y[2])-len(k[2])))[:len(o) if z == 1 else 24], 3)] for z in (1, 2))
         t["q"] = t["q"] + [[f"Which tool {k[2]}?", k[0]] + [y[0] for y in a] + [de],
                            [f"What is {k[0]}?" if k[2].startswith("is ") else f"What does {k[0]} do?", "It "+k[2]] + ["It "+y[2] for y in b] + [de]]
     for p in t["q"]:

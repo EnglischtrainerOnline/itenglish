@@ -18,6 +18,7 @@ Quellen in tools/original-fragen/:
 Neue Fragen: einfach eine Zeile in einer Tabelle ergänzen und neu bauen. Doppelte Fragen (auch mit anderen Sammlungen) werden gemeldet (eigene) oder weggelassen (Tabellen).
 Lizenzen: KEV CC0 1.0; tldr-pages CC BY 4.0 (Nennung auf der Seite); OWASP-Namen CC BY-SA 4.0; WCAG: nur Nummern und Namen; alles andere eigene Texte."""
 import json, re, sys, pathlib, hashlib, random, urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from optionen import nah, worte
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT, QUIZ = ROOT/"tools/original-fragen", ROOT/"gateway/originale", ROOT/"gateway/original-quiz.json"
 KEVURL = "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
@@ -96,7 +97,12 @@ def table(f):
     return G
 def sib(G, i, j): return [r[j] for k, g in enumerate(G) if k == i for r in g[1]] , [r[j] for g in G for r in g[1]]
 def near(G, i, j, right, q):
-    a, b = sib(G, i, j); return pick(right, a if len(a) >= 8 else b, q)
+    a, b = sib(G, i, j)
+    # Regel von Kip (2.1.2027): falsche Antworten aus anderen Themen, nie aus richtigen Antworten desselben Themas. OWASP hat nur ein Thema, dort bleibt die Liste.
+    weit = [x for x in b if x not in a and not nah(x, right)]; return pick(right, weit if len(weit) >= 8 else a if len(a) >= 8 else b, q)
+def fremd(G, i, name, text, q):
+    """Namen aus anderen Themen, deren Beschreibung nicht ebenfalls passt"""
+    here = {name(r) for r in G[i][1]}; return [name(r) for k, g in enumerate(G) if k != i for r in g[1] if name(r) not in here and not nah(r[2], text)]
 
 # 1. Sicherheitsmeldungen
 CWE = []
@@ -165,7 +171,7 @@ for i, (t, R) in enumerate(G):
     L = topic("status", t); TAB["status"].append([t, [[r[0]+" "+r[1], r[2], r[4]] for r in R]])
     for c, n, mean, case, de in R:
         q = f"A web server answers with status {c}. What does it mean?"; put(L, q, mean, near(G, i, 2, mean, q), f"{c} {n}: {de}")
-        q = f"{case} Which status code fits?"; full = [f"{r[0]} {r[1]}" for r in R]; put(L, q, f"{c} {n}", pick(f"{c} {n}", full, q), de)
+        q = f"{case} Which status code fits?"; full = fremd(G, i, lambda r: f"{r[0]} {r[1]}", mean, q); put(L, q, f"{c} {n}", pick(f"{c} {n}", full, q), de)
 for l in lines("eigene.txt"):
     if l.startswith("## "):
         c, t = l[3:].split(": ", 1); c = {"versionshinweise": "release", "stoerungsberichte": "vorfall", "lizenzen": "lizenz", "datenblaetter": "daten"}.get(c, c)
@@ -178,7 +184,7 @@ for i, (t, R) in enumerate(G):
     L = topic("wcag", t); TAB["wcag"].append([t, [[r[0]+" "+r[1], r[2], r[4]] for r in R]])
     for c, n, mean, bad, de in R:
         q = f'WCAG {c} is called "{n}". What does it ask for?'; put(L, q, mean, near(G, i, 2, mean, q), de)
-        q = f"{bad} Which WCAG rule is broken?"; full = [f"{r[0]} {r[1]}" for r in R]; put(L, q, f"{c} {n}", pick(f"{c} {n}", full, q), de)
+        q = f"{bad} Which WCAG rule is broken?"; full = fremd(G, i, lambda r: f"{r[0]} {r[1]}", mean, q); put(L, q, f"{c} {n}", pick(f"{c} {n}", full, q), de)
 G = table("owasp.txt")
 for i, (t, R) in enumerate(G):
     L = topic("owasp", t); TAB["owasp"].append([t, [[r[0]+":2025 "+r[1], r[2], r[5]] for r in R]])
@@ -191,7 +197,7 @@ for i, (t, R) in enumerate(G):
     L = topic("nist", t); TAB["nist"].append([t, [[r[0], r[1], r[2]] for r in R]])
     for w, mean, de in R:
         q = f'In IT security, what does "{w}" mean?'; put(L, q, mean, near(G, i, 1, mean, q), f"{w} = {de}.")
-        q = f'{mean}: Which term fits?'; put(L, q, w, pick(w, [r[0] for r in R], q), f"{w} = {de}.")
+        q = f'{mean}: Which term fits?'; hier = {r[0] for r in R}; put(L, q, w, pick(w, [r[0] for k, g2 in enumerate(G) if k != i for r in g2[1] if r[0] not in hier and not nah(r[1], mean) and not worte(r[0]) & worte(mean)], q), f"{w} = {de}.")
 if err: sys.exit("\n".join(err))
 
 # ---------- Reihenfolge der Themen: bestehende Nummern bleiben, Neues kommt ans Ende ----------

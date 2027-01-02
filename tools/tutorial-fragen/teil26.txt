@@ -49,11 +49,11 @@ What is a computer network? | Two or more devices that are connected to exchange
 What is a "protocol"? | A set of rules for communication | A report of a meeting only in writing | A kind of network cable | A device in a rack | Ein Protokoll ist ein Regelwerk für die Kommunikation.
 Into how many layers does the OSI reference model divide network communication? | Seven | Three | Five | Nine | Das OSI-Modell hat sieben Schichten.
 What is the purpose of a layered model? | Dividing communication into tasks that can be handled separately | Making the cables thicker | Storing the data in layers of paper in a cupboard for many years | Selling more devices | Ein Schichtenmodell teilt die Kommunikation in getrennt lösbare Aufgaben.
-Which is the lowest layer of the OSI model? | The physical layer | The application layer | The session layer | The network layer | Die unterste Schicht des OSI-Modells ist die Bitübertragungsschicht.
-Which is the highest layer of the OSI model? | The application layer | The physical layer | The data link layer | The transport layer | Die oberste Schicht des OSI-Modells ist die Anwendungsschicht.
+Which is the lowest layer of the OSI model? | The physical layer | The transport layer | The session layer | The network layer | Die unterste Schicht des OSI-Modells ist die Bitübertragungsschicht.
+Which is the highest layer of the OSI model? | The application layer | The network layer | The data link layer | The transport layer | Die oberste Schicht des OSI-Modells ist die Anwendungsschicht.
 What is "encapsulation"? | Each layer adds its own header to the data of the layer above | Data is put into a plastic capsule before it is sent by post | A cable is wrapped in rubber | A packet is deleted at every layer | Kapselung: Jede Schicht fügt den Daten der Schicht darüber ihren eigenen Header hinzu.
-What is the data unit of the network layer called? | A packet | A frame | A segment | A bit | Die Dateneinheit der Vermittlungsschicht heißt Paket.
-What is the data unit of the data link layer called? | A frame | A packet | A datagram of layer 7 | A byte stream | Die Dateneinheit der Sicherungsschicht heißt Frame.
+What is the data unit of the network layer called? | A packet | A byte stream | A segment | A bit | Die Dateneinheit der Vermittlungsschicht heißt Paket.
+What is the data unit of the data link layer called? | A frame | A session | A datagram of layer 7 | A byte stream | Die Dateneinheit der Sicherungsschicht heißt Frame.
 What is a "topology"? | The arrangement of the nodes and connections of a network | The speed of a network in megabits per second at noon | The price of a network | The owner of a network | Eine Topologie ist die Anordnung der Knoten und Verbindungen eines Netzes.
 What is typical of a star topology? | All devices are connected to one central device | All devices form a closed ring | All devices share one long cable | Every device is connected to every other directly | Typisch für die Sterntopologie: Alle Geräte hängen an einem zentralen Gerät.
 What is typical of a full mesh topology? | Every node is connected to every other node | Every node is connected to one hub only | The nodes form one line | The nodes have no connections | Typisch für ein Vollmaschennetz: Jeder Knoten ist mit jedem anderen verbunden.
@@ -120,9 +120,9 @@ Into which language does the Nim compiler usually translate the code first? | In
 What is the advantage of compiling through C? | Nim runs fast and on almost every platform that has a C compiler | Nim needs no compiler at all or any other tool on the computer | Nim programs become larger | Nim can only run on Windows | Über C läuft Nim schnell und auf fast jeder Plattform mit C-Compiler.
 Into which language can Nim also be compiled for the web? | Into JavaScript | Into PHP | Into Ruby | Into COBOL | Fürs Web lässt sich Nim auch nach JavaScript kompilieren.
 Which file extension do Nim source files have? | .nim | .nm | .nimrod.txt | .ni | Nim-Quelldateien haben die Endung .nim.
-Which keyword declares a variable that can be changed? | var | let | const | mut | Eine veränderbare Variable deklariert var.
-Which keyword declares a variable that is assigned only once? | let | var | change | dyn | Eine nur einmal zugewiesene Variable deklariert let.
-Which keyword declares a value that is known at compile time? | const | let | var | fixed | Einen zur Kompilierzeit bekannten Wert deklariert const.
+Which keyword declares a variable that can be changed? | var | final | fixed | mut | Eine veränderbare Variable deklariert var.
+Which keyword declares a variable that is assigned only once? | let | once | change | dyn | Eine nur einmal zugewiesene Variable deklariert let.
+Which keyword declares a value that is known at compile time? | const | final | define | fixed | Einen zur Kompilierzeit bekannten Wert deklariert const.
 Which keyword defines a procedure (function)? | proc | def | func-def | sub | Eine Prozedur (Funktion) definiert proc.
 Which procedure prints a line of text? | echo | printf-line | say.out | write.console | Eine Textzeile gibt echo aus.
 What is special about identifiers in Nim? | They are largely insensitive to case and underscores, except for the first letter | They must all be written in capitals | They may contain spaces | They must be exactly five letters long and must be written in capital letters only | Bezeichner sind in Nim weitgehend unabhängig von Groß-/Kleinschreibung und Unterstrichen, außer beim ersten Buchstaben.
@@ -158,12 +158,12 @@ Which version should be chosen for production? | An LTS version | The oldest ver
 What does NoSQL usually stand for? | Not only SQL | No more SQL | New SQL | Network of SQL | NoSQL steht meist für „not only SQL“.
 What do NoSQL databases have in common? | They do not use the classic relational table model | They cannot store data | They all use the same query language and schema | They run only on mainframes | NoSQL-Datenbanken nutzen nicht das klassische relationale Tabellenmodell.
 What are the four main types of NoSQL databases? | Key-value, document, wide-column and graph | Fast, slow, large and small | Red, green, blue and black | Local, mobile, paper and tape as storage media | Die vier Haupttypen sind Key-Value, Dokument, Wide-Column und Graph.
-Which of these is a key-value database? | Redis | Neo4j | MongoDB | Cassandra | Eine Key-Value-Datenbank ist Redis.
-Which of these is a wide-column database? | Apache Cassandra | MongoDB Atlas | Redis | Neo4j | Eine Wide-Column-Datenbank ist Apache Cassandra.
+Which of these is a key-value database? | Redis | PostgreSQL | MongoDB | Cassandra | Eine Key-Value-Datenbank ist Redis.
+Which of these is a wide-column database? | Apache Cassandra | MongoDB Atlas | SQLite | MySQL | Eine Wide-Column-Datenbank ist Apache Cassandra.
 Which of these is a graph database? | Neo4j | CouchDB | Memcached | HBase | Eine Graphdatenbank ist Neo4j.
 Why did NoSQL databases become popular with large web companies? | They scale horizontally over many servers | They are the only free databases on the market | They need no hardware | They forbid all queries | NoSQL-Datenbanken wurden beliebt, weil sie horizontal über viele Server skalieren.
 What does "horizontal scaling" mean? | Adding more servers | Buying a larger server | Adding more monitors | Writing longer queries | Horizontale Skalierung heißt, weitere Server hinzuzufügen.
-What does "vertical scaling" mean? | Making one server more powerful | Adding more servers | Stacking the servers higher | Turning the rack around | Vertikale Skalierung heißt, einen Server leistungsfähiger zu machen.
+What does "vertical scaling" mean? | Making one server more powerful | Deleting the old servers | Stacking the servers higher | Turning the rack around | Vertikale Skalierung heißt, einen Server leistungsfähiger zu machen.
 What does the CAP theorem say? | A distributed system cannot fully guarantee consistency, availability and partition tolerance at once | A database needs three servers | Every query must be written in capitals so that the database can read the three letters C, A and P | Caches are faster than disks | CAP-Theorem: Ein verteiltes System kann Konsistenz, Verfügbarkeit und Partitionstoleranz nicht gleichzeitig voll garantieren.
 What does the "P" in CAP stand for? | Partition tolerance | Performance tuning | Persistence | Privacy | Das „P“ in CAP steht für Partitionstoleranz.
 What does BASE stand for, as a contrast to ACID? | Basically available, soft state, eventual consistency | Binary, atomic, safe, exact | Backup copies, archived files, stored data, erased logs | Basic, simple, easy | BASE steht für „basically available, soft state, eventual consistency“.

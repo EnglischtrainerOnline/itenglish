@@ -29,8 +29,8 @@ What is the entry point of a PySpark program called? | SparkSession | SparkStart
 What does the word DataFrame mean in a PySpark program? | A distributed table with named columns | A picture frame for charts | A single text file | A list in local memory only on one computer | Ein DataFrame ist in Spark eine verteilte Tabelle mit benannten Spalten.
 What does RDD stand for? | Resilient distributed dataset | Rapid data download | Redundant disk drive directory | Relational data design | RDD steht für „resilient distributed dataset“.
 What does "lazy evaluation" mean in Spark? | Transformations are only executed when an action needs the result | Spark works slowly on purpose so that the cluster does not get too warm | Jobs run only at night | Data is never processed | Lazy Evaluation: Transformationen laufen erst, wenn eine Aktion das Ergebnis braucht.
-Which of these is a transformation? | filter() | count() | show() | collect() | Eine Transformation ist filter().
-Which of these is an action? | count() | select() | filter() | withColumn() | Eine Aktion ist count().
+Which of these is a transformation? | filter() | first() | show() | collect() | Eine Transformation ist filter().
+Which of these is an action? | count() | select() | distinct() | orderBy() | Eine Aktion ist count().
 What does the action show() do? | It prints the first rows of a DataFrame | It deletes a DataFrame from memory | It saves a DataFrame | It sorts a DataFrame | show() gibt die ersten Zeilen eines DataFrames aus.
 Why is collect() dangerous with very large data? | It brings all the rows to the driver, which can run out of memory | It deletes the data | It encrypts the data | It sends the data by e-mail to every user of the cluster at once | collect() holt alle Zeilen zum Driver; dessen Speicher kann dabei überlaufen.
 What is the "driver"? | The process that coordinates the job | The person who delivers servers | A hardware driver | A kind of cable | Der Driver ist der Prozess, der den Job koordiniert.
@@ -95,7 +95,7 @@ In which country was the company founded? | In Sweden | In Japan | In Brazil | I
 What is special about the data engine of QlikView? | It is associative: every selection shows related and unrelated data | It stores data on paper | It works only with one table and cannot combine data from several sources | It needs no memory | Besonders an der Daten-Engine: Sie ist assoziativ; jede Auswahl zeigt zugehörige und nicht zugehörige Daten.
 Which color marks the values that the user has selected? | Green | Red | Blue | Yellow | Vom Nutzer ausgewählte Werte sind grün markiert.
 Which color marks the values that are associated with the selection? | White | Black | Orange | Purple | Mit der Auswahl verknüpfte Werte sind weiß.
-Which color marks the values that are not associated with the selection? | Gray | Green | Pink | Gold | Nicht mit der Auswahl verknüpfte Werte sind grau.
+Which color marks the values that are not associated with the selection? | Gray | Blue | Pink | Gold | Nicht mit der Auswahl verknüpfte Werte sind grau.
 Where does QlikView hold the data during analysis? | In main memory | Only on tape | In the browser cache | On paper | Während der Analyse hält QlikView die Daten im Arbeitsspeicher.
 Which file extension do QlikView documents have? | .qvw | .qlk | .qdoc | .view | QlikView-Dokumente haben die Endung .qvw.
 What is a QVD file? | A file format for storing one table of data for fast loading | A video file | A license file | A picture of a dashboard that is sent to managers by e-mail | Eine QVD-Datei ist ein Dateiformat, das eine Datentabelle zum schnellen Laden speichert.
@@ -159,7 +159,7 @@ What is RabbitMQ? | A message broker | A relational database | A web browser | A
 What does a message broker do? | It receives messages from senders and delivers them to receivers | It sells messages | It translates e-mails from one language into another for the users | It prints letters | Ein Message Broker nimmt Nachrichten von Sendern an und stellt sie Empfängern zu.
 Which protocol does RabbitMQ implement above all? | AMQP | FTP | SNMP | POP3 | RabbitMQ implementiert vor allem das Protokoll AMQP.
 In which language is RabbitMQ written? | In Erlang | In PHP | In Perl | In Swift | RabbitMQ ist in Erlang geschrieben.
-What is the program called that sends messages? | A producer (publisher) | A consumer | A rabbit | A listener only on a port | Das sendende Programm heißt Producer (Publisher).
+What is the program called that sends messages? | A producer (publisher) | A moderator | A rabbit | A listener only on a port | Das sendende Programm heißt Producer (Publisher).
 What is the program called that receives messages? | A consumer | A producer | A sender | A broker | Das empfangende Programm heißt Consumer.
 What is a "queue"? | A buffer in which messages wait until a consumer takes them | A line of users at the help desk early on a Monday morning | A list of servers | A kind of cable | Eine Queue ist ein Puffer, in dem Nachrichten warten, bis ein Consumer sie abholt.
 To what does a producer actually send its messages? | To an exchange | Directly to a consumer | To a database table | To a log file | Ein Producer sendet seine Nachrichten eigentlich an einen Exchange.

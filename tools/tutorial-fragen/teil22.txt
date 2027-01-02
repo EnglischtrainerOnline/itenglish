@@ -8,8 +8,8 @@ What is a KStream? | A stream of independent events, one record after another | 
 What is a KTable? | A view of the latest value for each key | A list of all the brokers | A schedule for batch jobs | A spreadsheet in a browser with many tabs | Eine KTable zeigt den jeweils neuesten Wert je Schlüssel.
 What is the difference between a stream and a table, put simply? | A stream records every change; a table shows the current state | A stream is slow; a table is fast | A stream is for text; a table is for numbers and prices only | There is no difference at all | Vereinfacht: Der Strom hält jede Änderung fest, die Tabelle zeigt den aktuellen Zustand.
 What is a "topology" in Kafka Streams? | The graph of sources, processing steps and sinks | The map of the data center with all the racks | The list of the developers | The order of the log files | Eine Topologie ist der Graph aus Quellen, Verarbeitungsschritten und Senken.
-Which of these is a stateless operation? | filter | count | aggregate | join with a window | Eine zustandslose Operation ist filter.
-Which of these is a stateful operation? | count | filter | map | peek | Eine zustandsbehaftete Operation ist count.
+Which of these is a stateless operation? | filter | reduce | aggregate | join with a window | Eine zustandslose Operation ist filter.
+Which of these is a stateful operation? | count | foreach | map | peek | Eine zustandsbehaftete Operation ist count.
 Why does counting need state? | The application must remember the result so far | Counting needs no memory at all | Every event already contains the total so far | The broker counts by itself | Zählen braucht Zustand, weil die Anwendung das bisherige Ergebnis behalten muss.
 What is a "state store"? | A local store in which the application keeps its state | A shop that sells Kafka licenses to large companies | A list of all the countries | A folder for configuration files | Ein State Store ist ein lokaler Speicher, in dem die Anwendung ihren Zustand hält.
 How is the state protected against the loss of a machine? | It is also written to a changelog topic in Kafka | It is printed every evening on a laser printer | It is kept only in RAM | It cannot be protected | Der Zustand wird zusätzlich in ein Changelog-Topic in Kafka geschrieben.
@@ -93,8 +93,8 @@ Which company created Kotlin? | JetBrains | Oracle | Mozilla | Adobe | Kotlin wu
 On which platform does Kotlin mainly run? | On the Java Virtual Machine | On the .NET runtime | On the Python interpreter | On the BEAM | Kotlin läuft vor allem auf der Java Virtual Machine.
 For which kind of development does Google recommend Kotlin? | For Android apps | For iOS apps only | For mainframe software | For printer drivers | Google empfiehlt Kotlin für Android-Apps.
 How does Kotlin work together with Java? | Kotlin and Java code can call each other in one project | They cannot be used together | Kotlin replaces the JVM | Java must be translated by hand into Kotlin, line by line | Kotlin- und Java-Code können sich in einem Projekt gegenseitig aufrufen.
-Which keyword declares a read-only variable? | val | var | let | def | Eine nur lesbare Variable deklariert val.
-Which keyword declares a variable that can be reassigned? | var | val | const | fix | Eine neu zuweisbare Variable deklariert var.
+Which keyword declares a read-only variable? | val | mut | let | def | Eine nur lesbare Variable deklariert val.
+Which keyword declares a variable that can be reassigned? | var | final | const | fix | Eine neu zuweisbare Variable deklariert var.
 Which keyword declares a function? | fun | func | def | function | Eine Funktion deklariert fun.
 Which file extension do Kotlin files have? | .kt | .kot | .ktl | .kn | Kotlin-Dateien haben die Endung .kt.
 What does "null safety" mean in Kotlin? | A normal type cannot hold null | Null is not a word in Kotlin | Every variable starts as null | Null values are encrypted | Null-Sicherheit: Ein normaler Typ kann kein null enthalten.
@@ -147,7 +147,7 @@ What is a "migration" in Laravel? | A versioned description of changes to the da
 Which command runs the open migrations? | php artisan migrate | php artisan move | php artisan db-update | php artisan tables | Offene Migrationen führt php artisan migrate aus.
 What is "middleware" in Laravel used for? | Filtering HTTP requests, for example checking the login | Storing the images | Sending the invoices to the customers at the end of the month | Designing the layout | Middleware filtert HTTP-Anfragen, etwa zur Prüfung der Anmeldung.
 With which tool are the PHP packages of a Laravel project managed? | Composer | npm only | pip | Maven | Die PHP-Pakete eines Laravel-Projekts verwaltet Composer.
-In which file are settings such as the database password stored? | In the .env file | In index.html | In the README | In routes/web.php | Einstellungen wie das Datenbankpasswort stehen in der Datei .env.
+In which file are settings such as the database password stored? | In the .env file | In index.html | In the README | In composer.json | Einstellungen wie das Datenbankpasswort stehen in der Datei .env.
 Why must the .env file not be committed to Git? | It contains secrets such as passwords and keys | It is too large | It changes every second of the day and is very large | Git cannot read it | Die .env-Datei gehört nicht in Git, weil sie Geheimnisse wie Passwörter und Schlüssel enthält.
 Which directive in a Blade form protects against CSRF? | @csrf | @safe | @protect | @token-now | Vor CSRF schützt in einem Blade-Formular die Direktive @csrf.
 What are "seeders" used for? | Filling the database with test or start data | Planting trees | Deleting the tables | Creating user interfaces with buttons and menus | Seeder füllen die Datenbank mit Test- oder Startdaten.

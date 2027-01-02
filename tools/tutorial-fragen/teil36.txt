@@ -23,8 +23,8 @@ What does the saying "all models are wrong, but some are useful" express? | A mo
 What is the difference between explaining and predicting? | Explaining asks why something happens; predicting asks what will happen | Explaining needs data; predicting needs none | Explaining is for numbers; predicting is for text in every project and every team | There is no difference between the two goals | Erklären fragt, warum etwas geschieht; Vorhersagen fragt, was geschehen wird.
 
 ## Statistics for Data Analysis
-What is the "mean"? | The sum of the values divided by their number | The value in the middle of the sorted data | The most frequent value | The largest value minus the smallest | Der Mittelwert ist die Summe der Werte geteilt durch ihre Anzahl.
-What is the "median"? | The value in the middle of the sorted data | The sum of the values divided by their number | The most frequent value | The difference of two means | Der Median ist der Wert in der Mitte der sortierten Daten.
+What is the "mean"? | The sum of the values divided by their number | The smallest value in the data | The number of values in the data | The largest value minus the smallest | Der Mittelwert ist die Summe der Werte geteilt durch ihre Anzahl.
+What is the "median"? | The value in the middle of the sorted data | The largest value in the data | The number of values in the data | The difference of two means | Der Median ist der Wert in der Mitte der sortierten Daten.
 What is the "mode"? | The most frequent value | The middle value | The average value of the data | The last value | Der Modus ist der häufigste Wert.
 Which measure is less affected by extreme values? | The median | The mean | The sum | The range | Von Extremwerten weniger beeinflusst wird der Median.
 What is the "range"? | The largest value minus the smallest value | The number of values in the data set in total | The value in the middle | The average distance to the mean | Die Spannweite ist der größte Wert minus der kleinste Wert.
@@ -56,8 +56,8 @@ How is object storage usually accessed? | Through an HTTP API | Through a serial
 For which data is object storage a good fit? | Large amounts of unstructured data such as backups and media files | A database with many small, fast writes per second, such as an online shop | The boot disk of a server | The swap space of a PC | Objektspeicher passt gut zu großen Mengen unstrukturierter Daten wie Backups und Mediendateien.
 What does RAID 0 do? | It distributes data across disks without any redundancy | It mirrors the data on two disks and keeps one spare disk ready | It stores parity on one disk | It keeps a spare disk ready | RAID 0 verteilt Daten ohne Redundanz auf Platten.
 What does RAID 1 do? | It mirrors the data on two disks | It stripes the data without redundancy | It compresses the data | It encrypts the data | RAID 1 spiegelt die Daten auf zwei Platten.
-How many disk failures does RAID 5 survive? | One | Two | Three | None | RAID 5 übersteht den Ausfall einer Platte.
-How many disk failures does RAID 6 survive? | Two | One | Four | None | RAID 6 übersteht den Ausfall von zwei Platten.
+How many disk failures does RAID 5 survive? | One | Four | Three | None | RAID 5 übersteht den Ausfall einer Platte.
+How many disk failures does RAID 6 survive? | Two | Three | Four | None | RAID 6 übersteht den Ausfall von zwei Platten.
 Why does a RAID not replace a backup? | It does not protect against deletion, malware or fire | It is too slow for daily use in an office or a data center | It works only with SSDs | It stores no data at all | Ein RAID ersetzt kein Backup: Es schützt nicht vor Löschen, Schadsoftware oder Feuer.
 What is a "hot spare"? | A disk that stands ready and takes over when another disk fails | A disk that has become too warm after many hours of work in a hot room | A disk that is stored in a safe | A disk that contains only logs | Ein Hot Spare ist eine Platte, die bereitsteht und beim Ausfall einer anderen übernimmt.
 What does IOPS measure? | The number of read and write operations per second | The size of a disk in gigabytes | The temperature of the storage system in degrees | The price per terabyte | IOPS misst die Anzahl der Lese- und Schreiboperationen pro Sekunde.
@@ -101,7 +101,7 @@ Which block shows content only if a condition is true? | {#if ...} ... {/if} | <
 Which block repeats markup for every item of a list? | {#each items as item} | {#loop items} | <for item in items> | @repeat(items) | Markup für jedes Listenelement wiederholt {#each items as item}.
 What does bind:value on an input do? | It keeps a variable and the input field in sync in both directions | It locks the input field | It sends the value to the server every second and stores it in a database | It deletes the value on reload | bind:value hält eine Variable und das Eingabefeld in beide Richtungen synchron.
 What does "reactivity" mean in Svelte? | The page updates automatically when the state changes | The server restarts after an error | The user must reload the page | The code reacts to compiler warnings and fixes the errors | Reaktivität: Die Seite aktualisiert sich automatisch, wenn sich der Zustand ändert.
-What did Svelte 5 introduce for reactive state? | Runes such as $state | Classes with setState() | A virtual DOM | Hooks such as useState | Svelte 5 führte für reaktiven Zustand Runes wie $state ein.
+What did Svelte 5 introduce for reactive state? | Runes such as $state | Classes with setState() | Observables from RxJS | Hooks such as useState | Svelte 5 führte für reaktiven Zustand Runes wie $state ein.
 What are "props"? | Values that a parent component passes to a child component | Test data for a component | Files in the public folder of the project that are copied to the server | Errors of the compiler | Props sind Werte, die eine Elternkomponente an eine Kindkomponente übergibt.
 What is a "store" in Svelte used for? | Sharing state between components that are not directly related | Selling components online | Saving files on the server | Caching images in the browser so that pages load faster on the next visit | Ein Store dient dazu, Zustand zwischen nicht direkt verbundenen Komponenten zu teilen.
 What is SvelteKit? | The application framework for Svelte with routing and server-side rendering | A toolbox for repairing components that are broken after an update of the browser | A test library for Svelte only | A hosting provider for Svelte apps | SvelteKit ist das Anwendungs-Framework für Svelte mit Routing und serverseitigem Rendering.
@@ -115,7 +115,7 @@ Which company created Swift? | Apple | Google | Microsoft | Oracle | Swift wurde
 In which year was Swift presented? | 2014 | 2004 | 2009 | 2019 | Swift wurde 2014 vorgestellt.
 Which language did Swift largely replace on Apple's platforms? | Objective-C | Visual Basic | Pascal | Perl | Swift löste auf Apples Plattformen weitgehend Objective-C ab.
 Which keyword does Swift use for a value that cannot be changed later? | let | const | final | val | Eine Konstante deklariert in Swift let.
-Which keyword declares a variable in Swift? | var | let | dim | mut | Eine Variable deklariert in Swift var.
+Which keyword declares a variable in Swift? | var | set | dim | mut | Eine Variable deklariert in Swift var.
 What is an "optional"? | A type that holds either a value or nil | A function that may be skipped by the compiler | A setting of the compiler | A comment that can be hidden | Ein Optional ist ein Typ, der entweder einen Wert oder nil enthält.
 How is an optional type written? | With a question mark, such as String? | With a star, such as *String | With a hash, such as #String | With brackets, such as [String] only | Einen optionalen Typ schreibt man mit Fragezeichen, etwa String?.
 What does "if let" do? | It unwraps an optional safely if it contains a value | It declares a loop | It imports a library from the Internet only when it is needed | It defines a class | „if let“ entpackt ein Optional sicher, wenn es einen Wert enthält.
@@ -139,18 +139,18 @@ What is the lowest layer called in the four-layer model? | Network access (link)
 Which three OSI layers does the TCP/IP application layer cover? | Application, presentation and session | Transport, network and data link | Physical, data link and network | Session, transport and network | Die TCP/IP-Anwendungsschicht deckt Anwendung, Darstellung und Sitzung des OSI-Modells ab.
 Which protocols work at the transport layer? | TCP and UDP | IP and ICMP | HTTP and FTP | Ethernet and Wi-Fi | Auf der Transportschicht arbeiten TCP und UDP.
 Which protocol is the core of the internet layer? | IP | TCP | DNS | SMTP | Kern der Internetschicht ist IP.
-Which of these belongs to the application layer? | HTTP | IP | ARP | Ethernet | Zur Anwendungsschicht gehört HTTP.
+Which of these belongs to the application layer? | HTTP | Wi-Fi | ARP | Ethernet | Zur Anwendungsschicht gehört HTTP.
 What is the task of the internet layer? | Addressing and routing packets between networks | Showing web pages to the user in a browser | Sending bits over a cable | Encrypting e-mails | Aufgabe der Internetschicht: Adressierung und Routing von Paketen zwischen Netzen.
 What does TCP guarantee? | Reliable, ordered delivery of the data | The fastest possible delivery without checks | Delivery to all hosts in the network | Delivery without any addresses | TCP garantiert die zuverlässige, geordnete Zustellung der Daten.
 What is typical of UDP? | It is connectionless and does not guarantee delivery | It always sets up a connection with a handshake first | It repeats every lost packet | It works only inside one computer | Typisch für UDP: Es ist verbindungslos und garantiert die Zustellung nicht.
 With which steps does TCP open a connection? | SYN, SYN-ACK, ACK | HELLO, OK, GO | GET, POST, PUT | ASK, TELL, END | TCP öffnet eine Verbindung mit SYN, SYN-ACK, ACK.
 What is a port number used for? | Identifying the application or service on a host | Identifying the network card and the cable of a host | Identifying the cable type | Identifying the user | Eine Portnummer identifiziert die Anwendung oder den Dienst auf einem Host.
 What forms a "socket"? | An IP address together with a port number | A MAC address together with a cable | A user name together with a password | A domain together with a certificate | Einen Socket bilden eine IP-Adresse und eine Portnummer zusammen.
-What is the data unit of TCP called? | Segment | Frame | Bit | Page | Die Dateneinheit von TCP heißt Segment.
-What is the data unit of IP called? | Packet | Segment | Frame | Message | Die Dateneinheit von IP heißt Paket.
-What is the data unit of Ethernet called? | Frame | Packet | Segment | Datagram of UDP | Die Dateneinheit von Ethernet heißt Frame.
+What is the data unit of TCP called? | Segment | Cell | Bit | Page | Die Dateneinheit von TCP heißt Segment.
+What is the data unit of IP called? | Packet | Cell | Bit | Message | Die Dateneinheit von IP heißt Paket.
+What is the data unit of Ethernet called? | Frame | Cell | Page | Datagram of UDP | Die Dateneinheit von Ethernet heißt Frame.
 What does "encapsulation" mean on the way down the layers? | Each layer adds its own header to the data from the layer above | Each layer removes all the headers and sends the data back | Each layer compresses the data | Each layer sends the data back | Kapselung: Jede Schicht fügt den Daten der darüberliegenden Schicht ihren eigenen Header hinzu.
-Which protocol does the command ping use? | ICMP | TCP | HTTP | FTP | Der Befehl ping nutzt ICMP.
+Which protocol does the command ping use? | ICMP | TCP | SMTP | FTP | Der Befehl ping nutzt ICMP.
 For which kind of application is UDP often chosen? | Real-time applications such as voice calls and online games | File transfers that must arrive complete and without any errors | Sending e-mails | Online banking transactions | UDP wählt man oft für Echtzeitanwendungen wie Sprachanrufe und Onlinespiele.
 Where are the standards of the TCP/IP protocols published? | In RFC documents of the IETF | In the manuals of one vendor | In DIN standards only | In patents of a university | Die Standards der TCP/IP-Protokolle stehen in RFC-Dokumenten der IETF.
 

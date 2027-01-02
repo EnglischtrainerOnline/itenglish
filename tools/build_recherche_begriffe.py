@@ -8,6 +8,7 @@ Das Skript entfernt die alten Begriffs-Fragen und schreibt sie neu; mehrfaches A
   python3 tools/build_recherche_begriffe.py            schreiben
   python3 tools/build_recherche_begriffe.py --check    nur prüfen
 """
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); from optionen import nah, worte
 import json, re, sys, hashlib, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MARK = "Which term means: "
@@ -41,10 +42,16 @@ old = [q for q in D["q"] if not q[1].startswith(MARK)]
 new = []
 for k, v in topics.items():
     for i, (t, d, g) in enumerate(v):
-        rest = [x[0] for j, x in enumerate(v) if j != i]
-        # feste, aber gemischte Auswahl der drei falschen Begriffe
-        rest.sort(key=lambda x: hashlib.md5((k + "|" + t + "|" + x).encode()).hexdigest())
-        new.append([idx[k], MARK + d + "?", t] + rest[:3] + [f"{t} = {g}"])
+        # Falsche Begriffe aus anderen Themen desselben Bereichs, fest gemischt: Was in diesem Thema eine richtige Antwort ist, ist hier nie falsch (Regel von Kip, 2.1.2027)
+        c = D["t"][idx[k]]["c"]; hier = {q[2].lower() for q in old if q[0] == idx[k]} | {x[0].lower() for x in v}
+        text = " ".join(x[1] for x in v) + " " + k
+        rest = [(0 if D["t"][idx[o]]["c"] == c else 1, hashlib.md5((k + "|" + t + "|" + x[0]).encode()).hexdigest(), x[0]) for o, w in topics.items() if o != k for x in w
+                if x[0].lower() not in hier and not nah(x[1], d) and not worte(x[0]) & (worte(d) | worte(t)) and not worte(x[0]) & worte(k)]
+        wahl = []
+        for _, _, x in sorted(rest):
+            if x.lower() not in {y.lower() for y in wahl}: wahl.append(x)
+            if len(wahl) == 3: break
+        new.append([idx[k], MARK + d + "?", t] + wahl + [f"{t} = {g}"])
 new.sort(key=lambda q: q[0])
 D["q"] = old + new
 out = json.dumps(D, ensure_ascii=False, separators=(",", ":"))
