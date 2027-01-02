@@ -3,7 +3,7 @@
   python3 tools/build_spickzettel.py  ->  lernziele/spickzettel/<stapel>.json = [Text Karte 0, Text Karte 1, ...]
 Gezeigt werden sie von spickzettel-generator/lernziel.js (Adresse: spickzettel-generator/#lz-lf3.2~1).
 Der Inhalt kommt aus dem Gateway: Kurslektionen (kurse/courses), Fragen der Karte (lernziele/fragen, gateway/q-*.json),
-Begriffe mit Erklärung (gateway/lexplus-*, lexinfo), Kollokationen (gateway/phrasen), Kurztexte (tools/vorlesen), Grammatikregeln (tools/spickzettel/regeln.txt).
+Begriffe mit Erklärung (gateway/lexplus-*, lexinfo), Kollokationen (gateway/phrasen), Kurztexte (tools/vorlesen), Grammatikregeln und Merksätze (tools/spickzettel/*.txt).
 Neue oder geänderte Fragen, Lektionen und Karten: einfach neu bauen (macht tools/build_topics.py am Ende selbst). Nie die fertigen Dateien von Hand ändern."""
 import json, re, pathlib, collections
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,11 +37,14 @@ for f in (ROOT/"tools/vorlesen").glob("*.txt"):
     for l in f.read_text(encoding="utf-8").splitlines():
         m = re.match(r"([eh]\d+)\|(.+)", l)
         if m: READ[(f.stem, m[1])] = m[2].split("^")
-RULE = {}
-p = ROOT/"tools/spickzettel/regeln.txt"
-if p.exists():
+RULE = {}   # Must-Know: regeln.txt (Grammatik), merksaetze-*.txt (Kommunikation, Prüfung, Lernpfad)
+TERM = {}   # Key Concepts für Themen ohne Begriffsliste: [[Begriff, Deutsch, Definition], ...]
+for l in (ROOT/"tools/spickzettel/begriffe.txt").read_text(encoding="utf-8").splitlines():
+    if "|" in l and l[0] != "#": a = l.split("|"); TERM[a[0].strip()] = [[y.strip() for y in x.split(" = ")] for x in a[1:]]
+for p in sorted((ROOT/"tools/spickzettel").glob("*.txt")):
+    if p.name == "begriffe.txt": continue
     for l in p.read_text(encoding="utf-8").splitlines():
-        if "|" in l and l[0] != "#": a = [x.strip() for x in l.split("|")]; RULE[a[0]] = a[1:]
+        if "|" in l and l[0] != "#": a = [x.strip().replace("\x01", "|") for x in l.replace("`|`", "`\x01`").split("|")]; RULE[a[0]] = a[1:]
 def rules(k, n=0):
     """Regeln einer Karte; @gr.1~2 übernimmt die Regeln einer anderen"""
     assert n < 5, k; o = []
@@ -209,7 +212,7 @@ def topicSheet(g, d, i):
     defs = []
     for p in P:   # „What is X?“ als Merksatz, wenn noch Platz ist
         m = re.match(r"What (?:is|are) (?:an? |the )?([^?]{3,45})\?$", p[1]) if p[0] == "fact" else None
-        if m and 12 < len(p[2]) < 110 and not re.search(r"\b(your|one|main|typical|example|purpose|goal|advantage|benefit|risk|difference|common|possible|good|important|best|first)\b", m[1]) and rel(m[1], TT) and not re.match(r"(to|by|because|when|if)\b", p[2], re.I): (must if len(must) < 6 else defs).append(f"**{md(m[1].replace(chr(34), str()))}** = {md(p[2])}")
+        if m and 12 < len(p[2]) < 110 and not re.search(r"\b(your|one|main|typical|example|purpose|goal|advantage|benefit|risk|difference|common|possible|good|important|best|first)\b", m[1]) and rel(m[1], TT) and not re.search(r"\s(to|for|in|on|of|with|from|about|by|at|as|like|used|called|known|needed|important|relevant|responsible|made|done|measured|stored|meant|required|allowed|usually|often|mainly|included|checked|shown|based|useful)$", m[1]) and not re.match(r"(to|by|because|when|if)\b", p[2], re.I): (must if len(must) < 6 else defs).append(f"**{md(m[1].replace(chr(34), str()))}** = {md(p[2])}")
     if len(must) < 4: must += [md(x) for x in why(P, T, 5-len(must))]
     for a, _ in terms:
         if len(must) < 4 and a.lower() in DEF: must.append(md(re.split(r"(?<=[a-z0-9)][.!?]) (?=[A-Z])", DEF[a.lower()])[0]))
@@ -222,6 +225,7 @@ def topicSheet(g, d, i):
     for x in body: o += [md(x), "\x00"]
     s.add("Overview", o)
     kc = [kterm(*x) for x in uniq([(a, b, first2(DEF[a.lower()])) for a, b in terms if a.lower() in DEF][:10]+own, lambda x: x[0])[:10]]
+    kc = kc or [kterm(*x) for x in TERM.get(f"{d['id']}~{i}", [])]
     s.add("Key Concepts", kc or ["- "+dot(x.replace("** = ", "** - ", 1)) for x in uniq(defs)[:8]])
     s.add("Key Facts", ([NOTE]+ktable(facts)) if facts else [])
     w = [md(re.sub(r"^(Example|For example|Example from work|Example from practice)[:,]\s*", "", ex[0]))] if ex and rel(ex[0], TT) > 2 else []
