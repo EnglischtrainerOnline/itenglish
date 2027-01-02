@@ -1,0 +1,452 @@
+# Fragen auf A1 und C1–C2 zu LF8. Format und Regeln: siehe Kopf von lf1.txt. Falsche Antworten kommen aus dem Fachgebiet und sind nie albern.
+@c1
+A In a table, one line from left to right is a ___. | row | column | page | button | row = Zeile, column = Spalte.
+A Which of these is a number? | 25 | blue | Monday | Anna | number = Zahl.
+A A list of names is in a table. Is this easy to sort? | Yes, it is. | No, it isn't. | No, never. | Only on paper. | sort = sortieren: In einer Tabelle geht das leicht.
+A "The data ___ in a table." Which word is correct? | is | am | be | being | the data is = die Daten sind.
+A Which is a photo file? | party.jpg | party.txt | party.csv | party.mp3 | .jpg ist ein Bildformat.
+C Why is an e-mail usually classified as semi-structured? | It has fixed header fields but a free-text body. | It has free-text headers but a fixed body format. | It is stored half on the server and half on the PC. | It can be read only after conversion to a table. | Sender, date, and subject are fields; the message itself is not.
+C A company stores everything "as is" in a data lake. What may turn the lake into a "swamp"? | missing descriptions of what the data means | too many employees who understand the data | too little data from too few source systems | a strict schema for every incoming record | Without metadata and ownership, nobody can find or trust the data.
+C Why does schema-on-write suit accounting better than schema-on-read? | Errors are rejected before they are stored. | Errors are discovered only during analysis. | The data can be stored without any checks. | The data structure may vary in each record. | Reliable figures require validation at the point of entry.
+C "Around 80 percent of company data is unstructured." How should this frequently quoted figure be treated? | as an estimate whose source needs checking | as a law that is valid for every company | as proof that databases are out of date | as a measured value with high precision | The number is often repeated but rarely backed up.
+C Someone wants to analyze 10,000 complaint letters. Which step adds structure? | tagging each letter with topic and product | saving the letters in a faster file system | scanning the letters at a higher resolution | sorting the letters by the size of the file | Derived fields make free text countable.
+@c2
+A Which file opens in Excel? | list.csv | song.mp3 | film.mp4 | setup.exe | CSV-Dateien öffnen sich in Excel.
+A CSV: The values are separated by a ___. | comma | coma | comment | command | comma = Komma. C = comma.
+A Save the file! Which keys do you press in Windows? | Ctrl + S | Ctrl + P | Ctrl + C | Ctrl + Z | S = save.
+A JSON: {"name": "Anna"}. What is the name? | Anna | name | JSON | no name | Der Wert steht nach dem Doppelpunkt.
+A "I can't ___ the file. I have no program for it." Which word is correct? | open | opens | opened | opening | can't + Grundform.
+C A CSV file from Germany shows all data in one column in an American spreadsheet. Why? | It uses semicolons instead of commas. | It uses capital letters in the header. | It has more rows than the program allows. | It was saved without a file extension. | In German locales, the comma is the decimal separator.
+C Why can't standard JSON contain comments? | The format was deliberately kept to pure data. | The format is too old to support any comments. | Comments would have to be written in XML tags. | Comments are allowed only at the end of a file. | This keeps parsers simple and files interoperable.
+C When is XML still preferable to JSON? | when documents mix text and markup | when messages must be as short as possible | when a browser script reads the data | when the structure is just a flat list | XML handles mixed content, namespaces, and validation well.
+C A phone number 0151234567 loses its first zero after a CSV import. What happened? | It was interpreted as a number. | It was encrypted during the import. | It was shortened by the delimiter. | It was treated as a date by mistake. | Identifiers should be imported as text.
+C A 5 GB JSON array must be processed on a small machine. Which approach works? | parsing it as a stream, item by item | loading it into memory as one object | opening it in a text editor to split it | converting it to one XML file first | Streaming keeps memory use roughly constant.
+@c3
+A How many letters are in the English alphabet? | 26 | 24 | 30 | 36 | Das englische Alphabet hat 26 Buchstaben.
+A Which letter is not in the English alphabet? | ä | w | q | y | Umlaute gibt es im Englischen nicht.
+A The text shows "MÃ¼ller." What is the right name? | Müller | Miller | Mahler | Moller | Ã¼ steht hier für ü: falsche Kodierung.
+A "Please write your name in ___ letters." ANNA. Which word is correct? | capital | small | short | quiet | capital letters = Großbuchstaben.
+A The sign @ is called "___" in English. | at | and | dot | dash | @ = at.
+C How many bytes does UTF-8 use for the letter "ä"? | two | one | three | four | ASCII characters need one byte; "ä" needs two.
+C Why has UTF-8 become the standard on the web? | It covers all scripts and stays ASCII-compatible. | It stores each character in exactly one byte. | It encrypts all the text during transmission. | It was the first encoding ever developed. | Old ASCII files are automatically valid UTF-8.
+C A script fails on the very first column name of a UTF-8 file, although it looks correct. What is a likely cause? | an invisible byte order mark | a header that is too short | a missing line at the end | a delimiter in the last row | The BOM becomes part of the first field name.
+C Names appear as "J?rgen" in the database. Why can't this be repaired by changing the display encoding? | The original character has already been lost. | The question mark is a valid form of the letter. | The display encoding is fixed by the database. | The letter was never part of the original name. | The replacement happened when the data was written.
+C Two strings look identical but are not equal. Which Unicode issue may explain this? | different normalization forms | different font sizes | different text colors | different screen resolutions | "é" can be one code point or "e" plus a combining accent.
+@c4
+A Where does the shop keep its customer data? | in a database | in a keyboard | in a cable | in a browser window | database = Datenbank.
+A The app needs the weather. It asks a server. The server sends an ___. | answer | ankle | offer | order | answer = Antwort.
+A "The database is ___. I can't connect." Which word fits? | down | deep | under | low | The database is down = nicht erreichbar.
+A You need a username and a ___. | password | passport | payment | postcard | password = Passwort.
+A SELECT name FROM customers; What do you get? | names | prices | addresses | dates | SELECT name = zeige die Namen.
+C Why should an application read from an API rather than directly from another system's database? | Internal table changes will not break it. | The API always has the larger data volume. | Databases cannot be read by applications. | An API needs no authentication of any kind. | The API is a stable contract that hides the internals.
+C A report runs heavy queries against the live shop database. What is the main concern? | Customers may experience a slow shop. | The report may contain too few rows. | The queries may delete older orders. | The database may forget its indexes. | Reporting usually belongs on a replica or a data warehouse.
+C Which statement about SQL views as data sources is correct? | They can hide columns that users should not see. | They always store a second copy of the data. | They can be used only by the administrator. | They make access rights entirely unnecessary. | An ordinary view is a stored query, and it can limit what is visible.
+C "The endpoint is rate-limited to 60 calls per minute." A job needs 9,000 calls. What is the minimum duration? | 150 minutes | 15 minutes | 90 minutes | 540 minutes | 9,000 / 60 = 150 minutes.
+C Credentials for a data source are found in the source code. What is the right first reaction? | change them and move them to a secret store | delete the line and say nothing about it | rename the variable to something harmless | restrict the repository to fewer readers | Leaked secrets remain in the version history, so they must be replaced.
+@c5
+A The list is from 2009. Today is 2027. The list is ___. | old | new | fresh | late | old = alt.
+A The same customer is in the list two times. This is a ___. | duplicate | document | display | delete | duplicate = doppelter Eintrag.
+A Two lists show different prices. Can both be right at the same time? | No, one is wrong. | Yes, both are right. | Yes, always. | No, both are right. | Bei Widerspruch stimmt mindestens eine Liste nicht.
+A "Who ___ this data?" "The sales team." Which word is correct? | collects | collect | collecting | are collecting | Who + Einzahl: collects.
+A The field "phone" is empty. Information is ___. | missing | meeting | moving | making | missing = fehlt.
+C A source has been right 99 times out of 100. Why may it still be unsuitable? | The one error may be critical for this purpose. | The ninety-nine results must be checked by law. | A source has to be right at least 1,000 times. | A reliable source must never be used only once. | Required reliability depends on the consequences of an error.
+C Three websites report the same figure and all cite one blog post. How many independent sources are there? | one | two | three | four | Repetition is not confirmation.
+C An export has 10,000 rows today and 4,000 tomorrow. What should an automatic check do? | raise an alert before the data is used | accept the file because it is newer | delete yesterday's file to save space | double the rows to reach the old total | A sudden drop in volume suggests an incomplete delivery.
+C A column is called "date." What must be clarified before it is used? | which event it refers to | which font it is shown in | how wide the column is | how often it was sorted | It could be the order, delivery, or entry date.
+C "The data is broadly reliable." What is the writer signaling? | There may be exceptions in detail. | There are no exceptions of any kind. | The data covers a very wide area. | The data should not be used at all. | "Broadly" is a hedge.
+@c6
+A Source A costs 100 euros. Source B is free. Which is cheaper? | Source B | Source A | They cost the same. | Nobody knows. | free = kostenlos.
+A We need data every day. This source has new data once a year. Is it good for us? | No, it isn't. | Yes, it is. | Yes, perfect. | Yes, every day. | Einmal im Jahr reicht nicht.
+A "This source is ___ than that one." Which word is correct? | better | good | best | more good | Vergleich: good, better, best.
+A We need German addresses. The list has only French addresses. What do we do? | find another list | buy it twice | print the list | use it anyway | another = eine andere.
+A "Why do you like this source?" "___ it is easy to use." Which word is correct? | Because | But | So | Or | because = weil.
+C An open data set is free, current, and complete, but has no license statement. What is the risk? | The right to use it remains unclear. | The data is automatically outdated. | The data must be paid for afterward. | The file format cannot be identified. | Without permission, reuse may infringe rights.
+C A knockout criterion is not met, but the total score is the highest. What follows? | The source is eliminated. | The source wins anyway. | The weights are doubled. | The criterion is removed. | Mandatory criteria cannot be offset by other strengths.
+C Reliability (weight 60%) scores 4 and cost (weight 40%) scores 9. What is the weighted total? | 6.0 | 6.5 | 7.0 | 13.0 | 0.6 × 4 + 0.4 × 9 = 2.4 + 3.6 = 6.0.
+C Why should criteria be set before the sources are viewed? | It reduces the influence of personal favorites. | It makes looking at the sources unnecessary. | It guarantees that the cheapest source wins. | It allows the criteria to be changed in secret. | Otherwise, criteria tend to be fitted to a preferred option.
+C A vendor says its data is "near real-time." What is the most useful follow-up question? | What is the maximum delay in minutes? | Is real-time really a word in English? | Could you say that in the presentation? | Which competitor used the phrase first? | A vague term needs a measurable definition.
+@c7
+A The boss says, "Anna is responsible for this data." Who do you ask? | Anna | the customer | the trainee | nobody | responsible = verantwortlich.
+A A rule says: "Delete old files after two years." The file is three years old. What do you do? | delete it | keep it | copy it | print it | delete = löschen.
+A "These are ___ data. We made them." Which word is correct? | our | we | us | ours | our data = unsere Daten.
+A You find a mistake in the data. Who should know? | the data owner | the supplier | the competitor | all customers | data owner = Datenverantwortliche/r.
+A "We ___ follow the rules." Which word is correct? | must | musts | are must | must to | must + Grundform.
+C What is the difference between a data owner and a data steward? | The owner decides; the steward handles daily care. | The owner types the data; the steward prints it. | The owner works outside; the steward works inside. | The owner is a program; the steward is a person. | Accountability and operational responsibility are separated.
+C Every department calculates "active customers" differently. What does governance contribute? | one binding definition for everybody | one separate report per department | a faster server for all the reports | a ban on counting the customers | Shared definitions make figures comparable.
+C "Data is the new oil." Which criticism of this comparison is most convincing? | Data can be used repeatedly without being used up. | Data is heavier to transport than barrels of oil. | Data has no economic value for most companies. | Data can be found only in a handful of countries. | The metaphor ignores that data is not consumed by use.
+C Strict approval rules lead staff to share files through private cloud accounts. What should governance learn from this? | Rules must be workable in everyday practice. | Rules must be tightened after each violation. | Private accounts are safer than official ones. | Staff should be told nothing about the rules. | If the official way is too slow, people avoid it.
+C Why should data lineage be recorded? | to trace where a figure came from | to predict what a figure will be | to hide how a figure was changed | to speed up how a figure is shown | Lineage supports audits and error analysis.
+@c8
+A You find a photo on the internet. May you always use it? | No, you may not. | Yes, always. | Yes, for work. | Yes, if it is nice. | Fotos sind geschützt: Man braucht eine Erlaubnis.
+A May I use your data? "___, you may." Which word is correct? | Yes | No | Not | Never | Yes, you may = Ja, du darfst.
+A You say yes. Later you say no. Can you change your mind? | Yes, I can. | No, never. | Only on paper. | Only after a year. | Eine Einwilligung kann man widerrufen.
+A The door says "Staff only." You are a visitor. May you go in? | No, I may not. | Yes, of course. | Yes, quickly. | Yes, at night. | staff only = nur für Personal.
+A "You need ___ to use this data." Which word is correct? | permission | percent | position | person | permission = Erlaubnis.
+C Customer data was collected for delivery and is now wanted for advertising. Which GDPR principle is affected first? | purpose limitation | data portability | storage limitation | right of access | A new purpose generally needs its own justification.
+C Data can be accessed technically without a password. Does this make the use lawful? | No, technical access is not legal permission. | No, because only encrypted data may be used. | Yes, anything without a password is public. | Yes, as long as nobody notices the access. | Missing protection does not create a right.
+C Terms of use prohibit automated reading of a website. What should a developer do? | look for an official API or ask for permission | slow the scraper down so that nobody notices | use a different IP address for each request | copy the pages by hand and hide the source | Evading a block makes the conduct worse, not better.
+C A consent box is ticked in advance. Why is such consent invalid under the GDPR? | It lacks a clear affirmative act. | It is given without a signature. | It is stored in electronic form. | It is limited to one purpose only. | Silence or preselected boxes do not count as consent.
+C An employee feels pressured to agree to the use of his data. Which requirement is in doubt? | that consent is freely given | that consent is given in writing | that consent is given in English | that consent is valid for a year | The imbalance of power in employment calls for special care.
+@c9
+A The address is wrong. What happens to the letter? | It doesn't arrive. | It arrives early. | It gets cheaper. | It is read twice. | arrive = ankommen.
+A "Please ___ your name and address." You want no mistakes. Which word fits? | check | cheat | choose | cash | check = prüfen.
+A Born: 1890. Customer: active. Is this right? | No, I don't think so. | Yes, it is normal. | Yes, he is young. | No, he is 20. | 1890 ist sehr wahrscheinlich ein Fehler.
+A You type the data. You make a mistake. What do you do? | correct it | send it | save it twice | hide it | correct = verbessern.
+A "There ___ two mistakes in this list." Which word is correct? | are | is | am | has | there are + Mehrzahl.
+C Who is best placed to ensure that data is correct at the point of entry? | the department that records it | the team that builds the reports | the company that hosts the server | the auditor who checks it yearly | Quality is cheapest where data is created.
+C All fields are filled in, yet many entries read "n/a" or "xxx." Which dimensions diverge? | formal completeness and actual content | storage capacity and network speed | access rights and encryption level | file format and character encoding | A filled field is not necessarily a meaningful one.
+C Why is repairing errors in the report instead of in the source system a poor habit? | The same errors return with the next export. | The report is stored longer than the source. | The source system refuses correct values. | The report can no longer be printed after that. | Root causes have to be fixed upstream.
+C A field was made mandatory, and "01/01/1900" became the most frequent date. What does this show? | Forced fields invite invented values. | Forced fields improve data quality. | Most of the customers are very old. | The calendar function is outdated. | Validation must also allow "unknown."
+C Two percent of 50,000 addresses are wrong, and each return costs 4 euros. What does one mailing waste? | 4,000 euros | 400 euros | 2,000 euros | 10,000 euros | 1,000 returns × 4 euros.
+@c10
+A You order a pizza online. Which data does the shop need? | my address | my job title | my school grades | my old phone number | Für die Lieferung braucht man die Adresse.
+A Minimum means: as ___ as possible. | little | much | big | late | minimum = so wenig wie möglich.
+A The newsletter needs only one thing. What is it? | my e-mail address | my birthday | my street | my job title | Für den Newsletter reicht die E-Mail-Adresse.
+A "We don't ___ your phone number." Which word is correct? | need | needs | needed it | needing | don't + Grundform.
+A The course is over. We don't need the list now. What do we do? | delete it | share it | copy it | sell it | Nicht mehr nötig: löschen.
+C A form asks for a date of birth merely to check that users are over 18. What is the leaner solution? | asking only for confirmation of age | asking for a copy of the ID card too | storing the date in two databases | asking for the place of birth as well | The purpose needs a yes-or-no answer, not the full date.
+C How does minimization also serve IT security? | Data that does not exist cannot be stolen. | Small databases are encrypted automatically. | Attackers are interested only in big files. | Fewer fields make the passwords stronger. | The less is stored, the smaller the damage of a breach.
+C Analysts want exact birth dates, but age groups are enough for the evaluation. Which technique fits? | generalization | replication | compression | duplication | Coarser values reduce the link to individuals.
+C Names were replaced with numbers, and the key is kept in a safe. How is this data classified under the GDPR? | It is pseudonymized and still personal. | It is anonymized and no longer personal. | It is encrypted and thus free to share. | It is aggregated and thus only statistics. | The link can be restored with the key.
+C "We might need it later" is given as a reason for collecting data. How should it be assessed? | It names no specific purpose. | It names a legitimate interest. | It fulfills a legal obligation. | It counts as informed consent. | Stockpiling data without a defined purpose conflicts with the GDPR.
+@c11
+A You open your account with your name and password. You ___. | log in | log out | sit down | turn off | log in = sich anmelden.
+A You leave your desk. What do you do with the PC? | lock it | open it | carry it | clean it | lock = sperren (Windows + L).
+A "You can read this file, but you can't change it." This is ___ access. | read-only | write-only | full | no | read-only = nur lesen.
+A A colleague asks for your password. What do you say? | "Sorry, no." | "Yes, here it is." | "I'll write it down for you." | "It's on my desk." | Passwörter gibt man nie weiter.
+A Ben has left the company. What about his account? | We close it. | We share it. | We keep it open. | We rename it. | Konten von Ausgeschiedenen werden gesperrt.
+C A user is authenticated but cannot open a folder. What is missing? | authorization | identification | encryption | registration | Identity is confirmed, but the right is not granted.
+C Why are rights better assigned to groups than to individuals? | Changes in staff require fewer adjustments. | Groups need no passwords for their access. | Individuals have no rights under the law. | Groups can never be given too many rights. | Role membership changes; the rights of the role stay.
+C After ten years and four departments, an employee can access almost everything. What is this called? | privilege creep | brute force | social engineering | data masking | Regular reviews remove rights that are no longer needed.
+C A shared login is used by five people. What is lost? | the ability to attribute actions | the ability to change the password | the ability to work at the same time | the ability to encrypt the files | Logs no longer show who did what.
+C chmod 640 is applied to a file. Who can do what? | owner reads and writes, group reads, others nothing | owner does everything, group writes, others read | owner reads, group reads and writes, others nothing | owner reads and writes, others read, group nothing | 6 = read + write, 4 = read, 0 = none.
+@c12
+A A letter in a closed envelope. A file with ___. | encryption | a big font | a long name | a nice color | encryption = Verschlüsselung.
+A You find a USB stick in the parking lot. What do you do? | give it to IT | use it | open all files | take it home | Fremde USB-Sticks nie einstecken!
+A The website starts with http, not https. Do you enter your card number? | No, I don't. | Yes, I do. | Yes, quickly. | Yes, twice. | http ist nicht verschlüsselt.
+A "Keep the key in a safe ___." Which word is correct? | place | plate | plan | play | a safe place = ein sicherer Ort.
+A The laptop was ___ on the train. Somebody took it. Which word is correct? | stolen | steal | stealing | steals | stolen = gestohlen.
+C A disk is fully encrypted, and the laptop is stolen while it is running and unlocked. How good is the protection? | Poor, because the data is currently decrypted. | Good, because encryption always protects data. | Good, because thieves don't know the brand. | Poor, because encryption works only online. | Disk encryption protects mainly when the device is off.
+C Why are passwords hashed rather than encrypted? | The original should not be recoverable. | The original must be restored every day. | Hashes take up more space in the table. | Hashes can be read by the help desk. | A login only needs to compare hashes.
+C What does the "salt" in password storage prevent? | the use of precomputed tables | the use of very long passwords | the loss of the whole database | the login from a second device | Equal passwords then produce different hashes.
+C A file is downloaded, and its SHA-256 value matches the one on the same hacked website. What does this prove? | little, since the value could have been replaced too | much, since SHA-256 values cannot be calculated | nothing, since SHA-256 is used only for passwords | everything, since matching values prove the author | A digital signature would be needed to verify the origin.
+C A server certificate has expired, and a colleague suggests switching off the check. What is the best reply? | Then we couldn't tell who we're connected to. | Then the connection would be twice as fast. | Good idea, certificates are just a formality. | Fine, as long as it works until the weekend. | Without the check, man-in-the-middle attacks succeed.
+@c13
+A Source: "surname." Target: "last name." Is this the same? | Yes, it is. | No, it isn't. | No, never. | Only in German. | surname = last name = Nachname.
+A The old system writes "Yes." The new system wants "1." We ___ "Yes" to "1." | change | charge | chance | chain | change = ändern.
+A Old list: name in one field. New list: first name and ___. | last name | nickname only | street name | file name | first name + last name.
+A 1 meter = ___ centimeters. | 100 | 10 | 1,000 | 60 | 1 m = 100 cm.
+A "Where does this field ___?" "To the new table." Which word is correct? | go | goes | going | gone | does + Grundform.
+C The source has one address field; the target has street, number, and city. Why is this direction harder than the reverse? | Free text has to be split reliably. | Three fields need far more memory. | The target must be emptied first. | The source must be renamed first. | Combining is trivial; splitting requires interpretation.
+C The source allows 100 characters, the target only 40. What must the mapping specify? | how longer values are handled | how shorter values are stretched | which color long values receive | who typed in the longer values | Silent truncation causes loss of data.
+C Source statuses A, B, and C are mapped to "active" in the target. What is the consequence? | The original status cannot be restored. | The original status is kept in the name. | The target will contain three statuses. | The source will lose two statuses. | Many-to-one mapping loses information.
+C "01/02/2027" has to be transferred. What must be known first? | whether the day or the month comes first | whether the year has two or four digits | whether the date falls on a weekend | whether the slash is a special character | It is January 2 in the US but February 1 in many other countries.
+C Why should a mapping table also list fields that are not transferred? | So that the omission is clearly intentional. | So that the table looks more complete. | So that the fields are transferred later. | So that the source system deletes them. | Otherwise, nobody knows whether a field was forgotten.
+@c14
+A Import means: The data comes ___ the program. | into | away from | under | without | import = hinein.
+A Export means: The data goes ___ the program. | out of | under | before | between | export = hinaus.
+A You want to send the table to a friend. What do you do first? | export the file | delete the file | close the PC | change the mouse | Zuerst die Datei exportieren.
+A The import is at 50 percent. Is it finished? | No, not yet. | Yes, it is. | Yes, long ago. | No, never. | not yet = noch nicht.
+A "The program ___ the file now. Please wait." Which word is correct? | is reading | read it | reading | are reading | now: is reading.
+C An import stops halfway through. Why is a transaction valuable here? | It leaves either all rows or none. | It completes the missing rows later. | It makes the import run much faster. | It ignores every row with an error. | This prevents a half-loaded table.
+C Why must pickle files from unknown sources never be loaded? | Loading them can execute hidden code. | Loading them deletes the Python version. | They can only be opened once by anyone. | They always contain personal information. | Use a pure data format such as JSON instead.
+C What does serialization achieve? | It turns objects into a storable form. | It turns files into executable programs. | It gives each object a serial number. | It sorts the objects in a fixed order. | Deserialization rebuilds the object from bytes or text.
+C A CSV field begins with "=" and is opened in a spreadsheet. Which danger exists? | It may be executed as a formula. | It may be printed in bold type. | It may be counted as a header. | It may be sorted to the end. | This is known as CSV or formula injection.
+C An import runs twice by accident. Which design keeps the data correct? | inserting or updating by unique key | inserting each row with a new number | deleting the key column beforehand | importing the rows in reverse order | An "upsert" makes the import idempotent.
+@c15
+A You have two lists. You make one list. You ___ them. | combine | copy | close | count | combine = zusammenführen.
+A Sort from A to Z: Which name comes first? | Anna | Ben | Carl | Dora | A kommt zuerst.
+A The list has 20 names. We need only people from Berlin. We use a ___. | filter | folder | finger | friend | filter = Filter.
+A 10 + 20 + 30 = ? The ___ is 60. | total | title | table | test | total = Summe.
+A "First we read the data, ___ we change it." Which word is correct? | then | than | that | them | then = dann.
+C An INNER JOIN of customers and orders returns fewer customers than expected. Why? | Customers without orders are left out. | Customers with many orders are left out. | Orders are added up for each customer. | Names with special characters are skipped. | A LEFT JOIN would keep them.
+C After joining, revenue is suddenly three times as high. What is the usual suspect? | duplicate keys in one of the tables | a missing index in one of the tables | a wrong currency symbol in the report | an empty row at the end of the table | Each row is multiplied by its matches.
+C Why do many cloud platforms prefer ELT to ETL? | Raw data stays available for new questions. | Raw data never has to be stored anywhere. | Transformations are no longer necessary. | Transformations happen before extraction. | Computing power for transformations is available in the target system.
+C Missing values are replaced by the average. What must be stated in the report? | that these values were estimated | that these values were measured | that the average was deleted | that the report has no errors | Imputation affects the result and has to be disclosed.
+C Two sources are merged on "company name." What is the weakness of this key? | Names are spelled in different ways. | Names are always longer than numbers. | Names cannot be compared by software. | Names must be kept secret by law. | "Smith Ltd" and "Smith Limited" would not match.
+@c16
+A print("Hello") What do you see? | Hello | print | "Hello" twice | nothing | print zeigt den Text an.
+A A script is a small ___. | program | printer | picture | screen | script = kleines Programm.
+A Python: 2 * 3 = ? | 6 | 5 | 23 | 32 | * = mal.
+A Which command shows the files in Linux? | ls | cd | rm | cp | ls = list.
+A You start the script. In English: You ___ the script. | run | walk | drive | ride | run a script = ein Skript ausführen.
+C What does "set -e" do in a Bash script? | It stops the script when a command fails. | It hides all error messages from the user. | It starts the script in a second window. | It repeats every command that has failed. | Otherwise, the script simply carries on after most errors.
+C A script works by hand but fails as a cron job. What should be checked first? | paths and environment variables | the number of comments it contains | the color settings of the terminal | the keyboard layout of the server | Cron runs with a minimal environment.
+C Why does "with open(...) as f:" count as good style in Python? | The file is closed even after an error. | The file is read twice as fast as before. | The file name may contain any characters. | The file is encrypted during processing. | The context manager handles cleanup.
+C rm -rf $DIR/* is run although DIR is empty. What is the danger? | It tries to delete everything under the root. | It deletes only the files named DIR. | It asks for confirmation on every file. | It creates a new folder called DIR. | The command becomes rm -rf /*. Quoting and checks are essential.
+C A ten-line script has become critical to the business, but only one person knows it. What is the risk called? | single point of knowledge | continuous integration | automated documentation | parallel processing | Review, documentation, and version control spread the knowledge.
+@c17
+A The app asks the server for data. This is a ___. | request | result | return | rest | request = Anfrage.
+A The server answers. This is the ___. | response | request time | reason | restart | response = Antwort.
+A GET means: Give me data. DELETE means: ___ the data. | remove | read | show | save | remove = entfernen.
+A "The server ___ not answer." Which word is correct? | does | do | is | are | Einzahl: does not.
+A The app shows the weather in Vienna. Where does it get the data? | from a server | from the battery | from the keyboard | from the speaker | Die App fragt einen Server.
+C Why should a GET request never change data? | Caches and crawlers may repeat it freely. | GET requests cannot reach the database. | GET requests are always sent by e-mail. | The server answers GET only once a day. | GET is defined as a safe method.
+C Why doesn't an API key belong in the URL? | URLs end up in logs and histories. | URLs must not contain any numbers. | URLs are limited to ten characters. | URLs are translated by the browser. | A header such as Authorization is the better place.
+C A response has status 200 but contains {"error": "not found"}. What is wrong with this design? | The status contradicts the content. | The content is too short for JSON. | The error should be written in XML. | The status must always be above 500. | Clients rely on the status code to detect errors.
+C A REST service runs on five servers, and any of them can answer. Which principle makes this easy? | No session is kept on a single server. | All servers share one network cable. | Each client is tied to one server. | Requests are answered in random order. | Because REST is stateless, each request carries what the server needs.
+C A mobile app needs three fields, but the endpoint returns two hundred. What is this called? | over-fetching | load balancing | caching | tunneling | GraphQL or a field filter can reduce it.
+@c18
+A You see "404." What does it mean? | page not found | page is ready | page is new | page is full | 404 = nicht gefunden.
+A The server has a problem. You see a message: "Please try again ___." Which word is correct? | later | late | last | lately | later = später.
+A Status 200. What does the server say? | Everything is OK. | There is an error. | Please wait. | Stop now. | 200 = OK.
+A You typed the wrong password. What happens? | You can't log in. | You get a new account. | You see all files. | The server says 200. | Falsches Passwort: kein Zugang.
+A "___ went wrong." Which word is correct? | Something | Some | Somebody's | Sometimes it | Something went wrong = Etwas ist schiefgelaufen.
+C What distinguishes 401 from 403? | 401: not authenticated; 403: not allowed | 401: not found; 403: not authenticated | 401: server error; 403: network error | 401: too many calls; 403: wrong format | With 403, the server knows you but refuses.
+C Which status code justifies an automatic retry after a short wait? | 503 | 400 | 404 | 403 | 503 (Service Unavailable) is usually temporary; the others will not change by repetition.
+C A payment request times out. Why must the client not simply send it again? | The first one may have been processed. | The first one has certainly been deleted. | The server accepts just one request a day. | The client would receive a 404 in return. | An idempotency key prevents a double charge.
+C Why should error messages for the public not include stack traces? | They reveal details useful to attackers. | They take up too much memory on the server. | They can be read only by the developers. | They would change the status code to 200. | Details belong in the log; users get a reference number.
+C Random "jitter" is added to the waiting time between retries. What for? | to keep clients from retrying all at once | to make the log files easier to read | to confuse attackers about the time zone | to shorten the waiting time to zero | Otherwise, synchronized retries would overload the server again.
+@c19
+A You send a big file by e-mail. It is too big. What can you use? | a cloud link | a longer cable | a second mouse | a new font | Große Dateien teilt man per Cloud-Link.
+A Upload: from my PC ___ the server. | to | of | at | off | from … to = von … nach.
+A Download: from the server to my ___. | PC | boss | website | company | Download = auf meinen PC.
+A The download takes 10 minutes. It is 2:00 now. When is it ready? | 2:10 | 2:01 | 2:20 | 3:00 | 2:00 + 10 Minuten.
+A "The connection is very ___ today. I have to wait." Which word fits? | slow | fast | quick | early | slow = langsam.
+C How long does it take, ideally, to send 1 GB over a 100 Mbit/s line? | about 80 seconds | about 10 seconds | about 8 minutes | about 100 seconds | 8,000 megabits / 100 Mbit/s = 80 s.
+C Why do video calls tolerate UDP although packets may be lost? | A late picture is worse than a missing one. | A missing picture is always sent once more. | Video data is never lost on modern networks. | UDP repairs the pictures during the transfer. | Retransmission would cause delays.
+C Files sent nightly by FTP contain customer data. What is the essential improvement? | switching to SFTP or FTPS | sending them in the daytime | giving the files longer names | splitting the files into halves | Plain FTP transmits data and passwords unencrypted.
+C "High bandwidth does not guarantee low latency." Which example fits? | a satellite link with plenty of capacity | a short fiber link inside one building | an old modem in a neighboring office | a USB cable between two laptops | With geostationary satellites, the signal path alone takes about a quarter of a second each way.
+C A receiver gets files that are sometimes still being written. Which practice helps? | upload under a temporary name, then rename | upload the same file three times in a row | upload without telling the receiving system | upload only files that have an odd size | The final name appears only when the file is complete.
+@c20
+A My phone and my PC show the same calendar. They are ___. | in sync | in stock | in trouble | in line | in sync = synchron.
+A We move to a new system. What do we make first? | a backup | a break | a phone list | a new logo | Zuerst die Daten sichern.
+A The old system has 500 customers. The new system has 480. How many are missing? | 20 | 480 | 500 | 980 | 500 − 480 = 20.
+A "We ___ move the data tomorrow." Which word is correct? | will | wills | are will | will be | will + Grundform.
+A The new system doesn't work. We go back to the ___ system. | old | next | other new | full | old = alt.
+C Two users edit the same record offline. What must the synchronization define? | a rule for resolving conflicts | a rule for choosing user names | a limit on offline storage | a date for the next meeting | For example, last write wins, or manual merging.
+C "Big bang" or phased migration: what is the chief advantage of the phased approach? | Problems affect only part of the operation. | Both systems can be switched off at once. | No interfaces are needed in the meantime. | The project is always over much sooner. | The price is a period of running both systems.
+C The row counts match after migration. Why is this not sufficient proof? | The contents may still be wrong. | The counts must differ slightly. | Rows cannot be counted reliably. | Matching counts are pure chance. | Compare sums, samples, and field values as well.
+C When is the best time to clean up data in a migration project? | before the transfer | after the old system has been deleted | during the night of the changeover | never, as it delays the project | Otherwise, old errors are simply moved to the new system.
+C Why is a "point of no return" defined in a cutover plan? | After it, going back costs more than going on. | After it, nobody may ask any more questions. | Before it, no data may be transferred at all. | Before it, the old system must be deleted. | The go or no-go decision must be made before this point.
+@c21
+A Git saves every ___ of the file. | version | vision | visitor | virus | version = Version, Stand.
+A You finish your work. You save it in Git. This is a ___. | commit | comma | comment line | contact | commit = gespeicherter Stand in Git.
+A Two people change the same line. Git says "___." | conflict | contact | contract | content | conflict = Konflikt.
+A "I want to see the changes from yesterday." Which word means "gestern"? | yesterday | today | tomorrow | tonight | yesterday = gestern.
+A "Can you ___ my code, please?" You want a colleague to look at it. Which word is correct? | check | checks | checking | checked | Can you + Grundform.
+C Which commit message is most useful six months later? | Fix rounding of VAT in invoice export | Small changes and some other things | Final version, this time for real | Update file as discussed on Tuesday | It names the change and the place.
+C A password was committed and then removed in the next commit. Is the problem solved? | No, it is still in the history. | No, Git blocks the repository. | Yes, the newest version counts. | Yes, Git deletes old versions. | The password must be changed.
+C Why should large data files usually not be stored in an ordinary Git repository? | Every version inflates the history permanently. | Git can store no files except for source code. | Git automatically deletes files above 1 MB. | Other users can no longer see the file names. | Git LFS or a data store is better suited.
+C When merging, "ours" and "theirs" differ in a mapping file. What is the sensible procedure? | clarify the intent with the author | always accept the newer version | always accept one's own version | delete the file and start again | Both changes may be needed.
+C Why are short-lived branches recommended? | They reduce the effort of merging. | They increase the number of bugs. | They make code reviews pointless. | They hide unfinished work for long. | The longer branches diverge, the more conflicts arise.
+@c22
+A Is "anna@mail" a complete e-mail address? | No, something is missing. | Yes, it is perfect. | Yes, it is short. | No, it is too long. | Es fehlt z. B. „.com“.
+A The form says: "Age: -5." Is this possible? | no | yes | yes, for children | yes, in the US | Ein negatives Alter gibt es nicht.
+A The date is "February 30." Is this correct? | No, this day does not exist. | Yes, it is a Monday. | Yes, every year. | No, it is a holiday. | Der Februar hat 28 oder 29 Tage.
+A Shop: 5 pieces. Warehouse: 7 pieces. Is this the ___? No, it is different. | same | some | sum | name | the same = das Gleiche.
+A "The number ___ too long." Which word is correct? | is | are | have | am | Einzahl: is.
+C "Syntactically valid, semantically wrong." Which value illustrates this? | delivery date before the order date | date in the form 2027-13-45 | empty field marked as required | letters in a field for numbers | The format is right, but the content makes no sense.
+C Validation runs only in the browser. Why is this insufficient? | Requests can bypass the browser. | Browsers cannot check any numbers. | Users never see the error messages. | The server would check it too late. | The server must always validate again.
+C "Be conservative in what you send, be liberal in what you accept." What is a modern objection? | Tolerance can let errors spread unnoticed. | Strict senders slow down the whole network. | Receivers are legally obliged to be strict. | The principle applies only to printed data. | Accepting sloppy input turns errors into de facto standards.
+C Two systems exchange messages flawlessly but use "customer" in different senses. Which level of interoperability is missing? | semantic | technical | physical | graphical | The connection works; the shared meaning does not.
+C In a distributed system, a change is visible everywhere only after a few seconds. What is this model called? | eventual consistency | strong consistency | referential integrity | data redundancy | It trades immediacy for availability.
+@c23
+A We test the two systems ___: A sends, B receives. Which word is correct? | together | alone | apart | away | together = zusammen.
+A A sends 10 orders. B gets 9. Is the test OK? | No, one is missing. | Yes, it is OK. | Yes, 9 is more. | No, there is one too many. | 10 gesendet, 9 angekommen.
+A Do we use real customer names in the test? | No, we use test names. | Yes, always. | Yes, all of them. | No, we use no data. | Für Tests nimmt man Testdaten.
+A "Did the test work?" "Yes, it ___." Which word is correct? | did | do | does | done | Did …? – Yes, it did.
+A You find an error. First you ___ it down. | write | sit | lie | turn | write down = aufschreiben.
+C Both modules pass their unit tests, but together they fail. What was most likely never tested? | the assumptions at the interface | the names of the two modules | the speed of the test computer | the spelling in the manual | One side may expect cents, the other euros.
+C When is a mock service helpful? | when the real partner system is unavailable | when the final acceptance is carried out | when the real data volume is measured | when the contract has to be negotiated | It simulates responses, but cannot replace the final test.
+C Which test case is most often forgotten? | an empty response from the partner | a typical order with one single item | a login with the correct password | a start with all systems running | Edge cases such as no data cause many faults in production.
+C Sent: 1,000 records totaling 84,210.50 euros. Received: 1,000 records totaling 84,120.50 euros. What follows? | At least one amount was altered. | At least one record was lost. | The transfer was entirely correct. | The currency was converted. | Equal counts, different sums: a control total reveals this.
+C Why should test environments mirror production as closely as possible? | Otherwise, faults show up only after go-live. | Otherwise, the tests take far longer to run. | Otherwise, testers need production passwords. | Otherwise, the production system slows down. | Differences in version or configuration hide problems.
+@c24
+A In the plan, an arrow goes from A to B. What does it show? | the way of the data | the price of the data | the age of the data | the color of the data | arrow = Pfeil.
+A The plan shows: shop → warehouse. Who gets the data? | the warehouse | the shop | the bank | nobody | Der Pfeil zeigt auf das Lager (warehouse).
+A You don't understand the plan. You ___ a question. Which word is correct? | ask | make | do | say | ask a question = eine Frage stellen.
+A Who wrote this? When? We need a name and a ___. | date | price | title | file size | date = Datum.
+A "The plan is old. Please make a ___ one." Which word is correct? | new | now | no | know | new = neu, now = jetzt.
+C A data flow diagram shows no time sequence. Which question can it therefore not answer? | Which step happens first? | Where is the data stored? | Who supplies the data? | Which processes use the data? | A sequence diagram would show the order.
+C Why generate API documentation from the code or the specification? | It is less likely to drift from reality. | It makes writing examples impossible. | It hides outdated endpoints for good. | It reads better than any written text. | Manual documents are easily forgotten when code changes.
+C Documentation says "amount: number." What is the most important missing detail? | the currency and unit | the color in the form | the name of the author | the age of the field | Is it cents or euros, net or gross?
+C For whom should an interface be documented primarily? | for people who were not involved | for the people who developed it | for the management board only | for the marketing department | They cannot ask for background knowledge.
+C Which sentence is clearest in technical documentation? | The service sends one file per hour. | Files are sent at somewhat regular intervals. | It is the case that files are sent by the service. | Sending of the files is done as often as needed. | Active voice and a precise figure leave no doubt.
+@c25
+A Step 1: Open the program. Step 2: ___ on "New." Which word is correct? | Click | Clock | Clean | Close | click = klicken.
+A The user is new. Do we use easy words or difficult words? | easy words | difficult words | no words | only German words | easy = einfach.
+A "If you need help, please ___ us." Which word is correct? | call | calls | calling | called | Aufforderung: Grundform.
+A A picture of the screen is a ___. | screenshot | screwdriver | screen saver | scanner | screenshot = Bildschirmfoto.
+A "Do you have any ___?" "Yes. How do I print?" Which word is correct? | questions | answers | mistakes | pictures | question = Frage.
+C Which instruction places the warning correctly? | Save your work. Then click "Reset." | Click "Reset." Save your work first. | Click "Reset," but you should have saved. | "Reset" deletes work, as you will notice. | Warnings must come before the action.
+C At a handover, the new team nods but asks nothing. What should the presenter do? | have them carry out a task themselves | assume that everything is fully clear | repeat the same slides once more | end the meeting ahead of schedule | Doing reveals gaps that nodding hides.
+C Why write "Select Save" instead of "You might want to save"? | Instructions should be unambiguous. | Instructions should sound doubtful. | Polite forms are wrong in English. | Short words are always impolite. | Hedging leaves readers unsure whether the step is required.
+C What belongs in a handover but is often kept quiet? | known problems and workarounds | the number of meetings already held | private opinions about colleagues | the price of the meeting room | Honest information saves the new team time.
+C "Kindly refer to the manual" is used in a reply to an upset user. How does it come across? | dismissive despite the polite wording | warm because of the word "kindly" | humorous because it is exaggerated | grateful for the interesting question | A specific page or a short answer would be more helpful.
+@c26
+A Where does the data come ___? Which word is correct? | from | for | off of | by | come from = kommen aus.
+A Source = start. Target = ___. | end | middle | pause | error | target = Ziel, also das Ende.
+A "The data ___ to the new system every night." Which word is correct? | goes | go | going | gone | the data goes.
+A "20 EUR" becomes "20.00." What is different? | the format | the price | the customer | the country | Der Preis bleibt gleich, nur die Form ändert sich.
+A Look ___ this picture. It shows the way of the data. Which word is correct? | at | on | to | in | look at = ansehen.
+C Which sentence explains a transformation to a manager most clearly? | We convert all prices to euros so you can compare them. | We cast the price column to DECIMAL and apply a lookup. | We run the ETL job with the currency mapping enabled. | We denormalize the fact table prior to aggregation. | It states the action and the benefit without jargon.
+C "Records failing validation are quarantined." How would you put this simply? | Faulty records are set aside for checking. | Faulty records are deleted right away. | Faulty records are sent back to the user. | Faulty records are corrected by the system. | To quarantine is to isolate, not to delete.
+C Which connector signals a contrast? "The source is updated hourly; ___, the target is refreshed only once a day." | however | therefore | moreover | accordingly | "However" introduces an opposing fact.
+C Someone asks, "Why are yesterday's orders missing?" Which answer is most helpful? | The load runs at 6 a.m., so they'll appear then. | The pipeline is complex, so it's hard to explain. | They are missing because they aren't there yet. | You would have to ask someone else about that. | It gives the cause and a time.
+C "The figures are derived from sales data." What does "derived" make clear? | They were calculated, not recorded directly. | They were recorded directly, not calculated. | They were invented for the presentation. | They were removed from the sales data. | Derived values depend on the rule behind them.
+@c27
+A The field "age" wants a number. You write "ten." Is this OK for the computer? | No, it wants 10. | Yes, ten is a number. | Yes, always. | No, it wants a name. | Der Computer erwartet Ziffern.
+A The field has a red star (*). You ___ fill it in. Which word is correct? | must | can't | don't | never | Stern = Pflichtfeld.
+A Old version: 1.0. New version: ___. | 2.0 | 0.5 | 0.9 | 1.0 | Die neue Version hat eine höhere Nummer.
+A The plug doesn't fit the socket. They are not ___. | compatible | available | comfortable | complete | compatible = passend, verträglich.
+A "The name ___ empty. Please enter a name." Which word is correct? | is | are | has | do | Einzahl: is.
+C Which change to a schema breaks existing senders? | a new required field | a new optional field | a longer description | an additional example | Old messages lack the field and fail validation.
+C A consumer ignores unknown fields. Which development does this make easier? | adding fields without breaking clients | deleting fields without telling clients | changing the meaning of existing fields | running clients without a connection | This is forward compatibility.
+C A field keeps its name and type but now contains net instead of gross prices. Why is this especially dangerous? | No validation will detect the change. | The validation will reject every record. | The field must be renamed by the client. | The type no longer matches the schema. | Changes in meaning need a new field or version.
+C A JSON document is well-formed but invalid. What does this mean? | It can be parsed but violates the schema. | It can't be parsed but matches the schema. | It matches the schema but has no content. | It is correct but has been encrypted. | Syntax and schema are two separate checks.
+C A producer wants to publish an incompatible schema, and the registry refuses. What has this prevented? | consumers that suddenly can't read the messages | producers that suddenly send too many messages | a registry that runs out of storage space | messages that arrive in the wrong order | The compatibility check protects everyone who reads the topic.
+@e1
+A A customer buys a laptop online. What does the shop need? | the address | the school name | the old laptop | the office key | Für die Lieferung: Adresse.
+A CRM: The C means ___. | customer | computer | cable | contract | Customer Relationship Management.
+A You put a mouse in the online shopping ___. | cart | card | court | cat | shopping cart = Einkaufswagen.
+A A person who buys something is a ___. | customer | seller | supplier | manager | customer = Kunde, Kundin.
+A "The shop ___ 200 products." Which word is correct? | sells | sell | selling | are selling | Einzahl: sells.
+C A customer's address differs in the ERP, the CRM, and the shop. What should be settled first? | which system is the leading one | which address is the longest one | which system has the best design | which address was typed the fastest | Master data needs one authoritative source.
+C What is the difference between master data and transaction data? | Master data is stable; transactions record events. | Master data records events; transactions are stable. | Master data is secret; transaction data is public. | Master data is stored on paper; transactions aren't. | A customer is master data; an order is a transaction.
+C Every department has its own customer list. What is such an isolated data pool called? | a data silo | a data lake | a data mart | a data stream | Silos lead to contradictions and duplicate work.
+C A shop shows "in stock," but the item sold out an hour ago. Which integration weakness is visible? | Stock levels are updated too rarely. | Prices are transmitted too often. | Customer data is not encrypted. | Invoices are numbered incorrectly. | Near-real-time updates would prevent overselling.
+C An ERP suite replaces twelve separate programs. Which drawback should be raised? | dependence on a single vendor | a larger number of interfaces | contradictory master data | missing links between departments | Integration is gained, but switching later becomes expensive.
+@e2
+A You buy something. The paper with the price is the ___. | invoice | voice | invite | device | invoice = Rechnung.
+A What comes first? | the order | the delivery | the invoice | the payment reminder | Zuerst die Bestellung.
+A "The package will ___ tomorrow." Which word is correct? | arrive | arrives | arriving | arrived | will + Grundform.
+A You ordered 3 monitors. You got 2. What do you do? | call the company | pay for 4 | say nothing | send 2 back | Es fehlt einer: anrufen.
+A The invoice: 50 euros. You pay 50 euros. Is there more to pay? | no | yes, 50 euros | yes, 100 euros | yes, a little | Alles ist bezahlt.
+C An invoice is paid only if it matches the order and the delivery note. What is this check called? | three-way matching | two-factor authentication | double-entry bookkeeping | dual control principle | Order, receipt of goods, and invoice are compared.
+C "2% discount if paid within 10 days, net 30." A bill of 5,000 euros is paid on day 8. How much is due? | 4,900 euros | 4,500 euros | 4,980 euros | 5,000 euros | 2 percent of 5,000 is 100.
+C Why may invoice numbers not simply be deleted from the system? | Gaps in the sequence raise audit questions. | The numbers can be used for passwords. | Customers choose the numbers themselves. | The numbers are assigned by the customer's bank. | A cancellation document is issued instead.
+C What is the advantage of a structured e-invoice over a PDF sent by e-mail? | It can be processed without retyping. | It can be read only by the sender. | It looks more attractive when printed. | It needs no invoice number or date. | Machine-readable data flows directly into accounting.
+C A customer complains that a reminder arrived although the bill was paid. What is the most likely cause? | The payment was not matched to the invoice. | The invoice was never created in the system. | The customer has ordered too few products. | The delivery was made one day too early. | For example, the invoice number was missing in the transfer.
+@e3
+A In the shop, you pay at the ___. | checkout | check-in | workshop | storeroom | checkout = Kasse.
+A The cashier scans the ___ on the product. | barcode | password | keyboard | contract | barcode = Strichcode.
+A You pay with cash or ___. | card | cart | cable | code only | card = Karte.
+A The shelf is empty. We ___ new products. Which word is correct? | order | other | offer up | over | order = bestellen.
+A The coffee costs 3 euros. You give 5 euros. How much do you get back? | 2 euros | 3 euros | 5 euros | 8 euros | 5 − 3 = 2.
+C The internet fails, but the checkouts keep selling. Which design makes this possible? | local storage with later synchronization | a central database without local copies | a cloud service without an offline mode | a checkout that only accepts cards online | Transactions are buffered and sent later.
+C Opening stock 40, received 25, sold 30; 33 are counted. What is the shrinkage? | 2 | 3 | 5 | 8 | 40 + 25 − 30 = 35 expected; 35 − 33 = 2.
+C Why does a system trigger reorders before the stock reaches zero? | Delivery takes time, during which sales continue. | Suppliers accept orders only from full warehouses. | An empty shelf can't be displayed by the system. | Goods become more expensive when stock is at zero. | The reorder point covers demand during the lead time plus a safety stock.
+C A loyalty program reveals a pregnancy before the family knows. What does this well-known type of case illustrate? | Purchasing patterns can expose intimate facts. | Loyalty cards are used only by large families. | Retailers must inform families about purchases. | Checkout systems often confuse their customers. | Profiling can create sensitive data from ordinary purchases.
+C A cashier can cancel sales without approval. Which control is missing? | the dual control principle | the first in, first out rule | the customer's signature | the price guarantee | A second person should confirm critical actions.
+@e4
+A Python talks to the database. The language of the database is ___. | SQL | HTML | CSS | PDF | SQL = Datenbanksprache.
+A You are finished. What do you do with the connection? | close it | print it | rename it | copy it | close = schließen.
+A SELECT means: ___ me the data. | show | sell | delete | hide | SELECT = zeigen, auswählen.
+A The table "users" has 3 rows. How many users are there? | 3 | 1 | 0 | 30 | Eine Zeile je Nutzer.
+A "import sqlite3" is a line in ___. | Python | Excel | Word | HTML | import lädt ein Modul in Python.
+C Why is f"SELECT * FROM users WHERE name = '{name}'" dangerous? | Input can change the meaning of the query. | Python cannot use quotation marks in queries. | The query always returns an empty result. | The variable is deleted after the query. | Use placeholders to prevent SQL injection.
+C A script inserts data without an error, yet the table stays empty. What is often forgotten? | the call to commit() | the call to print() | the import of csv | the type of a loop | Without a commit, the changes are discarded.
+C Inserting 100,000 rows one by one, each with its own commit, is slow. What helps most? | one transaction for many rows | a longer name for the table | a print statement for each row | a new connection for each row | executemany() within a single transaction cuts the overhead.
+C An ORM loads 100 orders and then runs 100 additional queries for the customers. What is this called? | the N+1 problem | a deadlock | a full backup | a race condition | A join or eager loading solves it.
+C Why should fetchall() be avoided for very large results? | All rows are loaded into memory at once. | The rows are returned in random order. | Only the first row is ever returned. | The rows are deleted from the table. | Iterate over the cursor or fetch in batches instead.
+@e5
+A The calendar app sends data to the e-mail app. The two apps are ___. | connected | closed | broken | empty | connected = verbunden.
+A A new order comes in. The system sends an e-mail. Who sends it? | the system | the customer | the printer | the post office | Das System macht das automatisch.
+A "When a customer ___, we get a message." Which word is correct? | orders | order | ordering | is order | Einzahl: orders.
+A You type the same data into two systems. This takes ___ time. | more | less | no | few | Doppelte Arbeit = mehr Zeit.
+A App A works with App B. Now App B is off. Can they talk? | No, they can't. | Yes, they can. | Yes, very well. | Yes, by phone. | Beide müssen laufen.
+C Ten systems are all connected directly to each other. How many connections is that? | 45 | 10 | 20 | 100 | 10 × 9 / 2 = 45. A hub would need only 10.
+C What is the main benefit of a message queue between two systems? | The sender can continue if the receiver is down. | The receiver sees messages before they are sent. | Messages are processed without using any memory. | The sender and receiver must run on one server. | This is asynchronous decoupling.
+C A webhook address is public. How can the receiver verify that a call is genuine? | by checking the signature | by counting the characters | by looking at the time of day | by replying with the same text | A shared secret (HMAC) proves the sender.
+C "The integration layer has become a single point of failure." What is being criticized? | If it fails, all connections fail. | If it fails, nobody will notice. | It connects only two applications. | It has too many backup servers. | Central platforms need redundancy and monitoring.
+C Why do many teams wrap an old system in an API instead of replacing it at once? | They can modernize step by step. | They avoid documenting the system. | They make the old system faster. | They no longer need to operate it. | The interface stays stable while the inside is renewed.
+@e6
+A You don't know this API. What do you read? | the documentation | the invoice | the price list | the contract | documentation = Dokumentation.
+A The text is long. You write only the important things. This is a ___. | summary | summer | sum total | survey | summary = Zusammenfassung.
+A "For ___: GET /users." Which word is correct? | example | exam | sample of | exercise | for example = zum Beispiel.
+A The word "required" means: You ___ it. Which word is correct? | need | can forget | don't need | don't use | required = erforderlich.
+A "This API ___ three methods." Which word is correct? | has | have | having | are | Einzahl: has.
+C Which summary of an endpoint is the most useful? | GET /orders lists orders, newest first, 50 per page. | GET /orders is an important and very useful endpoint. | GET /orders was written by the back-end team in May. | GET /orders does what its name already tells everyone. | It states the function, the order, and the limit.
+C The docs say, "This parameter MAY be omitted." What does "MAY" mean in a specification? | It is truly optional. | It is probably required. | It is strongly advised. | It is not yet decided. | The keyword is defined in RFC 2119.
+C "Deprecated since v3; will be removed in v5." You use v4. What should you plan? | switching to the replacement soon | continuing, since v4 is the last one | going back to version 2 right away | waiting until version 6 is released | It still works but is going to disappear.
+C A summary leaves out that the API returns at most 100 items. Why is this omission serious? | Users will think they have all the data. | Users will receive an error each time. | Users will have to pay for 100 items. | Users will send their requests too early. | Limits are among the most important facts.
+C The example in the docs contradicts the reference table. What is the best approach? | test the behavior and report the error | always trust the example in the text | always trust the table in the reference | avoid the API from now on | The actual behavior decides, and others benefit from the report.
+@e7
+A A customer writes an e-mail. The system answers, "Thank you for your message." Who wrote the answer? | the system | the customer | the boss | the supplier | Das ist eine automatische Antwort.
+A Today is the customer's birthday. What does the CRM send? | a birthday e-mail | a payment reminder | a job offer | an error message | birthday = Geburtstag.
+A "Call Mr. Braun ___ Monday." Which word is correct? | on | in | at | to | on + Wochentag.
+A The customer says, "No more e-mails, please." What do you do? | stop the e-mails | send two more | call every day | write a letter | Keine E-Mails mehr senden.
+A IF the order is over 100 euros, shipping is free. The order is 120 euros. What does shipping cost? | nothing | 100 euros | 120 euros | 20 euros | 120 > 100: Versand kostenlos.
+C An automation sends a cheerful promotion to a customer with an unresolved complaint. What is missing? | a check for open service cases | a more cheerful choice of words | a second promotion a day later | a larger number of recipients | Rules must take the customer's situation into account.
+C "We automated a bad process; now it fails faster." What is the lesson? | Improve the process before automating it. | Automate the process before improving it. | Avoid automation in every kind of company. | Make the process run at a slower speed. | Automation amplifies existing weaknesses.
+C A lead scores 10 points for a download and 30 for a demo request; 50 points trigger a call. What happens after two downloads and one demo? | A call is triggered. | Nothing is triggered yet. | The lead is deleted. | The score starts at zero. | 2 × 10 + 30 = 50.
+C Two workflows trigger each other endlessly. What should have been built in? | a condition that stops the loop | a faster server for both of them | a third workflow that copies them | a longer name for each workflow | For example, a flag that marks processed records.
+C Sales staff hardly use the new CRM. Which explanation should be examined first? | It creates work without visible benefit for them. | It contains fewer colors than the old program did. | It is used by the competitors of the company too. | It was introduced at the start of the business year. | Acceptance depends on perceived usefulness.
+@e8
+A Big data means: ___ data. | a lot of | a little | no | one piece of | big data = sehr viele Daten.
+A The data goes through three steps, one after the other. This is a ___. | pipeline | deadline | headline | hotline | pipeline = Ablauf in Schritten.
+A The data comes every second. This is very ___. | often | seldom | late | never | every second = jede Sekunde, also sehr oft.
+A 1 terabyte is ___ than 1 gigabyte. Which word is correct? | bigger | big | biggest | more big | Vergleich: bigger than.
+A Step 2 has an error. Does step 3 get good data? | No, it doesn't. | Yes, it does. | Yes, always. | Yes, more data. | Fehler gehen in den nächsten Schritt weiter.
+C Batch or streaming: which use case clearly demands streaming? | blocking a card during a fraud attempt | preparing the annual financial statement | archiving last year's log files | printing the monthly salary slips | The reaction must take place within seconds.
+C A cluster doubles its nodes, but the job takes only 30 percent less time. What is a typical reason? | Some parts of the work cannot be run in parallel. | The new nodes always work against the old ones. | The data becomes twice as large automatically. | The software counts only half of the nodes. | Amdahl's law: the serial part limits the gain.
+C Why are pipeline steps designed to be idempotent? | Rerunning them does no harm. | Rerunning them is impossible. | They run without any input. | They never need monitoring. | After a failure, a step can simply be repeated.
+C One partition contains 90 percent of the data, and one node does nearly all the work. What is this problem called? | data skew | data masking | data lineage | data parity | A better partition key distributes the load.
+C Events arrive late because phones were offline. What must a streaming job distinguish? | event time and processing time | day shift and night shift | upload speed and download speed | file size and block size | Otherwise, events are counted in the wrong window.
+@e9
+A The line in the chart goes up. The number gets ___. | higher | lower | older | slower | up = nach oben.
+A Red = bad, green = good. The light is green. How is it going? | well | badly | slowly | not at all | green = gut.
+A Which chart looks like a cake with pieces? | a pie chart | a bar chart | a line chart | a flowchart | pie = Kuchen.
+A Monday 5, Tuesday 8, Wednesday 6. Which day is the best? | Tuesday | Monday | Wednesday | Friday | 8 ist die höchste Zahl.
+A "This chart ___ our sales." Which word is correct? | shows | show | showing | are showing | Einzahl: shows.
+C A bar chart starts its axis at 95 instead of 0. What effect does this have? | Small differences look dramatic. | Large differences are made invisible. | The bars show negative numbers. | The values become more accurate. | Bars should normally start at zero.
+C Which chart is best for showing a trend over 36 months? | a line chart | a pie chart | a single gauge | a word cloud | A line makes change over time visible.
+C A dashboard shows forty figures at once. What is the main objection? | The important signals get lost. | The figures are bound to be wrong. | The screen needs more electricity. | The figures can't be exported. | A few key figures with a clear purpose are more effective.
+C Ice cream sales and drowning accidents rise together. What may a chart of both not suggest? | that one causes the other | that both rise in summer | that both can be counted | that both vary over time | Correlation is not causation; heat drives both.
+C Status is shown only by red and green. Which change makes the chart accessible? | adding symbols or labels | making both colors brighter | swapping the two colors | removing the legend | Information must not depend on color alone.
+@e10
+A 100 people visit the website. 5 people buy. How many percent? | 5 percent | 50 percent | 95 percent | 100 percent | 5 von 100 = 5 Prozent.
+A The customer gives 5 of 5 stars. He is ___. | happy | angry | sad | tired | 5 Sterne = sehr zufrieden.
+A "How many visitors did we ___ yesterday?" Which word is correct? | have | had | has | having | did + Grundform.
+A The phone rings 2 minutes. Then you answer. The customer ___ 2 minutes. Which word is correct? | waited | waits it | waiting | wait to | waited = hat gewartet.
+A 10 tickets today, 20 tickets yesterday. Today we have ___ tickets. Which word is correct? | fewer | more | many more | most | 10 < 20: fewer = weniger.
+C Website visits doubled, but sales stayed the same. Which figure has fallen? | the conversion rate | the number of visits | the average order value | the unit price | The same number of purchases is spread over twice as many visits.
+C Agents are rewarded for short calls. Which side effect is to be expected? | Customers call again with the same problem. | Customers wait much longer on the line. | Agents solve every problem thoroughly. | Agents ask for longer training courses. | "When a measure becomes a target, it ceases to be a good measure."
+C 60 promoters, 25 passives, and 15 detractors answer out of 100. What is the Net Promoter Score? | 45 | 60 | 75 | 85 | NPS = 60% − 15% = 45.
+C A manager proudly reports "one million page views." Which question exposes the weakness of this figure? | Which decision would it change? | Who designed the landing page? | Who counted the visitors first? | Could we reach two million? | A figure that guides no decision is a vanity metric.
+C Customer satisfaction is 4.8, but only 2 percent answered. How should this be reported? | with the low response rate mentioned | as a clear proof of high quality | without any mention of the sample | rounded up to the full score of 5 | The few who respond may not be typical.
+@e11
+A We spend 100 euros. We get 150 euros. How much is the profit? | 50 euros | 100 euros | 150 euros | 250 euros | 150 − 100 = 50.
+A We spend 200 euros and get 100 euros. Is this good? | No, we lose money. | Yes, we win money. | Yes, very good. | No, we get too much. | lose money = Geld verlieren.
+A "The advertising ___ 500 euros." Which word is correct? | costs | cost it | costing | are cost | Einzahl: costs.
+A The price of the program is high, ___ it saves a lot of time. Which word is correct? | but | because of | or | if | but = aber.
+A Money that goes out is a cost. Money that comes in is ___. | revenue | review | a receipt | a return ticket | revenue = Umsatz, Einnahmen.
+C A campaign has an ROI of 25 percent after one year; an alternative has 20 percent after three months. Why might the second be better? | The money can be reinvested sooner. | The lower percentage is more honest. | The longer period lowers the costs. | The ROI already includes the duration. | ROI ignores time, so the period has to be considered as well.
+C A CRM costs 12,000 euros and saves 1,500 euros a month. When has it paid for itself? | after 8 months | after 6 months | after 12 months | after 18 months | 12,000 / 1,500 = 8 (ignoring running costs).
+C Why does "last-click attribution" distort the picture? | Earlier contacts get no credit. | Earlier contacts get all credit. | Clicks are counted twice a day. | The last click is never stored. | Several channels usually contribute to a purchase.
+C Sales rose after the campaign, but also in regions without advertising. What should be concluded? | Part of the increase has other causes. | All of the increase is due to the campaign. | The campaign has reduced the total sales. | The regions have been confused by mistake. | A control group reveals the real effect.
+C "The benefits are largely intangible." What does this mean for the ROI calculation? | They are hard to express in money. | They are larger than all the costs. | They can be ignored without harm. | They will occur only in the future. | Examples are a better image or happier staff.
+@e12
+A The computer says no to a person. Can the person ask why? | Yes, of course. | No, never. | No, computers are always right. | Only the boss can ask. | Man darf nach dem Grund fragen.
+A Two people do the same job well. Anna gets 100 euros, Tom gets 50. Is this ___? No! | fair | fast | far | full | fair = gerecht.
+A May a shop sell your data without asking you? | no | yes | yes, always | yes, at a good price | Nicht ohne Erlaubnis.
+A Who should make important decisions about people? | people | only machines | nobody | the software maker | Menschen sollen entscheiden.
+A "It is important to ___ honest." Which word is correct? | be | is | being | are | to be honest = ehrlich sein.
+C A hiring model trained on past decisions prefers men. Where does the bias come from? | from patterns in the historical data | from the speed of the computer used | from the number of job openings | from a fault in the power supply | The model reproduces earlier discrimination.
+C Gender is removed from the data, but the model still discriminates. Why? | Other features act as proxies. | The column was deleted too late. | The model guesses names at random. | Fewer columns make models unfair. | Hobbies, schools, or part-time work may be correlated with gender.
+C "It's legal, but is it right?" What does this question distinguish? | law and ethics | costs and benefits | theory and practice | data and information | Legality sets a minimum; responsibility goes further.
+C A clerk always confirms the computer's recommendation without checking. What is this effect called? | automation bias | survivorship bias | the halo effect | the placebo effect | Human oversight is then only a formality.
+C An algorithm is 95 percent accurate overall but only 70 percent for one minority. What is the appropriate response? | examine and fix this gap before using it | use it because the average is high enough | publish only the overall accuracy figure | exclude the minority from the statistics | Averages can hide unfair treatment of groups.
+@e13
+A The app has a new version. What do you do with the old version? | update it | print it | copy it | rename it | update = aktualisieren.
+A Version 1, version 2, version ___. | 3 | 0 | 1 | 10 | 1, 2, 3.
+A The old app still works ___ the new server. Good! Which word is correct? | with | without of | for | by | work with = zusammenarbeiten mit.
+A "We stop version 1 in June." Can you use version 1 in August? | no | yes | yes, all year | yes, it is new | Ab Juni ist Schluss.
+A "Please ___ us before you change something." Which word is correct? | tell | say | speak | talk | tell us = sagt uns Bescheid.
+C Under semantic versioning, which release follows 2.4.1 if an endpoint is removed? | 3.0.0 | 2.5.0 | 2.4.2 | 2.4.0 | Breaking changes raise the major number.
+C Which change is backward compatible? | adding an optional response field | renaming an existing response field | changing a number into a string | making an optional input mandatory | Well-behaved clients ignore unknown fields.
+C A provider removes a version with two weeks' notice. Why do clients protest? | They need time to adapt and test. | They were charged for two weeks. | They prefer older documentation. | They never read such notices. | A realistic sunset period is part of a reliable API.
+C Why should usage of an old version be measured before it is switched off? | to contact the clients still using it | to make the old version more popular | to raise the price for the new version | to delete the log files beforehand | Direct contact prevents unpleasant surprises.
+C "An API is a promise." What does this metaphor emphasize? | Others rely on its stability. | It can be broken at any time. | It is always made in writing. | It costs nothing to change it. | Every change affects people who trusted the interface.
+@e14
+A There are 100 results. You see 10 on every page. How many pages are there? | 10 | 100 | 1 | 90 | 100 : 10 = 10.
+A You want to see more results. What do you click? | next | back | stop | exit | next = weiter.
+A "Too many requests." What do you do? | wait a little | click faster | click 100 times | buy a new PC | wait = warten.
+A It doesn't work. You try it ___. Which word is correct? | again | against | ago | away | try again = noch einmal versuchen.
+A You are on page 3. The page before is page ___. | 2 | 4 | 3 | 1 | before = davor: Seite 2.
+C Records are inserted while a client pages through by offset. What can happen? | Some records appear twice or are missed. | All records are returned on the first page. | The offset is automatically set to zero. | The client receives only the new records. | Cursor-based pagination avoids this.
+C An API allows 100 requests per minute, and 2,500 pages are needed. How long does it take at least? | 25 minutes | 4 minutes | 40 minutes | 250 minutes | 2,500 / 100 = 25.
+C Waiting times of 1, 2, 4, and 8 seconds are used between five attempts. How long is the total wait? | 15 seconds | 8 seconds | 16 seconds | 31 seconds | 1 + 2 + 4 + 8 = 15.
+C Why should the number of retries be limited? | Endless retries burden a failing system. | Endless retries are free of charge. | The server counts only the first try. | The first retry always succeeds. | After several failures, an alert or a circuit breaker is appropriate.
+C Why do APIs limit the page size even for paying customers? | One huge query could slow down everyone. | One huge query is always answered first. | Customers cannot read more than one page. | Larger pages contain less information. | Limits protect shared resources.
