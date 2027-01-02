@@ -1,0 +1,32 @@
+# Seite RFC-Index (gateway/#rfc): holt jede Woche das offizielle Verzeichnis des RFC Editor und veröffentlicht gateway/rfc-index.json, wenn sich etwas geändert hat (2.1.2027).
+name: RFC-Index
+on:
+  schedule:
+    - cron: "23 3 * * 1"
+  push:
+    branches: [main]
+    paths: ["tools/build_rfc.py", ".github/workflows/rfc.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: rfc
+jobs:
+  rfc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_rfc.py
+      - name: veröffentlichen
+        run: |
+          # Ein Push aus einem Workflow startet den Aufbau der Website nicht, deshalb am Ende pages/builds
+          git add gateway/rfc-index.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "RFC-Index: Verzeichnis aktualisiert"
+          for i in 1 2 3; do git pull --rebase && git push && { gh api "repos/${{ github.repository }}/pages/builds" -X POST || true; exit 0; }; sleep 10; done; exit 1
