@@ -31,6 +31,12 @@ function share(a,b){ for(var i=0;i<a.length;i++) if(b.indexOf(a[i])>-1) return t
 function wcount(x){ return String(x).trim().split(/\s+/).length; }
 function defOf(it){ var d=INFO[it.ek]; return d&&d[0]?d:null; }
 function maskDef(it){ var d=defOf(it); if(!d) return ""; var rx=new RegExp(it.en.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"); return d[0].replace(rx,"_____"); }
+/* Fast gleichbedeutende Begriffe mit verschiedener Übersetzung (2.1.2027): nie zusammen anbieten. Neue Paare hier ergänzen. Fachliche Gegensatzpaare wie parameter/argument, threat/risk, incident/event bleiben bewusst erlaubt. */
+var NEAR={};
+["customer|client","salary|wage","warranty|guarantee","stock|inventory","defect|fault","tender|bid","reliability|dependability","loop|iteration","routing|route","invoice|billing","paraphrasing|rephrase","ground|earthing","readability|legibility","head|heading","margin|gross profit",
+ "supplier|vendor","revenue|income","turnover|income","expenses|costs","department|division","applicant|candidate","laptop|notebook","packet|datagram","bandwidth|data rate","throughput|data rate","safeguard|countermeasure","row|tuple","column|attribute","array|list","function|procedure","error|bug",
+ "module|package|library","workaround|temporary fix","authorization|permission","object|instance","deployment|release","amortization|depreciation","complaint|claim","password|passphrase"
+].forEach(function(g){ g=g.split("|"); g.forEach(function(a){ g.forEach(function(b){ if(a!==b) NEAR[a+"|"+b]=1; }); }); });
 /* baut eine Frage zu einem Begriff. kind: ende (Englisch -> Deutsch), deen (Deutsch -> Englisch), def (Erklärung -> Begriff) */
 function makeQ(it,forced){
   var kinds=S.mode==="mix"?(defOf(it)?["ende","deen","def"]:["ende","deen"]):[S.mode];
@@ -42,6 +48,7 @@ function makeQ(it,forced){
     if(d===it||d.ek===it.ek||d.dk===it.dk) return false;
     if(seen[K(d[lang])]) return false;
     if(byEn[it.ek][d.dk]||byDe[it.dk][d.ek]) return false;          /* andere gültige Übersetzung */
+    if(NEAR[it.ek+"|"+d.ek]) return false;                         /* fast gleichbedeutend */
     if(share(aS,stems(d.en))||share(bS,stems(d.de))) return false;   /* gleicher Wortstamm, zu nah dran */
     if(def&&def.indexOf(d.ek)>-1) return false;                      /* Ablenker steht selbst in der Erklärung */
     return true;

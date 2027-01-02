@@ -22,7 +22,7 @@ var CONF=[["because","since","as","once","if","after","as long as","provided tha
  /* ergänzt am 2.1.2027 */
  ["finally","in the end","in conclusion","to sum up","overall","in other words","in my opinion"],
  ["first","then","next","after that","finally","meanwhile","in addition","moreover","furthermore","therefore","as a result","consequently","that is why"],
- ["and","but","yet","so"],
+ ["and","but","yet","so"],["and","while","whereas"],
  ["although","even though","after","once","as","since","before"]];
 var PAIRS=[["either","or"],["neither","nor"],["whether","or"],["both","but"]];
 function typeOf(w){ return TYPE[w.toLowerCase()]||"A"; }

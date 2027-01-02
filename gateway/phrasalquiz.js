@@ -244,7 +244,8 @@ var SYN=[
  ["click on","tap on","hover over","drag onto"],
  ["write to","read from","write back","pull from","read in","feed into","write over","load into"],
  ["pick up","take in","read in","pick up on"],
- ["tag with","mark as","log against","flag up","mark down"]
+ ["tag with","mark as","log against","flag up","mark down"],
+ ["fall into","fall under"],["read back","repeat back"],["send back","feed back","hand back","write back"]
 ];
 var SYNI={};
 SYN.forEach(function(g,gi){ g.forEach(function(s){ (SYNI[s]=SYNI[s]||[]).push(gi); }); });
