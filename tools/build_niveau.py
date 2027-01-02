@@ -6,6 +6,7 @@ Benutzt von: quiz/quiz.js (Codes t-lf1-c3a und t-lf1-c3c), seitenpunkte.js, gate
 import json, sys, pathlib, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CHECK = "--check" in sys.argv; W = 5
 err, out, done, total = [], {}, [], 0
+ALL = {}   # Frage + richtige Antwort -> Stelle: keine Frage steht in zwei Lernfeldern, sonst gilt sie beim Lösen doppelt als gelöst (2.1.2027)
 LFS = {p.stem[2:].lower(): p for p in (ROOT/"gateway").glob("q-*.json")}
 for f in sorted((ROOT/"tools/niveau-fragen").glob("*.txt")):
     p = LFS.get(f.stem)
@@ -22,6 +23,8 @@ for f in sorted((ROOT/"tools/niveau-fragen").glob("*.txt")):
         x = [y.strip() for y in l[2:].split("|")]
         if len(x) != 6 or not all(x) or len({y.lower() for y in x[1:5]}) != 4: bad("Frage braucht 6 Teile und 4 verschiedene Antworten"); continue
         if x[0].lower() in old or (x[0]+x[1]).lower() in seen: bad("Frage gibt es schon")
+        w = ALL.setdefault((x[0].lower(), x[1].lower()), f"{f.name}:{no}")
+        if w != f"{f.name}:{no}": bad(f"Frage steht schon in {w}")
         seen.add((x[0]+x[1]).lower()); a = int(hashlib.md5(x[0].encode()).hexdigest(), 16) % 4; o = x[2:5]; o.insert(a, x[1])
         cur[l[0].lower()].append({"q": x[0], "o": o, "a": a, "e": x[5]})
     for k in T:
