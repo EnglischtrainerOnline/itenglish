@@ -99,6 +99,7 @@ const SEITEN={
   "gateway/#phrasen":[["t",/Small Talk|Giving and Receiving Feedback|Asking Employers Smart Questions|Constructive Feedback/]],
   "gateway/#phrasal":[["g",/Phrasal/]],
   "gateway/#linking":[["g",/And, But, Or, So|Although|Connecting Ideas|Conjunctions/]],
+  "gateway/#wortlisten":[["t",/Terminology|IT Workplace Vocabulary/]],
   "gateway/#lexicon":[["t",/Terminology/]],
   "gateway/#lernpfad":[["g",/^(Am \/ Is \/ Are|Have Got|There Is|This, That|A \/ An|Plural)/]],
   "gateway/#tipptrainer":[["r",/Computer Peripherals|Hardware Essentials/],["t",/Keyboard Access/]],
@@ -167,6 +168,7 @@ w("punkte/seiten.json",JSON.stringify({v:1,n:all.size,lfs:LFS,p:P}));
   for(const f of fs.readdirSync("lernziele/fragen").filter(f=>f.endsWith(".json"))) for(const deck of Object.values(J("lernziele/fragen/"+f))) n+=Object.keys(deck).length;
   for(const f of fs.readdirSync("blog/posts").filter(f=>f.endsWith(".json"))){ const p=J("blog/posts/"+f); if(p.status==="published"&&p.quiz&&p.quiz.length) n++; }
   for(const a of J("gateway/phrasen/index.json").a) n+=a[4].filter(t=>t[2]).length;   /* Phrasen-Quiz je Thema (Seite Redemittel, tools/build_phrasen.py) */
+  { const w=J("gateway/wortlisten.json"); n+=Object.keys(w.l).length+Object.keys(w.x).length; }   /* je Wortliste ein Quiz, egal in welchem Umfang (Seite Wortlisten) */
   const F="punkte/neu.json", o=fs.existsSync(F)?J(F):{n:-1,f:-1,d:{}};
   if(o.n!==n||o.f!==all.size){
     if(CHECK) alt++;

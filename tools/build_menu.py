@@ -26,7 +26,7 @@ MENU = [
  ("Sprache", "subSprache", "#sprache", [
    [("Grammatik", "#grammar"), ("Häufige Fehler", "#fehler"), ("Partikelverben", "#phrasal"), ("Redemittel", "#phrasen"), ("Satzbau", "#satzbau"),
     ("Verbindungswörter", "#linking"), ("Zeitentafel", "#zeitentafel"), ("Zeitformen", "#tensetrainer")],
-   [("Tipptrainer", "#tipptrainer"), ("Vokabeltrainer", "#lexicon"), ("Wortwolken", "#techclouds")]]),
+   [("Tipptrainer", "#tipptrainer"), ("Vokabeltrainer", "#lexicon"), ("Wortlisten", "#wortlisten"), ("Wortwolken", "#techclouds")]]),
  ("Themenpool", "subKI", "#pool", [
    [("Prompts", "#prompts")],
    [("Computergeschichte", "#computergeschichte"), ("Minikurse", "#tutorials"), ("RFC-Index", "#rfc"), ("Videospiele", "#gaming")],

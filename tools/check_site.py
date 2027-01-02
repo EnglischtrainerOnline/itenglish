@@ -119,7 +119,7 @@ else:
     for f, c in code.items():
         for g in re.findall(r"window\.([A-Z]\w+)\s*=(?!=)", c)+re.findall(r"\broot\.([A-Z]\w+)\s*=\s*out", c): owner.setdefault(g, f)
     # Diese Verbindungen werden nur auf den genannten Seiten gebraucht
-    ONLY = {("p-aufgaben.js","GWWorksheet"): [], ("lesetrainer.js","GWWorksheet"): [], ("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
+    ONLY = {("p-aufgaben.js","GWWorksheet"): [], ("lesetrainer.js","GWWorksheet"): [], ("wortlisten.js","GWWorksheet"): [], ("extras.js","GWWorksheet"): ["einstufung"], ("extras.js","GWInfo"): ["lexicon"], ("extras.js","GWScene"): ["fehler","phrasal","linking","recherche","computergeschichte","lexicon","einstufung"], ("tensetrainer.js","GWScene"): ["tensetrainer"]}
     for p, fs in pages.items():
         if p not in PG: bad("lazy.js", f"page {p} does not exist")
         for f in fs:
@@ -129,6 +129,10 @@ else:
     for f in order:
         if f not in used: bad("lazy.js", f"{f} belongs to no page")
         if re.search(r'<script src="%s' % re.escape(f), main): bad("lazy.js", f"{f} is also loaded directly in index.html")
+
+# 6a Wortlisten aktuell?
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_wortlisten.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Word lists out of date", "run python3 tools/build_wortlisten.py")
 
 # 7 Themenseiten aktuell?
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_topics.py"), "--check"], capture_output=True, text=True)

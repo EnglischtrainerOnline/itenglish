@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Baut gateway/wortlisten.json für die Seite „Wortlisten“ (gateway/wortlisten.js, 2.1.2027).
+Quellen in tools/wortlisten/: nomen, verben, adjektive, adverbien (Englisch=Deutsch; andere Bedeutung je Bereich: Allgemein|i:IT|b:Business), haeufigkeit.tsv (aus zaehlen.py),
+  abk.txt (Kürzel=Englisch=Deutsch), falsche-freunde.txt, unregelmaessige-verben.txt.
+Aufruf: python3 tools/build_wortlisten.py   |   --check meldet nur, ob die Datei veraltet ist.
+Auswahl: Für IT und Business kommen nur Wörter in die Liste, die dort im Verhältnis zum allgemeinen Englisch oft genug sind (Grenze r je Liste so hoch wie möglich, bis die Liste voll ist).
+Reihenfolge immer nach Häufigkeit. Ausgabe: l = {"iN":["server|Server",…],…}, c = Abdeckung in % je Stufe, x = Extra-Listen."""
+import json, pathlib, re, sys
+R = pathlib.Path(__file__).resolve().parent; D = R/"wortlisten"; OUT = R.parent/"gateway/wortlisten.json"
+F = {"N":"nomen","V":"verben","A":"adjektive","D":"adverbien"}
+ZIEL = {"N":1000,"V":500,"A":500,"D":250}; STUFEN = (100,250,500,1000)
+# Häufig nur durch falsche Wortart-Erkennung oder in Prüfungsfragen: nicht in IT/Business
+OHNE = {"N":{"means","will","yesterday","mean","being","self","matter","phrase","sentence"},"V":{"mean","found","account","amount","lie","spell","fire"},"A":{"just","own","apt","well","alone","cross"},"D":{"sort"}}
+rows = lambda n: [l.rstrip("\n") for l in open(D/n, encoding="utf-8") if "=" in l]
+T = {}
+for p, n in F.items():
+    for l in rows(n+".txt"):
+        w, de = l.split("=", 1); s = de.split("|"); o = {x[0]: x[2:] for x in s[1:]}
+        T[p, w.lower()] = (w, {"g": s[0], "i": o.get("i", s[0]), "b": o.get("b", s[0])})
+L = open(D/"haeufigkeit.tsv", encoding="utf-8").read().splitlines(); H = json.loads(L[0].split("\t", 1)[1]); C = {}
+for l in L[1:]:
+    p, w, i, b, g = l.split("\t"); C[p, w] = (int(i), int(b), float(g))
+out, cov = {}, {}
+for k, ix, n, tot in (("i", 0, H["it"], H["tot_it"]), ("b", 1, H["bu"], H["tot_bu"]), ("g", 2, 1, None)):
+    for p in "NVAD":
+        W = [(C[p, w][ix], w) for (q, w) in T if q == p and (p, w) in C]
+        if k != "g":
+            mn = (8 if k == "i" else 3) if p != "D" else (3 if k == "i" else 1); W = [(c, w) for c, w in W if c >= mn and w not in OHNE[p]]
+            rel = {w: (c/n*1e6)/max(C[p, w][2], .1) for c, w in W}; r = 1.6
+            while r > 0 and sum(rel[w] >= r for _, w in W) < ZIEL[p]: r = round(r-.05, 2)
+            W = [(c, w) for c, w in W if rel[w] >= r]
+        W = sorted(W, key=lambda x: (-x[0], x[1]))[:ZIEL[p]]
+        t = tot[p] if tot else H["tot_g"][p]*1e6
+        out[k+p] = [T[p, w][0]+"|"+T[p, w][1][k] for _, w in W]
+        cov[k+p] = [round(100*sum(c for c, _ in W[:s])/t) for s in STUFEN if s <= len(W) or s == STUFEN[0]]
+        print(k+p, len(W), "Grenze", r if k != "g" else "-", "Abdeckung", cov[k+p], " ".join(w for _, w in W[:14]))
+# Alle Wortarten zusammen (X): die 1000 häufigsten Wörter aus den vier Listen, dritter Wert = Wortart
+for k, ix, tot in (("i",0,H["tot_it"]),("b",1,H["tot_bu"]),("g",2,None)):
+    W = sorted(((C[p, l.split("|")[0].lower()][ix], l, p) for p in "NVAD" for l in out[k+p]), key=lambda x: (-x[0], x[1]))[:1000]
+    t = sum(tot.values()) if tot else sum(H["tot_g"].values())*1e6
+    out[k+"X"] = [l+"|"+p for _, l, p in W]; cov[k+"X"] = [round(100*sum(c for c, _, _ in W[:s])/t) for s in STUFEN]; print(k+"X", cov[k+"X"], [l for _, l, _ in W[:12]])
+for k in list(cov):
+    if k[0] == "g": del cov[k]   # allgemein: Wortarten nur geschätzt, deshalb keine Angabe
+S = {k: {x.split("|")[0] for x in v} for k, v in out.items()}
+x = {"abk": ["|".join(l.split("=", 2)) for l in rows("abk.txt")],
+     "ff": [l.replace("=", "|", 1) for l in rows("falsche-freunde.txt")], "uv": [l.replace("=", "|", 1) for l in rows("unregelmaessige-verben.txt")]}
+# Ein Wort, zwei Bedeutungen: im Alltag anders als in der IT
+NICHT = {"different","persistent","curly","return","secure","handle","stop","imperative","fail","manage"}   # gleiche Bedeutung, nur anders übersetzt
+def teile(d): return {re.sub(r"\s*\([^)]*\)", "", a).strip().lower() for a in d.split(",")}
+def rang(p, w): return -C.get((p, w.lower()), (0,0,0))[0]
+ART = {"N":"Nomen","V":"Verb","A":"Adjektiv","D":"Adverb"}
+x["zb"] = [f"{T[p,w][0]} ({ART[p]})|{T[p,w][1]['g']}|{T[p,w][1]['i']}" for p, w in sorted((k for k in T if T[k][1]["g"] != T[k][1]["i"] and T[k][0] in S["i"+k[0]]
+           and k[1] not in NICHT and not teile(T[k][1]["g"]) & teile(T[k][1]["i"])), key=lambda k: rang(*k))]
+x["nv"] = [f"{T['N',w][0]}|{T['N',w][1]['i']}|{T['V',w][1]['i']}" for w in sorted((w for (p, w) in T if p == "N" and ("V", w) in T and w in S["iN"] and w in S["iV"]), key=lambda w: rang("N", w)+rang("V", w))]
+x["kern"] = [f"{T[p,w][0]}|{T[p,w][1]['i']}|{p}" for p, w in sorted((k for k in T if all(T[k][0] in S[b+k[0]] for b in "ibg")), key=lambda k: rang(*k))]
+# gleiche Wörter mit zwei Wortarten zusammenfassen
+seen = {}
+for l in x["kern"]: w, de, p = l.split("|"); seen.setdefault(w, []).append((de, p))
+x["kern"] = [w+"|"+"; ".join(d for d, _ in v)+"|"+(v[0][1] if len(v) == 1 else "") for w, v in seen.items()]
+for k, v in x.items(): print(k, len(v), v[:4])
+for k, v in {**out, **x}.items():
+    w = [l.split("|")[0]+(l.split("|")[2] if k[-1] == "X" else "") for l in v]; assert len(w) == len(set(w)), (k, [a for a in w if w.count(a) > 1][:5])
+js = json.dumps({"v":1, "n":{"it":H["it"],"bu":H["bu"]}, "l":out, "c":cov, "x":x}, ensure_ascii=False, separators=(",", ":"))
+if "--check" in sys.argv:
+    if not OUT.exists() or OUT.read_text(encoding="utf-8") != js: print("wortlisten.json nicht aktuell → python3 tools/build_wortlisten.py"); sys.exit(1)
+else: OUT.write_text(js, encoding="utf-8")
+print("Einträge:", sum(len(v) for k, v in out.items() if k[1] != "X"), "·", len({(k[1], l) for k, v in out.items() if k[1] != "X" for l in v}), "verschiedene ·", len(js)//1024, "KB")

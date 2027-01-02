@@ -59,6 +59,7 @@ Partikelverben|gateway/#phrasal|Phrasal Verbs mit Karteikarten und Spiel|phrasal
 Redemittel|gateway/#phrasen|Phrasen zu jedem Lernfeld und Thema, für Telefon, Meetings und Support|phrases phrasen redewendungen redemittel wendungen kollokationen collocations sätze lernfeld telefon meeting phrase bank
 Verbindungswörter|gateway/#linking|Linking Words mit Lückentext|linking words connectors konnektoren
 Satzbau|gateway/#satzbau|Spiel mit Wörtern zum Ziehen|word order satzbau sentence building wortstellung sentence circuit
+Wortlisten|gateway/#wortlisten|Die 100 bis 1.000 häufigsten Wörter für IT, Business und Alltag, dazu Abkürzungen, falsche Freunde und unregelmäßige Verben|word list wordlist wortliste most common words häufigste wörter nomen verben adjektive adverbien nouns verbs adjectives adverbs grundwortschatz kernwortschatz abkürzungen abbreviations acronyms false friends falsche freunde irregular verbs unregelmäßige verben business general top 100 250 500 1000
 Vokabeltrainer|gateway/#lexicon|Fachbegriffe mit Quiz und Lückentext|vocabulary vokabeln wortschatz lexikon lexicon glossary fachbegriffe
 Nachsprechen|gateway/#vocabviz|Fachbegriffe hören und nachsprechen|pronunciation aussprache hören listening vocab visualizer
 Wortwolken|gateway/#techclouds|Zufallsbegriffe aus allen Lernfeldern|word cloud wortwolke tech term clouds
