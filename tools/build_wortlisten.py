@@ -84,8 +84,23 @@ for i, k in enumerate(HL["lf"]):
         o[q] = ["|".join(AB[w]) if q == "K" else T[q, w][0]+"|"+T[q, w][1]["b" if MB(k) else "i"] for _, w in W[q]]
     o["X"] = " ".join(r for _, r in sorted(alle)[:xz]); lfd[k] = o
     print(k, {q: len(o[q]) for q in LZ}, [o[r[0]][int(r[1:])].split("|")[0] for r in o["X"].split()[:45]])
+# Quiz mit Punkten (2.1.2027): nur Niveau B2 bis C1, alle Antworten sind Kollokationen aus 2 bis 4 Wörtern. Quelle: wortlisten/quiz/*.txt
+#   Zeile: richtige Antwort = Deutsch | falsch | falsch | falsch | Frage.   Überschrift: ## LF3   oder   ## ITSM8 + BM-LF4 (diese Fragen gelten dort auch)
+QZ, QS, teilt = [], {}, {}
+for n in ("lernfelder", "zq", "module"):
+    for l in (D/"quiz"/(n+".txt")).read_text(encoding="utf-8").splitlines():
+        if l.startswith("## "): k, *m = l[3:].replace("+", " ").split(); QS[k] = []; teilt[k] = m; continue
+        if not l.strip(): continue
+        a = [s.strip() for s in re.split(r" \| (?!character)", l)]; assert len(a) == 5, ("Quiz: 5 Teile", l); r, de = a[0].split(" = "); o = [r]+a[1:4]
+        assert len({s.lower() for s in o}) == 4 and all(2 <= len(s.split()) <= 4 for s in o), ("Quiz: 4 verschiedene Antworten aus 2 bis 4 Wörtern", l)
+        assert ("____" in a[4] or "?" in a[4]) and not any(s.lower() in a[4].lower() for s in o), ("Quiz: Frage", l)
+        QS[k].append(len(QZ)); QZ.append([re.sub(r"\b(a|A)n? ____", r"\1(n) ____", a[4]), *o, de])
+assert len({q[1].lower() for q in QZ}) == len(QZ), "Quiz: richtige Antwort doppelt"
+for k, m in teilt.items(): QS[k] += [i for s in m for i in QS[s]]
+assert set(QS) == set(lfd) and all(len(v) >= 10 for v in QS.values()), ("Quiz: zu wenige Fragen", set(QS) ^ set(lfd), [k for k, v in QS.items() if len(v) < 10])
+OUTQ = OUT.with_name("wortlisten-quiz.json"); jq = json.dumps({"v":1, "q":QZ, "s":QS}, ensure_ascii=False, separators=(",", ":")); print("Quizfragen", len(QZ), "·", len(jq)//1024, "KB")
 js = json.dumps({"v":1, "n":{"it":H["it"],"bu":H["bu"]}, "l":out, "c":cov, "x":x, "f":lfd}, ensure_ascii=False, separators=(",", ":"))
 if "--check" in sys.argv:
-    if not OUT.exists() or OUT.read_text(encoding="utf-8") != js: print("wortlisten.json nicht aktuell → python3 tools/build_wortlisten.py"); sys.exit(1)
-else: OUT.write_text(js, encoding="utf-8")
+    if not OUT.exists() or OUT.read_text(encoding="utf-8") != js or not OUTQ.exists() or OUTQ.read_text(encoding="utf-8") != jq: print("wortlisten.json nicht aktuell → python3 tools/build_wortlisten.py"); sys.exit(1)
+else: OUT.write_text(js, encoding="utf-8"); OUTQ.write_text(jq, encoding="utf-8")
 print("Einträge:", sum(len(v) for k, v in out.items() if k[1] != "X"), "·", len({(k[1], l) for k, v in out.items() if k[1] != "X" for l in v}), "verschiedene ·", len(js)//1024, "KB")
