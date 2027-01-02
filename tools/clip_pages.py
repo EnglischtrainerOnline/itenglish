@@ -33,7 +33,7 @@ def build(c):
     for s, d in P: bad += [f"clipkurse/kurse/{s}.json: {x}" for x in problems(s, d, rep[str(files[s])], c["lfs"])]
     if bad: sys.exit("Clipkurse:\n  "+"\n  ".join(bad[:20]))
     live = sorted((x for x in P if x[1]["status"] == "published"), key=lambda x: (x[1]["date"], x[0]), reverse=True)
-    cur = '<script>(function(){[].forEach.call(document.querySelectorAll(\'.gnav a.sl[href$="clipkurse/"],.gnav a.nl[href$="#lernweg"]\'),function(a){a.setAttribute("aria-current","page")})})()</script>\n<header class="page"'
+    cur = '<script>(function(){[].forEach.call(document.querySelectorAll(\'.gnav a.sl[href$="clipkurse/"],.gnav a.nl[href$="#erstellen"]\'),function(a){a.setAttribute("aria-current","page")})})()</script>\n<header class="page"'
     def shell(s, js, css="", robots=False):
         s = s.replace('<link rel="stylesheet" href="thema/thema.css">', '<link rel="stylesheet" href="thema/thema.css">\n<link rel="stylesheet" href="clipkurse/clip.css">'+css, 1).replace('<header class="page"', cur, 1)
         if robots: s = s.replace('<meta property="og:type"', '<meta name="robots" content="noindex,nofollow">\n<meta property="og:type"', 1)
