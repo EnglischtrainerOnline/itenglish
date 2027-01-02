@@ -1,4 +1,4 @@
-/* Gruppennachricht (#nachricht, 2.1.2027): eine Nachricht an die Gruppe auf Discord und in Second Life.
+/* Gruppennachricht (#nachricht, 2.1.2027): eine Nachricht an die Gruppe über Discord, MS Teams, Second Life oder WhatsApp.
    1. Für alle: Vorlage wählen, anpassen, kopieren, Discord oder Second Life öffnen, einfügen. Die Seite sendet dabei nichts.
    2. Für den Trainer: direkt senden. Erscheint nur mit der Adresse #nachricht?trainer oder auf einem Gerät mit gespeichertem Code, und nur mit SERVER.
       SERVER = Adresse der Web-App (endet mit /exec), Anleitung: tools/nachrichten/README.md. Leer = nur Teil 1.
@@ -11,6 +11,7 @@ var MAX=900, KEY="gwNaCode", app=document.getElementById("naApp"), W=window.GWDi
 var V=[
  ["Treffen in Second Life","Hi everyone! We are meeting in Second Life at [time].\nPlace: Virtlantis, [place].\nAll levels are welcome. See you there!"],
  ["Sprechrunde auf Discord","Hi everyone! We are practicing speaking on Discord at [time].\nTopic: [topic]\nAll levels are welcome. Who would like to join?"],
+ ["Treffen in MS Teams","Hi everyone! We are meeting in MS Teams at [time].\nTopic: [topic]\nAll levels are welcome. Who is coming?"],
  ["Unterricht beginnt","Good morning, everyone! Our lesson starts at [time]. See you there!"],
  ["Pause","Break time! We will be back at [time]."],
  ["Aufgabe","Here is our next task: [task]\nPlease finish it by [time]. Questions are always welcome."],
@@ -20,7 +21,7 @@ var V=[
 ];
 var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
 var css=document.createElement("style"); css.textContent=
-'#naApp .na-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}#naApp .na-two .nk-p{display:flex;flex-direction:column;margin:0}#naApp ol{margin:0 0 14px;padding-left:22px}#naApp li{margin:0 0 6px}#naApp .na-two .nk-row{margin-top:auto}'+
+'#naApp .na-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}#naApp .na-two .nk-p{display:flex;flex-direction:column;margin:0}#naApp ol{margin:0 0 14px;padding-left:22px}#naApp li{margin:0 0 6px}#naApp .na-two .nk-row{margin-top:auto}'+
 '#naApp textarea{min-height:170px}#naApp .na-c{margin:8px 0 0;font-size:14.5px;color:var(--muted)}#naApp .na-bad{color:var(--warn,#F7A541);font-weight:600}#naApp .na-st{min-height:1.5em;margin:12px 0 0;font-weight:600}#naApp .na-w{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}#naApp .na-w input{width:20px;height:20px;accent-color:var(--accent);margin:0}#naApp .na-h{margin:0 0 18px}#naApp input[type=password]{display:block;width:100%;max-width:420px;box-sizing:border-box;min-height:44px;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--body)}#naApp a:not([class]){color:var(--accent);text-decoration:underline;text-underline-offset:3px}';
 document.head.appendChild(css);
 
@@ -37,9 +38,11 @@ app.innerHTML='<div class="nk"><h2>1. Nachricht schreiben</h2><p class="nk-mu">W
  '<label for="naText">Deine Nachricht auf Englisch</label><textarea id="naText" lang="en" spellcheck="true"></textarea><p class="na-c" id="naCount" aria-live="polite"></p>'+
  '<div class="nk-row" style="margin:12px 0 28px"><button type="button" class="nk-b key" id="naCopy">Nachricht kopieren</button></div>'+
  '<div id="naTr"></div>'+
- '<h2>2. An die Gruppe senden</h2><p class="nk-mu">Beide Knöpfe kopieren deine Nachricht gleich mit. Danach fügst du sie nur noch ein.</p>'+
+ '<h2>2. An die Gruppe senden</h2><p class="nk-mu">Jeder Knopf kopiert deine Nachricht gleich mit. Schreib bitte immer an die ganze Gruppe, nicht an einzelne Personen.</p>'+
  '<div class="na-two">'+(W&&W.on?'<section class="nk-p"><h3 style="margin-top:0">Discord</h3><ol><li>Öffne den Kanal'+(W.homeName?' #'+esc(W.homeName):'')+'.</li><li>Füge die Nachricht ein (Strg+V) und drück Enter.</li></ol><p class="nk-mu">Noch nicht Mitglied? '+W.join("Server beitreten","na-join")+'</p><div class="nk-row" data-copy>'+W.meet("nk-b")+'</div></section>':'')+
- '<section class="nk-p"><h3 style="margin-top:0">Second Life</h3><ol><li>Starte Second Life. Du landest auf Virtlantis.</li><li>Öffne im Viewer die Liste deiner Gruppen und dann den Chat der Virtlantis-Gruppe.</li><li>Füge die Nachricht ein (Strg+V) und drück Enter.</li></ol><p class="nk-mu">Du brauchst ein Konto, den Viewer und die Mitgliedschaft in der Gruppe. Ein anderes Ziel findest du auf der Seite <a href="#virtual-world">Virtlantis</a>.</p><div class="nk-row" data-copy><a class="nk-b" href="'+(W&&W.sl||"secondlife://Virtlantis/128/128/23")+'">Second Life starten</a></div></section></div></div>';
+ (W&&W.aim?'<section class="nk-p"><h3 style="margin-top:0">MS Teams</h3><ol><li>Öffne das Teilen-Fenster von Teams und melde dich an, wenn nötig.</li><li>Wähle den Gruppenchat oder den Kanal deines Kurses und teile die Nachricht.</li></ol><p class="nk-mu">Am besten am Computer mit Chrome oder Edge. Mit einem Gastkonto geht das Fenster nicht: Füge die Nachricht dann in Teams selbst ein (Strg+V).</p><div class="nk-row" data-copy><a class="nk-b" data-ch="teams" href="https://teams.microsoft.com/" target="_blank" rel="noopener noreferrer">In MS Teams teilen ↗</a></div></section>':'')+
+ '<section class="nk-p"><h3 style="margin-top:0">Second Life</h3><ol><li>Starte Second Life. Du landest auf Virtlantis.</li><li>Öffne im Viewer die Liste deiner Gruppen und dann den Chat der Virtlantis-Gruppe.</li><li>Füge die Nachricht ein (Strg+V) und drück Enter.</li></ol><p class="nk-mu">Du brauchst ein Konto, den Viewer und die Mitgliedschaft in der Gruppe. Ein anderes Ziel findest du auf der Seite <a href="#virtual-world">Virtlantis</a>.</p><div class="nk-row" data-copy><a class="nk-b" href="'+(W&&W.sl||"secondlife://Virtlantis/128/128/23")+'">Second Life starten</a></div></section>'+
+ (W&&W.aim?'<section class="nk-p"><h3 style="margin-top:0">WhatsApp</h3><ol><li>Öffne WhatsApp. Am Computer verbindest du WhatsApp Web beim ersten Mal mit deinem Handy.</li><li>Wähle deine Gruppe und sende die Nachricht.</li></ol><p class="nk-mu">In einer WhatsApp-Gruppe sehen alle deine Telefonnummer. Die Teilnahme ist freiwillig.</p><div class="nk-row" data-copy><a class="nk-b" data-ch="whats" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp öffnen ↗</a></div></section>':'')+'</div></div>';
 [].forEach.call(app.querySelectorAll(".na-join"),function(a){ a.removeAttribute("class"); });
 
 /* ---- Trainer: direkt senden ---- */
@@ -74,7 +77,7 @@ function send(){
   },function(){ return ["Keine Antwort vom Server. Du kannst noch einmal auf Senden klicken, die Nachricht geht nicht doppelt hinaus.",true]; })
   .then(function(m){ busy=false; if(el("naSend")) el("naSend").disabled=false; say(m[0],m[1]); });
 }
-function count(){ var n=size(el("naText").value), c=el("naCount"); c.textContent=n+" von "+MAX+" Zeichen"+(n>MAX?". Das ist zu lang für Second Life, bitte kürzen.":""); c.classList.toggle("na-bad",n>MAX); }
+function count(){ var n=size(el("naText").value), c=el("naCount"); c.textContent=n+" von "+MAX+" Zeichen"+(n>MAX?". Das ist zu lang für Second Life, bitte kürzen.":""); c.classList.toggle("na-bad",n>MAX); if(W&&W.aim) W.aim(app,text()); }
 function copy(b){ var t=text(); if(!t) return; function done(y){ if(!b) return; b.textContent=y?"Kopiert ✓":"Bitte selbst markieren und kopieren"; clearTimeout(b._t); b._t=setTimeout(function(){ b.textContent="Nachricht kopieren"; },2200); }
   function old(){ var a=el("naText"),r=false; a.focus(); a.select(); try{ r=document.execCommand("copy"); }catch(e){} done(r); }
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ done(true); },old); else old(); }
