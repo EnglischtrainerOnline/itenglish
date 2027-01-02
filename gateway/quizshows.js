@@ -190,9 +190,27 @@ function full(on){
     if(on){var rq=root.requestFullscreen||root.webkitRequestFullscreen;if(rq){var p=rq.call(root);if(p&&p.catch)p.catch(function(){});}}
     else if(document.fullscreenElement||document.webkitFullscreenElement){var ex=document.exitFullscreen||document.webkitExitFullscreen;if(ex)ex.call(document);}
   }catch(e){}
+  fuelleAn();setTimeout(fuelle,120);if(!on)fuelle();
   var b=$("qsFull");if(b){b.textContent=on?"Vollbild beenden":"Vollbild";b.setAttribute("aria-pressed",on);}
 }
 function isFull(){return !!(root&&root.classList.contains("qs-full"));}
+/* Vollbild füllen (Kips Wunsch, 2.1.2027): die Show (#qsStage) wird so weit vergrößert, wie Breite und Höhe es zulassen; etwas Platz bleibt für die Rückmeldung.
+   Wird eine Ansicht höher als der Bildschirm, geht die Vergrößerung zurück (nie unter 1), innerhalb einer Show aber nicht wieder hoch, damit nichts springt. Shows mit eigener Spielfläche (.cl-wrap) füllen den Schirm selbst. */
+var FZ=0,FK="",FO=null;
+function fuelle(){
+  var st=$("qsStage");if(!st)return;
+  if(!isFull()||st.querySelector(".cl-wrap")){if(st.style.zoom){st.style.zoom="";st.style.removeProperty("--qz");}st.style.marginTop="";st._fz="";FZ=0;return;}
+  if(window.innerWidth<900||window.innerHeight<650)return;
+  var k=window.innerWidth+"x"+window.innerHeight,neu=st._fz!==k,z;
+  function setz(v){FZ=v;st.style.zoom=v;st.style.setProperty("--qz",v);}
+  function rest(){return root.scrollHeight-root.clientHeight;}
+  function unten(){var r=st.getBoundingClientRect();return r.bottom+root.scrollTop;}
+  if(!st.firstChild||st.querySelector(".hint:only-child"))return;
+  if(neu){st._fz=k;z=Math.min(2.4,Math.max(1,window.innerWidth/(window.innerHeight>window.innerWidth?720:1000)));setz(z);while(z>1&&(rest()>0||unten()>window.innerHeight*.86)){z=Math.max(1,z-.05);setz(z);}
+    st.style.marginTop="";st.style.marginTop=Math.max(0,Math.round((window.innerHeight*.93-unten())*.4/z))+"px";}
+  else{z=FZ||1;if(rest()>0)st.style.marginTop="";while(z>1&&rest()>0){z=Math.max(1,z-.05);setz(z);}}
+}
+function fuelleAn(){if(FO||!root||!window.MutationObserver)return;FO=new MutationObserver(fuelle);FO.observe(root,{childList:true,subtree:true});window.addEventListener("resize",function(){setTimeout(fuelle,60);});}
 function srcNow(){var s=set(),src=s.src&&typeof s.src==="object"?s.src:{};return {lf:typeof src.lf==="string"?src.lf:"*",t:typeof src.t==="string"?src.t:""};}
 function topicOpts(src){
   var l=lfOf(src.lf);if(!l)return '<option value="">Alle Themen</option>';

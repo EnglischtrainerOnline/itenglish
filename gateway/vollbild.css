@@ -1,0 +1,94 @@
+/* Vollbild füllt den ganzen Bildschirm (Kips Wunsch, 2.1.2027). Gilt zusätzlich zu den Vollbild-Regeln der einzelnen Werkzeuge; ":not(#z)" erhöht nur das Gewicht der Auswahl und sorgt dafür, dass diese Regeln gewinnen.
+   Zwei Fälle: HOCH = großer hochkant stehender Bildschirm (ab 900 x 1300), QUER = großer breiter Bildschirm (ab 1600 x 900). Kleinere Fenster, Laptops und Handys bleiben unverändert.
+   zoom vergrößert alles gleichmäßig. vh und vw in einem vergrößerten Teil wachsen mit, deshalb sind die Werte dort kleiner gewählt.
+   Neues Werkzeug mit Vollbild: hier eine Zeile je Fall ergänzen. Prüfen: python3 tools/vollbild_pruefen.py */
+
+/* ========== HOCH ========== */
+@media screen and (orientation:portrait) and (min-width:900px) and (min-height:1300px){
+/* Quizze mit Szene (vq sq pq lq hq rq) und Zeitformen-Trainer (tn) */
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) :is([class*="q-full"],.tn-full)>.gsc{max-width:none;height:19vh}
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) :is([class*="q-full"],.tn-full)>:is([class*="q-stage"],.tn-stage,[class*="q-fsbar"],.tn-fsbar){max-width:none;zoom:1.25}
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) [class*="q-full"] [class*="q-opts"]{grid-template-columns:minmax(0,1fr);gap:14px}
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) [class*="q-full"] [class*="q-opt"]:is(button){min-height:5.4vh;font-size:29px;padding-inline:22px}
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) [class*="q-full"] [class*="q-qt"]{font-size:36px;margin-block:18px}
+html:not(#z) body #xTense .tn-full .tn-line{min-height:7vh;align-content:center}
+html:not(#z) body #xTense .tn-full :is(.tn-sent,.tn-inp){font-size:28px}html:not(#z) body #xTense .tn-full .tn-inp{min-height:76px}
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) :is([class*="q-full"],.tn-full).gsc-low>.gsc{height:9vh}
+/* Lückentext */
+html:not(#z) body #gx.gx-full>:not(.gx-fsexit,.gw-x,canvas){max-width:none}
+html:not(#z) body #gx.gx-full>.gsc{height:20vh}html:not(#z) body #gx.gx-full>#gxRun{zoom:1.3}
+html:not(#z) body #gx.gx-full #gxRun .gx-opts{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px}
+html:not(#z) body #gx.gx-full #gxRun .gx-o{min-height:6vh;font-size:29px;padding-inline:22px}
+html:not(#z) body #gx.gx-full #gxRun .gx-q{font-size:34px;margin-block:22px}
+/* Tests */
+html:not(#z) body #tbApp.tb-full>:not(.tb-fsexit,.gw-x,.tb-fx,.gsc){max-width:none;zoom:1.25}
+html:not(#z) body #tbApp.tb-full>.gsc{max-width:none;height:18vh}
+html:not(#z) body #tbApp.tb-full .vt-opts{grid-template-columns:minmax(0,1fr);gap:14px}
+html:not(#z) body #tbApp.tb-full .vt-opt{min-height:5.4vh;font-size:27px}
+html:not(#z) body #tbApp.tb-full>.tb-keys{margin-bottom:auto}
+/* Einstufungstest */
+html:not(#z) body #xTest.ts-full>.tg{grid-template-columns:24vw minmax(0,1fr)}
+html:not(#z) body #xTest.ts-full .tg-a{grid-template-columns:minmax(0,1fr);gap:20px}
+html:not(#z) body #xTest.ts-full .tg-o{min-height:10vh;font-size:38px}
+html:not(#z) body #xTest.ts-full .tg-q{font-size:54px;margin-block:2vh 3vh}
+html:not(#z) body #xTest.ts-full .tg-card .ts-fb{font-size:28px}html:not(#z) body #xTest.ts-full .tg-b .btn{min-height:70px;font-size:24px;padding-inline:28px}
+/* Prüfungstrainer */
+html:not(#z) body #xExam .px-arena.px-full :is(.xr-form,.px-stage,.px-ibox,.px-fsbar){max-width:none;zoom:1.28}
+html:not(#z) body #xExam .px-arena.px-full .px-opts{grid-template-columns:minmax(0,1fr);gap:16px}
+html:not(#z) body #xExam .px-arena.px-full .px-opt{min-height:7.5vh;font-size:27px}
+html:not(#z) body #xExam .px-arena.px-full .px-qt{font-size:33px;margin-block:20px}
+/* Tipptrainer */
+html:not(#z) body #xTipp .tt-arena.tt-full .tt-stage{zoom:1.18}
+html:not(#z) body #xTipp .tt-arena.tt-full .tt-wordbox{min-height:20vh}html:not(#z) body #xTipp .tt-arena.tt-full .tt-word:not(.tt-sent){font-size:74px}
+html:not(#z) body #xTipp .tt-arena.tt-full .tt-kb{max-width:none}html:not(#z) body #xTipp .tt-arena.tt-full .tt-k{height:3.9vh;font-size:26px}
+html:not(#z) body #xTipp .tt-arena.tt-full .tt-ibox{zoom:1.15}
+/* Satzbau */
+html:not(#z) body #xSatzbau.full .snc-in{display:flex;flex-direction:column;min-height:92vh;width:100%}
+html:not(#z) body #xSatzbau.full .snc-stage{flex:1 1 auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(300px,1fr)}
+html:not(#z) body #xSatzbau.full .snc-stage>div:first-child{zoom:1.3}
+html:not(#z) body #xSatzbau.full .snc-board{min-height:15vh}html:not(#z) body #xSatzbau.full .snc-tray{min-height:13vh}html:not(#z) body #xSatzbau.full .snc-job{min-height:110px}
+html:not(#z) body #xSatzbau.full .snc-desk>.snc-dev{max-height:none;height:24vh}html:not(#z) body #xSatzbau.full .snc-cable{display:none}
+/* IT-Jeopardy */
+html:not(#z) body #xGame:fullscreen{display:flex;flex-direction:column}html:not(#z) body #xGame:fullscreen>*{flex:none}
+html:not(#z) body #xGame:fullscreen>.gsc{height:16vh;flex:none}html:not(#z) body #xGame:fullscreen>.gz-board{flex:1 1 auto;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)}
+html:not(#z) body #xGame:fullscreen .gz-tile{min-height:9vh;font-size:clamp(34px,4.4vw,70px)}html:not(#z) body #xGame:fullscreen .gz-cat{min-height:8vh;font-size:20px}
+html:not(#z) body #xGame:fullscreen .gz-team{min-height:9vh}
+/* Quizshows: Vergrößerung --qz setzt quizshows.js (fuelle) */
+html:not(#z) body #qsApp.qs-full #qsStage .k-ans{grid-template-columns:minmax(0,1fr)}html:not(#z) body #qsApp.qs-full #qsStage .k-a{min-height:calc(8vh/var(--qz,1));font-size:19px}
+html:not(#z) body #qsApp.qs-full #qsStage .k-card{padding-block:calc(3vh/var(--qz,1))}html:not(#z) body #qsApp.qs-full #qsStage .k-q{font-size:30px;margin-bottom:calc(2.5vh/var(--qz,1))}
+html:not(#z) body #qsApp.qs-full #qsStage .kv{grid-template-columns:1fr 1fr}html:not(#z) body #qsApp.qs-full #qsStage .kv p{overflow-wrap:anywhere}
+/* Sofa-Modus */
+html:not(#z) body .gsf.gsf-fs .gsf-in{max-width:none;width:100%;zoom:1.5}html:not(#z) body .gsf.gsf-fs .gsf-opts{grid-template-columns:minmax(0,1fr);gap:14px}
+html:not(#z) body .gsf.gsf-fs .gsf-opt{min-height:5.2vh;font-size:25px}html:not(#z) body .gsf.gsf-fs .gsf-qt{font-size:36px}
+/* Dialoge, Lesetrainer, Vorleser, Arbeitsblatt */
+html:not(#z) body #dlApp.full>*{max-width:none}html:not(#z) body #dlApp.full .dl-play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+html:not(#z) body #dlApp.full .dl-log{height:56vh;max-height:none}html:not(#z) body #dlApp.full :is(.dl-l>div,.dl-ch button){font-size:31px}html:not(#z) body #dlApp.full .dl-ch button{min-height:7vh}
+html:not(#z) body #lrApp.full .lr-gr{grid-template-columns:minmax(0,1fr)}html:not(#z) body #lrApp.full .lr-tx{height:54vh;zoom:1.6}html:not(#z) body #lrApp.full .lr-tx p{max-width:none}
+html:not(#z) body #lrApp.full .lr-sd{height:auto;zoom:1.25}
+html:not(#z) body #vlApp.full .vl-tx{zoom:1.35}html:not(#z) body #vlApp.full .vl-tx p{max-width:none}
+html:not(#z) body #wsApp.ws-full>:not(.ws-fsexit,canvas){max-width:none;zoom:1.25}
+}
+
+/* ========== QUER ========== */
+@media screen and (orientation:landscape) and (min-width:1600px) and (min-height:900px){
+html:not(#z) body #gx.gx-full>#gxRun{zoom:1}html:not(#z) body #gx.gx-full>:not(.gx-fsexit,.gw-x,canvas){max-width:1400px}html:not(#z) body #gx.gx-full #gxRun .gx-opts{grid-template-columns:1fr 1fr}
+html:not(#z) body #xExam .px-arena.px-full :is(.xr-form,.px-stage,.px-ibox,.px-fsbar){zoom:1.06;max-width:1400px}
+html:not(#z) body #xSatzbau.full .snc-in{zoom:1.28}
+html:not(#z) body #xTest.ts-full>.tg{max-width:none!important}html:not(#z) body #xTest.ts-full .tg-o{min-height:13vh;font-size:34px}html:not(#z) body #xTest.ts-full .tg-q{margin-block:2vh 3vh}
+html:not(#z) body #tbApp.tb-full>*{max-width:1200px}html:not(#z) body #tbApp.tb-full>.tb-keys{margin-bottom:auto}
+html:not(#z) body .gsf.gsf-fs .gsf-in{zoom:1.35;max-width:1300px;width:100%}html:not(#z) body .gsf.gsf-fs.gsf-tight .gsf-in{zoom:1.15}
+html:not(#z) body #dlApp.full .dl-ch button{min-height:9vh}
+html:not(#z) body #lrApp.full .lr-tx{height:calc((100vh - 150px)/1.25);zoom:1.25}html:not(#z) body #lrApp.full .lr-sd{zoom:1.15;height:calc((100vh - 150px)/1.15)}
+html:not(#z) body #vlApp.full .vl-tx{zoom:1.25}
+html:not(#z) body #wsApp.ws-full>:not(.ws-fsexit,canvas){zoom:1.3}
+html:not(#z) body #xGame:fullscreen{display:flex;flex-direction:column}html:not(#z) body #xGame:fullscreen>*{flex:none}html:not(#z) body #xGame:fullscreen>.gsc{height:12vh;flex:none}html:not(#z) body #xGame:fullscreen>.gz-hero{padding-block:36px 4px;margin-block:0}html:not(#z) body #xGame:fullscreen>.gz-hero .gz-sub{display:none}
+html:not(#z) body #xGame:fullscreen>.gz-board{flex:1 1 auto;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr)}html:not(#z) body #xGame:fullscreen .gz-tile{min-height:8vh}
+}
+/* noch größer (WQHD, 4K): die Szenen-Quizze wachsen mit */
+@media screen and (orientation:landscape) and (min-width:2200px) and (min-height:1250px){
+html:not(#z) body :is(#xVQuiz,#xSQuiz,#xPQuiz,#xLQuiz,#xHQuiz,#xRQuiz,#xTense) :is([class*="q-full"],.tn-full)>:is(.gsc,[class*="q-stage"],.tn-stage,[class*="q-fsbar"],.tn-fsbar){zoom:1.35}
+html:not(#z) body #tbApp.tb-full>:not(.tb-fsexit,.gw-x,.tb-fx){zoom:1.3}
+html:not(#z) body #gx.gx-full>#gxRun{zoom:1.38}html:not(#z) body #gx.gx-full>:not(.gx-fsexit,.gw-x,canvas){max-width:1900px}
+html:not(#z) body #xExam .px-arena.px-full :is(.xr-form,.px-stage,.px-ibox,.px-fsbar){zoom:1.8}
+html:not(#z) body #xSatzbau.full .snc-in{zoom:1.7}html:not(#z) body #xTipp .tt-arena.tt-full .tt-stage{zoom:1.3}
+}

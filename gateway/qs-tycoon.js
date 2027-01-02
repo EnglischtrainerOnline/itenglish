@@ -458,7 +458,7 @@ function guestOpen(code,name){
 
 /* ---------- Gipfelsturm: Ansicht um die Spielwelt (qs-climb.js) ---------- */
 var CSS2='.cl-wrap{position:relative;height:min(76vh,780px);min-height:430px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#02060c;margin:0 0 14px;user-select:none;-webkit-user-select:none}'+
-'#qsApp.qs-full .cl-wrap{height:calc(100vh - 120px)}.cl-wrap canvas{display:block;width:100%;height:100%}'+
+'#qsApp.qs-full .cl-wrap{height:calc(100vh - 216px)}.cl-wrap canvas{display:block;width:100%;height:100%}'+
 '.cl-hud{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}'+
 '.cl-b{padding:7px 12px;border-radius:12px;background:rgba(4,12,20,.8);border:1px solid rgba(255,255,255,.16);color:#fff;min-width:86px}'+
 '.cl-b small{display:block;font-size:12px;color:rgba(255,255,255,.72)}.cl-b b{font:700 21px/1.1 var(--display)}.cl-b i{font-style:normal;font-size:12px;color:rgba(255,255,255,.72);margin-left:5px}'+
