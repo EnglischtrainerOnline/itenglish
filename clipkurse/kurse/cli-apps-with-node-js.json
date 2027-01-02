@@ -1,0 +1,1866 @@
+{
+ "title": "CLI Apps with Node.js",
+ "title_de": "Kommandozeilen-Apps mit Node.js",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF11a",
+ "level": "A2–B1",
+ "teaser": "Kleine Werkzeuge für das Terminal sparen jeden Tag Zeit. In 21 kurzen Clips baust du Schritt für Schritt eigene Kommandozeilen-Apps und veröffentlichst sie mit npm.",
+ "learn": [
+  "erklären, was Node.js und npm sind",
+  "Argumente, Optionen und Eingaben verarbeiten",
+  "Dateien lesen und schreiben",
+  "hilfreiche Meldungen und Fehlertexte auf Englisch formulieren",
+  "ein eigenes Werkzeug testen, dokumentieren und veröffentlichen"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "JavaScript-Grundlagen (Funktionen, Arrays, async und await)"
+ ],
+ "about": "Der Helpdesk einer Firma macht viele Dinge von Hand. Du baust ihm ein kleines Werkzeug namens „tick“, das Aufgaben speichert und anzeigt. Jedes Kapitel macht das Werkzeug besser, bis andere es installieren können.",
+ "chapters": [
+  {
+   "t": "First Steps in the Terminal",
+   "de": "Erste Schritte im Terminal",
+   "lessons": [
+    {
+     "id": "tools-without-buttons",
+     "t": "Tools Without Buttons",
+     "de": "Werkzeuge ohne Knöpfe",
+     "scenes": [
+      {
+       "show": "title: No Window, No Mouse | What is a CLI?",
+       "en": "At the help desk, Ben renames two hundred files by hand. Mia types one line, and it is done.",
+       "de": "Am Helpdesk benennt Ben zweihundert Dateien von Hand um. Mia tippt eine Zeile, und es ist erledigt."
+      },
+      {
+       "show": "term: command line interface = Kommandozeile, CLI",
+       "en": "Mia uses a CLI app. CLI stands for command line interface. You type a command and read the answer.",
+       "de": "Mia benutzt eine CLI-App. CLI steht für „command line interface“. Du tippst einen Befehl und liest die Antwort."
+      },
+      {
+       "show": "vs: App with windows: easy to discover; slow for many steps | *CLI app*: fast to repeat; works in scripts",
+       "en": "Apps with windows are easy to discover. CLI apps are fast, and you can put them into scripts.",
+       "de": "Apps mit Fenstern sind leicht zu entdecken. CLI-Apps sind schnell, und man kann sie in Skripte einbauen."
+      },
+      {
+       "show": "code: git status\nnpm install\nping example.com",
+       "en": "You probably know some of them already: git, npm, and ping are CLI apps.",
+       "de": "Wahrscheinlich kennst du schon einige: git, npm und ping sind CLI-Apps."
+      },
+      {
+       "show": "title: Type, enter, done",
+       "en": "Remember: a CLI app is a program that you control with text.",
+       "de": "Merk dir: Eine CLI-App ist ein Programm, das du mit Text steuerst."
+      }
+     ],
+     "terms": [
+      [
+       "command line",
+       "die Kommandozeile"
+      ],
+      [
+       "type a command",
+       "einen Befehl eintippen"
+      ],
+      [
+       "by hand",
+       "von Hand"
+      ],
+      [
+       "rename a file",
+       "eine Datei umbenennen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a CLI app?",
+       "o": [
+        "a program that you control with text",
+        "a cable for the office network",
+        "a program with many colorful windows"
+       ],
+       "a": 0,
+       "e": "You type commands and read the output."
+      },
+      {
+       "q": "What is a strong point of CLI apps?",
+       "o": [
+        "they work only with a mouse",
+        "they always have large buttons",
+        "they are easy to use in scripts"
+       ],
+       "a": 2,
+       "e": "So you can repeat many steps quickly."
+      },
+      {
+       "q": "Which of these is a CLI tool?",
+       "o": [
+        "a printed manual",
+        "git",
+        "a desktop calendar"
+       ],
+       "a": 1,
+       "e": "You use it in the terminal."
+      }
+     ]
+    },
+    {
+     "id": "javascript-leaves-the-browser",
+     "t": "JavaScript Leaves the Browser",
+     "de": "JavaScript verlässt den Browser",
+     "scenes": [
+      {
+       "show": "title: A Fish on Land | What is Node.js?",
+       "en": "For many years, JavaScript lived only in the browser. Then somebody took it out.",
+       "de": "Viele Jahre lebte JavaScript nur im Browser. Dann holte es jemand heraus."
+      },
+      {
+       "show": "term: runtime = Laufzeitumgebung",
+       "en": "Node.js is a runtime. It runs JavaScript directly on your computer or on a server.",
+       "de": "Node.js ist eine Laufzeitumgebung. Es führt JavaScript direkt auf deinem Computer oder auf einem Server aus."
+      },
+      {
+       "show": "vs: Browser: has a page and a DOM; no free access to files | *Node.js*: has no page; can read and write files",
+       "en": "In Node, there is no page and no DOM. But your program can work with files and the system.",
+       "de": "In Node gibt es keine Seite und kein DOM. Dafür kann dein Programm mit Dateien und dem System arbeiten."
+      },
+      {
+       "show": "code: node --version\nnode hello.js\n---\nv24.1.0\nHello from Node!",
+       "en": "The first command shows the version. The second one runs a file. That is all you need to start.",
+       "de": "Der erste Befehl zeigt die Version. Der zweite führt eine Datei aus. Mehr brauchst du zum Start nicht."
+      },
+      {
+       "show": "title: Same language, new place",
+       "en": "Remember: Node.js is not a new language. It is JavaScript in a new place.",
+       "de": "Merk dir: Node.js ist keine neue Sprache. Es ist JavaScript an einem neuen Ort."
+      }
+     ],
+     "terms": [
+      [
+       "run a file",
+       "eine Datei ausführen"
+      ],
+      [
+       "on a server",
+       "auf einem Server"
+      ],
+      [
+       "access to files",
+       "der Zugriff auf Dateien"
+      ],
+      [
+       "show the version",
+       "die Version anzeigen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is Node.js?",
+       "o": [
+        "a runtime for JavaScript",
+        "a browser without advertising",
+        "a new programming language"
+       ],
+       "a": 0,
+       "e": "It runs JavaScript outside the browser."
+      },
+      {
+       "q": "What can a Node program do that a page normally cannot?",
+       "o": [
+        "show a heading",
+        "freely read files on the computer",
+        "use functions and arrays"
+       ],
+       "a": 1,
+       "e": "A page in the browser is more restricted."
+      },
+      {
+       "q": "How do you run the file hello.js?",
+       "o": [
+        "hello node js",
+        "open hello.js in Word",
+        "node hello.js"
+       ],
+       "a": 2,
+       "e": "You write node and the name of the file."
+      }
+     ]
+    },
+    {
+     "id": "a-home-for-the-project",
+     "t": "A Home for the Project",
+     "de": "Ein Zuhause für das Projekt",
+     "scenes": [
+      {
+       "show": "title: The Identity Card of a Project | package.json",
+       "en": "We start our tool. It will save small tasks for the help desk, and its name is tick.",
+       "de": "Wir beginnen mit unserem Werkzeug. Es speichert kleine Aufgaben für den Helpdesk und heißt „tick“."
+      },
+      {
+       "show": "code: mkdir tick\ncd tick\nnpm init -y",
+       "en": "Make a folder, go into it, and type npm init. The letter y means: yes to all questions.",
+       "de": "Leg einen Ordner an, geh hinein und tippe „npm init“. Der Buchstabe y bedeutet: ja zu allen Fragen."
+      },
+      {
+       "show": "src: {\n  \"name\": \"tick\",\n  \"version\": \"1.0.0\",\n  \"type\": \"module\"\n}",
+       "en": "Now there is a file with the name package.json. It is the identity card of your project. We set the type to module.",
+       "de": "Jetzt gibt es eine Datei namens „package.json“. Sie ist der Ausweis deines Projekts. Den Typ setzen wir auf „module“."
+      },
+      {
+       "show": "list: *Name and version* | Scripts: short commands | Dependencies: packages from others",
+       "en": "It holds the name, the version, your short commands, and the packages that your project needs.",
+       "de": "Sie enthält den Namen, die Version, deine Kurzbefehle und die Pakete, die dein Projekt braucht."
+      },
+      {
+       "show": "title: One folder, one package.json",
+       "en": "Remember: package.json tells people and tools what your project is.",
+       "de": "Merk dir: „package.json“ sagt Menschen und Werkzeugen, was dein Projekt ist."
+      }
+     ],
+     "terms": [
+      [
+       "make a folder",
+       "einen Ordner anlegen"
+      ],
+      [
+       "identity card",
+       "der Ausweis"
+      ],
+      [
+       "start a project",
+       "ein Projekt beginnen"
+      ],
+      [
+       "short command",
+       "der Kurzbefehl"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is package.json?",
+       "o": [
+        "a parcel from an online shop",
+        "a file that describes the project",
+        "a list of all users"
+       ],
+       "a": 1,
+       "e": "It has the name, the version, and more."
+      },
+      {
+       "q": "What does \"npm init -y\" do?",
+       "o": [
+        "it starts the browser",
+        "it creates a package.json file",
+        "it deletes the whole folder"
+       ],
+       "a": 1,
+       "e": "The y answers all questions with yes."
+      },
+      {
+       "q": "Where do you find the packages that a project needs?",
+       "o": [
+        "under dependencies",
+        "in the name of the folder",
+        "under the version number"
+       ],
+       "a": 0,
+       "e": "Other people can then install the same packages."
+      }
+     ]
+    },
+    {
+     "id": "say-something",
+     "t": "Say Something",
+     "de": "Sag etwas",
+     "scenes": [
+      {
+       "show": "title: The Two Mouths of a Program | Output and errors",
+       "en": "A tool must talk to its user. In the terminal, a program has two ways to talk.",
+       "de": "Ein Werkzeug muss mit seinem Benutzer sprechen. Im Terminal hat ein Programm zwei Wege zu sprechen."
+      },
+      {
+       "show": "src: console.log(\"3 tasks saved.\");\nconsole.error(\"Cannot open the file.\");",
+       "en": "Console log is for normal results. Console error is for problems. On the screen, they look the same.",
+       "de": "„console.log“ ist für normale Ergebnisse, „console.error“ für Probleme. Auf dem Bildschirm sehen sie gleich aus."
+      },
+      {
+       "show": "code: node tick.js > result.txt\n---\nCannot open the file.",
+       "en": "But look: this command writes the output into a file. The error still appears on the screen.",
+       "de": "Aber sieh mal: Dieser Befehl schreibt die Ausgabe in eine Datei. Der Fehler erscheint trotzdem auf dem Bildschirm."
+      },
+      {
+       "show": "vs: *stdout*: results; can go into a file | *stderr*: problems and hints; stays on the screen",
+       "en": "The two ways are called standard output and standard error. Keep them apart, and your results stay clean.",
+       "de": "Die beiden Wege heißen Standardausgabe und Standardfehlerausgabe. Halte sie getrennt, dann bleiben deine Ergebnisse sauber."
+      },
+      {
+       "show": "title: Results here, problems there",
+       "en": "Remember: results go to log, and problems go to error.",
+       "de": "Merk dir: Ergebnisse gehen an „log“, Probleme an „error“."
+      }
+     ],
+     "terms": [
+      [
+       "standard output",
+       "die Standardausgabe"
+      ],
+      [
+       "standard error",
+       "die Standardfehlerausgabe"
+      ],
+      [
+       "keep them apart",
+       "sie getrennt halten"
+      ],
+      [
+       "write into a file",
+       "in eine Datei schreiben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is console.error for?",
+       "o": [
+        "messages about problems",
+        "the normal results",
+        "secret passwords"
+       ],
+       "a": 0,
+       "e": "It writes to standard error."
+      },
+      {
+       "q": "Why should results and problems be separate?",
+       "o": [
+        "so that the results stay clean",
+        "so that the program looks longer",
+        "so that nobody sees the results"
+       ],
+       "a": 0,
+       "e": "You can then save only the results in a file."
+      },
+      {
+       "q": "What does the sign > do in the terminal?",
+       "o": [
+        "it sends the output into a file",
+        "it starts the program twice",
+        "it compares two numbers"
+       ],
+       "a": 0,
+       "e": "The output goes to the file, not to the screen."
+      }
+     ]
+    },
+    {
+     "id": "listening-to-the-user",
+     "t": "Listening to the User",
+     "de": "Dem Benutzer zuhören",
+     "scenes": [
+      {
+       "show": "title: Words After the Command | Arguments",
+       "en": "Ben wants to type: tick add, and then the text of the task. How does our program get these words?",
+       "de": "Ben möchte tippen: „tick add“ und dann den Text der Aufgabe. Wie bekommt unser Programm diese Wörter?"
+      },
+      {
+       "show": "src: console.log(process.argv);\n---\n[ '/usr/bin/node', '/home/ben/tick.js',\n  'add', 'Call Mr. Brown' ]",
+       "en": "Node puts them into an array with the name process argv. The first two items are always Node and your file.",
+       "de": "Node legt sie in ein Array namens „process.argv“. Die ersten beiden Elemente sind immer Node und deine Datei."
+      },
+      {
+       "show": "src: const [command, text] =\n  process.argv.slice(2);",
+       "en": "So we cut off the first two and take the rest. Now we have a command and a text.",
+       "de": "Deshalb schneiden wir die ersten beiden ab und nehmen den Rest. Jetzt haben wir einen Befehl und einen Text."
+      },
+      {
+       "show": "code: node tick.js add \"Call Mr. Brown\"",
+       "en": "Do not forget the quotes. Without them, every word is a separate argument.",
+       "de": "Vergiss die Anführungszeichen nicht. Ohne sie ist jedes Wort ein eigenes Argument."
+      },
+      {
+       "show": "title: Cut off two, use the rest",
+       "en": "Remember: arguments are the words that a user types after the command.",
+       "de": "Merk dir: Argumente sind die Wörter, die ein Benutzer nach dem Befehl tippt."
+      }
+     ],
+     "terms": [
+      [
+       "pass an argument",
+       "ein Argument übergeben"
+      ],
+      [
+       "cut off the first two",
+       "die ersten beiden abschneiden"
+      ],
+      [
+       "put it in quotes",
+       "es in Anführungszeichen setzen"
+      ],
+      [
+       "separate words",
+       "einzelne Wörter"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where does Node put the words from the command line?",
+       "o": [
+        "in process.argv",
+        "in the DOM",
+        "in package.json"
+       ],
+       "a": 0,
+       "e": "It is an array of strings."
+      },
+      {
+       "q": "Why do we use slice(2)?",
+       "o": [
+        "the first two items are Node and the file",
+        "it makes the text two times longer",
+        "the user always types two words"
+       ],
+       "a": 0,
+       "e": "We only need what comes after them."
+      },
+      {
+       "q": "Why does the text need quotes?",
+       "o": [
+        "so that it stays one argument",
+        "so that it is printed in bold",
+        "so that nobody can read it"
+       ],
+       "a": 0,
+       "e": "Spaces separate the arguments."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Ein Gruß im Terminal",
+    "steps": [
+     "Lege ein Projekt mit npm init an.",
+     "Schreib ein Programm, das einen Namen als Argument nimmt und die Person auf Englisch begrüßt.",
+     "Fehlt der Name, soll das Programm über console.error einen hilfreichen Satz ausgeben.",
+     "Erkläre laut auf Englisch, was process.argv enthält."
+    ],
+    "phrases": [
+     [
+      "My program takes one argument.",
+      "Mein Programm nimmt ein Argument."
+     ],
+     [
+      "Please enter a name.",
+      "Bitte gib einen Namen ein."
+     ],
+     [
+      "The result goes to standard output.",
+      "Das Ergebnis geht an die Standardausgabe."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Working with Files and People",
+   "de": "Mit Dateien und Menschen arbeiten",
+   "lessons": [
+    {
+     "id": "options-with-two-hyphens",
+     "t": "Options with Two Hyphens",
+     "de": "Optionen mit zwei Bindestrichen",
+     "scenes": [
+      {
+       "show": "title: Tick List, but Only the Urgent Ones | Flags",
+       "en": "Ben wants to see only urgent tasks. He could learn a new command. But there is a better way.",
+       "de": "Ben möchte nur dringende Aufgaben sehen. Er könnte einen neuen Befehl lernen. Aber es gibt einen besseren Weg."
+      },
+      {
+       "show": "code: tick list --urgent\ntick list -u",
+       "en": "Such an extra wish is called an option or a flag. The long form has two hyphens. The short form has one.",
+       "de": "So ein Extrawunsch heißt Option oder Flag. Die lange Form hat zwei Bindestriche, die kurze einen."
+      },
+      {
+       "show": "src: import { parseArgs } from \"node:util\";\nconst { values, positionals } = parseArgs({\n  allowPositionals: true,\n  options: {\n    urgent: { type: \"boolean\", short: \"u\" }\n  }\n});",
+       "en": "You do not have to search for hyphens yourself. Node has a function for this. Its name is parse args.",
+       "de": "Du musst nicht selbst nach Bindestrichen suchen. Node hat dafür eine Funktion. Sie heißt „parseArgs“."
+      },
+      {
+       "show": "vs: *values*: the options; values.urgent is true | *positionals*: the other words; for example list",
+       "en": "You get two things back: the options as an object, and all other words as an array.",
+       "de": "Du bekommst zwei Dinge zurück: die Optionen als Objekt und alle anderen Wörter als Array."
+      },
+      {
+       "show": "title: Commands do, options change how",
+       "en": "Remember: a command says what to do, and an option says how.",
+       "de": "Merk dir: Ein Befehl sagt, was zu tun ist, und eine Option sagt, wie."
+      }
+     ],
+     "terms": [
+      [
+       "add an option",
+       "eine Option hinzufügen"
+      ],
+      [
+       "short form",
+       "die Kurzform"
+      ],
+      [
+       "urgent task",
+       "die dringende Aufgabe"
+      ],
+      [
+       "search for hyphens",
+       "nach Bindestrichen suchen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does an option change?",
+       "o": [
+        "the name of the file tick.js",
+        "who owns the computer",
+        "how the command works"
+       ],
+       "a": 2,
+       "e": "For example: show only urgent tasks."
+      },
+      {
+       "q": "How does the long form of an option start?",
+       "o": [
+        "with a dollar sign",
+        "with a question mark",
+        "with two hyphens"
+       ],
+       "a": 2,
+       "e": "The short form has only one."
+      },
+      {
+       "q": "What does parseArgs do for you?",
+       "o": [
+        "it sorts options and other words",
+        "it writes the program for you",
+        "it checks your English spelling"
+       ],
+       "a": 0,
+       "e": "You get an object and an array."
+      }
+     ]
+    },
+    {
+     "id": "asking-questions",
+     "t": "Asking Questions",
+     "de": "Fragen stellen",
+     "scenes": [
+      {
+       "show": "title: Are You Sure? | Interactive input",
+       "en": "Ben wants to delete all tasks. Should the program just do it? It is better to ask first.",
+       "de": "Ben möchte alle Aufgaben löschen. Soll das Programm das einfach tun? Besser ist es, vorher zu fragen."
+      },
+      {
+       "show": "src: import readline from \"node:readline/promises\";\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});",
+       "en": "Node can read what a user types. For this, you connect the input and the output.",
+       "de": "Node kann lesen, was ein Benutzer tippt. Dafür verbindest du die Eingabe und die Ausgabe."
+      },
+      {
+       "show": "src: const answer =\n  await rl.question(\"Delete all? (y/n) \");\nrl.close();",
+       "en": "Then you ask the question and wait for the answer. At the end, close the interface. Otherwise, the program does not stop.",
+       "de": "Dann stellst du die Frage und wartest auf die Antwort. Schließ am Ende die Schnittstelle, sonst endet das Programm nicht."
+      },
+      {
+       "show": "talk: Mia: My night script hangs! | Ben: Maybe it waits for an answer, and nobody is there.",
+       "en": "Be careful: scripts cannot answer questions. So also offer an option, for example, yes.",
+       "de": "Vorsicht: Skripte können keine Fragen beantworten. Biete deshalb auch eine Option an, zum Beispiel „--yes“."
+      },
+      {
+       "show": "title: Ask when it is dangerous",
+       "en": "Remember: ask before you delete something, but give scripts a way around the question.",
+       "de": "Merk dir: Frag, bevor du etwas löschst, aber gib Skripten einen Weg um die Frage herum."
+      }
+     ],
+     "terms": [
+      [
+       "ask for confirmation",
+       "um Bestätigung bitten"
+      ],
+      [
+       "delete all tasks",
+       "alle Aufgaben löschen"
+      ],
+      [
+       "wait for an answer",
+       "auf eine Antwort warten"
+      ],
+      [
+       "run at night",
+       "nachts laufen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "When should a tool ask the user?",
+       "o": [
+        "before it deletes something",
+        "after every single letter",
+        "only when the user is angry"
+       ],
+       "a": 0,
+       "e": "Dangerous steps need a confirmation."
+      },
+      {
+       "q": "What happens if you do not close the interface?",
+       "o": [
+        "the answer is always yes",
+        "the computer restarts",
+        "the program does not stop"
+       ],
+       "a": 2,
+       "e": "It keeps waiting for input."
+      },
+      {
+       "q": "Why does a tool need an option like --yes?",
+       "o": [
+        "it makes the question louder",
+        "scripts cannot answer questions",
+        "users like long commands more"
+       ],
+       "a": 1,
+       "e": "The tool then works without a person."
+      }
+     ]
+    },
+    {
+     "id": "reading-a-file",
+     "t": "Reading a File",
+     "de": "Eine Datei lesen",
+     "scenes": [
+      {
+       "show": "title: Where Are My Tasks? | fs and readFile",
+       "en": "Our tool forgets everything when it ends. We need a memory: a file with the tasks.",
+       "de": "Unser Werkzeug vergisst alles, wenn es endet. Wir brauchen ein Gedächtnis: eine Datei mit den Aufgaben."
+      },
+      {
+       "show": "src: import { readFile } from \"node:fs/promises\";\n\nconst text =\n  await readFile(\"tasks.json\", \"utf8\");",
+       "en": "The module fs works with the file system. Read file gives you the content. The second value says: this is text.",
+       "de": "Das Modul „fs“ arbeitet mit dem Dateisystem. „readFile“ gibt dir den Inhalt. Der zweite Wert sagt: Das ist Text."
+      },
+      {
+       "show": "src: const tasks = JSON.parse(text);\nconsole.log(tasks.length);\n---\n3",
+       "en": "The file is only text. JSON parse turns it into real objects that you can use.",
+       "de": "Die Datei ist nur Text. „JSON.parse“ macht daraus echte Objekte, die du benutzen kannst."
+      },
+      {
+       "show": "src: try {\n  // read the file\n} catch (e) {\n  if (e.code !== \"ENOENT\") throw e;\n  // no file yet: start with an empty list\n}",
+       "en": "On the first day, there is no file. The error code ENOENT says so. This is normal. Just start with an empty list.",
+       "de": "Am ersten Tag gibt es keine Datei. Der Fehlercode ENOENT sagt das. Das ist normal. Beginne einfach mit einer leeren Liste."
+      },
+      {
+       "show": "title: Text in, objects out",
+       "en": "Remember: read the text, parse it, and expect that the file may be missing.",
+       "de": "Merk dir: Lies den Text, wandle ihn um und rechne damit, dass die Datei fehlen kann."
+      }
+     ],
+     "terms": [
+      [
+       "file system",
+       "das Dateisystem"
+      ],
+      [
+       "content of a file",
+       "der Inhalt einer Datei"
+      ],
+      [
+       "empty list",
+       "die leere Liste"
+      ],
+      [
+       "be missing",
+       "fehlen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does JSON.parse do?",
+       "o": [
+        "it prints the file on paper",
+        "it turns text into objects",
+        "it searches for a lost file"
+       ],
+       "a": 1,
+       "e": "After that, you can work with the data."
+      },
+      {
+       "q": "What does ENOENT mean?",
+       "o": [
+        "the file is too large",
+        "the file has been printed",
+        "the file does not exist"
+       ],
+       "a": 2,
+       "e": "It is normal when the tool starts for the first time."
+      },
+      {
+       "q": "Why do we write \"utf8\"?",
+       "o": [
+        "to lock the file",
+        "to get text, not raw bytes",
+        "to make the file eight times smaller"
+       ],
+       "a": 1,
+       "e": "It tells Node how to read the characters."
+      }
+     ]
+    },
+    {
+     "id": "writing-a-file",
+     "t": "Writing a File",
+     "de": "Eine Datei schreiben",
+     "scenes": [
+      {
+       "show": "title: Saved Is Saved | writeFile",
+       "en": "Ben adds a task. Now the new list must go back into the file, or it is gone tomorrow.",
+       "de": "Ben fügt eine Aufgabe hinzu. Jetzt muss die neue Liste zurück in die Datei, sonst ist sie morgen weg."
+      },
+      {
+       "show": "src: tasks.push({ text, done: false });",
+       "en": "First, we add the new task to our list. At the start, it is not done.",
+       "de": "Zuerst fügen wir die neue Aufgabe unserer Liste hinzu. Am Anfang ist sie nicht erledigt."
+      },
+      {
+       "show": "src: const json =\n  JSON.stringify(tasks, null, 2);\nawait writeFile(\"tasks.json\", json);",
+       "en": "JSON stringify turns the objects into text. The number two makes it nice to read. Then we write the file.",
+       "de": "„JSON.stringify“ macht aus den Objekten Text. Die Zahl zwei macht ihn gut lesbar. Dann schreiben wir die Datei."
+      },
+      {
+       "show": "vs: *writeFile*: replaces the whole file; for lists | appendFile: adds at the end; for log files",
+       "en": "Careful: write file replaces everything. If you only want to add a line, use append file.",
+       "de": "Vorsicht: „writeFile“ ersetzt alles. Wenn du nur eine Zeile anfügen willst, nimm „appendFile“."
+      },
+      {
+       "show": "flow: Read > *Change* > Write",
+       "en": "Most small tools work like this: read the data, change them, and write them back.",
+       "de": "Die meisten kleinen Werkzeuge arbeiten so: die Daten lesen, ändern und zurückschreiben."
+      },
+      {
+       "show": "title: Read, change, write",
+       "en": "Remember these three steps. They are the heart of many tools.",
+       "de": "Merk dir diese drei Schritte. Sie sind das Herz vieler Werkzeuge."
+      }
+     ],
+     "terms": [
+      [
+       "replace the whole file",
+       "die ganze Datei ersetzen"
+      ],
+      [
+       "add a line",
+       "eine Zeile anfügen"
+      ],
+      [
+       "be done",
+       "erledigt sein"
+      ],
+      [
+       "write it back",
+       "es zurückschreiben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does writeFile do with an old file?",
+       "o": [
+        "it replaces the content",
+        "it makes a copy for the boss",
+        "it adds a line at the end"
+       ],
+       "a": 0,
+       "e": "The old content is gone."
+      },
+      {
+       "q": "What does JSON.stringify make?",
+       "o": [
+        "text from objects",
+        "objects from text",
+        "a picture from text"
+       ],
+       "a": 0,
+       "e": "Files can store this text."
+      },
+      {
+       "q": "Which function fits a log file?",
+       "o": [
+        "readFile",
+        "appendFile",
+        "writeFile, each time with one line"
+       ],
+       "a": 1,
+       "e": "New lines are added at the end."
+      }
+     ]
+    },
+    {
+     "id": "the-right-path",
+     "t": "The Right Path",
+     "de": "Der richtige Pfad",
+     "scenes": [
+      {
+       "show": "title: It Works Here, but Not There | Paths",
+       "en": "Ben starts tick in another folder. All his tasks are gone! Did the tool delete them?",
+       "de": "Ben startet „tick“ in einem anderen Ordner. Alle Aufgaben sind weg! Hat das Werkzeug sie gelöscht?"
+      },
+      {
+       "show": "vs: \"tasks.json\": looks in the current folder | *Full path*: always the same place",
+       "en": "No. The short name means: in the folder where I am now. In another folder, there is no such file.",
+       "de": "Nein. Der kurze Name bedeutet: in dem Ordner, in dem ich gerade bin. In einem anderen Ordner gibt es diese Datei nicht."
+      },
+      {
+       "show": "src: import { homedir } from \"node:os\";\nimport { join } from \"node:path\";\n\nconst file =\n  join(homedir(), \".tick.json\");",
+       "en": "We save the file in the home folder of the user. Join puts the parts together.",
+       "de": "Wir speichern die Datei im Benutzerordner. „join“ setzt die Teile zusammen."
+      },
+      {
+       "show": "list: Windows: C:\\Users\\ben | *Linux: /home/ben* | macOS: /Users/ben",
+       "en": "Every system writes paths differently. So never put a path together with plus signs. Let Node do it.",
+       "de": "Jedes System schreibt Pfade anders. Setz einen Pfad deshalb nie mit Pluszeichen zusammen. Lass das Node machen."
+      },
+      {
+       "show": "title: Know where you are",
+       "en": "Remember: a short path depends on your folder, and a full path does not.",
+       "de": "Merk dir: Ein kurzer Pfad hängt von deinem Ordner ab, ein vollständiger nicht."
+      }
+     ],
+     "terms": [
+      [
+       "current folder",
+       "der aktuelle Ordner"
+      ],
+      [
+       "home folder",
+       "der Benutzerordner"
+      ],
+      [
+       "full path",
+       "der vollständige Pfad"
+      ],
+      [
+       "depend on the system",
+       "vom System abhängen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why did Ben not see his tasks?",
+       "o": [
+        "the tasks were too old",
+        "he was in another folder",
+        "somebody stole his computer"
+       ],
+       "a": 1,
+       "e": "The short path pointed to a different place."
+      },
+      {
+       "q": "What does join from node:path do?",
+       "o": [
+        "it connects two computers",
+        "it puts parts of a path together",
+        "it adds a person to a team"
+       ],
+       "a": 1,
+       "e": "It uses the right signs for each system."
+      },
+      {
+       "q": "Where does tick save its file now?",
+       "o": [
+        "in the cloud of another company",
+        "in the folder of the browser",
+        "in the user's home folder"
+       ],
+       "a": 2,
+       "e": "This place is always the same."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Ein kleines Gedächtnis",
+    "steps": [
+     "Schreib ein Werkzeug mit zwei Befehlen: „add“ speichert einen Text, „list“ zeigt alle Texte mit Nummern.",
+     "Speichere die Daten als JSON im Benutzerordner.",
+     "Teste den ersten Start ohne Datei. Das Programm darf nicht abstürzen.",
+     "Erkläre laut auf Englisch die drei Schritte Lesen, Ändern, Schreiben."
+    ],
+    "phrases": [
+     [
+      "The tool saves the tasks in a file.",
+      "Das Werkzeug speichert die Aufgaben in einer Datei."
+     ],
+     [
+      "If the file is missing, …",
+      "Wenn die Datei fehlt, …"
+     ],
+     [
+      "The data are stored as JSON.",
+      "Die Daten sind als JSON gespeichert."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Tools People Like",
+   "de": "Werkzeuge, die man gern benutzt",
+   "lessons": [
+    {
+     "id": "help-is-on-the-way",
+     "t": "Help Is on the Way",
+     "de": "Hilfe ist unterwegs",
+     "scenes": [
+      {
+       "show": "title: What Can This Thing Do? | Help texts",
+       "en": "A new colleague types tick and presses Enter. What should she see? Certainly not an empty line.",
+       "de": "Eine neue Kollegin tippt „tick“ und drückt Enter. Was soll sie sehen? Sicher keine leere Zeile."
+      },
+      {
+       "show": "code: tick --help\n---\nUsage: tick <command> [options]\n\n  add <text>   Add a new task\n  list         Show all tasks\n  done <id>    Mark a task as done",
+       "en": "A good tool explains itself. Usage shows the form, and below it, there is one line for each command.",
+       "de": "Ein gutes Werkzeug erklärt sich selbst. „Usage“ zeigt die Form, und darunter steht eine Zeile für jeden Befehl."
+      },
+      {
+       "show": "list: *<text>: you must give this* | [options]: you can leave this out",
+       "en": "There is a small code. Angle brackets mean: you must write something here. Square brackets mean: this is optional.",
+       "de": "Es gibt einen kleinen Code. Spitze Klammern bedeuten: Hier musst du etwas schreiben. Eckige Klammern bedeuten: Das ist freiwillig."
+      },
+      {
+       "show": "vs: Weak: does the list thing; data handling | *Good*: Show all tasks; Delete finished tasks",
+       "en": "Start each line with a verb. Show, add, delete. Then everyone understands it at once.",
+       "de": "Beginne jede Zeile mit einem Verb: „Show“, „Add“, „Delete“. Dann versteht es jeder sofort."
+      },
+      {
+       "show": "title: Help first, questions later",
+       "en": "Remember: dash dash help is the manual that people really read.",
+       "de": "Merk dir: „--help“ ist die Anleitung, die Leute wirklich lesen."
+      }
+     ],
+     "terms": [
+      [
+       "help text",
+       "der Hilfetext"
+      ],
+      [
+       "explain itself",
+       "sich selbst erklären"
+      ],
+      [
+       "leave it out",
+       "es weglassen"
+      ],
+      [
+       "mark as done",
+       "als erledigt markieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What do square brackets in a help text mean?",
+       "o": [
+        "this part is optional",
+        "this part is broken",
+        "this part is an array"
+       ],
+       "a": 0,
+       "e": "You can leave it out."
+      },
+      {
+       "q": "Which help line is the best?",
+       "o": [
+        "Data handling",
+        "Does the list thing",
+        "Show all tasks"
+       ],
+       "a": 2,
+       "e": "It starts with a clear verb."
+      },
+      {
+       "q": "What should a tool show when the command is missing?",
+       "o": [
+        "all files on the computer",
+        "an empty line",
+        "the help text"
+       ],
+       "a": 2,
+       "e": "The user then sees what is possible."
+      }
+     ]
+    },
+    {
+     "id": "errors-that-help",
+     "t": "Errors That Help",
+     "de": "Fehler, die helfen",
+     "scenes": [
+      {
+       "show": "title: Error: undefined is not a function | Friendly errors",
+       "en": "Ben types a wrong number, and ten red lines appear. He thinks he has broken the computer.",
+       "de": "Ben tippt eine falsche Nummer, und zehn rote Zeilen erscheinen. Er glaubt, er hat den Computer kaputt gemacht."
+      },
+      {
+       "show": "vs: For developers: a long list of files and lines | *For users*: There is no task 42; Type \"tick list\" to see all tasks",
+       "en": "Long technical lists are for developers. Users need one clear sentence and the next step.",
+       "de": "Lange technische Listen sind für Entwickler. Benutzer brauchen einen klaren Satz und den nächsten Schritt."
+      },
+      {
+       "show": "src: if (!task) {\n  console.error(`There is no task ${id}.`);\n  process.exitCode = 1;\n}",
+       "en": "We print a helpful message. And we set the exit code to one.",
+       "de": "Wir geben eine hilfreiche Meldung aus. Und wir setzen den Exit-Code auf eins."
+      },
+      {
+       "show": "list: *0: everything was fine* | 1 or higher: something went wrong",
+       "en": "The exit code is a number for other programs. Zero means success. Every other number means a problem.",
+       "de": "Der Exit-Code ist eine Zahl für andere Programme. Null bedeutet Erfolg. Jede andere Zahl bedeutet ein Problem."
+      },
+      {
+       "show": "title: A sentence for people, a number for programs",
+       "en": "Remember: say what is wrong, say what to do next, and set the exit code.",
+       "de": "Merk dir: Sag, was falsch ist, sag, was man als Nächstes tun kann, und setz den Exit-Code."
+      }
+     ],
+     "terms": [
+      [
+       "exit code",
+       "der Exit-Code"
+      ],
+      [
+       "helpful message",
+       "die hilfreiche Meldung"
+      ],
+      [
+       "the next step",
+       "der nächste Schritt"
+      ],
+      [
+       "everything was fine",
+       "alles war in Ordnung"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does exit code 0 mean?",
+       "o": [
+        "everything was fine",
+        "the program never started",
+        "there are no tasks"
+       ],
+       "a": 0,
+       "e": "Other programs read this number."
+      },
+      {
+       "q": "What should an error message contain?",
+       "o": [
+        "only the line number in the code",
+        "the problem and the next step",
+        "an apology in three languages"
+       ],
+       "a": 1,
+       "e": "Users want to know what they can do."
+      },
+      {
+       "q": "Who mainly uses the exit code?",
+       "o": [
+        "customers on the phone",
+        "the designer of the logo",
+        "other programs and scripts"
+       ],
+       "a": 2,
+       "e": "A script can stop if the code is not zero."
+      }
+     ]
+    },
+    {
+     "id": "a-little-color",
+     "t": "A Little Color",
+     "de": "Ein wenig Farbe",
+     "scenes": [
+      {
+       "show": "title: Green Means Done | Colors in the terminal",
+       "en": "Forty tasks in white text on a black screen. Which ones are done? It is hard to see.",
+       "de": "Vierzig Aufgaben in weißem Text auf schwarzem Bildschirm. Welche sind erledigt? Das ist schwer zu sehen."
+      },
+      {
+       "show": "src: import { styleText } from \"node:util\";\n\nconsole.log(styleText(\"green\", \"done\"));",
+       "en": "Newer versions of Node can color text without an extra package. The function is called style text.",
+       "de": "Neuere Versionen von Node können Text ohne zusätzliches Paket färben. Die Funktion heißt „styleText“."
+      },
+      {
+       "show": "list: *green: done, success* | yellow: warning | red: error",
+       "en": "Use colors that people already know. Green is good, yellow is a warning, and red is an error.",
+       "de": "Benutze Farben, die man schon kennt. Grün ist gut, Gelb ist eine Warnung, Rot ist ein Fehler."
+      },
+      {
+       "show": "talk: Ben: I cannot tell red from green. | Mia: Then we add a word: done or open.",
+       "en": "Do not use color alone. Also write a word, because some people cannot see the colors, and files do not have any.",
+       "de": "Benutze Farbe nicht allein. Schreib auch ein Wort, denn manche sehen die Farben nicht, und in Dateien gibt es keine."
+      },
+      {
+       "show": "title: Color supports, words explain",
+       "en": "Remember: your tool must also make sense in black and white.",
+       "de": "Merk dir: Dein Werkzeug muss auch in Schwarz-Weiß verständlich sein."
+      }
+     ],
+     "terms": [
+      [
+       "color the text",
+       "den Text färben"
+      ],
+      [
+       "show a warning",
+       "eine Warnung anzeigen"
+      ],
+      [
+       "make sense",
+       "sinnvoll, verständlich sein"
+      ],
+      [
+       "in black and white",
+       "in Schwarz-Weiß"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which color is usual for a warning?",
+       "o": [
+        "white",
+        "green",
+        "yellow"
+       ],
+       "a": 2,
+       "e": "Users know it from traffic lights and signs."
+      },
+      {
+       "q": "Why should you also write a word?",
+       "o": [
+        "some people cannot see the colors",
+        "Node does not allow green",
+        "words are shorter than colors"
+       ],
+       "a": 0,
+       "e": "The information must not be lost."
+      },
+      {
+       "q": "What does styleText do?",
+       "o": [
+        "it gives text a color or a style",
+        "it corrects the grammar of a text",
+        "it turns text into a number"
+       ],
+       "a": 0,
+       "e": "It belongs to the module node:util."
+      }
+     ]
+    },
+    {
+     "id": "packages-from-others",
+     "t": "Packages from Others",
+     "de": "Pakete von anderen",
+     "scenes": [
+      {
+       "show": "title: Do Not Build Your Own Wheel | npm packages",
+       "en": "You want a nice menu with arrow keys. It would take you a week. Somebody has already done it.",
+       "de": "Du möchtest ein schönes Menü mit Pfeiltasten. Das würde dich eine Woche kosten. Jemand hat es schon gemacht."
+      },
+      {
+       "show": "code: npm install commander\n---\nadded 1 package in 800ms",
+       "en": "With npm install, you get a package from the internet. Commander, for example, helps with commands and options.",
+       "de": "Mit „npm install“ holst du ein Paket aus dem Internet. „commander“ hilft zum Beispiel bei Befehlen und Optionen."
+      },
+      {
+       "show": "list: node_modules: the packages themselves | package.json: what you need | *package-lock.json: the exact versions*",
+       "en": "Three things change. The packages go into a folder, package.json gets a new line, and the lock file saves the exact versions.",
+       "de": "Drei Dinge ändern sich: Die Pakete kommen in einen Ordner, „package.json“ bekommt eine neue Zeile, und die Lock-Datei merkt sich die genauen Versionen."
+      },
+      {
+       "show": "list: *Is it still maintained?* | How many people use it? | Do I really need it?",
+       "en": "Every package is code from strangers. So ask: is it still maintained, who uses it, and do I really need it?",
+       "de": "Jedes Paket ist Code von Fremden. Frag deshalb: Wird es noch gepflegt, wer benutzt es, und brauche ich es wirklich?"
+      },
+      {
+       "show": "title: Use help, but choose well",
+       "en": "Remember: a good package saves time, and every package is also a responsibility.",
+       "de": "Merk dir: Ein gutes Paket spart Zeit, und jedes Paket ist auch eine Verantwortung."
+      }
+     ],
+     "terms": [
+      [
+       "install a package",
+       "ein Paket installieren"
+      ],
+      [
+       "exact version",
+       "die genaue Version"
+      ],
+      [
+       "be maintained",
+       "gepflegt werden"
+      ],
+      [
+       "save a lot of time",
+       "viel Zeit sparen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the lock file store?",
+       "o": [
+        "the password of the developer",
+        "the exact versions of the packages",
+        "the results of the last test"
+       ],
+       "a": 1,
+       "e": "Everyone in the team then gets the same versions."
+      },
+      {
+       "q": "What should you ask before you install a package?",
+       "o": [
+        "Is its logo nice?",
+        "Is it still maintained?",
+        "Is it older than me?"
+       ],
+       "a": 1,
+       "e": "Old code without care can be a risk."
+      },
+      {
+       "q": "What comes into the folder node_modules?",
+       "o": [
+        "the installed packages",
+        "the finished readme",
+        "your own tasks"
+       ],
+       "a": 0,
+       "e": "You do not commit this folder to Git."
+      }
+     ]
+    },
+    {
+     "id": "data-from-the-web",
+     "t": "Data from the Web",
+     "de": "Daten aus dem Netz",
+     "scenes": [
+      {
+       "show": "title: Is Our Server Awake? | fetch in Node",
+       "en": "The help desk wants to know if the website is running. Nobody wants to open a browser every ten minutes.",
+       "de": "Der Helpdesk will wissen, ob die Website läuft. Niemand möchte alle zehn Minuten einen Browser öffnen."
+      },
+      {
+       "show": "src: const res =\n  await fetch(\"https://example.com\");\nconsole.log(res.status);\n---\n200",
+       "en": "Fetch also works in Node. We ask the server and look at the status code. 200 means: it is running.",
+       "de": "„fetch“ funktioniert auch in Node. Wir fragen den Server und sehen uns den Statuscode an. 200 heißt: Er läuft."
+      },
+      {
+       "show": "src: const res = await fetch(url, {\n  signal: AbortSignal.timeout(5000)\n});",
+       "en": "What if the server never answers? Set a limit. After five seconds, the program gives up.",
+       "de": "Was, wenn der Server nie antwortet? Setz eine Grenze. Nach fünf Sekunden gibt das Programm auf."
+      },
+      {
+       "show": "src: const key = process.env.API_KEY;",
+       "en": "Some services need a secret key. Never write it into your code. Read it from the environment.",
+       "de": "Manche Dienste brauchen einen geheimen Schlüssel. Schreib ihn nie in deinen Code. Lies ihn aus der Umgebung."
+      },
+      {
+       "show": "title: Ask, limit, protect",
+       "en": "Remember: check the status, set a time limit, and keep your keys out of the code.",
+       "de": "Merk dir: Prüfe den Status, setz ein Zeitlimit und halte deine Schlüssel aus dem Code heraus."
+      }
+     ],
+     "terms": [
+      [
+       "time limit",
+       "das Zeitlimit"
+      ],
+      [
+       "environment variable",
+       "die Umgebungsvariable"
+      ],
+      [
+       "give up",
+       "aufgeben"
+      ],
+      [
+       "be up and running",
+       "in Betrieb sein"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where does a secret key belong?",
+       "o": [
+        "in an environment variable",
+        "in the first line of the program",
+        "in the help text"
+       ],
+       "a": 0,
+       "e": "Code is often shared, and keys must not be."
+      },
+      {
+       "q": "Why do you set a time limit?",
+       "o": [
+        "the code is only valid for a day",
+        "the server may never answer",
+        "the user types too slowly"
+       ],
+       "a": 1,
+       "e": "Without it, the program could wait very long."
+      },
+      {
+       "q": "What does status 200 tell the help desk?",
+       "o": [
+        "200 people are online",
+        "the page does not exist",
+        "the website is running"
+       ],
+       "a": 2,
+       "e": "It means that the request was successful."
+      }
+     ]
+    },
+    {
+     "id": "one-tool-feeds-the-next",
+     "t": "One Tool Feeds the Next",
+     "de": "Ein Werkzeug füttert das nächste",
+     "scenes": [
+      {
+       "show": "title: Water Pipes for Text | Pipes",
+       "en": "Ben has a list of a thousand log lines. He needs only the errors, and he wants to count them.",
+       "de": "Ben hat eine Liste mit tausend Protokollzeilen. Er braucht nur die Fehler und will sie zählen."
+      },
+      {
+       "show": "code: cat app.log | grep ERROR | wc -l\n---\n17",
+       "en": "In the terminal, a pipe connects programs. The output of one program becomes the input of the next.",
+       "de": "Im Terminal verbindet eine Pipe Programme. Die Ausgabe des einen wird zur Eingabe des nächsten."
+      },
+      {
+       "show": "src: let input = \"\";\nfor await (const part of process.stdin) {\n  input += part;\n}",
+       "en": "Your tool can join in. It reads the text from standard input, piece by piece.",
+       "de": "Dein Werkzeug kann mitmachen. Es liest den Text aus der Standardeingabe, Stück für Stück."
+      },
+      {
+       "show": "vs: For people: colors; a nice table | *For programs*: plain lines; tick list --json",
+       "en": "People like tables and colors. Programs like plain data. So offer an option like dash dash json.",
+       "de": "Menschen mögen Tabellen und Farben, Programme mögen einfache Daten. Biete deshalb eine Option wie „--json“ an."
+      },
+      {
+       "show": "title: Small tools, strong together",
+       "en": "Remember: do one thing well, and let other tools do the rest.",
+       "de": "Merk dir: Mach eine Sache gut und lass andere Werkzeuge den Rest erledigen."
+      }
+     ],
+     "terms": [
+      [
+       "connect two programs",
+       "zwei Programme verbinden"
+      ],
+      [
+       "standard input",
+       "die Standardeingabe"
+      ],
+      [
+       "piece by piece",
+       "Stück für Stück"
+      ],
+      [
+       "plain data",
+       "einfache, unformatierte Daten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a pipe do?",
+       "o": [
+        "it cools the computer",
+        "it deletes all empty lines",
+        "it sends output to the next program"
+       ],
+       "a": 2,
+       "e": "Small programs can work together."
+      },
+      {
+       "q": "Where does your tool read piped text?",
+       "o": [
+        "from the package file",
+        "from the clipboard",
+        "from standard input"
+       ],
+       "a": 2,
+       "e": "The stream arrives piece by piece."
+      },
+      {
+       "q": "Why is an option like --json useful?",
+       "o": [
+        "it hides all the errors",
+        "it makes the output more colorful",
+        "other programs can read the output easily"
+       ],
+       "a": 2,
+       "e": "JSON has a clear structure."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Prüfe deine Website",
+    "steps": [
+     "Baue ein Werkzeug, das eine Adresse als Argument nimmt und den Statuscode ausgibt.",
+     "Ergänze einen Hilfetext, ein Zeitlimit und eine freundliche Fehlermeldung auf Englisch.",
+     "Setze den Exit-Code auf 1, wenn die Seite nicht erreichbar ist.",
+     "Erkläre laut auf Englisch, wie dein Werkzeug mit Fehlern umgeht."
+    ],
+    "phrases": [
+     [
+      "The website is up and running.",
+      "Die Website ist in Betrieb."
+     ],
+     [
+      "The server did not answer in time.",
+      "Der Server hat nicht rechtzeitig geantwortet."
+     ],
+     [
+      "Type --help for more information.",
+      "Gib --help ein, um mehr zu erfahren."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Sharing Your Tool",
+   "de": "Dein Werkzeug teilen",
+   "lessons": [
+    {
+     "id": "a-real-command",
+     "t": "A Real Command",
+     "de": "Ein echter Befehl",
+     "scenes": [
+      {
+       "show": "title: Nobody Wants to Type node tick.js | bin and npm link",
+       "en": "We still start our tool with node and the file name. Real tools have a short name.",
+       "de": "Wir starten unser Werkzeug noch mit „node“ und dem Dateinamen. Echte Werkzeuge haben einen kurzen Namen."
+      },
+      {
+       "show": "src: #!/usr/bin/env node\nconsole.log(\"tick is ready\");",
+       "en": "Two things are missing. First, this special line at the top of the file. It says: run me with Node.",
+       "de": "Zwei Dinge fehlen. Erstens diese besondere Zeile ganz oben in der Datei. Sie sagt: Führe mich mit Node aus."
+      },
+      {
+       "show": "src: \"bin\": {\n  \"tick\": \"./tick.js\"\n}",
+       "en": "Second, an entry with the name bin in package.json. It connects the command tick with your file.",
+       "de": "Zweitens ein Eintrag namens „bin“ in „package.json“. Er verbindet den Befehl „tick“ mit deiner Datei."
+      },
+      {
+       "show": "code: npm link\ntick list\n---\n1  Call Mr. Brown   open",
+       "en": "With npm link, you install the command on your own computer to test it. Now tick works in every folder.",
+       "de": "Mit „npm link“ installierst du den Befehl zum Testen auf deinem eigenen Computer. Jetzt funktioniert „tick“ in jedem Ordner."
+      },
+      {
+       "show": "title: From file to command",
+       "en": "Remember: the first line, the bin entry, and npm link turn a file into a command.",
+       "de": "Merk dir: Die erste Zeile, der Eintrag „bin“ und „npm link“ machen aus einer Datei einen Befehl."
+      }
+     ],
+     "terms": [
+      [
+       "short name",
+       "der kurze Name"
+      ],
+      [
+       "at the top of a file",
+       "ganz oben in einer Datei"
+      ],
+      [
+       "in every folder",
+       "in jedem Ordner"
+      ],
+      [
+       "connect a command with a file",
+       "einen Befehl mit einer Datei verbinden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the bin entry do?",
+       "o": [
+        "it throws old files away",
+        "it makes the program binary",
+        "it connects a command with a file"
+       ],
+       "a": 2,
+       "e": "The name on the left becomes the command."
+      },
+      {
+       "q": "What does the special first line say?",
+       "o": [
+        "run this file with Node",
+        "the program starts tomorrow",
+        "this file is a secret"
+       ],
+       "a": 0,
+       "e": "It is often called a shebang."
+      },
+      {
+       "q": "What is npm link for?",
+       "o": [
+        "sending the tool to a friend by e-mail",
+        "testing your command on your own computer",
+        "adding a link to a web page"
+       ],
+       "a": 1,
+       "e": "You do not have to publish it first."
+      }
+     ]
+    },
+    {
+     "id": "order-in-the-code",
+     "t": "Order in the Code",
+     "de": "Ordnung im Code",
+     "scenes": [
+      {
+       "show": "title: Three Hundred Lines in One File | Modules",
+       "en": "Our tool grows. Everything is in one file, and nobody finds anything any more.",
+       "de": "Unser Werkzeug wächst. Alles steht in einer Datei, und niemand findet mehr etwas."
+      },
+      {
+       "show": "hub: *tick.js* > commands.js, storage.js, output.js",
+       "en": "We divide it. One file for the commands, one for the storage, and one for the output.",
+       "de": "Wir teilen es auf: eine Datei für die Befehle, eine für das Speichern und eine für die Ausgabe."
+      },
+      {
+       "show": "src: // storage.js\nexport async function loadTasks() { ... }\n\n// tick.js\nimport { loadTasks } from \"./storage.js\";",
+       "en": "A file shares a function with export. Another file gets it with import.",
+       "de": "Eine Datei teilt eine Funktion mit „export“. Eine andere holt sie sich mit „import“."
+      },
+      {
+       "show": "talk: Mia: We want to use a database next year. | Ben: Then we only change storage.js.",
+       "en": "This helps later. If you want to use a database one day, you change only one file.",
+       "de": "Das hilft später. Wenn du eines Tages eine Datenbank benutzen willst, änderst du nur eine Datei."
+      },
+      {
+       "show": "title: One file, one job",
+       "en": "Remember: divide your code by jobs, and give each file a clear name.",
+       "de": "Merk dir: Teile deinen Code nach Aufgaben auf und gib jeder Datei einen klaren Namen."
+      }
+     ],
+     "terms": [
+      [
+       "divide the code",
+       "den Code aufteilen"
+      ],
+      [
+       "export a function",
+       "eine Funktion exportieren"
+      ],
+      [
+       "import a function",
+       "eine Funktion importieren"
+      ],
+      [
+       "use a database",
+       "eine Datenbank benutzen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "How does a file share a function?",
+       "o": [
+        "with console.log",
+        "with export",
+        "with import"
+       ],
+       "a": 1,
+       "e": "Other files can then import it."
+      },
+      {
+       "q": "What is a good reason to divide the code?",
+       "o": [
+        "changes stay in one place",
+        "the program needs more memory",
+        "the files look more serious"
+       ],
+       "a": 0,
+       "e": "You find things faster and change less."
+      },
+      {
+       "q": "What belongs in storage.js?",
+       "o": [
+        "the colors of the output",
+        "loading and saving the tasks",
+        "the list of options"
+       ],
+       "a": 1,
+       "e": "The name says which job the file has."
+      }
+     ]
+    },
+    {
+     "id": "trust-is-good-tests-are-better",
+     "t": "Trust Is Good, Tests Are Better",
+     "de": "Vertrauen ist gut, Tests sind besser",
+     "scenes": [
+      {
+       "show": "title: I Only Changed One Small Thing | Testing",
+       "en": "Mia changes one line on Friday afternoon. On Monday, nobody can add tasks any more.",
+       "de": "Mia ändert am Freitagnachmittag eine Zeile. Am Montag kann niemand mehr Aufgaben hinzufügen."
+      },
+      {
+       "show": "src: import test from \"node:test\";\nimport assert from \"node:assert/strict\";\n\ntest(\"a new task is open\", () => {\n  const task = createTask(\"Call Mia\");\n  assert.equal(task.done, false);\n});",
+       "en": "A test is a small program that checks your program. This one says: a new task must be open.",
+       "de": "Ein Test ist ein kleines Programm, das dein Programm prüft. Dieser sagt: Eine neue Aufgabe muss offen sein."
+      },
+      {
+       "show": "code: node --test\n---\n# pass 1\n# fail 0",
+       "en": "Node finds your test files and runs them. Zero failed tests means: everything still works as expected.",
+       "de": "Node findet deine Testdateien und führt sie aus. Null fehlgeschlagene Tests heißt: Alles funktioniert noch wie erwartet."
+      },
+      {
+       "show": "list: The normal case | *An empty text* | A number that does not exist | A missing file",
+       "en": "Do not only test the normal case. What happens with an empty text or a wrong number?",
+       "de": "Teste nicht nur den Normalfall. Was passiert bei einem leeren Text oder einer falschen Nummer?"
+      },
+      {
+       "show": "title: Let the computer check",
+       "en": "Remember: a test takes five minutes, and it protects you for years.",
+       "de": "Merk dir: Ein Test kostet fünf Minuten und schützt dich jahrelang."
+      }
+     ],
+     "terms": [
+      [
+       "run the tests",
+       "die Tests ausführen"
+      ],
+      [
+       "normal case",
+       "der Normalfall"
+      ],
+      [
+       "as expected",
+       "wie erwartet"
+      ],
+      [
+       "fail a test",
+       "einen Test nicht bestehen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a test?",
+       "o": [
+        "a list of wishes from users",
+        "a small program that checks your program",
+        "an exam for new employees"
+       ],
+       "a": 1,
+       "e": "It tells you quickly when something is broken."
+      },
+      {
+       "q": "Which case should you test, too?",
+       "o": [
+        "an empty text",
+        "the weather on Monday",
+        "the color of the keyboard"
+       ],
+       "a": 0,
+       "e": "Unusual input often causes errors."
+      },
+      {
+       "q": "What does \"fail 0\" mean?",
+       "o": [
+        "no test was found",
+        "no test went wrong",
+        "the computer failed"
+       ],
+       "a": 1,
+       "e": "All tests passed."
+      }
+     ]
+    },
+    {
+     "id": "a-readme-people-read",
+     "t": "A Readme People Read",
+     "de": "Ein Readme, das man liest",
+     "scenes": [
+      {
+       "show": "title: The Shop Window of Your Project | README",
+       "en": "A stranger finds your tool. You have about ten seconds. What does she want to know?",
+       "de": "Eine Fremde findet dein Werkzeug. Du hast ungefähr zehn Sekunden. Was will sie wissen?"
+      },
+      {
+       "show": "list: *What does it do?* | How do I install it? | How do I use it? | Where can I ask for help?",
+       "en": "She has four questions: what does it do, how do I install it, how do I use it, and where do I get help?",
+       "de": "Sie hat vier Fragen: Was macht es, wie installiere ich es, wie benutze ich es, und wo bekomme ich Hilfe?"
+      },
+      {
+       "show": "src: # tick\nA small to-do list for your terminal.\n\n## Install\n    npm install -g @ben/tick",
+       "en": "Start with one clear sentence. Then show the installation and a real example. People copy examples.",
+       "de": "Beginne mit einem klaren Satz. Zeig dann die Installation und ein echtes Beispiel. Leute kopieren Beispiele."
+      },
+      {
+       "show": "vs: Weak: This is a revolutionary solution | *Good*: Save and check tasks in your terminal",
+       "en": "Avoid big words. Say simply what people can do with your tool.",
+       "de": "Vermeide große Worte. Sag einfach, was man mit deinem Werkzeug tun kann."
+      },
+      {
+       "show": "title: One sentence, one example",
+       "en": "Remember: if people do not understand it in ten seconds, they go away.",
+       "de": "Merk dir: Wenn man es nicht in zehn Sekunden versteht, geht man wieder."
+      }
+     ],
+     "terms": [
+      [
+       "install it globally",
+       "es global installieren"
+      ],
+      [
+       "real example",
+       "das echte Beispiel"
+      ],
+      [
+       "clear sentence",
+       "der klare Satz"
+      ],
+      [
+       "avoid big words",
+       "große Worte vermeiden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What should come first in a readme?",
+       "o": [
+        "the life story of the author",
+        "one sentence about what the tool does",
+        "a list of all known errors"
+       ],
+       "a": 1,
+       "e": "Readers decide very quickly."
+      },
+      {
+       "q": "Which sentence is the best start?",
+       "o": [
+        "Welcome to my folder",
+        "This is a revolutionary solution",
+        "Save and check tasks in your terminal"
+       ],
+       "a": 2,
+       "e": "It says what people can do."
+      },
+      {
+       "q": "Why are examples important?",
+       "o": [
+        "people copy them and start at once",
+        "npm does not accept text without them",
+        "they make the file longer"
+       ],
+       "a": 0,
+       "e": "A good example is the fastest lesson."
+      }
+     ]
+    },
+    {
+     "id": "going-public",
+     "t": "Going Public",
+     "de": "An die Öffentlichkeit",
+     "scenes": [
+      {
+       "show": "title: Hello, World! | npm publish",
+       "en": "Your tool works, it has tests, and it has a readme. Now other people should be able to install it.",
+       "de": "Dein Werkzeug funktioniert, hat Tests und ein Readme. Jetzt sollen andere es installieren können."
+      },
+      {
+       "show": "code: npm login\nnpm pack --dry-run\nnpm publish",
+       "en": "You need an npm account. Dry run shows which files would go online. Look carefully, then publish.",
+       "de": "Du brauchst ein npm-Konto. „--dry-run“ zeigt, welche Dateien online gehen würden. Sieh genau hin und veröffentliche dann."
+      },
+      {
+       "show": "list: 2.0.0: something works differently now | *1.1.0: something new was added* | 1.0.1: a bug was fixed",
+       "en": "Each release gets a new number. The last number is for repaired bugs, the middle one for new features, and the first one for big changes.",
+       "de": "Jede Veröffentlichung bekommt eine neue Nummer: die letzte Zahl für behobene Fehler, die mittlere für neue Funktionen, die erste für große Änderungen."
+      },
+      {
+       "show": "talk: Ben: The name tick is already taken! | Mia: Then use your user name: @ben/tick.",
+       "en": "Often, a good name is already taken. Then put your own user name in front of it.",
+       "de": "Oft ist ein guter Name schon vergeben. Setz dann deinen eigenen Benutzernamen davor."
+      },
+      {
+       "show": "title: From a wish to a tool",
+       "en": "Remember where you started: with one line of text. Now you have a tool that others can use.",
+       "de": "Denk daran, wo du angefangen hast: mit einer Zeile Text. Jetzt hast du ein Werkzeug, das andere benutzen können."
+      }
+     ],
+     "terms": [
+      [
+       "publish a package",
+       "ein Paket veröffentlichen"
+      ],
+      [
+       "new feature",
+       "die neue Funktion"
+      ],
+      [
+       "be already taken",
+       "schon vergeben sein"
+      ],
+      [
+       "release a new version",
+       "eine neue Version herausgeben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "You fixed a bug in version 1.0.0. What comes next?",
+       "o": [
+        "1.1.0",
+        "2.0.0",
+        "1.0.1"
+       ],
+       "a": 2,
+       "e": "The last number is for repairs."
+      },
+      {
+       "q": "What does a dry run show?",
+       "o": [
+        "how dry the office is",
+        "which files would go online",
+        "who has installed the tool"
+       ],
+       "a": 1,
+       "e": "Nothing is published yet."
+      },
+      {
+       "q": "What can you do if the name is taken?",
+       "o": [
+        "write the name backwards in capital letters",
+        "wait until the name is free again",
+        "put your user name in front"
+       ],
+       "a": 2,
+       "e": "Such a package is called a scoped package."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Mach dein Werkzeug bereit für andere",
+    "steps": [
+     "Gib deinem Werkzeug einen kurzen Befehl und teste ihn mit npm link.",
+     "Schreib drei Tests: einen Normalfall und zwei ungewöhnliche Fälle.",
+     "Schreib ein englisches Readme mit höchstens zehn Zeilen. Veröffentlichen musst du nichts.",
+     "Stell dein Werkzeug laut auf Englisch vor: Problem, Lösung, Beispiel."
+    ],
+    "phrases": [
+     [
+      "This tool helps people who …",
+      "Dieses Werkzeug hilft Menschen, die …"
+     ],
+     [
+      "You can install it with one command.",
+      "Man kann es mit einem Befehl installieren."
+     ],
+     [
+      "In the next version, I would like to add …",
+      "In der nächsten Version möchte ich … hinzufügen."
+     ]
+    ]
+   }
+  }
+ ]
+}

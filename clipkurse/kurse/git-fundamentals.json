@@ -1,0 +1,1256 @@
+{
+ "title": "Git Fundamentals",
+ "title_de": "Git-Grundlagen",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF11a",
+ "level": "A2–B1",
+ "teaser": "Nie wieder „final_neu_v3“: In 14 kurzen Clips lernst du, wie Git deine Arbeit sichert, wie Teams zusammen an Code arbeiten und wie man darüber auf Englisch spricht.",
+ "learn": [
+  "erklären, wozu man eine Versionsverwaltung braucht",
+  "Änderungen mit add und commit sichern",
+  "mit Branches arbeiten und sie zusammenführen",
+  "mit push und pull im Team arbeiten",
+  "Konflikte lösen und Fehler rückgängig machen"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Etwas Erfahrung mit Dateien und Ordnern"
+ ],
+ "about": "Ein kleines Team baut eine App. Du begleitest Mia und Ben vom ersten Commit bis zum gelösten Konflikt. Zuerst arbeitest du allein, dann mit Branches und am Ende gemeinsam mit anderen über einen Server.",
+ "chapters": [
+  {
+   "t": "Saving Your Work",
+   "de": "Deine Arbeit sichern",
+   "lessons": [
+    {
+     "id": "why-teams-need-git",
+     "t": "Why Teams Need Git",
+     "de": "Warum Teams Git brauchen",
+     "scenes": [
+      {
+       "show": "title: final, final_new, final_v3 | Why we need Git",
+       "en": "Mia has five copies of the same file. Which one is the newest? And who changed the third line?",
+       "de": "Mia hat fünf Kopien derselben Datei. Welche ist die neueste? Und wer hat die dritte Zeile geändert?"
+      },
+      {
+       "show": "term: version control = Versionsverwaltung",
+       "en": "A version control system remembers every saved version of your files. Git is the most popular one.",
+       "de": "Eine Versionsverwaltung merkt sich jede gespeicherte Version deiner Dateien. Git ist die beliebteste."
+      },
+      {
+       "show": "list: *What changed?* | Who changed it? | When? | Why?",
+       "en": "For every version, Git remembers what changed, who did it, and when. You add the reason yourself.",
+       "de": "Git merkt sich zu jeder Version, was sich geändert hat, wer es war und wann. Den Grund schreibst du selbst dazu."
+      },
+      {
+       "show": "vs: Git: a program on your computer; works offline | GitHub: a website; stores projects online",
+       "en": "Do not confuse Git and GitHub. Git is the tool. GitHub is a website that stores Git projects.",
+       "de": "Verwechsle Git und GitHub nicht. Git ist das Werkzeug. GitHub ist eine Website, die Git-Projekte speichert."
+      },
+      {
+       "show": "title: A time machine for your project",
+       "en": "Remember: with Git, you can always look back and always go back.",
+       "de": "Merk dir: Mit Git kannst du jederzeit zurückschauen und zurückgehen."
+      }
+     ],
+     "terms": [
+      [
+       "version control system",
+       "das Versionsverwaltungssystem"
+      ],
+      [
+       "go back to an older version",
+       "zu einer älteren Version zurückkehren"
+      ],
+      [
+       "keep track of changes",
+       "Änderungen nachverfolgen"
+      ],
+      [
+       "store a project online",
+       "ein Projekt online speichern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What problem does Git solve?",
+       "o": [
+        "nobody knows which version is right",
+        "the computer has too little memory for large files",
+        "the screen is too small for the code"
+       ],
+       "a": 0,
+       "e": "Git keeps all versions in order."
+      },
+      {
+       "q": "What is GitHub?",
+       "o": [
+        "a website for Git projects",
+        "a programming language",
+        "a second and more modern name for Git"
+       ],
+       "a": 0,
+       "e": "GitHub stores projects online."
+      },
+      {
+       "q": "Does Git need the internet?",
+       "o": [
+        "yes, for every single command",
+        "yes, but only at night",
+        "no, it works on your own computer"
+       ],
+       "a": 2,
+       "e": "Only sharing your work needs a connection."
+      }
+     ]
+    },
+    {
+     "id": "starting-a-repository",
+     "t": "Starting a Repository",
+     "de": "Ein Repository anlegen",
+     "scenes": [
+      {
+       "show": "title: Git Starts Watching | git init",
+       "en": "Ben has a folder with some code. At the moment, Git knows nothing about it.",
+       "de": "Ben hat einen Ordner mit etwas Code. Im Moment weiß Git nichts davon."
+      },
+      {
+       "show": "code: cd shop-app\ngit init\n---\nInitialized empty Git repository",
+       "en": "He goes into the folder and types git init. Now the folder is a Git repository.",
+       "de": "Er geht in den Ordner und tippt „git init“. Jetzt ist der Ordner ein Git-Repository."
+      },
+      {
+       "show": "term: repository = Repository, Projektarchiv",
+       "en": "A repository is a project folder with its complete history. People often say repo.",
+       "de": "Ein Repository ist ein Projektordner mit seiner vollständigen Geschichte. Oft sagt man kurz „Repo“."
+      },
+      {
+       "show": "hub: *.git folder* > All versions, All branches, Settings",
+       "en": "Git saves everything in a hidden folder with the name dot git. Never delete it, or the history is gone.",
+       "de": "Git speichert alles in einem versteckten Ordner namens „.git“. Lösche ihn nie, sonst ist die Geschichte weg."
+      },
+      {
+       "show": "title: One command per project",
+       "en": "Remember: you need git init only once, at the start of a new project.",
+       "de": "Merk dir: „git init“ brauchst du nur einmal, am Anfang eines neuen Projekts."
+      }
+     ],
+     "terms": [
+      [
+       "create a repository",
+       "ein Repository anlegen"
+      ],
+      [
+       "project folder",
+       "der Projektordner"
+      ],
+      [
+       "hidden folder",
+       "der versteckte Ordner"
+      ],
+      [
+       "complete history",
+       "die vollständige Geschichte"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does git init do?",
+       "o": [
+        "it sends the whole folder to your GitHub page",
+        "it deletes old files",
+        "it turns a folder into a repository"
+       ],
+       "a": 2,
+       "e": "After this command, Git can save versions."
+      },
+      {
+       "q": "What is in the hidden .git folder?",
+       "o": [
+        "a copy of the operating system",
+        "the history of the project",
+        "the music of the developer"
+       ],
+       "a": 1,
+       "e": "All versions are stored there."
+      },
+      {
+       "q": "How often do you need git init in one project?",
+       "o": [
+        "once",
+        "every morning",
+        "before every change"
+       ],
+       "a": 0,
+       "e": "It is only needed at the start."
+      }
+     ]
+    },
+    {
+     "id": "three-places-for-a-file",
+     "t": "Three Places for a File",
+     "de": "Drei Orte für eine Datei",
+     "scenes": [
+      {
+       "show": "title: Packing a Parcel | The staging area",
+       "en": "You want to send a parcel. You do not throw the whole room into the box. You choose what goes in.",
+       "de": "Du willst ein Paket verschicken. Du wirfst nicht das ganze Zimmer in den Karton, sondern wählst aus, was hineinkommt."
+      },
+      {
+       "show": "flow: Working folder > *Staging area* > Repository",
+       "en": "Git works in the same way. First you change files, then you choose some of them, and then you save them.",
+       "de": "Git arbeitet genauso. Zuerst änderst du Dateien, dann wählst du einige aus, und dann speicherst du sie."
+      },
+      {
+       "show": "code: git status\n---\nmodified: login.js\nmodified: notes.txt",
+       "en": "The command git status shows you where you are. Here, two files have changed.",
+       "de": "Der Befehl „git status“ zeigt dir, wo du stehst. Hier haben sich zwei Dateien geändert."
+      },
+      {
+       "show": "code: git add login.js",
+       "en": "With git add, you put one file into the staging area. The notes stay outside.",
+       "de": "Mit „git add“ legst du eine Datei in den Bereitstellungsbereich. Die Notizen bleiben draußen."
+      },
+      {
+       "show": "title: Change, choose, save",
+       "en": "Remember: the staging area is your open box. You decide what goes into the next version.",
+       "de": "Merk dir: Der Bereitstellungsbereich ist dein offener Karton. Du entscheidest, was in die nächste Version kommt."
+      }
+     ],
+     "terms": [
+      [
+       "staging area",
+       "der Bereitstellungsbereich"
+      ],
+      [
+       "modified file",
+       "die geänderte Datei"
+      ],
+      [
+       "choose the right files",
+       "die richtigen Dateien auswählen"
+      ],
+      [
+       "show the current status",
+       "den aktuellen Stand anzeigen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the staging area for?",
+       "o": [
+        "testing the speed of the code",
+        "choosing what goes into the next version",
+        "storing files that are too old"
+       ],
+       "a": 1,
+       "e": "It is like an open box before you send it."
+      },
+      {
+       "q": "Which command shows changed files?",
+       "o": [
+        "git status",
+        "git add",
+        "git init"
+       ],
+       "a": 0,
+       "e": "It is a good first command when you are lost."
+      },
+      {
+       "q": "What does git add do?",
+       "o": [
+        "it adds a person to the team",
+        "it puts a file into the staging area",
+        "it creates a new empty file"
+       ],
+       "a": 1,
+       "e": "The file is then ready for the next commit."
+      }
+     ]
+    },
+    {
+     "id": "your-first-commit",
+     "t": "Your First Commit",
+     "de": "Dein erster Commit",
+     "scenes": [
+      {
+       "show": "title: Press Save, but Better | git commit",
+       "en": "In a video game, you save before the difficult part. A commit is such a save point for your code.",
+       "de": "In einem Videospiel speicherst du vor der schwierigen Stelle. Ein Commit ist so ein Speicherpunkt für deinen Code."
+      },
+      {
+       "show": "code: git commit -m \"Add login form\"\n---\n1 file changed, 24 insertions(+)",
+       "en": "The command git commit saves everything from the staging area. The message says what you did.",
+       "de": "Der Befehl „git commit“ speichert alles aus dem Bereitstellungsbereich. Die Nachricht sagt, was du getan hast."
+      },
+      {
+       "show": "vs: Weak message: stuff; changes again | *Good message*: Add login form; Fix price for two items",
+       "en": "Write messages that help your team. Start with a verb, for example add, fix, or remove.",
+       "de": "Schreib Nachrichten, die deinem Team helfen. Beginne mit einem Verb, zum Beispiel „add“, „fix“ oder „remove“."
+      },
+      {
+       "show": "talk: Mia: How big should a commit be? | Ben: One idea, one commit.",
+       "en": "Keep commits small. One idea is one commit. Then it is easy to find a mistake later.",
+       "de": "Halte Commits klein. Eine Idee ist ein Commit. Dann findest du einen Fehler später leicht."
+      },
+      {
+       "show": "title: Small steps, clear messages",
+       "en": "Remember: a commit is a save point with a short explanation.",
+       "de": "Merk dir: Ein Commit ist ein Speicherpunkt mit einer kurzen Erklärung."
+      }
+     ],
+     "terms": [
+      [
+       "make a commit",
+       "einen Commit machen"
+      ],
+      [
+       "commit message",
+       "die Commit-Nachricht"
+      ],
+      [
+       "fix a bug",
+       "einen Fehler beheben"
+      ],
+      [
+       "keep it small",
+       "es klein halten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a commit like?",
+       "o": [
+        "a letter to a customer",
+        "a save point in a game",
+        "a break for the team"
+       ],
+       "a": 1,
+       "e": "You can return to it later."
+      },
+      {
+       "q": "Which message is the best one?",
+       "o": [
+        "Changes again",
+        "Fix price for two items",
+        "Stuff"
+       ],
+       "a": 1,
+       "e": "It says clearly what was done."
+      },
+      {
+       "q": "What should one commit contain?",
+       "o": [
+        "one week of work",
+        "all files on the computer",
+        "one idea"
+       ],
+       "a": 2,
+       "e": "Small commits are easier to understand."
+      }
+     ]
+    },
+    {
+     "id": "reading-the-history",
+     "t": "Reading the History",
+     "de": "Die Geschichte lesen",
+     "scenes": [
+      {
+       "show": "title: What Happened Last Week? | git log and git diff",
+       "en": "The login worked on Friday. On Monday, it is broken. What happened in between?",
+       "de": "Am Freitag hat die Anmeldung funktioniert. Am Montag ist sie kaputt. Was ist dazwischen passiert?"
+      },
+      {
+       "show": "code: git log --oneline\n---\n9f2c1ab Change login check\n41d07ee Add login form\na83b5c0 First version",
+       "en": "Git log lists the commits, the newest one first. The option oneline makes the list short.",
+       "de": "„git log“ listet die Commits auf, den neuesten zuerst. Die Option „oneline“ macht die Liste kurz."
+      },
+      {
+       "show": "list: *9f2c1ab: the ID of a commit* | Change login check: its message",
+       "en": "Every commit has an ID. Usually the first seven characters are enough to name it.",
+       "de": "Jeder Commit hat eine Kennung. Meistens reichen die ersten sieben Zeichen, um ihn zu nennen."
+      },
+      {
+       "show": "code: git diff\n---\n- if (age > 18)\n+ if (age >= 18)",
+       "en": "Git diff shows changes line by line. Minus means the old line, and plus means the new line.",
+       "de": "„git diff“ zeigt Änderungen Zeile für Zeile. Minus steht für die alte Zeile, Plus für die neue."
+      },
+      {
+       "show": "title: Look first, then repair",
+       "en": "Remember: git log shows which commits there are, and git diff shows what has changed.",
+       "de": "Merk dir: „git log“ zeigt, welche Commits es gibt, und „git diff“ zeigt, was sich geändert hat."
+      }
+     ],
+     "terms": [
+      [
+       "list the commits",
+       "die Commits auflisten"
+      ],
+      [
+       "commit ID",
+       "die Commit-Kennung"
+      ],
+      [
+       "line by line",
+       "Zeile für Zeile"
+      ],
+      [
+       "find the cause",
+       "die Ursache finden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which command lists old commits?",
+       "o": [
+        "git log",
+        "git diff",
+        "git commit"
+       ],
+       "a": 0,
+       "e": "The log is the diary of the project."
+      },
+      {
+       "q": "What does a plus sign mean in git diff?",
+       "o": [
+        "this line is important",
+        "this line is new",
+        "this line is wrong"
+       ],
+       "a": 1,
+       "e": "Plus marks added lines."
+      },
+      {
+       "q": "How can you name one exact commit?",
+       "o": [
+        "with the name of the folder",
+        "with its color",
+        "with its ID"
+       ],
+       "a": 2,
+       "e": "Every commit has its own ID."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Dein erstes Repository",
+    "steps": [
+     "Erstelle einen Ordner mit einer Textdatei und lege ein Repository an. Ohne Git auf deinem Computer: Zeichne die drei Orte auf und spiel die Schritte mit Zetteln durch.",
+     "Ändere die Datei dreimal und mache jedes Mal einen Commit mit einer guten englischen Nachricht.",
+     "Lies die Geschichte und erkläre jeden Commit laut auf Englisch."
+    ],
+    "phrases": [
+     [
+      "First, I added the file to the staging area.",
+      "Zuerst habe ich die Datei in den Bereitstellungsbereich gelegt."
+     ],
+     [
+      "Then I made a commit with a short message.",
+      "Dann habe ich einen Commit mit einer kurzen Nachricht gemacht."
+     ],
+     [
+      "This commit fixes a mistake in …",
+      "Dieser Commit behebt einen Fehler in …"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Working with Branches",
+   "de": "Mit Branches arbeiten",
+   "lessons": [
+    {
+     "id": "a-safe-place-to-try",
+     "t": "A Safe Place to Try",
+     "de": "Ein sicherer Ort zum Ausprobieren",
+     "scenes": [
+      {
+       "show": "title: Try It Without Fear | Branches",
+       "en": "Mia wants to test a new payment page. But customers use the app right now. She must not break it.",
+       "de": "Mia will eine neue Bezahlseite testen. Aber Kunden benutzen die App gerade. Sie darf sie nicht kaputt machen."
+      },
+      {
+       "show": "flow: main > *new branch* > work > main",
+       "en": "She creates a branch. A branch is her own line of work. The main version does not change.",
+       "de": "Sie legt einen Branch an. Ein Branch ist ihre eigene Arbeitslinie. Die Hauptversion ändert sich nicht."
+      },
+      {
+       "show": "code: git switch -c payment\n---\nSwitched to a new branch 'payment'",
+       "en": "The command git switch with the letter c creates a branch and moves to it.",
+       "de": "Der Befehl „git switch“ mit dem Buchstaben c legt einen Branch an und wechselt dorthin."
+      },
+      {
+       "show": "code: git branch\n---\n  main\n* payment",
+       "en": "Git branch lists all branches. The star shows where you are now.",
+       "de": "„git branch“ listet alle Branches auf. Der Stern zeigt, wo du gerade bist."
+      },
+      {
+       "show": "title: New idea, new branch",
+       "en": "Remember: on a branch, you can make mistakes, and nobody else is hurt.",
+       "de": "Merk dir: Auf einem Branch darfst du Fehler machen, und niemand sonst hat ein Problem."
+      }
+     ],
+     "terms": [
+      [
+       "create a branch",
+       "einen Branch anlegen"
+      ],
+      [
+       "switch to a branch",
+       "zu einem Branch wechseln"
+      ],
+      [
+       "main branch",
+       "der Haupt-Branch"
+      ],
+      [
+       "try out an idea",
+       "eine Idee ausprobieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why does Mia create a branch?",
+       "o": [
+        "she wants to delete the old app",
+        "she wants to test without breaking the app",
+        "she wants to work without a computer"
+       ],
+       "a": 1,
+       "e": "The main version stays safe."
+      },
+      {
+       "q": "What does the star in git branch mean?",
+       "o": [
+        "this branch has an error",
+        "you are on this branch",
+        "this branch is the oldest"
+       ],
+       "a": 1,
+       "e": "It marks the current branch."
+      },
+      {
+       "q": "What happens to main while you work on another branch?",
+       "o": [
+        "it is copied to GitHub",
+        "it is locked for the other developers",
+        "nothing"
+       ],
+       "a": 2,
+       "e": "Your commits go to your own branch."
+      }
+     ]
+    },
+    {
+     "id": "bringing-it-together",
+     "t": "Bringing It Together",
+     "de": "Zusammenführen",
+     "scenes": [
+      {
+       "show": "title: The Payment Page Is Ready | git merge",
+       "en": "The new page works. Now it must go into the main version. This step is called a merge.",
+       "de": "Die neue Seite funktioniert. Jetzt muss sie in die Hauptversion. Dieser Schritt heißt Merge."
+      },
+      {
+       "show": "code: git switch main\ngit merge payment",
+       "en": "First go to the branch that should receive the changes. Then merge the other branch into it.",
+       "de": "Geh zuerst auf den Branch, der die Änderungen bekommen soll. Dann führst du den anderen Branch dort hinein."
+      },
+      {
+       "show": "vs: Fast-forward: main has not moved; Git only moves on | *Merge commit*: both have new commits; Git joins them",
+       "en": "If main has not changed, Git simply moves forward. If both branches have new commits, Git makes a merge commit.",
+       "de": "Wenn main unverändert ist, rückt Git einfach vor. Haben beide Branches neue Commits, macht Git einen Merge-Commit."
+      },
+      {
+       "show": "code: git branch -d payment\n---\nDeleted branch payment",
+       "en": "After that, you can delete the branch. Its commits are safe in main.",
+       "de": "Danach kannst du den Branch löschen. Seine Commits sind sicher in main."
+      },
+      {
+       "show": "title: Go to the target, then merge",
+       "en": "Remember: merge always brings changes into the branch where you are.",
+       "de": "Merk dir: Ein Merge holt Änderungen immer in den Branch, auf dem du gerade bist."
+      }
+     ],
+     "terms": [
+      [
+       "merge a branch",
+       "einen Branch zusammenführen"
+      ],
+      [
+       "receive the changes",
+       "die Änderungen bekommen"
+      ],
+      [
+       "delete a branch",
+       "einen Branch löschen"
+      ],
+      [
+       "move forward",
+       "vorrücken"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where must you be before the merge?",
+       "o": [
+        "on the branch that gets the changes",
+        "in an empty folder",
+        "on the branch that you want to delete"
+       ],
+       "a": 0,
+       "e": "Changes come into the current branch."
+      },
+      {
+       "q": "When does Git make a merge commit?",
+       "o": [
+        "the message is too short",
+        "both branches have new commits",
+        "the repository is new"
+       ],
+       "a": 1,
+       "e": "It joins two lines of work."
+      },
+      {
+       "q": "What can you do with a branch after the merge?",
+       "o": [
+        "delete it",
+        "send it to a customer",
+        "turn it into a folder"
+       ],
+       "a": 0,
+       "e": "The commits are already in main."
+      }
+     ]
+    },
+    {
+     "id": "when-two-people-change-one-line",
+     "t": "When Two People Change One Line",
+     "de": "Wenn zwei dieselbe Zeile ändern",
+     "scenes": [
+      {
+       "show": "title: Two Answers, One Line | Merge conflicts",
+       "en": "Mia changes the price to ten euros. Ben changes the same line to twelve euros. Which one is right?",
+       "de": "Mia ändert den Preis auf zehn Euro. Ben ändert dieselbe Zeile auf zwölf Euro. Was ist richtig?"
+      },
+      {
+       "show": "code: git merge prices\n---\nCONFLICT (content): Merge conflict in shop.js",
+       "en": "Git cannot know this. It stops and reports a conflict. Nothing is broken. Git only needs a decision.",
+       "de": "Git kann das nicht wissen. Es hält an und meldet einen Konflikt. Nichts ist kaputt. Git braucht nur eine Entscheidung."
+      },
+      {
+       "show": "src: <<<<<<< HEAD\nprice = 10\n=======\nprice = 12\n>>>>>>> prices",
+       "en": "In the file, you see both versions. The top is your branch. The bottom is the other branch.",
+       "de": "In der Datei siehst du beide Versionen. Oben steht dein Branch, unten der andere."
+      },
+      {
+       "show": "flow: Decide > *Clean the file* > git add > git commit",
+       "en": "Talk to your colleague and keep the right line. Delete the marks, then add the file and commit.",
+       "de": "Sprich mit deiner Kollegin und behalte die richtige Zeile. Lösche die Markierungen, dann füge die Datei hinzu und committe."
+      },
+      {
+       "show": "title: A conflict is a question",
+       "en": "Remember: a conflict is not an error. Git asks you a question, and you answer it.",
+       "de": "Merk dir: Ein Konflikt ist kein Fehler. Git stellt dir eine Frage, und du beantwortest sie."
+      }
+     ],
+     "terms": [
+      [
+       "merge conflict",
+       "der Merge-Konflikt"
+      ],
+      [
+       "solve a conflict",
+       "einen Konflikt lösen"
+      ],
+      [
+       "change the same line",
+       "dieselbe Zeile ändern"
+      ],
+      [
+       "make a decision",
+       "eine Entscheidung treffen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "When does a conflict appear?",
+       "o": [
+        "two people use the same computer",
+        "a file has no name",
+        "two branches change the same line differently"
+       ],
+       "a": 2,
+       "e": "Git cannot choose between the versions."
+      },
+      {
+       "q": "What must you remove from the file?",
+       "o": [
+        "the conflict marks",
+        "the first line",
+        "all the prices"
+       ],
+       "a": 0,
+       "e": "The marks are only for you, not for the program."
+      },
+      {
+       "q": "What is the best first step in a conflict?",
+       "o": [
+        "talk about which version is right",
+        "start a new project",
+        "delete the repository"
+       ],
+       "a": 0,
+       "e": "The team must decide, not Git."
+      }
+     ]
+    },
+    {
+     "id": "files-git-should-ignore",
+     "t": "Files Git Should Ignore",
+     "de": "Dateien, die Git ignorieren soll",
+     "scenes": [
+      {
+       "show": "title: Not Everything Belongs in the Box | .gitignore",
+       "en": "Ben types git status and sees thousands of files. Most of them come from tools, not from him.",
+       "de": "Ben tippt „git status“ und sieht Tausende Dateien. Die meisten stammen von Werkzeugen, nicht von ihm."
+      },
+      {
+       "show": "src: node_modules/\n*.log\n.env",
+       "en": "The solution is a file with the name dot gitignore. Git ignores new files that are on this list.",
+       "de": "Die Lösung ist eine Datei namens „.gitignore“. Git ignoriert neue Dateien, die auf dieser Liste stehen."
+      },
+      {
+       "show": "list: Files that a tool can create again | Log files | *Passwords and secret keys*",
+       "en": "Put log files and generated files on the list, and above all files with passwords and keys.",
+       "de": "Setz Protokolldateien und erzeugte Dateien auf die Liste und vor allem Dateien mit Passwörtern und Schlüsseln."
+      },
+      {
+       "show": "talk: Mia: I committed a password. I will just delete the line. | Ben: No, it is still in the history. Change the password!",
+       "en": "Be careful. A password in an old commit stays in the history. Change the password right away.",
+       "de": "Vorsicht: Ein Passwort in einem alten Commit bleibt in der Geschichte. Ändere das Passwort sofort."
+      },
+      {
+       "show": "title: Code in, secrets out",
+       "en": "Remember: what should never be shared should never be committed.",
+       "de": "Merk dir: Was nie geteilt werden soll, soll auch nie in einen Commit."
+      }
+     ],
+     "terms": [
+      [
+       "ignore a file",
+       "eine Datei ignorieren"
+      ],
+      [
+       "log file",
+       "die Protokolldatei"
+      ],
+      [
+       "secret key",
+       "der geheime Schlüssel"
+      ],
+      [
+       "change a password",
+       "ein Passwort ändern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a .gitignore file contain?",
+       "o": [
+        "all old commit messages",
+        "names of people in the team",
+        "names of files that Git should skip"
+       ],
+       "a": 2,
+       "e": "Git does not show these new files any more."
+      },
+      {
+       "q": "Which file should never be committed?",
+       "o": [
+        "a file with passwords",
+        "a file with instructions",
+        "a file with program code"
+       ],
+       "a": 0,
+       "e": "Secrets do not belong in a repository."
+      },
+      {
+       "q": "What should you do if a password was committed?",
+       "o": [
+        "close the laptop",
+        "change the password",
+        "rename the file"
+       ],
+       "a": 1,
+       "e": "It can still be read in the history."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Ein Konflikt mit Absicht",
+    "steps": [
+     "Lege einen Branch an und ändere dort eine Zeile. Mache einen Commit.",
+     "Geh zurück auf main, ändere dieselbe Zeile anders und mache wieder einen Commit.",
+     "Führe die Branches zusammen und löse den Konflikt.",
+     "Erzähle laut auf Englisch, was passiert ist und wie du entschieden hast."
+    ],
+    "phrases": [
+     [
+      "Both branches changed the same line.",
+      "Beide Branches haben dieselbe Zeile geändert."
+     ],
+     [
+      "I kept the second version because …",
+      "Ich habe die zweite Version behalten, weil …"
+     ],
+     [
+      "The conflict is solved now.",
+      "Der Konflikt ist jetzt gelöst."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Working as a Team",
+   "de": "Im Team arbeiten",
+   "lessons": [
+    {
+     "id": "a-shared-repository",
+     "t": "A Shared Repository",
+     "de": "Ein gemeinsames Repository",
+     "scenes": [
+      {
+       "show": "title: The Laptop Falls into the Lake | Remote repositories",
+       "en": "All commits are on Ben's laptop. Then the laptop falls into a lake. What now?",
+       "de": "Alle Commits sind auf Bens Laptop. Dann fällt der Laptop in einen See. Was nun?"
+      },
+      {
+       "show": "term: remote repository = entferntes Repository",
+       "en": "A remote is a copy of the repository on a server, for example on GitHub or GitLab.",
+       "de": "Ein Remote ist eine Kopie des Repositorys auf einem Server, zum Beispiel bei GitHub oder GitLab."
+      },
+      {
+       "show": "code: git clone https://example.com/shop-app.git",
+       "en": "A new colleague types git clone. She gets all the files and the complete history.",
+       "de": "Eine neue Kollegin tippt „git clone“. Sie bekommt alle Dateien und die vollständige Geschichte."
+      },
+      {
+       "show": "hub: *Remote* > Mia's laptop, Ben's laptop, New colleague",
+       "en": "Everybody works on their own copy. The remote is the place where they meet.",
+       "de": "Alle arbeiten an ihrer eigenen Kopie. Das Remote ist der Ort, an dem sie sich treffen."
+      },
+      {
+       "show": "title: One meeting point for all",
+       "en": "Remember: a remote lets you share your work, and it is a second safe copy.",
+       "de": "Merk dir: Mit einem Remote teilst du deine Arbeit, und es ist eine zweite sichere Kopie."
+      }
+     ],
+     "terms": [
+      [
+       "clone a repository",
+       "ein Repository klonen"
+      ],
+      [
+       "remote server",
+       "der entfernte Server"
+      ],
+      [
+       "share your work",
+       "die eigene Arbeit teilen"
+      ],
+      [
+       "safe copy",
+       "die sichere Kopie"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What do you get with git clone?",
+       "o": [
+        "only the newest version of one file",
+        "an empty folder with a name",
+        "all files and the whole history"
+       ],
+       "a": 2,
+       "e": "A clone is a complete copy."
+      },
+      {
+       "q": "What is a remote?",
+       "o": [
+        "a copy of the repository on a server",
+        "a device for the television",
+        "a colleague who works at home"
+       ],
+       "a": 0,
+       "e": "The team shares its work there."
+      },
+      {
+       "q": "Where do team members make their changes?",
+       "o": [
+        "directly in the hidden folder",
+        "in their own copy",
+        "in the same open window"
+       ],
+       "a": 1,
+       "e": "They share the changes later."
+      }
+     ]
+    },
+    {
+     "id": "push-and-pull",
+     "t": "Push and Pull",
+     "de": "Push und Pull",
+     "scenes": [
+      {
+       "show": "title: Give and Take | git push and git pull",
+       "en": "Mia has three new commits. Ben cannot see them yet. They exist only on her laptop.",
+       "de": "Mia hat drei neue Commits. Ben kann sie noch nicht sehen. Sie sind nur auf ihrem Laptop."
+      },
+      {
+       "show": "vs: *git push*: from your laptop; to the server | *git pull*: from the server; to your laptop",
+       "en": "With git push, she sends her commits to the server. With git pull, Ben gets them.",
+       "de": "Mit „git push“ schickt sie ihre Commits auf den Server. Mit „git pull“ holt Ben sie sich."
+      },
+      {
+       "show": "code: git push\n---\n! [rejected]  main -> main (fetch first)",
+       "en": "Sometimes the push is rejected. That means the server has commits that you do not have yet.",
+       "de": "Manchmal wird der Push abgelehnt. Das heißt, der Server hat Commits, die du noch nicht hast."
+      },
+      {
+       "show": "flow: git pull > *Check and test* > git push",
+       "en": "Do not panic. Pull first, test if everything works, and then push again.",
+       "de": "Keine Panik. Hol dir zuerst die Änderungen, teste, ob alles funktioniert, und pushe dann noch einmal."
+      },
+      {
+       "show": "title: Pull before you push",
+       "en": "Remember: get the work of the others before you share your own.",
+       "de": "Merk dir: Hol dir die Arbeit der anderen, bevor du deine eigene teilst."
+      }
+     ],
+     "terms": [
+      [
+       "push your commits",
+       "die eigenen Commits hochladen"
+      ],
+      [
+       "pull the latest changes",
+       "die neuesten Änderungen holen"
+      ],
+      [
+       "be rejected",
+       "abgelehnt werden"
+      ],
+      [
+       "test if it works",
+       "testen, ob es funktioniert"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does git push do?",
+       "o": [
+        "it gets commits from the server",
+        "it removes your last commit",
+        "it sends your commits to the server"
+       ],
+       "a": 2,
+       "e": "Push means from you to the remote."
+      },
+      {
+       "q": "Why can a push be rejected?",
+       "o": [
+        "the laptop is not new enough",
+        "the message starts with a verb",
+        "the server has commits that you do not have"
+       ],
+       "a": 2,
+       "e": "You must get these commits first."
+      },
+      {
+       "q": "What should you do after a rejected push?",
+       "o": [
+        "pull first and then push again",
+        "write an e-mail to GitHub",
+        "delete all your commits"
+       ],
+       "a": 0,
+       "e": "Then both histories fit together."
+      }
+     ]
+    },
+    {
+     "id": "ask-for-a-review",
+     "t": "Ask for a Review",
+     "de": "Um Prüfung bitten",
+     "scenes": [
+      {
+       "show": "title: Four Eyes See More | Pull requests",
+       "en": "Before a book is printed, another person reads it. Good teams do the same with code.",
+       "de": "Bevor ein Buch gedruckt wird, liest es noch jemand. Gute Teams machen das mit Code genauso."
+      },
+      {
+       "show": "flow: Push > *Pull request* > Review > Merge",
+       "en": "You push your branch and open a pull request. It says: please look at my work and merge it.",
+       "de": "Du pushst deinen Branch und öffnest einen Pull Request. Er sagt: Bitte seht euch meine Arbeit an und führt sie zusammen."
+      },
+      {
+       "show": "list: What did you change? | *Why did you change it?* | How can we test it?",
+       "en": "A good description answers three questions: what, why, and how to test it.",
+       "de": "Eine gute Beschreibung beantwortet drei Fragen: was, warum und wie man es testet."
+      },
+      {
+       "show": "talk: Ben: Could you explain this line? | Mia: Sure. It checks the age of the customer.",
+       "en": "Reviews are polite. Ask questions about the code, and do not criticize the person.",
+       "de": "Reviews sind höflich. Stell Fragen zum Code und kritisiere nicht die Person."
+      },
+      {
+       "show": "title: Ask, explain, improve",
+       "en": "Remember: a pull request is an invitation to talk about your code. On GitLab, it is called a merge request.",
+       "de": "Merk dir: Ein Pull Request ist eine Einladung, über deinen Code zu sprechen. Bei GitLab heißt er Merge Request."
+      }
+     ],
+     "terms": [
+      [
+       "open a pull request",
+       "einen Pull Request öffnen"
+      ],
+      [
+       "review the code",
+       "den Code prüfen"
+      ],
+      [
+       "write a description",
+       "eine Beschreibung schreiben"
+      ],
+      [
+       "ask a polite question",
+       "eine höfliche Frage stellen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a pull request?",
+       "o": [
+        "an order to buy new software",
+        "a request to check and merge your branch",
+        "a command that downloads Git"
+       ],
+       "a": 1,
+       "e": "It starts a discussion before the merge."
+      },
+      {
+       "q": "Which question belongs in the description?",
+       "o": [
+        "Why did you change it?",
+        "How old is your laptop?",
+        "Who is the best developer?"
+       ],
+       "a": 0,
+       "e": "Readers must understand your reason."
+      },
+      {
+       "q": "What should a review talk about?",
+       "o": [
+        "the weather",
+        "the code",
+        "the person"
+       ],
+       "a": 1,
+       "e": "Good feedback stays with the work."
+      }
+     ]
+    },
+    {
+     "id": "undoing-mistakes",
+     "t": "Undoing Mistakes",
+     "de": "Fehler rückgängig machen",
+     "scenes": [
+      {
+       "show": "title: Oh No, What Have I Done? | Undo with Git",
+       "en": "Everybody makes mistakes. The good news: in Git, you can repair almost everything.",
+       "de": "Alle machen Fehler. Die gute Nachricht: In Git kann man fast alles reparieren."
+      },
+      {
+       "show": "code: git restore login.js",
+       "en": "You changed a file and do not like it. Git restore brings back the last version. Careful: your changes are lost.",
+       "de": "Du hast eine Datei geändert, und sie gefällt dir nicht. „git restore“ holt die letzte Version zurück. Vorsicht: Deine Änderungen gehen verloren."
+      },
+      {
+       "show": "code: git restore --staged notes.txt",
+       "en": "You added the wrong file. This command takes it out of the staging area. The file itself stays the same.",
+       "de": "Du hast die falsche Datei hinzugefügt. Dieser Befehl nimmt sie aus dem Bereitstellungsbereich. Die Datei selbst bleibt gleich."
+      },
+      {
+       "show": "code: git revert 9f2c1ab",
+       "en": "A bad commit is already on the server. Git revert makes a new commit that does the opposite.",
+       "de": "Ein schlechter Commit ist schon auf dem Server. „git revert“ macht einen neuen Commit, der das Gegenteil tut."
+      },
+      {
+       "show": "title: Shared history stays",
+       "en": "Remember: when others already have your commit, use revert. Do not change the history that you share.",
+       "de": "Merk dir: Wenn andere deinen Commit schon haben, benutze „revert“. Ändere nicht die Geschichte, die ihr teilt."
+      }
+     ],
+     "terms": [
+      [
+       "undo a change",
+       "eine Änderung rückgängig machen"
+      ],
+      [
+       "restore a file",
+       "eine Datei wiederherstellen"
+      ],
+      [
+       "do the opposite",
+       "das Gegenteil tun"
+      ],
+      [
+       "shared history",
+       "die gemeinsame Geschichte"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which command is right for a commit that others already have?",
+       "o": [
+        "git clone",
+        "git restore",
+        "git revert"
+       ],
+       "a": 2,
+       "e": "It adds a new commit and keeps the history."
+      },
+      {
+       "q": "What happens to your changes with git restore and a file name?",
+       "o": [
+        "they are saved twice",
+        "they are sent to the team",
+        "they are lost"
+       ],
+       "a": 2,
+       "e": "The file goes back to the last saved state."
+      },
+      {
+       "q": "What does a revert commit do?",
+       "o": [
+        "the opposite of the bad commit",
+        "the same as the bad commit",
+        "nothing at all"
+       ],
+       "a": 0,
+       "e": "So the mistake disappears, but the history stays."
+      }
+     ]
+    },
+    {
+     "id": "a-normal-day-with-git",
+     "t": "A Normal Day with Git",
+     "de": "Ein normaler Tag mit Git",
+     "scenes": [
+      {
+       "show": "title: Nine O'Clock, Coffee, Git | The daily routine",
+       "en": "Ben comes to work. What does he do with Git on a normal day?",
+       "de": "Ben kommt zur Arbeit. Was macht er an einem normalen Tag mit Git?"
+      },
+      {
+       "show": "flow: git pull > *New branch* > Commits > Pull request",
+       "en": "He pulls the latest version and creates a branch. He works in small commits, pushes, and opens a pull request.",
+       "de": "Er holt die neueste Version und legt einen Branch an. Er arbeitet in kleinen Commits, pusht und öffnet einen Pull Request."
+      },
+      {
+       "show": "talk: Ben: I pushed the fix. Could you review it? | Mia: Of course. I will do it after lunch.",
+       "en": "He tells the team about it. Short and friendly messages are best.",
+       "de": "Er sagt dem Team Bescheid. Kurze und freundliche Nachrichten sind am besten."
+      },
+      {
+       "show": "list: *Lost? Type git status* | Before work: pull | After a small step: commit | At the end of the day: push",
+       "en": "These four habits are enough for most days. And when you are lost, git status tells you more.",
+       "de": "Diese vier Gewohnheiten reichen an den meisten Tagen. Und wenn du nicht weiterweißt, hilft „git status“."
+      },
+      {
+       "show": "title: You do not need every command",
+       "en": "Remember: a few commands and good habits are more important than knowing everything.",
+       "de": "Merk dir: Ein paar Befehle und gute Gewohnheiten sind wichtiger, als alles zu wissen."
+      }
+     ],
+     "terms": [
+      [
+       "daily routine",
+       "die tägliche Routine"
+      ],
+      [
+       "good habit",
+       "die gute Gewohnheit"
+      ],
+      [
+       "the latest version",
+       "die neueste Version"
+      ],
+      [
+       "at the end of the day",
+       "am Ende des Tages"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does Ben do first in the morning?",
+       "o": [
+        "he pulls the latest version",
+        "he deletes his branch",
+        "he writes the description"
+       ],
+       "a": 0,
+       "e": "So he starts with the work of the others."
+      },
+      {
+       "q": "Which command helps when you do not know where you are?",
+       "o": [
+        "git push, two times",
+        "git status, as always",
+        "git clone, in a new folder"
+       ],
+       "a": 1,
+       "e": "It shows the branch and the changed files."
+      },
+      {
+       "q": "What is more important than knowing every command?",
+       "o": [
+        "a large team",
+        "good habits",
+        "a fast internet connection"
+       ],
+       "a": 1,
+       "e": "A few commands are enough for daily work."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Beschreibe deinen Arbeitsablauf",
+    "steps": [
+     "Zeichne den Weg einer Änderung vom ersten Tippen bis zum Merge auf.",
+     "Schreib eine kurze Beschreibung für einen Pull Request mit den drei Fragen „was“, „warum“ und „wie testen“, auf Englisch.",
+     "Erkläre den Ablauf laut in einer Minute, als würdest du einen neuen Kollegen einarbeiten."
+    ],
+    "phrases": [
+     [
+      "I have opened a pull request.",
+      "Ich habe einen Pull Request geöffnet."
+     ],
+     [
+      "Could you take a look at my code, please?",
+      "Könntest du dir bitte meinen Code ansehen?"
+     ],
+     [
+      "Please pull the latest changes first.",
+      "Bitte hol dir zuerst die neuesten Änderungen."
+     ]
+    ]
+   }
+  }
+ ]
+}

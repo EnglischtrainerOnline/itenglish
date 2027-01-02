@@ -1,0 +1,555 @@
+{
+ "title": "Internet Fundamentals",
+ "title_de": "Internet-Grundlagen",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF3",
+ "level": "A2–B1",
+ "teaser": "Warum kommt deine Nachricht in einer Sekunde in Kanada an? Sechs kurze Clips erklären, woraus das Internet besteht und wie Daten ihren Weg finden.",
+ "learn": [
+  "erklären, was das Internet ist und woraus es besteht",
+  "IP-Adressen, Pakete und Router auf Englisch beschreiben",
+  "sagen, was DNS tut",
+  "HTTP und HTTPS unterscheiden",
+  "erklären, wie ein Browser eine Seite aufbaut"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Keine IT-Vorkenntnisse"
+ ],
+ "about": "Der Kurs beginnt bei den Kabeln und Geräten und endet im Browser. Jede Lektion erklärt einen Baustein des Internets mit einem Beispiel aus dem Alltag. Danach kannst du den Weg einer Webseite in einfachen englischen Sätzen beschreiben.",
+ "chapters": [
+  {
+   "t": "How Data Travels",
+   "de": "Wie Daten reisen",
+   "lessons": [
+    {
+     "id": "a-network-of-networks",
+     "t": "A Network of Networks",
+     "de": "Ein Netz aus Netzen",
+     "scenes": [
+      {
+       "show": "title: A Network of Networks | Nobody owns all of it",
+       "en": "Your office has a network. Your home has a network, too. How can a laptop in Vienna talk to a server in Toronto?",
+       "de": "Dein Büro hat ein Netzwerk, dein Zuhause auch. Wie kann ein Laptop in Wien mit einem Server in Toronto sprechen?"
+      },
+      {
+       "show": "hub: *Internet* > Homes, Offices, Data centers, Phones",
+       "en": "The internet connects millions of smaller networks. Homes, offices, and data centers are all part of it.",
+       "de": "Das Internet verbindet Millionen kleinerer Netzwerke. Wohnungen, Büros und Rechenzentren gehören alle dazu."
+      },
+      {
+       "show": "flow: Laptop > Router > *Provider* > World",
+       "en": "Your router connects you to an internet service provider. The provider connects you to all the other networks.",
+       "de": "Dein Router verbindet dich mit einem Internetanbieter. Der Anbieter verbindet dich mit allen anderen Netzwerken."
+      },
+      {
+       "show": "list: Copper cable | *Fiber on land and under the sea* | Radio waves",
+       "en": "Most long distances are covered by fiber cables, even under the sea. Wi-Fi is usually only the last few meters.",
+       "de": "Lange Strecken laufen meist über Glasfaserkabel, sogar unter dem Meer. WLAN ist meistens nur das letzte kleine Stück."
+      },
+      {
+       "show": "title: Many networks, shared rules",
+       "en": "Remember: the internet is not one big computer. It is many networks that follow the same rules.",
+       "de": "Merk dir: Das Internet ist kein großer Computer. Es besteht aus vielen Netzwerken, die denselben Regeln folgen."
+      }
+     ],
+     "terms": [
+      [
+       "internet service provider",
+       "der Internetanbieter"
+      ],
+      [
+       "fiber optic cable",
+       "das Glasfaserkabel"
+      ],
+      [
+       "data center",
+       "das Rechenzentrum"
+      ],
+      [
+       "connect to a network",
+       "sich mit einem Netzwerk verbinden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the internet?",
+       "o": [
+        "a program on every laptop",
+        "one very large computer",
+        "many connected networks"
+       ],
+       "a": 2,
+       "e": "The internet joins many smaller networks."
+      },
+      {
+       "q": "Who connects a home router to other networks?",
+       "o": [
+        "the owner of the website",
+        "the maker of the laptop",
+        "the internet service provider"
+       ],
+       "a": 2,
+       "e": "The provider is the link between your home and the rest of the internet."
+      },
+      {
+       "q": "How do data usually cross an ocean?",
+       "o": [
+        "through fiber cables under the sea",
+        "through a long copper phone line",
+        "through the Wi-Fi of a ship"
+       ],
+       "a": 0,
+       "e": "Undersea fiber cables carry most of this traffic."
+      }
+     ]
+    },
+    {
+     "id": "every-device-needs-an-address",
+     "t": "Every Device Needs an Address",
+     "de": "Jedes Gerät braucht eine Adresse",
+     "scenes": [
+      {
+       "show": "title: Where Should It Go? | IP addresses",
+       "en": "You order a keyboard online. Without your address, the driver cannot find you. Data have the same problem.",
+       "de": "Du bestellst online eine Tastatur. Ohne deine Adresse findet der Fahrer dich nicht. Daten haben dasselbe Problem."
+      },
+      {
+       "show": "term: IP address = die IP-Adresse",
+       "en": "Every device on a network has an IP address. It says where data should go.",
+       "de": "Jedes Gerät in einem Netzwerk hat eine IP-Adresse. Sie sagt, wohin Daten gehen sollen."
+      },
+      {
+       "show": "vs: IPv4: *192.0.2.10*; about 4 billion addresses | IPv6: *2001:db8::10*; far more addresses",
+       "en": "There are two kinds. IPv4 addresses are short, but there are not enough of them. IPv6 has far more.",
+       "de": "Es gibt zwei Arten. IPv4-Adressen sind kurz, aber es gibt nicht genug davon. IPv6 hat viel mehr."
+      },
+      {
+       "show": "flow: Your devices > *Router* > One public address",
+       "en": "At home, your devices have private addresses. To the outside, they usually share one public IPv4 address.",
+       "de": "Zu Hause haben deine Geräte private Adressen. Nach außen teilen sie sich meistens eine öffentliche IPv4-Adresse."
+      },
+      {
+       "show": "title: No address, no delivery",
+       "en": "Remember: an IP address tells the network where to send data.",
+       "de": "Merk dir: Eine IP-Adresse sagt dem Netzwerk, wohin es Daten schicken soll."
+      }
+     ],
+     "terms": [
+      [
+       "IP address",
+       "die IP-Adresse"
+      ],
+      [
+       "private address",
+       "die private Adresse"
+      ],
+      [
+       "public address",
+       "die öffentliche Adresse"
+      ],
+      [
+       "share an address",
+       "sich eine Adresse teilen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does an IP address tell the network?",
+       "o": [
+        "how old the device is",
+        "which language the user speaks",
+        "where to send the data"
+       ],
+       "a": 2,
+       "e": "It works like the address on a parcel."
+      },
+      {
+       "q": "Why was IPv6 created?",
+       "o": [
+        "there are not enough IPv4 addresses",
+        "IPv4 costs money for every e-mail",
+        "IPv4 works only with cables"
+       ],
+       "a": 0,
+       "e": "IPv6 offers far more addresses."
+      },
+      {
+       "q": "What do devices at home usually share?",
+       "o": [
+        "one user password",
+        "one private IPv4 address",
+        "one public IPv4 address"
+       ],
+       "a": 2,
+       "e": "The router uses one public address for all of them."
+      }
+     ]
+    },
+    {
+     "id": "small-packets-many-routers",
+     "t": "Small Packets, Many Routers",
+     "de": "Kleine Pakete, viele Router",
+     "scenes": [
+      {
+       "show": "title: Sending a Photo in Pieces | Packets and routers",
+       "en": "You send a photo to a friend. It does not travel in one piece.",
+       "de": "Du schickst einer Freundin ein Foto. Es reist nicht in einem Stück."
+      },
+      {
+       "show": "flow: Photo > *Packets* > Photo",
+       "en": "Your device cuts the photo into small packets. At the other end, they are put together again.",
+       "de": "Dein Gerät zerlegt das Foto in kleine Pakete. Am anderen Ende werden sie wieder zusammengesetzt."
+      },
+      {
+       "show": "list: *Destination address* | Sender address | A piece of the data",
+       "en": "Each packet carries the address of the receiver, the address of the sender, and a small piece of the data.",
+       "de": "Jedes Paket trägt die Adresse des Empfängers, die Adresse des Absenders und ein kleines Stück der Daten."
+      },
+      {
+       "show": "flow: Router > *Router* > Router > Server",
+       "en": "Routers read the destination and pass the packet on. Packets can take different ways.",
+       "de": "Router lesen das Ziel und geben das Paket weiter. Pakete können verschiedene Wege nehmen."
+      },
+      {
+       "show": "talk: Mia: What if a packet gets lost? | Ben: TCP sends it again.",
+       "en": "Sometimes a packet gets lost. Then a protocol named TCP notices it and sends it again.",
+       "de": "Manchmal geht ein Paket verloren. Dann bemerkt es ein Protokoll namens TCP und schickt es noch einmal."
+      },
+      {
+       "show": "title: Cut, send, rebuild",
+       "en": "Remember: data travel in small packets, and routers show them the way.",
+       "de": "Merk dir: Daten reisen in kleinen Paketen, und Router zeigen ihnen den Weg."
+      }
+     ],
+     "terms": [
+      [
+       "data packet",
+       "das Datenpaket"
+      ],
+      [
+       "destination address",
+       "die Zieladresse"
+      ],
+      [
+       "pass a packet on",
+       "ein Paket weiterleiten"
+      ],
+      [
+       "get lost",
+       "verloren gehen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What happens to a photo before it is sent?",
+       "o": [
+        "it is printed by the router",
+        "it is saved on every router",
+        "it is cut into packets"
+       ],
+       "a": 2,
+       "e": "Large data are divided into small pieces."
+      },
+      {
+       "q": "What is the job of a router?",
+       "o": [
+        "drawing the web page",
+        "writing e-mails",
+        "passing packets on"
+       ],
+       "a": 2,
+       "e": "A router reads the destination and forwards the packet."
+      },
+      {
+       "q": "What does TCP do when a packet is missing?",
+       "o": [
+        "it turns off the router",
+        "it sends the packet again",
+        "it deletes the whole photo"
+       ],
+       "a": 1,
+       "e": "TCP makes sure that all packets arrive."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "From a Name to a Page",
+   "de": "Vom Namen zur Seite",
+   "lessons": [
+    {
+     "id": "dns-finds-the-number",
+     "t": "DNS Finds the Number",
+     "de": "DNS findet die Nummer",
+     "scenes": [
+      {
+       "show": "title: Names for People, Numbers for Machines | DNS",
+       "en": "You know the names of your friends, but probably not their phone numbers. Your phone looks them up for you.",
+       "de": "Du kennst die Namen deiner Freunde, aber wahrscheinlich nicht ihre Telefonnummern. Dein Handy schlägt sie für dich nach."
+      },
+      {
+       "show": "flow: example.com > *DNS* > 192.0.2.10",
+       "en": "The internet has something similar. DNS turns a domain name into an IP address.",
+       "de": "Das Internet hat etwas Ähnliches. DNS macht aus einem Domainnamen eine IP-Adresse."
+      },
+      {
+       "show": "flow: Browser > *DNS resolver* > DNS servers",
+       "en": "Your browser asks a DNS resolver. If the resolver does not know the answer, it asks other DNS servers.",
+       "de": "Dein Browser fragt einen DNS-Resolver. Kennt der Resolver die Antwort nicht, fragt er andere DNS-Server."
+      },
+      {
+       "show": "term: cache = Zwischenspeicher",
+       "en": "The answer is saved for a while in a cache. So the next visit is faster.",
+       "de": "Die Antwort wird eine Zeit lang in einem Zwischenspeicher aufbewahrt. Deshalb geht der nächste Besuch schneller."
+      },
+      {
+       "show": "title: First the name, then the number",
+       "en": "Remember: people use names, computers use addresses, and DNS connects the two.",
+       "de": "Merk dir: Menschen benutzen Namen, Computer benutzen Adressen, und DNS verbindet beides."
+      }
+     ],
+     "terms": [
+      [
+       "domain name",
+       "der Domainname"
+      ],
+      [
+       "look up an address",
+       "eine Adresse nachschlagen"
+      ],
+      [
+       "DNS server",
+       "der DNS-Server"
+      ],
+      [
+       "save an answer for later",
+       "eine Antwort für später speichern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does DNS do?",
+       "o": [
+        "it finds the IP address for a name",
+        "it makes pictures smaller",
+        "it protects a laptop from viruses"
+       ],
+       "a": 0,
+       "e": "DNS translates domain names into IP addresses."
+      },
+      {
+       "q": "Why is the second visit to a site often faster?",
+       "o": [
+        "the DNS answer is still in the cache",
+        "the server has moved closer to you",
+        "the domain name is shorter now"
+       ],
+       "a": 0,
+       "e": "The saved answer does not have to be looked up again."
+      },
+      {
+       "q": "What is \"example.com\"?",
+       "o": [
+        "a domain name",
+        "a public IP number",
+        "a type of cable"
+       ],
+       "a": 0,
+       "e": "It is a name that people can remember."
+      }
+     ]
+    },
+    {
+     "id": "asking-politely-http-and-https",
+     "t": "Asking Politely: HTTP and HTTPS",
+     "de": "Höflich fragen: HTTP und HTTPS",
+     "scenes": [
+      {
+       "show": "title: How a Browser Asks | HTTP and HTTPS",
+       "en": "In a café, you order, and the waiter brings your coffee. Browsers and web servers work in a similar way.",
+       "de": "Im Café bestellst du, und der Kellner bringt deinen Kaffee. Browser und Webserver arbeiten ähnlich."
+      },
+      {
+       "show": "flow: *Request* > Web server > *Response*",
+       "en": "The browser sends a request. The server sends back a response. The rules for this talk are called HTTP.",
+       "de": "Der Browser schickt eine Anfrage. Der Server schickt eine Antwort zurück. Die Regeln für dieses Gespräch heißen HTTP."
+      },
+      {
+       "show": "list: *200: everything is fine* | 404: page not found | 500: error on the server",
+       "en": "Every response has a status code. 200 means everything is fine. 404 means the page was not found.",
+       "de": "Jede Antwort hat einen Statuscode. 200 heißt: Alles ist in Ordnung. 404 heißt: Die Seite wurde nicht gefunden."
+      },
+      {
+       "show": "vs: HTTP: like a postcard; others can read it | *HTTPS*: like a closed letter; encrypted",
+       "en": "Plain HTTP is like a postcard. HTTPS encrypts the data, so other people on the network cannot read them.",
+       "de": "Einfaches HTTP ist wie eine Postkarte. HTTPS verschlüsselt die Daten, damit andere im Netzwerk sie nicht lesen können."
+      },
+      {
+       "show": "title: Request, response, and please encrypted",
+       "en": "Remember: HTTP is the conversation, and HTTPS makes it private.",
+       "de": "Merk dir: HTTP ist das Gespräch, und HTTPS macht es vertraulich."
+      }
+     ],
+     "terms": [
+      [
+       "send a request",
+       "eine Anfrage senden"
+      ],
+      [
+       "receive a response",
+       "eine Antwort erhalten"
+      ],
+      [
+       "status code",
+       "der Statuscode"
+      ],
+      [
+       "encrypt data",
+       "Daten verschlüsseln"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a browser send to a server?",
+       "o": [
+        "a request",
+        "a status code",
+        "a fiber cable"
+       ],
+       "a": 0,
+       "e": "The browser asks, and the server answers."
+      },
+      {
+       "q": "What does the status code 404 mean?",
+       "o": [
+        "the page is ready",
+        "the page was not found",
+        "the page is encrypted"
+       ],
+       "a": 1,
+       "e": "404 is the code for a missing page."
+      },
+      {
+       "q": "What does HTTPS add to HTTP?",
+       "o": [
+        "a second server",
+        "encryption",
+        "more colors"
+       ],
+       "a": 1,
+       "e": "HTTPS protects the data on their way."
+      }
+     ]
+    },
+    {
+     "id": "the-browser-builds-the-page",
+     "t": "The Browser Builds the Page",
+     "de": "Der Browser baut die Seite",
+     "scenes": [
+      {
+       "show": "title: From Text to Page | What the browser does",
+       "en": "The server sends mostly text. But you see buttons, colors, and pictures. Who builds all this?",
+       "de": "Der Server schickt hauptsächlich Text. Du siehst aber Knöpfe, Farben und Bilder. Wer baut das alles?"
+      },
+      {
+       "show": "list: *HTML: the content and its structure* | CSS: the look | JavaScript: the actions",
+       "en": "A page uses three languages. HTML holds the content, CSS describes the look, and JavaScript adds actions.",
+       "de": "Eine Seite benutzt drei Sprachen. HTML enthält den Inhalt, CSS beschreibt das Aussehen, und JavaScript fügt Aktionen hinzu."
+      },
+      {
+       "show": "flow: Read HTML > *Load files* > Apply styles > Draw page",
+       "en": "The browser reads the HTML and finds links to other files. It loads them, applies the styles, and draws the page.",
+       "de": "Der Browser liest das HTML und findet Verweise auf andere Dateien. Er lädt sie, wendet die Stile an und zeichnet die Seite."
+      },
+      {
+       "show": "talk: Mia: Why is this page so slow? | Ben: It loads forty large pictures.",
+       "en": "A page often needs many files. Large pictures and many scripts make it slow.",
+       "de": "Eine Seite braucht oft viele Dateien. Große Bilder und viele Skripte machen sie langsam."
+      },
+      {
+       "show": "title: The server sends, the browser builds",
+       "en": "Remember: the server delivers the files, but the page is built on your own device.",
+       "de": "Merk dir: Der Server liefert die Dateien, aber die Seite wird auf deinem eigenen Gerät gebaut."
+      }
+     ],
+     "terms": [
+      [
+       "load a file",
+       "eine Datei laden"
+      ],
+      [
+       "apply styles",
+       "Stile anwenden"
+      ],
+      [
+       "draw the page",
+       "die Seite zeichnen"
+      ],
+      [
+       "structure of a page",
+       "die Struktur einer Seite"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which language holds the content of a page?",
+       "o": [
+        "HTML",
+        "CSS",
+        "TCP"
+       ],
+       "a": 0,
+       "e": "HTML contains the text and its structure."
+      },
+      {
+       "q": "Where is the page put together?",
+       "o": [
+        "in the browser on your device",
+        "in the router of the provider",
+        "in the undersea cable"
+       ],
+       "a": 0,
+       "e": "The browser builds the page from the files."
+      },
+      {
+       "q": "What can make a page slow?",
+       "o": [
+        "a short domain name",
+        "many large pictures",
+        "the status code 200"
+       ],
+       "a": 1,
+       "e": "Large files take longer to load."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Beobachte eine Webseite beim Laden",
+    "steps": [
+     "Öffne eine beliebige Webseite im Browser und drücke F12. Wähle den Bereich „Netzwerk“ und lade die Seite neu.",
+     "Zähle: Wie viele Dateien werden ungefähr geladen? Welche ist die größte?",
+     "Suche den Statuscode der ersten Anfrage.",
+     "Erkläre laut auf Englisch in fünf Sätzen, was zwischen Enter und der fertigen Seite passiert."
+    ],
+    "phrases": [
+     [
+      "First, the browser asks DNS for the address.",
+      "Zuerst fragt der Browser DNS nach der Adresse."
+     ],
+     [
+      "Then it sends a request to the server.",
+      "Dann schickt er eine Anfrage an den Server."
+     ],
+     [
+      "The largest file is a picture.",
+      "Die größte Datei ist ein Bild."
+     ]
+    ]
+   }
+  }
+ ]
+}

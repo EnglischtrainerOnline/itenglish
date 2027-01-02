@@ -23,7 +23,8 @@ var KINDS={
   num:["One big number","num: 99.9 % | uptime per year"],
   bars:["Bar chart","bars: SSD = 500 MB/s | HDD = 120 MB/s"],
   talk:["Short dialogue","talk: Mia: The page is down. | Ben: I will check the server."],
-  code:["Command and output","code: ping example.com\n---\nReply from 192.0.2.10: time=12ms"]
+  code:["Command and output","code: ping example.com\n---\nReply from 192.0.2.10: time=12ms"],
+  src:["Program code (no command prompt)","src: let name = \"Mia\";\nconsole.log(name);\n---\nMia"]
 };
 function bits(s,sep){ return s.split(sep).map(function(x){ return x.trim(); }).filter(Boolean); }
 function item(s){ var on=/\*[^*]+\*/.test(s); return {t:s.replace(/\*([^*]+)\*/g,"$1").trim(),on:on}; }
@@ -33,7 +34,7 @@ function parseShow(src){
   k=m[1]; v=m[2].trim(); if(!KINDS[k]) return {err:"unknown kind \""+k+"\". Possible: "+Object.keys(KINDS).join(", ")};
   function lim(list,lo,hi,len,what){ if(list.length<lo||list.length>hi) return what+": "+lo+" to "+hi+" are possible, here are "+list.length; var x=list.filter(function(i){ return (i.t||i).length>len; })[0]; return x?"\""+(x.t||x)+"\" is too long (at most "+len+" characters)":""; }
   r={k:k};
-  if(k==="code"){
+  if(k==="code"||k==="src"){ r.k="code"; r.src=k==="src";
     a=v.split(/\n\s*---\s*\n/); r.c=a[0].split("\n"); r.o=a.length>1?a.slice(1).join("\n").split("\n"):[];
     r.err=r.c.length+r.o.length>9?"at most 9 lines fit on the stage":r.c.concat(r.o).some(function(l){ return l.length>56; })?"a line has more than 56 characters":""; return r;
   }
@@ -61,6 +62,7 @@ function secs(l,rate){ return (l.scenes||[]).reduce(function(n,s){ return n+(rat
 function slug(s){ return String(s||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60).replace(/-+$/,""); }
 function str(x){ return typeof x==="string"&&!!x.trim(); }
 function pair(p){ return Array.isArray(p)&&p.length===2&&str(p[0])&&str(p[1]); }
+function rk(s){ return norm(s)||String(s); }   /* Antworten nur aus Zeichen, z. B. "===" */
 function norm(s){ return String(s).toLowerCase().replace(/[^a-z0-9äöüß]+/g," ").trim(); }
 
 /* eine Lektion -> Liste von Fehlern */
@@ -105,11 +107,11 @@ function check(c){
     k.lessons.forEach(function(l,j){ L++; var q=p+", lesson "+(j+1)+(l&&l.t?" ("+l.t+")":""); checkLesson(l).forEach(function(x){ bad(q+": "+x); });
       if(!l) return; if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.id||"")) bad(q+": id must be lowercase letters, digits and hyphens"); else if(ids[l.id]) bad(q+": the id "+l.id+" exists twice"); ids[l.id]=1;
       var s=Math.round(secs(l)); if(l.scenes&&l.scenes.length&&(s<35||s>200)) W.push(q+": the clip takes about "+s+" seconds. 60 to 120 are ideal.");
-      (l.quiz||[]).forEach(function(z){ if(z&&Array.isArray(z.o)&&str(z.o[z.a])){ Q++; right[norm(z.o[z.a])]=1; var m=z.o[z.a].length; if(z.o.every(function(x,n){ return n===z.a||x.length<m; })) longest++; } }); });
+      (l.quiz||[]).forEach(function(z){ if(z&&Array.isArray(z.o)&&str(z.o[z.a])){ Q++; right[rk(z.o[z.a])]=1; var m=z.o[z.a].length; if(z.o.every(function(x,n){ return n===z.a||x.length<m; })) longest++; } }); });
     var t=k.task; if(t!=null&&(typeof t!=="object"||!str(t.t)||!Array.isArray(t.steps)||t.steps.length<2||t.steps.length>8||!t.steps.every(str)||t.phrases!=null&&(!Array.isArray(t.phrases)||t.phrases.length>8||!t.phrases.every(pair)))) bad(p+": the practice task needs a title, 2 to 8 steps and up to 8 phrases"); });
   if(L>MAXL) bad("a course has at most "+MAXL+" lessons");
   /* Kips Regel (2.1.2027): Was irgendwo die richtige Antwort ist, soll nirgends als falsche Option stehen. Feste Listen sind ausgenommen, deshalb nur ein Hinweis. */
-  (Array.isArray(c.chapters)?c.chapters:[]).forEach(function(k){ (k&&Array.isArray(k.lessons)?k.lessons:[]).forEach(function(l){ (l&&Array.isArray(l.quiz)?l.quiz:[]).forEach(function(z){ if(z&&Array.isArray(z.o)) z.o.forEach(function(o,n){ if(n!==z.a&&right[norm(o)]) W.push("\""+o+"\" is a wrong answer in \""+z.q+"\", but a right answer elsewhere in this course. Better use another wrong answer there."); }); }); }); });
+  (Array.isArray(c.chapters)?c.chapters:[]).forEach(function(k){ (k&&Array.isArray(k.lessons)?k.lessons:[]).forEach(function(l){ (l&&Array.isArray(l.quiz)?l.quiz:[]).forEach(function(z){ if(z&&Array.isArray(z.o)) z.o.forEach(function(o,n){ if(n!==z.a&&right[rk(o)]) W.push("\""+o+"\" is a wrong answer in \""+z.q+"\", but a right answer elsewhere in this course. Better use another wrong answer there."); }); }); }); });
   if(Q>5&&longest>Q*.5) W.push("In "+longest+" of "+Q+" questions the right answer is the longest one. Students notice that.");
   if(c.sources!=null&&(!Array.isArray(c.sources)||c.sources.length>12||!c.sources.every(function(s){ return s&&str(s.t)&&/^https:\/\/[^\s"'<>]+$/.test(s.u||""); }))) bad("SOURCE: each source is a title and a full https address");
   return {err:E,warn:W};

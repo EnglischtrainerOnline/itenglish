@@ -1,0 +1,752 @@
+{
+ "title": "HTML Fundamentals",
+ "title_de": "HTML-Grundlagen",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF10a",
+ "level": "A2–B1",
+ "teaser": "Jede Webseite beginnt mit HTML. In acht kurzen Clips schreibst du Überschriften, Links, Bilder und Formulare und erklärst deinen Code auf Englisch.",
+ "learn": [
+  "den Aufbau einer HTML-Seite erklären",
+  "Überschriften, Absätze, Listen, Links und Bilder einsetzen",
+  "eine Seite sinnvoll gliedern",
+  "ein einfaches Formular bauen",
+  "über Barrierefreiheit auf Englisch sprechen"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Ein Texteditor und ein Browser"
+ ],
+ "about": "Der Kurs baut Schritt für Schritt die kleine Webseite einer IT-Werkstatt. Zuerst lernst du die wichtigsten Elemente, danach gliederst du die Seite und machst sie für alle Menschen benutzbar.",
+ "chapters": [
+  {
+   "t": "Content First",
+   "de": "Zuerst der Inhalt",
+   "lessons": [
+    {
+     "id": "tags-and-elements",
+     "t": "Tags and Elements",
+     "de": "Tags und Elemente",
+     "scenes": [
+      {
+       "show": "title: Your First Tag | HTML elements",
+       "en": "A small repair shop needs a web page. You have some text. How does the browser know what is a heading and what is normal text?",
+       "de": "Eine kleine Reparaturwerkstatt braucht eine Webseite. Du hast etwas Text. Woher weiß der Browser, was eine Überschrift ist und was normaler Text?"
+      },
+      {
+       "show": "src: <p>We repair laptops.</p>",
+       "en": "You mark the text with tags. The letter p stands for paragraph.",
+       "de": "Du markierst den Text mit Tags. Der Buchstabe p steht für „paragraph“, also Absatz."
+      },
+      {
+       "show": "flow: Opening tag > *Content* > Closing tag",
+       "en": "Most elements have an opening tag, some content, and a closing tag. The closing tag has a slash.",
+       "de": "Die meisten Elemente haben ein öffnendes Tag, einen Inhalt und ein schließendes Tag. Das schließende Tag hat einen Schrägstrich."
+      },
+      {
+       "show": "src: <p class=\"intro\">We repair laptops.</p>",
+       "en": "A tag can also have attributes. They give extra information about the element.",
+       "de": "Ein Tag kann auch Attribute haben. Sie geben zusätzliche Informationen über das Element."
+      },
+      {
+       "show": "title: Open it, fill it, close it",
+       "en": "Remember: tags tell the browser what a piece of content is.",
+       "de": "Merk dir: Tags sagen dem Browser, was ein Stück Inhalt ist."
+      }
+     ],
+     "terms": [
+      [
+       "opening tag",
+       "das öffnende Tag"
+      ],
+      [
+       "closing tag",
+       "das schließende Tag"
+      ],
+      [
+       "HTML element",
+       "das HTML-Element"
+      ],
+      [
+       "add an attribute",
+       "ein Attribut hinzufügen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What do HTML tags describe?",
+       "o": [
+        "what a piece of content is",
+        "who visits the page",
+        "how fast the server of the website is"
+       ],
+       "a": 0,
+       "e": "Tags give meaning to the content."
+      },
+      {
+       "q": "How do you recognize a closing tag?",
+       "o": [
+        "it is always written in capital letters",
+        "it stands before the text",
+        "it has a slash"
+       ],
+       "a": 2,
+       "e": "The slash shows that the element ends."
+      },
+      {
+       "q": "What does an attribute do?",
+       "o": [
+        "it adds information to an element",
+        "it deletes the content",
+        "it closes the browser window at once"
+       ],
+       "a": 0,
+       "e": "An example is the class attribute."
+      }
+     ]
+    },
+    {
+     "id": "the-skeleton-of-a-page",
+     "t": "The Skeleton of a Page",
+     "de": "Das Gerüst einer Seite",
+     "scenes": [
+      {
+       "show": "title: Every Page Has a Skeleton | head and body",
+       "en": "You cannot see the skeleton of a person, but everything hangs on it. A web page has a skeleton, too.",
+       "de": "Das Skelett eines Menschen sieht man nicht, aber alles hängt daran. Auch eine Webseite hat ein Gerüst."
+      },
+      {
+       "show": "src: <!DOCTYPE html>\n<html lang=\"en\">\n  <head> ... </head>\n  <body> ... </body>\n</html>",
+       "en": "The first line says that this is modern HTML. Inside the html element, there is a head and a body.",
+       "de": "Die erste Zeile sagt, dass dies modernes HTML ist. Im Element html gibt es einen Kopf und einen Körper."
+      },
+      {
+       "show": "vs: *head*: title of the page; links to CSS | *body*: text and pictures; everything visitors see",
+       "en": "The head holds information about the page. The body holds everything that visitors see.",
+       "de": "Der Kopf enthält Informationen über die Seite. Der Körper enthält alles, was Besucher sehen."
+      },
+      {
+       "show": "src: <title>Miller IT Repairs</title>\n<meta charset=\"utf-8\">",
+       "en": "The title appears in the browser tab. The character set makes sure that letters like ä and ö look right.",
+       "de": "Der Titel erscheint im Browser-Tab. Der Zeichensatz sorgt dafür, dass Buchstaben wie ä und ö richtig aussehen."
+      },
+      {
+       "show": "title: Head for information, body for content",
+       "en": "Remember: the head is for the browser, and the body is for the reader.",
+       "de": "Merk dir: Der Kopf ist für den Browser und der Körper für die Leser."
+      }
+     ],
+     "terms": [
+      [
+       "browser tab",
+       "der Browser-Tab"
+      ],
+      [
+       "page title",
+       "der Seitentitel"
+      ],
+      [
+       "character set",
+       "der Zeichensatz"
+      ],
+      [
+       "visible content",
+       "der sichtbare Inhalt"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where does the visible content go?",
+       "o": [
+        "into the body",
+        "into the head",
+        "into the title"
+       ],
+       "a": 0,
+       "e": "Visitors see what is in the body."
+      },
+      {
+       "q": "Where can you see the title element?",
+       "o": [
+        "in the browser tab",
+        "in the status code",
+        "at the end of the page"
+       ],
+       "a": 0,
+       "e": "The title is shown in the tab."
+      },
+      {
+       "q": "Why do we set the character set?",
+       "o": [
+        "so that the page loads twice",
+        "so that special letters look right",
+        "so that pictures become smaller"
+       ],
+       "a": 1,
+       "e": "The wrong character set can destroy letters like ä."
+      }
+     ]
+    },
+    {
+     "id": "headings-paragraphs-and-lists",
+     "t": "Headings, Paragraphs, and Lists",
+     "de": "Überschriften, Absätze und Listen",
+     "scenes": [
+      {
+       "show": "title: Nobody Reads a Wall of Text | Structure your text",
+       "en": "You open a page and see one long block of text. What do you do? You probably close it.",
+       "de": "Du öffnest eine Seite und siehst einen langen Textblock. Was tust du? Wahrscheinlich schließt du sie."
+      },
+      {
+       "show": "src: <h1>Our Services</h1>\n<h2>Laptops</h2>\n<h2>Phones</h2>",
+       "en": "Headings help readers. They go from h1, the most important, down to h6.",
+       "de": "Überschriften helfen beim Lesen. Sie gehen von h1, der wichtigsten, bis h6."
+      },
+      {
+       "show": "stack: *h1: title of the page* | h2: main section | h3: part of a section",
+       "en": "Use them like a table of contents. Do not choose a heading just because of its size.",
+       "de": "Benutze sie wie ein Inhaltsverzeichnis. Wähle eine Überschrift nicht nur wegen ihrer Größe."
+      },
+      {
+       "show": "src: <ul>\n  <li>Screen repair</li>\n  <li>Data recovery</li>\n</ul>",
+       "en": "Use a list for several short points. The letters ul mean unordered list, and every point is a list item.",
+       "de": "Benutze eine Liste für mehrere kurze Punkte. Die Buchstaben ul bedeuten ungeordnete Liste, und jeder Punkt ist ein Listeneintrag."
+      },
+      {
+       "show": "vs: ul: bullet points; no fixed order | *ol*: numbers; step by step",
+       "en": "For steps in a fixed order, use an ordered list. Then the browser adds the numbers for you.",
+       "de": "Für Schritte in fester Reihenfolge nimmst du eine geordnete Liste. Dann setzt der Browser die Nummern für dich."
+      },
+      {
+       "show": "title: Structure helps everyone",
+       "en": "Remember: headings and lists show readers the way through your page.",
+       "de": "Merk dir: Überschriften und Listen zeigen den Lesern den Weg durch deine Seite."
+      }
+     ],
+     "terms": [
+      [
+       "main heading",
+       "die Hauptüberschrift"
+      ],
+      [
+       "ordered list",
+       "die geordnete Liste"
+      ],
+      [
+       "list item",
+       "der Listeneintrag"
+      ],
+      [
+       "structure a text",
+       "einen Text gliedern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which heading is the most important one?",
+       "o": [
+        "h1",
+        "h6",
+        "h3"
+       ],
+       "a": 0,
+       "e": "The levels go from h1 to h6."
+      },
+      {
+       "q": "Which list fits step-by-step instructions?",
+       "o": [
+        "a list of links",
+        "an unordered list",
+        "an ordered list"
+       ],
+       "a": 2,
+       "e": "An ordered list shows the order with numbers."
+      },
+      {
+       "q": "When should you use an h2 heading?",
+       "o": [
+        "for every single sentence",
+        "for a main section of the page",
+        "for text that should be small"
+       ],
+       "a": 1,
+       "e": "Headings show structure, not size."
+      }
+     ]
+    },
+    {
+     "id": "links-and-images",
+     "t": "Links and Images",
+     "de": "Links und Bilder",
+     "scenes": [
+      {
+       "show": "title: The Web Lives on Links | Links and images",
+       "en": "Without links, every page would be an island. Let us build a bridge.",
+       "de": "Ohne Links wäre jede Seite eine Insel. Bauen wir eine Brücke."
+      },
+      {
+       "show": "src: <a href=\"contact.html\">Contact us</a>",
+       "en": "The a element makes a link. The href attribute holds the address of the other page.",
+       "de": "Das Element a macht einen Link. Das Attribut href enthält die Adresse der anderen Seite."
+      },
+      {
+       "show": "vs: Weak: click here; more | *Strong*: read our price list; contact the help desk",
+       "en": "Choose a link text that says where the link goes. Click here tells the reader nothing.",
+       "de": "Wähle einen Linktext, der sagt, wohin der Link führt. „Hier klicken“ sagt den Lesern nichts."
+      },
+      {
+       "show": "src: <img src=\"shop.jpg\"\n     alt=\"Repair desk with two laptops\">",
+       "en": "An image needs a source and an alternative text. The image element has no closing tag.",
+       "de": "Ein Bild braucht eine Quelle und einen Alternativtext. Das Bildelement hat kein schließendes Tag."
+      },
+      {
+       "show": "talk: Mia: Who reads the alt text? | Ben: Screen readers, for people who cannot see the picture.",
+       "en": "Screen readers read the alternative text aloud. It also appears when the image cannot be loaded.",
+       "de": "Screenreader lesen den Alternativtext vor. Er erscheint auch, wenn das Bild nicht geladen werden kann."
+      },
+      {
+       "show": "title: Clear links, described images",
+       "en": "Remember: say where a link goes, and describe what an image shows.",
+       "de": "Merk dir: Sag, wohin ein Link führt, und beschreibe, was ein Bild zeigt."
+      }
+     ],
+     "terms": [
+      [
+       "link text",
+       "der Linktext"
+      ],
+      [
+       "alternative text",
+       "der Alternativtext"
+      ],
+      [
+       "screen reader",
+       "der Screenreader, das Vorleseprogramm"
+      ],
+      [
+       "describe an image",
+       "ein Bild beschreiben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the href attribute hold?",
+       "o": [
+        "the address of the link",
+        "the color of the text",
+        "the size of the image"
+       ],
+       "a": 0,
+       "e": "It tells the browser where to go."
+      },
+      {
+       "q": "Which is a good link text?",
+       "o": [
+        "More",
+        "Click here",
+        "Read our price list"
+       ],
+       "a": 2,
+       "e": "It says what the reader will find."
+      },
+      {
+       "q": "When is the alternative text useful?",
+       "o": [
+        "when the page has no heading",
+        "when the link is too long",
+        "when a person cannot see the image"
+       ],
+       "a": 2,
+       "e": "Screen readers read it aloud."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Baue die Startseite der Werkstatt",
+    "steps": [
+     "Erstelle eine Datei mit dem Namen index.html und schreibe das Gerüst aus Kopf und Körper.",
+     "Füge eine Hauptüberschrift, zwei Abschnitte mit h2 und eine Liste mit drei Leistungen ein.",
+     "Setze einen Link und ein Bild mit Alternativtext dazu.",
+     "Öffne die Datei im Browser und erkläre deinen Code laut auf Englisch."
+    ],
+    "phrases": [
+     [
+      "This element is a heading.",
+      "Dieses Element ist eine Überschrift."
+     ],
+     [
+      "The link goes to the contact page.",
+      "Der Link führt zur Kontaktseite."
+     ],
+     [
+      "I added an alternative text because …",
+      "Ich habe einen Alternativtext hinzugefügt, weil …"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Pages for Real People",
+   "de": "Seiten für echte Menschen",
+   "lessons": [
+    {
+     "id": "meaningful-sections",
+     "t": "Meaningful Sections",
+     "de": "Sinnvolle Bereiche",
+     "scenes": [
+      {
+       "show": "title: Boxes with a Meaning | Semantic HTML",
+       "en": "Imagine moving house with twenty boxes, and no box has a label. Many web pages look like this on the inside.",
+       "de": "Stell dir einen Umzug mit zwanzig Kartons vor, und keiner ist beschriftet. Viele Webseiten sehen innen so aus."
+      },
+      {
+       "show": "src: <div>...</div>\n<div>...</div>\n<div>...</div>",
+       "en": "A div is a box without a meaning. If everything is a div, nobody knows what is what.",
+       "de": "Ein div ist ein Kasten ohne Bedeutung. Wenn alles ein div ist, weiß niemand, was was ist."
+      },
+      {
+       "show": "stack: header | nav | *main* | footer",
+       "en": "Semantic elements have names with a meaning: header, navigation, main content, and footer.",
+       "de": "Semantische Elemente haben Namen mit Bedeutung: Kopfbereich, Navigation, Hauptinhalt und Fußbereich."
+      },
+      {
+       "show": "hub: *Semantic HTML* > Screen readers, Search engines, Your team",
+       "en": "This helps screen readers, search engines, and the next developer who reads your code.",
+       "de": "Das hilft Screenreadern, Suchmaschinen und der nächsten Person, die deinen Code liest."
+      },
+      {
+       "show": "title: Name your boxes",
+       "en": "Remember: choose the element that says what the content is. Use a div only when nothing else fits.",
+       "de": "Merk dir: Wähle das Element, das sagt, was der Inhalt ist. Nimm ein div nur, wenn nichts anderes passt."
+      }
+     ],
+     "terms": [
+      [
+       "semantic element",
+       "das semantische Element"
+      ],
+      [
+       "main content",
+       "der Hauptinhalt"
+      ],
+      [
+       "search engine",
+       "die Suchmaschine"
+      ],
+      [
+       "label a box",
+       "einen Kasten beschriften"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a div?",
+       "o": [
+        "a link to a search engine",
+        "the title of a page",
+        "a box without a meaning"
+       ],
+       "a": 2,
+       "e": "It only groups content."
+      },
+      {
+       "q": "Which element holds the most important content?",
+       "o": [
+        "footer",
+        "main",
+        "nav"
+       ],
+       "a": 1,
+       "e": "The name says it: main content."
+      },
+      {
+       "q": "Who profits from semantic elements?",
+       "o": [
+        "only the owner of the server",
+        "nobody, they are decoration",
+        "screen readers and search engines"
+       ],
+       "a": 2,
+       "e": "They can understand the parts of the page."
+      }
+     ]
+    },
+    {
+     "id": "tables-for-data",
+     "t": "Tables for Data",
+     "de": "Tabellen für Daten",
+     "scenes": [
+      {
+       "show": "title: Prices in Rows and Columns | Tables",
+       "en": "A customer wants to compare three prices. In a sentence, that is hard to read. In a table, it is easy.",
+       "de": "Ein Kunde möchte drei Preise vergleichen. In einem Satz ist das schwer zu lesen, in einer Tabelle ist es leicht."
+      },
+      {
+       "show": "src: <tr>\n  <th>Service</th>\n  <th>Price</th>\n</tr>",
+       "en": "The letters tr stand for table row. A th is a header cell. It names the column.",
+       "de": "Die Buchstaben tr stehen für Tabellenzeile. Ein th ist eine Kopfzelle. Sie benennt die Spalte."
+      },
+      {
+       "show": "src: <tr>\n  <td>New battery</td>\n  <td>80 euros</td>\n</tr>",
+       "en": "A td is a normal data cell. Here are a battery and its price.",
+       "de": "Ein td ist eine normale Datenzelle. Hier stehen ein Akku und sein Preis."
+      },
+      {
+       "show": "vs: *Good for tables*: prices; opening hours | Not for tables: the layout of a page; long texts",
+       "en": "Use tables for data, not for the layout of your page. Layout is the job of CSS.",
+       "de": "Benutze Tabellen für Daten, nicht für das Layout deiner Seite. Layout ist die Aufgabe von CSS."
+      },
+      {
+       "show": "title: Rows, cells, and clear headers",
+       "en": "Remember: a table is for data that belong together in rows and columns.",
+       "de": "Merk dir: Eine Tabelle ist für Daten, die in Zeilen und Spalten zusammengehören."
+      }
+     ],
+     "terms": [
+      [
+       "table row",
+       "die Tabellenzeile"
+      ],
+      [
+       "header cell",
+       "die Kopfzelle"
+      ],
+      [
+       "data cell",
+       "die Datenzelle"
+      ],
+      [
+       "compare prices",
+       "Preise vergleichen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a th element do?",
+       "o": [
+        "it draws a picture",
+        "it closes the table",
+        "it names a column or a row"
+       ],
+       "a": 2,
+       "e": "It is a header cell."
+      },
+      {
+       "q": "Which content belongs in a table?",
+       "o": [
+        "a long story about the company",
+        "opening hours for each day",
+        "the navigation menu"
+       ],
+       "a": 1,
+       "e": "These data fit into rows and columns."
+      },
+      {
+       "q": "What should you use for the layout of a page?",
+       "o": [
+        "a table",
+        "CSS",
+        "an image"
+       ],
+       "a": 1,
+       "e": "Tables are for data only."
+      }
+     ]
+    },
+    {
+     "id": "forms-that-work",
+     "t": "Forms That Work",
+     "de": "Formulare, die funktionieren",
+     "scenes": [
+      {
+       "show": "title: Let People Answer | Forms",
+       "en": "So far, your page only talks. Now visitors should be able to answer: with a form.",
+       "de": "Bisher spricht nur deine Seite. Jetzt sollen Besucher antworten können: mit einem Formular."
+      },
+      {
+       "show": "src: <label for=\"mail\">E-mail</label>\n<input id=\"mail\" type=\"email\">",
+       "en": "An input is a field. The label says what to write. The for attribute connects the label to the field.",
+       "de": "Ein input ist ein Feld. Das Label sagt, was man hineinschreiben soll. Das Attribut for verbindet das Label mit dem Feld."
+      },
+      {
+       "show": "list: *type=\"email\" checks the address* | type=\"date\" opens a calendar | type=\"password\" hides the letters",
+       "en": "The type matters. An e-mail field checks the address, and a date field usually opens a calendar.",
+       "de": "Der Typ ist wichtig. Ein E-Mail-Feld prüft die Adresse, und ein Datumsfeld öffnet meistens einen Kalender."
+      },
+      {
+       "show": "src: <button>Send message</button>",
+       "en": "A button sends the form. Add the word required to a field that must not stay empty.",
+       "de": "Ein Knopf schickt das Formular ab. Füge bei einem Feld, das nicht leer bleiben darf, das Wort „required“ hinzu."
+      },
+      {
+       "show": "talk: Mia: The browser checks everything. Are we safe? | Ben: No. The server must check it again.",
+       "en": "Checks in the browser help users, but they are not security. The server must check all data again.",
+       "de": "Prüfungen im Browser helfen den Benutzern, sind aber keine Sicherheit. Der Server muss alle Daten noch einmal prüfen."
+      },
+      {
+       "show": "title: One field, one label",
+       "en": "Remember: every field needs a label and the right type.",
+       "de": "Merk dir: Jedes Feld braucht ein Label und den richtigen Typ."
+      }
+     ],
+     "terms": [
+      [
+       "fill in a form",
+       "ein Formular ausfüllen"
+      ],
+      [
+       "input field",
+       "das Eingabefeld"
+      ],
+      [
+       "required field",
+       "das Pflichtfeld"
+      ],
+      [
+       "check the data",
+       "die Daten prüfen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a label do?",
+       "o": [
+        "it sends the form",
+        "it hides the password",
+        "it says what belongs in a field"
+       ],
+       "a": 2,
+       "e": "The label explains the field."
+      },
+      {
+       "q": "Which type is best for an e-mail address?",
+       "o": [
+        "email",
+        "password",
+        "date"
+       ],
+       "a": 0,
+       "e": "The browser can then check the address."
+      },
+      {
+       "q": "Why must the server check the data, too?",
+       "o": [
+        "checks in the browser can be skipped",
+        "browsers cannot read numbers",
+        "labels are not always visible"
+       ],
+       "a": 0,
+       "e": "A user can go around checks in the browser."
+      }
+     ]
+    },
+    {
+     "id": "a-page-for-everyone",
+     "t": "A Page for Everyone",
+     "de": "Eine Seite für alle",
+     "scenes": [
+      {
+       "show": "title: Can Everyone Use It? | Accessibility",
+       "en": "One user cannot see the screen. Another cannot use a mouse. Does your page still work for them?",
+       "de": "Ein Benutzer kann den Bildschirm nicht sehen. Eine andere kann keine Maus benutzen. Funktioniert deine Seite auch für sie?"
+      },
+      {
+       "show": "term: accessibility = Barrierefreiheit",
+       "en": "Accessibility means that all people can use your page, also people with disabilities.",
+       "de": "Barrierefreiheit bedeutet, dass alle Menschen deine Seite benutzen können, auch Menschen mit Behinderungen."
+      },
+      {
+       "show": "list: Headings in the right order | Alternative texts for images | *A label for every field* | The right language in the html tag",
+       "en": "You already know the most important steps: clear headings, described images, and a label for every field.",
+       "de": "Die wichtigsten Schritte kennst du schon: klare Überschriften, beschriebene Bilder und ein Label für jedes Feld."
+      },
+      {
+       "show": "flow: Put the mouse away > *Press Tab* > Press Enter",
+       "en": "Here is a quick test. Put the mouse away and use only the Tab key and Enter. Can you reach everything?",
+       "de": "Hier ist ein schneller Test. Leg die Maus weg und benutze nur die Tabulatortaste und Enter. Erreichst du alles?"
+      },
+      {
+       "show": "title: Good HTML is the first step",
+       "en": "Remember: if you use the right elements, a large part of accessibility comes for free.",
+       "de": "Merk dir: Wenn du die richtigen Elemente benutzt, bekommst du einen großen Teil der Barrierefreiheit geschenkt."
+      }
+     ],
+     "terms": [
+      [
+       "accessible page",
+       "die barrierefreie Seite"
+      ],
+      [
+       "people with disabilities",
+       "Menschen mit Behinderungen"
+      ],
+      [
+       "use only the keyboard",
+       "nur die Tastatur benutzen"
+      ],
+      [
+       "reach every link",
+       "jeden Link erreichen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does accessibility mean?",
+       "o": [
+        "the page is free of charge for everyone in Europe",
+        "the page opens without a password",
+        "all people can use the page"
+       ],
+       "a": 2,
+       "e": "It includes people with disabilities."
+      },
+      {
+       "q": "How can you test a page quickly?",
+       "o": [
+        "count the pictures on it",
+        "open it in a smaller window",
+        "use it with the Tab key only"
+       ],
+       "a": 2,
+       "e": "You should reach everything without a mouse."
+      },
+      {
+       "q": "What gives you a large part of accessibility?",
+       "o": [
+        "adding more animations",
+        "writing longer texts",
+        "using the right HTML elements"
+       ],
+       "a": 2,
+       "e": "Good HTML already contains much of it."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Ein Kontaktformular für alle",
+    "steps": [
+     "Ergänze deine Seite um die Bereiche header, main und footer.",
+     "Baue ein Formular mit Name, E-Mail und Nachricht. Jedes Feld bekommt ein Label.",
+     "Mach den Tastaturtest: Kannst du das ganze Formular ohne Maus ausfüllen?",
+     "Erkläre laut auf Englisch, was du für die Barrierefreiheit getan hast."
+    ],
+    "phrases": [
+     [
+      "Every field has a label.",
+      "Jedes Feld hat ein Label."
+     ],
+     [
+      "The form also works without a mouse.",
+      "Das Formular funktioniert auch ohne Maus."
+     ],
+     [
+      "I chose this element because …",
+      "Ich habe dieses Element gewählt, weil …"
+     ]
+    ]
+   }
+  }
+ ]
+}

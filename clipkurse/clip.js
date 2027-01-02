@@ -34,7 +34,7 @@ function draw(src){
   else if(r.k==="vs") h=r.i.map(function(s,n){ return '<div style="--n:'+n+'"><b>'+sym(s.t)+esc(s.t)+'</b><ul>'+s.i.map(function(x){ return '<li class="'+(x.on?"on":"")+'">'+esc(x.t)+'</li>'; }).join("")+'</ul></div>'; }).join("");
   else if(r.k==="bars"){ m=Math.max.apply(null,r.i.map(function(x){ return x.n; }))||1; h='<ol>'+r.i.map(function(x,n){ return '<li class="'+(x.on?"on":"")+'" style="--n:'+n+'"><span>'+esc(x.t)+'</span><i style="width:'+Math.max(2,x.n/m*100).toFixed(1)+'%"></i><b>'+esc(x.v)+'</b></li>'; }).join("")+'</ol>'; }
   else if(r.k==="talk"){ m=r.i[0].w; h='<ol>'+r.i.map(function(x,n){ return '<li class="'+(x.w===m?"":"re")+'" style="--n:'+n+'"><b>'+esc(x.w)+'</b><span>'+esc(x.t)+'</span></li>'; }).join("")+'</ol>'; }
-  else if(r.k==="code") h='<pre><i></i>'+r.c.map(function(l){ return '<b>$ </b>'+esc(l); }).join("\n")+(r.o.length?'\n<span>'+esc(r.o.join("\n"))+'</span>':"")+'</pre>';
+  else if(r.k==="code") h='<pre><i></i>'+r.c.map(function(l){ return (r.src?"":'<b>$ </b>')+esc(l); }).join("\n")+(r.o.length?'\n<span>'+esc(r.o.join("\n"))+'</span>':"")+'</pre>';
   return '<div class="ck-v ck-'+r.k+'" lang="en">'+h+'</div>';
 }
 

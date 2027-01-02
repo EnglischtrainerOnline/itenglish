@@ -1,0 +1,1346 @@
+{
+ "title": "JavaScript Foundations",
+ "title_de": "JavaScript-Grundlagen",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF10a",
+ "level": "A2–B1",
+ "teaser": "Bevor du ein Framework lernst, brauchst du die Basis. In 15 kurzen Clips lernst du JavaScript von der ersten Variable bis zum Abruf von Daten, auf einfachem Englisch.",
+ "learn": [
+  "Variablen, Datentypen und Bedingungen benutzen",
+  "Funktionen schreiben und erklären",
+  "mit Arrays und Objekten arbeiten",
+  "auf Klicks reagieren und eine Seite verändern",
+  "Daten laden und Fehler behandeln",
+  "Code auf Englisch vorlesen und beschreiben"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Grundwissen in HTML"
+ ],
+ "about": "Du baust in Gedanken die Kasse eines kleinen Cafés. Zuerst lernst du die Bausteine der Sprache, danach ordnest du Daten, und am Ende reagiert eine Webseite auf ihre Besucher.",
+ "chapters": [
+  {
+   "t": "The Building Blocks",
+   "de": "Die Bausteine",
+   "lessons": [
+    {
+     "id": "names-for-values",
+     "t": "Names for Values",
+     "de": "Namen für Werte",
+     "scenes": [
+      {
+       "show": "title: A Label on a Box | Variables",
+       "en": "A small café needs a program for its orders. A coffee costs three euros. Where do we keep this number?",
+       "de": "Ein kleines Café braucht ein Programm für seine Bestellungen. Ein Kaffee kostet drei Euro. Wo bewahren wir diese Zahl auf?"
+      },
+      {
+       "show": "src: const price = 3;\nlet cups = 2;",
+       "en": "We give the value a name. Such a name is called a variable. Now the program can use price and cups.",
+       "de": "Wir geben dem Wert einen Namen. So ein Name heißt Variable. Jetzt kann das Programm „price“ und „cups“ benutzen."
+      },
+      {
+       "show": "vs: *const*: the name keeps its value; use it first | let: you can give it a new value; for counters",
+       "en": "With const, you cannot give the name a new value. With let, you can. Start with const, and change to let only if you need it.",
+       "de": "Bei „const“ kannst du dem Namen keinen neuen Wert geben, bei „let“ schon. Beginne mit „const“ und wechsle nur zu „let“, wenn du es brauchst."
+      },
+      {
+       "show": "src: cups = cups + 1;\nconsole.log(cups);\n---\n3",
+       "en": "Here, the number of cups goes up by one. Console log shows the value, so you can check it.",
+       "de": "Hier steigt die Zahl der Tassen um eins. „console.log“ zeigt den Wert, damit du ihn prüfen kannst."
+      },
+      {
+       "show": "title: Good names save time",
+       "en": "Remember: a variable is a name for a value. Choose a name that says what it is.",
+       "de": "Merk dir: Eine Variable ist ein Name für einen Wert. Wähle einen Namen, der sagt, was es ist."
+      }
+     ],
+     "terms": [
+      [
+       "declare a variable",
+       "eine Variable deklarieren"
+      ],
+      [
+       "assign a value",
+       "einen Wert zuweisen"
+      ],
+      [
+       "number of cups",
+       "die Anzahl der Tassen"
+      ],
+      [
+       "check a value",
+       "einen Wert prüfen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a variable?",
+       "o": [
+        "a mistake in the code that you must repair",
+        "a name for a value",
+        "a button on a web page"
+       ],
+       "a": 1,
+       "e": "The program uses the name to get the value."
+      },
+      {
+       "q": "Which word do you use for a counter that goes up?",
+       "o": [
+        "let",
+        "log",
+        "const"
+       ],
+       "a": 0,
+       "e": "A counter needs new values."
+      },
+      {
+       "q": "What does console.log do?",
+       "o": [
+        "it stops the whole program",
+        "it shows a value",
+        "it saves the file on the server"
+       ],
+       "a": 1,
+       "e": "It is the simplest way to check your code."
+      }
+     ]
+    },
+    {
+     "id": "kinds-of-data",
+     "t": "Kinds of Data",
+     "de": "Arten von Daten",
+     "scenes": [
+      {
+       "show": "title: Two Plus Two Is Twenty-Two? | Data types",
+       "en": "A customer orders two cakes, and then two more. The program says twenty-two. What went wrong?",
+       "de": "Ein Kunde bestellt zwei Kuchen und dann noch zwei. Das Programm sagt zweiundzwanzig. Was ist schiefgegangen?"
+      },
+      {
+       "show": "list: *\"Mia\" is a string, a text* | 42 is a number | true and false are booleans",
+       "en": "Values have types. Text in quotes is a string. 42 is a number. True and false are booleans.",
+       "de": "Werte haben Typen. Text in Anführungszeichen ist ein String. 42 ist eine Zahl. Wahr und falsch sind boolesche Werte."
+      },
+      {
+       "show": "src: \"2\" + \"2\"\n2 + 2\n---\n\"22\"\n4",
+       "en": "The plus sign joins two strings, but it adds two numbers. Our program had strings.",
+       "de": "Das Pluszeichen verbindet zwei Strings, aber es addiert zwei Zahlen. Unser Programm hatte Strings."
+      },
+      {
+       "show": "src: const text = \"2\";\nconst amount = Number(text);",
+       "en": "Everything that a user types into a field is a string at first. Turn it into a number before you calculate.",
+       "de": "Alles, was ein Benutzer in ein Feld tippt, ist zuerst ein String. Mach eine Zahl daraus, bevor du rechnest."
+      },
+      {
+       "show": "title: Text or number?",
+       "en": "Remember: always ask yourself which type a value has.",
+       "de": "Merk dir: Frag dich immer, welchen Typ ein Wert hat."
+      }
+     ],
+     "terms": [
+      [
+       "data type",
+       "der Datentyp"
+      ],
+      [
+       "join two strings",
+       "zwei Strings verbinden"
+      ],
+      [
+       "add two numbers",
+       "zwei Zahlen addieren"
+      ],
+      [
+       "turn into a number",
+       "in eine Zahl umwandeln"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which value is a string?",
+       "o": [
+        "42",
+        "true",
+        "\"42\""
+       ],
+       "a": 2,
+       "e": "The quotes show that it is text."
+      },
+      {
+       "q": "What does plus do with two strings?",
+       "o": [
+        "it adds them like in a calculator",
+        "it deletes one of them",
+        "it joins them"
+       ],
+       "a": 2,
+       "e": "So \"2\" and \"2\" become \"22\"."
+      },
+      {
+       "q": "What type does text from an input field have?",
+       "o": [
+        "number, if it looks like one",
+        "boolean",
+        "string, always at first"
+       ],
+       "a": 2,
+       "e": "You must turn it into a number yourself."
+      }
+     ]
+    },
+    {
+     "id": "making-decisions",
+     "t": "Making Decisions",
+     "de": "Entscheidungen treffen",
+     "scenes": [
+      {
+       "show": "title: Free Cake or Not? | if and else",
+       "en": "Customers with ten stamps get a free cake. How does the program decide?",
+       "de": "Kunden mit zehn Stempeln bekommen ein Stück Kuchen gratis. Wie entscheidet das Programm?"
+      },
+      {
+       "show": "src: if (stamps >= 10) {\n  console.log(\"Free cake!\");\n} else {\n  console.log(\"Not yet.\");\n}",
+       "en": "If the condition is true, the first part runs. If not, the part after else runs.",
+       "de": "Wenn die Bedingung wahr ist, läuft der erste Teil. Wenn nicht, läuft der Teil nach „else“."
+      },
+      {
+       "show": "list: *=== is equal to* | !== is not equal to | >= greater than or equal to | && and",
+       "en": "Conditions compare values. Use three equal signs to ask if two values are the same.",
+       "de": "Bedingungen vergleichen Werte. Benutze drei Gleichheitszeichen, um zu fragen, ob zwei Werte gleich sind."
+      },
+      {
+       "show": "vs: One equal sign: gives a value; size = 5 | *Three equal signs*: compare; size === 5",
+       "en": "This is a typical mistake. One equal sign gives a value. Three equal signs compare.",
+       "de": "Das ist ein typischer Fehler. Ein Gleichheitszeichen gibt einen Wert. Drei Gleichheitszeichen vergleichen."
+      },
+      {
+       "show": "title: If this is true, do that",
+       "en": "Remember: a condition is a question that has only two answers, true or false.",
+       "de": "Merk dir: Eine Bedingung ist eine Frage mit nur zwei Antworten: wahr oder falsch."
+      }
+     ],
+     "terms": [
+      [
+       "check a condition",
+       "eine Bedingung prüfen"
+      ],
+      [
+       "be equal to",
+       "gleich sein"
+      ],
+      [
+       "greater than or equal to",
+       "größer als oder gleich"
+      ],
+      [
+       "compare two values",
+       "zwei Werte vergleichen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "When does the else part run?",
+       "o": [
+        "always, at the end of the program",
+        "when the condition is false",
+        "when the condition is true and the value is large"
+       ],
+       "a": 1,
+       "e": "Else means: in all other cases."
+      },
+      {
+       "q": "Which sign compares two values?",
+       "o": [
+        "=",
+        "===",
+        "+"
+       ],
+       "a": 1,
+       "e": "A single equal sign gives a value instead."
+      },
+      {
+       "q": "What answers can a condition have?",
+       "o": [
+        "true or false",
+        "a text in quotes",
+        "every number from one to ten"
+       ],
+       "a": 0,
+       "e": "It is a yes-or-no question."
+      }
+     ]
+    },
+    {
+     "id": "write-it-once",
+     "t": "Write It Once",
+     "de": "Nur einmal schreiben",
+     "scenes": [
+      {
+       "show": "title: The Same Recipe Again and Again | Functions",
+       "en": "A cook does not invent the soup again every day. She has a recipe and uses it.",
+       "de": "Eine Köchin erfindet die Suppe nicht jeden Tag neu. Sie hat ein Rezept und benutzt es."
+      },
+      {
+       "show": "src: function total(price, amount) {\n  return price * amount;\n}",
+       "en": "A function is a recipe. It has a name, it takes some values, and it returns a result.",
+       "de": "Eine Funktion ist ein Rezept. Sie hat einen Namen, nimmt Werte und gibt ein Ergebnis zurück."
+      },
+      {
+       "show": "src: const sum = total(3, 4);\nconsole.log(sum);\n---\n12",
+       "en": "You call the function with its name and the values in brackets. Here, the result is twelve.",
+       "de": "Du rufst die Funktion mit ihrem Namen und den Werten in Klammern auf. Hier ist das Ergebnis zwölf."
+      },
+      {
+       "show": "src: const total = (price, amount) =>\n  price * amount;",
+       "en": "There is also a short form with an arrow. It does the same. You will see it in a lot of modern code.",
+       "de": "Es gibt auch eine Kurzform mit einem Pfeil. Sie macht dasselbe. Du siehst sie in viel modernem Code."
+      },
+      {
+       "show": "title: One job, one function",
+       "en": "Remember: write it once, give it a clear name, and use it often.",
+       "de": "Merk dir: Schreib es einmal, gib ihm einen klaren Namen und benutze es oft."
+      }
+     ],
+     "terms": [
+      [
+       "call a function",
+       "eine Funktion aufrufen"
+      ],
+      [
+       "return a result",
+       "ein Ergebnis zurückgeben"
+      ],
+      [
+       "arrow function",
+       "die Pfeilfunktion"
+      ],
+      [
+       "in brackets",
+       "in Klammern"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is a function like?",
+       "o": [
+        "a list of guests at a large party",
+        "a recipe that you can use again",
+        "a broken machine"
+       ],
+       "a": 1,
+       "e": "You write it once and use it often."
+      },
+      {
+       "q": "What does return do?",
+       "o": [
+        "it gives back the result",
+        "it opens the last page",
+        "it starts the program from the beginning"
+       ],
+       "a": 0,
+       "e": "The caller gets this value."
+      },
+      {
+       "q": "What do you write in the brackets of a call?",
+       "o": [
+        "the name of the programmer",
+        "the date of the last change",
+        "the values for the function"
+       ],
+       "a": 2,
+       "e": "For example the price and the amount."
+      }
+     ]
+    },
+    {
+     "id": "do-it-again",
+     "t": "Do It Again",
+     "de": "Noch einmal",
+     "scenes": [
+      {
+       "show": "title: Twenty Chairs to Check | Loops",
+       "en": "In the evening, somebody has to check twenty tables. The work is the same for each table.",
+       "de": "Am Abend muss jemand zwanzig Tische prüfen. Die Arbeit ist bei jedem Tisch gleich."
+      },
+      {
+       "show": "src: for (let i = 1; i <= 3; i++) {\n  console.log(\"Table \" + i);\n}\n---\nTable 1\nTable 2\nTable 3",
+       "en": "A loop repeats code. This one starts at one, runs while i is not greater than three, and adds one each time.",
+       "de": "Eine Schleife wiederholt Code. Diese beginnt bei eins, läuft, solange i nicht größer als drei ist, und addiert jedes Mal eins."
+      },
+      {
+       "show": "flow: Start > *Condition true?* > Run the code > Add one",
+       "en": "Before every round, the program checks the condition. If it is false, the loop ends.",
+       "de": "Vor jeder Runde prüft das Programm die Bedingung. Ist sie falsch, endet die Schleife."
+      },
+      {
+       "show": "src: for (const name of guests) {\n  console.log(\"Hello \" + name);\n}",
+       "en": "For a list, this form is easier. You can read it aloud: for each name of guests, say hello.",
+       "de": "Für eine Liste ist diese Form einfacher. Du kannst sie laut lesen: für jeden Namen der Gäste, sag Hallo."
+      },
+      {
+       "show": "talk: Mia: My browser does not answer any more! | Ben: Maybe your loop never ends.",
+       "en": "Be careful: if the condition never becomes false, the loop never stops. That is an infinite loop.",
+       "de": "Vorsicht: Wenn die Bedingung nie falsch wird, hört die Schleife nie auf. Das ist eine Endlosschleife."
+      },
+      {
+       "show": "title: Let the computer repeat",
+       "en": "Remember: if you copy the same line three times, you probably need a loop.",
+       "de": "Merk dir: Wenn du dieselbe Zeile dreimal kopierst, brauchst du wahrscheinlich eine Schleife."
+      }
+     ],
+     "terms": [
+      [
+       "repeat the code",
+       "den Code wiederholen"
+      ],
+      [
+       "infinite loop",
+       "die Endlosschleife"
+      ],
+      [
+       "every round",
+       "jede Runde"
+      ],
+      [
+       "add one",
+       "eins addieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a loop do?",
+       "o": [
+        "it connects two computers with a cable",
+        "it repeats code",
+        "it makes the text bold"
+       ],
+       "a": 1,
+       "e": "The same lines run several times."
+      },
+      {
+       "q": "When does a loop end?",
+       "o": [
+        "after exactly one hundred rounds",
+        "when the user says stop",
+        "when its condition becomes false"
+       ],
+       "a": 2,
+       "e": "The program checks the condition before each round."
+      },
+      {
+       "q": "What is an infinite loop?",
+       "o": [
+        "a loop that never stops",
+        "a loop without any mistakes",
+        "a loop with a very long name"
+       ],
+       "a": 0,
+       "e": "Its condition never becomes false."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Rechnung für das Café",
+    "steps": [
+     "Öffne im Browser die Konsole (F12, Bereich „Konsole“).",
+     "Lege Variablen für Preis und Anzahl an und berechne die Summe mit einer eigenen Funktion.",
+     "Ergänze eine Bedingung: Ab 20 Euro gibt es ein Getränk gratis.",
+     "Lies deinen Code Zeile für Zeile laut auf Englisch vor."
+    ],
+    "phrases": [
+     [
+      "This function returns the total price.",
+      "Diese Funktion gibt den Gesamtpreis zurück."
+     ],
+     [
+      "If the total is greater than twenty, …",
+      "Wenn die Summe größer als zwanzig ist, …"
+     ],
+     [
+      "The loop runs three times.",
+      "Die Schleife läuft dreimal."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Working with Data",
+   "de": "Mit Daten arbeiten",
+   "lessons": [
+    {
+     "id": "lists-of-things",
+     "t": "Lists of Things",
+     "de": "Listen von Dingen",
+     "scenes": [
+      {
+       "show": "title: One Order, Many Items | Arrays",
+       "en": "A guest orders coffee, cake, and juice. Do we need three variables? No, we need one list.",
+       "de": "Eine Gästin bestellt Kaffee, Kuchen und Saft. Brauchen wir drei Variablen? Nein, wir brauchen eine Liste."
+      },
+      {
+       "show": "src: const order = [\"coffee\", \"cake\", \"juice\"];",
+       "en": "A list in square brackets is called an array. It keeps its values in order.",
+       "de": "Eine Liste in eckigen Klammern heißt Array. Es behält seine Werte in der Reihenfolge."
+      },
+      {
+       "show": "src: order[0]\norder.length\n---\n\"coffee\"\n3",
+       "en": "JavaScript counts from zero. So the first item has the number zero. Length tells you how many items there are.",
+       "de": "JavaScript zählt ab null. Deshalb hat das erste Element die Nummer null. „length“ sagt dir, wie viele Elemente es gibt."
+      },
+      {
+       "show": "src: order.push(\"tea\");\norder.includes(\"cake\");\n---\n4\ntrue",
+       "en": "Push adds something at the end and returns the new length. Includes asks if something is in the list.",
+       "de": "„push“ fügt am Ende etwas hinzu und gibt die neue Länge zurück. „includes“ fragt, ob etwas in der Liste ist."
+      },
+      {
+       "show": "title: Start counting at zero",
+       "en": "Remember: an array is an ordered list, and its first item has index zero.",
+       "de": "Merk dir: Ein Array ist eine geordnete Liste, und ihr erstes Element hat den Index null."
+      }
+     ],
+     "terms": [
+      [
+       "ordered list of values",
+       "die geordnete Liste von Werten"
+      ],
+      [
+       "first item",
+       "das erste Element"
+      ],
+      [
+       "add at the end",
+       "am Ende hinzufügen"
+      ],
+      [
+       "count from zero",
+       "ab null zählen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which index does the first item have?",
+       "o": [
+        "0",
+        "the same number as the length",
+        "1"
+       ],
+       "a": 0,
+       "e": "JavaScript counts from zero."
+      },
+      {
+       "q": "What does push do?",
+       "o": [
+        "it sorts the items by name",
+        "it moves the whole list to another file",
+        "it adds an item at the end"
+       ],
+       "a": 2,
+       "e": "The list gets longer by one."
+      },
+      {
+       "q": "What does length tell you?",
+       "o": [
+        "how many items there are",
+        "how fast the list loads",
+        "how long the first word is"
+       ],
+       "a": 0,
+       "e": "An array with three items has length 3."
+      }
+     ]
+    },
+    {
+     "id": "things-with-properties",
+     "t": "Things with Properties",
+     "de": "Dinge mit Eigenschaften",
+     "scenes": [
+      {
+       "show": "title: Everything About One Guest | Objects",
+       "en": "A guest has a name, a table, and a number of stamps. These facts belong together.",
+       "de": "Ein Gast hat einen Namen, einen Tisch und eine Zahl von Stempeln. Diese Angaben gehören zusammen."
+      },
+      {
+       "show": "src: const guest = {\n  name: \"Mia\",\n  table: 4,\n  stamps: 7\n};",
+       "en": "An object keeps them together. Each line is a property. It has a name and a value.",
+       "de": "Ein Objekt hält sie zusammen. Jede Zeile ist eine Eigenschaft. Sie hat einen Namen und einen Wert."
+      },
+      {
+       "show": "src: guest.stamps = 8;\nguest.name\n---\n\"Mia\"",
+       "en": "You read a property with a dot. You can change it in the same way.",
+       "de": "Du liest eine Eigenschaft mit einem Punkt. Genauso kannst du sie ändern."
+      },
+      {
+       "show": "vs: Array: many similar things; you use numbers | *Object*: one thing with many facts; you use names",
+       "en": "Use an array for many similar things. Use an object for one thing with many facts.",
+       "de": "Nimm ein Array für viele ähnliche Dinge. Nimm ein Objekt für ein Ding mit vielen Angaben."
+      },
+      {
+       "show": "title: One thing, many facts",
+       "en": "Remember: an object describes one thing with names and values. And you can put objects into an array.",
+       "de": "Merk dir: Ein Objekt beschreibt ein Ding mit Namen und Werten. Und du kannst Objekte in ein Array legen."
+      }
+     ],
+     "terms": [
+      [
+       "property of an object",
+       "die Eigenschaft eines Objekts"
+      ],
+      [
+       "belong together",
+       "zusammengehören"
+      ],
+      [
+       "similar things",
+       "ähnliche Dinge"
+      ],
+      [
+       "describe one thing",
+       "ein Ding beschreiben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is best for one guest with many facts?",
+       "o": [
+        "an object",
+        "an array of numbers only",
+        "a loop"
+       ],
+       "a": 0,
+       "e": "The facts get names, for example table and stamps."
+      },
+      {
+       "q": "How do you read the name of a guest?",
+       "o": [
+        "guest + name",
+        "name of guest",
+        "guest.name"
+       ],
+       "a": 2,
+       "e": "You use a dot and the name of the property."
+      },
+      {
+       "q": "When is an array better?",
+       "o": [
+        "for one single number",
+        "for one thing with many different facts",
+        "for many similar things"
+       ],
+       "a": 2,
+       "e": "For example for all orders of a day."
+      }
+     ]
+    },
+    {
+     "id": "change-a-whole-list",
+     "t": "Change a Whole List",
+     "de": "Eine ganze Liste ändern",
+     "scenes": [
+      {
+       "show": "title: Ten Percent Off for All | map and filter",
+       "en": "Today, everything costs ten percent less. Do we write a loop again? There is a nicer way.",
+       "de": "Heute kostet alles zehn Prozent weniger. Schreiben wir wieder eine Schleife? Es gibt einen schöneren Weg."
+      },
+      {
+       "show": "src: const sale = prices.map(p => p * 0.9);",
+       "en": "Map takes every price, calculates a new one, and puts the results into a new array.",
+       "de": "„map“ nimmt jeden Preis, berechnet einen neuen und legt die Ergebnisse in ein neues Array."
+      },
+      {
+       "show": "src: const cheap = prices.filter(p => p < 5);",
+       "en": "Filter keeps only the values that pass a test. Here, we get all prices under five euros.",
+       "de": "„filter“ behält nur die Werte, die einen Test bestehen. Hier bekommen wir alle Preise unter fünf Euro."
+      },
+      {
+       "show": "vs: *map*: same number of items; every item is changed | *filter*: often fewer items; no item is changed",
+       "en": "With map, the new list is as long as the old one. With filter, it is often shorter.",
+       "de": "Mit „map“ ist die neue Liste so lang wie die alte. Mit „filter“ ist sie oft kürzer."
+      },
+      {
+       "show": "title: The old list stays",
+       "en": "Remember: map changes each item, filter chooses items, and both give you a new array.",
+       "de": "Merk dir: „map“ ändert jedes Element, „filter“ wählt Elemente aus, und beide geben dir ein neues Array."
+      }
+     ],
+     "terms": [
+      [
+       "pass a test",
+       "einen Test bestehen"
+      ],
+      [
+       "calculate a new price",
+       "einen neuen Preis berechnen"
+      ],
+      [
+       "choose some items",
+       "einige Elemente auswählen"
+      ],
+      [
+       "ten percent off",
+       "zehn Prozent Rabatt"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which method chooses items from a list?",
+       "o": [
+        "filter",
+        "push",
+        "map"
+       ],
+       "a": 0,
+       "e": "It keeps only the items that pass the test."
+      },
+      {
+       "q": "How long is the new array after map?",
+       "o": [
+        "always shorter than the old one",
+        "as long as the old one",
+        "twice as long"
+       ],
+       "a": 1,
+       "e": "Every old item gives one new item."
+      },
+      {
+       "q": "What happens to the original array?",
+       "o": [
+        "it is sorted from A to Z",
+        "it is deleted after the calculation",
+        "it stays the same"
+       ],
+       "a": 2,
+       "e": "Both methods make a new array."
+      }
+     ]
+    },
+    {
+     "id": "talking-in-templates",
+     "t": "Talking in Templates",
+     "de": "Sätze mit Lücken",
+     "scenes": [
+      {
+       "show": "title: Hello, Mia! Your Total Is Nine Euros. | Template strings",
+       "en": "The program should write a friendly sentence with a name and a price. With plus signs, this gets ugly quickly.",
+       "de": "Das Programm soll einen freundlichen Satz mit Namen und Preis schreiben. Mit Pluszeichen wird das schnell hässlich."
+      },
+      {
+       "show": "src: \"Hello \" + name + \", you pay \"\n  + sum + \" euros.\"",
+       "en": "Look at all these quotes, spaces, and plus signs. One small mistake, and the sentence is broken.",
+       "de": "Sieh dir diese Anführungszeichen, Leerzeichen und Pluszeichen an. Ein kleiner Fehler, und der Satz ist kaputt."
+      },
+      {
+       "show": "src: `Hello ${name}, you pay ${sum} euros.`",
+       "en": "A template string is easier to read. It stands in backticks. The values go between a dollar sign with curly brackets.",
+       "de": "Ein Template-String ist leichter zu lesen. Er steht in Backticks. Die Werte stehen in geschweiften Klammern nach einem Dollarzeichen."
+      },
+      {
+       "show": "src: `Total: ${price * amount} euros`\n---\nTotal: 12 euros",
+       "en": "You can even calculate inside the brackets. Keep it short, so that people can still read it.",
+       "de": "Du kannst in den Klammern sogar rechnen. Halte es kurz, damit man es noch lesen kann."
+      },
+      {
+       "show": "title: A sentence with gaps",
+       "en": "Remember: a template string is a sentence with gaps, and JavaScript fills the gaps.",
+       "de": "Merk dir: Ein Template-String ist ein Satz mit Lücken, und JavaScript füllt die Lücken."
+      }
+     ],
+     "terms": [
+      [
+       "template string",
+       "der Template-String"
+      ],
+      [
+       "curly brackets",
+       "geschweifte Klammern"
+      ],
+      [
+       "fill the gaps",
+       "die Lücken füllen"
+      ],
+      [
+       "easy to read",
+       "leicht zu lesen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which signs stand around a template string?",
+       "o": [
+        "round brackets",
+        "backticks",
+        "double quotes"
+       ],
+       "a": 1,
+       "e": "Normal quotes make a normal string."
+      },
+      {
+       "q": "What can stand between the curly brackets?",
+       "o": [
+        "only a number from one to nine",
+        "a variable or a calculation",
+        "only the word name"
+       ],
+       "a": 1,
+       "e": "JavaScript puts the result into the text."
+      },
+      {
+       "q": "Why do many people like template strings?",
+       "o": [
+        "they work without any browser",
+        "they make the computer faster",
+        "they are easier to read"
+       ],
+       "a": 2,
+       "e": "You see the whole sentence at once."
+      }
+     ]
+    },
+    {
+     "id": "finding-the-bug",
+     "t": "Finding the Bug",
+     "de": "Den Fehler finden",
+     "scenes": [
+      {
+       "show": "title: It Worked Yesterday! | Reading error messages",
+       "en": "Suddenly, the page does nothing. There is a red text in the console. Many beginners are afraid of it.",
+       "de": "Plötzlich tut die Seite nichts. In der Konsole steht ein roter Text. Viele Anfänger haben Angst davor."
+      },
+      {
+       "show": "src: TypeError: guest is undefined\n    at showGuest (cafe.js:14)",
+       "en": "But the message wants to help. It tells you the type of the error, the reason, the file, and the line.",
+       "de": "Aber die Meldung will helfen. Sie nennt dir die Art des Fehlers, den Grund, die Datei und die Zeile."
+      },
+      {
+       "show": "list: *ReferenceError: this name does not exist* | TypeError: this value cannot do that | SyntaxError: the code is written wrongly",
+       "en": "Three names appear often. A reference error, for example, usually means a wrong name. Check your spelling.",
+       "de": "Drei Namen kommen oft vor. Ein „ReferenceError“ bedeutet zum Beispiel meistens einen falschen Namen. Prüfe die Schreibweise."
+      },
+      {
+       "show": "flow: Read the message > *Go to the line* > Log the values > Fix one thing",
+       "en": "Read the message, go to the line, and show the values with console log. Then change only one thing at a time.",
+       "de": "Lies die Meldung, geh zur Zeile und zeig die Werte mit „console.log“ an. Ändere dann immer nur eine Sache."
+      },
+      {
+       "show": "title: Red text is a friend",
+       "en": "Remember: an error message is not an insult. It is the first clue.",
+       "de": "Merk dir: Eine Fehlermeldung ist keine Beleidigung. Sie ist der erste Hinweis."
+      }
+     ],
+     "terms": [
+      [
+       "error message",
+       "die Fehlermeldung"
+      ],
+      [
+       "check the spelling",
+       "die Schreibweise prüfen"
+      ],
+      [
+       "one thing at a time",
+       "eine Sache nach der anderen"
+      ],
+      [
+       "find the bug",
+       "den Fehler finden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a ReferenceError often mean?",
+       "o": [
+        "a name is written wrongly",
+        "the internet is not working today",
+        "the number is too large"
+       ],
+       "a": 0,
+       "e": "JavaScript does not know the name."
+      },
+      {
+       "q": "What should you read first?",
+       "o": [
+        "the error message",
+        "the whole program from the beginning",
+        "the newest e-mails"
+       ],
+       "a": 0,
+       "e": "It names the file and the line."
+      },
+      {
+       "q": "How many things should you change at once?",
+       "o": [
+        "at least five",
+        "everything in the file",
+        "only one"
+       ],
+       "a": 2,
+       "e": "Otherwise you do not know what helped."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Gästeliste mit Daten",
+    "steps": [
+     "Lege in der Konsole ein Array mit drei Gästen an. Jeder Gast ist ein Objekt mit Name und Zahl der Stempel.",
+     "Wähle mit filter alle Gäste mit mindestens fünf Stempeln aus.",
+     "Erzeuge für jeden Gast einen Satz mit einem Template-String.",
+     "Erkläre laut auf Englisch, was jede Zeile macht."
+    ],
+    "phrases": [
+     [
+      "This array contains three objects.",
+      "Dieses Array enthält drei Objekte."
+     ],
+     [
+      "Filter keeps only the guests with …",
+      "„filter“ behält nur die Gäste mit …"
+     ],
+     [
+      "The error is in line four.",
+      "Der Fehler ist in Zeile vier."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "JavaScript on the Page",
+   "de": "JavaScript auf der Seite",
+   "lessons": [
+    {
+     "id": "the-page-as-a-tree",
+     "t": "The Page as a Tree",
+     "de": "Die Seite als Baum",
+     "scenes": [
+      {
+       "show": "title: How JavaScript Sees a Page | The DOM",
+       "en": "You see a page with text and buttons. JavaScript sees a tree.",
+       "de": "Du siehst eine Seite mit Text und Knöpfen. JavaScript sieht einen Baum."
+      },
+      {
+       "show": "hub: *body* > h1, main, footer",
+       "en": "The browser turns the HTML into a tree of objects. This tree is called the DOM.",
+       "de": "Der Browser macht aus dem HTML einen Baum aus Objekten. Dieser Baum heißt DOM."
+      },
+      {
+       "show": "src: const title =\n  document.querySelector(\"h1\");",
+       "en": "With query selector, you find an element. You use the same selectors as in CSS.",
+       "de": "Mit „querySelector“ findest du ein Element. Du benutzt dieselben Selektoren wie in CSS."
+      },
+      {
+       "show": "src: title.textContent = \"Welcome!\";",
+       "en": "Now you can change it. The new text appears at once, and the page does not reload.",
+       "de": "Jetzt kannst du es ändern. Der neue Text erscheint sofort, und die Seite lädt nicht neu."
+      },
+      {
+       "show": "title: Find it, then change it",
+       "en": "Remember: JavaScript changes the tree, and the browser shows the new page.",
+       "de": "Merk dir: JavaScript ändert den Baum, und der Browser zeigt die neue Seite."
+      }
+     ],
+     "terms": [
+      [
+       "find an element",
+       "ein Element finden"
+      ],
+      [
+       "change the text",
+       "den Text ändern"
+      ],
+      [
+       "reload the page",
+       "die Seite neu laden"
+      ],
+      [
+       "appear at once",
+       "sofort erscheinen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is the DOM?",
+       "o": [
+        "a folder with style sheets",
+        "the page as a tree of objects",
+        "a special web server for images"
+       ],
+       "a": 1,
+       "e": "The browser builds it from the HTML."
+      },
+      {
+       "q": "What does querySelector do?",
+       "o": [
+        "it asks the user a question",
+        "it prints the page on paper",
+        "it finds an element on the page"
+       ],
+       "a": 2,
+       "e": "You give it a CSS selector."
+      },
+      {
+       "q": "What happens when you change textContent?",
+       "o": [
+        "the HTML file on the server changes",
+        "the browser closes and starts again",
+        "the new text appears at once"
+       ],
+       "a": 2,
+       "e": "Only the page in the browser changes."
+      }
+     ]
+    },
+    {
+     "id": "waiting-for-a-click",
+     "t": "Waiting for a Click",
+     "de": "Auf einen Klick warten",
+     "scenes": [
+      {
+       "show": "title: The Bell on the Counter | Events",
+       "en": "The waiter does not ask every second if you need something. He waits until you ring the bell.",
+       "de": "Der Kellner fragt nicht jede Sekunde, ob du etwas brauchst. Er wartet, bis du klingelst."
+      },
+      {
+       "show": "list: *click: somebody clicks* | input: somebody types | submit: a form is sent",
+       "en": "A page works in the same way. Things that happen are called events: a click, a key, or a form that is sent.",
+       "de": "Eine Seite arbeitet genauso. Dinge, die passieren, heißen Ereignisse: ein Klick, eine Taste oder ein abgeschicktes Formular."
+      },
+      {
+       "show": "src: button.addEventListener(\"click\", () => {\n  cups = cups + 1;\n});",
+       "en": "Add event listener says: when somebody clicks this button, run this function.",
+       "de": "„addEventListener“ sagt: Wenn jemand diesen Knopf anklickt, führe diese Funktion aus."
+      },
+      {
+       "show": "src: form.addEventListener(\"submit\", e => {\n  e.preventDefault();\n});",
+       "en": "A form normally loads the page again. With prevent default, you stop that and do your own work.",
+       "de": "Ein Formular lädt normalerweise die Seite neu. Mit „preventDefault“ verhinderst du das und machst deine eigene Arbeit."
+      },
+      {
+       "show": "title: Do not ask, just listen",
+       "en": "Remember: you tell the page what to do when something happens.",
+       "de": "Merk dir: Du sagst der Seite, was sie tun soll, wenn etwas passiert."
+      }
+     ],
+     "terms": [
+      [
+       "react to a click",
+       "auf einen Klick reagieren"
+      ],
+      [
+       "send a form",
+       "ein Formular abschicken"
+      ],
+      [
+       "wait for an event",
+       "auf ein Ereignis warten"
+      ],
+      [
+       "run a function",
+       "eine Funktion ausführen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is an event?",
+       "o": [
+        "a meeting of all developers",
+        "something that happens on the page",
+        "a mistake in the style sheet"
+       ],
+       "a": 1,
+       "e": "Examples are a click or typing."
+      },
+      {
+       "q": "When does the function in a click listener run?",
+       "o": [
+        "when somebody clicks",
+        "every second",
+        "as soon as the page is written"
+       ],
+       "a": 0,
+       "e": "It waits for the event."
+      },
+      {
+       "q": "What does preventDefault stop in a form?",
+       "o": [
+        "the button from being blue",
+        "the user from typing any text",
+        "the page from loading again"
+       ],
+       "a": 2,
+       "e": "You can then handle the data yourself."
+      }
+     ]
+    },
+    {
+     "id": "waiting-for-data",
+     "t": "Waiting for Data",
+     "de": "Auf Daten warten",
+     "scenes": [
+      {
+       "show": "title: The Kitchen Needs Time | Asynchronous code",
+       "en": "You order a soup. Do you stand still and hold your breath until it comes? Of course not.",
+       "de": "Du bestellst eine Suppe. Stehst du still und hältst die Luft an, bis sie kommt? Natürlich nicht."
+      },
+      {
+       "show": "flow: Ask for data > *Do other things* > Data arrive",
+       "en": "Data from a server also need time. JavaScript asks for them and does other things in the meantime.",
+       "de": "Auch Daten von einem Server brauchen Zeit. JavaScript fordert sie an und macht inzwischen andere Dinge."
+      },
+      {
+       "show": "src: async function loadMenu() {\n  const res = await fetch(\"menu.json\");\n  const menu = await res.json();\n  return menu;\n}",
+       "en": "Fetch asks for the data. Await means: wait here for the answer. The function needs the word async.",
+       "de": "„fetch“ fordert die Daten an. „await“ bedeutet: Warte hier auf die Antwort. Die Funktion braucht das Wort „async“."
+      },
+      {
+       "show": "term: promise = Promise, Versprechen",
+       "en": "Fetch first gives you a promise. It is like the number on your receipt: the soup will come later.",
+       "de": "„fetch“ gibt dir zuerst ein Promise. Es ist wie die Nummer auf deinem Bon: Die Suppe kommt später."
+      },
+      {
+       "show": "title: Wait without blocking",
+       "en": "Remember: await pauses your function, but the page stays alive.",
+       "de": "Merk dir: „await“ hält deine Funktion an, aber die Seite bleibt benutzbar."
+      }
+     ],
+     "terms": [
+      [
+       "load data from a server",
+       "Daten von einem Server laden"
+      ],
+      [
+       "in the meantime",
+       "in der Zwischenzeit"
+      ],
+      [
+       "wait for the answer",
+       "auf die Antwort warten"
+      ],
+      [
+       "take some time",
+       "etwas Zeit brauchen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does fetch do?",
+       "o": [
+        "it finds a heading in the DOM",
+        "it asks a server for data",
+        "it saves the page as a picture"
+       ],
+       "a": 1,
+       "e": "The answer comes a little later."
+      },
+      {
+       "q": "What does await mean?",
+       "o": [
+        "wait here for the result",
+        "never wait for anything",
+        "delete the result after a second"
+       ],
+       "a": 0,
+       "e": "The function continues when the answer is there."
+      },
+      {
+       "q": "What is a promise like?",
+       "o": [
+        "a strict rule for all visitors",
+        "a number for food that comes later",
+        "a menu without any prices"
+       ],
+       "a": 1,
+       "e": "The result is not there yet, but it will come."
+      }
+     ]
+    },
+    {
+     "id": "when-things-go-wrong",
+     "t": "When Things Go Wrong",
+     "de": "Wenn etwas schiefgeht",
+     "scenes": [
+      {
+       "show": "title: The Server Does Not Answer | Handling errors",
+       "en": "It is noon, the café is full, and the server is down. What should your guests see?",
+       "de": "Es ist Mittag, das Café ist voll, und der Server ist ausgefallen. Was sollen deine Gäste sehen?"
+      },
+      {
+       "show": "src: try {\n  const menu = await loadMenu();\n} catch (error) {\n  showText(\"Please try again later.\");\n}",
+       "en": "Put the risky code into try. If something goes wrong, the code in catch runs.",
+       "de": "Setz den riskanten Code in „try“. Wenn etwas schiefgeht, läuft der Code in „catch“."
+      },
+      {
+       "show": "src: if (!res.ok) {\n  throw new Error(\"Menu not found\");\n}",
+       "en": "Careful: fetch does not see 404 as an error. Check the word ok, and throw an error yourself.",
+       "de": "Vorsicht: „fetch“ sieht 404 nicht als Fehler. Prüfe „ok“ und löse selbst einen Fehler aus."
+      },
+      {
+       "show": "vs: Bad message: error 0x17; something failed | *Good message*: The menu is not available; Please try again in a minute",
+       "en": "Tell people what happened and what they can do. Do not show them technical details.",
+       "de": "Sag den Leuten, was passiert ist und was sie tun können. Zeig ihnen keine technischen Einzelheiten."
+      },
+      {
+       "show": "title: Plan for the bad day",
+       "en": "Remember: a good program also works when something goes wrong.",
+       "de": "Merk dir: Ein gutes Programm funktioniert auch dann, wenn etwas schiefgeht."
+      }
+     ],
+     "terms": [
+      [
+       "handle an error",
+       "einen Fehler behandeln"
+      ],
+      [
+       "go wrong",
+       "schiefgehen"
+      ],
+      [
+       "be not available",
+       "nicht verfügbar sein"
+      ],
+      [
+       "try again later",
+       "es später noch einmal versuchen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "When does the catch part run?",
+       "o": [
+        "only when the user is online",
+        "when something in try goes wrong",
+        "before the code in try starts"
+       ],
+       "a": 1,
+       "e": "It is the plan for problems."
+      },
+      {
+       "q": "Which message helps a guest most?",
+       "o": [
+        "Something failed",
+        "Please try again in a minute",
+        "TypeError in line 14 of cafe.js"
+       ],
+       "a": 1,
+       "e": "It says what the person can do."
+      },
+      {
+       "q": "What must you check yourself after fetch?",
+       "o": [
+        "if the response is ok",
+        "if the keyboard is connected",
+        "if the function has a long name"
+       ],
+       "a": 0,
+       "e": "A 404 does not throw an error by itself."
+      }
+     ]
+    },
+    {
+     "id": "ready-for-a-framework",
+     "t": "Ready for a Framework?",
+     "de": "Bereit für ein Framework?",
+     "scenes": [
+      {
+       "show": "title: What Comes Next? | Putting it all together",
+       "en": "Your café page loads the menu, counts the cups, and shows the total. You have used everything from this course.",
+       "de": "Deine Café-Seite lädt die Karte, zählt die Tassen und zeigt die Summe. Du hast alles aus diesem Kurs benutzt."
+      },
+      {
+       "show": "flow: Event > *Change the data* > Update the page",
+       "en": "Most web apps repeat one pattern. An event comes in, the data change, and then the page is updated.",
+       "de": "Die meisten Web-Apps wiederholen ein Muster. Ein Ereignis kommt, die Daten ändern sich, und dann wird die Seite aktualisiert."
+      },
+      {
+       "show": "list: React | Vue | *Both use functions, arrays, and objects*",
+       "en": "Frameworks like React or Vue do the last step for you. But they are still JavaScript.",
+       "de": "Frameworks wie React oder Vue übernehmen den letzten Schritt für dich. Aber sie sind immer noch JavaScript."
+      },
+      {
+       "show": "talk: Mia: Should I learn a framework now? | Ben: Can you write map and fetch without help? Then yes.",
+       "en": "If you can use functions, arrays, and events without help, you are ready. If not, build one more small project.",
+       "de": "Wenn du Funktionen, Arrays und Ereignisse ohne Hilfe benutzen kannst, bist du bereit. Wenn nicht, bau noch ein kleines Projekt."
+      },
+      {
+       "show": "title: The basics stay",
+       "en": "Remember: frameworks come and go, but the foundations of JavaScript stay.",
+       "de": "Merk dir: Frameworks kommen und gehen, aber die Grundlagen von JavaScript bleiben."
+      }
+     ],
+     "terms": [
+      [
+       "update the page",
+       "die Seite aktualisieren"
+      ],
+      [
+       "build a small project",
+       "ein kleines Projekt bauen"
+      ],
+      [
+       "without any help",
+       "ohne Hilfe"
+      ],
+      [
+       "learn a framework",
+       "ein Framework lernen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which step comes after an event in most web apps?",
+       "o": [
+        "the data change",
+        "the computer is turned off and on",
+        "a new language is installed"
+       ],
+       "a": 0,
+       "e": "After that, the page is updated."
+      },
+      {
+       "q": "What do frameworks use?",
+       "o": [
+        "JavaScript",
+        "only HTML, without any code",
+        "a secret language"
+       ],
+       "a": 0,
+       "e": "Everything you learned is still useful."
+      },
+      {
+       "q": "When are you ready for a framework?",
+       "o": [
+        "after ten years",
+        "when you know every command by heart",
+        "when you can use the basics without help"
+       ],
+       "a": 2,
+       "e": "Small projects show you if you are ready."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Der Tassenzähler",
+    "steps": [
+     "Baue eine HTML-Datei mit einer Zahl und einem Knopf.",
+     "Bei jedem Klick soll die Zahl um eins steigen. Ab zehn erscheint der Text „Free cake!“.",
+     "Ergänze einen zweiten Knopf, der die Zahl auf null setzt.",
+     "Stell dein Programm laut auf Englisch vor: Was sieht man, was passiert beim Klicken, wie funktioniert es?"
+    ],
+    "phrases": [
+     [
+      "When the user clicks the button, …",
+      "Wenn der Benutzer auf den Knopf klickt, …"
+     ],
+     [
+      "The page updates without reloading.",
+      "Die Seite wird aktualisiert, ohne neu zu laden."
+     ],
+     [
+      "Next, I would like to add …",
+      "Als Nächstes möchte ich … hinzufügen."
+     ]
+    ]
+   }
+  }
+ ]
+}

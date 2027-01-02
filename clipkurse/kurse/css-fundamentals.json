@@ -1,0 +1,1784 @@
+{
+ "title": "CSS Fundamentals",
+ "title_de": "CSS-Grundlagen",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF10a",
+ "level": "A2–B1",
+ "teaser": "HTML gibt einer Seite den Inhalt, CSS gibt ihr das Aussehen. In 20 kurzen Clips lernst du Farben, Abstände, Layouts und wie eine Seite auf jedem Bildschirm gut aussieht.",
+ "learn": [
+  "CSS-Regeln lesen und schreiben",
+  "Abstände mit dem Box-Modell erklären",
+  "Layouts mit Flexbox und Grid bauen",
+  "Seiten für Handy und Computer gestalten",
+  "typische CSS-Probleme finden und beschreiben"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Grundwissen in HTML"
+ ],
+ "about": "Eine Musikschule hat eine Webseite ohne Gestaltung. In vier Kapiteln machst du sie schöner: erst Farben und Schrift, dann Abstände, dann das Layout und zuletzt die Ansicht auf dem Handy.",
+ "chapters": [
+  {
+   "t": "Rules and Looks",
+   "de": "Regeln und Aussehen",
+   "lessons": [
+    {
+     "id": "what-a-rule-looks-like",
+     "t": "What a Rule Looks Like",
+     "de": "Wie eine Regel aussieht",
+     "scenes": [
+      {
+       "show": "title: A Page Without Clothes | CSS rules",
+       "en": "A music school has a web page. It has good texts, but it looks like a letter from 1995.",
+       "de": "Eine Musikschule hat eine Webseite. Die Texte sind gut, aber sie sieht aus wie ein Brief von 1995."
+      },
+      {
+       "show": "src: h1 {\n  color: purple;\n}",
+       "en": "CSS changes the look. This rule says: make every h1 heading purple.",
+       "de": "CSS ändert das Aussehen. Diese Regel sagt: Mach jede h1-Überschrift violett."
+      },
+      {
+       "show": "list: *h1 is the selector: who?* | color is the property: what? | purple is the value: how?",
+       "en": "A rule answers three questions: who, what, and how. The selector, the property, and the value.",
+       "de": "Eine Regel beantwortet drei Fragen: wer, was und wie. Der Selektor, die Eigenschaft und der Wert."
+      },
+      {
+       "show": "src: p {\n  color: navy;\n  font-size: 18px;\n}",
+       "en": "One rule can have several lines. Every line ends with a semicolon.",
+       "de": "Eine Regel kann mehrere Zeilen haben. Jede Zeile endet mit einem Strichpunkt."
+      },
+      {
+       "show": "title: Who, what, how",
+       "en": "Remember: a selector chooses the element, and the lines in the brackets describe its look.",
+       "de": "Merk dir: Ein Selektor wählt das Element, und die Zeilen in den Klammern beschreiben sein Aussehen."
+      }
+     ],
+     "terms": [
+      [
+       "CSS rule",
+       "die CSS-Regel"
+      ],
+      [
+       "change the look",
+       "das Aussehen ändern"
+      ],
+      [
+       "end with a semicolon",
+       "mit einem Strichpunkt enden"
+      ],
+      [
+       "choose an element",
+       "ein Element auswählen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a selector do?",
+       "o": [
+        "it chooses the element",
+        "it gives the color",
+        "it saves the file"
+       ],
+       "a": 0,
+       "e": "It answers the question: who?"
+      },
+      {
+       "q": "In \"color: purple\", what is purple?",
+       "o": [
+        "the selector",
+        "the value",
+        "the name of the file"
+       ],
+       "a": 1,
+       "e": "It says how the property should look."
+      },
+      {
+       "q": "What ends every line in a rule?",
+       "o": [
+        "a question mark",
+        "a semicolon",
+        "an empty space"
+       ],
+       "a": 1,
+       "e": "Without it, the next line may not work."
+      }
+     ]
+    },
+    {
+     "id": "connecting-css-and-html",
+     "t": "Connecting CSS and HTML",
+     "de": "CSS und HTML verbinden",
+     "scenes": [
+      {
+       "show": "title: Nothing Happens! | Linking a style sheet",
+       "en": "You wrote a beautiful style sheet. You open the page, and nothing has changed. Why?",
+       "de": "Du hast ein schönes Stylesheet geschrieben. Du öffnest die Seite, und nichts hat sich geändert. Warum?"
+      },
+      {
+       "show": "src: <head>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>",
+       "en": "The page does not know your file yet. You connect them with a link element in the head.",
+       "de": "Die Seite kennt deine Datei noch nicht. Du verbindest sie mit einem link-Element im Kopf."
+      },
+      {
+       "show": "hub: *style.css* > Home, Courses, Teachers, Contact",
+       "en": "One file can serve many pages. Change a color once, and the whole website changes.",
+       "de": "Eine Datei kann vielen Seiten dienen. Ändere eine Farbe einmal, und die ganze Website ändert sich."
+      },
+      {
+       "show": "list: *Is the file name correct?* | Is it in the right folder? | Did you save the file? | Did you reload the page?",
+       "en": "If nothing happens, check four things: the name, the folder, save, and reload.",
+       "de": "Wenn nichts passiert, prüfe vier Dinge: den Namen, den Ordner, Speichern und Neuladen."
+      },
+      {
+       "show": "title: One file for the whole site",
+       "en": "Remember: keep the look in its own file, and link it in the head of every page.",
+       "de": "Merk dir: Bewahre das Aussehen in einer eigenen Datei auf und verlinke sie im Kopf jeder Seite."
+      }
+     ],
+     "terms": [
+      [
+       "style sheet",
+       "das Stylesheet"
+      ],
+      [
+       "link a file",
+       "eine Datei verlinken"
+      ],
+      [
+       "the whole website",
+       "die ganze Website"
+      ],
+      [
+       "in the right folder",
+       "im richtigen Ordner"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Where does the link to the style sheet belong?",
+       "o": [
+        "in the footer",
+        "in the head",
+        "in the first paragraph"
+       ],
+       "a": 1,
+       "e": "The browser reads it before the content."
+      },
+      {
+       "q": "What is the advantage of one CSS file?",
+       "o": [
+        "the page needs no HTML",
+        "one change works on all pages",
+        "nobody can copy the texts"
+       ],
+       "a": 1,
+       "e": "You do not repeat your rules on every page."
+      },
+      {
+       "q": "What should you check first if nothing changes?",
+       "o": [
+        "the age of the computer",
+        "the file name and the folder",
+        "the color of the screen"
+       ],
+       "a": 1,
+       "e": "Often the browser simply cannot find the file."
+      }
+     ]
+    },
+    {
+     "id": "classes-choosing-exactly",
+     "t": "Classes: Choosing Exactly",
+     "de": "Klassen: genau auswählen",
+     "scenes": [
+      {
+       "show": "title: Only This One, Please | Classes",
+       "en": "The school wants one yellow box for its summer course. But all the other boxes should stay gray.",
+       "de": "Die Schule möchte einen gelben Kasten für ihren Sommerkurs. Aber alle anderen Kästen sollen grau bleiben."
+      },
+      {
+       "show": "src: <p class=\"offer\">Summer course</p>",
+       "en": "In the HTML, you give the element a class. It is a name that you choose yourself.",
+       "de": "Im HTML gibst du dem Element eine Klasse. Das ist ein Name, den du selbst wählst."
+      },
+      {
+       "show": "src: .offer {\n  background: gold;\n}",
+       "en": "In the CSS, you write a dot and the name of the class. Now only this element is yellow.",
+       "de": "Im CSS schreibst du einen Punkt und den Namen der Klasse. Jetzt ist nur dieses Element gelb."
+      },
+      {
+       "show": "vs: Weak name: yellow; box2 | *Good name*: offer; course-card",
+       "en": "Choose a name for the meaning, not for the color. Perhaps the offer will be blue next year.",
+       "de": "Wähle einen Namen für die Bedeutung, nicht für die Farbe. Vielleicht ist das Angebot nächstes Jahr blau."
+      },
+      {
+       "show": "title: A dot and a good name",
+       "en": "Remember: you can use one class on many elements, and one element can have many classes.",
+       "de": "Merk dir: Du kannst eine Klasse für viele Elemente benutzen, und ein Element kann viele Klassen haben."
+      }
+     ],
+     "terms": [
+      [
+       "give it a class",
+       "ihm eine Klasse geben"
+      ],
+      [
+       "class name",
+       "der Klassenname"
+      ],
+      [
+       "background color",
+       "die Hintergrundfarbe"
+      ],
+      [
+       "stay the same",
+       "gleich bleiben"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "How do you write a class in CSS?",
+       "o": [
+        "with a slash",
+        "with a dollar sign",
+        "with a dot"
+       ],
+       "a": 2,
+       "e": "For example: dot offer."
+      },
+      {
+       "q": "Which class name is the best?",
+       "o": [
+        "yellow",
+        "course-card",
+        "box2"
+       ],
+       "a": 1,
+       "e": "It describes the meaning of the element."
+      },
+      {
+       "q": "Can two elements have the same class?",
+       "o": [
+        "yes, as many as you like",
+        "only if they are pictures",
+        "no, never"
+       ],
+       "a": 0,
+       "e": "A class is made for a group of elements."
+      }
+     ]
+    },
+    {
+     "id": "colors-people-can-read",
+     "t": "Colors People Can Read",
+     "de": "Farben, die man lesen kann",
+     "scenes": [
+      {
+       "show": "title: Light Gray on White | Colors and contrast",
+       "en": "The designer loves light gray text. Your grandmother cannot read it. And in the sun, you cannot read it, either.",
+       "de": "Die Designerin liebt hellgrauen Text. Deine Oma kann ihn nicht lesen. Und in der Sonne kannst du es auch nicht."
+      },
+      {
+       "show": "list: purple | *#6b2fb3* | rgb(107 47 179)",
+       "en": "There are several ways to write a color: with a name, with a hex code, or with red, green, and blue.",
+       "de": "Es gibt mehrere Arten, eine Farbe zu schreiben: mit einem Namen, einem Hex-Code oder mit Rot, Grün und Blau."
+      },
+      {
+       "show": "bars: Dark gray on white = 12 | Required minimum = 4.5 | Light gray on white = 2",
+       "en": "Contrast is the difference between text and background. For normal text, it should be at least four point five to one.",
+       "de": "Kontrast ist der Unterschied zwischen Text und Hintergrund. Bei normalem Text soll er mindestens 4,5 zu 1 sein."
+      },
+      {
+       "show": "talk: Mia: Wrong fields are red. Is that enough? | Ben: No. Some people cannot see red. Add a text, too.",
+       "en": "Never use color alone to say something. Some people cannot see the difference between red and green.",
+       "de": "Sag nie etwas nur mit Farbe. Manche Menschen sehen den Unterschied zwischen Rot und Grün nicht."
+      },
+      {
+       "show": "title: Beautiful and readable",
+       "en": "Remember: a good color is a color that people can read.",
+       "de": "Merk dir: Eine gute Farbe ist eine, die man lesen kann."
+      }
+     ],
+     "terms": [
+      [
+       "high contrast",
+       "der hohe Kontrast"
+      ],
+      [
+       "hex code",
+       "der Hex-Code"
+      ],
+      [
+       "read in bright sunlight",
+       "bei hellem Sonnenlicht lesen"
+      ],
+      [
+       "see the difference",
+       "den Unterschied sehen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What is contrast?",
+       "o": [
+        "the size of the letters",
+        "the number of colors on a page",
+        "the difference between text and background"
+       ],
+       "a": 2,
+       "e": "Low contrast is hard to read."
+      },
+      {
+       "q": "Why is a red field alone not enough?",
+       "o": [
+        "red makes the page slow",
+        "red is not allowed in CSS",
+        "some people cannot see the color"
+       ],
+       "a": 2,
+       "e": "Add a text or a symbol."
+      },
+      {
+       "q": "What is #6b2fb3?",
+       "o": [
+        "the ID of a teacher",
+        "a class for a button",
+        "a color as a hex code"
+       ],
+       "a": 2,
+       "e": "The code describes red, green, and blue."
+      }
+     ]
+    },
+    {
+     "id": "text-that-is-easy-to-read",
+     "t": "Text That Is Easy to Read",
+     "de": "Text, der leicht zu lesen ist",
+     "scenes": [
+      {
+       "show": "title: Tired Eyes | Fonts and text",
+       "en": "The text of the music school is tiny, and the lines stand close together. After one minute, your eyes are tired.",
+       "de": "Der Text der Musikschule ist winzig, und die Zeilen stehen eng zusammen. Nach einer Minute sind deine Augen müde."
+      },
+      {
+       "show": "src: body {\n  font-family: Verdana, sans-serif;\n  font-size: 1.1rem;\n  line-height: 1.6;\n}",
+       "en": "Three properties help: the font, the size, and the line height. That is the space from line to line.",
+       "de": "Drei Eigenschaften helfen: die Schrift, die Größe und die Zeilenhöhe. Das ist der Abstand von Zeile zu Zeile."
+      },
+      {
+       "show": "list: *Verdana: try this first* | sans-serif: use this if Verdana is missing",
+       "en": "You can name several fonts. If the first one is missing, the browser takes the next one.",
+       "de": "Du kannst mehrere Schriften nennen. Fehlt die erste, nimmt der Browser die nächste."
+      },
+      {
+       "show": "vs: px: a fixed size | *rem*: grows with the user's settings",
+       "en": "The unit rem is friendly. If a person chooses larger text in the browser, your text grows, too.",
+       "de": "Die Einheit „rem“ ist freundlich. Wenn jemand im Browser größere Schrift wählt, wächst dein Text mit."
+      },
+      {
+       "show": "title: Give your text some air",
+       "en": "Remember: a readable size, a clear font, and enough space between the lines.",
+       "de": "Merk dir: eine lesbare Größe, eine klare Schrift und genug Platz zwischen den Zeilen."
+      }
+     ],
+     "terms": [
+      [
+       "line height",
+       "die Zeilenhöhe"
+      ],
+      [
+       "font size",
+       "die Schriftgröße"
+      ],
+      [
+       "space between the lines",
+       "der Abstand zwischen den Zeilen"
+      ],
+      [
+       "user settings",
+       "die Benutzereinstellungen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does line-height change?",
+       "o": [
+        "the space from line to line",
+        "the length of a word",
+        "the color of the text"
+       ],
+       "a": 0,
+       "e": "More space makes long texts easier to read."
+      },
+      {
+       "q": "Why do you name a second font?",
+       "o": [
+        "every letter needs its own font",
+        "two fonts load faster",
+        "the first one may be missing"
+       ],
+       "a": 2,
+       "e": "The browser then takes the next one."
+      },
+      {
+       "q": "What is good about rem?",
+       "o": [
+        "it is always one pixel",
+        "it works only on phones",
+        "it follows the user's text size"
+       ],
+       "a": 2,
+       "e": "People can make the text larger."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Farben und Schrift für eine Seite",
+    "steps": [
+     "Nimm eine eigene HTML-Seite und verbinde sie mit einer Datei style.css.",
+     "Wähle eine Textfarbe mit hohem Kontrast, eine Schrift und eine angenehme Zeilenhöhe.",
+     "Gib einem Element eine eigene Klasse und hebe es hervor.",
+     "Erkläre jede Regel laut auf Englisch."
+    ],
+    "phrases": [
+     [
+      "This rule changes the color of …",
+      "Diese Regel ändert die Farbe von …"
+     ],
+     [
+      "I chose this font because …",
+      "Ich habe diese Schrift gewählt, weil …"
+     ],
+     [
+      "The contrast is high enough.",
+      "Der Kontrast ist hoch genug."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Boxes and Space",
+   "de": "Kästen und Abstände",
+   "lessons": [
+    {
+     "id": "everything-is-a-box",
+     "t": "Everything Is a Box",
+     "de": "Alles ist ein Kasten",
+     "scenes": [
+      {
+       "show": "title: A Picture in a Frame | The box model",
+       "en": "Look at a picture on a wall. There is the picture, some white paper, the frame, and then the space to the next picture.",
+       "de": "Sieh dir ein Bild an der Wand an. Da sind das Bild, etwas weißes Papier, der Rahmen und dann der Abstand zum nächsten Bild."
+      },
+      {
+       "show": "stack: margin: space outside | border: the frame | *padding: space inside* | content",
+       "en": "Every element on a page is such a box: content, padding, border, and margin.",
+       "de": "Jedes Element einer Seite ist so ein Kasten: Inhalt, Innenabstand, Rahmen und Außenabstand."
+      },
+      {
+       "show": "src: .card {\n  padding: 20px;\n  border: 2px solid gray;\n  margin: 30px;\n}",
+       "en": "Padding is the space inside the border. Margin is the space outside.",
+       "de": "„padding“ ist der Platz innerhalb des Rahmens. „margin“ ist der Platz außerhalb."
+      },
+      {
+       "show": "vs: *padding*: shows the background color; belongs to the box | *margin*: is always transparent; keeps others away",
+       "en": "Here is a simple test. If the background color should be there, too, you need padding.",
+       "de": "Hier ist ein einfacher Test: Wenn dort auch die Hintergrundfarbe sein soll, brauchst du „padding“."
+      },
+      {
+       "show": "title: Inside or outside?",
+       "en": "Remember: padding gives the content air, and margin keeps the neighbors away.",
+       "de": "Merk dir: „padding“ gibt dem Inhalt Luft, und „margin“ hält die Nachbarn auf Abstand."
+      }
+     ],
+     "terms": [
+      [
+       "space inside the border",
+       "der Platz innerhalb des Rahmens"
+      ],
+      [
+       "space outside the border",
+       "der Platz außerhalb des Rahmens"
+      ],
+      [
+       "box model",
+       "das Box-Modell"
+      ],
+      [
+       "keep a distance",
+       "Abstand halten"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which property makes space inside the border?",
+       "o": [
+        "gap",
+        "padding",
+        "color"
+       ],
+       "a": 1,
+       "e": "It lies between the content and the border."
+      },
+      {
+       "q": "Which part keeps other elements away?",
+       "o": [
+        "margin",
+        "content",
+        "the text color"
+       ],
+       "a": 0,
+       "e": "It is the space outside the box."
+      },
+      {
+       "q": "Where do you see the background color of a card?",
+       "o": [
+        "only behind the letters",
+        "also in the margin",
+        "also in the padding"
+       ],
+       "a": 2,
+       "e": "Padding belongs to the box itself."
+      }
+     ]
+    },
+    {
+     "id": "why-is-it-too-wide",
+     "t": "Why Is It Too Wide?",
+     "de": "Warum ist es zu breit?",
+     "scenes": [
+      {
+       "show": "title: 300 Is Not 300 | box-sizing",
+       "en": "You say: this card is 300 pixels wide. But in the browser, it is 344 pixels wide. Is the browser wrong?",
+       "de": "Du sagst: Diese Karte ist 300 Pixel breit. Im Browser ist sie aber 344 Pixel breit. Irrt sich der Browser?"
+      },
+      {
+       "show": "list: 300 content | plus 40 padding, left and right | plus 4 border, left and right | *together 344*",
+       "en": "No. By default, width means only the content. Padding and border are added.",
+       "de": "Nein. Normalerweise meint „width“ nur den Inhalt. Innenabstand und Rahmen kommen dazu."
+      },
+      {
+       "show": "src: * {\n  box-sizing: border-box;\n}",
+       "en": "This rule changes the calculation. Now the width includes padding and border. The star means: all elements.",
+       "de": "Diese Regel ändert die Rechnung. Jetzt enthält die Breite auch Innenabstand und Rahmen. Der Stern bedeutet: alle Elemente."
+      },
+      {
+       "show": "bars: Without border-box = 344 px | With border-box = 300 px",
+       "en": "The card is now really 300 pixels wide. Many developers write this rule at the top of every project.",
+       "de": "Die Karte ist jetzt wirklich 300 Pixel breit. Viele Entwickler schreiben diese Regel an den Anfang jedes Projekts."
+      },
+      {
+       "show": "title: Say what you mean",
+       "en": "Remember: with border-box, 300 pixels are 300 pixels.",
+       "de": "Merk dir: Mit „border-box“ sind 300 Pixel auch 300 Pixel."
+      }
+     ],
+     "terms": [
+      [
+       "total width",
+       "die Gesamtbreite"
+      ],
+      [
+       "include the border",
+       "den Rahmen einschließen"
+      ],
+      [
+       "by default",
+       "standardmäßig"
+      ],
+      [
+       "at the top of the file",
+       "am Anfang der Datei"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does width mean by default?",
+       "o": [
+        "only the content",
+        "the whole screen",
+        "the content and the margin"
+       ],
+       "a": 0,
+       "e": "Padding and border are added to it."
+      },
+      {
+       "q": "What does border-box change?",
+       "o": [
+        "the border gets round corners",
+        "the width includes padding and border",
+        "the box moves to the left"
+       ],
+       "a": 1,
+       "e": "The calculation becomes easier."
+      },
+      {
+       "q": "What does the star selector choose?",
+       "o": [
+        "all elements",
+        "the best element",
+        "only the first box"
+       ],
+       "a": 0,
+       "e": "The rule is then true for everything."
+      }
+     ]
+    },
+    {
+     "id": "block-or-inline",
+     "t": "Block or Inline",
+     "de": "Block oder inline",
+     "scenes": [
+      {
+       "show": "title: Why Do They Not Stand Side by Side? | display",
+       "en": "You write two paragraphs, and they stand below each other. You write two links, and they stand side by side. Why?",
+       "de": "Du schreibst zwei Absätze, und sie stehen untereinander. Du schreibst zwei Links, und sie stehen nebeneinander. Warum?"
+      },
+      {
+       "show": "vs: *block*: starts on a new line; takes the full width | *inline*: stays in the text; only as wide as needed",
+       "en": "Paragraphs and headings are block elements. Links are inline elements. They behave like words.",
+       "de": "Absätze und Überschriften sind Blockelemente. Links sind Inline-Elemente. Sie verhalten sich wie Wörter."
+      },
+      {
+       "show": "src: a {\n  display: inline-block;\n  padding: 12px;\n}",
+       "en": "With display, you can change this. Inline-block stays in the line, but it accepts a width, a height, and space on all sides.",
+       "de": "Mit „display“ kannst du das ändern. „inline-block“ bleibt in der Zeile, nimmt aber Breite, Höhe und Abstand nach allen Seiten an."
+      },
+      {
+       "show": "src: .menu {\n  display: none;\n}",
+       "en": "Display none hides an element completely. Screen readers do not read it, either.",
+       "de": "„display: none“ versteckt ein Element ganz. Auch Screenreader lesen es nicht vor."
+      },
+      {
+       "show": "title: Lines or words",
+       "en": "Remember: block elements stack like boxes, and inline elements flow like words.",
+       "de": "Merk dir: Blockelemente stapeln sich wie Kisten, und Inline-Elemente fließen wie Wörter."
+      }
+     ],
+     "terms": [
+      [
+       "side by side",
+       "nebeneinander"
+      ],
+      [
+       "take the full width",
+       "die volle Breite einnehmen"
+      ],
+      [
+       "start on a new line",
+       "in einer neuen Zeile beginnen"
+      ],
+      [
+       "hide an element",
+       "ein Element verstecken"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "How do block elements behave?",
+       "o": [
+        "they start on a new line",
+        "they are always invisible",
+        "they flow like words in a sentence"
+       ],
+       "a": 0,
+       "e": "Paragraphs are an example."
+      },
+      {
+       "q": "Which element is normally inline?",
+       "o": [
+        "a link",
+        "a paragraph",
+        "a heading"
+       ],
+       "a": 0,
+       "e": "It stays inside the text."
+      },
+      {
+       "q": "What does display none do?",
+       "o": [
+        "it removes only the border",
+        "it hides the element completely",
+        "it makes the text smaller"
+       ],
+       "a": 1,
+       "e": "Nobody can see or hear it."
+      }
+     ]
+    },
+    {
+     "id": "who-wins",
+     "t": "Who Wins?",
+     "de": "Wer gewinnt?",
+     "scenes": [
+      {
+       "show": "title: Two Rules, One Heading | The cascade",
+       "en": "One rule says: headings are blue. Another rule says: headings are green. What color does the visitor see?",
+       "de": "Eine Regel sagt: Überschriften sind blau. Eine andere sagt: Überschriften sind grün. Welche Farbe sieht der Besucher?"
+      },
+      {
+       "show": "src: h2 { color: blue; }\nh2 { color: green; }",
+       "en": "If both rules are equally strong, the last one wins. Here, the heading is green.",
+       "de": "Wenn beide Regeln gleich stark sind, gewinnt die letzte. Hier ist die Überschrift grün."
+      },
+      {
+       "show": "stack: *#id: very strong* | .class: strong | element: weak",
+       "en": "But not all selectors are equal. A class is stronger than an element, and an ID is stronger than a class.",
+       "de": "Aber nicht alle Selektoren sind gleich. Eine Klasse ist stärker als ein Element, und eine ID ist stärker als eine Klasse."
+      },
+      {
+       "show": "talk: Mia: I will just write important behind it. | Ben: Please don't. Next week, you will need two of them.",
+       "en": "The word important beats almost everything. Use it rarely, because it makes problems hard to find.",
+       "de": "Das Wort „important“ schlägt fast alles. Benutze es selten, denn es macht Probleme schwer auffindbar."
+      },
+      {
+       "show": "title: Strength first, then order",
+       "en": "Remember: the stronger selector wins. If they are equal, the later rule wins.",
+       "de": "Merk dir: Der stärkere Selektor gewinnt. Sind sie gleich stark, gewinnt die spätere Regel."
+      }
+     ],
+     "terms": [
+      [
+       "the last rule wins",
+       "die letzte Regel gewinnt"
+      ],
+      [
+       "stronger than a class",
+       "stärker als eine Klasse"
+      ],
+      [
+       "be equally strong",
+       "gleich stark sein"
+      ],
+      [
+       "use it rarely",
+       "es selten benutzen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Two rules are equally strong. Which one wins?",
+       "o": [
+        "the later one",
+        "the first one",
+        "the shorter one"
+       ],
+       "a": 0,
+       "e": "Order decides when the strength is the same."
+      },
+      {
+       "q": "Which selector is the strongest of these?",
+       "o": [
+        "a class",
+        "an ID",
+        "an element"
+       ],
+       "a": 1,
+       "e": "IDs beat classes and elements."
+      },
+      {
+       "q": "Why should \"important\" be rare?",
+       "o": [
+        "it works only in old browsers",
+        "it makes problems hard to find",
+        "it costs extra money"
+       ],
+       "a": 1,
+       "e": "It breaks the normal order of strength."
+      }
+     ]
+    },
+    {
+     "id": "detective-in-the-browser",
+     "t": "Detective in the Browser",
+     "de": "Detektiv im Browser",
+     "scenes": [
+      {
+       "show": "title: Where Does This Gap Come From? | Developer tools",
+       "en": "There is a strange gap above the heading. You look at your code for twenty minutes and find nothing.",
+       "de": "Über der Überschrift ist eine seltsame Lücke. Du siehst zwanzig Minuten lang auf deinen Code und findest nichts."
+      },
+      {
+       "show": "flow: Right click > *Inspect* > Look at the styles",
+       "en": "Ask the browser. Click with the right mouse button on the element and choose inspect.",
+       "de": "Frag den Browser. Klick mit der rechten Maustaste auf das Element und wähle „Untersuchen“."
+      },
+      {
+       "show": "list: Which rules are used? | *Which rules are crossed out?* | How big are margin and padding?",
+       "en": "You see all rules for this element. A rule with a line through it has lost against a stronger one.",
+       "de": "Du siehst alle Regeln für dieses Element. Eine durchgestrichene Regel hat gegen eine stärkere verloren."
+      },
+      {
+       "show": "vs: In the tools: change values live; gone after reload | In your file: *save it there*; stays for everyone",
+       "en": "You can change values right there and see the result. But it is only a test. Copy the good values into your file.",
+       "de": "Du kannst Werte direkt dort ändern und siehst das Ergebnis. Aber es ist nur ein Test. Kopiere die guten Werte in deine Datei."
+      },
+      {
+       "show": "title: Do not guess, inspect",
+       "en": "Remember: the browser always knows which rule is used. You only have to ask.",
+       "de": "Merk dir: Der Browser weiß immer, welche Regel gilt. Du musst nur fragen."
+      }
+     ],
+     "terms": [
+      [
+       "inspect an element",
+       "ein Element untersuchen"
+      ],
+      [
+       "developer tools",
+       "die Entwicklertools"
+      ],
+      [
+       "be crossed out",
+       "durchgestrichen sein"
+      ],
+      [
+       "copy the values",
+       "die Werte kopieren"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a crossed-out rule mean?",
+       "o": [
+        "it comes from another website",
+        "it is the best rule",
+        "it lost against a stronger rule"
+       ],
+       "a": 2,
+       "e": "The browser does not use it."
+      },
+      {
+       "q": "What happens to changes in the developer tools after a reload?",
+       "o": [
+        "they are saved in your file",
+        "they are gone",
+        "they appear on every computer"
+       ],
+       "a": 1,
+       "e": "The tools only change the page in your browser."
+      },
+      {
+       "q": "How do you open an element in the tools?",
+       "o": [
+        "right click and inspect",
+        "press the space bar twice",
+        "rename the HTML file"
+       ],
+       "a": 0,
+       "e": "Most browsers offer this in the menu."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Eine Karte mit Abstand",
+    "steps": [
+     "Baue eine Karte mit Überschrift, Text und Rahmen.",
+     "Verändere padding und margin, bis dir die Karte gefällt. Setze auch box-sizing.",
+     "Öffne die Entwicklertools und suche das Box-Modell deiner Karte.",
+     "Beschreibe laut auf Englisch, wo welcher Abstand ist."
+    ],
+    "phrases": [
+     [
+      "There is too much space above the heading.",
+      "Über der Überschrift ist zu viel Abstand."
+     ],
+     [
+      "The padding is twenty pixels.",
+      "Der Innenabstand beträgt zwanzig Pixel."
+     ],
+     [
+      "This rule is crossed out because …",
+      "Diese Regel ist durchgestrichen, weil …"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Building Layouts",
+   "de": "Layouts bauen",
+   "lessons": [
+    {
+     "id": "flexbox-things-in-a-row",
+     "t": "Flexbox: Things in a Row",
+     "de": "Flexbox: Dinge in einer Reihe",
+     "scenes": [
+      {
+       "show": "title: A Menu in One Line | Flexbox",
+       "en": "The menu of the school has four links. They should stand in one line with the same space between them.",
+       "de": "Das Menü der Schule hat vier Links. Sie sollen in einer Linie stehen, mit gleichem Abstand dazwischen."
+      },
+      {
+       "show": "src: .menu {\n  display: flex;\n  gap: 24px;\n}",
+       "en": "Give the parent display flex. Now all its children stand in a row. Gap makes the space between them.",
+       "de": "Gib dem Elternelement „display: flex“. Jetzt stehen alle Kinder in einer Reihe. „gap“ macht den Abstand dazwischen."
+      },
+      {
+       "show": "hub: *Parent: display flex* > Home, Courses, Teachers, Contact",
+       "en": "This is the most important idea. You write flex on the container, not on the items.",
+       "de": "Das ist der wichtigste Gedanke: Du schreibst „flex“ an den Container, nicht an die Elemente."
+      },
+      {
+       "show": "list: *justify-content: along the row* | align-items: across the row",
+       "en": "Justify content moves things along the row. Align items moves them up and down.",
+       "de": "„justify-content“ verschiebt Dinge entlang der Reihe. „align-items“ verschiebt sie nach oben und unten."
+      },
+      {
+       "show": "title: Tell the parent",
+       "en": "Remember: with flexbox, the parent arranges its children.",
+       "de": "Merk dir: Bei Flexbox ordnet das Elternelement seine Kinder an."
+      }
+     ],
+     "terms": [
+      [
+       "stand in a row",
+       "in einer Reihe stehen"
+      ],
+      [
+       "parent element",
+       "das Elternelement"
+      ],
+      [
+       "child elements",
+       "die Kindelemente"
+      ],
+      [
+       "equal space",
+       "der gleiche Abstand"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Which element gets display flex?",
+       "o": [
+        "the parent",
+        "the last link",
+        "every child"
+       ],
+       "a": 0,
+       "e": "The parent arranges the items inside."
+      },
+      {
+       "q": "What does gap do?",
+       "o": [
+        "it hides the last item",
+        "it adds a line under the menu",
+        "it makes space between the items"
+       ],
+       "a": 2,
+       "e": "There is no extra space at the outside."
+      },
+      {
+       "q": "Which property moves items along the row?",
+       "o": [
+        "line-height",
+        "align-items",
+        "justify-content"
+       ],
+       "a": 2,
+       "e": "The other one works across the row."
+      }
+     ]
+    },
+    {
+     "id": "in-the-middle-please",
+     "t": "In the Middle, Please",
+     "de": "Bitte in die Mitte",
+     "scenes": [
+      {
+       "show": "title: The Famous Question | Centering",
+       "en": "For many years, developers made jokes about one question: how do I center a box? Today it is easy.",
+       "de": "Viele Jahre lang machten Entwickler Witze über eine Frage: Wie zentriere ich einen Kasten? Heute ist es einfach."
+      },
+      {
+       "show": "src: .stage {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 300px;\n}",
+       "en": "Use flexbox and say center two times: once for left and right, once for up and down.",
+       "de": "Nimm Flexbox und sag zweimal „center“: einmal für links und rechts, einmal für oben und unten."
+      },
+      {
+       "show": "talk: Mia: It is only in the middle from left to right. | Ben: How tall is the parent?",
+       "en": "If up and down does not work, look at the height. The parent must be taller than its child.",
+       "de": "Wenn oben und unten nicht klappt, sieh dir die Höhe an. Das Elternelement muss höher sein als das Kind."
+      },
+      {
+       "show": "src: .page {\n  max-width: 900px;\n  margin: 0 auto;\n}",
+       "en": "For a whole page, there is another way. Set a maximum width and the margin auto for left and right.",
+       "de": "Für eine ganze Seite gibt es einen anderen Weg. Setz eine Höchstbreite und „margin: auto“ für links und rechts."
+      },
+      {
+       "show": "title: Center, center, and some height",
+       "en": "Remember: there are two directions, and each of them needs its own line.",
+       "de": "Merk dir: Es gibt zwei Richtungen, und jede braucht ihre eigene Zeile."
+      }
+     ],
+     "terms": [
+      [
+       "center a box",
+       "einen Kasten zentrieren"
+      ],
+      [
+       "maximum width",
+       "die Höchstbreite"
+      ],
+      [
+       "from left to right",
+       "von links nach rechts"
+      ],
+      [
+       "be tall enough",
+       "hoch genug sein"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why do you write center two times?",
+       "o": [
+        "there are two directions",
+        "the browser forgets the first one",
+        "the box has two colors"
+       ],
+       "a": 0,
+       "e": "One is for left and right, one for up and down."
+      },
+      {
+       "q": "What is often wrong when up and down does not work?",
+       "o": [
+        "the parent is not tall enough",
+        "the text is too short",
+        "the page has no title"
+       ],
+       "a": 0,
+       "e": "Without free height, nothing can move."
+      },
+      {
+       "q": "What does margin 0 auto do with a page of 900 pixels?",
+       "o": [
+        "it makes the page longer",
+        "it removes the text",
+        "it centers the page"
+       ],
+       "a": 2,
+       "e": "The free space is the same on the left and right."
+      }
+     ]
+    },
+    {
+     "id": "grid-rows-and-columns",
+     "t": "Grid: Rows and Columns",
+     "de": "Grid: Zeilen und Spalten",
+     "scenes": [
+      {
+       "show": "title: Nine Teachers, Three Columns | CSS grid",
+       "en": "The school has nine teachers. Their photos should stand in three columns, like a chessboard.",
+       "de": "Die Schule hat neun Lehrkräfte. Ihre Fotos sollen in drei Spalten stehen, wie auf einem Schachbrett."
+      },
+      {
+       "show": "src: .team {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 20px;\n}",
+       "en": "With grid, you describe the columns. The unit fr means a fraction, a part of the free space.",
+       "de": "Mit Grid beschreibst du die Spalten. Die Einheit „fr“ bedeutet einen Anteil am freien Platz."
+      },
+      {
+       "show": "list: 1fr 1fr 1fr: three equal columns | *2fr 1fr: the first is twice as wide* | 200px 1fr: a fixed one and the rest",
+       "en": "You can mix. Two fr and one fr means: the first column is twice as wide as the second.",
+       "de": "Du kannst mischen. „2fr 1fr“ bedeutet: Die erste Spalte ist doppelt so breit wie die zweite."
+      },
+      {
+       "show": "vs: *Flexbox*: one direction; a menu or a row of buttons | *Grid*: two directions; photos or a whole page",
+       "en": "Which one should you use? Flexbox is great for one row. Grid is great for rows and columns together.",
+       "de": "Was sollst du nehmen? Flexbox ist toll für eine Reihe. Grid ist toll für Zeilen und Spalten zusammen."
+      },
+      {
+       "show": "title: Draw the table, then fill it",
+       "en": "Remember: with grid, you plan the columns first, and the items fill them one after the other.",
+       "de": "Merk dir: Bei Grid planst du zuerst die Spalten, und die Elemente füllen sie nacheinander."
+      }
+     ],
+     "terms": [
+      [
+       "three equal columns",
+       "drei gleich breite Spalten"
+      ],
+      [
+       "part of the free space",
+       "ein Teil des freien Platzes"
+      ],
+      [
+       "twice as wide",
+       "doppelt so breit"
+      ],
+      [
+       "plan the layout",
+       "das Layout planen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the unit fr describe?",
+       "o": [
+        "a part of the free space",
+        "one pixel on the screen",
+        "the French version of a page"
+       ],
+       "a": 0,
+       "e": "1fr 1fr gives two equal parts."
+      },
+      {
+       "q": "What is grid best for?",
+       "o": [
+        "rows and columns together",
+        "changing the font",
+        "one single word"
+       ],
+       "a": 0,
+       "e": "It works in two directions."
+      },
+      {
+       "q": "What does \"2fr 1fr\" mean?",
+       "o": [
+        "both columns are equal",
+        "the first column is twice as wide",
+        "there are 21 columns"
+       ],
+       "a": 1,
+       "e": "The space is divided into three parts."
+      }
+     ]
+    },
+    {
+     "id": "staying-in-place",
+     "t": "Staying in Place",
+     "de": "An seinem Platz bleiben",
+     "scenes": [
+      {
+       "show": "title: The Menu Runs Away | position",
+       "en": "You scroll down a long page. The menu disappears at the top. Visitors have to scroll all the way back.",
+       "de": "Du scrollst eine lange Seite hinunter. Das Menü verschwindet oben. Besucher müssen den ganzen Weg zurückscrollen."
+      },
+      {
+       "show": "src: .menu {\n  position: sticky;\n  top: 0;\n}",
+       "en": "Position sticky solves this. The menu scrolls with the page until it reaches the top. Then it stays there.",
+       "de": "„position: sticky“ löst das. Das Menü scrollt mit, bis es oben ankommt. Dann bleibt es dort."
+      },
+      {
+       "show": "list: *sticky: scrolls, then stays* | fixed: always at the same place on the screen | absolute: placed inside its parent",
+       "en": "There are more positions. Fixed stays on the screen. Absolute is placed inside a parent.",
+       "de": "Es gibt weitere Positionen. „fixed“ bleibt auf dem Bildschirm stehen. „absolute“ wird in einem Elternelement platziert."
+      },
+      {
+       "show": "src: .photo { position: relative; }\n.badge { position: absolute;\n  top: 8px; right: 8px; }",
+       "en": "A small badge on a photo is a good example. The photo is relative, and the badge is absolute.",
+       "de": "Ein kleines Etikett auf einem Foto ist ein gutes Beispiel. Das Foto ist „relative“, das Etikett „absolute“."
+      },
+      {
+       "show": "title: Use it for special cases",
+       "en": "Remember: build your layout with flexbox and grid. Use position for special cases.",
+       "de": "Merk dir: Bau dein Layout mit Flexbox und Grid. Benutze „position“ für Sonderfälle."
+      }
+     ],
+     "terms": [
+      [
+       "scroll down the page",
+       "die Seite hinunterscrollen"
+      ],
+      [
+       "stay at the top",
+       "oben bleiben"
+      ],
+      [
+       "special case",
+       "der Sonderfall"
+      ],
+      [
+       "in the corner of the photo",
+       "in der Ecke des Fotos"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does a sticky menu do?",
+       "o": [
+        "it disappears after a second",
+        "it moves to another page",
+        "it scrolls first and then stays"
+       ],
+       "a": 2,
+       "e": "It stops at the top of the window."
+      },
+      {
+       "q": "Which position always stays on the screen?",
+       "o": [
+        "relative",
+        "fixed",
+        "inline"
+       ],
+       "a": 1,
+       "e": "It does not move when you scroll."
+      },
+      {
+       "q": "What should you use for the main layout?",
+       "o": [
+        "position absolute for everything",
+        "flexbox and grid",
+        "many empty paragraphs"
+       ],
+       "a": 1,
+       "e": "Position is for small special cases."
+      }
+     ]
+    },
+    {
+     "id": "round-corners-and-soft-shadows",
+     "t": "Round Corners and Soft Shadows",
+     "de": "Runde Ecken und weiche Schatten",
+     "scenes": [
+      {
+       "show": "title: The Last Ten Percent | Details",
+       "en": "The layout is ready, but the cards still look hard and flat. Small details can change a lot.",
+       "de": "Das Layout ist fertig, aber die Karten wirken noch hart und flach. Kleine Details können viel verändern."
+      },
+      {
+       "show": "src: .card {\n  border-radius: 12px;\n  box-shadow: 0 4px 12px rgb(0 0 0 / .2);\n}",
+       "en": "Border radius makes round corners. Box shadow puts a soft shadow under the card.",
+       "de": "„border-radius“ macht runde Ecken. „box-shadow“ legt einen weichen Schatten unter die Karte."
+      },
+      {
+       "show": "src: .card:hover {\n  transform: translateY(-4px);\n}",
+       "en": "The word hover means: when the mouse is over it. Then the card moves up a little.",
+       "de": "Das Wort „hover“ bedeutet: wenn die Maus darüber ist. Dann bewegt sich die Karte ein wenig nach oben."
+      },
+      {
+       "show": "src: .card {\n  transition: transform .2s;\n}",
+       "en": "Without a transition, the card jumps. With a transition, it moves smoothly in zero point two seconds.",
+       "de": "Ohne „transition“ springt die Karte. Mit „transition“ bewegt sie sich sanft in 0,2 Sekunden."
+      },
+      {
+       "show": "talk: Mia: Shall I let every box fly in? | Ben: One small effect is enough. Too much makes people dizzy.",
+       "en": "Use effects with care. Some people feel sick when many things move.",
+       "de": "Setz Effekte vorsichtig ein. Manchen Menschen wird schlecht, wenn sich viel bewegt."
+      },
+      {
+       "show": "title: A little is enough",
+       "en": "Remember: details should help the content, not fight against it.",
+       "de": "Merk dir: Details sollen dem Inhalt helfen und nicht gegen ihn kämpfen."
+      }
+     ],
+     "terms": [
+      [
+       "round corners",
+       "runde Ecken"
+      ],
+      [
+       "soft shadow",
+       "der weiche Schatten"
+      ],
+      [
+       "move smoothly",
+       "sich sanft bewegen"
+      ],
+      [
+       "small effect",
+       "der kleine Effekt"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does border-radius make?",
+       "o": [
+        "a second border",
+        "round corners",
+        "a longer page"
+       ],
+       "a": 1,
+       "e": "A larger value makes the corners rounder."
+      },
+      {
+       "q": "When is a hover rule used?",
+       "o": [
+        "when the mouse is over the element",
+        "when the page is printed",
+        "when the computer sleeps"
+       ],
+       "a": 0,
+       "e": "It reacts to the mouse."
+      },
+      {
+       "q": "What does a transition do?",
+       "o": [
+        "it opens the next page",
+        "it translates the text",
+        "it makes a change smooth"
+       ],
+       "a": 2,
+       "e": "The change takes a little time."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Das Lehrerteam",
+    "steps": [
+     "Baue ein Menü mit Flexbox und darunter ein Grid mit sechs Karten.",
+     "Mach das Menü „sticky“ und gib den Karten runde Ecken.",
+     "Ergänze genau einen kleinen Effekt für die Maus.",
+     "Erkläre auf Englisch, warum du einmal Flexbox und einmal Grid genommen hast."
+    ],
+    "phrases": [
+     [
+      "I used grid because I need rows and columns.",
+      "Ich habe Grid genommen, weil ich Zeilen und Spalten brauche."
+     ],
+     [
+      "The menu stays at the top of the page.",
+      "Das Menü bleibt oben auf der Seite."
+     ],
+     [
+      "The cards have round corners.",
+      "Die Karten haben runde Ecken."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "Every Screen, Every User",
+   "de": "Jeder Bildschirm, alle Benutzer",
+   "lessons": [
+    {
+     "id": "small-screens-first",
+     "t": "Small Screens First",
+     "de": "Kleine Bildschirme zuerst",
+     "scenes": [
+      {
+       "show": "title: On the Bus | Responsive design",
+       "en": "Most visitors of the music school look at the page on the bus, on a phone. Three columns are impossible there.",
+       "de": "Die meisten Besucher der Musikschule sehen die Seite im Bus, auf dem Handy. Drei Spalten sind dort unmöglich."
+      },
+      {
+       "show": "src: <meta name=\"viewport\"\n  content=\"width=device-width,\n  initial-scale=1\">",
+       "en": "First, every page needs this line in the head. Without it, a phone shows a tiny version of the desktop page.",
+       "de": "Zuerst braucht jede Seite diese Zeile im Kopf. Ohne sie zeigt das Handy eine winzige Version der Computerseite."
+      },
+      {
+       "show": "term: responsive design = anpassungsfähige Gestaltung",
+       "en": "Responsive design means that one page adapts to every screen, large or small.",
+       "de": "Responsives Design bedeutet, dass sich eine Seite an jeden Bildschirm anpasst, ob groß oder klein."
+      },
+      {
+       "show": "flow: *Phone* > Tablet > Computer",
+       "en": "Start with the phone. One column, large buttons, short menu. Then add more for larger screens.",
+       "de": "Beginne mit dem Handy: eine Spalte, große Knöpfe, kurzes Menü. Ergänze dann mehr für größere Bildschirme."
+      },
+      {
+       "show": "title: One page for all",
+       "en": "Remember: you do not build a second website for phones. You build one page that can adapt.",
+       "de": "Merk dir: Du baust keine zweite Website für Handys. Du baust eine Seite, die sich anpassen kann."
+      }
+     ],
+     "terms": [
+      [
+       "adapt to the screen",
+       "sich an den Bildschirm anpassen"
+      ],
+      [
+       "on a small screen",
+       "auf einem kleinen Bildschirm"
+      ],
+      [
+       "responsive page",
+       "die responsive Seite"
+      ],
+      [
+       "large buttons",
+       "große Knöpfe"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does responsive mean?",
+       "o": [
+        "the page loads in one second",
+        "the page adapts to the screen",
+        "the page answers e-mails"
+       ],
+       "a": 1,
+       "e": "It works on phones and on large screens."
+      },
+      {
+       "q": "Why do you need the viewport line?",
+       "o": [
+        "without it, phones show a tiny page",
+        "it protects the page from hackers",
+        "without it, the page has no colors"
+       ],
+       "a": 0,
+       "e": "It tells the phone to use its real width."
+      },
+      {
+       "q": "Where should you start your design?",
+       "o": [
+        "with the largest screen you can find",
+        "with the printer",
+        "with the small screen"
+       ],
+       "a": 2,
+       "e": "It is easier to add things than to remove them."
+      }
+     ]
+    },
+    {
+     "id": "if-there-is-enough-space",
+     "t": "If There Is Enough Space",
+     "de": "Wenn genug Platz ist",
+     "scenes": [
+      {
+       "show": "title: One Column or Three? | Media queries",
+       "en": "On the phone, you want one column. On a large screen, you want three. How does CSS know the difference?",
+       "de": "Auf dem Handy willst du eine Spalte, auf einem großen Bildschirm drei. Woher kennt CSS den Unterschied?"
+      },
+      {
+       "show": "src: .team { display: grid; }\n\n@media (min-width: 800px) {\n  .team {\n    grid-template-columns: 1fr 1fr 1fr;\n  }\n}",
+       "en": "A media query is a condition. You can read it like this: if the window is at least 800 pixels wide, use three columns.",
+       "de": "Eine Media Query ist eine Bedingung. Du kannst sie so lesen: Wenn das Fenster mindestens 800 Pixel breit ist, nimm drei Spalten."
+      },
+      {
+       "show": "vs: *min-width*: from this width and wider | max-width: up to this width",
+       "en": "Min width means from this size and up. Max width means up to this size.",
+       "de": "„min-width“ bedeutet: ab dieser Größe. „max-width“ bedeutet: bis zu dieser Größe."
+      },
+      {
+       "show": "talk: Mia: Which phone sizes should I use? | Ben: None. Look where your layout breaks.",
+       "en": "Do not think of single devices. Make the window smaller, and add a query where the layout starts to look bad.",
+       "de": "Denk nicht an einzelne Geräte. Mach das Fenster kleiner und ergänze eine Abfrage dort, wo das Layout schlecht aussieht."
+      },
+      {
+       "show": "title: If wide enough, then",
+       "en": "Remember: a media query is the if of CSS.",
+       "de": "Merk dir: Eine Media Query ist das „Wenn“ von CSS."
+      }
+     ],
+     "terms": [
+      [
+       "media query",
+       "die Media Query"
+      ],
+      [
+       "at least 800 pixels wide",
+       "mindestens 800 Pixel breit"
+      ],
+      [
+       "make the window smaller",
+       "das Fenster verkleinern"
+      ],
+      [
+       "look bad",
+       "schlecht aussehen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does min-width 800px mean?",
+       "o": [
+        "exactly 800 pixels",
+        "800 pixels or wider",
+        "narrower than 800 pixels"
+       ],
+       "a": 1,
+       "e": "The rule starts at this width."
+      },
+      {
+       "q": "What is a media query?",
+       "o": [
+        "a question to the user",
+        "a search for music files",
+        "a condition in CSS"
+       ],
+       "a": 2,
+       "e": "The rules inside are used only if it is true."
+      },
+      {
+       "q": "Where should you add a query?",
+       "o": [
+        "where the layout starts to look bad",
+        "on every second line",
+        "at the size of the newest phone"
+       ],
+       "a": 0,
+       "e": "The content decides, not the device."
+      }
+     ]
+    },
+    {
+     "id": "sizes-that-fit",
+     "t": "Sizes That Fit",
+     "de": "Größen, die passen",
+     "scenes": [
+      {
+       "show": "title: The Photo Is Wider Than the Phone | Flexible sizes",
+       "en": "The school puts a large photo on the page. On the phone, you now have to scroll to the side. Nobody likes that.",
+       "de": "Die Schule stellt ein großes Foto auf die Seite. Auf dem Handy muss man jetzt zur Seite scrollen. Das mag niemand."
+      },
+      {
+       "show": "src: img {\n  max-width: 100%;\n  height: auto;\n}",
+       "en": "This rule says: a picture is never wider than its container. Height auto keeps the right shape.",
+       "de": "Diese Regel sagt: Ein Bild ist nie breiter als sein Container. „height: auto“ behält die richtige Form."
+      },
+      {
+       "show": "vs: Hard: width 900px; breaks on phones | *Flexible*: max-width 900px; can also be smaller",
+       "en": "Use maximum width more often than width. Then a box can be smaller when there is less space.",
+       "de": "Benutze „max-width“ öfter als „width“. Dann darf ein Kasten kleiner werden, wenn weniger Platz da ist."
+      },
+      {
+       "show": "src: .team {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(220px, 1fr));\n}",
+       "en": "Here is a small trick for cards. The browser makes as many columns as fit. Each one has at least 220 pixels.",
+       "de": "Hier ist ein kleiner Trick für Karten. Der Browser macht so viele Spalten, wie passen. Jede hat mindestens 220 Pixel."
+      },
+      {
+       "show": "title: Limits, not orders",
+       "en": "Remember: give your boxes limits, and let the browser do the rest.",
+       "de": "Merk dir: Gib deinen Kästen Grenzen und lass den Browser den Rest machen."
+      }
+     ],
+     "terms": [
+      [
+       "scroll to the side",
+       "zur Seite scrollen"
+      ],
+      [
+       "keep the right shape",
+       "die richtige Form behalten"
+      ],
+      [
+       "as many as fit",
+       "so viele, wie passen"
+      ],
+      [
+       "flexible size",
+       "die flexible Größe"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does max-width 100% do for an image?",
+       "o": [
+        "it loads in the best quality",
+        "it is never wider than its container",
+        "it is always as tall as the screen"
+       ],
+       "a": 1,
+       "e": "On a phone, the image becomes smaller."
+      },
+      {
+       "q": "Why is a fixed width of 900 pixels a problem?",
+       "o": [
+        "browsers cannot count to 900",
+        "phones are not that wide",
+        "the text turns red"
+       ],
+       "a": 1,
+       "e": "The page then scrolls to the side."
+      },
+      {
+       "q": "What does height auto keep?",
+       "o": [
+        "the height of the window",
+        "the shape of the picture",
+        "the name of the picture"
+       ],
+       "a": 1,
+       "e": "Without it, people on the photo may look strange."
+      }
+     ]
+    },
+    {
+     "id": "one-place-for-your-colors",
+     "t": "One Place for Your Colors",
+     "de": "Ein Ort für deine Farben",
+     "scenes": [
+      {
+       "show": "title: Purple in Forty Places | CSS variables",
+       "en": "The school has a new logo. It is not purple any more, but green. In your file, purple appears forty times.",
+       "de": "Die Schule hat ein neues Logo. Es ist nicht mehr violett, sondern grün. In deiner Datei steht Violett vierzigmal."
+      },
+      {
+       "show": "src: :root {\n  --brand: #1f8a4c;\n  --space: 16px;\n}",
+       "en": "Save such values in variables. Their names start with two hyphens. The root is the whole page.",
+       "de": "Speichere solche Werte in Variablen. Ihre Namen beginnen mit zwei Bindestrichen. „root“ ist die ganze Seite."
+      },
+      {
+       "show": "src: h1 { color: var(--brand); }\nbutton { background: var(--brand); }",
+       "en": "With var, you use the value. Now you change one line, and everything is green.",
+       "de": "Mit „var“ benutzt du den Wert. Jetzt änderst du eine Zeile, und alles ist grün."
+      },
+      {
+       "show": "src: @media (prefers-color-scheme: dark) {\n  :root { --page: #111; --text: #eee; }\n}",
+       "en": "This is also good for a dark mode. In the dark, only the variables change. The other rules stay the same.",
+       "de": "Das ist auch gut für einen Dunkelmodus. Im Dunkeln ändern sich nur die Variablen. Die anderen Regeln bleiben gleich."
+      },
+      {
+       "show": "title: Change it once",
+       "en": "Remember: a value that appears often deserves a name.",
+       "de": "Merk dir: Ein Wert, der oft vorkommt, verdient einen Namen."
+      }
+     ],
+     "terms": [
+      [
+       "save a value in a variable",
+       "einen Wert in einer Variable speichern"
+      ],
+      [
+       "dark mode",
+       "der Dunkelmodus"
+      ],
+      [
+       "two hyphens",
+       "zwei Bindestriche"
+      ],
+      [
+       "appear many times",
+       "oft vorkommen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "How does the name of a CSS variable start?",
+       "o": [
+        "with a dot and a star",
+        "with two hyphens",
+        "with a capital letter"
+       ],
+       "a": 1,
+       "e": "For example: hyphen, hyphen, brand."
+      },
+      {
+       "q": "What is the main advantage of variables?",
+       "o": [
+        "you change a value in one place",
+        "you need no HTML any more",
+        "the page becomes shorter"
+       ],
+       "a": 0,
+       "e": "All rules with this variable change, too."
+      },
+      {
+       "q": "What changes in a good dark mode?",
+       "o": [
+        "the texts of the school",
+        "mainly the values of the variables",
+        "the whole HTML code"
+       ],
+       "a": 1,
+       "e": "The rules can stay as they are."
+      }
+     ]
+    },
+    {
+     "id": "clean-code-for-tomorrow",
+     "t": "Clean Code for Tomorrow",
+     "de": "Sauberer Code für morgen",
+     "scenes": [
+      {
+       "show": "title: Who Wrote This? | Organizing CSS",
+       "en": "Six months later, you open your own file. Seven hundred lines, no order, strange names. Who wrote this? You did.",
+       "de": "Sechs Monate später öffnest du deine eigene Datei. Siebenhundert Zeilen, keine Ordnung, seltsame Namen. Wer hat das geschrieben? Du."
+      },
+      {
+       "show": "stack: *Variables and basics* | Layout | Cards, buttons, forms | Special cases",
+       "en": "A clear order helps. First variables and basic styles, then the layout, then the single parts.",
+       "de": "Eine klare Ordnung hilft: zuerst Variablen und Grundstile, dann das Layout, dann die einzelnen Teile."
+      },
+      {
+       "show": "src: /* Course cards on the start page */\n.course-card { ... }\n.course-card-title { ... }",
+       "en": "Short comments and clear names tell the next person what belongs together.",
+       "de": "Kurze Kommentare und klare Namen sagen der nächsten Person, was zusammengehört."
+      },
+      {
+       "show": "list: Is this rule still used? | *Can two rules become one?* | Does the page still work on the phone?",
+       "en": "Clean up from time to time. Delete rules that nobody uses, and test the page after every change.",
+       "de": "Räum von Zeit zu Zeit auf. Lösche Regeln, die niemand benutzt, und teste die Seite nach jeder Änderung."
+      },
+      {
+       "show": "title: Write for the next person",
+       "en": "Remember: you write code once, but people read it many times. Often, the next reader is you.",
+       "de": "Merk dir: Du schreibst Code einmal, aber er wird oft gelesen. Oft bist du selbst der nächste Leser."
+      }
+     ],
+     "terms": [
+      [
+       "clean up the code",
+       "den Code aufräumen"
+      ],
+      [
+       "write a comment",
+       "einen Kommentar schreiben"
+      ],
+      [
+       "clear order",
+       "die klare Ordnung"
+      ],
+      [
+       "the next person",
+       "die nächste Person"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What should stand at the top of a CSS file?",
+       "o": [
+        "the newest special case",
+        "the name of your favorite song",
+        "variables and basic styles"
+       ],
+       "a": 2,
+       "e": "General things come before single parts."
+      },
+      {
+       "q": "What are comments for?",
+       "o": [
+        "they hide mistakes from the boss",
+        "they make the code run faster",
+        "they explain code to people"
+       ],
+       "a": 2,
+       "e": "The browser ignores them."
+      },
+      {
+       "q": "What should you do with rules that nobody uses?",
+       "o": [
+        "delete them",
+        "move them to the HTML",
+        "write them twice"
+       ],
+       "a": 0,
+       "e": "Less code is easier to understand."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Der Handytest",
+    "steps": [
+     "Öffne deine Seite und mach das Browserfenster langsam schmaler. Wo sieht das Layout schlecht aus?",
+     "Ergänze dort eine Media Query und mach alle Bilder flexibel.",
+     "Speichere deine zwei wichtigsten Farben in Variablen und ändere sie einmal zum Test.",
+     "Stell die Seite laut auf Englisch vor: zuerst die Handyansicht, dann die große Ansicht."
+    ],
+    "phrases": [
+     [
+      "On a phone, the page has one column.",
+      "Auf dem Handy hat die Seite eine Spalte."
+     ],
+     [
+      "From 800 pixels, there are three columns.",
+      "Ab 800 Pixeln gibt es drei Spalten."
+     ],
+     [
+      "I saved the color in a variable.",
+      "Ich habe die Farbe in einer Variable gespeichert."
+     ]
+    ]
+   }
+  }
+ ]
+}
