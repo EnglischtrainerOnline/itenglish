@@ -1054,7 +1054,7 @@ function lev(p){ var i=0; while(i<LV.length-1&&p>=LV[i+1][0]) i++; return i; }
 function fill(p){ var i=lev(p), n=LV[i+1], f=n?(p-LV[i][0])/(n[0]-LV[i][0])*8:8;
   L.forEach(function(x,j){ var v=Math.max(0,Math.min(1,f-j)); if(v>0&&v<.25) v=.25; x.style.setProperty("--f",v.toFixed(2)); x.classList.toggle("on",v===1); }); }
 function paint(){
-  var R=window.GWRang, me=R&&R.me&&R.me(), p=Math.max(me?+get("gwRangM").sum||0:0,+get("gwRang2").c||0), old=get(KEY).p, first=shown===null;
+  var R=window.GWRang, me=R&&R.me&&R.me(), p=Math.max(me?(R.mine?R.mine().sum:+get("gwRangM").sum||0):0,+get("gwRang2").c||0), old=get(KEY).p, first=shown===null;
   if(!first&&p===shown&&A.dataset.n===(me?me.n:"")) return;
   var from=first?(typeof old==="number"&&old<p?old:0):shown;
   if(first&&typeof old==="number"||!first){ if(p>from){ plus+=first&&!(old<p)?0:p-from; up=up||plus>0&&lev(p)>lev(first?old:from); } else if(p<from){ plus=0; up=false; } }

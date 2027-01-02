@@ -40,6 +40,8 @@ function open(list,f){ var s=all(); return list.filter(function(x){ return !s.ha
 function reload(){ if(tm){ clearTimeout(tm); write(); } SET=null; }
 /* anderer Tab oder Fortschritts-Code hat das Verzeichnis geändert: beide Stände vereinigen */
 window.addEventListener("storage",function(e){ if(e.key===KEY||e.key===null){ var old=SET; SET=read(); if(old) old.forEach(function(x){ SET.add(x); }); } });
+/* mit „Zurück“ aus dem Speicher des Browsers geholte Seite: Sie hat verpasst, was inzwischen gelöst wurde */
+window.addEventListener("pageshow",function(e){ if(!e.persisted) return; var old=SET; SET=read(); if(old) old.forEach(function(x){ SET.add(x); }); try{ window.dispatchEvent(new CustomEvent("gwdone",{detail:{n:SET.size}})); }catch(x){} });
 window.addEventListener("pagehide",function(){ if(tm){ clearTimeout(tm); write(); } });
 /* Texte, die überall gleich lauten sollen */
 function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }

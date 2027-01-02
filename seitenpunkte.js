@@ -18,8 +18,8 @@ try{ if(W.top!==W.self||/[?&]embed=/.test(location.search)) return; }catch(e){ r
 var ROOT=""; try{ ROOT=new URL(BASE).pathname; }catch(e){}
 var FILE={r:"gateway/research-quiz.json",h:"gateway/history-quiz.json",f:"gateway/spot-quiz.json",g:"gateway/grammar-ws.json",v:"gateway/gaming-quiz.json",w:"gateway/tutorial-quiz.json"};
 var NAME={t:"Lernfeld",g:"Grammatik",r:"Recherche",h:"Computergeschichte",f:"Häufige Fehler",v:"Videospiele",w:"Tutorials"};
-var cache={}, MAP=null, row=null, cur=null, seq=0, tm=0;
-function get(u,text){ return cache[u]||(cache[u]=fetch(BASE+u).then(function(r){ if(!r.ok) throw new Error(u); return text?r.text():r.json(); }).catch(function(e){ delete cache[u]; throw e; })); }
+var cache={}, neu=false, MAP=null, row=null, cur=null, seq=0, tm=0;
+function get(u,text){ return cache[u]||(cache[u]=(neu&&/^punkte\//.test(u)?fetch(BASE+u+"?"+MAP.n,{cache:"no-store"}):fetch(BASE+u)).then(function(r){ if(!r.ok) throw new Error(u); return text?r.text():r.json(); }).catch(function(e){ delete cache[u]; throw e; })); }
 function nf(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function DN(){ return W.GWDone; }
@@ -173,12 +173,25 @@ function refresh(force){
   var fertig=function(){ try{ W.dispatchEvent(new Event("gwseite")); }catch(e){} };
   return count(P).then(function(c){ if(my!==seq) return c; if(!c||!c.n){ row.hidden=true; fertig(); return c; } paint(P,c); fertig(); return c; },function(){ if(my===seq&&row) row.hidden=true; fertig(); return null; });
 }
-function soon(){ clearTimeout(tm); tm=setTimeout(function(){ refresh(); },250); }
+function soon(){ clearTimeout(tm); tm=setTimeout(function(){ refresh(); },40); }
+/* Kommen neue Fragen ins Gateway, während die Seite offen ist (oder war noch ein alter Stand gespeichert): jede Minute und bei jeder Rückkehr nachsehen, Zahlen ohne Neuladen übernehmen (Wunsch von Kip, 02.01.2027) */
+var asks=0;
+function look(){
+  if(D.hidden||!MAP||Date.now()-asks<20e3) return; asks=Date.now();
+  fetch(BASE+"punkte/seiten.json?"+asks,{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(m){
+    if(!m||!m.p||m.n===MAP.n) return;
+    return fetch(BASE+"punkte/alle.txt?"+m.n+"-"+asks,{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(s){
+      if(Math.floor(s.length/7)!==m.n) return;   /* noch nicht überall angekommen: nächste Runde */
+      var b=cache.box; cache={"punkte/alle.txt":Promise.resolve(s)}; if(b) cache.box=b; neu=true; MAP=m; return refresh();
+    });
+  }).catch(function(){});
+}
 function start(){
   get("punkte/seiten.json").then(function(m){
     MAP=m; refresh();
     /* Kopfzeile und Adressleiste kommen etwas später: Zeile dann darunter setzen; Blogbeiträge bauen ihre Stationen beim Laden auf */
     [400,1500,4000].forEach(function(t){ setTimeout(function(){ if(place()&&(row.hidden||cur&&cur.blog)) refresh(); },t); });
+    setTimeout(look,2500); setInterval(look,60e3); D.addEventListener("visibilitychange",look); W.addEventListener("focus",look);
     W.addEventListener("hashchange",soon); W.addEventListener("gwdone",soon); D.addEventListener("bqchange",soon);
     W.addEventListener("storage",function(e){ if(e.key==="gwSolved1"||e.key===null) soon(); });
     W.addEventListener("pageshow",function(e){ if(e.persisted) soon(); });

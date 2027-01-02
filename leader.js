@@ -71,7 +71,7 @@ var FACE=["{ }",">_","^^"];   /* Gesichter der leeren Kapuzen, wie im Titelbild 
 
 var box=null, kind="", first=true, tm=0;
 function G(){ return window.GWRang; }
-function own(){ try{ return JSON.parse(localStorage.getItem("gwRangM")||"{}")||{}; }catch(e){ return {}; } }
+function own(){ return G().mine(); }
 function days(){ var d=(8-(new Date().getDay()||7))%7||7; return d===1?"Die Woche endet heute um Mitternacht.":d===2?"Die Woche endet morgen um Mitternacht.":"Die Woche läuft noch "+d+" Tage."; }
 function split(g,n){ return g.esc(n).replace(/([a-zäöüß])([A-ZÄÖÜ])/,"$1<wbr>$2"); }
 

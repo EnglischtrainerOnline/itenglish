@@ -114,7 +114,7 @@ function meter(ok,n){ return '<span class="ms-m" aria-hidden="true"><i style="wi
 function who(G){
   var R=W.GWRang, me=R&&R.me&&R.me(), ok=0, n=0, last=0, l=get("gwRang2"), M=get("gwRangM"), ts=get("tsRes1"), w=grp(G,"w"), t=grp(G,"t");
   G.forEach(function(g){ if(g.x) return; ok+=g.ok; n+=g.n; g.subs.forEach(function(s){ s.items.forEach(function(i){ if(i.r&&i.r.at>last) last=i.r.at; }); }); });
-  var pts=Math.max(me?+M.sum||0:0,+l.c||0), lv=level(pts), S={ok:ok,n:n,solved:W.GWDone?W.GWDone.n():0,rw:me?R.rank(R.list("week")):0,ra:me?R.rank(R.list("all")):0};
+  var pts=Math.max(me?(R.mine?R.mine().sum:+M.sum||0):0,+l.c||0), lv=level(pts), S={ok:ok,n:n,solved:W.GWDone?W.GWDone.n():0,rw:me?R.rank(R.list("week")):0,ra:me?R.rank(R.list("all")):0};
   var h='<div class="ms-who">'+(me?R.robot(me.n):'<span class="ms-anon" aria-hidden="true">?</span>')+'<div><small>'+(me?"Spielerprofil":"Dein Profil")+'</small><b>'+(me?esc(me.n):"Noch ohne Spielernamen")+'</b>'+
     '<p class="ms-chips"><span class="ms-lv">Stufe '+lv.i+' · '+lv.t+'</span>'+(S.rw?'<span>Platz '+S.rw+' diese Woche</span>':"")+(S.ra?'<span>Platz '+S.ra+' gesamt</span>':"")+(+ts.ts&&ts.lvl?'<span>Englisch-Niveau '+esc(ts.lvl)+'</span>':"")+'</p></div></div>'+
     '<div class="ms-st"><div><b>'+nf(pts)+'</b><span>Punkte</span></div><div><b>'+nf(S.solved)+'</b><span>Fragen gelöst</span></div><div><b>'+nf(ok)+'</b><span>Meilensteine</span></div><div><b>'+w.ok+' / '+w.n+'</b><span>Werkzeuge</span></div></div>'+

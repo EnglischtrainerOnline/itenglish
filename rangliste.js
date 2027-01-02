@@ -99,7 +99,7 @@ function sync(){
     if(a.err==="gone"){ out(); err="gone"; }
     if(!a.ok) return;
     var n=led(); if(n.d===q.d){ n.s=Math.max(n.s,q.c); Object.keys(q.r).forEach(function(g){ if(n.r[g]===q.r[g]) delete n.r[g]; }); put("gwRang2",n); }
-    if(a.n!==m.n) put("gwRang1",{n:a.n,k:m.k}); put("gwRangM",{sum:a.sum,week:a.week,w:a.top&&a.top.w,full:a.full}); got(a.top);
+    if(a.n!==m.n) put("gwRang1",{n:a.n,k:m.k}); put("gwRangM",{sum:a.sum,week:a.week,w:a.top&&a.top.w,full:a.full,at:Date.now()}); got(a.top);
   },function(){ err="net"; }).then(function(){ busy=false; fire(); if(me()&&open_(led())&&(!err||err==="busy")) later(); });
 }
 function out(){ ["gwRang1","gwRang2","gwRangM"].forEach(function(k){ try{ localStorage.removeItem(k); }catch(e){} }); }
@@ -111,7 +111,16 @@ function low(s){ return String(s).toLowerCase(); }
 function rank(list){ var m=me(); if(!m||!list) return 0; for(var i=0;i<list.length;i++) if(low(list[i][0])===low(m.n)) return i+1; return 0; }
 function monday(){ var d=new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()-(d.getDay()+6)%7); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 /* Liste „Diese Woche“ aus dem Zwischenspeicher gilt nur in derselben Woche */
-function list(kind){ return kind==="all"?TOP.all||[]:TOP.w===monday()?TOP.week||[]:[]; }
+function list0(kind){ return kind==="all"?TOP.all||[]:TOP.w===monday()?TOP.week||[]:[]; }
+/* Sofort aktuell (Wunsch von Kip, 02.01.2027): Gesendet wird höchstens einmal je Minute (GAP). Was noch unterwegs ist, zählt in jeder Anzeige schon mit: eigene Summe, eigene Zeile, Platz. Andere Dateien nehmen GWRang.mine(), nie gwRangM direkt. */
+function pend(){ var l=led(), M=get("gwRangM"); if(M.full&&M.at&&new Date(M.at).toDateString()===new Date().toDateString()) return 0; return me()?Math.max(0,(+l.c||0)-(+l.s||0)):0; }
+function mine(){ var M=get("gwRangM"), p=pend(); return {sum:(+M.sum||0)+p,week:(M.w===monday()?+M.week||0:0)+p}; }
+function list(kind){
+  var a=list0(kind), m=me(), p=m?pend():0; if(!p||!TOP.at||kind!=="all"&&TOP.w!==monday()) return a;
+  var i=rank(a)-1, v=mine()[kind==="all"?"sum":"week"]; a=a.slice();
+  if(i>=0){ a[i]=a[i].slice(); a[i][1]=Math.max(v,+a[i][1]+p); } else if(a.length<50||v>a[a.length-1][1]) a.push([m.n,v,strong(led())]);
+  return a.sort(function(x,y){ return y[1]-x[1]; }).slice(0,50);
+}
 function nf(n){ return Math.round(+n||0).toLocaleString("de-DE"); }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return "&#"+c.charCodeAt(0)+";"; }); }
 /* Pixel-Roboter aus dem Namen: derselbe Name ergibt immer dieselbe Figur */
@@ -152,8 +161,8 @@ function helloHtml(){
 var ERR={name:"Dieser Name geht nicht. Lade die Seite neu und wähle noch einmal.",busy:"Gerade ist viel los. Versuch es in einer Minute noch einmal.",full:"Es ist gerade kein Platz frei. Sag bitte dem Trainer Bescheid.",net:"Keine Verbindung zur Rangliste. Deine Punkte bleiben gespeichert und werden später gesendet.",gone:"Dein Name steht nicht mehr in der Rangliste. Du kannst neu anfangen."};
 function msg(e){ return ERR[e]||"Das hat nicht geklappt. Versuch es später noch einmal."; }
 function rowsHtml(l,k){
-  var r=rank(l), m=me(), M=get("gwRangM");
-  return '<ol class="rl-l">'+l.map(function(p,i){ return '<li class="'+(i<3?"t t"+(i+1):"")+(r===i+1?" me":"")+'"><i>'+(i+1)+'</i>'+robot(p[0])+'<b>'+esc(p[0])+(r===i+1?' <small>du</small>':"")+'</b><span>'+(NAME[p[2]]?"stark in: "+NAME[p[2]]:"")+'</span><em>'+nf(p[1])+'</em></li>'; }).join("")+(m&&!r&&l.length?'<li class="me"><i>…</i>'+robot(m.n)+'<b>'+esc(m.n)+' <small>du</small></b><span></span><em>'+nf(k==="all"?M.sum:M.w===TOP.w?M.week:0)+'</em></li>':"")+'</ol>';
+  var r=rank(l), m=me(), M=mine();
+  return '<ol class="rl-l">'+l.map(function(p,i){ return '<li class="'+(i<3?"t t"+(i+1):"")+(r===i+1?" me":"")+'"><i>'+(i+1)+'</i>'+robot(p[0])+'<b>'+esc(p[0])+(r===i+1?' <small>du</small>':"")+'</b><span>'+(NAME[p[2]]?"stark in: "+NAME[p[2]]:"")+'</span><em>'+nf(p[1])+'</em></li>'; }).join("")+(m&&!r&&l.length?'<li class="me"><i>…</i>'+robot(m.n)+'<b>'+esc(m.n)+' <small>du</small></b><span></span><em>'+nf(k==="all"?M.sum:M.week)+'</em></li>':"")+'</ol>';
 }
 function sel(k,l,t){ return '<select data-p="'+k+'" aria-label="'+t+'">'+l.map(function(x){ return '<option'+(PICK[k]===x?" selected":"")+'>'+x+'</option>'; }).join("")+'</select>'; }
 function field(b){ if(!PICK) dice(); return '<form class="rl-f"><div class="rl-v" aria-live="polite">'+robot(pick())+'<b>'+pick()+'</b></div><div class="rl-p">'+sel("a",A,"Erster Teil des Namens")+sel("z",Z,"Zweiter Teil des Namens")+'</div><div class="rl-r"><button type="button" class="rl-b" data-a="dice">Würfeln</button><button class="rl-b k">'+b+'</button></div></form>'; }
@@ -161,7 +170,7 @@ function meHtml(){
   var m=me(), l=led(), M=get("gwRangM");
   if(!m) return '<h3>Mach mit</h3><p>Sammle Punkte in allen Quiz, Trainern und Spielen des Gateways.'+(l.c?' Deine ersten '+nf(Math.min(l.c,PRE))+' Punkte zählen schon.':'')+'</p>'+field("Mitmachen")+'<p class="rl-s">In der Rangliste stehen nur Fantasienamen, denn alle Besucher können sie sehen. Wenn du auf „Mitmachen“ tippst, werden dein Fantasiename und deine Punkte bei Google gespeichert. Du kannst jederzeit aussteigen, dann wird alles gelöscht. <a href="'+BASE+'gateway/#datenschutz">Datenschutz</a></p>';
   var t=Object.keys(l.t).sort(function(a,b){ return l.t[b]-l.t[a]; });
-  return '<h3>'+robot(m.n)+esc(m.n)+'</h3><p class="rl-n"><span><b>'+nf(M.w===TOP.w?M.week:0)+'</b> diese Woche</span><span><b>'+nf(M.sum)+'</b> gesamt</span>'+(l.c>l.s?'<span><b>+'+nf(l.c-l.s)+'</b> unterwegs</span>':"")+'</p>'+(M.full?'<p class="rl-s">Du hast heute das Tagesmaximum erreicht. Morgen geht es weiter.</p>':"")+
+  return '<h3>'+robot(m.n)+esc(m.n)+'</h3><p class="rl-n"><span><b>'+nf(mine().week)+'</b> diese Woche</span><span><b>'+nf(mine().sum)+'</b> gesamt</span></p>'+(M.full?'<p class="rl-s">Du hast heute das Tagesmaximum erreicht. Morgen geht es weiter.</p>':"")+
     (t.length?'<details><summary>Woher deine Punkte kommen (dieses Gerät)</summary><ul class="rl-t">'+t.map(function(k){ return '<li><span>'+esc(NAME[k]||k)+'</span><b>'+nf(l.t[k])+'</b></li>'; }).join("")+'</ul></details>':"")+
     (form==="name"?field("Speichern"):'<div class="rl-r"><button type="button" class="rl-b" data-a="name">Namen ändern</button><button type="button" class="rl-b" data-a="leave">'+(form==="leave"?"Wirklich alles löschen?":"Aussteigen")+'</button></div>')+
     '<p class="rl-s">Anderes Gerät? Dein Name reist im Fortschritts-Code mit. Gib diesen Code deshalb nicht weiter.</p>';
@@ -255,7 +264,7 @@ function beat(){
 }
 window.GWSofaBeat=beat;
 
-var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,tools:tools,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
+var api=window.GWRang={off:false,game:game,add:earn,open:open,hello:hello,load:load,list:list,mine:mine,rank:rank,me:me,robot:robot,nf:nf,esc:esc,names:NAME,tools:tools,top:function(){ return TOP; },err:function(){ return err?msg(err):""; },may:function(){ return !!(me()||get("gwRangS").see); },see:function(){ see(); return load(true); }};
 D.documentElement.classList.add("rl-on");
 /* Room for the tabs at the end of the page (same block in lesson-timer.js and rangliste.js; the first one loaded wins).
    The clock tab and the trophy tab stand at the bottom centre. At the very end of a page they must not lie on footer links or text.
@@ -305,5 +314,8 @@ function init(){
   if(me()) { if(open_(led())) later(); else load(); }
   window.dispatchEvent(new CustomEvent("gwrang"));
 }
+/* anderer Tab oder ein Fenster in der Seite hat Punkte gesammelt, oder die Seite kommt mit „Zurück“ aus dem Speicher: alle Anzeigen sofort neu */
+window.addEventListener("storage",function(e){ if(e.key===null||/^gwRang[12MT]$/.test(e.key)){ TOP=get("gwRangT"); fire(); } });
+window.addEventListener("pageshow",function(e){ if(e.persisted){ TOP=get("gwRangT"); fire(); } });
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",init); else init();
 })();

@@ -294,7 +294,7 @@ def build(c):
     lb = ""
     if live:
         s0, d0 = live[0]; day0 = datetime.date.fromisoformat(d0["date"])
-        lb += (f'<section class="lbtop"><p class="lbnum"><b id="lbn" data-n="{len(live)}">{n_(len(live))}</b><span>{"Beitrag" if len(live) == 1 else "Beiträge"} in der Bibliothek</span><small>zuletzt ergänzt am <time datetime="{d0["date"]}">{datum(day0)}</time></small></p>'
+        lb += (f'<section class="lbtop" data-s="{SIG}"><p class="lbnum"><b id="lbn" data-n="{len(live)}">{n_(len(live))}</b><span>{"Beitrag" if len(live) == 1 else "Beiträge"} in der Bibliothek</span><small>zuletzt ergänzt am <time datetime="{d0["date"]}">{datum(day0)}</time></small></p>'
                f'<a class="lbnew" href="blog/{s0}/"><span class="lbpic">{mini(s0)}</span><span class="lbtx"><em>Neu im Blog</em><span class="bm"><time datetime="{d0["date"]}">{datum(day0)}</time><b>{e(CATS[d0["category"]])}</b>'
                + (f'<i>{e(d0["lf"])}</i>' if d0.get("lf") else "") + f'<i>{d0["level"]}</i><i>{d0["minutes"]} Min.</i></span><strong lang="{d0["lang"]}">{e(d0["title"])}</strong><span class="bt">{e(d0["teaser"])}</span></span></a></section>\n')
         # Auswahl per Drop-down (Kips Wunsch, 31.12.2026): Rubrik, Lernfeld, Niveau; blog.js blendet alles andere aus und schreibt die Auswahl in die Adresse (blog/bibliothek/#lf2). Ohne JavaScript bleiben die Sprunglinks darunter.
