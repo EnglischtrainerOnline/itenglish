@@ -22,7 +22,7 @@ def report(files):
 def problems(name, d, rep, lfs=None):
     E = list(rep["err"])
     if not SLUG.fullmatch(name) or len(name) > 70 or name in RESERVED: E.append("file name: lowercase letters, digits and hyphens only")
-    if isinstance(d, dict) and d.get("lf") and lfs is not None and d["lf"] not in lfs: E.append(f"lf: {d['lf']!r} is not a Lernfeld of the Themenpool")
+    if isinstance(d, dict) and d.get("lf") and lfs is not None: E += [f"lf: {x!r} is not a Lernfeld of the Themenpool" for x in str(d["lf"]).split(" + ") if x not in lfs]      # mixed course: "LF4 + LF9"
     return E
 def pic(d): return next((s["show"] for k in d["chapters"] for l in k["lessons"] for s in l["scenes"] if re.match(r"\s*(flow|hub)\s*:", s["show"])), "title: "+d["title"])
 
@@ -45,7 +45,7 @@ def build(c):
     for s, d in live:
         u = f"clipkurse/{s}/"; t = rep[str(files[s])]["secs"]; n, m = facts(s, d)
         # Kopf des Kurses ohne die Inhalte der Lektionen: die holt clip.js erst, wenn eine Lektion geöffnet wird
-        head = {k: d[k] for k in ("title", "title_de", "lf", "level", "learn", "needs", "about", "sources") if d.get(k)}
+        head = {k: d[k] for k in ("title", "title_de", "lf", "level", "learn", "needs", "about", "sources", "topics") if d.get(k)}
         head["pic"] = pic(d)
         head["chapters"] = [{"t": k["t"], "de": k["de"], **({"task": 1} if k.get("task") else {}), "lessons": [{"id": l["id"], "t": l["t"], "de": l["de"], "s": t[i][j], "q": len(l["quiz"])} for j, l in enumerate(k["lessons"])]} for i, k in enumerate(d["chapters"])]
         v = hashlib.sha1(files[s].read_bytes()).hexdigest()[:8]

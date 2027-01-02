@@ -5,10 +5,13 @@ Kip, an English trainer, makes short-clip courses on `clipkurse/studio/`. You wr
 ## Where you work
 Only in the folder `.clip/`. Nothing there is published: the course goes back to Kip's Studio, where he checks it and publishes it himself. Do not change any other file.
 - `.clip/course.json` is the course as it is now. It may have only a topic, or an outline with empty lessons (`"scenes": []`), or finished lessons.
-- A long course does not fit into one answer. Write it chapter by chapter: save `.clip/course.json` after each chapter with Edit or Write, then go on with the next one.
+- A course does not fit into one answer, and it may have up to 120 lessons. Write it chapter by chapter, each into its own file: `.clip/ch-01.json` is chapter 1, `.clip/ch-02.json` is chapter 2. One file holds one whole chapter: `{"t", "de", "lessons": [...], "task"}`. Then run `node clipkurse/format.js .clip/course.json`: it puts the finished chapter into the course, deletes the file and lists what is wrong. Problems of chapters that are not written yet are normal. Go on with the next chapter.
+- If a chapter has more than 6 lessons, write the file with the first 5 and add the others with Edit before you run the check.
+- Do not stop before all lessons are written. If you run out of time, the finished chapters are kept and Kip can start you again.
 
 ## write
 - If there are no chapters yet: plan them (size in the brief), fill `title`, `title_de`, `teaser`, `learn`, `needs`, `about`. Page texts are German, titles exist in both languages.
+- If the brief has a `request` for more chapters: keep all existing chapters and lessons as they are, add exactly the new chapters it asks for at the end (or before a closing chapter if that fits better), and write them. Update `learn` and `about`.
 - If there is an outline: keep its chapters, lessons, titles and ids exactly. Fill page texts that are empty.
 - Write every lesson that has no scenes. Do not touch lessons that are already written.
 - `id` of a lesson: lowercase words of its English title, digits and hyphens, unique in the course.

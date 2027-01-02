@@ -1,0 +1,24 @@
+# Course Studio: receives one part of a long course. GitHub accepts only 65,535 characters per request, so the Studio sends long courses in parts and then starts clipkurs.yml.
+# The part waits in the branch "voice-edits" as <rid>.txt until clip_run.py prepare reads and deletes it.
+name: "Clipkurs Teil"
+run-name: "Clipkurs Teil ${{ inputs.rid }}"
+on:
+  workflow_dispatch:
+    inputs:
+      rid: { description: "Id of the request and number of the part (set by the Studio)", required: true, type: string }
+      data: { description: "Part of the course (gzip, base64)", required: true, type: string }
+permissions:
+  contents: write
+jobs:
+  part:
+    if: github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RID: ${{ inputs.rid }}
+      DATA: ${{ inputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, sparse-checkout: tools }
+      - run: python3 tools/clip/clip_run.py part

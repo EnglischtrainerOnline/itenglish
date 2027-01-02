@@ -22,12 +22,16 @@ def api(path, body=None, method=None, ok=False):
     r = sh(*a, ok=ok, inp=json.dumps(body) if body is not None else None)
     return json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else None
 
-def answer(status, text, **more):
-    d = dict(rid=RID, status=status, mode=MODE, text=text.strip()[:3000], time=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **more)
+def branch():
+    """The branch for answers, created on first use"""
     if not api("git/ref/heads/voice-edits", ok=True):
         t = api("git/trees", {"tree": [{"path": "README.md", "mode": "100644", "type": "blob", "content": "Answers of the voice editor and the Blog-Studio. Written automatically.\n"}]})
         c = api("git/commits", {"message": "Answers of the voice editor", "tree": t["sha"], "parents": []})
         api("git/refs", {"ref": "refs/heads/voice-edits", "sha": c["sha"]})
+
+def answer(status, text, **more):
+    d = dict(rid=RID, status=status, mode=MODE, text=text.strip()[:3000], time=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), **more)
+    branch()
     api(f"contents/{RID}.json", {"message": f"Answer {RID}", "branch": "voice-edits", "content": base64.b64encode(json.dumps(d, ensure_ascii=False).encode()).decode()}, "PUT")
     print(status, "-", text)
     if E("GITHUB_ENV"): open(E("GITHUB_ENV"), "a").write("ANSWERED=1\n")

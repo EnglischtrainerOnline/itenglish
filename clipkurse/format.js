@@ -1,11 +1,15 @@
 /* Clipkurse: das Format eines Kurses (2.1.2027). Eine Datei für alle: Kursseite (clip.js), Kurs-Studio (studio/studio.js), Bau der Seiten (tools/clip_pages.py über node) und GitHub (tools/clip/clip_run.py).
    Ein Kurs = clipkurse/kurse/<name>.json:
+     topics?[[Bereich, Titel]] = Themen aus dem Gateway, auch gemischt: ["LF4","Firewalls"], ["LF9",""] (ganzes Lernfeld), ["Grammatik","Unit 5: …"]; lf = alle Lernfelder daraus, mit " + " verbunden ("LF4 + LF9")
      title, title_de, status (draft|published), date, updated?, lf, level, teaser, learn[], needs[], about   (Texte der Kursseite auf Deutsch)
      chapters[{t, de, lessons[{id, t, de, scenes[{show, en, de}], terms[[en, de]], quiz[{q, o[], a, e}]}], task?{t, steps[], phrases[[en, de]]}}], sources?[{t, u}]
    show = was auf der Bühne zu sehen ist, als eine Zeile Text (siehe KINDS). *Sterne* heben einen Teil hervor.
+   Grenzen: bis zu MAXC Kapitel mit je bis zu MAXK Lektionen, zusammen höchstens MAXL.
+   Lange Kurse: Liegen neben der Datei fertige Kapitel (ch-01.json, ch-02.json …, je ein Objekt {t, de, lessons, task?}), setzt der Aufruf von Hand sie zuerst in den Kurs ein und löscht sie.
    Aufruf von Hand:  node clipkurse/format.js clipkurse/kurse/<name>.json …   Regeln für den Inhalt: clipkurse/studio/regeln.txt */
 (function(root){
 "use strict";
+var MAXC=24, MAXK=12, MAXL=120, MAXT=60;
 var LEVELS=["A1–A2","A2–B1","B1–B2","C1–C2"];
 /* Art: [Name, Beispiel] */
 var KINDS={
@@ -81,7 +85,7 @@ function check(c){
   var E=[], W=[], ids={}, right={}, L=0, longest=0, Q=0;
   function bad(x){ E.push(x); }
   if(!c||typeof c!=="object"||Array.isArray(c)) return {err:["the file must hold one course"],warn:[]};
-  var ok="title title_de status date updated lf level teaser learn needs about chapters sources".split(" ");
+  var ok="title title_de status date updated lf level teaser learn needs about chapters sources topics".split(" ");
   Object.keys(c).forEach(function(k){ if(ok.indexOf(k)<0) bad("unknown field "+k); });
   if(!str(c.title)||c.title.length>90||slug(c.title).length<4) bad("TITLE: the English title is missing or too long (at most 90 characters)");
   if(!str(c.title_de)||c.title_de.length>110) bad("TITLE: the German title is missing or too long");
@@ -90,29 +94,35 @@ function check(c){
   if(c.updated!=null&&!/^\d{4}-\d\d-\d\d$/.test(c.updated)) bad("updated: write it as 2027-01-02");
   if(LEVELS.indexOf(c.level)<0) bad("level: one of "+LEVELS.join(", "));
   if(c.lf!=null&&typeof c.lf!=="string") bad("lf: a Lernfeld or empty");
+  if(c.topics!=null&&(!Array.isArray(c.topics)||c.topics.length>MAXT||!c.topics.every(function(t){ return Array.isArray(t)&&t.length===2&&str(t[0])&&typeof t[1]==="string"; }))) bad("topics: up to "+MAXT+" pairs [area, title]");
   if(!str(c.teaser)||c.teaser.length<30||c.teaser.length>240) bad("TEASER: 30 to 240 characters in German");
   if(!Array.isArray(c.learn)||c.learn.length<3||c.learn.length>7||!c.learn.every(str)) bad("LEARN: 3 to 7 lines");
   if(!Array.isArray(c.needs)||!c.needs.length||c.needs.length>4||!c.needs.every(str)) bad("NEEDS: 1 to 4 lines");
   if(!str(c.about)||c.about.length<40) bad("ABOUT: a short German text about the course");
-  if(!Array.isArray(c.chapters)||!c.chapters.length||c.chapters.length>12) bad("chapters: 1 to 12");
+  if(!Array.isArray(c.chapters)||!c.chapters.length||c.chapters.length>MAXC) bad("chapters: 1 to "+MAXC);
   else c.chapters.forEach(function(k,i){ var p="Chapter "+(i+1); if(!k||!str(k.t)||!str(k.de)) bad(p+": the English or German title is missing");
-    if(!k||!Array.isArray(k.lessons)||!k.lessons.length||k.lessons.length>12){ bad(p+": 1 to 12 lessons"); return; }
+    if(!k||!Array.isArray(k.lessons)||!k.lessons.length||k.lessons.length>MAXK){ bad(p+": 1 to "+MAXK+" lessons"); return; }
     k.lessons.forEach(function(l,j){ L++; var q=p+", lesson "+(j+1)+(l&&l.t?" ("+l.t+")":""); checkLesson(l).forEach(function(x){ bad(q+": "+x); });
       if(!l) return; if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.id||"")) bad(q+": id must be lowercase letters, digits and hyphens"); else if(ids[l.id]) bad(q+": the id "+l.id+" exists twice"); ids[l.id]=1;
       var s=Math.round(secs(l)); if(l.scenes&&l.scenes.length&&(s<35||s>200)) W.push(q+": the clip takes about "+s+" seconds. 60 to 120 are ideal.");
       (l.quiz||[]).forEach(function(z){ if(z&&Array.isArray(z.o)&&str(z.o[z.a])){ Q++; right[norm(z.o[z.a])]=1; var m=z.o[z.a].length; if(z.o.every(function(x,n){ return n===z.a||x.length<m; })) longest++; } }); });
     var t=k.task; if(t!=null&&(typeof t!=="object"||!str(t.t)||!Array.isArray(t.steps)||t.steps.length<2||t.steps.length>8||!t.steps.every(str)||t.phrases!=null&&(!Array.isArray(t.phrases)||t.phrases.length>8||!t.phrases.every(pair)))) bad(p+": the practice task needs a title, 2 to 8 steps and up to 8 phrases"); });
-  if(L>60) bad("a course has at most 60 lessons");
+  if(L>MAXL) bad("a course has at most "+MAXL+" lessons");
   /* Kips Regel (2.1.2027): Was irgendwo die richtige Antwort ist, soll nirgends als falsche Option stehen. Feste Listen sind ausgenommen, deshalb nur ein Hinweis. */
   (Array.isArray(c.chapters)?c.chapters:[]).forEach(function(k){ (k&&Array.isArray(k.lessons)?k.lessons:[]).forEach(function(l){ (l&&Array.isArray(l.quiz)?l.quiz:[]).forEach(function(z){ if(z&&Array.isArray(z.o)) z.o.forEach(function(o,n){ if(n!==z.a&&right[norm(o)]) W.push("\""+o+"\" is a wrong answer in \""+z.q+"\", but a right answer elsewhere in this course. Better use another wrong answer there."); }); }); }); });
   if(Q>5&&longest>Q*.5) W.push("In "+longest+" of "+Q+" questions the right answer is the longest one. Students notice that.");
   if(c.sources!=null&&(!Array.isArray(c.sources)||c.sources.length>12||!c.sources.every(function(s){ return s&&str(s.t)&&/^https:\/\/[^\s"'<>]+$/.test(s.u||""); }))) bad("SOURCE: each source is a title and a full https address");
   return {err:E,warn:W};
 }
-var api={LEVELS:LEVELS,KINDS:KINDS,parseShow:parseShow,checkLesson:checkLesson,check:check,secs:secs,time:time,breath:breath,TEMPO:TEMPO,GAP:GAP,slug:slug,words:words};
+var api={MAXC:MAXC,MAXK:MAXK,MAXL:MAXL,MAXT:MAXT,LEVELS:LEVELS,KINDS:KINDS,parseShow:parseShow,checkLesson:checkLesson,check:check,secs:secs,time:time,breath:breath,TEMPO:TEMPO,GAP:GAP,slug:slug,words:words};
 if(typeof module!=="undefined"&&module.exports){ module.exports=api;
   if(require.main===module){ var fs=require("fs"), bad=0, list=process.argv.slice(2), out={};
     if(list[0]==="--json"){ list.slice(1).forEach(function(f){ var c; try{ c=JSON.parse(fs.readFileSync(f,"utf8")); out[f]=check(c); out[f].secs=(c.chapters||[]).map(function(k){ return (k.lessons||[]).map(function(l){ return Math.round(secs(l,TEMPO)); }); }); }catch(x){ out[f]={err:[String(x.message)],warn:[],secs:[]}; } }); process.stdout.write(JSON.stringify(out)); }
-    else { list.forEach(function(f){ var r; try{ r=check(JSON.parse(fs.readFileSync(f,"utf8"))); }catch(x){ r={err:["not valid JSON: "+x.message],warn:[]}; } r.err.forEach(function(x){ bad++; console.log(f+": "+x); }); r.warn.forEach(function(x){ console.log(f+": (hint) "+x); }); }); console.log(bad?bad+" problem(s). Repair them and check again.":"Everything is fine."); process.exit(bad?1:0); } } }
+    else { list.forEach(function(f){ var P=require("path"), dir=P.dirname(f), ch=fs.existsSync(dir)?fs.readdirSync(dir).filter(function(x){ return /^ch-\d\d\.json$/.test(x); }).sort():[], c; if(!ch.length) return;   /* fertige Kapitel einsetzen */
+        try{ c=JSON.parse(fs.readFileSync(f,"utf8")); }catch(x){ return; } if(!Array.isArray(c.chapters)) c.chapters=[];
+        ch.forEach(function(x){ var p=P.join(dir,x), n=+x.slice(3,5), k; try{ k=JSON.parse(fs.readFileSync(p,"utf8")); }catch(y){ bad++; console.log(p+": not valid JSON: "+y.message); return; }
+          if(!k||!Array.isArray(k.lessons)||n<1||n>c.chapters.length+1){ bad++; console.log(p+": this must be one chapter {t, de, lessons}, and the number must be that of a chapter or the next new one"); return; }
+          c.chapters[n-1]=Object.assign({},c.chapters[n-1],k); fs.writeFileSync(f,JSON.stringify(c,null,1)+"\n"); fs.unlinkSync(p); console.log("Chapter "+n+" is now in "+f); }); });
+      list.forEach(function(f){ var r; try{ r=check(JSON.parse(fs.readFileSync(f,"utf8"))); }catch(x){ r={err:["not valid JSON: "+x.message],warn:[]}; } r.err.forEach(function(x){ bad++; console.log(f+": "+x); }); r.warn.forEach(function(x){ console.log(f+": (hint) "+x); }); }); console.log(bad?bad+" problem(s). Repair them and check again.":"Everything is fine."); process.exit(bad?1:0); } } }
 else root.GWClipFormat=api;
 })(typeof window!=="undefined"?window:this);

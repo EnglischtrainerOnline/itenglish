@@ -145,6 +145,7 @@ function mount(O){
   var R=O.root, C=O.course, id=O.id, full=O.preview||!O.load, PL=null, now="", U="clipkurse/"+id+"/";
   function all(){ var a=[]; C.chapters.forEach(function(k,ki){ k.lessons.forEach(function(l,li){ a.push({k:k,ki:ki,l:l,li:li}); }); }); return a; }
   function len(l){ return l.s||F.secs(l,F.TEMPO); }
+  function mix(){ return Array.isArray(C.topics)?C.topics:[]; }   /* Kurs aus mehreren Themen: Liste auf der Kursseite */
   function total(){ return all().reduce(function(n,x){ return n+len(x.l); },0); }
   function seen(l){ return !O.preview&&!!prog().w[id+"/"+l.id]; }
   function ok(l){ return !O.preview&&full&&seen(l)&&solved(l)===l.quiz.length; }
@@ -162,6 +163,7 @@ function mount(O){
       '<div class="ck-cta"><button type="button" class="btn key" data-l="'+esc(go.l.id)+'">'+(begun?"Weiterlernen: ":"Kurs starten: ")+'<span lang="en">'+esc(go.l.t)+'</span></button></div>'+(begun?bar():"")+
       '<section><h2 class="sec">Das lernst du</h2>'+li(C.learn)+'</section>'+
       '<section><h2 class="sec">Kursinhalt</h2><div class="ck-toc">'+toc(false)+'</div></section>'+
+      (mix().length>1?'<section><h2 class="sec">Themen in diesem Kurs</h2><ul class="ck-ul">'+mix().map(function(t){ return '<li><b>'+esc(t[0])+'</b>'+(t[1]?': <span lang="en">'+esc(t[1])+'</span>':"")+'</li>'; }).join("")+'</ul></section>':"")+
       '<section><h2 class="sec">Über den Kurs</h2><p class="ck-ab">'+esc(C.about)+'</p></section>'+
       (C.sources&&C.sources.length?'<section><h2 class="sec">Quellen</h2><ul class="ck-ul">'+C.sources.map(function(s){ return /^https:\/\//.test(s.u)?'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener" lang="en">'+esc(s.t)+'</a></li>':""; }).join("")+'</ul></section>':"")+'</div>'+
       '<aside class="ck-side"><div class="ck-card"><div class="ck-thumb"></div><h3>Das brauchst du</h3>'+li(C.needs)+'<h3>So funktioniert es</h3><p>Clip ansehen, Wörter wiederholen, Fragen beantworten. Jede Lektion dauert nur wenige Minuten. Kostenlos und ohne Anmeldung.</p></div>'+cert(d===a.length&&a.length>0)+'</aside></div>';
