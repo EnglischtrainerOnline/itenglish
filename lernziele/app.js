@@ -113,7 +113,7 @@ function back(d,i){
   return '<div class="in" tabindex="0"><div class="co"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+cd(line(d,i))+"</p>"+h+'</div></div><div class="ln">'+(hasQ(d)?'<a class="qz" href="fragen/#'+d.id+"~"+i+'">Fragen</a>':"")+sz(d,i)+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
 }
 function show(){
-  var c=$("card"),q=Q[at];flip=false;c.className="";
+  var c=$("card"),q=Q[at];flip=false;clearTimeout(TW);c.className="";
   $("stack").classList.toggle("last",at>=Q.length-1);
   if(!q){finish();side();if(SF.on)setTimeout(sfEnd,0);return;}
   var d=DK[q[0]],i=q[1],g=GR[d.g],s=say(d,i),r=rate(q[0],i),n=note(d,i),L=s[1].length;
@@ -140,7 +140,7 @@ function mark(r){
   var q=Q[at];if(!q||busy||SF.on)return;var old=rate(q[0],q[1]);
   if(old===r&&S.g!=="heute"){setRate(q[0],q[1],0);plan(q,0);show();mine();return;}
   setRate(q[0],q[1],r);plan(q,r);mine();
-  var c=$("card");busy=1;var x=[0,-60,0,60][r];c.style.transform="translate("+x+"%,"+(r===2?70:46)+"%) rotate("+x/6+"deg)"+(flip?" rotateY(180deg)":"");c.classList.add("out");
+  var c=$("card");busy=1;var x=[0,-60,0,60][r];c.style.transform="translate("+x+"%,"+(r===2?70:46)+"%) rotate("+x/6+"deg)";clearTimeout(TW);c.classList.toggle("b",flip);c.classList.remove("tw");c.classList.add("out");
   setTimeout(function(){busy=0;c.style.cssText="transition:none";at++;show();void c.offsetWidth;c.style.cssText="";},matchMedia("(prefers-reduced-motion:reduce)").matches?0:220);
 }
 /* Umdrehen: Karte hebt sich kurz, dazu ein leises Papiergeräusch (im Browser erzeugt, keine Datei). Ton aus: lzTon {off:1} */
@@ -158,7 +158,10 @@ function swish(){if(!TON)return;try{
   og.gain.setValueAtTime(.0001,t2);og.gain.exponentialRampToValueAtTime(.09,t2+.008);og.gain.exponentialRampToValueAtTime(.0001,t2+.12);
   o.connect(og);og.connect(AC.destination);o.start(t2);o.stop(t2+.13);
 }catch(e){}}
-function turn(){if(!Q[at])return;flip=!flip;var c=$("card");c.classList.toggle("b",flip);c.classList.remove("tw");void c.offsetWidth;c.classList.add("tw");swish();}
+var TW=0;
+function turn(){if(!Q[at]||busy)return;flip=!flip;var c=$("card"),side=function(){c.classList.toggle("b",flip);};clearTimeout(TW);c.classList.remove("tw");swish();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){side();return;}
+  void c.offsetWidth;c.classList.add("tw");TW=setTimeout(function(){side();TW=setTimeout(function(){c.classList.remove("tw");},230);},200);}
 function speak(){var q=Q[at];if(!q)return;var d=DK[q[0]],s=say(d,q[1]),u=new SpeechSynthesisUtterance((s[0]+" "+s[1]).trim());u.lang=d.l==="de"?"de-DE":"en-US";u.rate=.92;try{speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
 
 /* ---- Sofa-Modus: Karten laufen von selbst (Zeiten wie in ../gateway/sofa.js) ---- */

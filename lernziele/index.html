@@ -39,7 +39,7 @@ footer.wrap{color:var(--soft);font-size:15px;padding-top:18px;padding-bottom:34p
 <style>
 /* Gateway menu: same bar as on the Startseite */
 .gnav{--surface:#0e1722;--line:#1f3040;--cyan:#00b2ca;--text:#e8f1f5;--muted:#92a8b8;font-family:"Outfit","Segoe UI",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-.gnav { position: sticky; top: 0; z-index: 50; background: rgba(7,13,20,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.gnav { position: sticky; top: 0; z-index: 50; background: rgba(7,13,20,.97); border-bottom: 1px solid var(--line); }
 .gnav .in { position: relative; max-width: 1120px; margin: 0 auto; padding: 6px 24px; min-height: 56px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
 .gnav .brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; white-space: nowrap; padding: 8px 0; }
 .gnav .brand span { color: var(--cyan); font-weight: 300; }
@@ -244,17 +244,16 @@ label,.lab{display:grid;gap:4px;font-size:14px;color:var(--soft)}
 #info{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px;color:var(--soft)}
 #info b{color:var(--ink);font-weight:600}#info span:first-child{margin-right:auto}
 #info button{min-height:38px;padding:2px 12px;font-size:14px;font-weight:500}#rnd{display:inline-flex;align-items:center;gap:7px}
-#stack{position:relative;height:clamp(340px,54vh,470px);perspective:1800px;margin:0 6px 12px 0}
+#stack{position:relative;height:clamp(340px,54vh,470px);margin:0 6px 12px 0}
 #stack::before,#stack::after{content:"";position:absolute;inset:0;border-radius:18px;background:#c9d9de;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 #stack::before{transform:translate(8px,12px);background:#a9bfc7}#stack::after{transform:translate(4px,6px)}
 #stack.last::before{display:none}
-#card{position:absolute;inset:0;z-index:2;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,.7,.3,1)}
-#card.b{transform:rotateY(180deg)}
-#card.tw{animation:lzTw .45s cubic-bezier(.3,.7,.3,1)}@keyframes lzTw{50%{translate:0 -10px;scale:1.03}}
+/* Umdrehen ohne 3D (2.1.2027): Karte wird schmal, Seite wechselt in der Mitte (turn() in app.js, TW), Karte wird wieder breit. Kein rotateY, preserve-3d oder backface-visibility: das gab Bildrisse auf manchen Grafikkarten. Es ist immer nur eine Seite im Bild. */
+#card{position:absolute;inset:0;z-index:2}
+#card.tw{animation:lzTw .4s linear}@keyframes lzTw{0%{animation-timing-function:ease-in}50%{translate:0 -10px;scale:.02 1.03;animation-timing-function:ease-out}}
 #card.out{transition:transform .22s ease-in,opacity .22s;opacity:0}
-.face{position:absolute;inset:0;border-radius:18px;background:#fbfdfd;color:#0c1b22;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column;overflow:hidden}
-.face.bk{transform:rotateY(180deg)}
-#card:not(.b) .bk,#card.b .fr{visibility:hidden;transition:visibility 0s .22s}#card.b .bk,#card:not(.b) .fr{visibility:visible;transition:visibility 0s .22s}
+.face{position:absolute;inset:0;border-radius:18px;background:#fbfdfd;color:#0c1b22;display:flex;flex-direction:column;overflow:hidden}
+#card:not(.b) .bk,#card.b .fr{display:none}
 .fr{padding:clamp(18px,3vw,34px);cursor:pointer}
 .where{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#48606b;line-height:1.3}
 .where b{flex:none;background:#0c1b22;color:#fff;border-radius:6px;padding:2px 9px;font-weight:600}

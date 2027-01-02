@@ -24,6 +24,14 @@ for f in files:
         r = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
         if r.returncode: bad("Broken script", f"{f.relative_to(ROOT)}: "+next((l for l in r.stderr.splitlines() if "Error" in l), "syntax error"))
 
+# 1a Keine Bildrisse (2.1.2027): dauerhafte 3D-Ebenen und Glas-Unschärfe führten auf manchen Grafikkarten zu zerrissenen Bildern (Lernziele-Karten).
+#    Ersatz: Karte mit scale wenden (lernziele), Räder mit scaleY (blog.js), feste Hintergrundfarbe statt backdrop-filter. 3D-Spiele mit Canvas (WebGL) sind nicht betroffen.
+TEAR = re.compile(r"preserve-3d|backface-?visibility\s*:|backdrop-?filter\s*:|perspective\s*[:(]\s*[\d.]+px|rotate[XY]\(|rotate3d\(|translate3d\(|translateZ\(|will-change\s*:", re.I)
+for f in files:
+    if f.suffix in (".html", ".css", ".js") and "tools" not in f.parts and "fight" not in f.parts and not f.name.endswith(".min.js"):
+        m = TEAR.search(re.sub(r"/\*.*?\*/", "", f.read_text(encoding="utf-8", errors="ignore"), flags=re.S))
+        if m: bad("Screen tearing risk", f"{f.relative_to(ROOT)}: {m.group(0)}")
+
 # 1b Rückmeldungen in Fallprüfung und Englischtexten: Themenseiten vorhanden, Stichwörter gültig (Format: gateway/feedback.js)
 def feedback(name, items):
     for i in items:

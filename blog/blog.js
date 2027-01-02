@@ -36,7 +36,7 @@ function wheel(){
     var base=Math.round(pos), f=pos-base, r=range(), half=Math.min(2.6,(r[1]-r[0]+1)/2), h="", k, d, a, i, li;
     for(k=r[0];k<=r[1];k++){
       i=mod(base+k,n); li=IT[i]; d=k-f; a=Math.abs(d);
-      h+='<div class="bw-i'+(a<.5?" on":"")+'" role="option" id="bwo'+i+'" data-i="'+i+'" aria-selected="'+(a<.5)+'" style="transform:translateY('+(d*ROW).toFixed(1)+'px) rotateX('+(-d*19).toFixed(1)+'deg) scale('+(1-Math.min(a,3)*.055).toFixed(3)+');opacity:'+Math.max(0,1-Math.pow(a/(half+.45),2.2)).toFixed(3)+'"><b>'+esc(txt(li,".bm b"))+'</b><span lang="'+(li.querySelector("strong")||box).getAttribute("lang")+'">'+esc(txt(li,"strong"))+'</span></div>';
+      h+='<div class="bw-i'+(a<.5?" on":"")+'" role="option" id="bwo'+i+'" data-i="'+i+'" aria-selected="'+(a<.5)+'" style="transform:translateY('+(d*ROW).toFixed(1)+'px) scaleY('+Math.cos(d*.3316).toFixed(3)+') scale('+(1-Math.min(a,3)*.055).toFixed(3)+');opacity:'+Math.max(0,1-Math.pow(a/(half+.45),2.2)).toFixed(3)+'"><b>'+esc(txt(li,".bm b"))+'</b><span lang="'+(li.querySelector("strong")||box).getAttribute("lang")+'">'+esc(txt(li,"strong"))+'</span></div>';
     }
     slots.innerHTML=h; drum.setAttribute("aria-activedescendant","bwo"+mod(base,n));
   }
