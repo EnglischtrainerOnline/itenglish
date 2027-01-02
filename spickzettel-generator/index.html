@@ -146,7 +146,7 @@ input.topicbox::placeholder{color:var(--placeholder)}
 .sheet a.tl{text-decoration:none;border-bottom:1px dotted var(--sa);color:inherit;border-radius:2px}
 .sheet a.tl:hover,.sheet a.tl:focus-visible{background:var(--ss);border-bottom-style:solid}
 #genBtn,#genHelp{display:none!important}
-body.solo header.page .disc,body.solo header.page .howto,body.solo main>.step,body.solo h2.sec,body.solo .cloud,body.solo details.more,body.solo #toc,body.solo #statTxt,body.solo #notesBox,body.solo #result>p.small{display:none!important}
+body.solo header.page .disc,body.solo .howto,body.solo .bib,body.solo .bib-h,body.solo main>.step,body.solo h2.sec,body.solo .cloud,body.solo details.more,body.solo #toc,body.solo #statTxt,body.solo #notesBox,body.solo #result>p.small{display:none!important}
 body.solo header.page{padding:18px 0 12px}
 body.solo .wrap{max-width:1100px}
 .lzbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
@@ -234,6 +234,7 @@ body.solo .sheet{max-width:1000px;font-size:16.5px}
 .gnav ul>li.kurs>details>summary{background:#2f353d;color:var(--lt-text)}
 .gnav ul>li.kurs>details>summary:hover,.gnav ul>li.kurs>details[open]>summary{background:#3d444e;color:var(--lt-text)}
 </style>
+<link rel="stylesheet" href="bibliothek.css">
 </head>
 <body>
 <nav class="gnav" aria-label="Hauptnavigation"><div class="in">
@@ -339,20 +340,31 @@ body.solo .sheet{max-width:1000px;font-size:16.5px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus();}});});
 })();
 </script>
-<script>/* Spickzettel zu einer Lernziel-Karte (#lz-…): gleich die Spickzettel-Ansicht zeigen, damit nichts springt */if(/^#lz-/.test(location.hash))document.body.classList.add("solo","lz");</script>
+<script>/* Spickzettel zu einer Lernziel-Karte (#lz-…): gleich die Spickzettel-Ansicht zeigen, damit nichts springt */if(/^#(lz|mein)-/.test(location.hash))document.body.classList.add("solo","lz");</script>
 <header class="page"><div class="wrap">
   <h1 class="pt"><span>Spickzettel</span></h1>
-  <p class="disc"><b style="color:var(--text)">Gib ein IT-Thema ein und bekomme einen interaktiven Spickzettel.</b> Den Text schreibt eine KI (z. B. ChatGPT oder Duck.ai) für dich. Dieses Tool bereitet die Anfrage vor und macht aus der Antwort einen Spickzettel, in dem jeder Fettbegriff zu einer Erklärung bei Duck.ai führt.</p>
+  <p class="disc"><b style="color:var(--text)">Stöbere in den fertigen Spickzetteln oder erstelle einen eigenen zu deinem IT-Thema.</b> Den Text für einen eigenen schreibt eine KI (z. B. ChatGPT oder Duck.ai) für dich. Dieses Tool bereitet die Anfrage vor und macht aus der Antwort einen Spickzettel, in dem jeder Fettbegriff zu einer Erklärung bei Duck.ai führt.</p>
   <style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:14px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}body.built p.gw-upd,body.solo p.gw-upd{display:none}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2027-01-02">2. Januar 2027</time></b></p>
+</div></header>
+
+<main class="wrap">
+  <section class="bib" id="bib" aria-labelledby="bibH">
+    <div class="bib-t"><h2 id="bibH">Bibliothek</h2><p class="bib-n" id="bibN" role="status" aria-live="polite">Wird geladen …</p><a class="btn" href="#eigen" id="bibNew">Eigenen Spickzettel erstellen</a></div>
+    <div class="bib-f" role="group" aria-label="Auswahl der Spickzettel">
+      <label>Bereich<select id="bibA" disabled><option value="">Alle Bereiche</option></select></label>
+      <label>Lernfeld oder Modul<select id="bibG" disabled><option value="">Alle</option></select></label>
+      <label>Thema<select id="bibD" disabled><option value="">Alle Themen</option></select></label>
+      <label>Suche<input type="search" id="bibQ" autocomplete="off" placeholder="z. B. backup, email, DHCP" disabled></label>
+    </div>
+    <div id="bibW"></div>
+  </section>
+  <h2 class="bib-h" id="eigen" tabindex="-1">Eigenen Spickzettel erstellen</h2>
   <ol class="howto" aria-label="So funktioniert es">
     <li><b>Thema eingeben</b> und den Prompt kopieren (Schritt 1).</li>
     <li><b>In einen KI-Chat einfügen</b> und abschicken.</li>
     <li><b>Antwort der KI kopieren</b> und hier einfügen (Schritt 2).</li>
     <li><b>Spickzettel anklicken:</b> Jeder Fettbegriff öffnet bei Duck.ai eine Erklärung.</li>
   </ol>
-</div></header>
-
-<main class="wrap">
   <section class="step go" aria-labelledby="s1">
     <h3 id="s1"><span class="n">1</span>Thema eingeben und Prompt kopieren</h3>
     <p>Schreibe dein <b>IT-Thema</b> in das Feld <b>oder wähle darunter ein Thema aus dem Gateway</b>. Das ist der Startpunkt des Spickzettels.</p>
@@ -1693,7 +1705,7 @@ function doCopy(short) {
 }
 
 /* ---------- step 2: build ---------- */
-var LZ = null;   /* Spickzettel zu einer Lernziel-Karte, siehe lernziel.js: {meta: Zeile unter dem Titel, it: Begriffe zu Duck.ai verlinken} */
+var LZ = null;   /* Spickzettel zu einer Lernziel-Karte, siehe lernziel.js: {meta: Zeile unter dem Titel, it: Begriffe zu Duck.ai verlinken, own: selbst erstellt, aus der Bibliothek (bibliothek.js)} */
 function metaLine() {
   if (LZ) return LZ.meta;
   var tl = { FISI: 'FISI', FIAE: 'FIAE', BOTH: 'FISI + FIAE' }[S.track], sl = { COMPACT: 'Compact', STANDARD: 'Standard', DEEP: 'Deep' }[S.size];
@@ -1715,6 +1727,8 @@ function build(fromExample) {
   document.body.classList.add('solo');
   try { if (location.hash !== '#spickzettel') location.hash = 'spickzettel'; } catch (e) {}
   window.scrollTo(0, 0);
+  msg($('expMsg'), '');
+  if (!fromExample && d.sections.length >= 3 && window.GWSzMine) { var sv = window.GWSzMine.add(raw, d.title, metaLine()); msg($('expMsg'), sv ? 'In deiner Bibliothek gespeichert (nur in diesem Browser).' : 'Der Speicher deines Browsers ist voll. Lade den Spickzettel herunter, damit er nicht verloren geht.', sv ? 'ok' : 'warn'); }
 }
 function renderResult() {
   if (!doc) return;
@@ -1738,7 +1752,7 @@ function linkTerms() {
     $('sheet').querySelectorAll('a[href^="https://englischtraineronline.github.io/itenglish/"]').forEach(function (a) { a.href = '../' + a.getAttribute('href').slice(50); a.removeAttribute('target'); });   /* Gateway-Seiten bleiben im selben Tab */
     if (!LZ.it) return;
   }
-  $('sheet').querySelectorAll(LZ ? 'li > b:first-child, .callout b' : 'b').forEach(function (b) {
+  $('sheet').querySelectorAll(LZ && !LZ.own ? 'li > b:first-child, .callout b' : 'b').forEach(function (b) {
     if (LZ && /^(Case \d|Answer)/.test(b.textContent)) return;
     if (b.closest('a') || b.closest('th')) return;
     var t = b.textContent.replace(/\s+/g, ' ').replace(/[:：.,;]+$/, '').trim();
@@ -1748,7 +1762,7 @@ function linkTerms() {
   });
 }
 function soloSync() {
-  if (/^#lz-/.test(location.hash)) return;   /* lernziel.js */
+  if (/^#(lz|mein)-/.test(location.hash)) return;   /* lernziel.js, bibliothek.js */
   if (LZ) { LZ = null; doc = null; document.body.classList.remove('lz'); }
   var on = location.hash === '#spickzettel' && !!doc;
   document.body.classList.toggle('solo', on);
@@ -2024,6 +2038,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 })();
 /* TITLE-RELOAD:END */</script>
 <script src="lernziel.js"></script>
+<script src="bibliothek.js"></script>
 <script src="../lesson-timer.js"></script>
 </body>
 </html>

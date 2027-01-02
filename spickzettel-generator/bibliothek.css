@@ -1,0 +1,50 @@
+/* Spickzettel-Bibliothek (bibliothek.js). Die Walze (Klassen "bw-") sieht aus wie das Beitragsrad im Blog (blog/blog.css): bei Änderungen beide anpassen. */
+.bib{margin:30px 0 44px}
+.bib-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 14px}
+.bib-t h2,.bib-h{font:700 24px/1.25 var(--display);color:var(--text);margin:0}
+.bib-h{margin:0 0 4px;scroll-margin-top:90px}.bib-h:focus{outline:0}
+.bib{scroll-margin-top:76px}
+.bib-n{margin:0;font:500 13.5px var(--mono);color:var(--muted)}
+.bib-t .btn{margin-left:auto}
+.bib-f{display:grid;grid-template-columns:1fr 1.3fr 1.3fr 1.2fr;gap:8px 10px;margin:0 0 20px}
+.bib-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+.bib-f select,.bib-f input{box-sizing:border-box;width:100%;min-width:0;height:42px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:0 10px;font:14.5px var(--body);text-overflow:ellipsis}
+.bib-f input::placeholder{color:var(--placeholder)}
+.bib-f select:disabled,.bib-f input:disabled{opacity:.55}
+.bib-f select:focus-visible,.bib-f input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#bibW{min-height:352px}
+.bib-e{margin:0;padding:22px;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+.bw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px 26px;align-items:center}
+.bw-l{min-width:0}
+.bw-d{position:relative;height:290px;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:18px;background:linear-gradient(180deg,var(--bg),var(--surface) 34%,var(--surface2) 50%,var(--surface) 66%,var(--bg));box-shadow:inset 0 16px 26px -14px #000,inset 0 -16px 26px -14px #000;perspective:900px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.bw-d:active{cursor:grabbing}
+.bw-d:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.bw-m{position:absolute;left:8px;right:8px;top:50%;height:54px;margin-top:-27px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);box-shadow:0 0 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+.bw-m::before,.bw-m::after{content:"";position:absolute;top:50%;margin-top:-6px;border:6px solid transparent}
+.bw-m::before{left:-1px;border-left-color:var(--gwm,#F7A541)}.bw-m::after{right:-1px;border-right-color:var(--gwm,#F7A541)}
+.bw-s{position:absolute;inset:0}
+.bw-i{position:absolute;left:22px;right:22px;top:50%;height:58px;margin-top:-29px;display:flex;flex-direction:column;justify-content:center;gap:1px;color:var(--muted);will-change:transform;cursor:pointer}
+.bw-i b{font:500 11.5px/1.2 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.bw-i span{font:600 17px/1.25 var(--display)}
+.bw-i b,.bw-i span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw-i.on{color:var(--text)}.bw-i.on b{color:var(--accent)}
+.bw-c{display:flex;align-items:center;gap:10px;margin-top:12px}
+.bw-b{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer}
+.bw-b:hover{border-color:var(--accent);background:var(--surface2)}
+.bw-c svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bw-go{min-height:46px;padding:0 18px}
+.bw-n{margin-left:auto;font:500 13.5px var(--mono);color:var(--muted)}
+.bw.one .bw-c{display:none}
+.bw-a{box-sizing:border-box;min-width:0;min-height:348px;display:flex;flex-direction:column;padding:20px 22px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,var(--surface2),var(--surface) 60%);transition:opacity .2s}
+.bw.mv .bw-a{opacity:.45}
+.bw-k{margin:0;font:500 13.5px/1.5 var(--mono);color:var(--muted)}.bw-k b{color:var(--accent);font-weight:500}
+.bw-a h3{margin:8px 0 10px;font:700 clamp(19px,2.2vw,23px)/1.25 var(--display);color:var(--accent);text-wrap:balance;overflow-wrap:anywhere}
+.bw-y{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.45;color:var(--text)}
+.bw-y li{position:relative;padding-left:16px;margin:0 0 6px}
+.bw-y li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--gwm,#F7A541)}
+.bw-r{display:flex;flex-wrap:wrap;gap:8px;margin:auto 0 0;padding-top:14px}
+@media(max-width:900px){.bib-f{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.bw{grid-template-columns:minmax(0,1fr)}#bibW{min-height:700px}.bw-a{min-height:330px}}
+@media(max-width:480px){.bib-f{grid-template-columns:minmax(0,1fr)}.bib-t .btn{margin-left:0}.bw-a{padding:16px}.bw-i{left:16px;right:16px}.bw-i span{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.bw-a{transition:none}}
+@media print{.bib,.bib-h{display:none}}

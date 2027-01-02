@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Baut zu jeder Lernziel-Karte einen Spickzettel (Markdown, Format des Spickzettel-Generators):
   python3 tools/build_spickzettel.py  ->  lernziele/spickzettel/<stapel>.json = [Text Karte 0, Text Karte 1, ...]
+                                      und spickzettel-generator/bibliothek.json (Titel aller Spickzettel für das Rad, siehe index())
 Gezeigt werden sie von spickzettel-generator/lernziel.js (Adresse: spickzettel-generator/#lz-lf3.2~1).
 Der Inhalt kommt aus dem Gateway: Kurslektionen (kurse/courses), Fragen der Karte (lernziele/fragen, gateway/q-*.json),
 Begriffe mit Erklärung (gateway/lexplus-*, lexinfo), Kollokationen (gateway/phrasen), Kurztexte (tools/vorlesen), Grammatikregeln und Merksätze (tools/spickzettel/*.txt).
@@ -289,6 +290,11 @@ def build():
             out[d["id"]] = [kind(g, d, i).text() for i in range(len(d["cards"]))]
     return out
 
+def index(out):
+    """Verzeichnis für die Spickzettel-Bibliothek (spickzettel-generator/bibliothek.js): a = Bereiche, g = [Bereich, Gruppe, Kürzel, Name, [[Stapel, Name, [Titel je Karte]]]]"""
+    title = lambda t: re.sub(r"[`*\\\\]", "", t.split("\n", 1)[0][2:])
+    return json.dumps({"a": D["areas"], "g": [[g["a"], g["id"], g["c"], g["te"] if g["a"] == "zq" else g["t"], [[d["id"], d["t"], [title(t) for t in out[d["id"]]]] for d in g["d"]]] for g in D["groups"]]}, ensure_ascii=False, separators=(",", ":"))+"\n"
+
 if __name__ == "__main__":
     O = ROOT/"lernziele/spickzettel"; O.mkdir(exist_ok=True); n = w = 0; names = set(); out = build()
     for k, v in out.items():
@@ -296,4 +302,6 @@ if __name__ == "__main__":
         if not f.exists() or f.read_text(encoding="utf-8") != s: f.write_text(s, encoding="utf-8"); w += 1
     for f in O.glob("*.json"):
         if f.name not in names: f.unlink()
+    f = ROOT/"spickzettel-generator/bibliothek.json"; s = index(out)
+    if not f.exists() or f.read_text(encoding="utf-8") != s: f.write_text(s, encoding="utf-8")
     print(f"Spickzettel: {n} Karten in {len(out)} Dateien, {w} geschrieben")

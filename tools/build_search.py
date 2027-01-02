@@ -35,6 +35,7 @@ Arbeitsblätter|gateway/#arbeitsblatt|Arbeitsblätter zu Wortschatz und Grammati
 Mindmaps|gateway/#mindmap|Interaktive Mindmap zu deinem Thema|mind map markmap mindmap-generator
 Lernpläne|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learning path lernpfad roadmap-generator
 Spickzettel|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung spickzettel-generator
+Spickzettel-Bibliothek|spickzettel-generator/#bib|Alle fertigen Spickzettel auf einem Rad zum Drehen, nach Lernfeld und Thema|spickzettel bibliothek library fertige cheat sheets cram sheets rad drehen sammlung
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
 Dialogtrainer|gateway/#dialoge|Gespräche aus dem IT-Alltag und zu allen Lernfeld- und IT-Recherche-Themen|fachgespräch lernfeld recherche dialog dialogue conversation gespräch telefonat telephone call helpdesk service desk support meeting kunde client customer incident report rollenspiel role play sprechen speaking höflich polite
 E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter

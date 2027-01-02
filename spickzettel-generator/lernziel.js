@@ -7,7 +7,8 @@ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
 function link(t,h,c){return h?'<a class="btn'+(c||"")+'" href="'+esc(h)+'">'+t+"</a>":'<span class="btn" aria-disabled="true">'+t+"</span>";}
 function buttons(id,i,n){
-  bar.innerHTML=link("Zurück zur Karte","../lernziele/#"+id.replace(".","-")+"~"+i," primary")+link("Fragen","../lernziele/fragen/#"+id+"~"+i)+link("← Voriges Lernziel",i>0?"#lz-"+id+"~"+(i-1):"")+link("Nächstes Lernziel →",i+1<n?"#lz-"+id+"~"+(i+1):"")+'<span class="msg" role="status" id="lzMsg"></span>';
+  var k="../lernziele/#"+id.replace(".","-")+"~"+i, z=window.GWSzBack;   /* aus der Bibliothek geöffnet (bibliothek.js): „Schließen“ und Esc nehmen den ersten Knopf und führen dorthin zurück */
+  bar.innerHTML=(z?link("Zurück zur Bibliothek",z," primary")+link("Lernziel-Karte",k):link("Zurück zur Karte",k," primary")+link("Bibliothek","#bib"))+link("Fragen","../lernziele/fragen/#"+id+"~"+i)+link("← Voriges Lernziel",i>0?"#lz-"+id+"~"+(i-1):"")+link("Nächstes Lernziel →",i+1<n?"#lz-"+id+"~"+(i+1):"")+'<span class="msg" role="status" id="lzMsg"></span>';
 }
 function show(){
   var m=/^#lz-([a-z0-9-]+\.[a-z0-9]+)~(\d+)$/.exec(location.hash),me=++run;

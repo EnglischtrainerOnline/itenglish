@@ -49,7 +49,9 @@ for f in ["sw.js"]+json.loads("["+re.search(r"NEXT=\[(.*?)\]", rd("suche.js")).g
 if len(main.encode()) > 620000: bad("Page too heavy", f"gateway/index.html has {len(main.encode())//1000} KB (limit 620): move page scripts to a file in lazy.js")
 if (ROOT/"kurse/progress.js").exists(): bad("Shared file copied", "kurse/progress.js: the page loads ../gateway/progress.js")
 
-# 2aa Jede Lernziel-Karte hat einen Spickzettel
+# 2aa Jede Lernziel-Karte hat einen Spickzettel, und alle stehen in der Spickzettel-Bibliothek
+bib = {d[0]: len(d[2]) for g in json.loads(rd("spickzettel-generator/bibliothek.json"))["g"] for d in g[4]}
+if bib != {d["id"]: len(d["cards"]) for g in json.loads(rd("lernziele/lernziele.json"))["groups"] for d in g["d"]}: bad("Spickzettel", "spickzettel-generator/bibliothek.json is outdated → run python3 tools/build_spickzettel.py")
 for g in json.loads(rd("lernziele/lernziele.json"))["groups"]:
     for d in g["d"]:
         f = ROOT/"lernziele/spickzettel"/(d["id"]+".json")
