@@ -28,6 +28,12 @@ for f in sorted((ROOT/"tools/niveau-fragen").glob("*.txt")):
         for v in "ac":
             n = len(R.get(k, {}).get(v, []))
             if n != W: err.append(f"{f.name}: @{k} braucht {W} Fragen {v.upper()}, hat {n}")
+    for k, r in R.items():   # Regel von Kip: Was im Thema (auf diesem Niveau) irgendwo richtig ist, steht dort nie als falsche Antwort
+        for v in "ac":
+            right = {q["o"][q["a"]].lower() for q in r[v]}
+            for q in r[v]:
+                for i, o in enumerate(q["o"]):
+                    if i != q["a"] and o.lower() in right: err.append(f"{f.name}: @{k} {v.upper()} „{q['q']}“: „{o}“ ist anderswo im Thema richtig")
     for v in "ac":
         N = [q for t in R.values() for q in t[v]]; total += len(N)
         lg = sum(len(q["o"][q["a"]]) > 5+1.15*max(len(o) for i, o in enumerate(q["o"]) if i != q["a"]) for q in N)
