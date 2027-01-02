@@ -18,7 +18,12 @@ var CONF=[["because","since","as","once","if","after","as long as","provided tha
  ["but","although","even though","while","whereas","yet","however","nevertheless","despite","in spite of","on the other hand"],
  ["therefore","as a result","consequently","that is why","so","thanks to","due to","because of"],
  ["and","also","too","as well as","in addition","moreover","furthermore","besides","not only … but also"],
- ["for example","for instance","such as","in other words"]];
+ ["for example","for instance","such as","in other words"],
+ /* ergänzt am 2.1.2027 */
+ ["finally","in the end","in conclusion","to sum up","overall","in other words","in my opinion"],
+ ["first","then","next","after that","finally","meanwhile","in addition","moreover","furthermore","therefore","as a result","consequently","that is why"],
+ ["and","but","yet","so"],
+ ["although","even though","after","once","as","since","before"]];
 var PAIRS=[["either","or"],["neither","nor"],["whether","or"],["both","but"]];
 function typeOf(w){ return TYPE[w.toLowerCase()]||"A"; }
 function rx(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
@@ -241,6 +246,9 @@ var FREE=false;
 function DN(){ return window.GWDone; }
 function qid(it){ var d=DN(); return d.id(it.x[2],it.x[0]); }
 function isDone(it){ return !!DN()&&DN().has(qid(it)); }
+/* Satz beginnt mit dem gesuchten Satzadverb und hat keinen Satz davor ("____, users could not log in."): Ohne Deutsch passt fast jedes Wort, darum steht die Übersetzung dort immer. */
+function bare(q){ return !q.item.an.b&&!q.item.an.pre.trim()&&typeOf(q.item.x[0])==="A"; }
+function showDe(q){ return S.help==="de"||bare(q); }
 function taskId(q){ return qid(q.item); }
 function openOf(pool){ return DN()?pool.filter(function(it){ return !isDone(it); }):pool; }
 function selPool(){ return catItems(S.lf); }
@@ -392,10 +400,10 @@ function paintTask(){
   +statHtml()
   +'<p class="lq-task">Welches Verbindungswort passt in die Lücke'+(q.disc?' (die Lücken gehören zusammen)':'')+'?</p>'
   +(S.timer?'<div class="lq-tbar" aria-hidden="true"><i id="lqTb"></i></div>':'')
-  +'<div class="lq-q" id="lqQ">'+sentHtml(q,false)+(S.help==="de"?deLine(q):'<p class="lq-de" id="lqDe" hidden></p>')+'<div class="lq-opts" id="lqOpts">'
+  +'<div class="lq-q" id="lqQ">'+sentHtml(q,false)+(showDe(q)?deLine(q):'<p class="lq-de" id="lqDe" hidden></p>')+'<div class="lq-opts" id="lqOpts">'
   +q.opts.map(function(o,i){ return '<button type="button" class="lq-opt" data-act="opt" data-i="'+i+'"><kbd>'+LETTERS[i]+'</kbd><span>'+esc(o.label)+'</span></button>'; }).join("")
   +'</div><div class="lq-acts" id="lqHints">'
-  +(S.help==="none"?'<button type="button" class="lq-btn" data-act="hintTr">Tipp: Deutsche Übersetzung (−20 %)</button>':'')
+  +(!showDe(q)?'<button type="button" class="lq-btn" data-act="hintTr">Tipp: Deutsche Übersetzung (−20 %)</button>':'')
   +'<button type="button" class="lq-btn" data-act="hintFifty">Tipp: 50:50 (−30 %)</button></div></div>'
   +'<div id="lqFbWrap"></div><p class="lq-keys">Tastatur: <kbd>1</kbd> bis <kbd>4</kbd> oder <kbd>A</kbd> bis <kbd>D</kbd> wählt eine Antwort, <kbd>H</kbd> 50:50, <kbd>Enter</kbd> weiter.</p>';
   el.stage.innerHTML=h;
@@ -425,7 +433,7 @@ function resolve(i){
   R.state="fb"; R.picked=i;
   var pts=0, mult=1+0.1*Math.min(R.streak,10), speed=0;
   if(ok){
-    var base=S.help==="none"?125:100, f=1-(R.tr?.2:0)-(R.fifty?.3:0);
+    var base=!showDe(q)?125:100, f=1-(R.tr?.2:0)-(R.fifty?.3:0);
     if(!R.hints) speed=Math.max(0,Math.round(40*(1-secs/12)));
     pts=Math.round((base*f+speed)*mult); if(!fresh(q)) pts=0; R.score+=pts; R.ok++; R.streak++; if(R.streak>R.best) R.best=R.streak;
   } else { R.streak=0; R.miss.push(q.item); }
@@ -556,7 +564,7 @@ function sofaNext(){
   var q=SQ.shift(); if(!q) return null;
   var x=q.item.x, de=x[4]?'<small>🇩🇪 <b>'+esc(x[4])+'</b></small>':'';
   return {tag:(q.item.lf==='ALLG'?'Allgemein':q.item.lf)+' · '+q.item.g, task:"Welches Verbindungswort passt in die Lücke"+(q.disc?" (die Lücken gehören zusammen)":"")+"?",
-    q:sofaSent(q,false)+(S.help==="de"?de:""), qa:sofaSent(q,true)+de,
+    q:sofaSent(q,false)+(showDe(q)?de:""), qa:sofaSent(q,true)+de,
     opts:q.opts.map(function(o){ return {label:o.label,ok:!!o.ok}; }),
     ex:'<b>'+esc(x[0])+'</b> = '+esc(x[1])};
 }
