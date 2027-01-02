@@ -293,3 +293,7 @@ if not CHECK:
     r = subprocess.run(["node", str(ROOT/"tools/build_punkte.mjs")], cwd=str(ROOT), capture_output=True, text=True)
     if r.returncode: sys.exit("tools/build_punkte.mjs: "+(r.stderr or r.stdout).strip()[-1500:])
     print(r.stdout.strip())
+    # Spickzettel zu den Lernziel-Karten: Inhalt kommt aus Fragen, Kursen und Begriffen
+    r = subprocess.run([sys.executable, str(ROOT/"tools/build_spickzettel.py")], cwd=str(ROOT), capture_output=True, text=True)
+    if r.returncode: sys.exit("tools/build_spickzettel.py: "+(r.stderr or r.stdout).strip()[-1500:])
+    print(r.stdout.strip())

@@ -92,6 +92,8 @@ function mk(x){return esc(x).replace(/\[(.+?)\]/g,"<mark>$1</mark>");}
 function pairs(p){return "<ul>"+p.map(function(x){return '<li><span lang="en">'+esc(x[0])+'</span> <i>= '+esc(x[1])+"</i></li>";}).join("")+"</ul>";}
 /* Knopf „Fragen“: alle Themenkarten (50 Fragen aus ../gateway/q-*.json) und die Bereiche in DATA.fr (tools/fragen/*.txt) */
 function hasQ(d){return d.k==="w"?/^(lf|itsm|bm|zq).*\.[keh]$/.test(d.id):(DATA.fr||[]).indexOf(d.g)>=0||(DATA.fr||[]).indexOf(d.id)>=0;}
+/* Knopf „Spickzettel“ auf beiden Seiten jeder Karte: fertiger Spickzettel aus spickzettel/<stapel>.json (tools/build_spickzettel.py), gezeigt vom Spickzettel-Generator */
+function sz(d,i){return '<a class="qz sz" href="'+BASE+'spickzettel-generator/#lz-'+d.id+"~"+i+'">Spickzettel</a>';}
 function back(d,i){
   var b=Object.assign({},d,d.cb?d.cb[i]:null),h="",t=txt(d,i).toLowerCase(),q=b.k==="w"?"Kannst du diese Begriffe erklären?":"Diese Begriffe solltest du kennen";
   if(b.de)h+="<div><h3>Darum geht es</h3><p>"+cd(b.de)+"</p></div>";
@@ -108,14 +110,14 @@ function back(d,i){
   if(b.facts_de)h+="<div><h3>Achtung, typischer Fehler</h3><p>"+cd(b.facts_de[0])+"</p></div>";
   if(d.l==="de")h+="<div><h3>Mach die Probe</h3><p>Sag oder schreib jetzt zwei englische Sätze dazu. Klappt das ohne Hilfe, kannst du es.</p></div>";
   var ai="Ich lerne IT-Englisch (Niveau A2–B1). Mein Lernziel: \""+line(d,i)+"\" Erkläre mir kurz, was ich dafür wissen und sagen können muss, zuerst auf Englisch und danach auf Deutsch. Nenne ein Beispiel aus dem IT-Alltag und stelle mir am Ende drei kurze Fragen, mit denen ich mich selbst prüfen kann.";
-  return '<div class="in" tabindex="0"><div class="co"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+cd(line(d,i))+"</p>"+h+'</div></div><div class="ln">'+(hasQ(d)?'<a class="qz" href="fragen/#'+d.id+"~"+i+'">Fragen</a>':"")+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
+  return '<div class="in" tabindex="0"><div class="co"><p class="q"'+(d.l==="de"?"":' lang="en"')+'>'+cd(line(d,i))+"</p>"+h+'</div></div><div class="ln">'+(hasQ(d)?'<a class="qz" href="fragen/#'+d.id+"~"+i+'">Fragen</a>':"")+sz(d,i)+(b.links||[]).map(function(l){var x=/^https:/.test(l[1]);return '<a href="'+esc(x?l[1]:BASE+l[1])+'"'+(x?' target="_blank" rel="noopener"':' target="_top"')+">"+esc(l[0])+"</a>";}).join("")+'<a href="https://duck.ai/?q='+encodeURIComponent(ai)+'" target="_blank" rel="noopener">Mehr Infos</a><button type="button" data-a="flip">Umdrehen</button></div>';
 }
 function show(){
   var c=$("card"),q=Q[at];flip=false;c.className="";
   $("stack").classList.toggle("last",at>=Q.length-1);
   if(!q){finish();side();if(SF.on)setTimeout(sfEnd,0);return;}
   var d=DK[q[0]],i=q[1],g=GR[d.g],s=say(d,i),r=rate(q[0],i),n=note(d,i),L=s[1].length;
-  c.innerHTML='<div class="face fr" data-a="flip"><div class="where"><b>'+esc(g.c||g.t)+"</b><span>"+esc(d.t)+(n?" · "+esc(n):"")+"</span>"+(r?'<em class="r'+r+'">'+["","Noch nicht","Teilweise",d.k==="w"?"Weiß ich":"Kann ich"][r]+"</em>":"")+'</div><p class="say'+(L>95?" long":"")+'" lang="'+(d.l||"en")+'">'+(s[0]?"<small>"+esc(s[0])+"</small>":"")+cd(s[1])+'</p><div class="ft"><span></span>'+("speechSynthesis" in window?'<button type="button" data-a="say">Vorlesen</button>':"")+'<button type="button" data-a="flip">Umdrehen</button></div></div><div class="face bk">'+back(d,i)+"</div>";
+  c.innerHTML='<div class="face fr" data-a="flip"><div class="where"><b>'+esc(g.c||g.t)+"</b><span>"+esc(d.t)+(n?" · "+esc(n):"")+"</span>"+(r?'<em class="r'+r+'">'+["","Noch nicht","Teilweise",d.k==="w"?"Weiß ich":"Kann ich"][r]+"</em>":"")+'</div><p class="say'+(L>95?" long":"")+'" lang="'+(d.l||"en")+'">'+(s[0]?"<small>"+esc(s[0])+"</small>":"")+cd(s[1])+'</p><div class="ft"><span>'+sz(d,i)+'</span>'+("speechSynthesis" in window?'<button type="button" data-a="say">Vorlesen</button>':"")+'<button type="button" data-a="flip">Umdrehen</button></div></div><div class="face bk">'+back(d,i)+"</div>";
   $("okT").textContent=d.k==="w"?"Weiß ich":"Kann ich";
   side();
   if(SF.on)sfCard();
@@ -240,7 +242,7 @@ function start(D,hot){
   if(!document.fullscreenEnabled)$("full").hidden=true;
   $("prev").onclick=function(){move(-1);};$("next").onclick=function(){move(1);};
   $("rate").addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(b){if(e.detail)b.blur();mark(+b.dataset.r);}});
-  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(SF.on&&!SF.paused)sfPause();if(l.className==="qz"&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b){if(e.target.closest(".bk")&&!e.target.closest("summary,input,select,textarea,label")&&!String(window.getSelection?getSelection():""))turn();return;}var a=b.dataset.a,ds=decks();
+  $("card").onclick=function(e){var l=e.target.closest("a");if(l){if(SF.on&&!SF.paused)sfPause();if(/\bqz\b/.test(l.className)&&Q[at])try{history.replaceState(null,"","#"+Q[at][0].replace(".","-")+"~"+Q[at][1]);}catch(x){}return;}var b=e.target.closest("[data-a]");if(!b){if(e.target.closest(".bk")&&!e.target.closest("summary,input,select,textarea,label")&&!String(window.getSelection?getSelection():""))turn();return;}var a=b.dataset.a,ds=decks();
     if(a==="flip")turn();else if(a==="say")speak();
     else if(a==="nd")go(S.g,ds[ds.findIndex(function(d){return d.id===S.d;})+1].id);
     else if(a==="ng")go(DATA.groups[DATA.groups.findIndex(function(g){return g.id===S.g;})+1].id);

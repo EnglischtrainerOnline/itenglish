@@ -149,6 +149,13 @@ input.topicbox::placeholder{color:var(--placeholder)}
 body.solo header.page .disc,body.solo header.page .howto,body.solo main>.step,body.solo h2.sec,body.solo .cloud,body.solo details.more,body.solo #toc,body.solo #statTxt,body.solo #notesBox,body.solo #result>p.small{display:none!important}
 body.solo header.page{padding:18px 0 12px}
 body.solo .wrap{max-width:1100px}
+.lzbar{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 0}
+body.lz .lzbar{display:flex}
+body.lz #result>.bar{margin-top:10px}
+body.lz #newrm{display:none}
+.lzbar .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.lzbar .msg{flex-basis:100%}
+@media print{.lzbar{display:none!important}}
 body.solo .paperwrap{border:0;background:transparent;padding:0;overflow:visible}
 body.solo .sheet{max-width:1000px;font-size:16.5px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -332,10 +339,11 @@ body.solo .sheet{max-width:1000px;font-size:16.5px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ds.forEach(function(d){if(d.open){d.open=false;d.querySelector('summary').focus();}});});
 })();
 </script>
+<script>/* Spickzettel zu einer Lernziel-Karte (#lz-…): gleich die Spickzettel-Ansicht zeigen, damit nichts springt */if(/^#lz-/.test(location.hash))document.body.classList.add("solo","lz");</script>
 <header class="page"><div class="wrap">
   <h1 class="pt"><span>Spickzettel</span></h1>
   <p class="disc"><b style="color:var(--text)">Gib ein IT-Thema ein und bekomme einen interaktiven Spickzettel.</b> Den Text schreibt eine KI (z. B. ChatGPT oder Duck.ai) für dich. Dieses Tool bereitet die Anfrage vor und macht aus der Antwort einen Spickzettel, in dem jeder Fettbegriff zu einer Erklärung bei Duck.ai führt.</p>
-  <style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:14px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}body.built p.gw-upd,body.solo p.gw-upd{display:none}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2027-01-01">1. Januar 2027</time></b></p>
+  <style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:14px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}body.built p.gw-upd,body.solo p.gw-upd{display:none}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2027-01-02">2. Januar 2027</time></b></p>
   <ol class="howto" aria-label="So funktioniert es">
     <li><b>Thema eingeben</b> und den Prompt kopieren (Schritt 1).</li>
     <li><b>In einen KI-Chat einfügen</b> und abschicken.</li>
@@ -415,6 +423,7 @@ body.solo .sheet{max-width:1000px;font-size:16.5px}
     </div>
   </section>
 
+  <div class="lzbar" id="lzBar" role="group" aria-label="Lernziel"></div>
   <section id="result" hidden aria-labelledby="s3">
     <h2 class="sec" id="s3">Dein Spickzettel</h2>
     <div class="bar">
@@ -1684,7 +1693,9 @@ function doCopy(short) {
 }
 
 /* ---------- step 2: build ---------- */
+var LZ = null;   /* Spickzettel zu einer Lernziel-Karte, siehe lernziel.js: {meta: Zeile unter dem Titel, it: Begriffe zu Duck.ai verlinken} */
 function metaLine() {
+  if (LZ) return LZ.meta;
   var tl = { FISI: 'FISI', FIAE: 'FIAE', BOTH: 'FISI + FIAE' }[S.track], sl = { COMPACT: 'Compact', STANDARD: 'Standard', DEEP: 'Deep' }[S.size];
   return [S.level.replace('-', '–'), tl, sl, new Date().toLocaleDateString('de-AT')].join('  ·  ');
 }
@@ -1723,7 +1734,12 @@ function renderResult() {
 /* ---------- interactive terms: every bold term opens a German-prompt explanation at Duck.ai ---------- */
 function duckUrl(t, ctx) { return 'https://duck.ai/?q=' + encodeURIComponent('Erkläre den IT-Begriff "' + t + '"' + (ctx ? ' (Thema: ' + ctx + ')' : '') + ' kurz und verständlich, zuerst auf Englisch und danach auf Deutsch, jeweils auf dem Sprachniveau A2–B1. Verwende einfache Sätze, bleibe fachlich korrekt und gib in jeder Sprache einen kurzen Beispielsatz.'); }
 function linkTerms() {
-  $('sheet').querySelectorAll('b').forEach(function (b) {
+  if (LZ) {
+    $('sheet').querySelectorAll('a[href^="https://englischtraineronline.github.io/itenglish/"]').forEach(function (a) { a.href = '../' + a.getAttribute('href').slice(50); a.removeAttribute('target'); });   /* Gateway-Seiten bleiben im selben Tab */
+    if (!LZ.it) return;
+  }
+  $('sheet').querySelectorAll(LZ ? 'li > b:first-child, .callout b' : 'b').forEach(function (b) {
+    if (LZ && /^(Case \d|Answer)/.test(b.textContent)) return;
     if (b.closest('a') || b.closest('th')) return;
     var t = b.textContent.replace(/\s+/g, ' ').replace(/[:：.,;]+$/, '').trim();
     if (t.length < 2 || t.length > 48 || t.split(' ').length > 6 || /^[\d\W]+$/.test(t)) return;
@@ -1732,6 +1748,8 @@ function linkTerms() {
   });
 }
 function soloSync() {
+  if (/^#lz-/.test(location.hash)) return;   /* lernziel.js */
+  if (LZ) { LZ = null; doc = null; document.body.classList.remove('lz'); }
   var on = location.hash === '#spickzettel' && !!doc;
   document.body.classList.toggle('solo', on);
   if (!on) { $('result').hidden = true; $('src').value = ''; msg($('buildMsg'), ''); }
@@ -1744,7 +1762,7 @@ function copyForGoogle2() {
 }
 
 /* ---------- exports ---------- */
-function fname(ext2) { return 'cram-sheet-' + C.slug(doc && doc.title || 'topic') + '.' + ext2; }
+function fname(ext2) { return (LZ ? 'spickzettel-' : 'cram-sheet-') + C.slug(doc && doc.title || 'topic') + '.' + ext2; }
 function exportOpts() { return { theme: S.theme, size: S.pdfSize, metaLine: metaLine() }; }
 function saveFile(filename, data, mimeHint, m) {
   var dl = ext.downloads;
@@ -1933,8 +1951,10 @@ function init() {
   $('sheet').addEventListener('click', function (e) { var d = e.target.closest('.def'); if (d) d.classList.toggle('show'); });
   $('sheet').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('def')) { e.preventDefault(); e.target.classList.toggle('show'); } });
   $('gcopy2').addEventListener('click', copyForGoogle2);
-  $('newrm').addEventListener('click', function () { $('src').value = ''; doc = null; msg($('buildMsg'), ''); msg($('expMsg'), ''); try { location.hash = ''; } catch (e) {} document.body.classList.remove('solo'); $('result').hidden = true; window.scrollTo(0, 0); try { $('topic').focus(); } catch (e) {} });
+  $('newrm').addEventListener('click', function () { var k = document.body.classList.contains('lz') && document.querySelector('#lzBar a.primary'); if (k) { location.href = k.href; return; } $('src').value = ''; doc = null; msg($('buildMsg'), ''); msg($('expMsg'), ''); try { location.hash = ''; } catch (e) {} document.body.classList.remove('solo'); $('result').hidden = true; window.scrollTo(0, 0); try { $('topic').focus(); } catch (e) {} });
   window.addEventListener('hashchange', soloSync);
+  window.GWSheet = function (md, o) { LZ = o; doc = C.parse(md); lastCheck = C.check(doc); msg($('expMsg'), ''); renderResult(); $('result').hidden = false; document.body.classList.add('solo', 'lz'); };
+  window.dispatchEvent(new Event('gwsheet'));
   readSettings(); refreshPromptPreview();
   if (location.hash === '#spickzettel') { var last = ''; try { last = localStorage.getItem('gw-cram-last') || ''; } catch (e) {} if (last) { $('src').value = last; build(true); } else { try { location.hash = ''; } catch (e) {} } }
 
@@ -2003,6 +2023,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   try{ var tm=0; new MutationObserver(function(){ if(tm) return; tm=setTimeout(function(){ tm=0; prep(); },600); }).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
 })();
 /* TITLE-RELOAD:END */</script>
+<script src="lernziel.js"></script>
 <script src="../lesson-timer.js"></script>
 </body>
 </html>

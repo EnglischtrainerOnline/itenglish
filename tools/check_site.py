@@ -49,6 +49,12 @@ for f in ["sw.js"]+json.loads("["+re.search(r"NEXT=\[(.*?)\]", rd("suche.js")).g
 if len(main.encode()) > 620000: bad("Page too heavy", f"gateway/index.html has {len(main.encode())//1000} KB (limit 620): move page scripts to a file in lazy.js")
 if (ROOT/"kurse/progress.js").exists(): bad("Shared file copied", "kurse/progress.js: the page loads ../gateway/progress.js")
 
+# 2aa Jede Lernziel-Karte hat einen Spickzettel
+for g in json.loads(rd("lernziele/lernziele.json"))["groups"]:
+    for d in g["d"]:
+        f = ROOT/"lernziele/spickzettel"/(d["id"]+".json")
+        if not f.exists() or len(json.loads(f.read_text(encoding="utf-8"))) != len(d["cards"]): bad("Spickzettel", f"lernziele/spickzettel/{d['id']}.json: missing or not one sheet per card → run python3 tools/build_spickzettel.py")
+
 # 2a Oberes Menü: alle Seiten müssen zu tools/build_menu.py (MENU) passen
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_menu.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Top menu", (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr).strip() else "tools/build_menu.py --check failed")
