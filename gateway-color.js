@@ -125,6 +125,8 @@ function shareBtn(ref,cls,after){ if(!ref||ref.parentNode.querySelector(".gwShr"
   ref.parentNode.insertBefore(b,after?ref.nextSibling:ref); }
 function shareAll(){ if(!WEB) return; shareBtn(document.querySelector("#play>header #bFull,#game .tools #bFull,header .tools #bFull"),"",false); shareBtn(document.querySelector("#lobby .gw-upd"),"gwShrP",true);
   GAMES.forEach(function(g){ shareBtn(document.querySelector("#page-"+g+">header .upd"),"gwShrP",true); }); }
+if(document.readyState==="loading"&&!document.getElementById("gwcol")) try{ var so=new MutationObserver(function(){ if(document.querySelector("#play>header #bFull+*,#game .tools #bFull+*,header .tools #bFull+*,#lobby .gw-upd+*")) shareAll(); }); so.observe(document.documentElement,{childList:true,subtree:true}); document.addEventListener("DOMContentLoaded",function(){ so.disconnect(); }); }catch(e){}
+window.GWShare=shareAll; /* Haupt-Gateway: index.html ruft es vor dem ersten Bild auf */
 /* Reiter unten in der Mitte, auf jeder Seite an derselben Stelle (auch auf der Startseite, die oben zusätzlich ihren Knopf „Farben“ hat) */
 function init(){
   shareAll();

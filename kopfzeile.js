@@ -132,5 +132,5 @@ l[(i+(down?1:l.length-1))%l.length].focus();
   }catch(e){}
 }
 function init(){ if(box) return; var nav=D.querySelector("nav.site,nav.gnav"); if(nav) build(nav); }
-if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",init); else init();
+if(window.GWNav) window.GWNav(init); else if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",init); else init();
 })();

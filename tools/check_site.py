@@ -55,7 +55,7 @@ if r.returncode: bad("Top menu", (r.stdout+r.stderr).strip().splitlines()[-1] if
 # 2b Kompakter Kopf (Lupe und Gateways neben dem Namen im Menü; Website, Lebenslauf, LinkedIn nur auf der Startseite): kopfzeile.js muss zur Startseite passen und von suche.js geladen werden
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_kopfzeile.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Top row", (r.stdout+r.stderr).strip().splitlines()[-1] if (r.stdout+r.stderr).strip() else "tools/build_kopfzeile.py --check failed")
-if 'BASE+"kopfzeile.js"' not in rd("suche.js"): bad("Top row", "suche.js no longer loads kopfzeile.js, so only the Startseite has the row below the search bar")
+if 'soon("kopfzeile.js")' not in rd("suche.js"): bad("Top row", "suche.js no longer loads kopfzeile.js, so only the Startseite has the row below the search bar")
 
 # 3 Menü in allen Teilen gleich
 def menu(p):

@@ -84,7 +84,7 @@ function build(){
 }
 /* Das Menü der Themenseiten und des Blogs kommt erst durch thema/menu.js: so lange nachsehen, bis der Popcorn-Reiter da ist */
 function start(){ if(build()) return; var n=0, iv=setInterval(function(){ if(build()||++n>40) clearInterval(iv); },150); }
-if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",function(){ setTimeout(start,0); }); else setTimeout(start,0);
+if(window.GWNav) window.GWNav(start); else if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",function(){ setTimeout(start,0); }); else setTimeout(start,0);
 window.addEventListener("pageshow",function(e){ if(e.persisted) idle(); });
 window.GWZufall={go:go};
 })();

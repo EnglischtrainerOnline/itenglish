@@ -11,8 +11,8 @@
 "use strict";
 if(window.GWLook) return;
 var D=document,me=D.currentScript,part=me&&me.getAttribute("data-part")||"main";
-/* Kurse: Platz für den Monitor freihalten, bis er eingebaut ist (kein Sprung beim Laden); nur in der Kursübersicht */
-if(part==="kurse"&&!location.hash){ D.documentElement.classList.add("gwlK0"); addEventListener("hashchange",function(){ D.documentElement.classList.remove("gwlK0"); }); }
+/* Kurse: gwlKo = ein Kurs ist offen (kleiner Kopf mit Seitenweg); ohne die Klasse Kursübersicht mit Monitor */
+if(part==="kurse"&&location.hash.length>1) D.documentElement.classList.add("gwlKo");
 function mix(p,b){ return "color-mix(in srgb,var(--gwa) "+p+"%,"+(b||"var(--gwb)")+")"; }
 var still="@media(prefers-reduced-motion:no-preference)";
 var H=".page>header:not(.x)";
@@ -21,7 +21,7 @@ var QF=[".qg:fullscreen",".vq-arena.vq-full",".pq-arena.pq-full",".lq-arena.lq-f
 var css=
 ":root{--gwa:var(--accent,var(--cyan,var(--th-a,#00B2CA)));--gwb:var(--bg,#0A0F14);--gwm:#F7A541}"
 /* 1 monitor */
-+".gwl-tv{position:absolute;z-index:1;top:18px;right:max(20px,calc((100% - 1080px)/2));width:min(44%,452px);box-sizing:border-box;padding:11px 11px 25px;border-radius:24px 24px 20px 20px;pointer-events:none;background:linear-gradient(180deg,"+mix(20,"#141c20")+","+mix(8,"#0a1013")+" 60%,"+mix(5,"#06090b")+");box-shadow:inset 0 1px 0 "+mix(46,"#39474d")+",inset 0 0 0 1px "+mix(24,"#0c1417")+",0 14px 30px rgba(0,0,0,.45),0 0 44px color-mix(in srgb,var(--gwa) 16%,transparent)}"
++".gwl-tv{position:absolute;z-index:1;top:18px;right:max(24px,calc((100% - 1072px)/2));width:min(44%,452px);box-sizing:border-box;padding:11px 11px 25px;border-radius:24px 24px 20px 20px;pointer-events:none;background:linear-gradient(180deg,"+mix(20,"#141c20")+","+mix(8,"#0a1013")+" 60%,"+mix(5,"#06090b")+");box-shadow:inset 0 1px 0 "+mix(46,"#39474d")+",inset 0 0 0 1px "+mix(24,"#0c1417")+",0 14px 30px rgba(0,0,0,.45),0 0 44px color-mix(in srgb,var(--gwa) 16%,transparent)}"
 +".gwl-s{position:relative;display:block;overflow:hidden;aspect-ratio:568/300;border-radius:20px/17px;background:"+mix(6)+";box-shadow:0 0 0 2px #03070a,0 0 0 3px "+mix(30,"#0c1417")+"}"
 +".gwl-s>svg{position:static!important;display:block!important;width:100%!important;height:100%!important;margin:0!important;-webkit-mask:none!important;mask:none!important}"
 +".gwl-s::before,.gwl-s::after{content:'';position:absolute;inset:0;border-radius:inherit}"
@@ -30,7 +30,7 @@ var css=
 +".gwl-tv i{position:absolute;bottom:9px;font-style:normal}.gwl-led{right:24px;width:17px;height:7px;border-radius:2px;background:var(--gwm);box-shadow:0 0 10px var(--gwm)}.gwl-ch{left:24px;bottom:5px!important;font:500 11px/15px 'IBM Plex Mono',ui-monospace,monospace;color:"+mix(62,"#93A8B8")+"}"
 +still+"{.gwl-s{animation:gwlOn .5s cubic-bezier(.2,.8,.2,1)}.gwl-led{animation:gwlLed 4s ease-in-out infinite}}@keyframes gwlOn{0%{transform:scale(.96,.02);filter:brightness(3)}55%{transform:scale(1,.05);filter:brightness(2.4)}100%{transform:none;filter:none}}@keyframes gwlLed{50%{opacity:.62}}"
 /* 2 title */
-+T1(".page>header h1,header.page h1,header.top>h1,.hero h1,#game>header h1,#lobby>.top h1,.mast h1")
++T1(".page>header h1,header.page h1,header.top>h1,#top h1 a,.hero h1,#game>header h1,#lobby>.top h1,.mast h1")
 +still+"{"+sel("::after")+"{animation:gwlCur 1.2s steps(1) infinite}}@keyframes gwlCur{50%{opacity:0}}"
 /* 3 menu line */
 +"nav.site,nav.gnav{border-bottom:2px solid transparent!important;background-image:linear-gradient(90deg,"+mix(20)+","+mix(90)+" 30%,var(--gwm) 50%,"+mix(90)+" 70%,"+mix(20)+")!important;background-size:100% 2px!important;background-position:0 100%!important;background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important}"
@@ -69,6 +69,17 @@ var css=
 +".ftip.gwl-fc>.ft{margin:6px 0 10px}.ftip.gwl-fc>.fd{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;margin:-4px 0 0}.ftip.gwl-fc>.fact{margin-top:12px}"
 +".ftip .gwl-fm{display:flex;width:max-content;align-items:center;min-height:32px;margin:10px 0 0;padding:0;border:0;border-radius:4px;background:none;box-shadow:none;color:var(--gwa);font:600 14px/1.4 Outfit,'Segoe UI',system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.ftip .gwl-fm:hover{filter:brightness(1.2)}.ftip .gwl-fm:focus-visible{outline:2px solid currentColor;outline-offset:3px}"
 +"@media print{.ftip .gwl-fm{display:none!important}.ftip.gwl-fc>*{display:revert!important}}"
+/* 10 same top on every page (2 Jan 2027, Kip: no jumping at the top, same sizes everywhere). Wide screens: the title starts 36 px below the header edge, the header is at least 306 px high (room for the monitor), intro text 16 px and at most four lines.
+   Pages with a breadcrumb (header.page .crumbs, .kick): breadcrumb and code stand in one line above the title (phones: below the label "Zuletzt aktualisiert"), so the title sits where it sits on all other pages.
+   The space of the monitor is kept free until it is there (:not(:has(.gwl-tv))). !important because these rules must already count before the page's own styles are overruled by start(). */
++"html :is(.page>header,header.page) :is(p.sub,p.disc){font-size:16px!important;line-height:1.55!important}html .page>header p.sub{margin-top:10px!important}html :is(.page>header,header.page) h1{margin-top:0!important}"
++"html .gwl-hd .gwl-cl ~ p.sub{display:none}"
++"@media(min-width:1001px){html :is(.page:not(#page-arbeitsblatt,#page-praesentieren)>header,header.page){padding-top:36px!important;min-height:306px!important;box-sizing:border-box}html .page:not(#page-arbeitsblatt)>header .top{padding-top:0!important;margin-top:0!important}html .gwl-has .top>div{max-width:calc(100% - 484px)!important}html header.page .zt{height:50px;margin-bottom:8px}html header.page .zt h1{margin:0!important}.gwl-hd.gwl-has .gwl-cl{-webkit-line-clamp:4;line-clamp:4}"
+ +"html header.page:has(.crumbs)>.w{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;padding-right:508px}html header.page:has(.crumbs)>.w>*{flex:0 0 100%;max-width:100%}html header.page:has(.crumbs)>.w>:is(.gw-upd,.dc-v,.btn){flex:0 1 auto}html header.page:has(.crumbs)>.w>.gwl-tv{max-width:none}"
+ +"html header.page .crumbs{flex:0 1 auto!important;min-width:0;flex-wrap:nowrap;height:24px;margin:-28px 0 4px;overflow:hidden;white-space:nowrap;font-size:14px}html header.page .crumbs a{min-height:24px}html header.page .crumbs+.kick{flex:1 1 0!important;min-width:0;height:24px;margin:-28px 0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;line-height:24px}}"
++"@media(max-width:1000px){html header.page:has(.crumbs){padding-top:0!important}html header.page:has(.crumbs)>.w{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}html header.page:has(.crumbs)>.w>*{flex:0 0 100%;max-width:100%}html header.page:has(.crumbs)>.w>:is(.gw-upd,.dc-v,.btn){flex:0 1 auto}html header.page:has(.crumbs)>.w>.gwl-tv{flex:none}"
+ +"html header.page:has(.crumbs)>.w::after{content:'';order:7;flex:0 0 100%;height:0}html header.page>.w>.crumbs{order:8;flex:0 1 auto!important;margin:8px 0 0;font-size:14px}html header.page>.w>.crumbs+.kick{order:9;flex:1 1 auto!important;margin:8px 0 0;font-size:13px}html header.page:has(.crumbs):not(:has(.gwl-tv))>.w{padding-top:329px}}"
++"@media(max-width:720px){html header.page .zt{height:34px;margin-bottom:8px}html header.page .zt h1{margin:0!important}html header.page:has(.crumbs):not(:has(.gwl-tv))>.w{padding-top:calc((min(64vw,250px) - 18px)*.528 + 51px)}}"
 ;
 var SELS;
 function sel(x){ return SELS.split(",").map(function(s){ return s+x; }).join(","); }
@@ -92,6 +103,10 @@ function pix(m,x,y,s,c){ return m.map(function(r,j){ return r.split("").map(func
 function base(h,sun){ return R(0,0,568,300,"a0")+(sun?C(sun,h-6,58,"m2",.8)+many(5,function(i){ return R(sun-70,h-14-i*13,140,6-i,"a0"); }):"")+R(0,h,568,300-h,"a1")+many(17,function(i){ var k=i-8; return L("M"+(284+k*30)+" "+h+"L"+(284+k*110)+" 300","sA",1,.45); })+[0,.12,.3,.56,.9].map(function(q){ return L("M0 "+n(h+(300-h)*q)+"H568","sA",q?1:2,q?.4:.9); }).join(""); }
 var INV=["..#...#..","...###...","..#####..",".##.#.##.","#########","#.#####.#","#.#...#.#","...#.#..."],INV2=["...##...","..####..",".######.","##.##.##","########","..#..#..",".#.##.#.","#.#..#.#"];
 var V={
+erstellen:function(){ return base(226,0)+R(40,214,488,18,"m1",4)+R(40,214,488,5,"m3",2)+G("rotate(-7 130 130)",R(70,56,112,148,"pp",5)+R(84,72,62,10,"a3",3)+many(5,function(i){ return R(84,96+i*19,[84,70,80,58,74][i],6,"a5",3,.75); }))+R(206,44,156,164,"a3",12)+R(216,54,136,124,"dk",7)+many(3,function(i){ return R(230,70+i*34,20,20,i===1?"m3":"a4",5)+R(260,76+i*34,[74,60,68][i],8,"a5",4); })+C(284,193,6,"m3")
+  +G("rotate(6 440 130)",R(388,64,112,136,"a2",8)+L("M444 92V126M444 126L414 158M444 126L474 158","sA",4)+C(444,90,15,"m3")+C(412,162,13,"a5")+C(476,162,13,"a5")+C(444,128,8,"lt"))+G("rotate(34 372 190)",R(366,112,15,92,"m3",3)+S("M366 204h15l-7.500 20Z","pp")+R(366,104,15,12,"lt",3)); },
+lernweg:function(){ return base(210,470)+S("M210 300C250 262 420 262 388 232S236 214 290 190S420 180 424 160L432 160C436 192 330 190 322 202S470 218 474 244S330 268 330 300Z","pp",null)+S("M258 300C286 268 444 264 424 238S262 214 304 194S424 182 428 160C430 190 312 190 308 202S440 216 440 244S290 268 276 300Z","m1",.5)
+  +[[96,300,"A1","a4"],[196,250,"A2","a4"],[300,196,"B1","m3"],[424,160,"B2","a5"]].map(function(q,i){ var x=q[0],y=Math.min(q[1],272),h=[92,80,70,62][i]; return R(x-3,y-h,6,h,"lt",3)+S("M"+(x+3)+" "+(y-h)+"h62l-12 17 12 17h-62Z",q[3])+T(x+28,y-h+25,q[2],20,q[3]==="a4"?"lt":"dk","middle","mo")+C(x,y,7,"m3"); }).join("")+R(40,34,128,62,"a1",9)+T(104,60,"DEIN ZIEL",14,"a5","middle","mo")+T(104,83,"\u2192 C1",19,"ml","middle","mo"); },
 chillzone:function(){ return base(214,0)+many(23,function(i){ var h=[30,58,88,46,110,72,134,96,60,120,150,104,140,82,116,64,128,90,52,100,70,40,24][i]; return R(8+i*24.4,212-h,16,h,i%3===1?"m1":"a2",2); })
   +R(120,78,328,190,"a3",16)+R(128,86,312,174,"a1",11)+R(150,100,268,34,"pp",4)+T(284,124,"MUSIKECKE",21,"dk","middle","mo")+R(178,148,212,72,"dk",36)+[222,346].map(function(x){ return C(x,184,27,"a2")+C(x,184,19,"dk")+many(6,function(k){ return G("rotate("+k*60+" "+x+" 184)",R(x-2.5,166,5,8,"lt")); }); }).join("")+R(262,164,44,40,"m1",3)+S("M184 260L200 228H368L384 260Z","a3")+C(230,246,5,"dk")+C(284,246,5,"dk")+C(338,246,5,"dk"); },
 edutainment:function(){ return R(0,0,568,300,"a0")+S("M196 118L568 6V262Z","m0")+S("M196 118L568 40V226Z","m1",.45)+R(356,56,186,142,"pp",3,.92)+L("M449 56V198M356 127H542","sX",2,.5)+'<circle cx="449" cy="127" r="54" class="ln sX" stroke-width="4"/>'+T(449,151,"3",68,"dk","middle","mo")
@@ -112,8 +127,8 @@ css+=".gwl-v .a0{fill:"+A(6)+"}.gwl-v .a1{fill:"+A(14)+"}.gwl-v .a2{fill:"+A(27)
 /* ---- parts of the Gateway that are not built like the main one ---- */
 var PC={
 /* Kurse: one menu is enough, heading and update label share the band with the monitor; while a course is open it stays small */
-kurse:"header.top .brand{display:none}.gwl-kh>.hero{max-width:1120px;padding:36px 24px 6px}.gwl-kh>.gw-updw{max-width:1120px;padding:2px 24px 24px}.gwl-kh .hero h1{color:var(--gwa);font-size:clamp(28px,5vw,44px)}@media(min-width:1001px){.gwl-kh{min-height:306px}.gwl-kh .gwl-tv{right:max(24px,calc((100% - 1072px)/2))}.gwl-kh>.hero>*{max-width:min(560px,calc(100% - 484px))}}"
- +"@media(max-width:720px){.gwl-kh>.hero,.gwl-kh>.gw-updw{padding-left:16px;padding-right:16px}}@media(min-width:1001px){html.gwlK0 :not(.gwl-kh)>#hero{margin-bottom:85px}html.gwlK0 .gwl-kh{min-height:306px!important}}@media(max-width:1000px){html.gwlK0 :not(.gwl-kh)>#hero{margin-top:calc(min(100vw - 32px,520px)*.57 + 30px)}}.gwl-kh.open{min-height:0}.gwl-kh.open .gwl-tv{display:none}.gwl-kh.open>.hero>*{max-width:none}",
+kurse:"header.top .brand{display:none}html:not(.gwlKo) header.top{display:none}.gwl-kh>.hero{max-width:1120px;padding:36px 24px 6px}.gwl-kh>.gw-updw{max-width:1120px;padding:2px 24px 24px}.gwl-kh .hero h1{color:var(--gwa);font-size:clamp(28px,5vw,44px);line-height:1.1}.gwl-kh .hero .sub{font-size:16px;line-height:1.55}@media(min-width:1001px){.gwl-kh:not(.open) .hero .kick{height:20px;line-height:20px;margin:-26px 0 6px}html:not(.gwlKo) .gwl-kh{min-height:306px;box-sizing:border-box}.gwl-kh .gwl-tv{right:max(24px,calc((100% - 1072px)/2))}html:not(.gwlKo) .gwl-kh>.hero>*{max-width:min(560px,calc(100% - 484px))}}"
+ +"@media(max-width:720px){.gwl-kh>.hero,.gwl-kh>.gw-updw{padding-left:16px;padding-right:16px}}@media(max-width:1000px){html:not(.gwlKo) .gwl-kh>.hero{padding-top:0}html:not(.gwlKo) .gwl-kh .kick{display:none}html:not(.gwlKo) .gwl-kh:not(:has(.gwl-tv)){padding-top:329px}}@media(max-width:720px){html:not(.gwlKo) .gwl-kh:not(:has(.gwl-tv)){padding-top:calc((min(64vw,250px) - 18px)*.528 + 51px)}}html.gwlKo .gwl-kh .gwl-tv{display:none}html.gwlKo .gwl-kh>.hero>*{max-width:none}",
 /* IT-Nachrichten: the paper lies in a microfilm reader */
 news:"@media(min-width:760px){.sheet{margin:40px auto 76px!important;border-radius:10px;border:0!important;box-shadow:0 0 0 2px #03070a,0 0 0 16px "+mix(12,"#0c1417")+",0 0 0 17px "+mix(46,"#26343a")+",0 26px 0 0 "+mix(12,"#0c1417")+",0 30px 60px rgba(0,0,0,.6),0 0 70px color-mix(in srgb,var(--gwa) 18%,transparent)!important}.sheet::after{content:'';position:absolute;right:26px;bottom:-15px;width:22px;height:8px;border-radius:2px;background:var(--gwm);box-shadow:0 0 10px var(--gwm)}}.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(180deg,rgba(70,50,10,.05) 0 1px,transparent 1px 3px)}.mast h1{text-shadow:none}",
 /* Spielhalle: neon sign in the two Gateway colours */
@@ -132,7 +147,7 @@ window.GWCQ=function(h){ h=String(h); var i=h.indexOf("\n"); return i<0||!/[(=:{
 var st=D.createElement("style"); st.id="gwlCss"; st.dataset.nt="1"; st.textContent=css; D.head.appendChild(st);
 
 /* ---- put pictures into the monitor ---- */
-var ORD="start pool course aufgaben selbstlernen willkommen notes zusammenfassungen praesentationen durchsagen lerntools lerntipps tests arbeitsblatt mindmap road spick prompt recherche praesentieren email pruefung kurse news prompts computergeschichte gaming tutorials sprache grammar fehler lexicon phrasal phrasen linking lernpfad techclouds tipptrainer tensetrainer satzbau vocabviz einstufung chillzone edutainment gamezone quizzone show jeopardy virtual-world arcade maze hoops penalty impressum datenschutz caption discord vorleser lesetrainer dialoge zeitentafel heute hoertrainer praxislabor prompt-generator schreibtrainer terminal unterhaltung".split(" ");
+var ORD="start pool course aufgaben selbstlernen willkommen notes zusammenfassungen praesentationen durchsagen lerntools lerntipps tests arbeitsblatt mindmap road spick prompt recherche praesentieren email pruefung kurse news prompts computergeschichte gaming tutorials sprache grammar fehler lexicon phrasal phrasen linking lernpfad techclouds tipptrainer tensetrainer satzbau vocabviz einstufung chillzone edutainment gamezone quizzone show jeopardy virtual-world arcade maze hoops penalty impressum datenschutz caption discord vorleser lesetrainer dialoge zeitentafel heute hoertrainer praxislabor prompt-generator schreibtrainer terminal unterhaltung erstellen lernweg".split(" ");
 function tv(svg,id){ if(!svg||svg.closest(".gwl-tv")) return; var b=D.createElement("div"),s=D.createElement("div"),i=ORD.indexOf(id)+1; b.className="gwl-tv"; s.className="gwl-s"; b.setAttribute("aria-hidden","true"); svg.parentNode.insertBefore(b,svg); s.appendChild(svg); b.appendChild(s); b.insertAdjacentHTML("beforeend",'<i class="gwl-ch">CH '+(i<10?"0":"")+(i||99)+'</i><i class="gwl-led"></i>'); var h=b.closest(".page>header,header.page"); if(h) head(h,true); return b; }
 function head(h,has){ if(!h) return; h.classList.add("gwl-hd"); if(has) h.classList.add("gwl-has"); if(!h.querySelector(".gwl-fl")) h.insertAdjacentHTML("beforeend",'<div class="gwl-fl" aria-hidden="true"></div>'); clamp(h); }
 /* 8a intro text: two lines, the rest behind "Mehr lesen". The button appears only while the text is really cut (checked whenever the text gets a new size: page shown, window resized). */
@@ -169,10 +184,10 @@ function start(){
   D.head.appendChild(st); /* after the page's own styles */
   if(D.body&&!D.querySelector(".gwl-wp")) D.body.insertAdjacentHTML("afterbegin",'<i class="gwl-wp" aria-hidden="true"></i>');
   if(part==="main"){ look(); var mo=new MutationObserver(look); [].forEach.call(D.querySelectorAll(".page"),function(p){ mo.observe(p,{attributes:true,attributeFilter:["hidden"]}); }); }
-  else if(part==="kurse"){ var q=D.getElementById("hero"); if(q){ var a=D.createElement("div"); a.className="gwl-kh"; q.parentNode.insertBefore(a,q); var u=a.nextElementSibling&&D.querySelector(".gw-updw"); a.appendChild(q); if(u) a.appendChild(u); scene(a,"kurse"); head(a); var kk=function(){ var t=q.querySelector(".kick"); a.classList.toggle("open",!!t&&t.textContent!=="Kurse"); }; kk(); new MutationObserver(kk).observe(q,{childList:true}); } }
+  else if(part==="kurse"){ var q=D.getElementById("hero"); if(q){ var a=q.closest(".gwl-kh"); scene(a,"kurse"); head(a); var kk=function(){ var t=q.querySelector(".kick"); var o=!!t&&t.textContent!=="Kurse"; a.classList.toggle("open",o); D.documentElement.classList.toggle("gwlKo",o); }; new MutationObserver(kk).observe(q,{childList:true}); } }
   else if(part==="start"){ var z=D.querySelector(".hero"); if(z) z.insertAdjacentHTML("afterend",'<div class="gwl-band" aria-hidden="true"><div class="gwl-fl"></div></div>'); }
   else if(part==="gen"){ head(D.querySelector("header.page"),true); }
 }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start); else start();
-window.GWLook={tv:tv,head:head,pages:V};
+window.GWLook={tv:tv,head:head,pages:V,look:look};
 })();

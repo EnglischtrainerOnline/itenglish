@@ -14,6 +14,8 @@ var D=document, BASE=D.currentScript.src.replace(/suche\.js.*$/,""), KEY="gwSuch
      Höhen je Fensterbreite stehen in localStorage gwRahmen1 (nach dem ersten Besuch genau, davor Richtwerte in RD). seitenpunkte.js meldet mit dem Ereignis "gwseite", dass die Punktezeile entschieden ist.
    2 Übergänge: Wechsel zwischen Seiten blendet weich über (View Transitions, wo der Browser sie kann); im Haupt-Gateway blendet die neue Seite ein. Aus bei "weniger Bewegung".
    3 Eine Spalte, ein Menü: gleiche Ränder (24 px, am Handy 16 px), gleiche Schriftgrößen und -stärken im Menü aller Teile; kein Verrutschen des Menüs durch fette aktive Einträge.
+   4 Ruhiger Seitenkopf (2.1.2027, Kips Wunsch: kein Springen am oberen Rand): Lupe, „Gateways“ und Misch-Reiter stehen schon im ersten Bild (GWNav: kopfzeile.js und zufall.js werden sofort geladen und bauen, sobald das Menü gelesen ist);
+     der Platz der Bildlaufleiste ist immer frei (scrollbar-gutter), die Schriften werden vorab geladen, und der Fuß der Seite beginnt erst unter dem ersten Bildschirm, damit nachgeladene Inhalte nichts Sichtbares verschieben.
    Alle Regeln beginnen mit html.gwR, damit sie die Regeln der einzelnen Teile sicher überstimmen. Abschalten: RAHMEN=false. */
 var RAHMEN=true;
 (function(){
@@ -21,7 +23,8 @@ var RAHMEN=true;
   var H=D.documentElement, top=true; try{ top=window.top===window.self; }catch(e){ top=false; }
   var bars=top&&!/[?&]embed=/.test(location.search), start=false; try{ start=location.pathname.replace(/index\.html$/,"")===new URL(BASE).pathname; }catch(e){}
   H.classList.add("gwR"); if(start) H.classList.add("gwSt");
-  var css="@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}"+
+  try{ ["500","600","700"].forEach(function(w){ var l=D.createElement("link"); l.rel="preload"; l.as="font"; l.type="font/woff2"; l.crossOrigin="anonymous"; l.href=BASE+"fonts/outfit-latin-"+w+"-normal.woff2"; D.head.appendChild(l); }); }catch(e){}
+  var css="html.gwR{scrollbar-gutter:stable}@media screen{html.gwR .page[id^=page-]:not([hidden]){min-height:calc(100vh - 144px)}html.gwR main#inhalt{min-height:calc(100vh - 450px)}}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.2s;animation-timing-function:ease}"+
   "@keyframes gwRin{from{opacity:0}}html.gwR section.page[id^=page-]:not([hidden]){animation:gwRin .22s ease-out}"+
   "@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}html.gwR section.page[id^=page-]:not([hidden]){animation:none}}"+
   /* Menü: überall gleiche Maße */
@@ -30,6 +33,7 @@ var RAHMEN=true;
   "html.gwR :is(nav.site,nav.gnav) .brand{line-height:1.4!important}html.gwR nav.site .wrap{gap:4px 18px}@media(min-width:1191px){html.gwR nav.site .nl-caret{width:32px;padding:0 8px 0 0}}"+
   "@media(min-width:721px){html.gwR nav.site .wrap{padding-left:24px;padding-right:24px}}"+
   "@media(max-width:720px){html.gwR nav.site ul>li>a.nl{padding:0 9px!important}html.gwR nav.site .nlwrap a.nl{padding:0 0 0 9px!important}html.gwR nav.site .nl-caret{width:24px!important;padding:0 6px 0 0!important}}"+
+  "@media(min-width:721px) and (max-width:1040px){html.gwR :is(nav.site .wrap,nav.gnav .in){padding-top:4px!important;padding-bottom:4px!important}}"+
   "@media(max-width:720px){html.gwR nav.site .wrap{padding-left:16px;padding-right:16px}html.gwR nav.site a.nl{font-size:13.12px}html.gwR :is(.gwaI,.gwkI,.gspI){padding-left:16px!important;padding-right:16px!important}html.gwR .gwaS{left:16px;right:16px}}"+
   /* Startseite: Punktezeile so breit wie die Zeilen darüber */
   "html.gwSt .gsp .gspI{max-width:none!important;padding-left:0!important;padding-right:0!important}";
@@ -56,6 +60,15 @@ var RAHMEN=true;
   }
   var st=D.createElement("style"); st.dataset.nt="1"; st.id="gwRahmen"; st.textContent=css; D.head.appendChild(st);
 })();
+/* GWNav(f): ruft f(nav) auf, sobald das Menü vollständig in der Seite steht (mit Popcorn-Reiter; auf Themenseiten und im Blog baut es thema/menu.js). Das ist vor dem ersten Bild, deshalb verschiebt ein hier eingesetzter Knopf nichts mehr. */
+window.GWNav=function(f){
+  var ok=false, mo=null, go=function(end){ if(ok) return; var n=D.querySelector("nav.site,nav.gnav"); if(!n||!end&&!(n.querySelector(".gameTab")&&n.nextElementSibling)) return; ok=true; if(mo) mo.disconnect(); f(n); };
+  go(D.readyState!=="loading"); if(ok) return;
+  try{ mo=new MutationObserver(function(){ go(false); }); mo.observe(D.documentElement,{childList:true,subtree:true}); }catch(e){}
+  D.addEventListener("DOMContentLoaded",function(){ go(true); });
+};
+function soon(f){ try{ if(D.readyState==="loading") D.write('<script src="'+BASE+f+'"><\/script>'); else { var s=D.createElement("script"); s.src=BASE+f; s.async=false; D.head.appendChild(s); } }catch(e){} }
+soon("kopfzeile.js"); soon("zufall.js");
 /* Gelöste Fragen (geloest.js): jede Frage gibt nur einmal Punkte. Muss fertig geladen sein, bevor die Quiz-Dateien der Seite starten, deshalb hier direkt in die Seite geschrieben
    (suche.js steht auf jeder Seite ohne defer im Kopf). Nur wenn die Seite schon fertig ist, wird die Datei nachgeladen. */
 try{ if(!window.GWDone){ if(D.readyState==="loading") D.write('<script src="'+BASE+'geloest.js"><\/script>'); else { var gd=D.createElement("script"); gd.src=BASE+"geloest.js"; gd.async=false; D.head.appendChild(gd); } } }catch(e){}
@@ -228,13 +241,13 @@ window.addEventListener("click",function(e){
 /* Adress- und Suchleiste unter dem Menü jeder Seite (adressleiste.js) */
 try{ var al=D.createElement("script"); al.src=BASE+"adressleiste.js"; al.async=false; D.head.appendChild(al); }catch(e){}
 /* Kompakter Kopf: Lupe und „Gateways“ neben dem Namen im Menü, auf jeder Seite außer der Startseite (dort fest im Text). Website, Lebenslauf, LinkedIn nur auf der Startseite; „Farben“ am Reiter unten. kopfzeile.js entsteht mit tools/build_kopfzeile.py */
-try{ var kz=D.createElement("script"); kz.src=BASE+"kopfzeile.js"; kz.async=false; D.head.appendChild(kz); }catch(e){}
+/* (geladen weiter oben mit soon(), damit die Knöpfe im ersten Bild stehen) */
 /* Mini-Player entfernt (Wunsch von Kip, 1.1.2027): miniplayer.js gibt es nicht mehr. Was er im Browser gemerkt hatte, wird gelöscht. */
 try{ localStorage.removeItem("gwMini1"); sessionStorage.removeItem("gwMiniNow"); sessionStorage.removeItem("gwMiniBack"); }catch(e){}
 /* Punkte auf jeder Seite: Zeile „Fragen zu dieser Seite: x gelöst, y offen“ mit Knopf zum Punktesammeln unter der Kopfzeile (seitenpunkte.js, Daten in punkte/) */
 try{ var sp=D.createElement("script"); sp.src=BASE+"seitenpunkte.js"; sp.async=false; D.head.appendChild(sp); }catch(e){}
 /* Zufallsseite: Reiter mit Misch-Symbol neben dem Popcorn-Reiter im Menü jeder Seite (zufall.js) */
-try{ var zf=D.createElement("script"); zf.src=BASE+"zufall.js"; zf.async=false; D.head.appendChild(zf); }catch(e){}
+/* (geladen weiter oben mit soon()) */
 /* „Fehler melden“ im Fuß jeder Seite */
 try{ var ml=D.createElement("script"); ml.src=BASE+"melden.js"; ml.defer=true; D.head.appendChild(ml); }catch(e){}
 /* Weiter-Buzzer für die nächste Frage in allen Spielen und Quizzen (weiter.js) */

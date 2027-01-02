@@ -109,14 +109,16 @@ function menu(){
   x.parentNode.insertBefore(a,x); /* alphabetisch: vor Kino */
   [].forEach.call(D.querySelectorAll(".gameTab"),function(g){ ["aria-label","title"].forEach(function(n){ var v=g.getAttribute(n); if(v&&v.indexOf("Discord")<0) g.setAttribute(n,v.replace("Kino,","Discord, Kino,")); }); });
 }
-function start(){
-  if(!on) return; menu();
-  if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord)$/.test(id)) u.insertAdjacentElement("afterend",chip()); });
-  else if(!/^(start|hoops|maze)$/.test(part)){ var u=D.querySelector(".gw-upd,.upd"); if(u) { var k=chip(); if(part==="arcade") k.style.margin="0"; u.insertAdjacentElement("afterend",k); } }
+/* Knopf „Auf Discord besprechen“ hinter dem Datum; so früh wie möglich (Haupt-Gateway: Aufruf in index.html, sonst sobald das Datum in der Seite steht), damit der Seitenkopf nicht nachträglich wächst */
+function chips(){
+  if(!on) return;
+  if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord)$/.test(id)&&!u.parentNode.querySelector(".dc-chip")) u.insertAdjacentElement("afterend",chip()); });
+  else if(!/^(start|hoops|maze)$/.test(part)){ var u=D.querySelector(".gw-upd,.upd"); if(u&&!D.querySelector(".dc-chip")) { var k=chip(); if(part==="arcade") k.style.margin="0"; u.insertAdjacentElement("afterend",k); } }
 }
-window.GWDiscord={on:on,name:sn,chans:chans,widget:wid,preview:prev,invite:inv,guild:gid,daily:!!C.daily,CH:CH,ICON:ICON,MIC:MIC,open:open,copy:copy,link:link,join:join,meet:meet,homeName:home&&C.homeName||"",label:label,esc:esc,end:function(){ try{ sessionStorage.removeItem("dcPrev"); }catch(e){} location.hash="discord"; location.reload(); }};
+function start(){ if(!on) return; menu(); chips(); }
+window.GWDiscord={chips:chips,on:on,name:sn,chans:chans,widget:wid,preview:prev,invite:inv,guild:gid,daily:!!C.daily,CH:CH,ICON:ICON,MIC:MIC,open:open,copy:copy,link:link,join:join,meet:meet,homeName:home&&C.homeName||"",label:label,esc:esc,end:function(){ try{ sessionStorage.removeItem("dcPrev"); }catch(e){} location.hash="discord"; location.reload(); }};
 /* das Menü muss vor den Menü-Skripten am Seitenende stehen, daher so früh wie möglich */
-if(D.readyState==="loading"){ if(on){ var mo=new MutationObserver(function(){ if(D.querySelector(".gameTab")||D.getElementById("subTools")&&D.querySelector("main")){ menu(); } }); mo.observe(R,{childList:true,subtree:true}); D.addEventListener("DOMContentLoaded",function(){ mo.disconnect(); start(); }); } }
+if(D.readyState==="loading"){ if(on){ var mo=new MutationObserver(function(){ if(D.querySelector(".gameTab")||D.getElementById("subTools")&&D.querySelector("main")){ menu(); } if(part!=="main"&&D.querySelector("h1")&&D.querySelector(".gw-upd,.upd")) chips(); }); mo.observe(R,{childList:true,subtree:true}); D.addEventListener("DOMContentLoaded",function(){ mo.disconnect(); start(); }); } }
 else start();
 /* Vorschau-Adresse aufgerufen, während das Gateway schon offen ist */
 window.addEventListener("hashchange",function(){ if(!on&&/^#discord\?vorschau/.test(location.hash)){ try{ sessionStorage.setItem("dcPrev","1"); }catch(e){} location.reload(); } });

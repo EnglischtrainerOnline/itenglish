@@ -141,7 +141,7 @@ var CSS=
 +".gspM{flex-basis:100%;margin:0;font-size:14px;color:#FFB59E}"
 +"body.playing .gsp,:fullscreen .gsp,html:has(.an-full) .gsp{display:none}"
 /* Handy (Wunsch von Kip, 1.1.2027, kompakter Kopf): eine Zeile statt drei. Der Text „Fragen zu dieser Seite“ (.gspT) ist bis 520 px nur noch für Vorleseprogramme da, der Stern bleibt; passt der Knopf nicht mehr daneben, rutscht er rechts in eine zweite Zeile. */
-+"@media(max-width:720px){.gsp{padding-top:10px;font-size:14px}.gspI{padding:0 12px!important}.gspR{gap:6px 8px;padding:7px 8px 7px 12px}.gspN{margin-right:0;gap:6px}.gspB{flex:0 0 auto;margin-left:auto;min-height:36px;padding:6px 13px;font-size:14px}}@media(max-width:520px){.gspT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.gspN span{padding:3px 8px;gap:5px;font-size:13px}.gspN b{font-size:14px}}@media print{.gsp{display:none!important}}";
++"@media(max-width:720px){.gsp{padding-top:10px;font-size:14px}.gspI{padding:0 12px!important}.gspR{gap:6px 8px;padding:7px 8px 7px 12px}.gspN{margin-right:0;gap:6px}.gspB{flex:0 0 auto;margin-left:auto;min-height:36px;padding:6px 13px;font-size:14px}}@media(max-width:520px){.gspT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.gspN span{padding:3px 8px;gap:5px;font-size:13px}.gspN b{font-size:14px}.gspX{display:none}}@media(min-width:371px) and (max-width:520px){.gspR,.gspN{flex-wrap:nowrap}.gspR{gap:6px;padding-left:10px}.gspL svg{width:16px;height:16px}.gspN span{padding:3px 7px;gap:4px}}@media print{.gsp{display:none!important}}";
 var STAR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.6l6.1-.8z"/></svg>';
 function place(){
   if(!D.body) return false;
@@ -157,7 +157,7 @@ function note(t){ var R=row&&row.querySelector(".gspR"); if(!R) return; var p=R.
 function paint(P,c){
   var R=row.querySelector(".gspR"), all=P.sl&&P.sl.indexOf("*")>-1, left=Math.max(0,c.n-c.done), w=P.blog?"Aufgaben":"Fragen";
   var label=P.blog?"Aufgaben in diesem Beitrag":all?"Fragen im ganzen Gateway":"Fragen zu dieser Seite";
-  var btn=P.blog?(left?"Zu den Übungen":"Übungen ansehen"):all?"Zufallsquiz starten":left?"Punkte sammeln":"Ohne Punkte wiederholen";
+  var btn=P.blog?(left?"Zu den Übungen":"Übungen ansehen"):all?'Zufallsquiz<span class="gspX">&nbsp;starten</span>':left?"Punkte sammeln":"Ohne Punkte wiederholen";
   R.innerHTML='<p class="gspL">'+STAR+'<span class="gspT">'+esc(label)+'</span></p><p class="gspN" aria-live="polite"><span class="gspOk"><b>'+nf(c.done)+'</b> gelöst</span><span class="gspTo"><b>'+nf(left)+'</b> offen</span></p>'
     +(all?'<a class="gspB" href="'+esc(BASE)+'quiz/#zufall">'+btn+'</a>':'<button type="button" class="gspB'+(left||P.blog?"":" gspFree")+'">'+btn+'</button>');
   R.title=left?"10 Punkte je richtiger Antwort. Jede "+(P.blog?"Aufgabe":"Frage")+" gibt nur einmal Punkte.":"Alle "+w+" dieser Seite sind gelöst.";

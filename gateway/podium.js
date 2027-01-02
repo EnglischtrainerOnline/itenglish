@@ -47,7 +47,7 @@ var CSS=P+"{--pdi:color-mix(in srgb,var(--accent) 45%,#0B1217);--hand:var(--disp
   +"--h0:#070B0F;--h1:color-mix(in srgb,var(--accent) 5%,#0A0E12);--h2:color-mix(in srgb,var(--accent) 13%,#10171D);--h3:color-mix(in srgb,var(--accent) 24%,#16212A);"
   +"background:linear-gradient(180deg,#070B0F 0,#0A0E12 900px)}"
 /* Saal */
-+P+">header{position:relative;overflow:hidden;padding:34px 0 214px;border:0;background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 72%),linear-gradient(180deg,#070B0F,#0C141B)}"
++P+">header{position:relative;overflow:hidden;padding:36px 0 214px;border:0;background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 72%),linear-gradient(180deg,#070B0F,#0C141B)}"
 +P+">header>.wrap{position:relative;z-index:1}"
 +P+">header .sub{color:#C3D2DC;max-width:64ch}"
 +".pd-scene{position:absolute;inset:0;pointer-events:none}"

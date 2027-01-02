@@ -58,8 +58,8 @@ const css=document.createElement('style');css.textContent=`
 /* arcade hall */
 #lobby{padding-top:0;max-width:1120px}
 body:not(.playing){background:radial-gradient(1200px 520px at 50% 60px,#2a1450,#0000 70%),linear-gradient(#0b0a1c,#07131c 900px)}
-#lobby .top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;padding:22px 0 18px;margin:0}#lobby .top>div:first-child{flex:1 1 560px}.topR{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}.topR p.gw-upd{margin:0!important}
-.top h1{font-size:clamp(40px,5.4vw,76px)!important;line-height:1;color:#ff7fb4;text-shadow:0 0 6px #ff4f97,0 0 34px #ff2f86aa}.top h1 span{color:#6ff0ff;text-shadow:0 0 6px #00c8e6,0 0 34px #00b2caaa}
+#lobby .top{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;padding:36px 0 18px;margin:0}@media(max-width:720px){#lobby .top{padding-top:22px}}#lobby .top>div:first-child{flex:1 1 560px}.topR{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}.topR p.gw-upd{margin:0!important}
+.top h1{font-size:clamp(28px,5vw,44px)!important;line-height:1.1;color:#ff7fb4;text-shadow:0 0 6px #ff4f97,0 0 34px #ff2f86aa}.top h1 span{color:#6ff0ff;text-shadow:0 0 6px #00c8e6,0 0 34px #00b2caaa}
 .top>div:first-child>p{font-size:18px;color:#c9d6ea;margin:10px 0 0!important;max-width:none}
 #bRnd{font-size:18px;padding:10px 26px;border-radius:16px;background:#ffd65c!important;border-color:#ffd65c!important;box-shadow:0 6px 0 #9a6f10}#bRnd:active{transform:translateY(5px);box-shadow:0 1px 0 #9a6f10}
 #show{position:relative;display:block;border-radius:22px;overflow:hidden;text-decoration:none;color:#fff!important;box-shadow:0 0 0 8px #15102c,0 0 0 11px var(--k),0 0 70px -4px color-mix(in srgb,var(--k) 70%,transparent);margin:11px}
@@ -134,9 +134,8 @@ const re0=results;results=function(g,won,text){re0(g,won,text);const all=g.right
   $('oA').onclick=start;$('over').firstElementChild.insertAdjacentHTML('afterbegin',`<div class="st3" role="img" aria-label="${n} von 3 Sternen">${[0,1,2].map(i=>STAR.replace('@',i<n?'y':'').replace('#',i)).join('')}</div>`);$('play').classList.remove('hot');if(n)party(n*40,true)};
 
 /* ---------- arcade hall ---------- */
-$('lobby').querySelector('h1').innerHTML='Spiel<span>halle</span>';
-const top=$('lobby').querySelector('.top');tr=top.appendChild(Object.assign(document.createElement('div'),{className:'topR'}));tr.append(top.querySelector('.gw-upd'),...[$('bMs')].filter(Boolean),$('bRnd'));
-top.insertAdjacentHTML('afterend',`<section id="hl" aria-labelledby="hlK"><a id="show" href="#" tabindex="-1" aria-hidden="true"><canvas width="960" height="540"></canvas></a>
+const top=$('lobby').querySelector('.top');/* .topR (Datum, Meilensteine, Überrasch mich) und die Auswahl #pick stehen seit 2.1.2027 fest in index.html, damit beim Laden nichts springt */
+($('pick').parentNode===$('lobby')?$('pick'):top).insertAdjacentHTML('afterend',`<section id="hl" aria-labelledby="hlK"><a id="show" href="#" tabindex="-1" aria-hidden="true"><canvas width="960" height="540"></canvas></a>
  <div><div class="hlh"><p class="hk" id="hlK">Spiel-Highlight</p><button type="button" class="dice" title="Würfeln: zufällig das nächste Spiel zeigen" aria-label="Würfeln: zufällig das nächste Spiel zeigen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span>Würfeln</span></button></div>
  <div class="tx"><div class="in"><p class="cat"></p><h2></h2><p class="ds"></p><p class="hw"></p></div></div><div class="ac"><a class="play" href="#">Jetzt spielen</a><span class="rec"></span></div></div></section>`);
 const hl=$('hl'),show=$('show'),hq=s=>hl.querySelector(s);let scv=show.querySelector('canvas');

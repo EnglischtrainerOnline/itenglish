@@ -231,15 +231,6 @@ footer a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; bo
 }
 @media (prefers-reduced-motion: reduce) { .gnav .nl, .gnav summary, .gnav summary svg { transition: none; } }
 
-/* entrance */
-@media (prefers-reduced-motion: no-preference) {
-  .eyebrow, h1, .lede, .enter, .pic, footer {
-    animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards;
-  }
-  h1 { animation-delay: .08s; } .lede { animation-delay: .18s; } .enter { animation-delay: .28s; }
-  .pic { animation-delay: .2s; } footer { animation-delay: .45s; }
-}
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .enter, .enter svg, .cloud-wrap { transition: none; } }
 
 /* tablet and phone */
@@ -408,7 +399,9 @@ html.gwK footer{margin-top:44px}
 .k-eto svg{width:18px;height:18px;flex:none}
 html.gwK footer p.gw-upd{margin:14px auto 0}
 html.gwK footer p.gw-upd + p{margin-top:14px}
-@media (prefers-reduced-motion:no-preference){.k-cta,.k-b,.k-n,.kt,html.gwK .clouds{animation:rise .7s cubic-bezier(.2,.7,.2,1) .28s backwards}}
+/* no entrance movement on this page (2 Jan 2027, Kip: the Startseite must not jump); lines filled by a script keep their space from the start (.k-w) */
+.k-w{visibility:hidden}
+.gnav .kU{min-width:82px}@media (max-width:720px){.gnav .kU{min-width:72px}}
 @media (max-width:860px){html.gwK .hero{grid-template-columns:minmax(0,1fr) clamp(170px,27vw,240px);gap:24px;margin-top:18px}html.gwK .pic{max-width:none;width:100%}html.gwK footer{margin-top:36px}}
 @media (max-width:620px){html.gwK .hero{grid-template-columns:1fr;gap:28px}}
 @media (max-width:560px){html.gwK .pic{max-width:220px}html.gwK .kt,html.gwK .clouds{margin-top:36px}}
@@ -697,11 +690,11 @@ l[(i+(down?1:l.length-1))%l.length].focus();
         <a class="enter alt" href="quiz/#zufall" target="_top">Zufallsquiz starten</a>
       </div>
       <!-- Speicherleiste: the learner's Stufe as eight lights, filled by the script SPEICHERLEISTE -->
-      <a class="k-b" id="kB" href="meilensteine/" target="_top" lang="de" hidden><span class="k-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="k-bt" id="kBt"></span></a>
+      <a class="k-b k-w" id="kB" href="meilensteine/" target="_top" lang="de"><span class="k-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="k-bt" id="kBt">Stufe <b>Bit</b> · Deine ersten Punkte bringen Licht in die Leiste</span></a>
       <!-- numbers of the points row (seitenpunkte.js), filled by the KOMPAKT script -->
-      <p class="k-n" id="kN" lang="de" hidden>Fragen im ganzen Gateway: <span class="ok"><b id="kNd">0</b> gelöst</span> · <span><b id="kNo">0</b> offen</span></p>
+      <p class="k-n k-w" id="kN" lang="de">Fragen im ganzen Gateway: <span class="ok"><b id="kNd">0</b> gelöst</span> · <span><b id="kNo">0</b> offen</span></p>
       <!-- number of quizzes with points and how many are new (punkte/neu.json), filled by the script QUIZZAHL -->
-      <p class="k-n k-q" id="kQ" lang="de" hidden>Quizze mit Punkten: <b id="kQn">0</b><span id="kQw" hidden> · <span class="ok"><b id="kQp"></b> neu</span> <span id="kQs"></span></span></p>
+      <p class="k-n k-q k-w" id="kQ" lang="de">Quizze mit Punkten: <b id="kQn">0</b><span id="kQw"> · <span class="ok"><b id="kQp">+00</b> neu</span> <span id="kQs">seit 1. Januar</span></span></p>
     </div>
 
     <figure class="pic">
@@ -777,7 +770,6 @@ l[(i+(down?1:l.length-1))%l.length].focus();
     .bz .sp path{fill:var(--text);transform-box:fill-box;transform-origin:center;opacity:0}
     .bz .sp .c path{fill:currentColor}
     @media (prefers-reduced-motion:no-preference){
-    .bz{animation:rise .7s cubic-bezier(.2,.7,.2,1) .14s backwards}
     .bz .r1{animation:bzTurn 26s linear infinite}
     .bz .r2{animation:bzTurn 38s linear infinite reverse}
     .bz .bk{animation:bzBob 4.2s ease-in-out infinite}
@@ -1008,7 +1000,7 @@ function quizze(){
   D.getElementById("kQn").textContent=f(NEU.n+own.length);
   D.getElementById("kQp").textContent="+"+f(plus);
   D.getElementById("kQs").textContent="seit "+t.toLocaleDateString("de-DE",{day:"numeric",month:"long"});
-  D.getElementById("kQw").hidden=!(plus>0); D.getElementById("kQ").hidden=false;
+  D.getElementById("kQw").hidden=!(plus>0); D.getElementById("kQ").classList.remove("k-w");
 }
 function holen(){
   if(D.hidden||Date.now()-qAt<3000) return; qAt=Date.now();
@@ -1021,7 +1013,7 @@ window.addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===
 function nums(){
   var g=window.GWSeite; if(!g||!g.count) return;
   try{ g.count().then(function(r){ if(!r||!r.n) return; var f=function(n){ return Number(n).toLocaleString("de-DE"); };
-    D.getElementById("kNd").textContent=f(r.done); D.getElementById("kNo").textContent=f(Math.max(0,(NEU?NEU.f:r.n)-r.done)); D.getElementById("kN").hidden=false; },function(){}); }catch(e){}
+    D.getElementById("kNd").textContent=f(r.done); D.getElementById("kNo").textContent=f(Math.max(0,(NEU?NEU.f:r.n)-r.done)); D.getElementById("kN").classList.remove("k-w"); },function(){}); }catch(e){}
 }
 window.addEventListener("gwseite",nums); window.addEventListener("gwdone",nums); window.addEventListener("load",function(){ setTimeout(nums,300); });
 /* Lernfelder */
@@ -1063,7 +1055,7 @@ function paint(){
   var i=lev(p), n=LV[i+1];
   T.innerHTML=(me?esc(me.n)+" · ":"")+"Stufe <b>"+LV[i][1]+"</b> · "+(!p?"Deine ersten Punkte bringen Licht in die Leiste":n?"noch "+nf(n[0]-p)+" Punkte bis "+n[1]:"höchste Stufe erreicht")+
     (up?' · <span class="k-bd">Neue Stufe!</span>':plus?' · <span class="k-bd">+'+nf(plus)+" seit deinem letzten Besuch</span>":"");
-  A.title="Deine Meilensteine ansehen"; A.classList.toggle("neu",!p); A.hidden=false;
+  A.title="Deine Meilensteine ansehen"; A.classList.toggle("neu",!p); A.classList.remove("k-w");
   /* the lights run from the old state to the new one; after a new Stufe they fill up once, then start again */
   tm.forEach(clearTimeout); tm=[]; var a=lev(from);
   if(p<=from||matchMedia("(prefers-reduced-motion:reduce)").matches){ fill(p); return; }

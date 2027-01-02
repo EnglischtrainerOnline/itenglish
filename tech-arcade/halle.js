@@ -37,7 +37,7 @@ const left=()=>{const d=(8-(new Date().getDay()||7))%7||7;return d===1?'Endet he
 function machine(p,i,may){const G=RL();return`<li class="eh-a p${i+1}">${i?'':crown}<div class="eh-m">${p?G.esc(p[0]).replace(/([a-zö])([A-Z])/,"$1<wbr>$2"):may?'Noch frei':'Wer führt?'}</div><div class="eh-sc"><div>${p?G.robot(p[0]):`<span class="eh-free">${may?'Dein<br>Platz?':'???'}</span>`}</div></div><div class="eh-cp" aria-hidden="true"><i></i><i></i><i></i></div><div class="eh-bo"><b>${p?G.nf(p[1]):'· · ·'}</b><span>Platz ${i+1}</span></div></li>`}
 function draw(){
   const G=RL();if(!G||!G.robot)return;
-  if(!box){document.head.append(css);box=document.createElement('section');box.id='halle';box.setAttribute('aria-labelledby','ehH');$('lobby').querySelector('.top').after(box);
+  if(!box){document.head.append(css);box=document.createElement('section');box.id='halle';box.setAttribute('aria-labelledby','ehH');($('pick').parentNode===$('lobby')?$('pick'):$('lobby').querySelector('.top')).after(box);
     box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k){kind=b.dataset.k;draw();box.querySelector(`[data-k=${kind}]`).focus()}else if(b.dataset.a==='see'){b.disabled=true;G.see()}else G.open()};
     if(G.may())G.load();clearInterval(tm);tm=setInterval(()=>{if(!document.hidden&&!$('lobby').hidden&&RL().may())RL().load()},60000);jump();greet()}
   const may=G.may(),l=may?G.list(kind):[],T=G.top(),r=G.rank(l),me=G.me(),w=may&&T.last&&T.last.l||[],a=document.activeElement,fk=box.contains(a)&&a.dataset?Object.entries(a.dataset)[0]:null;
