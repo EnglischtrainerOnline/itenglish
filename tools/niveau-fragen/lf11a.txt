@@ -1,0 +1,771 @@
+# Fragen auf A1 und C1–C2 zu LF11a. Format und Regeln: siehe Kopf von lf1.txt. Falsche Antworten kommen aus dem Fachgebiet und sind nie albern.
+@c1
+A "The user can print an invoice." This tells us what the system ___. | does | costs | weighs | looks like | Eine funktionale Anforderung sagt, was das System tut.
+A "The page must load in two seconds." What is this about? | speed | color | price | language | speed = Geschwindigkeit.
+A The customer says, "We need a search function." What does the customer want? | to find data | to delete data | to print data | to copy data | search = suchen.
+A "The app ___ work on a phone." It is a requirement. Which word is correct? | must | musts | to must | musting | must bleibt immer gleich.
+A We talk to the customer and write down the ___. | requirements | passwords | keyboards | cables | requirement = Anforderung.
+C "The system should be user-friendly." Why would a tester reject this requirement? | It names no measurable criterion. | It describes a function instead of a quality. | It was written by the customer, not the developer. | It belongs in the source code, not in a document. | "New users complete an order in under three minutes" could be tested.
+C Two stakeholders want opposite behavior for the same function. What should the analyst do first? | bring both together and clarify the goals behind the wishes | implement the wish that was submitted first | build both versions and let the users switch | choose the version that the larger of the two departments prefers | Conflicts are usually resolved at the level of goals, not of solutions.
+C Which statement about non-functional requirements is most accurate? | They often shape the architecture more than single functions do. | They can normally be added at the end without extra cost. | They apply to hardware and not to application software. | They are optional because users never notice them directly. | Availability or response time can rule out whole designs.
+C "99.9 percent availability" is required. Roughly how much downtime per year does that allow? | just under nine hours | just under one hour | about three and a half days | about five minutes | 0.1 percent of 8,760 hours is about 8.8 hours.
+C A requirement reads, "Data is stored in a PostgreSQL table with an index." What is the criticism? | It dictates a solution instead of stating a need. | It leaves the choice of technology completely open. | It is written from the point of view of the end user. | It contains a quality target that can't be measured. | A requirement should say what is needed; the design says how.
+@c2
+A "Orders over 50 euros ship free." An order costs 60 euros. What does the customer pay for shipping? | 0 euros | 5 euros | 10 euros | 50 euros | 60 ist mehr als 50, also kostenlos.
+A "You must be 18 to buy this." Anna is 16. Can she buy it? | No, she can't. | Yes, she can. | Yes, she must. | No, she isn't 16. | 16 ist jünger als 18.
+A A rule of the company is a business ___. | rule | plan | trip | card | business rule = Geschäftsregel.
+A "If the stock is zero, the customer ___ order." Which word is correct? | can't | isn't | hasn't | aren't | can't = kann nicht.
+A Every customer gets a 10 percent discount. The price is 100 euros. What is the new price? | 90 euros | 110 euros | 10 euros | 100 euros | 10 Prozent von 100 sind 10; 100 − 10 = 90.
+C The discount rule exists in the web app, the mobile app, and a report. What is the main danger? | The three versions drift apart when the rule changes. | The three versions have to be stored in the same database table. | The rule can no longer be tested in any of them. | The rule is visible to customers in the report. | One central place for a rule avoids contradictory results.
+C Why shouldn't a business rule be enforced only in the browser? | Anyone can bypass the client and call the server directly. | Browsers can't evaluate conditions with numbers. | JavaScript may not be used for commercial rules. | The server would otherwise have to send the rule to every single client. | Client-side checks are for comfort; the server decides.
+C "Gold customers get 10 percent, orders over 500 euros get 5 percent." What question does a careful developer ask? | What applies when both conditions are true? | Which currency symbol should be displayed? | How many gold customers are registered today? | Who designed the color of the gold badge? | Combinations of rules are a classic gap in specifications.
+C When does a decision table help more than running text? | when several conditions combine into many cases | when one single rule applies to all customers | when the rule is changed by only one person | when the text has already been translated | It shows missing and contradictory combinations at a glance.
+C VAT rates are written as numbers in forty methods. What is the best improvement? | keep the rates in one configurable place with a valid-from date | replace the numbers with comments that explain where each rate comes from | copy the rates into every form so they're easy to find | round the rates so that they change less often | Old invoices still need the rate that was valid at the time.
+@c3
+A First we read the number. ___ we print it. | Then | Than | There | They | then = dann.
+A An algorithm has many small ___. | steps | screens | files | users | step = Schritt.
+A Sort these numbers from small to big: 7, 2, 5. | 2, 5, 7 | 7, 5, 2 | 5, 2, 7 | 2, 7, 5 | klein nach groß: 2, 5, 7.
+A x is 4. The program adds 3. What is x now? | 7 | 1 | 12 | 43 | 4 + 3 = 7.
+A The program is slow. It ___ a lot of time. | needs | need | needing | to need | he/she/it: needs.
+C Doubling the input makes the run time four times as long. Which complexity fits? | O(n²) | O(n) | O(log n) | O(n log n) | Twice the input squared gives four times the work.
+C Binary search is applied to an unsorted list. What happens? | It may miss a value that is in the list. | It sorts the list before it starts to search. | It always stops with a compiler error. | It becomes exactly as fast as on a sorted list. | The method relies on sorted data and doesn't check it.
+C An O(n) algorithm is slower than an O(n²) one for ten items. How can that be? | Constant overhead can dominate for small inputs. | The notation is valid only for an even number of items. | Quadratic algorithms are faster on modern processors. | The measurement must be wrong in every such case. | Big O describes growth, not the time for a specific small input.
+C A recursive function works for small numbers but crashes for large ones. What is the likely cause? | The call stack is exhausted. | The result is cached twice. | The function returns too early. | The compiler skipped the base case. | Each open call occupies stack space; a loop may be the better choice.
+C Why might a team choose a simpler but slower algorithm? | The data stays small, and readable code is cheaper to maintain. | Simple algorithms always need less memory than the faster ones do. | Slow algorithms need no tests before the release. | Fast algorithms can't be used in commercial products. | Optimization should follow a measured need.
+@c4
+A "if (age >= 18)" Tom is 18. Is the condition true? | Yes, it is. | No, it isn't. | Yes, he has. | No, he can't. | >= heißt „größer oder gleich“.
+A A loop ___ the same code again and again. | repeats | deletes | closes | prints | repeat = wiederholen.
+A The list has three names. The loop prints every name. How many names do we see? | three | one | two | four | every = jeder.
+A You need the same code five times. What do you write? | a method | an e-mail | an invoice | a password | Eine Methode kann man oft aufrufen.
+A "list[0]" is the ___ element in most languages. | first | last | second | third | Die Zählung beginnt meist bei 0.
+C A loop runs "for i = 0; i <= length" over an array. What goes wrong? | It accesses one element past the end. | It leaves out the first element. | It never enters the loop body. | It visits each element exactly twice. | This is the classic off-by-one error.
+C Which data structure suits "find a customer by number, millions of times a day"? | a hash map with the number as the key | an unsorted list searched from the start | a stack that returns the newest entry | a queue that returns the oldest entry | Access by key takes nearly constant time.
+C A method has seven Boolean parameters. Why is that a warning sign? | Calls become unreadable, and the method probably does too much. | Boolean values need far more memory than the numbers they replace would. | Compilers accept no more than four parameters. | Boolean parameters can't be tested automatically. | Nobody can tell what "true, false, true" means at the call site.
+C Nested conditions are six levels deep. Which refactoring helps most? | guard clauses that return early | longer variable names in each level | an extra loop around all the levels | a comment after every closing bracket | Handling the exceptions first keeps the main path flat.
+C Elements are removed from a list while a loop walks through it. What is a typical result? | elements are skipped or an exception occurs | the list is sorted in reverse order | the removed elements return at the end of the list | the loop runs on a second thread | Collect the items first, or iterate over a copy.
+@c5
+A "Car" is the class. "My red car" is an ___. | object | option | office | order | Ein Objekt ist ein konkretes Exemplar.
+A A dog has a name and an age. Name and age are ___. | attributes | objects | loops | files | attribute = Eigenschaft.
+A "A manager ___ an employee." Which word is correct? | is | are | am | be | Vererbung: is-a-Beziehung.
+A A car can drive and stop. "Drive" and "stop" are ___. | methods | colors | numbers | classes | Methoden sagen, was ein Objekt tun kann.
+A "private" data: who can use it directly? | only the class | every user | every program | only the printer | private = nur innerhalb der Klasse.
+C "Square extends Rectangle" breaks code that sets the width and height separately. Which principle is violated? | the Liskov substitution principle | the dependency inversion principle | the "don't repeat yourself" principle | the single source of truth principle | A subclass must be usable wherever its base class is expected.
+C Why do many teams prefer composition to deep inheritance? | Behavior can be exchanged without changing a class hierarchy. | Composition automatically reuses all private methods of the other class. | Inherited methods can't be called from other classes. | Inheritance has been removed from modern languages. | Deep hierarchies bind subclasses tightly to their parents.
+C A class has a public setter for every private field. What is the criticism? | The encapsulation exists only on paper. | The class can no longer be instantiated. | The fields are stored twice in memory. | The setters make the constructor private. | Anyone can still put the object into an invalid state.
+C An account object should never have a negative balance. Where does this check belong? | inside the methods of the account class | in every form that displays the account | in the user manual of the application | in the comment above the class name | The object protects its own rules, its invariants.
+C Changing a method in a base class breaks ten subclasses. What is this problem called? | fragile base class | circular import | race condition | memory leak | Subclasses depend on details they can't see.
+@c6
+A The remote control has a button. You don't see the parts inside. This is ___. | abstraction | addition | attention | application | abstraction = Details verstecken.
+A "Every shape has the method draw()." A circle can ___ itself. | draw | open | send | close | draw = zeichnen.
+A An interface is like a ___ between two parts. | contract | password | backup | screen | contract = Vertrag.
+A We have a printer class and a scanner class. Both ___ the method start(). | have | has | having | is | Plural: both have.
+A Dog and cat both have speak(). The dog says "woof." The cat ___ "meow." | says | say | saying | said to | he/she/it: says.
+C Code depends on "PaymentProvider" instead of "PayPalClient." What does this make easier? | replacing the provider without touching the callers | paying without an account at any provider | reading the provider's internal source code at run time | reducing the fees for each single payment | The callers know only the contract.
+C Every class in a project has an interface with exactly one implementation. What might a reviewer ask? | Does the indirection bring any benefit here? | Why are there no interfaces without methods? | Who pays for the license of each interface? | Why don't the interfaces contain the data? | Abstraction has a cost; it should answer a real need.
+C An interface has twenty methods, and most classes implement only three. Which principle helps? | interface segregation | data normalization | lazy loading | eventual consistency | Several small interfaces are better than one that is too wide.
+C What is the decisive difference between overriding and overloading? | Overriding replaces inherited behavior; overloading varies the parameters. | Overriding works only within one class; overloading always needs a subclass and its parent. | Overriding is an error; overloading is the recommended form. | Overriding changes the data type; overloading changes the name. | Overridden methods are usually selected at run time.
+C A "leaky abstraction" is mentioned in a review. What is meant? | Callers need to know internal details to use it correctly. | The class keeps more and more memory each time it is called. | Secret data is written to a public log file. | The interface has more methods than the class. | An ORM that produces slow SQL is a well-known example.
+@c7
+A In a use-case diagram, the stick figure is a ___. | user | server | table | file | Die Figur ist ein Akteur, z. B. ein Benutzer.
+A A diagram is a ___. | picture | password | number | sound | diagram = Zeichnung.
+A The arrow goes from A to B. Where does it start? | at A | at B | at C | in the middle | from = von.
+A A class diagram shows ___. | classes | students | rooms | prices | class = hier: Klasse im Programm.
+A "We ___ a diagram on the whiteboard." It is happening now. Which words are correct? | are drawing | is drawing | draws | am drawing | Present Progressive: we are drawing.
+C The team argues about the order of calls between three services. Which diagram settles this best? | a sequence diagram | a class diagram | a use-case diagram | a package diagram | It shows messages between participants over time.
+C A filled diamond connects "Order" and "OrderItem." What does it say? | Order items don't exist without their order. | Order items can belong to several orders. | An order is a special kind of order item. | An order calls the methods of its items once. | This is composition, the strong form of a whole-part relationship.
+C A use-case diagram contains "click the green button." What is wrong? | It shows operating details instead of a goal. | It shows an actor who isn't a person. | It lacks the data type of the button. | It should show the class that belongs to the button too. | A use case names what the actor wants to achieve, such as "submit an order."
+C A 200-class diagram was generated from code and printed. Why does nobody use it? | It shows everything and explains nothing. | It can be read only by a compiler. | It was drawn without the customer's approval. | It contains the classes in alphabetical order. | A useful diagram answers one question and leaves out the rest.
+C In an activity diagram, a thick bar splits one flow into two. What does this mean? | The two branches run in parallel. | One of the branches is chosen at random. | The second branch replaces the first. | Both branches end the process at once. | A decision is drawn as a diamond; a bar stands for fork or join.
+@c8
+A The app needs the database. Without the database, the app ___ work. | doesn't | don't | isn't | aren't | he/she/it: doesn't.
+A A program has many ___. | parts | parties | parks | partners | part = Teil.
+A The top layer is what the user sees. What is it? | the screen | the database | the server room | the backup | Oben ist die Oberfläche.
+A A uses B. We change B. What can have a problem? | A | only the keyboard | no program at all | only the monitor | A hängt von B ab.
+A "depend ___ a library" Which word is correct? | on | of | at | by | depend on = abhängen von.
+C Module A needs B, and B needs A. What is the practical disadvantage? | Neither can be tested or changed on its own. | Both are loaded twice by the operating system. | Neither may contain more than one class. | Both must be written by the same developer. | A cyclic dependency turns two modules into one.
+C A "Customer" module also sends e-mails and creates PDF files. What does it lack? | cohesion | a database | inheritance | a license | Its parts don't serve one common purpose.
+C A component is created with "new MailServer()" inside the business class. What does dependency injection change? | The object is passed in from outside. | The object is created once per method. | The object is replaced by a static text. | The object is stored in the database first. | A test can then pass in a harmless replacement.
+C The user interface reads database tables directly. What is the long-term cost? | Every table change may break screens. | Every screen needs its own database license. | The tables can no longer be backed up. | The screens can show only one table each. | A layer in between absorbs such changes.
+C A dependency graph shows one "Utils" module that everything uses. Why is that risky? | One change there can affect the whole system. | Modules with many users can't be compiled. | Helper functions may not be shared by law. | The module is loaded only after all the others. | Such collections tend to grow without any clear responsibility.
+@c9
+A The user clicks a button. Which layer is that? | presentation | database | network cable | backup | presentation layer = Darstellungsschicht.
+A The data layer ___ the data. | saves | prints | hides | closes | save = speichern.
+A The application has three layers. We draw one box for each layer. How many boxes? | 3 | 1 | 2 | 6 | eine Box pro Schicht.
+A Each layer has its own ___. | job | password | screen | mouse | job = Aufgabe.
+A The business layer is ___ the presentation layer and the data layer. | between | behind | beside of | on top | between = zwischen.
+C Price calculation code is found in a button's click handler. Why is that a problem? | The rule can't be reused or tested without the interface. | The button reacts to each click with a delay. | The price is then calculated before the database has been opened. | The rule is executed before the user clicks. | Business logic belongs in its own layer.
+C A change to one field requires edits in five layers that only pass it through. What is this drawback? | the overhead of strict layering | a violation of referential integrity | a missing index in the data layer | an incomplete network configuration | Layers protect against change but aren't free.
+C In which direction should dependencies point in a classic layered design? | from the upper layer to the one below | from the lower layer to the one above | from every layer to every other layer | from the data layer to the user interface | The lower layer shouldn't know who uses it.
+C A developer skips the business layer "just this once" to read data faster. What is the real risk? | Checks and rules are bypassed unnoticed. | The data layer shuts down for other users. | The user interface can't display the result. | The database changes its structure by itself. | Shortcuts become precedents, and the architecture erodes.
+C "Separation of concerns" is cited against a class. What did the reviewer probably find? | It mixes display, calculation, and storage. | It has fewer than ten lines of code. | It is used by only one other class. | It contains comments in two different languages. | Three reasons to change suggest three units.
+@c10
+A A big program is hard to read. We make small ___. | modules | monitors | mistakes | meetings | module = Baustein.
+A You can use a module in many projects. You can ___ it. | reuse | refuse | refund | return | reuse = wiederverwenden.
+A Two teams work on two modules. Can they work at the same time? | Yes, they can. | No, they aren't. | Yes, they do it. | No, they haven't. | Getrennte Module = gleichzeitiges Arbeiten.
+A The module has one input and one ___. | output | outlook | outfit | outlet | output = Ausgabe.
+A "This module ___ the tax." What does it do with the tax? | calculates | deletes | prints | hides | calculate = berechnen.
+C A module's public interface changes without notice. Who suffers first? | the teams whose code calls it | the users of the same laptop model | the authors of the operating system | the people who wrote its comments | An interface is a promise to its callers.
+C Which question best tests whether a module is cut well? | Can I describe its purpose in one sentence without "and"? | Does it have roughly as many classes as the other modules do? | Was it written within one working week? | Does its name appear first in the alphabet? | An "and" often reveals two responsibilities.
+C Under semantic versioning, a library goes from 2.4.1 to 3.0.0. What should you expect? | changes that may break existing calls | a small correction without new functions | new functions that are fully compatible | the end of support for all versions | The first number signals incompatible changes.
+C A company splits a small app into 25 services because "modular is better." What is the likely objection? | The operating effort outweighs the benefit. | Services can't exchange any data with each other. | A modular system can't have a database. | Small apps may have only a single developer. | Modules within one application are often enough.
+C What does "information hiding" protect you from? | callers relying on details that may change | attackers reading data on a public network | colleagues copying code from a repository | users forgetting the password of an account | It's about design, not about confidentiality.
+@c11
+A You write code in an ___. | IDE | ID | ISP | ISO | IDE = Entwicklungsumgebung.
+A The IDE shows a red line under a word. What does it mean? | There is a mistake. | The word is a file. | The code is finished. | The word is very good. | Rot unterstrichen = Fehler.
+A You want to start the program. Which button do you click? | Run | Close | Delete | Save as | run = ausführen.
+A "First, I ___ the IDE on my new laptop." Which word is correct? | install | am install | installing | to install | Simple Present: I install.
+A Ctrl + S ___ the file. | saves | closes | deletes | prints | S = save.
+C A new colleague needs two days to set up the project. What would help most? | a documented setup that one script can run | a longer introduction to the coding style | a faster monitor at the new workplace | a printout of the whole source code | Scripts and containers make environments repeatable.
+C "It works on my machine." What does this sentence usually reveal? | Development environments differ from each other. | The tester has made an input error. | The code was written for a much older version of the server. | The machine is newer than the server. | Fixed versions and shared configuration reduce such surprises.
+C Should personal IDE settings be committed to the repository? | shared rules yes, personal preferences no | all settings, including window positions | none, not even the formatting rules | only the settings of the project manager | Common formatting rules help; personal layout creates noise.
+C An IDE offers 300 extensions for a project. Why be selective? | Each one runs code with access to your files. | Each one must be paid for by the customer. | Each one changes the programming language. | Each one doubles the size of the repository. | Extensions are third-party software and a possible attack path.
+C What is the advantage of a debugger over scattered print statements? | You can inspect any variable without changing the code. | You no longer need to understand the code at all. | The program runs faster than in normal operation. | Most errors are corrected automatically while the program is running. | Print output also tends to be forgotten and shipped.
+@c12
+A The project uses a library from another company. The library is a ___. | dependency | customer | password | keyboard | dependency = Abhängigkeit.
+A "npm install" ___ the packages. | downloads | prints | closes | scans | download = herunterladen.
+A The port number is in a file with settings. What is this file? | the configuration file | the audio file | the image file | the help file | configuration = Einstellungen.
+A We have version 1. There is a new version. It is version ___. | 2 | 0 | 1 | −1 | Die nächste Version hat eine höhere Nummer.
+A "The project ___ three libraries." Which word is correct? | needs | need | needing | are need | he/she/it: needs.
+C Why is a lock file committed together with the code? | so that every build uses identical package versions | so that only one developer can edit the code | so that the packages can be installed without an internet connection | so that new versions are installed automatically | Otherwise, a build today may differ from one tomorrow.
+C The same program must run in test and production. Where do the differences belong? | in configuration outside the code | in two separate copies of the code | in comments next to each function | in the names of the source files | One build artifact, several configurations.
+C A package you installed brings in forty others. What are these called? | transitive dependencies | circular references | optional parameters | nested transactions | They need updates and security checks as well.
+C A version is given as "^1.4.0" in package.json. What is allowed? | newer 1.x versions, but not 2.0 | only exactly version 1.4.0 | every version, including 2.0 | older 1.x versions, but nothing newer | The caret permits compatible updates.
+C A tiny function can be written in five lines or added as a package. What speaks for writing it? | no extra update and security risk | better support from the package author | automatic corrections by other users | no need to test these five lines | Every dependency is code you have to trust.
+@c13
+A You don't write everything yourself. You ___ a library. | use | uses | using | to use | you use.
+A A library is free and open. What is it? | open source | closed on Sunday | out of stock | on sale | open source = offener Quelltext.
+A How do you learn to use a library? You read the ___. | documentation | invoice | newspaper | ticket | documentation = Dokumentation.
+A Our shop sends data to the payment system. The two systems are ___. | connected | broken | empty | equal | connected = verbunden.
+A "import math" What does this line do? | It loads a library. | It prints a number. | It deletes a file. | It closes the program. | import = einbinden.
+C A library is licensed under the GPL and shipped inside a closed product. What needs clarification? | whether the product's source must be disclosed | whether the library runs without an internet connection | whether the customer may see the product's price | whether the library can be written in German | Copyleft licenses may affect the whole product; ask a lawyer.
+C Why wrap a third-party library in your own small adapter? | Only the adapter changes if the library is replaced. | The library's license no longer applies to you. | The library can't contain errors after that. | The adapter makes the original documentation secret. | The rest of the code stays free of foreign types.
+C Which signal speaks most clearly against using a library? | unfixed security holes and no releases for years | a short name that is hard to remember | a documentation that exists only in English | a large number of open questions about it in a public forum | An abandoned project becomes your own maintenance problem.
+C An external service answers only after 40 seconds. What should the calling application have? | a timeout and a plan for the failure | a second monitor for the error message | a loop that waits until the answer comes | a larger database for the open requests | Otherwise, one slow partner blocks the whole system.
+C Two systems call the same field "customer" but mean different things. What is this problem? | a semantic mismatch | a syntax error | a broken connection | a missing license | The technical link works, yet the data is misunderstood.
+@c14
+A Good names help. Which name is best for the age of a user? | userAge | x | a1 | thing | Ein guter Name sagt, was drin ist.
+A Clean code is easy to ___. | read | lose | delete | hide | read = lesen.
+A Nobody calls this method. What is the best idea? | delete it | copy it | print it | translate it | Unbenutzten Code löscht man.
+A The method is too long. We make it ___. | shorter | longer | louder | older | short – shorter.
+A "This code is very ___." I understand it in one minute. | clear | old | difficult | late | clear = klar, verständlich.
+C What must not change during refactoring? | the observable behavior | the names of variables | the number of methods | the order of the files | If behavior changes, it's a new feature or a bug.
+C You want to refactor old code that has no tests. What is a careful first step? | write tests that record the current behavior | rewrite the module and compare the file size | rename everything and wait for complaints | ask the customer to test it after the release | Such characterization tests show whether anything changed by accident.
+C The same ten lines appear in six places. When would a careful developer still not merge them? | when they look alike but follow different rules | when they're longer than ten lines each | when they were written by the same person in the same week | when the program is used every day | Accidental similarity isn't duplication of knowledge.
+C Management asks why "working code" should be changed. Which answer convinces best? | Each new feature in this module now takes twice as long. | The developers would like to try a new style. | The code no longer looks modern enough. | Most of our competitors clean up their code after every single release. | Technical debt is understood when its cost is named.
+C What does the "boy scout rule" recommend? | leave code a little cleaner than you found it | rewrite the whole module every six months | never touch code written by someone else | do all the cleaning in one final sprint | Small, steady improvements avoid risky big rewrites.
+@c15
+A // open the file  What is this line? | a comment | a button | a password | a table | // = Kommentar in vielen Sprachen.
+A In Java, a comment starts with ___. | // | $$ | ?? | ** | // = einzeiliger Kommentar.
+A The README file says how to ___ the program. | install | print | sell | delete | install = installieren.
+A "The document is ___." It is from 2015. | old | new | empty | red | 2015 ist lange her.
+A "Please ___ a comment for this method." Which word is correct? | write | writes | wrote | writing | please + Grundform.
+C A comment says "adds 19 percent VAT"; the code adds 7. What is the lesson? | A wrong comment is worse than none. | The code must follow every comment. | Comments should be checked by the compiler. | Numbers may not be written in comments. | Comments age silently because nothing tests them.
+C What should a good comment explain that code can't? | the reason for an unusual decision | the data type of each variable | the syntax of the language used | the number of lines in the method | The "what" is in the code; the "why" usually isn't.
+C Why is API documentation generated from the source code? | It stays close to the code it describes. | It needs no text written by people. | It's always complete without any review. | It hides the parameters from the users. | Javadoc and similar tools reduce the distance, not the effort.
+C A new team takes over a system without documentation. What is most valuable first? | an overview of the structure and key decisions | a comment line by line in each of the source files | a list of all the variable names used | a printout of every commit from ten years | Details are in the code; the big picture isn't.
+C When is a comment a hint that the code should be improved? | when it has to explain what a cryptic name means | when it links to the ticket that explains a temporary workaround | when it names the source of a formula | when it warns of a legal requirement | Renaming makes such a comment unnecessary.
+@c16
+A Git saves the ___ of the code. | history | weather | price | color | history = Verlauf.
+A "git commit" ___ your changes in the repository. | saves | deletes | prints | closes | commit = festschreiben.
+A You work on a new function. You make a new ___. | branch | folder on the desktop | password | server | branch = Zweig.
+A "I ___ five commits yesterday." Which word is correct? | made | make | making | makes | yesterday → Simple Past.
+A "git status" shows ___. | what is changed | what time it is | who is in the office | how much it costs | status = Zustand.
+C Why is a branch in Git so cheap to create? | It's only a pointer to a commit. | It's stored as a compressed copy of all the files. | It's kept on the server until the merge. | It contains just the files that are open. | That's why short-lived branches are practical.
+C A commit contains a bug fix, new formatting, and a new feature. What is the problem? | None of the three can be reverted or reviewed separately. | Git can't store three different kinds of changes. | The commit is left out when other people pull from the repository. | The formatting overwrites the new feature later. | One commit should contain one logical change.
+C Your commit is only local, and the message has a typo. What is a clean solution? | git commit --amend | git reset --hard | git clone --bare | git stash drop | Published commits shouldn't be rewritten this way.
+C What does the staging area make possible? | choosing exactly which changes go into the next commit | testing the changes on the production server | sharing unfinished changes with the whole team before the commit | storing large files outside the repository | It sits between the working directory and the commit.
+C HEAD is "detached." What does this mean? | You're on a commit that isn't the tip of a branch. | The remote repository can't be reached. | The last commit was lost and must be repeated by its author. | The branch was deleted by another developer. | New commits there are easily lost unless you create a branch.
+@c17
+A "git push" sends your code to the ___. | server | printer | monitor | trash | push = hochschieben.
+A "git pull" ___ the new code from the server. | gets | prints | deletes | hides | pull = holen.
+A Two people change the same line. What happens? | There is a conflict. | The file is empty. | The laptop is off. | The server is new. | merge conflict = Konflikt beim Zusammenführen.
+A We put two branches together. We ___ them. | merge | delete | print | rename | merge = zusammenführen.
+A "Before I start, I ___ the latest code." Which word is correct? | pull | pulls | pulling | to pull | I pull.
+C Git reports no conflict, but the program fails after the merge. How is that possible? | Git compares lines, not meaning. | Git merges only files with the same name. | Git deletes one version without warning. | Git runs the tests before every merge. | One side may rename a function that the other side still calls.
+C Why is rebasing a shared branch discouraged? | It rewrites commits that others already have. | It moves all commits of the branch to another server. | It works only on the main branch. | It removes the names of the authors. | Others then have to repair a diverged history.
+C A conflict shows two versions of a tax calculation. Who should decide? | the people who know both changes and the rule | the developer who merges last, by choosing their own | the tool, by always keeping the newer timestamp | the administrator who runs the Git server | Choosing "ours" or "theirs" blindly may lose a correction.
+C What reduces painful merge conflicts most effectively? | small changes that are integrated often | long-lived branches with one merge per year | a single developer who merges everything | separate repositories for every developer | The longer branches diverge, the harder the merge.
+C "git push --force" is used on the main branch. What is the danger? | Commits of other people may disappear from the branch. | The server may refuse every later connection. | The local files may be encrypted by mistake. | The repository may become visible to people outside the company. | Branch protection should prevent this.
+@c18
+A Two people work on one task. They work in a ___. | pair | group of ten | list | queue | pair = Paar.
+A One person types. This person is the ___. | driver | tester | customer | trainer | Der „driver“ schreibt den Code.
+A You work from home. You ___ your screen with a colleague. | share | lock | close | clean | share one's screen = den Bildschirm teilen.
+A "Can you ___ me? I can't hear you well." You ask about your microphone. | hear | see | read | call | hear = hören.
+A "Let's ___ now. You type, I watch." | switch | switches | switching | to switch | let's + Grundform.
+C A senior types all day, and the junior watches in silence. What is going wrong? | The roles aren't rotating, so nobody learns. | The senior should work without a second person. | The junior should write the minutes instead. | The pair needs a third person as a judge. | Regular changes keep both people mentally involved.
+C "Two people, one task: We pay double." Which reply is the most balanced? | It costs hours now but can save defects and knowledge gaps later. | It always halves the time needed for every task. | It costs nothing because both developers would have been waiting anyway. | It pays off only if both people earn the same. | The benefit is greatest for difficult or unfamiliar code.
+C Which task is least suitable for pairing? | a routine change with no open questions | a complicated bug in an unknown module | a design decision with long-term effects | the first weeks of a new team member | Simple routine work rarely needs two people.
+C In remote pairing, both lose the thread because of a delay. What helps most? | a tool in which both edit the same code directly | a second camera that shows the keyboards on both sides | longer explanations without any pauses | a recording that both watch the next day | Shared editors send changes instead of video.
+C The navigator says, "Line 12, write if, then open bracket ..." What would be better? | name the intention and let the driver decide how | spell each word more slowly and clearly | take the keyboard away without a comment | wait until the code is done and criticize it then | Dictation turns the driver into a typist.
+@c19
+A Before the merge, a colleague ___ your code. | checks | deletes | prints | forgets | check = prüfen.
+A The colleague says, "Looks good to me." Is the code OK? | Yes, it is. | No, it isn't. | Yes, they are. | No, he hasn't. | Looks good = sieht gut aus.
+A Which comment is friendly? | Could you change this name? | This name is terrible. | Change it now! | Why is this so bad? | Could you ...? ist höflich.
+A "I ___ a pull request this morning." It is done. Which word is correct? | opened | open | opening | opens | this morning, vorbei → Simple Past.
+A The reviewer finds an error. What do you do? | fix it | hide it | print it | ignore it | fix = beheben.
+C A pull request has 3,000 changed lines and is approved after two minutes. What does this suggest? | The review was a formality. | The code must be of very high quality. | The reviewer used a faster connection. | The author had already tested every line. | Small pull requests get real reviews.
+C "Why didn't you use a map here?" can sound like an accusation. Which version is better? | What do you think about using a map here? | Everybody knows that you use a map here. | You should have known to use a map here. | It's obvious that a map is missing here. | An open question invites an explanation.
+C What belongs in the description of a pull request? | the purpose, the approach, and how it was tested | the number of hours the author worked | a complete copy of the changed source code | the names of everyone who has ever worked on the changed file | Reviewers need the context that the diff doesn't show.
+C Half of the review comments are about spaces and brackets. What should the team do? | let an automatic formatter handle the style | forbid comments that are shorter than a line | give each developer a style of their own | review the code only on paper in the future | Human attention should go to logic and design.
+C Author and reviewer can't agree after ten comments. What is the sensible next step? | talk directly and record the result in the pull request | continue the discussion in writing until one side has no more arguments | merge without approval to save time | close the request and delete the branch | Written threads escalate easily; a short call often settles it.
+@c20
+A We show the software to the customer. Then we listen to the ___. | feedback | password | invoice | backup | feedback = Rückmeldung.
+A An iteration is two weeks long. How many iterations do we need for six weeks? | 3 | 2 | 4 | 12 | 6 : 2 = 3.
+A The customer says, "The button is too small." What do we do? | make it bigger | make it smaller | delete the app | change the price | small – big.
+A "The customer ___ the new version last week." Which word is correct? | tested | test | tests | testing | last week → Simple Past.
+A Version 1 is simple. Version 2 is ___. | better | good | best of | more good | good – better – best.
+C Customers see the software for the first time after eleven months. What is the main risk? | Wrong assumptions are discovered when they're expensive. | The customer may ask for a lower price because the work took so long. | The developers may finish earlier than planned. | The documentation may be longer than the code. | Early feedback limits the cost of misunderstanding.
+C "Iterative" and "incremental" are often mixed up. Which description is right? | Iterative refines; incremental adds new parts. | Iterative adds new parts; incremental refines. | Iterative is planned; incremental happens by chance. | Iterative is for hardware; incremental is for software. | Most agile projects do both at once.
+C The customer politely says "very nice" at every demo but never uses the product. What should you do? | watch real users do real tasks | extend the demo with more features | accept the praise as proof of success | ask for the praise in writing | Behavior is stronger evidence than compliments.
+C A minimum viable product is criticized as "half finished." What is its actual purpose? | to test the key assumption with little effort | to sell an incomplete product at full price | to shorten the test phase before the release | to show all the planned functions in simple form | It's a tool for learning, not a cheap final version.
+C Every iteration adds new wishes, and the budget is fixed. What keeps the project under control? | replacing lower-priority items instead of adding | working overtime until all the wishes are done | refusing to talk to the customer any longer | leaving out the tests in each iteration | If time and money are fixed, the scope must stay flexible.
+@c21
+A The app needs the address of the database, a user name, and a ___. | password | passport | picture | printer | password = Passwort.
+A The program is finished with the database. It ___ the connection. | closes | prints | saves | calls | close = schließen.
+A "SELECT name FROM customers" What do we get? | names | prices | dates | pictures | name = Name.
+A The app ___ data from the database. We see it on the screen. | reads | deletes | forgets | hides | read = lesen.
+A "I can't ___ to the database." The network is down. | connect | connects | connected | connecting | can't + Grundform.
+C Why do applications use a connection pool? | Opening a new connection for each request is expensive. | Databases accept just one connection per day. | Pooled connections need no user rights. | Databases can otherwise answer only one query for each user per day. | Existing connections are lent out and returned.
+C A page loads 100 orders and then runs one query per order for the customer. What is this pattern called? | the N+1 query problem | a deadlock | a missing foreign key | a dirty read | One join or one batch query replaces 101 round trips.
+C The application logs in to the database as administrator. Why is that criticized? | A flaw in the app then exposes the whole database. | Administrators can't run SELECT statements. | The queries of an administrator are always slower. | The database limits administrators to one table. | An application should have only the rights it needs.
+C A list page with an ORM suddenly needs 20 seconds. Why does the source code look innocent? | The ORM hides inefficient SQL. | It can't read more than one table. | It makes transactions impossible. | It works only without a database server. | You still need to look at the generated statements.
+C Connections aren't returned to the pool after an exception. What will users notice? | The app works for a while, then hangs. | The app shows all its data twice. | The app signs out all users each evening. | The app logs every user in again. | Close resources in a finally block or an equivalent construct.
+@c22
+A CRUD: The letter "D" means ___. | delete | download | draw | drive | D = delete = löschen.
+A We make a new customer in the database. This is ___. | create | read | search | print | create = anlegen.
+A The customer has a new address. We ___ the data. | update | print | close | hide | update = aktualisieren.
+A You move 50 euros from account A to account B. A has 50 euros less. B has 50 euros ___. | more | less | fewer | many | more = mehr.
+A "ROLLBACK" means: go ___. | back | home | faster | online | back = zurück.
+C Money is taken from account A, and then the server crashes. What does a transaction guarantee? | Both bookings happen or neither does. | The server restarts within a few seconds. | The missing amount is paid by the bank. | The second booking is done the next day. | This is atomicity, the A in ACID.
+C Two clerks edit the same record, and the second save wipes out the first. What is this called? | a lost update | a phantom table | a cold start | a full backup | A version column (optimistic locking) can detect it.
+C A transaction stays open while the user has lunch. Why is that bad design? | Its locks can block other users. | Its data is visible to everyone at once. | Its changes are saved twice at the end. | Its statements are removed from the log. | Transactions should be short and never wait for people.
+C Two transactions wait for each other forever. How do most databases react? | They detect the deadlock and cancel one of them. | They commit both of them without the locks. | They restart the server after one minute. | They ask the administrator to decide which one may continue. | The application should be ready to repeat the transaction.
+C A customer asks for deletion, but invoices must be kept. What is a sensible solution? | erase what may be erased and restrict the rest | delete every record, including the invoices | keep everything and ignore the request | move all the data to an unprotected archive | Legal retention periods limit the right to erasure.
+@c23
+A "Page not found" is error ___. | 404 | 200 | 100 | 999 | 404 = nicht gefunden.
+A The browser sends a request. The server sends a ___. | response | keyboard | room | receipt | response = Antwort.
+A Status 200 means ___. | OK | error | stop | wait | 200 = alles in Ordnung.
+A The "s" in https means ___. | secure | slow | small | simple | secure = sicher.
+A "The browser ___ the page again." Which word is correct? | loads | load | loading | to load | he/she/it: loads.
+C A server answers every request with 200, even for errors. What is the disadvantage? | Clients and monitoring can't recognize failures. | Browsers refuse to display any text that comes with an error. | The connection is no longer encrypted. | The server needs more memory per answer. | Status codes are meant for machines.
+C A request changes data and is sent with GET. Why is that dangerous? | Caches, crawlers, or prefetching may trigger it. | GET requests are never allowed to contain a URL. | The server must answer GET requests twice. | The browser deletes the page after the request. | GET should be safe, meaning without side effects.
+C What is the difference between 401 and 403? | 401: not authenticated; 403: not permitted | 401: not permitted; 403: not authenticated | 401: server error; 403: client error | 401: moved for good; 403: moved for now | The name "Unauthorized" for 401 is misleading.
+C "HTTP is stateless." How do shops still know your cart? | by a session ID sent with each request | by a connection that stays open all day | by the color settings of the browser | by the serial number of the monitor | Cookies or tokens carry the link to the state.
+C Users see an old version of a script after a release. Which cause should you check first? | the caching headers and the file name | the user's keyboard language | the number of rows in the database tables | the number of open browser tabs | A version in the file name forces a fresh download.
+@c24
+A GET /customers What do we want? | to read customers | to delete customers | to pay customers | to call customers | GET = lesen.
+A DELETE /orders/5 What happens to order 5? | It is gone. | It is new. | It is printed. | It is sent twice. | delete = löschen.
+A An API is for ___. | programs | printers only | monitors | keyboards | Programme sprechen über eine API miteinander.
+A POST /users makes a ___ user. | new | old | bad | tall | POST = neu anlegen.
+A "The weather app ___ data from an API." Which word is correct? | gets | get | getting | got to | he/she/it: gets.
+C Which URL follows common REST conventions best? | /customers/42/orders | /getOrdersOfCustomer?id=42 | /customers/42/readOrdersNow | /doCustomerOrderQuery/42 | Resources are nouns; the method expresses the action.
+C A client repeats a PUT request after a timeout. Why is this usually harmless? | PUT is idempotent. | PUT is encrypted twice. | PUT never changes data. | PUT is always cached. | Sending it twice leads to the same final state.
+C A POST that creates an order may be sent twice. How can duplicates be prevented? | with an idempotency key in the request | with a longer description of the order | with a second server for repeat requests | with an answer in XML instead of JSON | The server recognizes the repeated key.
+C An endpoint returns all 80,000 products at once. What is missing? | pagination | authentication | compilation | inheritance | Pages and filters protect the client and the server.
+C You need to change the format of a public API. What is fair to its users? | a new version and an announced transition period | an immediate change during the night | a change that is announced only in the comments of the code | an error message with the new format inside | Other people's software depends on the old contract.
+@c25
+A JSON data has a name and a ___. | value | valley | visit | vote | name: value.
+A {"city": "Bonn"} What is the city? | Bonn | Berlin | city | JSON | Der Wert steht nach dem Doppelpunkt.
+A {"age": 30} 30 is a ___. | number | name | text | list | Zahlen stehen ohne Anführungszeichen.
+A The API documentation shows an ___. | example | accident | address of a hotel | animal | example = Beispiel.
+A A list in JSON has these brackets: | [ ] | ( ) | < > | / / | [ ] = Liste (array).
+C {"price": "19.90"} causes an error in the calculation. Why? | The value is text, not a number. | The name of the field is too short. | The decimal point should be a comma. | The object contains too few fields. | Quotation marks make it a string.
+C A developer adds a comment to a JSON file, and the parser fails. Why? | Standard JSON has no comments. | Comments must be written in quotation marks. | Comments are allowed only in the last line. | Comments need their own file ending. | Some tools accept variants such as JSONC.
+C Which gap in API documentation costs users the most time? | missing information about errors and limits | missing details about the programming language | missing details about the history of the interface | missing praise from earlier customers | The happy path is usually documented; failures aren't.
+C A field is sometimes null, sometimes missing, sometimes an empty string. What should the documentation state? | what each of the three cases means | which of the three looks the neatest | that clients should guess from the context | that the field is always filled | Otherwise every client interprets it differently.
+C What can a JSON Schema do that an example can't? | check automatically whether data is valid | make the data smaller during transfer | translate the field names into the language of each user | encrypt confidential values in the file | It states types, required fields, and limits.
+@c26
+A The form asks for your age. You type "abc." What happens? | There is an error. | You are 30. | The form is sent. | The age is saved. | Alter muss eine Zahl sein.
+A Which e-mail address is correct? | anna@web.de | anna.web.de | anna@ | @web | Eine E-Mail-Adresse braucht Name, @ und Domain.
+A The field is empty. The message says, "This field is ___." | required | finished | correct | closed | required = Pflichtfeld.
+A Never ___ the input of a user. Always check it. | trust | read | save | print | trust = vertrauen.
+A "The server ___ the data first." Which word is correct? | checks | check | checking | are checks | he/she/it: checks.
+C Why is an allowlist usually safer than a blocklist for input? | You can't foresee every dangerous input. | Allowlists need no maintenance at all. | Blocklists can't be written in code. | Allowlists accept every input by default. | Define what is valid and reject the rest.
+C Input was validated in the browser. Why check it again on the server? | The browser check can be bypassed. | The server can't read the browser's format. | The browser changes numbers during transfer. | The second check makes the page load faster. | Only the server is under your control.
+C A name field rejects "O'Brien" and "Müller" for security reasons. What is the better approach? | accept them and encode output correctly | delete all the special characters without notice | ask the users to change their names | allow only names of up to five letters | Valid data shouldn't be the victim of a missing defense.
+C What does "fail securely" mean for a permission check that throws an exception? | Access is denied. | Access is granted for now. | The check is skipped next time. | The user is logged in as a guest. | In doubt, the safe state applies.
+C The error page shows the SQL statement and file path. Why change this? | It gives attackers information about the system. | It makes the page too long for small screens. | It reveals which version of the browser the user has installed. | It uses more bandwidth than a normal page. | Details belong in the log, not on the screen.
+@c27
+A SQL injection is an ___. | attack | update | invoice | engine | attack = Angriff.
+A The attacker wants to ___ data. | steal | print | buy | repair | steal = stehlen.
+A Where does the attacker type the SQL code? | in a form | in the office | on the printer | in a letter | form = Formular.
+A XSS: The bad script runs in the ___. | browser | printer | monitor | cable | Das Skript läuft im Browser des Opfers.
+A "This attack ___ dangerous." Which word is correct? | is | are | am | be | it is.
+C Why do parameterized queries stop SQL injection? | Input is treated as data, never as code. | Input is encrypted before it is stored. | Input is limited to twenty characters. | Input is checked by the browser first. | The statement's structure is fixed in advance.
+C A comment containing a script is saved and runs for every visitor. Which type is this? | stored XSS | reflected XSS | blind SQL injection | DNS spoofing | It hits everyone who opens the page.
+C Output encoding depends on the context. What does that mean? | HTML, attributes, and JavaScript need different rules. | Each language of the website needs its own rule. | Each user gets a separate character set. | Each language of the website needs its own encoding library on the server. | The same text can be harmless in one place and code in another.
+C A strict Content Security Policy is switched on, and an old page stops working. What is the likely cause? | It uses inline scripts. | It has too many links. | It contains no images. | It was saved as UTF-8. | Move the scripts to files or allow them with a nonce.
+C A developer says, "Our ORM makes injection impossible." What is the exception? | raw SQL built from strings | queries that return no rows | tables with more than ten columns | objects that are read twice | Most ORMs allow raw queries, and those need parameters too.
+@c28
+A A password is a ___. | secret | file name | screen | web address | secret = Geheimnis.
+A Where do you NOT write a password? | on a sticky note | in a password manager | in a vault | in a login field | sticky note = Haftnotiz.
+A Your password is public now. What do you do? | change it | print it | share it | keep it | change = ändern.
+A "Don't ___ your password in the code." Which word is correct? | write | writes | wrote | writing | don't + Grundform.
+A Which password is strong? | T7#kVw!92qLx | 12345 | password | qwerty | Lang und gemischt ist stark.
+C An API key was committed and removed in the next commit. Is the problem solved? | No, it's still in the history and must be replaced. | Yes, because the newest version of the file no longer contains it. | Yes, as long as nobody mentions it. | No, the repository must be renamed first. | Rotate the key; cleaning the history comes second.
+C Why are passwords stored with a salt? | Equal passwords then produce different hashes. | The user can then recover a lost password. | The passwords then need less storage space. | The administrator can then read them in a crisis. | Precomputed tables become useless.
+C Why is a fast hash such as SHA-256 alone a poor choice for passwords? | Attackers can test billions of guesses per second. | It produces a different result on each computer. | It can be calculated backward with the key. | It accepts only passwords of one length. | Argon2 or bcrypt are deliberately slow.
+C What is the advantage of short-lived credentials? | A stolen one soon becomes worthless. | Nobody needs to log in anymore. | They can be shared within the team. | They don't need to be transmitted. | The time window for abuse shrinks.
+C Passwords appear in a log file because whole requests are logged. What is the right fix? | mask sensitive fields and change exposed passwords | delete the log file once a year | give the log file a less obvious name | log only the requests that come from the administrators' computers | Logs are copied and read by many systems and people.
+@c29
+A We expect 10. The program shows 12. The test is ___. | failed | finished early | empty | green | failed = nicht bestanden.
+A The expected result is 5. The actual result is 5. The test is ___. | passed | broken | late | wrong | passed = bestanden.
+A "Actual result" means: This is what really ___. | happens | helps | hides | hurries | actual = tatsächlich (nicht „aktuell“).
+A First step of the test: "___ the login page." | Open | Opens | Opened | Opening | Anweisung: Grundform.
+A The test has four steps. You are at step 2. What is the next step? | step 3 | step 1 | step 2 | step 4 | nach 2 kommt 3.
+C A test case says, "The result should be correct." Why is it useless? | It gives no concrete expected value. | It uses the word "should" only once. | It describes more than one function. | It was written before the program. | Nobody can decide whether it passed.
+C When should the expected result be defined? | before the test is run | after the actual result is known | when the bug has been fixed | as soon as the customer complains | Otherwise you tend to accept whatever appears.
+C The actual result differs, but the program follows the specification. Where is the error? | in the test case or the expectation | in the hardware of the test system | in the screen resolution of the tester | in the version control system | Tests can be wrong too.
+C A test case needs a user with three open orders. What is this called? | a precondition | a postcondition | a regression | a deliverable | Without it, the test isn't repeatable.
+C Ten test cases all enter valid data. What is missing most obviously? | cases with invalid and missing data | cases with other colors on the screen | cases that repeat the same valid input | cases written in another font | Robustness shows when something goes wrong.
+@c30
+A The age must be 18 to 65. Is 17 OK? | No, it's too low. | Yes, it's fine. | No, it's too high. | Yes, it's too low. | 17 < 18.
+A Numbers from 1 to 10 are valid. What is the first valid number? | 1 | 0 | 10 | 11 | valid = gültig.
+A Numbers from 1 to 10 are valid. 11 is ___. | invalid | valid | empty | equal | invalid = ungültig.
+A The minimum is 5. Which number is too small? | 4 | 5 | 6 | 50 | minimum = kleinster Wert.
+A "The value is ___ 1 and 100." Which word is correct? | between | under | from | since | between ... and ...
+C A password needs "at least 12 characters." Which lengths test the boundary best? | 11, 12, 13 | 1, 12, 50 | 6, 18, 24 | 10, 14, 16 | Errors cluster directly at the edge.
+C Why test one value per equivalence class instead of all? | All values of a class should be processed alike. | The other values are always invalid. | Testers may use each number only once. | Later test levels check the remaining values automatically. | It reduces effort with little loss of coverage.
+C Valid ages are 18 to 65. How many equivalence classes are there for whole numbers? | three: one valid, two invalid | two: one valid, one invalid | one: all the valid ages together | 48: one class for each valid age | Below, within, and above the range.
+C A bug occurs only for February 29. Which technique would likely have found it? | boundary and special-value analysis | a test with random customer names | a test of the login page under load | a review of the color contrast | Calendar edges are typical special values.
+C When does equivalence partitioning mislead the tester? | when the code treats values of one class differently | when the class contains a very large number of valid values | when the input consists of whole numbers | when the test is run by a machine | The classes come from the specification, not from the code.
+@c31
+A A unit test tests a ___ part. | small | big | finished | old | unit = kleine Einheit.
+A The customer tests the software and says, "We accept it." This is the ___ test. | acceptance | unit | blood | driving | acceptance test = Abnahmetest.
+A Two modules work together. We test them together. This is an ___ test. | integration | information | internet | invoice | integration test = Integrationstest.
+A "All the tests ___ green." Which word is correct? | are | is | am | be | tests = Plural.
+A Who does the acceptance test? | the customer | the trainee | the printer | the web host | Die Abnahme macht der Kunde.
+C Every unit test passes, but the system fails. Which level probably needs more attention? | integration tests | spelling checks | usability surveys | license reviews | Errors often sit between correct units.
+C Why does the test pyramid recommend many unit tests and few end-to-end tests? | Lower tests are faster, cheaper, and more precise. | Lower tests check the whole business process. | End-to-end tests can't find any real errors. | Lower tests are written by the customer and cost the team nothing. | A failing unit test points directly at the cause.
+C Verification and validation differ. Which question belongs to validation? | Are we building the right product? | Are we building the product right? | Does the code follow our style guide? | Does the module match its design? | Validation looks at the real need.
+C A customer refuses acceptance because of a wish that was never agreed on. What decides the matter? | the agreed acceptance criteria | the number of hours already worked | the opinion of the youngest developer | the number of passed unit tests | Criteria should be fixed in writing in advance.
+C A "unit test" needs a database, a network, and a mail server. What is the objection? | It's really an integration test. | It's too fast to be reliable. | It may run only on weekends. | It can't contain any assertions. | Slow, fragile dependencies belong on another level.
+@c32
+A 50 of 100 lines are tested. What is the coverage? | 50% | 100% | 5% | 150% | 50 von 100 = 50 %.
+A TDD: First we write the ___. | test | invoice | manual | e-mail | TDD = zuerst der Test.
+A The test is red. We write code. Now the test is ___. | green | blue | black | red | green = bestanden.
+A 100% coverage means: Every line is ___. | tested | deleted | printed | painted | tested = getestet.
+A "We ___ the test before the code." Which word is correct? | write | writes | writing | to write | we write.
+C A module has 100 percent coverage and still contains a serious bug. How? | Code can be executed without being checked properly. | The tool counts comments and empty lines as covered code as well. | The tool rounds all values up to 100 percent. | Tests can't run on modules without a bug. | Coverage shows what is untested, not what is correct.
+C Management sets a target of 95 percent coverage. Which side effect is likely? | tests without meaningful assertions | a shorter test run on the build server | a smaller number of test runs | a ban on automated tests | When a measure becomes a target, it loses value.
+C In TDD, what happens in the third step after red and green? | The code is cleaned up. | The test is deleted. | The release is delivered. | The customer is informed. | Red, green, refactor.
+C Why should a new test fail once before the code is written? | It proves that the test can detect the missing behavior. | It shows that the test environment has been installed correctly. | It gives the tester time to write the manual. | It deletes the old version of the function. | A test that can never fail is worthless.
+C Branch coverage is stricter than line coverage. Why? | It requires both outcomes of each decision. | It counts each line of code at least twice. | It includes the branches of the Git repository. | It measures how fast the branches run. | An "if" without an "else" can hide an untested path.
+@c33
+A You change the code. Then you test the old functions ___. | again | never | yesterday | ago | again = noch einmal.
+A The computer runs the tests. The tests are ___. | automatic | manual | secret | expensive | automatic = automatisch.
+A The old function worked yesterday. Today it is ___. | broken | young | blue | quiet | broken = kaputt.
+A "The tests ___ every night." Which word is correct? | run | runs | running | is run | tests = Plural.
+A Automatic tests are ___ than manual tests. | faster | fast | fastest | more fast | fast – faster – fastest.
+C A test fails on some runs without any code change. What is it called, and why is it harmful? | flaky; the team stops trusting the results | stable; the team runs it too often | static; the team has to start each of the tests by hand | manual; the team needs more testers | Alarms that are often false get ignored.
+C Which test should rather stay manual? | judging whether a new screen feels intuitive | checking 500 price calculations each night | comparing the login before and after a change | verifying that all links return status 200 | Exploration and judgment are human strengths.
+C After a bug is fixed, what should be added to the regression suite? | a test that would have caught the bug | a copy of the faulty code for comparison | a note with the name of the person responsible | a rule that the module may not change again | This way, the same error can't return unnoticed.
+C The full regression suite takes nine hours. What is a sensible strategy? | run a fast core on each commit and the rest at night | run it once a year before the audit | delete every second test to save time | run it only after customers have reported an error in the release | Quick feedback matters most while work is in progress.
+C UI tests break with every layout change. What is a good countermeasure? | use stable IDs and test the logic below the interface | compare complete screenshots pixel by pixel after each of the changes | find elements by their position on the screen | stop changing the layout of the application | Tests should depend on meaning, not on appearance.
+@c34
+A An error in a program is a ___. | bug | bit | byte | backup | bug = Fehler im Programm.
+A 10 / 0 What happens? | There is an error. | The result is 10. | The result is 1. | The result is 0. | Durch null kann man nicht teilen.
+A We look for the error step by step. We ___ the program. | debug | delete | design | download | debug = Fehler suchen und beheben.
+A The program stops. It is a program ___. | crash | cash | class | clash of colors | crash = Absturz.
+A "I ___ the error yesterday." Which word is correct? | found | find | finds | finding | find – found – found.
+C A catch block is empty. Why do reviewers object? | The failure disappears without a trace. | The program stops at each exception. | The compiler translates the block twice. | The exception is shown to the customer. | At least log it, or don't catch it at all.
+C How do you read a long stack trace efficiently? | look for the first line that is in your own code | read only the last line, because it always names the cause | count the lines to measure how bad it is | search for the longest method name in it | The framework lines around it are rarely the cause.
+C A bug disappears as soon as you attach a debugger. What does this suggest? | a timing problem such as a race condition | a spelling mistake in a comment | a missing license for the debugger | a wrong color setting in the editor | The debugger changes the timing.
+C When is an exception the wrong tool? | for an expected result such as "no match found" | for a file that suddenly can't be opened | for a lost connection to the database | for a method call with a value that should never be possible | Exceptions are for exceptional situations, not for normal flow.
+C Which debugging approach is the most systematic? | form a hypothesis, test it, and narrow the cause | change several settings at once and check whether it helps | rewrite the module in another language | wait until the error occurs again | One change at a time keeps cause and effect clear.
+@c35
+A A bug report tells the developer about a ___. | problem | password | price | meeting | problem = Problem.
+A "Steps to reproduce" means: Do this to ___ the error. | see | buy | hide | delete | So sieht man den Fehler noch einmal.
+A You write a bug report. What is a good title? | Login button doesn't work | Help, I have a problem! | It's bad | Problem again | Ein guter Titel sagt, was nicht geht.
+A "I use Windows 11 and Firefox." The developer now knows your ___. | system | password | salary | address | Das Testsystem gehört in den Fehlerbericht.
+A "I click 'Save,' and nothing ___." Which word is correct? | happens | happen | happening | to happen | nothing + happens.
+C Why does "doesn't work" help so little in a report? | It names neither the expectation nor what happened. | It is too technical for most developers. | It doesn't name the developer who wrote the function in question. | It can't be translated into German. | Expected and actual behavior are the core of a report.
+C Severity and priority are different. Which example shows low severity but high priority? | a typo in the company name on the home page | a crash in a function nobody uses anymore | data loss during the daily backup | a slow report that runs once a year | The damage is small, but it should be fixed at once.
+C A developer replies "can't reproduce." What is the most useful answer? | add the version, environment, and exact data | repeat the same report and set the priority to "high" | close the report and wait for a new one | ask another developer to confirm the bug | Differences between the environments are often the key.
+C One report describes five unrelated bugs. What should happen? | It should be split into five reports. | It should be closed as a duplicate. | It should go to five developers at once. | It should be shortened to the worst bug. | Each defect needs its own status and owner.
+C A screenshot in a report shows customer data. What is the right reaction? | hide the personal data before sharing it | print the picture instead of uploading it | share it only within the large public tracker | enlarge the picture so the details are clear | Bug trackers are often open to many people.
+@c36
+A You write a question for the AI. This is a ___. | prompt | promise | present | problem | prompt = Anweisung an die KI.
+A The AI ___ code for you. | writes | write | writing | written | he/she/it: writes.
+A Is the AI always right? | No, it isn't. | Yes, it is. | No, it can. | Yes, it does. | KI macht auch Fehler.
+A Which prompt is best? | Write a Python function that adds two numbers. | Write some code for me, please, and make it good. | Do something. | Help me please now. | Ein guter Prompt ist genau.
+A You don't understand the code. You ask the AI to ___ it. | explain | explode | export | expect | explain = erklären.
+C The assistant suggests a function that doesn't exist in the library. What is this called? | a hallucination | a regression | an escalation | an iteration | It sounds plausible, so check it against the documentation.
+C Which addition improves a coding prompt the most? | the language version, constraints, and an example | a request to answer as fast as possible | the exact time at which you need to have the answer from the tool | praise for the previous answer | Context replaces guessing.
+C Why shouldn't you paste a customer's production code into any public tool? | You may disclose confidential data and breach a contract. | The tool can read only very short programs. | The customer's code is automatically deleted from your own repository. | The customer's program becomes slower. | Use approved tools and anonymized examples.
+C A trainee solves every exercise with an assistant. What is the strongest pedagogical concern? | They may not learn to judge the result. | They finish the exercises much too late. | They type fewer characters per minute. | They need a second monitor for the tool. | You can review only what you understand.
+C In which task is an assistant usually most reliable? | boilerplate code for a common, well-known pattern | the security design of a new payment system | the meaning of an undocumented business rule in your company | the legal assessment of a license conflict | Frequent patterns are well represented in the training data.
+@c37
+A The AI wrote this code. Who must check it? | you | nobody | the printer | the monitor | Der Mensch prüft den Code.
+A We ___ the AI code before we use it. | test | tests | testing | tested to | we test.
+A The AI code has an error. What do you do? | correct it | use it | send it to the customer | praise it | correct = korrigieren.
+A "Do you ___ this line?" "Yes, I know what it does." | understand | understands | understood | understanding | do you + Grundform.
+A The AI says the result is 20. You calculate 25. What do you do? | check again | trust the AI | close the laptop | delete the test | check again = noch einmal prüfen.
+C The assistant wrote both the code and its tests. What is the weakness? | Both may share the same misunderstanding. | The tests can't be started by a person. | The code runs only inside the AI tool. | Both are written in different languages. | Define the expected results independently.
+C Which part of generated code deserves the closest look? | input handling, permissions, and error cases | the length of the variable names | the number of blank lines between the individual methods | the order of the import statements | This is where plausible code is most often unsafe.
+C AI code is merged, and it later causes damage. Who is responsible in the team's process? | the people who reviewed and merged it | the assistant that suggested the code | the company that made the keyboard | nobody, since no person wrote it | A tool can't take responsibility.
+C Generated code is twice as long as necessary. Why not just accept it? | Every extra line must be read and maintained. | Long code is refused by most compilers. | Long code is always slower than short code when it runs. | Short code never contains any errors. | Ask for a simpler version or shorten it yourself.
+C A suggestion uses an outdated encryption method. Why does this happen? | The training data contains old examples. | The tool prefers short algorithm names. | New methods are secret by law. | The method is safer than the new one. | Compare suggestions with current recommendations, such as those of the BSI.
+@c38
+A "Build" the software means: make the ___. | program | contract | invoice | password | build = hier: das Programm erstellen.
+A After the test, we put the software on the ___. | server | desk | keyboard | monitor | deployment = Bereitstellen.
+A The build is finished. There are no ___. | errors | developers | computers | windows | error = Fehler.
+A Users work with the live system. We call it ___. | production | education | installation | reception | production = Live-System.
+A "The build ___ two minutes." Which word is correct? | takes | take | taking | is take | it takes.
+C Why should the same artifact be used in test and production? | Otherwise you release something you didn't test. | Otherwise the test system needs a new license. | Otherwise the production server must be rebuilt. | Otherwise the users see the test data. | Build once, deploy many times.
+C In a blue-green deployment, what makes going back so quick? | The old version is still running next to the new one. | The old version is rebuilt from the source code in a few seconds. | The users keep a local copy of the old version. | The new version deletes its own changes. | You simply switch the traffic back.
+C Continuous delivery and continuous deployment differ in one point. Which one? | whether a person releases to production | whether tests are run automatically | whether the code is stored in Git | whether the build creates a versioned artifact | With deployment, every passed change goes live by itself.
+C A release includes a database change that removes a column. Why is a rollback difficult? | The old program version needs the lost column. | Databases don't allow any change after a release. | The new version can't read the other columns. | A rollback always deletes the whole database. | Remove columns only after the old version is gone.
+C A release goes out on Friday at 5 p.m. What is the sensible objection? | Problems would hit when few people are available. | Servers are slower at the end of the week. | Releases late in the week aren't recorded in the version history. | The version number would have to change. | The timing should match the support that is available.
+@c39
+A "This line ___ the total." Which word is correct? | prints | print | printing | to print | this line = it: prints.
+A You explain the code to a colleague. You start with the ___ idea. | main | last | wrong | secret | main idea = Hauptidee.
+A "The test failed." Is this good news? | No, it isn't. | Yes, it is. | Yes, it has. | No, it doesn't. | failed = nicht bestanden.
+A "Can you ___ that again, please?" You did not understand. | say | tell | speak of | talk | say that again = noch einmal sagen.
+A "First, the program reads the file. ___, it counts the words." | Next | Last week | Ago | Since | next = als Nächstes.
+C A manager asks what a null pointer error means for the customer. Which answer fits? | The order page crashes if no address is stored. | A reference was dereferenced without an object. | The variable pointed to address zero in the heap. | It's a standard exception in this language. | Translate the cause into the effect on the user.
+C "98 percent of the tests passed." What question should follow? | Which 2 percent failed, and how important are they? | Who wrote the tests, and how long did it take to write them all? | Why isn't the value written as a fraction? | How long is the name of each test? | One failed payment test outweighs many passed ones.
+C Which sentence describes a defect without blaming anyone? | The total is wrong when the cart is empty. | You forgot to check the empty cart again. | Whoever wrote this didn't think it through. | This is what happens without proper training. | Describe the behavior, not the person.
+C You explain a complex function to a new colleague. Which order is most helpful? | purpose first, then structure, then details | details first, then purpose, then structure | the history first, then every single line | the exceptions first, then the normal case | Details make sense only once the purpose is clear.
+C "It should be fixed." Why is this sentence risky in a status report? | It leaves open whether the fix was verified. | It contains too many technical terms. | It is grammatically incorrect in English. | It promises more than the customer paid for. | Say what was tested and what wasn't.
+@c40
+A A mock is not the real object. It is a ___. | replacement | replay | reply | report | replacement = Ersatz.
+A We don't want to send real e-mails in the test. We use a ___ mail server. | fake | famous | fresh | full | fake = unecht.
+A The stub always ___ the number 5. | returns | return | returning | to return | he/she/it: returns.
+A Why do we use a mock? The test is ___. | faster | slower | older | dirtier | Ohne echtes System ist der Test schneller.
+A "The real service costs money. In the test, we ___ it." | don't use | doesn't use | not use | aren't use | we don't use.
+C What distinguishes a mock from a stub in the strict sense? | A mock also checks how it was called. | A mock is always faster than a stub. | A stub can be used only once per project. | A stub contains the real business logic. | Stubs supply answers; mocks verify interactions.
+C A test mocks so much that only the mocks are tested. What is the symptom? | It passes although the real code is broken. | It fails whenever the network is available. | It needs the production database to start. | It takes longer than all the other tests. | Mock the borders of the system, not its core.
+C Why replace the system clock with a test double? | to make time-dependent results repeatable | to correct the time zone of the server | to speed up the processor during the test | to measure how long the tester works | Otherwise a test may fail at midnight or on February 29.
+C The real API changed, but the tests with stubs stay green. What closes this gap? | contract tests against the real interface | more stubs with the same old answers | a longer timeout for the calls to each of the stubs | removing the tests for this API | Stubs freeze an assumption that can become outdated.
+C A class is very hard to mock. What might this tell you about the design? | It's tightly coupled to its dependencies. | It has too few methods to be tested. | It was documented in too much detail. | It uses names that are easy to understand. | Testability problems are often design problems.
+@e1
+A A paradigm is a ___ of programming. | style | price | version | file | paradigm = hier: Programmierstil.
+A Functional programming uses many ___. | functions | photos | passwords | printers | function = Funktion.
+A Object-oriented programming uses ___. | objects | invoices | cables | offices | object = Objekt.
+A "Python ___ many styles." Which word is correct? | supports | support | supporting | to support | he/she/it: supports.
+A The program does step 1, then step 2, then step 3. The steps are in ___. | order | color | danger | stock | in order = der Reihe nach.
+C SQL says what is wanted, not how to get it. Which paradigm is this? | declarative | imperative | procedural | event-driven | The database itself chooses the path.
+C Why does immutability simplify parallel programs? | Nobody can change data that another thread is reading. | Each thread automatically gets its own copy of the whole program. | Programs without variables need no memory. | Threads may then run only one after another. | Without shared changes, many locks become unnecessary.
+C A function returns a discount and also writes to the database. Why is it hard to test? | It has a side effect. | It has a return value. | It has a clear name. | It has one parameter. | Separate the calculation from the saving.
+C "Functional programming is better than OOP." How would an experienced developer respond? | It depends on the problem, and many languages combine both. | It's true because OOP is no longer taught. | It's false because only OOP can be used for companies. | It depends on the operating system of the user. | Paradigms are tools, not beliefs.
+C A goto jumps across several parts of a program. Which idea was developed as an answer? | structured programming | logic programming | aspect-oriented programming | pair programming | Sequence, selection, and repetition replace free jumps.
+@e2
+A JavaScript runs in every ___. | browser | printer | mouse | cable | browser = Browser.
+A Java and JavaScript are two ___ languages. | different | same | equal | twin | different = verschieden.
+A Which one do you use for a button on a web page? | JavaScript | Java | a database | C | Im Browser läuft JavaScript.
+A "Java ___ older than C#." Which word is correct? | is | are | has | be | Java is ...
+A A file ends in ".js". Which language is it? | JavaScript | Java | JSON | Python | js = JavaScript.
+C In JavaScript, "5" + 3 results in "53". What causes this? | implicit type conversion | integer overflow | a missing semicolon at the end | static typing | The number is converted to text before the joining.
+C A Java compiler rejects code that JavaScript would run without complaint. What is the underlying difference? | static versus dynamic typing | free versus paid licensing | old versus new syntax rules | small versus large programs | Java checks types before the program runs.
+C Why do large JavaScript projects often use TypeScript? | Type errors become visible before run time. | Browsers run TypeScript faster than JavaScript. | TypeScript programs need no testing at all. | JavaScript can't be used for large files. | TypeScript is normally translated into JavaScript.
+C What made JavaScript usable outside the browser on a large scale? | Node.js | jQuery | CSS | Java applets | Node.js runs on Google's V8 engine.
+C A job ad asks for "Java(Script) skills." Why should you ask for clarification? | The two require quite different knowledge and tools. | The two are used only by companies of a very different size. | The brackets show that the job is part-time. | The ad was surely written by a developer. | The similar name was largely a marketing decision.
+@e3
+A Which language is the oldest? | C | Java | C++ | Python | C ist aus den frühen 1970er-Jahren.
+A C# comes from ___. | Microsoft | Apple | Google | Nintendo | C# ist von Microsoft.
+A How do you say "C#"? | C sharp | C plus | C number | C key | # heißt hier „sharp“.
+A "C++ is ___ than C." C has no classes. C++ has classes. | bigger | big | biggest | more big | big – bigger – biggest.
+A We make a game with Unity. Which language do we use? | C# | HTML | SQL | COBOL | Unity arbeitet mit C#.
+C Who frees memory in C after malloc()? | the programmer | the garbage collector | the operating system at night | the compiler at translation | Forgetting free() causes a memory leak.
+C Why is C still used for microcontrollers? | direct control and very little overhead | automatic protection against memory errors | a large graphical class library | independence from any compiler | Small devices have only a few kilobytes of memory.
+C A buffer overflow is possible in C but rare in C#. Why? | C# checks array bounds at run time. | C# programs never use arrays. | C# stores arrays only on the disk. | C# encrypts the memory of each variable. | In C, a write past the end may corrupt other data.
+C What does RAII achieve in C++? | Resources are released when an object leaves its scope. | Resources are shared by all the programs on a computer. | Variables are initialized with random values. | Classes are translated into C# automatically. | The destructor does the cleanup, even after an exception.
+C A team must choose between C++ and C# for an internal office tool. What speaks for C#? | faster development and managed memory | closer access to hardware registers | full control over every memory address | no need for a runtime environment | For office software, productivity counts more than hardware access.
+@e4
+A Python: print("Hi") What do you see? | Hi | print | "Hi") | nothing | print zeigt den Text an.
+A Python: x = 5. What is x? | 5 | x | 0 | = | x hat den Wert 5.
+A Python uses spaces at the start of a line. In C#, we use ___. | { } | [ ] | < > | ? ? | { } = geschweifte Klammern.
+A C#: int age = 20; What is "int"? | a number type | a name | a text | a color | int = ganze Zahl.
+A Python: len("cat") What is the result? | 3 | cat | 1 | 2 | „cat“ hat drei Buchstaben.
+C Python: a = [1, 2]; b = a; b.append(3). What is a now? | [1, 2, 3] | [1, 2] | [3] | [1, 2, [3]] | Both names refer to the same list.
+C C#: What is the value of 7 / 2 for two int values? | 3 | 3.5 | 4 | 3.0 | Integer division discards the remainder.
+C Python: def f(x, items=[]) is used with append(). Why does f surprise people? | The default list is shared between calls. | The list is always empty after the call. | The function accepts no second argument. | The list is sorted before the first call. | Use None as the default and create the list inside.
+C C#: What does "int?" express? | The variable may also be null. | The variable's type is unknown. | The variable must be checked by the user. | The variable holds a question as text. | It's a nullable value type.
+C Python: [n * n for n in range(4)] produces which list? | [0, 1, 4, 9] | [1, 4, 9, 16] | [0, 1, 2, 3] | [0, 2, 4, 6] | range(4) gives 0, 1, 2, and 3.
+@e5
+A Visual Studio is from ___. | Microsoft | Oracle | Adobe | Samsung | Visual Studio ist von Microsoft.
+A VS Code is ___. You pay nothing. | free | three | fast food | fresh | free = kostenlos.
+A The IDE writes the end of the word for you. This is auto-___. | complete | save | start | update | auto-complete = automatische Ergänzung.
+A "Which IDE ___ you use?" Which word is correct? | do | does | are | is | do you ...?
+A You click next to line 10. The program stops at line 10. This is a ___. | breakpoint | bookmark | comment | shortcut | breakpoint = Haltepunkt.
+C Visual Studio and Visual Studio Code are often confused. Which statement is right? | The first is a full IDE; the second is an extensible editor. | The first is for macOS only; the second is for Windows only. | The second is the older version of the first. | The second can be used only inside the first. | The names are similar, but the products are separate.
+C What is the purpose of the Language Server Protocol? | One language server can serve many editors. | One editor can translate comments for its users. | Servers can choose a language for their logs. | Programs can be compiled without a compiler. | Each editor no longer needs its own support for every language.
+C A company wants everyone to use the same IDE. Which argument supports this? | shared settings and easier mutual support | each language is best in exactly one IDE | developers work faster with unfamiliar tools | the source code works only in that IDE | Against it stand personal productivity and habit.
+C A conditional breakpoint saves time in which situation? | when an error occurs only in the 5,000th loop pass | when the program doesn't compile at all | when the program stops before it reaches the first line of code | when the error is in the documentation | It stops only when the condition is true.
+C Why should the build also work without the IDE? | so that a server can build it automatically | so that developers can work without a license for the IDE | so that the code becomes shorter | so that nobody needs an editor | CI systems use the command line.
+@e6
+A A house has a plan. Software has a plan, too. This is the software ___. | architecture | advertisement | address | apartment | architecture = Architektur.
+A A layer is on ___ of another layer. | top | tap | tip | type | on top of = auf.
+A You press "Save." You don't see the SQL. The details are ___. | hidden | missing | wrong | public | hidden = versteckt.
+A "The architect ___ the system." It is the job of the architect. Which word is correct? | plans | plan | planning | to plan | he/she/it: plans.
+A One big program in one piece is a ___. | monolith | microphone | menu | monitor | monolith = ein großes Ganzes.
+C What makes a decision "architectural" rather than a detail? | It's expensive to change later. | It's made by the youngest developer. | It affects just one private method. | It's recorded in the version history. | Examples are the database type and the cut of services.
+C What is the purpose of an architecture decision record? | to keep the reasons and alternatives on file | to record all the meetings on video | to count the decisions of each developer | to replace the source code after the project | Years later, people ask why, not what.
+C "Every problem can be solved by another level of indirection." What is the usual ironic addition? | except for too many levels of indirection | except for problems with the salary | except for programs without a database | except for solutions that are too simple | Each layer costs understanding and time.
+C A start-up with three developers plans microservices from day one. What is a reasonable warning? | A well-structured monolith is easier at this size. | Microservices can't be used by small companies. | A monolith can never be divided later. | Three developers can't write more than one service. | The boundaries are usually still unclear at the start.
+C Clean or hexagonal architecture places the business logic in the center. What is gained? | It doesn't depend on the database or the framework. | It can be written without knowledge of the business requirements. | It runs on the computer of each customer. | It no longer needs to be documented. | Technical details become replaceable.
+@e7
+A A pattern is a good ___ for a problem. | solution | question | season | receipt | solution = Lösung.
+A Singleton: There is only ___ object. | one | two | ten | no | single = einzeln.
+A Observer: The object changes. The other objects get a ___. | message | password | copy | key | Sie werden benachrichtigt.
+A A factory ___ objects. | makes | deletes | reads | loses | factory = Fabrik: stellt her.
+A "We ___ this pattern in our last project." Which word is correct? | used | use | using | uses | last project → Simple Past.
+C Why is the Singleton often criticized? | It is global state in disguise and hinders tests. | It creates a new object each time one of its methods is called. | It can be used only in very small programs. | It forces each class to have a subclass. | Dependencies on it are invisible from outside.
+C Payment by card, transfer, or invoice should be interchangeable at run time. Which pattern fits? | Strategy | Singleton | Builder | Iterator | Each method is a class behind a common interface.
+C An old library has the wrong interface for your code. Which pattern connects them? | Adapter | Observer | Prototype | Memento | It translates one interface into another.
+C A junior uses eleven patterns in a 200-line tool. What is the kindest accurate comment? | Patterns should solve a problem that exists. | More patterns would make it professional. | Patterns are forbidden in small programs. | Each class should use its own pattern. | Overengineering makes simple code hard to follow.
+C What is an often underestimated benefit of design patterns? | a shared vocabulary within the team | a guarantee of error-free programs | a legal protection of the source code | a shorter compile time in every language | "Use a decorator here" replaces a long explanation.
+@e8
+A In a hospital, the domain words are: doctor, patient, ___. | bed | invoice | router | keyboard | domain = Fachgebiet.
+A We use the ___ words as the customer. | same | other | new | secret | same = gleich.
+A The expert knows the ___ well. | business | source code | database | network | business = hier: Fachbereich.
+A The customer says "guest," not "user." What do we write in the code? | guest | user | person1 | thing | Wir benutzen die Sprache des Kunden.
+A "We ___ to the experts every week." Which word is correct? | talk | talks | talking | are talk | we talk.
+C "Customer" means a contact in sales but a debtor in accounting. How does DDD handle this? | with two bounded contexts | with one huge class for both | with a ban on the word "customer" | with a table that has no name | Each context has its own clear model.
+C What is the difference between an entity and a value object? | An entity has an identity; a value object is defined by its values. | An entity is stored; a value object can never be stored. | An entity belongs to the interface; a value object belongs to the server. | An entity is always large; a value object is always a number. | Two people named Anna Berg are different; two 10-euro amounts are equal.
+C Why does DDD insist on a ubiquitous language? | Translation between experts and code causes errors. | Every program should use only one single programming language. | All class names should be as short as possible. | Customers should learn to read source code. | The same terms appear in conversations, documents, and code.
+C For which project would DDD most likely be excessive? | a simple address list with four fields | an insurance system with complex rules | a hospital system with many departments | a logistics platform with special cases | Simple CRUD needs no rich domain model.
+C An order line is changed directly, past the order. Why does DDD object? | The order can no longer guarantee its own rules. | The order line then belongs to another customer. | Direct changes are always slower in a database. | Order lines may be changed only by the accounting department. | Changes should go through the aggregate root.
+@e9
+A MVC: The "V" is for ___. | View | Video | Value | Voice | View = Ansicht.
+A The user sees the ___. | view | model | database | server | view = was man sieht.
+A The model has the ___. | data | buttons | colors | mouse | model = Daten und Regeln.
+A MVC has three ___. | parts | users | prices | servers | Model, View, Controller.
+A "The controller ___ the click." Which word is correct? | gets | get | getting | to get | he/she/it: gets.
+C A controller has grown to 2,000 lines. Where did most of this code belong? | in the model or a service layer | in the view templates | in the style sheets | in the configuration file of the web server | This is known as a "fat controller."
+C What speaks for keeping logic out of the view? | The same logic then works for the web, an app, and a report. | The view then loads its data directly and no longer needs a controller. | The view can then be written without any HTML. | The logic then becomes visible to every user. | Views are replaced more often than rules.
+C How does MVVM mainly differ from MVC? | Data binding keeps the view and the view model in sync. | The model is stored in the browser and never sent to the server. | The controller draws each element by itself. | The view isn't needed for desktop programs. | It's common in WPF, for example.
+C A template contains a database query. What should a reviewer say? | The view shouldn't know where the data comes from. | The query should be split into smaller queries. | The template should contain more queries like it. | The database should contain the template instead. | The controller should supply finished data.
+C In a server-side MVC web framework, what usually happens first? | The router selects a controller action. | The view asks the user for a model. | The model sends the finished page. | The database sends its result to the browser. | Then the action uses the model and selects a view.
+@e10
+A A click on a button is an ___. | event | evening | office | engine | event = Ereignis.
+A The customer pays. Then the shop sends an e-mail. What comes first? | the payment | the e-mail | the delivery | the return | Zuerst die Zahlung.
+A The messages wait in a ___. | queue | printer | contract | password | queue = Warteschlange.
+A One service sends the event. Another service ___ it. | receives | deletes | prints | hides | receive = empfangen.
+A "Something ___ in the system. This is an event." | happened | happen | happening | happens to | Es ist schon passiert → Simple Past.
+C "Order shipped" and "Ship the order" look alike. Which is the event? | the first; it states a fact that happened | the second; it asks a service to act | both; the wording makes no difference | neither; events contain only numbers | The second is a command to a specific receiver.
+C A consumer receives the same message twice. What should it be? | idempotent | synchronous | encrypted | stateless | Many brokers guarantee "at least once," not "exactly once."
+C What is the price of loose coupling through events? | The overall flow is harder to trace. | Each service must be written in Java. | No service can be replaced anymore. | All the services must run on one server. | A correlation ID helps to follow one case.
+C The stock level is correct only a few seconds after the order. What is this called? | eventual consistency | referential integrity | strict locking | a cold backup | The business must decide where that is acceptable.
+C A message fails again and again and blocks the queue. Where should it go? | to a dead-letter queue | to the front of the queue | to all the other services | to the customer's inbox | There it can be examined without stopping the rest.
+@e11
+A A gateway is like a ___ to the services. | door | screen | desk | printer | gateway = Tor.
+A All requests go to one ___ first. | place | user | price | printer | one place = eine Stelle.
+A Swagger shows the API on a web ___. | page | cam | shop | radio | web page = Webseite.
+A "You need a ___ to use this API." It is a long code. | key | mouse | screen | printer | API key = Zugangsschlüssel.
+A Only 100 requests per minute are OK. You send 150. How many are too many? | 50 | 100 | 150 | 250 | 150 − 100 = 50.
+C Why handle authentication in the gateway and not in each of 20 services? | The rule is implemented and updated in one place. | The services then need no network connection. | The services then no longer need a network connection to each other. | The users then see which service is running. | Services should still not trust every caller blindly.
+C The gateway is down. What does this show about the pattern? | It can become a single point of failure. | It makes the services behind it redundant. | It works only with one single client. | It can't be monitored from outside. | That's why several instances run in parallel.
+C A client exceeds the limit. Which status code should the gateway send? | 429 | 301 | 204 | 502 | 429 means "Too Many Requests."
+C What is the main idea of "API first"? | agree on the interface before writing the code | write the code before naming the interface | publish the interface before the contract has been signed | test the database before the user interface | Front-end and back-end teams can then work in parallel.
+C An OpenAPI file is out of date. Why is this worse than a missing one? | Generated clients and tests will be wrong. | The server refuses to start without it. | The file uses more and more disk space. | The gateway deletes the newer endpoints. | Check the file automatically in the pipeline.
+@e12
+A The README is the ___ file you read. | first | last | second | tenth | README = lies mich zuerst.
+A The code says "p = 20". Which comment helps you? | // price in euros | // x | // code here | // important | Er erklärt die Einheit.
+A A README has the steps for the ___. | installation | contract | meeting | interview | installation = Installation.
+A "TODO" in a comment means: This is not ___. | finished | started in time | open | cheap | to do = noch zu tun.
+A "The README ___ in English." Which word is correct? | is | are | am | be | the README = it.
+C "i++; // add one to i" is found in a review. What is the best comment? | It repeats the code and can go. | It should be longer and more exact. | It should be translated into German. | It should be moved to the README. | Redundant comments are noise.
+C What should a visitor learn from the first lines of a README? | what the project does and who it is for | when the author started to learn to code | which bugs were fixed in the last ten years | how every private method works inside | Only then does installation become interesting.
+C Old code is kept in comments "just in case." Why is that unnecessary? | The version history already keeps it. | The compiler runs it once a week. | The comment is visible to the customers. | The code becomes valid again by itself. | Commented-out code only confuses readers.
+C A README's install steps fail on a clean machine. How do you prevent this? | test the steps regularly in a fresh environment | add a sentence that the steps are easy | delete the steps and wait for questions | list only the steps that the author still remembers from the setup | Authors forget what they installed long ago.
+C Which comment is worth keeping? | // API returns cents, not euros (see ticket 812) | // this is the constructor of the class | // loop over all the customers in the list and print each of them | // changed by Tom on Monday afternoon | It records a fact the code doesn't show.
+@e13
+A You change the color of the menu. Which commit message fits? | Change menu color | stuff | Fix login | changes again | Man sieht sofort, was geändert wurde.
+A A commit message is ___. | short | secret | loud | wrong | Die erste Zeile ist kurz.
+A "___ the search button to the page" The button is new. | Add | Remove | Lose | Close | add = hinzufügen.
+A "Remove old files" What happens to the files? | They are deleted. | They are new. | They are bigger. | They are copied. | remove = entfernen.
+A Message: "Update README." Which file is different now? | README | LOGIN | SEARCH | every file | update = aktualisieren.
+C Why is the imperative form ("Add," not "Added") the usual convention? | It matches Git's own generated messages. | It makes the commit smaller on the disk. | It is the only form that Git accepts. | It shows who gave the order for it. | "If applied, this commit will add ..."
+C A message reads "fix bug." What will a colleague miss in two years? | which bug it was and why the change was needed | how many lines of code the change has added and removed | that the author used the command line | on which weekday the commit was made | The date and author are recorded anyway.
+C What does "feat!: drop support for v1" signal in Conventional Commits? | a breaking change | an urgent bug fix | a joke commit | an unfinished feature | The exclamation mark warns users of the API.
+C Where does a longer explanation belong? | in the body, after a blank line | in the subject line, without limits | in the name of the changed file | in a second commit without changes | The subject stays at around 50 characters.
+C How can good messages save work at a release? | A change log can be generated from them. | The tests no longer need to be run. | The customer can merge the branches. | The version number stays the same. | This requires consistent types such as feat and fix.
+@e14
+A An expert knows ___. | a lot | nothing | no words | very little | expert = Fachmann, Fachfrau.
+A Your customer is a beginner. Use ___ words. | easy | hard | secret | long | easy = einfach.
+A You don't understand. What do you say? | Can you explain that? | That is easy to understand. | I know that. | Good night. | explain = erklären.
+A "RAM" is an abbreviation. First say the ___ name. | full | false | fast | funny | full name = ausgeschrieben.
+A A cache is ___ a small, fast shelf near your desk. | like | likes | liking | look | like = wie (Vergleich).
+C "It's trivial: Just inject the repository." What makes this sentence a problem? | It hides unknown terms and makes the listener feel slow. | It uses the imperative form in a technical context. | It describes the solution before the start of the meeting. | It mentions a repository that could be private. | "Just" and "trivial" are typical signs of the curse.
+C How do you best find out whether your explanation has worked? | ask the listener to explain it in their own words | ask whether everything is clear and move on | repeat the explanation a second time, louder | look at how many notes the listener has written down by the end | Most people answer "yes" to "Is that clear?"
+C Why are beginners often good test readers for documentation? | They notice the steps that experts skip. | They find more spelling mistakes than others. | They read faster because they know less. | They don't ask questions about the text. | Experts fill gaps without noticing them.
+C An analogy helps at first but later misleads. What should a good trainer do? | say where the comparison stops being true | avoid comparisons from the very beginning | defend the comparison until the end | replace it with a mathematical formula | Every analogy has limits.
+C You explain the same system to a manager and to an administrator. What should change? | the focus and the level of detail | the facts about the known problems | the name of the system itself | the honesty about the open risks | Managers need consequences; administrators need procedures.
+@e15
+A Which sentence is friendly? | Good idea! Can we add a test? | This is bad. Write it all again. | You are wrong again. | No. | Erst loben, dann fragen.
+A "Your code is easy to read." This is ___ feedback. | positive | negative | no | secret | positive = positiv.
+A You give feedback about the ___, not about the person. | code | age | voice | name | Feedback zur Sache, nicht zur Person.
+A "Thank you for the ___. It helps me." | feedback | feedbacks | feeding | feed | feedback hat keinen Plural.
+A "I think we ___ change this name." It is only an idea. | could | must | can't | never | could = könnten.
+C Which feedback follows the pattern situation, behavior, impact? | In yesterday's release, the log was missing, so we searched for two hours. | You're always so careless with the log files whenever a release is coming up. | The release was a disaster, as everybody has noticed. | Logs are important, and every professional knows that. | It's concrete, observable, and shows the consequence.
+C Praise is used only as packaging for criticism. What is the long-term effect? | Nobody believes the praise anymore. | The criticism is forgotten at once. | The team asks for more criticism. | The praise becomes more detailed. | Honest praise stands on its own.
+C You receive harsh but correct criticism. Which reaction is professional? | separate the content from the tone and use it | answer in the same tone so it stays fair | reject it because of the way it was said | agree at once so that the conversation ends quickly | You can address the tone separately, later.
+C A junior's solution works, but you would have done it differently. What should you write? | mark it as an optional suggestion | insist on your version without a reason | rewrite the code without telling them | reject it with a link to your own code | "Nit" or "optional" separates taste from necessity.
+C When is feedback better given privately than in a public thread? | when it concerns personal behavior | when it concerns a typing mistake | when it praises a good solution | when it asks about a method's purpose | Public criticism of a person damages trust.
+@e16
+A A library has a security hole. What do you do? | update it | print it | ignore it | share it | update = aktualisieren.
+A You download a package. First, check the ___ of the package. | name | color | screen | price in euros | Falsche Namen sind eine bekannte Falle.
+A "This version is not ___." It has a security problem. | safe | save | sale | same | safe = sicher.
+A A supply chain is like a ___ of companies. | line | backup | copy | list of prices | supply chain = Lieferkette.
+A "We ___ our libraries every month." Which word is correct? | check | checks | checking | is check | we check.
+C A package named "reqeusts" steals passwords. What is this trick called? | typosquatting | port scanning | load balancing | code signing | It relies on typing mistakes.
+C What does an SBOM provide in the hours after a new vulnerability becomes public? | a list showing whether you're affected | an automatic repair of every library | the name and address of the attacker | a legal excuse for a late reaction | It's the "list of ingredients" of your software.
+C Log4Shell surprised many companies. What was the typical difficulty? | They didn't know where the library was in use. | The library was installed only on the developers' own computers. | They couldn't find any newer version. | They used no Java programs at all. | It was often an indirect dependency.
+C Automatic updates of all packages are convenient. What is the counter-risk? | A compromised release gets in immediately. | The packages stay on an old version forever. | The license costs rise with each update. | The source code is no longer compiled. | Tests and a short delay reduce this risk.
+C A scanner reports 300 vulnerabilities. What is a sensible first step? | sort them by exploitability in your context | repair them in alphabetical order | repair them in the order in which the scanner lists them | send the full list to all the customers | A flaw in an unused function is less urgent.
+@e17
+A "Log in with Google." Do you need a new password? | No, you don't. | Yes, you do. | No, you aren't. | Yes, you can't. | Man benutzt das Google-Konto.
+A The app asks, "Can I see your photos?" You say yes. You give ___. | permission | money | advice | a present | permission = Erlaubnis.
+A A token is like a ___ for the app. | ticket | printer | monitor | mistake | token = eine Art Eintrittskarte.
+A The token is old. It is ___. | expired | excited | expensive | exact | expired = abgelaufen.
+A "The app ___ not see your password." Which word is correct? | does | do | is | has | he/she/it: does not.
+C OAuth 2.0 is called a login protocol. What is the correction? | It handles authorization; OpenID Connect adds identity. | It handles encryption; OpenID Connect adds compression. | It handles passwords; OpenID Connect adds longer ones. | It handles logins; OpenID Connect handles logouts. | OpenID Connect supplies the ID token.
+C What problem did OAuth solve for users of third-party apps? | They no longer hand over their password. | They no longer need an account anywhere. | They no longer see ads in the app. | They no longer have to install updates. | Access can also be limited and withdrawn.
+C Why does a mobile app use the authorization code flow with PKCE? | It can't keep a client secret safe. | It can't open a browser window. | It has no access to the internet. | It may not store any user data. | PKCE protects an intercepted code from misuse.
+C An app requests access to all files but needs only one folder. Which principle does this violate? | least privilege | high availability | loose coupling | fair use | Ask for the narrowest scope possible.
+C A refresh token is stolen. Why is that worse than a stolen access token? | The thief can keep getting new access tokens. | The thief learns the password of the account. | The thief can read the source code of the app. | The thief can change the name of the identity provider. | Rotation and revocation limit the damage.
+@e18
+A The page opens in 1 second. It is ___. | fast | slow | late | broken | fast = schnell.
+A The app is easy to use. The ___ is good. | usability | price | server | license | usability = Benutzbarkeit.
+A Page A needs 2 seconds. Page B needs 5 seconds. Which page is faster? | A | B | both | none | weniger Zeit = schneller.
+A The text is too small. Users can't ___ it. | read | hear | print | open | read = lesen.
+A "The users ___ happy with the new design." Which word is correct? | are | is | am | be | users = Plural.
+C Why is the 95th percentile more informative than the average response time? | It reveals what slow requests feel like. | It ignores all the slow requests. | It is measured on a faster server than the average. | It needs no measured data at all. | An average can hide a minority of very slow requests.
+C A developer wants to optimize a loop "because it looks slow." What should come first? | a measurement with a profiler | a faster processor for the server | a rewrite of it in assembly language | a discussion with the customer | Intuition about bottlenecks is often wrong.
+C The server answers in 50 ms, yet the page feels slow. Where should you look next? | at the scripts and images in the browser | at the log files of the database server | at the indexes of the database tables | at the contract with the customer | The user experiences the whole path.
+C A long process can't be made faster. How can usability still improve? | show progress and let the user keep working | hide the process until users complain | hide the process until it has finished without an error | ask the user to restart the computer | Perceived waiting time counts as well.
+C In a usability test, the user can't find a function. What should the moderator do? | stay silent and observe a little longer | explain where the button is at once | tell the user to concentrate more | write down that the user is not suitable | Helping too early hides the problem.
+@e19
+A The program needs more RAM every hour. This is a memory ___. | leak | card | key | test | memory leak = Speicherleck.
+A The program doesn't need the memory now. It is ___. | free | full | busy | hot | free = frei.
+A The garbage collector cleans the ___. | memory | keyboard | printer | screen | garbage collector = „Müllabfuhr“ im Speicher.
+A The RAM is full. The computer is ___. | slow | fast | new | cheap | slow = langsam.
+A 1 GB is about ___ MB. | 1,000 | 10 | 100 | 1 | 1 GB ≈ 1.000 MB.
+C A Java program has a garbage collector and still leaks memory. How? | References to unneeded objects are kept. | The collector runs only on Windows systems. | Java objects can't be removed by design. | The program has too few classes. | Forgotten entries in static lists are typical.
+C Stack and heap: Which statement is correct? | Local call data is on the stack; dynamic objects are on the heap. | Local call data is on the heap; dynamic objects are on the stack. | The stack is on the disk; the heap is in the processor. | The stack is for numbers; the heap is for text. | The stack is cleaned up automatically on return.
+C A C function returns the address of a local variable. What is wrong with this pointer? | It refers to memory that was already freed. | It refers to a variable that is constant. | It points to two objects at the same time. | It points to the first element of a list. | This is called a dangling pointer; using it leads to undefined behavior.
+C How does Rust ensure memory safety without a garbage collector? | with ownership rules checked at compile time | with a garbage collector that runs only at the end | with a restart of the program each hour | with a copy of all the data on the disk | The borrow checker rejects unsafe sharing.
+C A real-time control system avoids garbage collection. What is the reason? | Pauses would come at unpredictable moments. | The collector deletes data that is in use. | Real-time systems have unlimited memory. | The collector works only with text data. | Predictability matters more than comfort here.
+@e20
+A You type "pri", and the AI shows "print()". This is a ___. | suggestion | contract | password | backup | suggestion = Vorschlag.
+A You like the suggestion. You press the ___ key. | Tab | Power | Volume | Mute | Mit Tab nimmt man den Vorschlag an.
+A You don't like the suggestion. What do you do? | ignore it | accept it | buy it | pay for it | ignore = nicht beachten.
+A The AI makes the code shorter and cleaner. The result is the ___. | same | opposite | worst | wrong one | Beim Refactoring bleibt das Ergebnis gleich.
+A "___ this function, please." You want to understand it. | Explain | Explains | Explaining | Explained | Bitte mit Grundform.
+C The AI refactors a method, and an edge case now behaves differently. What was missing? | tests that describe the current behavior | a longer name for the method | a newer version of the editor and its AI extension | a comment with today's date | Without tests, changes in behavior go unnoticed.
+C An AI explanation of legacy code sounds convincing. What should you still do? | verify it by running the code with examples | copy it into the documentation so that others can use it | trust it because the text is fluent | translate it to see if it's still true | Fluency isn't evidence.
+C Completion suggests code from context in open files. What follows from this? | Good names nearby lead to better suggestions. | Closed files are deleted from the project. | The order of the suggestions is always random. | Only the last line you typed matters. | The model continues the style it sees.
+C What is a realistic danger of accepting many small suggestions quickly? | You own code you've never really read. | Your keyboard skills are lost in a week. | The editor runs out of suggestions. | The program can no longer be saved. | Review fatigue sets in when everything looks plausible.
+C Which refactoring request is most likely to succeed? | Extract the tax calculation into its own function; keep the behavior. | Make this whole project better and more modern. | Go through all the files and improve everything that looks a bit strange to you. | Rewrite it the way a really good developer would. | A narrow goal can be checked.
+@e21
+A You write a program. Who is the author? | you | the computer | the customer | the school | author = Urheber.
+A You copy code from a website. First, read the ___. | license | menu | weather report | timetable | license = Lizenz.
+A "Is it OK to use this picture?" "No, it isn't ours. We need ___." | permission | a printer | a server | a password | permission = Erlaubnis.
+A The AI gives an unfair answer about a group of people. This is ___. | bias | an update | a bonus | a backup | bias = Voreingenommenheit.
+A "Tell the customer that you ___ AI." Be honest. | use | uses | using | to using | you use.
+C In Germany, can an AI system be the author of a work? | No, authorship requires a human creator. | Yes, if the system was paid for. | Yes, if the output is longer than a page. | No, except for programs that run without errors. | German copyright law protects personal intellectual creations.
+C A suggestion is almost identical to a GPL project. What is the prudent step? | check the origin and the license before using it | rename the variables and carry on | delete the comments and change the order of the functions | use it, since the tool is responsible | Renaming doesn't remove a license obligation.
+C Which question is ethical rather than legal? | Is it fair to present AI work as my own achievement? | Does this license require a copyright notice in the finished product? | May we ship this library to other countries? | How long does the copyright protection last? | Something can be allowed and still be unfair.
+C An AI tool for hiring prefers applicants who resemble current staff. Where does this come from? | from past decisions in the training data | from the speed of the server hardware | from the design of the user interface | from the number of applications received | The system repeats old patterns on a large scale.
+C A company publishes rules for AI use in development. Which point is most essential? | which data may be entered into which tools | how polite the prompts to the tool should be | which font is used for generated code | how many prompts are allowed before lunch | Confidential and personal data are the biggest risk.
+@e22
+A A game shows 60 pictures in one ___. | second | hour | day | week | 60 fps = 60 Bilder pro Sekunde.
+A The player has three lives. He loses one. How many lives does he have now? | two | three | one | four | 3 − 1 = 2.
+A The player presses "jump." The figure goes ___. | up | down | home | off | jump = springen.
+A The ball touches the wall. This is a ___. | collision | download | backup | color | collision = Zusammenstoß.
+A "The player ___ 100 points." Which word is correct? | gets | get | getting | to get | he/she/it: gets.
+C Movement is multiplied by "delta time." What does this prevent? | The game running faster on a faster computer. | The game losing its scores after a crash. | The player moving in the wrong direction. | The graphics card using too much memory. | Speed then depends on time, not on the number of frames.
+C At 60 frames per second, how much time does the program have per frame? | about 16.7 milliseconds | about 60 milliseconds | about 1.6 milliseconds | about 166 milliseconds | 1,000 divided by 60 is about 16.7.
+C Hundreds of bullets are created and destroyed each second. Which technique avoids stutter? | object pooling | deep inheritance | screen sharing | data mining | Used objects are recycled instead of being recreated.
+C Why does a multiplayer server check the players' actions itself? | A manipulated client could report impossible actions. | A client can't send its data while the graphics card is drawing a picture. | The server should decide who buys the game. | The server has the better graphics card. | "Never trust the client" applies to games too.
+C Why might a studio use an existing engine such as Unity or Godot? | Physics, rendering, and input are already solved. | Games made with an engine never have bugs. | Engines automatically create the story and all the levels of a game. | Customers pay more for games with an engine. | The team can concentrate on the game itself.
+@e23
+A The computer learns from ___. | data | keyboards | cables | monitors | data = Daten.
+A The program sees a photo and says "cat." It can ___ a cat. | recognize | repair | print | download | recognize = erkennen.
+A We have 1,000 photos. 800 are for training. The others are for testing. How many are for testing? | 200 | 800 | 1,000 | 1,800 | 1.000 − 800 = 200.
+A A neural network is a model. The idea comes from the ___. | brain | printer | internet | calendar | brain = Gehirn.
+A "More data ___ often better." Which word is correct? | is | are | am | be | Im Alltag: data is.
+C A model is perfect on training data but poor on new data. What is this called? | overfitting | underclocking | oversampling | refactoring | It memorized instead of generalizing.
+C 99 percent of transactions are honest. A model that always says "honest" is 99 percent accurate. What does this show? | Accuracy can mislead with unbalanced classes. | The model is ready for use in a bank. | The data contains too many fraud cases. | The model has learned to recognize most of the fraud cases. | Recall on the fraud cases is zero.
+C Why must the test data stay out of the training? | Otherwise the result is too optimistic. | Otherwise the training takes half the time. | Otherwise the file format is no longer valid. | Otherwise the model forgets the training data. | This mistake is called data leakage.
+C When is deep learning probably the wrong choice? | with a small table and a need for clear explanations | with millions of labeled pictures of road signs and traffic lights | with many hours of recorded speech | with large amounts of text in many languages | A decision tree may be just as good and easier to explain.
+C A model worked well in 2023 and is unreliable today without any change. What is the likely reason? | The real-world data has changed. | The model files have become older. | The processor has lost its speed. | The training data was deleted. | This is known as data drift; models need monitoring.
+@h1
+A Unix is an ___ system. | operating | office | open window | orange | operating system = Betriebssystem.
+A Unix is from the year 1969. Is it old? | Yes, it is. | No, it isn't. | Yes, it has. | No, it can't. | 1969 ist lange her.
+A Linux is ___ Unix. | similar to | part of Windows and | older than | the same age as | similar to = ähnlich wie.
+A Ken Thompson and Dennis Ritchie ___ Unix. | made | make | makes | making | Vergangenheit: made.
+A Dennis Ritchie made the language ___. | C | Java | Python | PHP | C kommt von Dennis Ritchie.
+C Unix was rewritten in C in the early 1970s. Why was this so important? | It could be moved to other hardware more easily. | It no longer needed any kind of hardware. | It could then be used only by one person. | It became faster than any program that was written in assembly language. | Before that, systems were tied to one machine.
+C "Do one thing and do it well." How does this idea show in practice? | small tools are combined through pipes | one large program performs every task | each tool needs a graphical window | every user writes their own kernel | The output of one tool is the input of the next.
+C Linux isn't derived from Unix source code. What is the accurate description? | a Unix-like system written from scratch | an official new version of AT&T Unix | a graphical interface for Unix servers | a commercial copy sold by Bell Labs | Linus Torvalds started it in 1991.
+C Why did the Unix variants of the 1980s become a problem? | Programs had to be adapted to each vendor's version. | Programs could be run without an operating system. | All the vendors used exactly the same system. | Universities weren't allowed to use computers. | POSIX was created to standardize the interfaces.
+C On Unix, a program can write to a printer or a disk in the same way. What is the benefit of this design? | Devices and data use the same simple operations. | Every device works without its own driver. | Files never need any access rights. | Programs can work without reading any data. | Open, read, write, and close work for many things.
+@h2
+A "Simula" is an old ___. | programming language | very old computer game | printer | web browser | Simula ist eine frühe Sprache mit Objekten.
+A Simula is from Norway. Norway is in ___. | Europe | Asia | Africa | Australia | Norwegen liegt in Europa.
+A Java is from 1995. C++ is from 1985. Which one is older? | C++ | Java | both | none | 1985 war früher.
+A Today, many languages ___ objects. | have | has | having | is | languages = Plural.
+A The people wanted to ___ a ship in the program. They made a "ship" object. | simulate | buy | print | delete | Simula war für Simulationen.
+C Alan Kay later said the key idea of OOP wasn't objects but something else. What? | messaging between objects | inheritance over many levels | saving memory with classes | drawing diagrams before coding | He compared objects to cells that exchange messages.
+C Why is Simula 67 considered the origin of OOP? | It introduced classes, objects, and inheritance. | It was the first language with a graphical editor. | It was the first language that used a compiler. | It introduced the keyword "goto" for objects. | It was designed for simulations in Oslo.
+C What was Bjarne Stroustrup's goal with "C with Classes"? | combining Simula's structure with the speed of C | replacing C with a simpler language for school beginners | writing a web browser without a compiler | removing functions from programming | It was renamed C++ in 1983.
+C Smalltalk sold less than C++, yet its influence was great. In what respect? | It shaped graphical interfaces and development tools. | It became the standard language for databases. | It was the first language that could be translated into machine code. | It replaced assembly language in all processors. | It came from Xerox PARC.
+C Why did OOP become dominant mainly in the 1990s? | Growing programs and graphical interfaces suited it. | Older languages were forbidden by new laws. | The older languages could no longer be used on personal computers. | Companies wanted programs without any data. | C++ and Java brought it into everyday business.
+@h3
+A Python is from 1991. Java is from 1995. Which year is later? | 1995 | 1991 | 1990 | 1985 | later = später.
+A Python's name comes from the comedy group "Monty ___." | Python | Ruby | Perl | Pascal | Nicht von der Schlange.
+A Guido van Rossum is from the ___. He made Python. | Netherlands | office | internet | programming | the Netherlands = die Niederlande.
+A Swift is for ___ apps. | iPhone | Xbox | printer | TV tower | Swift ist von Apple.
+A Go is a language from ___. | Google | Lego | IKEA | BMW | Go kommt von Google.
+C "Write once, run anywhere." Which technology made this promise of Java possible? | bytecode on a virtual machine | a separate processor for Java | direct translation to machine code | a copy of Windows in each program | The JVM exists for many platforms.
+C Why did the move from Python 2 to Python 3 take so long? | The versions weren't compatible. | Python 3 was sold at a high price. | Python 2 was faster to install. | Python 3 had no documentation. | Support for Python 2 ended in 2020.
+C Kotlin became popular on Android. What made the change easy for teams? | It works together with existing Java code. | It removes the need for an Android SDK. | It needs no virtual machine on a phone. | It was the first language for phones. | Projects could migrate file by file.
+C Rust and Go are both called modern system languages. What is a key difference? | Go uses a garbage collector; Rust doesn't. | Go has no compiler; Rust has two. | Go is for websites; Rust is for spreadsheets. | Go was developed in 1970; Rust in 1980. | Rust checks ownership at compile time instead.
+C What do many newer languages have in common compared with C? | They prevent whole classes of memory errors. | They require the developer to free all memory. | They can be used only for a single purpose. | They were all developed by one company. | Safety by default became a design goal.
+@h4
+A HTML is for the ___ of a web page. | structure | price | owner | speed | HTML = Aufbau der Seite.
+A CSS makes a web page ___. | beautiful | expensive | empty | silent | CSS = Aussehen.
+A The first website is from 1991. How old was it in 2021? | 30 years | 20 years | 10 years | 40 years | 2021 − 1991 = 30.
+A JavaScript ___ web pages interactive. | makes | make | making | to make | he/she/it: makes.
+A PHP runs on the ___. | server | mouse | monitor | keyboard | PHP läuft auf dem Server.
+C JavaScript was created in about ten days in 1995. Which consequence is still felt? | Some odd behavior can't be changed without breaking websites. | The language can still be used only in one browser. | The language has never received any new features. | The language may be used only in browsers, not on servers or in other programs. | Backward compatibility is a basic rule of the web.
+C Why did AJAX change web applications around 2005? | Parts of a page could be updated without reloading it. | Pages could be viewed without an internet connection. | Pages no longer needed any HTML or CSS at all. | Servers could send web pages by e-mail instead. | Gmail and Google Maps made it famous.
+C Flash disappeared from the web by the end of 2020. What took over its tasks? | HTML5, CSS, and JavaScript | Java applets and ActiveX | PDF files and Word macros | Perl scripts and CGI | Open standards work without a plug-in.
+C PHP was often ridiculed but spread widely. What explains its success? | easy hosting and mixing code directly with HTML | the strictest type system of its time | a license that was sold by Microsoft | a contract that made it the only language allowed on Linux servers | WordPress alone runs a large share of websites.
+C What was the original meaning of the letters PHP? | Personal Home Page | Private Host Protocol | Public Hypertext Program | Page Header Parser | Today it stands for "PHP: Hypertext Preprocessor."
+@h5
+A "Pong" is a game like ___. | tennis | chess | soccer with cars | cards | Pong = Tischtennis.
+A Pong is from 1972. It is an ___ game. | old | online | expensive | office | 1972 ist lange her.
+A In a text adventure, you ___ words. | type | drive | hear | print | Man tippt Befehle ein.
+A "go north" What is "north"? | a direction | a number | a color | a player | north = Norden.
+A In "Pac-Man," the yellow figure ___ dots. | eats | eat | eating | to eat | he/she/it: eats.
+C Why did text adventures work well on early computers? | Text needed very little memory and graphics power. | Text was the only data type that could be stored. | Graphics were forbidden in university networks. | Players had to print each page anyway. | The pictures were created in the player's mind.
+C What was the biggest technical challenge of a text adventure's parser? | understanding many different ways of saying something | drawing the rooms in three dimensions | connecting several players over a slow telephone network | reproducing the voice of the player | "Take lamp" and "pick up the lamp" mean the same.
+C The North American video game crash of 1983 had several causes. Which one is usually named? | a flood of poor-quality games | a worldwide lack of televisions | a ban on home computers | a strike by the game developers | Nintendo later introduced strict quality control.
+C Infocom games ran on many different computers. How was this done? | with a virtual machine, the Z-machine | with a separate team for each player | with a cable between the computers | with cards printed for each system | The same idea later made Java famous.
+C Why is preserving early games difficult today? | Old media decay and the original hardware is rare. | Old games are too large for modern disks. | Old games can't be played by more than one person. | Old games were never stored on any medium. | Emulators help, but the rights are often unclear.
+@h6
+A A company that makes games is a game ___. | studio | server | engine | license | studio = Entwicklerstudio.
+A The game costs 60 euros. You buy two. How much is it? | 120 euros | 60 euros | 62 euros | 30 euros | 2 × 60 = 120.
+A The game is ready. People can ___ it now. | buy | build | write | test for the first time | buy = kaufen.
+A Many people work on a big game. They work in ___. | teams | files | networks | databases | team = Team.
+A "Indie" games are often from ___ teams. | small | giant | no | old | indie = unabhängig, oft klein.
+C What is meant by "crunch" in the game industry? | long phases of overtime before a deadline | a method for compressing game files | the first meeting with a new publisher | a sharp fall in the price soon after the release | It's criticized for harming health and quality.
+C "Free-to-play" games cost nothing to start. Where does the money usually come from? | a small share of players who buy items | a state subsidy for each new player | a monthly fee that every player must pay | the sale of the game's source code | The model raises questions about fairness and addiction.
+C A 2004 letter by the partner of an EA developer became famous. What did it denounce? | excessive unpaid overtime | illegal copying of games | the violent content of games | the price of game consoles | It led to lawsuits and a debate about working conditions.
+C How did digital stores such as Steam change the market for small studios? | They could sell worldwide without boxes or retailers. | They had to open shops in every large city. | They were no longer allowed to set a price. | They were finally allowed to produce games for more than one platform. | The downside is enormous competition for attention.
+C A game is released unfinished and repaired with patches later. What made this practice possible? | permanent internet connections | cheaper cartridges | much shorter development times for most games | the end of game testing | In the cartridge era, a release was final.
+@h7
+A Tetris is from ___. | Russia | France | Brazil | Canada | Tetris entstand 1984 in Moskau (damals Sowjetunion).
+A In Tetris, the blocks fall ___. | down | up | left | behind | fall down = herunterfallen.
+A The line is full. What happens to the line? | It disappears. | It gets bigger. | It turns blue. | It falls up. | disappear = verschwinden.
+A One Tetris block has four squares. How many squares do three blocks have? | 12 | 7 | 9 | 16 | 3 × 4 = 12.
+A "Alexey Pajitnov ___ Tetris in 1984." Which word is correct? | invented | invent | invents | inventing | 1984 → Simple Past.
+C Pajitnov earned almost nothing from Tetris at first. Why? | The rights were handled by the Soviet state. | The game wasn't popular outside Moscow. | He had sold the game to a friend in 1984. | He had published the game without a name. | He received royalties only from 1996 onward.
+C Why was the licensing history of Tetris so complicated? | Rights were sold on before they were properly granted. | The game was translated into more languages than the contracts allowed. | Nobody could say how the game was to be played. | The source code was lost before the first sale. | Several companies believed they owned the same rights.
+C What role did Henk Rogers play? | He secured the handheld rights for Nintendo in Moscow. | He wrote the very first version on an Elektronika 60. | He composed the melody for the arcade version. | He led the Soviet agency for software export. | The Game Boy version became a huge success.
+C Why was Tetris such a good match for the Game Boy? | Rounds are short, and no language or color is needed. | The game could be played only with a second screen. | The console had been invented for this one game. | The game required a permanent network connection. | It appealed to adults as well as children.
+C From a programmer's view, what makes Tetris a popular exercise? | It covers arrays, rotation, timing, and collision in a small project. | It can be written without loops, conditions, or any kind of data structure at all. | It requires advanced knowledge of 3D graphics. | It has no clear rules, so every result is correct. | The rules are simple, but the details are instructive.
