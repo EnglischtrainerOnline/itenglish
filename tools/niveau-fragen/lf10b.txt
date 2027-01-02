@@ -1,0 +1,496 @@
+# Fragen auf A1 und C1–C2 zu LF10b. Format und Regeln: siehe Kopf von lf1.txt. Falsche Antworten kommen aus dem Fachgebiet und sind nie albern.
+@c1
+A A server "serves." It gives services to ___. | clients | keyboards | cables | monitors | client = Rechner, der einen Dienst nutzt.
+A The server has one job: It saves files. What is its role? | file server | web server | mail server | print server | role = Rolle, Aufgabe.
+A Ubuntu Server is a ___ system. | Linux | Windows | macOS | Android | Ubuntu ist Linux.
+A "We ___ two servers in our office." Which word is correct? | have | has | having | is have | we have.
+A You don't need the web server role. What do you do? | remove it | install it twice | update it every day | rename it | remove = entfernen.
+C A customer wants Active Directory, file shares, and a Linux-based web application. What is a sensible recommendation? | a mix of Windows and Linux servers | Windows servers for every purpose | Linux servers for every purpose | one server with two boot options | Each platform is used where it is strongest.
+C Why is the choice between "Server Core" and "Desktop Experience" more than a matter of taste? | It affects updates, attack surface, and skills needed. | It affects only the color scheme of the login screen. | It determines how many clients may connect at once. | It determines whether the server can use a domain. | Fewer components mean fewer patches but more command-line work.
+C A single server hosts DNS, mail, database, and backup. Which argument for separation is strongest? | A fault or reboot then hits only one service. | A fault or reboot then hits all the services. | Each of the services then needs fewer updates. | Each of the services then uses the same port. | Maintenance windows also become easier to plan.
+C "Linux is free, so the server costs nothing." What does this calculation ignore? | operation, support, and training | the annual fee for each installed command | the license for the kernel | the fee for every login | The license is only part of the total cost of ownership.
+C A role was added "temporarily" three years ago, and nobody knows why. What should happen? | clarify its use, then remove or document it | delete it at once without asking anyone | leave it alone because it has never failed | move it to the domain controller for safety | Forgotten services are typical weak points.
+@c2
+A The server has 32 GB of memory. We use 8 GB. How much is free? | 24 GB | 8 GB | 32 GB | 40 GB | 32 − 8 = 24.
+A Ten new users come. The server needs ___ memory. Which word is correct? | more | fewer | no | less | more = mehr.
+A CPU means: the ___ of the computer. | processor | screen | disk | fan | CPU = Prozessor.
+A "The server is too small ___ 200 users." Which word is correct? | for | of | to | at | too small for = zu klein für.
+A We look at the numbers from last year. Then we ___ the next year. Which word is correct? | plan | play | place | plant | plan = planen.
+C Ten VMs each need 4 GB, and the hypervisor needs 4 GB; 25 percent should stay free. How much RAM should be installed at least? | about 59 GB | about 44 GB | about 55 GB | about 80 GB | 44 / 0.75 = 58.7 GB.
+C Developers request 16 cores "to be on the safe side," but measurements show that two are busy. What is the best approach? | start small and expand when data shows the need | approve the request so that development isn't delayed | refuse every request that exceeds two cores | assign the cores to another project for now | Right-sizing relies on measurements.
+C Why can a VM with many virtual CPUs run more slowly than one with few? | It must wait for enough free physical cores. | It must be restarted for each virtual core. | It divides its memory among the many CPUs. | It loses its network connection under load. | This is called CPU ready or co-stop time.
+C A database server has free CPU and RAM but reacts slowly. Which resource do you suspect first? | storage input and output | the number of user accounts | the screen resolution | the length of the host name | Databases are often limited by I/O.
+C Capacity figures are collected, but nobody looks at them. What is missing? | thresholds and a person in charge | a larger disk for the figures | a second set of the same figures | a faster server for the reports | Data without responsibility has no effect.
+@c3
+A The server has a disk. The disk is for ___. | data | power | sound | light | Die Festplatte speichert Daten.
+A Three disks of 2 TB each. How many TB are there in total? | 6 TB | 2 TB | 3 TB | 5 TB | 3 × 2 = 6.
+A An SSD is ___ than a hard disk. Which word is correct? | faster | fast | fastest | more fast | Vergleich: faster than.
+A RAID 0 is fast, but not ___. One broken disk, and all is lost. | safe | cheap | small | new | safe = sicher.
+A A new disk waits in the server. It starts when another disk breaks. It is a ___ disk. | spare | square | special offer | sparse | spare = Ersatz-.
+C A virtual machine host needs high random write performance and tolerates no data loss from a single disk. Which setup fits? | RAID 10 with SSDs | RAID 0 with SSDs | RAID 5 with large HDDs | one single NVMe drive | Mirroring and striping avoid the parity penalty.
+C Eight 8 TB disks are configured as RAID 5 with one hot spare. What is the usable capacity? | 48 TB | 56 TB | 64 TB | 40 TB | Seven disks in RAID 5: (7 − 1) × 8 TB.
+C Write cache is enabled without a battery or flash backup. What can happen in a power failure? | Confirmed data is lost. | The disks are encrypted. | The data is written twice. | The cache is extended. | The controller has already reported success to the system.
+C Why is the operating system often placed on a separate mirrored pair of disks? | Data volumes can be rebuilt independently. | Operating systems can't be started from RAID. | The system then needs no backups anymore. | The license requires two physical disks. | System and data have different requirements.
+C Monthly "scrubbing" is scheduled for an array. What is its purpose? | finding hidden read errors early | deleting files nobody has opened | cleaning dust from the disks | reducing the number of disks | Latent errors would otherwise surface during a rebuild.
+@c4
+A SAN means Storage Area ___. | Network | Number | Notebook | News | SAN = Speichernetzwerk.
+A The NAS has an IP address. So it is in the ___. | network | printer | monitor | cable box | NAS hängt im Netzwerk.
+A The NAS is full. What can we do? | add a disk | add a user | add a printer | add a monitor | Eine weitere Festplatte schafft Platz.
+A "All users ___ their files on the NAS." Which word is correct? | save | saves | saving | is saving | Mehrzahl: save.
+A A SAN is expensive. A NAS for a small office is ___. Which word is correct? | cheaper | cheap as | cheapest of | more cheap | cheaper = billiger.
+C A cluster of hypervisors needs shared block storage over the existing Ethernet network. Which protocol is the obvious choice? | iSCSI | SMTP | FTP | SNMP | It carries SCSI commands over TCP/IP.
+C Why should iSCSI traffic run in its own VLAN or network? | Other traffic must not slow it down. | iSCSI can't be used with IP addresses. | Users should be able to see the disks. | The storage needs a public IP address. | Isolation improves performance and security.
+C Each server is connected to the storage by two paths through two switches. What is this called, and what for? | multipathing, to survive the failure of one path | deduplication, to store data only once per path | zoning, to hide the storage from both switches | tiering, to move old data to the slower switch | The operating system uses a multipath driver.
+C Hot data moves automatically to SSDs, cold data to HDDs. Which goal does tiering serve? | balancing speed and cost | replacing all the backups | encrypting the old data | reducing the number of users | Expensive capacity is reserved for active data.
+C Storage vendor A promises "500,000 IOPS." Which follow-up question exposes marketing? | At what block size and read-write ratio? | In which color is the front panel available? | How many employees does the vendor have? | Since when has the product been on sale? | IOPS figures mean little without test conditions.
+@c5
+A Proxmox, VMware, and Hyper-V are for ___. | virtual machines | e-mails | spreadsheets | printers | Damit betreibt man virtuelle Maschinen.
+A Hyper-V is from ___. | Microsoft | Apple | Google | Oracle | Hyper-V ist von Microsoft.
+A The VM is off. You click "___." Which word is correct? | Start | Stop | Delete | Pause | start = starten.
+A "You can ___ a VM to another server." It is there now. Which word is correct? | move | moves | moving | movie | move = verschieben.
+A The real server is the host. The VM is the ___. | guest | ghost | guide | guard | guest = Gast.
+C After Broadcom's takeover of VMware, many firms examined alternatives. What was the main reason? | changed licensing and higher costs | the end of support for Linux guests | a ban on virtualization in Europe | the loss of all existing machines | Dependence on a vendor's pricing is a business risk.
+C A VM is to be moved from VMware to Proxmox. What usually needs attention? | disk format, drivers, and network settings | the user's password and the desktop picture | the number of files and their alphabetical order | the brand of the keyboard and of the monitor | VirtIO drivers, for example, must be present in the guest.
+C Live migration fails between two hosts with different processor generations. Which setting helps? | a common CPU compatibility mode | a higher screen resolution | a fresh snapshot of the VM before moving | a longer name for the host | The guest then sees only features available on both hosts.
+C Fifty snapshots have accumulated on a production VM. What are the consequences? | poor performance and high storage use | better performance but higher storage use | automatic backups at another site | a longer warranty for the server | Long chains must be read and merged.
+C Which disk setting saves space but requires monitoring? | thin-provisioned disks | fully allocated disks | pass-through disks | write-protected disks | The storage may be overcommitted.
+@c6
+A You install a new server. What does it need first? | a name and an IP address | a printer and a scanner | many users | a website | Name und IP-Adresse gehören zur Grundeinrichtung.
+A You start the server from a USB ___. | stick | stock | stack | steak | USB stick.
+A The installation is ready. Now we install the ___. They are new. Which word fits? | updates | uploads | cables | monitors | Nach der Installation: Updates.
+A "Please enter a strong ___ for the administrator." Which word is correct? | password | postcard | passport | pass word list | password = Passwort.
+A "The server ___ three times during the installation." Which word is correct? | restarts | restart | restarting | are restarting | Einzahl: restarts.
+C A new server was given 10.0.0.120, an address inside the DHCP range. What may happen? | A client may receive the same address. | The server may receive a second host name. | The DHCP range may be deleted by the server. | The server may no longer need a gateway. | Exclude static addresses from the scope or use a reservation.
+C A server is connected to the internet before updates and firewall are in place. What is the risk? | It may be compromised within minutes. | It may receive too many updates at once. | It may lose its host name permanently. | It may use up the license of the firewall. | Automated scans find unprotected systems quickly.
+C Twenty identical servers are to be installed. What speaks for an unattended installation? | consistency and less manual effort | more variety among the servers | closer control of each installation by hand | fewer requirements for planning | Answer files or images avoid individual mistakes.
+C Why should /var or the log directory be placed on its own partition on Linux? | Full logs can't block the whole system. | Logs can be read only from a partition. | The kernel refuses large log files. | Partitions make logging unnecessary. | The root file system stays usable.
+C The installation is complete. Which step separates a professional from an amateur? | hardening and documenting the system | changing the background on the desktop | switching off all automatic messages | deleting the installation instructions | Secure settings and records belong to the job.
+@c7
+A All servers have the same settings. This makes work ___. Which word is correct? | easier | easy than | easiest of | more easy | easier = einfacher.
+A You change a setting. Then you write it down. What do you write? | what, when, and why | only the weather | the price of the server | the user's age | Was, wann, warum.
+A "Setting" means ___ in German. | Einstellung | Anstellung | Bestellung | Vorstellung | setting = Einstellung.
+A You want to change the server. You ask your boss first. He says yes. Now you have his ___. | approval | apple | appointment | application | approval = Genehmigung.
+A "The configuration ___ not correct." Which word is correct? | is | are | am | have | Einzahl: is.
+C A security baseline disables an old protocol that one machine still needs. How should this be handled? | documented exception with a time limit | silent change on that one machine without a record | removal of the baseline for everyone | replacement of the whole department | Exceptions must be visible and temporary.
+C Two servers that should be identical behave differently. Which step is most efficient? | comparing both with the defined baseline | reinstalling both on the same afternoon | asking users which one they prefer | waiting until both behave the same way | Differences reveal the drift.
+C The CIS Benchmarks are applied in full without testing. What is the danger? | Strict settings may break applications. | Strict settings can never be reversed. | The benchmarks apply only to printers. | The servers become easier to attack. | Hardening must be tested in a pilot.
+C "Snowflake server" is a critical term. What does it describe? | a unique system that nobody can rebuild | a cold system in an air-conditioned room | a new system without any configuration | a system that runs only in the winter | Manual changes over years make it irreplaceable.
+C Why should the configuration repository itself be strictly protected? | Whoever changes it changes all servers. | Whoever reads it loses access rights. | It contains only outdated information. | It can't be restored from a backup. | It is a powerful point of attack.
+@c8
+A You know the name of the server. You don't know the number. Who helps? | DNS | RDP | FTP | RAID | DNS übersetzt Namen in Adressen.
+A A new PC needs an IP address. Who gives it one? | DHCP | RAID | HTTP | SMTP | DHCP vergibt Adressen.
+A The address is free again after 8 days. This time is the ___ time. | lease | lunch | late | last | lease time = Gültigkeitsdauer.
+A "The PC can't ___ the server name." Which word is correct? | find | finds | found | finding | can't + Grundform.
+A The printer has the address 10.0.0.50. Can the PC have the same address at the same time? | no | yes | yes, always | yes, at night | Jede Adresse nur einmal.
+C Clients use the router as their DNS server and can't join the domain. Why? | It doesn't know the domain's service records. | It doesn't support private IP addresses. | It can be used only for devices in the guest network. | It answers queries more quickly than AD. | Domain members need the internal DNS servers.
+C Stale DNS records point to PCs that no longer exist. Which function cleans up? | scavenging | forwarding | tunneling | mirroring | Old dynamic entries are removed after set intervals.
+C Two DHCP servers hand out the same range without knowing about each other. What is the result? | address conflicts among clients | faster address assignment | automatic load balancing between both | encrypted address leases | Use failover or split scopes.
+C Internal and external users should receive different addresses for the same name. What is this called? | split-brain DNS | round-robin DNS | reverse DNS | recursive DNS | Inside, the private address is returned; outside, the public one.
+C A single DNS server handles 600 clients. Which sentence describes the risk best? | If it fails, hardly anything works. | If it fails, only websites are slower. | If it fails, DHCP takes over its tasks. | If it fails, clients notice nothing. | Almost all services depend on name resolution.
+@c9
+A AD means Active ___. | Directory | Driver | Display | Document | Active Directory.
+A The domain controller checks your name and ___. | password | printer | salary | desk | Er prüft Name und Passwort.
+A The company is "Huber." The domain is "huber.___." Which ending is for internal use? | internal | cable | mouse | screen | .internal ist für interne Netze vorgesehen.
+A "The users ___ in Active Directory." Which word is correct? | are | is | am | be | Mehrzahl: are.
+A We have two domain controllers. One is down. Can users log in? | Yes, they can. | No, they can't. | No, never. | Only the boss can. | Der zweite übernimmt.
+C A branch office has a poorly secured server room but needs local logins. Which solution is intended for this? | a read-only domain controller | a full controller without a lock | a shared account for the branch | a printed list of all passwords | It stores only selected credentials and accepts no changes.
+C A domain controller is restored from an old VM snapshot. Why can this be harmful? | Replication may become inconsistent. | The server receives a new serial number. | All the users have to change their names. | The snapshot deletes the other controllers. | Modern hypervisors mitigate this "USN rollback," but care is still needed.
+C Why should nobody browse the web on a domain controller? | A compromise would affect the whole domain. | The browser would block the login service. | Websites can't be displayed on servers. | The history would be replicated to all PCs. | Tier-zero systems need the strictest protection.
+C One domain or several: what speaks for the simplest design? | less administration and fewer trust issues | more administrators and more passwords | better use of all the FSMO roles | separate administrators for each department | Organizational structure can be mapped with OUs.
+C The PDC emulator is unavailable. What will users notice first? | problems after password changes | missing printers in the office | a new design of the login screen | slower access to the internet | It also serves as the domain's time source.
+@c10
+A Each user has his or her own ___. | account | server | router | domain | account = Konto.
+A Max and Lea work in IT. They are in the same ___. | group | password | file | printer | group = Gruppe.
+A "Please ___ the user to the group." Which word is correct? | add | and | edit out | adds | add = hinzufügen.
+A An OU is like a ___ for users and PCs. | folder | printer | cable | key | OU = Organisationseinheit, wie ein Ordner.
+A Three people use one account. Is this good? | No, it isn't. | Yes, it is. | Yes, it is safe. | Yes, it is fast. | Jeder braucht ein eigenes Konto.
+C User → global group → domain local group → permission. What is the advantage of this model? | Rights and people can be managed separately. | Each user can be given a right of his own. | Groups are no longer needed for the rights. | Permissions are copied to each user's PC. | It is known as AGDLP.
+C Should OUs mirror the company's organizational chart? | Only if this suits administration and policies. | Yes, because users see the OUs every day. | Yes, because the domain requires the same structure. | No, because OUs may not have any names. | OUs serve management, not representation.
+C A help desk should reset passwords but nothing else. What is the right way? | delegate this one right for the relevant OU | add the help desk to the Domain Admins group | give the help desk the administrator password | let users write down new passwords themselves | Least privilege through delegation.
+C An employee is on leave for a year. What should happen to her account? | disable it and keep its settings | delete it and create it again later | leave it active for emergencies | pass it on to her replacement | The SID and group memberships are preserved.
+C A group named "Test2_new_final" has access to payroll data. What does this indicate? | missing naming rules and reviews | careful documentation of access | a group without any members | a successful test of the payroll | Nobody can tell who should be in it.
+@c11
+A LDAP asks the directory: "What is Anna's ___?" It gets an e-mail address. | e-mail | password | last website | PC speed | LDAP fragt Verzeichnisdaten ab.
+A With Kerberos, you get a ___. You show it to the server. | ticket | tablet | token ring | table | ticket = Fahrkarte, hier: Zugangsnachweis.
+A You log in once. You can use many services. This is single ___. | sign-on | sign-off | side | song | single sign-on = einmal anmelden.
+A "The ticket is ___ for 10 hours." After that, it does not work. Which word is correct? | valid | value | volume | vital | valid = gültig.
+A "Do I send my password to every server?" With Kerberos: ___. | no | yes | yes, always | yes, by e-mail | Das Passwort wird nicht herumgeschickt.
+C Kerberos in three steps: which order is right? | ticket-granting ticket, service ticket, access | service ticket, ticket-granting ticket, access | access, service ticket, ticket-granting ticket | service ticket, access, ticket-granting ticket | The TGT is used to request service tickets.
+C LDAP or Kerberos: who does what in a domain? | LDAP queries the directory; Kerberos authenticates. | LDAP authenticates guests; Kerberos stores the files. | LDAP encrypts the disks; Kerberos queries the users. | LDAP assigns addresses; Kerberos assigns host names. | They complement each other.
+C A service account has a weak password and an SPN. Which attack does this invite? | Kerberoasting | ARP spoofing | SQL injection | DNS flooding | An attacker requests a service ticket and cracks it offline.
+C The filter (&(objectClass=user)(!(mail=*))) is used. What does it find? | users without an e-mail address | users with an e-mail address at this firm | all objects except for users | mailboxes without any users | "!" negates the condition that the attribute exists.
+C Access by IP address works, but without Kerberos. Why does the system fall back to NTLM? | Service names are needed for a ticket. | IP addresses are always encrypted. | Kerberos works only over the internet. | NTLM is the more modern procedure. | SPNs are normally based on host names.
+@c12
+A You are at home. The server is in the office. You work on it from home. This is ___ work. | remote | red | real | rental | remote = aus der Ferne.
+A For Linux servers, we often use ___. | SSH | USB | HDMI | RAID | SSH = sichere Fernverbindung.
+A RDP shows the ___ of the other computer. | desktop | keyboard | battery | cable | RDP zeigt den entfernten Desktop.
+A "Wrong password. Please try ___." Which word is correct? | again | against | ago | away | again = noch einmal.
+A You are finished. What do you do on the server? | log out | log in | leave it open | switch it off | log out = abmelden.
+C RDP is open to the whole internet on port 3389. What should be done? | put it behind a VPN or gateway with MFA | move it to port 3390 and leave it there | limit its use to the daytime on weekdays | choose a lower color depth for the session | Changing the port only reduces noise.
+C A jump server is the only way to administer other servers. What does this achieve? | Access is controlled and logged in one place. | Access is possible without any authentication. | Servers can be reached from every device. | Administrators need not remember any names. | It reduces the number of exposed systems.
+C An SSH connection warns, "REMOTE HOST IDENTIFICATION HAS CHANGED." What is the right reaction? | find out why before connecting | delete the warning and carry on | send the password by e-mail | switch to Telnet for the time being | It may be a reinstallation or a man-in-the-middle attack.
+C Admins use their everyday accounts for server work. What is the criticism? | One phishing e-mail could expose the servers. | One account is too little work for the admin. | Everyday accounts can't open a remote session. | Everyday accounts are deleted every evening. | Separate admin accounts limit the risk.
+C A firewall change over SSH cuts off the administrator. Which habit would have prevented the trip to the server? | scheduling an automatic rollback beforehand | writing the change down on paper beforehand | typing the command more slowly than usual | informing all the users about the change | The old rules return unless the change is confirmed.
+@c13
+A A policy is a set of ___. | rules | users | files | disks | policy = Richtlinie, Regeln.
+A The policy says: The screen locks after 10 minutes. You leave for 20 minutes. What is on the screen? | the lock screen | my last document | an error message | the update page | 20 Minuten sind mehr als 10.
+A You can open the file, but you can't delete it. You don't have the ___. Which word is correct? | permission | position | person | percent | permission = Berechtigung.
+A One policy for 500 PCs. How do we set it up? | once, on the server | 500 times, by hand | once per user | every morning | Die Richtlinie wirkt zentral.
+A "Users ___ not install programs." It is not allowed. Which word is correct? | may | has | is | does be | may not = dürfen nicht.
+C Policies are applied in the order local, site, domain, OU. Two settings conflict. Which one wins by default? | the one linked closest to the object | the one that was created first of all | the one from the local computer | the one with the shortest name | The last one applied prevails, unless "Enforced" is set.
+C A new policy has no effect on a PC. Which step gives the quickest answer? | checking the resulting set with gpresult | reinstalling the operating system at once | deleting all other policies in the domain | moving the user to another department | It shows which policies were applied or filtered out.
+C A single policy contains 300 settings for all purposes. What is the disadvantage? | Causes of problems are hard to isolate. | Settings are applied only once a year. | Users can change the settings themselves. | The policy can't be linked to an OU. | Smaller, clearly named policies are easier to manage.
+C A risky policy is to be introduced. What is the safest way? | test it on a pilot OU first | link it to the whole domain | apply it only to the servers | announce it after the rollout | The effect becomes visible without disrupting everyone.
+C Security filtering and WMI filtering both limit a policy. What is the difference? | One uses groups, the other uses system properties. | One uses system properties, the other uses colors. | One works for printers, the other for user names. | One applies at night, the other during the day. | For example, a WMI filter can target laptops only.
+@c14
+A \\server1\photos is a ___. | share | website | user | printer driver | Das ist eine Netzwerkfreigabe.
+A You have "Read." Can you change the file? | no | yes | yes, a little | yes, on Mondays | Read = nur lesen.
+A You have "Full control." What can you do? | everything | nothing | only read | only print | full control = Vollzugriff.
+A rwx: The "r" means ___. | read | run | remove | rename | r = read.
+A "I can't open the folder. Access ___." Which word is correct? | denied | delete | desired | divided | access denied = Zugriff verweigert.
+C chmod 777 "fixes" a web application. Why is this a bad fix? | Everyone may now read, change, and run the files. | Nobody may now read, change, or run the files. | The files can now be used only by the web server. | The application now needs seven separate passwords. | Find the right owner and minimal rights instead.
+C A directory has the permissions drwxrwxrwt. What does the "t" do? | Only owners may delete their own files. | All files are deleted after some time. | The directory is hidden from guests. | New files become text files by default. | This sticky bit is used for /tmp.
+C Files moved within the same NTFS volume behave differently from copied ones. In what respect? | They keep their original permissions. | They lose all of their permissions. | They become read-only for everybody. | They are encrypted automatically. | Copied files inherit from the target folder.
+C Users see folders they can't open and keep asking about them. Which function helps? | access-based enumeration | disk defragmentation | offline synchronization | file compression | Only accessible folders are displayed.
+C SMBv1 is still enabled "for an old scanner." What is the appropriate response? | replace or isolate the scanner and disable it | keep it, since scanners can't be attacked | enable it on all servers so that they stay consistent | rename the protocol to avoid attention | The WannaCry outbreak exploited a flaw in SMBv1.
+@c15
+A The website is on a web ___. | server | switch | scanner | socket | web server.
+A Apache and nginx are web ___. | servers | browsers | cameras | pages | Apache und nginx sind Webserver.
+A The lock in the browser means: The connection is ___. | secure | slow | public | broken | secure = sicher.
+A "The website ___ online now." Which word is correct? | is | are | am | be | Einzahl: is.
+A The certificate is valid until March 1. Today is March 5. Is it OK? | No, it is too old. | Yes, it is. | Yes, for a year. | No, it is too new. | Das Zertifikat ist abgelaufen.
+C A reverse proxy handles TLS for five internal applications. What does this simplify? | Certificates are managed in one place. | Applications no longer need passwords. | Each application gets a public address. | The internal servers can be removed. | This is called TLS termination.
+C The server replies with "502 Bad Gateway." What does this suggest? | The proxy gets no valid answer from the backend. | The user has typed in the wrong web address. | The browser doesn't trust the server's certificate. | The page has been moved to another address. | Check whether the application behind it is running.
+C Behind the proxy, all requests seem to come from one IP address. What is needed for meaningful logs? | a header such as X-Forwarded-For | a second network card in the proxy | a longer name for the log file | a certificate for each visitor | The application must trust it only from the proxy.
+C Why should the web server not reveal its exact version? | Attackers could look up matching exploits. | Visitors could be confused by the number. | The version number slows down the pages. | The license prohibits naming the product. | It is only a minor obstacle; patching matters more.
+C A certificate renewal is done by hand once a year. What experience speaks against this? | It is regularly forgotten. | It takes several weeks. | It makes the site faster. | It requires a new domain. | Automatic renewal via ACME is the better solution.
+@c16
+A A container starts ___. It needs only a few seconds. Which word is correct? | quickly | quick | slow | slowly | Adverb: starts quickly.
+A docker stop web: The container "web" ___. | stops | starts | grows | prints | stop = anhalten.
+A The image is the plan. The container is the running ___. Which word fits? | program | paper | picture | price | Der Container ist das laufende Programm.
+A "We ___ the image from Docker Hub." It is on our PC now. Which word is correct? | download | upload to | delete | paint | download = herunterladen.
+A docker ps shows two lines with containers. How many containers are running? | two | one | none | ten | Zwei Zeilen = zwei Container.
+C -p 8080:80 is used when starting a container. What does it mean? | Port 8080 on the host leads to port 80 inside. | Port 80 on the host leads to port 8080 inside. | The container may use 8,080 ports in total. | The container is limited to 80 connections. | The order is host:container.
+C A container writes logs to a file inside itself. Why is this inconvenient? | They disappear along with the container. | They can be read by all the other images. | They are sent to Docker Hub every night. | They make the image on the registry larger. | Write to standard output and collect logs centrally.
+C An image is 1.8 GB although the program has only 20 MB. Which approach helps? | a multistage build with a slim base | a longer description in the registry | a second container for the same program | a faster connection to the registry | Build tools don't belong in the final image.
+C One container uses up all the memory of the host. Which precaution was missing? | resource limits | port mappings | an image tag | a volume name | Use options such as --memory and --cpus.
+C An unknown image from a public registry is to be used in production. What should be checked? | its origin, its contents, and known vulnerabilities | its logo, its download speed, and its file name | the time zone of the author and the date of the last update | the number of letters in the name of the image | Prefer verified sources and scan the images.
+@c17
+A Get-Date shows the ___. | date | data plan | desk | disk | date = Datum.
+A Get-Help: You want ___. | help | users | files | power | help = Hilfe.
+A PowerShell commands have a verb and a ___. | noun | number | name tag | night | Verb-Nomen, z. B. Get-Process.
+A Stop-Service: The service ___. | stops | starts | grows | sleeps late | stop = anhalten.
+A "PowerShell is from ___." Which word is correct? | Microsoft | Apple | Linux | Adobe | PowerShell stammt von Microsoft.
+C Why is the PowerShell pipeline considered more robust than that of classic shells? | It passes objects instead of plain text. | It passes text instead of whole objects. | It works without any commands at all. | It can contain only one single command. | Properties can be used without parsing text.
+C Remove-Item C:\Temp\* -Recurse -WhatIf: what does this command do? | It only shows what would be deleted. | It deletes everything without asking. | It asks before each single deletion. | It moves everything to the recycle bin. | -WhatIf is a dry run.
+C A script compares with $a = 5 inside an if condition. What is wrong? | It assigns a value instead of comparing. | It compares only the first digit of $a. | It can be used only with text values. | It needs a semicolon after the number. | PowerShell uses -eq for equality.
+C "Execution policy is a security boundary." How accurate is this? | It prevents accidents, not determined attackers. | It prevents attackers, not accidental starts. | It encrypts every script before it is started. | It is the strongest protection that Windows offers. | It can be bypassed easily.
+C Write-Host is used for all output of a function. Why do experts advise against it? | The results can't easily be processed further. | The results are saved in a hidden file first. | The function can be called only one time. | The text is shown in the wrong language. | Return objects instead.
+@c18
+A pwd shows the ___ folder. You are here. Which word is correct? | current | next | old | empty | current = aktuell.
+A cd photos: You go ___ the folder "photos." Which word is correct? | into | out of | under | off | into = hinein.
+A A line starts with #. This is a ___. | comment | command | common error | computer | comment = Kommentar.
+A mkdir test: You make a new ___. | folder | user | script | disk | mkdir = Ordner anlegen.
+A "I ___ the script with ./backup.sh." Which word is correct? | start | starts | starting | am start | I start.
+C name="Anna Berg"; cp $name.txt /tmp fails. What is the reason? | The variable isn't quoted and is split at the space. | The variable name must be written in capital letters. | The copy command can't be used with text files. | The target directory must come before the source. | Write "$name.txt".
+C A script begins with "#!/bin/sh" but uses [[ ... ]] and arrays. What may happen? | It fails on systems where sh isn't Bash. | It runs twice as fast on every system. | It is started in a graphical window. | It can be edited only by the root user. | These are Bash features, not POSIX sh.
+C A script writes cp a.txt /data; echo done; if [ $? -eq 0 ]. Why does the check always succeed? | It tests echo, not cp. | It tests cp twice in a row. | It tests the file, not the status. | It tests the value of the text "done". | $? always belongs to the command that ran last.
+C for f in *.log in an empty directory runs once with the text "*.log." What is the cause? | The pattern remains unchanged without a match. | The directory contains a hidden file by that name. | The loop always has to run at least once. | The asterisk stands for exactly one file. | Use shopt -s nullglob or test whether the file exists.
+C Bash or Python: when is switching to Python advisable? | when logic and data structures become complex | when only two existing commands have to be combined | when the script has to start other programs | when the script is shorter than ten lines | Shell scripts are strongest as glue between commands.
+@c19
+A The script asks: "Which folder?" You write "C:\Data." This is your ___. | input | output | error | result | input = Eingabe.
+A IF the disk is full, send an e-mail. The disk is not full. Does the script send an e-mail? | no | yes | yes, two | yes, every hour | Bedingung nicht erfüllt.
+A The script has an error. It should show a ___. | message | menu card | photo | password | message = Meldung.
+A ./backup.sh photos: What is the parameter? | photos | backup | .sh | ./ | Der Wert nach dem Skriptnamen.
+A "If the file exists, ___ it." Which word is correct? | copy | copies | copying | copied | Aufforderung: Grundform.
+C A script with one parameter is started without it and deletes the wrong directory. What should the first lines contain? | a check that stops when the value is missing | a comment that explains who wrote the script | a loop that repeats the deletion if it fails | a command that hides the error messages | Validate input before acting.
+C try { Copy-Item ... } catch { } is found in a script. What is the problem? | Errors are swallowed without a trace. | Errors are reported more than once. | The copy operation never takes place. | The braces slow down the whole script. | At least log the exception.
+C In PowerShell, a cmdlet's error isn't caught by catch. Why? | It is non-terminating by default. | It is written in another language. | It happens only on old computers. | It has already been corrected. | Use -ErrorAction Stop.
+C In a Bash pipeline, the first command fails, but the script carries on as if all were well. Which setting reveals this? | set -o pipefail | set -o history | set -o noclobber | set +o errexit | Otherwise, only the last command's status counts.
+C Why should a script return different exit codes for different errors? | The caller can react appropriately. | The script becomes easier to read. | The user can choose the error. | The computer needs fewer commands. | Monitoring tools and schedulers rely on them.
+@c20
+A We do the same task every day. Now a script does it. This is ___. | automation | auction | audio | autumn | automation = Automatisierung.
+A The script works alone. We have more ___. Which word is correct? | time | times | timing | timer | more time = mehr Zeit.
+A "Every day" = ___. Which word is correct? | daily | weekly | monthly | yearly | daily = täglich.
+A By hand: 30 minutes. With the script: 1 minute. How many minutes do we save? | 29 | 30 | 31 | 1 | 30 − 1 = 29.
+A "The script ___ the old files every night." Which word is correct? | deletes | delete | deleting | are deleting | Einzahl: deletes.
+C A task takes ten minutes once a year; automating it would take three days. What is the sensible conclusion? | Document it instead of automating it. | Automate it, as scripts are always better. | Stop doing the task from now on. | Do the task every month to save effort. | The benefit must outweigh the effort.
+C An automation runs perfectly until the only person who understands it leaves. What was neglected? | documentation and shared ownership | speed and a modern programming language | the number of tasks that were automated | the color scheme of the script editor | Automation needs care like any other software.
+C A cleanup script deletes files older than 30 days. Which safeguard is most important before the first run? | a dry run that lists the affected files | a faster disk for the deleted files | a second script that runs at the same time | a message to users after the deletion | Mistakes at scale are costly.
+C "We automated it, so nobody checks it anymore." Which risk does this describe? | Silent failures go unnoticed. | The script gets slower each day. | Errors are corrected too early. | The staff work too much overtime. | Automated jobs need monitoring.
+C Which task is the best candidate for automation? | frequent, rule-based, and error-prone | rare, creative, and hard to describe | unique, urgent, and poorly understood | sensitive, disputed, and undocumented | Stable, repeated procedures pay off.
+@c21
+A A new employee starts on Monday. He needs an account. Who makes it? | the script | the customer | the printer | the visitor | Das Skript legt das Konto an.
+A 50 new users. By hand or with a script: What is faster? | with a script | by hand | both the same | neither | Das Skript ist schneller.
+A The user name is "a.berg." Her first name is Anna. What is her last name? | Berg | Anna | A | Bergann | a.berg = A. Berg.
+A Mr. Lang leaves the company today. We ___ his account. Which word is correct? | close | open | share | copy | close = schließen, sperren.
+A "The list ___ all new users." Which word is correct? | has | have | having | are | Einzahl: has.
+C The HR system triggers the creation of accounts. What is the advantage over an e-mail to IT? | There is one reliable source for changes. | There is no longer any need for user accounts. | HR can read all employees' passwords. | IT no longer has to manage any servers. | Joiner, mover, and leaver processes run consistently.
+C A script creates all accounts with the password "Welcome2027." What is the improvement? | random initial passwords that must be changed | a longer shared password for all new staff | the same password written in capital letters | no password at all during the first week | Shared initial passwords are easily guessed.
+C Two people are named Jan Müller. What must the script be able to handle? | naming conflicts and special characters | different birthdays and home addresses | missing photos and job descriptions | long working hours and vacations | Define rules for duplicates and umlauts.
+C Accounts of former employees are often found active in audits. What solves this at the root? | linking deactivation to the HR exit date | asking former employees to log in again | changing the company's password once | deleting all accounts at the end of the year | The process must be automatic.
+C Why should the script's own account not belong to Domain Admins? | A leaked script would expose the whole domain. | A strong account would make the script slower. | Domain Admins can't create any user accounts. | The script would create its own new users. | Delegate only the rights that are required.
+@c22
+A The task starts at 6:00. Now it is 5:00. When does it start? | in one hour | in two hours | now | yesterday | 6:00 − 5:00 = eine Stunde.
+A "Once a week" means ___ time in 7 days. Which word is correct? | one | two | seven | no | once = einmal.
+A The Linux program for timed jobs is ___. | cron | crow | chrome | crown | cron = Zeitplaner in Linux.
+A "The job ___ every night at 1 a.m." Which word is correct? | runs | run | running | are running | Einzahl: runs.
+A The job did not run. What do we look at? | the log | the calendar | the invoice | the keyboard | log = Protokolldatei.
+C 30 2 * * 1 is a cron entry. When does the job run? | Mondays at 2:30 a.m. | on the first at 2:30 a.m. | every day at 1:30 a.m. | Tuesdays at 2:30 p.m. | Minute, hour, day, month, weekday.
+C A job scheduled for 2:30 a.m. runs twice or not at all on one night per year. Why? | Clocks change for daylight saving time. | The server is restarted on that night. | February has fewer days than other months. | Cron takes a break once every year. | Use UTC or avoid that hour.
+C Backup, virus scan, and index rebuild all start at midnight. What is the better plan? | staggering them by duration and dependency | starting them all one minute earlier | moving all three of them to the middle of the day | combining their names in a single entry | Resource conflicts are avoided.
+C Yesterday's job is still running when today's starts. Which precaution is needed? | a lock that prevents parallel runs | a longer name for today's job | a second user for yesterday's job | a faster clock on the server | For example, flock on Linux.
+C A task runs under the account of an employee who has left. What will happen sooner or later? | It fails once the account is disabled. | It runs faster without its owner. | It is transferred to the manager's account. | It deletes its own schedule. | Use a managed service account.
+@c23
+A First we test the script on a ___ server. Which word is correct? | test | taste | text | task | test server = Testserver.
+A Is it a good idea to test on the live server? | No, it is dangerous. | Yes, always. | Yes, it is faster. | Yes, on Mondays. | Nie zuerst auf dem echten Server testen.
+A The script works. We say: "The test was ___." Which word is correct? | successful | success | succeed | successfully | Adjektiv: successful.
+A Line 12 has an error. Where do you look? | at line 12 | at line 1 | at line 120 | at the title | line = Zeile.
+A "What ___ if the folder is empty?" Which word is correct? | happens | happen | happening | are happening | What + Einzahl: happens.
+C A script works in the test environment but fails in production. What should be compared first? | versions, rights, and data volumes | the age of the two administrators | the length of both host names | the time of day of both tests | Differences between environments explain most surprises.
+C Which test case reveals the most about a file-processing script? | a file name with spaces and umlauts | a file with an ordinary short name | a file that was created yesterday | a file that is exactly 1 MB in size | Unusual input exposes fragile code.
+C "It ran without an error message." Why isn't this proof of success? | The result itself has not been checked. | Error messages appear only the next day. | Scripts never produce any messages. | The message may have been too short. | Verify the outcome, such as the number of files.
+C A script changes 400 servers. How should it be rolled out after testing? | in growing groups with checks in between | on all the servers at the same moment | on the most important servers before all the others | on one server per month over the years | Stop at the first sign of trouble.
+C Why write a test for a bug before fixing it? | It proves the fix and prevents a relapse. | It delays the fix until the next release. | It shows who was responsible for the bug. | It makes the fix itself unnecessary. | The test must fail first and pass afterward.
+@c24
+A There is a new update for the server. It closes a security ___. | hole | hall | whole | hill | security hole = Sicherheitslücke.
+A The server is off for 10 minutes. We tell the users ___. Which word is correct? | before | after that | never | next week | before = vorher.
+A Before the update, we make a ___. | backup | break | bill | booking | Vor dem Update: Backup.
+A "After the update, please ___ the server." Which word is correct? | restart | restarts | restarting | restarted | Aufforderung: Grundform.
+A The update has a problem. We go back to the ___ version. Which word is correct? | old | next | newest | other new | old = alte.
+C A critical vulnerability is being exploited, but the next maintenance window is in three weeks. What is appropriate? | an emergency change with a short test | waiting, because rules are always rules | installing it secretly during the day | switching off monitoring until then | Emergency processes exist for such cases.
+C A patch can't be installed because an old application would fail. What is the interim solution? | isolating the system and monitoring it closely | ignoring the gap since the system still works | giving the application administrator rights | announcing the vulnerability to all customers | Compensating measures reduce the risk until replacement.
+C Why install updates on one cluster node at a time? | The service stays available meanwhile. | The updates are downloaded only once. | The nodes need different updates. | The second node can skip the updates. | This is a rolling update.
+C Uptime of 1,400 days is proudly mentioned. What does a security expert conclude? | Kernel updates have not taken effect. | The server has been perfectly maintained. | The server has never been used at all. | The hardware must be completely new. | Without a reboot or live patching, old code keeps running.
+C What should patch management know before it can work? | which systems and software exist | which staff members are on duty | which updates are the largest ones | which servers look the oldest | An inventory is the foundation.
+@c25
+A Green = OK. Yellow = warning. Red = ___. | problem | perfect | pause | paper | Rot = Problem.
+A CPU 50, 51, 49, 98: Which number is strange? | 98 | 50 | 51 | 49 | 98 passt nicht dazu.
+A "The server sends ___ an e-mail." I get it. Which word is correct? | me | I | my | mine | sends me = schickt mir.
+A You read the log from top to bottom. The newest line is at the end. Where is the newest line? | at the bottom | at the top | in the middle | in another file | bottom = unten.
+A "The disk is ___ full. 99 percent!" Which word is correct? | almost | never | not | hardly | almost = fast.
+C Alerts fire at 80 percent disk usage on a 10 TB volume that grows 1 GB a day. Why is the threshold unsuitable? | There are still years of free space. | There is no free space left at all. | The disk can't grow any further. | The percentage is measured too rarely. | Predict the time until full instead.
+C A service is "up" according to ping, but users can't log in. Which kind of check was missing? | a test of the actual function | a faster ping interval | a check of the network cable | a ping from another city | Synthetic transactions imitate real use.
+C One failed switch triggers 60 alerts from devices behind it. Which feature helps? | dependencies between monitored objects | louder sounds for important alerts | a larger mailbox for incoming alert messages | shorter names for the devices | Only the root cause is then reported.
+C Log level DEBUG is left on in production. Which two drawbacks are typical? | large volumes and sensitive details | missing entries and wrong time stamps | fewer errors and shorter logs | faster servers and lower costs | DEBUG is meant for troubleshooting.
+C An alert arrives at 3 a.m., but no action is needed before morning. What should change? | its priority or its time of delivery | the working hours of the whole team | the volume of the phone at night | the server that caused the alert | Only urgent, actionable alerts should wake people.
+@c26
+A The backup job is red. Did it work? | No, it didn't. | Yes, it did. | Yes, very well. | Yes, twice. | Rot = fehlgeschlagen.
+A You need the file from Tuesday. Which backup do you use? | Tuesday's | Monday's | last year's | no backup | Das Backup vom Dienstag.
+A "Where ___ the backup tapes?" Which word is correct? | are | is | am | be | Mehrzahl: are.
+A We restore one file. Is the file OK? We ___ it and look. Which word is correct? | open | delete | close | rename | open = öffnen.
+A Backup at 10 p.m. The file is from 11 p.m. Is the file in this backup? | no | yes | yes, half of it | yes, always | Die Datei kam erst danach.
+C A restore test takes 14 hours instead of the expected 4. What is the value of this result? | It shows that the agreed recovery time is unrealistic. | It shows that the backup contains no usable data. | It shows that restore tests should be done less often. | It shows that the server has too much storage. | Real times replace assumptions.
+C The backup server is a member of the same domain as all other servers. What is the danger? | An attacker with domain rights can delete backups. | An attacker can read only the backup server's name. | The backups become larger than the original data. | The backups can be restored only by the domain. | Isolate backup systems and credentials.
+C A job reports "completed with warnings" every night, and nobody reads it. What may be hidden? | files that have never been backed up | files that were backed up too often | a server that is faster than expected | a license that is valid for too long | Open files, for example, are skipped.
+C Which question should a restore check answer beyond "Did it run?" | Can the application work with the data? | Was the job started by the right user? | Is the newest software version in use? | Did the restore start at the right time? | Usable data is the goal, not just copied data.
+C Backups are verified by checksum only. What does this not detect? | data that was already damaged at the source | data that was changed during the transfer | data that was damaged on the backup disk | data that was truncated while being written | A perfect copy of a corrupt database is still corrupt.
+@c27
+A The website opens in the browser. Is the web server running? | yes | no | no, it is off | no, never | Die Seite öffnet sich, also läuft er.
+A 100 users at the same time: Is the server still ___? We test this. Which word is correct? | fast | fastly | faster than | fast of | fast = schnell.
+A "How long does it ___ to open the page?" Which word is correct? | take | takes | taking | took | does it + Grundform.
+A The test shows: 2 seconds. Yesterday it was 1 second. Is it faster today? | No, it is slower. | Yes, it is. | It is the same. | Yes, twice as fast. | 2 Sekunden sind langsamer.
+A We test the mail server. We send a test ___. | e-mail | invoice by post | photo on paper | phone call | Test-E-Mail senden.
+C A load test with 500 simulated users comes from a single laptop. Which result is doubtful? | The laptop may be the bottleneck. | The server may have too many users. | The users may have clicked too slowly. | The network may be faster than usual. | Check the load generator as well.
+C Response times stay flat up to 300 users and then rise steeply. What has been found? | the saturation point | the recovery point | the break-even point | the access point | Beyond it, requests start to queue.
+C The server meets all targets in the test but fails on the first Monday. What did the test lack? | a realistic pattern of use | a sufficient number of reports | a faster web browser | an additional server rack | Everyone logs in at 8 a.m.
+C Load, stress, or soak test: which one reveals a slow memory leak? | the soak test over many hours | the stress test with peak load | the load test with normal load | a single functional test | Leaks become visible only over time.
+C Two tests differ by 2 percent. When may one call this an improvement? | when repeated runs confirm the difference | when the newer test is the better one | when the team has expected an improvement | when the difference looks good in a chart | Random variation has to be ruled out.
+@c28
+A The document says ___ to start the server. Which word is correct? | how | who | where from | which | how = wie.
+A A new colleague reads the document. Can he do the task alone? | Yes, that is the idea. | No, never. | No, documents are secret. | Only with the author. | Gute Dokumentation macht selbstständig.
+A "The IP address in the document is ___." The server has another one. Which word fits? | wrong | right | nice | new | wrong = falsch.
+A Every document needs a title and a ___. | date | photo | price | password | date = Datum.
+A "Please ___ this page." There is a mistake. Which word is correct? | correct | collect | connect | correct it | correct = korrigieren.
+C A runbook for restarting a service reads, "Do the usual steps." What is wrong with it? | It assumes knowledge the reader may lack. | It describes each of the steps too precisely. | It can be used only by new employees. | It contains too many commands and values. | At 3 a.m., nothing is "usual."
+C Passwords are found in the wiki documentation. What should be done? | change them and refer to a password safe | hide the page but leave the passwords as is | print the page and delete the whole wiki | shorten the passwords to save some space | Exposed credentials must be replaced.
+C Documentation is written only at the end of a project. What usually happens? | Details are forgotten or left out. | Details are described twice over. | The project is finished much earlier. | The documents are better than usual. | Write as you work.
+C Every procedure names an owner and a review date. What does this prevent? | outdated pages that nobody feels responsible for | new pages that describe how things are done today | changes that have been approved by the owner | reviews that take place on a fixed date | Responsibility keeps documentation alive.
+C Which entry in an operations manual is most useful? | Check: curl -I returns "200 OK" within 2 seconds | Check: look whether the service seems to be fine | Check: make sure everything works as it always does | Check: ask a colleague if you are not quite sure | A command with an expected result is verifiable.
+@c29
+A "___, open the program. Then log in." Which word is correct? | First | Last | Finally | After | first = zuerst.
+A You explain something. The colleague is new. You speak ___. Which word is correct? | slowly | slow down | fastly | quick | Adverb: slowly.
+A "Do you ___?" "Yes, it is clear." Which word is correct? | understand | understands | understanding | understood | Do you + Grundform.
+A "Can you ___ that, please?" You want to hear it again. Which word is correct? | repeat | reply | report | return | repeat = wiederholen.
+A "Be careful! ___ click on Delete." Which word is correct? | Don't | Doesn't | Not | No | Don't click = Nicht klicken.
+C Which instruction is unambiguous over the phone? | Click "Save" at the bottom right, not "Save as." | Click that thing down there, as we did before. | Click wherever it says something about saving. | Click the usual button, and you should be fine. | The listener can't see your screen.
+C "The service must have been restarted." What does "must have been" express here? | a logical conclusion about the past | an order to restart the service | a regret about a mistake made in the past | a plan for the coming night | It is a deduction, not an obligation.
+C You have to tell users about an outage. Which message is best? | E-mail is down; we expect it back by 11 a.m. | There are some issues with various services today. | The MTA queue is stuck because of a failed DB lock. | We apologize, but nobody can say anything right now. | It says what is affected and until when.
+C A colleague skips a step because it "never matters." How do you explain its importance? | by describing what happened when it was omitted | by repeating the rule in a louder voice | by pointing out how long the rule has been in place | by doing the step yourself without comment | A concrete consequence convinces more than authority.
+C "Provided that the backup has finished, you may proceed." What does "provided that" mean? | only if | even if | because | although | It introduces a condition.
+@c30
+A A big database has millions of ___. | rows | tables only | monitors | cables | row = Zeile, Datensatz.
+A The search is slow. An index makes it ___. Which word is correct? | faster | fast than | slower | fastly | faster = schneller.
+A Who looks after the database? The database ___. | administrator | customer | printer | browser | database administrator = DBA.
+A "We ___ a backup of the database every night." Which word is correct? | make | makes | making | is make | we make.
+A PostgreSQL is a ___. | database system | web browser | text editor | printer driver | PostgreSQL = Datenbanksystem.
+C Reports slow down the shop's database. Which measure separates the two workloads? | a read replica for the reports | a longer timeout for the shop | a second index on each column | a smaller font in the reports | Reports read from a copy.
+C A table has 25 indexes. Which operations suffer? | inserts and updates | simple reads by key | logins by the admin | exports of the schema | Every index must be maintained.
+C Two transactions each wait for a lock held by the other. What does the database do? | It detects the deadlock and aborts one. | It waits until an administrator arrives. | It deletes both of the affected tables. | It carries out both of them at once. | The application should retry the aborted transaction.
+C When is sharding justified? | when one server can no longer handle the load | when the database fits on a laptop's hard disk | when the team wants to avoid all backups | when queries must always join all the data | It adds considerable complexity.
+C A schema change locks a huge table for 40 minutes. What would a careful DBA do? | use an online method and test the duration | run it at noon so that help is available | restart the server while the change is running | remove the table and create it again | Large tables need special procedures.
+@c31
+A The server should have program X. It is not there. The tool ___ it. Which word is correct? | installs | install | installing | uninstall | Einzahl: installs.
+A "Desired" means: We ___ it. Which word is correct? | want | have | lose | sell | desired = gewünscht.
+A The file says: 3 servers. There are 2 servers. What does the tool do? | It adds one. | It deletes one. | It does nothing. | It adds three. | 3 − 2 = 1 fehlt.
+A Everything is OK. The tool runs again. What does it change? | nothing | everything | one server | the password | Alles stimmt schon.
+A "The tool ___ all servers every 30 minutes." Which word is correct? | checks | check | checking | are checking | Einzahl: checks.
+C A tool reports "changed" on every run although nothing should change. What does this point to? | a task that isn't idempotent | a server that is switched off | a report that is out of date | a tool without any variables | Command tasks often lack a condition.
+C Push or pull: what speaks for pull in a large, dynamic environment? | New machines fetch their configuration themselves. | New machines must be entered in a central list by hand. | One server has to reach all machines at once. | Machines are configured only by their users. | Agents contact the server at regular intervals.
+C Automatic correction overwrites an urgent manual fix during an outage. What is the lesson? | Emergency fixes must go into the definition, too. | Emergency fixes should be forbidden during an outage. | Automatic correction can't work in practice. | Manual changes are always the better ones. | The repository is the single source of truth.
+C "Immutable infrastructure" goes one step further. What does it mean? | Servers are replaced instead of changed. | Servers are changed instead of replaced. | Servers can't be switched off by anyone. | Servers keep the same version for life. | New images are built and rolled out.
+C What is the biggest risk of managing 1,000 servers with one tool? | One mistake spreads everywhere in minutes. | One server may be configured too slowly. | The tool can't count beyond a thousand. | The servers become too similar to each other. | Testing and staged rollout are essential.
+@e1
+A In Linux, the strongest user is ___. | root | guest | boss | user1 | root = Administrator in Linux.
+A The ___ is the window for text commands. | terminal | desktop | browser | folder | terminal = Fenster für Befehle.
+A Linux: "File.txt" and "file.txt" are ___ files. Which word is correct? | two | one | no | the same | Linux unterscheidet Groß- und Kleinschreibung.
+A rm file.txt: The file is ___. Which word is correct? | deleted | copied | printed | opened | rm = remove.
+A "To change this, you need ___ rights." Which word is correct? | admin | user | guest | visitor | admin rights = Administratorrechte.
+C Why do administrators prefer sudo to logging in as root? | Actions are limited and traceable. | Actions are carried out twice. | Passwords are no longer needed at all. | Commands are shorter to type. | Each command is logged with the user's name.
+C A service on Linux is called a daemon. What is its closest Windows counterpart? | a Windows service | a desktop shortcut | a control panel | a user profile | Both run in the background without a user session.
+C "Everything is a file" is a Unix principle. What is its practical advantage? | The same tools work for many resources. | All data can be deleted with one command. | Programs take up no space on the disk. | Users no longer need any directories. | Devices and processes can be read like files.
+C CRLF and LF: why does a script edited on Windows fail on Linux? | An invisible character ends each line. | The file was saved in the wrong color. | The script was copied to the wrong disk. | Linux can't read files from Windows. | The interpreter looks for "bash\r."
+C Command or GUI: which statement is the most balanced? | GUIs help exploration; commands help repetition. | GUIs are for users; commands are only for experts. | Commands are faster in each and every situation. | GUIs can't be used for serious administration. | Each has its own strengths.
+@e2
+A Arrow up in the terminal: You see the ___ command. Which word is correct? | last | next | first ever | new | Pfeil hoch = letzter Befehl.
+A Ctrl + C in the terminal: The program ___. | stops | starts | copies itself | prints | Strg + C bricht ab.
+A clear: The screen is ___. | empty | full | broken | red | clear = leeren.
+A man ls shows the ___ for the command "ls." | manual | man | menu card | mail | man = manual, Handbuch.
+A "You don't have to ___ the long name. Press Tab." Which word is correct? | type | types | typing | tape | have to + Grundform.
+C You need the last command again, but with sudo. What is the quickest way? | sudo !! | sudo -last | !! sudo | redo sudo | "!!" stands for the previous command.
+C A connection drops during a three-hour job over SSH. What would have saved the job? | running it inside tmux | running it with a longer name | starting it from another folder | typing it in capital letters | The session continues on the server.
+C Which shortcut searches the command history interactively? | Ctrl + R | Ctrl + Z | Ctrl + D | Ctrl + L | It is called reverse search.
+C An alias rm='rm -i' exists on your own PC. Why is it risky to rely on it? | On other systems, rm won't ask. | On other systems, rm is missing. | The alias deletes files by itself. | The alias works only as root. | Habits formed by aliases can be dangerous elsewhere.
+C find /var -name "*.log" -size +100M: what does this return? | log files larger than 100 MB under /var | the 100 largest files in all directories | log files that are older than 100 minutes | every directory with more than 100 files | Combine conditions to narrow the search.
+@e3
+A apt install htop: We ___ the program "htop." | install | delete | close | sell | install = installieren.
+A A program is running. It is a ___. | process | product | prize | printer | process = laufendes Programm.
+A kill 1234: We ___ process 1234. Which word is correct? | stop | start | copy | rename | kill = beenden.
+A "The program ___ another package." It doesn't work without it. Which word is correct? | needs | need | needing | are needing | Einzahl: needs.
+A Every process has a ___. It is called PID. | number | nurse | note | night | PID = Prozessnummer.
+C kill -9 is used as the first choice. What do experienced admins object to? | The process can't clean up after itself. | The process is restarted nine times over. | The command works only on nine processes. | The command asks for confirmation too often. | Try SIGTERM first.
+C A process is shown with the state "Z." What does this mean? | It has ended, but its parent hasn't noticed. | It is sleeping and waiting for the network. | It uses the processor at full capacity. | It was started by the user with the last name. | Zombies take up only an entry in the process table.
+C Software is installed with "curl ... piped into bash" from a website. What is the concern? | Unknown code runs without any check. | The program is installed much too slowly. | The package manager installs it twice. | The website can't be opened afterward. | Packages from repositories are signed and managed.
+C apt update versus apt upgrade: what is the difference? | One refreshes the lists, the other installs new versions. | One installs new versions, the other refreshes the lists. | One is for programs, the other is only for the kernel. | One works offline, the other needs an old CD-ROM. | Run them in this order.
+C A package is put "on hold." When does this make sense? | when a new version is known to cause problems | when the package is no longer needed by anyone | when the disk has plenty of free space | when the package has just been removed | It must be reviewed later, or security updates are missed.
+@e4
+A Who takes care of the Linux server? The system ___. | administrator | customer | visitor | designer | system administrator.
+A df -h shows free ___ on the disk. | space | time | users | money | df = freier Speicherplatz.
+A In Linux, settings are often in the folder /___. | etc | pic | www2 | xyz | /etc enthält Konfigurationen.
+A "I ___ the server from my laptop." Which word is correct? | manage | manages | managing | am manage | I manage.
+A reboot: The computer starts ___. Which word is correct? | again | against | alone | away | reboot = neu starten.
+C A server has load 0.5 but doesn't respond to SSH. Which cause is plausible? | a firewall rule or a stopped SSH service | too many processes for the processor | a load that is much too high for a login | a keyboard with a different layout | Low load rules out overload.
+C After a change to /etc/fstab, the server no longer boots. Which command would have revealed the mistake beforehand? | mount -a | cat /etc/fstab | ps -a | df -a | It tries to mount all entries.
+C PermitRootLogin no and key-based logins are configured. What must be tested before closing the session? | a new login in a second window | a restart of the local computer | the length of the SSH key file | the spelling in the comments | Otherwise, you may lock yourself out.
+C A deleted log file still occupies 40 GB. Why? | A process is still holding it open. | The file system has become read-only. | The file is stored in the recycle bin. | The administrator has too few rights. | Restarting the service releases the space.
+C SELinux blocks an application, and someone suggests turning it off. What is the more professional step? | adjust the rules after reading the logs | uninstall the application right away | give the application full root privileges | wait until the next kernel update | Disabling it removes a layer of protection.
+@e5
+A The registry is a part of ___. | Windows | Linux | the router | the browser | Die Registry gehört zu Windows.
+A The program for the registry is called ___. | regedit | paint | calc | notepad | regedit = Registrierungs-Editor.
+A You delete the wrong key. What can happen? | Windows has problems. | Windows gets faster. | The screen gets bigger. | Nothing, never. | Falsche Änderungen schaden Windows.
+A Before you change the registry, make a ___! | backup | user account | folder | shortcut | Vorher sichern!
+A HKEY_CURRENT_USER: Settings for ___ user. Which word is correct? | this | every | no | another | current user = aktueller Benutzer.
+C A website recommends a "registry cleaner" to speed up Windows. What is a professional assessment? | little benefit, real risk | great benefit, no risk | great benefit, some risk | no benefit, no risk | Unused entries hardly affect speed.
+C A setting must be changed on 300 PCs. Why is Group Policy preferable to a .reg file? | It is applied centrally and can be undone. | It can change more colors than a .reg file. | It works without any connection to a domain. | It deletes the registry after the change. | It is also enforced and documented.
+C HKLM or HKCU: which applies to all users of a computer? | HKLM, and changing it needs admin rights | HKCU, and changing it needs admin rights | HKLM, and every user may change it freely | HKCU, and it is shared over the network | HKCU is specific to the logged-on user.
+C Malware survives every reboot. Which registry area is examined early on? | keys that start programs automatically | keys that store the desktop wallpaper | keys that contain the keyboard layout | keys that describe the screen resolution | Run keys and services are typical persistence mechanisms.
+C A 32-bit program writes to HKLM\Software, but the value isn't there. Where might it be? | under WOW6432Node | under HKEY_USERS\Temp | in the recycle bin | in the boot sector | Windows redirects 32-bit programs on 64-bit systems.
+@e6
+A The server is off. With iDRAC or iLO, can you turn it on from home? | Yes, you can. | No, never. | Only with a USB stick. | Only if Windows is running. | Fernwartung geht auch bei ausgeschaltetem Server.
+A iLO is from HPE. iDRAC is from ___. | Dell | Apple | IBM | Lenovo | iDRAC stammt von Dell.
+A The BMC is a small computer ___ the server. Which word is correct? | inside | without | against | above all | inside = im Inneren.
+A The BMC has its own network ___. | port | part time | post | pot | port = Anschluss.
+A "The fan is ___. The BMC sends a message." Which word is correct? | broken | break | breaking | broke it | broken = kaputt.
+C The operating system has crashed completely. Why can the BMC still be reached? | It works independently of the operating system. | It is a part of the crashed operating system. | It runs on another server in the same rack or room. | It restarts the operating system by itself. | It has its own processor and power supply path.
+C Why must BMC interfaces never be reachable from the internet? | They give control over the hardware itself. | They show only the temperature of the room. | They can't be protected by any password. | They slow down the company's website. | Use a separate management network.
+C The default password of the BMC was never changed. What can an attacker do? | reinstall or switch off the server remotely | read the serial number and the manufacturer | change the color of the status lamp only | watch the fans without any influence | Out-of-band access bypasses the operating system.
+C A new operating system must be installed on a server 500 km away. Which BMC function makes the trip unnecessary? | virtual media with a remote console | a temperature alert by e-mail | a list of the installed memory modules | an automatic shutdown at night | The ISO image is mounted over the network.
+C Firmware updates for the BMC are often forgotten. Why is this serious? | Vulnerabilities there lie below all other defenses. | The BMC stops working exactly after one year. | The operating system can no longer be updated after that. | The warranty covers only the newest firmware. | Antivirus software can't see that level.
+@e7
+A The server can work for 100 users. We have 90 users. Is it almost full? | yes | no | no, it is empty | no, 10 percent | 90 von 100.
+A Every year, we need 1 TB more. How much more do we need in 3 years? | 3 TB | 1 TB | 4 TB | 13 TB | 3 × 1 TB.
+A "Enough" means ___ in German. | genug | wenig | leer | teuer | enough = genug.
+A A has 8 cores. B has 2 cores. B is slow. We ___ B more cores. Which word is correct? | give | gives | take | giving | give = geben.
+A "We ___ a bigger server next year." Which word is correct? | will need | need will | will needs | needing | Zukunft: will + Grundform.
+C Usage was 400, 440, and 484 GB in three successive months. What is expected next month if the trend continues? | about 532 GB | about 500 GB | about 528 GB | about 580 GB | Growth of 10 percent: 484 × 1.1 = 532.4.
+C A cluster of four hosts must survive the loss of one. What is the maximum average load per host? | 75 percent | 25 percent | 50 percent | 90 percent | Three hosts must carry the load of four.
+C Memory can't be overcommitted as carelessly as CPU. Why? | Missing memory leads to swapping, not just waiting. | Missing memory is replaced by unused processor time. | Memory is never used by several machines. | CPU time has to be purchased every month. | Disk access is slower by orders of magnitude.
+C Delivery of new servers takes 14 weeks. What does this mean for planning? | The order must be placed well before the limit. | The order can wait until the limit is reached. | The capacity forecast is no longer needed. | The old servers can be shut down right away. | Lead time belongs in the threshold.
+C Every department reserves capacity, but half of it stays unused. Which instrument changes behavior? | showing or charging the actual costs | reserving twice as much for every department | increasing the reserves once again | hiding the figures from everyone | This is called showback or chargeback.
+@e8
+A top shows all ___. | processes | photos | passwords | printers | top zeigt laufende Prozesse.
+A free -h shows the ___. | memory | disk label | date | users | free = Arbeitsspeicher.
+A The CPU is at 100 percent. What do we look for? | the process that uses it | the newest user account | the biggest file on the disk | the name of the server | Welcher Prozess verbraucht so viel?
+A uptime: "up 5 days." How long is the server on? | five days | five hours | five weeks | five minutes | up 5 days = seit fünf Tagen an.
+A "I ___ at the log file now." Which word is correct? | am looking | looks | looking | am look | now: am looking.
+C top shows "wa 85." What does this tell you? | The processor is waiting for storage. | The processor is working at full speed. | The memory is being tested right now. | The network card has been removed. | "wa" stands for I/O wait.
+C The OOM killer has ended the database process. What happened? | The system had run out of memory. | The system had run out of disk space. | A user stopped the process by hand. | The database was updated as planned. | The kernel sacrifices a process to keep running.
+C A problem occurred at 2:14 a.m., but top shows only the present. Which tool looks back? | sar from sysstat | ls with the option -l | the clear command | the man page for top | Historical data must be collected beforehand.
+C Prometheus "scrapes" targets. What does this mean? | It fetches metrics at regular intervals. | It waits for e-mails from the targets. | It removes old metrics from the targets. | It copies the targets' entire hard disks. | This is the pull principle.
+C journalctl -u nginx --since "1 hour ago" -p err: what is displayed? | errors of nginx from the last hour | all messages since the last restart | errors of all services from today | warnings that nginx will produce soon | The options limit unit, period, and priority.
+@e9
+A Hybrid: Some servers are here. Some servers are in the ___. | cloud | printer | cable | browser | hybrid = gemischt.
+A The Azure website for administrators is the Azure ___. | portal | poster | port | post | Azure-Portal.
+A "Our data center is in ___. It is near us." We are in Germany. Which word fits? | Frankfurt | Tokyo | Sydney | New York | Frankfurt liegt in Deutschland.
+A The cloud server costs money every hour. We don't need it. What do we do? | delete it | let it run | make it bigger | copy it | Löschen spart Geld.
+A "We ___ our office to Azure with a VPN." Which word is correct? | connect | connects | collect | connecting | we connect.
+C Users should have one account for local servers and Microsoft 365. Which component links the two directories? | Entra Connect | Windows Update | Azure Blob Storage | Hyper-V Manager | It synchronizes identities.
+C A VM in Azure is shut down from within the operating system, but the bill keeps running. Why? | The resources haven't been deallocated. | The operating system has not been licensed. | The VM restarts itself every few minutes. | The bill is always issued a year late. | Stop it in the portal or by command.
+C Azure Arc brings local servers into the cloud's management. What is the benefit? | One set of tools for all locations. | One server replaces all the others. | The local servers need no network. | The local hardware no longer ages. | Policies and monitoring can be applied uniformly.
+C The VPN to Azure fails. Which local service should keep working? | login to the local domain | access to all the cloud VMs | synchronization of new accounts | backup to the cloud storage | Design for the loss of the connection.
+C Anyone may create resources in the subscription. Which measure restores order? | roles, policies, and naming rules | one shared account for everyone | a monthly deletion of all resources | a ban on the use of the portal | Governance prevents sprawl and surprise costs.
+@e10
+A The app has many users today. The cloud starts ___ copies of the app. Which word is correct? | more | less | no | fewer | more = mehr.
+A Small update today, small update tomorrow. Many small updates are ___ than one big update. They have less risk. Which word is correct? | safer | safe as | safest of | more safe | safer = sicherer.
+A The app stops. Kubernetes ___ it again. Which word is correct? | starts | start | starting | are starting | Einzahl: starts.
+A A YAML file is a ___ file. You can read it. | text | music | photo | video | YAML ist eine Textdatei.
+A "The new version has an error. Let's go ___." Which word is correct? | back | front | ahead | on | go back = zurückgehen.
+C "You build it, you run it." What does this principle change? | Developers share responsibility for operation. | Developers hand over their code and leave. | Operations staff take over all the programming. | Customers operate the software themselves. | It shortens feedback loops.
+C An error budget of 0.1 percent has been used up. What follows in the SRE approach? | Stability takes priority over new features. | New features are released even faster. | The budget is doubled without discussion. | Monitoring is switched off for a month. | Reliability and speed are balanced by rules.
+C Metrics, logs, and traces: which one shows the path of a single request through ten services? | traces | metrics | logs | none of them | Each request carries an identifier.
+C GitOps: what triggers a change in the cluster? | a merged change in the repository | a phone call to the operator | a command typed by any developer | a restart of the local computer | Git is the source of truth.
+C A readiness probe fails, but the liveness probe passes. What does Kubernetes do? | It sends no traffic to the pod for now. | It deletes the pod and its image. | It restarts the pod until both probes pass. | It ignores both of the results. | The pod is alive but not ready.
+@e11
+A The smallest unit in Kubernetes is a ___. | pod | pad | port | pin | pod = kleinste Einheit.
+A A cluster has 3 nodes. Node means ___ here. | computer | container | customer | cable | node = Rechner im Cluster.
+A kubectl get pods shows the ___. | pods | passwords | users | files | get pods = Pods anzeigen.
+A We want 5 pods. Now there are 3. How many does Kubernetes start? | 2 | 3 | 5 | 8 | 5 − 3 = 2.
+A "K8s" is short ___ Kubernetes. Which word is correct? | for | of | to | at | short for = Abkürzung für.
+C A pod's IP address changes after each restart. How do other pods reach it reliably? | through a Service | through a hosts file | through its old address | through the node's disk | A Service offers a stable name and address.
+C A pod is in "CrashLoopBackOff." What is the best first step? | reading the logs of the previous container | deleting the entire cluster and starting over | adding ten more replicas of the same pod | waiting until the status changes by itself | Use kubectl logs --previous.
+C Requests and limits are not set. What is the consequence on a busy node? | One pod can starve the others. | All pods get exactly equal shares. | The scheduler refuses all the pods. | The node is removed from the cluster. | The scheduler also lacks a basis for decisions.
+C Kubernetes Secrets are only Base64-encoded by default. What does this mean? | Encoding offers no protection by itself. | Encoding is stronger than encryption. | The values can be read only by the cluster itself. | The values must be entered every day. | Enable encryption at rest and restrict access.
+C A small firm runs three internal web applications. Is Kubernetes a good idea? | Probably not, since the effort exceeds the benefit. | Certainly, since three applications need a cluster. | Certainly, since Kubernetes requires no knowledge. | Probably not, since it can't run web applications. | Simpler container hosting would do.
+@e12
+A Service A talks to service B. The talk is secret. It is ___. | encrypted | open | public | printed | encrypted = verschlüsselt.
+A A mesh is like a ___. | net | box | ball | key | mesh = Netz, Geflecht.
+A Service A may talk to B, but not to C. Can A talk to C? | no | yes | yes, always | yes, at night | Nicht erlaubt.
+A 90 percent go to version 1. How many percent go to version 2? | 10 | 90 | 19 | 100 | 100 − 90 = 10.
+A "The services ___ to each other." Which word is correct? | talk | talks | talking | is talking | Mehrzahl: talk.
+C Retries, encryption, and metrics are moved from the code into a sidecar. What do developers gain? | They needn't implement these functions themselves. | They needn't test the application before each release. | They can do without a network between services. | They can use only one programming language. | The mesh handles cross-cutting concerns.
+C Every call now passes through two additional proxies. What is the price? | added latency and resource use | lower security between services | the loss of all the metrics | a ban on container images | The benefit must justify the overhead.
+C The control plane of a mesh fails for ten minutes. Why does traffic usually keep flowing? | The proxies go on with their last configuration. | The services switch back to unencrypted calls. | The cluster starts a second mesh automatically. | The control plane never influences the proxies. | Only new rules and certificates are missing for the time being.
+C A service fails, and a mesh stops sending requests to it after five errors. Which function is this? | circuit breaking | traffic mirroring | path rewriting | key rotation | It protects the caller and the failing service.
+C A team with four services plans to introduce a mesh. What should it ask itself first? | Which concrete problem would it solve? | Which mesh is the most popular one? | How many meshes can run in parallel? | Which mesh was released most recently? | Complexity needs a reason.
+@e13
+A With serverless, who takes care of the server? | the cloud provider | the user | the customer's boss | nobody | Der Anbieter kümmert sich darum.
+A The function is small. It does ___ thing. Which word is correct? | one | many | no | all | one thing = eine Sache.
+A 1 million calls cost 20 cents. 2 million calls cost ___ cents. | 40 | 20 | 22 | 200 | 2 × 20 = 40.
+A Every morning at 7, the function sends the weather. What starts it? | the time | a click | a phone call | a new file | Ein Zeitplan löst sie aus.
+A "I only write the ___. The cloud does the rest." Which word fits? | code | invoice | password | address | code = Programmcode.
+C A function has a maximum run time of 15 minutes, but the report takes 40. What is an appropriate redesign? | splitting the work into smaller steps | starting the function three times at once | writing the report in a shorter font | waiting for a longer limit next year | A workflow or queue coordinates the steps.
+C A traffic peak starts 1,000 function instances, and the database collapses. Why? | Each instance opens its own connection. | Each instance deletes some of the data. | The functions are slower than expected. | The database is part of the function. | Use a connection proxy or limit concurrency.
+C Who is responsible for a vulnerable library inside a serverless function? | the customer, whose code includes it | the provider, who operates the server | the library's users all over the world | nobody, because there are no servers | The provider secures only the platform.
+C Messages may be delivered more than once to a function. What must the code be? | idempotent | asynchronous | compiled | encrypted | Processing twice must not cause harm.
+C Which project is a good first step into serverless? | resizing images after each upload | running a game server with fixed load | replacing the core banking system | hosting a database with 50 TB | It is small, event-driven, and uncritical.
+@e14
+A Ansible reads a file. The file is called a ___. | playbook | cookbook | phone book | passport | playbook = Datei mit Aufgaben.
+A The list of servers is the ___. | inventory | invention | invoice | interview | inventory = Bestandsliste.
+A One playbook, 20 servers. How often do we write the tasks? | once | 20 times | 40 times | never | once = einmal.
+A YAML: The spaces at the start of a line are ___. Don't forget them! Which word fits? | important | funny | free | secret | Einrückungen sind wichtig.
+A "Ansible ___ an agent on the servers." Which words are correct? | doesn't need | don't need | needs not to | isn't need | Einzahl: doesn't need.
+C Why is the apt module better than the command "apt-get install"? | It checks the state before acting. | It installs every package twice. | It can be used without a network. | It hides all the error messages. | Modules are idempotent and report changes correctly.
+C A configuration file changes, and the service should restart only then. Which mechanism is used? | a handler | a comment | a second inventory | a longer playbook | It is notified by the task that changed something.
+C Passwords are needed in a playbook stored in Git. What is the tool of choice? | Ansible Vault | a hidden comment | a separate e-mail | the inventory's host names | It encrypts variables and files.
+C ansible-playbook site.yml --check --diff: what is its purpose? | previewing the changes without applying them | applying all the changes and listing them afterward | deleting the changes from the last run | sorting the tasks by their duration | It is the dry run before production.
+C A playbook works for Debian but fails on Red Hat. What is the usual solution? | conditions or variables based on system facts | a separate copy of Ansible for each server | a second inventory in which all servers are Debian | removing Red Hat servers from the company | For example, use ansible_facts['os_family'].
