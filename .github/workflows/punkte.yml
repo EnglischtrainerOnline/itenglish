@@ -1,0 +1,34 @@
+# Zahl der Quizze und Fragen mit Punkten auf der Startseite (punkte/): baut sie nach jeder Änderung an Fragen oder Blogbeiträgen neu, falls das beim Hochladen vergessen wurde.
+name: "Punkte: Zahl der Quizze aktuell halten"
+on:
+  push:
+    branches: [main]
+    paths: ["gateway/*.json", "blog/posts/**", "blog/gen/index.json", "lernziele/fragen/**", "punkte/**", "geloest.js", "tools/build_punkte.mjs"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: punkte
+  cancel-in-progress: false
+jobs:
+  punkte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Rebuild and publish if out of date
+        run: |
+          git config user.name "Punkte"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            if node tools/build_punkte.mjs --check; then exit 0; fi
+            node tools/build_punkte.mjs
+            git add punkte; git commit -q -m "Punkte: Zahl der Quizze und Fragen aktualisiert"
+            # A push made by a workflow does not start the website build
+            if git push origin HEAD:main; then gh api "repos/${{ github.repository }}/pages/builds" -X POST || true; exit 0; fi
+            git fetch --depth 1 origin main; git reset -q --hard FETCH_HEAD
+          done
+          exit 1

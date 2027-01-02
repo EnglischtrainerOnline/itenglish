@@ -7,6 +7,9 @@
      punkte/seiten.json   {v, n: Fragen im ganzen Gateway, lfs: Lernfelder, p: {Seite: [Stücke]}}
      punkte/t-<LF>.json   {c1: "Kennungen …", e3: …}   je Thema die Kennungen aller Fragen, 7 Zeichen je Frage, ohne Trennzeichen
      punkte/g.json, r.json, h.json, f.json   dasselbe je Grammatik-Unit, Recherche-Thema, Geschichtsthema, Fehler-Thema
+     punkte/neu.json      {n: Quizze mit Punkten, f: Fragen im ganzen Gateway, d: {Tag: n am Ende des Tages}} für die Zeile „Quizze mit Punkten“ auf der Startseite (2.1.2027, Kips Wunsch).
+                          Ein Quiz = ein Thema mit Fragen in den Sammlungen oben, eine Lernziele-Karte mit Fragen (lernziele/fragen/) oder ein veröffentlichter Blogbeitrag mit Quiz. Der Tag gilt für Wien.
+                          Aus d rechnet index.html „+x neu“ (höchstens die letzten sieben Tage). Ein neuer Tag kommt nur dazu, wenn sich n ändert.
      punkte/alle.txt      alle Kennungen des Gateways hintereinander (für Seiten ohne eigenes Thema: Startseite, Themenpool, Quiz …)
    Kennung = GWDone.id(Frage, richtige Antwort) aus geloest.js, genau wie quiz/quiz.js sie bildet. Dieselben Filter wie dort (4 verschiedene Antworten, keine doppelte Frage),
    damit „gelöst / offen“ auf der Seite und im Quiz dieselben Zahlen zeigen.
@@ -157,5 +160,21 @@ for(const lf of LFS) dump("t-"+lf,Object.keys(BANK.t).filter(k=>k.indexOf(lf+":"
 for(const b of ["g","r","h","f","v","w"]) dump(b,Object.keys(BANK[b]),k=>k);
 w("punkte/alle.txt",[...all].join(""));
 w("punkte/seiten.json",JSON.stringify({v:1,n:all.size,lfs:LFS,p:P}));
+{ let n=0;
+  for(const b of Object.values(BANK)) for(const x of Object.values(b)) if(x.ids.length) n++;
+  for(const f of fs.readdirSync("lernziele/fragen").filter(f=>f.endsWith(".json"))) for(const deck of Object.values(J("lernziele/fragen/"+f))) n+=Object.keys(deck).length;
+  for(const f of fs.readdirSync("blog/posts").filter(f=>f.endsWith(".json"))){ const p=J("blog/posts/"+f); if(p.status==="published"&&p.quiz&&p.quiz.length) n++; }
+  const F="punkte/neu.json", o=fs.existsSync(F)?J(F):{n:-1,f:-1,d:{}};
+  if(o.n!==n||o.f!==all.size){
+    if(CHECK) alt++;
+    else {
+      const d=o.d, day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Vienna"}).format(new Date());
+      if(o.n!==n) d[day]=n;
+      for(const k of Object.keys(d).sort().slice(0,-40)) delete d[k];
+      fs.writeFileSync(F,JSON.stringify({n,f:all.size,d}));
+    }
+  }
+  if(!CHECK) console.log("Quizze mit Punkten: "+n);
+}
 if(CHECK){ if(alt){ console.log("punkte/ is out of date ("+alt+" files)"); process.exit(1); } console.log("punkte/ is up to date"); process.exit(0); }
 console.log("punkte/: "+Object.keys(P).length+" Seiten, "+all.size+" Fragen im Gateway, "+(LFS.length+6)+" Dateien");

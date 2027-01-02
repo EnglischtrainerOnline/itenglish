@@ -287,3 +287,9 @@ if not CHECK:
 print(f"{len(PAGES)} Seiten, {len(stale)} {'veraltet' if CHECK else 'geschrieben'}, {len(gone)} überzählig; mit Fachbegriffen: {sum(1 for x in TERMS.values() if x)}, mit Fragen: {sum(1 for t in TOPICS if questions(t))} von {len(TOPICS)}")
 if CHECK and (stale or gone):
     print("Bitte 'python3 tools/build_topics.py' ausführen:", *(stale+gone)[:8], sep="\n  "); sys.exit(1)
+# Punkte und die Zahl der Quizze auf der Startseite (punkte/) gehören zu jedem Bau dazu, auch bei automatischen Blogbeiträgen
+if not CHECK:
+    import subprocess
+    r = subprocess.run(["node", str(ROOT/"tools/build_punkte.mjs")], cwd=str(ROOT), capture_output=True, text=True)
+    if r.returncode: sys.exit("tools/build_punkte.mjs: "+(r.stderr or r.stdout).strip()[-1500:])
+    print(r.stdout.strip())

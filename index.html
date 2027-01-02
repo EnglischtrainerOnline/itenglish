@@ -341,6 +341,7 @@ html.gwK .enter.alt:hover{background:var(--cyan);border-color:var(--cyan)}
 @media (prefers-reduced-motion:no-preference){.k-b.neu .k-bl i:first-child::after{transform:none;animation:kbWait 2.8s ease-in-out infinite}@keyframes kbWait{0%,100%{opacity:0}50%{opacity:.6}}}
 @media (prefers-reduced-motion:reduce){.k-bl i::after{transition:none}}
 .k-b + .k-n{margin-top:8px}
+.k-n + .k-q{margin-top:4px}
 html.gwK .pic img{border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 html.gwK .pic .pl{border-radius:18px}
 /* section heads */
@@ -699,6 +700,8 @@ l[(i+(down?1:l.length-1))%l.length].focus();
       <a class="k-b" id="kB" href="meilensteine/" target="_top" lang="de" hidden><span class="k-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="k-bt" id="kBt"></span></a>
       <!-- numbers of the points row (seitenpunkte.js), filled by the KOMPAKT script -->
       <p class="k-n" id="kN" lang="de" hidden>Fragen im ganzen Gateway: <span class="ok"><b id="kNd">0</b> gelöst</span> · <span><b id="kNo">0</b> offen</span></p>
+      <!-- number of quizzes with points and how many are new (punkte/neu.json), filled by the script QUIZZAHL -->
+      <p class="k-n k-q" id="kQ" lang="de" hidden>Quizze mit Punkten: <b id="kQn">0</b><span id="kQw" hidden> · <span class="ok"><b id="kQp"></b> neu</span> <span id="kQs"></span></span></p>
     </div>
 
     <figure class="pic">
@@ -990,11 +993,35 @@ function bar(on){
 if(b){ b.addEventListener("click",function(){ bar(!H.classList.contains("gwKs")); });
   /* Esc in the empty field closes the bar again (capture: the bar handles its own keys) */
   D.addEventListener("keydown",function(e){ var x=e.target; if(e.key==="Escape"&&H.classList.contains("gwKs")&&x&&x.closest&&x.closest(".gwaB")&&!(x.value||"").trim()){ bar(false); b.focus(); } },true); }
+/* QUIZZAHL (2 Jan 2027, Kip): number of quizzes with points and how many are new. punkte/neu.json is written by every build (tools/build_punkte.mjs).
+   Always fetched fresh: on opening, on coming back to the page and once a minute while it is visible. Entries the visitor built on the blog (gwBlogMine, without Gateway pages: no quiz) count at once in this browser. */
+var NEU=null, qAt=0;
+function quizze(){
+  if(!NEU) return;
+  var iso=function(t){ return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2); }, f=function(n){ return Number(n).toLocaleString("de-DE"); };
+  var t=new Date(), days=Object.keys(NEU.d).sort(), from, base, old, own=[];
+  t.setHours(12,0,0,0); t.setDate(t.getDate()-7); old=days.filter(function(x){ return x<=iso(t); });
+  if(old.length) base=old[old.length-1]; else { base=days[0]; t=new Date(base+"T12:00:00"); }
+  t.setDate(t.getDate()+1); from=iso(t);
+  try{ own=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); own=Array.isArray(own)?own.filter(function(x){ return x&&/^[trg]-/.test(x.c)&&!x.p; }):[]; }catch(e){}
+  var plus=NEU.n-NEU.d[base]+own.filter(function(x){ return String(x.d)>=from; }).length;
+  D.getElementById("kQn").textContent=f(NEU.n+own.length);
+  D.getElementById("kQp").textContent="+"+f(plus);
+  D.getElementById("kQs").textContent="seit "+t.toLocaleDateString("de-DE",{day:"numeric",month:"long"});
+  D.getElementById("kQw").hidden=!(plus>0); D.getElementById("kQ").hidden=false;
+}
+function holen(){
+  if(D.hidden||Date.now()-qAt<3000) return; qAt=Date.now();
+  fetch("punkte/neu.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(o){ if(!o||!o.n||!o.d) return; var neu=!NEU||NEU.f!==o.f; NEU=o; quizze(); if(neu) nums(); }).catch(function(){});
+}
+holen(); setInterval(holen,60000); D.addEventListener("visibilitychange",holen);
+window.addEventListener("pageshow",function(){ quizze(); holen(); });
+window.addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===null) quizze(); });
 /* numbers: same source as the points row */
 function nums(){
   var g=window.GWSeite; if(!g||!g.count) return;
   try{ g.count().then(function(r){ if(!r||!r.n) return; var f=function(n){ return Number(n).toLocaleString("de-DE"); };
-    D.getElementById("kNd").textContent=f(r.done); D.getElementById("kNo").textContent=f(Math.max(0,r.n-r.done)); D.getElementById("kN").hidden=false; },function(){}); }catch(e){}
+    D.getElementById("kNd").textContent=f(r.done); D.getElementById("kNo").textContent=f(Math.max(0,(NEU?NEU.f:r.n)-r.done)); D.getElementById("kN").hidden=false; },function(){}); }catch(e){}
 }
 window.addEventListener("gwseite",nums); window.addEventListener("gwdone",nums); window.addEventListener("load",function(){ setTimeout(nums,300); });
 /* Lernfelder */
