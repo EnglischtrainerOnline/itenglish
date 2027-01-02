@@ -49,7 +49,7 @@ function list(){
   var chip=function(g,v,t){ return '<button type="button" class="nk-b" data-a="f" data-g="'+g+'" data-v="'+v+'" aria-pressed="'+(F[g]===v)+'">'+t+'</button>'; };
   root.innerHTML='<div class="nk">'+(due.length?window.GWDue.box("ho",by,"nk-b key"):"")+(TTS?"":'<p class="nk-p">Dieser Browser hat keine Vorlesestimme. Du kannst die Texte lesen und die Fragen trotzdem beantworten. Mit Chrome, Edge oder Safari hörst du sie.</p>')
   +'<div class="nk-row" style="margin:0 0 10px" role="group" aria-label="Art der Aufnahme">'+chip("k","","Alle")+Object.keys(KIND).map(function(k){ return chip("k",k,{call:"Support-Gespräche",voicemail:"Sprachnachrichten",standup:"Stand-ups"}[k]); }).join("")+'</div>'
-  +'<div class="nk-row" style="margin:0 0 16px" role="group" aria-label="Niveau">'+chip("lv","","Jedes Niveau")+["A2","B1","B2"].map(function(l){ return chip("lv",l,l); }).join("")+'</div>'
+  +'<div class="nk-row" style="margin:0 0 16px" role="group" aria-label="Niveau">'+chip("lv","","Jedes Niveau")+["A1","A2","B1","B2","C1","C2"].map(function(l){ return chip("lv",l,l); }).join("")+'</div>'
   +'<div class="nk-g">'+(L.map(function(x){ var b=P.b[x.id]; return '<button type="button" class="nk-c" data-a="open" data-id="'+x.id+'"><span><span class="nk-t">'+KIND[x.k]+'</span> <span class="nk-t">'+x.lv+'</span> <span class="nk-t">'+esc(x.lf)+'</span></span><b lang="en">'+esc(x.t)+'</b><small>'+esc(x.d)+'</small>'+(b!=null?'<span class="nk-ok">Bestes Ergebnis: '+b+' %</span>':'')+'</button>'; }).join("")||'<p>Für diese Auswahl gibt es noch keine Aufnahme.</p>')+'</div><div data-gwp="ho"></div></div>';
 }
 function by(id){ return D&&D.list.filter(function(x){ return x.id===id; })[0]; }

@@ -42,7 +42,7 @@ def build(load, read):
     k = {t: sum(x["k"] == t for x in H) for t in ("call", "voicemail", "standup")}; assert sum(k.values()) == len(H), k
     add("hoertrainer", "Hörtrainer", "hoertrainer", "Hörverstehen IT-Englisch üben: Support-Anrufe und Voicemails",
         f"Englisches Hörverstehen für IT-Berufe: {len(H)} kurze Support-Gespräche, Sprachnachrichten und Stand-ups mit Fragen, Notizzettel und Text zum Mitlesen.",
-        "Kurze Gespräche und Nachrichten aus dem IT-Alltag verstehen, von A2 bis B2",
+        "Kurze Gespräche und Nachrichten aus dem IT-Alltag verstehen, von A1 bis C2",
         sec("Was du hier übst", f"<p>Am Telefon gibt es keine Untertitel. Im Hörtrainer übst du mit {len(H)} kurzen Aufnahmen: {k['call']} Support-Gespräche, {k['voicemail']} Sprachnachrichten und {k['standup']} Stand-ups. Du hörst zu, notierst die wichtigen Angaben und beantwortest Fragen dazu.</p>")
         + steps(["Wähle eine Aufnahme nach Art oder Niveau.", "Hör zu und fülle den Notizzettel aus, zum Beispiel Name, Uhrzeit oder Telefonnummer.", "Beantworte die Fragen und lies danach den ganzen Text mit."])
         + sec("Beispiel: eine Sprachnachricht (A2)", '<details><summary>Text lesen</summary><p lang="en">'+" ".join(e(l[1]) for l in v["l"])+'</p></details>'+quiz([(q[0], *rot(q[1:], i % 4), "") for i, q in enumerate(v["q"])]), v["d"]+" Im Hörtrainer hörst du die Nachricht zuerst und liest sie erst am Ende.")

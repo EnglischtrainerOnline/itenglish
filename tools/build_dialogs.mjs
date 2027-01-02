@@ -13,7 +13,7 @@ import {createRequire} from "module";
 const need=createRequire(path.join(process.cwd(),"x.js"));
 let ink; try{ ink=need("inkjs/full"); }catch(e){ console.error("Zuerst: npm install --no-save inkjs@2.4.1"); process.exit(1); }
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."), DIR=path.join(ROOT,"gateway/dialoge");
-const ORDER=["locked-account","no-network","strange-email","new-laptops","big-app","delayed-migration","hot-server-room","shop-down","lost-laptop"];
+const ORDER=["new-mouse","locked-account","no-network","strange-email","new-laptops","big-app","delayed-migration","hot-server-room","shop-down","lost-laptop","budget-cut","after-the-breach"];
 const names=fs.readdirSync(DIR).filter(f=>f.endsWith(".ink")).map(f=>f.slice(0,-4)).sort((a,b)=>(ORDER.indexOf(a)+1||99)-(ORDER.indexOf(b)+1||99)||a.localeCompare(b));
 let errors=0; const err=(n,m)=>{ errors++; console.error(n+": "+m); };
 const hash=crypto.createHash("sha1"), out=[]; let longest=0, all=0;
