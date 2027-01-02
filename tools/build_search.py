@@ -79,6 +79,7 @@ Musikecke|gateway/#chillzone|Musik zum Lernen und Entspannen|music musik lofi pa
 Kino|gateway/#edutainment|Tech-Dokus, Netflix-Tipps und YouTube-Kanäle|film movie documentary doku edutainment cinema youtube channels kanäle animation animated videos erklärvideos
 Virtlantis|gateway/#virtual-world|Teleport nach Second Life|second life virtual world
 Discord|gateway/#discord|Chat, Sprachkanäle und Gesprächsstarter|chat voice community
+Gruppennachricht|gateway/#nachricht|Der Gruppe auf Discord und in Second Life schreiben|group message nachricht senden discord second life gruppe chat announcement
 Impressum|gateway/#impressum|Angaben zum Betreiber|
 Blog|blog/|Kurze Texte zum Lesen: Lernfelder, Sprache, Anleitungen, Neues|blog beiträge artikel posts lesen reading news neuigkeiten texte
 Blog-Bibliothek|blog/bibliothek/|Alle Blogbeiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht|blog bibliothek library alle beiträge übersicht symbole icons archiv neueste

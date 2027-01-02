@@ -112,7 +112,7 @@ function menu(){
 /* Knopf „Auf Discord besprechen“ hinter dem Datum; so früh wie möglich (Haupt-Gateway: Aufruf in index.html, sonst sobald das Datum in der Seite steht), damit der Seitenkopf nicht nachträglich wächst */
 function chips(){
   if(!on) return;
-  if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord)$/.test(id)&&!u.parentNode.querySelector(".dc-chip")) u.insertAdjacentElement("afterend",chip()); });
+  if(part==="main") [].forEach.call(D.querySelectorAll(".page > header .upd"),function(u){ var id=u.closest(".page").id.slice(5); if(!/^(impressum|datenschutz|discord|nachricht)$/.test(id)&&!u.parentNode.querySelector(".dc-chip")) u.insertAdjacentElement("afterend",chip()); });
   else if(!/^(start|hoops|maze)$/.test(part)){ var u=D.querySelector(".gw-upd,.upd"); if(u&&!D.querySelector(".dc-chip")) { var k=chip(); if(part==="arcade") k.style.margin="0"; u.insertAdjacentElement("afterend",k); } }
 }
 function start(){ if(!on) return; menu(); chips(); }

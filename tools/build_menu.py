@@ -20,7 +20,7 @@ MENU = [
  ("Kursinfos", "subKurs", "#course", [
    [("Willkommen", "#willkommen"), ("Blog", "blog/")],
    [("Gruppenaufgaben", "#aufgaben"), ("Selbstlernen", "#selbstlernen")],
-   [("Durchsagen", "#durchsagen"), ("Folien", "#folien", "praesentationen"), ("Notizen", "#notes"), ("Zusammenfassungen", "#zusammenfassungen")]]),
+   [("Durchsagen", "#durchsagen"), ("Folien", "#folien", "praesentationen"), ("Gruppennachricht", "#nachricht"), ("Notizen", "#notes"), ("Zusammenfassungen", "#zusammenfassungen")]]),
  ("Lernweg", "subWeg", "#lernweg", [[
    ("Einstufungstest", "#einstufung"), ("Lernpfad", "#lernpfad"), ("Lerntipps", "#lerntipps"), ("Lernziele", "lernziele/"), ("Mikrolernen", "#heute")]]),
  ("Sprache", "subSprache", "#sprache", [
