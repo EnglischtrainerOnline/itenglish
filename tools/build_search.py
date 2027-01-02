@@ -78,6 +78,7 @@ Spielhalle|tech-arcade/|Lernspiele mit IT-Vokabeln|games spiele game zone tech a
 Rangliste|tech-arcade/#rangliste|Die Besten der Woche in der Ehrenhalle|ranking leaderboard ehrenhalle punkte highscore wochensieger
 IT-Karten|tech-term-cards/|Kartenspiel mit IT-Vokabeln für 2 bis 8 Personen|spiel game cards karten uno memory multiplayer online tech term cards
 Stapelspeicher|tech-arcade/#stapel|Fallende Blöcke stapeln und IT-Begriffe lösen|spiel game tetris blocks blöcke abkürzungen acronyms
+Jackpot-Automat|automat/|Multiple-Choice-Fragen beantworten, drehen und Bonuspunkte sammeln|spiel game slot machine spielautomat jackpot walzen quiz punkte bonus
 IT-Labyrinth|tech-term-maze/|Labyrinth-Spiel mit IT-Vokabeln|pac-man spiel game labyrinth tech term maze
 IT-Basketball|tech-term-hoops/|Basketball mit IT-Vokabeln|spiel game basketball tech term hoops
 Unterhaltung|gateway/#unterhaltung|Übersicht: Kino, Musikecke, Quizshows, Spielhalle, Spiele und Treffpunkte|edutainment popcorn spaß fun freizeit pause übersicht overview entertainment spiele games filme musik

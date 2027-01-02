@@ -58,7 +58,7 @@ for(const [k,f] of [["r","research"],["h","history"],["f","spot"],["v","gaming"]
    Nicht genannte Seiten: Themenseiten und Lernfeld-Seiten (thema/…), Quiz mit Code und Blogbeiträge erkennt seitenpunkte.js selbst; alles andere bekommt "*". */
 const SEITEN={
   "":["*"], "gateway/#pool":["*"], "quiz/":["*"], "meilensteine/":["*"], "thema/":["*"], "uebungen/":["*"], "kurse/":["*"], "clipkurse/":["*"], "lernziele/":["*"], "lernziele/fragen/":["*"], "blog/":["*"], "blog/bibliothek/":["*"], "blog/neu/":["*"],
-  "gateway/#tests":["*"], "gateway/#arbeitsblatt":["*"], "gateway/#einstufung":["*"], "gateway/#gamezone":["*"], "gateway/#quizzone":["*"], "gateway/#show":["*"], "gateway/#jeopardy":["*"], "tech-arcade/":["*"],
+  "automat/":["*"], "gateway/#tests":["*"], "gateway/#arbeitsblatt":["*"], "gateway/#einstufung":["*"], "gateway/#gamezone":["*"], "gateway/#quizzone":["*"], "gateway/#show":["*"], "gateway/#jeopardy":["*"], "tech-arcade/":["*"],
   /* Kursinfos */
   "gateway/#willkommen":[["t",/Introducing Yourself/]],
   "gateway/#aufgaben":[["t",/Teamwork|Collaborating with Shared|Product-Owner Collaboration/]],

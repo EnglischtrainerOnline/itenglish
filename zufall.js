@@ -13,7 +13,7 @@ if(window.GWZufall) return;
 var D=document, BASE=D.currentScript.src.replace(/zufall\.js.*$/,""), KEY="gwZufall", KEEP=30, WAIT=2500;
 var WEIGHT={seite:30,thema:20,blog:15,spiel:35};
 /* Seiten, die selbst ein Spiel oder ein Quiz sind: zählen zum Topf spiel (zusammen mit allen Spielen der Spielhalle und allen Quizshows aus suche.json, Gruppe g) */
-var PLAY=/^(tech-term-(maze|hoops|cards)\/|tech-arcade\/#stapel|quiz\/|gateway\/#(einstufung|pruefung|tests|fehler|lexicon|recherche|linking|phrasal|satzbau|tensetrainer|tipptrainer|computergeschichte))$/;
+var PLAY=/^(automat\/|tech-term-(maze|hoops|cards)\/|tech-arcade\/#stapel|quiz\/|gateway\/#(einstufung|pruefung|tests|fehler|lexicon|recherche|linking|phrasal|satzbau|tensetrainer|tipptrainer|computergeschichte))$/;
 var SKIP=/^$|#(impressum|datenschutz|durchsagen)$/;
 try{ if(/[?&]embed=/.test(location.search)||window.top!==window.self) return; }catch(e){ return; }
 var tab=null, pools=null, wait=null, busy=false;

@@ -556,7 +556,7 @@ function upgrade(){
     if(cur||solvedN(list)===list.length) idle(); else go();   /* die erste Liste der Seite ist sofort spielbereit, weitere starten per Knopf */
   });
 }
-W.GWQuizGen={build:build,parse:parse,play:play,make:make,best:best,maxPts:maxPts,solvedN:solvedN,PT:PT,BONUS:BONUS,BFROM:BFROM,
+W.GWQuizGen={build:build,parse:parse,play:play,make:make,best:best,maxPts:maxPts,solvedN:solvedN,base:base,form:form,lucky:lucky,PT:PT,BONUS:BONUS,BFROM:BFROM,
   sofa:function(out,S,back){ sofa(out,S,back||function(){ var E=S.emb; play(out,E&&E.again?E.again():S); }); },   /* back: was nach „Sofa-Modus beenden“ geschieht (Blog: Liste wieder zeigen), sonst das Spiel */sofaOn:function(){ return !!SF; },SQ:SQ,SA:SA};
 function boot(){ start(); upgrade(); }
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",boot); else boot();

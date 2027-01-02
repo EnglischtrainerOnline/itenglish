@@ -54,6 +54,7 @@ var APPS={
     {id:"ht",name:"Mikrolernen (Lernplan)",keys:[["htDay1","max"],["htSet1","set"]]},
     {id:"bl",name:"Blog (Übungen zu den Beiträgen)",keys:[["blogProg1","max"]]},
     {id:"qg",name:"Quiz (selbst erstellt)",keys:[["qgProg1","max"],["qgSet1","set"]]},
+    {id:"jk",name:"Jackpot-Automat",keys:[["jkProg1","max"],["jkSet1","set"]]},
     {id:"rm",name:"Redemittel (Quiz)",keys:[["rmProg1","max"]]},
     {id:"ko",name:"Kollokationen (Quiz)",keys:[["koProg1","max"]]},
     {id:"ki",name:"Kino (Wortschatz-Quiz)",keys:[["kiProg1","max"]]},
