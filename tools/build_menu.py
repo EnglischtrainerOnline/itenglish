@@ -36,10 +36,8 @@ MENU = [
    [("E-Mail-Trainer", "#email"), ("IT-Nachrichten", "tech-news/"), ("Lesetrainer", "#lesetrainer"), ("Originaltexte", "#originale"), ("Schreibtrainer", "#schreibtrainer")],
    [("Präsentieren", "#praesentieren"), ("Praxislabor", "#praxislabor"), ("Prüfungstrainer", "#pruefung"), ("Recherche", "#recherche"), ("Terminal", "#terminal")]]),
 ]
-EDU = [("Kino", "#edutainment"), ("Meilensteine", "meilensteine/"), ("Musikecke", "#chillzone"), ("Quizshows", "#quizzone"), ("Spielhalle", "tech-arcade/"), ("Virtlantis", "#virtual-world"), ("Reiseziele", "#reiseziele")]
-# Unterseiten stehen eingerückt direkt unter ihrer Hauptseite (nicht alphabetisch): Reiseziele gehört zu Virtlantis
-UNTER = {"#reiseziele"}
-def ein(e): return ' data-unter="1" style="padding-left:30px!important"' if e[1] in UNTER else ""
+EDU = [("Kino", "#edutainment"), ("Meilensteine", "meilensteine/"), ("Musikecke", "#chillzone"), ("Quizshows", "#quizzone"), ("Spielhalle", "tech-arcade/"), ("Virtlantis", "#virtual-world")]
+# Reiseziele (#reiseziele) steht absichtlich nicht im Menü, nur als Link auf der Seite Virtlantis (Kip, 2.1.2027)
 IDS = ["subKurs", "subTools", "subEdu", "subSprache", "subKI", "subMake", "subWeg"]
 FILES = ["index.html", "kurse/index.html", "lernziele/index.html", "live-captioner/index.html", "roadmap-generator/index.html", "spickzettel-generator/index.html",
          "tech-arcade/index.html", "tech-news/index.html", "tech-term-cards/index.html", "tech-term-hoops/index.html", "tech-term-maze/index.html"]
@@ -62,7 +60,7 @@ def gnav(t, f):
         o = f'<div class="submenu" id="{sid}"{" data-grouped=\"1\"" if grouped else ""} role="menu" aria-label="{name}" hidden>\n'
         for n, sec in enumerate(secs):
             if n: o += '    <div class="sdiv" role="separator" style="height:1px;margin:6px 10px;background:var(--lt-line)"></div>\n'
-            for e in sec: o += f'    <a class="sl" role="menuitem" href="{href(e[1])}" target="_top"{" aria-current=\"page\"" if here(e[1]) else ""}{ein(e)}>{e[0]}</a>\n'
+            for e in sec: o += f'    <a class="sl" role="menuitem" href="{href(e[1])}" target="_top"{" aria-current=\"page\"" if here(e[1]) else ""}>{e[0]}</a>\n'
         return o + "  </div>\n"
     ul = "<ul>\n    " + first + "\n"
     for name, sid, top, secs in MENU:
@@ -82,7 +80,7 @@ def site(t, f):
     first = re.search(r'<li><a class="nl"[^>]*>Startseite</a></li>', nav).group(0)
     tab = re.search(r'<button type="button" class="gameTab".*?</button>', nav, re.S).group(0)
     def a(e):
-        if e[1][0] == "#": return f'<a class="sl" data-r="{route(e)}" href="{e[1]}"{ein(e)}>{e[0]}</a>'
+        if e[1][0] == "#": return f'<a class="sl" data-r="{route(e)}" href="{e[1]}">{e[0]}</a>'
         return f'<a class="sl" href="../{e[1]}" target="_top">{e[0]}</a>'
     def sub(sid, name, secs, grouped=True):
         o = f'  <div class="submenu" id="{sid}"{" data-grouped=\"1\"" if grouped else ""} aria-label="{name}" hidden>\n'
