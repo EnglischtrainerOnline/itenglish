@@ -143,7 +143,7 @@ function build(code){
 
 /* ---------- eigene Liste im Browser ---------- */
 function mine(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
-function keep(a){ try{ localStorage.setItem(KEY,JSON.stringify(a.slice(0,60))); }catch(e){} }
+function keep(a){ try{ localStorage.setItem(KEY,JSON.stringify(a.slice(0,2000))); }catch(e){} try{ D.dispatchEvent(new Event("gwblogmine")); }catch(e){} }
 function remember(d){ var t=topicOf(d.code), a=mine().filter(function(x){ return topicOf(x.c)!==t; }), old=mine().filter(function(x){ return topicOf(x.c)===t; })[0]; a.unshift({c:d.code,t:d.title,d:old?old.d:today(),k:d.category,p:old?old.p:0}); keep(a); return a[0]; }
 
 /* ---------- Auswahl ---------- */
@@ -208,7 +208,7 @@ function view(out,d,rec){
 }
 function own(box,X){
   var a=mine(); if(!box) return; X=X||own.X||{}; own.X=X;
-  box.innerHTML=a.length?'<h2 class="sec">Meine Beiträge</h2><p class="hint">Nur auf diesem Gerät gespeichert.</p><ul class="bmine">'+a.map(function(x){ var lib=X[topicOf(x.c)]; return '<li><a href="'+(lib?'blog/'+esc(lib)+'/':'blog/neu/#'+esc(x.c))+'">'+esc(x.t)+'</a><small>'+datum(x.d)+(x.p?' · veröffentlicht':'')+'</small><button type="button" data-c="'+esc(x.c)+'" aria-label="Aus meiner Liste entfernen: '+esc(x.t)+'">×</button></li>'; }).join("")+'</ul>':'';
+  box.innerHTML=a.length?'<h2 class="sec">Meine Beiträge <small class="bmn">'+a.length+'</small></h2><p class="hint">Nur auf diesem Gerät gespeichert.'+(a.length>60?' Hier stehen die neuesten 60.':'')+'</p><ul class="bmine">'+a.slice(0,60).map(function(x){ var lib=X[topicOf(x.c)]; return '<li><a href="'+(lib?'blog/'+esc(lib)+'/':'blog/neu/#'+esc(x.c))+'">'+esc(x.t)+'</a><small>'+datum(x.d)+(x.p?' · veröffentlicht':'')+'</small><button type="button" data-c="'+esc(x.c)+'" aria-label="Aus meiner Liste entfernen: '+esc(x.t)+'">×</button></li>'; }).join("")+'</ul>':'';
   box.onclick=function(e){ var b=e.target.closest("button[data-c]"); if(!b) return; keep(mine().filter(function(x){ return x.c!==b.getAttribute("data-c"); })); own(box); };
 }
 
@@ -232,6 +232,7 @@ function start(){
           if(e&&e.message==="exists"){ f.set(parse(code)); out.innerHTML='<section class="bact"><h2 class="btitle" tabindex="-1">Diesen Beitrag gibt es schon</h2><p class="hint">Zum Thema „'+esc(e.topic)+'“ steht schon ein Beitrag in der Bibliothek. Jeder Beitrag wird nur einmal erstellt, deshalb entsteht hier kein zweiter.</p><div class="mat"><a class="btn key" href="blog/'+esc(e.slug)+'/">Beitrag lesen</a><a class="btn" href="blog/">Alle Beiträge</a></div></section>'; var t=out.querySelector(".btitle"); if(t){ try{ t.focus({preventScroll:true}); }catch(x){} } return; }
           out.innerHTML='<p class="hint">'+(e&&e.message==="code"?'Diesen Beitrag gibt es nicht (mehr). Wähle oben ein Thema und erstelle einen neuen.':'Das Lernmaterial konnte nicht geladen werden. Prüfe die Verbindung und versuch es noch einmal.')+'</p>'; });
     }
+    addEventListener("storage",function(e){ if(e.key===KEY||e.key===null) own(mb); });
     if(out){ addEventListener("hashchange",show); show(); } else own(mb);
   }).catch(function(){ box.innerHTML='<p class="hint">Die Themenlisten konnten nicht geladen werden. Lade die Seite neu.</p>'; });
 }

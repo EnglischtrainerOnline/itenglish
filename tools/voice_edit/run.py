@@ -7,7 +7,7 @@ E = os.environ.get
 RID, MODE, REPO = E("RID", ""), E("MODE", "edit"), E("GITHUB_REPOSITORY", "")
 SUMMARY = ROOT/".voice-edit-summary.md"
 LOCKED = (".github/", ".claude/", "tools/voice_edit/", "tools/blog/", "blog/studio/", "editor.js", "voice-edit.json", "discord-config.js")
-BUILT = ("suche.json", "sitemap.xml", "voice-edit.json", "thema/", "blog/alle.json", "blog/feed.json")
+BUILT = ("suche.json", "sitemap.xml", "voice-edit.json", "thema/", "blog/alle.json", "blog/feed.json", "blog/zahl.json")
 
 def sh(*a, ok=False, inp=None):
     r = subprocess.run(a, cwd=ROOT, capture_output=True, text=True, input=inp)

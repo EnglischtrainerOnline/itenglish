@@ -119,6 +119,47 @@ if(list&&G) fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():
     var bn=D.getElementById("blibn"); if(bn) bn.textContent=zahl(list.children.length);   /* Zahl am Link zur Bibliothek */
   });
 }).catch(function(){});
+/* Immer aktuelle Zahlen auf der Übersicht (Wunsch von Kip, 02.01.2027): alle 30 Sekunden und bei jeder Rückkehr zur Seite fragt sie blog/zahl.json (n = Anzahl, s = Kennung des Bestands; schreibt tools/blog_pages.py).
+   Hat sich etwas geändert, holt sie die neue Übersicht und übernimmt neue Beiträge in Liste, Rad und alle Zahlen, ohne Neuladen. Selbst erstellte Beiträge zählt sie sofort mit (nur die dieses Browsers, gwBlogMine). */
+if(nav&&list) (function(){
+  var kick=D.querySelector(".kick"), sig=list.getAttribute("data-s")||"", busy=false, news=D.createElement("p");
+  news.className="bneu"; news.hidden=true; news.setAttribute("role","status"); nav.parentNode.insertBefore(news,nav);
+  function key(li){ var a=li.querySelector("a"); return a?a.getAttribute("href"):""; }
+  function own(){ try{ var a=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); return Array.isArray(a)?a.length:0; }catch(e){ return 0; } }
+  function nums(){
+    var n=list.children.length, d=new Date(), t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2), h=list.querySelectorAll('time[datetime="'+t+'"]').length, m=own();
+    var s="BLOG · "+zahl(n)+(n===1?" Beitrag":" Beiträge")+(h?" · "+zahl(h)+" neu heute":"")+(m?" · "+zahl(m)+" von dir erstellt":"");
+    if(kick&&kick.textContent!==s) kick.textContent=s;
+    var bn=D.getElementById("blibn"); if(bn) bn.textContent=zahl(n);
+  }
+  function merge(html,s){
+    var ul=new DOMParser().parseFromString(html,"text/html").getElementById("bl"); if(!ul||ul.getAttribute("data-s")!==s) return false;   /* die neue Seite ist noch nicht überall angekommen: nächste Runde */
+    var old={}, now={}, add=[], ch=false;
+    [].forEach.call(list.children,function(li){ old[key(li)]=li; });
+    [].forEach.call(ul.children,function(li){ now[key(li)]=1; });
+    Object.keys(old).forEach(function(k){ if(!now[k]&&!/^blog\/neu\//.test(k)){ list.removeChild(old[k]); ch=true; } });
+    [].slice.call(ul.children).reverse().forEach(function(li,i,a){   /* von hinten: der Nachfolger steht dann schon in der Liste */
+      if(old[key(li)]) return; var nx=i?D.querySelector('#bl a[href="'+key(a[i-1])+'"]'):null, c=D.importNode(li,true); c.classList.remove("first");
+      list.insertBefore(c,nx?nx.closest("li"):null); add.unshift(c); ch=true;
+    });
+    if(!ch) return true;
+    if(window.GWBlogPunkte) window.GWBlogPunkte.list();
+    count(); show(cur); nums();
+    if(add.length){ var a=add[0].querySelector("a"), st=add[0].querySelector("strong"); news.textContent=add.length===1?"Gerade neu: ":"Gerade "+add.length+" neue Beiträge, zuletzt: "; var l=D.createElement("a"); l.href=a.getAttribute("href"); l.textContent=st?st.textContent:""; if(st) l.lang=st.lang; news.appendChild(l); news.hidden=false; }
+    return true;
+  }
+  function ask(){
+    nums(); if(busy||D.hidden) return; busy=true;
+    fetch("blog/zahl.json?"+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(z){
+      if(!z||z.s===sig) return;
+      return fetch("blog/?"+z.s+Date.now(),{cache:"no-store"}).then(function(r){ return r.ok?r.text():""; }).then(function(h){ if(h&&merge(h,z.s)) sig=z.s; });
+    }).catch(function(){}).then(function(){ busy=false; });
+  }
+  nums(); ask(); setInterval(ask,30000);
+  D.addEventListener("visibilitychange",ask); addEventListener("pageshow",ask); addEventListener("focus",ask);
+  addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===null)nums(); });
+  D.addEventListener("gwblogmine",nums);
+})();
 /* Bibliothek (blog/bibliothek/): die Zahl zählt beim Öffnen hoch; veröffentlichte selbst erstellte Beiträge kommen als Symbole dazu (ihre Skripte werden nur dann geladen) */
 function zahl(n){ return String(n).replace(/\B(?=(\d{3})+$)/g,"."); }
 var num=D.getElementById("lbn");

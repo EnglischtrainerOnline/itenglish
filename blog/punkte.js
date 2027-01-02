@@ -301,7 +301,7 @@ function list(){
 }
 /* Aufgaben dieser Seite: {done: gelöst, n: alle}; für seitenpunkte.js */
 function page(){ var d=0, n=0; ALL.forEach(function(T){ n+=T.n; d+=T.best(); }); return {done:d,n:n}; }
-window.GWBlogPunkte={init:init,sum:sum,page:page};
+window.GWBlogPunkte={init:init,list:list,sum:sum,page:page};
 function start(){ init(D); list(); }
 start();   /* sofort, damit das Beitragsrad (blog/blog.js, wird danach geladen) die Punkte-Zeichen der Liste schon mitnimmt */
 if(D.readyState==="loading") D.addEventListener("DOMContentLoaded",start);

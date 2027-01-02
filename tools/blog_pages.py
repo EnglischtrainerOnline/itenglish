@@ -12,7 +12,7 @@ oder derselben automatischen Zeit ("auto") zu, auch nicht als Entwurf. Geprüft 
 Selbst erstellte Beiträge (blog/gen/gen.js): genau einer pro Thema, und keiner zu einem Thema, das schon einen Beitrag in der Bibliothek hat (Liste "x" in blog/gen/index.json).
 
 Von Hand prüfen:  python3 tools/blog_pages.py check [blog/posts/<name>.json ...]   (ohne Datei: alle Beiträge)"""
-import datetime, html, json, pathlib, re, subprocess, sys
+import hashlib, datetime, html, json, pathlib, re, subprocess, sys
 from html.parser import HTMLParser
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = lambda s: html.escape(str(s), quote=True)
@@ -241,6 +241,7 @@ def build(c):
     bad += dupes(P)
     if bad: sys.exit("Blog: \n  "+"\n  ".join(bad))
     live = sorted((x for x in P if x[1]["status"] == "published"), key=lambda x: (x[1]["date"], x[0]), reverse=True)
+    SIG = hashlib.sha1("\n".join(s+"|"+d["title"]+"|"+d["category"] for s, d in live).encode()).hexdigest()[:10]   # Kennung des Bestands: blog/zahl.json und data-s an der Liste (blog.js hält damit die Zahlen aktuell)
     head = '<link rel="stylesheet" href="blog/blog.css">\n<link rel="alternate" type="application/feed+json" title="Blog des IT English Learning Gateway" href="blog/feed.json">\n<meta property="og:type"'
     cur = '<script>(function(){[].forEach.call(document.querySelectorAll("#gwNav [aria-current],.gnav [aria-current]"),function(x){x.removeAttribute("aria-current")});var a=document.querySelector(\'#gwNav a.nl[href$="blog/"],.gnav a.nl[href$="blog/"]\');if(a)a.setAttribute("aria-current","page")})()</script>\n<header class="page"'
     def shell(s, js=""):
@@ -281,7 +282,7 @@ def build(c):
     if live:
         b += '<h2 class="sec">Bibliothek</h2>\n'
         b += '<nav class="bf" aria-label="Beiträge filtern"><button type="button" class="on" data-cat="" aria-pressed="true">Alle <small>'+str(len(live))+'</small></button>'+"".join(f'<button type="button" data-cat="{k}" aria-pressed="false">{e(CATS[k])} <small>{sum(d["category"] == k for _, d in live)}</small></button>' for k in used)+'</nav>\n'
-        b += '<ul class="bl" id="bl">'+"".join(card(s, d, "bp first" if i == 0 else "bp", True) for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n'
+        b += '<ul class="bl" id="bl" data-s="'+SIG+'">'+"".join(card(s, d, "bp first" if i == 0 else "bp", True) for i, (s, d) in enumerate(live))+'</ul>\n<p class="hint" id="bnone" hidden>In dieser Rubrik gibt es noch keinen Beitrag.</p>\n<p id="bmore" hidden><button type="button" class="btn">Ältere Beiträge zeigen</button></p>\n'
         b += f'<a class="blib" href="blog/bibliothek/"><span class="blibi">'+"".join(mini(s) for s, _ in live[:9])+f'</span><span class="blibt"><b>Ganze Bibliothek</b><small>Alle <span id="blibn">{n_(len(live))}</span> Beiträge als kleine Symbole auf einen Blick, der neueste im Rampenlicht</small></span><i aria-hidden="true">›</i></a>\n'
     else: b += '<p class="hint">Hier erscheinen bald die ersten Beiträge.</p>\n'
     b += GEN+'<section id="bmine"></section>\n'   # Beitrag erstellen: unter der Bibliothek (Kips Wunsch, 30.12.2026)
@@ -353,7 +354,7 @@ def build(c):
     urls = {lf: {t["s"][0]+str(t["n"]): t["url"] for t in ts} for lf, ts in c["by"].items()}
     # "x": Themen, die schon einen Beitrag in der Bibliothek haben -> sein Name. blog/gen/gen.js erstellt zu diesen Themen keinen selbst gebauten Beitrag mehr, sondern zeigt auf diesen.
     gen = {"g": [[u[0], u[1], lv(u[0]), u[2] or (u[4] if len(u) > 4 else "")] for u in U], "gk": BK, "w": W, "u": urls, "x": {code(d["ref"]): s for s, d in sorted(live, key=lambda x: x[0]) if d.get("ref")}}
-    files = {"blog/gen/index.json": json.dumps(gen, ensure_ascii=False, separators=(",", ":"))+"\n", "blog/alle.json": json.dumps(alle, ensure_ascii=False, indent=0)+"\n", "blog/feed.json": json.dumps(feed, ensure_ascii=False, indent=1)+"\n"}
+    files = {"blog/gen/index.json": json.dumps(gen, ensure_ascii=False, separators=(",", ":"))+"\n", "blog/zahl.json": json.dumps({"n": len(live), "s": SIG})+"\n", "blog/alle.json": json.dumps(alle, ensure_ascii=False, indent=0)+"\n", "blog/feed.json": json.dumps(feed, ensure_ascii=False, indent=1)+"\n"}
     return pages, files, live
 
 if __name__ == "__main__":
