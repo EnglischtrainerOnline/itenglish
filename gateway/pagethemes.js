@@ -128,6 +128,10 @@ tensetrainer:{w:"#D8A657",f:"Outfit",bg:"radial-gradient(circle,transparent 20px
 zeitentafel:{w:"#CFC2E8",f:"Outfit",bg:"linear-gradient(var(--k) 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,var(--k) 1px,transparent 1px) 0 0/92px 100%",css:"",
  sc:function(){ var c=["#F0CDAA","#B5DCC3","#B2D0EA"]; function b(x,y,w,h,f,r,o){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||0)+'" fill="'+f+'" opacity="'+(o||1)+'"/>'; }
   return R(0,0,800,300,"w0")+glow(520,150,270,"w",.4)+c.map(function(f,i){ var x=256+i*178; return '<path d="M'+x+' 28h152l18 21-18 21h-152'+(i?"l18-21":"")+'z" fill="'+f+'"/>'+T(x+84,56,["PAST","PRESENT","FUTURE"][i],20,"dk","middle","mo")+[0,1,2].map(function(r){ var y=88+r*66; return b(x,y,164,56,f,9,.26)+b(x,y,164,15,f,7)+b(x+12,y+30,16,14,"#8CCAD6",4)+b(x+34,y+30,[56,74,48][(r+i)%3],14,f,4)+b(x+[98,116,90][(r+i)%3],y+33,[46,34,56][(r+i)%3],8,"#EFE3B4",4); }).join(""); }).join(""); }},
+gespraeche:{w:"#9DB2FF",f:"Outfit",bg:"radial-gradient(circle,var(--k) 0 3px,transparent 3.5px) 0 0/44px 44px",css:"",
+ sc:function(){ function bub(x,y,w,h,c,d,t,z){ return R(x,y,w,h,c,18)+S("M"+(x+(d>0?26:w-26))+" "+(y+h-4)+"l"+(d>0?-12:12)+" 26 "+(d>0?34:-34)+"-24z",c)+T(x+w/2,y+h/2+z*.36,t,z,"dk"); }
+  return R(0,0,800,300,"w0")+glow(500,150,280,"w",.6)+bub(262,32,118,80,"w3",1,"Why?",38)+bub(594,30,150,80,"pp",-1,"I agree!",30)+[300,398,606,704].map(function(x,i){ return man(x,256,1.15,["w3","a4","w3","a4"][i]); }).join("")+E(502,270,300,26,"w2")
+   +G("translate(502 158) rotate(-9)",R(-54,-54,108,108,"pp",20)+[[-28,-28],[28,-28],[0,0],[-28,28],[28,28]].map(function(q){ return C(q[0],q[1],10,"w3"); }).join(""))+R(0,284,800,16,"w1"); }},
 dialoge:{w:"#9DB2FF",f:"Outfit",bg:"radial-gradient(circle,var(--k) 0 3px,transparent 3.5px) 0 0/44px 44px",
  css:"$ .dl-cat h2{color:var(--wl)}$ .dl-t,$ .dl-c{border-color:var(--w2)}",
  sc:function(){ function bub(x,y,w,h,c,d){ return R(x,y,w,h,c,16)+S("M"+(x+(d>0?22:w-22))+" "+(y+h-4)+"l"+(d>0?-10:10)+" 24 "+(d>0?30:-30)+"-22z",c); } function ln(x,y,w){ return R(x,y,w,7,"dk",3,.45); }

@@ -32,6 +32,7 @@ var APPS={
     {id:"lq",name:"Verbindungswörter: Gap Game",keys:[["lqProg1","max"],["due-lq","max"],["lqSet1","set"]]},
     {id:"sc",name:"Satzbau",keys:[["scProg1","max"],["scSet1","set"],["scOwn1","union",false,"keep"]]},
     {id:"dl",name:"Dialogtrainer",keys:[["dlProg1","max"],["dlSet1","set"]]},
+    {id:"gs",name:"Gespräche (besprochene Karten)",keys:[["gsProg1","max"],["gsSet1","set"]]},
     {id:"st",name:"Schreibtrainer",keys:[["stStat1","max"],["stBook1","union"],["stSet1","set"]]},
     {id:"tn",name:"Zeitformen",keys:[["tnProg1","max"],["tnSet1","set"]]},
     {id:"tt",name:"Tipptrainer",keys:[["ttProg1","tt"],["ttBest1","max"],["ttSet1","set"]]},

@@ -79,6 +79,7 @@ const SEITEN={
   "gateway/#vorleser":[["t",/Active Listening/],["r",/IT Support - Helpdesk/]],
   "gateway/#lesetrainer":[["t",/Reading Technical Documentation|Reading Short Code|Reading Business Charts/]],
   "gateway/#schreibtrainer":[["t",/Writing a Professional IT Profile|Writing a Cover Letter|Writing Tickets|Clear Git Commit Messages/]],
+  "gateway/#gespraeche":[["t",/Phone Support Calls|Professional Conversation|Difficult Conversations|Explaining a Problem and a Solution|Introducing Yourself|Making Appointments|Greeting Visitors/]],
   "gateway/#dialoge":[["t",/Phone Support Calls|Answering the Phone|Professional Conversation|Difficult Conversations|Complaint Conversations/]],
   "gateway/#hoertrainer":[["t",/Business Phone Calls and Voicemail|Telephone and Video Calls|Online Meeting Etiquette/]],
   "gateway/#heute":[["t",/Explaining a Problem and a Solution|Giving Step-by-Step Instructions|Describing Hardware and Software/]],

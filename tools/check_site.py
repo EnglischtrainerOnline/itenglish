@@ -187,6 +187,8 @@ if r.returncode: bad("Lernziele questions out of date", (r.stdout+r.stderr).stri
 
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_dialog_topics.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Topic dialogues out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_dialog_topics.py")
+r = subprocess.run([sys.executable, str(ROOT/"tools/build_gespraeche.py"), "--check"], capture_output=True, text=True)
+if r.returncode: bad("Conversation cards out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_gespraeche.py")
 r = subprocess.run([sys.executable, str(ROOT/"tools/build_phrasen.py"), "--check"], capture_output=True, text=True)
 if r.returncode: bad("Phrases per topic out of date", (r.stdout+r.stderr).strip().splitlines()[-1]+" → run python3 tools/build_phrasen.py")
 

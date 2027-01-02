@@ -38,6 +38,7 @@ Lernpläne|roadmap-generator/|Interaktive Lern-Roadmap zu jedem IT-Thema|learnin
 Spickzettel|spickzettel-generator/|Lernzettel zu jedem IT-Thema|cheat sheet cram sheet zusammenfassung spickzettel-generator
 Spickzettel-Bibliothek|spickzettel-generator/#bib|Alle fertigen Spickzettel auf einem Rad zum Drehen, nach Lernfeld und Thema|spickzettel bibliothek library fertige cheat sheets cram sheets rad drehen sammlung
 Präsentieren|gateway/#praesentieren|Mini-Präsentation vorbereiten, mit Redemitteln|presentation vortrag redemittel präsentation
+Gespräche|gateway/#gespraeche|Zufallsfragen, Pro & Contra, Rollenspiele und Fachbegriffe zum Sprechen, mit Glücksrad und Uhr|conversation questions gesprächsfragen zufallsfrage random question speaking sprechen diskussion discussion debate pro contra opinion meinung rollenspiel role play would you rather taboo tabu glücksrad wheel namen auslosen gruppen groups timer kurzvortrag lernfeld smalltalk small talk icebreaker
 Dialogtrainer|gateway/#dialoge|Gespräche aus dem IT-Alltag und zu allen Lernfeld- und IT-Recherche-Themen|fachgespräch lernfeld recherche dialog dialogue conversation gespräch telefonat telephone call helpdesk service desk support meeting kunde client customer incident report rollenspiel role play sprechen speaking höflich polite
 E-Mail-Trainer|gateway/#email|Musterbriefe, Redemittel und Schreibübungen|email e-mail mail write writing schreiben brief letter
 Alle Übungen|uebungen/|Übersicht über 16 Übungen mit Beispielen|exercises übungen übersicht overview practice üben

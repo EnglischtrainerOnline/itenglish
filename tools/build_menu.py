@@ -32,7 +32,7 @@ MENU = [
    [("Computergeschichte", "#computergeschichte"), ("Kali Linux", "#kali"), ("Linux", "#linux"), ("Minikurse", "#tutorials"), ("RFC-Index", "#rfc"), ("Videospiele", "#gaming")],
    [("Vom Trainer", "#trainerprompts")]]),
  ("Üben", "subTools", "#lerntools", [
-   [("Dialogtrainer", "#dialoge"), ("Hörtrainer", "#hoertrainer"), ("Live-Untertitel", "live-captioner/"), ("Nachsprechen", "#vocabviz"), ("Vorleser", "#vorleser")],
+   [("Dialogtrainer", "#dialoge"), ("Gespräche", "#gespraeche"), ("Hörtrainer", "#hoertrainer"), ("Live-Untertitel", "live-captioner/"), ("Nachsprechen", "#vocabviz"), ("Vorleser", "#vorleser")],
    [("E-Mail-Trainer", "#email"), ("IT-Nachrichten", "tech-news/"), ("Lesetrainer", "#lesetrainer"), ("Originaltexte", "#originale"), ("Schreibtrainer", "#schreibtrainer")],
    [("Präsentieren", "#praesentieren"), ("Praxislabor", "#praxislabor"), ("Prüfungstrainer", "#pruefung"), ("Recherche", "#recherche"), ("Terminal", "#terminal")]]),
 ]
