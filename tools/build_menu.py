@@ -29,7 +29,7 @@ MENU = [
    [("Tipptrainer", "#tipptrainer"), ("Vokabeltrainer", "#lexicon"), ("Wortwolken", "#techclouds")]]),
  ("Themenpool", "subKI", "#pool", [
    [("Prompts", "#prompts")],
-   [("Computergeschichte", "#computergeschichte"), ("Minikurse", "#tutorials"), ("Videospiele", "#gaming")],
+   [("Computergeschichte", "#computergeschichte"), ("Minikurse", "#tutorials"), ("RFC-Index", "#rfc"), ("Videospiele", "#gaming")],
    [("Vom Trainer", "#trainerprompts")]]),
  ("Üben", "subTools", "#lerntools", [
    [("Dialogtrainer", "#dialoge"), ("Hörtrainer", "#hoertrainer"), ("Live-Untertitel", "live-captioner/"), ("Nachsprechen", "#vocabviz"), ("Vorleser", "#vorleser")],

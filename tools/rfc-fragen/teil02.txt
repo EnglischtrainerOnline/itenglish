@@ -1,0 +1,395 @@
+## Network Services: DHCP, Time and Logs | Dienste & Web | LF3, LF9, LF10b
+E Some services are almost invisible, but every network needs them. DHCP gives each device an IP address and other settings. NTP keeps all clocks at the same time, which is important for logs and logins. Syslog collects messages from devices. TFTP sends small files, for example when a phone or a router starts.
+D Manche Dienste sieht man kaum, aber jedes Netz braucht sie. DHCP gibt jedem Gerät eine IP-Adresse und weitere Einstellungen. NTP hält alle Uhren auf derselben Zeit, das ist wichtig für Protokolle und Anmeldungen. Syslog sammelt Meldungen von Geräten. TFTP überträgt kleine Dateien, zum Beispiel wenn ein Telefon oder Router startet.
+V request an IP address = eine IP-Adresse anfordern
+V renew the DHCP lease = die DHCP-Lease verlängern
+V synchronize the system clock = die Systemuhr synchronisieren
+V analyze the log files = die Logdateien auswerten
+V reserve a fixed address = eine feste Adresse reservieren
+V send messages to a server = Meldungen an einen Server senden
+S A customer's new laptop gets no IP address. Describe what you check, step by step.
+S Explain why all servers in a company must have the same time.
+S What should a company write in its logs, and what should it not write there?
+K 2131 | Dynamic Host Configuration Protocol | how a computer gets an IPv4 address automatically | wie ein Computer automatisch eine IPv4-Adresse bekommt
+K 2132 | DHCP Options and BOOTP Vendor Extensions | which extra settings, such as the DNS server, DHCP can send | welche weiteren Einstellungen, etwa den DNS-Server, DHCP mitschicken kann
+K 3046 | DHCP Relay Agent Information Option | how a relay can tell the DHCP server where a client is connected | wie ein Relay dem DHCP-Server mitteilen kann, wo ein Client angeschlossen ist
+K 5905 | Network Time Protocol Version 4 | how computers keep their clocks at the same time | wie Computer ihre Uhren auf derselben Zeit halten
+K 8633 | Network Time Protocol Best Current Practices | how administrators should run time servers well | wie Administratoren Zeitserver gut betreiben sollten
+K 8915 | Network Time Security | how time messages are protected against manipulation | wie Zeitnachrichten gegen Manipulation geschützt werden
+K 5424 | The Syslog Protocol | how devices send their log messages to a server | wie Geräte ihre Logmeldungen an einen Server senden
+K 1350 | The TFTP Protocol (Revision 2) | how very simple file transfer without a login works | wie sehr einfache Dateiübertragung ohne Anmeldung funktioniert
+K 6762 | Multicast DNS | how devices in a small network find names without a DNS server | wie Geräte in einem kleinen Netz Namen ohne DNS-Server finden
+K 6763 | DNS-Based Service Discovery | how a computer finds services, such as a printer, in the network | wie ein Computer Dienste wie einen Drucker im Netz findet
+Q What is the correct order of the four DHCP messages when a client gets a new address? | Discover, Offer, Request, Acknowledge | Request, Discover, Acknowledge, Offer | Offer, Discover, Acknowledge, Request | Acknowledge, Request, Offer, Discover | Merkwort DORA: Discover, Offer, Request, Acknowledge.
+Q What is a DHCP lease? | The right to use an address for a limited time | The price a customer pays for the DHCP server | The cable between the client and the server | The password for the settings of the router | Lease = zeitlich begrenzte Zuteilung einer Adresse.
+Q Which ports does DHCP for IPv4 use? | UDP 67 and 68 | TCP 80 and 443 | TCP 20 and 21 | UDP 161 and 162 | Server: UDP 67, Client: UDP 68.
+Q The DHCP server is in a different subnet than the clients. What is needed? | A DHCP relay agent | A second keyboard | A new domain name | A faster printer | Broadcasts überqueren keine Router. Ein Relay-Agent leitet die Anfragen an den Server weiter.
+Q Why do logins with Kerberos often fail when a computer's clock is wrong? | The tickets are valid only for a certain time | The keyboard layout depends on the time zone | The password is changed automatically at night | The server sleeps when the clock shows midnight | Kerberos-Tickets haben Zeitstempel. Weicht die Uhr zu stark ab, werden sie abgelehnt.
+Q Which port does NTP use? | UDP 123 | TCP 25 | UDP 53 | TCP 110 | NTP verwendet UDP-Port 123.
+Q What does "stratum 1" mean in NTP? | The server is directly connected to a reference clock | The server is the slowest server in the whole network | The server is switched on for only one hour a day | The server was the first one the company ever bought | Stratum 1 hängt direkt an einer Referenzuhr, z. B. GPS. Je größer die Zahl, desto weiter entfernt.
+Q Which severity level in syslog is the most serious? | 0, Emergency | 3, Error | 6, Informational | 7, Debug | Syslog-Stufen laufen von 0 (Emergency) bis 7 (Debug): je kleiner, desto ernster.
+Q Why should TFTP not be used for secret files? | It has no login and no encryption | It can send only pictures and music | It deletes every file after one day | It needs a very expensive license | TFTP kennt weder Anmeldung noch Verschlüsselung.
+Q Why do companies collect the logs of all devices on one central server? | It is easier to find and compare events after a problem | It makes the computers of the employees much faster | It is the only way to install new software updates | It replaces the daily backup of all important data | Zentrale Logs erleichtern Fehlersuche und Aufklärung von Sicherheitsvorfällen.
+
+## DNS: Names for Addresses | Dienste & Web | LF9, LF10b
+E People remember names, but computers need addresses. The Domain Name System (DNS) translates names such as www.example.com into IP addresses. DNS is organized like a tree, from the root servers to the single domain. Answers are stored for a while in a cache. Classic DNS is not encrypted, so newer RFCs protect it with TLS, HTTPS, or digital signatures.
+D Menschen merken sich Namen, Computer brauchen Adressen. Das Domain Name System (DNS) übersetzt Namen wie www.example.com in IP-Adressen. DNS ist wie ein Baum aufgebaut, von den Root-Servern bis zur einzelnen Domain. Antworten werden eine Zeit lang im Cache gespeichert. Klassisches DNS ist nicht verschlüsselt, deshalb schützen neuere RFCs es mit TLS, HTTPS oder digitalen Signaturen.
+V resolve a domain name = einen Domainnamen auflösen
+V create a DNS record = einen DNS-Eintrag anlegen
+V clear the DNS cache = den DNS-Cache leeren
+V transfer the zone data = die Zonendaten übertragen
+V sign a DNS zone = eine DNS-Zone signieren
+V query a name server = einen Nameserver abfragen
+S Explain what happens when somebody types a web address into the browser.
+S A website was moved, but some users still see the old one. Explain why.
+S Is encrypted DNS good or bad for a company network? Give one argument for each side.
+K 1034 | Domain Names: Concepts and Facilities | what the idea behind the Domain Name System is | welche Idee hinter dem Domain Name System steckt
+K 1035 | Domain Names: Implementation and Specification | how DNS messages and record types are built in detail | wie DNS-Nachrichten und Eintragstypen im Detail aufgebaut sind
+K 3596 | DNS Extensions to Support IPv6 | which DNS record holds an IPv6 address | welcher DNS-Eintrag eine IPv6-Adresse enthält
+K 9499 | DNS Terminology | what technical words from the world of DNS mean | was Fachwörter aus der Welt des DNS bedeuten
+K 4033 | DNS Security Introduction and Requirements | how digital signatures protect DNS answers (DNSSEC) | wie digitale Signaturen DNS-Antworten schützen (DNSSEC)
+K 7858 | DNS over Transport Layer Security (TLS) | how DNS questions are encrypted on their own port, 853 | wie DNS-Anfragen auf einem eigenen Port, 853, verschlüsselt werden
+K 8484 | DNS Queries over HTTPS (DoH) | how DNS questions are hidden inside normal web traffic | wie DNS-Anfragen im normalen Webverkehr versteckt werden
+K 2782 | A DNS Record for the Location of Services (SRV) | how DNS can say which server offers a certain service | wie DNS angeben kann, welcher Server einen bestimmten Dienst anbietet
+K 5936 | DNS Zone Transfer Protocol (AXFR) | how a second name server gets a complete copy of a zone | wie ein zweiter Nameserver eine vollständige Kopie einer Zone bekommt
+K 8659 | DNS CAA Resource Record | how a domain owner says which authority may issue certificates | wie ein Domaininhaber festlegt, welche Stelle Zertifikate ausstellen darf
+Q Which DNS record type points from a name to an IPv4 address? | A | MX | TXT | NS | A = IPv4-Adresse.
+Q Which DNS record type names the mail server of a domain? | MX | AAAA | PTR | SOA | MX = Mail Exchange.
+Q What does a CNAME record contain? | Another name for the same target | The password of the domain owner | The address of a mail server only | The date when a domain was sold | CNAME ist ein Alias: Ein Name verweist auf einen anderen Namen.
+Q Which port do normal DNS questions use? | 53 | 21 | 80 | 389 | DNS nutzt Port 53, meist über UDP, bei Bedarf auch TCP.
+Q What does the TTL of a DNS record control? | How long an answer may stay in the cache | How many letters the name may have | How many users can open the website | How long the server has been running | TTL = Time to Live: wie lange Resolver die Antwort zwischenspeichern dürfen.
+Q What does DNSSEC protect against? | Forged DNS answers | Slow web servers | Curious colleagues who read DNS questions | Spam with many attachments | DNSSEC signiert Antworten. Es verschlüsselt die Anfragen aber nicht.
+Q What is a reverse lookup? | Finding the name for an IP address | Reading a domain name backwards | Searching for a deleted website | Asking the same question twice | Reverse Lookup: von der IP-Adresse zum Namen (PTR-Eintrag).
+Q A user can open a website by IP address but not by name. What is the most likely cause? | A problem with DNS | A broken monitor | A full hard disk | A missing web server | Wenn die Adresse funktioniert, der Name aber nicht, liegt es meist an der Namensauflösung.
+Q What is at the top of the DNS tree? | The root | The printer server | The web browser | The local router | Ganz oben steht die Root-Zone, darunter kommen Top-Level-Domains wie .de.
+Q Which command is often used to test DNS on Windows and Linux? | nslookup | mkdir | format | netstop | Mit nslookup (oder dig) fragt man DNS-Server ab.
+
+## The Web: HTTP from 1.0 to HTTP/3 | Dienste & Web | LF9, LF10a, LF12a
+E HTTP is the language between browser and web server. The browser sends a request, such as GET, and the server sends a response with a status code, such as 200 or 404. HTTP/1.1, HTTP/2, and HTTP/3 have the same meaning but send the data in different ways. HTTP itself remembers nothing, so websites use cookies to recognize a user.
+D HTTP ist die Sprache zwischen Browser und Webserver. Der Browser sendet eine Anfrage, zum Beispiel GET, und der Server antwortet mit einem Statuscode wie 200 oder 404. HTTP/1.1, HTTP/2 und HTTP/3 haben dieselbe Bedeutung, übertragen die Daten aber auf unterschiedliche Weise. HTTP selbst merkt sich nichts, deshalb erkennen Websites ihre Nutzer mit Cookies wieder.
+V send a request to the server = eine Anfrage an den Server senden
+V return a status code = einen Statuscode zurückgeben
+V redirect the user = den Nutzer weiterleiten
+V set a session cookie = ein Sitzungs-Cookie setzen
+V load a page from the cache = eine Seite aus dem Cache laden
+V submit a web form = ein Webformular absenden
+S Explain the error 404 to a customer who has no IT knowledge.
+S What are cookies good for, and why are some people worried about them?
+S Compare HTTP/2 and HTTP/3. Name one thing they share and one difference.
+K 9110 | HTTP Semantics | what HTTP methods and status codes mean | was HTTP-Methoden und Statuscodes bedeuten
+K 9111 | HTTP Caching | how browsers may store and reuse web pages | wie Browser Webseiten speichern und wiederverwenden dürfen
+K 9112 | HTTP/1.1 | how requests are written as text in the classic version of HTTP | wie Anfragen in der klassischen HTTP-Version als Text geschrieben werden
+K 9113 | HTTP/2 | how many web requests share one TCP connection | wie sich viele Webanfragen eine TCP-Verbindung teilen
+K 9114 | HTTP/3 | how HTTP works over QUIC | wie HTTP über QUIC funktioniert
+K 10025 | Cookies: HTTP State Management Mechanism | how a website recognizes a user with cookies | wie eine Website einen Nutzer mit Cookies wiedererkennt
+K 3986 | Uniform Resource Identifier (URI): Generic Syntax | which parts a web address has | aus welchen Teilen eine Webadresse besteht
+K 6455 | The WebSocket Protocol | how a browser and a server can talk in both directions all the time | wie Browser und Server dauerhaft in beide Richtungen kommunizieren
+K 9457 | Problem Details for HTTP APIs | how an API can describe an error in a standard format | wie eine API einen Fehler in einem einheitlichen Format beschreiben kann
+K 9309 | Robots Exclusion Protocol | how the file robots.txt tells search engines what to leave out | wie die Datei robots.txt Suchmaschinen mitteilt, was sie auslassen sollen
+Q Which status code means that the page was not found? | 404 | 200 | 301 | 500 | 404 Not Found.
+Q To which group do status codes such as 500 and 503 belong? | Server errors | Client errors | Redirects | Success | 5xx = Serverfehler, 4xx = Fehler auf der Seite des Clients.
+Q What does the status code 301 tell the browser? | The page has moved permanently to a new address | The page needs a user name and a password first | The page is empty because the server has an error | The page was sent completely and without problems | 301 Moved Permanently = dauerhafte Weiterleitung.
+Q Which method does a browser use to ask for a normal web page? | GET | DELETE | PUT | PATCH | GET holt eine Ressource, ohne etwas zu verändern.
+Q What does "HTTP is stateless" mean? | The server treats each request as a separate one | The server has no connection to any country | The server never sends an answer to the browser | The server can be used by only one person | Zustandslos: HTTP merkt sich zwischen zwei Anfragen nichts. Dafür gibt es z. B. Cookies.
+Q Which transport does HTTP/3 use? | QUIC | TCP | SMTP | Bluetooth | HTTP/3 läuft über QUIC (und damit UDP).
+Q Which important advantage does HTTP/2 have over HTTP/1.1? | Many requests can run at the same time over one connection | Web pages can be read without a computer or a smartphone | Website addresses can be written without any dots inside | Web servers no longer need an address on the Internet | HTTP/2 überträgt mehrere Anfragen gleichzeitig über eine Verbindung (Multiplexing).
+Q Which part of https://www.example.com/help?lang=en is the query? | lang=en | https | www.example.com | /help | Die Query beginnt nach dem Fragezeichen: lang=en.
+Q What does the status code 403 mean? | The server understood the request but refuses access | The server is too old and must be replaced soon | The server created a new file for the browser | The server sends the page in another language | 403 Forbidden = Zugriff verweigert. 401 heißt: Anmeldung nötig.
+Q Which standard port does HTTPS use? | 443 | 80 | 22 | 8 | HTTPS: 443, HTTP: 80.
+
+## E-Mail: Sending, Reading, Protecting | Dienste & Web | LF9, LF10b
+E Several protocols work together for e-mail. SMTP sends a message from server to server. IMAP and POP3 are for reading: IMAP leaves the mail on the server, POP3 usually downloads it. MIME makes attachments and umlauts possible. SPF, DKIM, and DMARC help to recognize forged senders, which is important against phishing.
+D Bei E-Mail arbeiten mehrere Protokolle zusammen. SMTP sendet eine Nachricht von Server zu Server. IMAP und POP3 sind zum Lesen da: IMAP lässt die Mails auf dem Server, POP3 lädt sie meist herunter. MIME ermöglicht Anhänge und Umlaute. SPF, DKIM und DMARC helfen, gefälschte Absender zu erkennen, das ist wichtig gegen Phishing.
+V set up a mail account = ein E-Mail-Konto einrichten
+V forward a message = eine Nachricht weiterleiten
+V attach a large file = eine große Datei anhängen
+V recognize a forged sender = einen gefälschten Absender erkennen
+V reject suspicious messages = verdächtige Nachrichten ablehnen
+V sync the mailbox = das Postfach synchronisieren
+S Explain the difference between IMAP and POP3 to a colleague.
+S How can people recognize a phishing e-mail? Name three signs.
+S A customer's newsletters land in the spam folder. What could be the reasons?
+K 5321 | Simple Mail Transfer Protocol | how one mail server hands a message to the next | wie ein Mailserver eine Nachricht an den nächsten übergibt
+K 5322 | Internet Message Format | how the lines From, To, and Subject in an e-mail are written | wie die Zeilen From, To und Subject in einer E-Mail geschrieben werden
+K 9051 | Internet Message Access Protocol (IMAP) 4rev2 | how mail is read while it stays on the server | wie man Mails liest, die auf dem Server bleiben
+K 1939 | Post Office Protocol, Version 3 | how a simple mail program downloads mail from the server | wie ein einfaches Mailprogramm Mails vom Server herunterlädt
+K 2045 | MIME Part One: Format of Message Bodies | how attachments and special characters fit into an e-mail | wie Anhänge und Sonderzeichen in eine E-Mail passen
+K 7208 | Sender Policy Framework (SPF) | which servers may send mail for a domain | welche Server Mails für eine Domain senden dürfen
+K 6376 | DomainKeys Identified Mail (DKIM) | how a mail server signs outgoing messages | wie ein Mailserver ausgehende Nachrichten signiert
+K 9989 | DMARC | what a receiver should do when the sender check fails | was ein Empfänger tun soll, wenn die Absenderprüfung fehlschlägt
+K 8314 | Use of TLS for Email Submission and Access | why mail programs should always use an encrypted connection | warum Mailprogramme immer eine verschlüsselte Verbindung nutzen sollen
+K 2142 | Mailbox Names for Common Services | which standard addresses, such as postmaster or abuse, a domain should have | welche Standardadressen wie postmaster oder abuse eine Domain haben soll
+Q Which protocol transports an e-mail from one mail server to another? | SMTP | IMAP | POP3 | HTTP | SMTP versendet und transportiert Mails.
+Q Why is IMAP practical for people with a laptop and a smartphone? | All devices see the same mailbox on the server | All messages are deleted after they have been read | All messages are printed on paper automatically | All devices must be in the same room to work | Bei IMAP liegen die Mails auf dem Server, alle Geräte zeigen denselben Stand.
+Q What does MIME make possible in e-mails? | Attachments and special characters | Free calls to other countries | Faster processors in servers | Longer battery life on phones | MIME beschreibt Anhänge, Zeichensätze und mehrteilige Nachrichten.
+Q Where are the SPF settings of a domain published? | In a TXT record in DNS | In the signature of each e-mail | In the address book of the sender | In the manual of the mail server | SPF steht als TXT-Eintrag im DNS der Domain.
+Q What does a valid DKIM signature show? | The signed parts of the message were not changed on the way | The message does not contain any kind of advertising at all | The sender is a friendly person who can always be trusted | The receiver has already opened and answered the message | DKIM bestätigt die signierende Domain und dass die signierten Teile unverändert sind. Über die Ehrlichkeit des Absenders sagt es nichts.
+Q Which two checks does DMARC build on? | SPF and DKIM | FTP and SSH | CPU and RAM | DHCP and NTP | DMARC baut auf SPF und DKIM auf.
+Q Which port is meant for sending mail from a mail program to the server with STARTTLS? | 587 | 53 | 443 | 3389 | Port 587 ist für die Mail-Einlieferung (Submission), 465 für TLS von Anfang an, 25 für Server zu Server.
+Q What does the abbreviation BCC mean in an e-mail program? | Blind carbon copy | Basic computer code | Backup company contact | Big central channel | BCC-Empfänger sehen die anderen nicht.
+Q Why is the sender's address in an e-mail not proof of who wrote it? | The address can be written freely and is easy to forge | The address is always translated into another language | The address changes every time the message is opened | The address is chosen by the computer of the receiver | SMTP allein prüft die Absenderadresse nicht. Deshalb gibt es SPF, DKIM und DMARC.
+Q What does a policy of "p=reject" in DMARC ask receivers to do? | To refuse messages that fail the check | To answer every message within one day | To open all attachments in the message | To delete the whole mailbox of the user | p=reject: Nachrichten, die durchfallen, sollen abgelehnt werden.
+
+## Remote Access and Network Management | Dienste & Web | LF9, LF10b, LF11b
+E Administrators rarely sit in front of every device. With SSH they work on a distant computer through an encrypted connection. The older Telnet does the same without encryption, so it should not be used. FTP transfers files. SNMP asks devices about their condition, and NETCONF changes their settings in an automatic way.
+D Administratoren sitzen selten vor jedem Gerät. Mit SSH arbeiten sie über eine verschlüsselte Verbindung an einem entfernten Computer. Das ältere Telnet macht dasselbe ohne Verschlüsselung und sollte nicht mehr verwendet werden. FTP überträgt Dateien. SNMP fragt Geräte nach ihrem Zustand, und NETCONF ändert ihre Einstellungen automatisiert.
+V log in to a remote server = sich an einem entfernten Server anmelden
+V monitor the network devices = die Netzwerkgeräte überwachen
+V upload a file securely = eine Datei sicher hochladen
+V disable an insecure service = einen unsicheren Dienst abschalten
+V automate the configuration = die Konfiguration automatisieren
+V generate a key pair = ein Schlüsselpaar erzeugen
+S Explain to a beginner why SSH is better than Telnet.
+S Which values of a server should be monitored? Name four and say why.
+S What are the advantages of automatic configuration in a network with 200 switches?
+K 4251 | The Secure Shell (SSH) Protocol Architecture | how the parts of SSH fit together, as an overview | wie die Teile von SSH zusammenspielen, als Überblick
+K 4252 | The SSH Authentication Protocol | how a user proves his or her identity to an SSH server | wie ein Nutzer gegenüber einem SSH-Server seine Identität nachweist
+K 4253 | The SSH Transport Layer Protocol | how SSH encrypts the connection and checks the server | wie SSH die Verbindung verschlüsselt und den Server prüft
+K 854 | Telnet Protocol Specification | how remote login worked before encryption was common | wie Fernanmeldung funktionierte, bevor Verschlüsselung üblich war
+K 959 | File Transfer Protocol | how classic file transfer with two connections works | wie klassische Dateiübertragung mit zwei Verbindungen funktioniert
+K 4217 | Securing FTP with TLS | how file transfer with FTP can be encrypted (FTPS) | wie sich Dateiübertragung mit FTP verschlüsseln lässt (FTPS)
+K 3411 | An Architecture for SNMP Management Frameworks | how the modern version 3 of SNMP is organized | wie die moderne Version 3 von SNMP aufgebaut ist
+K 6241 | Network Configuration Protocol (NETCONF) | how programs change the configuration of network devices | wie Programme die Konfiguration von Netzwerkgeräten ändern
+K 7950 | The YANG 1.1 Data Modeling Language | in which language the settings of network devices are modeled | in welcher Sprache die Einstellungen von Netzwerkgeräten modelliert werden
+K 7011 | IP Flow Information Export (IPFIX) | how devices report which traffic flows through the network | wie Geräte melden, welche Datenströme durch das Netz fließen
+Q Why is Telnet not safe on a public network? | It sends everything, including passwords, in clear text | It works only when two people are logged in together | It deletes the files on the server after each login | It needs a cable that is too long for most offices | Telnet überträgt alles unverschlüsselt.
+Q Which port does SSH normally use? | 22 | 23 | 80 | 161 | SSH: 22, Telnet: 23.
+Q What does a user keep secret when logging in to SSH with a key pair? | The private key | The public key | The host name | The port number | Der private Schlüssel bleibt geheim, der öffentliche liegt auf dem Server.
+Q SSH shows a warning that the host key has changed. What is the best reaction? | Stop and check whether the change is expected | Ignore it, because such warnings are only a formality | Delete the whole operating system of the computer | Send the password by e-mail to the administrator | Ein geänderter Host Key kann harmlos sein (Neuinstallation) oder auf einen Angriff hindeuten. Erst prüfen.
+Q What do administrators mainly use SNMP for? | Watching the condition of network devices | Writing letters to customers and suppliers | Drawing plans for a new office building | Editing photos for the company website | SNMP überwacht Geräte wie Switches, Router und Drucker.
+Q Which SNMP version brought encryption and real user accounts? | Version 3 | Version 1 | Version 2c | None of the versions | Erst SNMPv3 bietet Authentifizierung und Verschlüsselung.
+Q What is an SNMP "trap"? | A message that a device sends by itself when something happens | A virus that hides in the memory of a network printer | A room with cameras in front of a modern data center | A question that the monitoring server asks each device every hour | Ein Trap ist eine Meldung, die das Gerät von sich aus schickt.
+Q What is the difference between SFTP and FTPS? | SFTP belongs to SSH, and FTPS is FTP protected by TLS | SFTP is for small files, and FTPS is for very large files | SFTP is a German product, and FTPS is an American product | SFTP needs no password, and FTPS always needs two of them | SFTP läuft über SSH, FTPS ist FTP mit TLS. Zwei verschiedene Verfahren mit ähnlichem Namen.
+Q How many connections does classic FTP use for a file transfer? | Two: one for commands and one for data | One: it is used for both at the same time | Four: one for each side of the building | None: it works completely without a network | FTP trennt Steuerverbindung (Port 21) und Datenverbindung.
+Q What does the letter N in SNMP stand for? | Network | Normal | Number | New | SNMP = Simple Network Management Protocol.
+
+## TLS and Certificates | Sicherheit | LF4, LF9, LF11b
+E TLS protects data on its way through the network. It encrypts the connection and shows that the server is the right one. For this, the server presents a certificate that a certificate authority has signed. TLS is the S in HTTPS. SSL is the old name; all SSL versions and TLS 1.0 and 1.1 are out of date. Today people should use TLS 1.2 or, better, TLS 1.3.
+D TLS schützt Daten auf dem Weg durch das Netz. Es verschlüsselt die Verbindung und zeigt, dass der Server der richtige ist. Dafür legt der Server ein Zertifikat vor, das eine Zertifizierungsstelle signiert hat. TLS ist das S in HTTPS. SSL ist der alte Name; alle SSL-Versionen sowie TLS 1.0 und 1.1 sind veraltet. Heute sollte man TLS 1.2 oder besser TLS 1.3 verwenden.
+V encrypt the connection = die Verbindung verschlüsseln
+V issue a certificate = ein Zertifikat ausstellen
+V renew an expired certificate = ein abgelaufenes Zertifikat erneuern
+V verify the server's identity = die Identität des Servers prüfen
+V disable outdated versions = veraltete Versionen abschalten
+V revoke a certificate = ein Zertifikat sperren
+S A customer sees a certificate warning in the browser. Explain what it can mean.
+S Explain what the lock in the browser shows, and what it does not show.
+S Why should certificates be renewed automatically? Give two reasons.
+K 9846 | TLS Protocol Version 1.3 | how the current version of TLS works | wie die aktuelle Version von TLS funktioniert
+K 5246 | TLS Protocol Version 1.2 | how the older TLS version from 2008 works | wie die ältere TLS-Version von 2008 funktioniert
+K 9325 | Recommendations for Secure Use of TLS and DTLS | which TLS settings are recommended for servers | welche TLS-Einstellungen für Server empfohlen werden
+K 9852 | New Protocols Using TLS Must Require TLS 1.3 | which TLS version newly designed protocols must require | welche TLS-Version neu entworfene Protokolle verlangen müssen
+K 5280 | X.509 Certificate and CRL Profile | which fields a digital certificate has | welche Felder ein digitales Zertifikat hat
+K 6960 | Online Certificate Status Protocol (OCSP) | how a program asks online whether a certificate was revoked | wie ein Programm online abfragt, ob ein Zertifikat gesperrt wurde
+K 8555 | Automatic Certificate Management Environment (ACME) | how servers get and renew certificates automatically | wie Server Zertifikate automatisch bekommen und erneuern
+K 6797 | HTTP Strict Transport Security (HSTS) | how a website makes browsers use only HTTPS | wie eine Website Browser dazu bringt, nur HTTPS zu verwenden
+K 9525 | Service Identity in TLS | how a client compares the server name with the certificate | wie ein Client den Servernamen mit dem Zertifikat vergleicht
+K 9162 | Certificate Transparency Version 2.0 | how public logs help to discover wrong certificates | wie öffentliche Logs helfen, falsche Zertifikate zu entdecken
+Q What is the correct relationship between SSL and TLS? | TLS is the successor of SSL | SSL is the successor of TLS | TLS and SSL are two browsers | SSL is a part of the hardware | TLS ist der Nachfolger von SSL. Viele sagen noch „SSL“, meinen aber TLS.
+Q What does a certificate connect with each other? | A public key and an identity, such as a domain name | A private key and the home address of a customer | A user name and the favorite color of the user | A computer and the person who has repaired it | Ein Zertifikat bindet einen öffentlichen Schlüssel an eine Identität.
+Q Who signs the certificate of a public website? | A certificate authority (CA) | The manufacturer of the keyboard | The visitors of the website | The local electricity company | Eine Zertifizierungsstelle (CA) signiert das Zertifikat.
+Q Which TLS versions should be switched off on a modern server? | TLS 1.0 and TLS 1.1 | TLS 1.2 and TLS 1.3 | Only TLS 1.3 | None of them | TLS 1.0 und 1.1 sind seit 2021 offiziell abgekündigt.
+Q What does the lock symbol in a browser NOT guarantee? | That the owner of the website is honest | That the connection is encrypted | That a certificate was presented | That the data is protected on the way | Auch Betrüger können HTTPS nutzen. Verschlüsselt heißt nicht vertrauenswürdig.
+Q What should happen when the private key of a server is stolen? | The certificate must be revoked and replaced | The server must be painted in another color | The website must be translated into English | The customers must buy a new computer | Zertifikat sperren (revoke), neues Schlüsselpaar und neues Zertifikat erstellen.
+Q Which well-known service uses ACME to give out free certificates? | Let's Encrypt | Wikipedia | Spotify | Microsoft Paint | Let's Encrypt vergibt Zertifikate automatisch über ACME.
+Q Why do browsers show a warning for a self-signed certificate? | No trusted authority has confirmed the identity | The certificate is written in a foreign language | The website has too many pictures and videos | The computer has not been restarted for weeks | Bei einem selbst signierten Zertifikat fehlt die Bestätigung durch eine vertrauenswürdige Stelle.
+Q What is the "handshake" in TLS? | The start, when both sides agree on keys and methods | The end, when both sides delete the whole connection | The moment when two administrators meet in person | The time when the server makes a copy of its data | Im Handshake einigen sich beide Seiten auf Verfahren und Schlüssel.
+Q What is one advantage of TLS 1.3 over TLS 1.2? | The handshake is faster, and old weak methods are gone | The data is sent without encryption to save some energy | The user no longer needs an Internet connection for it | The server can work without any certificate in all cases | TLS 1.3 braucht weniger Nachrichten im Handshake und hat unsichere Verfahren entfernt.
+
+## VPN and Cryptography | Sicherheit | LF4, LF11b
+E A VPN connects people or sites safely across the Internet. IPsec is one of the best-known methods: ESP encrypts the packets, and IKEv2 agrees on the keys. Cryptography has three main tools. Encryption hides the content. A hash function makes a short fingerprint of data. A signature shows who sent something and that nobody has changed it.
+D Ein VPN verbindet Personen oder Standorte sicher über das Internet. IPsec ist eines der bekanntesten Verfahren: ESP verschlüsselt die Pakete, IKEv2 handelt die Schlüssel aus. Die Kryptografie hat drei wichtige Werkzeuge. Verschlüsselung verbirgt den Inhalt. Eine Hashfunktion bildet einen kurzen Fingerabdruck der Daten. Eine Signatur zeigt, von wem etwas stammt und dass es niemand verändert hat.
+V connect via VPN = sich über ein VPN verbinden
+V exchange secret keys = geheime Schlüssel austauschen
+V compare the hash values = die Hashwerte vergleichen
+V sign a document digitally = ein Dokument digital signieren
+V protect sensitive data = sensible Daten schützen
+V store passwords as hashes = Passwörter als Hashwerte speichern
+S Explain to an employee why the home office needs a VPN.
+S What is the difference between encryption and a hash? Explain it with an example.
+S Why must a company plan to replace old encryption methods? Give two reasons.
+K 4301 | Security Architecture for the Internet Protocol | how IPsec protects IP traffic, as an overview | wie IPsec den IP-Verkehr schützt, als Überblick
+K 4303 | IP Encapsulating Security Payload (ESP) | how IPsec encrypts the content of packets | wie IPsec den Inhalt von Paketen verschlüsselt
+K 7296 | Internet Key Exchange Protocol Version 2 (IKEv2) | how two VPN gateways agree on keys | wie sich zwei VPN-Gateways auf Schlüssel einigen
+K 8017 | PKCS #1: RSA Cryptography Specifications | how encryption and signatures with RSA work | wie Verschlüsselung und Signaturen mit RSA funktionieren
+K 7748 | Elliptic Curves for Security | how the curve X25519 is used for modern key exchange | wie die Kurve X25519 für modernen Schlüsselaustausch genutzt wird
+K 8439 | ChaCha20 and Poly1305 | how a fast encryption method for devices without AES hardware works | wie ein schnelles Verfahren für Geräte ohne AES-Hardware verschlüsselt
+K 6234 | US Secure Hash Algorithms | how hash functions such as SHA-256 are calculated | wie Hashfunktionen wie SHA-256 berechnet werden
+K 6151 | Updated Security Considerations for MD5 | why MD5 is no longer good enough for signatures | warum MD5 für Signaturen nicht mehr gut genug ist
+K 9106 | Argon2 | how passwords can be stored in a way that is hard to crack | wie sich Passwörter so speichern lassen, dass sie schwer zu knacken sind
+K 9580 | OpenPGP | how people can encrypt and sign e-mails and files themselves | wie man E-Mails und Dateien selbst verschlüsseln und signieren kann
+Q What is the main purpose of a VPN for an employee at home? | A protected connection to the company network | A faster processor in the private computer | A free subscription to films and TV series | A larger hard disk for the private photos | Ein VPN schützt die Verbindung ins Firmennetz.
+Q Which mode of IPsec is typical between two company sites? | Tunnel mode | Sleep mode | Dark mode | Safe mode | Im Tunnelmodus wird das ganze ursprüngliche IP-Paket geschützt.
+Q What is the special property of a cryptographic hash function? | It is easy to calculate but practically impossible to reverse | It is different every time for exactly the same input data | It is always longer than the file that it was made from | It is a way to compress a file and to unpack it later | Eine Hashfunktion ist eine Einwegfunktion: gleicher Input, gleicher Hash, kein Weg zurück.
+Q Two files have different SHA-256 values. What does that mean? | The files are not identical | The files have the same owner | The files are both encrypted | The files are equally large | Unterschiedliche Hashwerte bedeuten: Die Dateien sind verschieden.
+Q In asymmetric encryption, which key may everybody know? | The public key | The private key | The session key | The master password | Der öffentliche Schlüssel darf bekannt sein, der private nie.
+Q What is the advantage of symmetric encryption over asymmetric encryption? | It is much faster for large amounts of data | It works without any key and without a password | It can be read by everybody who needs the data | It never has to be updated in the next 100 years | Symmetrische Verfahren sind schnell. Deshalb wird oft nur der Schlüssel asymmetrisch ausgetauscht.
+Q What is a "salt" when passwords are stored? | A random value added before hashing | A list of the most popular passwords | A second user who knows the password | A program that guesses weak passwords | Ein Salt sorgt dafür, dass gleiche Passwörter verschiedene Hashwerte bekommen.
+Q What does HMAC show about a message? | It was not changed and comes from somebody with the key | It was read by the receiver at a certain time of the day | It contains no spelling mistakes and no difficult words | It was sent by e-mail and not through another channel | HMAC prüft Unverändertheit und Herkunft mithilfe eines gemeinsamen Schlüssels.
+Q Why should a system not store passwords in clear text? | Thieves could use them at once after a data breach | Passwords in clear text need too much disk space | Users could forget their own password more easily | Computers cannot read normal letters very well | Bei einem Datenleck wären alle Passwörter sofort nutzbar.
+Q What does a digital signature prove better than encryption alone? | Who signed the data | How old the sender is | How fast the network is | Where the data is stored | Eine Signatur zeigt die Herkunft und Unverändertheit, Verschlüsselung allein nur Vertraulichkeit.
+
+## Login and Access: OAuth, RADIUS, LDAP | Sicherheit | LF4, LF9, LF10b
+E Authentication answers the question "Who are you?", authorization the question "What may you do?" LDAP asks a directory for users and groups. Kerberos works with tickets, so users log in only once. RADIUS checks users for Wi-Fi and VPN. OAuth 2.0 lets an app use data from another service without knowing the password. One-time codes make a login safer.
+D Authentifizierung beantwortet die Frage „Wer bist du?“, Autorisierung die Frage „Was darfst du?“. LDAP fragt ein Verzeichnis nach Nutzern und Gruppen ab. Kerberos arbeitet mit Tickets, sodass man sich nur einmal anmeldet. RADIUS prüft Nutzer für WLAN und VPN. Mit OAuth 2.0 kann eine App Daten eines anderen Dienstes nutzen, ohne das Passwort zu kennen. Einmalcodes machen eine Anmeldung sicherer.
+V grant access to a folder = Zugriff auf einen Ordner gewähren
+V enter a one-time code = einen Einmalcode eingeben
+V log in with one account = sich mit einem Konto anmelden
+V lock a user account = ein Benutzerkonto sperren
+V check the user's permissions = die Berechtigungen des Nutzers prüfen
+V require a second factor = einen zweiten Faktor verlangen
+S Explain the difference between authentication and authorization with an example from a hotel.
+S A user complains that two-factor login is annoying. Explain why it is still a good idea.
+S Describe what "Log in with another account" means on a website.
+K 6749 | The OAuth 2.0 Authorization Framework | how an app gets limited access without the user's password | wie eine App ohne das Passwort des Nutzers begrenzten Zugriff bekommt
+K 7636 | Proof Key for Code Exchange (PKCE) | how mobile apps protect the OAuth code against theft | wie mobile Apps den OAuth-Code vor Diebstahl schützen
+K 9700 | Best Current Practice for OAuth 2.0 Security | which security rules for OAuth are recommended today | welche Sicherheitsregeln für OAuth heute empfohlen werden
+K 7519 | JSON Web Token (JWT) | how a signed token with user information is built | wie ein signiertes Token mit Nutzerangaben aufgebaut ist
+K 6238 | TOTP: Time-Based One-Time Password Algorithm | how an authenticator app makes a new code every 30 seconds | wie eine Authenticator-App alle 30 Sekunden einen neuen Code erzeugt
+K 2865 | RADIUS | how a Wi-Fi access point asks a central server about a user | wie ein WLAN-Access-Point einen zentralen Server nach einem Nutzer fragt
+K 4511 | Lightweight Directory Access Protocol (LDAP) | how programs search a directory of users and groups | wie Programme ein Verzeichnis mit Nutzern und Gruppen durchsuchen
+K 4120 | The Kerberos Network Authentication Service | how login with tickets works in a Windows domain | wie die Anmeldung mit Tickets in einer Windows-Domäne funktioniert
+K 3748 | Extensible Authentication Protocol (EAP) | which framework for many login methods is used in company Wi-Fi | welcher Rahmen für viele Anmeldeverfahren im Firmen-WLAN genutzt wird
+K 7617 | The 'Basic' HTTP Authentication Scheme | how the simplest login window of a browser sends name and password | wie das einfachste Anmeldefenster eines Browsers Name und Passwort sendet
+Q Which question does authorization answer? | What is this user allowed to do? | Who is this user, and is that true? | When was this user born? | Where did this user study? | Autorisierung = Was darf jemand? Authentifizierung = Wer ist jemand?
+Q What is the main idea of OAuth 2.0? | An app gets a limited token and not the user's password | An app gets the user's password and stores it for later | An app gets access to everything on the user's computer | An app gets a new user name from the provider each day | OAuth gibt ein begrenztes Zugriffstoken weiter, nicht das Passwort.
+Q What is "two-factor authentication"? | Two different kinds of proof, such as password and phone | Two passwords that are typed one after the other | Two people who share one account in the company | Two computers that are switched on at the same time | Zwei verschiedene Arten von Nachweis, z. B. Wissen (Passwort) und Besitz (Smartphone).
+Q Is the content of a normal signed JWT secret? | No, it is signed but can be read by anyone who has it | Yes, because the signature also encrypts the content | Yes, because only the first server can open the token | No, because the token contains no information at all | Ein signiertes JWT ist nur kodiert (Base64url), nicht verschlüsselt. Keine Geheimnisse hineinschreiben.
+Q What does "single sign-on" mean for users? | They log in once and can use several services | They can log in only one time in their life | They share a single password with their team | They may use only one computer in the company | SSO = einmal anmelden, mehrere Dienste nutzen.
+Q What does RADIUS mean with "accounting"? | Recording who used the network and for how long | Calculating the salary of the administrators | Counting the number of cables in the office | Paying the monthly bill for the Internet line | Accounting = Erfassung der Nutzung (wer, wann, wie lange).
+Q Why must "Basic" authentication always be used together with HTTPS? | The password is only encoded and easy to read | The password is too long for a normal browser | The login window looks nicer with a small lock | The server cannot understand letters without it | Basic überträgt die Daten nur Base64-kodiert, also praktisch im Klartext.
+Q What does the term "least privilege" mean? | Users get only the rights they really need | Users with little experience get more rights | Users lose all their rights at the weekend | Users choose their rights without approval | Prinzip der geringsten Rechte.
+Q Which two things does an authenticator app need to calculate a TOTP code? | A shared secret and the current time | A fingerprint and the home address | A camera and a fast Internet line | A user name and the phone number | TOTP berechnet den Code aus gemeinsamem Geheimnis und Uhrzeit, auch ohne Internet.
+Q Which well-known product of Microsoft uses LDAP and Kerberos? | Active Directory | Microsoft Excel | Microsoft Paint | PowerPoint | Active Directory nutzt LDAP für Abfragen und Kerberos für die Anmeldung.
+
+## Security in Practice | Sicherheit | LF4, LF11b
+E Some RFCs do not describe a protocol but give advice. They explain how a team should react to an incident, how providers can stop packets with false sender addresses, and how a website can say whom to contact about a security hole. Other RFCs explain attacks such as SYN flooding. A large glossary defines hundreds of security terms.
+D Manche RFCs beschreiben kein Protokoll, sondern geben Rat. Sie erklären, wie ein Team auf einen Vorfall reagieren soll, wie Anbieter Pakete mit falscher Absenderadresse stoppen können und wie eine Website angibt, an wen man sich bei einer Sicherheitslücke wendet. Andere RFCs erklären Angriffe wie SYN-Flooding. Ein großes Glossar definiert Hunderte Sicherheitsbegriffe.
+V report a security incident = einen Sicherheitsvorfall melden
+V close a security hole = eine Sicherheitslücke schließen
+V block malicious traffic = schädlichen Datenverkehr blockieren
+V respond to an attack = auf einen Angriff reagieren
+V collect digital evidence = digitale Beweise sichern
+V raise security awareness = das Sicherheitsbewusstsein stärken
+S An employee clicked on a dangerous link. Describe the first three steps.
+S Explain what a DDoS attack is and what it means for a company.
+S Should companies thank people who report security holes? Give your opinion.
+K 2196 | Site Security Handbook | how an administrator can write security rules for a site, in a handbook from 1997 | wie ein Administrator Sicherheitsregeln für einen Standort aufstellt, in einem Handbuch von 1997
+K 2350 | Expectations for Computer Security Incident Response | what people can expect from an incident response team | was man von einem Team für Sicherheitsvorfälle erwarten kann
+K 4949 | Internet Security Glossary, Version 2 | how hundreds of security terms are defined | wie Hunderte Sicherheitsbegriffe definiert sind
+K 9116 | A File Format for Vulnerability Disclosure (security.txt) | how a website shows whom to contact about a security hole | wie eine Website zeigt, an wen man sich bei einer Sicherheitslücke wendet
+K 2827 | Network Ingress Filtering | how providers can stop packets with a false source address | wie Anbieter Pakete mit falscher Quelladresse stoppen können
+K 4987 | TCP SYN Flooding Attacks and Common Mitigations | how an attack with half-open TCP connections works and what helps | wie ein Angriff mit halb offenen TCP-Verbindungen abläuft und was hilft
+K 4732 | Internet Denial-of-Service Considerations | which different kinds of overload attacks exist | welche verschiedenen Arten von Überlastungsangriffen es gibt
+K 7258 | Pervasive Monitoring Is an Attack | why the IETF sees mass surveillance as an attack | warum die IETF Massenüberwachung als Angriff ansieht
+K 6973 | Privacy Considerations for Internet Protocols | how protocol designers should think about privacy | wie Entwickler von Protokollen den Datenschutz mitdenken sollen
+K 9424 | Indicators of Compromise (IoCs) | which traces show that a system has been attacked | welche Spuren zeigen, dass ein System angegriffen wurde
+Q What does a DDoS attack try to do? | Overload a service so that real users cannot reach it | Repair a service that has been slow for many weeks | Copy the design of a website for another company | Improve the search results of a small online shop | DDoS = Distributed Denial of Service: Überlastung durch sehr viele Anfragen.
+Q Which three goals does the "CIA triad" name? | Confidentiality, integrity, availability | Control, Internet, administration | Computers, information, applications | Cost, innovation, automation | Vertraulichkeit, Integrität, Verfügbarkeit.
+Q What does "IP spoofing" mean? | Sending packets with a false source address | Buying a large number of IP addresses | Changing the IP address once every day | Reading an IP address aloud on the phone | Beim IP-Spoofing wird die Absenderadresse gefälscht.
+Q What happens in a SYN flood? | The attacker starts many connections and never finishes them | The attacker sends one very large picture to the web server | The attacker calls the help desk again and again all day | The attacker deletes the cables between two network rooms | Der Server hält viele halb offene Verbindungen und hat keinen Platz mehr für echte.
+Q Where does a website normally publish its file security.txt? | In the folder /.well-known/ | In the folder /secret/ | In the recycle bin | In the browser history | Adresse: /.well-known/security.txt.
+Q What is a CSIRT or CERT? | A team that handles security incidents | A certificate for a completed IT course | A cable for connecting two data centers | A program for writing job applications | Computer Security Incident Response Team / Computer Emergency Response Team.
+Q Which example is an "indicator of compromise"? | An unknown program contacts a known malicious address | An employee comes to work ten minutes earlier than usual | A printer needs new paper in the middle of the month | A user changes the background picture of the desktop | Verdächtige Kontakte zu bekannten Schadadressen sind ein typisches Anzeichen.
+Q What is the best first reaction when a PC is probably infected? | Disconnect it from the network and report it | Keep working and wait until the end of the week | Delete all log files so that nobody is worried | Lend the PC to a colleague for a second test | Vom Netz trennen und melden. Logs nie löschen, sie sind Beweismittel.
+Q What is "responsible disclosure"? | Telling the company about a hole before the public | Publishing all passwords of a company at once | Hiding a security problem from everybody forever | Selling information about a hole to criminals | Erst das Unternehmen informieren und Zeit zum Beheben geben, dann veröffentlichen.
+Q What does "data minimization" mean for privacy? | Collecting only the data that is really needed | Making all files as small as possible with ZIP | Reading only the first page of every contract | Keeping all data forever on very small disks | Datenminimierung: nur erheben, was wirklich nötig ist (auch ein Grundsatz der DSGVO).
+
+## Data Formats: JSON, UTF-8, CSV and More | Daten & Medien | LF5, LF8, LF10a
+E When two systems exchange data, both must use the same format. JSON is popular for web APIs, CSV for simple tables. UTF-8 can show the letters of almost all languages, including German umlauts. Base64 turns binary data into text. RFC 3339 tells us how to write date and time clearly, and UUIDs give things a unique number.
+D Wenn zwei Systeme Daten austauschen, müssen beide dasselbe Format verwenden. JSON ist bei Web-APIs beliebt, CSV bei einfachen Tabellen. UTF-8 kann die Buchstaben fast aller Sprachen darstellen, auch deutsche Umlaute. Base64 macht aus Binärdaten Text. RFC 3339 legt fest, wie man Datum und Uhrzeit eindeutig schreibt, und UUIDs geben Dingen eine eindeutige Nummer.
+V import data from a file = Daten aus einer Datei importieren
+V separate values with commas = Werte durch Kommas trennen
+V convert the character encoding = die Zeichenkodierung umwandeln
+V validate the input data = die Eingabedaten prüfen
+V compress a large file = eine große Datei komprimieren
+V exchange data between systems = Daten zwischen Systemen austauschen
+S Compare JSON and CSV. When is each one the better choice?
+S A customer sees strange characters instead of ä, ö, and ü. Explain the problem.
+S Why is the date 03/04/2027 a problem in an international project?
+K 8259 | The JSON Data Interchange Format | how objects and lists are written in JSON | wie Objekte und Listen in JSON geschrieben werden
+K 4180 | Common Format for CSV Files | how a simple table is saved as text with commas | wie eine einfache Tabelle als Text mit Kommas gespeichert wird
+K 3629 | UTF-8 | how letters from all languages are stored as bytes | wie Buchstaben aller Sprachen als Bytes gespeichert werden
+K 4648 | The Base16, Base32, and Base64 Data Encodings | how binary data is turned into normal letters and digits | wie Binärdaten in normale Buchstaben und Ziffern umgewandelt werden
+K 3339 | Date and Time on the Internet: Timestamps | how to write a date and time so that every computer understands it | wie man Datum und Uhrzeit schreibt, damit jeder Computer sie versteht
+K 9562 | Universally Unique IDentifiers (UUIDs) | how a program creates a number that exists only once in the world | wie ein Programm eine weltweit einmalige Nummer erzeugt
+K 6838 | Media Type Specifications and Registration | how types such as image/png get their official names | wie Typen wie image/png ihre offiziellen Namen bekommen
+K 1952 | GZIP File Format | how files with the ending .gz are built | wie Dateien mit der Endung .gz aufgebaut sind
+K 7946 | The GeoJSON Format | how places and areas on a map are described in JSON | wie Orte und Flächen auf einer Karte in JSON beschrieben werden
+K 9512 | YAML Media Type | which official type name files in YAML have on the web | welchen offiziellen Typnamen YAML-Dateien im Web haben
+Q Which line is valid JSON? | {"name": "Anna"} | {name: 'Anna'} | <name>Anna</name> | name = Anna | In JSON stehen Namen und Texte in doppelten Anführungszeichen.
+Q Which brackets does JSON use for a list of values? | [ ] | ( ) | { } | < > | Arrays stehen in eckigen, Objekte in geschweiften Klammern.
+Q Which encoding must JSON use when systems exchange it with each other? | UTF-8 | ASCII only | Morse code | Base64 only | Zwischen Systemen muss JSON in UTF-8 kodiert sein.
+Q Is Base64 a form of encryption? | No, anybody can turn it back into the original data | Yes, because nobody can read the letters without a key | Yes, because it was invented by a secret service | No, because it works only with pictures of people | Base64 ist nur eine Kodierung, kein Schutz.
+Q Which date follows the format of RFC 3339? | 2027-01-02T15:04:05Z | 02.01.27, 15:04 Uhr | January 2, 2027, 3 p.m. | 1/2/27 15-04-05 | Jahr-Monat-Tag, dann T und die Uhrzeit; Z steht für UTC.
+Q What does the letter Z at the end of a timestamp mean? | The time is given in UTC | The time is only an estimate | The time is at the end of the day | The time is from a zip file | Z („Zulu“) = UTC, also Zeitzone +00:00.
+Q What is an advantage of UTF-8 for English texts? | The first 128 characters are the same as in ASCII | The texts are encrypted without any extra programs | The texts are translated into German automatically | The files have no size limit on any kind of disk | UTF-8 ist abwärtskompatibel zu ASCII.
+Q What is a typical problem when a German Excel user opens a CSV file with commas? | German Excel often expects semicolons between the values | German Excel can open only files that were made in Germany | German Excel translates all the numbers into words first | German Excel deletes every second line of the whole table | Weil das Komma im Deutschen Dezimaltrennzeichen ist, erwartet Excel oft Semikolons.
+Q What is a UUID used for? | Giving an object a unique identifier | Measuring the speed of a network | Protecting a building at night | Choosing the color of a button | UUID = weltweit eindeutige Kennung, z. B. für Datensätze.
+Q What does the media type "application/json" tell a program? | The data is in JSON format | The data is a job application | The data is a JPEG picture | The data must be printed | Der Media Type (früher MIME-Typ) gibt an, um welches Format es sich handelt.
+
+## Calls, Video and the Internet of Things | Daten & Medien | LF7, LF9, LF11b
+E Telephone calls and video meetings run over the Internet too. SIP starts and ends a call, and RTP carries the sound and the picture. WebRTC makes video calls possible directly in the browser. Because most computers are behind NAT, helpers such as STUN and TURN are needed. Small devices in the Internet of Things use light protocols such as CoAP.
+D Auch Telefonate und Videokonferenzen laufen über das Internet. SIP baut ein Gespräch auf und beendet es, RTP transportiert Ton und Bild. WebRTC ermöglicht Videoanrufe direkt im Browser. Weil die meisten Computer hinter NAT stehen, braucht man Helfer wie STUN und TURN. Kleine Geräte im Internet der Dinge nutzen sparsame Protokolle wie CoAP.
+V start a video call = einen Videoanruf starten
+V reduce the delay = die Verzögerung verringern
+V share the screen = den Bildschirm teilen
+V connect smart devices = smarte Geräte verbinden
+V save battery power = Akkuleistung sparen
+V transmit sound and picture = Ton und Bild übertragen
+S The sound in an online lesson keeps breaking up. What could be the reasons?
+S Compare a phone call over the Internet with a classic phone call.
+S Which smart devices are useful at home, and which are not? Give reasons.
+K 3261 | SIP: Session Initiation Protocol | how an Internet phone starts and ends a call | wie ein Internettelefon ein Gespräch aufbaut und beendet
+K 3550 | RTP: Transport Protocol for Real-Time Applications | how sound and picture are carried during a call | wie Ton und Bild während eines Gesprächs übertragen werden
+K 8866 | SDP: Session Description Protocol | how two devices describe which audio and video formats they support | wie zwei Geräte beschreiben, welche Audio- und Videoformate sie beherrschen
+K 8825 | Overview: Real-Time Protocols for Browser-Based Applications | how WebRTC brings video calls into the browser, as an overview | wie WebRTC Videoanrufe in den Browser bringt, als Überblick
+K 8489 | Session Traversal Utilities for NAT (STUN) | how a device finds out its public address behind NAT | wie ein Gerät hinter NAT seine öffentliche Adresse herausfindet
+K 8656 | Traversal Using Relays around NAT (TURN) | how a relay server helps when no direct connection is possible | wie ein Relay-Server hilft, wenn keine direkte Verbindung möglich ist
+K 6716 | Definition of the Opus Audio Codec | how speech and music are compressed for online calls | wie Sprache und Musik für Online-Gespräche komprimiert werden
+K 3711 | The Secure Real-time Transport Protocol (SRTP) | how sound and picture of a call are encrypted | wie Ton und Bild eines Gesprächs verschlüsselt werden
+K 7252 | The Constrained Application Protocol (CoAP) | how tiny sensors talk to each other in a way similar to HTTP | wie winzige Sensoren ähnlich wie bei HTTP miteinander kommunizieren
+K 5545 | iCalendar | how appointments are saved so that different calendars can read them | wie Termine gespeichert werden, damit verschiedene Kalender sie lesen können
+Q What is the main job of SIP in Internet telephony? | Setting up and ending calls | Carrying the voice itself | Charging the phone battery | Printing the phone bill | SIP ist für die Signalisierung zuständig, die Sprache läuft über RTP.
+Q Why do voice and video usually run over UDP? | Repeated old data would come too late to be useful | Pictures and voices are too small for a TCP packet | TCP connections are not allowed in private homes | UDP improves the quality of a bad microphone | Verspätete Wiederholungen nützen nichts. Ein kleiner Verlust stört weniger als eine lange Verzögerung.
+Q What does "latency" mean in a video call? | The delay between sending and receiving | The size of the computer screen | The number of people who join the call | The volume of the loudspeaker | Latenz = Verzögerung.
+Q What is "jitter"? | The delay changes from packet to packet | The camera is not switched on in time | The user speaks too quietly in the call | The screen shows too many bright colors | Jitter = Schwankung der Laufzeit. Ein Puffer gleicht das aus.
+Q What is a codec? | A method for compressing and decompressing sound or video | A contract between a customer and a telephone company | A device for measuring the temperature of a processor | A list with the phone numbers of all the employees | Codec = Verfahren zum Komprimieren und Dekomprimieren, z. B. Opus.
+Q What does a browser need for a WebRTC video call? | No extra plug-in, because it is built in | A special cable to the other person | A paid program from the phone company | A printed form with a signature | WebRTC ist in modernen Browsern eingebaut.
+Q Why does the Internet of Things need special light protocols? | Many devices have little memory and a small battery | Many devices are very heavy and too hard to carry | Many devices can be used only in bright light | Many devices are more powerful than a server | IoT-Geräte haben oft wenig Speicher, Rechenleistung und Energie.
+Q Which file ending do iCalendar files usually have? | .ics | .exe | .mp3 | .jpg | Termineinladungen kommen oft als .ics-Datei.
+Q What does VoIP stand for? | Voice over Internet Protocol | Video on Internal Phones | Volume of Internet Packets | Virtual Office in Practice | VoIP = Sprachtelefonie über das Internet Protocol.
+Q What can a network administrator do so that calls stay clear when the line is busy? | Give voice packets priority (quality of service) | Forbid all employees to send short e-mails | Put the router closer to the coffee machine | Ask all callers to speak as loudly as possible | Mit Quality of Service (QoS) bekommen Sprachpakete Vorrang.
+
+## Fun in the RFC Index: April Fools' Day | Daten & Medien | LF2
+E Engineers have a sense of humor. On April 1, the RFC Editor often publishes a joke document that looks completely serious. The most famous one describes how carrier pigeons transport Internet packets. Another one controls coffee pots. These RFCs are good reading practice: the technical language is real, only the idea is absurd. A few jokes, such as error 418, even became popular in real software.
+D Auch Ingenieure haben Humor. Am 1. April veröffentlicht der RFC Editor oft ein Scherzdokument, das völlig ernst aussieht. Das berühmteste beschreibt, wie Brieftauben Internetpakete transportieren. Ein anderes steuert Kaffeekannen. Diese RFCs sind gutes Lesetraining: Die Fachsprache ist echt, nur die Idee ist absurd. Einige Scherze, etwa der Fehler 418, wurden sogar in echter Software beliebt.
+V play an April Fools' joke = einen Aprilscherz machen
+V have a good sense of humor = viel Humor haben
+V take something seriously = etwas ernst nehmen
+V carry a data packet = ein Datenpaket transportieren
+V brew a fresh pot of coffee = eine frische Kanne Kaffee kochen
+V make fun of a trend = sich über einen Trend lustig machen
+S Describe one of these joke RFCs to a friend and explain why it is funny.
+S Invent your own joke protocol for the office. Say what it does in four sentences.
+S Is humor at work useful or risky? Give your opinion with an example.
+K 1149 | IP Datagrams on Avian Carriers | how carrier pigeons could transport Internet packets | wie Brieftauben Internetpakete transportieren könnten
+K 2549 | IP over Avian Carriers with Quality of Service | which service classes, such as first class, the pigeon network offers | welche Serviceklassen, etwa First Class, das Taubennetz bietet
+K 6214 | Adaptation of RFC 1149 for IPv6 | how the pigeons would carry the newer IP version | wie die Tauben die neuere IP-Version befördern würden
+K 2324 | Hyper Text Coffee Pot Control Protocol | how a coffee pot could be controlled over the web | wie sich eine Kaffeekanne über das Web steuern ließe
+K 7168 | Hyper Text Coffee Pot Control Protocol for Tea | how the coffee protocol was extended for teapots | wie das Kaffeeprotokoll für Teekannen erweitert wurde
+K 3514 | The Security Flag in the IPv4 Header | how evil packets should mark themselves with an "evil bit" | wie sich böse Pakete selbst mit einem „Evil Bit“ kennzeichnen sollen
+K 1925 | The Twelve Networking Truths | which humorous truths every network engineer knows | welche humorvollen Wahrheiten jeder Netzwerktechniker kennt
+K 2795 | The Infinite Monkey Protocol Suite | how endless monkeys with typewriters could be organized | wie man unendlich viele Affen mit Schreibmaschinen organisieren könnte
+K 5841 | TCP Option to Denote Packet Mood | how a TCP packet could show that it is happy or sad | wie ein TCP-Paket zeigen könnte, dass es fröhlich oder traurig ist
+K 9564 | Faster Than Light Speed Protocol (FLIP) | how a packet could arrive before it was sent | wie ein Paket ankommen könnte, bevor es gesendet wurde
+Q On which date are the joke RFCs normally published? | April 1 | December 24 | October 31 | January 1 | Am 1. April, dem April Fools' Day.
+Q What is an "avian carrier" in RFC 1149? | A bird that carries messages | A truck with a large antenna | A fast airplane for the mail | A new kind of network cable | avian = Vogel-; gemeint ist die Brieftaube (carrier pigeon).
+Q Which answer does a teapot give when it is asked to brew coffee under the coffee protocol? | 418 I'm a teapot | 200 Coffee is ready | 404 Cup not found | 500 Too much sugar | Der Scherzcode 418 ist bis heute in vielen Programmen zu finden.
+Q What was done for real in Norway in 2001 with the idea of IP over pigeons? | A group sent real ping packets with pigeons | A company replaced all its cables with pigeons | A school taught pigeons to use a real keyboard | A court decided that pigeons need a license | Eine Linux-Gruppe in Bergen übertrug 2001 tatsächlich Ping-Pakete mit Tauben, mit sehr langen Laufzeiten.
+Q Why is the "evil bit" a joke and not a real security solution? | No attacker would mark his own packets as evil | No router can read a single bit in a packet | The bit is too heavy for modern fiber cables | The bit works only on computers from 1985 | Angreifer kennzeichnen ihre Pakete natürlich nicht freiwillig.
+Q Why are joke RFCs useful for reading practice? | They use real technical language in a funny situation | They are written in German and in very simple words | They contain the official answers for the final exam | They are the only RFCs with many colorful pictures | Sprache und Aufbau sind echt, nur der Inhalt ist absurd.
+Q What does "tongue-in-cheek" mean? | Not meant seriously, although it may sound serious | Very hungry, because lunch was several hours ago | Extremely dangerous for people with little training | Too quiet, so nobody in the room can understand it | tongue-in-cheek = ironisch, nicht ganz ernst gemeint.
+Q Which disadvantage of a pigeon network is realistic? | Very high latency | Too many passwords | A lack of addresses | Too much bandwidth | Tauben sind langsam: sehr hohe Latenz. Mit Speicherkarten wäre die Datenmenge aber erstaunlich groß.
+Q Somebody quotes RFC 2324 in a job interview as an important web standard. What is the problem? | It is a joke document about coffee pots | It is a secret document of the government | It was deleted from the index years ago | It describes only how pigeons are trained | RFC 2324 ist ein Aprilscherz. Erst Titel und Datum lesen!
+Q What is the best translation of "April Fools' joke"? | Aprilscherz | Aprilwetter | Osterferien | Narrenkappe | April Fools' joke = Aprilscherz.

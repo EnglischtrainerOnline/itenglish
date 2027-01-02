@@ -65,6 +65,7 @@ Tipptrainer|gateway/#tipptrainer|Fachbegriffe tippen, mit Erklärungen|typing ti
 Prompts|gateway/#prompts|Fertige KI-Prompts für jedes Thema|ki ai chatgpt claude gemini duck.ai
 Vom Trainer|gateway/#trainerprompts|Prompts des Trainers|ki ai trainer-prompts
 Minikurse|gateway/#tutorials|KI-Prompts zu IT-Themen|ki ai tutorials w3schools tutorial-prompts mini-course
+RFC-Index|gateway/#rfc|Internetstandards verstehen und nachschlagen, mit Quiz|rfc request for comments ietf internet standard protokoll protocol specification must should may
 Videospiele|gateway/#gaming|KI-Prompts zu Spielen|games ki ai gaming-prompts
 Computergeschichte|gateway/#computergeschichte|KI-Prompts zu Pionieren, Rechnern und Hacker-Kultur|computer history geschichte computergeschichte-prompts
 Quizshows|gateway/#quizzone|Alle Quizspiele|quiz game show quiz zone
@@ -126,6 +127,7 @@ for s in load("gateway/fehler.json")["sections"]:
 for m in load("gateway/email-models.json"): add("e", m["t"], m["td"] + " · " + m["c"] + " · " + m["l"], "gateway/#email", "email e-mail brief letter " + m["s"], "emQ", m["t"])
 for f, b, h, n in (("tutorial-prompts","tuQ","tutorials","Minikurs"),("computer-history-prompts","chQ","computergeschichte","Computergeschichte"),("gaming-prompts","gmQ","gaming","Videospiele")):
     for p in load(f"gateway/{f}.json"): add("k", p["t"], f"{n} · {p['c']}", "gateway/#"+h, "prompt", b, p["t"])
+for i, t in enumerate(load("gateway/rfc-themen.json")["t"]): add("k", t["t"], "RFC-Index · "+t["c"], f"gateway/#rfc?t={i}", "rfc "+" ".join(str(k[0]) for k in t["k"]))
 for r in load("gateway/research-topics.json"): add("k", r[0], "Recherche-Thema", "gateway/#recherche", "research", "rtQ", r[0])
 for c in load("gateway/lerntools.json")["tools"]:
     for l in c["links"]: add("w", l[0], c["name"], l[1], l[2] if len(l) > 2 else "")
