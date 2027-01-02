@@ -288,11 +288,11 @@ function answer(i,btn){
   var nx=$("qgNext"); nx.hidden=false; try{ nx.focus({preventScroll:true}); }catch(e){}
   if(nx.getBoundingClientRect().bottom>W.innerHeight&&nx.scrollIntoView) nx.scrollIntoView({block:"end",behavior:RED?"auto":"smooth"});
 }
-/* „Frage melden“ (S.report, bisher nur Wortlisten): schreibt Frage, Antworten, Lösung und eigene Wahl in die Meldung (melden.js). Geschickt wird nur, was man in der E-Mail selbst abschickt. */
+/* „Frage melden“ (S.report, in allen Quiz-Fenstern aus gateway/quizbox.js): schreibt Bereich, Thema, Frage, Antworten, Lösung, eigene Wahl und Erklärung in die Meldung (melden.js). Geschickt wird nur, was man in der E-Mail selbst abschickt. */
 function reportBtn(pick){
-  var act=$("qgNext").parentNode, b=D.createElement("button"), q=G.qs[G.i], ti=G.S.title; b.type="button"; b.className="qg-rep"; b.textContent="Frage melden";
+  var act=$("qgNext").parentNode, b=D.createElement("button"), q=G.qs[G.i], ti=G.S.title, ar=String(G.S.kick||"Quiz").replace(/ · Fragen zu dieser Seite$/,""); b.type="button"; b.className="qg-rep"; b.textContent="Frage melden";
   b.onclick=function(){ var o=[].map.call(D.querySelectorAll("#qgCard .qg-o"),function(x,k){ return ABC.charAt(k)+") "+x.querySelector("span").textContent.trim()+(k===q.a?"  (Lösung)":"")+(k===pick?"  (meine Antwort)":""); });
-    W.GWMelden.open({t:ti,q:$("qgQ").textContent.trim()+"\n"+o.join("\n")}); };
+    var ex=D.querySelector("#qgFb .qg-ex"); W.GWMelden.open({t:ti,a:ar,q:$("qgQ").innerText.trim()+"\n"+o.join("\n")+(ex?"\nErklärung: "+ex.innerText.trim():"")}); };
   act.insertBefore(b,$("qgNext"));
 }
 function expl(q){ return q.e?'<p class="qg-ex"'+(q.de?' lang="de"':' lang="en"')+'>'+tx(q,q.e)+'</p>':''; }

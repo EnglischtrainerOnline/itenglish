@@ -5,7 +5,7 @@
      k    = eigene Kennung der Frage (sonst Fragetext + richtige Antwort, wie überall): Fragen mit derselben Kennung zählen als dieselbe Frage.
      id   = Kennung der Runde (bestes Ergebnis, Meilensteine)      pk = Speicherschlüssel der Punkte, z. B. "grProg1" (Zeile in T in rangliste.js, Zeile in gateway/progress.js)
      n    = Fragen je Runde (10)                                    done = Funktion, wenn sich der Stand geändert hat oder das Fenster zugeht
-     report = true zeigt nach jeder Antwort „Frage melden“ (melden.js)
+     report = false blendet „Frage melden“ nach der Antwort aus (melden.js); sonst ist der Knopf in jedem Quiz da (Kips Wunsch, 2.1.2027)
    Regel wie überall (geloest.js): Jede Frage gibt nur bei der ersten richtigen Antwort Punkte und kommt danach nicht wieder. Ist alles gelöst: „Alles gelöst!“ und „Ohne Punkte wiederholen“.
    GWBox.count(list) = {n: Fragen, done: davon gelöst}, ohne das Spiel zu laden.   GWBox.line(list) = Text „x von y Fragen gelöst“.
    Alle Klassen beginnen mit "qb-". */
@@ -42,7 +42,7 @@ function run(O){
   var Q=window.GWQuizGen, d=window.GWDone, out=dlg.firstChild, n=O.n||10;
   var all=Q.make(O.list); all.forEach(function(q,i){ if(O.list[i].k&&d) q.id=d.id(O.list[i].k,""); });
   var left=all.filter(function(q){ return !d||!q.id||!d.has(q.id); }), qs=mix(left.length?left:all).slice(0,n);
-  var S={title:O.title,kick:O.kick||"Quiz",en:!!O.en,qs:qs,id:O.id,pk:O.pk,fix:true,all:all.length,left:left.length,solved:!left.length,more:O.more||[],report:!!O.report,sofaList:function(){ return all; },sofaKick:(O.kick||"Quiz")+" · alle "+all.length+" Fragen",   /* Sofa-Modus (Knopf im Spiel): alle Fragen dieses Werkzeugs; Punkte nur für die Zeit */
+  var S={title:O.title,kick:O.kick||"Quiz",en:!!O.en,qs:qs,id:O.id,pk:O.pk,fix:true,all:all.length,left:left.length,solved:!left.length,more:O.more||[],report:O.report!==false,sofaList:function(){ return all; },sofaKick:(O.kick||"Quiz")+" · alle "+all.length+" Fragen",   /* Sofa-Modus (Knopf im Spiel): alle Fragen dieses Werkzeugs; Punkte nur für die Zeit */
     emb:{close:function(){ dlg.close(); },next:left.length>qs.length?["Nächste Fragen",function(){ run(O); try{ D.getElementById("qgTitle").focus({preventScroll:true}); }catch(e){} }]:null,done:function(){ if(O.done) try{ O.done(); }catch(e){} }}};
   Q.play(out,S); dlg.scrollTop=0;
 }

@@ -99,7 +99,7 @@ function questions(s){
   /* Wortlisten: dieselben Fragen, Kennungen und Punkte wie das Quiz auf der Seite selbst (gateway/wortlisten.js) */
   if(b==="l") return get(FILE.l).then(function(M){
     if(!M.s[k]) throw new Error(s);
-    return {title:"Wortlisten: "+k,kick:"Niveau B2–C1 · Fragen zu dieser Seite",id:"wl-"+k,pk:"wlProg1",report:true,more:[["Wichtige Wörter in "+k,BASE+"gateway/#wortlisten?b=lernfeld&lf="+k+"&w=alle&n=50"]],
+    return {title:"Wortlisten: "+k,kick:"Niveau B2–C1 · Fragen zu dieser Seite",id:"wl-"+k,pk:"wlProg1",more:[["Wichtige Wörter in "+k,BASE+"gateway/#wortlisten?b=lernfeld&lf="+k+"&w=alle&n=50"]],
       list:M.s[k].map(function(i){ var q=M.q[i]; return {h:1,k:"wk|"+q[1].toLowerCase(),q:'<span lang="en">'+esc(q[0])+"</span>",o:q.slice(1,5).map(esc),a:0,de:true,e:'<b lang="en">'+esc(q[1])+"</b> = "+esc(q[5])}; })};
   });
   return get(FILE[b]).then(function(M){
