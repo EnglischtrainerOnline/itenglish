@@ -534,6 +534,10 @@ INIT.computergeschichte=function(){
 INIT.phrasen=function(){
   var root=$("xPhr");
   if(!document.getElementById("pbCss")){var cs=document.createElement("style");cs.id="pbCss";cs.textContent=
+    ".pb-pick{margin:16px 0 0;padding:16px 18px 18px;background:var(--surface);border:1px solid var(--accent);border-radius:16px}.pb-ph{margin:0 0 10px;font:600 20px var(--display);color:var(--text)}.pb-pick .seg{flex-wrap:wrap}.pb-pick .seg button{min-height:42px}"+
+    ".pb-pick [hidden]{display:none!important}.pb-sel{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:16px 0 0}.pb-sel label{display:flex;flex-direction:column;gap:5px;flex:1 1 260px;min-width:0;font-size:14px;color:var(--muted)}.pb-sel select{width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:500 16px var(--body)}.pb-sel select:disabled{opacity:.55}.pb-sel .btn{min-height:44px;cursor:pointer}"+
+    ".pb-areas{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.pb-areas button{display:flex;flex-direction:column;gap:4px;width:100%;height:100%;padding:14px 16px;text-align:left;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:400 15px/1.4 var(--body);cursor:pointer}.pb-areas button:hover{border-color:var(--accent)}.pb-areas b{font:600 18px var(--display)}.pb-areas small{margin-top:auto;font-size:13px;color:var(--muted)}"+
+    ".pb-t{border-top:1px solid var(--line)}.pb-t summary{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;padding:13px 0;cursor:pointer;font-weight:600;font-size:16.5px;color:var(--text)}.pb-t summary:hover{color:var(--accent)}.pb-t summary small{font-weight:400;font-size:13.5px;color:var(--muted)}.pb-t>div{padding:0 0 18px}"+
     ".pb-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}"+
     ".pb-chip{min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:500 14px var(--body);cursor:pointer}"+
     ".pb-chip:hover{border-color:var(--accent)}.pb-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}"+
@@ -551,46 +555,130 @@ INIT.phrasen=function(){
     ".pb-row mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:3px;padding:0 1px}"+
     "@media (max-width:560px){.pb-card{padding:16px 14px}.pb-row{grid-template-columns:1fr}.pb-act{justify-content:flex-start}}";
     document.head.appendChild(cs);}
-  J("phrases.json").then(function(T){
-    var KEY="pbSet1",set=sget(KEY,{de:1}),st={q:"",t:"*",de:set.de!==0,open:{}};
+  /* Zwei Quellen (2.1.2027, Kips Wunsch: Phrasen zu jedem Lernfeld und jedem anderen Gateway-Thema zum Stöbern und fürs Quiz):
+     phrases.json = Sätze nach Situation; phrasen/*.json = Sätze und Wendungen je Lernfeld, Modul, Recherche-Thema und Minikurs (gebaut von tools/build_phrasen.py).
+     Adressen zum Teilen: #phrasen?LF3 · #phrasen?LF3-core-5 · #phrasen?r-machine-learning · #phrasen?u-docker-containerization */
+  Promise.all([J("phrases.json"),J("phrasen/index.json").catch(function(){return null;})]).then(function(D){
+    var T=D[0],IX=D[1]?D[1].a:[],KEY="pbSet1",set=sget(KEY,{de:1}),st={q:"",t:"*",de:set.de!==0,open:{},m:"s",a:null,k:""},F={},R=[],seq=0;
     var canSay=("speechSynthesis" in window)&&typeof window.SpeechSynthesisUtterance==="function";
+    var MODE=[["s","Situationen im Beruf"],["l","Lernfelder & Module"],["r","Recherche-Themen"],["u","Minikurse"]].filter(function(m){return m[0]==="s"||IX.length;});
     var total=0;T.forEach(function(t){t.g.forEach(function(g){total+=g.p.length;});});
-    root.innerHTML=searchBox("pbQ","Phrase suchen, z. B. call back, deadline, Termin, Entschuldigung …")+
-      '<div class="pb-top">'+seg("pbDe",[["1","Mit Deutsch"],["0","Deutsch verdecken"]],st.de?"1":"0")+'<span class="hint" id="pbCnt" role="status" style="margin:0"></span></div>'+
-      '<div class="pb-chips" id="pbChips" role="group" aria-label="Thema wählen"></div><div id="pbQuiz"></div><div id="pbList"></div>';
-    /* Quiz mit Punkten (31.12.2026, quizbox.js): deutscher Satz -> welche englische Phrase? Falsche Antworten sind andere Phrasen desselben Themas.
-       Punkte: rmProg1 (Rangliste: "rm" = Redemittel). Kennung je Phrase ("rm|englische Phrase"), jede Phrase zählt einmal. */
-    function qz(ti){var L=[];T.forEach(function(t,i){if(ti!=null&&ti!==i)return;var own=[];t.g.forEach(function(g){g.p.forEach(function(p){own.push(p);});});
-      t.g.forEach(function(g){g.p.forEach(function(p){var seen={},d=[];seen[norm(p[0])]=1;
-        shuffle(own.filter(function(x){return g.p.indexOf(x)<0;})).concat(shuffle(own)).forEach(function(x){var k=norm(x[0]);if(d.length<3&&!seen[k]&&norm(x[1])!==norm(p[1])){seen[k]=1;d.push(x[0]);}});
-        if(d.length<3)return;
-        L.push({h:1,k:"rm|"+p[0],tag:t.e,q:'<span lang="de">Wie sagst du das auf Englisch?<br><b>'+esc(p[1])+'</b></span>',o:[esc(p[0])].concat(d.map(esc)),a:0,de:true,e:esc(t.t+" · "+g.h)});});});});
-      return L;}
-    function qzOf(ti){var t=ti==null?null:T[ti];return {title:t?t.t:"Redemittel: alle Themen gemischt",kick:"Redemittel"+(t?" · "+t.e:""),list:qz(ti),id:"rm-"+(t?t.id:"alle"),pk:"rmProg1",done:function(){if(qzBar)qzBar();}};}
-    var qzBar=window.GWBox?window.GWBox.bar($("pbQuiz"),"Quiz mit Punkten starten",function(){var i=-1;T.forEach(function(t,k){if(t.id===st.t)i=k;});return qzOf(i<0?null:i);},"Phrasen"):null;
+    function num(n){return String(n).replace(/\B(?=(\d{3})+$)/g,".");}
+    root.innerHTML='<section class="pb-pick" aria-label="Thema wählen"><p class="pb-ph">Wozu suchst du Phrasen?</p>'+seg("pbMode",MODE,"s")+
+      '<div class="pb-sel" id="pbSel" hidden><label>Bereich<select id="pbA"></select></label><label>Thema<select id="pbK"></select></label><button type="button" class="btn" id="pbRnd">Zufälliges Thema</button><button type="button" class="btn" id="pbLink">Link kopieren</button></div>'+
+      '<div class="pb-chips" id="pbChips" role="group" aria-label="Situation wählen"></div><div id="pbQuiz"></div></section>'+
+      searchBox("pbQ","Phrase suchen, z. B. call back, deadline, Termin, Entschuldigung …")+
+      '<div class="pb-top">'+seg("pbDe",[["1","Mit Deutsch"],["0","Deutsch verdecken"]],st.de?"1":"0")+'<span class="hint" id="pbCnt" role="status" style="margin:0"></span></div><div id="pbList"></div>';
+
+    /* ---------- Quiz mit Punkten (quizbox.js): deutsche Phrase -> welche englische? ----------
+       Punkte: rmProg1 (Rangliste: "rm" = Redemittel). Kennung je Phrase ("rm|englische Phrase"): Jede Phrase zählt einmal, auch wenn sie bei mehreren Themen steht. */
+    var SYN={};("set_up configure install establish arrange organize build create develop make generate write design draw produce prepare draft compose|fix repair solve resolve troubleshoot correct rectify remedy|check verify test review inspect validate audit examine investigate analyze analyse evaluate assess study measure monitor track observe control calculate determine estimate|improve optimize enhance increase boost refine strengthen raise maximize|reduce decrease lower minimize cut limit|use utilize apply deploy implement introduce employ run execute perform conduct carry_out do complete handle process operate launch start begin boot initiate|explain describe discuss present define clarify outline illustrate talk mention name state list|show display view visualize indicate see read|delete remove erase wipe drop uninstall|protect secure safeguard ensure guarantee defend harden maintain keep|get obtain receive acquire gain gather collect retrieve fetch extract access|change modify adapt adjust update edit alter customize upgrade|choose select pick decide opt|manage administer coordinate oversee supervise lead|need require demand request ask|send transmit transfer forward submit deliver ship pass|store save archive back_up preserve|buy purchase procure order|stop end terminate shut close cancel disable deactivate|identify detect recognize find locate discover spot notice distinguish|expose reveal disclose divulge leak share publish|prevent avoid block stop restrict prohibit|assign allocate give grant provide offer supply allot|connect link join integrate combine merge attach|enter type input insert add|follow comply adhere observe meet fulfill satisfy respect enforce|document record log note write_down|support help assist|achieve reach attain accomplish").split("|").forEach(function(g,i){g.split(" ").forEach(function(w){w=w.split("_")[0];(SYN[w]=SYN[w]||[]).push(i);});});
+    var WEG={the:1,a:1,an:1,to:1,of:1,"in":1,on:1,"for":1,with:1,and:1,or:1,by:1,from:1,at:1,is:1,are:1,it:1,i:1,we:1,you:1,my:1,our:1,your:1};
+    function bag(s){return norm(s).replace(/[^a-z0-9äöüß\- ]/g," ").split(/\s+/).filter(function(w){return w&&!WEG[w];}).map(function(w){return w.length>4?w.replace(/(es|s)$/,""):w;});}
+    function twin(a,b){ /* so ähnlich, dass beide richtig sein könnten: gleiches oder sinnverwandtes Verb und ein gemeinsames Wort */
+      if(norm(a[0])===norm(b[0])||norm(a[1])===norm(b[1]))return true;
+      var va=norm(a[0]).split(" ")[0],vb=norm(b[0]).split(" ")[0],x=bag(a[0]),y=bag(b[0]),g=bag(a[1]),h=bag(b[1]),n=0,m=0;
+      x.forEach(function(w){if(y.indexOf(w)>=0)n++;});g.forEach(function(w){if(h.indexOf(w)>=0)m++;});
+      if(!n&&!m)return false;
+      if(va===vb||(SYN[va]||[]).some(function(i){return (SYN[vb]||[]).indexOf(i)>=0;}))return true;
+      return n>=Math.min(x.length,y.length)||m>=Math.min(g.length,h.length);}
+    function ask(p,near,far,tag,e){var d=[],hit=function(x){if(d.length<3&&!twin(p,x)&&!d.some(function(y){return twin(x,y);}))d.push(x);};
+      shuffle(near).forEach(hit);if(d.length<3)shuffle(far).forEach(hit);if(d.length<3)shuffle(far).forEach(function(x){if(d.length<3&&d.indexOf(x)<0&&!twin(p,x))d.push(x);});if(d.length<3)return null;
+      return {h:1,k:"rm|"+p[0],tag:tag,q:'<span lang="de">Wie sagst du das auf Englisch?<br><b>'+esc(p[1])+'</b></span>',o:[esc(p[0])].concat(d.map(function(x){return esc(x[0]);})),a:0,de:true,e:esc(e)};}
+    function once(L){var s={};return L.filter(function(q){if(!q||s[q.k])return false;s[q.k]=1;return true;});}
+    function light(L){return once(L.map(function(p){return {k:"rm|"+p[0]};}));}
+    function qzS(ti){var L=[];T.forEach(function(t,i){if(ti!=null&&ti!==i)return;var own=[];t.g.forEach(function(g){own=own.concat(g.p);});
+      t.g.forEach(function(g){g.p.forEach(function(p){L.push(ask(p,own.filter(function(x){return g.p.indexOf(x)<0;}),own,t.e,t.t+" · "+g.h));});});});return once(L);}
+    function done(){if(qzBar)qzBar();paint();}
+    function ofS(ti,cnt){var t=ti==null?null:T[ti],L=[];if(cnt)T.forEach(function(x,i){if(ti==null||ti===i)x.g.forEach(function(g){L=L.concat(g.p);});});
+      return {title:t?t.t:"Redemittel: alle Situationen gemischt",kick:"Redemittel"+(t?" · "+t.e:""),list:cnt?light(L):qzS(ti),id:"rm-"+(t?t.id:"alle"),pk:"rmProg1",done:done};}
+    /* Thema (k), nur die Sätze (k="*s") oder der ganze Bereich (k="") */
+    function ofA(a,k,cnt){var f=F[a[0]],L=[],all=f.s;if(!f)return null;
+      var ks=k==="*s"?[]:k?[k]:a[4].map(function(x){return x[0];}).filter(function(x){return f.t[x];});
+      if(cnt){if(!k||k==="*s")L=L.concat(f.s);ks.forEach(function(x){L=L.concat(f.t[x]||[]);});L=light(L);}
+      else {if(!k||k==="*s")f.s.forEach(function(p){L.push(ask(p,f.s,f.s,a[2]==="l"?a[0]:a[1],a[1]+" · Sätze zum Sprechen"));});
+        if(k&&k!=="*s"){var o=ks.map(function(x){return x;});a[4].forEach(function(x){if(x[0]!==k&&o.length<5)o.push(x[0]);});all=[];o.slice(1).forEach(function(x){all=all.concat(f.t[x]||[]);});}
+        ks.forEach(function(x){var P=f.t[x]||[];P.forEach(function(p){L.push(ask(p,P,k?all:P,a[2]==="l"?a[0]:a[1],titleOf(a,x)));});});L=once(L);}
+      return {title:k==="*s"?a[1]+": Sätze zum Sprechen":k?titleOf(a,k):a[1]+": alle Phrasen gemischt",kick:"Redemittel · "+(a[2]==="l"?a[0]:a[1]),en:!!k&&k!=="*s",list:L,id:"rm-"+code(a,k).toLowerCase(),pk:"rmProg1",done:done};}
+    function cur(cnt){if(st.m==="s"){var i=-1;T.forEach(function(t,k){if(t.id===st.t)i=k;});return ofS(i<0?null:i,cnt);}var a=area();return a&&F[a[0]]?ofA(a,st.k,cnt):null;}
+    var qzBar=null;
+    function bar(){qzBar=null;$("pbQuiz").innerHTML="";if(window.GWBox&&cur(true))qzBar=window.GWBox.bar($("pbQuiz"),"Quiz mit Punkten starten",cur,"Phrasen");}
+
+    /* ---------- Auswahl ---------- */
+    function area(){return IX.filter(function(a){return a[0]===st.a;})[0]||null;}
+    function titleOf(a,k){var t=a[4].filter(function(x){return x[0]===k;})[0];return t?t[1]:"";}
+    function code(a,k){return k&&k!=="*s"?(a[2]==="l"?a[0]:a[2])+"-"+k:a[0];}
+    function byCode(c){var r=null;IX.forEach(function(a){if(a[0]===c&&!r)r=[a,""];a[4].forEach(function(t){if(code(a,t[0])===c)r=[a,t[0]];});});return r;}
+    function addr(){if(location.hash.slice(1).split("?")[0]!=="phrasen")return;var a=area(),h="#phrasen"+(st.m!=="s"&&a?"?"+code(a,st.k):"");if(h!==location.hash)try{history.replaceState(null,"",h);}catch(e){}}
+    function opts(){var A=IX.filter(function(a){return a[2]===st.m;}),a=area(),s={l:"Lernfeld oder Modul wählen …",r:"Bereich wählen …",u:"Bereich wählen …"}[st.m];
+      $("pbA").innerHTML='<option value="">'+s+'</option>'+A.map(function(x){return '<option value="'+esc(x[0])+'"'+(a===x?" selected":"")+'>'+esc((x[2]==="l"?x[0]+": ":"")+x[1])+'</option>';}).join("");
+      $("pbK").disabled=!a;$("pbK").innerHTML=a?'<option value="">'+(st.m==="l"?"Ganzes Lernfeld / Modul":a[4].length?"Alle Themen":"Sätze zum Sprechen")+'</option>'+a[4].map(function(t){return '<option value="'+esc(t[0])+'"'+(t[0]===st.k?" selected":"")+'>'+esc(t[1])+'</option>';}).join(""):'<option value="">Zuerst einen Bereich wählen</option>';
+      $("pbLink").hidden=!a;}
+    function show(){var s=st.m==="s",a=area(),n=++seq;$("pbSel").hidden=s;$("pbChips").hidden=!s;
+      $("pbMode").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.v===st.m?"true":"false");});
+      if(s)chips();else opts();addr();bar();
+      if(s||!a||F[a[0]]){draw();return Promise.resolve();}
+      $("pbList").innerHTML='<p class="empty" role="status">Die Phrasen werden geladen …</p>';$("pbCnt").textContent="";
+      return J("phrasen/"+a[0]+".json").then(function(f){F[a[0]]=f;if(n===seq){bar();draw();}},function(){if(n===seq)$("pbList").innerHTML='<p class="empty">Die Phrasen konnten nicht geladen werden. Prüfe die Verbindung und wähle das Thema noch einmal.</p>';});}
+
+    /* ---------- Liste ---------- */
     function hl(x){var e=esc(x);if(!st.q)return e;var i=norm(x).indexOf(st.q);if(i<0)return e;return esc(x.slice(0,i))+"<mark>"+esc(x.slice(i,i+st.q.length))+"</mark>"+esc(x.slice(i+st.q.length));}
-    function chips(){$("pbChips").innerHTML='<button type="button" class="pb-chip" data-t="*" aria-pressed="'+(st.t==="*")+'">Alle Themen</button>'+T.map(function(t){return '<button type="button" class="pb-chip" data-t="'+esc(t.id)+'" aria-pressed="'+(st.t===t.id)+'">'+esc(t.t)+'</button>';}).join("");}
-    function draw(){var shown=0,h="";
+    function fits(p){return !st.q||norm(p[0]+" = "+p[1]).indexOf(st.q)>=0;}
+    function chips(){$("pbChips").innerHTML='<button type="button" class="pb-chip" data-t="*" aria-pressed="'+(st.t==="*")+'">Alle Situationen</button>'+T.map(function(t){return '<button type="button" class="pb-chip" data-t="'+esc(t.id)+'" aria-pressed="'+(st.t===t.id)+'">'+esc(t.t)+'</button>';}).join("");}
+    function row(p){var id=R.push(p)-1,vis=st.de||st.open[p[0]];
+      return '<div class="pb-row"><div class="pb-en"><span lang="en">'+hl(p[0])+'</span><span class="pb-de">'+(vis?hl(p[1]):'<button type="button" data-show="'+id+'">Deutsch zeigen</button>')+'</span></div><div class="pb-act">'+(canSay?'<button type="button" class="btn" data-say="'+id+'" title="Auf Englisch anhören" aria-label="Anhören: '+esc(p[0])+'">Anhören</button>':'')+'<button type="button" class="btn" data-cp="'+id+'" title="Englische Phrase kopieren" aria-label="Kopieren: '+esc(p[0])+'">Kopieren</button></div></div>';}
+    function foot(z,more){return '<div class="pb-foot">'+(window.GWBox?'<button type="button" class="btn key" data-quiz="'+esc(z)+'">Quiz zu diesem Thema (mit Punkten)</button>':'')+'<button type="button" class="btn" data-all="'+esc(z)+'">Alle Phrasen dieses Themas kopieren (Englisch = Deutsch)</button>'+(more||"")+'</div>';}
+    function state(L){return window.GWBox?window.GWBox.line(light(L),"Phrasen"):L.length+" Phrasen";}
+    function paint(){ /* gelöst/offen in den Themenzeilen nach einem Quiz */ var a=area(),f=a&&F[a[0]];if(st.m==="s"||!f)return;$("pbList").querySelectorAll("[data-st]").forEach(function(x){x.textContent=state(f.t[x.dataset.st]||[]);});}
+    function drawS(){var shown=0,h="";
       T.forEach(function(t,ti){if(st.t!=="*"&&st.t!==t.id)return;var body="",cnt=0;
-        t.g.forEach(function(g,gi){var rows="";
-          g.p.forEach(function(p,pi){if(st.q&&norm(p[0]+" "+p[1]).indexOf(st.q)<0)return;cnt++;var id=ti+"."+gi+"."+pi,vis=st.de||st.open[id];
-            rows+='<div class="pb-row"><div class="pb-en"><span lang="en">'+hl(p[0])+'</span><span class="pb-de">'+(vis?hl(p[1]):'<button type="button" data-show="'+id+'">Deutsch zeigen</button>')+'</span></div><div class="pb-act">'+(canSay?'<button type="button" class="btn" data-say="'+id+'" title="Auf Englisch anhören" aria-label="Anhören: '+esc(p[0])+'">Anhören</button>':'')+'<button type="button" class="btn" data-cp="'+id+'" title="Englische Phrase kopieren">Kopieren</button></div></div>';});
-          if(rows)body+='<h3>'+esc(g.h)+'</h3>'+rows;});
+        t.g.forEach(function(g){var P=g.p.filter(fits);cnt+=P.length;if(P.length)body+='<h3>'+esc(g.h)+'</h3>'+P.map(row).join("");});
         if(!cnt)return;shown+=cnt;
-        h+='<section class="pb-card" id="pb-'+esc(t.id)+'"><h2>'+esc(t.t)+'<span lang="en">'+esc(t.e)+'</span></h2><p>'+esc(t.d)+'</p>'+body+'<div class="pb-foot">'+(window.GWBox?'<button type="button" class="btn key" data-quiz="'+ti+'">Quiz zu diesem Thema (mit Punkten)</button>':'')+'<button type="button" class="btn" data-all="'+ti+'">Alle Phrasen dieses Themas kopieren (Englisch = Deutsch)</button>'+(t.id==="email"?'<a class="btn" href="#email">Zum E-Mail-Trainer →</a>':'')+(t.id==="praesentieren"?'<a class="btn" href="#praesentieren">Zur Seite Präsentieren →</a>':'')+'</div></section>';});
-      $("pbList").innerHTML=h||'<p class="empty">Keine Treffer. Versuche ein anderes Wort oder wähle „Alle Themen“.</p>';
-      $("pbCnt").textContent=shown+" von "+total+" Phrasen · "+T.length+" Themen";}
-    function get(id){var a=id.split(".");return T[+a[0]].g[+a[1]].p[+a[2]];}
-    $("pbQ").addEventListener("input",function(e){st.q=norm(e.target.value.trim());draw();});
+        h+='<section class="pb-card" id="pb-'+esc(t.id)+'"><h2>'+esc(t.t)+'<span lang="en">'+esc(t.e)+'</span></h2><p>'+esc(t.d)+'</p>'+body+foot("s:"+ti,(t.id==="email"?'<a class="btn" href="#email">Zum E-Mail-Trainer →</a>':'')+(t.id==="praesentieren"?'<a class="btn" href="#praesentieren">Zur Seite Präsentieren →</a>':''))+'</section>';});
+      $("pbList").innerHTML=h||'<p class="empty">Keine Treffer. Versuche ein anderes Wort, wähle „Alle Situationen“ oder suche oben in einem Lernfeld.</p>';
+      $("pbCnt").textContent=shown+" von "+total+" Phrasen · "+T.length+" Situationen";}
+    function card(h,en,sub,P,z){return '<section class="pb-card"><h2'+(en?' lang="en"':'')+'>'+esc(h)+'</h2><p>'+esc(sub)+'</p>'+P.map(row).join("")+foot(z)+'</section>';}
+    function drawA(){var a=area(),h="",shown=0,CAP=300;
+      if(!a){ /* noch nichts gewählt: alle Bereiche zum Anklicken */
+        $("pbCnt").textContent="";$("pbList").innerHTML='<ul class="pb-areas">'+IX.filter(function(x){return x[2]===st.m;}).map(function(x){return '<li><button type="button" data-area="'+esc(x[0])+'"><b>'+esc(x[2]==="l"?x[0]:x[1])+'</b>'+(x[2]==="l"?'<span>'+esc(x[1])+'</span>':'')+'<small>'+(x[4].length?x[4].length+(x[4].length===1?' Thema':' Themen'):x[3]+' Sätze')+'</small></button></li>';}).join("")+'</ul>';return;}
+      var f=F[a[0]];if(!f)return;
+      var U={},uniq=function(P){var n=0;P.forEach(function(p){var k=norm(p[0]);if(!U[k]){U[k]=1;n++;}});return n;},S=f.s.filter(fits),name=a[2]==="l"?a[0]+": "+a[1]:a[1],sc=S.length?card("Sätze zum Sprechen",0,"Fertige Sätze für Gespräche zu „"+name+"“.",S,"*s"):"";
+      if(st.k){var P=(f.t[st.k]||[]).filter(fits);shown=uniq(P)+uniq(S);
+        if(P.length)h+=card(titleOf(a,st.k),1,"Wendungen zu diesem Thema, "+name+".",P,st.k);h+=sc;}
+      else {shown=uniq(S);h=sc;var rows="",left=CAP;
+        a[4].forEach(function(t){var P=(f.t[t[0]]||[]).filter(fits);if(!P.length)return;shown+=uniq(P);
+          if(st.q){if(left<=0)return;var Q=P.slice(0,left);left-=Q.length;rows+='<h3 lang="en">'+esc(t[1])+'</h3>'+Q.map(row).join("");}
+          else rows+='<details class="pb-t" data-topic="'+esc(t[0])+'"><summary><span lang="en">'+esc(t[1])+'</span><small data-st="'+esc(t[0])+'">'+esc(state(P))+'</small></summary><div></div></details>';});
+        if(rows)h+='<section class="pb-card"><h2>Wendungen nach Thema</h2><p>'+(st.q?"Treffer in allen Themen von „"+esc(name)+"“."+(left<=0?" Es werden die ersten "+CAP+" gezeigt.":""):"Öffne ein Thema und stöbere in den Wendungen.")+'</p>'+rows+'</section>';}
+      $("pbList").innerHTML=h||'<p class="empty">Keine Treffer. Versuche ein anderes Wort oder wähle ein anderes Thema.</p>';
+      $("pbCnt").textContent=st.q?num(shown)+" Treffer":num(shown)+" Phrasen";}
+    function draw(){R=[];if(st.m==="s")drawS();else drawA();}
+    $("pbList").addEventListener("toggle",function(e){var d=e.target,a=area();if(!d.open||!d.dataset||!d.dataset.topic||!a)return;var b=d.lastElementChild;if(!b.firstChild)b.innerHTML=F[a[0]].t[d.dataset.topic].map(row).join("")+foot(d.dataset.topic,'<button type="button" class="btn" data-only="'+esc(d.dataset.topic)+'">Nur dieses Thema zeigen</button>');},true);
+
+    /* ---------- Bedienung ---------- */
+    function pick(m,a,k){st.m=m;st.a=a;st.k=k||"";st.open={};clear();return show();}
+    function clear(){if(st.q){st.q="";$("pbQ").value="";}}
+    bindSeg("pbMode",function(v){pick(v,null,"");});
+    $("pbA").addEventListener("change",function(e){pick(st.m,e.target.value||null,"");});
+    $("pbK").addEventListener("change",function(e){pick(st.m,st.a,e.target.value);});
+    $("pbRnd").addEventListener("click",function(){var L=[];IX.forEach(function(a){if(a[2]===st.m&&(!st.a||a[0]===st.a))a[4].forEach(function(t){if(t[0]!==st.k)L.push([a[0],t[0]]);});});if(!L.length)return;var x=L[Math.floor(Math.random()*L.length)];pick(st.m,x[0],x[1]);});
+    $("pbLink").addEventListener("click",function(e){copy(location.href,e.currentTarget);});
+    $("pbQ").addEventListener("input",function(e){st.q=norm(e.target.value.trim());if(st.m==="s"||st.a)draw();});
     $("pbChips").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;st.t=b.dataset.t;chips();draw();if(qzBar)qzBar();var nb=$("pbChips").querySelector('[data-t="'+st.t+'"]');if(nb)nb.focus();});
-    bindSeg("pbDe",function(v){st.de=v==="1";st.open={};sset(KEY,{de:st.de?1:0});draw();});
+    bindSeg("pbDe",function(v){st.de=v==="1";st.open={};sset(KEY,{de:st.de?1:0});var o=[];$("pbList").querySelectorAll("details[open]").forEach(function(d){o.push(d.dataset.topic);});draw();$("pbList").querySelectorAll("details").forEach(function(d){if(o.indexOf(d.dataset.topic)>=0)d.open=true;});});
+    function quiz(z){return z.indexOf("s:")===0?ofS(+z.slice(2)):ofA(area(),z);}
+    function lines(z){if(z.indexOf("s:")===0){var L=[];T[+z.slice(2)].g.forEach(function(g){L=L.concat(g.p);});return L;}var f=F[st.a];return z==="*s"?f.s:f.t[z];}
     $("pbList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
-      if(d.show){st.open[d.show]=1;var sp=b.parentNode;sp.textContent=get(d.show)[1];}
-      else if(d.cp){copy(get(d.cp)[0],b);}
-      else if(d.quiz!==undefined&&window.GWBox){window.GWBox.open(qzOf(+d.quiz));}
-      else if(d.all!==undefined){var t=T[+d.all],L=[];t.g.forEach(function(g){g.p.forEach(function(p){L.push(p[0]+" = "+p[1]);});});copy(L.join("\n"),b);}
-      else if(d.say&&canSay){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(get(d.say)[0].replace(/\s*\.\.\.\s*$/,""));u.lang="en-US";u.rate=.92;window.speechSynthesis.speak(u);}catch(x){}}});
-    chips();draw();
+      if(d.show){var p=R[+d.show];st.open[p[0]]=1;b.parentNode.textContent=p[1];}
+      else if(d.cp){copy(R[+d.cp][0],b);}
+      else if(d.area){pick(st.m,d.area,"").then(function(){$("pbK").focus();});}
+      else if(d.only){pick(st.m,st.a,d.only).then(function(){$("pbMode").scrollIntoView({block:"center"});});}
+      else if(d.quiz!==undefined&&window.GWBox){window.GWBox.open(quiz(d.quiz));}
+      else if(d.all!==undefined){copy(lines(d.all).map(function(p){return p[0]+" = "+p[1];}).join("\n"),b);}
+      else if(d.say&&canSay){try{window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(R[+d.say][0].replace(/\s*\.\.\.\s*$/,""));u.lang="en-US";u.rate=.92;window.speechSynthesis.speak(u);}catch(x){}}});
+    function fromHash(){var h=location.hash.slice(1).split("?");if(h[0]!=="phrasen")return false;if(!h[1])return false;var c=h[1];try{c=decodeURIComponent(c);}catch(e){}var x=byCode(c);if(!x)return false;var a=area();if(a===x[0]&&st.k===x[1]&&st.m===a[2])return true;pick(x[0][2],x[0][0],x[1]);return true;}
+    window.addEventListener("hashchange",fromHash);
+    if(!fromHash())show();
   }).catch(function(){root.innerHTML='<p class="empty">Die Daten konnten nicht geladen werden. Bitte Seite neu laden.</p>';});
 };
 

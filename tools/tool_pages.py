@@ -189,6 +189,7 @@ def build(load, read):
         f"{np} fertige englische Sätze mit deutscher Übersetzung: Telefonieren, E-Mails, Meetings, IT-Support, Präsentationen und Vorstellungsgespräch.",
         "Fertige Sätze für typische Situationen im Beruf",
         sec("Was du hier findest", f"<p>Insgesamt sind es {np} Sätze für {len(R)} Situationen. Im Gateway kannst du jeden Satz anhören, kopieren und die Übersetzung verdecken. Hier steht zu jeder Situation eine Auswahl.</p>")
+        + sec("Phrasen zu jedem Lernfeld und Thema", "<ul>"+"".join(f'<li><a href="gateway/#phrasen?{x[0]}">{e(x[0]+": "+x[1])}</a></li>' for x in load("gateway/phrasen/index.json")["a"] if x[2] == "l")+"</ul>", "Zu jedem Lernfeld und Modul gibt es Sätze zum Sprechen und Wendungen nach Thema, zum Stöbern und als Quiz mit Punkten. Dazu kommen Recherche-Themen und Minikurse.")
         + "".join(sec(s["t"], voc([p for g in s["g"] for p in g["p"][:2]]), s["d"]) for s in R),
         ["dialogtrainer", "e-mail-trainer", "hoertrainer"])
 

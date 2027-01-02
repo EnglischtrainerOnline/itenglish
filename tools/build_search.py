@@ -55,7 +55,7 @@ Zeitentafel|gateway/#zeitentafel|Alle Zeitformen, Modalverben und If-Sätze auf 
 Zeitformen|gateway/#tensetrainer|Spiel zu allen Zeitformen und zum Passiv|tenses zeiten zeitformen passive passiv tense trainer
 Häufige Fehler|gateway/#fehler|Typische Fehler deutscher Sprecher, mit Quiz|common mistakes errors false friends falsche freunde
 Partikelverben|gateway/#phrasal|Phrasal Verbs mit Karteikarten und Spiel|phrasal verbs
-Redemittel|gateway/#phrasen|Fertige Sätze für Telefon, Meetings und Support|phrases redewendungen redemittel telefon meeting phrase bank
+Redemittel|gateway/#phrasen|Phrasen zu jedem Lernfeld und Thema, für Telefon, Meetings und Support|phrases phrasen redewendungen redemittel wendungen kollokationen collocations sätze lernfeld telefon meeting phrase bank
 Verbindungswörter|gateway/#linking|Linking Words mit Lückentext|linking words connectors konnektoren
 Satzbau|gateway/#satzbau|Spiel mit Wörtern zum Ziehen|word order satzbau sentence building wortstellung sentence circuit
 Vokabeltrainer|gateway/#lexicon|Fachbegriffe mit Quiz und Lückentext|vocabulary vokabeln wortschatz lexikon lexicon glossary fachbegriffe

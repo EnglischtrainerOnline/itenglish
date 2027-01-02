@@ -8,7 +8,7 @@
      punkte/t-<LF>.json   {c1: "Kennungen …", e3: …}   je Thema die Kennungen aller Fragen, 7 Zeichen je Frage, ohne Trennzeichen
      punkte/g.json, r.json, h.json, f.json   dasselbe je Grammatik-Unit, Recherche-Thema, Geschichtsthema, Fehler-Thema
      punkte/neu.json      {n: Quizze mit Punkten, f: Fragen im ganzen Gateway, d: {Tag: n am Ende des Tages}} für die Zeile „Quizze mit Punkten“ auf der Startseite (2.1.2027, Kips Wunsch).
-                          Ein Quiz = ein Thema mit Fragen in den Sammlungen oben, eine Lernziele-Karte mit Fragen (lernziele/fragen/) oder ein veröffentlichter Blogbeitrag mit Quiz. Der Tag gilt für Wien.
+                          Ein Quiz = ein Thema mit Fragen in den Sammlungen oben, eine Lernziele-Karte mit Fragen (lernziele/fragen/), ein Thema mit Phrasen-Quiz (gateway/phrasen/) oder ein veröffentlichter Blogbeitrag mit Quiz. Der Tag gilt für Wien.
                           Aus d rechnet index.html „+x neu“ (höchstens die letzten sieben Tage). Ein neuer Tag kommt nur dazu, wenn sich n ändert.
      punkte/alle.txt      alle Kennungen des Gateways hintereinander (für Seiten ohne eigenes Thema: Startseite, Themenpool, Quiz …)
    Kennung = GWDone.id(Frage, richtige Antwort) aus geloest.js, genau wie quiz/quiz.js sie bildet. Dieselben Filter wie dort (4 verschiedene Antworten, keine doppelte Frage),
@@ -164,6 +164,7 @@ w("punkte/seiten.json",JSON.stringify({v:1,n:all.size,lfs:LFS,p:P}));
   for(const b of Object.values(BANK)) for(const x of Object.values(b)) if(x.ids.length) n++;
   for(const f of fs.readdirSync("lernziele/fragen").filter(f=>f.endsWith(".json"))) for(const deck of Object.values(J("lernziele/fragen/"+f))) n+=Object.keys(deck).length;
   for(const f of fs.readdirSync("blog/posts").filter(f=>f.endsWith(".json"))){ const p=J("blog/posts/"+f); if(p.status==="published"&&p.quiz&&p.quiz.length) n++; }
+  for(const a of J("gateway/phrasen/index.json").a) n+=a[4].filter(t=>t[2]).length;   /* Phrasen-Quiz je Thema (Seite Redemittel, tools/build_phrasen.py) */
   const F="punkte/neu.json", o=fs.existsSync(F)?J(F):{n:-1,f:-1,d:{}};
   if(o.n!==n||o.f!==all.size){
     if(CHECK) alt++;
