@@ -1,0 +1,551 @@
+# Fragen auf A1 und C1–C2 zu LF5. Format und Regeln: siehe Kopf von lf1.txt. Falsche Antworten kommen aus dem Fachgebiet und sind nie albern.
+@c1
+A A form asks: "First name: ____". What do you write? | my name | my age | my city | my password | first name = Vorname.
+A Name, address, phone number of one customer: This is one ___. | record | server | keyboard | program | record = Datensatz: alle Angaben zu einem Kunden.
+A "18" is only a number. "The temperature is 18 degrees" is ___. | information | a table | a mistake | a file | Mit Bedeutung werden Daten zu Informationen.
+A Which word means "Feld" in a form? | field | file | floor | folder | field = Feld, file = Datei.
+A "This record ___ four fields." Which word is correct? | has | have | are | is have | Einzahl: has.
+C "We are drowning in data but starving for information." What is the complaint? | Plenty is stored, but little of it is interpreted. | Too little is stored to run any kind of report. | The storage is full, so new records are refused. | The reports are so clear that nobody needs data. | Raw values become useful only when someone gives them context.
+C A field contains "042". Why may it be wrong to store it as an integer? | The leading zero would be lost. | The value would become negative. | The number would need a decimal point. | The field could no longer be searched. | Codes such as area codes are text, even if they consist of digits.
+C Which column design invites trouble later? | one field for the complete address | one field for the postal code | one field for the date of birth | one field for the family name | Parts such as the city can then hardly be searched or sorted.
+C A customer's discount is empty in one record and 0 in another. How do they differ? | Empty means unknown; zero is a known value. | Empty means zero; zero means not permitted. | Empty is a number; zero is a piece of text. | Empty is correct; zero is always a mistake. | Confusing the two distorts averages and decisions.
+C What role does metadata play for a data set? | It describes origin, format, and meaning. | It replaces the values that are missing. | It encrypts the values before storage. | It deletes the values that are outdated. | Metadata is data about data.
+@c2
+A A table has rows and ___. | columns | windows | cables | pages | row = Zeile, column = Spalte.
+A A row goes from left to ___. | right | top | bottom | center | Eine Zeile geht von links nach rechts.
+A The table has five customers. How many rows with data are there? | five | one | ten | two | Jeder Kunde hat eine eigene Zeile.
+A "The table ___ three columns." Which word is correct? | has | have | are | having | Einzahl: has.
+A Which word means "Spalte"? | column | colon | color | corner | column = Spalte.
+C Why should a query never rely on the "natural" order of rows? | A table is a set, and sets have no order. | Rows are sorted again each time by name. | The order is visible only to administrators. | The first row is reserved for the headings. | Without ORDER BY, the result order is not guaranteed.
+C What makes a relational table different from a typical spreadsheet? | Each column has one type and one meaning. | Each cell may contain a formula of its own. | Each row may have a different set of columns. | Each sheet can be formatted with colors. | The structure is enforced, not just a convention.
+C "SELECT * in production code is a bad habit." What is the strongest reason? | New columns can change the result unexpectedly. | The star is not part of the official standard. | The star returns only the first ten columns. | The command deletes rows that are not needed. | It also transfers data that nobody asked for.
+C A colleague wants a new table for each year's invoices. What is the better design? | one table with a date column | one database for each invoice | one column for each month | one table without any dates | Identical structures belong in one table; the year is data, not structure.
+C What does it mean that a relational operation is "closed"? | Its result is again a table. | It can be executed only once. | It works without a connection. | It hides its result from users. | That is why queries can be nested.
+@c3
+A In a school database, "student" is an ___. | entity | error | e-mail | exit | entity = Objekt, über das man Daten speichert.
+A A car has a color. "Color" is an ___. | attribute | address | attachment | access | attribute = Eigenschaft.
+A Which is an attribute of a person? | date of birth | a wooden table | an open door | a parking lot | Das Geburtsdatum ist eine Eigenschaft der Person.
+A "A customer ___ a name." Which word is correct? | has | have | is | are | Einzahl: has.
+A Which word means "Eigenschaft"? | property | company | project | profit | property (oder attribute) = Eigenschaft.
+C In a library system, is "author" an entity or an attribute? | It depends on whether you store facts about authors. | It is always an attribute because it is only a name. | It is always an entity because it is a human being. | It is neither, since authors do not borrow any books. | If authors have data of their own, they deserve an entity.
+C Why is "age" a poor attribute to store? | It goes out of date and can be calculated. | It is too short to be stored in a table. | It is the same for every single customer. | It can be written only by administrators. | Store the date of birth and derive the age.
+C What characterizes a weak entity? | It cannot be identified without another entity. | It has fewer attributes than other entities. | It is used less often than other entities. | It loses its data when the server restarts. | An order item, for example, depends on its order.
+C A customer can have several phone numbers. What is the cleanest solution? | a separate table for phone numbers | three columns called phone1 to phone3 | one text field with commas in between | one record of the customer per number | A multivalued attribute becomes its own table.
+C Which sentence best separates an entity type from an entity? | "Employee" is a type; Ms. Wolf is an instance. | "Employee" is an instance; Ms. Wolf is a type. | Both words describe the same column of a table. | Both words describe the primary key of a table. | The type is the pattern; the instance is the individual case.
+@c4
+A A primary key is different in every ___. | row | language | color | building | Jede Zeile hat einen anderen Primärschlüssel.
+A Customer number 7 is Anna. Can Tom have number 7 too? | no | yes | only on Friday | only online | Die Nummer muss eindeutig sein.
+A Which is a good primary key for customers? | the customer number | the first name | the city | the hair color | Vornamen und Städte kommen mehrmals vor.
+A "Every customer ___ a number." Which word is correct? | has | have | are | having | Every customer = Einzahl: has.
+A Which word means "eindeutig, nur einmal"? | unique | usual | useful | united | unique = eindeutig.
+C Why can an e-mail address be a risky primary key? | People change it, and references must follow. | People never have more than one address. | It contains characters that cannot be stored. | It is too short to tell people apart. | Keys should be stable over time.
+C What is the main advantage of a surrogate key? | It has no meaning that could ever change. | It tells the reader something about the row. | It can be remembered easily by customers. | It makes all other constraints unnecessary. | A generated number stays valid whatever happens in the business.
+C A linking table uses order_id and product_id together as its key. What does this prevent? | the same product appearing twice in one order | the same product appearing in several orders | the same customer placing two orders a day | the same order containing several products | The combination must be unique.
+C What happens if you delete a customer whose orders still refer to her and no rule is defined? | The database normally rejects the deletion. | The database creates a replacement customer. | The orders are moved to the next customer. | The orders are printed before they vanish. | Most systems refuse to leave orphaned rows.
+C "Every table needs a primary key, but not every key must be a number." Which natural key is reasonable? | the ISO code of a country | the last name of a patient | the price of a product | the date of a meeting | It is short, standardized, and unique.
+@c5
+A One mother, three children. This is one to ___. | many | none | zero | half | 1:n = one to many.
+A One person has one passport number. This is one to ___. | one | four | ten | twenty | 1:1 = one to one.
+A Many students take many ___. | courses | rooms at once | names | passports | Viele Studierende besuchen viele Kurse: m:n.
+A "One customer can have many ___." Which word is correct? | orders | order | ordering | ordered | many + Mehrzahl: orders.
+A Which word means "Beziehung"? | relationship | reaction | religion | receipt | relationship = Beziehung.
+C Where does the foreign key go in a 1:n relationship? | into the table on the "many" side | into the table on the "one" side | into both of the tables at once | into a file outside the database | Each child row points to its single parent.
+C "An employee may manage a department; a department must have a manager." What does this describe? | optional on one side, mandatory on the other | mandatory on both sides of the relationship | optional on both sides of the relationship | a relationship that no database can express | Modal verbs in requirements reveal participation.
+C Employees report to other employees. How is this modeled? | as a relationship of a table with itself | as two tables with exactly equal content | as a table without any keys or columns | as a separate database for the managers | This is a recursive or self-referencing relationship.
+C An m:n relationship carries the attribute "grade." Where does it belong? | in the linking table of student and course | in the table that lists all of the students | in the table that lists all of the courses | in a text file next to the two tables | The grade describes the combination, not one side.
+C Why is it worth asking "always, or only so far?" when a user states a cardinality? | Exceptions often turn 1:1 into 1:n later. | Users never know how many records exist. | Cardinalities may be changed only by users. | The question makes the meeting last longer. | Today's practice is not necessarily a rule.
+@c6
+A An ER diagram is a ___. | drawing | song | contract | password | Ein ER-Diagramm ist eine Zeichnung.
+A In the drawing, a line between two boxes shows a ___. | connection | price | date | color | Die Linie zeigt eine Beziehung.
+A What do you draw first? | the entities | the printer | the office | the users' faces | Zuerst zeichnet man die Entitäten (boxes).
+A "We ___ a diagram on the board." Which word is correct? | draw | draws | drew to | is draw | Bei we: Grundform.
+A Which word means "Rechteck, Kasten"? | box | book | bill | bag | box = Kasten.
+C How do nouns and verbs in a text help with modeling? | Nouns suggest entities; verbs suggest relationships. | Nouns suggest data types; verbs suggest passwords. | Verbs suggest entities; nouns suggest relationships. | Verbs suggest tables; nouns suggest the SQL commands. | "A customer places an order" already contains a small model.
+C Why should an ER model be discussed with the department before it is implemented? | Misunderstandings are cheapest to fix on paper. | The department must write the SQL commands. | The model becomes invalid without signatures. | The department decides on the brand of server. | Changing a diagram costs minutes; changing a live schema costs days.
+C In crow's foot notation, what do a circle and a crow's foot together mean? | zero or many | one and only one | one or many | zero or one | The circle stands for "zero," the foot for "many."
+C Which statement about a conceptual ER model is correct? | It is independent of any particular DBMS. | It contains the exact data type of each column. | It can be executed directly as an SQL script. | It defines on which disk the files are stored. | Technical details follow in the logical and physical models.
+C A reviewer says, "This model answers questions nobody asks." What is the criticism? | It contains details without any business need. | It leaves out the tables that are used most. | It uses colors that are difficult to tell apart. | It was written in a language nobody speaks. | A model should be as simple as the requirements allow.
+@c7
+A A schema is a ___ of the database. | plan | photo | copy | price | schema = Plan, Bauplan.
+A A plan shows the tables. Does it show all customer names? | no | yes | always | every name | Der Plan zeigt nur die Struktur, nicht die Daten.
+A "Before we build, we ___." Which word fits? | plan | sleep | sell | delete | Erst planen, dann bauen.
+A Which word means "einfach"? | simple | single | similar | silent | simple = einfach.
+A "This model ___ easy." Which word is correct? | is | are | do | have | Einzahl: is.
+C Which order leads from idea to database? | conceptual, logical, physical | physical, conceptual, logical | logical, physical, conceptual | physical, logical, conceptual | Each step adds technical detail.
+C "Schema on read" is typical of data lakes. What does it mean? | Structure is applied when the data is used. | Structure is checked before data is stored. | Structure is read aloud during a meeting. | Structure is the same in every single file. | It brings flexibility but shifts the effort to later.
+C When is a graph model more natural than tables? | when connections are the main interest | when all records have exactly one field | when data is only added and never read | when the numbers must be shown as charts | Social networks and fraud rings are typical cases.
+C What is the benefit of changing schemas through versioned migration scripts? | Every environment can reach the same state. | Every developer can use a different schema. | The data no longer needs to be backed up. | The tables are emptied before each release. | Changes become repeatable and traceable.
+C Why do views support "logical data independence"? | Applications can stay unchanged when tables are split. | Applications can change tables without permission. | Tables can be stored without a database server. | Users can see the files on the disk directly. | A view can keep offering the old structure.
+@c8
+A The same address is in three tables. The data is ___. | double or more | empty | secret | new | Dieselben Daten stehen mehrmals da: Redundanz.
+A Anna moves to a new city. The address is in three places. How many places must you change? | three | one | none | two | Jede Kopie muss man ändern.
+A You change only one of two copies. Now the data is ___. | wrong in one place | correct everywhere | encrypted | deleted | Eine Kopie ist jetzt falsch.
+A Which word means "doppelt"? | double | doubt | down | dollar | double = doppelt.
+A "We store the address only ___." Which word fits? | once | ones | one | first | once = einmal.
+C A course is stored only with its participants. The last participant cancels. What is lost? | all information about the course itself | only the name of the last participant | only the payment for the cancellation | nothing, since courses are stored twice | This is a deletion anomaly.
+C When is redundancy deliberately accepted? | when reading speed matters more than simple updates | when the developers have no time to draw a diagram | when the database has more than three tables in it | when nobody is ever going to read the data again | Reporting databases are often denormalized on purpose.
+C An invoice stores the price at the time of sale although the product table has a price. Is this redundant? | No, since the two values mean different things. | Yes, since a price may be stored only once. | Yes, since invoices must never contain prices. | No, since invoices are not stored in databases. | The historical price must not change with the current one.
+C Why are anomalies more dangerous than wasted disk space? | They produce contradictions that nobody notices. | They slow down the cooling of the hard drives. | They can occur only in very large companies. | They make the database refuse all new users. | Storage is cheap; wrong decisions are not.
+C "Single source of truth" is a goal in data management. What does it demand? | one authoritative place for each fact | one employee who knows all the facts | one server for all company software | one password for all the databases | Copies may exist, but they are derived from it.
+@c9
+A Normalization: One big table becomes ___ small tables. | several | zero | no | fewer than one | several = mehrere.
+A "Anna, Tom, Lisa" in one field: How many names are in this field? | three | four | two | none | In ein Feld gehört nur ein Wert.
+A "Put each fact in ___ place." Which word is correct? | one | ones | once | first | one place = ein Ort.
+A Which word means "Regel"? | rule | role | row | room | rule = Regel, role = Rolle.
+A A table with fewer copies is ___. | better | worse | louder | older | Weniger Kopien, weniger Fehler.
+C "The key, the whole key, and nothing but the key." What does this phrase summarize? | the first three normal forms | the rules for strong passwords | the steps of a login process | the contents of a backup plan | Non-key attributes must depend on exactly the key.
+C Key (order_id, product_id); the table also holds product_name. Which normal form is violated? | the second | the first | the fourth | the fifth | The name depends on only part of the key.
+C Postal code determines city, and both are in the customer table. What is this dependency called? | transitive | partial | trivial | recursive | City depends on the key only through the postal code, which violates 3NF.
+C Why do many teams stop at the third normal form? | It removes most anomalies at reasonable effort. | It is the highest form that has been defined. | It is the last form that SQL can still process. | It makes joins between tables unnecessary. | Higher forms solve rarer problems.
+C What price does normalization usually have? | Queries need more joins. | Updates need more copies. | Tables need more null values. | Backups need more passwords. | Facts are spread over several tables.
+@c10
+A The field "name" must not be empty. What do you write there? | a name | nothing | a blank | a space | must not be empty = darf nicht leer sein.
+A The rule says: "Age must be more than 0." Which age is OK? | 25 | -5 | 0 | -1 | Nur 25 ist größer als 0.
+A A rule in the database stops ___ data. | wrong | correct | good | useful | Regeln verhindern falsche Daten.
+A "The order needs a customer." There is no customer. What does the database say? | error | welcome | thank you | well done | Ohne Kunde keine Bestellung: Fehlermeldung.
+A "You ___ leave this field empty." It is not allowed. Which word fits? | can't | can | may | could | nicht erlaubt: can't.
+C Why enforce rules in the database if the application already checks them? | Other programs and scripts may bypass the application. | The database is unable to store any unchecked values. | The application loses its checks when it is updated. | Users can see the rules only inside of the database. | The database is the last common line of defense.
+C Which business rule is hard to express with a simple CHECK on one row? | A team may have no more than eight members. | The discount must lie between 0 and 50 percent. | The end date must not be before the start date. | The status must be open, paid, or canceled. | It concerns several rows, so a trigger or the application is needed.
+C A bulk import fails on one foreign key. What is the right conclusion? | Parent rows are missing or loaded too late. | The foreign key must be removed for good. | The import file is too large for the server. | The child rows have too many columns. | Load parents first, then children.
+C What distinguishes a UNIQUE column from a primary key in most systems? | It may accept null values. | It may contain duplicates. | It can be used only for text. | It cannot be indexed at all. | Details differ between systems, for example in SQL Server.
+C "ON DELETE CASCADE is a loaded gun." Why the warning? | One deletion can silently remove many rows. | One deletion can silently create many rows. | Deleted rows are sent to all of the users. | Deleted rows continue to slow the server down. | It is convenient but should be chosen with care.
+@c11
+A SQL is a language for ___. | databases | tourists | printers | phones | Mit SQL spricht man mit Datenbanken.
+A SELECT means: ___ the data. | show | delete | hide | sell | SELECT liest und zeigt Daten.
+A DELETE means: The data is ___. | gone | new | bigger | older | delete = löschen.
+A "INSERT" means ___. | einfügen | ausgeben | abbrechen | umdrehen | insert = einfügen.
+A "I ___ a question to the database." Which word is correct? | send | sends | sending | am send | Bei I: Grundform.
+C An UPDATE was run without WHERE. What is the result? | Every row in the table has been changed. | Only the first row in the table has changed. | The database has asked which row to change. | The table has been copied before the change. | It is one of the classic accidents.
+C SQL is called a "declarative" language. What does this imply? | You state what you want, not how to get it. | You state each step that the disk must take. | You must declare all variables before use. | You must declare your identity at each query. | The optimizer chooses the way.
+C How does TRUNCATE usually differ from DELETE without a condition? | It empties the table at once instead of row by row. | It removes the table together with its structure. | It asks the user to confirm each of the deleted rows. | It deletes only the rows that contain null values. | The structure remains; DROP would remove it.
+C Which habit is safest before running a risky DELETE? | run a SELECT with the same condition | remove the WHERE clause for a test | close the connection to the server | rename the columns of the table | You see exactly which rows would be affected.
+C To which group of commands does CREATE TABLE belong? | DDL | DML | DCL | TCL | Data definition language describes structure.
+@c12
+A Sort the names from A to Z. Which name is first? | Anna | Tom | Lisa | Ben | A kommt zuerst.
+A You want only customers from Graz. What do you use? | a filter | a printer | a folder | a charger | Ein Filter zeigt nur passende Zeilen.
+A 10, 20, 30: What is the sum? | 60 | 30 | 20 | 3 | 10 + 20 + 30 = 60.
+A 2, 9, 5: What is the biggest number? | 9 | 5 | 2 | 3 | Die größte Zahl ist 9 (MAX).
+A "Show me ___ customers in Vienna." Which word is correct? | all | much | every | any one | all + Mehrzahl.
+C You want all customers, even those without orders. Which join fits? | customers LEFT JOIN orders | customers INNER JOIN orders | orders LEFT JOIN customers | customers CROSS JOIN orders | The left table keeps all its rows.
+C Why does "WHERE phone = NULL" return no rows? | Comparing with NULL is never true. | NULL has to be written in quotation marks. | Phone numbers cannot be empty in SQL. | WHERE can be used only with numbers. | Use IS NULL instead.
+C AVG(score) over the values 10, 20, and NULL returns what? | 15 | 10 | 30 | 20 | Aggregate functions ignore NULL: (10 + 20) / 2 = 15.
+C Two tables with 100 and 50 rows are joined without a condition. How many rows result? | 5,000 | 150 | 100 | 50 | The Cartesian product has 100 × 50 rows.
+C You want only cities with more than 20 customers. Where does the condition go? | HAVING COUNT(*) > 20 | WHERE COUNT(*) > 20 | ORDER BY COUNT(*) > 20 | SELECT COUNT(*) > 20 | WHERE filters rows before grouping; HAVING filters groups.
+@c13
+A You pay 50 euros to Tom. Your account: minus 50. Tom's account: ___. | plus 50 | minus 50 | plus 100 | zero | Beide Schritte gehören zusammen.
+A "All or nothing" means: All steps work, or ___ step works. | no | each | one | every | nothing = nichts: Kein Schritt zählt.
+A COMMIT means: ___ the change. | save | forget | hide | print | COMMIT speichert endgültig.
+A There was a mistake. You want to go ___. | back | up | out | ahead | go back = zurückgehen (ROLLBACK).
+A "The money ___ safe." Which word is correct? | is | are | have | do | money ist Einzahl: is.
+C Two clerks sell the last ticket at the same moment. Which ACID property is under test? | isolation | durability | atomicity | availability | Parallel transactions must not disturb each other.
+C The server loses power one second after COMMIT. What may the user expect? | The change is still there after the restart. | The change must be entered by hand again. | The change was only half of it written. | The change was undone for safety reasons. | Durability is usually ensured by a write-ahead log.
+C How does a deadlock typically arise? | Two transactions wait for each other's locks. | Two transactions read the same row at once. | One transaction is committed a second time. | One transaction contains only SELECT commands. | The system resolves it by aborting one of them.
+C Why should a transaction not wait for user input? | It holds locks and blocks other users. | It forgets its data after a few seconds. | It can process only numbers and dates. | It sends the input to all other users. | Keep transactions as short as possible.
+C What does a "dirty read" return? | data that another transaction has not committed | data that contains invalid special characters | data that was deleted more than a year ago | data that has been copied from a backup tape | If the other transaction rolls back, the value never existed.
+@c14
+A The system says Tom is 210 years old. This is ___. | a mistake | fine | normal | possible | Kein Mensch ist 210 Jahre alt.
+A In list 1, the price is 10 euros. In list 2, it is 12 euros. The lists are ___. | different | equal | identical | empty | Die beiden Listen passen nicht zusammen.
+A Which word means "richtig, korrekt"? | correct | collect | connect | contact | correct = richtig.
+A "Please ___ the data again." Which word is correct? | check | checks | checking | checked | Bitte: Grundform.
+A The address is from 1998. Maybe it is ___. | old | new | fresh | modern | Eine alte Adresse stimmt vielleicht nicht mehr.
+C All systems show the same wrong birth date. How would you describe the data? | consistent but inaccurate | accurate but inconsistent | inconsistent and inaccurate | accurate and consistent | Agreement among copies says nothing about reality.
+C A distributed system promises "eventual consistency." What may a user notice? | For a short time, old values can still appear. | For a short time, all values are set to zero. | The values never become equal on all nodes. | The values can be changed by only one user. | Without new updates, the copies converge.
+C Which check finds an accuracy problem that format rules miss? | comparing addresses with a postal register | testing whether the field contains any text | testing whether the code has five digits | counting how many characters were entered | A well-formed value can still be false.
+C "Garbage in, garbage out." Which decision does the saying support? | to validate data at the point of entry | to clean data once after ten years | to buy a faster server for the reports | to hide doubtful results from the board | Errors get more expensive the further they travel.
+C A report mixes net and gross prices. Which kind of problem is this? | The values are valid but not comparable. | The values are missing in most of the rows. | The values have the wrong type of data. | The values were encrypted by mistake. | Shared definitions are part of data quality.
+@c15
+A Lisa can read the table, but she cannot change it. She has ___ permission. | read | write | delete | admin | read = lesen.
+A Who takes care of the database? | the administrator | the customer | the visitor | the driver | Der Administrator (DBA) kümmert sich darum.
+A A new worker needs access. What does the admin make? | a user account | a phone call to every customer | a new table | a new office | account = Benutzerkonto.
+A Which word means "erlauben"? | allow | follow | borrow | allocate time | allow = erlauben.
+A "Tom ___ delete this table. He has no permission." Which word fits? | can't | can | may | must | Keine Erlaubnis: can't.
+C Why should a web application not connect as the database owner? | An attacker would gain full control at once. | The owner can log in only on working days. | The owner's queries are always much slower. | The application would lose its source code. | A restricted account limits the damage of a flaw.
+C A table contains salaries. Staff may see names but not pay. What is an elegant solution? | a view without the salary column | a second table with false salaries | a note that asks people not to look | a longer name for the salary column | Permission is granted on the view only.
+C Why are shared administrator accounts a problem? | Actions cannot be traced to a person. | The password becomes stronger with each user. | The server accepts only one login per day. | The account can no longer delete any data. | Accountability requires personal accounts.
+C "We have backups" is no proof of safety. What is missing? | evidence that a restore really works | a list of all the files on the server | a second copy of the backup software | an approval from the finance department | Only a tested restore counts.
+C Which entry in a database log deserves attention first? | a mass export at 3 a.m. by a dormant account | a slow report at the end of the month | a user who mistyped her password once | a scheduled backup that ended on time | The combination of time, volume, and account is unusual.
+@c16
+A An algorithm is a list of ___. | steps | names | prices | colors | Ein Algorithmus besteht aus Schritten.
+A "First wake up, then get up." What comes first? | wake up | get up | go to bed | go to work | first = zuerst.
+A A recipe is like an ___. | algorithm | invoice | address | account | Ein Rezept hat Schritte in fester Reihenfolge.
+A "If it rains, I stay at home." It rains. What do I do? | I stay at home. | I go out. | I go swimming. | I go to work. | Bedingung erfüllt: Ich bleibe zu Hause.
+A Which word means "Schritt"? | step | stop | stack | store | step = Schritt.
+C An algorithm is correct but needs centuries for real input. What is the issue? | its time complexity | its lack of finiteness | its missing variables | its poor indentation | Correct does not mean practical.
+C When is binary search not applicable? | when the data is unsorted | when the data is very large | when the data contains names | when the data contains no duplicates | It relies on order to discard half of the range.
+C Doubling the input quadruples the time. Which growth is likely? | quadratic | linear | constant | logarithmic | (2n)² = 4n².
+C What does a "greedy" algorithm do? | It takes the best-looking choice at each step. | It tries all combinations before it decides. | It uses all the memory that is available. | It repeats a step until the user stops it. | It is fast but not always optimal.
+C "Premature optimization is the root of all evil." What does Donald Knuth's remark warn against? | tuning code before knowing where time is lost | testing code before the customer has seen it | planning code before a computer is available | documenting code before it has been finished | Measure first, then optimize the critical part.
+@c17
+A A flowchart shows steps with boxes and ___. | arrows | photos | prices | songs | arrow = Pfeil.
+A "Start" is at the ___ of the flowchart. | beginning | end | back | right corner | Start = Anfang.
+A The question in the diagram is "Is it OK?" What are the two answers? | yes and no | red and blue | big and small | one and two | Bei einer Entscheidung: ja oder nein.
+A Which word means "Pfeil"? | arrow | array | area | error | arrow = Pfeil.
+A "The arrow ___ down." Which word is correct? | goes | go | going | are going | Einzahl: goes.
+C What is the benefit of pseudocode in a mixed team? | People can discuss logic without one language's syntax. | People can run the program before it has been written. | People can hide the logic from the other team members. | People can skip testing because the logic is obvious. | It keeps attention on the idea.
+C Which feature does an activity diagram offer beyond a simple flowchart? | bars that show parallel activities | symbols that show a yes-no decision | arrows that show the order of steps | marks that show the start and the end | Fork and join bars express concurrency.
+C Swimlanes are added to an activity diagram. What do they clarify? | who is responsible for each step | how long each of the steps takes | which step was programmed first | how many users are logged in | Each lane stands for a role or system.
+C A flowchart covers four pages and still grows. What is advisable? | to split it into parts and name sub-processes | to print it in a smaller font on one page | to remove all of the decisions from it | to add more colors to each of the symbols | A diagram that nobody can follow has lost its purpose.
+C A reviewer finds an arrow that leads nowhere. What does this suggest in the logic? | A case has not been thought through. | The program has already been tested. | The arrow shows the normal end point. | The process runs faster than planned. | Every path must reach an end or return.
+@c18
+A x = 5. What is x? | a variable | a printer | a user | a folder | x ist eine Variable mit dem Wert 5.
+A Which one is a number? | 42 | "cat" | "blue" | "hello" | Nur 42 ist eine Zahl. Text steht in Anführungszeichen.
+A "True or false": How many answers are possible? | two | three | ten | none | Wahr oder falsch: zwei Werte.
+A x = 3, then x = 8. What is x now? | 8 | 3 | 11 | 5 | Der neue Wert ersetzt den alten.
+A The sign "+" means ___. | plus | minus | divided by | equals | + = plus.
+C In many languages, 0.1 + 0.2 is not exactly 0.3. Why? | Binary floating point cannot store these values exactly. | The addition is carried out from right to left each time. | The compiler rounds all results to one decimal place. | The operator plus is meant for whole numbers only. | Use a decimal type or whole cents for money.
+C What is meant by "operator precedence"? | the order in which operators are evaluated | the speed at which operators are executed | the number of operators in an expression | the person who is allowed to use an operator | 2 + 3 * 4 is 14, not 20.
+C Python evaluates "3" * 2. What is the result? | the string "33" | the number 6 | the string "6" | the number 32 | Multiplying a string repeats it.
+C What can go wrong when an integer type is too small for a counter? | The value overflows and may become negative. | The counter switches to text on its own. | The program is no longer able to read files. | The counter starts to count twice as fast. | Fixed-size integers have a maximum value.
+C Why prefer constants to literal values scattered over the code? | The meaning is named and the value changes in one place. | The program is then protected against all user errors. | The values can be changed by users while it is running. | The compiler ignores constants, which saves memory. | MAX_USERS says more than 50.
+@c19
+A "If you are tired, go to bed." You are not tired. What do you do? | I don't go to bed. | I go to bed. | I am tired. | I sleep now. | Die Bedingung ist nicht erfüllt.
+A A loop does something ___. | again and again | only once | never | tomorrow | loop = Schleife: Wiederholung.
+A "Say hello 3 times." How many times do you say hello? | three | one | two | four | 3 times = dreimal.
+A Which word means "sonst"? | else | also | always | already | else = sonst.
+A "The loop ___ at 10." Which word is correct? | stops | stop | stopping | are stop | Einzahl: stops.
+C What is the classic "off-by-one" error? | A loop runs once too often or once too little. | A loop is written one line above its function. | A function returns one value instead of two. | A condition is checked by only one developer. | Typical cause: confusing < and <=.
+C What does "short-circuit evaluation" mean in "a and b"? | If a is false, b is not evaluated. | If a is true, b is not evaluated. | Both are evaluated at the same time. | Both are evaluated only if b is true. | It is useful for checks such as "x is not None and x.ok".
+C A recursive function has no base case. What happens? | It calls itself until the stack is exhausted. | It returns zero after the first of the calls. | It is turned into a loop by the computer. | It waits until the user enters a base case. | The result is a stack overflow or recursion error.
+C What makes a function "pure"? | The same input always gives the same output without side effects. | The function is written in one single programming language only. | The function contains neither conditions nor any kind of loop. | The function is used by just one other function in the program. | Pure functions are easy to test.
+C Why are early returns ("guard clauses") popular? | They reduce nesting and show special cases first. | They make the function run in parallel threads. | They allow a function to have several names. | They remove the need to test special cases. | The main path then stays on the left.
+@c20
+A "Hello" is a ___. | string | number | date | price | string = Zeichenkette, Text.
+A ["red", "blue", "green"]: How many colors are in the list? | three | two | one | four | In der Liste stehen drei Farben.
+A The list is: Anna, Ben, Carla. Who is the last one? | Carla | Anna | Ben | nobody | last = letzte.
+A You add one name to a list of five names. How many names are there now? | six | five | four | ten | add = hinzufügen: 5 + 1.
+A Which word means "leer"? | empty | entry | every | easy | empty = leer.
+C Strings are immutable in Java and Python. What does this mean in practice? | A change creates a new string. | A change is visible in all strings. | A string may not be printed twice. | A string can contain only letters. | Building text in large loops can therefore be slow.
+C You need to test often whether an item exists. Which collection is most suitable? | a set | a list | a queue | a stack | Membership tests in a hash-based set take roughly constant time.
+C b = a, where a is a Python list. Then b.append(1). What happens to a? | It also contains the new element. | It remains exactly as it was before. | It is emptied before the change. | It becomes a tuple automatically. | Both names refer to the same list.
+C Which real process works like a queue? | Print jobs are handled in the order of arrival. | The top plate of a pile is taken away first. | A dictionary finds the meaning of a word. | The "undo" function reverses the last step. | First in, first out; undo is a stack.
+C When does an array beat a linked list? | when elements are accessed by position | when elements are inserted at the front | when the number of elements is unknown | when elements are removed at the front | The address can be calculated directly.
+@c21
+A A mistake in a program is called a ___. | bug | bus | bag | bill | bug = Programmfehler.
+A The program stops and shows red text. What is this? | an error message | a good result | a new feature | a login page | error message = Fehlermeldung.
+A You find a bug. What do you do next? | fix it | sell it | copy it | hide it | fix = beheben.
+A Can you divide a number by zero? | no | yes | sometimes | always | Durch null kann man nicht teilen.
+A "The program ___ not work." Which word is correct? | does | do | is | are | Einzahl: does not work.
+C Why is an empty catch block dangerous? | The error vanishes, and nobody notices it. | The error is repeated until the stack is full. | The program refuses to compile after that. | The program reports each error two times. | Silent failures surface later and elsewhere.
+C What is the first useful step with a bug report? | to reproduce the problem reliably | to rewrite the affected module | to blame the most recent change | to close the report as unclear | Without reproduction, no fix can be confirmed.
+C How should one usually read a Python traceback? | from the bottom, where the error is named | from the top, where the error is named | from the middle outward in both directions | from the line numbers in ascending order | The last line states the exception; above it is the call path.
+C A bug disappears as soon as a debugger is attached. What is a likely cause? | a timing problem between threads | a spelling mistake in a comment | a missing license for the program | a variable with too long a name | Such elusive bugs are jokingly called "heisenbugs."
+C "Fail fast" is a design principle. What does it recommend? | to stop at once when something is invalid | to release software before it is tested | to hide errors until the end of the day | to let the quickest developer fix errors | Early, visible failure keeps the cause close.
+@c22
+A print("Hi") — What do you see? | Hi | print | Hi Hi | nothing | print zeigt den Text an.
+A x = 2; y = 3; print(x + y) — What do you see? | 5 | 23 | x + y | 6 | 2 + 3 = 5.
+A Which line comes first in a program? | the top line | the bottom line | the last line | the middle line | Man liest Code von oben nach unten.
+A if age > 17: print("adult") — The age is 20. What do you see? | adult | 20 | age | 17 | 20 ist größer als 17, also kommt „adult“.
+A "I can ___ this code." Which word is correct? | read | reads | reading | to read | can + Grundform.
+C for i in range(3): print(i) — What is printed? | 0, 1, 2 | 1, 2, 3 | 0, 1, 2, 3 | 3, 2, 1 | range(3) starts at 0 and stops before 3.
+C x = [1, 2, 3]; print(x[-1]) — What is the output? | 3 | 1 | -1 | an error | A negative index counts from the end.
+C total = 0; for n in [2, 4, 6]: total += n — What is total at the end? | 12 | 6 | 0 | 48 | The values are added up: 2 + 4 + 6.
+C SELECT city, COUNT(*) FROM customers GROUP BY city — What does one result row show? | a city and its number of customers | a customer and the city she lives in | the total of all customers in the table | the number of cities in the whole table | Each group becomes one row.
+C def f(x): return x if x > 0 else -x — What does the function calculate? | the absolute value | the square root | the next number | the rounded value | Negative numbers change their sign; zero stays zero.
+@c23
+A Which name is good for a price? | price | x1 | abc | thing | Der Name sagt, was es ist.
+A Which name is good for a list of users? | users | q | data2 | stuff | users = Benutzer (Mehrzahl).
+A A good name is ___. | clear | secret | random | funny | clear = klar, verständlich.
+A A function prints an invoice. Which name fits? | print_invoice | do_it | function7 | open_door | Der Name beschreibt die Aufgabe.
+A "This name ___ sense." Which word is correct? | makes | make | does | do | make sense = sinnvoll sein. Einzahl: makes.
+C Why do booleans often start with "is" or "has"? | The condition then reads like a question. | The compiler needs a verb in every name. | The names are sorted in front of others. | The value can then hold more than two states. | "if is_active" reads naturally.
+C A function is called get_user but also deletes old sessions. What is wrong? | The name hides a side effect. | The name is too long to type. | The name contains a verb. | The name uses an underscore. | Callers do not expect "get" to change anything.
+C Which rename improves clarity most? | d becomes days_until_expiry | price becomes the_price_value | user becomes userObjectVariable | total becomes ttl | It adds meaning and a unit, not just length.
+C "If you need a comment to explain a name, ___." How does the advice continue? | change the name | delete the function | translate the comment | add another comment | A good name makes the comment unnecessary.
+C When are one-letter names acceptable? | for a counter in a very short loop | for a setting used in many files | for a public function of a library | for a table in a shared database | The smaller the scope, the shorter a name may be.
+@c24
+A "This table ___ our customers." Which word fits? | shows | show | showing | are show | Einzahl: shows.
+A You explain something. What do you say at the start? | "First, ..." | "Goodbye!" | "See you!" | "The end." | First = zuerst.
+A "The program looks for the biggest number." The numbers are 3, 8, 5. What does it find? | 8 | 3 | 5 | 16 | biggest = größte.
+A Your partner does not understand. What do you say? | "I can show you an example." | "That is your problem." | "You are wrong." | "Please be quiet." | Ein Beispiel hilft.
+A Which word means "erklären"? | explain | expect | export | exchange | explain = erklären.
+C Which explanation of a foreign key would a sales manager understand? | Each order carries the number of its customer. | It enforces referential integrity among relations. | It is a column whose domain equals a candidate key. | It is declared with REFERENCES in the child table. | It uses familiar objects instead of jargon.
+C Which opening helps the audience follow a complex query? | Let's read it from the inside out. | You probably won't get this anyway. | This is trivial, so I'll be quick. | I didn't write it, so don't ask me. | It offers a strategy for reading nested parts.
+C "Think of an index as the one at the back of a book." What kind of device is this? | an analogy | a definition | a paradox | an exaggeration | It links something new to something known.
+C Which phrase signals that a model leaves details out on purpose? | For simplicity, we'll ignore returns here. | Returns are something nobody understands. | We forgot returns, so the model is useless. | Returns are, needless to say, included here. | It makes the limits transparent.
+C A listener asks, "So the loop checks every row?" It doesn't. What is a tactful correction? | Not quite; it stops at the first match. | No, and I have just explained that twice. | Yes, more or less, if you like to think so. | That is what beginners usually believe. | "Not quite" corrects without embarrassing.
+@c25
+A The customer says, "I need a search button." This is a ___. | wish | bill | test | bug | Die Kundin äußert einen Wunsch (eine Anforderung).
+A You do not understand the wish. What do you do? | ask again | start at once | go home | say nothing | Lieber noch einmal nachfragen.
+A "The page must be fast." What does the customer want? | a quick page | a colorful page | a long page | a secret page | fast = quick = schnell.
+A "What do you ___?" Which word is correct? | need | needs | needing | needed to | do you + Grundform.
+A Which word means "ändern"? | change | charge | choose | check | change = ändern.
+C A customer says, "It should be user-friendly." What is the best follow-up? | What should a new user manage in five minutes? | Would you like it to be blue or green? | Shall we write that down word for word? | Do you have any friends who use it? | It turns a vague wish into something testable.
+C A project manager complains about "scope creep." What is happening? | Requirements grow without control. | Requirements are finished too early. | The budget shrinks from year to year. | The team works outside the building. | Each small addition seems harmless.
+C Two departments want opposite behavior. What should the analyst do? | make the conflict visible and get a decision | build what the louder department asks for | choose the version that is easier to code | build both and let users find out later | Conflicts need a decision by someone authorized.
+C Why ask "why" when a user demands an export to Excel? | The real need may be a report that is missing. | The user may not know how to open Excel. | The export is never technically possible. | The question delays the work until spring. | Users often describe solutions instead of problems.
+C Which acceptance criterion is well written? | After three failed logins, the account is locked for 15 minutes. | After some failed logins, the account should be locked for a while. | The login should be secure enough to satisfy modern expectations. | The login will be improved in line with what users are used to. | It contains a trigger, a result, and exact values.
+@c26
+A First you plan. Then you ___ the program. | write | forget | sell back | delete | Nach dem Planen kommt das Programmieren.
+A You test the program. You find a bug. Is the program ready? | no | yes | of course | ready for sale | Erst den Fehler beheben.
+A Water falls down. This English word is the name of a model. What is it? | waterfall | rainbow | river | ocean | waterfall model = Wasserfallmodell.
+A "We work ___ small steps." Which word is correct? | in | at | of | by the | in small steps = in kleinen Schritten.
+A Which word means "fertig"? | finished | famous | foreign | frozen | finished = fertig.
+C When can a waterfall approach still be reasonable? | when requirements are stable and strictly regulated | when nobody knows yet what the customer really wants | when new ideas are expected in every single week | when the team wants feedback after two weeks of work | Predictability may matter more than flexibility.
+C What does the V-model make explicit? | Each design level has a matching test level. | Each developer has a partner for reviews. | Each version is released to all customers. | Each phase may be skipped if time is short. | Requirements, for example, correspond to acceptance tests.
+C "We are agile, so we don't plan." How would you correct this? | Agile teams plan often and in smaller portions. | Agile teams plan everything before the start. | Agile teams let the customer do the planning. | Agile teams plan only when a project fails. | Planning is continuous, not absent.
+C What is the purpose of a minimum viable product? | to learn from real users with little effort | to sell an unfinished product at full price | to satisfy all requirements in one release | to avoid contact with users for a longer time | It tests assumptions early.
+C Why is maintenance often the most expensive phase? | Software lives for years and must keep changing. | Maintenance staff must work only at night. | Software wears out physically when it is used. | Maintenance begins before the design is done. | Laws, platforms, and wishes change over its life.
+@c27
+A The old code works. Do you delete it on the first day? | no | yes | of course | at once | Erst lesen und verstehen, dann ändern.
+A Before you change a file, you make a ___. | copy | phone call | price list | user account | Erst eine Kopie machen.
+A "Old code" is code from ___. | the past | the future | tomorrow | next week | old = alt, aus der Vergangenheit.
+A You read the code of another person. You have a question. Who can help? | the author | the customer | the cleaner | the new user | author = Verfasser des Codes.
+A "I ___ understand this line." Which word is correct? | don't | doesn't | isn't | am not | Bei I: don't.
+C Why write tests before you touch untested legacy code? | They record the present behavior as a safety net. | They prove that the original authors were wrong. | They make it unnecessary to read the old code. | They translate the code into a newer language. | Such tests are called characterization tests.
+C "Chesterton's fence" is quoted in code reviews. What does it advise? | Do not remove something before you know its purpose. | Do not add anything that the customer did not order. | Do not let other teams look at your part of the code. | Do not keep anything that is older than your own job. | A strange line may fix a rare problem.
+C What does an impact analysis answer? | which other parts a change will affect | how impressed the customer will be | how many lines the program contains | which developer wrote the program | It reveals dependencies before they break.
+C "This shortcut adds to our technical debt." What does the developer mean? | future effort caused by quick solutions today | money that is owed to a hardware supplier | the price of a license that was not paid | the salary of developers who work overtime | Like a loan, it costs "interest" until it is repaid.
+C A rewrite from scratch is tempting. What is the most common objection? | The old code holds years of hidden bug fixes. | The new code can never run on modern servers. | The old code is always faster than any new one. | The new code must be written by the same team. | Knowledge about special cases is easily lost.
+@c28
+A You test a login. You type the correct password. What do you expect? | I am logged in. | I see an error. | The page is empty. | The PC stops. | expected result = erwartetes Ergebnis.
+A You expect 10. You see 12. Is the test OK? | no | yes | almost yes | always | Das Ergebnis stimmt nicht.
+A Which word means "erwarten"? | expect | except | accept | export | expect = erwarten, except = außer.
+A A test is green. This is usually ___. | good | bad | sad | dangerous | Grün = Test bestanden.
+A "We ___ the program every day." Which word is correct? | test | tests | testing | is test | Bei we: Grundform.
+C A field accepts 1 to 100. Which set tests the boundaries best? | 0, 1, 100, 101 | 10, 20, 30, 40 | 50, 51, 52, 53 | 5, 25, 75, 95 | Errors cluster at the edges.
+C What is an equivalence class? | a group of inputs that should be treated alike | a group of testers with the same training | a set of tests that run at the same time | a set of bugs that have the same priority | One representative per class reduces the number of tests.
+C "Tests show the presence of bugs, not their absence." What follows? | Passing all tests is no proof of correctness. | Passing all tests makes further checks illegal. | Failing one test means all others are wrong. | Testing is pointless and should be given up. | The remark goes back to Edsger Dijkstra.
+C Why must the expected result be written down beforehand? | Otherwise testers tend to accept what they see. | Otherwise the program does not know what to do. | Otherwise the test may not be run on weekends. | Otherwise the result is shown in the wrong font. | It protects against wishful thinking.
+C A test fails only now and then. What is such a test called? | flaky | lazy | broken-in | sleepy | Flaky tests destroy trust in the whole suite.
+@c29
+A Does the button work? You ___ it to find out. | click | read | paint | print | Man klickt und sieht das Ergebnis.
+A The customer wants a red button. The button is blue. Is it right? | no | yes | exactly | perfect | Das entspricht nicht dem Wunsch.
+A You have a list of wishes. What do you do with each point? | check it | hide it | forget it | delete it | Jeden Punkt prüfen.
+A Which word means "Ergebnis"? | result | reason | record | request | result = Ergebnis.
+A "The function works ___." Which word is correct? | well | good | goodly | best of | Nach einem Verb steht das Adverb: well.
+C Software meets every written requirement, yet users reject it. What was neglected? | validation | verification | compilation | integration | The product was built right, but it was not the right product.
+C Functional testing treats the program as a "black box." What does this mean? | Testers look at inputs and outputs, not at the code. | Testers work in a dark room without any disturbance. | Testers read each line of the code before they start. | Testers record everything in a device as on airplanes. | The inner structure is ignored on purpose.
+C Why run regression tests after a small change? | It may have broken something that used to work. | It may have made the program a little smaller. | The change is not counted until tests are run. | The old tests are deleted after every change. | Side effects appear in unexpected places.
+C A requirement has no test linked to it. What does this gap mean? | Nobody can show that it has been fulfilled. | It has been fulfilled better than expected. | It has been removed by the customer himself. | It is a requirement that applies to testers. | Traceability makes such gaps visible.
+C Who should normally carry out acceptance testing? | the customer or future users | the developer of the module | the supplier of the server | the author of the compiler | They decide whether the product fits their work.
+@c30
+A You write a text: "How to use the program". What is it? | a manual | a novel | an invoice | a contract | manual = Handbuch, Anleitung.
+A You changed the program today. What do you write in the list? | the date and the change | my salary | my password | the room number | Datum und Änderung gehören in die Liste.
+A "Step 1: Open the file." What do you do? | I open the file. | I close the file. | I delete the file. | I buy the file. | open = öffnen.
+A Which word means "Bild" in a manual? | picture | pitcher | pocket | paper | picture = Bild.
+A "This guide ___ for new users." Which word is correct? | is | are | have | do | Einzahl: is.
+C Which commit message is most helpful a year later? | Fix rounding error in VAT for credit notes | Fix stuff that did not work the other day | Final version, this time really the last one | Changes as discussed with you on the phone | It says what was changed and where.
+C Documentation and code contradict each other. What is usually true? | The code shows what the system actually does. | The documentation shows what the system does. | Both are correct at different times of day. | Neither may be changed without a new version. | Outdated documentation misleads readers.
+C What does an architecture decision record (ADR) preserve? | the reasons behind a choice and its alternatives | the working hours of the architects on a project | the full source code of the chosen architecture | the addresses of the buildings that were planned | Later teams understand why, not only what.
+C Version 2.4.1 becomes 3.0.0 under semantic versioning. What should users expect? | changes that may break existing integrations | a small bug fix without any new functions | a new feature that is fully compatible | a correction of typing errors in the manual | A new major number signals incompatible changes.
+C "Docs as code" has become popular. What is the idea? | Texts are versioned and reviewed like software. | Texts are replaced by comments in the program. | Texts are written only by automatic programs. | Texts are encrypted before they are published. | Documentation then changes together with the code.
+@c31
+A You have 1,000 photos. What do you need? | storage | a license | a microphone | a receipt | storage = Speicherplatz.
+A Which is bigger? | 1 terabyte | 1 gigabyte | 1 megabyte | 1 kilobyte | TB ist größer als GB, MB und KB.
+A The disk is full. What does this mean? | There is no space. | There is no data. | There is no light. | There is no user. | full = voll.
+A Which word means "speichern"? | store | start | stare | story | store (oder save) = speichern.
+A "How ___ space do we need?" Which word is correct? | much | many | long | often | space ist nicht zählbar: how much.
+C Data grows by 20 percent a year, starting at 10 TB. How much is it after two years? | 14.4 TB | 14 TB | 12 TB | 20 TB | 10 × 1.2 × 1.2 = 14.4.
+C Videos are uploaded once and read via web addresses. Which storage fits? | object storage | block storage | a relational table | main memory | It scales well for large, unstructured files.
+C Which requirement argues most strongly for an in-memory store? | answers within less than a millisecond | archiving records for ten years | storing videos at the lowest price | keeping the data without electricity | RAM is fast but expensive and volatile.
+C Why separate "hot" from "cold" data? | Rarely used data can move to cheaper media. | Rarely used data must be stored at low heat. | Often used data should be kept on tapes. | Often used data may be deleted each week. | Tiering balances cost and speed.
+C "Vendor lock-in" is mentioned during a selection. What question follows? | How can we get our data out again? | How can we lock the server room? | How long does the vendor's visit last? | How many vendors are at the trade fair? | Export formats and exit costs should be clear beforehand.
+@c32
+A An index helps to find data ___. | quickly | slowly | loudly | never | Ein Index macht die Suche schneller.
+A A book has an index. Where is it usually? | at the back | on the cover | on every page | in the middle | Das Stichwortverzeichnis steht hinten.
+A The search takes one minute. The users say, "It is too ___." | slow | fast | short | quick | slow = langsam.
+A Which word means "suchen"? | search | serve | send | sell | search = suchen.
+A "With an index, it is ___." Which word is correct? | faster | fast as | fastest | more fast | Steigerung: fast, faster, the fastest.
+C Which column benefits least from its own index? | a flag with only two evenly spread values | an e-mail address that users log in with | a customer number that is used in joins | an order date that is filtered by day | Low selectivity makes a full scan just as good.
+C An index exists on last_name. Which query can hardly use it? | WHERE last_name LIKE '%mann' | WHERE last_name LIKE 'Hof%' | WHERE last_name = 'Hofmann' | WHERE last_name >= 'H' | A leading wildcard leaves no starting point.
+C Inserts became slower after five indexes were added. Why? | Each index must be updated with every new row. | Each index locks the table for a whole minute. | Each index doubles the length of the columns. | Each index must be confirmed by the user. | Reading gets faster at the expense of writing.
+C There is a composite index on (country, city). Which filter cannot use it well? | city only | country only | country and city | country and a list of cities | The leftmost column must normally be part of the condition.
+C What is the right tool to find out why a query is slow? | the execution plan | the ER diagram | the user manual | the license file | EXPLAIN shows scans, joins, and index use.
+@e1
+A Python is a programming ___. | language | company car | game console | keyboard | Python ist eine Programmiersprache.
+A print("Hello") — What does Python show? | Hello | print | Python | nothing | print zeigt den Text an.
+A print(2 + 2) — What does Python show? | 4 | 22 | 2 + 2 | 0 | Python rechnet: 2 + 2 = 4.
+A Python also has the name of a ___. | snake | bird | fish | cat | python = Pythonschlange. Der Name kommt aber von „Monty Python“.
+A "Python ___ easy to read." Which word is correct? | is | are | do | have | Einzahl: is.
+C len([1, [2, 3], 4]) returns what? | 3 | 4 | 2 | an error | The inner list counts as one element.
+C What is the trap in "def add(x, items=[])"? | The default list is shared between calls. | The default list is deleted after each call. | The default list can hold only ten elements. | The default list makes x an optional value. | Default values are created once; use None instead.
+C Which expression builds the squares 0, 1, 4, 9? | [n**2 for n in range(4)] | [n*2 for n in range(4)] | [n**2 for n in range(1, 4)] | [n**2 for n in range(3)] | range(4) gives 0, 1, 2, 3.
+C Why use a virtual environment for each project? | Package versions of projects stay separate. | Python code can then run without a computer. | The project becomes invisible to other users. | The code is compiled into machine language. | One project's update does not break another.
+C The Zen of Python says, "Explicit is better than implicit." Which choice follows it? | importing only the names you need | importing everything with an asterisk | using variable names of a single letter | relying on the order of hidden settings | Readers can see where each name comes from.
+@e2
+A Java and Python are programming ___. | languages | countries | games | books | Java und Python sind Programmiersprachen.
+A Which language do you find in a web page? | HTML | Latin | Dutch | Greek | HTML beschreibt Webseiten.
+A "Python is ___ than Java," says Tom. Which word is correct? | easier | easy | easiest | more easy | Steigerung: easy, easier, the easiest.
+A Which word means "vergleichen"? | compare | complete | compete | compile | compare = vergleichen.
+A "Both" means ___. | all two | only one | no one | more than three | both = beide.
+C "The best language" does not exist. Which factor should decide in a company? | the task, the team, and the existing systems | the year in which the language was published | the number of letters in the language's name | the personal taste of the youngest developer | Context beats rankings.
+C What does garbage collection take off the developer's hands? | freeing memory that is no longer used | deleting files that are out of date | removing comments from the code | cleaning up the version history | C leaves this task to the programmer.
+C Rust promises memory safety without a garbage collector. How? | through ownership rules checked by the compiler | through a second program that runs in parallel | through a special memory chip in the computer | through regular restarts of the whole program | Many errors are ruled out before the program runs.
+C Benchmarks rank languages by speed. Why should you read them with caution? | Small tests rarely reflect a real application. | Speed cannot be measured on any computer. | All languages have exactly the same speed. | Benchmarks are always written by customers. | I/O and database access often dominate.
+C TypeScript is described as a "superset" of JavaScript. What does this mean? | It adds types, and valid JavaScript remains usable. | It removes types, so that JavaScript becomes faster. | It replaces JavaScript in all of today's web browsers. | It is an older version on which JavaScript was based. | It is a smaller language with fewer functions.
+@e3
+A You write code in an ___. | editor | elevator | envelope | exit | editor = Programm zum Schreiben von Code.
+A Where do you keep the files of one project? | in one folder | in ten e-mails | on a printer | in the trash | folder = Ordner.
+A The editor shows a red line under a word. What is there? | a mistake | a comment | a photo | a password | Rote Linie = Fehler.
+A Which word means "Ordner"? | folder | holder | border | order | folder = Ordner.
+A "___ your work every ten minutes!" Which word is correct? | Save | Saves | Saving | Saved | Anweisung: Grundform.
+C Why should IDE settings that concern formatting be shared in the team? | Otherwise each save changes lines without need. | Otherwise the code can be run on one PC only. | Otherwise the IDE asks for a new license key. | Otherwise colleagues cannot open the project. | Meaningless differences hide the real changes.
+C What is the risk of installing many IDE extensions? | Each one can read code and may be malicious. | Each one shortens the code of the project. | Each one must be written by the same team. | Each one deletes the settings of the others. | Extensions are part of the supply chain.
+C Which files do not belong in version control? | passwords and generated build output | source code and test cases | a README and a license | configuration templates without secrets | Secrets leak, and generated files can be rebuilt.
+C What makes a "rename" in an IDE better than search and replace? | It changes only references to the same symbol. | It changes each text that looks the same. | It changes the name in the comments only. | It changes the file name and nothing else. | The IDE understands the structure of the code.
+C AI assistants in an IDE suggest whole functions. What remains the developer's duty? | to understand and test what is accepted | to accept the first suggestion at once | to type each suggestion again by hand | to delete all comments from the suggestion | Responsibility cannot be delegated to the tool.
+@e4
+A Which list has all the seasons? | spring, summer, fall, winter | Monday, Tuesday | red, green, blue | north, south | Es gibt vier Jahreszeiten: eine feste Liste.
+A A week always has ___ days. | seven | five | ten | six | Feste Liste: gut für ein Enum.
+A A traffic light is red, yellow, or ___. | green | pink | brown | gray | Ampel: rot, gelb, grün.
+A "An order is open, paid, or sent." How many states are there? | three | two | four | one | open, paid, sent = drei.
+A Which word means "Wert"? | value | valley | vote | verb | value = Wert.
+C Which bug can an enum prevent that a plain string cannot? | a typing error such as "actve" | a wrong calculation of a price | a connection that is too slow | a file that cannot be found | Unknown members are rejected immediately.
+C When does a lookup table suit a list of categories better than an enum? | when users add categories while the system runs | when the categories never change in any release | when the categories are the days of the week | when the program has no access to a database | An enum normally needs a new release.
+C A new enum member is added. What should a careful developer check? | every switch that handles the old members | every file that has the word "enum" in its name | every user who has logged in since the change | every comment that was written before the change | Unhandled cases are a typical source of bugs.
+C What does a struct or record type express better than three loose variables? | that the values belong together | that the values are encrypted | that the values never change | that the values are all numbers | It can be passed around as one unit.
+C Storing an enum by its position (0, 1, 2) in a database is risky. Why? | Reordering the members changes the meaning of old rows. | Databases are not able to store any numbers below ten. | Positions take up more space than the longest names do. | Users can read the positions and guess the passwords. | Store names or fixed explicit codes.
+@e5
+A Which letter is special in German? | ß | A | T | M | Das ß gibt es nur im Deutschen.
+A You see "MÃ¼ller" on the screen. What is the correct name? | Müller | Miller | Möller | Mahler | Die Kodierung ist falsch. Richtig ist „Müller“.
+A Can UTF-8 show emojis? | yes | no | never | only letters | UTF-8 kann Emojis darstellen.
+A Which word means "Zeichen"? | character | chapter | charger | chart | character = Zeichen.
+A "These letters ___ strange." Which word is correct? | look | looks | looking | is | Mehrzahl: look.
+C A text shows "Ã¼" instead of "ü". What has probably happened? | UTF-8 bytes were read as Latin-1. | Latin-1 bytes were read as ASCII. | The font does not contain vowels. | The text was translated by a tool. | One character of two bytes appears as two characters.
+C How many bytes does the euro sign need in UTF-8? | three | one | two | four | U+20AC is encoded as E2 82 AC.
+C Why may the length of a string and its size in bytes differ? | Some characters take more than one byte. | Some characters are stored twice for safety. | Spaces are not stored in a file at all. | Capital letters need no space in memory. | This matters for limits on fields and messages.
+C Two strings look like "é" but are not equal. What can explain this? | One uses a combined letter, the other a letter plus accent. | One was typed in the morning, the other in the afternoon. | One is stored on a disk, the other is stored in the cloud. | One belongs to the first user, the other belongs to a guest. | Unicode normalization solves the problem.
+C Why is UTF-8 so successful on the web? | Plain ASCII text is already valid UTF-8. | It is the only encoding without a license fee. | It makes each character exactly four bytes long. | It can store only the letters that are needed. | Older systems and files could be carried over smoothly.
+@e6
+A You want to read a file. What do you do first? | open it | print it | delete it | rename it | Erst öffnen, dann lesen.
+A You are finished with the file. What do you do? | close it | rename it | search for it | copy it | Am Ende schließen.
+A "Write" a file means: The program puts text ___ the file. | into | out of | under | without | into = hinein.
+A The file is not there. What does the program show? | an error | a price | the file | a new user | Datei fehlt: Fehlermeldung.
+A "The program ___ the file." Which word is correct? | reads | read to | reading | are reading | Einzahl: reads.
+C What is the advantage of "with open(...) as f" in Python? | The file is closed even if an error occurs. | The file is opened twice as fast as before. | The file is encrypted while it is being read. | The file can be read without any permission. | It is a context manager.
+C A 20 GB log file must be searched. Which approach is sensible? | read it line by line | load it into one string | open it in a text editor | print it before searching | Memory use stays small.
+C A user may enter a file name, and types ../../etc/passwd. Which attack is this? | path traversal | SQL injection | phishing | brute force | The path must be checked against an allowed folder.
+C Why write to a temporary file first and rename it afterward? | A crash does not leave a half-written file. | A crash is then reported to the developer. | The file becomes smaller when it is renamed. | The file can then be used by one person only. | Renaming on the same file system is usually atomic.
+C A CSV file opens with all values in one column. What is the likely cause? | The separator does not match the setting. | The file contains more than ten rows. | The values have been sorted by date. | The file was saved with a long name. | German Excel expects semicolons rather than commas.
+@e7
+A The program needs data from the database. First it must ___. | connect | print | restart | log off | connect = verbinden.
+A The program asks the database. The database gives an ___. | answer | address book | exam | apple | Frage und Antwort.
+A The server address is wrong. Does the connection work? | no | yes | very well | always | Falsche Adresse: keine Verbindung.
+A At the end, you ___ the connection. | close | open | print | buy | Verbindung am Ende schließen.
+A "The program ___ to the database." Which word is correct? | talks | talk | talking | are talk | Einzahl: talks.
+C Why do parameterized queries prevent SQL injection? | Input is treated as data, never as code. | Input is shortened to eight characters. | Input is accepted only from the office. | Input is translated into SQL commands. | Structure and values reach the database separately.
+C Inserted rows are missing after the script has ended. What was probably forgotten? | commit() | print() | import | len() | Without a commit, the transaction is rolled back when the connection closes.
+C Where should the database password of a script be kept? | in an environment variable or a secret store | in a comment in the first line of the script | in the name of the file that holds the script | in the public repository next to the script | Code is copied and shared; secrets must not be.
+C What does a connection pool save? | the repeated cost of opening connections | the repeated cost of buying new licenses | the disk space that the tables would need | the time that users need to enter data | Connections are reused instead of rebuilt.
+C An ORM makes simple tasks easy. What can go wrong unnoticed? | One loop triggers hundreds of small queries. | One query deletes the classes of the program. | The database changes its own language. | The program can no longer use any loops. | This is known as the N+1 problem.
+@e8
+A The phone number is "abc". This is ___. | wrong | right | perfect | valid | Eine Telefonnummer hat Ziffern.
+A The same customer is in the list two times. What do you do? | delete one | add one more | delete all | do nothing | Ein Eintrag genügt.
+A The date of birth is missing. The record is not ___. | complete | empty | German | digital | complete = vollständig.
+A Which word means "Qualität"? | quality | quantity | question | quarter | quality = Qualität, quantity = Menge.
+A "Good data ___ important." Which word is correct in IT English? | is | am | be | have | data is = üblich im IT-Englisch.
+C What does data profiling deliver? | an overview of patterns, gaps, and outliers | a portrait of the people who entered the data | a guarantee that all of the values are correct | a shorter version of each of the data fields | It is the usual first step before cleaning.
+C "Meier," "Maier," and "Meyer" at the same address. Which technique helps? | fuzzy matching | exact matching | random sampling | data encryption | It finds records that are similar but not identical.
+C Who should decide what a "valid" product name is? | the department that is responsible for the data | the intern who happens to be entering the data | the supplier of the software for the database | the visitor who notices the error on the website | Data owners define the rules; IT implements them.
+C Missing ages are replaced with the average. What is the danger? | The data looks more uniform than reality is. | The data can no longer be stored in a table. | The average rises with each replaced value. | The missing ages become legally binding. | Imputation should be documented.
+C A quality score rises because bad records were excluded. How should you judge it? | The figure improved, not necessarily the data. | The data is now correct in all departments. | The exclusion makes the score more reliable. | The bad records have repaired themselves. | Ask what happened to the excluded records.
+@e9
+A A backup is a ___ of your data. | copy | photo | sale | test | backup = Sicherungskopie.
+A When do you make a backup? | before a problem | after all data is gone | never | once in ten years | Das Backup muss vor dem Problem da sein.
+A Is it good to keep the backup on the same disk? | no | yes | of course | always | Wenn die Platte kaputt ist, ist beides weg.
+A Which word means "wiederherstellen"? | restore | restart | return | relax | restore = wiederherstellen.
+A "We ___ a backup every night." Which word is correct? | make | makes | making | made to | Bei we: make.
+C RPO is set to one hour. What does this allow? | a loss of up to one hour of data | a repair time of up to one hour | one hour of backup work per day | one hour of training per employee | The recovery point objective limits data loss.
+C The 3-2-1 rule requires two different media. What does this protect against? | a fault that hits one type of storage | a user who forgets his own password | a law that forbids a certain medium | a network that is slow in the evening | One copy should also be kept at another location.
+C Ransomware encrypts the backups too. What had been missing? | an offline or immutable copy | a faster connection to the backup | a shorter name for the backup | a daily copy on the same server | Attackers look for reachable backups first.
+C Why document the order of steps for a restore? | In an emergency, the usual expert may be absent. | In an emergency, the steps restore themselves. | The order is different each time it is used. | The order is needed to buy the backup tapes. | Stress and absence are part of real emergencies.
+C A replica mirrors each change within seconds. Why is it no backup? | It copies an accidental deletion just as quickly. | It can be read only by the original database. | It is always stored on an external hard disk. | It keeps each version of the data for ten years. | Replication serves availability, not history.
+@e10
+A A comment in the code is for ___. | people | the printer | the cable | the battery | Kommentare sind für Menschen.
+A Does the computer run a comment? | no | yes | twice | always | Der Computer ignoriert Kommentare.
+A Which comment is short and clear? | # price with tax | # this is a line | # hello hello | # xxxx | Er sagt, was der Wert bedeutet.
+A Which word means "kurz"? | short | sharp | shop | shot | short = kurz.
+A "This comment ___ me." It is good. Which word is correct? | helps | help | helping | are help | Einzahl: helps.
+C Which comment adds the most value? | # bank rounds half cents up, see contract 4.2 | # add 1 to the variable that is called count | # the following function is a function | # do not ask, it works and that is enough | It explains a reason the code cannot show.
+C "Comments lie; code never does." What is meant? | Comments are often not updated with the code. | Comments are written to deceive colleagues. | Comments may contain no technical terms. | Comments are executed later than the code. | An outdated comment is worse than none.
+C Large blocks of commented-out code remain in a file. What is the better practice? | delete them, as version control keeps them | keep them, as they make the file look bigger | copy them, as one version may be lost | translate them, as others may want to read them | Dead code confuses readers.
+C What should a TODO comment contain to be useful? | a reason and a reference to a ticket | an apology to the next developer | a joke that lightens the mood | the word TODO in capital letters only | Otherwise it is forgotten.
+C What does a docstring describe for the users of a function? | purpose, parameters, and return value | each line of the code in the function | the working hours of the developer | the history of all earlier versions | Callers need the contract, not the details.
+@e11
+A "Big" means ___. | large | small | short | thin | big = large = groß.
+A Many people use an app every day. The app collects a lot of ___. | data | batteries | paper | cables | Apps sammeln Daten.
+A A sensor measures the temperature every second. How many values are there in one minute? | 60 | 6 | 1 | 10 | 1 Minute = 60 Sekunden.
+A Which word means "sammeln"? | collect | correct | connect | contain | collect = sammeln.
+A "There is ___ data." Which word is correct? | a lot of | many a | a | few of | a lot of data = viele Daten.
+C "We collect everything; storage is cheap." Which objection is strongest? | Each data set brings legal and security duties. | Each data set makes the building heavier. | Storage is never cheap in any country. | Nobody can collect more than one data set. | The cost of data is more than the price of disks.
+C How do batch and stream processing differ? | Batch handles collected data later; stream reacts at once. | Batch handles only text; stream handles only videos. | Batch needs no computer; stream needs several of them. | Batch works with errors; stream works without errors. | Fraud detection, for example, needs streaming.
+C Data from a fitness app is used to describe the whole population. What is the flaw? | The users are not representative. | The users walk too many steps. | The app measures in kilometers. | The data is stored in a cloud. | This is selection bias.
+C Ice cream sales and sunburn rise together. Which mistake must be avoided? | taking a correlation for a cause | taking a sample for a survey | taking a median for a mean | taking a chart for a table | The sun drives both.
+C What distinguishes a data lake from a data warehouse? | It stores raw data before its use is defined. | It stores only data that has been checked. | It stores data in a single relational table. | It stores data for no longer than a week. | A warehouse holds structured data prepared for analysis.
+@e12
+A A chart shows numbers as a ___. | picture | sound | text message | password | chart = Diagramm.
+A The line goes up. The sales are ___. | growing | falling | stopping | sleeping | goes up = steigt.
+A The blue bar is 10. The red bar is 20. Which bar is longer? | the red one | the blue one | both | neither | 20 ist mehr als 10.
+A A circle with parts is called a ___ chart. | pie | bar | line | flow | pie chart = Kreisdiagramm (Tortendiagramm).
+A "The chart ___ the sales." Which word is correct? | shows | show | showing | are show | Einzahl: shows.
+C A bar chart's axis starts at 95 instead of 0. What is the effect? | Small differences look dramatic. | Large differences disappear. | The bars all have equal length. | The values become more exact. | Bar length must be proportional to the value.
+C Why should color not be the only way to tell two lines apart? | Some readers cannot distinguish the colors. | Some readers prefer numbers to any line. | Colors are not allowed in business reports. | Colors change when the chart is printed twice. | Add labels, markers, or line styles.
+C Which question should come before choosing a chart type? | What should the reader understand or decide? | Which colors does the company logo contain? | How many charts fit on one single slide? | Which chart looks most impressive on paper? | Purpose determines form.
+C What is the trouble with a 3D pie chart? | Perspective distorts the size of the slices. | Perspective makes the numbers disappear. | It can display no more than two values. | It can be drawn only by special printers. | Slices in front look larger.
+C Edward Tufte's "data-ink ratio" recommends what? | removing decoration that carries no information | printing each chart with as much ink as possible | using one color for each number in the chart | replacing each chart with a handwritten table | Every element should serve the data.
+@e13
+A MySQL is a ___ system. | database | music | cooling | phone | MySQL ist ein Datenbanksystem.
+A Many users work with the database at the same ___. | time | desk | phone | chair | at the same time = gleichzeitig.
+A Who uses the database system? | programs and people | only the printer | only visitors | nobody | Programme und Menschen benutzen es.
+A "We ___ PostgreSQL." Which word is correct? | use | uses | using | are use | Bei we: Grundform.
+A Which word means "verwalten"? | manage | damage | marriage | message | manage = verwalten.
+C Why do banks rarely give up relational systems? | Strict transactions matter more than flexible schemas. | Relational systems are the only ones with passwords. | Relational systems need neither staff nor maintenance. | Other systems are not permitted to store numbers. | Account balances must never be approximately right.
+C What does the CAP theorem say about a network partition? | A system must choose between consistency and availability. | A system must choose between customers and applications. | A system can offer all three guarantees without limits. | A system must be shut down and restored from a backup. | Partition tolerance cannot be given up in a distributed system.
+C SQLite is used in billions of devices. For which case is it a poor choice? | many servers that write at the same time | one phone app that saves its settings | a desktop tool that works without internet | a small test database on a laptop | It allows only one writer at a time.
+C A managed cloud database is chosen. Which duty stays with the customer? | controlling who may access the data | replacing faulty disks in the racks | cooling the provider's data center | repairing the provider's servers | This follows the shared responsibility model.
+C What does vertical scaling of a database server mean? | giving one machine more CPU and memory | adding more machines that share the load | moving the server to a higher floor | sorting the tables from top to bottom | Horizontal scaling adds machines.
+@h1
+A Machine code has only two signs: 0 and ___. | 1 | 2 | A | X | Maschinencode besteht aus 0 und 1.
+A Is machine code easy to read for people? | no | yes | very easy | always | Nur Nullen und Einsen: sehr schwer zu lesen.
+A "High-level" languages are ___ for people. | easier | harder | louder | older | Höhere Sprachen sind leichter zu lesen.
+A Which word means "Maschine"? | machine | magazine | machinery plan | medicine | machine = Maschine.
+A "The computer ___ only 0 and 1." Which word is correct? | understands | understand | understanding | are understand | Einzahl: understands.
+C Many experts of the 1950s doubted compilers. What did they fear? | that the generated code would be too slow | that the machines would learn to speak | that programs would become too short | that nobody would buy computers any more | FORTRAN's optimizing compiler helped to change their minds.
+C What does each step up in abstraction cost and gain? | less control, more productivity | more control, less readability | less memory, more mistakes | more speed, less portability | Developers give up details to solve larger problems.
+C Why is assembly language still used today? | for start-up code and time-critical routines | for the design of colorful web pages | for writing letters to customers | for tables with sales figures | It gives direct access to the hardware.
+C "Syntactic sugar" makes some languages popular. What is it? | a nicer notation for something already possible | a function that removes errors from programs | a reward for developers who write a lot of code | a comment that is displayed while a program runs | It adds convenience, not power.
+C Natural-language prompts are sometimes called the next level of programming. What is the key difference? | The same prompt may lead to different results. | The same prompt always yields identical code. | Prompts can be written only by specialists. | Prompts are translated by hand into binary. | Compilers are deterministic; language models usually are not.
+@h2
+A COBOL is an ___ language. | old | offline | empty | illegal | COBOL ist von 1959, also eine alte Sprache.
+A BASIC was made for ___. | beginners | pilots | doctors | banks only | Das B in BASIC steht für „Beginner's“.
+A "C" is a programming language. What else is C? | a letter | a number | a color | a country | C ist auch ein Buchstabe.
+A "People ___ COBOL in 1960." Which word is correct? | used | use | uses | using | 1960: Vergangenheit, used.
+A Which word means "berühmt, bekannt"? | well-known | well-done | well-paid | well-fed | well-known = bekannt.
+C COBOL resembles English sentences. Which intention was behind this? | Business people should be able to read programs. | English should become the language of all banks. | Programs should be spoken into a microphone. | Programmers should learn to write good letters. | The hope was only partly fulfilled.
+C Which idea from Smalltalk shaped many later languages? | objects that communicate by messages | programs that consist of one long list | variables that have no names at all | numbers that are written in Roman style | It influenced Ruby, Objective-C, and others.
+C Why did C spread so widely together with Unix? | Unix could be moved to new machines with it. | Unix was forbidden on all other machines. | C was the only language with a manual. | C was printed in every daily newspaper. | Rewriting Unix in C made it portable.
+C What was unusual about LISP from the beginning? | Code and data share the same list structure. | Programs could be written without brackets. | It was developed for accounting purposes. | It was unable to work with any symbols. | This made it attractive for early AI research.
+C "Old languages never die; they just get maintained." Which fact supports this? | Banks still depend on huge COBOL systems. | Schools have stopped teaching languages. | Each new language deletes an older one. | No old program runs on today's hardware. | Replacing critical systems is risky and costly.
+@h3
+A Grace Hopper worked with ___. | computers | animals | flowers | paintings | Grace Hopper war Computerpionierin.
+A Ada Lovelace lived in the ___ century. | 19th | 21st | 20th | 10th | Sie lebte von 1815 bis 1852.
+A A "pioneer" is one of the ___ people. | first | last | richest | tallest | pioneer = Pionier, einer der Ersten.
+A "She ___ the first program." Which word is correct? | wrote | write | writes | writing | Vergangenheit: wrote.
+A Python comes from Guido van Rossum. He is from the ___. | Netherlands | United States | Philippines | Maldives | Guido van Rossum ist Niederländer.
+C Ada Lovelace saw further than Babbage in one respect. Which? | The engine might process symbols such as music. | The engine might one day fit into a pocket. | The engine might be built without any metal. | The engine might replace the postal service. | She recognized potential beyond pure calculation.
+C Who created C++ by adding classes to C? | Bjarne Stroustrup | Dennis Ritchie | Ken Thompson | James Gosling | He began with "C with Classes" in 1979.
+C Konrad Zuse designed Plankalkül in the 1940s. Why did it have little influence at the time? | It was not published in full until decades later. | It was written for computers that were too fast. | It was kept in use by only one American bank. | It was rejected because it contained no loops. | A complete publication appeared in 1972.
+C Grace Hopper gave out pieces of wire about 30 cm long. What did they show? | how far electricity travels in a nanosecond | how thick a cable in a computer should be | how long the first computer program was | how much copper one computer contained | She made an abstract unit tangible.
+C Histories of programming focus on single heroes. What does this tend to hide? | the work of teams and of many women | the names of the languages involved | the years in which languages appeared | the fact that computers need electricity | The ENIAC programmers, for example, were long overlooked.
+@h4
+A "Structured" means: The program has a good ___. | order | price | color | brand | structured = gut geordnet.
+A Step 1, step 2, step 3: What comes after step 2? | step 3 | step 1 | step 4 | step 5 | Nach 2 kommt 3.
+A The word "algorithm" comes from the name of a ___. | person | river | city park | company | Der Name kommt vom Gelehrten al-Chwarizmi.
+A "The steps ___ clear." Which word is correct? | are | is | be | has | Mehrzahl: are.
+A Which word means "wiederholen"? | repeat | report | reply | repair | repeat = wiederholen.
+C Dijkstra's 1968 letter was titled "Go To Statement Considered Harmful." What was his point? | Arbitrary jumps make programs hard to reason about. | Jumps wear out the mechanical parts of computers. | Programs should be written without any conditions. | Programmers should not travel to other computer labs. | It gave the movement toward structured programming a slogan.
+C Böhm and Jacopini showed in 1966 which three structures suffice. Which are they? | sequence, selection, iteration | input, output, storage | table, row, column | plan, build, test | Any computable function can be expressed with them.
+C Euclid's algorithm is over 2,000 years old. What does it compute? | the greatest common divisor | the shortest path in a city | the area of a large circle | the largest prime number | It is still used, for example in cryptography.
+C The term "software crisis" was coined around 1968. What did it describe? | Projects were late, costly, and unreliable. | Software was stolen from many universities. | Too few people wanted to buy any software. | Programs were too short to be of any use. | It led to the discipline of software engineering.
+C "Spaghetti code" is a popular metaphor. What does it criticize? | tangled control flow without clear structure | code that was written during a lunch break | programs that were developed in Italian firms | functions that are short and easy to separate | Following one strand leads through the whole program.
+@h5
+A In this model, data is in ___. | tables | photos | letters | films | Im relationalen Modell stehen Daten in Tabellen.
+A Edgar Codd had the idea in ___. | 1970 | 1870 | 2010 | 1770 | Codd veröffentlichte das Modell 1970.
+A "The idea is old, but we ___ use it today." Which word fits? | still | never | yet | not | still = immer noch.
+A Which word means "Tabelle"? | table | tablet | tab key | label | table = Tabelle (und Tisch).
+A "Codd ___ at IBM." Which word is correct? | worked | working | work | are worked | Vergangenheit: worked.
+C How did programs find data before the relational model? | They followed fixed paths from record to record. | They asked a librarian for the right punch card. | They searched the internet for a similar table. | They sent an e-mail to the database administrator. | Codd wanted to free programs from storage details.
+C IBM hesitated to market Codd's idea. What is the usual explanation? | It already earned money with an older system. | It had no mathematicians who could read it. | It was not allowed to sell any software. | It had lost the only copy of the paper. | IMS was a hierarchical system in wide use.
+C SQL was first called SEQUEL. Why was it renamed? | The name was already protected as a trademark. | The name was too difficult for customers to spell. | The name was used for a film in those years. | The name had been chosen without Codd's help. | That is why many people still pronounce it "sequel."
+C Purists say that SQL is not truly relational. Which fact supports them? | SQL tables may contain duplicate rows. | SQL tables may contain several columns. | SQL queries can be stored in a file. | SQL queries can be written by hand. | In theory, a relation is a set without duplicates.
+C Why was Codd honored with the Turing Award in 1981? | for his contributions to database systems | for his design of the first home computer | for his work on breaking wartime codes | for his invention of the hard disk drive | The theory shaped a whole industry.
