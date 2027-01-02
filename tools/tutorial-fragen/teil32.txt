@@ -1,0 +1,177 @@
+# Tutorials, Teil 32 (Themen 249 bis 256 der Liste)
+
+## Responsive Web Design
+What is the goal of responsive web design? | One website that works well on every screen size | A separate website for each device and browser | A website that answers e-mails | A website without any images | Ziel von Responsive Webdesign: eine Website, die auf jeder Bildschirmgröße gut funktioniert.
+Who coined the term "responsive web design" in 2010? | Ethan Marcotte | Tim Berners-Lee | Håkon Wium Lie | Jakob Nielsen | Den Begriff prägte 2010 Ethan Marcotte.
+Which three techniques form the classic basis of responsive design? | Fluid grids, flexible images and media queries | Tables, frames and Flash | Cookies, sessions and tokens in the browser | Fonts, colors and icons | Klassische Grundlage sind flüssige Raster, flexible Bilder und Media Queries.
+Which meta tag is needed so that mobile browsers use the real device width? | The viewport meta tag | The keywords meta tag | The author meta tag | The refresh meta tag | Damit mobile Browser die echte Gerätebreite nutzen, braucht man das Viewport-Meta-Tag.
+What is a "breakpoint" in responsive web design? | A screen width at which the layout changes | A line at which the code stops in a debugger | A broken link | A pause in a video | Ein Breakpoint ist eine Bildschirmbreite, bei der sich das Layout ändert.
+Which CSS rule applies styles only from a certain width? | @media (min-width: 768px) | @screen width 768 | @if (device-width > 768px) | @size(768px+) | Stile erst ab einer bestimmten Breite wendet @media (min-width: 768px) an.
+What does the "mobile-first" approach mean in CSS? | The base styles are for small screens, and media queries add styles for larger ones | The website works only on phones | The desktop styles are written first | Mobile users are served before others by the web server when the load is very high | Mobile First: Die Grundstile gelten für kleine Bildschirme; Media Queries ergänzen Stile für größere.
+Why are relative units such as % and rem preferred over fixed pixel widths? | They adapt to the screen and to the user's settings | They are shorter to type on a keyboard with few keys | They are always larger | They work only in print | Relative Einheiten wie % und rem passen sich dem Bildschirm und den Nutzereinstellungen an.
+What does the rule img { max-width: 100%; } achieve? | Images never become wider than their container | Images are always shown in full size and width | Images are hidden on phones | Images are loaded twice | img { max-width: 100%; } sorgt dafür, dass Bilder nie breiter als ihr Container werden.
+On what is the unit "rem" based? | On the font size of the root element | On the width of the screen | On the height of the image | On the resolution of the printer | Die Einheit „rem“ richtet sich nach der Schriftgröße des Wurzelelements.
+What does the unit "vw" mean? | One percent of the width of the viewport | One pixel of the screen | The width of one letter | A fixed width in millimeters on the glass | Die Einheit „vw“ ist ein Prozent der Breite des Viewports.
+Which two CSS layout systems are the modern tools for responsive layouts? | Flexbox and Grid | Tables and frames | Floats only | Absolute positioning only | Moderne Werkzeuge für responsive Layouts sind Flexbox und Grid.
+What does the attribute "srcset" on an image allow? | The browser chooses a suitable image file for the screen | The image is shown twice next to each other on wide screens | The image is encrypted | The image gets a caption | Mit „srcset“ wählt der Browser eine zum Bildschirm passende Bilddatei.
+Why should touch targets such as buttons be large enough on phones? | Fingers are less precise than a mouse pointer | Large buttons load faster | Small buttons are forbidden | Phones cannot show small text or pictures | Touch-Ziele müssen groß genug sein, weil Finger ungenauer sind als ein Mauszeiger.
+What typically happens to a navigation bar on small screens? | It collapses into a menu button | It is shown twice | It becomes wider than the screen | It is printed | Auf kleinen Bildschirmen klappt die Navigation typischerweise zu einem Menü-Button zusammen.
+What is the icon with three horizontal lines for such a menu called? | A hamburger icon | A sandwich sign | A ladder icon | A pizza button | Das Symbol mit drei waagerechten Linien heißt Hamburger-Icon.
+Why must horizontal scrolling of the whole page be avoided on phones? | It makes reading and operating the page difficult | It is faster than vertical scrolling on a touch screen | It saves battery | It improves the ranking | Horizontales Scrollen der ganzen Seite erschwert Lesen und Bedienen.
+How can a responsive layout be tested quickly on a desktop computer? | With the device mode of the browser's developer tools | With a printed screenshot | With a ruler on the monitor and a pocket calculator | With a second keyboard | Ein responsives Layout testet man am Desktop schnell im Gerätemodus der Browser-Entwicklerwerkzeuge.
+Why is the emulation in the browser not enough? | Real devices differ in touch behavior, performance and browsers | Emulation is always wrong | Real devices need no tests | Browsers cannot change their width on a desktop computer with a large monitor | Die Emulation reicht nicht, weil echte Geräte sich in Touch-Verhalten, Leistung und Browsern unterscheiden.
+What does the media feature "prefers-color-scheme" detect? | Whether the user prefers a light or a dark theme | Which color the phone case has | How many colors the image has | Whether the printer is in color or in black and white | „prefers-color-scheme“ erkennt, ob der Nutzer ein helles oder dunkles Design bevorzugt.
+
+## REST API Architecture
+What does REST stand for? | Representational State Transfer | Remote Execution Service Tool | Rapid Exchange of Simple Text | Resource Encoding Standard | REST steht für „Representational State Transfer“.
+Who defined REST in his doctoral thesis in 2000? | Roy Fielding | Tim Berners-Lee | Vint Cerf | Douglas Crockford | REST definierte Roy Fielding 2000 in seiner Doktorarbeit.
+What is a "resource" in REST? | Anything that can be named and addressed, such as a user or an order | A hardware part of the server such as a hard disk or a network card | A password for the API | A programming language | Eine Ressource ist alles, was benannt und adressiert werden kann, etwa ein Nutzer oder eine Bestellung.
+How is a resource identified? | By a URI | By a color | By its file size | By the age of the server | Eine Ressource identifiziert man über eine URI.
+Which of these is a good REST path for all the customers? | /customers | /getAllCustomersNow | /customer_list.php?do=show | /api/run?cmd=customers | Ein guter REST-Pfad für alle Kunden ist /customers.
+Why do REST paths use nouns, not verbs? | The HTTP method already expresses the action | Verbs are too long | Nouns are encrypted | Servers cannot read verbs in a URL path | REST-Pfade nutzen Substantive, weil die HTTP-Methode die Aktion schon ausdrückt.
+Which HTTP method reads a resource? | GET | POST | PUT | DELETE | Eine Ressource liest GET.
+Which HTTP method typically creates a new resource in a collection? | POST | GET | HEAD | OPTIONS | Eine neue Ressource in einer Sammlung legt typischerweise POST an.
+Which HTTP method changes only some fields of a resource? | PATCH | GET | TRACE | CONNECT | Nur einige Felder einer Ressource ändert PATCH.
+Which HTTP method tells a REST API to remove a resource? | DELETE | REMOVE | ERASE | DROP | Eine Ressource entfernt DELETE.
+What does "stateless" mean for a REST API? | Every request contains everything that the server needs to process it | The server remembers every client and all its earlier requests for years | The API has no data | The API is in no country | Zustandslos: Jede Anfrage enthält alles, was der Server zu ihrer Verarbeitung braucht.
+What does "idempotent" mean for an HTTP method? | Several identical requests have the same effect as one | The request is always fast | The request can be sent only once per day by each client | The request has no answer | Idempotent: Mehrere gleiche Anfragen haben dieselbe Wirkung wie eine.
+Which of these methods is not idempotent? | POST | GET | PUT | DELETE | Nicht idempotent ist POST.
+Which status code fits a successfully created resource? | 201 Created | 200 OK only | 301 Moved | 404 Not Found | Zu einer erfolgreich angelegten Ressource passt 201 Created.
+Which status code fits a successful request without content in the answer? | 204 No Content | 100 Continue | 302 Found | 500 Error | Zu einer erfolgreichen Anfrage ohne Antwortinhalt passt 204 No Content.
+Which status code tells the client that its request was malformed? | 400 Bad Request | 200 OK | 304 Not Modified | 503 Unavailable | Eine fehlerhafte Anfrage meldet 400 Bad Request.
+In which format do most REST APIs exchange data today? | JSON | CSV | RTF | BMP | Die meisten REST-APIs tauschen Daten heute in JSON aus.
+How can an API be versioned in the path? | /v1/customers | /customers?new=yes | /customers-old | /customers/latest/really | Eine API versioniert man im Pfad zum Beispiel mit /v1/customers.
+What is "pagination" used for? | Returning large collections in portions | Numbering the pages of the documentation | Printing the results | Sorting the fields | Pagination liefert große Sammlungen portionsweise aus.
+What does HATEOAS add to a response? | Links to the possible next actions | A picture of the resource | The password of the user | The source code of the API itself | HATEOAS ergänzt eine Antwort um Links zu den möglichen nächsten Aktionen.
+
+## Robot Framework Testing Tool
+What is Robot Framework? | An open-source automation framework for acceptance tests and RPA | A framework for building industrial robots in a car factory | A game engine | A database for test data | Robot Framework ist ein quelloffenes Automatisierungs-Framework für Abnahmetests und RPA.
+Which testing style does Robot Framework follow? | Keyword-driven testing | Pixel-driven testing | Mouse-driven testing | Random testing only | Robot Framework folgt dem Stil des schlüsselwortgetriebenen Testens.
+What is a "keyword"? | A named action that can be used as a step in a test | A password for the test | A search term in a browser or in a search engine | A reserved word of Python | Ein Keyword ist eine benannte Aktion, die als Schritt in einem Test dient.
+In which language is Robot Framework itself implemented? | In Python | In Ruby | In Go | In C# | Robot Framework selbst ist in Python implementiert.
+With which command is it installed? | pip install robotframework | npm install robot-framework | apt robot --now | gem install rf | Man installiert es mit pip install robotframework.
+Which file extension do test files usually have? | .robot | .rbt | .rf | .bot.txt | Testdateien haben üblich die Endung .robot.
+Which section contains the tests? | *** Test Cases *** | [[ Tests ]] | ### TESTS ### | <tests> | Die Tests stehen im Abschnitt *** Test Cases ***.
+In which section are libraries imported? | *** Settings *** | *** Imports Only *** | *** Config *** | *** Start *** | Bibliotheken importiert man im Abschnitt *** Settings ***.
+In which section are your own keywords defined? | *** Keywords *** | *** Functions *** | *** Macros *** | *** Steps *** | Eigene Keywords definiert man im Abschnitt *** Keywords ***.
+In which section are variables defined? | *** Variables *** | *** Values *** | *** Data Store *** | *** Names *** | Variablen definiert man im Abschnitt *** Variables ***.
+How are a keyword and its arguments separated? | By two or more spaces (or a tab) | By a semicolon | By a single dot | By brackets only around each argument | Keyword und Argumente trennt man durch zwei oder mehr Leerzeichen (oder einen Tab).
+How is a scalar variable written? | ${name} | %name% | $name$ | <name> | Eine skalare Variable schreibt man als ${name}.
+Which library is commonly used for testing web pages in a browser? | SeleniumLibrary | PaintLibrary | MailLibrary | ExcelOnlyLibrary | Für Webseitentests im Browser nutzt man üblich die SeleniumLibrary.
+Which newer library uses Playwright for web testing? | Browser library | Surfer library | WebPaint library | Net library | Playwright für Webtests nutzt die neuere Browser-Library.
+Which built-in keyword writes a message to the log? | Log | Write Line Now | Print Text | Say | Eine Meldung schreibt das eingebaute Keyword Log ins Protokoll.
+Which keyword compares two values? | Should Be Equal | Must Same | Is Equal Maybe | Compare Now | Zwei Werte vergleicht das Keyword Should Be Equal.
+With which command is a test file executed? | robot tests.robot | run tests.robot | python tests.robot | rf.exe /go tests | Eine Testdatei führt man mit robot tests.robot aus.
+Which result files does a run create by default? | log.html, report.html and output.xml | result.docx, chart.png and data.xlsx | tests.pdf only | a.txt and b.txt | Ein Lauf erzeugt standardmäßig log.html, report.html und output.xml.
+What are "tags" used for? | Grouping tests and selecting which ones to run | Setting the price | Naming the tester | Coloring the report only in red and green | Mit Tags gruppiert man Tests und wählt aus, welche laufen.
+What is the advantage of keyword-driven tests for a team? | People without programming skills can read and write the tests | The tests need no computer | The tests never fail | The tests replace the developers and the testers in the team | Vorteil schlüsselwortgetriebener Tests: Auch Menschen ohne Programmierkenntnisse können die Tests lesen und schreiben.
+
+## Ruby Programming Language
+Who created Ruby? | Yukihiro Matsumoto | Guido van Rossum | Larry Wall | Rasmus Lerdorf | Ruby wurde von Yukihiro „Matz“ Matsumoto entwickelt.
+In which country was Ruby created? | In Japan | In Denmark | In Brazil | In Canada | Ruby entstand in Japan.
+What was a main design goal of Ruby? | The happiness and productivity of the programmer | The highest possible speed | The smallest possible memory use on small devices | The shortest keywords | Ein Hauptziel von Ruby war die Freude und Produktivität des Programmierers.
+What is true of values in Ruby? | Everything is an object, even numbers | Only strings are objects in the language | Nothing is an object | Only classes are objects | In Ruby ist alles ein Objekt, sogar Zahlen.
+How is Ruby typed? | Dynamically | Statically only | Not at all | Only with integers | Ruby ist dynamisch typisiert.
+Which method prints a line of text? | puts | echo.line | printf_ln | say.it | Eine Textzeile gibt puts aus.
+Which file extension do Ruby files have? | .rb | .ruby.txt | .ry | .rby | Ruby-Dateien haben die Endung .rb.
+With which keywords is a method defined? | def ... end | function ... done | sub ... return | proc ... stop | Eine Methode definiert man mit def … end.
+What is a "symbol", such as :name? | An immutable name that is often used as a key | A picture in the code that shows a small icon | A mathematical sign | A comment | Ein Symbol wie :name ist ein unveränderlicher Name, der oft als Schlüssel dient.
+What is a "hash" in Ruby? | A collection of key-value pairs | A checksum only of a file on disk | A kind of loop | A comment sign | Ein Hash ist in Ruby eine Sammlung von Schlüssel-Wert-Paaren.
+What is a "block"? | A piece of code that is passed to a method | A locked file | A paragraph of text in a long comment | A hardware module | Ein Block ist ein Codestück, das einer Methode übergeben wird.
+Which method runs a block for every element of an array? | each | forall | loop.items | every.one | Einen Block für jedes Element eines Arrays führt each aus.
+What does the method "map" return? | A new array with the results of the block | The same array unchanged in every case | The number of elements | A string | „map“ liefert ein neues Array mit den Ergebnissen des Blocks.
+Which value stands for "nothing" in Ruby? | nil | null | none | void | Für „nichts“ steht in Ruby nil.
+Which values does Ruby treat as false in a condition? | Only false and nil | 0 and the empty string too | Every number | Every array | Als falsch gelten in einer Bedingung nur false und nil.
+How is a variable inserted into a string? | "Hello #{name}" | "Hello $name$" | "Hello %name%" | "Hello {{name}}" | Eine Variable fügt man mit "Hello #{name}" in einen String ein.
+With which character do instance variables begin? | With @ | With $ | With # | With % | Instanzvariablen beginnen mit @.
+What is a "gem"? | A package of Ruby code | A valuable stone in the server | A kind of variable | A test result | Ein Gem ist ein Paket mit Ruby-Code.
+Which tool manages the gems of a project through a Gemfile? | Bundler | Packer | Gemmer | Rubinator | Die Gems eines Projekts verwaltet über ein Gemfile das Werkzeug Bundler.
+What is the interactive Ruby console called? | irb | rubysh | rbterm | ruby-live.exe | Die interaktive Ruby-Konsole heißt irb.
+
+## Ruby on Rails Framework
+What is Ruby on Rails? | A web application framework that is written in Ruby | A railway simulation for model trains on a PC | A database system | A JavaScript library | Ruby on Rails ist ein in Ruby geschriebenes Framework für Webanwendungen.
+Who created Rails? | David Heinemeier Hansson | Yukihiro Matsumoto | Taylor Otwell | Adrian Holovaty and Simon Willison | Rails wurde von David Heinemeier Hansson entwickelt.
+Which architecture pattern does Rails follow? | Model-View-Controller | Publish-Subscribe only | Peer-to-Peer | Pipe and Filter | Rails folgt dem Muster Model-View-Controller.
+What does "convention over configuration" mean? | Sensible defaults replace most of the configuration work | Every detail must be configured | Conventions are forbidden | The configuration is stored on paper in a folder in the office | „Convention over Configuration“: Sinnvolle Voreinstellungen ersetzen den Großteil der Konfigurationsarbeit.
+What does the principle DRY demand in Rails? | That knowledge is not repeated in several places | That the server is kept dry and cool at all times | That code is written twice | That tests are skipped | Das Prinzip DRY verlangt, dass Wissen nicht an mehreren Stellen wiederholt wird.
+Which command creates a new Rails application? | rails new | rails create-app | ruby rails.start | rails init project | Eine neue Rails-Anwendung erzeugt rails new.
+Which command starts the development server? | rails server | rails go | rails run.web | rails up-now | Den Entwicklungsserver startet rails server.
+On which port does the development server listen by default? | 3000 | 80 | 8080 | 5432 | Der Entwicklungsserver lauscht standardmäßig auf Port 3000.
+What is the ORM of Rails called? | Active Record | Data Mapper Pro | Eloquent | Hibernate | Das ORM von Rails heißt Active Record.
+To which table does the model class "Customer" belong by convention? | customers | Customer | tbl_customer | customer_table | Zur Modellklasse „Customer“ gehört per Konvention die Tabelle customers.
+What are "migrations" in Rails? | Ruby files that change the database structure step by step | Moves of the server from one data center to another by truck | Copies of the views | Backups of the data | Migrationen sind Ruby-Dateien, die die Datenbankstruktur schrittweise ändern.
+Which command applies the open migrations? | rails db:migrate | rails db:push | rails migrate.all | rails tables:update | Offene Migrationen wendet rails db:migrate an.
+In which file are the routes defined? | config/routes.rb | app/routes.txt | routes/web.php | public/urls.html | Die Routen definiert man in config/routes.rb.
+What does the line "resources :articles" create in the routes file? | The standard routes for create, read, update and delete | One route for the start page and nothing else at all | A table named articles | A new controller file | Die Zeile „resources :articles“ erzeugt die Standardrouten für Anlegen, Lesen, Ändern und Löschen.
+What is the default template system of Rails called? | ERB | Blade | Jinja2 | Razor | Das Standard-Vorlagensystem von Rails heißt ERB.
+What does "scaffolding" generate? | A model, a controller, views and a migration for a resource | A test server with a copy of the production database on it | A user manual | A backup | Scaffolding erzeugt Model, Controller, Views und Migration für eine Ressource.
+What is the Rails console used for? | Working with the models of the application interactively | Playing games | Editing the CSS | Restarting the server after every change to the code | Mit der Rails-Konsole arbeitet man interaktiv mit den Models der Anwendung.
+What are "strong parameters" for? | Allowing only permitted fields from a form into the model | Making passwords longer | Speeding up the database with additional indexes on it | Encrypting the routes | Strong Parameters lassen nur erlaubte Formularfelder ins Model.
+In which file are the gems of a Rails application listed? | Gemfile | package.json | requirements.txt | pom.xml | Die Gems einer Rails-Anwendung stehen im Gemfile.
+Which well-known platform was originally built with Rails? | GitHub | Wikipedia | WordPress.com | Stack Overflow | Ursprünglich mit Rails gebaut wurde die bekannte Plattform GitHub.
+
+## Rust Programming Language
+What is Rust best known for? | Memory safety without a garbage collector | The simplest syntax of all languages | Running only in the browser | Being an interpreted language | Rust ist vor allem für Speichersicherheit ohne Garbage Collector bekannt.
+At which organization did Rust originate? | At Mozilla | At Oracle | At Apple | At SAP | Rust entstand bei Mozilla.
+Who started the language? | Graydon Hoare | Rob Pike | Anders Hejlsberg | James Gosling | Die Sprache begann Graydon Hoare.
+What is the central concept of Rust's memory management? | Ownership | Garbage collection | Manual free() calls | Reference counting only | Zentrales Konzept der Speicherverwaltung von Rust ist Ownership.
+How many owners does a value have at a time? | Exactly one | At least two | As many as wanted | None | Ein Wert hat zu jedem Zeitpunkt genau einen Besitzer.
+What happens when the owner goes out of scope? | The value is dropped and its memory is freed | The value is copied | The program stops | The value becomes global for the whole program | Verlässt der Besitzer den Gültigkeitsbereich, wird der Wert verworfen und sein Speicher freigegeben.
+What is "borrowing"? | Using a value through a reference without taking ownership | Copying code from a colleague without asking for permission | Renting a server | Deleting a value | Borrowing: einen Wert über eine Referenz nutzen, ohne den Besitz zu übernehmen.
+How many mutable references to a value may exist at the same time? | One | Two | Ten | Any number | Gleichzeitig darf es eine veränderliche Referenz auf einen Wert geben.
+What does the "borrow checker" do? | It checks the ownership and borrowing rules at compile time | It checks the invoices of the cloud provider at the end of a month | It lends books | It runs the tests | Der Borrow Checker prüft die Ownership- und Borrowing-Regeln zur Kompilierzeit.
+Which keyword declares a variable? | let | var | dim | def | Eine Variable deklariert let.
+What is true of variables by default? | They are immutable | They are global | They are untyped | They are strings | Variablen sind standardmäßig unveränderlich.
+Which keyword makes a variable mutable? | mut | var | change | rw | Eine Variable macht das Schlüsselwort mut veränderlich.
+Which keyword declares a function? | fn | func | def | function | Eine Funktion deklariert fn.
+What is println! in Rust? | A macro | A keyword | A class | A comment | println! ist in Rust ein Makro.
+What does the type Option<T> express? | A value that is either Some(value) or None | A setting of the compiler | A list of choices for the user in a menu | A function without a result | Option<T> drückt einen Wert aus, der entweder Some(value) oder None ist.
+What does the type Result<T, E> express? | Either a success value (Ok) or an error (Err) | The result of a test run | The final score of a game or of a football match | The size of a file | Result<T, E> drückt entweder einen Erfolgswert (Ok) oder einen Fehler (Err) aus.
+Which expression compares a value against several patterns? | match | switch-case | select | when | Einen Wert vergleicht match mit mehreren Mustern.
+What is Cargo? | The build tool and package manager of Rust | A ship for servers | A test framework only for Rust unit tests | A code editor | Cargo ist Build-Werkzeug und Paketmanager von Rust.
+What is a package of Rust code called? | A crate | A box | A gem | A jar | Ein Paket mit Rust-Code heißt Crate.
+Where has Rust been accepted as a second language next to C since 2022? | In the Linux kernel | In the HTML standard | In Microsoft Excel | In the SQL standard | Seit 2022 ist Rust als zweite Sprache neben C im Linux-Kernel zugelassen.
+
+## SaltStack Configuration Management
+What is Salt (SaltStack) used for? | Configuration management and remote execution on many servers | Cooking in the office kitchen | Encrypting passwords with salt only and pepper in a database | Designing web pages | Salt (SaltStack) dient der Konfigurationsverwaltung und Fernausführung auf vielen Servern.
+In which language is Salt written? | In Python | In Ruby | In Go | In Perl | Salt ist in Python geschrieben.
+What is the central control server called? | Salt master | Salt boss | Salt king | Salt head | Der zentrale Steuerserver heißt Salt Master.
+What are the managed machines with an agent called? | Minions | Servants | Workers | Puppets | Die verwalteten Maschinen mit Agent heißen Minions.
+What must the master do before it can control a new minion? | Accept the key of the minion | Restart itself | Delete all the other minions | Send an e-mail | Bevor der Master einen neuen Minion steuern kann, muss er dessen Schlüssel akzeptieren.
+Which command tests whether all minions answer? | salt '*' test.ping | salt all ping-now | saltping --every | ping salt.minions | Ob alle Minions antworten, testet salt '*' test.ping.
+What does the '*' mean in this command? | All minions are targeted | The command is repeated | The output is hidden | The master is excluded | Das '*' bedeutet: Alle Minions sind das Ziel.
+What is "remote execution" in Salt? | Running a command on many minions at the same time | Watching TV from a distance with a remote control | Executing a contract | Deleting a remote control | Remote Execution: einen Befehl auf vielen Minions gleichzeitig ausführen.
+What is a "state" in Salt? | A description of how a part of a system should be configured | A country with servers | A status light on a switch that shows whether a port is active | A log entry | Ein State beschreibt, wie ein Teil eines Systems konfiguriert sein soll.
+Which file extension do state files have? | .sls | .salt | .stt | .yml.state | State-Dateien haben die Endung .sls.
+In which format are state files usually written? | In YAML | In XML | In INI | In CSV | State-Dateien schreibt man meist in YAML.
+Which command applies all the assigned states to the minions? | salt '*' state.apply | salt '*' do.everything | salt run --states-all | salt '*' config.push | Alle zugewiesenen States wendet salt '*' state.apply an.
+What is the "highstate"? | The complete set of states that is assigned to a minion | The top floor of the data center building with the best view | A very important server | A kind of alarm | Der Highstate ist die vollständige Menge der States, die einem Minion zugewiesen sind.
+Which file assigns states to minions? | top.sls | main.cfg | start.yml | minions.txt | States ordnet die Datei top.sls den Minions zu.
+What are "grains"? | Facts about a minion, such as its operating system | Small errors in a log file that can be ignored | Food for the servers | Parts of a password | Grains sind Fakten über einen Minion, etwa sein Betriebssystem.
+What are "pillars" used for? | Providing data, such as secrets, only to the minions that need it | Holding up the server room ceiling so that more racks fit in | Drawing charts | Storing the logs | Pillars liefern Daten wie Geheimnisse nur an die Minions, die sie brauchen.
+Which template language is used in state files by default? | Jinja | ERB | Blade | Mustache only | In State-Dateien nutzt man standardmäßig die Vorlagensprache Jinja.
+What does salt-ssh make possible? | Managing systems over SSH without an installed minion | Chatting with colleagues in a secure company chat room | Encrypting the master | Listing the keys only | Mit salt-ssh verwaltet man Systeme per SSH ohne installierten Minion.
+What does "idempotent" mean for a state? | Applying it again changes nothing if the system is already correct | Applying it twice doubles the files on the minion each and every time | It can be applied only once | It has no effect at all | Idempotent: Erneutes Anwenden ändert nichts, wenn das System schon korrekt ist.
+Which tools are typical alternatives to Salt? | Ansible, Puppet and Chef | Word, Excel and Access | Nmap, Wireshark and Burp | Git, SVN and Mercurial | Typische Alternativen zu Salt sind Ansible, Puppet und Chef.
+
+## Scala Programming Language
+On which platform does Scala mainly run? | On the Java Virtual Machine | On the .NET runtime only | On the Python interpreter | On the Erlang VM | Scala läuft vor allem auf der Java Virtual Machine.
+Who created Scala? | Martin Odersky | James Gosling | Rich Hickey | Joe Armstrong | Scala wurde von Martin Odersky entwickelt.
+What does the name Scala stand for? | Scalable language | Scale of a map | Script and Lambda | Scientific calculation | Der Name Scala steht für „scalable language“.
+Which two programming styles does Scala combine? | Object-oriented and functional programming | Assembly and machine code | Markup and styling | Logic and query programming only in Prolog | Scala verbindet objektorientierte und funktionale Programmierung.
+Which keyword declares an immutable value? | val | var | let | const | Einen unveränderlichen Wert deklariert val.
+Which Scala keyword declares a variable that can be reassigned? | var | val | def | mut | Eine neu zuweisbare Variable deklariert var.
+Which keyword defines a method? | def | fun | func | method | Eine Methode definiert def.
+How is Scala typed? | Statically, with type inference | Dynamically | Not at all | Only at run time by the JVM | Scala ist statisch typisiert, mit Typinferenz.
+What is a "case class"? | A class for immutable data with generated methods such as equals and toString | A class for legal cases | A class without fields | A class that cannot be created because its constructor is private and has no body | Eine Case Class ist eine Klasse für unveränderliche Daten mit erzeugten Methoden wie equals und toString.
+What is an "object" declared with the keyword object? | A singleton: exactly one instance | A class with many instances at once | A variable | A package | Ein mit object deklariertes Objekt ist ein Singleton: genau eine Instanz.
+What is a "trait"? | A type that defines methods and can be mixed into classes | A character feature of the developer such as patience | A kind of loop | A test case | Ein Trait ist ein Typ, der Methoden definiert und in Klassen eingemischt werden kann.
+What is "pattern matching" with match used for? | Checking a value against patterns and taking it apart | Finding files on a disk by their names and extensions | Comparing two pictures | Sorting a list | Pattern Matching mit match prüft einen Wert gegen Muster und zerlegt ihn.
+What does the type Option express in Scala? | A value that is Some(value) or None | A menu of the compiler settings | A list of settings | A loop option | Option drückt in Scala einen Wert aus, der Some(value) oder None ist.
+What does an if expression do in Scala, unlike in Java? | It returns a value | It can have no else | It always loops | It needs a semicolon | Ein if-Ausdruck gibt in Scala einen Wert zurück.
+What is a "for comprehension"? | A readable syntax for working with collections and other containers | A loop that never ends | A way of understanding code by reading it aloud to a colleague in a meeting | A comment style | Eine For-Comprehension ist eine lesbare Syntax für die Arbeit mit Collections und anderen Containern.
+What is the classic build tool of Scala called? | sbt | smake | scbuild | scalapack | Das klassische Build-Werkzeug von Scala heißt sbt.
+Which big data framework is written mainly in Scala? | Apache Spark | Apache Hadoop | Apache HBase | Apache Pig | Vor allem in Scala geschrieben ist das Big-Data-Framework Apache Spark.
+How can Scala use Java libraries? | Directly, because both run on the JVM | Not at all | Only after a translation by hand | Only through web services | Scala nutzt Java-Bibliotheken direkt, weil beide auf der JVM laufen.
+What is the REPL of Scala for? | Trying out code interactively | Compiling projects for release | Drawing diagrams | Packaging JAR files | Die REPL von Scala dient dem interaktiven Ausprobieren von Code.
+What changed visibly in the syntax of Scala 3? | Indentation can be used in place of braces | All keywords became capital letters only | Semicolons became mandatory | Classes were removed | In Scala 3 kann Einrückung geschweifte Klammern ersetzen.
