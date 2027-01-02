@@ -326,6 +326,21 @@ html.gwK .enter.alt:hover{background:var(--cyan);border-color:var(--cyan)}
 .k-n{margin-top:14px;font-size:.86rem;color:var(--muted)}
 .k-n b{font:500 .92rem var(--mono);color:var(--text)}
 .k-n .ok b{color:#6FE3A1}
+/* Speicherleiste (2 Jan 2027): eight lights = the way to the learner's next Stufe; opens the Meilensteine page */
+.k-b{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:100%;margin-top:18px;color:var(--muted);font-size:.86rem;line-height:1.35;text-decoration:none;border-radius:8px}
+.k-b[hidden]{display:none}
+.k-b b{font-weight:600;color:var(--text)}
+.k-b:hover .k-bt,.k-b:focus-visible .k-bt{color:var(--text);text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:4px}
+.k-b:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.k-bl{display:inline-flex;gap:4px;flex:none;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.k-bl i{position:relative;width:9px;height:14px;border-radius:2px;background:var(--line);overflow:hidden}
+.k-bl i::after{content:"";position:absolute;inset:0;background:var(--cyan);transform:scaleY(var(--f,0));transform-origin:bottom;transition:transform .32s ease-out}
+.k-bl i.on{overflow:visible;box-shadow:0 0 7px var(--cyan)}
+.k-bl i.on::after{border-radius:2px}
+.k-bd{color:#6FE3A1;font-weight:600}
+@media (prefers-reduced-motion:no-preference){.k-b.neu .k-bl i:first-child::after{transform:none;animation:kbWait 2.8s ease-in-out infinite}@keyframes kbWait{0%,100%{opacity:0}50%{opacity:.6}}}
+@media (prefers-reduced-motion:reduce){.k-bl i::after{transition:none}}
+.k-b + .k-n{margin-top:8px}
 html.gwK .pic img{border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 html.gwK .pic .pl{border-radius:18px}
 /* section heads */
@@ -392,7 +407,7 @@ html.gwK footer{margin-top:44px}
 .k-eto svg{width:18px;height:18px;flex:none}
 html.gwK footer p.gw-upd{margin:14px auto 0}
 html.gwK footer p.gw-upd + p{margin-top:14px}
-@media (prefers-reduced-motion:no-preference){.k-cta,.k-n,.kt,html.gwK .clouds{animation:rise .7s cubic-bezier(.2,.7,.2,1) .28s backwards}}
+@media (prefers-reduced-motion:no-preference){.k-cta,.k-b,.k-n,.kt,html.gwK .clouds{animation:rise .7s cubic-bezier(.2,.7,.2,1) .28s backwards}}
 @media (max-width:860px){html.gwK .hero{grid-template-columns:minmax(0,1fr) clamp(170px,27vw,240px);gap:24px;margin-top:18px}html.gwK .pic{max-width:none;width:100%}html.gwK footer{margin-top:36px}}
 @media (max-width:620px){html.gwK .hero{grid-template-columns:1fr;gap:28px}}
 @media (max-width:560px){html.gwK .pic{max-width:220px}html.gwK .kt,html.gwK .clouds{margin-top:36px}}
@@ -680,6 +695,8 @@ l[(i+(down?1:l.length-1))%l.length].focus();
         </a>
         <a class="enter alt" href="quiz/#zufall" target="_top">Zufallsquiz starten</a>
       </div>
+      <!-- Speicherleiste: the learner's Stufe as eight lights, filled by the script SPEICHERLEISTE -->
+      <a class="k-b" id="kB" href="meilensteine/" target="_top" lang="de" hidden><span class="k-bl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="k-bt" id="kBt"></span></a>
       <!-- numbers of the points row (seitenpunkte.js), filled by the KOMPAKT script -->
       <p class="k-n" id="kN" lang="de" hidden>Fragen im ganzen Gateway: <span class="ok"><b id="kNd">0</b> gelöst</span> · <span><b id="kNo">0</b> offen</span></p>
     </div>
@@ -889,7 +906,7 @@ l[(i+(down?1:l.length-1))%l.length].focus();
   </div>
   <footer lang="de">
     <p class="k-eto"><a href="https://www.englischtraineronline.com" target="_blank" rel="noopener"><svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>www.englischtraineronline.com</a><a href="https://my.visualcv.com/englischtraineronline/" target="_blank" rel="noopener" aria-label="Lebenslauf" title="Lebenslauf"><svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="12" cy="12.5" r="1.8"/><path d="M8.8 18c.4-1.6 1.7-2.4 3.2-2.4s2.8.8 3.2 2.4"/></svg>Lebenslauf</a><a href="https://www.linkedin.com/in/englischtraineronline/" target="_blank" rel="noopener" aria-label="LinkedIn-Profil" title="LinkedIn"><svg viewBox="2.5 2.5 19 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8h.01M12 16v-5M12 13.5c0-1.4 1-2.5 2.5-2.5S17 12 17 13.5V16"/></svg>LinkedIn</a></p>
-    <style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:22px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2027-01-01">1. Januar 2027</time></b></p>
+    <style>p.gw-upd{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:22px 0 0;padding:6px 13px;border:1px solid #1f3040;background:#0e1722;border-radius:999px;font:400 13.5px/1.5 Outfit,system-ui,sans-serif;color:#92a8b8}p.gw-upd::before{content:"";width:8px;height:8px;border-radius:50%;background:#3DDC97;flex:none}p.gw-upd b{color:#e8f1f5;font-weight:600}</style><p class="gw-upd" lang="de">Zuletzt aktualisiert: <b><time datetime="2027-01-02">2. Januar 2027</time></b></p>
     <p class="flinks"><a href="gateway/#kontakt" target="_top">Kontakt &amp; Feedback</a> · <a href="gateway/#impressum" target="_top">Impressum</a> · <a href="gateway/#datenschutz" target="_top">Datenschutz</a></p>
   </footer>
 
@@ -993,6 +1010,46 @@ try{ var kl=D.getElementById("kl"), kp=D.getElementById("klP"), kb=D.getElementB
   if(!take()){ var mo=new MutationObserver(function(){ if(take()) mo.disconnect(); }); mo.observe(D.querySelector("main.page"),{childList:true}); }
   if(location.hash==="#leader") window.addEventListener("load",function(){ if(take()&&kp.hidden) kb.click(); });
 }catch(e){}
+})();
+</script>
+<script>/* SPEICHERLEISTE (2 Jan 2027): eight lights under the buttons show the way to the next Stufe, one light = one eighth.
+   Points and Stufen as on the Meilensteine page: LV must be the same table as LV in meilensteine/meilen.js.
+   Everything is read from this browser; gwStand1 {p} = points at the last look, for "+x seit deinem letzten Besuch". */
+(function(){
+"use strict";
+var LV=[[0,"Bit"],[100,"Byte"],[300,"Kilobyte"],[700,"Megabyte"],[1500,"Gigabyte"],[3000,"Terabyte"],[6000,"Petabyte"],[12000,"Exabyte"],[25000,"Zettabyte"],[50000,"Yottabyte"]];
+var D=document, A=D.getElementById("kB"), T=D.getElementById("kBt"); if(!A||!T) return;
+var L=[].slice.call(A.querySelectorAll("i")), KEY="gwStand1", shown=null, plus=0, up=false, tm=[];
+function get(k){ try{ var o=JSON.parse(localStorage.getItem(k)||"null"); return o&&typeof o==="object"?o:{}; }catch(e){ return {}; } }
+function nf(n){ return Number(n).toLocaleString("de-DE"); }
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function lev(p){ var i=0; while(i<LV.length-1&&p>=LV[i+1][0]) i++; return i; }
+function fill(p){ var i=lev(p), n=LV[i+1], f=n?(p-LV[i][0])/(n[0]-LV[i][0])*8:8;
+  L.forEach(function(x,j){ var v=Math.max(0,Math.min(1,f-j)); if(v>0&&v<.25) v=.25; x.style.setProperty("--f",v.toFixed(2)); x.classList.toggle("on",v===1); }); }
+function paint(){
+  var R=window.GWRang, me=R&&R.me&&R.me(), p=Math.max(me?+get("gwRangM").sum||0:0,+get("gwRang2").c||0), old=get(KEY).p, first=shown===null;
+  if(!first&&p===shown&&A.dataset.n===(me?me.n:"")) return;
+  var from=first?(typeof old==="number"&&old<p?old:0):shown;
+  if(first&&typeof old==="number"||!first){ if(p>from){ plus+=first&&!(old<p)?0:p-from; up=up||plus>0&&lev(p)>lev(first?old:from); } else if(p<from){ plus=0; up=false; } }
+  shown=p; A.dataset.n=me?me.n:"";
+  if(old!==p) try{ localStorage.setItem(KEY,JSON.stringify({p:p})); }catch(e){}
+  var i=lev(p), n=LV[i+1];
+  T.innerHTML=(me?esc(me.n)+" · ":"")+"Stufe <b>"+LV[i][1]+"</b> · "+(!p?"Deine ersten Punkte bringen Licht in die Leiste":n?"noch "+nf(n[0]-p)+" Punkte bis "+n[1]:"höchste Stufe erreicht")+
+    (up?' · <span class="k-bd">Neue Stufe!</span>':plus?' · <span class="k-bd">+'+nf(plus)+" seit deinem letzten Besuch</span>":"");
+  A.title="Deine Meilensteine ansehen"; A.classList.toggle("neu",!p); A.hidden=false;
+  /* the lights run from the old state to the new one; after a new Stufe they fill up once, then start again */
+  tm.forEach(clearTimeout); tm=[]; var a=lev(from);
+  if(p<=from||matchMedia("(prefers-reduced-motion:reduce)").matches){ fill(p); return; }
+  fill(from); var t=450;
+  if(a<i&&from>0){ tm.push(setTimeout(function(){ L.forEach(function(x){ x.style.setProperty("--f","1"); x.classList.add("on"); }); },t)); t+=800; tm.push(setTimeout(function(){ fill(LV[i][0]); },t)); t+=400; }
+  var lo=Math.max(LV[i][0],a<i?0:from);
+  for(var k=1;k<=8;k++) (function(k){ tm.push(setTimeout(function(){ fill(k===8?p:lo+(p-lo)*k/8); },t+k*90)); })(k);
+}
+var go=false; function ready(){ go=true; paint(); }
+window.addEventListener("gwrang",ready);
+window.addEventListener("load",function(){ setTimeout(ready,1500); });
+window.addEventListener("pageshow",function(e){ if(e.persisted&&go) paint(); });
+window.addEventListener("storage",function(e){ if(go&&(!e.key||/^gwRang(1|2|M)$/.test(e.key))) paint(); });
 })();
 </script>
 <script src="leader.js" defer></script>
