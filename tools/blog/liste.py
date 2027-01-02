@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Holt die öffentliche Liste der selbst erstellten Blogbeiträge vom Google-Skript (tools/blog/Code.gs) nach blog/gen/liste.json.
-Läuft stündlich auf GitHub (.github/workflows/blog-liste.yml). Ohne SERVER in blog/gen/gen.js passiert nichts.
+Läuft alle 15 Minuten auf GitHub (.github/workflows/blog-liste.yml). Ohne SERVER in blog/gen/gen.js passiert nichts.
 Nur Codes, deren Thema es im Gateway gibt, kommen in die Liste; der Text eines Beitrags entsteht immer erst im Browser aus dem Material des Gateways.
 Jeder Beitrag nur einmal: ein Eintrag je Thema (der älteste bleibt), und keiner zu einem Thema, das schon einen Beitrag in der Bibliothek hat ("x" in blog/gen/index.json)."""
 import json, pathlib, re, sys, urllib.request
@@ -19,6 +19,6 @@ for x in sorted((x for x in data["list"] if isinstance(x, list) and len(x) == 2 
     if not k or not re.fullmatch(r"\d{4}-\d\d-\d\d", d) or topic in seen or topic in X: continue
     if k[2] in {"t": T, "r": R, "g": U, "w": W}[k[1]]: out.append([c, d]); seen.add(topic)
 out.sort(key=lambda x: x[1], reverse=True)
-f = ROOT/"blog/gen/liste.json"; new = json.dumps(out[:300], separators=(",", ":"))+"\n"
+f = ROOT/"blog/gen/liste.json"; new = json.dumps(out[:3000], separators=(",", ":"))+"\n"
 if f.read_text(encoding="utf-8") != new: f.write_text(new, encoding="utf-8"); print(f"{len(out)} entries written.")
 else: print("No change.")

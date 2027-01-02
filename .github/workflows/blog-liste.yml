@@ -1,9 +1,9 @@
-# Blog: holt stündlich die Liste der selbst erstellten, veröffentlichten Beiträge (tools/blog/liste.py) nach blog/gen/liste.json.
+# Blog: holt alle 15 Minuten die Liste der selbst erstellten, veröffentlichten Beiträge (tools/blog/liste.py) nach blog/gen/liste.json.
 # Solange in blog/gen/gen.js kein SERVER eingetragen ist, tut dieser Lauf nichts.
 name: "Blog: Liste der selbst erstellten Beiträge"
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

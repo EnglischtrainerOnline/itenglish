@@ -1000,7 +1000,7 @@ function quizze(){
   t.setHours(12,0,0,0); t.setDate(t.getDate()-7); old=days.filter(function(x){ return x<=iso(t); });
   if(old.length) base=old[old.length-1]; else { base=days[0]; t=new Date(base+"T12:00:00"); }
   t.setDate(t.getDate()+1); from=iso(t);
-  try{ own=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); own=Array.isArray(own)?own.filter(function(x){ return x&&/^[trg]-/.test(x.c)&&!x.p; }):[]; }catch(e){}
+  try{ own=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); own=Array.isArray(own)?own.filter(function(x){ return x&&/^[trg]-/.test(x.c); }):[]; }catch(e){}
   var plus=NEU.n-NEU.d[base]+own.filter(function(x){ return String(x.d)>=from; }).length;
   D.getElementById("kQn").textContent=f(NEU.n+own.length);
   D.getElementById("kQp").textContent="+"+f(plus);

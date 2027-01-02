@@ -101,31 +101,40 @@ if(nav){
   show(location.hash.slice(1));
 }
 if(more) more.addEventListener("click",function(){ lim+=30; show(cur); });
-/* Selbst erstellte, veröffentlichte Beiträge (blog/gen/liste.json, stündlich von .github/workflows/blog-liste.yml geholt) nach Datum in die Liste einsortieren */
-var G=window.GWBlogGen;
-if(list&&G) fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){
-  if(!L||!L.length) return;
-  return G.base().then(function(B){
-    var once={};   /* jeder Beitrag nur einmal: ein Eintrag je Thema, und keiner zu einem Thema, das schon einen Beitrag in der Bibliothek hat (B.X) */
-    L.forEach(function(x){
-      var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||!/^\d{4}-\d\d-\d\d$/.test(x[1])||B.X[p.t]||once[p.t]) return;
-      once[p.t]=1; x=[p.c,x[1]];
-      var li=D.createElement("li"), e=G.esc; li.className="bp"; li.setAttribute("data-cat",h.cat); li.setAttribute("data-date",x[1]); li.setAttribute("data-seed",x[0]); li.setAttribute("data-pt",h.title);
-      li.innerHTML='<a href="blog/neu/#'+e(x[0])+'"><span class="bm"><time datetime="'+x[1]+'">'+G.datum(x[1])+'</time><b>'+e(G.KIND[p.k][1])+'</b>'+(h.lf?'<i>'+e(h.lf)+'</i>':'')+'<i>'+h.level+'</i><i>selbst erstellt</i></span><strong lang="'+h.lang+'">'+e(h.title)+'</strong><span class="bt">'+e(h.teaser)+'</span></a>';
-      var at=null; [].some.call(list.children,function(o){ var t=o.querySelector("time"), d=o.getAttribute("data-date")||(t&&t.getAttribute("datetime"))||""; if(d<x[1]){ at=o; return true; } });
-      list.insertBefore(li,at);
-    });
-    count(); show(location.hash.slice(1));
-    var bn=D.getElementById("blibn"); if(bn) bn.textContent=zahl(list.children.length);   /* Zahl am Link zur Bibliothek */
-  });
-}).catch(function(){});
+/* Selbst erstellte Beiträge nach Datum in die Liste einsortieren: die eigenen dieses Browsers (gwBlogMine, sofort) und die veröffentlichten (blog/gen/liste.json, alle 15 Minuten von .github/workflows/blog-liste.yml geholt).
+   So steigt die Gesamtzahl mit jedem Klick auf „Zufall“ (Wunsch von Kip, 02.01.2027). Jeder Beitrag nur einmal: ein Eintrag je Thema, und keiner zu einem Thema, das schon einen Beitrag in der Bibliothek hat (B.X) */
+var G=window.GWBlogGen, pub=[], selfs=function(){};
+if(list&&G) (function(){
+  var have={};
+  selfs=function(){
+    return G.base().then(function(B){
+      var want={}, ch=false, M=G.mine();
+      function put(c,d,own){ var p=G.parse(String(c)), h=p&&G.head(B,p); if(!h||!/^\d{4}-\d\d-\d\d$/.test(d)||B.X[p.t]||want[p.t]) return; want[p.t]=1;
+        if(have[p.t]){ have[p.t].toggleAttribute("data-own",own); return; }
+        var li=D.createElement("li"), e=G.esc; li.className="bp"; li.toggleAttribute("data-own",own); li.setAttribute("data-cat",h.cat); li.setAttribute("data-date",d); li.setAttribute("data-seed",p.c); li.setAttribute("data-pt",h.title);
+        li.innerHTML='<a href="blog/neu/#'+e(p.c)+'"><span class="bm"><time datetime="'+d+'">'+G.datum(d)+'</time><b>'+e(G.KIND[p.k][1])+'</b>'+(h.lf?'<i>'+e(h.lf)+'</i>':'')+'<i>'+h.level+'</i><i>selbst erstellt</i></span><strong lang="'+h.lang+'">'+e(h.title)+'</strong><span class="bt">'+e(h.teaser)+'</span></a>';
+        var at=null; [].some.call(list.children,function(o){ var t=o.querySelector("time"), x=o.getAttribute("data-date")||(t&&t.getAttribute("datetime"))||""; if(own?x<=d:x<d){ at=o; return true; } });
+        list.insertBefore(li,at); have[p.t]=li; ch=true;
+      }
+      M.slice().reverse().forEach(function(x){ put(x.c,x.d,true); });   /* der neueste eigene steht zuletzt ganz oben */
+      pub.forEach(function(x){ put(x[0],x[1],false); });
+      Object.keys(have).forEach(function(t){ if(!want[t]){ have[t].remove(); delete have[t]; ch=true; } });
+      if(ch){ count(); show(cur); }
+      D.dispatchEvent(new Event("gwblogself"));
+    }).catch(function(){});
+  };
+  selfs();
+  fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){ if(L&&L.length){ pub=L; selfs(); } }).catch(function(){});
+  D.addEventListener("gwblogmine",selfs); addEventListener("pageshow",selfs);
+  addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===null) selfs(); });
+})();
 /* Immer aktuelle Zahlen auf der Übersicht (Wunsch von Kip, 02.01.2027): alle 30 Sekunden und bei jeder Rückkehr zur Seite fragt sie blog/zahl.json (n = Anzahl, s = Kennung des Bestands; schreibt tools/blog_pages.py).
    Hat sich etwas geändert, holt sie die neue Übersicht und übernimmt neue Beiträge in Liste, Rad und alle Zahlen, ohne Neuladen. Selbst erstellte Beiträge zählt sie sofort mit (nur die dieses Browsers, gwBlogMine). */
 if(nav&&list) (function(){
   var kick=D.querySelector(".kick"), sig=list.getAttribute("data-s")||"", busy=false, news=D.createElement("p");
   news.className="bneu"; news.hidden=true; news.setAttribute("role","status"); nav.parentNode.insertBefore(news,nav);
   function key(li){ var a=li.querySelector("a"); return a?a.getAttribute("href"):""; }
-  function own(){ try{ var a=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); return Array.isArray(a)?a.length:0; }catch(e){ return 0; } }
+  function own(){ return list.querySelectorAll("li[data-own]").length; }
   function nums(){
     var n=list.children.length, d=new Date(), t=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2), h=list.querySelectorAll('time[datetime="'+t+'"]').length, m=own();
     var s="BLOG · "+zahl(n)+(n===1?" Beitrag":" Beiträge")+(h?" · "+zahl(h)+" neu heute":"")+(m?" · "+zahl(m)+" von dir erstellt":"");
@@ -157,8 +166,7 @@ if(nav&&list) (function(){
   }
   nums(); ask(); setInterval(ask,30000);
   D.addEventListener("visibilitychange",ask); addEventListener("pageshow",ask); addEventListener("focus",ask);
-  addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===null)nums(); });
-  D.addEventListener("gwblogmine",nums);
+  D.addEventListener("gwblogself",nums);
 })();
 /* Bibliothek (blog/bibliothek/): die Zahl zählt beim Öffnen hoch; veröffentlichte selbst erstellte Beiträge kommen als Symbole dazu (ihre Skripte werden nur dann geladen) */
 function zahl(n){ return String(n).replace(/\B(?=(\d{3})+$)/g,"."); }
@@ -226,25 +234,30 @@ if(num){
   };
   check(); setInterval(check,30000); D.addEventListener("visibilitychange",check); window.addEventListener("focus",check);
   var load=function(u){ return new Promise(function(ok,no){ var s=D.createElement("script"); s.src=u; s.onload=ok; s.onerror=no; D.head.appendChild(s); }); };
-  fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){
-    if(!L||!L.length) return;
-    return load("blog/bild.js").then(function(){ return load("blog/gen/gen.js"); }).then(function(){ return window.GWBlogGen.base(); }).then(function(B){
-      var G=window.GWBlogGen, box=D.getElementById("lb-selbst"), ul=box&&box.querySelector("ul"), n=0; if(!ul) return;
-      var once={};
-      L.slice().sort(function(a,b){ return a[1]<b[1]?1:a[1]>b[1]?-1:0; }).forEach(function(x){
-        var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||B.X[p.t]||once[p.t]) return;
-        once[p.t]=1; x=[p.c,x[1]];
-        var li=D.createElement("li"); li.setAttribute("data-lf",h.lf||""); li.setAttribute("data-lv",h.level||""); li.innerHTML='<a href="blog/neu/#'+G.esc(x[0])+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+window.GWBild.path(window.GWBild.pick({text:h.title,cat:h.cat})[0])+'"/></svg>'+(h.lf?'<i>'+G.esc(h.lf)+'</i>':'')+'<span lang="'+h.lang+'">'+G.esc(h.title)+'</span></a>';
+  /* Abschnitt „Selbst erstellt“: eigene Beiträge dieses Browsers und veröffentlichte; zählen in der großen Zahl mit */
+  var pubs=[], tools=null, ownL=function(){ try{ var a=JSON.parse(localStorage.getItem("gwBlogMine")||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } };
+  var selbst=function(){
+    var L=ownL().map(function(x){ return [String(x.c),String(x.d)]; }).concat(pubs); if(!L.length&&!extra) return;
+    tools=tools||load("blog/bild.js").then(function(){ return load("blog/gen/gen.js"); });
+    return tools.then(function(){ return window.GWBlogGen.base(); }).then(function(B){
+      var G=window.GWBlogGen, box=D.getElementById("lb-selbst"), ul=box&&box.querySelector("ul"), n=0, once={}; if(!ul) return;
+      ul.innerHTML="";
+      L.sort(function(a,b){ return a[1]<b[1]?1:a[1]>b[1]?-1:0; }).forEach(function(x){
+        var p=G.parse(x[0]), h=p&&G.head(B,p); if(!h||B.X[p.t]||once[p.t]) return; once[p.t]=1;
+        var li=D.createElement("li"); li.setAttribute("data-lf",h.lf||""); li.setAttribute("data-lv",h.level||""); li.innerHTML='<a href="blog/neu/#'+G.esc(p.c)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+window.GWBild.path(window.GWBild.pick({text:h.title,cat:h.cat})[0])+'"/></svg>'+(h.lf?'<i>'+G.esc(h.lf)+'</i>':'')+'<span lang="'+h.lang+'">'+G.esc(h.title)+'</span></a>';
         ul.appendChild(li); n++;
       });
-      if(!n) return;
-      box.hidden=false; box.querySelector(".lbc").textContent=n; total+=n; extra=n; num.setAttribute("data-n",total); num.textContent=zahl(total);
+      box.hidden=!n; box.querySelector(".lbc").textContent=n; total+=n-extra; extra=n; num.setAttribute("data-n",total); num.textContent=zahl(total);
       var w=num.nextElementSibling; if(w&&total>1) w.textContent="Beiträge in der Bibliothek";
-      var j=D.querySelector(".lbj"); if(j){ var a=D.createElement("a"); a.href="blog/bibliothek/#lb-selbst"; a.innerHTML="Selbst erstellt <small>"+n+"</small>"; j.appendChild(a); }
-      var so=D.getElementById("lbR"); if(so){ var o=D.createElement("option"); o.value="selbst"; o.textContent="Selbst erstellt ("+n+")"; so.appendChild(o); if(/(^|[#+])(lb-)?selbst($|\+)/.test(location.hash)) so.value="selbst"; }
+      var kk=D.querySelector(".kick"); if(kk) kk.textContent="BLOG · Bibliothek · "+zahl(total)+" Beiträge";
+      var so=D.getElementById("lbR"); if(so){ var o=so.querySelector('option[value="selbst"]'); if(!n){ if(o) o.remove(); } else { if(!o){ o=D.createElement("option"); o.value="selbst"; so.appendChild(o); } o.textContent="Selbst erstellt ("+n+")"; if(/(^|[#+])(lb-)?selbst($|\+)/.test(location.hash)) so.value="selbst"; } }
       filt();
-    });
-  }).catch(function(){});
+    }).catch(function(){});
+  };
+  selbst();
+  fetch("blog/gen/liste.json").then(function(r){ return r.ok?r.json():[]; }).then(function(L){ if(L&&L.length){ pubs=L; selbst(); } }).catch(function(){});
+  window.addEventListener("pageshow",function(e){ if(e.persisted) selbst(); });
+  window.addEventListener("storage",function(e){ if(e.key==="gwBlogMine"||e.key===null) selbst(); });
 }
 /* Leiste des Trainers: nur mit ?trainer in der Adresse oder auf Geräten, auf denen sein Sprach-Editor eingerichtet ist */
 try{ var s=D.getElementById("bown"); if(s&&(/[?&]trainer\b/.test(location.search)||localStorage.getItem("gwEdVault"))) s.hidden=false; }catch(e){}
