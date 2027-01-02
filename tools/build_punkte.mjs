@@ -57,7 +57,7 @@ for(const [k,f] of [["r","research"],["h","history"],["f","spot"],["v","gaming"]
    Wert: Liste aus  "*"  |  "g:*"  |  ["t", /Muster im Titel/]  |  "t:LF1:*"  |  "=andere Seite" (dieselben Fragen wie dort).
    Nicht genannte Seiten: Themenseiten und Lernfeld-Seiten (thema/…), Quiz mit Code und Blogbeiträge erkennt seitenpunkte.js selbst; alles andere bekommt "*". */
 const SEITEN={
-  "":["*"], "gateway/#pool":["*"], "quiz/":["*"], "meilensteine/":["*"], "thema/":["*"], "uebungen/":["*"], "kurse/":["*"], "lernziele/":["*"], "lernziele/fragen/":["*"], "blog/":["*"], "blog/bibliothek/":["*"], "blog/neu/":["*"],
+  "":["*"], "gateway/#pool":["*"], "quiz/":["*"], "meilensteine/":["*"], "thema/":["*"], "uebungen/":["*"], "kurse/":["*"], "clipkurse/":["*"], "lernziele/":["*"], "lernziele/fragen/":["*"], "blog/":["*"], "blog/bibliothek/":["*"], "blog/neu/":["*"],
   "gateway/#tests":["*"], "gateway/#arbeitsblatt":["*"], "gateway/#einstufung":["*"], "gateway/#gamezone":["*"], "gateway/#quizzone":["*"], "gateway/#show":["*"], "gateway/#jeopardy":["*"], "tech-arcade/":["*"],
   /* Kursinfos */
   "gateway/#willkommen":[["t",/Introducing Yourself/]],

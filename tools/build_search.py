@@ -51,6 +51,7 @@ Originaltexte|gateway/#originale|Echte englische IT-Texte: Sicherheitsmeldungen,
 Lesetrainer|gateway/#lesetrainer|Texte lesen, Wörter anklicken und sofort übersetzen, Wortliste speichern|lesen reading reader readlang übersetzen übersetzung translate translation wörterbuch dictionary vokabeln vocabulary wortliste google drive lesetraining leseverstehen
 Schreibtrainer|gateway/#schreibtrainer|Tickets, E-Mails, Anleitungen und Fehlerberichte schreiben und verbessern|writing write schreiben text prüfen korrigieren grammatikprüfung rechtschreibprüfung grammar check spell checker languagetool deepl write ticket bug report fehlerbericht documentation dokumentation anleitung kunden-e-mail schreibübung
 Vorleser|gateway/#vorleser|Erklärungen zu allen Lernfeld-Themen anhören, dazu eigene Texte, Dateien und Links|lernfeld erklärungen vorlesen vorleser hören hörtraining hörverstehen listening read aloud deutsch german text to speech tts audio aussprache text-vorleser
+Clipkurse|clipkurse/|IT-Themen in kurzen Clips mit englischer Stimme, Untertiteln und Fragen|videokurs video kurs course clips lektionen short lessons roadmap teilnahmebestätigung zertifikat certificate
 Kurse|kurse/|Fertige Kurse zum Durcharbeiten|courses lektionen
 Grammatik|gateway/#grammar|Alle Grammatikthemen mit Übungen und Videos|grammar
 Zeitentafel|gateway/#zeitentafel|Alle Zeitformen, Modalverben und If-Sätze auf einen Blick, Aktiv und Passiv|tenses zeiten übersicht tense chart overview modal verbs modalverben conditionals if-sätze passive passiv
@@ -115,6 +116,12 @@ for f in (ROOT/"thema").glob("*/*/index.html"):
 sys.path.insert(0, str(ROOT/"tools")); sys.dont_write_bytecode = True; import blog_pages
 for b, d in blog_pages.posts():
     if d.get("status") == "published": add("s", d["title"], "Blog · "+blog_pages.CATS[d["category"]]+(" · "+d["lf"] if d.get("lf") else ""), f"blog/{b}/", "blog beitrag "+" ".join(d.get("tags") or []))
+import clip_pages
+for b, d in clip_pages.courses():
+    if d.get("status") == "published":
+        add("s", d["title"], "Clipkurs"+(" · "+d["lf"] if d.get("lf") else ""), f"clipkurse/{b}/", "clipkurs kurs course "+d["title_de"])
+        for k in d["chapters"]:
+            for l in k["lessons"]: add("s", l["t"], "Clip · "+d["title"], f"clipkurse/{b}/#{l['id']}", "clip lektion "+l["de"])
 for f in sorted((ROOT/"thema").glob("*/index.html")):
     m = re.search(r"<title>([^:<|]+): ([^|<]+?) \|", f.read_text(encoding="utf-8")); add("s", html.unescape(m[1]+": "+m[2]), "Alle Themen dieses Bereichs", f"thema/{f.parent.name}/", "lernfeld themen")
 for t in load("gateway/topics.json"): add("t", t["t"], f"{t['lf']} · {M[t['lf']]}", URL[(t["lf"], t["s"], t["n"])], f"{t['lf']}|{t['s']}|{t['n']}", quiz=f"t-{t['lf'].lower()}-{t['s'][0]}{t['n']}")

@@ -44,6 +44,7 @@ var APPS={
     {id:"gz",name:"Spielhalle (IT-Jeopardy)",keys:[["gzGame1","newer"],["gw-jeopardy-own","union",false,"keep"]]},
     {id:"kn",name:"Karteikarten (gelernt-Markierungen)",keys:[["itgw-pv-known","union"],["itgw-lw-known","union"],["itgw-lw-saved","union"],["itgw-co-known","union"]]},
     {id:"ku",name:"Kurse (Übungen und Abschlussquiz)",keys:[["kuProg1","max"],["itg-kurs-last2","set",true]]},
+    {id:"ck",name:"Clipkurse (Clips, Fragen, Praxisaufgaben)",keys:[["ckProg1","max"],["ckSet1","set"]]},
     {id:"lz",name:"Lernziele (Selbstcheck)",keys:[["lzR1","lz"],["lzS1","set"],["due-lz","max"]]},
     {id:"lr",name:"Lesetrainer (Wortliste)",keys:[["lrList1","lr"],["lrSrc1","src"],["lrSet1","set"]]},
     {id:"gr",name:"Grammatik (erledigte Units)",keys:[["itgram-done","union"],["due-gr","max"],["grProg1","max"]]},

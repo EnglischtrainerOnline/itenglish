@@ -1,0 +1,924 @@
+{
+ "title": "From Click to Page: How a Website Reaches You",
+ "title_de": "Vom Klick zur Seite: Wie eine Website zu dir kommt",
+ "status": "published",
+ "date": "2027-01-02",
+ "lf": "LF9",
+ "level": "A2–B1",
+ "teaser": "Du klickst auf einen Link, und eine Sekunde später ist die Seite da. Was ist dazwischen passiert? Neun kurze Clips zeigen es dir Schritt für Schritt, auf einfachem Englisch.",
+ "learn": [
+  "erklären, was Browser, DNS und Webserver tun",
+  "den Weg einer Anfrage auf Englisch Schritt für Schritt beschreiben",
+  "IP-Adressen, Ports und Statuscodes einordnen",
+  "ein paar einfache Befehle zur Fehlersuche benutzen",
+  "eine Störung auf Englisch melden und eingrenzen"
+ ],
+ "needs": [
+  "Englisch ab A2",
+  "Keine IT-Vorkenntnisse"
+ ],
+ "about": "Der Kurs folgt einer einzigen Anfrage durch das Netz: vom Klick im Browser über DNS bis zum Webserver und wieder zurück. Im letzten Kapitel geht etwas schief, und du lernst, wo man zuerst nachsieht und wie man das auf Englisch sagt. Jede Lektion ist ein kurzer Clip mit englischer Stimme und deutschen Untertiteln, dazu kommen Wörter und drei Fragen.",
+ "chapters": [
+  {
+   "t": "One Click, Many Steps",
+   "de": "Ein Klick, viele Schritte",
+   "lessons": [
+    {
+     "id": "what-happens-after-a-click",
+     "t": "What Happens After a Click?",
+     "de": "Was passiert nach einem Klick?",
+     "scenes": [
+      {
+       "show": "title: What happens after a click? | One second, many steps",
+       "en": "Mia starts her first day in an IT team. She clicks a link, and a page opens. Her colleague Ben asks: what just happened in that one second?",
+       "de": "Mia hat ihren ersten Tag in einem IT-Team. Sie klickt auf einen Link, und eine Seite öffnet sich. Ihr Kollege Ben fragt: Was ist in dieser einen Sekunde gerade passiert?"
+      },
+      {
+       "show": "vs: Client: asks for something; Mia's browser | Server: waits for questions; sends the answer",
+       "en": "Two computers talk to each other. One is the client. It asks for something. The other is the server. It waits for questions and sends answers.",
+       "de": "Zwei Computer sprechen miteinander. Der eine ist der Client. Er fragt nach etwas. Der andere ist der Server. Er wartet auf Fragen und schickt Antworten."
+      },
+      {
+       "show": "talk: Guest: One coffee, please. | Waiter: Here you are.",
+       "en": "Think of a café. A guest orders a coffee, and the waiter brings it. The order is the request. The coffee is the response.",
+       "de": "Denk an ein Café. Ein Gast bestellt einen Kaffee, und der Kellner bringt ihn. Die Bestellung ist die Anfrage. Der Kaffee ist die Antwort."
+      },
+      {
+       "show": "flow: *Browser* > Internet > Web server",
+       "en": "Mia's browser is the guest. It sends a request through the internet. The web server reads the request and looks for the page.",
+       "de": "Mias Browser ist der Gast. Er schickt eine Anfrage durch das Internet. Der Webserver liest die Anfrage und sucht die Seite."
+      },
+      {
+       "show": "flow: Web server > Internet > *Browser*",
+       "en": "Then the server sends the page back. The browser puts text, pictures, and colors together and shows the page on the screen.",
+       "de": "Dann schickt der Server die Seite zurück. Der Browser setzt Text, Bilder und Farben zusammen und zeigt die Seite auf dem Bildschirm."
+      },
+      {
+       "show": "list: The client *sends a request* | The server *sends a response*",
+       "en": "So remember: the client sends a request, and the server sends a response. Almost everything on the web works like this.",
+       "de": "Merk dir also: Der Client schickt eine Anfrage, und der Server schickt eine Antwort. Fast alles im Web funktioniert so."
+      }
+     ],
+     "terms": [
+      [
+       "click a link",
+       "auf einen Link klicken"
+      ],
+      [
+       "send a request",
+       "eine Anfrage senden"
+      ],
+      [
+       "send a response",
+       "eine Antwort senden"
+      ],
+      [
+       "wait for an answer",
+       "auf eine Antwort warten"
+      ],
+      [
+       "show the page on the screen",
+       "die Seite auf dem Bildschirm anzeigen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the client do?",
+       "o": [
+        "It asks for something.",
+        "It stores every website.",
+        "It repairs the network."
+       ],
+       "a": 0,
+       "e": "The client is the computer that asks, for example Mia's browser."
+      },
+      {
+       "q": "In the café example, what is the coffee?",
+       "o": [
+        "The order",
+        "The response",
+        "The guest"
+       ],
+       "a": 1,
+       "e": "The waiter brings the coffee, just as a server sends the response."
+      },
+      {
+       "q": "What does the browser do at the end?",
+       "o": [
+        "It deletes the request.",
+        "It calls the web server again.",
+        "It puts the page together."
+       ],
+       "a": 2,
+       "e": "The browser combines text, pictures, and colors into one page."
+      }
+     ]
+    },
+    {
+     "id": "names-and-numbers",
+     "t": "Names for People, Numbers for Machines",
+     "de": "Namen für Menschen, Zahlen für Maschinen",
+     "scenes": [
+      {
+       "show": "title: Names and numbers | Why a server needs two",
+       "en": "People remember names. Computers need numbers. So every website has both: a name for people, and a number for machines.",
+       "de": "Menschen merken sich Namen. Computer brauchen Zahlen. Deshalb hat jede Website beides: einen Namen für Menschen und eine Zahl für Maschinen."
+      },
+      {
+       "show": "vs: Domain name: example.com; easy to remember | IP address: 192.0.2.10; easy for machines",
+       "en": "The name is called a domain name. The number is called an IP address. Both lead to the same server.",
+       "de": "Der Name heißt Domain-Name. Die Zahl heißt IP-Adresse. Beide führen zum selben Server."
+      },
+      {
+       "show": "hub: *Mia's phone* > Mom: 0171..., Ben: 0160..., Office: 030...",
+       "en": "It is like the contacts on a phone. Nobody types the long number of a friend. People tap the name, and the phone dials the number.",
+       "de": "Das ist wie bei den Kontakten im Handy. Niemand tippt die lange Nummer eines Freundes ein. Man tippt auf den Namen, und das Handy wählt die Nummer."
+      },
+      {
+       "show": "term: IP address = IP-Adresse",
+       "en": "An IP address tells the network where to send the data. Without it, a request cannot find its way, just like a letter without an address.",
+       "de": "Eine IP-Adresse sagt dem Netzwerk, wohin die Daten gehen sollen. Ohne sie findet eine Anfrage ihren Weg nicht, wie ein Brief ohne Adresse."
+      },
+      {
+       "show": "vs: IPv4: 192.0.2.10; four numbers | IPv6: 2001:db8::10; much longer",
+       "en": "There are two kinds. The older kind has four numbers with dots. The newer kind is much longer, because the world needs more addresses.",
+       "de": "Es gibt zwei Arten. Die ältere Art hat vier Zahlen mit Punkten. Die neuere Art ist viel länger, weil die Welt mehr Adressen braucht."
+      },
+      {
+       "show": "flow: example.com > *?* > 192.0.2.10",
+       "en": "Remember: people use the name, and machines use the number. But who turns the name into the number? That is the next clip.",
+       "de": "Merk dir: Menschen benutzen den Namen, Maschinen die Zahl. Aber wer macht aus dem Namen die Zahl? Das zeigt der nächste Clip."
+      }
+     ],
+     "terms": [
+      [
+       "remember a name",
+       "sich einen Namen merken"
+      ],
+      [
+       "type an address",
+       "eine Adresse eintippen"
+      ],
+      [
+       "a domain name",
+       "ein Domain-Name"
+      ],
+      [
+       "lead to the same server",
+       "zum selben Server führen"
+      ],
+      [
+       "find its way",
+       "seinen Weg finden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why do websites have domain names?",
+       "o": [
+        "Names are easier for people.",
+        "Names make a page load faster.",
+        "Names protect the server."
+       ],
+       "a": 0,
+       "e": "People remember a name much better than a number."
+      },
+      {
+       "q": "What does an IP address tell the network?",
+       "o": [
+        "How old the server is",
+        "Where to send the data",
+        "Which browser Mia uses"
+       ],
+       "a": 1,
+       "e": "It works like the address on a letter."
+      },
+      {
+       "q": "Why is the newer kind of IP address longer?",
+       "o": [
+        "It hides the name of the user.",
+        "It is easier to read aloud.",
+        "The world needs more addresses."
+       ],
+       "a": 2,
+       "e": "Longer addresses give many more possible combinations."
+      }
+     ]
+    },
+    {
+     "id": "dns-the-phone-book",
+     "t": "DNS: The Phone Book of the Internet",
+     "de": "DNS: Das Telefonbuch des Internets",
+     "scenes": [
+      {
+       "show": "title: DNS | The phone book of the internet",
+       "en": "Mia types a name into her browser. Her computer does not know the number yet. So it asks for help. This help is called DNS.",
+       "de": "Mia tippt einen Namen in ihren Browser. Ihr Computer kennt die Zahl noch nicht. Also bittet er um Hilfe. Diese Hilfe heißt DNS."
+      },
+      {
+       "show": "flow: Mia's computer > *DNS server* > 192.0.2.10",
+       "en": "The computer sends a question to a DNS server: what is the address of example.com? The DNS server answers with the IP address.",
+       "de": "Der Computer schickt eine Frage an einen DNS-Server: Wie lautet die Adresse von example.com? Der DNS-Server antwortet mit der IP-Adresse."
+      },
+      {
+       "show": "list: Name: *example.com* | Number: *192.0.2.10*",
+       "en": "DNS works like a phone book. Someone looks up a name and finds the number next to it. Only then can the call begin.",
+       "de": "DNS funktioniert wie ein Telefonbuch. Man schlägt einen Namen nach und findet daneben die Nummer. Erst dann kann der Anruf beginnen."
+      },
+      {
+       "show": "term: look up a name = einen Namen nachschlagen",
+       "en": "In English, this is called a DNS lookup. It usually takes only a few milliseconds, so nobody notices it.",
+       "de": "Auf Englisch heißt das DNS lookup, also Nachschlagen. Es dauert meist nur wenige Millisekunden, deshalb merkt es niemand."
+      },
+      {
+       "show": "vs: First visit: ask the DNS server | Second visit: *use the saved answer*",
+       "en": "The computer saves the answer for a while. This memory is called a cache. On the next visit, it does not need to ask again.",
+       "de": "Der Computer speichert die Antwort eine Zeit lang. Dieser Speicher heißt Cache. Beim nächsten Besuch muss er nicht noch einmal fragen."
+      },
+      {
+       "show": "flow: Name > *DNS* > Number > Website",
+       "en": "So remember: DNS turns a name into a number. When DNS does not work, the websites are still there, but the computer cannot find them by name.",
+       "de": "Merk dir also: DNS macht aus einem Namen eine Zahl. Wenn DNS nicht funktioniert, sind die Websites noch da, aber der Computer findet sie nicht über ihren Namen."
+      }
+     ],
+     "terms": [
+      [
+       "look up an address",
+       "eine Adresse nachschlagen"
+      ],
+      [
+       "ask a DNS server",
+       "einen DNS-Server fragen"
+      ],
+      [
+       "save the answer",
+       "die Antwort speichern"
+      ],
+      [
+       "take a few milliseconds",
+       "ein paar Millisekunden dauern"
+      ],
+      [
+       "find a website by name",
+       "eine Website über den Namen finden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does DNS do?",
+       "o": [
+        "It saves passwords for websites.",
+        "It turns a name into a number.",
+        "It makes pictures smaller."
+       ],
+       "a": 1,
+       "e": "DNS answers a name with the matching IP address."
+      },
+      {
+       "q": "Why is the second visit often faster?",
+       "o": [
+        "The website has fewer visitors.",
+        "The network cable is warm.",
+        "The answer is already saved."
+       ],
+       "a": 2,
+       "e": "The answer is in the cache, so no new question is needed."
+      },
+      {
+       "q": "DNS does not work. What is true?",
+       "o": [
+        "The websites still exist.",
+        "All websites are deleted.",
+        "The computer is broken."
+       ],
+       "a": 0,
+       "e": "The servers are still running, but their names cannot be looked up."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Erkläre den Klick in 60 Sekunden",
+    "steps": [
+     "Öffne eine Website, die du oft benutzt.",
+     "Schreib vier Schritte auf: vom Klick bis zur fertigen Seite. Benutze request, DNS, server und response.",
+     "Erkläre die Schritte laut auf Englisch, als wäre jemand neu im Team.",
+     "Nimm dich mit dem Handy auf und hör es dir einmal an."
+    ],
+    "phrases": [
+     [
+      "First, the browser asks for the address.",
+      "Zuerst fragt der Browser nach der Adresse."
+     ],
+     [
+      "Then it sends a request to the server.",
+      "Dann schickt er eine Anfrage an den Server."
+     ],
+     [
+      "Finally, the page appears on the screen.",
+      "Zum Schluss erscheint die Seite auf dem Bildschirm."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "On the Way to the Server",
+   "de": "Auf dem Weg zum Server",
+   "lessons": [
+    {
+     "id": "data-travels-in-packets",
+     "t": "Data Travels in Small Packets",
+     "de": "Daten reisen in kleinen Paketen",
+     "scenes": [
+      {
+       "show": "title: Small packets | How a big picture travels",
+       "en": "A page has a large photo. Does it travel through the network in one piece? No. The network cuts it into many small packets.",
+       "de": "Eine Seite hat ein großes Foto. Reist es in einem Stück durch das Netzwerk? Nein. Das Netzwerk zerlegt es in viele kleine Pakete."
+      },
+      {
+       "show": "flow: Photo > *Packet 1, 2, 3* > Photo",
+       "en": "Imagine a puzzle in many envelopes. Every envelope carries one piece and a number. At the end, someone puts the puzzle together again.",
+       "de": "Stell dir ein Puzzle in vielen Briefumschlägen vor. In jedem Umschlag sind ein Teil und eine Nummer. Am Ende setzt jemand das Puzzle wieder zusammen."
+      },
+      {
+       "show": "list: Where it comes from | Where it goes | *Which piece it is*",
+       "en": "Every packet carries some extra information: where it comes from, where it goes, and which piece it is.",
+       "de": "Jedes Paket trägt ein paar Zusatzangaben: woher es kommt, wohin es geht und welches Teil es ist."
+      },
+      {
+       "show": "flow: Mia > *Router* > *Router* > Server",
+       "en": "On the way, the packets pass several routers. A router reads the destination and sends the packet in the right direction, like a sign at a crossroads.",
+       "de": "Unterwegs kommen die Pakete an mehreren Routern vorbei. Ein Router liest das Ziel und schickt das Paket in die richtige Richtung, wie ein Schild an einer Kreuzung."
+      },
+      {
+       "show": "talk: Server: Packet 4 is missing. | Sender: I will send it again.",
+       "en": "Sometimes a packet gets lost. Then the receiver notices that a number is missing, and the sender sends that one packet again.",
+       "de": "Manchmal geht ein Paket verloren. Dann merkt der Empfänger, dass eine Nummer fehlt, und der Sender schickt genau dieses Paket noch einmal."
+      },
+      {
+       "show": "num: 1 packet | is sent again, not the whole photo",
+       "en": "So remember: data travels in small, numbered packets. If one gets lost, only that one must travel again.",
+       "de": "Merk dir also: Daten reisen in kleinen, nummerierten Paketen. Geht eines verloren, muss nur dieses eine noch einmal reisen."
+      }
+     ],
+     "terms": [
+      [
+       "travel through the network",
+       "durch das Netzwerk reisen"
+      ],
+      [
+       "carry a number",
+       "eine Nummer tragen"
+      ],
+      [
+       "pass several routers",
+       "mehrere Router passieren"
+      ],
+      [
+       "get lost",
+       "verloren gehen"
+      ],
+      [
+       "send a packet again",
+       "ein Paket noch einmal senden"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why does every packet have a number?",
+       "o": [
+        "The number shows its price.",
+        "The receiver can put the pieces in order.",
+        "The router counts the visitors."
+       ],
+       "a": 1,
+       "e": "The numbers show which piece belongs where."
+      },
+      {
+       "q": "What does a router do with a packet?",
+       "o": [
+        "It sends it in the right direction.",
+        "It opens it and prints it.",
+        "It keeps it for one day."
+       ],
+       "a": 0,
+       "e": "A router reads the destination and passes the packet on."
+      },
+      {
+       "q": "One packet gets lost. What happens?",
+       "o": [
+        "The whole photo starts again.",
+        "The website is switched off.",
+        "Only this packet is sent again."
+       ],
+       "a": 2,
+       "e": "The other packets have already arrived, so one is enough."
+      }
+     ]
+    },
+    {
+     "id": "ports-doors-of-a-server",
+     "t": "Ports: The Doors of a Server",
+     "de": "Ports: Die Türen eines Servers",
+     "scenes": [
+      {
+       "show": "title: Ports | One building, many doors",
+       "en": "One server can do many jobs at the same time. It can send web pages, receive emails, and share files. How does a packet find the right job?",
+       "de": "Ein Server kann viele Aufgaben gleichzeitig erledigen. Er kann Webseiten schicken, E-Mails empfangen und Dateien freigeben. Wie findet ein Paket die richtige Aufgabe?"
+      },
+      {
+       "show": "hub: Server 192.0.2.10 > *Door 443*, Door 22, Door 25",
+       "en": "Think of a large building with one address and many doors. The address is the IP address. The door number is called a port.",
+       "de": "Denk an ein großes Gebäude mit einer Adresse und vielen Türen. Die Adresse ist die IP-Adresse. Die Nummer der Tür heißt Port."
+      },
+      {
+       "show": "list: *443: secure web pages* | 22: remote access for admins | 25: email between servers",
+       "en": "Some numbers are well known. Secure web pages use port four four three. Admins often use port twenty-two to work on a server from far away.",
+       "de": "Einige Nummern sind sehr bekannt. Sichere Webseiten benutzen Port 443. Admins benutzen oft Port 22, um aus der Ferne auf einem Server zu arbeiten."
+      },
+      {
+       "show": "vs: Open port: a program is listening | Closed port: nobody answers",
+       "en": "If a program is waiting behind the door, we say: the port is open. If nobody is there, the port is closed.",
+       "de": "Wenn hinter der Tür ein Programm wartet, sagen wir: Der Port ist offen. Ist niemand da, ist der Port geschlossen."
+      },
+      {
+       "show": "flow: Internet > *Firewall* > Server",
+       "en": "A firewall stands in front of the doors like a guard. It lets visitors in through some doors and blocks the others.",
+       "de": "Eine Firewall steht wie ein Wachmann vor den Türen. Sie lässt Besucher durch manche Türen hinein und sperrt die anderen."
+      },
+      {
+       "show": "term: open a port = einen Port öffnen",
+       "en": "So remember: the IP address finds the server, and the port finds the right program. Open only the ports that are really needed.",
+       "de": "Merk dir also: Die IP-Adresse findet den Server, und der Port findet das richtige Programm. Öffne nur die Ports, die man wirklich braucht."
+      }
+     ],
+     "terms": [
+      [
+       "use a port",
+       "einen Port benutzen"
+      ],
+      [
+       "listen on a port",
+       "auf einem Port lauschen"
+      ],
+      [
+       "block a connection",
+       "eine Verbindung sperren"
+      ],
+      [
+       "work on a server from far away",
+       "aus der Ferne auf einem Server arbeiten"
+      ],
+      [
+       "let visitors in",
+       "Besucher hineinlassen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "In the building example, what is the port?",
+       "o": [
+        "The street",
+        "The door number",
+        "The roof"
+       ],
+       "a": 1,
+       "e": "The building has one address, and each door has its own number."
+      },
+      {
+       "q": "What does it mean when a port is open?",
+       "o": [
+        "A program is waiting there.",
+        "The server has no password.",
+        "The cable is not connected."
+       ],
+       "a": 0,
+       "e": "Behind an open port, a program listens for requests."
+      },
+      {
+       "q": "What is the job of the firewall here?",
+       "o": [
+        "It makes the server faster.",
+        "It writes the web pages.",
+        "It lets in some visitors and blocks others."
+       ],
+       "a": 2,
+       "e": "It works like a guard in front of the doors."
+      }
+     ]
+    },
+    {
+     "id": "https-a-closed-envelope",
+     "t": "HTTPS: A Closed Envelope",
+     "de": "HTTPS: Ein geschlossener Umschlag",
+     "scenes": [
+      {
+       "show": "title: HTTPS | Why the S matters",
+       "en": "Ben writes a password on a postcard. Would anybody send that? Of course not. Everybody on the way could read it.",
+       "de": "Ben schreibt ein Passwort auf eine Postkarte. Würde das jemand verschicken? Natürlich nicht. Alle unterwegs könnten es lesen."
+      },
+      {
+       "show": "vs: HTTP: a postcard; everybody can read it | HTTPS: a closed envelope; *only the receiver can read it*",
+       "en": "A page with HTTP is like a postcard. A page with HTTPS is like a closed envelope. The letter S stands for secure.",
+       "de": "Eine Seite mit HTTP ist wie eine Postkarte. Eine Seite mit HTTPS ist wie ein geschlossener Umschlag. Das S steht für secure, also sicher."
+      },
+      {
+       "show": "flow: Password > *k7#xQ2!* > Password",
+       "en": "The browser and the server encrypt the data. This means they change it into a secret code. On the way, it looks like nonsense.",
+       "de": "Browser und Server verschlüsseln die Daten. Das heißt, sie verwandeln sie in einen Geheimcode. Unterwegs sieht das aus wie Unsinn."
+      },
+      {
+       "show": "term: a certificate = ein Zertifikat",
+       "en": "But is it really the right server? It shows a certificate, like an ID card. The browser checks the name and the date on it.",
+       "de": "Aber ist es wirklich der richtige Server? Er zeigt ein Zertifikat, wie einen Ausweis. Der Browser prüft den Namen und das Datum darauf."
+      },
+      {
+       "show": "talk: Browser: This certificate is too old. | Ben: Then we need a new one today.",
+       "en": "A certificate is only valid for a limited time. If it is too old, the browser shows a warning, and many visitors leave.",
+       "de": "Ein Zertifikat ist nur eine begrenzte Zeit gültig. Ist es zu alt, zeigt der Browser eine Warnung, und viele Besucher gehen wieder."
+      },
+      {
+       "show": "list: HTTPS protects *the way* | It does not make *every website* honest",
+       "en": "Be careful: HTTPS protects the data on the way. It does not promise that the people behind a website are honest.",
+       "de": "Vorsicht: HTTPS schützt die Daten auf dem Weg. Es verspricht nicht, dass die Leute hinter einer Website ehrlich sind."
+      }
+     ],
+     "terms": [
+      [
+       "encrypt the data",
+       "die Daten verschlüsseln"
+      ],
+      [
+       "check a certificate",
+       "ein Zertifikat prüfen"
+      ],
+      [
+       "show a warning",
+       "eine Warnung anzeigen"
+      ],
+      [
+       "be valid for a limited time",
+       "eine begrenzte Zeit gültig sein"
+      ],
+      [
+       "protect the data on the way",
+       "die Daten auf dem Weg schützen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why is HTTP like a postcard?",
+       "o": [
+        "It is always very short.",
+        "It costs less money.",
+        "Others can read it on the way."
+       ],
+       "a": 2,
+       "e": "Without encryption, the text is open to everybody in between."
+      },
+      {
+       "q": "What does the browser check on a certificate?",
+       "o": [
+        "The color and the size",
+        "The name and the date",
+        "The price and the country"
+       ],
+       "a": 1,
+       "e": "They show whether it belongs to this server and is still valid."
+      },
+      {
+       "q": "What does HTTPS not promise?",
+       "o": [
+        "That the website is honest",
+        "That the data is encrypted",
+        "That the way is protected"
+       ],
+       "a": 0,
+       "e": "HTTPS protects the connection, but a dishonest website can use it too."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Sieh dir ein Zertifikat an",
+    "steps": [
+     "Öffne eine Website, die du kennst, und klicke auf das Symbol links neben der Adresse.",
+     "Suche die Angaben zum Zertifikat und notiere, bis wann es gültig ist.",
+     "Schreib zwei englische Sätze: für welche Website es gilt und wann es abläuft."
+    ],
+    "phrases": [
+     [
+      "The certificate is valid until March.",
+      "Das Zertifikat ist bis März gültig."
+     ],
+     [
+      "It belongs to this website.",
+      "Es gehört zu dieser Website."
+     ]
+    ]
+   }
+  },
+  {
+   "t": "When Something Goes Wrong",
+   "de": "Wenn etwas schiefgeht",
+   "lessons": [
+    {
+     "id": "status-codes",
+     "t": "Status Codes: The Short Answer",
+     "de": "Statuscodes: Die kurze Antwort",
+     "scenes": [
+      {
+       "show": "title: 404 | What is the server trying to say?",
+       "en": "Mia clicks a link and sees a big number: four oh four. The server is not broken. It is giving her a short answer.",
+       "de": "Mia klickt auf einen Link und sieht eine große Zahl: 404. Der Server ist nicht kaputt. Er gibt ihr eine kurze Antwort."
+      },
+      {
+       "show": "list: 2xx: Here you are. | 3xx: Please go over there. | 4xx: *Your request has a problem.* | 5xx: *I have a problem.*",
+       "en": "Every response has a status code with three digits. The first digit is the most important one. It shows what kind of answer it is.",
+       "de": "Jede Antwort hat einen Statuscode mit drei Ziffern. Die erste Ziffer ist die wichtigste. Sie zeigt, um welche Art von Antwort es geht."
+      },
+      {
+       "show": "num: 200 | OK, everything is fine",
+       "en": "Two hundred means: everything is fine. Users never see this number, because they simply see the page.",
+       "de": "200 bedeutet: Alles ist in Ordnung. Nutzer sehen diese Zahl nie, denn sie sehen einfach die Seite."
+      },
+      {
+       "show": "num: 404 | Not found",
+       "en": "Four oh four means: I am here, but I cannot find this page. Often the address has a typo, or someone moved the page.",
+       "de": "404 bedeutet: Ich bin da, aber ich finde diese Seite nicht. Oft ist ein Tippfehler in der Adresse, oder jemand hat die Seite verschoben."
+      },
+      {
+       "show": "num: 500 | Internal server error",
+       "en": "Five hundred means: the server itself has a problem. Visitors can do nothing here. The team must look at the server.",
+       "de": "500 bedeutet: Der Server selbst hat ein Problem. Besucher können hier nichts tun. Das Team muss sich den Server ansehen."
+      },
+      {
+       "show": "vs: Starts with 4: *check the request* | Starts with 5: *check the server*",
+       "en": "So remember: a code that starts with four points to the request. A code that starts with five points to the server.",
+       "de": "Merk dir also: Ein Code, der mit 4 beginnt, zeigt auf die Anfrage. Ein Code, der mit 5 beginnt, zeigt auf den Server."
+      }
+     ],
+     "terms": [
+      [
+       "see an error message",
+       "eine Fehlermeldung sehen"
+      ],
+      [
+       "have a typo",
+       "einen Tippfehler haben"
+      ],
+      [
+       "move a page",
+       "eine Seite verschieben"
+      ],
+      [
+       "point to the server",
+       "auf den Server hinweisen"
+      ],
+      [
+       "everything is fine",
+       "alles ist in Ordnung"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "What does the code 404 mean?",
+       "o": [
+        "The server is switched off.",
+        "The page cannot be found.",
+        "The user is not allowed to write."
+       ],
+       "a": 1,
+       "e": "The server answers, but it does not have this page."
+      },
+      {
+       "q": "A page shows the code 500. Who must act?",
+       "o": [
+        "The visitor of the page",
+        "The owner of the cable",
+        "The team behind the server"
+       ],
+       "a": 2,
+       "e": "The problem is on the server, so visitors cannot solve it."
+      },
+      {
+       "q": "Why do users never see the code 200?",
+       "o": [
+        "They see the page instead.",
+        "The code is a secret.",
+        "The browser changes it to 404."
+       ],
+       "a": 0,
+       "e": "200 means success, and then the browser simply shows the page."
+      }
+     ]
+    },
+    {
+     "id": "first-checks",
+     "t": "Three First Checks",
+     "de": "Drei erste Prüfungen",
+     "scenes": [
+      {
+       "show": "title: The website is down! | Where do we start?",
+       "en": "The phone rings. A customer says: the website is down. Ben does not panic. He starts with three simple checks.",
+       "de": "Das Telefon klingelt. Eine Kundin sagt: Die Website ist nicht erreichbar. Ben gerät nicht in Panik. Er beginnt mit drei einfachen Prüfungen."
+      },
+      {
+       "show": "list: *Is it only one person?* | Does the name work? | Does the server answer?",
+       "en": "First question: is it only one person? Ben opens the page on his own phone. If it works there, the problem is close to the customer.",
+       "de": "Erste Frage: Betrifft es nur eine Person? Ben öffnet die Seite auf seinem eigenen Handy. Wenn sie dort funktioniert, liegt das Problem in der Nähe der Kundin."
+      },
+      {
+       "show": "code: nslookup example.com\n---\nName:    example.com\nAddress: 192.0.2.10",
+       "en": "Second question: does the name work? The command nslookup asks DNS for the address. If an address comes back, DNS works.",
+       "de": "Zweite Frage: Funktioniert der Name? Der Befehl nslookup fragt DNS nach der Adresse. Kommt eine Adresse zurück, funktioniert DNS."
+      },
+      {
+       "show": "code: ping example.com\n---\nReply from 192.0.2.10: time=12ms\nReply from 192.0.2.10: time=11ms",
+       "en": "Third question: does the server answer? The command ping sends a small hello. If a reply comes back, the server can be reached.",
+       "de": "Dritte Frage: Antwortet der Server? Der Befehl ping schickt ein kleines Hallo. Kommt eine Antwort zurück, ist der Server erreichbar."
+      },
+      {
+       "show": "vs: Reply: the server can be reached | No reply: *maybe ping is blocked*",
+       "en": "Be careful here. Some servers do not answer ping on purpose. No reply is a hint, but it is not proof.",
+       "de": "Hier ist Vorsicht nötig. Manche Server antworten absichtlich nicht auf ping. Keine Antwort ist ein Hinweis, aber kein Beweis."
+      },
+      {
+       "show": "flow: One person? > Name? > *Server?*",
+       "en": "So remember: first the person, then the name, then the server. Small steps in a fixed order save a lot of time.",
+       "de": "Merk dir also: zuerst die Person, dann der Name, dann der Server. Kleine Schritte in fester Reihenfolge sparen viel Zeit."
+      }
+     ],
+     "terms": [
+      [
+       "the website is down",
+       "die Website ist nicht erreichbar"
+      ],
+      [
+       "start with simple checks",
+       "mit einfachen Prüfungen beginnen"
+      ],
+      [
+       "run a command",
+       "einen Befehl ausführen"
+      ],
+      [
+       "reach a server",
+       "einen Server erreichen"
+      ],
+      [
+       "save a lot of time",
+       "viel Zeit sparen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "The page works on Ben's phone. What does this show?",
+       "o": [
+        "The problem is close to the customer.",
+        "The server needs a new disk.",
+        "The domain name is wrong."
+       ],
+       "a": 0,
+       "e": "If others can open the page, the server and its name are fine."
+      },
+      {
+       "q": "What does nslookup show?",
+       "o": [
+        "The password of the server",
+        "The number of visitors",
+        "The address behind a name"
+       ],
+       "a": 2,
+       "e": "It asks DNS and prints the IP address."
+      },
+      {
+       "q": "There is no reply to ping. What is the best conclusion?",
+       "o": [
+        "The server was stolen.",
+        "It is only a hint, so keep checking.",
+        "The website is deleted for good."
+       ],
+       "a": 1,
+       "e": "Some servers block ping, so one missing reply proves nothing."
+      }
+     ]
+    },
+    {
+     "id": "report-the-problem",
+     "t": "Report the Problem Clearly",
+     "de": "Melde das Problem klar",
+     "scenes": [
+      {
+       "show": "title: Say it clearly | A good report saves an hour",
+       "en": "Ben cannot solve the problem alone. He must write to the hosting company, in English. What belongs in a good report?",
+       "de": "Ben kann das Problem nicht allein lösen. Er muss der Hosting-Firma schreiben, auf Englisch. Was gehört in eine gute Meldung?"
+      },
+      {
+       "show": "vs: Bad: It doesn't work!; Please help! | Good: what, since when; *what we checked*",
+       "en": "It does not work is not enough. Nobody can help with that. A good report answers three questions.",
+       "de": "Es funktioniert nicht, das reicht nicht. Damit kann niemand helfen. Eine gute Meldung beantwortet drei Fragen."
+      },
+      {
+       "show": "list: *What* do users see? | *Since when* does it happen? | *What* did the team check?",
+       "en": "What do users see? Since when does it happen? And what did the team already check? These three answers save many questions.",
+       "de": "Was sehen die Nutzer? Seit wann passiert es? Und was hat das Team schon geprüft? Diese drei Antworten sparen viele Rückfragen."
+      },
+      {
+       "show": "talk: Ben: Our website has shown error 500 since 9 a.m. | Ben: DNS works, and the server answers ping.",
+       "en": "Ben writes: our website has shown error five hundred since nine a.m. DNS works, and the server answers ping. That is short and complete.",
+       "de": "Ben schreibt: Unsere Website zeigt seit 9 Uhr den Fehler 500. DNS funktioniert, und der Server antwortet auf ping. Das ist kurz und vollständig."
+      },
+      {
+       "show": "term: since 9 a.m. = seit 9 Uhr",
+       "en": "Look at the grammar. The problem started in the past and is still there. So English uses has shown, together with since.",
+       "de": "Sieh dir die Grammatik an. Das Problem begann in der Vergangenheit und ist noch da. Deshalb steht im Englischen has shown zusammen mit since."
+      },
+      {
+       "show": "flow: What? > Since when? > *What was checked?*",
+       "en": "So remember: what, since when, and what was checked. With this, the problem reaches the right person fast.",
+       "de": "Merk dir also: was, seit wann und was schon geprüft wurde. Damit kommt ein Problem schnell zur richtigen Person."
+      }
+     ],
+     "terms": [
+      [
+       "report a problem",
+       "ein Problem melden"
+      ],
+      [
+       "solve the problem alone",
+       "das Problem allein lösen"
+      ],
+      [
+       "answer three questions",
+       "drei Fragen beantworten"
+      ],
+      [
+       "show an error since 9 a.m.",
+       "seit 9 Uhr einen Fehler anzeigen"
+      ],
+      [
+       "save many questions",
+       "viele Rückfragen sparen"
+      ]
+     ],
+     "quiz": [
+      {
+       "q": "Why is \"It doesn't work\" a bad report?",
+       "o": [
+        "It is too polite for an email.",
+        "It gives no useful facts.",
+        "It contains too many numbers."
+       ],
+       "a": 1,
+       "e": "Nobody can see what happens or since when."
+      },
+      {
+       "q": "Which sentence is correct?",
+       "o": [
+        "The website shows an error since 9 a.m.",
+        "The website is showing an error since 9 a.m.",
+        "The website has shown an error since 9 a.m."
+       ],
+       "a": 2,
+       "e": "It started in the past and is still true, so the present perfect is right."
+      },
+      {
+       "q": "Why does Ben write what he already checked?",
+       "o": [
+        "The other team does not repeat it.",
+        "The email looks longer.",
+        "The customer pays for it."
+       ],
+       "a": 0,
+       "e": "The hosting company can start with the next step."
+      }
+     ]
+    }
+   ],
+   "task": {
+    "t": "Schreib eine Störungsmeldung",
+    "steps": [
+     "Denk dir eine Störung aus, zum Beispiel einen Drucker oder eine Website.",
+     "Schreib drei englische Sätze: was die Nutzer sehen, seit wann, und was du geprüft hast.",
+     "Prüfe die Zeitform: has shown oder has been zusammen mit since.",
+     "Lies deine Meldung laut vor oder lass sie im Kurs gegenlesen."
+    ],
+    "phrases": [
+     [
+      "Users have seen this error since this morning.",
+      "Die Nutzer sehen diesen Fehler seit heute Morgen."
+     ],
+     [
+      "We have already checked the network connection.",
+      "Wir haben die Netzwerkverbindung schon geprüft."
+     ],
+     [
+      "Could you please look at the server?",
+      "Könnten Sie sich bitte den Server ansehen?"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -22,7 +22,7 @@ MENU = [
    [("Gruppenaufgaben", "#aufgaben"), ("Selbstlernen", "#selbstlernen")],
    [("Durchsagen", "#durchsagen"), ("Folien", "#folien", "praesentationen"), ("Gruppennachricht", "#nachricht"), ("Notizen", "#notes"), ("Zusammenfassungen", "#zusammenfassungen")]]),
  ("Lernweg", "subWeg", "#lernweg", [[
-   ("Einstufungstest", "#einstufung"), ("Lernpfad", "#lernpfad"), ("Lerntipps", "#lerntipps"), ("Lernziele", "lernziele/"), ("Mikrolernen", "#heute")]]),
+   ("Clipkurse", "clipkurse/"), ("Einstufungstest", "#einstufung"), ("Lernpfad", "#lernpfad"), ("Lerntipps", "#lerntipps"), ("Lernziele", "lernziele/"), ("Mikrolernen", "#heute")]]),
  ("Sprache", "subSprache", "#sprache", [
    [("Grammatik", "#grammar"), ("Häufige Fehler", "#fehler"), ("Partikelverben", "#phrasal"), ("Redemittel", "#phrasen"), ("Satzbau", "#satzbau"),
     ("Verbindungswörter", "#linking"), ("Zeitentafel", "#zeitentafel"), ("Zeitformen", "#tensetrainer")],

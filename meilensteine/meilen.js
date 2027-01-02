@@ -15,7 +15,7 @@
 (function(){
 "use strict";
 var D=document, W=window, A=D.getElementById("msApp"); if(!A) return;
-var L=null, BLOG=[], LZ=null, lzWait=null, view="", open={}, only=false;
+var L=null, BLOG=[], CLIPS=[], LZ=null, lzWait=null, view="", open={}, only=false;
 function ob(o){ return o&&typeof o==="object"&&!Array.isArray(o)?o:{}; }
 function get(k){ try{ return ob(JSON.parse(localStorage.getItem(k)||"null")); }catch(e){ return {}; } }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return "&#"+c.charCodeAt(0)+";"; }); }
@@ -69,6 +69,8 @@ function model(){
   });
   G.push({id:"k",t:"Kurse: Abschlussquiz",hint:"Das Quiz am Ende jedes Kurses",subs:[{t:"",items:L.k.map(function(x){ var q=ob(ku[x[0]]).q;
     return {t:(x[2]?x[2]+": ":"")+x[1],href:"kurse/#"+x[0],r:Array.isArray(q)&&+q[1]>0?{ok:+q[0]||0,n:+q[1]}:null}; })}]});
+  if(CLIPS.length) G.push({id:"c",t:"Clipkurse",hint:"Alle Lektionen eines Kurses geschafft",subs:[{t:"",items:CLIPS.map(function(x){
+    return {t:x.title,en:1,href:"clipkurse/"+x.slug+"/",r:mark("c-"+x.slug)}; })}]});
   if(BLOG.length) G.push({id:"b",t:"Blog: Übungen zu den Beiträgen",hint:"Alle Übungen eines Beitrags bis zum Ende",subs:[{t:"",items:BLOG.map(function(x){
     return {t:x.title,en:x.lang!=="de",href:"blog/"+x.slug+"/",r:mark("b-"+x.slug)}; })}]});
   G.push({id:"z",t:"Fragen zu den Lernzielen",hint:"Runden mit je 10 Fragen zu einer Lernziel-Karte",lz:1,subs:L.z.map(function(g){ var it=[];
@@ -82,7 +84,7 @@ function model(){
   return G;
 }
 /* Werkzeuge mit Punkten: Kürzel wie in rangliste.js (NAME), Name, Adresse. Alphabetisch. */
-var TOOLS=[["ws","Arbeitsblätter","gateway/#arbeitsblatt"],["bl","Blog","blog/"],["dl","Dialogtrainer","gateway/#dialoge"],["ts","Einstufungstest","gateway/#einstufung"],["em","E-Mail-Trainer","gateway/#email"],["et","Englischtexte","gateway/#pruefung"],["fp","Fallprüfung","gateway/#pruefung?tab=fall"],["hq","Geschichtsquiz","gateway/#computergeschichte"],["gr","Grammatik","gateway/#grammar"],
+var TOOLS=[["ws","Arbeitsblätter","gateway/#arbeitsblatt"],["bl","Blog","blog/"],["ck","Clipkurse","clipkurse/"],["dl","Dialogtrainer","gateway/#dialoge"],["ts","Einstufungstest","gateway/#einstufung"],["em","E-Mail-Trainer","gateway/#email"],["et","Englischtexte","gateway/#pruefung"],["fp","Fallprüfung","gateway/#pruefung?tab=fall"],["hq","Geschichtsquiz","gateway/#computergeschichte"],["gr","Grammatik","gateway/#grammar"],
   ["fh","Häufige Fehler","gateway/#fehler"],["ho","Hörtrainer","gateway/#hoertrainer"],["ka","IT-Karten","tech-term-cards/"],["ki","Kino","gateway/#edutainment"],["ko","Kollokationen","gateway/#notes"],["lr","Lesetrainer","gateway/#lesetrainer"],["ku","Kurse","kurse/"],["gx","Lückentext","gateway/#lexicon"],["mp","Mündliche Prüfung","gateway/#pruefung?tab=muendlich"],["pq","Partikelverben","gateway/#phrasal"],["pl","Praxislabor","gateway/#praxislabor"],["pg","Prompts","gateway/#prompt-generator"],["ak","Aktivitäten","gateway/#heute"],
   ["px","Prüfungstrainer","gateway/#pruefung"],["qg","Quizze","quiz/"],["qs","Quizshows","gateway/#quizzone"],["rq","Recherche-Quiz","gateway/#recherche"],["rm","Redemittel","gateway/#phrasen"],["sq","Satz-Check","gateway/#fehler"],["sc","Satzbau","gateway/#satzbau"],["st","Schreibtrainer","gateway/#schreibtrainer"],
   ["sh","Spielhalle","tech-arcade/"],["tm","Terminal","gateway/#terminal"],["tb","Tests","gateway/#tests"],["tt","Tipptrainer","gateway/#tipptrainer"],["lq","Verbindungswörter","gateway/#linking"],["vq","Vokabelquiz","gateway/#lexicon"],["wl","Wortlisten","gateway/#wortlisten"],["zt","Zeitentafel","gateway/#zeitentafel"],["tn","Zeitformen","gateway/#tensetrainer"]];
@@ -188,7 +190,7 @@ A.addEventListener("change",function(e){ if(e.target.id==="msOnly"){ only=e.targ
 W.addEventListener("gwrang",paint); W.addEventListener("gwdone",paint);
 W.addEventListener("storage",function(e){ if(!e.key||/^(gwDone1|qgProg1|tsRes1|pxProg1|tbProg1|kuProg1|gwRang1|gwRang2|gwRangM|gwSolved1)$/.test(e.key)) paint(); });
 W.addEventListener("pageshow",function(e){ if(e.persisted) paint(); });
-Promise.all([json("meilensteine/liste.json"),json("blog/alle.json").catch(function(){ return []; })]).then(function(a){
-  L=a[0]; BLOG=(Array.isArray(a[1])?a[1]:[]).filter(function(x){ return x&&x.slug&&x.status==="published"; }); paint();
+Promise.all([json("meilensteine/liste.json"),json("blog/alle.json").catch(function(){ return []; }),json("clipkurse/alle.json").catch(function(){ return []; })]).then(function(a){
+  L=a[0]; BLOG=(Array.isArray(a[1])?a[1]:[]).filter(function(x){ return x&&x.slug&&x.status==="published"; }); CLIPS=(Array.isArray(a[2])?a[2]:[]).filter(function(x){ return x&&x.slug&&x.status==="published"; }); paint();
 }).catch(function(){ A.innerHTML='<p>Die Liste konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.</p>'; });
 })();
