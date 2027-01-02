@@ -174,6 +174,8 @@ function form(box,B,go){
   $("bgGo").onclick=function(){ go(code()); };
   function roll(k){ var i=0; if(k&&k!==$("bgK").value){ $("bgK").value=k; kind(); } k=$("bgK").value; do{ if(k==="t"){ any($("bgL")); topics(); any($("bgT")); } else any($({r:"bgR",g:"bgG",w:"bgW"}[k])); }while(B.X[topic()]&&++i<80); return code(); }
   $("bgRnd").onclick=function(){ go(roll(),true); };   /* Zufall: nur Themen, die noch keinen Beitrag in der Bibliothek haben */
+  /* Mitlaufender Knopf „Zufall“ (Wunsch von Kip, 02.01.2027): bleibt beim Scrollen rechts in der Mitte stehen und tut dasselbe wie der Knopf oben (gleiche Rubrik). Aussehen: .bgfl in blog/blog.css */
+  var fl=D.createElement("button"); fl.type="button"; fl.className="bgfl"; fl.title="Zufälligen Beitrag erstellen"; fl.setAttribute("aria-label","Zufall: zufälligen Beitrag erstellen"); fl.innerHTML='<span aria-hidden="true">🎲</span>Zufall'; fl.onclick=function(){ $("bgRnd").click(); }; D.body.appendChild(fl);
   return {roll:roll,set:function(p){ if(!p) return; $("bgK").value=p.k; kind(); if(p.k==="t"){ var l=B.L.filter(function(x){ return x[0].toLowerCase()===p.lf; })[0]; if(l){ $("bgL").value=l[0]; topics(); $("bgT").value=p.sk+p.n; } } else if(p.k==="g") $("bgG").value=p.n; else $({r:"bgR",w:"bgW"}[p.k]).value=p.id; }};
 }
 

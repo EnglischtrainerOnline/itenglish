@@ -210,3 +210,10 @@ h2.sec .lbc{margin-left:6px;padding:2px 9px;border:1px solid var(--line);border-
 /* Sofa-Modus im Quiz eines Beitrags (punkte.js: sofaRow) */
 .bq-sofa{align-items:center;margin:0 0 14px}.bq-sofa[hidden]{display:none}.bq-sofan{color:var(--muted);font-size:15px}.bq-sofah .qg{margin:0 0 16px}
 @media print{.bq-sofa,.bq-sofah{display:none}}
+/* Mitlaufender Knopf „Zufall“ rechts in der Mitte (gen/gen.js), auf blog/ und blog/neu/ */
+.bgfl{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;display:grid;justify-items:center;gap:4px;min-width:72px;padding:12px 10px;border:2px solid var(--accent);border-right:0;border-radius:16px 0 0 16px;background:var(--surface);color:var(--text);font:600 15px/1.2 var(--body);cursor:pointer;box-shadow:0 8px 26px #0008}
+.bgfl span{font-size:28px;line-height:1}.bgfl:hover,.bgfl:focus-visible{background:color-mix(in srgb,var(--accent) 24%,var(--surface))}
+.bgfl:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+@media(max-width:640px){.bgfl{min-width:48px;padding:9px 5px;font-size:12px;border-radius:12px 0 0 12px}.bgfl span{font-size:22px}}
+html:has(.an-full) .bgfl{display:none}
+@media print{.bgfl{display:none}}
